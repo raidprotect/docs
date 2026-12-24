@@ -1,32 +1,42 @@
 ---
-title: Informationspanels
-description: "Der Befehl /display von RaidProtect erstellt und verwaltet öffentliche Info-Panels und dem Staff vorbehaltene Panels auf Ihrem Discord-Server."
+title: "Discord Infotafeln für Mitglieder: /display Panels"
+sidebar_label: Infopanels
+description: "Veröffentlichen Sie auf Ihrem Discord-Server Panels, die Ihren Mitgliedern DMs, Sanktionen und Meldungen erklären, und weitere für Ihr Team."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Warum sind die DMs gesperrt? Wo sehe ich meine Sanktionen? Wie melde ich jemanden? Ein **Infopanel** beantwortet diese Fragen in einem Kanal Ihres Discord-Servers, mit Schaltflächen, um sofort zu handeln. Sie erstellen es mit dem Befehl `/display`, und RaidProtect veröffentlicht es.
+
 <DisplayMockup />
 
-Mit dem Befehl `/display` können Sie Informationspanels erstellen und verwalten, die von RaidProtect auf Ihrem Server veröffentlicht werden. Er hat zwei Teile:
+<InBrief>
 
-- `/display public`: Panels für Ihre Mitglieder (DM-Sperre, Sanktionen, Meldung …).
-- `/display staff`: Panels, die Ihrem Team vorbehalten sind ([DISCON](./discon.md), Rollenübernahme, Dokumentation, Dienstantritt).
+- <BotIcon name="DisplayWhite" />**Wofür:** Ihre Mitglieder in einem Kanal informieren oder Ihrem Team Schaltflächen zum Arbeiten geben.
+- <BotIcon name="Settings" />**Die Befehle:** `/display public` und `/display staff`
 
-Verwenden Sie den Befehl: ```/display public``` oder ```/display staff```
+</InBrief>
 
-:::info
-Beide Unterbefehle erfordern die Berechtigung „**Server verwalten**“.
-:::
+## <BotIcon name="DisplayWhite" />Wie funktionieren die Panels? {#working}
 
-## ❓ Funktionsweise {#working}
+Jedes Panel ist eine Nachricht, die der Bot im Kanal Ihrer Wahl veröffentlicht. Es belegt einen Platz, mit eigenem Inhalt und eigenen Funktionen. Es gibt zwei Arten, jede mit ihrem Befehl.
 
-Jedes Informationspanel wird vom Bot in einem Kanal Ihrer Wahl veröffentlicht. Sie verfügen über mehrere Plätze, um unabhängige Panels zu erstellen, jedes mit eigenem Inhalt und eigenen Funktionen.
+<Command name="/display public" />
 
-:::info
-**Grenzen der öffentlichen Panels:** 2 Plätze in der kostenlosen Version, 4 in der [Premium](/de/premium)-Version, plus 1 Platz, der dem Jail-Inhalt vorbehalten ist. Das Panel des [Captchas](./captcha.md) belegt keinen Platz.
-:::
+Panels für Ihre Mitglieder: DM-Sperre, Sanktionen, Meldung …
 
-## 📄 Inhaltstypen {#content}
+<Command name="/display staff" />
+
+Panels, die Ihrem Team vorbehalten sind: [DISCON](./discon.md), Rollenübernahme, Dokumentation, Dienstantritt.
+
+| Plätze | Kostenlos | <PremiumTag /> | Zusätzlich reserviert |
+|---|---|---|---|
+| Öffentliche Panels | 2 | 4 | 1 für den Jail-Inhalt |
+| Staff-Panels | 1 | 4 | 1 für das [DISCON](./discon.md)-Panel |
+
+Das Panel des [Captchas](./captcha.md) belegt keinen Platz.
+
+## <BotIcon name="Info" />Inhaltstypen {#content}
 
 Jedes öffentliche Panel kann einen oder mehrere der folgenden Inhalte enthalten:
 
@@ -35,7 +45,7 @@ Jedes öffentliche Panel kann einen oder mehrere der folgenden Inhalte enthalten
 - **Sanktionen**: Zeigt den Mitgliedern, wie sie ihren persönlichen Sanktionsverlauf über den Befehl `/meine-sanktionen` einsehen können.
 - **Meldung**: Erklärt den Mitgliedern, wie sie einen Nutzer oder eine Nachricht über den Befehl `/report` oder das Kontextmenü (Rechtsklick) melden können.
 
-## ⚙️ Funktionen {#features}
+## <BotIcon name="Custom" />Funktionen {#features}
 
 Neben dem Inhalt kann jedes öffentliche Panel interaktive Funktionen aktivieren:
 
@@ -49,22 +59,20 @@ Damit sich ein Panel in Ihren Kanal einfügt, ohne Rahmen und Farbbalken, kreuze
 
 {/* TODO: Screenshot von /display public hinzufügen */}
 
-## 📌 Reservierte Plätze {#reserved-slot}
+## <BotIcon name="Pin" />Reservierte Plätze {#reserved-slot}
 
 Manche Panels werden von ihrem Modul verwaltet, nicht von `/display`:
 
-- **Gefängnis**: Der letzte öffentliche Platz ist dem Jail-Inhalt vorbehalten. Sein Kanal wird ausschließlich in `/settings`, Tab „**Moderation**“, „**Sanktionen**“, dann [Jail](./sanctions.mdx#jail) („**Kanal bearbeiten**“) eingestellt. Sie können dort aber über `/display public` Inhalte und Funktionen hinzufügen.
-- **Captcha**: Das Panel des [Captchas](./captcha.md) wird vom Captcha selbst angelegt und entfernt (`/settings`, Tab „**Ankünfte**“, „**Captcha**“). Es kann über `/display` weder erstellt noch gelöscht werden.
+- **Gefängnis**: Der letzte öffentliche Platz ist dem Jail-Inhalt vorbehalten. Sein Kanal wird ausschließlich in <SettingsPath to={['Moderation', 'Sanktionen', 'Jail']} /> eingestellt, mit „**Kanal bearbeiten**“ ([siehe Jail](./sanctions.mdx#jail)). Sie können dort aber über `/display public` Inhalte und Funktionen hinzufügen.
+- **Captcha**: Das Panel des [Captchas](./captcha.md) wird vom Captcha selbst gesetzt und entfernt (<SettingsPath to={['Ankünfte', 'Captcha']} />). Es kann nicht über `/display` erstellt oder gelöscht werden.
 - **DISCON**: Das [DISCON](./discon.md#panel)-Panel belegt den reservierten Platz von `/display staff`. Sein Kanal wird ausschließlich mit `/discon` eingestellt.
 
-## 🛡️ Staff-Panels {#staff}
+## <BotIcon name="User" />Staff-Panels {#staff}
 
-Der Befehl `/display staff` verwaltet Panels für Ihr Team, die in dem Staff vorbehaltenen Kanälen veröffentlicht werden.
+Der Befehl `/display staff` verwaltet Panels für Ihr Team, die in Kanälen für das Staff-Team veröffentlicht werden. Sie haben Anspruch auf 1 Platz oder 4 mit <PremiumTag />, plus den des [DISCON](./discon.md).
 
-Verwenden Sie den Befehl: ```/display staff```
-
-:::info
-**Grenzen der Staff-Panels:** 1 Platz in der kostenlosen Version, 4 in der [Premium](/de/premium)-Version, plus 1 Platz, der dem [DISCON](./discon.md)-Panel vorbehalten ist.
+:::warning
+Die Schaltflächen der Staff-Panels prüfen nicht die Berechtigungen der klickenden Person: **Der Zugang zum Kanal dient als Kontrolle**. Veröffentlichen Sie sie nur in Kanälen, die Ihrem Team vorbehalten sind.
 :::
 
 ### Dem Staff vorbehaltene Inhalte {#staff-content}
@@ -78,24 +86,32 @@ Jeder Staff-Inhalt fügt dem Panel automatisch seine Schaltfläche hinzu:
 
 Die Funktion **Übersetzung** ist auch bei den Staff-Panels verfügbar.
 
-:::warning
-Die Schaltflächen der Staff-Panels prüfen nicht die Berechtigungen der klickenden Person: **Der Zugang zum Kanal dient als Kontrolle**. Veröffentlichen Sie sie nur in Kanälen, die Ihrem Team vorbehalten sind.
-:::
+## <BotIcon name="Refresh" />Panels aktualisieren {#update}
 
-## 🔄 Panels aktualisieren {#update}
+Wenn Sie die Sprache des Bots ändern oder der Inhalt der Panels von RaidProtect aktualisiert wird, zeigt ein Indikator an, welche Panels nicht auf dem neuesten Stand sind. Wählen Sie dann im Menü „...“ ihres Platzes „**Aktualisieren**“.
 
-Wenn Sie die Sprache des Bots ändern oder der Inhalt der Panels von RaidProtect aktualisiert wird, zeigt ein Indikator an, welche Panels nicht auf dem neuesten Stand sind. Wählen Sie dann im Menü „...“ seines Platzes „**Aktualisieren**“, um das Panel zu aktualisieren.
-
-## ✏️ Ein Panel bearbeiten oder löschen {#edit}
+## <BotIcon name="Settings" />Ein Panel bearbeiten oder löschen {#edit}
 
 Über das Menü `/display public` oder `/display staff` hat jeder belegte Platz ein Menü „...“ zum:
 
-- **Bearbeiten**: Den Kanal, den Inhalt, die Funktionen oder die [Anzeige ohne Container](#plain) des Panels ändern.
-- **Löschen**: Das Panel aus dem Kanal entfernen und den Platz freigeben.
+- **Bearbeiten**: den Kanal, den Inhalt, die Funktionen oder die [Anzeige ohne Container](#plain) des Panels ändern.
+- **Löschen**: das Panel aus dem Kanal entfernen und den Platz freigeben.
 
 Der Kanal der reservierten Plätze (Jail, DISCON) wird über ihr Modul geändert.
 
 ## Häufig gestellte Fragen {#faq}
+
+### Wie erstellt man ein Infopanel auf Discord?
+
+Führen Sie `/display public` aus und wählen Sie dann den Kanal, den Inhalt und die Funktionen des Panels. RaidProtect veröffentlicht es in diesem Kanal. Sie benötigen die Berechtigung **Server verwalten**.
+
+### Wie entfernt man Rahmen und Farbbalken eines Panels?
+
+Kreuzen Sie „**Ohne Container anzeigen**“ an, wenn Sie das Panel erstellen oder bearbeiten. Die Einstellung betrifft nur dieses Panel.
+
+### Können Mitglieder ein Panel in ihrer Sprache lesen?
+
+Ja, wenn Sie die Funktion **Übersetzung** aktivieren. Eine Schaltfläche erlaubt es ihnen dann, das Panel in alle von Discord unterstützten Sprachen zu übersetzen.
 
 ### Was ist der Unterschied zwischen `/display public` und `/display staff`?
 
@@ -103,7 +119,7 @@ Der Kanal der reservierten Plätze (Jail, DISCON) wird über ihr Modul geändert
 
 ### Wie viele Panels kann ich erstellen?
 
-Öffentlich: 2 Panels in der kostenlosen Version, 4 mit Premium, plus den Jail-Platz. Staff: 1 Panel in der kostenlosen Version, 4 mit Premium, plus den DISCON-Platz.
+Öffentlich: 2 Panels in der kostenlosen Version, 4 mit [Premium](/premium), plus der Jail-Platz. Staff: 1 Panel in der kostenlosen Version, 4 mit Premium, plus der DISCON-Platz.
 
 ### Warum kann ich das Panel des Captchas oder des DISCON nicht löschen?
 

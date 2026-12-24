@@ -1,33 +1,44 @@
 ---
-title: Discordin merkitsemät tilit
-description: "RaidProtect rankaisee tilejä, jotka Discord merkitsee spämmääjiksi tai joilla on epätavallista yksityisviestitoimintaa: karanteeni, poisto palvelimelta tai porttikielto heti tilin saapuessa."
+title: "Discordin spämmitilit: estä ne heti liittyessä"
+sidebar_label: Discordin merkitsemät tilit
+description: "Aseta karanteeniin, poista tai anna porttikielto tileille, jotka Discord merkitsee spämmääjiksi, heti kun ne liittyvät Discord-palvelimellesi."
 ---
 
-Discord merkitsee tiettyjä tilejä spämmääjiksi, mutta päästää ne silti liittymään palvelimille. RaidProtectin **Discordin merkitsemät tilit** -toiminto, joka on varattu [Premium](/fi/premium)-palvelimille, antaa näille tileille rangaistuksen: niiden saapuessa ja heti kun jo paikalla oleva jäsen merkitään.
+Discord merkitsee joitakin tilejä spämmääjiksi, mutta antaa niiden silti liittyä palvelimille. **Discordin merkitsemät tilit** -toiminnolla RaidProtect antaa näille tileille rangaistuksen: kun ne liittyvät ja heti kun palvelimella jo oleva jäsen merkitään.
 
 <PremiumCard only />
 
-## ❓ Miten se toimii {#working}
+<InBrief>
 
-RaidProtect lukee merkinnät, jotka Discord tekee näkyviksi, ilman lisäpyyntöjä. Merkintöjä on kaksi, ja kullakin on oma rangaistuksensa:
+- <BotIcon name="Warning" />**Mihin tämä on:** pitää Discordin jo tuntemat spämmääjätilit poissa ennen kuin ne häiritsevät jäseniäsi.
+- <BotIcon name="Sanctions" />**Oletus:** kun toiminto on otettu käyttöön, merkitty tili asetetaan karanteeniin.
+- <BotIcon name="Settings" />**Mistä säädetään:** <SettingsPath to={['Saapuvat', 'Discordin merkitsemät tilit']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Miten RaidProtect tunnistaa merkityt tilit? {#working}
+
+Discord asettaa merkinnän näille tileille itse. RaidProtect lukee merkinnät, jotka Discord tekee näkyviksi, ilman erillisiä kyselyjä. Merkintöjä on kaksi, ja kummallekin valitaan oma rangaistus:
 
 | Merkintä | Mitä se on | Kesto |
 |---|---|---|
 | ”**Tili merkitty spämmääjäksi**” | Discord piilottaa tilin viestit varoituksen taakse. | Merkintä pysyy, kunnes Discord poistaa sen. |
 | ”**Epätavallinen yksityisviestitoiminta**” | Tili lähettää yksityisviestejä massoittain. | Discord poistaa sen itse, usein muutamassa tunnissa. |
 
-:::info Vain beta
-Merkintä ”**Epätavallinen yksityisviestitoiminta**” on käytettävissä vain RaidProtectin beta-versiossa.
-:::
+<ExperimentCard title="Epätavallinen yksityisviestitoiminta">
 
-## 🛠️ Määritys {#config}
+Tämä merkintä on kokeilu, ja se on käytettävissä vain RaidProtectin beta-versiossa.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Määritä rangaistukset {#config}
 
 1. Käytä [`/settings`-komentoa](../setup.md#settings).
 2. Avaa ”**Saapuvat**”-välilehti.
 3. Napsauta ”**Määritä**” kohdan ”**Discordin merkitsemät tilit**” vieressä.
 4. Ota toiminto käyttöön ja valitse sitten kunkin merkinnän rangaistus.
 
-Merkittyihin tileihin reagoiminen on varattu Premium-palvelimille: ilman Premiumia näyttöä voi tarkastella, mutta rangaistuksia ei anneta.
+Ilman Premiumia näkymä on silti avattavissa, mutta rangaistuksia ei anneta.
 
 ### Rangaistukset {#actions}
 
@@ -49,9 +60,29 @@ Rangaistukset näkyvät komennossa [`/sanctions`](./sanctions.mdx#search) modera
 - **botit**;
 - **tiimi**: jäsenet, joilla on oikeus ”**Hallinnoi palvelinta**” tai ”**Hallinnoi viestejä**” (ylläpitäjät kuuluvat myös tähän).
 
-RaidProtectin roolin on oltava jäsenen korkeimman roolin **yläpuolella**, ja RaidProtectilla on oltava vastaava oikeus (”**Hallinnoi rooleja**”, ”**Poista jäseniä palvelimelta**” tai ”**Anna jäsenille porttikielto**”). Muuten rangaistusta ei anneta.
+### Tarvittavat oikeudet {#permissions}
+
+RaidProtectin roolin täytyy olla jäsenen ylimmän roolin **yläpuolella**, ja RaidProtectilla täytyy olla rangaistusta vastaava oikeus. Muuten rangaistusta ei anneta.
+
+| Rangaistus | RaidProtectin oikeus |
+|---|---|
+| Karanteeni | ”**Hallinnoi rooleja**” |
+| Poisto palvelimelta | ”**Poista jäseniä palvelimelta**” |
+| Porttikielto | ”**Anna jäsenille porttikielto**” |
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten Discordin spämmitilit estetään?
+
+[Premium](/premium)-palvelimella ota ”**Discordin merkitsemät tilit**” käyttöön `/settings`-komennon ”**Saapuvat**”-välilehdellä ja valitse sitten karanteeni, poisto palvelimelta tai porttikielto. Rangaistus annetaan heti, kun tili liittyy. Jäsenille, jotka spämmäävät ilman Discordin merkintää, käytä [anti-spamia](./anti-spam.mdx).
+
+### Miksi Discord merkitsee tilin spämmääjäksi?
+
+Sen päättää Discord, ei RaidProtect. Spämmääjäksi merkityn tilin viestit piilotetaan varoituksen taakse. ”**Epätavallinen yksityisviestitoiminta**” -merkintä kohdistuu tileihin, jotka lähettävät yksityisviestejä massoittain.
+
+### Voiko RaidProtect poistaa spämmimerkinnän?
+
+Ei, vain Discord voi poistaa sen. RaidProtect purkaa karanteenin, kun merkintä häviää.
 
 ### Miksi merkittyä jäsentä ei rangaistu?
 

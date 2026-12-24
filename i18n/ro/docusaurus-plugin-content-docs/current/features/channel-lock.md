@@ -1,6 +1,7 @@
 ---
-title: Blocarea canalelor
-description: "Comanda /lock din RaidProtect blochează un canal într-o clipă pentru a opri trimiterea de mesaje, temporar sau până la deblocare."
+title: "Blochează un canal Discord cu /lock și /unlock"
+sidebar_label: Blocarea canalelor
+description: "Blochează un canal Discord sau o categorie întreagă cu /lock: nimeni nu mai scrie, pentru cât timp alegi sau până la /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,67 +9,86 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : ascunsă deocamdată */}
 
-Uneori este nevoie să blochezi temporar un canal pentru a-i împiedica pe utilizatori să trimită mesaje în el. Cu comanda de blocare, devine o joacă de copii!
+O ceartă care se încinge, spam, un anunț care trebuie să rămână vizibil? Cu `/lock`, blochezi un canal Discord: membrii îl pot citi în continuare, dar nu mai pot scrie în el. Se redeschide cu `/unlock`, sau singur după durata aleasă de tine.
 
-## 🔒 Blochează un canal {#lock}
+<InBrief>
 
-Folosește comanda: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**La ce folosește:** împiedică membrii să scrie într-un canal sau într-o categorie, cât timp se liniștesc lucrurile.
+- <BotIcon name="Time" />**Implicit:** canalul rămâne blocat până la `/unlock`, dacă nu indici o durată.
+- <BotIcon name="SupportsCommand" />**Comenzile:** `/lock` și `/unlock`
 
-Această comandă retrage rolului **@everyone** permisiunile de a trimite mesaje și de a trimite mesaje în fire, în canalul vizat, împiedicând astfel toți utilizatorii să posteze în el.
+</InBrief>
 
-- Înlocuiește `[#channel]` cu mențiunea sau cu [ID-ul](../guides/id.mdx) canalului de blocat. Fără canal, îl blocăm pe cel în care rulezi comanda. Sunt acceptate canalele text, de anunțuri, vocale, forumurile, canalele media, canalele Stage și categoriile; firele nu sunt acceptate.
-- Înlocuiește `[reason]` pentru a arăta de ce este blocat canalul (de exemplu: *curățarea chatului*, *anunț important* etc.).
-- Adaugă `--silent` pentru a nu anunța nimic în canal: doar tu primești confirmarea.
+## <BotIcon name="Locking" />Blochează un canal {#lock}
 
-:::info
-Același canal poate fi blocat o singură dată la fiecare 10 minute.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect retrage rolului `@everyone` permisiunea de a trimite mesaje în canal și în subiectele sale.
+
+- **`[#canal]`**: mențiunea sau [ID-ul](../guides/id.mdx) canalului. Fără canal, îl blocăm pe cel în care dai comanda.
+- **`[durată]`**: canalul se [deblochează singur](#lock-duration) după acest interval.
+- **`[motiv]`**: de ce este blocat canalul (*curățarea chatului*, *anunț important*...).
+- **`--silent`**: nu se anunță nimic în canal, doar tu primești confirmarea.
+
+Comanda acceptă canalele de text, de anunțuri, vocale, forumurile, canalele media, cele de conferință și categoriile, dar nu subiectele. Același canal poate fi blocat o singură dată la fiecare 10 minute.
+
+:::warning
+`/lock` acționează doar asupra rolului `@everyone`. Dacă un rol pe care îl are toată lumea are permisiunea explicită de a scrie în acest canal, membrii lui vor putea în continuare să discute: retrage-i această permisiune.
+
+Pentru rolurile echipei tale, dimpotrivă, această permisiune este utilă: staff-ul păstrează dreptul de a scrie în timpul unui `/lock`. [Auditul](./audit.md) nu o mai semnalează ca redundantă.
 :::
-
-### Blochează o categorie {#lock-category}
-
-Blocarea unei categorii blochează și toate canalele ei vizibile (în afară de fire) dintr-o dată, iar `/unlock` pe categorie le deblochează împreună. Un canal deja închis pentru scris (reguli, anunțuri) este lăsat așa cum este, la blocare ca și la deblocare. Când o blocare temporară a unei categorii expiră, un singur rând de log numește categoria și numărul de canale deblocate.
 
 ### Blocare temporară {#lock-duration}
 
-Parametrul `[duration]` permite **deblocarea automată a canalului** după durata indicată (de exemplu `15m`, `1h`, `2d`). Util pentru o liniștire rapidă, fără să trebuiască să te gândești să deblochezi manual canalul. Durata este plafonată la durata maximă a unei sancțiuni.
+Adaugă o `[durată]`, de exemplu `15m`, `1h` sau `2d`, iar RaidProtect **deblochează canalul automat**. Nu trebuie să te gândești la asta. Durata nu poate depăși durata maximă a unei sancțiuni.
 
-## 🔓 Deblochează un canal {#unlock}
+### Blochează o categorie {#lock-category}
 
-Folosește comanda: ```/unlock [#channel] [reason] [--silent]```
+Indică o categorie în locul canalului: toate canalele ei vizibile (în afară de subiecte) sunt blocate dintr-o dată, iar `/unlock` pe categorie le deblochează împreună.
 
-Această comandă redă rolului **@everyone** permisiunile de a trimite mesaje așa cum erau înainte de blocare, permițând din nou utilizatorilor să posteze în canal. Înlocuiește `[reason]` pentru a arăta de ce este deblocat canalul (de exemplu: *discuție redeschisă*, *anunț încheiat* etc.). Cu `--silent`, nu se anunță nimic în canal.
+Un canal deja închis pentru scris (reguli, anunțuri) este lăsat așa cum este, la blocare ca și la deblocare. Când o blocare temporară a unei categorii expiră, un singur rând de log numește categoria și numărul de canale deblocate.
 
-:::warning
-Pentru ca blocarea să funcționeze corect, niciun rol deschis tuturor nu trebuie să aibă o permisiune explicită de a scrie în acest canal. Altfel, membrii cu acele roluri vor putea în continuare să discute. Permisiunile acordate rolurilor echipei tale, în schimb, sunt utile: ele păstrează dreptul de a scrie pentru echipă în timpul unui `/lock`, iar [auditul](./audit.md) nu le mai semnalează ca redundante.
-:::
-:::info
-Comenzile `lock` și `unlock` pot fi [folosite prin prefix](../guides/prefix.md). Ele cer permisiunea „**Gestionează mesajele**”. RaidProtect are nevoie de permisiunile „**Gestionează canalele**” și „**Gestionează rolurile**” pentru a modifica permisiunile canalului.
-:::
+## <BotIcon name="Key" />Deblochează un canal {#unlock}
 
-## ✏️ Configurarea lacătului {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Poți alege dacă canalele blocate sunt redenumite cu un lacăt: `/lock` redenumește atunci canalul în `🔒-numele-canalului`, iar `/unlock` scoate prefixul. Astfel, starea canalului se vede direct în lista de canale. Această opțiune este **dezactivată implicit**.
+RaidProtect redă rolului `@everyone` permisiunile de a trimite mesaje așa cum erau înainte de blocare. Poți indica un `[motiv]` (*discuție redeschisă*, *anunț încheiat*...). Cu `--silent`, nu se anunță nimic în canal.
 
-Pentru a activa sau a dezactiva lacătul:
+`/lock` și `/unlock` pot fi folosite și [cu prefix](../guides/prefix.md). Pentru a modifica permisiunile canalului, RaidProtect are nevoie de „**Gestionează canalele**” și „**Gestionează rolurile**”.
+
+## <BotIcon name="Settings" />Afișează un lacăt în numele canalului {#config}
+
+Cu această opțiune, `/lock` redenumește canalul în `🔒-numele-canalului`, iar `/unlock` scoate lacătul. Membrii văd starea canalului direct în listă. Este **dezactivată implicit**.
+
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Utilitare**”.
-3. Apasă „**Activează**” (sau „**Dezactivează**”) lângă „**Blocarea canalelor**”. Butonul funcționează ca un comutator, un simplu clic este de ajuns.
+3. Apasă „**Activează**” (sau „**Dezactivează**”) lângă „**Blocarea canalelor**”.
 
 <Settings start="home:utilities" />
 
-:::info
 Redenumirea cere permisiunea „**Gestionează canalele**”.
-:::
 
 ## Întrebări frecvente {#faq}
 
-### Pot bloca un alt canal decât cel în care mă aflu?
+### Cum blochez un canal pe Discord?
+
+Scrie `/lock` în canalul de închis, sau `/lock #canal` dintr-un alt canal. Membrii nu mai pot scrie în el până când dai `/unlock`. Ai nevoie de permisiunea „**Gestionează mesajele**”.
+
+### Cum blochez un canal Discord temporar?
+
+Adaugă o durată la comandă, de exemplu `/lock #general 1h`. RaidProtect deblochează canalul singur la final.
+
+### Pot bloca alt canal decât cel în care mă aflu?
 
 Da, indică canalul ca prim argument: `/lock #general 30m Raid în desfășurare`.
 
+### Cum blochez mai multe canale deodată?
+
+Pune-le într-o categorie și blochează categoria cu `/lock`: toate canalele ei vizibile sunt blocate dintr-o dată. Pentru a opri discuțiile pe tot serverul în timpul unui atac, pune mai degrabă [DISCON](./discon.md) pe nivelul 1.
+
 ### De ce pot unii membri să scrie în continuare într-un canal blocat?
 
-Blocarea retrage dreptul de a scrie doar rolului @everyone. Un rol care are o permisiune explicită de a scrie în acest canal o păstrează.
+Blocarea retrage dreptul de a scrie doar rolului `@everyone`. Un rol care are o permisiune explicită de a scrie în acest canal o păstrează.
 
 ### Cum adaug un lacăt în numele canalelor blocate?
 

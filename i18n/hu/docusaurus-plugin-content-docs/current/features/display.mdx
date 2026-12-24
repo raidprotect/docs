@@ -1,47 +1,57 @@
 ---
-title: Információs panelek
-description: "A RaidProtect /display parancsával nyilvános információs paneleket és csak a csapatnak szóló paneleket hozhatsz létre és kezelhetsz a Discord-szervereden."
+title: "Discord információs panelek a tagjaidnak"
+sidebar_label: Információs panelek
+description: "Tegyél közzé a Discord szervereden paneleket, amelyek elmagyarázzák a tagoknak a privát üzeneteket, szankciókat és bejelentéseket, a csapatnak pedig külön paneleket."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Miért vannak zárolva a privát üzenetek? Hol látom a szankcióimat? Hogyan jelentsek be valakit? Egy **információs panel** megválaszolja ezeket a kérdéseket a Discord szervered egyik csatornájában, gombokkal, amelyekkel rögtön cselekedhetnek. A `/display` paranccsal hozod létre, a RaidProtect pedig közzéteszi.
+
 <DisplayMockup />
 
-A `/display` paranccsal létrehozhatod és kezelheted azokat az információs paneleket, amelyeket a RaidProtect a szervereden közzétesz. Két részből áll:
+<InBrief>
 
-- `/display public`: panelek a tagjaidnak (privát üzenetek zárolása, szankciók, bejelentés…).
-- `/display staff`: a csapatodnak fenntartott panelek ([DISCON](./discon.md), szerepkör felvétele, dokumentáció, szolgálatba lépés).
+- <BotIcon name="DisplayWhite" />**Mire jó:** tájékoztatja a tagjaidat egy csatornában, vagy gombokat ad a csapatodnak a munkához.
+- <BotIcon name="Settings" />**A parancsok:** `/display public` és `/display staff`
 
-Használd a parancsot: ```/display public``` vagy ```/display staff```
+</InBrief>
 
-:::info
-Mindkét alparancshoz a „**Szerver kezelése**” jogosultság szükséges.
-:::
+## <BotIcon name="DisplayWhite" />Hogyan működnek a panelek? {#working}
 
-## ❓ Működés {#working}
+Minden panel egy üzenet, amelyet a bot a választott csatornában tesz közzé. Egy helyet foglal, saját tartalommal és saját funkciókkal. Kétféle van, és mindegyiknek megvan a maga parancsa.
 
-A bot minden információs panelt az általad választott csatornában tesz közzé. Több hely áll rendelkezésedre, így egymástól független paneleket hozhatsz létre, mindegyiket saját tartalommal és funkciókkal.
+<Command name="/display public" />
 
-:::info
-**A nyilvános panelek korlátai:** 2 hely az ingyenes verzióban, 4 a [Prémium](/hu/premium) verzióban, plusz 1 hely a Börtön tartalomnak fenntartva. A [captcha](./captcha.md) panelje nem foglal el helyet.
-:::
+Panelek a tagjaidnak: privát üzenetek zárolása, szankciók, bejelentés…
 
-## 📄 Tartalomtípusok {#content}
+<Command name="/display staff" />
+
+Csak a csapatodnak szóló panelek: [DISCON](./discon.md), szerepkör felvétele, dokumentáció, szolgálatba lépés.
+
+| Helyek | Ingyenes | <PremiumTag /> | Ezen felül fenntartva |
+|---|---|---|---|
+| Nyilvános panelek | 2 | 4 | 1 a Börtön tartalomnak |
+| Csapatpanelek | 1 | 4 | 1 a [DISCON](./discon.md) panelnek |
+
+A [captcha](./captcha.md) panelje nem foglal helyet.
+
+## <BotIcon name="Info" />Tartalomtípusok {#content}
 
 Minden nyilvános panel az alábbi tartalmak közül eggyel vagy többel rendelkezhet:
 
-- **Privát üzenetek zárolása**: Tájékoztatja a tagokat a [privát üzenetek zárolásának](./dm-lock.mdx) állapotáról. Megmutatja, hogy a privát üzenetek zárolva vannak-e, és elmagyarázza, hogy csak az ismerősök, a csapat tagjai, a botok és a korábbi kapcsolatok küldhetnek privát üzenetet.
-- **Börtön**: A jailben lévő tagoknak szánt üzenetet jelenít meg, amely közli, hogy a szabályok megszegése miatt korlátozták a hozzáférésüket a szerverhez.
-- **Szankciók**: Megmutatja a tagoknak, hogyan nézhetik meg a saját szankcióik előzményeit a `/my-sanctions` paranccsal.
-- **Bejelentés**: Elmagyarázza a tagoknak, hogyan jelenthetnek be egy felhasználót vagy egy üzenetet a `/report` paranccsal vagy a helyi menüvel (jobb klikk).
+- **Privát üzenetek zárolása**: tájékoztatja a tagokat a [privát üzenetek zárolásának](./dm-lock.mdx) állapotáról. Megmutatja, hogy a privát üzenetek zárolva vannak-e, és elmagyarázza, hogy csak az ismerősök, a csapat, a botok és a korábbi kapcsolatok küldhetnek privát üzenetet.
+- **Börtön**: egy üzenetet jelenít meg a jailben lévő tagoknak, hogy tudják, a szerverhez való hozzáférésük korlátozva lett, mert megszegték a szabályokat.
+- **Szankciók**: megmutatja a tagoknak, hogyan nézhetik meg a saját szankcióik előzményeit a `/my-sanctions` paranccsal.
+- **Bejelentés**: elmagyarázza a tagoknak, hogyan jelenthetnek be egy felhasználót vagy egy üzenetet a `/report` paranccsal vagy a helyi menüvel (jobb gombbal kattintva).
 
-## ⚙️ Funkciók {#features}
+## <BotIcon name="Custom" />Funkciók {#features}
 
 A tartalom mellett minden nyilvános panelen interaktív funkciókat is bekapcsolhatsz:
 
-- **Fordítás**: Hozzáad egy gombot, amellyel a tagok lefordíthatják a panelt a Discord által támogatott bármelyik nyelvre.
-- **Hozzáférés a szankciókhoz**: Hozzáad egy „**Szankcióim megtekintése**” gombot, amellyel a tagok közvetlenül megnézhetik a szankcióikat.
-- **Bejelentés**: Hozzáad egy „**Tag bejelentése**” gombot, amellyel gyorsan be lehet jelenteni egy felhasználót.
+- **Fordítás**: egy gombot ad hozzá, amellyel a tagok lefordíthatják a panelt a Discord által támogatott összes nyelvre.
+- **Hozzáférés a szankciókhoz**: egy „**Szankcióim megtekintése**” gombot ad hozzá, amellyel a tagok közvetlenül megnézhetik a szankcióikat.
+- **Bejelentés**: egy „**Tag bejelentése**” gombot ad hozzá, hogy gyorsan be lehessen jelenteni egy felhasználót.
 
 ### Megjelenítés tároló nélkül {#plain}
 
@@ -49,22 +59,20 @@ Ha azt szeretnéd, hogy egy panel keret és színes sáv nélkül beleolvadjon a
 
 {/* TODO: Képernyőkép hozzáadása a /display public parancsról */}
 
-## 📌 Fenntartott helyek {#reserved-slot}
+## <BotIcon name="Pin" />Fenntartott helyek {#reserved-slot}
 
 Néhány panelt a saját moduljuk kezel, nem a `/display`:
 
-- **Börtön**: az utolsó nyilvános hely a Börtön tartalomnak van fenntartva. A csatornája kizárólag a `/settings` „**Moderálás**” lapján, a „**Szankciók**” menüpontban, majd a [Jail](./sanctions.mdx#jail) alatt állítható be („**Csatorna módosítása**”). Tartalmat és funkciókat viszont hozzáadhatsz a `/display public` paranccsal.
-- **Captcha**: a [captcha](./captcha.md) panelt maga a captcha teszi ki és távolítja el (`/settings`, „**Érkezések**” lap, „**Captcha**”). A `/display` paranccsal sem létrehozni, sem törölni nem lehet.
+- **Börtön**: az utolsó nyilvános hely a Börtön tartalomnak van fenntartva. A csatornája kizárólag itt állítható: <SettingsPath to={['Moderálás', 'Szankciók', 'Jail']} />, a „**Csatorna módosítása**” gombbal ([lásd a börtönt](./sanctions.mdx#jail)). Tartalmakat és funkciókat viszont hozzáadhatsz a `/display public` paranccsal.
+- **Captcha**: a [captcha](./captcha.md) panelt maga a captcha helyezi ki és távolítja el (<SettingsPath to={['Érkezések', 'Captcha']} />). A `/display` parancsból nem hozható létre és nem törölhető.
 - **DISCON**: a [DISCON](./discon.md#panel) panel a `/display staff` fenntartott helyét foglalja el. A csatornája kizárólag a `/discon` paranccsal állítható be.
 
-## 🛡️ Csapatpanelek {#staff}
+## <BotIcon name="User" />Csapatpanelek {#staff}
 
-A `/display staff` parancs a csapatodnak szánt paneleket kezeli, amelyeket csak a csapat számára fenntartott csatornákban érdemes közzétenni.
+A `/display staff` parancs a csapatodnak szánt paneleket kezeli, amelyeket a csapatnak fenntartott csatornákban kell közzétenni. 1 helyed van, vagy 4 a <PremiumTag /> használatával, plusz a [DISCON](./discon.md) helye.
 
-Használd a parancsot: ```/display staff```
-
-:::info
-**A csapatpanelek korlátai:** 1 hely az ingyenes verzióban, 4 a [Prémium](/hu/premium) verzióban, plusz 1 hely a [DISCON](./discon.md) panelnek fenntartva.
+:::warning
+A csapatpanelek gombjai nem ellenőrzik a rájuk kattintó jogosultságait: **a csatornához való hozzáférés szolgál ellenőrzésként**. Csak a csapatodnak fenntartott csatornákban tedd közzé őket.
 :::
 
 ### Csak a csapatnak szóló tartalmak {#staff-content}
@@ -78,24 +86,32 @@ Minden csapattartalom automatikusan hozzáadja a saját gombját a panelhez:
 
 A **Fordítás** funkció a csapatpaneleken is elérhető.
 
-:::warning
-A csapatpanelek gombjai nem ellenőrzik a rájuk kattintó jogosultságait: **a csatornához való hozzáférés szolgál ellenőrzésként**. Csak a csapatodnak fenntartott csatornákban tedd közzé őket.
-:::
+## <BotIcon name="Refresh" />A panelek frissítése {#update}
 
-## 🔄 A panelek frissítése {#update}
+Ha megváltoztatod a bot nyelvét, vagy a RaidProtect frissíti a panelek tartalmát, egy jelző mutatja, mely panelek nem naprakészek. Ilyenkor válaszd a „**Frissítés**” lehetőséget a helyük „...” menüjében.
 
-Ha módosítod a bot nyelvét, vagy a RaidProtect frissíti a panelek tartalmát, egy jelzés megmutatja, mely panelek nem naprakészek. Ilyenkor válaszd a „**Frissítés**” lehetőséget a hely „...” menüjében a panel frissítéséhez.
-
-## ✏️ Panel szerkesztése vagy törlése {#edit}
+## <BotIcon name="Settings" />Panel módosítása vagy törlése {#edit}
 
 A `/display public` vagy a `/display staff` menüjében minden foglalt helyhez tartozik egy „...” menü a következőkhöz:
 
-- **Szerkesztés**: A panel csatornájának, tartalmának, funkcióinak vagy [tároló nélküli megjelenítésének](#plain) módosítása.
-- **Törlés**: A panel eltávolítása a csatornából, és a hely felszabadítása.
+- **Módosítás**: a panel csatornájának, tartalmának, funkcióinak vagy a [tároló nélküli megjelenítésének](#plain) megváltoztatása.
+- **Törlés**: eltávolítja a panelt a csatornából, és felszabadítja a helyet.
 
 A fenntartott helyek (Börtön, DISCON) csatornáját a saját moduljukban módosíthatod.
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan hozhatok létre információs panelt a Discordon?
+
+Add ki a `/display public` parancsot, majd válaszd ki a panel csatornáját, tartalmát és funkcióit. A RaidProtect közzéteszi a csatornában. A **Szerver kezelése** jogosultság szükséges hozzá.
+
+### Hogyan távolíthatom el a panel keretét és színes sávját?
+
+Jelöld be a „**Megjelenítés tároló nélkül**” lehetőséget a panel létrehozásakor vagy szerkesztésekor. A beállítás csak erre a panelre érvényes.
+
+### Elolvashatják a tagok a panelt a saját nyelvükön?
+
+Igen, ha bekapcsolod a **Fordítás** funkciót. Egy gomb ekkor lehetővé teszi nekik, hogy a panelt a Discord által támogatott összes nyelvre lefordítsák.
 
 ### Mi a különbség a `/display public` és a `/display staff` között?
 
@@ -103,7 +119,7 @@ A `/display public` a tagjaidnak szóló paneleket tesz közzé (privát üzenet
 
 ### Hány panelt hozhatok létre?
 
-Nyilvános: 2 panel az ingyenes verzióban, 4 a Prémiumban, plusz a Börtön hely. Csapat: 1 panel az ingyenes verzióban, 4 a Prémiumban, plusz a DISCON hely.
+Nyilvánosan: 2 panel az ingyenes változatban, 4 [Premium](/premium) esetén, plusz a Börtön hely. Csapatnak: 1 panel az ingyenes változatban, 4 Premium esetén, plusz a DISCON hely.
 
 ### Miért nem tudom törölni a captcha vagy a DISCON paneljét?
 

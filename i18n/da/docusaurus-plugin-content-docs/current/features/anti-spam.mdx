@@ -1,6 +1,7 @@
 ---
-title: Anti-spam
-description: "RaidProtects anti-spam opdager og sanktionerer automatisk spam på din Discord-server: flood, links, omtaler, selfbots og spam i flere kanaler."
+title: "Anti-spam på Discord: bloker spam automatisk"
+sidebar_label: Anti-spam
+description: "RaidProtects anti-spam sanktionerer selv spam på din Discord-server: flood, links, omtaler, selfbots. Indstillinger, sanktioner og undtagelser."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Én enkelt konto, der [spammer](/learn/spam-discord), kan oversvømme en Discord-kanal på få sekunder: beskeder i byger, copy-paste, links, massive omtaler. RaidProtects **anti-spam** opdager kontoen og sanktionerer den automatisk, uden at en moderator behøver at gribe ind. Den genkender også [selfbots](/learn/self-bot) og spam, der er fordelt på flere kanaler.
+
 <AntiSpamMockup />
 
-RaidProtects **anti-spam** opdager og sanktionerer automatisk [spam](/da/learn/spam-discord) på din Discord-server: beskeder i hurtig rækkefølge, en skærm fyldt op, kopier og indsæt, links, massive omtaler, [selfbots](/da/learn/self-bot) og spam fordelt på flere kanaler. Når den er aktiveret, klarer den det hele uden, at en moderator behøver at gribe ind.
+<InBrief>
 
-## ❓ Hvordan fungerer anti-spam? {#working}
+- <BotIcon name="AntispamWhite" />**Hvad den bruges til:** at sanktionere et medlem, der sender for mange beskeder eller opretter for mange tråde eller invitationer.
+- <BotIcon name="Time" />**Som standard:** den er deaktiveret. Når den er aktiveret, bruger den [forudindstillingen Standard](#presets).
+- <BotIcon name="Settings" />**Hvor du indstiller den:** <SettingsPath to={['Beskyttelse', 'Anti-spam']} />
 
-Vi analyserer hver besked ved at sammenligne den med afsenderens seneste beskeder.
+</InBrief>
 
-- **Ti udløsere**: hver type spam har sin egen udløser (spam, flood, filer, dubletter, links, omtaler, selfbot, eksterne kommandoer, beskeder blokeret af AutoMod, flere kanaler). Detaljerne står i [tabellen over udløsere](#triggers).
-- **Fire familier**: udløserne er samlet efter art (**Overdrivelse**, **Spam**, **Automatiseret** og **Spam i flere kanaler**), så du kan indstille sanktionerne med få klik.
-- **Den strengeste sanktion vinder**: når spam overskrider flere udløsere på én gang, anvender vi den kraftigste sanktion.
-- **Tydelig årsag**: sanktionens årsag angiver, hvilken type spam der er opdaget.
-- **Logs**: hver sanktion sendes til din logkanal sammen med de slettede beskeder (se [logs](#logs)).
+## <BotIcon name="AntispamWhite" />Hvordan fungerer anti-spam? {#working}
 
-Anti-spam er **deaktiveret som standard**. Den aktiveres under [kommandoen `/setup`](../setup.md), hvis du afkrydser den, eller når som helst fra `/settings`.
+En enkelt besked er ikke spam: det er gentagelsen, der tæller. Vi sammenligner derfor hver besked med forfatterens seneste beskeder.
 
-## 🛡️ Konfiguration af anti-spam {#config}
+1. **Den genkender typen af spam.** Ti udløsere overvåger hver sin type spam: for mange beskeder, links, omtaler, kopierede beskeder osv. Detaljerne står i [tabellen over udløsere](#triggers).
+2. **Den vælger sanktionen.** Udløserne er samlet i fire familier (**Overdrivelse**, **Spam**, **Automatiseret** og **Spam i flere kanaler**), og hver familie har sin sanktion. Hvis spam udløser flere udløsere på én gang, vinder den strengeste sanktion.
+3. **Den sanktionerer medlemmet.** Sanktionens årsag angiver den type spam, der er opdaget.
+4. **Den giver dig besked.** Sanktionen sendes til din [logkanal](#logs) sammen med de slettede beskeder.
 
-Anti-spam findes i fanen »**Beskyttelse**« i `/settings`. Skærmen er en menu med et punkt for hver type spam:
+## <BotIcon name="Settings" />Indstil anti-spam {#config}
 
-- »**Beskeder**«: spam i kanaler (flood, dubletter, links, omtaler, selfbots osv.). Skærmen samler kontakten, sanktionerne, forudindstillingen, standardvarigheden, den offentlige sanktionsbesked og simuleringen.
-- »**Tråde og opslag**«: oprettelse af tråde og forumopslag i udbrud (se [Anti-spam for tråde](#threads)).
-- »**Invitationer**«: oprettelse af invitationer i udbrud (se [Anti-spam for invitationer](#invites)).
-- »**Ankomster**«: masseankomster håndteres af [Auto RaidMode](./raid-mode.md), som knappen åbner.
+Anti-spam-skærmen er en menu med ét punkt pr. type spam:
 
-Under punkterne samler »**Ignorér**« de kanaler, roller og medlemmer, som ingen anti-spam i menuen overvåger.
+| Punkt | Hvad det overvåger |
+|---|---|
+| »**Beskeder**« | Spam i kanaler: flood, dubletter, links, omtaler, selfbots osv. |
+| »**Tråde og opslag**« | Oprettelse af tråde og forumopslag i byger (se [Anti-spam for tråde](#threads)). |
+| »**Invitationer**« | Oprettelse af invitationer i byger (se [Anti-spam for invitationer](#invites)). |
+| »**Ankomster**« | Masseankomster. Knappen åbner [Auto RaidMode](./raid-mode.md), som tager sig af dem. |
+
+Under punkterne samler »**Ignorer**« de [kanaler, roller og medlemmer](#ignore), som ingen anti-spam i menuen overvåger.
 
 <Settings start="antispam" />
 
 ### Aktivér eller deaktivér anti-spam {#toggle}
+
+Du kan afkrydse anti-spam under [kommandoen `/setup`](../setup.md) eller aktivere den når som helst:
 
 1. Brug [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Beskyttelse**«.
@@ -47,9 +57,17 @@ Under punkterne samler »**Ignorér**« de kanaler, roller og medlemmer, som ing
 4. Klik på »**Indstil**« ud for »**Beskeder**«.
 5. Klik på »**Aktivér**« (eller »**Deaktivér**«) øverst til højre på skærmen.
 
+Skærmen »**Beskeder**« samler kontakten, sanktionerne, forudindstillingen, standardvarigheden, den offentlige sanktionsbesked og simuleringen.
+
+:::warning Nødvendige tilladelser
+Anti-spam sanktionerer ingen, hvis RaidProtect ikke har både tilladelserne `Bandlys medlemmer`, `Smid medlemmer ud` og `Sæt medlemmer på timeout`.
+:::
+
 ### Vælg en forudindstilling {#presets}
 
-Det nemmeste er at vælge en **forudindstilling**. Den fastsætter på én gang sanktionen for hver familie:
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Vælg en forudindstilling']} />
+
+En **forudindstilling** fastsætter sanktionen for hver familie på én gang. Det er den enkleste måde at indstille anti-spam på:
 
 | Forudindstilling | Overdrivelse | Spam | Automatiseret | Spam i flere kanaler |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Det nemmeste er at vælge en **forudindstilling**. Den fastsætter på én gang 
 | **Standard** *(standard)* | Timeout | Timeout | Jail | Jail |
 | **Streng** *(anbefales ikke)* | Softban | Bandlysning | Bandlysning | Bandlysning |
 
-Forudindstillingen **Blød** smider aldrig ud og bandlyser aldrig: højst en timeout eller jail.
+**Blød** og **Standard** holder medlemmet tilbage uden at smide det ud: hvis anti-spam tager fejl, mister medlemmet ikke sin plads på serveren. En Jail uden indstillet rolle bliver til en Timeout.
 
-Som standard holder RaidProtect medlemmet tilbage uden at sende vedkommende væk: en falsk positiv koster ikke vedkommende sin plads på serveren. En Jail uden konfigureret rolle bliver til en Timeout. En server, der havde valgt sin egen sanktion, beholder den, og servere, der allerede bruger Streng, beholder bandlysningen af automatiserede konti.
-
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Vælg en forudindstilling i vælgeren »**Vælg en forudindstilling**«.
+En server, der havde valgt sin egen sanktion, beholder den, og servere, der allerede er på Streng, beholder bandlysningen af automatiserede konti.
 
 Vælgeren viser »**Tilpasset**«, når dine indstillinger ikke svarer til nogen forudindstilling. I så fald overskriver en forudindstilling dine indstillinger: vi beder dig bekræfte ved at afkrydse »**Jeg har forstået, anvend forudindstillingen**«. Varigheder, der er specifikke for visse udløsere, vender så tilbage til [standardvarigheden](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Administrer ignorerede kanaler, roller og medlemmer {#ignore}
+### Ignorer en kanal, en rolle eller et medlem {#ignore}
 
-Du kan udelukke visse kanaler, roller eller medlemmer fra anti-spam-overvågningen.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Ignorer']} />
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Under »**Ignorér**« vælger du dine undtagelser i vælgerne »**Ignorerede kanal(er)**«, »**Ignorerede rolle(r)**« og »**Ignorerede medlem(mer)**« (højst 25 i hver).
+Vælg dine undtagelser i vælgerne »**Ignorerede kanal(er)**«, »**Ignorerede rolle(r)**« og »**Ignorerede medlem(mer)**« (højst 25 i hver).
 
 Kanalvælgeren accepterer **kategorier** (alle deres kanaler ignoreres så) samt talekanaler, stages og forummer. Tråde følger deres overordnede kanal.
 
-:::info Hvem ignoreres automatisk?
-- Kanaler, hvis navn indeholder »**spam**« (for en tråd er det den overordnede kanals navn, der tæller). Kontakten »**Ignorer ›spam‹-kanaler**« under »**Ignorér**« gør det muligt også at overvåge dem.
-- Medlemmer, som RaidProtect ikke kan moderere (rolle højere end dens egen).
-- **Staff** (tilladelsen `Administrator`, `Administrer server` eller `Administrer beskeder`), **så længe ingen rolle eller intet medlem er ignoreret**. Så snart du føjer en rolle eller et medlem til listen, gælder kun listen: staffmedlemmer, der ikke står på den, kan så blive sanktioneret. En linje under vælgerne viser, hvilket af de to tilfælde der gælder.
+RaidProtect ignorerer automatisk:
+
+- **Kanaler, hvis navn indeholder »spam«.** For en tråd er det navnet på den overordnede kanal, der tæller. Kontakten »**Ignorer «spam»-kanaler**« under »**Ignorer**« gør, at de også overvåges.
+- **Medlemmer, som RaidProtect ikke kan moderere**, fordi deres rolle ligger højere end dens egen.
+- **Staff** (tilladelsen `Administrator`, `Administrer server` eller `Administrer beskeder`), så længe du ikke har ignoreret nogen rolle eller noget medlem.
+
+:::warning Dit staff kan blive sanktioneret
+Så snart du tilføjer en rolle eller et medlem til listen, er det kun den liste, der tæller: staff-medlemmer, der ikke står på den, kan blive sanktioneret. En linje under vælgerne viser, hvilket af de to tilfælde der gælder.
 :::
 
-### Konfigurer sanktionerne pr. udløser {#triggers}
+### Vælg sanktionen for hver type spam {#triggers}
 
-Detaljerne om sanktionerne åbnes fra skærmen »**Beskeder**«.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Sanktioner']} />
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Klik på »**Se detaljer**« til højre for »**Sanktioner**«.
-6. Klik på »**Rediger**« ud for den familie, der skal indstilles, og vælg derefter »**Sanktion**« og om nødvendigt »**Varighed**«.
+Klik på »**Se detaljer**« til højre for »**Sanktioner**« og derefter på »**Rediger**« ud for den familie, der skal indstilles. Vælg »**Sanktion**« og om nødvendigt »**Varighed**«. For at sætte alle sanktioner tilbage til standard skal du klikke på »**Nulstil**« øverst til højre på skærmen.
 
 <Settings start="antispamSanctions" />
 
-Hver familie samler udløsere af samme art. Her er de udløsere, vi opdager, med deres standardsanktion (forudindstillingen **Standard**):
+Hver familie samler udløsere af samme art. Her er, hvad vi opdager, med standardsanktionen (forudindstillingen **Standard**):
 
 | Familie | Udløser | Hvad der opdages | Standardsanktion |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Hver familie samler udløsere af samme art. Her er de udløsere, vi opdager, med
 | **Spam** | Dublet-spam | Kopierede eller næsten identiske beskeder | Timeout |
 | **Spam** | Link-spam | Massiv afsendelse af links (en Discord-invitation tæller som et link, også uden `https://`, flere afsnit på samme side tæller kun én gang, andre Discord-links og GIF'er er neutrale) | Timeout |
 | **Spam** | Omtale-spam | Massive omtaler | Timeout |
-| **Automatiseret** | Spam med selfbot | Brug af [selfbots](/da/learn/self-bot) til at spamme | Jail |
-| **Automatiseret** | Spam af eksterne kommandoer | Brug af [eksterne kommandoer](/da/learn/server-raidable) til at spamme | Jail |
+| **Automatiseret** | Spam med selfbot | Brug af [selfbots](/learn/self-bot) til at spamme | Jail |
+| **Automatiseret** | Spam af eksterne kommandoer | Brug af [eksterne kommandoer](/learn/server-raidable) til at spamme | Jail |
 | **Automatiseret** | Spam af blokerede beskeder (AutoMod) | Gentagne beskeder blokeret af [Discords AutoMod](#automod) | Jail |
 | *(for sig)* | Spam i flere kanaler | Den samme besked skrevet i flere kanaler på kort tid | Jail |
 
-:::info Spam i flere kanaler
-**Spam i flere kanaler** er særlig: dens sanktion erstatter den oprindelige udløsers, når spammen rammer flere kanaler, men kun hvis den er strengere. Hvis du deaktiverer den, slukkes også al overvågning på serverniveau.
-:::
+**Spam i flere kanaler** er speciel: når spammen rammer flere kanaler, erstatter dens sanktion den oprindelige udløsers, men kun hvis den er strengere. Hvis du deaktiverer den, slukkes også al overvågning på serverniveau.
 
-Her er de **[tilgængelige sanktioner](/da/learn/discord-sanctions)** for hver familie eller udløser:
+Her er de [tilgængelige sanktioner](/learn/discord-sanctions) for hver familie eller udløser:
 
-- **Advarsel (Warn)**: sender en advarsel til medlemmet.
-- **Timeout**: gør medlemmet tavst i en fastsat periode (højst 28 dage, Discords grænse).
-- **Mute**: giver den [Mute-rolle](./sanctions.mdx#mute), der er konfigureret på din server.
-- **Jail**: giver den [Jail-rolle](./sanctions.mdx#jail), der er konfigureret på din server.
-- **Udsmidning (Kick)**: smider medlemmet ud af serveren.
-- **Softban**: bandlyser og ophæver straks bandlysningen af medlemmet, hvilket sletter vedkommendes beskeder.
-- **Bandlysning (Ban)**: bandlyser medlemmet.
-- **Deaktiver**: slukker udløseren helt, ingen sanktion anvendes.
+| Sanktion | Hvad der sker med medlemmet |
+|---|---|
+| **Advarsel (Warn)** | Medlemmet får en advarsel. |
+| **Timeout** | Medlemmet er gjort tavs i en fastsat periode. Hvis din server har en [Mute-rolle](./sanctions.mdx#mute), går en timeout, der er længere end din [mute-grænse](./sanctions.mdx#mute-threshold), via den rolle. Uden den rolle begrænser Discord den til 28 dage. |
+| **Jail** | Medlemmet får den [Jail-rolle](./sanctions.mdx#jail), der er indstillet på din server. |
+| **Udsmidning (Kick)** | Medlemmet smides ud af serveren. |
+| **Softban** | Medlemmet bandlyses og får straks ophævet bandlysningen, hvilket sletter vedkommendes beskeder. |
+| **Bandlysning (Ban)** | Medlemmet bandlyses. |
+| **Deaktiver** | Intet: udløseren er helt slået fra. |
 
 :::info
-En **Jail** eller en **Mute** uden konfigureret rolle bliver til en **Timeout**: skærmen viser det med »**→ Timeout**«. Husk at indstille disse roller i fanen »**Moderering**«, modulet »**Sanktioner**«.
+Når en **Jail** bliver til en **Timeout**, fordi der ikke er indstillet en rolle, viser skærmen det med »**→ Timeout**«. Husk at indstille rollen i fanen »**Moderering**«, modulet »**Sanktioner**«.
 :::
-
-For at sætte alle sanktioner tilbage til standard skal du klikke på »**Nulstil**« øverst til højre på sanktionsskærmen.
 
 #### Avanceret tilstand: indstil hver udløser {#advanced}
 
-Hvis du vil have en anden sanktion for kun én udløser (for eksempel bandlyse link-spam, men beholde en Softban for omtaler), skal du skifte til avanceret tilstand.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Sanktioner', 'Avanceret tilstand']} />
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Klik på »**Se detaljer**« og derefter på »**Avanceret tilstand**«.
-6. Vælg en eller flere udløsere i »**Vælg de udløsere, der skal ændres**«, og indstil derefter deres sanktion og varighed.
+Vil du have en anden sanktion for kun én udløser, for eksempel bandlyse link-spam, men beholde en Softban for omtaler? Klik på »**Se detaljer**« og derefter på »**Avanceret tilstand**«. Vælg en eller flere udløsere i »**Vælg de udløsere, der skal ændres**«, og indstil derefter deres sanktion og varighed.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Den avancerede tilstand forbliver vist, så længe en familie har forskellige in
 
 #### Sanktionernes varighed {#duration}
 
-Sanktioner med en varighed (mute, timeout, jail) bruger **standardvarigheden**, som er sat til 1 time. Du kan ændre den for hele anti-spam eller give en familie eller en udløser sin egen varighed.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Standardvarighed']} />
 
-**Standardvarighed:**
+Timeout og jail bruger **standardvarigheden**, der er sat til 1 time. For at ændre den i hele anti-spam kan du vælge Permanent, 5 minutter, 1 time eller 1 dag eller »**Tilpasset værdi**« for at indtaste din egen (for eksempel `30m`, `2h`, `7d`).
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Vælg en varighed i vælgeren »**Standardvarighed**« (Permanent, 5 minutter, 1 time eller 1 dag), eller »**Tilpasset værdi**« for at indtaste din egen (for eksempel `30m`, `2h`, `7d`).
+For at give en **varighed, der er specifik for en familie eller en udløser**, skal du vælge en »**Varighed**« i vinduet, som »**Rediger**« (eller den avancerede tilstand) åbner, eller indtaste en »**Brugerdefineret varighed**«. Valget »**Standard (global varighed)**« går tilbage til standardvarigheden.
 
-**Varighed specifik for en familie eller en udløser:** i vinduet, som »**Rediger**« (eller den avancerede tilstand) åbner, skal du vælge en »**Varighed**« eller indtaste en »**Brugerdefineret varighed**«. Valget »**Standard (global varighed)**« vender tilbage til standardvarigheden.
-
-:::info
 - En tilpasset varighed skal være på **mindst 1 minut**.
-- »**Permanent**« på en Timeout sættes ned til 28 dage, det maksimum Discord tillader.
+- »**Permanent**« på en Timeout nedsættes til 28 dage, det maksimum Discord tillader, medmindre der er indstillet en [Mute-rolle](./sanctions.mdx#mute-threshold): den tager så over.
 - Varigheden ignoreres for sanktioner, der ikke har nogen (advarsel, udsmidning, softban, bandlysning).
 - Når spam i flere kanaler tager over, er det dens varighed, der gælder.
-:::
 
 ### Offentlig sanktionsbesked <span className="badge-premium">Premium</span> {#public-message}
 
-Som standard annonceres hver sanktion fra anti-spam med en **offentlig besked** i kanalen (for eksempel »medlem blev gjort tavs«). [Premium](/da/premium)-servere kan skjule den for en mere diskret moderering.
+Som standard bliver hver sanktion fra anti-spam meddelt med en **offentlig besked** i kanalen (for eksempel »medlem er blevet muted«).
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Klik på »**Deaktivér**« ud for »**Offentlig sanktionsbesked**«.
+<PremiumCard only compact>
 
-:::info
+Du kan skjule beskeden for en mere diskret moderering: <SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Offentlig sanktionsbesked']} />, og klik derefter på »**Deaktivér**«.
+
 Denne indstilling deles med [ScamLens' billedfilter](./scam-images.md): hvis du deaktiverer den, skjules også meddelelserne om slettede svindelbilleder.
-:::
 
-## 🧵 Anti-spam for tråde {#threads}
+</PremiumCard>
 
-Et medlem, der opretter for mange tråde eller forumindlæg på kort tid, får den sanktion, du vælger. Trådene fra stormen slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
+## <BotIcon name="ChannelText" />Anti-spam for tråde {#threads}
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Tråde og opslag**«.
-5. Klik på »**Aktivér**«, og indstil derefter »**Grænse**« og »**Sanktion**«.
+Et medlem, der opretter for mange tråde eller forumopslag på kort tid, får den sanktion, du har valgt. Trådene fra byger slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
 
-- **Grænse**: 3, 5, 10 eller 20 tråde og opslag oprettet af samme medlem på 60 sekunder. Standard er 5.
-- **Sanktion**: alle sanktioner er mulige, standard er jail. For en sanktion med varighed kan du vælge en eller skrive din egen (mindst 1 minut). »**Kun sletning af tråde**« sletter trådene uden at sanktionere medlemmet.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Tråde og opslag']} />
 
-Kanaler, roller og medlemmer, der er ignoreret af antispam, gælder her: en tråd følger sin kanal eller sit forum. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet, og tilladelsen **Administrer tråde** tæller som team. Bots og serverens ejer er aldrig omfattet.
+Klik på »**Aktivér**«, og indstil derefter:
+
+- **»Grænse«**: 3, 5, 10 eller 20 tråde og opslag oprettet af samme medlem på 60 sekunder. 5 som standard.
+- **»Sanktion«**: alle sanktioner er mulige, jail som standard. For en sanktion med en varighed kan du vælge den eller indtaste din egen (mindst 1 minut). »**Kun sletning af tråde**« sletter trådene uden at sanktionere medlemmet.
+
+De [ignorerede kanaler, roller og medlemmer](#ignore) i anti-spam gælder også her: en tråd følger sin kanal eller sit forum. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet, og tilladelsen `Administrer tråde` regnes som teamet. Bots og serverens ejer er aldrig omfattet.
 
 :::warning Påkrævet tilladelse
-Uden tilladelsen **Administrer tråde** kan RaidProtect ikke slette trådene fra udbruddet, og den kan ikke se private tråde.
+Uden tilladelsen `Administrer tråde` kan RaidProtect ikke slette trådene fra udbruddet, og den kan ikke se private tråde.
 :::
 
-## 🔗 Anti-spam for invitationer {#invites}
+## <BotIcon name="Invite" />Anti-spam for invitationer {#invites}
 
-Et medlem, der opretter for mange invitationer på kort tid, får den sanktion, du vælger. Invitationerne fra stormen slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
+Et medlem, der opretter for mange invitationer på kort tid, får den sanktion, du har valgt. Invitationerne fra byger slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Invitationer**«.
-5. Klik på »**Aktivér**«, og indstil derefter »**Grænse**«, »**Bots**« og »**Sanktion**«.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Invitationer']} />
+
+Klik på »**Aktivér**«, og indstil derefter:
+
+- **»Grænse«**: 3, 5, 10 eller 20 invitationer oprettet af samme medlem på 60 sekunder eller et antal efter eget valg mellem 2 og 50. 5 som standard.
+- **»Bots«**: en bot, der opretter invitationer (invitationssporing, partnerskaber), ignoreres som standard. Du kan tælle den med som medlemmerne: dens tilladelser beskytter den så ikke længere, kun »**Ignorer**« og en rolle over RaidProtects gør det.
+- **»Sanktion«**: alle sanktioner er mulige, jail som standard. For en sanktion med en varighed kan du vælge den eller indtaste din egen (mindst 1 minut). »**Kun sletning af invitationer**« sletter invitationerne uden at sanktionere medlemmet.
+
+De [ignorerede kanaler, roller og medlemmer](#ignore) i anti-spam gælder også her. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet. Serverens ejer er aldrig omfattet.
 
 Den samme skærm åbnes fra [kommandoen `/invites`](./invites.md) sammen med invitationernes [automatiske grænse](./invites.md#auto-limit). De to indstillinger er uafhængige: grænsen holder serveren under et antal invitationer, antispam sanktionerer den, der opretter for mange på én gang.
 
-- **Grænse**: 3, 5, 10 eller 20 invitationer oprettet af samme medlem på 60 sekunder, eller et tal efter dit valg mellem 2 og 50. Standard er 5.
-- **Bots**: en bot, der opretter invitationer (invitationssporing, partnerskaber), ignoreres som standard. Du kan tælle den med som medlemmerne: dens tilladelser beskytter den så ikke længere, kun »**Ignorér**« og en rolle over RaidProtects gør det.
-- **Sanktion**: alle sanktioner er mulige, standard er jail. For en sanktion med varighed kan du vælge en eller skrive din egen (mindst 1 minut). »**Kun sletning af invitationer**« sletter invitationerne uden at sanktionere medlemmet.
-
-Kanaler, roller og medlemmer, der er ignoreret af antispam, gælder her. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet. Serverens ejer er aldrig omfattet.
-
-:::warning Påkrævede tilladelser
-- Uden tilladelsen **Administrer kanaler** giver Discord ikke RaidProtect besked om oprettede invitationer: antispam ser ingenting.
-- Uden tilladelsen **Administrer server** kan RaidProtect ikke slette invitationerne fra udbruddet.
+:::warning Nødvendige tilladelser
+- Uden tilladelsen `Administrer kanaler` giver Discord ikke RaidProtect besked om oprettede invitationer: antispam ser ingenting.
+- Uden tilladelsen `Administrer server` kan RaidProtect ikke slette invitationerne fra udbruddet.
 :::
 
-## 🔎 Simulér spam {#simulation}
+## <BotIcon name="Search" />Simulér spam {#simulation}
 
-Har et medlem spammet uden at blive sanktioneret, eller er et medlem tværtimod blevet sanktioneret ved en fejl? **Simuleringen** fortæller dig, om anti-spam ville blive udløst i en bestemt situation, og hvorfor.
+Har et medlem spammet uden at blive sanktioneret, eller er et medlem tværtimod blevet sanktioneret med urette? **Simuleringen** fortæller dig, om anti-spam ville udløses i en bestemt situation, og hvorfor.
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Beskyttelse**«.
-3. Klik på »**Indstil**« ud for »**Anti-spam**«.
-4. Klik på »**Indstil**« ud for »**Beskeder**«.
-5. Klik på »**Simulér**«.
-6. Vælg »**Medlem, der skal testes**«, »**Kanal, der skal testes**« og »**Type spam**«.
+<SettingsPath to={['Beskyttelse', 'Anti-spam', 'Beskeder', 'Simulér']} />
+
+Vælg »**Medlem, der skal testes**«, »**Kanal, der skal testes**« og »**Type spam**«.
 
 <SettingsModal name="antispamSimulate" />
 
-Simuleringen kontrollerer tilladelser, undtagelser og den forudsete sanktion.
+Simuleringen tjekker tilladelser, undtagelser og den forventede sanktion. Resultatet viser:
 
-Resultatet angiver også **højdepunktet den seneste time** for medlemmet, som en procentdel af tærsklen, derefter afgørelsen og den sanktion, der ville blive anvendt.
+- medlemmets **højdepunkt i den seneste time** som procent af grænsen;
+- afgørelsen og den sanktion, der ville blive givet.
 
-:::warning Nødvendige tilladelser
-Anti-spam sanktionerer ingen, hvis RaidProtect ikke har både tilladelserne `Bandlys medlemmer`, `Smid medlemmer ud` og `Sæt medlemmer på timeout`.
-:::
+## <BotIcon name="Bots" />Discords AutoMod {#automod}
 
-## 🤖 Discords AutoMod {#automod}
+**Discords AutoMod** blokerer beskeder efter dine regler. RaidProtect bruger den på to måder:
 
-RaidProtect arbejder sammen med **Discords AutoMod**:
+- **Sanktionere gentagelse**: når et medlem sender den ene blokerede besked efter den anden, sanktionerer udløseren »**Spam af blokerede beskeder (AutoMod)**« medlemmet (familien **Automatiseret**). Til det skal AutoMod-reglen sende sine **alarmer** til en kanal, som RaidProtect kan se: det er takket være disse alarmer, at vi opdager de blokerede beskeder.
+- **Notere hver blokeret besked**: hvis sanktioner er aktive på din server, bliver hver besked, der blokeres af en AutoMod-regel, registreret som en advarsel i medlemmets historik, medmindre reglen allerede giver en timeout. Medlemmet får ikke en privat besked om denne advarsel. Flere detaljer på siden om [sanktioner](./sanctions.mdx).
 
-- **Spam af blokerede beskeder**: når et medlem sender den ene besked efter den anden, der bliver blokeret af dine AutoMod-regler, sanktionerer udløseren »**Spam af blokerede beskeder (AutoMod)**« vedkommende (familien **Automatiseret**). Til det skal AutoMod-reglen sende sine **advarsler** til en kanal, som RaidProtect kan se: det er takket være disse advarsler, vi registrerer de blokerede beskeder.
-- **Advarsel ved hver blokeret besked**: hvis sanktionerne er aktive på din server, registreres hver besked, der er blokeret af en AutoMod-regel, som en advarsel i medlemmets historik, medmindre reglen allerede giver en timeout. Medlemmet får ikke en direkte besked om denne advarsel. Flere detaljer på siden om [sanktioner](./sanctions.mdx).
+## <BotIcon name="Time" />Forebyggende slowmode <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Forebyggende slowmode <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-For at berolige en meget aktiv kanal uden at sanktionere nogen justerer det [forebyggende slowmode](./slowmode.md) (Premium) automatisk dine kanalers langsomme tilstand efter deres beskedhastighed.
+Løber en kanal løbsk uden at nogen spammer? Langsom tilstand i dine kanaler justerer sig selv efter antallet af beskeder, uden at sanktionere nogen.
 
-## 📑 Logs for anti-spam {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logs for anti-spam {#logs}
 
 Hver sanktion sendes til din logkanal med typen af spam som årsag. For alle sanktioner undtagen advarsel er der vedhæftet en fil med de slettede beskeder: du kan downloade den eller folde den ud.
 
-For tråde og invitationer nævner loggen medlemmet og viser, hvad der blev slettet. Hvis medlemmet opretter flere i de følgende 5 minutter, viser en anden log dem også.
+For tråde og invitationer nævner loggen medlemmet og viser, hvad der er slettet. Hvis medlemmet opretter flere inden for de følgende 5 minutter, viser en anden log dem på samme måde.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Sammenfoldet" default>
 
-![Skærmbillede af anti-spam-logs](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![Log for RaidProtects anti-spam med filen med slettede beskeder sammenfoldet](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Foldet ud">
 
-![Skærmbillede af udfoldede anti-spam-logs](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![Log for RaidProtects anti-spam med listen over slettede beskeder foldet ud](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ For tråde og invitationer nævner loggen medlemmet og viser, hvad der blev slet
 
 ## Ofte stillede spørgsmål {#faq}
 
-### Virker anti-spam uden konfiguration?
+### Hvordan blokerer jeg spam på en Discord-server?
 
-Du skal bare aktivere den, under kommandoen `/setup` eller i `/settings`, fanen Beskyttelse. Den bruger så forudindstillingen Standard, som passer til de fleste servere. Du kan derefter skifte forudindstilling eller justere hver familie.
+Tilføj RaidProtect, og aktivér derefter anti-spam i `/settings`, fanen »**Beskyttelse**«. Den sanktionerer automatisk medlemmer, der sender for mange beskeder, links, filer eller omtaler. [HoneyPot](./honeypot.md) supplerer beskyttelsen ved at fange spamkonti i en fælde.
 
-### Har anti-spam sikkerhedsniveauer (højt, middel, lavt)?
+### Er RaidProtects anti-spam gratis?
+
+Ja. Detektion, forudindstillinger og valg af sanktioner er gratis. Kun skjulningen af den [offentlige sanktionsbesked](#public-message) og [forebyggende slowmode](./slowmode.md) er forbeholdt [Premium](/premium)-servere.
+
+### Fungerer anti-spam uden indstilling?
+
+Du skal bare aktivere den, under kommandoen `/setup` eller i `/settings`, fanen »**Beskyttelse**«. Den bruger så forudindstillingen Standard, som passer til de fleste servere. Bagefter kan du skifte forudindstilling eller justere hver familie.
+
+### Hvorfor har botten ikke sanktioneret et medlem, der spammer?
+
+Brug [simuleringen](#simulation): den tjekker RaidProtects tilladelser, rollehierarkiet, undtagelserne, kanalen og sanktionen for typen af spam og viser derefter medlemmets aktivitetstop i forhold til grænsen. Hvis du tester med din egen konto, er det ofte normalt: staff ignoreres som standard.
+
+### Hvad er forskellen på anti-spam og Discords AutoMod?
+
+Discords AutoMod blokerer beskeder, der overtræder dine regler. Anti-spam ser på gentagelsen og sanktionerer medlemmet. De to virker sammen: et medlem, der sender den ene besked efter den anden, som [AutoMod](#automod) blokerer, bliver sanktioneret af anti-spam.
+
+### Har anti-spam sikkerhedsniveauer (høj, middel, lav)?
 
 Der er intet følsomhedsniveau: anti-spam er enten aktiveret eller deaktiveret. Til gengæld findes der tre forudindstillinger for sanktioner (Blød, Standard og Streng), og hver familie eller udløser kan få sin egen sanktion.
 
-### Kan man udelukke visse kanaler eller medlemmer fra anti-spam?
+### Kan man udelukke bestemte kanaler eller medlemmer fra anti-spam?
 
-Ja, du kan ignorere bestemte kanaler, kategorier, roller eller medlemmer. Kanaler, hvis navn indeholder »spam«, ignoreres automatisk. Staff (Administrator, Administrer server, Administrer beskeder) ignoreres, så længe du ikke har føjet nogen rolle eller noget medlem til listen.
+Ja, du kan [ignorere](#ignore) bestemte kanaler, kategorier, roller eller medlemmer. Kanaler, hvis navn indeholder »spam«, ignoreres automatisk. Staff (Administrator, Administrer server, Administrer beskeder) ignoreres, så længe du ikke har føjet nogen rolle eller noget medlem til listen.
 
-### Kan man vælge den sanktion, der anvendes på spam?
+### Kan man vælge, hvilken sanktion spam får?
 
-Ja. Vælg en forudindstilling, indstil sanktionen for hver familie, eller skift til avanceret tilstand for at indstille hver udløser, fra advarsel til bandlysning. Du kan også deaktivere en udløser helt og give hver sin egen varighed.
-
-### Hvorfor blev et medlem ikke sanktioneret?
-
-Brug [simuleringen](#simulation): den kontrollerer RaidProtects tilladelser, rollehierarkiet, undtagelserne, kanalen og sanktionen for typen af spam og angiver derefter medlemmets aktivitetshøjdepunkt i forhold til tærsklen.
+Ja. Vælg en [forudindstilling](#presets), indstil sanktionen for hver familie, eller skift til [avanceret tilstand](#advanced) for at indstille hver udløser, fra advarsel til bandlysning. Du kan også slå en udløser helt fra og give hver sin egen varighed.

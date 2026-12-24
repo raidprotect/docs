@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "Modul anti-raid RaidProtect blochează instantaneu sosirile în masă pe serverul tău Discord, automat de îndată ce este detectat un val suspect."
+title: "Bot anti-raid Discord: protejează-ți serverul"
+sidebar_label: Anti-raid
+description: "Anti-raidul RaidProtect detectează valurile de conturi de pe serverul tău Discord și le blochează automat. Setări, comenzi și întrebări frecvente."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : învechit în 3.5.0 (arată excluderea ca unică acțiune a modului anti-raid) */}
+Un [raid Discord](/learn/discord-raid) este un val de conturi care intră pe serverul tău în câteva secunde ca să îl umple cu spam sau să îți hărțuiască membrii. **Anti-raidul** RaidProtect observă acest val și îl oprește singur, chiar și când niciun moderator nu este conectat. Tu alegi ce face botul cu cei care sosesc: blochează invitațiile, îi exclude sau îi trimite la [captcha](./captcha.md).
 
-## Mod anti-raid {#raid-mode}
+<RaidModeMockup />
 
-**Modul anti-raid** RaidProtect este o funcție de urgență care tratează utilizatorii noi ce încearcă să intre pe serverul tău în timpul unui [val suspect de sosiri](/ro/learn/discord-raid), pentru cel mult 24 de ore. Botul nostru de protecție îl activează singur de îndată ce detectează un val, iar tu îl poți porni și manual. Alegi ce facem cu cei care sosesc: blocăm invitațiile, îi excludem sau îi trimitem la [captcha](./captcha.md). Ca să închizi durabil serverul pentru membrii noi, folosește [comanda `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Cum funcționează modul anti-raid? {#working}
+- <BotIcon name="AntiraidWhite" />**La ce servește:** oprește o sosire masivă de conturi, apoi redeschide serverul după ce valul a trecut.
+- <BotIcon name="Time" />**Implicit:** se declanșează la 10 sosiri în 10 secunde și durează 5 minute.
+- <BotIcon name="Settings" />**Unde îl reglezi:** <SettingsPath to={['Sosiri', 'Auto RaidMode']} />
 
-- **Detecție:** **Auto RaidMode** activează modul anti-raid atunci când prea mulți utilizatori intră pe serverul tău în același timp. Implicit, se declanșează la 10 sosiri în 10 secunde.
-- **Reacție:** în timpul modului anti-raid, cei care sosesc sunt tratați conform [acțiunii din timpul raidului](#action) pe care ai ales-o. Conturile valului care a declanșat modul sunt tratate și ele: excluse sau trimise înapoi în spatele captcha, cu acțiunile captcha.
-- **Sfârșit:** modul anti-raid se oprește singur după [durata configurată](#duration), 5 minute implicit.
-- **Loguri:** un mesaj este postat în canalul de loguri la fiecare activare și dezactivare.
-- **Bun venit:** [mesajul de bun venit](./onboarding.md#welcome-message) tace în timpul valului, ca să nu inunde canalul de bun venit.
+</InBrief>
 
-:::warning
-Cu acțiunea „**Blochează invitațiile**” (implicită), funcțiile de comunitate ale Discord sunt indispensabile modului anti-raid. [Urmează ghidul nostru ca să verifici activarea comunității pe serverul tău.](../guides/community.md) Celelalte acțiuni funcționează fără comunitate.
-:::
+## <BotIcon name="AntiraidWhite" />Cum funcționează anti-raidul? {#raid-mode}
 
-#### Activare {#enable}
+<Anchor id="working" />În timpul unui raid, conturile sosesc mai repede decât le pot bana moderatorii tăi. RaidProtect nu le tratează deci una câte una: trece serverul în **modul raid**, care acționează asupra tuturor sosirilor deodată.
 
-Un utilizator cu permisiunea de excludere poate activa manual modul anti-raid.
+1. **Detectează valul.** **Auto RaidMode** numără sosirile pe 10 secunde. Peste pragul tău, activează modul raid.
+2. **Blochează noii sosiți.** Implicit, Discord închide invitațiile. Poți alege [altă acțiune](#action).
+3. **Tratează valul.** Conturile deja intrate sunt excluse sau trimise înapoi în spatele captcha dacă ai ales o acțiune captcha.
+4. **Redeschide serverul.** Modul raid se oprește după [durata aleasă](#duration), maximum 24 de ore.
 
-Folosește comanda: ```/raidmode [status] [duration]```
+Un mesaj în canalul tău de loguri anunță fiecare activare și fiecare dezactivare. [Mesajul de bun venit](./onboarding.md#welcome-message) este pus în pauză în acest timp, ca să nu umple canalul de întâmpinare.
 
-- Fără opțiuni, comanda afișează starea modului anti-raid, cu un buton pentru a-l activa sau dezactiva.
-- Înlocuiește `[status]` cu **True** ca să îl activezi, cu **False** ca să îl dezactivezi.
-- Înlocuiește `[duration]` cu durata dorită (de exemplu `30m` sau `2h`, maximum 24 de ore). Fără durată, o preluăm pe cea din Auto RaidMode.
-
-Un mesaj este postat automat în canalul de loguri ca să semnaleze activarea. Modul anti-raid manual aplică aceeași [acțiune](#action) ca Auto RaidMode.
-
-#### Dezactivare {#disable}
-
-Modul anti-raid se dezactivează singur la sfârșitul duratei. Îl poți opri și mai devreme cu comanda `/raidmode`, după ce amenințarea a trecut. 😇
-
-:::info
-Comanda `raidmode` este [utilizabilă prin prefix](../guides/prefix.md).
-:::
-
-### 🚨 Configurarea modului anti-raid automat {#config}
-
-Dacă serverul tău primește des mulți membri noi simultan, este înțelept să modifici pragul ca să eviți falsele pozitive. Toate setările se găsesc pe același ecran.
+## <BotIcon name="Settings" />Configurează anti-raidul automat {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Sosiri**”.
 3. Apasă „**Configurează**” lângă „**Auto RaidMode**”.
+4. Activează-l cu comutatorul din dreapta sus.
 
-Comutatorul din dreapta sus a ecranului activează sau dezactivează Auto RaidMode. RaidProtect are nevoie de permisiunea `MANAGE_GUILD`.
+Toate setările de mai jos sunt pe acest ecran. RaidProtect are nevoie de permisiunea **Gestionează serverul**.
 
 <Settings start="antiraid" />
 
-#### Pragul de membri {#threshold}
+### Număr de sosiri {#threshold}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Apasă „**Configurează**” lângă „**Auto RaidMode**”.
-4. La „**Număr de membri / 10 secunde**”, alege 10, 15, 20 sau 30 de membri, sau o „**Valoare personalizată**”.
+<SettingsPath to={['Sosiri', 'Auto RaidMode', 'Număr de membri / 10 secunde']} />
 
-Pragul se numără pe o fereastră de 10 secunde. Valoarea implicită este de 10 membri.
+Alege 10, 15, 20 sau 30 de membri în 10 secunde, sau o „**Valoare personalizată**”. Între 10 și 20 se potrivește majorității serverelor. Dacă la tine sosesc des mulți membri deodată, crește acest număr: altfel, un simplu anunț sau un parteneriat poate declanșa modul raid fără să existe un raid (fals pozitiv).
 
-:::note
-Recomandăm o valoare între 10 și 20 de membri în 10 secunde pentru o bună eficiență a sistemului.
-:::
+### Durată {#duration}
 
-#### Durata modului anti-raid {#duration}
+<SettingsPath to={['Sosiri', 'Auto RaidMode', 'Durată până la dezactivare']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Apasă „**Configurează**” lângă „**Auto RaidMode**”.
-4. La „**Durată până la dezactivare**”, alege 1, 2, 5 sau 10 minute, sau o „**Valoare personalizată**” de la 10 secunde la 24 de ore (de exemplu `5m 30s`).
+Alege 1, 2, 5 sau 10 minute, sau o „**Valoare personalizată**” de la 10 secunde la 24 de ore (de exemplu `5m 30s`). Implicit, modul raid durează 5 minute.
 
-Durata implicită este de 5 minute.
+### Acțiunea în timpul raidului {#action}
 
-#### Acțiunea în timpul raidului {#action}
+<SettingsPath to={['Sosiri', 'Auto RaidMode', 'Acțiune în timpul raidului']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Apasă „**Configurează**” lângă „**Auto RaidMode**”.
-4. La „**Acțiune în timpul raidului**”, alege acțiunea de aplicat celor care sosesc.
-
-| Acțiune | Efect asupra celor care sosesc | Disponibilitate |
+| Acțiune | Ce se întâmplă cu conturile noi | Disponibilitate |
 |---|---|---|
-| „**Blochează invitațiile**” (implicit) | Discord închide invitațiile serverului, nimeni nou nu mai intră. | Gratuit, comunitate necesară |
-| „**Exclude noii sosiți**” | Fiecare nou sosit este exclus și primește un mesaj privat care îl invită să revină după dezactivarea modului anti-raid. | [Premium](/ro/premium) |
-| „**Trimite la captcha**” | Cei care sosesc trec prin captcha în loc să fie excluși. | Gratuit, captcha activ necesar |
-| „**Captcha înghețat în timpul raidului**” | Cei care sosesc așteaptă în spatele captcha și îl trec după val. | Gratuit, captcha activ necesar |
-
-:::tip
-Cu acțiunile captcha, setează [declanșarea captcha](./captcha.md#trigger) pe **Automată**: captcha se impune atunci doar în timpul raidurilor, iar cei care sosesc intră direct în restul timpului.
-:::
-
-#### Modul de excludere <span className="badge-premium">Premium</span> {#kick-mode}
-
-Vechiul comutator „**Mod de excludere**” a devenit acțiunea „**Exclude noii sosiți**” din [acțiunea în timpul raidului](#action). Rămâne rezervată serverelor [**Premium**](/ro/premium) și funcționează fără comunitatea Discord. Dacă Premium expiră, acțiunea revine la „**Blochează invitațiile**”. La fel, o acțiune captcha al cărei captcha nu poate fi folosit cade pe modul normal (valul este exclus, apoi invitațiile sunt blocate), niciodată pe excludere.
-
-#### Închide automat mesajele private {#close-dm}
-
-Poți configura **Auto RaidMode** să **închidă automat mesajele private ale serverului** de îndată ce se activează. Asta adaugă un strat de protecție în timpul unui raid: conturile noi nu mai pot contacta în privat membrii tăi ca să îi [păcălească prin phishing](/ro/learn/token-grabber) sau să îi înșele.
-
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Apasă „**Configurează**” lângă „**Auto RaidMode**”.
-4. Apasă „**Activează**” lângă „**Închide mesajele private**”.
-
-Când modul anti-raid se termină, mesajele private revin la configurația lor anterioară.
-
-:::info
-Această opțiune se aplică doar cu acțiunea „**Blochează invitațiile**”, care trece prin acțiunile de securitate ale Discord. Este complementară [Blocării permanente a mesajelor private](./dm-lock.mdx): fără blocare permanentă, mesajele private sunt închise doar în timpul unui raid activ.
-:::
-
-### 🎫 Bypass pentru modul anti-raid {#bypass-raid}
-
-Aștepți un membru legitim în timp ce un raid este în curs? Permite-i să intre în ciuda modului anti-raid:
-
-Folosește comanda: ```/bypass raid [user]```
-
-Înlocuiește `[user]` cu [ID-ul](../guides/id.mdx) dorit; acesta va avea 10 minute să intre pe server fără să fie exclus de modul anti-raid. Poți folosi comanda și fără să specifici un utilizator, ca să afli lista actuală a utilizatorilor cu bypass (maximum 7 utilizatori simultan).
+| „**Blochează invitațiile**” (implicit) | Discord închide invitațiile serverului, nimeni nu intră. | Gratuit, comunitate necesară |
+| „**Exclude noii sosiți**” | Fiecare nou sosit este exclus, cu un mesaj privat care îl invită să revină după raid. | <PremiumTag /> |
+| „**Trimite la captcha**” | Cei care sosesc trebuie să rezolve captcha ca să intre. | Gratuit, captcha activ necesar |
+| „**Captcha înghețat în timpul raidului**” | Cei care sosesc așteaptă sfârșitul valului înainte să treacă de captcha. | Gratuit, captcha activ necesar |
 
 :::warning
-Bypassul modului anti-raid se aplică doar cu acțiunea „**Exclude noii sosiți**”: un utilizator blocat la nivelul invitației nu poate primi bypass. Cu acțiunile captcha, folosește mai degrabă [bypassul captcha](./captcha.md#bypass).
+„**Blochează invitațiile**” cere funcțiile de comunitate ale Discord. [Verifică dacă Comunitatea este activată pe serverul tău.](../guides/community.md) Celelalte acțiuni funcționează fără ea.
+
+Dacă alegi o acțiune captcha, dar captcha nu poate fi folosit, RaidProtect exclude valul, apoi blochează invitațiile.
 :::
 
-## Vârstă minimă {#minage}
+:::tip
+Cu o acțiune captcha, setează [declanșarea captcha](./captcha.md#trigger) pe **Automată**: noii tăi membri îl trec atunci doar în timpul unui raid.
+:::
 
-Vârsta minimă a contului are propria secțiune în pagina [Sosiri și bun venit](./onboarding.md#minage): setarea vechimii, alegerea acțiunii (excludere, jail până la vârsta cerută, reținere la intrare) și bypass.
+#### Exclude noii sosiți <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass pentru vârsta minimă a contului {#bypass-minage}
+<PremiumCard only compact>
 
-Folosește comanda ```/bypass minage [user]```, detaliată în [bypassul vârstei minime](./onboarding.md#bypass-minage).
+Acțiunea „**Exclude noii sosiți**” funcționează fără comunitatea Discord. Ea înlocuiește vechiul comutator „**Mod de excludere**”. Dacă Premium expiră, acțiunea revine la „**Blochează invitațiile**”.
+
+</PremiumCard>
+
+### Închide mesajele private în timpul unui raid {#close-dm}
+
+<SettingsPath to={['Sosiri', 'Auto RaidMode', 'Închide mesajele private']} />
+
+Raiderii profită adesea de trecerea lor ca să trimită [înșelătorii](/learn/token-grabber) și phishing membrilor tăi în mesaje private. Cu această opțiune, mesajele private dintre membrii serverului se închid imediat ce Auto RaidMode se activează și revin la setarea anterioară la final.
+
+Se aplică doar cu acțiunea „**Blochează invitațiile**”. Ca să închizi mesajele private permanent, folosește [Blocarea mesajelor private](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Activează sau oprește modul raid manual {#enable}
+
+Vezi un raid care începe sub prag, sau aștepți un atac? Nu aștepta detectarea.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Fără opțiune**, comanda afișează starea modului raid, cu un buton ca să îl activezi sau să îl oprești.
+- <Anchor id="disable" />**`[status]`**: `True` ca să îl activezi, `False` ca să îl oprești.
+- **`[duration]`**: de exemplu `30m` sau `2h`, maximum 24 de ore. Fără durată, se aplică cea din Auto RaidMode.
+
+Modul raid manual aplică aceeași [acțiune](#action) ca Auto RaidMode. Comanda se poate folosi și [prin prefix](../guides/prefix.md).
+
+Ca să închizi serverul pentru noii membri mai mult de 24 de ore, folosește mai bine [Join Lock](./join-lock.mdx) cu `/joinlock`.
+
+## <BotIcon name="User" />Lasă un membru să intre în timpul unui raid {#bypass-raid}
+
+Aștepți pe cineva de încredere? Dă-i 10 minute ca să intre pe server fără să fie exclus.
+
+<Command name="/bypass raid [user]" />
+
+Înlocuiește `[user]` cu [identificatorul](../guides/id.mdx) lui. Fără utilizator, comanda afișează lista membrilor autorizați, cel mult 7 în același timp.
+
+:::warning
+Această comandă servește doar cu acțiunea „**Exclude noii sosiți**”. Dacă invitațiile sunt blocate, Discord nu lasă pe nimeni să intre. Cu o acțiune captcha, folosește [bypass-ul captcha](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Refuză conturile prea recente {#minage}
+
+Raidurile folosesc adesea conturi create chiar în ziua respectivă. Le poți refuza tot anul, nu doar în timpul unui val.
+
+<FeatureCard icon="Calendar" title="Vârsta minimă a contului" to="/docs/features/onboarding#minage">
+
+Alege vârsta cerută și ce se întâmplă cu conturile prea tinere: excludere, carantină până la vârsta cerută sau așteptare în spatele captcha.
+
+</FeatureCard>
+
+### Permite un cont recent {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Totul este explicat la [bypass-ul vârstei minime](./onboarding.md#bypass-minage).
 
 ## Întrebări frecvente {#faq}
 
+### Serverul meu Discord este atacat cu un raid, ce fac?
+
+Activează imediat modul raid cu `/raidmode` ca să oprești sosirile. Dacă raiderii deja intrați fac spam, blochează canalele vizate cu [`/lock`](./channel-lock.md) sau trece [DISCON](./discon.md) la nivelul 1 ca să retragi de la `@everyone` dreptul de a scrie. Când s-a liniștit situația, banează conturile rămase și repară canalele sau rolurile afectate cu [copiile de rezervă](./backup.md).
+
+### Cum îmi protejez serverul Discord împotriva raidurilor?
+
+Activează Auto RaidMode, cere o [vârstă minimă a contului](./onboarding.md#minage) și adaugă un [captcha](./captcha.md) la intrare. [Anti-spamul](./anti-spam.mdx) se ocupă de mesajele celor care trec totuși.
+
+### Este anti-raidul RaidProtect gratuit?
+
+Da. Detectarea automată, comanda `/raidmode`, blocarea invitațiilor și cele două acțiuni captcha sunt gratuite. Doar acțiunea „**Exclude noii sosiți**” este rezervată serverelor [Premium](/premium).
+
+### Modul raid s-a activat fără raid, cum evit asta?
+
+Mulți membri au sosit în același timp, de exemplu după un anunț. Oprește-l cu `/raidmode`, apoi mărește [numărul de sosiri](#threshold) în setările Auto RaidMode.
+
+### Care este diferența dintre anti-raid și anti-spam?
+
+Anti-raidul urmărește **sosirile**: oprește un val de conturi care intră pe server. [Anti-spamul](./anti-spam.mdx) urmărește **mesajele**: sancționează un membru care trimite prea multe.
+
 ### Se activează modul anti-raid automat?
 
-Da. Implicit, activăm modul anti-raid de îndată ce 10 utilizatori intră pe serverul tău în 10 secunde. Acest prag se poate configura în setările Auto RaidMode.
+Da. Implicit, activăm modul raid de îndată ce 10 utilizatori intră pe serverul tău în 10 secunde. Acest prag se poate configura în setările Auto RaidMode.
 
 ### Ce face modul anti-raid cu cei care sosesc?
 
-Depinde de acțiunea aleasă: blocarea invitațiilor (implicit), excluderea noilor sosiți ([Premium](/ro/premium)), trimiterea lor la captcha sau punerea lor să aștepte în spatele unui captcha înghețat până la sfârșitul valului.
+Depinde de acțiunea aleasă: blocarea invitațiilor (implicit), excluderea noilor sosiți ([Premium](/premium)), trimiterea lor la captcha sau punerea lor să aștepte în spatele unui captcha înghețat până la sfârșitul valului.
 
 ### Cum activez manual modul anti-raid?
 
@@ -152,7 +168,7 @@ Un utilizator cu permisiunea de excludere rulează comanda `/raidmode`. Un mesaj
 
 ### Se dezactivează modul anti-raid singur?
 
-Da. Se oprește după durata aleasă în `/raidmode` sau, în lipsa ei, după durata din Auto RaidMode (5 minute implicit, maximum 24 de ore). Îl poți opri mai devreme cu aceeași comandă.
+Da. Se oprește după durata aleasă în `/raidmode` sau, în lipsă, după durata din Auto RaidMode (5 minute implicit, maximum 24 de ore). Îl poți opri mai devreme cu aceeași comandă.
 
 ### Trebuie să activez comunitatea Discord?
 
@@ -160,4 +176,4 @@ Doar pentru acțiunea „**Blochează invitațiile**”, care folosește închid
 
 ### Pot lăsa un membru legitim să intre în timpul unui raid?
 
-Da, cu comanda `/bypass raid [user]` când acțiunea este „**Exclude noii sosiți**”: membrul are atunci 10 minute să intre fără să fie exclus (maximum 7 utilizatori cu bypass în același timp). Cu acțiunile captcha, folosește `/bypass captcha [user]`.
+Da, cu comanda `/bypass raid [user]` când acțiunea este „**Exclude noii sosiți**”: membrul are atunci 10 minute ca să intre fără să fie exclus (maximum 7 utilizatori în bypass în același timp). Cu acțiunile captcha, folosește `/bypass captcha [user]`.

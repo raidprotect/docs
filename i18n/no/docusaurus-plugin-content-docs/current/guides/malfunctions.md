@@ -1,72 +1,73 @@
 ---
-title: Feil og problemer
-description: "Har du et problem med RaidProtect? Her finner du løsningene på de vanligste feilene, så boten din er i orden igjen."
+title: "RaidProtect fungerer ikke: hva gjør jeg?"
+sidebar_label: Feil og problemer
+description: "Kommandofeil, antispam som ikke reagerer, captcha som blir omgått: løsningene på de vanligste problemene med RaidProtect på Discord."
 ---
 
-Har du et problem med RaidProtect? Løsningen finner du sannsynligvis her.
+RaidProtect viser en feil, sanksjonerer ikke en spammer eller slipper inn medlemmer uten captcha? Denne siden samler de vanligste problemene på en Discord-server og forklarer hvordan du løser dem.
 
-Noen ganger fungerer ikke alt som forventet. Her er de **vanligste problemene** du kan støte på, og hvordan du løser dem. 🤗 
+Sjekk først to ting, som er nyttige i de fleste tilfellene nedenfor:
+- RaidProtect har tillatelsen **Administrator**.
+- Rollen er plassert på samme nivå som administratorene. Skjermen [«**Hierarki**»](../setup.md#hierarchy) i `/settings` viser rollene som står over den.
 
-Hvis denne siden ikke gir svar på et problem du har, [**ta gjerne kontakt med supporten vår**](https://raidprotect.bot/discord), som hjelper deg med glede!
+Hvis problemet ditt ikke står på denne siden, eller løsningen ikke er nok, [kontakt supporten vår](https://raidprotect.bot/discord).
 
 ## Boten viser en feil når jeg bruker en kommando {#commands}
 
-Hvis kommandoen ikke blir utført, **kan RaidProtect vise en feil** i stedet for det forventede resultatet. I de fleste tilfeller står det en veiledning i meldingen, men det kan også være en mer generell melding. Slik løser du problemet i de fleste tilfeller. 🧐 
+Feilmeldingen sier ofte hva som er galt, men den kan også være mer generell. Prøv i denne rekkefølgen:
 
-- **Gjør det som står.** Noen feil forklarer problemet tydelig. Hvis boten ber deg om å gjøre noe, gjør det.
+1. **Følg det som står.** Hvis boten ber deg gjøre noe, gjør det.
+2. **Sjekk parameterne til kommandoen.** Se i [kommandolisten](../commands.mdx) hvordan den skrives. Hakeparentesene (`[]`) skal ikke skrives.
+3. **Sjekk tillatelsene til boten**: tillatelsen **Administrator**, og en rolle på samme nivå som administratorene.
+4. **Prøv kommandoen på nytt.** Problemet kan være midlertidig.
 
-- **Sjekk parameterne til kommandoen.** Kanskje kommandoen rett og slett er skrevet feil, så se i hjelpen hvordan den brukes. Husk at hakeparentesene ([]) ikke skal være med.
-
-- **Sjekk tillatelsene til boten.** Den må ha tillatelsen **Administrator** og stå på samme nivå som administratorene i rollerekkefølgen.
-
-- **Prøv kommandoen på nytt.** Noen ganger løser problemet seg uten at man vet hvorfor.
-
-Hvis du fortsatt får en feil etter å ha fulgt disse rådene, [kontakt supporten vår](https://raidprotect.bot/discord) så vi kan hjelpe deg. 🤝 
+Vedvarer feilen? [Kontakt supporten vår](https://raidprotect.bot/discord).
 
 ## Loggkanalen til boten ble ikke opprettet av seg selv {#logs}
 
-For å varsle deg om handlingene den utfører, trenger RaidProtect en loggkanal. Kanalen opprettes automatisk når boten blir med første gang, men av og til opprettes ingen kanal. Slik løser du dette. ⚙️ 
+RaidProtect varsler deg om handlingene sine i en loggkanal. Den opprettes når boten kommer inn på serveren din for første gang. Hvis kanalen ikke finnes:
 
-- **Sørg for at boten er Administrator.** For at boten skal fungere som den skal, må den ha tillatelsen Administrator. Hvis den ikke har det, går du til rolleinnstillingene og gir RaidProtect-rollen denne tillatelsen. Da gjenstår det bare å sette opp boten manuelt for at alt skal fungere (se rett nedenfor)!
+1. **Gi boten tillatelsen Administrator.** Åpne rolleinnstillingene på serveren din og gi den til rollen RaidProtect.
+2. **Start installasjonen på nytt** med [kommandoen `/setup`](../setup.md#install): loggkanalen opprettes sammen med den.
+3. **Velg en kanal selv** hvis ingenting hjelper: <SettingsPath to={['Verktøy', 'RaidProtect-logger']} />, knappen «**Konfigurer**».
 
-- **Sjekk at boten er riktig satt opp.** Dette skjer normalt automatisk, men du kan tvinge oppsettet med [kommandoen `/setup`](../setup.md#install). Loggkanalen bør da opprettes automatisk.
-
-- **Velg en kanal manuelt.** Hvis ingenting fungerer, ikke få panikk: du kan velge loggkanalen selv! Bruk [kommandoen `/settings`](../setup.md#settings), åpne fanen «**Verktøy**» og klikk på «**Konfigurer**» ved siden av «**RaidProtect-logger**». Der kan du velge en generell kanal, og om du vil en egen kanal for moderering og en for captcha: hvis de to siste står tomme, brukes den generelle kanalen i stedet.
+På denne skjermen velger du en generell kanal og, hvis du vil, én kanal for moderering og én for captchaen. Hvis du lar dem stå tomme, bruker disse to den generelle kanalen.
 
 ## En bruker spammet, men boten sanksjonerte ikke {#anti-spam}
 
-[Anti-spam](../features/anti-spam.mdx) er en av hovedfunksjonene i RaidProtect, og det kan være irriterende hvis den ikke fungerer. Men ta det med ro: som oftest er det ikke noe alvorlig. 😇 
+Begynn med en simulering. På skjermen «**Meldinger**» i [antispam](../features/anti-spam.mdx) klikker du på «**Simuler**». For et gitt medlem, en gitt kanal og en gitt type spam forteller RaidProtect deg om antispam ville utløst, og hvis ikke, hvorfor (modulen er av, kanalen eller rollen ignoreres, medlemmet står over boten …). [Kommandoen `/feedback`](../features/utilities.mdx#feedback) tilbyr også denne diagnosen når du melder fra om en antispam-feil.
 
-- **Hvis anti-spam ber om at spammen stopper**, men ikke sanksjonerer, skyldes det sannsynligvis manglende tillatelser. Husk at boten må ha tillatelsen Administrator og stå på samme nivå som administratorene i rollerekkefølgen. Skjermen [«**Hierarki**»](../setup.md#hierarchy) i `/settings` lister rollene som står over den.
+Dette er mulige årsaker:
 
-- **Sjekk oppsettet av anti-spam.** Det er veldig enkelt, men noen glemmer at de har ignorert en kanal. En kanal med «spam» i navnet ignoreres også alltid.
+- **Boten ber om at spammen stoppes, men sanksjonerer ikke.** Den mangler sannsynligvis en tillatelse: den må være Administrator, med en rolle på samme nivå som administratorene. Skjermen [«**Hierarki**»](../setup.md#hierarchy) i `/settings` viser rollene som står over den.
+- **Kanalen ignoreres.** Sjekk de ignorerte kanalene i antispam-oppsettet. En kanal med «spam» i navnet ignoreres også så lenge bryteren «**Ignorer «spam»-kanaler**» er [slått på](../features/anti-spam.mdx#ignore).
+- **Spammeren er en del av staben.** Medlemmer med Administrator, Administrer server eller Administrer meldinger ignoreres så lenge du ikke selv har ignorert noen roller eller medlemmer. Hvis du tester antispam på din egen server, kan det derfor hende at du ikke blir oppdaget.
+- **Spammen er for kort.** Antispam reagerer på et antall meldinger, ikke på én enkelt melding.
+- **Sanksjonen er slått av.** Sjekk sanksjonen til den aktuelle [utløseren](../features/anti-spam.mdx#triggers).
 
-- **Kjør en simulering.** På skjermen «**Meldinger**» i anti-spam forteller knappen «**Simuler**» deg, for et gitt medlem, en gitt kanal og en gitt type spam, om anti-spam ville utløst, og hvis ikke hvorfor (modulen er av, kanalen eller rollen er ignorert, medlemmet står over boten …). [Kommandoen `/feedback`](../features/utilities.mdx#feedback) tilbyr også denne diagnosen når du rapporterer en feil i anti-spam.
-
-- **Sjekk tillatelsene til spammeren.** Medlemmer av staben (Administrator, Administrer server, Administrer meldinger) ignoreres så lenge du ikke selv har ignorert noen rolle eller noe medlem. Hvis du tester anti-spam på din egen server, er det derfor fare for at den ikke oppdager deg.
-
-- **Er spammen lang nok?** Anti-spam reagerer på et volum av meldinger, ikke på en enkelt melding. Ikke vær for utålmodig, og sjekk at sanksjonen for den aktuelle [utløseren](../features/anti-spam.mdx#triggers) ikke er slått av.
-
-Hvis spammen likevel ikke oppdages, [kontakt oss på supportserveren vår](https://raidprotect.bot/discord) og legg ved et **skjermbilde av problemet**.
+Hvis en spam fortsatt ikke blir oppdaget, [kontakt oss på supportserveren vår](https://raidprotect.bot/discord) med et **skjermbilde av problemet**.
 
 ## Brukere kommer inn på serveren uten å bestå captchaen {#captcha}
 
-Dette problemet er ganske vanlig, men avhenger av **oppsettet av serveren din**. La oss se hvordan du løser det. 🏥 
+Årsaken ligger oftest i **oppsettet av serveren din**:
 
-- **Har du en automatisk rolle?** Hvis du har satt opp en bot (annet enn RaidProtect) til å gi en rolle til nyankomne på serveren din, kan det forstyrre captchaen. Bytt den ut med [de automatiske rollene til RaidProtect](../features/onboarding.md#autorole), som gis når captchaen er bestått.
+- **Er captchaen slått på?** Den er valgfri. Slå den på i <SettingsPath to={['Ankomster', 'Captcha']} />, ved å følge [captcha-siden](../features/captcha.md#config).
+- **Hva er utløseren?** Med «**Automatisk**» gjelder captchaen bare under et raid eller et høyt [DISCON](../features/discon.md)-nivå: resten av tiden kommer nye medlemmer rett inn. Velg «**Alltid**» for at alle nye medlemmer skal ta captchaen.
+- **Gir en annen bot en rolle ved ankomst?** Den rollen kan åpne kanalene dine før captchaen. Bytt den ut med [autorollene til RaidProtect](../features/onboarding.md#autorole), som gis etter at captchaen er bestått.
+- **Omgår en rolle eller en kanal den?** Captcha-skjermen viser kanalene som verifiseringsrollen fortsatt kan se, og rollene som gir tilgang til serveren uten å ta captchaen, med en knapp for å rette opp.
 
-- **Har du slått på captchaen?** Det er en valgfri funksjon: slå den på i fanen «**Ankomster**» i [`/settings`](../setup.md#settings). Se [siden om captcha](../features/captcha.md#config) for å lære mer.
-
-- **Hva er utløsingen satt til?** Med «**Automatisk**» gjelder captchaen bare under et raid eller et høyt [DISCON](../features/discon.md)-nivå: resten av tiden kommer de nyankomne rett inn. Velg «**Alltid**» for at hver nyankommen skal ta captchaen.
-
-- **Er det en rolle eller en kanal som omgår den?** Skjermen for captchaen peker ut kanalene som verifiseringsrollen fortsatt kan se, og rollene som gir tilgang til serveren uten å ta den, med en knapp for å rette opp.
+Vises ikke verifiseringskanalen for nye medlemmer? Følg guiden [Discord-onboarding og captcha](./onboarding.md).
 
 ## Kommandoen /snipe finner ingen melding {#snipe}
 
-[Kommandoen `/snipe`](../features/moderation.mdx#snipe) leser meldingene RaidProtect holder i minnet, i 30 minutter (24 timer med [Premium](/no/premium)). Uten aktiv anti-spam eller aktive rapporter er denne mellomlagringen slått av som standard: slå på «**Mellomlagring av meldinger**» i fanen «**Verktøy**» i [`/settings`](../setup.md#settings). Bare meldinger som slettes etter at den er slått på, kan hentes frem.
+[Kommandoen `/snipe`](../features/moderation.mdx#snipe) leser meldingene RaidProtect holder i minnet i 30 minutter (24 timer med [Premium](/premium)). Uten aktiv antispam eller aktive rapporter lagres ingenting som standard.
+
+Slå på «**Mellomlagring av meldinger**» i <SettingsPath to={['Verktøy', 'Mellomlagring av meldinger']} />. Bare meldinger som slettes etter at den er slått på, kan hentes frem.
 
 ## Brukerne kan fortsatt skrive når jeg låser en kanal {#lock}
 
-Låsekommandoen virker magisk, men den har også sine svakheter. Som [nevnt i denne dokumentasjonen](../features/channel-lock.md#lock) **virker kommandoen bare på rollen @everyone**. Det betyr at hvis en rolle i kanalen du vil låse, uttrykkelig har tillatelse til å skrive, kan den fortsatt gjøre det. Et bilde sier mer enn tusen ord, så her er hvordan det ser ut i praksis. 🔍 
+[Kommandoen `/lock`](../features/channel-lock.md#lock) **virker bare på rollen `@everyone`**. Hvis en annen rolle uttrykkelig har tillatelse til å skrive i kanalen, kan medlemmene med den rollen fortsatt snakke.
+
+I tillatelsene til kanalen setter du «**Send meldinger**» tilbake til skråstreken (/) for den rollen, i stedet for det grønne hakket:
 
 ![Skjermbilde av oppsettet for kanallåsing](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

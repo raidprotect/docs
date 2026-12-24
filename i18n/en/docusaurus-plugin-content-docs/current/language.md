@@ -1,56 +1,21 @@
 ---
-title: Language
-description: "Change RaidProtect's language to match your community: the bot speaks every Discord language, or follows your server's."
+title: "Change RaidProtect's language"
+sidebar_label: Language
+description: "Change RaidProtect's language on your Discord server: 30 languages, or your server's own language followed automatically."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect allows you to choose the language used by the bot to best suit your Discord community.
+RaidProtect speaks every language of Discord. You choose the one your members see in its public messages, or let it follow your server's language.
 
-**Public Messages:** The configured language applies to public messages sent by RaidProtect in your server (logs, captcha, reports, etc.).
+- **Public messages** (logs, captcha, reports...): they are shown in the language chosen for the server.
+- **Private or temporary messages**: they stay in the language of the person using the bot.
 
-**Ephemeral Messages:** These private or temporary messages remain displayed in the language of the user interacting with the bot.
-
-## 🌐 List of supported languages {#supported}
-
-- **French**
-- **English**
-- **Spanish**
-- **German**
-- **Brazilian Portuguese**
-- **Italian**
-- **Turkish**
-- **Vietnamese**
-- **Indonesian**
-- **Czech**
-- **Danish**
-- **Croatian**
-- **Lithuanian**
-- **Hungarian**
-- **Dutch**
-- **Norwegian**
-- **Polish**
-- **Romanian**
-- **Finnish**
-- **Swedish**
-- **Japanese**
-- **Simplified Chinese**
-- **Traditional Chinese**
-- **Korean**
-- **Russian**
-- **Ukrainian**
-- **Bulgarian**
-- **Greek**
-- **Hindi**
-- **Thai**
-
-These are all of Discord's languages: a member who uses British English or Latin American Spanish gets English or Spanish.
-
-## ⚙️ Changing the bot's language {#change}
+## <BotIcon name="Settings" />Change the bot's language {#change}
 
 1. Run the [`/settings` command](./setup.md#settings).
 2. In the "**General**" tab, click "**Edit**" next to "**Language**".
-3. Choose the desired language, then confirm. Languages in the Latin alphabet are in the first list, the others (Japanese, Chinese, Korean, Russian, Ukrainian, Bulgarian, Greek, Hindi, Thai) in the second, "**Other languages**".
+3. Choose the language you want, then confirm. Languages in the Latin alphabet are in the first list, the others in the second one, "**Other languages**".
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ The change is immediate and appears in the server's logs.
 
 The first option, "**Follow the server language**", uses the main language set in Discord's Community settings. This is the default setting.
 
-:::info
-RaidProtect's language support is constantly evolving! [Suggest](https://suggestions.raidprotect.bot) languages you'd like to see on the bot or [vote](https://suggestions.raidprotect.bot) for proposed languages to have them added.
-:::
+## <BotIcon name="Language" />Available languages {#supported}
+
+| List | Languages |
+|---|---|
+| **Latin alphabet** | French, English, Spanish, German, Brazilian Portuguese, Italian, Turkish, Vietnamese, Indonesian, Czech, Danish, Croatian, Lithuanian, Hungarian, Dutch, Norwegian, Polish, Romanian, Finnish, Swedish |
+| "**Other languages**" | Japanese, Simplified Chinese, Traditional Chinese, Korean, Russian, Ukrainian, Bulgarian, Greek, Hindi, Thai |
+
+A member who uses British English or Latin American Spanish receives English or Spanish.
+
+A language is missing? [Suggest it or vote](https://suggestions.raidprotect.bot) for those already proposed.
+
+## Frequently asked questions {#faq}
+
+### How do I set RaidProtect to English?
+
+In `/settings`, "**General**" tab, click "**Edit**" next to "**Language**", then choose English. You can also choose the language during installation, with `/setup`.
+
+### Why does the bot answer me in a different language than the server's?
+
+Private or temporary replies are shown in the language of the person using the bot, not the server's. Only public messages follow the language chosen in `/settings`.

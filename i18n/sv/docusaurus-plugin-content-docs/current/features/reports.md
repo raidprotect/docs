@@ -1,92 +1,98 @@
 ---
-title: Anmälningar
-description: "RaidProtects anmälningssystem låter din community lyfta misstänkta innehåll och medlemmar, med en tydlig hantering för dina moderatorer."
+title: "Anmälan på Discord: låt dina medlemmar slå larm"
+sidebar_label: Anmälningar
+description: "Låt dina medlemmar anmäla ett meddelande eller en profil på din Discord-server. Dina moderatorer får en avisering och hanterar den från en enda kanal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Dina moderatorer kan inte läsa alla kanaler på din Discord-server hela tiden, men dina medlemmar ser problemen. Med RaidProtects **anmälan** varnar de ditt team om ett misstänkt meddelande eller en misstänkt medlem, med ett högerklick, en knapp eller kommandot `/report`. Varje avisering kommer till en kanal där dina moderatorer kan hantera den och sanktionera.
 
 <ReportsMockup />
 
-RaidProtects anmälningssystem låter din community med några klick lyfta alla misstänkta meddelanden eller medlemmar till dina moderatorer, via högerklick, en särskild knapp eller kommandot `/report`. Det kan konfigureras så att ditt team hanterar anmälningarna så effektivt som möjligt.
+<InBrief>
 
-## ❓ Hur fungerar anmälningar? {#working}
-Medlemmar kan anmäla innehåll på 4 huvudsakliga sätt.
+- <BotIcon name="Report" />**Vad den gör:** samlar på ett ställe allt som dina medlemmar tycker är misstänkt.
+- <BotIcon name="ChannelText" />**Som standard:** aviseringarna kommer till din allmänna loggkanal och omnämner `@here`.
+- <BotIcon name="Settings" />**Var du ställer in den:** <SettingsPath to={['Moderering', 'Anmälningar']} />
 
-1. **Högerklick på ett meddelande**
-En medlem kan högerklicka på ett meddelande som hen anser bryter mot reglerna, välja **`Appar`** och sedan klicka på **`Anmäl meddelande`**. Ett fönster öppnas där medlemmen anger orsaken till anmälan.
+</InBrief>
 
-2. **Högerklick på en profil**
-På samma sätt kan en medlem högerklicka på en profil som hen anser vara problematisk, välja **`Appar`** och sedan klicka på **`Anmäl användare`**. Ett fönster öppnas då där medlemmen kan ange vad som anmäls (profilbild, användarnamn, bio, aktivitet i röstkanaler, aktivitet i direktmeddelanden) och orsaken. Fönstret erbjuder också ”**Meddelanden på servern**”: anmälans tråd tar då med kanalens senaste meddelanden, **även raderade meddelanden** (markerade som raderade, med den anmälda medlemmen i fetstil), inom tidsfönstret för [meddelanden i minnet](./logs.md#cache) (30 minuter, 24 timmar med Premium).
+## <BotIcon name="Report" />Hur anmäler man ett meddelande eller en medlem? {#working}
 
-3. **Knapp på en informationspanel**
-Om funktionen ”Anmälningar” är aktiverad på en [informationspanel (`/display public`)](./display.mdx) finns en knapp ”**Anmäl en medlem**” direkt under panelen, så att medlemmar snabbt kan anmäla en användare.
+När anmälningar är [aktiverade](#config) har dina medlemmar 4 sätt att anmäla. Efter ett högerklick eller kommandot öppnas ett fönster där orsaken anges.
 
-4. **Slash-kommando**
-Medlemmar kan också anmäla en användare med kommandot **`/report`** i vilken kanal som helst på servern.
+1. **Högerklick på ett meddelande:** välj ”**Appar**” och sedan ”**Anmäl meddelande**”.
+2. **Högerklick på en profil:** välj ”**Appar**” och sedan ”**Anmäl användare**”.
+3. **Knapp på en informationspanel:** om funktionen ”Anmälan” är aktiverad på en [panel `/display public`](./display.mdx) visas knappen ”**Anmäl en medlem**” direkt under panelen.
+4. **Kommandot `/report`:** det kan användas i vilken kanal som helst på servern.
 
-Använd kommandot: ```/report (member)```
+<Command name="/report (member)" />
 
-Ersätt `(member)` med den användare du vill anmäla. Orsaken skrivs sedan in i ett fönster, som vid högerklick på en profil.
+Ersätt `(member)` med den önskade användaren.
+
+### Vad medlemmen kan anmäla {#content}
+
+För en medlem, anmäld med högerklick på profilen eller med `/report`, frågar fönstret också vad som är problemet: profilbild, användarnamn, bio, aktivitet i röstkanaler eller aktivitet i direktmeddelanden.
+
+Fönstret erbjuder också ”**Meddelanden på servern**”. Anmälans tråd tar då med kanalens senaste meddelanden, **även raderade meddelanden**: de markeras som raderade och den anmälda medlemmen visas i fetstil. RaidProtect går lika långt tillbaka som [meddelandena i minnet](./logs.md#cache): 30 minuter, eller 24 timmar på en <PremiumTag />-server.
 
 :::info
-När du aktiverar anmälningar aktiveras också [cachelagringen av meddelanden](./moderation.mdx#snipe): RaidProtect sparar meddelanden i minnet i 30 minuter (24 timmar med [Premium](/sv/premium)) för att kunna bifoga det anmälda innehållet till aviseringen.
+Om du aktiverar anmälningar aktiveras också [cachning av meddelanden](./moderation.mdx#snipe): det är den som gör att det anmälda innehållet kan bifogas aviseringen.
 :::
 
-## 🚩 Konfigurera anmälningar {#config}
-
-Anmälningarna kommer till en **anmälningskanal**. Om du inte väljer någon skickas de till din allmänna loggkanal. Alla inställningar finns på en och samma skärm:
+## <BotIcon name="Settings" />Ställ in anmälningar {#config}
 
 1. Kör [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Moderering**”.
 3. Klicka på ”**Konfigurera**” bredvid ”**Anmälningar**”.
 4. Klicka på ”**Aktivera**” till höger om skärmens rubrik för att slå på anmälningssystemet.
 
+Alla inställningar nedan finns på den här skärmen.
+
 <Settings start="reports" />
 
 ### Konfigurera kanalen {#config-channel}
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Moderering**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Anmälningar**”.
-4. Klicka på ”**Ändra**” bredvid ”**Mottagning av anmälningar**”.
-5. Välj önskad kanal i fönstret (_t.ex. #anmalningar eller #reports_), eller kryssa i ”**Skapa en kanal åt mig**” så att RaidProtect skapar en privat kanal `anmalningar`.
+<SettingsPath to={['Moderering', 'Anmälningar', 'Mottagning av anmälningar']} />
+
+Klicka på ”**Ändra**” och välj sedan önskad kanal (_t.ex. #anmalningar eller #reports_). Du kan också kryssa i ”**Skapa en kanal åt mig**” så att RaidProtect skapar en privat kanal `anmalningar`.
 
 Om du inte väljer någon kanal, eller väljer loggkanalen, följer anmälningarna din allmänna loggkanal.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Kanalen måste vara förbehållen moderatorer och administratörer för att anmälningarna ska hanteras på rätt sätt.
+:::
+
 ### Konfigurera aviseringsrollen {#config-role}
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Moderering**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Anmälningar**”.
-4. Klicka på ”**Ändra**” bredvid ”**Aviseringsroll**”.
-5. Välj önskad roll i fönstret (_t.ex. @Moderator eller @Anmälningsavisering_), eller kryssa i en ”**Annan omnämning**”: `@everyone`, `@here` eller ”**Skapa en roll åt mig**” (RaidProtect skapar rollen `Ny anmälan`).
+<SettingsPath to={['Moderering', 'Anmälningar', 'Aviseringsroll']} />
+
+Klicka på ”**Ändra**” och välj sedan rollen som ska omnämnas (_t.ex. @Moderator eller @Notifs reports_), eller kryssa i ett ”**Annat omnämnande**”: `@everyone`, `@here` eller ”**Skapa en roll åt mig**” (RaidProtect skapar rollen `Ny anmälan`).
 
 Utan konfigurerad roll är det `@here` som nämns.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Kanalen måste vara förbehållen moderatorer och administratörer för att anmälningarna ska hanteras på rätt sätt.
-:::
-
 ### Gruppering av anmälningar {#group}
 
-Omkopplaren ”**Gruppering**” avgör hur flera anmälningar som gäller samma medlem presenteras:
+<SettingsPath to={['Moderering', 'Anmälningar', 'Gruppering']} />
 
-- **Aktiverad** *(standard)*: anmälningar som gäller samma medlem grupperas i en enda avisering.
-- **Avaktiverad**: varje anmälan skapar en egen separat avisering.
+När flera anmälningar gäller samma medlem kan du få dem tillsammans eller var för sig. Klicka på ”**Aktivera**” eller ”**Avaktivera**”:
 
-Klicka på ”**Aktivera**” eller ”**Avaktivera**” bredvid ”**Gruppering**” på skärmen Anmälningar.
+- **Aktiverad** *(standard)*: de grupperas i en enda avisering. Följande anmälningar läggs till i den, till exempel ”**3 meddelanden & 1 profil anmälda av 2 användare**”.
+- **Avaktiverad**: varje anmälan skapar sin egen avisering.
 
 <a id="config-notify"></a>
 
 ### Avisering av anmälaren {#notify}
 
-Knappen ”**Ändra**” bredvid ”**Avisering av anmälaren**” öppnar ett fönster där du väljer vad medlemmen som gjorde anmälan får i DM när anmälan har hanterats:
+<SettingsPath to={['Moderering', 'Anmälningar', 'Avisering av anmälaren']} />
+
+Klicka på ”**Ändra**” för att välja vad medlemmen som gjorde anmälan får i DM när anmälan har hanterats:
 
 | Nivå | Effekt |
 |---|---|
@@ -103,81 +109,95 @@ Anmälaren får bara ett enda meddelande per anmälan, även om den har gruppera
 
 ### Betrodd roll <span className="badge-premium">Premium</span> {#trusted-role}
 
-Den ”**Betrodda rollen**” låter dina mest pålitliga medlemmar agera direkt vid en nödsituation: när en medlem som har den här rollen gör en anmälan kan hen kryssa i alternativet ”**Förebyggande åtgärd**” för att ge den anmälda användaren en **förebyggande timeout på 24 timmar**, i väntan på att en moderator hanterar anmälan.
+<SettingsPath to={['Moderering', 'Anmälningar', 'Betrodd roll']} />
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Moderering**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Anmälningar**”.
-4. Klicka på ”**Ändra**” bredvid ”**Betrodd roll**”.
-5. Välj rollen i fönstret, eller kryssa i ”**Skapa en roll åt mig**” (RaidProtect skapar rollen `Betrodd anmälare`). Lämna fältet tomt för att stänga av den betrodda rollen.
+<PremiumCard only compact>
+
+Den ”**Betrodda rollen**” låter dina mest pålitliga medlemmar agera direkt vid akuta fall. När en medlem med den här rollen gör en anmälan kan hen kryssa i ”**Förebyggande åtgärd**”: den anmälda användaren får en **förebyggande timeout på 24 timmar** i väntan på att en moderator hanterar anmälan.
+
+Klicka på ”**Ändra**” och välj sedan rollen, eller kryssa i ”**Skapa en roll åt mig**” (RaidProtect skapar rollen `Betrodd anmälare`). Lämna fältet tomt för att stänga av den betrodda rollen.
 
 Så fungerar den förebyggande timeouten:
 
-- Den förebyggande timeouten är **tyst**: den anmälda användaren får inget DM förrän en moderator har bekräftat sanktionen.
+- Den är **tyst**: den anmälda användaren får inget DM förrän en moderator har bekräftat sanktionen.
 - Orsaken är ”**Förebyggande sanktion:**” följt av anmälans orsak.
 - Om anmälan gäller ett meddelande raderas det.
 - Aviseringen markeras som brådskande: omnämnandet föregås av ”**🛑 Brådskande anmälan**”.
 - Sanktionen är knuten till anmälan: moderatorn som hanterar den kan bekräfta eller annullera den.
 
-:::info
-Den här funktionen är förbehållen [**Premium**](/sv/premium)-servrar.
-:::
+</PremiumCard>
 
 ### Anmälarnas rykte {#bad-reporters}
 
-Knappen ”**Ändra**” bredvid ”**Falska anmälare**” öppnar fönstret ”**Anmälarnas rykte**”, där du kan agera mot medlemmar vars anmälningar regelbundet avslås:
+<SettingsPath to={['Moderering', 'Anmälningar', 'Falska anmälare']} />
 
-- **Tröskel**: antal avslagna anmälningar före åtgärd (3, 5, 6, 10 eller 15; ”**Av**” som standard).
-- **Tidsfönster**: beräkningsperiod (7, 14, 30, 60 eller 90 dagar; 30 dagar som standard).
-- **Åtgärd** när tröskeln nås:
-  - ”**Avisera moderatorerna**” *(standard)*: en avisering skickas med knappen ”**Blockera anmälningar**” och en sanktionsknapp (t.ex. ”**Varna anmälaren**”).
-  - ”**Blockera automatiskt**”: medlemmen kan inte längre skicka anmälningar.
-  - ”**Straffa automatiskt**”: den konfigurerade sanktionen tillämpas.
-  - ”**Blockera och straffa**”: kombinerar de två föregående åtgärderna.
-- **Sanktion**: den sanktion som tillämpas på den falska anmälaren (Varning som standard, Timeout, Mute, Kick eller Ban).
+Vissa medlemmar anmäler fel, om och om igen. Klicka på ”**Ändra**” för att öppna fönstret ”**Anmälarnas rykte**” och bestämma vad som händer när för många av deras anmälningar avslås:
+
+| Inställning | Roll | Värden | Standard |
+|---|---|---|---|
+| **Tröskel** | Antal avslagna anmälningar före åtgärd | 3, 5, 6, 10 eller 15 | ”**Av**” |
+| **Tidsfönster** | Beräkningsperiod | 7, 14, 30, 60 eller 90 dagar | 30 dagar |
+| **Åtgärd** | Vad som händer när tröskeln nåtts | Se nedan | ”**Avisera moderatorerna**” |
+| **Sanktion** | Sanktionen som tillämpas på den falska anmälaren | Varning, Timeout, Kick eller Ban | Varning |
+
+De möjliga åtgärderna:
+
+- ”**Avisera moderatorerna**”: en avisering skickas med knappen ”**Blockera anmälningar**” och en sanktionsknapp (t.ex. ”**Varna anmälaren**”).
+- ”**Blockera automatiskt**”: medlemmen kan inte längre skicka anmälningar.
+- ”**Straffa automatiskt**”: den inställda sanktionen tillämpas.
+- ”**Blockera och straffa**”: kombinerar de två föregående åtgärderna.
 
 <SettingsModal name="reportBad" />
 
+Du kan också själv blockera en medlem från anmälningar när som helst med [kommandot `/block`](./utilities.mdx#block).
+
 :::info
-Utan konfigurerad [Mute-roll](./sanctions.mdx#mute) faller sanktionen Mute tillbaka på en timeout.
+Om din server har en [Mute-roll](./sanctions.mdx#mute) går en timeout som är längre än din [Mute-tröskel](./sanctions.mdx#mute-threshold) via den rollen.
 :::
 
-:::tip
-Du kan också när som helst blockera en medlem från att anmäla manuellt med [kommandot `/block`](./utilities.mdx#block).
-:::
-
-## Hantera anmälningar {#manage}
+## <BotIcon name="Sanctions" />Hantera anmälningar {#manage}
 
 Varje anmälan kommer till den konfigurerade kanalen som en avisering med flera åtgärder:
 
-- **🙋 Ta hand om:** Klicka på ”**Ta hand om**” för att visa de andra moderatorerna att du tar dig an anmälan. Knappen blir då ”**Hanteras**”.
-
-- **✅ Löst:** Om anmälan är giltig men ingen sanktion behövs (situationen har lösts på annat sätt: en tillsägelse, ett meddelande som författaren raderat...), klicka på ”**Löst**”. Anmälan markeras som godkänd, utan att den anmälda användaren sanktioneras. Om du vill sanktionera använder du i stället menyn ”**Sanktionera den här medlemmen…**” nedan.
-
-- **❌ Avvisa:** Om anmälan inte är befogad, klicka på ”**Avvisa**”. Avvisade anmälningar räknas in i [anmälarnas rykte](#bad-reporters).
-
-- **⚖️ Sanktionera:** Menyn ”**Sanktionera den här medlemmen…**”, som finns när anmälan har tagits över, låter dig tillämpa en sanktion direkt på den anmälda användaren, utan att lämna anmälningskanalen.
-
-När [grupperingen](#group) är aktiverad läggs de följande anmälningarna som gäller samma medlem till i den befintliga aviseringen (till exempel ”**3 meddelanden & 1 profil anmäld av 2 användare**”) i stället för att skapa en ny.
+- ”**Ta hand om**” visar för de andra moderatorerna att du hanterar den här anmälan. Knappen blir då ”**Hanteras**”.
+- ”**Sanktionera den här medlemmen…**” är en meny som finns när anmälan har tagits över. Den tillämpar direkt en sanktion på den anmälda användaren, utan att du lämnar anmälningskanalen.
+- ”**Löst**” markerar anmälan som godkänd, utan att sanktionera den anmälda användaren. Använd den om anmälan är befogad men situationen redan är löst: en tillsägelse, ett meddelande som författaren raderat osv.
+- ”**Avvisa**” avfärdar en anmälan som inte är befogad. Avvisningar räknas i [anmälarnas rykte](#bad-reporters).
 
 :::note
-Se till att dina moderatorer är väl utbildade i att använda den här funktionen och uppmuntra dina aktiva medlemmar att använda den ansvarsfullt!
+Se till att dina moderatorer vet hur de använder de här åtgärderna, och uppmuntra dina aktiva medlemmar att anmäla ansvarsfullt.
 :::
 
 ## Vanliga frågor {#faq}
 
-### Hur anmäler jag en medlem eller ett meddelande?
+### Hur anmäler man en medlem eller ett meddelande?
 
-En medlem kan högerklicka på ett meddelande eller en profil, välja ”Appar” och sedan ”Anmäl meddelande” eller ”Anmäl användare”. Hen kan också använda knappen på en informationspanel, eller kommandot `/report (member)` i vilken kanal som helst: orsaken skrivs sedan in i ett fönster.
+En medlem kan högerklicka på ett meddelande eller en profil, välja ”**Appar**” och sedan ”**Anmäl meddelande**” eller ”**Anmäl användare**”. Hen kan också använda knappen på en informationspanel, eller kommandot `/report (member)` i vilken kanal som helst: orsaken skrivs sedan in i ett fönster.
+
+### Hur lägger man till en anmälningsknapp på en Discord-server?
+
+Skapa en [informationspanel](./display.mdx) med `/display public` och aktivera funktionen ”Anmälan”. Knappen ”**Anmäl en medlem**” visas under panelen, i den kanal du väljer.
 
 ### Vart kommer anmälningarna?
 
 De skickas till den anmälningskanal du konfigurerar, eller annars till din allmänna loggkanal. Den här kanalen måste vara förbehållen moderatorer och administratörer för att anmälningarna ska hanteras på rätt sätt.
 
-### Vilken roll nämns vid varje anmälan?
+### Vilken roll omnämns vid varje anmälan?
 
 Den aviseringsroll du konfigurerar, eller `@everyone`. Utan inställning nämner RaidProtect `@here`.
 
-### Hur begränsar jag falska anmälningar?
+### Får medlemmen som anmäler veta hur det gick?
 
-Inställningen ”Falska anmälare” verkar på medlemmar vars anmälningar regelbundet avslås. Du anger en tröskel och ett beräkningsfönster, och sedan en åtgärd: avisera moderatorerna, blockera anmälningar, sanktionera, eller både och. Du kan också blockera en medlem manuellt med [kommandot `/block`](./utilities.mdx#block).
+Ja, som standard: hen får ett DM när anmälan har hanterats. Du kan också låta hen få veta utfallet och moderatorns namn, eller inte skicka något alls, med inställningen [Avisering av anmälaren](#notify).
+
+### Kan man se en anmäld medlems raderade meddelanden?
+
+Ja, om anmälan gäller ”**Meddelanden på servern**”: tråden tar med kanalens senaste meddelanden, även raderade, upp till 30 minuter (24 timmar på en [Premium](/premium)-server).
+
+### Hur begränsar man falska anmälningar?
+
+Inställningen ”**Falska anmälare**” gäller medlemmar vars anmälningar ofta avslås. Du bestämmer en tröskel och ett tidsfönster och sedan en åtgärd: avisera moderatorerna, blockera anmälningar, sanktionera, eller båda. Du kan också blockera en medlem manuellt med [kommandot `/block`](./utilities.mdx#block).
+
+### Är RaidProtects anmälningar gratis?
+
+Ja. Bara den [betrodda rollen](#trusted-role) och minnet för meddelanden utökat till 24 timmar är förbehållna [Premium](/premium)-servrar.

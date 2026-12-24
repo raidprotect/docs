@@ -1,56 +1,21 @@
 ---
-title: Sprog
-description: "Skift RaidProtects sprog, så det passer til dit community: botten taler alle Discords sprog, eller følger sproget på din Discord-server."
+title: "Skift sprog i RaidProtect"
+sidebar_label: Sprog
+description: "Skift RaidProtects sprog på din Discord-server: 30 sprog, også dansk, eller serverens eget sprog, som botten følger automatisk."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-Med RaidProtect kan du vælge, hvilket sprog botten bruger, så det passer bedst muligt til dit Discord-community.
+RaidProtect taler alle Discords sprog. Du vælger det sprog, dine medlemmer ser i botens offentlige beskeder, eller lader botten følge din servers sprog.
 
-**Offentlige beskeder:** det valgte sprog bruges i de offentlige beskeder, som RaidProtect sender på din server (logs, captcha, anmeldelser osv.).
+- **Offentlige beskeder** (logs, captcha, anmeldelser…): de vises på det sprog, der er valgt for serveren.
+- **Private eller midlertidige beskeder:** de forbliver på sproget hos den, der bruger botten.
 
-**Flygtige beskeder:** private eller midlertidige beskeder vises fortsat på sproget hos den bruger, der interagerer med botten.
-
-## 🌐 Liste over understøttede sprog {#supported}
-
-- **Fransk**
-- **Engelsk**
-- **Spansk**
-- **Tysk**
-- **Brasiliansk portugisisk**
-- **Italiensk**
-- **Tyrkisk**
-- **Vietnamesisk**
-- **Indonesisk**
-- **Tjekkisk**
-- **Dansk**
-- **Kroatisk**
-- **Litauisk**
-- **Ungarsk**
-- **Hollandsk**
-- **Norsk**
-- **Polsk**
-- **Rumænsk**
-- **Finsk**
-- **Svensk**
-- **Japansk**
-- **Forenklet kinesisk**
-- **Traditionelt kinesisk**
-- **Koreansk**
-- **Russisk**
-- **Ukrainsk**
-- **Bulgarsk**
-- **Græsk**
-- **Hindi**
-- **Thai**
-
-Det er alle Discords sprog: et medlem, der bruger britisk engelsk eller latinamerikansk spansk, får engelsk eller spansk.
-
-## ⚙️ Skift botens sprog {#change}
+## <BotIcon name="Settings" />Skift botens sprog {#change}
 
 1. Brug [kommandoen `/settings`](./setup.md#settings).
 2. Under fanen »**Generelt**« skal du klikke på »**Rediger**« ud for »**Sprog**«.
-3. Vælg det ønskede sprog, og bekræft. Sprog med latinsk alfabet står på den første liste, de øvrige (japansk, kinesisk, koreansk, russisk, ukrainsk, bulgarsk, græsk, hindi, thai) på den anden, »**Andre sprog**«.
+3. Vælg det ønskede sprog, og bekræft. Sprog med latinsk alfabet står på den første liste, de andre på den anden, »**Andre sprog**«.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Det er alle Discords sprog: et medlem, der bruger britisk engelsk eller latiname
 
 Den første mulighed, »**Følg serverens sprog**«, bruger det primære sprog, der er angivet i Discords Community-indstillinger. Det er standardindstillingen.
 
-:::info
-RaidProtects sprogunderstøttelse udvikler sig hele tiden! [Foreslå](https://suggestions.raidprotect.bot) de sprog, du gerne vil have på botten, eller [stem](https://suggestions.raidprotect.bot) på de foreslåede sprog, så de bliver tilføjet.
-:::
+## <BotIcon name="Language" />Tilgængelige sprog {#supported}
+
+| Liste | Sprog |
+|---|---|
+| **Latinsk alfabet** | Fransk, engelsk, spansk, tysk, brasiliansk portugisisk, italiensk, tyrkisk, vietnamesisk, indonesisk, tjekkisk, dansk, kroatisk, litauisk, ungarsk, hollandsk, norsk, polsk, rumænsk, finsk, svensk |
+| »**Andre sprog**« | Japansk, forenklet kinesisk, traditionelt kinesisk, koreansk, russisk, ukrainsk, bulgarsk, græsk, hindi, thai |
+
+Et medlem, der bruger britisk engelsk eller latinamerikansk spansk, får engelsk eller spansk.
+
+Mangler der et sprog? [Foreslå det eller stem](https://suggestions.raidprotect.bot) på dem, der allerede er foreslået.
+
+## Ofte stillede spørgsmål {#faq}
+
+### Hvordan sætter jeg RaidProtect på dansk?
+
+Klik på »**Rediger**« ud for »**Sprog**« under fanen »**Generelt**« i `/settings`, og vælg dansk. Du kan også vælge sproget under installationen med `/setup`.
+
+### Hvorfor svarer botten mig på et andet sprog end serverens?
+
+Private eller midlertidige svar vises på sproget hos den, der bruger botten, ikke på serverens. Kun de offentlige beskeder følger det sprog, der er valgt i `/settings`.

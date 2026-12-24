@@ -1,142 +1,158 @@
 ---
-title: Anti-raid
-description: "La modalità raid di RaidProtect blocca istantaneamente gli arrivi di massa sul tuo server Discord, automaticamente non appena viene rilevata un'ondata sospetta."
+title: "Anti-raid Discord: proteggere il tuo server"
+sidebar_label: Anti-raid
+description: "L'anti-raid di RaidProtect rileva le ondate di account sul tuo server Discord e le blocca in automatico. Impostazioni, comandi e domande frequenti."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : obsolète en 3.5.0 (montre l'expulsion comme seule action du mode raid) */}
+Un [raid Discord](/learn/discord-raid) è un'ondata di account che entrano nel tuo server in pochi secondi per fare spam o molestare i tuoi membri. L'**anti-raid** di RaidProtect individua questa ondata e la ferma da solo, anche quando nessun moderatore è connesso. Scegli tu cosa fa il bot con chi arriva: bloccare gli inviti, espellerli o mandarli al [captcha](./captcha.md).
 
-## Modalità raid {#raid-mode}
+<RaidModeMockup />
 
-La **modalità raid** di RaidProtect è una funzionalità d'emergenza che gestisce i nuovi utenti che tentano di unirsi al tuo server durante un'[ondata di arrivi sospetta](/it/learn/discord-raid), per una durata massima di 24 ore. Il nostro bot di protezione la attiva da solo non appena rileva un'ondata, e puoi anche attivarla a mano. Scegli tu cosa facciamo di chi arriva: bloccare gli inviti, espellerli o mandarli al [captcha](./captcha.md). Per chiudere durevolmente il server ai nuovi membri, usa il [comando `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Come funziona la modalità raid? {#working}
+- <BotIcon name="AntiraidWhite" />**A cosa serve:** fermare un arrivo massiccio di account, poi riaprire il server a ondata passata.
+- <BotIcon name="Time" />**Per impostazione predefinita:** scatta a 10 arrivi in 10 secondi e dura 5 minuti.
+- <BotIcon name="Settings" />**Dove si regola:** <SettingsPath to={['Arrivi', 'Auto RaidMode']} />
 
-- **Rilevamento:** l'**Auto RaidMode** attiva la modalità raid quando troppi utenti si uniscono al tuo server contemporaneamente. Per impostazione predefinita, scatta a 10 arrivi in 10 secondi.
-- **Reazione:** durante la modalità raid, chi arriva viene trattato secondo l'[azione durante il raid](#action) che hai scelto. Anche gli account dell'ondata che ha fatto scattare la modalità vengono trattati: espulsi, o rimandati dietro il captcha con le azioni captcha.
-- **Fine:** la modalità raid si spegne da sola dopo la [durata configurata](#duration), 5 minuti per impostazione predefinita.
-- **Log:** un messaggio viene pubblicato nel canale dei log a ogni attivazione e disattivazione.
-- **Benvenuto:** il [messaggio di benvenuto](./onboarding.md#welcome-message) tace durante l'ondata, per non inondare il canale di benvenuto.
+</InBrief>
 
-:::warning
-Con l'azione “**Bloccare gli inviti**” (predefinita), le funzioni della community di Discord sono indispensabili alla modalità raid. [Segui la nostra guida per verificare l'attivazione della community sul tuo server.](../guides/community.md) Le altre azioni funzionano senza la community.
-:::
+## <BotIcon name="AntiraidWhite" />Come funziona l'anti-raid? {#raid-mode}
 
-#### Attivazione {#enable}
+<Anchor id="working" />Durante un raid, gli account arrivano più in fretta di quanto i tuoi moderatori riescano a bannarli. RaidProtect non li tratta quindi uno per uno: porta il server in **modalità raid**, che agisce su tutti gli arrivi insieme.
 
-Un utente che dispone del permesso di espulsione può attivare la modalità raid a mano.
+1. **Rileva l'ondata.** L'**Auto RaidMode** conta gli arrivi su 10 secondi. Sopra la tua soglia, attiva la modalità raid.
+2. **Blocca chi arriva.** Per impostazione predefinita, Discord chiude gli inviti. Puoi scegliere [un'altra azione](#action).
+3. **Tratta l'ondata.** Gli account già entrati vengono espulsi, oppure rimandati dietro il captcha se hai scelto un'azione captcha.
+4. **Riapre il server.** La modalità raid si spegne dopo la [durata scelta](#duration), al massimo 24 ore.
 
-Usa il comando: ```/raidmode [status] [duration]```
+Un messaggio nel tuo canale di log annuncia ogni attivazione e ogni disattivazione. Il [messaggio di benvenuto](./onboarding.md#welcome-message) viene messo in pausa nel frattempo, per non riempire il canale di benvenuto.
 
-- Senza opzioni, il comando mostra lo stato della modalità raid con un pulsante per attivarla o disattivarla.
-- Sostituisci `[status]` con **True** per attivarla, **False** per disattivarla.
-- Sostituisci `[duration]` con la durata desiderata (per esempio `30m` o `2h`, 24 ore al massimo). Senza durata, riprendiamo quella dell'Auto RaidMode.
-
-Un messaggio viene automaticamente pubblicato nel canale dei log per segnalare l'attivazione. La modalità raid manuale applica la stessa [azione](#action) dell'Auto RaidMode.
-
-#### Disattivazione {#disable}
-
-La modalità raid si disattiva da sola alla fine della sua durata. Puoi anche fermarla prima con il comando `/raidmode`, una volta scongiurata la minaccia. 😇
-
-:::info
-Il comando `raidmode` è [utilizzabile tramite prefisso](../guides/prefix.md).
-:::
-
-### 🚨 Configurazione della modalità raid automatica {#config}
-
-Se il tuo server accoglie spesso molti nuovi membri contemporaneamente, è opportuno modificare la soglia per evitare i falsi positivi. Tutte le impostazioni si trovano nella stessa schermata.
+## <BotIcon name="Settings" />Configurare l'anti-raid automatico {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Arrivi**”.
 3. Clicca su “**Configurare**” accanto a “**Auto RaidMode**”.
+4. Attivalo con l'interruttore in alto a destra.
 
-L'interruttore in alto a destra della schermata attiva o disattiva l'Auto RaidMode. RaidProtect ha bisogno del permesso `MANAGE_GUILD`.
+Tutte le impostazioni qui sotto si trovano in questa schermata. RaidProtect ha bisogno del permesso **Gestire il server**.
 
 <Settings start="antiraid" />
 
-#### Soglia di membri {#threshold}
+### Numero di arrivi {#threshold}
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Arrivi**”.
-3. Clicca su “**Configurare**” accanto a “**Auto RaidMode**”.
-4. In “**Numero di membri / 10 secondi**”, scegli 10, 15, 20 o 30 membri, oppure un “**Valore personalizzato**”.
+<SettingsPath to={['Arrivi', 'Auto RaidMode', 'Numero di membri / 10 secondi']} />
 
-La soglia si conta su una finestra di 10 secondi. Il valore predefinito è di 10 membri.
+Scegli 10, 15, 20 o 30 membri in 10 secondi, oppure un “**Valore personalizzato**”. Un valore tra 10 e 20 va bene per la maggior parte dei server. Se da te arrivano spesso molti membri insieme, alza questo numero: altrimenti un semplice annuncio o una partnership può far scattare la modalità raid senza che ci sia un raid (un falso positivo).
 
-:::note
-Consigliamo un valore compreso tra 10 e 20 membri in 10 secondi per una buona efficacia del sistema.
-:::
+### Durata {#duration}
 
-#### Durata del raidmode {#duration}
+<SettingsPath to={['Arrivi', 'Auto RaidMode', 'Durata prima della disattivazione']} />
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Arrivi**”.
-3. Clicca su “**Configurare**” accanto a “**Auto RaidMode**”.
-4. In “**Durata prima della disattivazione**”, scegli 1, 2, 5 o 10 minuti, oppure un “**Valore personalizzato**” da 10 secondi a 24 ore (per esempio `5m 30s`).
+Scegli 1, 2, 5 o 10 minuti, oppure un “**Valore personalizzato**” da 10 secondi a 24 ore (per esempio `5m 30s`). Per impostazione predefinita, la modalità raid dura 5 minuti.
 
-La durata predefinita è di 5 minuti.
+### Azione durante il raid {#action}
 
-#### Azione durante il raid {#action}
+<SettingsPath to={['Arrivi', 'Auto RaidMode', 'Azione durante il raid']} />
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Arrivi**”.
-3. Clicca su “**Configurare**” accanto a “**Auto RaidMode**”.
-4. In “**Azione durante il raid**”, scegli l'azione da applicare a chi arriva.
-
-| Azione | Effetto su chi arriva | Disponibilità |
+| Azione | Cosa succede ai nuovi account | Disponibilità |
 |---|---|---|
-| “**Bloccare gli inviti**” (predefinita) | Discord chiude gli inviti del server, nessuno di nuovo entra. | Gratuita, community richiesta |
-| “**Espellere chi arriva**” | Ogni nuovo arrivato viene espulso e riceve un messaggio privato che lo invita a tornare una volta disattivata la modalità raid. | [Premium](/it/premium) |
-| “**Mandare al captcha**” | Chi arriva passa il captcha invece di essere espulso. | Gratuita, captcha attivo richiesto |
-| “**Captcha congelato durante il raid**” | Chi arriva aspetta dietro il captcha e lo supera dopo l'ondata. | Gratuita, captcha attivo richiesto |
-
-:::tip
-Con le azioni captcha, imposta l'[attivazione del captcha](./captcha.md#trigger) su **Automatica**: il captcha si impone allora solo durante i raid, e chi arriva entra direttamente il resto del tempo.
-:::
-
-#### Modalità espulsione <span className="badge-premium">Premium</span> {#kick-mode}
-
-Il vecchio interruttore “**Modalità espulsione**” è diventato l'azione “**Espellere chi arriva**” dell'[azione durante il raid](#action). Resta riservata ai server [**Premium**](/it/premium) e funziona senza la community Discord. Se il Premium scade, l'azione torna a “**Bloccare gli inviti**”. Allo stesso modo, un'azione captcha il cui captcha non è utilizzabile ricade sulla modalità normale (ondata espulsa, poi inviti bloccati), mai sull'espulsione.
-
-#### Chiudere i MP automaticamente {#close-dm}
-
-Puoi configurare l'**Auto RaidMode** perché **chiuda automaticamente i MP del server** non appena si attiva. Questo aggiunge uno strato di protezione durante un raid: i nuovi account non possono più contattare i tuoi membri in privato per [phisharli](/it/learn/token-grabber) o truffarli.
-
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Arrivi**”.
-3. Clicca su “**Configurare**” accanto a “**Auto RaidMode**”.
-4. Clicca su “**Attivare**” accanto a “**Chiudere i MP**”.
-
-Quando la modalità raid termina, i MP tornano alla loro configurazione precedente.
-
-:::info
-Questa opzione si applica solo con l'azione “**Bloccare gli inviti**”, che passa dalle azioni di sicurezza di Discord. È complementare alla [Chiusura dei MP permanente](./dm-lock.mdx): senza chiusura permanente, i MP sono chiusi solo durante un raid attivo.
-:::
-
-### 🎫 Bypass della modalità raid {#bypass-raid}
-
-Aspetti un membro legittimo mentre è in corso un raid? Autorizzalo a unirsi nonostante la modalità raid:
-
-Usa il comando: ```/bypass raid [utente]```
-
-Sostituisci `[utente]` con l'[ID](../guides/id.mdx) desiderato: avrà 10 minuti per unirsi al server senza essere espulso dalla modalità raid. Puoi anche usare il comando senza specificare un utente per conoscere l'elenco attuale degli utenti in bypass (7 utenti al massimo contemporaneamente).
+| “**Bloccare gli inviti**” (predefinita) | Discord chiude gli inviti del server, nessuno entra. | Gratuita, community richiesta |
+| “**Espellere chi arriva**” | Ogni nuovo arrivato viene espulso, con un messaggio privato che lo invita a tornare dopo il raid. | <PremiumTag /> |
+| “**Mandare al captcha**” | Chi arriva deve superare il captcha per entrare. | Gratuita, captcha attivo richiesto |
+| “**Captcha congelato durante il raid**” | Chi arriva aspetta la fine dell'ondata prima di passare il captcha. | Gratuita, captcha attivo richiesto |
 
 :::warning
-Il bypass della modalità raid si applica solo con l'azione “**Espellere chi arriva**”: un utente bloccato a livello di invito non può essere messo in bypass. Con le azioni captcha, usa piuttosto il [bypass del captcha](./captcha.md#bypass).
+“**Bloccare gli inviti**” richiede le funzioni community di Discord. [Verifica che la community sia attivata sul tuo server.](../guides/community.md) Le altre azioni funzionano senza.
+
+Se scegli un'azione captcha ma il captcha non è utilizzabile, RaidProtect espelle l'ondata e poi blocca gli inviti.
 :::
 
-## Età minima {#minage}
+:::tip
+Con un'azione captcha, imposta l'[attivazione del captcha](./captcha.md#trigger) su **Automatica**: i tuoi nuovi membri lo passano allora solo durante un raid.
+:::
 
-L'età minima dell'account ha una sua sezione nella pagina [Arrivi e benvenuto](./onboarding.md#minage): impostazione dell'anzianità, scelta dell'azione (espulsione, jail fino all'età richiesta, trattenimento all'ingresso) e bypass.
+#### Espellere chi arriva <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass dell'età minima dell'account {#bypass-minage}
+<PremiumCard only compact>
 
-Usa il comando ```/bypass minage [utente]```, dettagliato nel [bypass dell'età minima](./onboarding.md#bypass-minage).
+L'azione “**Espellere chi arriva**” funziona senza la community Discord. Sostituisce il vecchio interruttore “**Modalità espulsione**”. Se il Premium scade, l'azione torna a “**Bloccare gli inviti**”.
+
+</PremiumCard>
+
+### Chiudere i MP durante un raid {#close-dm}
+
+<SettingsPath to={['Arrivi', 'Auto RaidMode', 'Chiudere i MP']} />
+
+I raider approfittano spesso del loro passaggio per inviare [truffe](/learn/token-grabber) e phishing ai tuoi membri in messaggio privato. Con questa opzione, i MP tra i membri del server si chiudono non appena l'Auto RaidMode si attiva, e tornano all'impostazione precedente alla fine.
+
+Si applica solo con l'azione “**Bloccare gli inviti**”. Per chiudere i MP in modo permanente, usa la [Chiusura dei MP](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Attivare o fermare la modalità raid a mano {#enable}
+
+Vedi iniziare un raid sotto la soglia, o ti aspetti un attacco? Non aspettare il rilevamento.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Senza opzioni**, il comando mostra lo stato della modalità raid, con un pulsante per attivarla o fermarla.
+- <Anchor id="disable" />**`[status]`**: `True` per attivarla, `False` per fermarla.
+- **`[duration]`**: per esempio `30m` o `2h`, al massimo 24 ore. Senza durata, si applica quella dell'Auto RaidMode.
+
+La modalità raid manuale applica la stessa [azione](#action) dell'Auto RaidMode. Il comando è anche [utilizzabile tramite prefisso](../guides/prefix.md).
+
+Per chiudere il server ai nuovi membri per più di 24 ore, usa invece il [Join Lock](./join-lock.mdx) con `/joinlock`.
+
+## <BotIcon name="User" />Lasciare entrare un membro durante un raid {#bypass-raid}
+
+Aspetti una persona di fiducia? Dai a questa persona 10 minuti per entrare nel server senza essere espulsa.
+
+<Command name="/bypass raid [utente]" />
+
+Sostituisci `[utente]` con il suo [ID](../guides/id.mdx). Senza utente, il comando mostra l'elenco dei membri autorizzati, al massimo 7 contemporaneamente.
+
+:::warning
+Questo comando serve solo con l'azione “**Espellere chi arriva**”. Se gli inviti sono bloccati, Discord non lascia entrare nessuno. Con un'azione captcha, usa il [bypass del captcha](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Rifiutare gli account troppo recenti {#minage}
+
+I raid usano spesso account creati lo stesso giorno. Puoi rifiutarli tutto l'anno, non solo durante un'ondata.
+
+<FeatureCard icon="Calendar" title="Età minima dell'account" to="/docs/features/onboarding#minage">
+
+Scegli l'età richiesta e cosa succede agli account troppo giovani: espulsione, quarantena fino all'età richiesta, oppure attesa dietro il captcha.
+
+</FeatureCard>
+
+### Autorizzare un account recente {#bypass-minage}
+
+<Command name="/bypass minage [utente]" />
+
+Trovi tutto nel [bypass dell'età minima](./onboarding.md#bypass-minage).
 
 ## Domande frequenti {#faq}
+
+### Il mio server Discord subisce un raid, cosa fare?
+
+Attiva subito la modalità raid con `/raidmode` per fermare gli arrivi. Se i raider già entrati fanno spam, blocca i canali colpiti con [`/lock`](./channel-lock.md), oppure porta il [DISCON](./discon.md) al livello 1 per togliere a `@everyone` il diritto di scrivere. Tornata la calma, banna gli account rimasti e ripara i canali o i ruoli colpiti con i [backup](./backup.md).
+
+### Come proteggere il proprio server Discord dai raid?
+
+Attiva l'Auto RaidMode, richiedi un'[età minima dell'account](./onboarding.md#minage) e aggiungi un [captcha](./captcha.md) all'ingresso. L'[anti-spam](./anti-spam.mdx) si occupa dei messaggi di chi passa comunque.
+
+### L'anti-raid di RaidProtect è gratuito?
+
+Sì. Il rilevamento automatico, il comando `/raidmode`, il blocco degli inviti e le due azioni captcha sono gratuiti. Solo l'azione “**Espellere chi arriva**” è riservata ai server [Premium](/premium).
+
+### La modalità raid si è attivata senza un raid, come evitarlo?
+
+Molti membri sono arrivati insieme, per esempio dopo un annuncio. Fermala con `/raidmode`, poi aumenta il [numero di arrivi](#threshold) nelle impostazioni dell'Auto RaidMode.
+
+### Qual è la differenza tra anti-raid e anti-spam?
+
+L'anti-raid sorveglia gli **arrivi**: ferma un'ondata di account che entrano nel server. L'[anti-spam](./anti-spam.mdx) sorveglia i **messaggi**: sanziona un membro che ne invia troppi.
 
 ### La modalità raid si attiva automaticamente?
 
@@ -144,7 +160,7 @@ Sì. Per impostazione predefinita, attiviamo la modalità raid non appena 10 ute
 
 ### Cosa fa la modalità raid ai nuovi arrivati?
 
-Dipende dall'azione scelta: bloccare gli inviti (predefinita), espellere chi arriva ([Premium](/it/premium)), mandarlo al captcha, oppure farlo aspettare dietro un captcha congelato fino alla fine dell'ondata.
+Dipende dall'azione scelta: bloccare gli inviti (predefinita), espellere chi arriva ([Premium](/premium)), mandarlo al captcha, oppure farlo aspettare dietro un captcha congelato fino alla fine dell'ondata.
 
 ### Come attivare la modalità raid manualmente?
 
@@ -152,7 +168,7 @@ Un utente che dispone del permesso di espulsione esegue il comando `/raidmode`. 
 
 ### La modalità raid si disattiva da sola?
 
-Sì. Si spegne dopo la durata scelta in `/raidmode`, o in mancanza dopo la durata dell'Auto RaidMode (5 minuti per impostazione predefinita, 24 ore al massimo). Puoi fermarla prima con lo stesso comando.
+Sì. Si spegne dopo la durata scelta in `/raidmode`, o in mancanza dopo la durata dell'Auto RaidMode (5 minuti per impostazione predefinita, massimo 24 ore). Puoi fermarla prima con lo stesso comando.
 
 ### Serve attivare la community Discord?
 

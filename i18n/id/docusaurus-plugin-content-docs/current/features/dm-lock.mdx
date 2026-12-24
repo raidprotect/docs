@@ -1,42 +1,47 @@
 ---
-title: Penutupan DM
-description: "Penutupan DM dari RaidProtect memblokir pesan langsung dari server Discord kamu secara berkelanjutan, perisai melawan spam dan penipuan."
+title: "Blokir DM antaranggota server Discord"
+sidebar_label: Penutupan DM
+description: "Blokir DM antaranggota server Discord kamu untuk menghentikan spam dan penipuan, tanpa perlu memperbarui blokirnya setiap 24 jam."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Fitur **Penutupan DM** dari RaidProtect menutup akses pesan langsung (DM) yang dikirim dari server secara permanen. Ini melampaui batasan bawaan Discord, yang hanya bisa memblokirnya selama 24 jam lewat tindakan keamanan "Jeda DM".
+Akun jahat yang bergabung ke server Discord kamu bisa mengirim pesan pribadi ke semua anggotamu, di luar pantauan moderator. **Penutupan DM** RaidProtect memblokir pesan-pesan itu. Discord menawarkan pemblokiran ini paling lama 24 jam; kami memperbaruinya selama kamu membiarkannya aktif.
 
-## 🚦 Kasus penggunaan dan rekomendasi {#recommendations}
+<DmLockMockup />
 
-- **Server yang rawan spam atau pelecehan:** Penutupan DM sangat disarankan untuk komunitas publik atau komunitas dengan banyak anggota, tempat risiko penyalahgunaan lewat DM lebih tinggi.
-- **Acara sementara atau masa rawan:** Saat peluncuran, pengumuman penting, atau masa ramai (misalnya kontes, promosi), mengaktifkan Penutupan DM membantu mencegah upaya [phishing](/id/learn/token-grabber) atau penipuan.
-- **Komunitas dengan anggota muda:** Untuk server dengan banyak anggota di bawah umur, membatasi DM dapat meningkatkan keamanan dan mencegah perilaku yang tidak pantas.
-- **Perlindungan berkelanjutan:** Berkat otomatisasi, tidak ada celah kerentanan akibat lupa memperbarui secara manual.
+<InBrief>
 
-## ❓ Cara kerja Penutupan DM {#working}
+- <BotIcon name="DmlockWhite" />**Gunanya:** mencegah spammer dan penipu mengirim DM ke anggotamu.
+- <BotIcon name="Settings" />**Tempat mengaturnya:** <SettingsPath to={['Perlindungan', 'Penutupan DM']} /> atau perintah `/dmlock`
 
-RaidProtect memperbarui blokir DM secara otomatis sebelum kedaluwarsa, tanpa celah kerentanan.
+</InBrief>
 
-:::info
-Kamu tetap bisa mengirim dan menerima pesan dengan:
-- teman
-- bot
-- staf
-:::
+## <BotIcon name="Alert" />Kapan DM sebaiknya ditutup? {#recommendations}
+
+- **Server publik atau sangat ramai:** makin banyak anggota, makin besar risiko spam dan pelecehan lewat DM.
+- **Masa sensitif:** peluncuran, pengumuman penting, kontes, atau promosi menarik upaya [phishing](/learn/token-grabber) dan penipuan.
+- **Komunitas muda:** di server dengan banyak anggota di bawah umur, membatasi DM membantu mencegah perilaku yang tidak pantas.
+
+## <BotIcon name="DmlockWhite" />Bagaimana cara kerjanya? {#working}
+
+RaidProtect memakai aksi keamanan Discord “Jeda DM”, yang dibatasi 24 jam. RaidProtect memperbaruinya sebelum habis: DM tidak pernah terbuka kembali di sela-selanya, meski tidak ada yang mengingatnya.
+
+Anggotamu tetap bisa bertukar DM dengan:
+- teman mereka;
+- orang yang pernah berkomunikasi dengan mereka;
+- bot;
+- staf.
+
 :::warning
-Fitur komunitas Discord wajib aktif agar Penutupan DM berfungsi dengan baik. [Ikuti panduan kami untuk memeriksa apakah Komunitas sudah aktif di servermu.](../guides/community.md)
+Penutupan DM membutuhkan fitur komunitas Discord. [Pastikan komunitas diaktifkan di servermu.](../guides/community.md)
 :::
 
-## 🚩 Pengaturan Penutupan DM {#config}
+## <BotIcon name="Settings" />Menutup DM {#config}
 
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab “**Perlindungan**”.
@@ -47,22 +52,18 @@ Fitur komunitas Discord wajib aktif agar Penutupan DM berfungsi dengan baik. [Ik
 
 ### Perintah /dmlock {#dmlock}
 
-Kamu juga bisa memakai perintah: ```/dmlock```
+<Command name="/dmlock" />
 
-Perintah ini membuka layar “**Pengaturan DM tertutup**”, dengan sakelar untuk mengaktifkan atau menonaktifkan perlindungan. Jika ada prasyarat yang belum terpenuhi (mode Komunitas atau izin “**Kelola Server**”), sebuah kotak info akan memberi tahu kamu, dan tombol “**Segarkan**” memungkinkan kamu memeriksa ulang setelah diperbaiki. Perintah ini khusus untuk anggota yang memiliki izin “**Kelola Server**”.
+Perintah ini membuka layar “**Pengaturan DM tertutup**”, dengan sakelar untuk mengaktifkan atau menonaktifkan perlindungan. Jika ada prasyarat yang belum terpenuhi (komunitas, atau izin “**Kelola Server**”), sebuah kotak memberi tahu. Perbaiki, lalu klik “**Segarkan**” untuk memeriksa lagi.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Perintah /dmlock-info {#info}
+## <BotIcon name="Info" />Memberi tahu anggota lewat /dmlock-info {#info}
 
-Perintah `/dmlock-info` memungkinkan kamu memberi tahu anggota tentang status **Penutupan DM** di server saat ini. Perintah ini menampilkan pesan yang jelas tentang apakah pembatasan **aktif** atau **nonaktif**, disertai penjelasan tentang manfaatnya.
+<Command name="/dmlock-info" />
 
-**Tujuan:**
-- Menjelaskan mengapa DM dibatasi (melawan spam, penipuan, phishing).
-- Mengurangi kebingungan dan pertanyaan berulang dari anggota baru.
-- Mengingatkan syarat agar tetap bisa saling berkirim DM (teman, staf, bot, kontak lama).
+Anggota baru yang tidak bisa mengirim DM mungkin bertanya kenapa ke timmu. Perintah ini menjawabnya: menampilkan apakah DM tertutup atau terbuka di server, alasannya (spam, penipuan, phishing), dan dengan siapa ia masih bisa berkomunikasi (teman, staf, bot, kontak lama).
 
-**Contoh tampilan**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Aktif" default>
@@ -78,29 +79,37 @@ Perintah `/dmlock-info` memungkinkan kamu memberi tahu anggota tentang status **
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Praktik terbaik
+### Praktik terbaik {#bonnes-pratiques}
 
 - Ajak anggota aktif memakai `/dmlock-info` untuk menjawab pertanyaan anggota baru.
-- Tampilkan secara berkala atau sematkan di kanal penyambutan.
-- Gabungkan dengan aturan atau pengumuman untuk mengingatkan kebijakan anti-spam server.
+- Tampilkan pesannya secara berkala, atau sematkan di kanal penyambutanmu.
+- Sertakan di peraturan atau pengumumanmu untuk mengingatkan kebijakan anti-spam server.
 
 ## Pertanyaan umum {#faq}
+
+### Bagaimana cara mencegah anggota server Discord saling mengirim DM?
+
+Aktifkan Penutupan DM dengan `/dmlock`. DM antaranggota yang tidak saling kenal diblokir; teman, kontak lama, bot, dan staf tetap bisa menulis.
 
 ### Di mana mengaktifkan Penutupan DM?
 
 Di `/settings`, tab Perlindungan, klik “Ubah” di samping “Penutupan DM”, lalu centang “Tutup pesan pribadi server”. Perintah `/dmlock` juga membuka layar khusus.
 
-### Kenapa aku tidak bisa mengaktifkan Penutupan DM?
+### Kenapa saya tidak bisa mengaktifkan Penutupan DM?
 
 Ada prasyarat yang belum terpenuhi: mode Komunitas Discord harus aktif di servermu, dan RaidProtect harus memiliki izin “Kelola Server”.
 
 ### Berapa lama DM tetap tertutup?
 
-Selama perlindungan aktif. Discord membatasi tindakan keamanannya hingga 24 jam, dan kami memperbaruinya secara otomatis sampai kamu menonaktifkan Penutupan DM.
+Selama perlindungan aktif. Discord membatasi aksi keamanannya sampai 24 jam, dan kami memperbaruinya otomatis sampai kamu menonaktifkan Penutupan DM.
 
 ### Apakah anggota masih bisa saling mengirim DM?
 
 Bisa, jika mereka berteman atau pernah berkomunikasi. Bot dan staf juga selalu bisa mengirim DM.
+
+### Bisakah DM ditutup hanya selama raid?
+
+Bisa, lewat opsi [Tutup DM](./raid-mode.md#close-dm) di Auto RaidMode. DM ditutup saat mode raid aktif, lalu kembali ke pengaturan sebelumnya di akhir. Opsi ini hanya berlaku dengan aksi “**Blokir undangan**”.
 
 ### Apakah DISCON mengaktifkan Penutupan DM?
 

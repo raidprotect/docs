@@ -1585,7 +1585,7 @@
     "message": "you people really don't know what you're doing"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Open ModView"
+    "message": "Open Modview"
   },
   "mockup.modview.ephemeral": {
     "message": "Only you can see this"
@@ -9220,7 +9220,7 @@
     "message": "Role to mention"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blocks messages that contain a link, except to your allowed domains. A GIF from the picker counts as a link: allow `tenor.com` to let GIFs through."
+    "message": "Blocks messages that contain a link, except to your allowed domains and the checked GIF sites."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord refuses any message that contains a link, except to your allowed domains. This is the \"Links\" message rule."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "yesterday 6pm"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 week"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 weeks"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 weeks"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 month"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 months"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 months"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 months"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 year"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 hours"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 days"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 steps"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderation policies"
+  },
+  "mockup.v2.policies.description": {
+    "message": "What RaidProtect does when a member's sanctions add up."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Sanction escalation"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Sanctions from your team, RaidProtect and AutoMod count. Those a step applies do not."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Counting period"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "After this time, a sanction no longer counts. A lifted sanction does not count either."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Steps"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "A step applies once, when the member reaches its number of sanctions. Beyond that, the next step takes over."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Steps suggested by RaidProtect: edit or remove them. Nothing applies while escalation is off."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Add a step"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Edit or remove a step"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "When a member reaches this number of sanctions during the counting period, RaidProtect applies this step's sanction, once. If several steps are reached at the same time, only the heaviest applies."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "The type of sanction to count, given by the team, by RaidProtect or by AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "How many of these sanctions the member must receive to reach the step."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "What RaidProtect applies when the step is reached, then its duration if it has one."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Only sanctions received during this period count."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "The server's (1 month)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Up to 1 hour. Any longer, a timeout counts as a mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "And timeouts longer than 1 hour, which use the Mute role."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Save"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Edit the step"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Counted sanction"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Number of sanctions"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Applied sanction"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Sanction duration"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Remove"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Beyond 1 hour, it uses the Mute role"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Allowed GIF and image sites"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "A GIF picked in Discord is a link to one of these sites: if unchecked, it is blocked."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "None: GIFs are blocked"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Invites are closed and the accounts from the wave are kicked. To disable it, use the command"
+  },
+  "featureCard.experiment": {
+    "message": "Experiment"
+  },
+  "featureCard.cta": {
+    "message": "See the feature"
+  },
+  "faq.expandAll": {
+    "message": "Expand all"
+  },
+  "command.permission": {
+    "message": "Required permission:"
+  },
+  "command.open": {
+    "message": "Click to see the details"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanent"
+  },
+  "sanctionColors.temporary": {
+    "message": "Temporary"
+  },
+  "sanctionColors.oneOff": {
+    "message": "One-off"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sanction lifted"
+  },
+  "sanctionColors.mass": {
+    "message": "Mass action"
+  },
+  "inBrief.title": {
+    "message": "In brief"
+  },
+  "mockup.v2.native.description": {
+    "message": "Three filters that Discord applies itself, before the message is sent, set up from RaidProtect. Discord keeps only one of each per server."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Welcome {user.mention} to **{server.name}**! 🎉"
   }
 }

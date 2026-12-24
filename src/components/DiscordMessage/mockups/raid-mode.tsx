@@ -4,7 +4,7 @@ import concept from "./concept.module.css";
 
 /* Mockup animée de l'anti-raid : une vague de comptes rejoint le serveur
  * (messages d'arrivée à gauche, liste des membres qui se remplit à droite),
- * le RaidMode automatique s'active et RaidProtect expulse toute la vague.
+ * le RaidMode automatique ferme les invitations et RaidProtect expulse la vague.
  * Boucle. Statique (fin de raid) si mouvement réduit.
  *
  * Étapes : 0 = calme, 1-5 = arrivées, 6 = alerte RaidMode, 7 = expulsions,
@@ -73,8 +73,8 @@ export default function RaidModeMockup() {
                 {translate({ id: "mockup.raidmode.title", message: "RaidMode automatique activé !" })}
               </div>
               {translate({
-                id: "mockup.raidmode.body",
-                message: "Les nouveaux arrivants sont expulsés. Pour le désactiver, utilisez la commande",
+                id: "mockup.raidmode.bodyPaused",
+                message: "Les invitations sont fermées et les comptes de la vague sont expulsés. Pour le désactiver, utilisez la commande",
               })}{" "}
               <span className={concept.commandMention}>/raidmode</span>.
             </div>

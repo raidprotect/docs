@@ -1,6 +1,7 @@
 ---
-title: Anti-spam
-description: "A RaidProtect Anti-spamje automatikusan felismeri és szankcionálja a spamet a Discord-szervereden: floodot, linkeket, megemlítéseket, selfbotokat és több csatornás spamet."
+title: "Discord antispam: a spam automatikus blokkolása"
+sidebar_label: Anti-spam
+description: "A RaidProtect antispamja magától szankcionálja a floodot, a linkspamet, a tömeges megemlítést és a selfbotokat. Beállítások, szankciók, kivételek."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Egyetlen [spamelő](/learn/spam-discord) fiók pár másodperc alatt elárasztja a Discord-csatornát: sorozatban küldött üzenetekkel, másolt szövegekkel, linkekkel, tömeges megemlítésekkel. A RaidProtect **antispamja** felismeri ezt a fiókot, és automatikusan szankcionálja, anélkül hogy egy moderátornak közbe kellene lépnie. A [selfbotokat](/learn/self-bot) és a több csatornára szétosztott spamet is felismeri.
+
 <AntiSpamMockup />
 
-A RaidProtect **Anti-spamje** automatikusan felismeri és szankcionálja a [spamet](/hu/learn/spam-discord) a Discord-szervereden: a rövid idő alatt küldött üzenetek tömegét, a teleírt képernyőt, a másolt-beillesztett szövegeket, a linkeket, a tömeges megemlítéseket, a [selfbotokat](/hu/learn/self-bot) és a több csatornára szétosztott spamet. Bekapcsolás után mindent magától intéz, moderátornak nem kell közbeavatkoznia.
+<InBrief>
 
-## ❓ Hogyan működik az Anti-spam? {#working}
+- <BotIcon name="AntispamWhite" />**Mire jó:** szankcionálja azt a tagot, aki túl sok üzenetet küld, vagy túl sok szálat vagy meghívót hoz létre.
+- <BotIcon name="Time" />**Alapértelmezés:** ki van kapcsolva. Bekapcsolás után a [Normál előbeállítást](#presets) használja.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Védelem', 'Anti-spam']} />
 
-Minden üzenetet összehasonlítunk a szerzőjének legutóbbi üzeneteivel.
+</InBrief>
 
-- **Tíz eseményindító**: minden spamtípusnak saját eseményindítója van (spam, flood, fájlok, duplikátumok, linkek, megemlítések, selfbot, külső parancsok, az AutoMod által blokkolt üzenetek, több csatornás spam). A részleteket az [eseményindítók táblázatában](#triggers) találod.
-- **Négy család**: az eseményindítókat a természetük szerint csoportosítjuk (**Túlzás**, **Spam**, **Automatizált** és **Több csatornás spam**), így a szankciókat néhány kattintással beállíthatod.
-- **A legsúlyosabb szankció érvényesül**: ha egy spam egyszerre több eseményindítót is átlép, a legerősebb szankciót alkalmazzuk.
-- **Érthető indok**: a szankció oka megadja a felismert spam típusát.
-- **Naplók**: minden szankció a naplócsatornádba kerül a törölt üzenetekkel együtt (lásd [a naplókat](#logs)).
+## <BotIcon name="AntispamWhite" />Hogyan működik az antispam? {#working}
 
-Az Anti-spam **alapértelmezés szerint ki van kapcsolva**. A [`/setup` parancs](../setup.md) közben kapcsolható be, ha bejelölöd, vagy bármikor a `/settings` parancsból.
+Egyetlen üzenet nem spam: az ismétlődés számít. Ezért minden üzenetet összehasonlítunk a szerzőjének legutóbbi üzeneteivel.
 
-## 🛡️ Az Anti-spam beállítása {#config}
+1. **Felismeri a spam típusát.** Tíz eseményindító figyeli külön-külön a spam egy-egy típusát: túl sok üzenet, linkek, megemlítések, másolt üzenetek… A részletek az [eseményindítók táblázatában](#triggers) vannak.
+2. **Kiválasztja a szankciót.** Az eseményindítók négy családba vannak rendezve (**Túlzás**, **Spam**, **Automatizált** és **Több csatornás spam**), és minden családnak saját szankciója van. Ha egy spam egyszerre több eseményindítót is átlép, a legsúlyosabb szankció érvényesül.
+3. **Szankcionálja a tagot.** A szankció indoka a felismert spam típusát jelzi.
+4. **Értesít téged.** A szankció a törölt üzenetekkel együtt a [naplócsatornádba](#logs) kerül.
 
-Az Anti-spam a `/settings` „**Védelem**” lapján található. A képernyője egy menü, amelyben minden spamtípusnak külön bejegyzése van:
+## <BotIcon name="Settings" />Az antispam beállítása {#config}
 
-- „**Üzenetek**”: a csatornákban történő spam (flood, duplikátumok, linkek, megemlítések, selfbotok…). A képernyőjén egy helyen van a kapcsoló, a szankciók, az előbeállítás, az alapértelmezett időtartam, a nyilvános szankcióüzenet és a szimuláció.
-- „**Szálak és bejegyzések**”: szálak és fórumbejegyzések létrehozása hullámban (lásd [Szál-antispam](#threads)).
-- „**Meghívók**”: meghívók létrehozása hullámban (lásd [Meghívó-antispam](#invites)).
-- „**Érkezések**”: a tömeges érkezéseket az [Auto RaidMode](./raid-mode.md) kezeli, amelyet a gomb megnyit.
+Az antispam képernyője egy menü, a spam minden típusához egy-egy ponttal:
 
-A bejegyzések alatt az „**Figyelmen kívül hagyás**” gyűjti össze azokat a csatornákat, szerepköröket és tagokat, amelyeket a menü egyik Anti-spamje sem figyel.
+| Menüpont | Amit figyel |
+|---|---|
+| „**Üzenetek**” | A csatornákban lévő spam: flood, duplikátumok, linkek, megemlítések, selfbotok… |
+| „**Szálak és bejegyzések**” | A szálak és fórumbejegyzések sorozatos létrehozása (lásd [A szálak antispamja](#threads)). |
+| „**Meghívók**” | A meghívók sorozatos létrehozása (lásd [A meghívók antispamja](#invites)). |
+| „**Érkezések**” | A tömeges érkezések. A gomb megnyitja az [Auto RaidModeot](./raid-mode.md), amely ezzel foglalkozik. |
+
+A menüpontok alatt a „**Figyelmen kívül hagyás**” gyűjti össze azokat a [csatornákat, szerepköröket és tagokat](#ignore), amelyeket a menü egyik antispamja sem figyel.
 
 <Settings start="antispam" />
 
 ### Az Anti-spam be- és kikapcsolása {#toggle}
+
+Az antispamot bejelölheted a [`/setup` parancs](../setup.md) közben, vagy bármikor bekapcsolhatod:
 
 1. Add ki a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg a „**Védelem**” lapot.
@@ -47,9 +57,17 @@ A bejegyzések alatt az „**Figyelmen kívül hagyás**” gyűjti össze azoka
 4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
 5. Kattints a „**Bekapcsolás**” (vagy a „**Kikapcsolás**”) gombra a képernyő jobb felső sarkában.
 
+Az „**Üzenetek**” képernyő egy helyen tartalmazza a kapcsolót, a szankciókat, az előbeállítást, az alapértelmezett időtartamot, a nyilvános szankcióüzenetet és a szimulációt.
+
+:::warning Szükséges jogosultságok
+Az Anti-spam senkit sem szankcionál, ha a RaidProtect nem rendelkezik egyszerre a `Tagok kitiltása`, a `Tagok kirúgása` és a `Tagok időkorlátozása` jogosultsággal.
+:::
+
 ### Előbeállítás választása {#presets}
 
-Az Anti-spam beállításának legegyszerűbb módja egy **előbeállítás** választása. Egyszerre rögzíti az egyes családok szankcióját:
+<SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Válassz előbeállítást']} />
+
+Egy **előbeállítás** egyszerre rögzíti az egyes családok szankcióját. Az antispam beállításának ez a legegyszerűbb módja:
 
 | Előbeállítás | Túlzás | Spam | Automatizált | Több csatornás spam |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Az Anti-spam beállításának legegyszerűbb módja egy **előbeállítás** v�
 | **Normál** *(alapértelmezett)* | Időkorlát | Időkorlát | Jail | Jail |
 | **Szigorú** *(nem ajánlott)* | Softban | Kitiltás | Kitiltás | Kitiltás |
 
-Az **Enyhe** előbeállítás soha nem rúg ki és nem tilt ki senkit: legfeljebb időkorlátot vagy jailt ad.
+Az **Enyhe** és a **Normál** megtartja a tagot, nem küldi el: ha az antispam téved, nem veszíti el a helyét a szerveren. A szerepkör nélküli Jail Időkorláttá válik.
 
-A RaidProtect alapértelmezés szerint visszatartja a tagot anélkül, hogy kiküldené: egy téves riasztás nem kerül neki a szerveren betöltött helyébe. A szerepkör nélküli Jail időkorláttá változik. Az a szerver, amely saját szankciót választott, megtartja azt, a már Szigorú előbeállításon lévő szerverek pedig megtartják az automatizált fiókok kitiltását.
-
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Válassz egy előbeállítást az „**Válassz előbeállítást**” választóból.
+Az a szerver, amelyik saját szankciót választott, megtartja azt, a már Szigorú előbeállításon lévő szerverek pedig megtartják az automatizált fiókok kitiltását.
 
 A választó „**Egyéni**” értéket mutat, ha a beállításaid egyik előbeállításnak sem felelnek meg. Ilyenkor egy előbeállítás alkalmazása felülírja a beállításaidat: megerősítést kérünk az „**Értem, előbeállítás alkalmazása**” bejelölésével. Az egyes eseményindítók saját időtartamai ezután visszaállnak az [alapértelmezett időtartamra](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### A figyelmen kívül hagyott csatornák, szerepkörök és tagok kezelése {#ignore}
+### Csatorna, szerepkör vagy tag figyelmen kívül hagyása {#ignore}
 
-Egyes csatornákat, szerepköröket vagy tagokat kivehetsz az Anti-spam figyeléséből.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Figyelmen kívül hagyás']} />
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. A „**Figyelmen kívül hagyás**” alatt válaszd ki a kivételeket a „**Figyelmen kívül hagyott csatornák**”, a „**Figyelmen kívül hagyott szerepkörök**” és a „**Figyelmen kívül hagyott tagok**” választókban (mindegyikben legfeljebb 25).
+Válaszd ki a kivételeidet a „**Figyelmen kívül hagyott csatornák**”, a „**Figyelmen kívül hagyott szerepkörök**” és a „**Figyelmen kívül hagyott tagok**” választóból (mindegyikből legfeljebb 25).
 
 A csatornaválasztó elfogadja a **kategóriákat** (ilyenkor az összes csatornájuk figyelmen kívül marad), valamint a hangcsatornákat, a színpadokat és a fórumokat. A szálak a szülőcsatornájukat követik.
 
-:::info Kik maradnak automatikusan figyelmen kívül?
-- Azok a csatornák, amelyek nevében szerepel a „**spam**” (szálnál a szülőcsatorna neve számít). A „**Figyelmen kívül hagyás**” alatti „**A „spam” csatornák figyelmen kívül hagyása**” kapcsolóval ezeket is figyeltetheted.
-- Azok a tagok, akiket a RaidProtect nem moderálhat (a sajátjánál magasabb szerepkör).
-- A **staff** (`Adminisztrátor`, `Szerver kezelése` vagy `Üzenetek kezelése` jogosultság), **amíg egyetlen szerepkör vagy tag sincs figyelmen kívül hagyva**. Amint hozzáadsz egy szerepkört vagy tagot a listához, csak ez a lista számít: a staff nem szereplő tagjai ilyenkor szankcionálhatók. A választók alatti sor jelzi, hogy a kettő közül melyik eset áll fenn.
+A RaidProtect eleve figyelmen kívül hagyja:
+
+- **Azokat a csatornákat, amelyek nevében szerepel a „spam”.** Szálnál a szülőcsatorna neve számít. A „**Figyelmen kívül hagyás**” alatti „**A „spam” csatornák figyelmen kívül hagyása**” kapcsoló lehetővé teszi, hogy ezeket is figyelje.
+- **Azokat a tagokat, akiket a RaidProtect nem tud moderálni**, mert a szerepkörük magasabb az övénél.
+- **A stafft** (`Adminisztrátor`, `Szerver kezelése` vagy `Üzenetek kezelése` jogosultság), amíg nem hagytál figyelmen kívül egyetlen szerepkört vagy tagot sem.
+
+:::warning A staffod is szankcionálható
+Amint hozzáadsz egy szerepkört vagy tagot a listához, csak ez a lista számít: a staff azon tagjai, akik nincsenek rajta, szankcionálhatók. A választók alatti sor jelzi, hogy a kettő közül melyik eset áll fenn.
 :::
 
-### Szankciók beállítása eseményindítónként {#triggers}
+### Az egyes spamtípusok szankciójának kiválasztása {#triggers}
 
-A szankciók részletei az „**Üzenetek**” képernyőről nyílnak meg.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Szankciók']} />
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Kattints a „**Részletek megtekintése**” gombra a „**Szankciók**” jobb oldalán.
-6. Kattints a „**Szerkesztés**” gombra a beállítandó család mellett, majd válaszd ki a „**Szankció**” értékét és, ha kell, az „**Időtartam**” értékét.
+Kattints a „**Részletek megtekintése**” gombra a „**Szankciók**” jobb oldalán, majd a „**Módosítás**” gombra a beállítandó család mellett. Válaszd ki a „**Szankciót**”, és ha kell, az „**Időtartamot**”. Az összes szankció alapértelmezettre állításához kattints a „**Visszaállítás**” gombra a képernyő jobb felső sarkában.
 
 <Settings start="antispamSanctions" />
 
-Minden család hasonló természetű eseményindítókat fog össze. Ezeket az eseményindítókat ismerjük fel, az alapértelmezett szankciójukkal (**Normál** előbeállítás):
+Minden család azonos jellegű eseményindítókat fog össze. Ezt ismerjük fel, az alapértelmezett szankcióval (**Normál** előbeállítás):
 
 | Család | Eseményindító | Mit ismerünk fel | Alapértelmezett szankció |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Minden család hasonló természetű eseményindítókat fog össze. Ezeket az e
 | **Spam** | Duplikátum-spam | Másolt-beillesztett vagy majdnem azonos üzenetek | Időkorlát |
 | **Spam** | Linkspam | Linkek tömeges küldése (egy Discord-meghívó linknek számít, `https://` nélkül is; ugyanazon oldal több szakasza csak egyszer számít; a többi Discord-link és a GIF-ek semlegesek maradnak) | Időkorlát |
 | **Spam** | Megemlítési spam | Tömeges megemlítések | Időkorlát |
-| **Automatizált** | Selfbotos spam | [Selfbotok](/hu/learn/self-bot) használata spameléshez | Jail |
-| **Automatizált** | Külső parancsok spamje | [Külső parancsok](/hu/learn/server-raidable) használata spameléshez | Jail |
+| **Automatizált** | Selfbotos spam | [Selfbotok](/learn/self-bot) használata spameléshez | Jail |
+| **Automatizált** | Külső parancsok spamje | [Külső parancsok](/learn/server-raidable) használata spameléshez | Jail |
 | **Automatizált** | Blokkolt üzenetek spamje (AutoMod) | Ismétlődő üzenetek, amelyeket a [Discord AutoModja](#automod) blokkolt | Jail |
 | *(külön)* | Több csatornás spam | Ugyanaz az üzenet több csatornában, rövid idő alatt | Jail |
 
-:::info Több csatornás spam
-A **Több csatornás spam** különleges: a szankciója felváltja az eredeti eseményindítóét, ha a spam több csatornát érint, de csak akkor, ha súlyosabb. Kikapcsolása a szerver egészére kiterjedő figyelést is leállítja.
-:::
+A **Több csatornás spam** különleges: ha a spam több csatornát érint, a szankciója felváltja az eredeti eseményindítóét, de csak akkor, ha súlyosabb. Kikapcsolása a szerver egészére kiterjedő figyelést is leállítja.
 
-Ezek az egyes családokhoz vagy eseményindítókhoz elérhető **[szankciók](/hu/learn/discord-sanctions)**:
+Ezek az egyes családoknál vagy eseményindítóknál elérhető [szankciók](/learn/discord-sanctions):
 
-- **Figyelmeztetés (Warn)**: figyelmeztetést küld a tagnak.
-- **Időkorlát (Timeout)**: meghatározott időre némítja a tagot (legfeljebb 28 nap, ez a Discord korlátja).
-- **Mute**: megadja a szerveren beállított [Mute szerepkört](./sanctions.mdx#mute).
-- **Jail**: megadja a szerveren beállított [Jail szerepkört](./sanctions.mdx#jail).
-- **Kirúgás (Kick)**: kirúgja a tagot a szerverről.
-- **Softban**: kitiltja, majd azonnal visszaengedi a tagot, ami törli az üzeneteit.
-- **Kitiltás (Ban)**: kitiltja a tagot.
-- **Kikapcsolás**: teljesen leállítja az eseményindítót, szankció nem kerül alkalmazásra.
+| Szankció | Mi történik a taggal |
+|---|---|
+| **Figyelmeztetés (Warn)** | Figyelmeztetést kap. |
+| **Időkorlát (Timeout)** | Megadott ideig néma. Ha a szervereden van [Mute szerepkör](./sanctions.mdx#mute), a [mute küszöbnél](./sanctions.mdx#mute-threshold) hosszabb időkorlát ezen a szerepkörön át megy. Ilyen szerepkör nélkül a Discord 28 napra korlátozza. |
+| **Jail** | Megkapja a szervereden beállított [Jail szerepkört](./sanctions.mdx#jail). |
+| **Kirúgás (Kick)** | Kikerül a szerverről. |
+| **Softban** | Kitiltjuk, majd azonnal fel is oldjuk a kitiltást, ami törli az üzeneteit. |
+| **Kitiltás (Ban)** | Kitiltjuk. |
+| **Kikapcsolás** | Semmi: az eseményindító teljesen ki van kapcsolva. |
 
 :::info
-A szerepkör nélküli **Jail** vagy **Mute** **Időkorláttá** változik: a képernyő ezt a „**→ Időkorlát**” felirattal jelzi. Ne felejtsd el beállítani ezeket a szerepköröket a „**Moderálás**” lapon, a „**Szankciók**” modulban.
+Ha egy **Jail** beállított szerepkör hiányában **Időkorláttá** válik, a képernyő ezt a „**→ Timeout**” felirattal jelzi. Ezt a szerepkört a „**Moderálás**” lapon, a „**Szankciók**” modulban állíthatod be.
 :::
-
-Az összes szankció alapértelmezettre állításához kattints a „**Visszaállítás**” gombra a szankciók képernyőjének jobb felső sarkában.
 
 #### Haladó mód: minden eseményindító külön beállítása {#advanced}
 
-Ha csak egyetlen eseményindítóhoz szeretnél más szankciót (például kitiltani a linkspamet, de a megemlítéseknél megtartani a Softbant), válts haladó módra.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Szankciók', 'Haladó mód']} />
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Kattints a „**Részletek megtekintése**”, majd a „**Haladó mód**” gombra.
-6. Válassz ki egy vagy több eseményindítót a „**Válaszd ki a módosítandó eseményindítókat**” mezőben, majd állítsd be a szankciójukat és az időtartamukat.
+Más szankciót szeretnél egyetlen eseményindítóhoz, például kitiltani a linkspamet, de megtartani a Softbant a megemlítéseknél? Kattints a „**Részletek megtekintése**”, majd a „**Haladó mód**” gombra. Válassz ki egy vagy több eseményindítót a „**Válaszd ki a módosítandó eseményindítókat**” listából, majd állítsd be a szankciójukat és az időtartamukat.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ A haladó mód addig látható marad, amíg egy család beállításai eseményi
 
 #### A szankciók időtartama {#duration}
 
-Az időtartammal rendelkező szankciók (mute, időkorlát, jail) az **alapértelmezett időtartamot** használják, amely 1 órára van állítva. Megváltoztathatod az egész Anti-spamre, vagy adhatsz saját időtartamot egy családnak vagy eseményindítónak.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Alapértelmezett időtartam']} />
 
-**Alapértelmezett időtartam:**
+Az időkorlát és a jail az **alapértelmezett időtartamot** használja, amely 1 óra. Az egész antispamban való módosításához válaszd a Végleges, 5 perc, 1 óra vagy 1 nap értéket, vagy az „**Egyéni érték**” lehetőséget a sajátod megadásához (például `30m`, `2h`, `7d`).
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Válassz időtartamot az „**Alapértelmezett időtartam**” választóban (Végleges, 5 perc, 1 óra vagy 1 nap), vagy az „**Egyéni érték**” lehetőséggel add meg a sajátodat (például `30m`, `2h`, `7d`).
+Ha egy **családnak vagy eseményindítónak saját időtartamot** szeretnél adni, válassz egy „**Időtartamot**” a „**Módosítás**” (vagy a haladó mód) által megnyitott ablakban, vagy adj meg egy „**Egyéni időtartamot**”. Az „**Alapértelmezett (globális időtartam)**” visszatér az alapértelmezett időtartamra.
 
-**Egy családra vagy eseményindítóra vonatkozó időtartam:** a „**Szerkesztés**” (vagy a haladó mód) által megnyitott ablakban válassz egy „**Időtartam**” értéket, vagy adj meg „**Egyéni időtartam**” értéket. Az „**Alapértelmezett (globális időtartam)**” lehetőség visszatér az alapértelmezett időtartamhoz.
-
-:::info
-- Az egyéni időtartamnak **legalább 1 percesnek** kell lennie.
-- Az Időkorlát „**Végleges**” értéke 28 napra csökken, ez a Discord által megengedett maximum.
+- Az egyéni időtartam legalább **1 perc** legyen.
+- Az Időkorlát „**Végleges**” értéke 28 napra csökken, ez a Discord által megengedett maximum, kivéve ha be van állítva [Mute szerepkör](./sanctions.mdx#mute-threshold): ilyenkor az veszi át a szerepet.
 - Az időtartam figyelmen kívül marad azoknál a szankcióknál, amelyeknek nincs időtartamuk (figyelmeztetés, kirúgás, softban, kitiltás).
 - Amikor a több csatornás spam veszi át a szerepet, annak időtartama érvényes.
-:::
 
-### Nyilvános szankcióüzenet <span className="badge-premium">Prémium</span> {#public-message}
+### Nyilvános szankcióüzenet <span className="badge-premium">Premium</span> {#public-message}
 
-Alapértelmezés szerint az Anti-spam minden szankcióját egy **nyilvános üzenet** jelenti be a csatornában (például „a tag némítva lett”). A [Prémium](/hu/premium) szerverek elrejthetik, a diszkrétebb moderálás érdekében.
+Alapértelmezés szerint az antispam minden szankcióját egy **nyilvános üzenet** jelzi a csatornában (például „a tag némítva lett”).
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Kattints a „**Kikapcsolás**” gombra a „**Nyilvános szankcióüzenet**” mellett.
+<PremiumCard only compact>
 
-:::info
+Elrejtheted ezt az üzenetet a diszkrétebb moderációhoz: <SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Nyilvános szankcióüzenet']} />, majd kattints a „**Kikapcsolás**” gombra.
+
 Ez a beállítás közös a [ScamLens képszűrővel](./scam-images.md): kikapcsolása a törölt átverésképek bejelentéseit is elrejti.
-:::
 
-## 🧵 Szál-antispam {#threads}
+</PremiumCard>
 
-Aki rövid idő alatt túl sok szálat vagy fórumbejegyzést hoz létre, a választott szankciót kapja. A hullám szálai törlődnek, ahogy azok is, amelyeket a tag a következő 5 percben hoz létre.
+## <BotIcon name="ChannelText" />A szálak antispamja {#threads}
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra a „**Szálak és bejegyzések**” mellett.
-5. Kattints a „**Bekapcsolás**” gombra, majd állítsd be a „**Küszöb**” és a „**Szankció**” értékét.
+Az a tag, aki rövid idő alatt túl sok szálat vagy fórumbejegyzést hoz létre, az általad választott szankciót kapja. A hullám szálait töröljük, valamint azokat is, amelyeket az ezt követő 5 percben létrehoz.
 
-- **Küszöb**: 3, 5, 10 vagy 20 szál és bejegyzés, amelyet ugyanaz a tag hoz létre 60 másodperc alatt. Alapértelmezés: 5.
-- **Szankció**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal járó szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a szálak törlése**” törli a szálakat anélkül, hogy a tagot szankcionálná.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Szálak és bejegyzések']} />
 
-Az Anti-spam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek: a szál a csatornáját vagy fórumát követi. Amíg nincs figyelmen kívül hagyott szerepkör vagy tag, a szerver csapatát nem érinti, és a `Szálak kezelése` jogosultság csapattagnak számít. A botokat és a szerver tulajdonosát soha nem érinti.
+Kattints a „**Bekapcsolás**” gombra, majd állítsd be:
+
+- **A „Küszöb”**: ugyanazon tag által 60 másodperc alatt létrehozott 3, 5, 10 vagy 20 szál és bejegyzés. Alapértelmezés: 5.
+- **A „Szankció”**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal rendelkező szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a szálak törlése**” törli a szálakat, a tag szankcionálása nélkül.
+
+Az antispam [figyelmen kívül hagyott csatornái, szerepkörei és tagjai](#ignore) itt is érvényesek: egy szál a csatornáját vagy fórumát követi. Amíg egyetlen szerepkör vagy tag sincs figyelmen kívül hagyva, a szerver csapata nincs célkeresztben, és a `Szálak kezelése` jogosultság a csapathoz tartozásnak számít. A botok és a szerver tulajdonosa soha nincs célkeresztben.
 
 :::warning Szükséges jogosultság
 A `Szálak kezelése` jogosultság nélkül a RaidProtect nem tudja törölni a hullám szálait, és a privát szálakat nem látja.
 :::
 
-## 🔗 Meghívó-antispam {#invites}
+## <BotIcon name="Invite" />A meghívók antispamja {#invites}
 
-Aki rövid idő alatt túl sok meghívót hoz létre, a választott szankciót kapja. A hullám meghívói törlődnek, ahogy azok is, amelyeket a tag a következő 5 percben hoz létre.
+Az a tag, aki rövid idő alatt túl sok meghívót hoz létre, az általad választott szankciót kapja. A hullám meghívóit töröljük, valamint azokat is, amelyeket az ezt követő 5 percben létrehoz.
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra a „**Meghívók**” mellett.
-5. Kattints a „**Bekapcsolás**” gombra, majd állítsd be a „**Küszöb**”, a „**Botok**” és a „**Szankció**” értékét.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Meghívók']} />
+
+Kattints a „**Bekapcsolás**” gombra, majd állítsd be:
+
+- **A „Küszöb”**: ugyanazon tag által 60 másodperc alatt létrehozott 3, 5, 10 vagy 20 meghívó, vagy egy 2 és 50 közötti, általad választott szám. Alapértelmezés: 5.
+- **A „Botok”**: a meghívókat létrehozó botot (meghívókövetés, partnerségek) alapértelmezés szerint figyelmen kívül hagyjuk. Számolhatod úgy is, mint a tagokat: a jogosultságai ilyenkor már nem védik, csak a „**Figyelmen kívül hagyás**” és a RaidProtect szerepköre fölötti szerepkör.
+- **A „Szankció”**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal rendelkező szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a meghívók törlése**” törli a meghívókat, a tag szankcionálása nélkül.
+
+Az antispam [figyelmen kívül hagyott csatornái, szerepkörei és tagjai](#ignore) itt is érvényesek. Amíg egyetlen szerepkör vagy tag sincs figyelmen kívül hagyva, a szerver csapata nincs célkeresztben. A szerver tulajdonosa soha nincs célkeresztben.
 
 Ugyanez a képernyő megnyílik az [`/invites` parancsból](./invites.md) is, az [automatikus korláttal](./invites.md#auto-limit) együtt. A két beállítás független: a korlát a szervert egy meghívószám alatt tartja, az Anti-spam pedig azt szankcionálja, aki egyszerre túl sokat hoz létre.
-
-- **Küszöb**: 3, 5, 10 vagy 20 meghívó, amelyet ugyanaz a tag hoz létre 60 másodperc alatt, vagy egy tetszőleges szám 2 és 50 között. Alapértelmezés: 5.
-- **Botok**: a meghívókat létrehozó botot (meghívókövetés, partnerségek) alapértelmezés szerint figyelmen kívül hagyja. Beszámíthatod úgy, mint a tagokat: ilyenkor a jogosultságai már nem védik, csak a „**Figyelmen kívül hagyás**” és a RaidProtect feletti szerepkör.
-- **Szankció**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal járó szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a meghívók törlése**” törli a meghívókat anélkül, hogy a tagot szankcionálná.
-
-Az Anti-spam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek. Amíg nincs figyelmen kívül hagyott szerepkör vagy tag, a szerver csapatát nem érinti. A szerver tulajdonosát soha nem érinti.
 
 :::warning Szükséges jogosultságok
 - A `Csatornák kezelése` jogosultság nélkül a Discord nem jelzi a RaidProtectnek a létrehozott meghívókat: az Anti-spam semmit sem lát.
 - A `Szerver kezelése` jogosultság nélkül a RaidProtect nem tudja törölni a hullám meghívóit.
 :::
 
-## 🔎 Spam szimulálása {#simulation}
+## <BotIcon name="Search" />Spam szimulálása {#simulation}
 
-Egy tag spamelt, de nem lett szankcionálva, vagy éppen ellenkezőleg, egy tagot tévesen szankcionáltak? A **szimuláció** megmondja, hogy az Anti-spam működésbe lépne-e egy adott helyzetben, és miért.
+Egy tag spamelt, de nem szankcionálták, vagy éppen ellenkezőleg, valakit jogtalanul szankcionáltak? A **szimuláció** megmondja, hogy az antispam egy adott helyzetben beavatkozna-e, és miért.
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Védelem**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
-4. Kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett.
-5. Kattints a „**Szimuláció**” gombra.
-6. Válaszd ki a „**Tesztelendő tag**”, a „**Tesztelendő csatorna**” és a „**Spamtípus**” értékét.
+<SettingsPath to={['Védelem', 'Anti-spam', 'Üzenetek', 'Szimuláció']} />
+
+Válaszd ki a „**Tesztelendő tagot**”, a „**Tesztelendő csatornát**” és a „**Spamtípust**”.
 
 <SettingsModal name="antispamSimulate" />
 
-A szimuláció ellenőrzi a jogosultságokat, a mentességeket és a várható szankciót.
+A szimuláció ellenőrzi a jogosultságokat, a kivételeket és a várható szankciót. Az eredmény megmutatja:
 
-Az eredmény a tag **elmúlt órai csúcsát** is megadja, a küszöb százalékában, majd az eredményt és az alkalmazandó szankciót.
+- a tag **utolsó órájának csúcsát**, a küszöb százalékában;
+- az ítéletet és a szankciót, amelyet alkalmaznának.
 
-:::warning Szükséges jogosultságok
-Az Anti-spam senkit sem szankcionál, ha a RaidProtect nem rendelkezik egyszerre a `Tagok kitiltása`, a `Tagok kirúgása` és a `Tagok időkorlátozása` jogosultsággal.
-:::
+## <BotIcon name="Bots" />A Discord AutoModja {#automod}
 
-## 🤖 A Discord AutoModja {#automod}
+A **Discord AutoModja** a szabályaid szerint blokkolja az üzeneteket. A RaidProtect kétféleképpen használja:
 
-A RaidProtect a **Discord AutoModjával** együtt dolgozik:
+- **Az ismétlődés szankcionálása**: ha egy tag sorozatban küld blokkolt üzeneteket, a „**Blokkolt üzenetek spamje (AutoMod)**” eseményindító szankcionálja (**Automatizált** család). Ehhez az AutoMod-szabálynak a **riasztásait** olyan csatornába kell küldenie, amelyet a RaidProtect lát: ezeknek a riasztásoknak köszönhetően ismerjük fel a blokkolt üzeneteket.
+- **Minden blokkolt üzenet feljegyzése**: ha a szankciók aktívak a szervereden, minden AutoMod-szabály által blokkolt üzenet figyelmeztetésként kerül a tag előzményei közé, kivéve ha a szabály már időkorlátot alkalmaz. A tag ezért a figyelmeztetésért nem kap privát üzenetet. További részletek a [szankciók](./sanctions.mdx) oldalán.
 
-- **Blokkolt üzenetek spamje**: ha egy tag sorozatban küld olyan üzeneteket, amelyeket az AutoMod-szabályaid blokkolnak, a „**Blokkolt üzenetek spamje (AutoMod)**” eseményindító szankcionálja (**Automatizált** család). Ehhez az AutoMod-szabálynak a **riasztásait** egy olyan csatornába kell küldenie, amelyet a RaidProtect lát: ezeknek a riasztásoknak köszönhetően ismerjük fel a blokkolt üzeneteket.
-- **Figyelmeztetés minden blokkolt üzenetnél**: ha a szankciók aktívak a szervereden, az AutoMod-szabály által blokkolt minden üzenet figyelmeztetésként kerül a tag előzményei közé, kivéve, ha a szabály már időkorlátot alkalmaz. A tag ezért a figyelmeztetésért nem kap privát üzenetet. További részletek a [szankciók](./sanctions.mdx) oldalán.
+## <BotIcon name="Time" />Megelőző lassított mód <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Megelőző slowmode <span className="badge-premium">Prémium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-Egy nagyon aktív csatorna lecsillapításához senki szankcionálása nélkül a [megelőző slowmode](./slowmode.md) (Prémium) automatikusan beállítja a csatornáid lassított módját az üzenetforgalmuk szerint.
+Egy csatorna elszabadul, anélkül hogy bárki spamelne? A csatornáid lassított módja magától igazodik az üzenetforgalmukhoz, senkit sem szankcionálva.
 
-## 📑 Az Anti-spam naplói {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Az antispam naplói {#logs}
 
 Minden szankció a naplócsatornádba kerül, a spam típusával mint indokkal. A figyelmeztetés kivételével minden szankciónál a törölt üzeneteket tartalmazó fájl is csatolva van: letöltheted vagy kibonthatod.
 
-A szálaknál és a meghívóknál a napló megnevezi a tagot, és felsorolja, mi lett törölve. Ha a tag a következő 5 percben továbbiakat hoz létre, egy második napló azokat is felsorolja.
+A szálaknál és meghívóknál a napló megnevezi a tagot, és felsorolja, mi lett törölve. Ha a tag az ezt követő 5 percben továbbiakat hoz létre, egy második napló azokat is felsorolja.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Összecsukva" default>
 
-![Az Anti-spam naplóinak képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![A RaidProtect antispam naplója összecsukott törölt üzenetfájllal](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Kibontva">
 
-![A kibontott Anti-spam naplók képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![A RaidProtect antispam naplója kibontott törölt üzenetlistával](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ A szálaknál és a meghívóknál a napló megnevezi a tagot, és felsorolja, m
 
 ## Gyakori kérdések {#faq}
 
-### Működik az Anti-spam beállítás nélkül?
+### Hogyan blokkolhatom a spamet egy Discord-szerveren?
 
-Elég bekapcsolni a `/setup` parancs közben vagy a `/settings` Védelem lapján. Ilyenkor a Normál előbeállítást használja, amely a legtöbb szervernek megfelel. Ezután válthatsz előbeállítást, vagy finomhangolhatod az egyes családokat.
+Add hozzá a RaidProtectet, majd kapcsold be az antispamot a `/settings` „**Védelem**” lapján. Automatikusan szankcionálja azokat a tagokat, akik túl sok üzenetet, linket, fájlt vagy megemlítést küldenek. A [HoneyPot](./honeypot.md) kiegészíti a védelmet azzal, hogy csapdába ejti a spamfiókokat.
 
-### Vannak az Anti-spamnek biztonsági szintjei (magas, közepes, alacsony)?
+### Ingyenes a RaidProtect antispamja?
+
+Igen. A felismerés, az előbeállítások és a szankciók kiválasztása ingyenes. Csak a [nyilvános szankcióüzenet](#public-message) elrejtése és a [megelőző lassított mód](./slowmode.md) van fenntartva a [Premium](/premium) szervereknek.
+
+### Működik az antispam beállítás nélkül?
+
+Elég bekapcsolni a `/setup` parancs közben vagy a `/settings` „**Védelem**” lapján. Ilyenkor a Normál előbeállítást használja, amely a legtöbb szervernek megfelel. Utána válthatsz előbeállítást, vagy finomhangolhatod az egyes családokat.
+
+### Miért nem szankcionált a bot egy spamelő tagot?
+
+Használd a [szimulációt](#simulation): ellenőrzi a RaidProtect jogosultságait, a szerepkör-hierarchiát, a kivételeket, a csatornát és a spamtípus szankcióját, majd megmutatja a tag aktivitási csúcsát a küszöbhöz képest. Ha a saját fiókoddal tesztelsz, ez gyakran normális: a staffot alapértelmezés szerint figyelmen kívül hagyjuk.
+
+### Mi a különbség az antispam és a Discord AutoModja között?
+
+A Discord AutoModja blokkolja a szabályaidat megsértő üzeneteket. Az antispam az ismétlődést nézi, és szankcionálja a tagot. A kettő együtt működik: az a tag, aki sorozatban küld az [AutoMod](#automod) által blokkolt üzeneteket, az antispamtól kap szankciót.
+
+### Vannak az antispamnak biztonsági szintjei (magas, közepes, alacsony)?
 
 Érzékenységi szint nincs: az Anti-spam be- vagy kikapcsolható. Ugyanakkor három szankció-előbeállítás érhető el (Enyhe, Normál és Szigorú), és minden család vagy eseményindító kaphat saját szankciót.
 
-### Kivehetők egyes csatornák vagy tagok az Anti-spam alól?
+### Kizárhatók bizonyos csatornák vagy tagok az antispamból?
 
-Igen, figyelmen kívül hagyhatsz konkrét csatornákat, kategóriákat, szerepköröket vagy tagokat. Azok a csatornák, amelyek nevében szerepel a „spam”, automatikusan figyelmen kívül maradnak. A staff (Adminisztrátor, Szerver kezelése, Üzenetek kezelése) addig marad figyelmen kívül, amíg nem adtál hozzá szerepkört vagy tagot a listához.
+Igen, [figyelmen kívül hagyhatsz](#ignore) csatornákat, kategóriákat, szerepköröket vagy konkrét tagokat. Azokat a csatornákat, amelyek nevében szerepel a „spam”, automatikusan figyelmen kívül hagyjuk. A staffot (Adminisztrátor, Szerver kezelése, Üzenetek kezelése) addig figyelmen kívül hagyjuk, amíg nem adtál a listához egyetlen szerepkört vagy tagot sem.
 
-### Megválasztható a spamre alkalmazott szankció?
+### Kiválasztható a spamre alkalmazott szankció?
 
-Igen. Válassz egy előbeállítást, állítsd be az egyes családok szankcióját, vagy válts haladó módra, hogy minden eseményindítót külön beállíthass, a figyelmeztetéstől a kitiltásig. Egy eseményindítót teljesen ki is kapcsolhatsz, és mindegyiknek adhatsz saját időtartamot.
-
-### Miért nem lett szankcionálva egy tag?
-
-Használd a [szimulációt](#simulation): ellenőrzi a RaidProtect jogosultságait, a szerepkör-hierarchiát, a mentességeket, a csatornát és a spamtípus szankcióját, majd megadja a tag aktivitási csúcsát a küszöbhöz képest.
+Igen. Válassz egy [előbeállítást](#presets), állítsd be az egyes családok szankcióját, vagy válts [haladó módra](#advanced) az egyes eseményindítók beállításához, a figyelmeztetéstől a kitiltásig. Egy eseményindítót teljesen ki is kapcsolhatsz, és mindegyiknek saját időtartamot adhatsz.

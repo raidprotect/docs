@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtrera också [efter period eller typ](/docs/features/backup#undo-filters), som ”14/12 18:00” eller bara rollerna.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanktioner som trappas upp",
+      items: [
+        "[Eskalering av sanktioner](/docs/features/sanctions#escalation) tillämpar nästa sanktion åt dig. Exempel: 3 varningar, timeout på en timme, och sedan 5 varningar, timeout på en dag.",
+        "Ställ in [varje nivå](/docs/features/sanctions#escalation-steps): sanktionen som räknas, antalet som ska nås och vad som händer sedan. 3 nivåer, eller 10 med Premium.",
+        "Loggen visar vilken nivå som nåtts och vilka sanktioner som ledde dit.",
+        "Regeln som blockerar länkar [släpper nu igenom GIF:ar](/docs/features/automod#links-gifs) från Tenor, Klipy, Giphy och Imgur.",
+      ],
+    },
   },
 };
 

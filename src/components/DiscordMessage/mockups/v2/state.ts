@@ -15,6 +15,7 @@ export interface State {
   lockRenaming: boolean;
   messageCache: boolean;
   sanctions: boolean;
+  policies: boolean;
   passiveModlog: boolean;
   showMedias: boolean;
   reports: boolean;
@@ -49,6 +50,7 @@ export const INITIAL: State = {
   lockRenaming: false,
   messageCache: true,
   sanctions: true,
+  policies: false,
   passiveModlog: true,
   showMedias: true,
   reports: true,

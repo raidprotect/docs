@@ -1,32 +1,42 @@
 ---
-title: 信息面板
-description: "RaidProtect 的 /display 命令可在您的 Discord 服务器上创建和管理公开信息面板以及仅限工作人员的面板。"
+title: "Discord 信息面板：向成员展示规则与说明"
+sidebar_label: 信息面板
+description: "在 Discord 服务器发布信息面板，向成员说明私信、处罚和举报，也可为工作人员发布专用面板。"
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+私信为什么被关闭？在哪里查看自己的处罚？怎么举报别人？**信息面板**会在您 Discord 服务器的某个频道中回答这些问题，并附带可以直接操作的按钮。用 `/display` 命令创建，由 RaidProtect 发布。
+
 <DisplayMockup />
 
-`/display` 命令可让您创建和管理由 RaidProtect 发布在服务器上的信息面板。它分为两部分：
+<InBrief>
 
-- `/display public`：面向成员的面板（私信锁定、处罚、举报……）。
-- `/display staff`：仅限团队使用的面板（[DISCON](./discon.md)、获取角色、文档、上岗）。
+- <BotIcon name="DisplayWhite" />**用途：** 在频道中向成员说明情况，或给您的团队提供工作用的按钮。
+- <BotIcon name="Settings" />**命令：** `/display public` 和 `/display staff`
 
-使用命令：```/display public``` 或 ```/display staff```
+</InBrief>
 
-:::info
-两个子命令都需要“**管理服务器**”权限。
-:::
+## <BotIcon name="DisplayWhite" />面板是如何工作的？ {#working}
 
-## ❓ 工作原理 {#working}
+每个面板都是机器人在您指定的频道中发布的一条消息。它占用一个位置，有自己的内容和功能。面板分为两种，各有对应的命令。
 
-每个信息面板都由机器人发布在您选择的频道中。您有多个位置可以创建相互独立的面板，每个面板都有各自的内容和功能。
+<Command name="/display public" />
 
-:::info
-**公开面板的上限：** 免费版 2 个位置，[Premium](/zh-CN/premium) 版 4 个位置，另有 1 个专为监禁内容保留的位置。[验证码](./captcha.md)的面板不占用位置。
-:::
+面向成员的面板：私信锁定、处罚、举报……
 
-## 📄 内容类型 {#content}
+<Command name="/display staff" />
+
+仅限您团队的面板：[DISCON](./discon.md)、获取角色、文档、上岗。
+
+| 位置 | 免费版 | <PremiumTag /> | 另外保留 |
+|---|---|---|---|
+| 公开面板 | 2 | 4 | 1 个用于监禁内容 |
+| 工作人员面板 | 1 | 4 | 1 个用于 [DISCON](./discon.md) 面板 |
+
+[验证码](./captcha.md)的面板不占用位置。
+
+## <BotIcon name="Info" />内容类型 {#content}
 
 每个公开面板可以包含以下一种或多种内容：
 
@@ -35,7 +45,7 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 - **处罚**：告诉成员如何通过 `/my-sanctions` 命令查看自己的个人处罚记录。
 - **举报**：向成员说明如何通过 `/report` 命令或上下文菜单（右键点击）举报用户或消息。
 
-## ⚙️ 功能 {#features}
+## <BotIcon name="Custom" />功能 {#features}
 
 除内容外，每个公开面板还可以启用交互功能：
 
@@ -49,22 +59,20 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 {/* TODO: Ajouter une capture d'écran de /display public */}
 
-## 📌 保留的位置 {#reserved-slot}
+## <BotIcon name="Pin" />保留的位置 {#reserved-slot}
 
 部分面板由其所属的模块管理，而不是由 `/display` 管理：
 
-- **监禁**：最后一个公开位置专为监禁内容保留。其频道只能在 `/settings` 的“**管理**”选项卡中，依次进入“**处罚**”和[监禁](./sanctions.mdx#jail)（“**修改频道**”）来设置。不过，您可以通过 `/display public` 为其添加内容和功能。
-- **验证码**：[验证码](./captcha.md)面板由验证码自身发布和移除（`/settings` 的“**新成员**”选项卡，“**验证码**”）。不能在 `/display` 中创建或删除它。
+- **监禁**：最后一个公开位置专为监禁内容保留。其频道只能在 <SettingsPath to={['管理', '处罚', '监禁']} /> 中通过“**修改频道**”设置（[了解监禁](./sanctions.mdx#jail)）。不过，您仍可以通过 `/display public` 为它添加内容和功能。
+- **验证码**：[验证码](./captcha.md)面板由验证码自身发布和移除（<SettingsPath to={['新成员', '验证码']} />）。不能在 `/display` 中创建或删除它。
 - **DISCON**：[DISCON](./discon.md#panel) 面板占用 `/display staff` 的保留位置。其频道只能通过 `/discon` 设置。
 
-## 🛡️ 工作人员面板 {#staff}
+## <BotIcon name="User" />工作人员面板 {#staff}
 
-`/display staff` 命令用于管理面向您团队的面板，这些面板应发布在仅限工作人员的频道中。
+`/display staff` 命令用于管理面向您团队的面板，应发布在仅限工作人员的频道中。您可以使用 1 个位置，使用 <PremiumTag /> 则为 4 个，另外还有 [DISCON](./discon.md) 的位置。
 
-使用命令：```/display staff```
-
-:::info
-**工作人员面板的上限：** 免费版 1 个位置，[Premium](/zh-CN/premium) 版 4 个位置，另有 1 个专为 [DISCON](./discon.md) 面板保留的位置。
+:::warning
+工作人员面板的按钮不会检查点击者的权限：**由频道的访问权限充当控制手段**。请仅将它们发布在仅限您团队的频道中。
 :::
 
 ### 工作人员专属内容 {#staff-content}
@@ -78,24 +86,32 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 **翻译**功能同样适用于工作人员面板。
 
-:::warning
-工作人员面板的按钮不会检查点击者的权限：**由频道的访问权限充当控制手段**。请仅将它们发布在仅限您团队的频道中。
-:::
+## <BotIcon name="Refresh" />更新面板 {#update}
 
-## 🔄 更新面板 {#update}
+当您更改机器人语言，或 RaidProtect 更新了面板内容时，会有标记提示哪些面板已不是最新。这时请在该位置的“...”菜单中选择“**更新**”。
 
-当您更改机器人的语言，或 RaidProtect 更新了面板内容时，会有标记提示哪些面板尚未更新。此时您可以在该位置的“...”菜单中选择“**更新**”来刷新面板。
-
-## ✏️ 编辑或删除面板 {#edit}
+## <BotIcon name="Settings" />修改或删除面板 {#edit}
 
 在 `/display public` 或 `/display staff` 菜单中，每个已占用的位置都有一个“...”菜单，可用于：
 
-- **编辑**：更改面板的频道、内容、功能或[不使用容器显示](#plain)的设置。
+- **修改**：更改面板的频道、内容、功能或[不使用容器显示](#plain)。
 - **删除**：从频道中移除面板并释放该位置。
 
 保留位置（监禁、DISCON）的频道需在其所属模块中修改。
 
 ## 常见问题 {#faq}
+
+### 如何在 Discord 上创建信息面板？
+
+执行 `/display public`，然后选择面板的频道、内容和功能。RaidProtect 会把它发布到该频道。需要“**管理服务器**”权限。
+
+### 如何去掉面板的边框和彩色条？
+
+创建或修改面板时勾选“**不使用容器显示**”。该设置只对这个面板有效。
+
+### 成员能用自己的语言阅读面板吗？
+
+可以，只要启用**翻译**功能。成员可以通过按钮把面板翻译成 Discord 支持的所有语言。
 
 ### `/display public` 与 `/display staff` 有什么区别？
 
@@ -103,7 +119,7 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 ### 我可以创建多少个面板？
 
-公开面板：免费版 2 个，Premium 版 4 个，另加监禁位置。工作人员面板：免费版 1 个，Premium 版 4 个，另加 DISCON 位置。
+公开面板：免费版 2 个，[Premium](/premium) 版 4 个，另加监禁位置。工作人员面板：免费版 1 个，Premium 版 4 个，另加 DISCON 位置。
 
 ### 为什么我无法删除验证码或 DISCON 的面板？
 

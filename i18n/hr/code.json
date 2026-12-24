@@ -9220,7 +9220,7 @@
     "message": "Uloga za spominjanje"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokira poruke koje sadrže poveznicu, osim one na vaše dopuštene domene. GIF iz birača računa se kao poveznica: dopustite `tenor.com` da GIF-ovi prođu."
+    "message": "Blokira poruke koje sadrže poveznicu, osim one na vaše dopuštene domene i odabrane stranice za GIF."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord odbija svaku poruku koja sadrži poveznicu, osim one na vaše dopuštene domene. To je pravilo „Poveznice“ za poruke."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 tjedan"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 tjedna"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 tjedna"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 mjesec"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 mjeseca"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 mjeseca"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 mjeseci"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 godina"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 sati"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dana"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 stupnja"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Politike moderacije"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Što RaidProtect radi kad se članu nakupe sankcije."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalacija sankcija"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Računaju se sankcije tima, RaidProtecta i AutoModa. Sankcije koje primjenjuje stupanj ne računaju se."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Razdoblje brojanja"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Nakon tog roka sankcija se više ne računa. Ni ukinuta sankcija se ne računa."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Stupnjevi"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Stupanj se primjenjuje jednom, kad član dosegne njegov broj sankcija. Nakon toga je na redu sljedeći stupanj."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Stupnjevi koje predlaže RaidProtect: izmijenite ih ili uklonite. Ništa se ne primjenjuje dok je eskalacija isključena."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Dodaj stupanj"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Uredite ili uklonite stupanj"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Kad član dosegne ovaj broj sankcija tijekom razdoblja brojanja, RaidProtect mu primjenjuje sankciju ovog stupnja, samo jednom. Ako je istodobno dosegnuto više stupnjeva, primjenjuje se samo najteži."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Vrsta sankcije koja se broji, izrečena od tima, RaidProtecta ili AutoModa."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Koliko takvih sankcija član mora primiti da dosegne stupanj."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Što RaidProtect primjenjuje kad se stupanj dosegne, zatim trajanje ako ga sankcija ima."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Računaju se samo sankcije primljene tijekom ovog razdoblja."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Razdoblje poslužitelja (1 mjesec)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Do 1 sata. Duže privremeno isključivanje računa se kao mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "I privremena isključivanja dulja od 1 sata, koja idu putem uloge Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Spremi"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Uredi stupanj"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sankcija koja se broji"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Broj sankcija"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Sankcija koja se primjenjuje"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Trajanje sankcije"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Ukloni"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Iznad 1 sata ide putem uloge Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Dopuštene stranice za GIF-ove i slike"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF odabran u Discordu poveznica je na jednu od ovih stranica: ako je isključena, GIF se blokira."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Nijedna: GIF-ovi se blokiraju"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Dobro došli {user.mention} na **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Pozivnice su zatvorene, a računi iz vala se izbacuju. Za isključivanje upotrijebite naredbu"
+  },
+  "featureCard.experiment": {
+    "message": "Eksperiment"
+  },
+  "featureCard.cta": {
+    "message": "Pogledaj funkciju"
+  },
+  "faq.expandAll": {
+    "message": "Proširi sve"
+  },
+  "command.permission": {
+    "message": "Potrebna dozvola:"
+  },
+  "command.open": {
+    "message": "Kliknite za detalje"
+  },
+  "sanctionColors.permanent": {
+    "message": "Trajna"
+  },
+  "sanctionColors.temporary": {
+    "message": "Privremena"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Jednokratna"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sankcija ukinuta"
+  },
+  "sanctionColors.mass": {
+    "message": "Masovna radnja"
+  },
+  "inBrief.title": {
+    "message": "Ukratko"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tri filtra koje Discord sam primjenjuje prije slanja poruke, a podešavate ih iz RaidProtecta. Discord dopušta samo jedan od svakog po poslužitelju."
   }
 }

@@ -1,37 +1,51 @@
 ---
-title: Zálohy
+title: "Záloha Discord serveru: vytvoření a obnova"
+sidebar_label: Zálohy
 description: "Zálohujte svůj server Discord s RaidProtectem (kanály, role, oprávnění, nastavení, emoji), obnovte ho po nájezdu a vraťte změny jednoho člena na pár kliknutí."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Nájezd, napadený účet někoho z týmu nebo chybný krok? S `/backup` vrátíte server do původního stavu, aniž byste všechno dělali znovu ručně.
+Raid, napadený účet týmu nebo omyl? Se zálohou RaidProtectu vrátíte svůj Discord server do původního stavu, aniž byste museli všechno předělávat ručně.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**K čemu to je:** získat zpět kanály, role a jejich oprávnění po raidu nebo po chybě.
+- <BotIcon name="Time" />**Výchozí stav:** automatická záloha vám umožní vrátit se o 2 dny. Začne fungovat prvním `/backup`.
+- <BotIcon name="Settings" />**Kde ji najít:** `/backup`, nebo <SettingsPath to={['Nástroje', 'Zálohy']} />
+
+</InBrief>
 
 | Vaše situace | Co udělat |
 | --- | --- |
-| Člen všechno rozbil, nebo byl omylem smazán kanál | [Vrátit změny](#undo): vrátí se jen ty, které si vyberete. |
-| Zasažen je celý server | [Obnovit zálohu](#restore): server se vrátí do stavu z určitého dne. |
+| Člen všechno rozbil, nebo byl omylem smazán kanál | [Vrátit změny](#undo): zruší se jen ty změny, které vyberete. |
+| Postižený je celý server | [Obnovit zálohu](#restore): server se vrátí do stavu z konkrétního dne. |
 | Chystáte velkou změnu | [Vytvořte zálohu](#create), než začnete. |
 
-## ❓ Jak to funguje? {#working}
+## <BotIcon name="Info" />Jak to funguje? {#working}
 
 RaidProtect pro vás uchovává dvě věci:
 
-- **Stav serveru** před 2 dny: je to [automatická záloha](#automatic). Začíná vaším prvním `/backup`.
-- **Každou změnu provedenou od té doby**, s autorem a datem: díky tomu můžete [vracet změny](#undo). Není třeba nic zapínat.
+- **Stav serveru** před 2 dnů: je to [automatická záloha](#automatic). Začne fungovat prvním `/backup`.
+- **Každou změnu od té doby** s jejím autorem a datem: díky tomu můžete [vrátit změny](#undo). Nic se nemusí zapínat.
 
-Můžete přidat vlastní zálohy. RaidProtect nikdy nic neobnovuje sám: **náhled** ukáže, co se změní, a nic se nehne, dokud nepotvrdíte.
+Můžete přidat vlastní zálohy. RaidProtect nikdy nic neobnovuje sám: **náhled** ukáže, co se změní, a nic se nepohne, dokud to nepotvrdíte.
 
-Všechno probíhá v `/backup` nebo v `/settings` > Nástroje > Zálohy. Klikejte na tlačítka a vyzkoušejte si to:
+<Command name="/backup" />
+
+Všechno se děje v tomto příkazu. Kliknutím na tlačítka si ho vyzkoušejte:
 
 <Settings start="backup" />
 
-## 💾 Vytvoření zálohy {#create}
+## <BotIcon name="Backup" />Vytvoření zálohy {#create}
 
 1. V `/backup` klikněte na „**Vytvořit**“.
 2. Zadejte název a odešlete.
 
-Uchovává se, dokud ji nesmažete. Máte nárok na **1 zálohu**, nebo na **5** s <PremiumTag />
+Uchovává se, dokud ji nesmažete. Máte nárok na **1 zálohu**, nebo na **5** s <PremiumTag />.
 
 | Uloženo | Neuloženo |
 | --- | --- |
@@ -44,11 +58,11 @@ Uchovává se, dokud ji nesmažete. Máte nárok na **1 zálohu**, nebo na **5**
 
 Klikněte na „**Otevřít**“ a uvidíte, co záloha obsahuje a co se na serveru od té doby změnilo. Nabídka „**…**“ umožňuje zálohu přejmenovat nebo smazat.
 
-## 🕒 Automatická záloha {#automatic}
+## <BotIcon name="Time" />Automatická záloha {#automatic}
 
 Je jedna na server. Posouvá se každý den, abyste měli vždy po ruce čerstvý stav, i když jste nikdy žádnou zálohu nevytvořili.
 
-**Otevřete `/backup` jednou už teď**: tím se spustí.
+**Otevřete `/backup` hned teď jednou**: tím se spustí.
 
 | | Bez Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect načítá váš server, hned po prvním otevření `/backup`. Chvíl
 
 </details>
 
-## ⏪ Vrácení změn {#undo}
+## <BotIcon name="Rollback" />Vrácení změn {#undo}
 
 Vrácení změn vrátí **jen ty změny, které si vyberete**. Zbytek serveru se nehne.
 
@@ -83,11 +97,11 @@ Vrácení změn vrátí **jen ty změny, které si vyberete**. Zbytek serveru se
 2. V „**Filtrovat podle člena**“ vyberte jeho účet.
 3. V „**Filtrovat podle období**“ uveďte, kdy všechno začalo.
 
-Všechno, co od té doby změnil, je už zaškrtnuté: stačí zkontrolovat náhled.
+Všechno, co od té doby změnil, je už zaškrtnuté: zbývá jen zkontrolovat náhled.
 
 ### Filtry {#undo-filters}
 
-Tři filtry se kombinují. Pro přesné období klikněte na „**Vybrat data…**“ a jednoduše napište `14/12 18:00` nebo `2026-12-14 18:00`.
+Tři filtry se kombinují. Pro přesné období klikněte na „**Vybrat data…**“ a napište například `14/12 18:00` nebo `2026-12-14 18:00`.
 
 Jedno vrácení změn vrátí **nejvýše 500 změn**. Pokud je jich víc, spusťte druhé, nebo [obnovte zálohu](#restore).
 
@@ -108,11 +122,11 @@ Znovu vytvořený kanál se vrátí **bez zpráv**. Znovu vytvořený webhook zm
 <details>
 <summary>Zaškrtnutá změna v náhledu chybí?</summary>
 
-Náhled říká, kolik změn zůstalo stranou a proč:
+Náhled uvádí, kolik změn se vynechává a proč:
 
-- server je už jako předtím;
+- server je už ve stavu jako dřív;
 - upravený kanál nebo role už neexistuje: zaškrtněte také jeho smazání, abyste ho získali zpět;
-- role je nad rolí RaidProtectu: zvyšte roli RaidProtectu a klikněte na „**Obnovit**“;
+- role je nad rolí RaidProtectu: posuňte roli RaidProtectu výš a klikněte na „**Aktualizovat**“;
 - chybí informace, aby se změna dala vrátit.
 
 </details>
@@ -120,11 +134,11 @@ Náhled říká, kolik změn zůstalo stranou a proč:
 <details>
 <summary>Seznam změn je prázdný?</summary>
 
-RaidProtect čte změny z protokolu auditu Discordu: potřebuje oprávnění „**Zobrazit protokol auditu**“. Nemusíte zapínat [logy](./logs.md).
+RaidProtect čte změny v protokolu auditu Discordu: potřebuje oprávnění „**Zobrazit protokol auditu**“. [Logy](./logs.md) zapínat nemusíte.
 
 </details>
 
-## ♻️ Obnovení zálohy {#restore}
+## <BotIcon name="Refresh" />Obnova zálohy {#restore}
 
 1. V `/backup` klikněte na „**Otevřít**“ vedle zálohy a poté na „**Obnovit**“.
 2. Vyberte [režim](#modes).
@@ -136,11 +150,11 @@ RaidProtect čte změny z protokolu auditu Discordu: potřebuje oprávnění „
 
 | Režim | Vytvoří, co chybí | Vrátí, co se změnilo | Smaže, co je nové |
 | --- | :---: | :---: | :---: |
-| **Znovu vytvořit, co chybí** | ✅ | ❌ | ❌ |
-| **Znovu vytvořit a obnovit** | ✅ | ✅ | ❌ |
-| **Nahradit server** | ✅ | ✅ | ✅ |
+| **Znovu vytvořit, co chybí** | Ano | Ne | Ne |
+| **Znovu vytvořit a obnovit** | Ano | Ano | Ne |
+| **Nahradit server** | Ano | Ano | Ano |
 
-Když si nejste jistí, zůstaňte u „**Znovu vytvořit a obnovit**“: nic se nemaže.
+Máte-li pochybnosti, ponechte „**Znovu vytvořit a obnovit**“: nic se nesmaže.
 
 :::danger
 „**Nahradit server**“ nejde vrátit. Smazaný kanál přijde o zprávy a smazaná role se členům odebere. RaidProtect proto před začátkem chce, abyste přepsali název serveru.
@@ -159,7 +173,7 @@ V náhledu nabídka „**Položky**“ umožňuje vybrat jen některé role, kan
 | Role je nad vaší | Požádejte vlastníka, nebo člena umístěného výš. |
 | RaidProtect nemá oprávnění, které má znovu přidělit | Dejte ho roli RaidProtectu. |
 | Kanál nastavuje „**Spravovat oprávnění**“ | Dejte RaidProtectu oprávnění „**Administrátor**“: Discord to vyžaduje. |
-| Jde o roli bota nebo boostů | Nic: jen Discord ji může znovu vytvořit. |
+| Jde o roli bota nebo boostů | Nic: znovu ji může vytvořit jen Discord. |
 
 RaidProtect nikdy nemaže vlastní role, ani kanál s pravidly a kanál s aktualitami komunitního serveru.
 
@@ -168,7 +182,7 @@ RaidProtect nikdy nemaže vlastní role, ani kanál s pravidly a kanál s aktual
 <details>
 <summary>Náhled mluví o nebezpečných oprávněních?</summary>
 
-Role dostane citlivá oprávnění, někdy dokonce **všichni členové serveru** (@everyone). Pokračujte, jen pokud víte, odkud pocházejí.
+Role dostane citlivá oprávnění, někdy dokonce **všichni členové serveru** (`@everyone`). Pokračujte, jen pokud víte, odkud pocházejí.
 
 </details>
 
@@ -179,14 +193,14 @@ RaidProtect obrázky nekopíruje. Vrátí se, dokud Discord uchovává původní
 
 </details>
 
-## ⏳ Během operace {#progress}
+## <BotIcon name="Activity" />Během operace {#progress}
 
-RaidProtect provádí změny jednu po druhé. Zprávu můžete zavřít: všechno pokračuje a souhrn dorazí do [logů RaidProtectu](./moderation.mdx#logs). Můžete také zrušit, ale co už je hotové, zůstane.
+RaidProtect provádí změny jednu po druhé. Zprávu můžete zavřít: všechno pokračuje a shrnutí dorazí do [logů RaidProtectu](./moderation.mdx#logs). Operaci můžete také zrušit, ale co už je hotové, zůstane.
 
 <details>
 <summary>Proč to nezačne hned?</summary>
 
-Na serveru běží vždy jen jedna operace a fronta je sdílená mezi všemi servery. Server, který už za hodinu provedl hodně změn, také chvíli čeká: obrazovka uvádí čas startu a všechno se spustí bez vás. Servery [Premium](/cs/premium) předbíhají ostatní a jsou rychlejší.
+Na serveru běží vždy jen jedna operace a fronta je sdílená všemi servery. Server, který udělal za hodinu už hodně změn, také chvíli počká: obrazovka uvádí čas zahájení a všechno se spustí i bez vás. Servery [Premium](/premium) jdou před ostatními a jsou rychlejší.
 
 </details>
 
@@ -199,9 +213,9 @@ Výsledek uvádí důvod každého selhání. Opravte, co brání, a znovu spus�
 
 ### Vaše nastavení RaidProtectu se přizpůsobí {#rewire}
 
-Smazaný a znovu vytvořený kanál logů nebo role jailu? RaidProtect použije novou verzi, bez ničeho k nastavování. Jediná výjimka: pokud kanál [captchy](./captcha.md) zmizel, zapněte captchu znovu v `/settings`.
+Smazali jste a znovu vytvořili kanál logů nebo roli jailu? RaidProtect použije novou verzi, nic nemusíte nastavovat. Jediná výjimka: pokud zmizel kanál [captchy](./captcha.md), zapněte captchu znovu v `/settings`.
 
-## 🔐 Kdo může obnovovat? {#access}
+## <BotIcon name="Key" />Kdo může obnovovat? {#access}
 
 Ve výchozím stavu může obnovovat, vracet změny nebo mazat zálohu **jen vlastník serveru**. Může to povolit všem správcům v `/backup` > „**Kdo může obnovovat**“.
 
@@ -211,6 +225,28 @@ Správci mohou zálohu vždy vytvořit a vidět seznam změn.
 Napadený účet správce by mohl nahradit celý server. Obnovu otevřete, jen pokud důvěřujete každému správci.
 :::
 
-## 📜 Historie {#history}
+## <BotIcon name="AuditLogs" />Historie {#history}
 
-Tlačítko „**Historie**“ v `/backup` ukazuje posledních 10 obnov a vrácení změn: kdo, kdy a výsledek. [Logy serveru](./logs.md) zaznamenávají také každou vytvořenou nebo smazanou zálohu.
+Tlačítko „**Historie**“ v `/backup` ukáže posledních 10 obnov a vrácení změn: kdo, kdy a s jakým výsledkem. [Logy serveru](./logs.md) zaznamenávají také každou vytvořenou nebo smazanou zálohu.
+
+## Často kladené otázky {#faq}
+
+### Jak získat zpět smazaný kanál na Discordu?
+
+Zadejte `/backup` a otevřete „**Automatická záloha**“. Klikněte na „**Zobrazit změny**“, zaškrtněte smazání kanálu, zkontrolujte náhled a klikněte na „**Vrátit změny**“. Kanál se znovu vytvoří s oprávněními, ale bez zpráv. Vrátit se můžete o 2 dny, s [Premiem](/premium) o 30. Ve výchozím stavu to může udělat [jen vlastník serveru](#access).
+
+### Dají se získat zprávy smazaného kanálu na Discordu?
+
+Ne. Záloha obsahuje kanály, role, oprávnění a nastavení serveru, nikdy zprávy. Znovu vytvořený kanál se vrátí prázdný.
+
+### Jak vytvořit zálohu Discord serveru?
+
+Zadejte `/backup`, klikněte na „**Vytvořit**“, pojmenujte zálohu a odešlete. Uchovává se, dokud ji nesmažete. RaidProtect navíc každý den aktualizuje automatickou zálohu, jakmile jste jednou otevřeli `/backup`.
+
+### Co dělat, když byl napaden účet člena týmu?
+
+Nejdřív členovi odeberte oprávnění, nebo ho zabanujte. V `/backup` pak otevřete „**Automatická záloha**“ a vyfiltrujte změny podle tohoto člena: můžete [vrátit všechno, co změnil](#undo-member), aniž byste se dotkli zbytku serveru.
+
+### Je záloha serveru zdarma?
+
+Ano. Máte nárok na 1 zálohu vytvořenou vámi navíc k automatické záloze, která sahá 2 dny zpět. S [Premiem](/premium) získáte 5 záloh a 30 dní a vaše operace jdou ve frontě před ostatními.

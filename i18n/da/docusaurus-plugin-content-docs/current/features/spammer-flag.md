@@ -1,33 +1,44 @@
 ---
-title: Konti markeret af Discord
-description: "RaidProtect sanktionerer konti, som Discord markerer som spammere eller med usædvanlig DM-aktivitet: karantæne, udsmidning eller bandlysning, så snart kontoen ankommer."
+title: "Spammerkonti på Discord: bloker dem ved ankomsten"
+sidebar_label: Konti markeret af Discord
+description: "Sæt i karantæne, smid ud eller bandlys de konti, som Discord markerer som spammere, så snart de tilmelder sig din Discord-server."
 ---
 
-Discord markerer visse konti som spammere, men lader dem stadig tilslutte sig servere. RaidProtects funktion **Konti markeret af Discord**, som er forbeholdt [Premium](/da/premium)-servere, anvender en sanktion på disse konti: når de ankommer, og så snart et medlem, der allerede er på serveren, bliver markeret.
+Discord markerer visse konti som spammere, men lader dem tilmelde sig servere. Med funktionen **Konti markeret af Discord** giver RaidProtect disse konti en sanktion: når de kommer, og så snart et medlem, der allerede er på serveren, bliver markeret.
 
 <PremiumCard only />
 
-## ❓ Sådan fungerer det {#working}
+<InBrief>
 
-RaidProtect læser de markeringer, som Discord gør synlige, uden en ekstra forespørgsel. Der findes to markeringer, hver med sin egen sanktion:
+- <BotIcon name="Warning" />**Hvad den bruges til:** at holde spammerkonti, som Discord allerede kender, væk, før de generer dine medlemmer.
+- <BotIcon name="Sanctions" />**Som standard:** når funktionen er aktiveret, sættes en markeret konto i karantæne.
+- <BotIcon name="Settings" />**Hvor du indstiller den:** <SettingsPath to={['Ankomster', 'Konti markeret af Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Hvordan opdager RaidProtect de markerede konti? {#working}
+
+Discord sætter selv en markering på disse konti. RaidProtect læser de markeringer, som Discord gør synlige, uden ekstra forespørgsler. Der findes to, og du vælger en sanktion til hver:
 
 | Markering | Hvad det er | Varighed |
 |---|---|---|
 | »**Konto markeret som spammer**« | Discord skjuler kontoens beskeder bag en advarsel. | Markeringen består, indtil Discord fjerner den. |
 | »**Usædvanlig DM-aktivitet**« | Kontoen sender private beskeder i massevis. | Discord fjerner den selv, ofte efter få timer. |
 
-:::info Kun beta
-Markeringen »**Usædvanlig DM-aktivitet**« findes kun i betaversionen af RaidProtect.
-:::
+<ExperimentCard title="Usædvanlig DM-aktivitet">
 
-## 🛠️ Opsætning {#config}
+Denne markering er et eksperiment, som kun er tilgængeligt i betaversionen af RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Indstil sanktionerne {#config}
 
 1. Brug [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Ankomster**«.
 3. Klik på »**Indstil**« ud for »**Konti markeret af Discord**«.
 4. Aktivér funktionen, og vælg derefter sanktionen for hver markering.
 
-Det er forbeholdt Premium-servere at handle på markerede konti: uden Premium kan skærmen stadig ses, men der anvendes ingen sanktion.
+Uden Premium kan skærmen stadig ses, men ingen sanktion anvendes.
 
 ### Sanktionerne {#actions}
 
@@ -49,9 +60,29 @@ Sanktionerne vises i [`/sanctions`](./sanctions.mdx#search) med moderatoren »**
 - **bots**;
 - **teamet**: medlemmer med tilladelsen »**Administrer server**« eller »**Administrer beskeder**« (administratorer er også dækket).
 
-RaidProtects rolle skal være **over** medlemmets højeste rolle, og RaidProtect skal have den tilsvarende tilladelse (»**Administrer roller**«, »**Smid medlemmer ud**« eller »**Bandlys medlemmer**«). Ellers anvendes sanktionen ikke.
+### Nødvendige tilladelser {#permissions}
+
+RaidProtects rolle skal stå **over** medlemmets højeste rolle, og RaidProtect skal have den tilladelse, der svarer til sanktionen. Ellers anvendes sanktionen ikke.
+
+| Sanktion | RaidProtects tilladelse |
+|---|---|
+| Karantæne | »**Administrer roller**« |
+| Udsmidning | »**Smid medlemmer ud**« |
+| Bandlysning | »**Bandlys medlemmer**« |
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvordan blokerer man spammerkonti på Discord?
+
+Med en [Premium](/premium)-server skal du aktivere »**Konti markeret af Discord**« under fanen »**Ankomster**« i `/settings` og derefter vælge karantæne, udsmidning eller bandlysning. Sanktionen anvendes, så snart kontoen kommer. For medlemmer, der spammer uden at være markeret af Discord, skal du bruge [anti-spam](./anti-spam.mdx).
+
+### Hvorfor markerer Discord en konto som spammer?
+
+Det er Discord, der afgør det, ikke RaidProtect. En konto markeret som spammer får sine beskeder skjult bag en advarsel. Markeringen »**Usædvanlig DM-aktivitet**« rammer konti, der sender private beskeder i massevis.
+
+### Kan RaidProtect fjerne en spammarkering?
+
+Nej, kun Discord kan fjerne den. RaidProtect ophæver karantænen, når markeringen forsvinder.
 
 ### Hvorfor bliver et markeret medlem ikke sanktioneret?
 

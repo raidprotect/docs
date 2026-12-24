@@ -3461,7 +3461,7 @@
     "message": "Aplikacje"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Otwórz ModView"
+    "message": "Open Modview"
   },
   "mockup.raidmode.joined": {
     "message": "dołączył(a) do serwera."
@@ -9220,7 +9220,7 @@
     "message": "Rola do oznaczenia"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokuje wiadomości z linkiem, z wyjątkiem linków do Twoich dozwolonych domen. GIF z selektora liczy się jako link: zezwól na `tenor.com`, aby GIF-y przechodziły."
+    "message": "Blokuje wiadomości z linkiem, z wyjątkiem linków do Twoich dozwolonych domen i zaznaczonych stron z GIF-ami."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord odrzuca każdą wiadomość z linkiem, z wyjątkiem linków do Twoich dozwolonych domen. To reguła „Linki” dla wiadomości."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 tyg."
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 tyg."
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 tyg."
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 mies."
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 mies."
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 mies."
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 mies."
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 r."
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 godz."
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dn."
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 progi"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Zasady moderacji"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Co robi RaidProtect, gdy członek zbiera kolejne kary."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalacja kar"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Liczą się kary od zespołu, RaidProtect i Automoda. Kary nakładane przez próg się nie liczą."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Okres liczenia kar"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Po tym czasie kara przestaje się liczyć. Cofnięta kara też się nie liczy."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Progi"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Próg działa jednorazowo, gdy członek osiągnie ustaloną dla niego liczbę kar. Dalej obowiązuje następny próg."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Progi zaproponowane przez RaidProtect: zmień je lub usuń. Nic nie działa, dopóki eskalacja jest wyłączona."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Dodaj próg"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Edytuj lub usuń próg"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Gdy członek osiągnie tę liczbę kar w okresie liczenia, RaidProtect nakłada na niego karę z tego progu, tylko raz. Jeśli osiągnięto kilka progów naraz, działa tylko najcięższy."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Typ kary do liczenia: nałożonej przez zespół, RaidProtect lub Automoda."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Ile takich kar członek musi otrzymać, aby osiągnąć próg."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Co RaidProtect nakłada po osiągnięciu progu, a potem czas trwania, jeśli kara go ma."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Liczą się tylko kary otrzymane w tym okresie."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Okres serwera (1 mies.)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Do 1 godziny. Dłuższy timeout liczy się jako mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Oraz timeouty dłuższe niż 1 godzina, działające przez rolę Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Zapisz"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Edytuj próg"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Liczona kara"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Liczba kar"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Nakładana kara"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Czas trwania kary"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Usuń"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Powyżej 1 godziny działa przez rolę Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Dozwolone strony z GIF-ami i obrazami"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF wybrany w Discordzie to link do jednej z tych stron: po odznaczeniu strony jest blokowany."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Żadna: GIF-y są blokowane"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Zaproszenia są zamknięte, a konta z tej fali są wyrzucane. Aby go wyłączyć, użyj komendy"
+  },
+  "featureCard.experiment": {
+    "message": "Eksperyment"
+  },
+  "featureCard.cta": {
+    "message": "Zobacz funkcję"
+  },
+  "faq.expandAll": {
+    "message": "Rozwiń wszystko"
+  },
+  "command.permission": {
+    "message": "Wymagane uprawnienie:"
+  },
+  "command.open": {
+    "message": "Kliknij, aby zobaczyć szczegóły"
+  },
+  "sanctionColors.permanent": {
+    "message": "Stała"
+  },
+  "sanctionColors.temporary": {
+    "message": "Tymczasowa"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Jednorazowa"
+  },
+  "sanctionColors.lifted": {
+    "message": "Kara cofnięta"
+  },
+  "sanctionColors.mass": {
+    "message": "Działanie masowe"
+  },
+  "inBrief.title": {
+    "message": "W skrócie"
+  },
+  "mockup.v2.native.description": {
+    "message": "Trzy filtry, które Discord stosuje sam, przed wysłaniem wiadomości, ustawiane z poziomu RaidProtect. Discord pozwala na tylko jeden każdego rodzaju na serwer."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Witaj {user.mention} na **{server.name}**! 🎉"
   }
 }

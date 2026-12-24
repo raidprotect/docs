@@ -1,44 +1,49 @@
 ---
-title: Captcha (Doğrulama)
-description: "RaidProtect'in captcha'sı selfbotları ve baskınları engeller: her yeni üye, Discord sunucunuza erişmeden önce insan olduğunu kanıtlamak zorundadır."
+title: "Discord captcha: yeni üyeleri doğrulama"
+sidebar_label: Captcha (Doğrulama)
+description: "Discord sunucunuzun girişine captcha ekleyin: her yeni üye insan olduğunu kanıtlar, raidler ve selfbotlar dışarıda kalır."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raidler](/learn/discord-raid) ve [selfbotlar](/learn/self-bot) Discord sunucunuza otomatik hesaplar sokar. RaidProtect'in **captcha**'sı onları girişte durdurur: her yeni üye, kanallarınıza erişmeden önce küçük bir bulmaca çözmek zorundadır. İsteğe bağlıdır ve ne zaman uygulanacağını siz seçersiniz: her katılımda, yalnızca bir raid sırasında ya da şüpheli hesaplar için de.
+
 <CaptchaMockup />
 
-RaidProtect'in **captcha**'sı, her yeni üyeden Discord sunucunuza erişmeden önce küçük bir bulmaca çözmesini ister; böylece insan olmayan hesapları eleyerek [selfbotları](/tr/learn/self-bot) ve [baskınları](/tr/learn/discord-raid) engeller.
+<InBrief>
 
-RaidProtect'in en popüler özelliklerinden biridir ve tamamen isteğe bağlı kalır. Ne zaman uygulanacağını siz seçersiniz: her katılımda, yalnızca bir baskın sırasında veya şüpheli hesaplar için de.
+- <BotIcon name="CaptchaWhite" />**Ne işe yarar:** insanların girmesine izin vermek, otomatik hesapları ilk mesajlarından önce engellemek.
+- <BotIcon name="Time" />**Varsayılan:** etkinleştirildiğinde her katılımda uygulanır; 3 deneme hakkı ve bulmacayı çözmek için 30 saniye vardır.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Katılımlar', 'Captcha']} />
 
-:::tip Neden bir captcha?
-Bir baskın neredeyse her zaman seri olarak oluşturulan ve hepsi birkaç saniye içinde katılan tek kullanımlık hesaplara dayanır. Bir insan küçük bir bulmacayı zahmetsizce çözer; bir betik bunu başaramaz ya da fark edilir. Böylece captcha bu hesapları tek bir mesaj bile yazamadan **önce** durdurur.
-:::
+</InBrief>
 
-## ❓ Captcha nasıl çalışır {#working}
+## <BotIcon name="CaptchaWhite" />Captcha nasıl çalışır? {#working}
 
-Captcha, bir **@Doğrulanmamış** rolüne ve bir **#doğrulama** kanalına dayanır. Bir kullanıcı sunucunuza katıldığında:
-- **Beklemeye alma:** ona, erişimini yalnızca **#doğrulama** kanalıyla sınırlayan **@Doğrulanmamış** rolünü veririz. Kullanıcı orada etiketlenir, ardından etiket silinir: böylece kanalı bulur.
-- **Sınav:** kanalda “**Doğrulama sistemi**” mesajının “**Doğrula**” düğmesine tıklar ve Discord'dan çıkmadan [RaidProtect Activity](#activity) içinde bir bulmaca çözer. [Discord içinde tuş takımını](#keypad) seçtiyseniz bunun yerine bir görselde gösterilen kodu yazar.
-- **Başarı:** **@Doğrulanmamış** rolü kaldırılır ve üye sunucuya erişir. [Otomatik rolleri](./onboarding.md#autorole) ve [karşılama mesajı](./onboarding.md#welcome-message) o anda gönderilir.
-- **Başarısızlık:** denemelerini tükettiğinde, ayarınıza göre atılır, jail'e alınır veya yeniden denemeden önce birkaç dakika engellenir. Tükenen her deneme döngüsü, üye sunucudan ayrılsa bile (başarısız bir denemeden sonra ayrılması dahil) üyenin üzerine not edilir: [24 saat içinde ikinci bir başarısızlık](#lock) captcha'yı 24 saatliğine kilitler.
-- **Loglar:** her katılım, hesabın oluşturulma tarihiyle birlikte log kanalına kaydedilir; ayrıca başarılar, başarısızlıklar ve süresi dolan zaman aşımları da kaydedilir. Bir başarının logu, geçilen sınavı (“**Activity bulmacası**”, “**Discord içinde tuş takımı**” veya “**Girilen kod**”) ve harcanan süreyi belirtir.
-- **Tanı:** RaidProtect izin sorunlarını, kanalın Discord [Karşılama Sürecindeki](../guides/onboarding.md) görünürlüğü sorunlarını ve **@Doğrulanmamış** rolünün sızıntılarını kendiliğinden tespit eder ve bunları düzeltmeyi önerir.
+Bir raid neredeyse her zaman seri üretilmiş, hepsi birkaç saniye içinde katılan tek kullanımlık hesaplara dayanır. Bir insan küçük bir bulmacayı zahmetsizce çözer; bir betik çözemez ya da fark edilir. Captcha bu hesapları tek bir mesaj yazmalarından **önce** durdurur.
 
-“**Doğrulama sistemi**” mesajı tüm gelenler için yerinde kalır: tek bir mesaj, hep aynı mesaj ve kimse **#doğrulama** kanalına yazamaz. “**Translate**” düğmesi onu üyenin diline çevirir. Mesaj silinirse RaidProtect onu bir sonraki katılımda, Captcha ekranı açıldığında veya `/display` ile kendiliğinden yeniden gönderir.
+**@Doğrulanmamış** rolüne ve **#doğrulama** kanalına dayanır. Bir kullanıcı sunucunuza katıldığında:
 
-:::info
-**Varsayılan olarak atma yok.** Yeni bir captcha, onu çözmeyen üyeleri atmaz: doğrulanana kadar sunucuda erişimsiz kalırlar. Bir [atmadan önceki süre](#timeout) ayarlayabilirsiniz.
-:::
+1. **Girişte bekler.** Ona **@Doğrulanmamış** rolünü veririz; bu rol erişimini yalnızca **#doğrulama** kanalıyla sınırlar. Kanalda anılır, ardından anma silinir: böylece kanalı bulur.
+2. **Sınavı geçer.** “**Doğrula**” düğmesine, “**Doğrulama sistemi**” mesajında tıklar ve Discord'dan çıkmadan [RaidProtect Activity](#activity) içinde bir bulmaca çözer. [Discord içinde tuş takımını](#keypad) seçtiyseniz bunun yerine bir görselde gösterilen kodu yazar.
+3. **Başarırsa girer.** **@Doğrulanmamış** rolü kaldırılır ve üye sunucuya erişir. Tam bu sırada [otomatik rollerini](./onboarding.md#autorole) ve [karşılama mesajını](./onboarding.md#welcome-message) alır.
+4. **Hakları biterse yaptırım uygulanır.** [Ayarınıza](#difficulty) göre atılır, jail'e alınır ya da yeniden denemeden önce birkaç dakika engellenir. [24 saat içinde ikinci bir başarısızlık](#lock) captcha'yı 24 saat kilitler.
+
+**Captcha'yı denemeyen bir üye varsayılan olarak atılmaz.** Doğrulanana kadar sunucuda, erişimi olmadan kalır. Bir [atılma öncesi süre](#timeout) ayarlayabilirsiniz.
+
+**“Doğrulama sistemi” mesajı** tüm yeni gelenler için aynıdır ve **#doğrulama** kanalına kimse yazamaz. “**Translate**” düğmesi mesajı üyenin diline çevirir. Mesaj silinirse RaidProtect bir sonraki katılımda, Captcha ekranı açıldığında ya da `/display` ile kendiliğinden yeniden gönderir.
+
+**Loglarda** her katılım, hesabın oluşturulma tarihiyle birlikte kaydedilir; başarılar, başarısızlıklar ve süresi dolan denemeler de. Başarı logu, geçilen sınavı (“**Activity bulmacası**”, “**Discord içinde tuş takımı**” ya da “**Girilen kod**”) ve harcanan süreyi belirtir.
+
 :::warning
-**İzinlerin yönetimi:** **@Doğrulanmamış** rolünün izinleri RaidProtect tarafından otomatik olarak yapılandırılır. Rolü ve kanalı yeniden adlandırabilirsiniz ama silmeyin. RaidProtect'in `KICK_MEMBERS` ve `MANAGE_ROLES` izinlerine ihtiyacı vardır ve **@Doğrulanmamış** rolünün üstünde yer almalıdır.
+RaidProtect, **@Doğrulanmamış** rolünün izinlerini kendisi yapılandırır. Rolü ve kanalı yeniden adlandırabilirsiniz, ancak silmeyin. RaidProtect'in `KICK_MEMBERS` ve `MANAGE_ROLES` izinlerine ihtiyacı vardır ve **@Doğrulanmamış** rolünün üzerinde olmalıdır.
 :::
 
 ### Activity'deki bulmaca {#activity}
 
-“**Doğrula**” düğmesi **RaidProtect Activity**'yi açar: üye, bilgisayarda da mobilde de, sunucunuzun renklerinde ve [Karşılama Sürecinizdeki](../guides/onboarding.md) kanal bağlantılarıyla küçük bir bulmacayı doğrudan Discord içinde çözer. Simgesi olan bir [Premium](/tr/premium) sunucuda, RaidProtect logosunun yerine bu simge gösterilir. Doğrulandıktan sonra orada [karşılama kartını](./onboarding.md#welcome-message) keşfeder.
+“**Doğrula**” düğmesi **RaidProtect Activity**'yi açar: üye, bilgisayarda da mobilde de, sunucunuzun renklerinde ve [Karşılama Sürecinizdeki](../guides/onboarding.md) kanal bağlantılarıyla küçük bir bulmacayı doğrudan Discord içinde çözer. Simgesi olan bir [Premium](/premium) sunucuda, RaidProtect logosunun yerine bu simge gösterilir. Doğrulandıktan sonra orada [karşılama kartını](./onboarding.md#welcome-message) keşfeder.
 
 Activity, iki sınavından birini, [Zorluk](#difficulty) bölümünde işaretlenenler arasından rastgele seçer:
 
@@ -56,7 +61,6 @@ Bir baskın sırasında veya az önce başarısız olan bir üye için Activity 
 - **Ekibiniz tarafından inceleme:** şüphe durumunda üye, işleyen bir süre olmaksızın girişte bloke kalır ve ekibiniz otomatik bir captcha raporu alır. Rapor [bildirimlerin](./reports.md) kanalına, yoksa [captcha loglarına](#logs), o da yoksa sunucu loglarına gelir. Rapor ele alındığında “**İçeri al**”, “**Başka bir üyeye bağla**” ([Identity Update](#activity-alts) ile) ve “**Reddet**” seçenekleri sunulur; “Reddet”, captcha başarısızlık eyleminizi (atma, jail veya engelleme) uygular: yaptırım menüsü burada yer almaz.
 - **Denemeler tükendikten sonra jail:** bu jail'in süresi yoktur ve ayrıca bir inceleme raporu açar. “**İçeri al**” jail'i kaldırır ve üyeyi doğrular; aksi halde ona yaptırım uygulayın.
 - **Reddedilen onay:** [onay](#consent) adımı gösteriliyorsa ve üye cihazının doğrulanmasını reddederse, denemeleri tükenmiş gibi başarısızlık eylemine tabi olur (atma, jail veya engelleme).
-- **Verilerin silinmesi:** bir üye, doğrulama verilerinin silinmesini [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) adresinden isteyebilir. Bu durumda captcha'yı yeniden geçer; yaptırımları kalır.
 
 </details>
 
@@ -66,7 +70,7 @@ Bazı cihazlarda Activity başlamaz. Birkaç saniye sonra üye bir “**Tarayıc
 
 ### Discord içinde tuş takımı {#keypad}
 
-Bazı üyeler, dolandırıcılık sandıkları bir Activity'yi açmakta tereddüt eder. Onlara bunun yerine tamamen Discord içinde kalan bir captcha sunabilirsiniz: “**Durum**” seçicisinde “**Discord içinde tuş takımı (önerilmez)**” seçeneğini seçin.
+Bazı üyeler bir Activity açmaktan çekinir, onu dolandırıcılık sanır. Onlara bunun yerine Discord mesajındaki bir tuş takımında yazılacak bir kod önerebilirsiniz: “**[Durum](#display-mode)**” seçicisinde “**Discord içinde tuş takımı (önerilmez)**” seçeneğini seçin.
 
 - “**Doğrula**” düğmesi üyeye, geçici bir mesaj olarak, 5 karakterlik bir kod (rakamlar ve A'dan F'ye harfler) içeren bir görsel ve her captcha'da karıştırılan 16 tuşlu bir tuş takımı gönderir. “**Sil**” girişi baştan başlatır.
 - Kod tamamlandığında değerlendirilir. Yanlış bir kod, bulmacayla aynı [denemeler ve aynı başarısızlık eylemiyle](#difficulty) bir deneme harcar.
@@ -83,7 +87,7 @@ Activity'den tuş takımına ya da tersine geçmek, captcha mesajını yerinde t
 
 RaidProtect, captcha'yı geçen üyelerin IP adresini almaz ve Activity bunu üyeye kendisi de gösterir.
 
-- **Cihaz doğrulaması:** otomatları ve çift hesapları tespit etmek için Activity üyenin cihazını doğrular. Topladığımız bilgiler, daha önce görülmüş bir cihazı tanımaya yarar, onu kimin kullandığını bilmeye değil. Üyeyi bilgilendiren ve onayını isteyen adım [onay](#consent) ile ayarlanır.
+Otomatları ve çift hesapları tespit etmek için Activity üyenin cihazını doğrular. Topladığımız bilgiler, daha önce görülmüş bir cihazı tanımaya yarar, onu kimin kullandığını bilmeye değil. Üyeyi bilgilendiren ve onayını isteyen adım [onay](#consent) ayarıyla yönetilir.
 
 <details>
 <summary>RaidProtect'in topladıkları ve toplamadıkları</summary>
@@ -93,7 +97,9 @@ RaidProtect, captcha'yı geçen üyelerin IP adresini almaz ve Activity bunu üy
 
 </details>
 
-Bir üye, doğrulama verilerinin silinmesini [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) adresinden isteyebilir. Üyeleri doğrulamanın farklı yollarını anlamak için [Discord'da captcha ve doğrulama](/tr/learn/captcha-discord) hakkındaki makalemizi okuyun.
+Bir üye, doğrulama verilerinin silinmesini [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) adresinden isteyebilir. Ardından captcha'yı yeniden geçer; yaptırımları ise kalır.
+
+Üyeleri doğrulamanın farklı yollarını anlamak için [Discord'da captcha ve doğrulama](/learn/captcha-discord) yazımızı okuyun.
 
 ### Captcha tarafından tespit edilen çift hesaplar <span className="badge-experiment">Deneme</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Size yalnızca sunucunuzun hesapları gösterilir: diğer sunucular hakkında hi
 
 <ExperimentCard title="Identity Update">
 
-Çift hesapların tespiti, deneme aşamasında olan **Identity Update**'in parçasıdır: henüz tüm sunucularda kullanılamaz.
+**Identity Update**, <PremiumTag /> sunuculara özel bir denemedir.
 
 </ExperimentCard>
 
-## 🚪 Captcha nasıl yapılandırılır? {#config}
-
-Captcha'nın kurulumu basit ve hızlıdır.
+## <BotIcon name="Settings" />Captcha nasıl yapılandırılır? {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Katılımlar**” sekmesini açın.
@@ -126,11 +130,13 @@ Captcha'nın kurulumu basit ve hızlıdır.
 4. Captcha'ların yapılacağı kanalı seçin ya da “**Benim için bir tane oluştur**” düğmesini kullanın.
 5. “**Etkinleştir**”e tıklayın. **@Doğrulanmamış** rolü oluşturulur ve izinleri tüm kanallara uygulanır.
 
-Captcha **Sürekli** tetiklemeyle, 3 denemeyle, bulmacayı çözmek için 30 saniyeyle ve atmadan önce süre olmadan başlar. Ardından her ayarı Captcha ekranından düzenlersiniz; aşağıdaki bölümler bu ekranın sırasını yukarıdan aşağıya izler.
+Captcha **Her zaman** tetiklenerek, 3 deneme, bulmacayı çözmek için 30 saniye ve atılma öncesi süre olmadan başlar. Ardından her ayarı aynı ekranda değiştirirsiniz. Aşağıdaki bölümler ekranı yukarıdan aşağıya izler.
 
 <Settings start="captcha" />
 
 ### Durum {#display-mode}
+
+<SettingsPath to={['Katılımlar', 'Captcha', 'Durum']} />
 
 “**Durum**” seçicisi captcha'yı açar veya kapatır:
 
@@ -146,6 +152,8 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 :::
 
 ### Tetikleme {#trigger}
+
+<SettingsPath to={['Katılımlar', 'Captcha', 'Tetikleme']} />
 
 “**Tetikleme**” seçicisi, gelenlerin captcha'yı ne zaman geçeceğini seçer:
 
@@ -166,7 +174,9 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 
 ### Zorluk {#difficulty}
 
-“**Zorluk**” satırı bu ayarları özetler. Bunları bir pencerede değiştirmek için yanındaki “**Düzenle**”ye tıklayın.
+<SettingsPath to={['Katılımlar', 'Captcha', 'Zorluk']} />
+
+Bu ayarları özetleyen “**Zorluk**” satırının yanındaki “**Düzenle**” düğmesine tıklayarak bir pencerede değiştirin.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 | “**Çözüm süresi**” | Devre dışı, 15, 30 veya 45 saniye, 1, 2, 3 veya 5 dakika: bulmacayı çözmek için tanınan süre, ilk sınavdan itibaren sayılır | 30 saniye |
 | “**Sunulan sınavlar**” | “**Bulmaca**” (parçayı yerine kadar kaydırma) ve “**Noktaları birleştir**”, en az biri: her yeni sınav, işaretlenenler arasından rastgele seçilir. Yalnızca Activity ile | İkisi de |
 
-:::info
-“**Denemeler tükendi: Jail**” seçimi, üyeyi atmak yerine [jail](./sanctions.mdx#jail)'e yerleştirir. Bunun için “**Moderasyon**” > “**Cezalar**” sekmesinde yapılandırılmış bir Jail rolü gerekir. “**Denemeler tükendi: 10 dk engelle**” seçimi üyeyi sunucuda tutar: 10 dakika bekler, ardından yeni denemelerle yeniden başlar.
-:::
+Denemeler tükendiğinde:
 
-:::note
-Seçilen eylem ne olursa olsun, 24 saat içinde ikinci kez tükenen bir deneme döngüsü captcha'yı 24 saatliğine kilitler: [24 saatlik kilide](#lock) bakın.
-:::
+- “**Denemeler tükendi: At**” üyeyi sunucudan çıkarır.
+- “**Denemeler tükendi: Jail**” üyeyi [jail](./sanctions.mdx#jail)'e yerleştirir. Bunun için “**Moderasyon**” > “**Yaptırımlar**” sekmesinde yapılandırılmış bir Jail Rolü gerekir.
+- “**Denemeler tükendi: 10 dk engelle**” üyeyi sunucuda tutar: 10 dakika bekler, ardından yeni haklarla yeniden başlar.
+
+Üç durumda da, 24 saat içinde biten ikinci bir deneme döngüsü [24 saatlik kilidi](#lock) tetikler.
 
 :::tip Ayar örneği
 Herkese açık bir topluluk sunucusu için **Sürekli** tetiklemeyi, 3 denemeyi ve 30 saniyeyi “**Denemeler tükendi: 10 dk engelle**” ile koruyun: yanılan gerçek bir üye hızla yeniden dener, bir betik ise zaman kaybeder. Çoğunlukla davetle girilen daha kapalı bir sunucu için **Otomatik** tetiklemeyi tercih edin: captcha, [Otomatik RaidMode](./raid-mode.md#action) ayarına göre yalnızca bir baskın veya yüksek bir DISCON uyarısı sırasında uygulanır.
@@ -191,9 +201,11 @@ Herkese açık bir topluluk sunucusu için **Sürekli** tetiklemeyi, 3 denemeyi 
 
 ### Doğrulanmamışlara hatırlatma <span className="badge-premium">Premium</span> {#reminder}
 
-Captcha'yı çözmemiş bir üye bunu çoğu zaman unutur. [Premium](/tr/premium) ile RaidProtect ona hatırlatır: seçtiğiniz günlerde captcha kanalında **@Doğrulanmamış** rolünü etiketler, ardından mesajı bir ila iki saniye sonra siler. Captcha'yı çözmemiş her üye, onu captcha'ya geri çağıran bir bildirim alır; kanalda hiçbir iz kalmaz.
+<PremiumCard only compact>
 
-Bir pencerede ayarlamak için “**Doğrulanmamışlara hatırlatma**” satırının yanındaki “**Hatırlatma**”ya tıklayın:
+Captcha'yı çözmemiş bir üye çoğu zaman bunu unutur. RaidProtect ona hatırlatır: seçtiğiniz günlerde captcha kanalında **@Doğrulanmamış** rolünü anar, ardından mesajını bir iki saniye sonra siler. Çözmemiş her üye, onu captcha'ya geri getiren bir bildirim alır; kanalda iz kalmaz.
+
+<SettingsPath to={['Katılımlar', 'Captcha', 'Doğrulanmamışlara hatırlatma']} /> içinde, bir pencerede ayarlamak için “**Hatırlatma**” düğmesine tıklayın:
 
 | Ayar | Değerler |
 |---|---|
@@ -203,9 +215,11 @@ Bir pencerede ayarlamak için “**Doğrulanmamışlara hatırlatma**” satır�
 
 Gönderim saati her gün aralığın içinde, [sunucunun saat dilimine](./transparency.md#recap-schedule) göre değişir. **@Doğrulanmamış** rolüne sahip üye yoksa hiçbir şey gönderilmez. RaidProtect captcha kanalına yazamıyorsa “**Doğrulanmamışlara hatırlatma**” satırı bir uyarı gösterir ve eksik izinleri belirtir.
 
+</PremiumCard>
+
 ### İkinci başarısızlıkta 24 saatlik kilit {#lock}
 
-Tükenen her deneme döngüsü, üye sonradan sunucudan ayrılsa bile üyenin üzerine not edilir; başarısız bir denemeden sonra ayrılan üye de sayılır. **24 saat içinde ikinci bir başarısızlık** captcha'yı 24 saatliğine kilitler: üye, sunucudan çıkıp yeniden girse bile tekrar deneyemez.
+Biten her deneme döngüsü, üye sonradan sunucudan ayrılsa bile üyenin kaydına işlenir; başarısız bir denemeden sonra ayrılan üye de sayılır. **24 saat içindeki ikinci başarısızlık** captcha'yı 24 saat kilitler: üye sunucudan çıkıp yeniden girse bile tekrar deneyemez.
 
 - “**Engelle**” eyleminde engel, kilidin sonuna kadar uzatılır ve başarısızlık logu bunu belirtir.
 - Captcha'yı geçmek kilidi siler.
@@ -213,17 +227,19 @@ Tükenen her deneme döngüsü, üye sonradan sunucudan ayrılsa bile üyenin ü
 
 ### Atmadan önceki süre {#timeout}
 
-“**Atılmadan önceki süre**” seçicisi “**Devre dışı**” (varsayılan), 5, 15 veya 30 dakika, 1 saat ya da 30 saniye ile 1 saat arasında bir “**Özel değer**” sunar; [Premium](/tr/premium) ile 24 saate kadar. Bu süre, üyenin katıldığı andan itibaren sayılır: zamanında doğrulanmazsa başarısızlık eyleminize tabi olur (atma, jail veya engelleme). Bu süre botun yeniden başlatılmasından etkilenmez.
+<SettingsPath to={['Katılımlar', 'Captcha', 'Atılmadan önceki süre']} />
+
+Bu süre üyenin katılımından itibaren sayılır: zamanında doğrulanmazsa başarısızlık eyleminize (atma, jail ya da engelleme) tabi olur. Bot yeniden başlasa bile bitiş zamanı korunur.
+
+“**Devre dışı**” (varsayılan), 5, 15 ya da 30 dakika, 1 saat ya da 30 saniyeden 1 saate kadar “**Özel değer**” seçin; <PremiumTag /> ile 24 saate kadar çıkar. 15 ila 30 dakikalık bir süre gerçek bir üyeye Discord'a dönüp captcha'yı geçmesi için zaman tanır ve hiç dönmeyecek hesapları dışarı atar.
 
 :::warning
 Süre devre dışıyken doğrulanmamış hesaplar sunucuda kalır ve üyelerinize DM ile yazabilir. Bir süre koyun ya da [DM Kapatma](./dm-lock.mdx) ile DM'leri kapatın. 15 dakikanın üzerinde ekran ayrıca DM Kapatma'yı etkinleştirmenizi ister: bu sürenin tamamında doğrulanmamış hesaplar sunucuda kalır.
 :::
 
-:::tip Hangi süreyi seçmeli?
-15 ila 30 dakikalık bir süre, gerçek bir üyeye Discord'a dönüp captcha'yı geçmesi için zaman tanırken hiç geri dönmeyecek hesapları da temizler.
-:::
-
 ### Activity onayı {#consent}
+
+<SettingsPath to={['Katılımlar', 'Captcha', 'Activity onayı']} />
 
 Bulmacadan önce Activity, üyeyi toplanan veriler hakkında bilgilendiren ve onayını isteyen bir adım gösterebilir. “**Activity onayı**” seçicisi bu adımın kime gösterileceğini seçer:
 
@@ -236,19 +252,19 @@ Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi o
 
 ### Loglar {#logs}
 
-Sunucunuz popülerse captcha ile ilgili loglar ana log kanalınızı doldurabilir. Onları başka bir kanala göndermek için doğrulama kanalının yanındaki “**Düzenle**”ye tıklayın, ardından bu kanalın altındaki “**Captcha logları**” bölümünden bir kanal seçin. Kanal seçilmezse loglar sunucunun log kanalına gider. Bu ayarı ayrıca “**Araçlar**” sekmesindeki “**RaidProtect logları**” ekranında, “**Captcha**” satırında da bulursunuz.
+Sunucunuz popülerse captcha logları ana log kanalınızı doldurabilir. Onları başka bir kanala göndermek için <SettingsPath to={['Katılımlar', 'Captcha', 'Doğrulama kanalı']} /> öğesini açın, “**Düzenle**”ye tıklayın, ardından doğrulama kanalının altındaki “**Captcha logları**” içinden bir kanal seçin. Kanal seçilmezse loglar sunucunun log kanalına gider. Bu ayarı ayrıca “**Araçlar**” > “**RaidProtect logları**” sekmesinde, “**Captcha**” satırında da bulursunuz.
 
 Captcha kanalı log alamaz, çünkü doğrulanmamış üyeler ona erişebilir: RaidProtect onu log kanalı olarak seçmeyi reddeder ve log alan bir kanalı captcha kanalı olarak seçmeyi de reddeder.
 
 ### Captcha ekranının uyarıları {#alerts}
 
-Captcha ekranı, doğrulamanın düzgün çalışmasını engelleyen bir şey olduğunda kutular gösterir:
+RaidProtect izin sorunlarını, Discord'un [Karşılama Süreci](../guides/onboarding.md)'nde görünmeyen bir doğrulama kanalını ve **@Doğrulanmamış** rolünün sızıntılarını kendisi tespit eder. Captcha ekranı bunları kutular içinde gösterir ve düzeltmeyi önerir:
 
 <details>
 <summary>Olası dört uyarı ve nasıl giderilecekleri</summary>
 
 - **Katılımda görünmeyen kanal:** doğrulama kanalı, Discord Karşılama Sürecinin hiçbir varsayılan kanalında yer almıyor. Bizim düzeltmemiz için “**Şuraya taşı:** _kategori_” veya “**Yeni kategori oluştur**”a tıklayın ya da [Karşılama Süreci rehberini](../guides/onboarding.md) izleyin.
-- **@Doğrulanmamış rolünün sızıntıları:** Discord Karşılama Sürecinin **@Doğrulanmamış** ile aynı anda verdiği roller doğrulamayı atlatıyor, **@Doğrulanmamış** rolü izinler taşıyor, **@everyone** rolünde `ADMINISTRATOR` izni var ya da kanallar doğrulamadaki üyelere (veya jail'dekilere) hâlâ görünür. “**Düzelt**” düğmesi ilgili kanalları kapatır. Bu bilerek yapıldıysa “**Tamam olarak işaretle**”, uyarıyı [denetimin](./audit.md#ignore) istisnaları gibi kapalı tutar.
+- **@Doğrulanmamış rolünün sızıntıları:** Discord Karşılama Sürecinin **@Doğrulanmamış** ile aynı anda verdiği roller doğrulamayı atlatıyor, **@Doğrulanmamış** rolü izinler taşıyor, `@everyone` rolünde `ADMINISTRATOR` izni var ya da kanallar doğrulamadaki üyelere (veya jail'dekilere) hâlâ görünür. “**Düzelt**” düğmesi ilgili kanalları kapatır. Bu bilerek yapıldıysa “**Tamam olarak işaretle**”, uyarıyı [denetimin](./audit.md#ignore) istisnaları gibi kapalı tutar.
 - **Yüksek doğrulama düzeyi:** bu Discord düzeyi, yazabilmek için 10 dakika beklettirir. Captcha girişi zaten filtreler: captcha ile önerilen düzey **Orta**'dır.
 - **Eksik izinler:** RaidProtect'in `KICK_MEMBERS` ve `MANAGE_ROLES` izinlerine ihtiyacı vardır.
 
@@ -262,38 +278,38 @@ Etkinleştirilecek bir şey yok: ekibinizin zaten doğrulanmış bir üyesi (sun
 
 Captcha ekranının üstündeki “**Captcha'yı test et**” düğmesi de Activity'yi aynı şekilde açar (aynı izin gerekir), henüz bir doğrulama kanalı seçmemiş olsanız bile.
 
-## ✨ Ek özellikler {#additional-features}
+## <BotIcon name="Role" />Captcha sonrası rol verme {#autorole}
 
-### Otomatik rol {#autorole}
+<Anchor id="additional-features" />Captcha etkinken [otomatik roller](./onboarding.md#autorole) başarıdan sonra verilir. Artık captcha içinde değil, <SettingsPath to={['Katılımlar', 'Otomatik roller']} /> içinde ayarlanır. Birden fazla seçebilirsiniz; eski ayarınız oraya otomatik olarak taşındı.
 
-Otomatik rol artık captcha içinde ayarlanmaz: “**Katılımlar**” sekmesindeki, birden fazla rol kabul eden [Otomatik rollere](./onboarding.md#autorole) katıldı. Eski ayarınız oraya otomatik olarak aktarıldı. Captcha etkin olduğunda bu roller, captcha başarıyla geçildikten sonra verilir.
+Kanallarınızı açan rolü buraya koyun. Kanallarınız bu role ayrılmışsa, doğrulanmamış bir hesap onları görmez.
 
-:::tip Üye rolünü doğrulamadan sonra verin
-Kanallarınızı açan rolü otomatik rollere ekleyin: yalnızca captcha başarıyla geçildiğinde verilir, bu yüzden doğrulanmamış bir hesap, bu role ayrılmışlarsa kanallarınızı göremez.
-:::
+## <BotIcon name="User" />Bir üyeyi captcha'ya geri gönderme {#reverify}
 
-### Bir üyeyi captcha'ya geri göndermek {#reverify}
+Bir hesap katıldıktan sonra size şüpheli mi görünüyor, ya da captcha'yı etkinleştirmeden önce mi girdi? Onu captcha'ya geri gönderin:
 
-Bir hesap katıldıktan sonra size şüpheli mi geldi, ya da captcha'yı etkinleştirmeden önce mi doğrulandı? Onu captcha'ya geri gönderin:
+<Command name="/reverify (member) [reason]" />
 
-- ```/reverify (üye) [sebep]``` komutuyla;
-- veya üyeye sağ tıklayarak: **Uygulamalar** → **Captcha'ya gönder**.
+Üyeye sağ tıklayarak da yapabilirsiniz: **Uygulamalar** → **Captcha'ya gönder**.
 
 Üye rollerini kaybeder, **@Doğrulanmamış** rolünü alır ve doğrulamayı yeni katılan biri gibi yeniden yapar. Başarırsa rolleri kendisine geri verilir. Başarısız olursa başarısızlık kuralınız (atma, jail veya engelleme) ve [atılmadan önceki süre](#timeout) uygulanır. Geri gönderme, sicilinde “**Captcha'ya geri gönderme**” yaptırımı olarak kaydedilir.
 
-**Üyelere Zaman Aşımı Uygula** izni gerekir; RaidProtect'in de **Rolleri Yönet** ve **Üyeleri At** izinlerine ihtiyacı vardır. Geri gönderme; sunucu sahibi, en yüksek rolü sizinkine eşit veya üstünde olan bir üye, zaten doğrulamada olan bir üye ve jail'deki bir üye için reddedilir: önce jail'ini kaldırın, aksi halde captcha'yı geçmek ona jail'in elinden aldığı erişimi geri verirdi.
+RaidProtect'in **Rolleri Yönet** ve **Üyeleri At** izinlerine ihtiyacı vardır. Geri gönderme şu durumlarda reddedilir:
 
-### Captcha bypass'ı {#bypass}
+- sunucu sahibi;
+- en yüksek rolü sizinkiyle aynı ya da daha yüksek olan bir üye;
+- zaten doğrulamada olan bir üye;
+- jail'deki bir üye: önce jail'ini kaldırın, aksi halde captcha'yı geçmek ona jail'in aldığı erişimi geri verir.
 
-Şu komutu kullanın: ```/bypass captcha [kullanıcı]```
+## <BotIcon name="Key" />Captcha'sız üye alma {#bypass}
 
-`[kullanıcı]` yerine istediğiniz [kimliği](../guides/id.mdx) yazın; bu kullanıcı captcha'yı çözmesine gerek kalmadan sunucuya katılmak için 10 dakikaya sahip olur. Kullanıcı zaten sunucudaysa captcha otomatik olarak çözülmüş sayılır. Komutu kullanıcı belirtmeden de kullanarak geçerli bypass kullanıcıları listesini öğrenebilirsiniz.
+Yeni işe aldığınız bir ortak, konuk ya da moderatör beklemeden girmeli mi? Onu captcha'dan muaf tutun:
 
-:::tip Kimin için kullanılır?
-Beklemeden girmesi gereken güvendiğiniz biri için: bir ortak, bir misafir, yeni aldığınız bir moderatör. Komuttan sonraki 10 dakika içinde katılması gerektiğini ona bildirin.
-:::
+<Command name="/bypass captcha [kullanıcı]" />
 
-## 🤝 Captcha ve anti-raid birlikte daha iyidir {#raid}
+`[kullanıcı]` yerine onun [kimliğini](../guides/id.mdx) yazın. Captcha'yı çözmeden sunucuya katılması için 10 dakikası vardır: ona haber verin. Zaten sunucudaysa captcha otomatik olarak çözülür. Kullanıcı verilmezse komut, şu anda muaf olan kullanıcıların listesini gösterir.
+
+## <BotIcon name="AntiraidWhite" />Captcha'yı anti-raid ile kullanma {#raid}
 
 Captcha, katılımların diğer korumalarıyla birlikte çalışır:
 - **[Otomatik RaidMode](./raid-mode.md#action):** “**Captcha'ya gönder**” eylemiyle, bir dalganın gelenleri atılmak yerine captcha'yı geçer. “**Baskın boyunca captcha dondurulur**” ile captcha'nın arkasında beklerler ve dalgadan sonra onu geçerler.
@@ -302,13 +318,33 @@ Captcha, katılımların diğer korumalarıyla birlikte çalışır:
 
 ## Sık sorulan sorular {#faq}
 
+### Discord sunucusuna captcha nasıl konur?
+
+RaidProtect'i sunucunuza ekleyin, ardından `/settings` yazın, “**Katılımlar**” sekmesini açın ve “**Captcha**” yanındaki “**Yapılandır**”a tıklayın. Bir doğrulama kanalı seçin ya da RaidProtect'in bir tane oluşturmasına izin verin, sonra “**Etkinleştir**”e tıklayın. **@Doğrulanmamış** rolü ve izinleri sizin için oluşturulur.
+
+### RaidProtect captcha'sı ücretsiz mi?
+
+Evet. [Premium](/premium) ek seçenekler sunar: [doğrulanmamışlara hatırlatma](#reminder), 24 saate kadar [atılma öncesi süre](#timeout) ve Activity'de sunucunuzun simgesi.
+
+### Yeni üyeler neden doğrulama kanalını görmüyor?
+
+Kanalın Discord Karşılama Süreci'nin varsayılan kanalları arasında olup olmadığını kontrol edin. Değilse Captcha ekranı bir [uyarı](#alerts) gösterir ve kanalı bir kategoriye taşımayı ya da yeni bir tane oluşturmayı önerir. [Karşılama Süreci rehberini](../guides/onboarding.md) de izleyebilirsiniz.
+
+### Captcha üyelerin IP adresini alıyor mu?
+
+Hayır. Activity Discord içinde açılır ve IP adresini bize iletmeyen proxy'sinden geçer. Tarayıcıdaki doğrulama için de aynısı geçerlidir. Bkz. [Gizlilik](#privacy).
+
+### Captcha'yı sunucuda zaten bulunan bir üyeye nasıl geçirtirim?
+
+`/reverify (üye)` kullanın ya da üyeye sağ tıklayıp **Uygulamalar** → **Captcha'ya gönder** seçin. Doğrulama süresince rollerini kaybeder, başarırsa geri alır.
+
 ### Captcha'yı çözmek için ne kadar süre var?
 
-Üyenin varsayılan olarak 3 denemesi (1 ila 10) ve bulmacayı çözmek için varsayılan olarak 30 saniyesi vardır (devre dışı bırakılabilir, en fazla 5 dakika); süre ilk testten itibaren sayılır. Varsayılan olarak atma süresi uygulanmaz ama 1 saate kadar ([Premium](/tr/premium) ile 24 saate kadar) bir süre ayarlayabilirsiniz.
+Üyenin varsayılan olarak 3 denemesi (1 ila 10) ve bulmacayı çözmek için varsayılan olarak 30 saniyesi vardır (devre dışı bırakılabilir, en fazla 5 dakika); süre ilk testten itibaren sayılır. Varsayılan olarak atma süresi uygulanmaz ama 1 saate kadar ([Premium](/premium) ile 24 saate kadar) bir süre ayarlayabilirsiniz.
 
 ### Bir üye captcha'yı geçemezse ne olur?
 
-Denemelerini tükettiğinde sunucudan atılır ya da, seçtiyseniz, jail'e alınır veya yeniden denemeden önce 10 dakika engellenir. Tükenen her döngü, üye sunucudan ayrılsa bile, başarısız bir denemeden sonra ya da denemeler tükendiğinde olduğu gibi, üyenin üzerine not edilir: 24 saat içinde ikinci kez başarısız olursa captcha 24 saatliğine kilitlenir ve sunucudan çıkıp yeniden girse bile tekrar deneyemez. Captcha'yı geçmek kilidi siler. [24 saatlik kilide](#lock) bakın.
+Hakları bittiğinde sunucudan atılır; ya da seçtiyseniz jail'e alınır veya yeniden denemeden önce 10 dakika engellenir. 24 saat içinde ikinci kez başarısız olursa captcha 24 saat kilitlenir ve üye çıkıp yeniden girse bile tekrar deneyemez. Bir başarı kilidi siler. Bkz. [24 saatlik kilit](#lock).
 
 ### Doğrulanmamış üyeler otomatik olarak atılır mı?
 

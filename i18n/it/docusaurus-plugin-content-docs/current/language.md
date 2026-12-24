@@ -1,56 +1,21 @@
 ---
-title: Lingua
-description: "Cambia la lingua di RaidProtect per adattarla alla tua community: il bot parla tutte le lingue di Discord, oppure segue quella del tuo server."
+title: "Cambiare la lingua di RaidProtect"
+sidebar_label: Lingua
+description: "Cambia la lingua di RaidProtect sul tuo server Discord: 30 lingue, tra cui l'italiano, oppure quella del tuo server seguita in automatico."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect ti permette di scegliere la lingua usata dal bot per adattarsi al meglio alla tua community Discord.
+RaidProtect parla tutte le lingue di Discord. Scegli quella che i tuoi membri vedono nei suoi messaggi pubblici, oppure lascia che segua la lingua del tuo server.
 
-**Messaggi pubblici:** la lingua configurata si applica ai messaggi pubblici inviati da RaidProtect sul tuo server (log, captcha, segnalazioni, ecc.).
+- **Messaggi pubblici** (log, captcha, segnalazioni…): sono mostrati nella lingua scelta per il server.
+- **Messaggi privati o temporanei**: restano nella lingua di chi usa il bot.
 
-**Messaggi effimeri:** i messaggi privati o temporanei restano mostrati nella lingua dell'utente che interagisce con il bot.
-
-## 🌐 Elenco delle lingue supportate {#supported}
-
-- **Francese**
-- **Inglese**
-- **Spagnolo**
-- **Tedesco**
-- **Portoghese brasiliano**
-- **Italiano**
-- **Turco**
-- **Vietnamita**
-- **Indonesiano**
-- **Ceco**
-- **Danese**
-- **Croato**
-- **Lituano**
-- **Ungherese**
-- **Olandese**
-- **Norvegese**
-- **Polacco**
-- **Rumeno**
-- **Finlandese**
-- **Svedese**
-- **Giapponese**
-- **Cinese semplificato**
-- **Cinese tradizionale**
-- **Coreano**
-- **Russo**
-- **Ucraino**
-- **Bulgaro**
-- **Greco**
-- **Hindi**
-- **Thailandese**
-
-Sono tutte le lingue di Discord: un membro che usa l'inglese britannico o lo spagnolo latinoamericano riceve l'inglese o lo spagnolo.
-
-## ⚙️ Cambiare la lingua del bot {#change}
+## <BotIcon name="Settings" />Cambiare la lingua del bot {#change}
 
 1. Esegui il [comando `/settings`](./setup.md#settings).
 2. Nella scheda “**Generale**”, clicca su “**Modifica**” accanto a “**Lingua**”.
-3. Scegli la lingua desiderata, poi conferma. Le lingue con alfabeto latino sono nel primo elenco, le altre (giapponese, cinese, coreano, russo, ucraino, bulgaro, greco, hindi, thailandese) nel secondo, “**Altre lingue**”.
+3. Scegli la lingua desiderata, poi conferma. Le lingue con alfabeto latino sono nel primo elenco, le altre nel secondo, “**Altre lingue**”.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ La modifica è immediata e compare nei log del server.
 
 La prima opzione, “**Segui la lingua del server**”, riprende la lingua principale definita nelle impostazioni Community di Discord. È l'impostazione predefinita.
 
-:::info
-Il supporto linguistico di RaidProtect è in costante evoluzione! [Suggerisci](https://suggestions.raidprotect.bot) le lingue che vorresti vedere sul bot o [vota](https://suggestions.raidprotect.bot) le lingue proposte per vederle aggiunte.
-:::
+## <BotIcon name="Language" />Lingue disponibili {#supported}
+
+| Elenco | Lingue |
+|---|---|
+| **Alfabeto latino** | Francese, inglese, spagnolo, tedesco, portoghese brasiliano, italiano, turco, vietnamita, indonesiano, ceco, danese, croato, lituano, ungherese, olandese, norvegese, polacco, rumeno, finlandese, svedese |
+| “**Altre lingue**” | Giapponese, cinese semplificato, cinese tradizionale, coreano, russo, ucraino, bulgaro, greco, hindi, thailandese |
+
+Un membro che usa l'inglese britannico o lo spagnolo dell'America Latina riceve l'inglese o lo spagnolo.
+
+Manca una lingua? [Suggeriscila o vota](https://suggestions.raidprotect.bot) per quelle già proposte.
+
+## Domande frequenti {#faq}
+
+### Come mettere RaidProtect in italiano?
+
+In `/settings`, scheda “**Generale**”, clicca su “**Modifica**” accanto a “**Lingua**”, poi scegli l'italiano. Puoi anche scegliere la lingua durante l'installazione, con `/setup`.
+
+### Perché il bot mi risponde in una lingua diversa da quella del server?
+
+Le risposte private o temporanee sono mostrate nella lingua di chi usa il bot, non in quella del server. Solo i messaggi pubblici seguono la lingua scelta in `/settings`.

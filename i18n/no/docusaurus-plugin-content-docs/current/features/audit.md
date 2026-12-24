@@ -1,67 +1,64 @@
 ---
-title: Sikkerhetsrevisjon
-description: "Kommandoen /audit i RaidProtect analyserer sikkerheten på Discord-serveren din, finner svakheter i oppsettet og lar deg rette dem opp med ett klikk."
+title: "Sikkerhetsrevisjon på Discord: sjekk serveren din"
+sidebar_label: Sikkerhetsrevisjon
+description: "Sjekk sikkerheten til Discord-serveren din med /audit: en score på 100, listen over svakheter og en knapp som retter opp de fleste."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+En tillatelse for mye på `@everyone` eller en [ubeskyttet administratorrolle](/learn/least-privilege) er nok til å sette en Discord-server i fare, og slike svakheter går lett upåaktet hen. **Sikkerhetsrevisjonen** i RaidProtect analyserer konfigurasjonen av serveren din, lister svakhetene og lar deg rette opp de fleste med ett klikk.
+
 <AuditMockup />
 
-Kommandoen `/audit` analyserer oppsettet av Discord-serveren din og finner sikkerhetssvakheter: for frie tillatelser, for lavt verifiseringsnivå, [ubeskyttede administratorroller](/no/learn/least-privilege) og så videre. Deretter foreslår den å rette opp de fleste problemene med ett klikk.
+<InBrief>
 
-Bruk kommandoen: ```/audit```
+- <BotIcon name="Search" />**Hva den brukes til:** finne farlige innstillinger på serveren din og rette dem opp.
+- <BotIcon name="TrendingUp" />**Resultat:** en score på 100 og en karakter, fra S til E.
+- <BotIcon name="SupportsCommand" />**Kommando:** `/audit`
 
-:::info
-Kommandoen er forbeholdt medlemmer med tillatelsen `Administrator`. Rapporten er bare synlig for deg (flyktig svar).
-:::
+</InBrief>
 
-## ❓ Slik fungerer revisjonen {#working}
+## <BotIcon name="Search" />Kjøre sikkerhetsrevisjonen {#working}
 
-RaidProtect gir serveren din en **totalscore på 100**, sammen med en karakter (fra **S** til **E**) og en vurdering: **Utmerket** (90 og over), **God** (70 og over), **Kan forbedres** (40 og over) eller **Kritisk** (under 40).
+<Command name="/audit" />
 
-Rapporten er delt i tre kategorier, hver med sin egen score:
+Bare du ser rapporten (flyktig svar). RaidProtect gir serveren din en **samlet score på 100**, med en karakter (fra **S** til **E**) og en vurdering:
 
-- **Serverkonfigurasjon**
-- **Roller**
-- **Kanaler**
+| Score | Vurdering |
+|---|---|
+| 90 og over | **Utmerket** |
+| 70 og over | **God** |
+| 40 og over | **Kan forbedres** |
+| Under 40 | **Kritisk** |
 
-Klikk på knappen «**Detaljer**» for en kategori for å se resultatet av hver kontroll, og deretter på «**Tilbake**» for å gå tilbake til rapporten. Knappen «**Oppdater**» kjører analysen på nytt etter endringene dine.
+Rapporten er delt i tre kategorier, hver med sin egen score: **Serverkonfigurasjon**, **Roller** og **Kanaler**.
+
+- «**Detaljer**» viser resultatet av hver kontroll i en kategori.
+- «**Tilbake**» går tilbake til rapporten.
+- «**Oppdater**» kjører analysen på nytt etter endringene dine.
 
 ### Kontroller som utføres {#checks}
 
-| Kategori | Kontroll |
-|---|---|
-| Serverkonfigurasjon | **Verifiseringsnivå** |
-| Serverkonfigurasjon | **Filter for eksplisitt innhold** |
-| Serverkonfigurasjon | **Tofaktorautentisering (2FA) for moderering** |
-| Serverkonfigurasjon | **Standardvarsler** |
-| Serverkonfigurasjon | **Raidvarsler** |
-| Serverkonfigurasjon | **DM Lock (offentlig server)** * |
-| Serverkonfigurasjon | **Antall boter** * |
-| Roller | **Tillatelser for @everyone** |
-| Roller | **Roller som tildeles automatisk** |
-| Roller | **Roller gitt via invitasjoner** |
-| Roller | **Administratorroller** |
-| Roller | **Administrator-boter** * |
-| Kanaler | **Kanaltillatelser for @everyone** |
-| Kanaler | **Overflødige kanaltillatelser** |
-| Kanaler | **Taletillatelser for teamroller** * |
-| Kanaler | **Gamle webhooks** * |
+**Veiledende** kontroller vises i rapporten, men påvirker ikke scoren.
 
-Kontrollene som er merket med `*`, er **veiledende**: de vises i rapporten, men påvirker ikke scoren. **DM Lock (offentlig server)** vises bare på fellesskapsservere og offentlige servere.
+| Kategori | Teller i scoren | Veiledende |
+|---|---|---|
+| **Serverkonfigurasjon** | Verifiseringsnivå, filter for eksplisitt innhold, tofaktorautentisering (2FA) for moderering, standardvarsler, raidvarsler | Stengte DM (offentlig server), antall boter |
+| **Roller** | Tillatelser for `@everyone`, roller man kan tildele seg selv, roller gitt via invitasjoner, administratorroller | Administratorboter |
+| **Kanaler** | Kanaltillatelser for `@everyone`, overflødige kanaltillatelser | Uttrykkelige tillatelser for teamroller, gamle webhooks |
 
 Noen presiseringer om disse kontrollene:
 
-- **Roller som tildeles automatisk**: det gjelder roller et medlem får uten en moderator, med kilden: onboarding i Discord, RaidProtects [autorolle](./onboarding.md#autorole), boost, abonnement, integrasjon eller knyttet rolle.
-- **Taletillatelser for teamroller**: en rolle som har en modereringstillatelse og som på enkelte kanaler har taletillatelser (skrive, snakke …) som allerede er dekket andre steder. Vi beholder dem, fordi de lar teamet få ordet under en [`/lock`](./channel-lock.md) eller på nivå 1 av [DISCON](./discon.md). Sjekk bare at hver rolle på listen virkelig er en teamrolle: ellers slipper den unna låsingene.
+- **Stengte DM (offentlig server)**: vises bare på fellesskaps- eller offentlige servere.
+- **Roller man kan tildele seg selv**: roller et medlem får uten en moderator. Rapporten viser kilden: Discords velkomstskjerm, RaidProtects [automatiske rolle](./onboarding.md#autorole), boost, abonnement, integrasjon eller koblet rolle.
+- **Uttrykkelige tillatelser for teamroller**: en rolle med en modereringstillatelse som i enkelte kanaler har uttrykkelige tillatelser (skrive, snakke …) som allerede er dekket andre steder. Vi beholder dem, fordi de lar teamet snakke under en [`/lock`](./channel-lock.md) eller på nivå 1 av [DISCON](./discon.md). Sjekk at hver rolle på listen virkelig er en teamrolle: ellers slipper den unna låsingene.
 
-Hvis RaidProtect mangler tillatelser for å fungere som det skal, vises en egen advarsel i tillegg til scoren. En kontroll som krever en tillatelse som mangler (for eksempel Administrer webhooks), markeres som ikke vurdert.
+### Når revisjonen ikke ser alt {#incomplete}
 
-:::info
-Hvis RaidProtect ikke ser noen av kanalene på serveren din, viser rapporten en merknad «**Ufullstendig analyse**»: disse kanalene analyseres ikke, og scoren gjelder bare resten.
-:::
+- **Manglende tillatelse:** hvis RaidProtect mangler tillatelser for å fungere som det skal, vises en advarsel i tillegg til scoren. En kontroll som krever en tillatelse som mangler (for eksempel Administrer webhooks), merkes som ikke vurdert.
+- **Usynlig kanal:** hvis RaidProtect ikke ser enkelte kanaler, viser rapporten en boks «**Ufullstendig analyse**». Disse kanalene analyseres ikke, og scoren gjelder bare resten.
 
-## 🔧 Rett opp svakheter med ett klikk {#fix}
+## <BotIcon name="Custom" />Rette opp svakheter med ett klikk {#fix}
 
 Kontrollene som kan rettes opp automatisk, har en knapp «**Rett opp**»:
 
@@ -70,7 +67,7 @@ Kontrollene som kan rettes opp automatisk, har en knapp «**Rett opp**»:
 | Verifiseringsnivå | Setter serverens verifiseringsnivå til **Middels** («Middels» eller høyere godkjennes, «Lav» gir en advarsel, «Ingen» en feil) |
 | Filter for eksplisitt innhold | Slår filteret på for **alle medlemmer** |
 | Standardvarsler | Setter standardvarslene til **Bare @-omtaler** |
-| Tillatelser for @everyone | Fjerner de sensitive tillatelsene fra rollen @everyone |
+| Tillatelser for `@everyone` | Fjerner de sensitive tillatelsene fra rollen `@everyone` |
 | Overflødige kanaltillatelser | Åpner listen over kanaler som bør ryddes, og deretter «**Rett opp alt**» |
 
 For **administratorroller** finnes det ingen automatisk rettelse: revisjonen foreslår å beskytte dem med knappene «**Legg til**» eller «**Legg til alle**», som legger dem til i [Authentication Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ For å bruke rettelsene må RaidProtect ha tillatelsene `Administrer server` og 
 
 ### Overflødige kanaltillatelser {#redundant}
 
-En kanaltillatelse er **overflødig** når den ikke endrer noe: den er allerede gitt på servernivå, allerede gitt av @everyone-tillatelsen i kanalen, eller det er en nektelse uten effekt. Da må den endres flere steder for at den faktisk skal virke, noe som skaper blindsoner.
+En kanaltillatelse er **overflødig** når den ikke endrer noe: den er allerede gitt på servernivå, allerede gitt av `@everyone`-tillatelsen i kanalen, eller det er et nektet som ikke har noen effekt. Den dagen du vil endre den, må du endre den flere steder for at det skal virke, og det er lett å glemme ett.
 
 Listen viser, kanal for kanal, hver tillatelse og grunnen til at den er overflødig:
 
@@ -91,13 +88,33 @@ Listen viser, kanal for kanal, hver tillatelse og grunnen til at den er overflø
 
 Analysen tar hensyn til låsinger som pågår, med [`/lock`](./channel-lock.md) eller [DISCON](./discon.md).
 
-## ✅ Avvis et bevisst varsel {#ignore}
+## <BotIcon name="Success" />Se bort fra en bevisst advarsel {#ignore}
 
-Noen varsler gjelder valg du har tatt bevisst: en pålitelig administratorrolle, en tillatelse som med vilje er latt stå på `@everyone`, og så videre. Knappen «**Merk som OK**», som finnes i detaljene for en kategori, lar deg velge et element og deretter «**Ignorer**» det.
+Noen advarsler gjelder valg du har tatt bevisst: en betrodd administratorrolle, en tillatelse som med vilje er latt stå på `@everyone`, osv.
 
-Et ignorert varsel forsvinner fra rapporten og teller ikke lenger i scoren. Du kan når som helst se listen over ignorerte elementer (knappen «**Ignorerte elementer**») og gjenopprette hvilket som helst av dem med «**Gjenopprett**» eller «**Gjenopprett alle**».
+1. Åpne «**Detaljer**» for kategorien.
+2. Klikk på «**Merk som OK**».
+3. Velg elementet, og deretter «**Ignorer**».
+
+En ignorert advarsel forsvinner fra rapporten og teller ikke lenger i scoren. Knappen «**Ignorerte elementer**» viser listen når som helst: «**Gjenopprett**» legger ett tilbake i analysen, «**Gjenopprett alle**» legger dem alle tilbake.
 
 ## Ofte stilte spørsmål {#faq}
+
+### Hvordan vet jeg om Discord-serveren min er trygg?
+
+Kjør kommandoen `/audit` fra RaidProtect. Den sjekker konfigurasjonen av serveren, rollene og kanalene, og gir en score på 100: fra 90 er den utmerket, under 40 er den kritisk. Du trenger tillatelsen `Administrator`.
+
+### Hvordan sikrer jeg Discord-serveren min?
+
+Begynn med punktene revisjonen sjekker: et verifiseringsnivå på «**Middels**» eller høyere, filteret for eksplisitt innhold slått på for alle medlemmer, tofaktorautentisering kreves for moderering, og ingen sensitive tillatelser på `@everyone`. Beskytt deretter administratorrollene dine med [Authentication Manager](./authentication-manager.mdx).
+
+### Hvilke tillatelser bør jeg fjerne fra `@everyone` på Discord?
+
+Alle som brukes til å administrere eller moderere, fordi hvert medlem på serveren får nytte av dem: Administrator, Administrer server, Administrer roller, Administrer kanaler, Administrer webhooks, Administrer meldinger, Administrer tråder, Administrer kallenavn, Administrer uttrykk, Administrer arrangementer, Utesteng medlemmer, Kast ut medlemmer, Gi medlemmer timeout, Se revisjonsloggen og Nevn `@everyone`. Det er prinsippet om [minste privilegium](/learn/least-privilege). Revisjonen finner dem i kontrollen «**Tillatelser for `@everyone`**», og knappen «**Rett opp**» fjerner dem. Den sjekker også tillatelsene som er gitt til `@everyone` kanal for kanal.
+
+### Hvorfor viser revisjonen «Ufullstendig analyse»?
+
+RaidProtect ser ikke enkelte kanaler på serveren din. De analyseres ikke, og scoren gjelder bare resten. Gi RaidProtect tilgang til disse kanalene, og klikk deretter på «**Oppdater**».
 
 ### Hvorfor er verifiseringsnivået «Middels» nok?
 

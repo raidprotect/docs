@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtruj też [według okresu lub typu](/docs/features/backup#undo-filters), na przykład `14/12 18:00` albo tylko role.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Kary o stopień wyżej",
+      items: [
+        "[Eskalacja kar](/docs/features/sanctions#escalation) nakłada kolejną za Ciebie. Przykład: 3 ostrzeżenia to timeout na godzinę, a 5 ostrzeżeń to timeout na dzień.",
+        "Ustaw [każdy próg](/docs/features/sanctions#escalation-steps): karę do liczenia, liczbę do osiągnięcia i to, co dzieje się potem. 3 progi, a z Premium 10.",
+        "Log pokazuje osiągnięty próg i kary, które do niego doprowadziły.",
+        "Reguła blokująca linki [teraz przepuszcza GIF-y](/docs/features/automod#links-gifs) z Tenor, Klipy, Giphy i Imgur.",
+      ],
+    },
   },
 };
 

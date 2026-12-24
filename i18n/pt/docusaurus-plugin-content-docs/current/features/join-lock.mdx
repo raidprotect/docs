@@ -1,67 +1,84 @@
 ---
-title: Bloqueio de Entradas
-description: "O Bloqueio de Entradas do RaidProtect fecha de forma duradoura as novas entradas no seu servidor Discord, além do limite nativo de 24 horas do Discord."
+title: "Fechar um servidor Discord a novos membros"
+sidebar_label: Bloqueio de Entradas
+description: "Feche seu servidor Discord a novos membros pelo tempo que quiser com /joinlock, sem o limite de 24 horas imposto pelo Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : masquée pour le moment */}
 
-A funcionalidade **Bloqueio de Entradas** (ou join lock) do RaidProtect fecha o acesso a novas entradas no servidor até que você a desative, superando assim a limitação nativa do Discord, que só permite esse bloqueio por 24 horas por meio da ação de segurança “Pausar entradas”.
+O Discord permite pausar as chegadas, mas só por 24 horas: depois é preciso recomeçar à mão. O **Bloqueio de Entradas** (ou join lock) do RaidProtect fecha seu servidor Discord a novos membros até você desativá-lo.
 
-## 🚦 Casos de uso e recomendações {#recommendations}
+<InBrief>
 
-- **Servidores privados e fechados:** O Bloqueio de Entradas é especialmente recomendado para servidores que precisam permanecer privados e não desejam nenhuma nova entrada (servidores de empresas, equipes restritas, grupos privados).
-- **Servidores da equipe:** para servidores dedicados à equipe de moderação ou administração, onde apenas os membros autorizados devem ter acesso.
-- **Servidores empresariais ou profissionais:** Para organizações que usam o Discord internamente e querem garantir que apenas os funcionários atuais possam acessar o servidor.
-- **Comunidades de tamanho limitado:** Para servidores que atingiram o tamanho máximo desejado e não querem mais aceitar novos membros de forma permanente.
+- <BotIcon name="Block" />**Para que serve:** não deixar mais ninguém entrar, por tempo ilimitado.
+- <BotIcon name="Time" />**Por padrão:** desativado, ele só é ativado à mão.
+- <BotIcon name="SupportsCommand" />**O comando:** `/joinlock`
 
-## ❓ Como funciona o Bloqueio de Entradas {#working}
+</InBrief>
 
-Enquanto o Bloqueio de Entradas estiver ativo, o RaidProtect aplica aos recém-chegados a [ação durante o raid](./raid-mode.md#action) que você escolheu para o Auto RaidMode. Ao contrário da funcionalidade nativa do Discord, que exige uma renovação manual a cada 24 horas, o bloqueio dura sem intervenção até que você o desative.
+## <BotIcon name="User" />Quando fechar seu servidor? {#recommendations}
 
-| Ação durante o raid | Efeito do Bloqueio de Entradas |
-|---|---|
-| “**Bloquear os convites**” (padrão) | Os convites do servidor são desativados: ninguém novo entra. |
-| “**Expulsar quem chegar**” ([Premium](/pt/premium)) | Cada recém-chegado é expulso e recebe uma mensagem privada informando que as entradas estão fechadas. |
-| “**Enviar ao captcha**” | Os recém-chegados **podem entrar depois de resolver o [captcha](./captcha.md)**: o servidor, portanto, não está fechado. |
-| “**Captcha congelado durante o raid**” | Os recém-chegados esperam atrás do captcha enquanto o Bloqueio de Entradas estiver ativo. |
+- **Servidor privado:** um grupo privado ou uma equipe restrita, que não espera nenhum novo membro.
+- **Servidor da equipe:** só os membros já autorizados da equipe de moderação ou de administração devem ter acesso.
+- **Servidor de empresa:** você usa o Discord internamente e só os funcionários atuais devem acessar o servidor.
+- **Comunidade de tamanho limitado:** o servidor atingiu o tamanho que você queria.
+
+Para barrar uma onda de contas por alguns minutos ou algumas horas, use melhor o [modo raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Como funciona? {#working}
+
+O Bloqueio de Entradas aplica a quem chega a [ação durante o raid](./raid-mode.md#action) que você escolheu para o Auto RaidMode. É essa ação que decide se o servidor está realmente fechado:
+
+| Ação durante o raid | O que acontece com os novos membros | Servidor fechado? |
+|---|---|---|
+| “**Bloquear os convites**” (padrão) | Os convites do servidor são desativados, ninguém entra. | Sim |
+| “**Expulsar quem chegar**” <PremiumTag /> | Cada pessoa que chega é expulsa, com uma mensagem privada dizendo que as chegadas estão fechadas. | Sim |
+| “**Captcha congelado durante o raid**” | Quem chega espera atrás do captcha enquanto o Bloqueio de Entradas estiver ativo. | Sim |
+| “**Enviar ao captcha**” | Quem chega **entra depois de resolver o [captcha](./captcha.md)**. | Não |
+
+Os membros que já estão no servidor não notam diferença. A [mensagem de boas-vindas](./onboarding.md#welcome-message) fica em pausa enquanto o Bloqueio de Entradas estiver ativo.
 
 :::warning
-Para um servidor que deve realmente permanecer fechado, escolha “**Bloquear os convites**”, “**Expulsar quem chegar**” ou “**Captcha congelado durante o raid**”. Com “**Enviar ao captcha**”, o Bloqueio de Entradas se limita a impor o captcha aos recém-chegados.
-:::
-:::info
-Os membros que já estão no servidor permanecem ativos e podem continuar usando o servidor normalmente. A [mensagem de boas-vindas](./onboarding.md#welcome-message) fica em silêncio enquanto o Bloqueio de Entradas estiver ativo.
-:::
-:::warning
-Com a ação “**Bloquear os convites**”, as funções comunitárias do Discord são indispensáveis para o Bloqueio de Entradas. [Siga o nosso guia para verificar a ativação da comunidade no seu servidor.](../guides/community.md) As outras ações funcionam sem a comunidade.
+“**Bloquear os convites**” exige as funções de comunidade do Discord. [Verifique se a comunidade está ativada no seu servidor.](../guides/community.md) As outras ações funcionam sem ela.
 :::
 
-## 🚩 Configuração do Bloqueio de Entradas {#config}
+## <BotIcon name="Settings" />Ativar ou desativar o Bloqueio de Entradas {#config}
 
-Use o comando: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Sem opção, o comando exibe o estado do Bloqueio de Entradas com um botão “**Ativar**” ou “**Desativar**”.
-- Substitua `[status]` por **True** para ativá-lo ou **False** para desativá-lo diretamente.
+- **Sem opção**, o comando mostra o estado do Bloqueio de Entradas, com um botão “**Ativar**” ou “**Desativar**”.
+- **`[status]`**: `True` para ativar, `False` para desativar direto.
 
 ![Captura de tela do comando /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-O comando exige a permissão **Gerenciar servidor**, e uma mensagem é postada no canal de logs a cada mudança de estado.
+Uma mensagem é postada no canal de logs a cada mudança de estado. O comando também pode ser [usado por prefixo](../guides/prefix.md).
+
+Para mudar o que acontece com os novos membros: <SettingsPath to={['Chegadas', 'Auto RaidMode', 'Ação durante o raid']} />
 
 :::info
-O comando `joinlock` é [utilizável por prefixo](../guides/prefix.md). Enquanto o Bloqueio de Entradas estiver ativo, o [comando `/raidmode`](./raid-mode.md#enable) fica indisponível: desative primeiro o Bloqueio de Entradas.
+Enquanto o Bloqueio de Entradas estiver ativo, o [comando `/raidmode`](./raid-mode.md#enable) fica indisponível: desative primeiro o Bloqueio de Entradas.
 :::
 
 ## Perguntas frequentes {#faq}
 
+### Como impedir que novos membros entrem em um servidor Discord?
+
+Use `/joinlock` e clique em “**Ativar**”. Por padrão, os convites do servidor são desativados e ninguém mais consegue entrar. É preciso a permissão “**Gerenciar servidor**”.
+
+### Por quanto tempo dá para fechar um servidor Discord?
+
+Pelo tempo que você quiser. A ação de segurança do Discord termina após 24 horas; o Bloqueio de Entradas continua ativo até você desativá-lo, sem renovação a fazer.
+
 ### Qual a diferença para o modo raid?
 
-O [modo raid](./raid-mode.md) é temporário (24 horas no máximo) e pode se ativar sozinho durante uma onda. O Bloqueio de Entradas é ativado manualmente e permanece no lugar até que você o desative.
+O [modo raid](./raid-mode.md) é temporário (no máximo 24 horas) e pode ser ativado sozinho durante uma onda. O Bloqueio de Entradas é ativado à mão e continua até você desativá-lo.
 
 ### É preciso ativar a comunidade do Discord?
 
 Somente se a ação durante o raid do Auto RaidMode for “**Bloquear os convites**”. Com as outras ações, o Bloqueio de Entradas funciona sem a comunidade.
 
-### Os novos membros ainda podem entrar?
+### Os novos membros ainda conseguem entrar?
 
 Não com “**Bloquear os convites**”, “**Expulsar quem chegar**” ou “**Captcha congelado durante o raid**”. Com “**Enviar ao captcha**”, eles entram depois de resolver o captcha.

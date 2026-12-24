@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.18.0 Eskalacja kar (24.12.2026) {#3-18-0}
+
+W 24. dniu kalendarza adwentowego RaidProtect nakłada kolejną karę, gdy kary członka się kumulują.
+
+- [Eskalacja kar](./features/sanctions.mdx#escalation): przy 3. ostrzeżeniu timeout na godzinę, a przy 5. timeout na dzień. Proponowane progi są już gotowe w `/settings` > Moderacja > Zasady moderacji. Domyślnie wyłączona.
+- [Dla każdego progu](./features/sanctions.mdx#escalation-steps) wybierasz karę do liczenia (ostrzeżenie, timeout, mute lub jail), liczbę do osiągnięcia i karę do nałożenia. Do 3 progów.
+- [Liczone kary](./features/sanctions.mdx#escalation-counted): od Twojego zespołu, od RaidProtect i od AutoModa, domyślnie z ostatnich 30 dni (od 7 dni do 1 roku). Cofnięta kara się nie liczy.
+- Log pokazuje osiągnięty próg i kary, które do niego doprowadziły.
+- [10 progów](./features/sanctions.mdx#escalation-limits), każdy z własnym okresem liczenia, od 1 dnia do 2 lat <span className="badge-premium">Premium</span>
+- [Blokowanie linków](./features/automod.md#links-gifs): reguła przepuszcza GIF-y z Tenor, Klipy, Giphy i Imgur. Odznacz stronę, żeby ją zablokować.
+- [Mute](./features/sanctions.mdx#mute-threshold): jeśli Twój serwer ma rolę Mute, długie timeouty z automatycznych zabezpieczeń też przechodzą przez tę rolę, tak jak timeouty Twoich moderatorów (domyślnie powyżej 1 godziny).
+- Poprawki w karach, kopiach zapasowych i logach.
+
 ## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
 
 W 23. dniu kalendarza adwentowego RaidProtect przechowuje automatyczną kopię zapasową Twojego serwera i potrafi cofać konkretne zmiany.
@@ -217,7 +230,7 @@ Od 1 grudnia wypuszczamy jedną nowość dziennie: to kalendarz adwentowy RaidP
   - Poprawka: [anti-spam](./features/anti-spam.mdx) liczy najwyżej 2 linki na wiadomość, a wiadomość z wieloma linkami nie przekracza już sama progu linków.
 - **Dzień 6 (06.12), karty informacyjne**:
   - Nowa komenda [`/roleinfo`](./features/utilities.mdx#roleinfo): wszystko o roli, łącznie z niebezpiecznymi uprawnieniami, które otrzymuje w nadpisaniach kanałów. Moderatorzy widzą też ustawienia RaidProtect, które z niej korzystają, oraz alert, jeśli rola jest wyżej niż RaidProtect albo może ją wspomnieć każdy. <SuggestionLink id="224" />
-  - Nowa komenda [`/channel info`](./features/utilities.mdx#channel-info): kto widzi kanał, nadpisania każdej roli (niebezpieczne uprawnienia pogrubione), alert, jeśli @everyone ma tam niebezpieczne uprawnienie, oraz moduły RaidProtect, które z niego korzystają.
+  - Nowa komenda [`/channel info`](./features/utilities.mdx#channel-info): kto widzi kanał, nadpisania każdej roli (niebezpieczne uprawnienia pogrubione), alert, jeśli `@everyone` ma tam niebezpieczne uprawnienie, oraz moduły RaidProtect, które z niego korzystają.
   - Nowa komenda [`/emojis info`](./features/utilities.mdx#emojis-info): emoji z serwera, z innego serwera lub domyślne, z informacją, kto je dodał, do jakich ról jest zarezerwowane i ile miejsc zostało na serwerze.
   - Nowa komenda [`/emojis roles`](./features/utilities.mdx#emojis-roles): wybierz role, które mogą używać emoji, albo wszystkie role z wyjątkiem kilku.
 - **Dzień 5 (05.12), captcha**:
@@ -225,7 +238,7 @@ Od 1 grudnia wypuszczamy jedną nowość dziennie: to kalendarz adwentowy RaidP
   - Nowe zadanie w [Activity](./features/captcha.md#activity): połącz kropki po kolei, bez odrywania palca.
   - Captcha lepiej znosi ataki, a log udanej weryfikacji podaje zaliczone zadanie i uzyskany czas.
   - Wiadomość captchy jest automatycznie wysyłana ponownie, jeśli została usunięta.
-  - Poprawka: @everyone nie jest już nadawane jako [rola automatyczna](./features/onboarding.md#autorole), ani przy dołączeniu, ani botom (Discord odrzucał to z błędem przy każdym dołączeniu).
+  - Poprawka: `@everyone` nie jest już nadawane jako [rola automatyczna](./features/onboarding.md#autorole), ani przy dołączeniu, ani botom (Discord odrzucał to z błędem przy każdym dołączeniu).
 - **Dzień 4 (04.12), nowa wiadomość powitalna**:
   - Nowe okno [Wygląd](./features/onboarding.md#welcome-look): wiadomość jako embed albo w nowym układzie Discorda oraz tło karty powitalnej (gradient RaidProtect, jednolite jasne lub ciemne albo kolor wybrany przez Ciebie z **Premium**).
   - [Kilka tekstów powitalnych](./features/onboarding.md#welcome-text), losowanych przy każdym dołączeniu: 2, a z **Premium** 4.
@@ -262,7 +275,7 @@ Od 1 grudnia wypuszczamy jedną nowość dziennie: to kalendarz adwentowy RaidP
 
 <ExperimentCard title="Identity Update">
 
-Identity Update jest w fazie eksperymentu i jest już dostępny w becie. Jego zawartość może się jeszcze zmienić.
+**Identity Update** to eksperyment dostępny tylko dla serwerów <PremiumTag />. Jego zawartość może się jeszcze zmienić.
 
 </ExperimentCard>
 

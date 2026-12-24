@@ -1,33 +1,44 @@
 ---
-title: Discord가 신고한 계정
-description: "RaidProtect는 Discord가 스패머 또는 비정상적인 DM 활동으로 신고한 계정을 계정이 들어오는 즉시 격리, 추방, 차단으로 제재해요."
+title: "Discord 스팸 계정 입장 차단"
+sidebar_label: Discord 신고 계정
+description: "Discord가 스패머로 표시한 계정이 서버에 들어오면 격리, 추방, 차단으로 대응하세요."
 ---
 
-Discord는 일부 계정을 스패머로 신고하지만, 그 계정이 서버에 들어오는 것은 막지 않아요. RaidProtect의 **Discord가 신고한 계정** 기능은 [Premium](/ko/premium) 서버 전용으로, 이런 계정이 들어오는 순간과 이미 서버에 있던 멤버가 신고되는 순간에 제재를 적용해요.
+Discord는 일부 계정을 스패머로 표시하지만 서버에는 들어오게 둬요. **Discord가 신고한 계정** 기능으로 RaidProtect가 이런 계정에 제재를 적용해요. 들어올 때와, 이미 있던 멤버가 신고될 때 모두예요.
 
 <PremiumCard only />
 
-## ❓ 작동 방식 {#working}
+<InBrief>
 
-RaidProtect는 Discord가 공개하는 신고 정보를 추가 요청 없이 읽어요. 신고는 두 가지이고, 각각 제재가 달라요.
+- <BotIcon name="Warning" />**용도:** Discord가 이미 알고 있는 스팸 계정이 멤버를 방해하기 전에 걸러내요.
+- <BotIcon name="Sanctions" />**기본값:** 기능을 켜면 신고된 계정은 격리돼요.
+- <BotIcon name="Settings" />**설정 위치:** <SettingsPath to={['입장', 'Discord가 신고한 계정']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />RaidProtect는 신고된 계정을 어떻게 알아내나요? {#working}
+
+Discord가 직접 이 계정들에 신고를 표시해요. RaidProtect는 Discord가 볼 수 있게 공개하는 신고를 추가 요청 없이 읽어요. 신고는 두 종류이고, 신고마다 제재를 고를 수 있어요.
 
 | 신고 | 의미 | 지속 기간 |
 |---|---|---|
 | “**스패머로 신고된 계정**” | Discord가 그 계정의 메시지를 경고 뒤에 숨겨요. | Discord가 해제할 때까지 신고가 유지돼요. |
 | “**비정상적인 DM 활동**” | 계정이 DM을 대량으로 보내요. | Discord가 알아서 해제하고, 보통 몇 시간 안에 풀려요. |
 
-:::info 베타 전용
-“**비정상적인 DM 활동**” 신고는 RaidProtect 베타 버전에서만 쓸 수 있어요.
-:::
+<ExperimentCard title="비정상적인 DM 활동">
 
-## 🛠️ 설정 {#config}
+이 신고는 실험 기능이고, RaidProtect 베타 버전에서만 사용할 수 있어요.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />제재 설정하기 {#config}
 
 1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
 2. “**입장**” 탭을 여세요.
 3. “**Discord가 신고한 계정**” 옆의 “**설정**”을 클릭하세요.
 4. 기능을 켠 다음 신고별 제재를 고르세요.
 
-신고된 계정에 대한 조치는 Premium 서버 전용이에요. Premium이 없으면 화면은 볼 수 있지만 제재는 적용되지 않아요.
+Premium이 없으면 화면은 볼 수 있지만 제재는 적용되지 않아요.
 
 ### 제재 {#actions}
 
@@ -49,9 +60,29 @@ RaidProtect는 Discord가 공개하는 신고 정보를 추가 요청 없이 읽
 - **봇**
 - **운영진**: “**서버 관리하기**” 또는 “**메시지 관리하기**” 권한이 있는 멤버예요(관리자도 포함돼요).
 
-RaidProtect의 역할이 멤버의 가장 높은 역할보다 **위에** 있어야 하고, RaidProtect에 해당 권한(“**역할 관리하기**”, “**멤버 추방하기**” 또는 “**멤버 차단하기**”)이 있어야 해요. 그렇지 않으면 제재가 적용되지 않아요.
+### 필요한 권한 {#permissions}
+
+RaidProtect의 역할이 그 멤버의 가장 높은 역할보다 **위에** 있어야 하고, 제재에 맞는 권한도 있어야 해요. 그렇지 않으면 제재가 적용되지 않아요.
+
+| 제재 | RaidProtect에 필요한 권한 |
+|---|---|
+| 격리 | “**역할 관리하기**” |
+| 추방 | “**멤버 추방하기**” |
+| 차단 | “**멤버 차단하기**” |
 
 ## 자주 묻는 질문 {#faq}
+
+### Discord에서 스팸 계정은 어떻게 막나요?
+
+[Premium](/premium) 서버에서 `/settings`의 “**입장**” 탭에서 “**Discord가 신고한 계정**”을 켜고 격리, 추방, 차단 중에서 고르세요. 제재는 계정이 들어오는 즉시 적용돼요. Discord에 신고되지 않았지만 스팸을 보내는 멤버에는 [스팸 방지](./anti-spam.mdx)를 쓰세요.
+
+### Discord는 왜 계정을 스패머로 신고하나요?
+
+RaidProtect가 아니라 Discord가 판단해요. 스패머로 신고된 계정은 메시지가 경고 뒤에 숨겨져요. “**비정상적인 DM 활동**” 신고는 개인 메시지를 대량으로 보내는 계정이 대상이에요.
+
+### RaidProtect가 스팸 신고를 해제할 수 있나요?
+
+아니요, Discord만 해제할 수 있어요. 신고가 사라지면 RaidProtect가 격리를 풀어요.
 
 ### 신고된 멤버가 제재받지 않는 이유가 뭔가요?
 

@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Lọc thêm [theo khoảng thời gian hoặc loại](/docs/features/backup#undo-filters), như “hôm qua 18:00” hoặc chỉ các vai trò.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Hình phạt tăng thêm một bậc",
+      items: [
+        "[Leo thang hình phạt](/docs/features/sanctions#escalation) thay bạn áp dụng hình phạt tiếp theo. Ví dụ: 3 lần cảnh cáo, timeout một giờ, rồi 5 lần cảnh cáo, timeout một ngày.",
+        "Chỉnh [từng mốc phạt](/docs/features/sanctions#escalation-steps): hình phạt cần tính, số lần cần đạt và điều xảy ra tiếp theo. 3 mốc, hoặc 10 với Premium.",
+        "Nhật ký cho biết mốc đã đạt và những hình phạt dẫn đến nó.",
+        "Quy tắc chặn liên kết [giờ đã cho qua GIF](/docs/features/automod#links-gifs) của Tenor, Klipy, Giphy và Imgur.",
+      ],
+    },
   },
 };
 

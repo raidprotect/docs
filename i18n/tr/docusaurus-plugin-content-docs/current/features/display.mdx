@@ -1,47 +1,57 @@
 ---
-title: Bilgi panelleri
-description: "RaidProtect'in /display komutu, Discord sunucunuzda herkese açık bilgi panelleri ve yalnızca ekibe ayrılmış paneller oluşturur ve yönetir."
+title: "Üyeleriniz için Discord bilgi panelleri"
+sidebar_label: Bilgi panelleri
+description: "Discord sunucunuzda üyelere DM'leri, yaptırımları ve bildirimleri anlatan paneller, ekibiniz için de ayrı paneller yayınlayın."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+DM'ler neden kapalı? Yaptırımlarımı nerede görürüm? Birini nasıl bildiririm? Bir **bilgi paneli** bu soruları Discord sunucunuzdaki bir kanalda yanıtlar, hemen harekete geçmek için düğmeler de sunar. `/display` komutuyla oluşturursunuz, RaidProtect yayınlar.
+
 <DisplayMockup />
 
-`/display` komutu, RaidProtect tarafından sunucunuzda yayınlanan bilgi panelleri oluşturmanızı ve yönetmenizi sağlar. İki bölümü vardır:
+<InBrief>
 
-- `/display public`: üyeleriniz için paneller (DM kapatma, yaptırımlar, bildirim…).
-- `/display staff`: yalnızca ekibinize ayrılmış paneller ([DISCON](./discon.md), rol alma, dokümantasyon, göreve başlama).
+- <BotIcon name="DisplayWhite" />**Ne işe yarar:** üyelerinizi bir kanalda bilgilendirmek ya da ekibinize çalışmak için düğmeler vermek.
+- <BotIcon name="Settings" />**Komutlar:** `/display public` ve `/display staff`
 
-Şu komutu kullanın: ```/display public``` veya ```/display staff```
+</InBrief>
 
-:::info
-Her iki alt komut da “**Sunucuyu Yönet**” iznini gerektirir.
-:::
+## <BotIcon name="DisplayWhite" />Paneller nasıl çalışır? {#working}
 
-## ❓ İşleyiş {#working}
+Her panel, botun seçtiğiniz kanalda yayınladığı bir mesajdır. Kendi içeriği ve özellikleriyle bir yuva kaplar. İki türü vardır ve her birinin kendi komutu vardır.
 
-Her bilgi paneli, bot tarafından seçtiğiniz bir kanalda yayınlanır. Her biri kendi içeriğine ve özelliklerine sahip bağımsız paneller oluşturmak için birkaç yuvanız vardır.
+<Command name="/display public" />
 
-:::info
-**Herkese açık panellerin sınırları:** ücretsiz sürümde 2 yuva, [premium](/tr/premium) sürümde 4 yuva, ayrıca Hapishane içeriğine ayrılmış 1 yuva. [Captcha](./captcha.md) paneli bir yuva tüketmez.
-:::
+Üyeleriniz için paneller: DM kapatma, yaptırımlar, bildirim…
 
-## 📄 İçerik türleri {#content}
+<Command name="/display staff" />
+
+Yalnızca ekibinize ayrılmış paneller: [DISCON](./discon.md), rol alma, dokümantasyon, göreve başlama.
+
+| Yuvalar | Ücretsiz | <PremiumTag /> | Ayrıca ayrılmış |
+|---|---|---|---|
+| Herkese açık paneller | 2 | 4 | Hapishane içeriği için 1 |
+| Ekip panelleri | 1 | 4 | [DISCON](./discon.md) paneli için 1 |
+
+[Captcha](./captcha.md) paneli bir yuva kaplamaz.
+
+## <BotIcon name="Info" />İçerik türleri {#content}
 
 Her herkese açık panel aşağıdaki içeriklerden birini veya birkaçını içerebilir:
 
 - **DM Kilidi**: Üyeleri [DM kapatma](./dm-lock.mdx) durumu hakkında bilgilendirir. DM'lerin kilitli olup olmadığını gösterir ve yalnızca arkadaşların, ekibin, botların ve önceki kişilerin DM gönderebileceğini açıklar.
-- **Hapishane**: Jail'deki üyelere yönelik, kurallara uyulmaması nedeniyle sunucuya erişimlerinin sınırlandırıldığını belirten bir mesaj gösterir.
+- **Hapishane**: Jail'deki üyelere, kurallara uymadıkları için sunucuya erişimlerinin sınırlandırıldığını söyleyen bir mesaj gösterir.
 - **Yaptırımlar**: Üyelere kişisel yaptırımlarının geçmişini `/yaptirimlarim` komutuyla nasıl görüntüleyeceklerini belirtir.
-- **Şikayet**: Üyelere bir kullanıcının veya mesajın `/report` komutu ya da bağlam menüsü (sağ tık) ile nasıl bildirileceğini açıklar.
+- **Şikayet**: Üyelere bir kullanıcıyı veya mesajı `/report` komutu ya da bağlam menüsü (sağ tık) ile nasıl bildireceklerini açıklar.
 
-## ⚙️ Özellikler {#features}
+## <BotIcon name="Custom" />Özellikler {#features}
 
 İçeriğe ek olarak her herkese açık panel etkileşimli özellikleri etkinleştirebilir:
 
 - **Çeviri**: Üyelerin paneli Discord'un desteklediği tüm dillere çevirmesini sağlayan bir düğme ekler.
 - **Yaptırımlara erişim**: Üyelerin yaptırımlarını doğrudan görüntülemesini sağlayan bir “**Yaptırımlarımı görüntüle**” düğmesi ekler.
-- **Şikayet**: Bir kullanıcıyı hızlıca bildirmek için bir “**Üye şikayet et**” düğmesi ekler.
+- **Şikayet**: Bir kullanıcıyı hızla bildirmek için bir “**Üye şikayet et**” düğmesi ekler.
 
 ### Kapsayıcı olmadan gösterme {#plain}
 
@@ -49,22 +59,20 @@ Bir panelin çerçeve ve renk çubuğu olmadan kanalınıza karışması için, 
 
 {/* TODO: /display public ekran görüntüsü ekle */}
 
-## 📌 Ayrılmış yuvalar {#reserved-slot}
+## <BotIcon name="Pin" />Ayrılmış yuvalar {#reserved-slot}
 
 Bazı paneller `/display` tarafından değil, kendi modülleri tarafından yönetilir:
 
-- **Hapishane**: son herkese açık yuva Hapishane içeriğine ayrılmıştır. Kanalı yalnızca `/settings` içinde, “**Moderasyon**” sekmesi, “**Cezalar**”, ardından [Jail](./sanctions.mdx#jail) (“**Kanalı düzenle**”) altında ayarlanır. Buna karşılık `/display public` üzerinden içerik ve özellik ekleyebilirsiniz.
-- **Captcha**: [captcha](./captcha.md) paneli, captcha'nın kendisi tarafından konur ve kaldırılır (`/settings`, “**Katılımlar**” sekmesi, “**Captcha**”). `/display` üzerinden ne oluşturulabilir ne silinebilir.
+- **Hapishane**: son herkese açık yuva Hapishane içeriğine ayrılmıştır. Kanalı yalnızca <SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Jail']} /> içinde, “**Kanalı düzenle**” ile ayarlanır ([hapishaneye bakın](./sanctions.mdx#jail)). Buna karşılık `/display public` üzerinden içerik ve özellik ekleyebilirsiniz.
+- **Captcha**: [captcha](./captcha.md) paneli, captcha'nın kendisi tarafından konur ve kaldırılır (<SettingsPath to={['Katılımlar', 'Captcha']} />). `/display` üzerinden ne oluşturulabilir ne silinebilir.
 - **DISCON**: [DISCON](./discon.md#panel) paneli `/display staff`'ın ayrılmış yuvasını kaplar. Kanalı yalnızca `/discon` ile ayarlanır.
 
-## 🛡️ Ekip panelleri {#staff}
+## <BotIcon name="User" />Ekip panelleri {#staff}
 
-`/display staff` komutu, ekibinize yönelik, yalnızca ekibe ayrılmış kanallarda yayınlanacak panelleri yönetir.
+`/display staff` komutu, ekibinize yönelik panelleri yönetir; bunlar yalnızca ekibe ayrılmış kanallarda yayınlanmalıdır. 1 yuva hakkınız var, <PremiumTag /> ile 4; [DISCON](./discon.md) yuvası bunlara ek olarak gelir.
 
-Şu komutu kullanın: ```/display staff```
-
-:::info
-**Ekip panellerinin sınırları:** ücretsiz sürümde 1 yuva, [premium](/tr/premium) sürümde 4 yuva, ayrıca [DISCON](./discon.md) paneline ayrılmış 1 yuva.
+:::warning
+Ekip panellerinin düğmeleri, tıklayan kişinin izinlerini denetlemez: **kontrol görevini kanala erişim üstlenir**. Bunları yalnızca ekibinize ayrılmış kanallarda yayınlayın.
 :::
 
 ### Ekibe ayrılmış içerikler {#staff-content}
@@ -78,24 +86,32 @@ Her ekip içeriği düğmesini panele otomatik olarak ekler:
 
 **Çeviri** özelliği ekip panellerinde de kullanılabilir.
 
-:::warning
-Ekip panellerinin düğmeleri, tıklayan kişinin izinlerini denetlemez: **kontrol görevini kanala erişim üstlenir**. Bunları yalnızca ekibinize ayrılmış kanallarda yayınlayın.
-:::
+## <BotIcon name="Refresh" />Panelleri güncelleme {#update}
 
-## 🔄 Panellerin güncellenmesi {#update}
+Botun dilini değiştirdiğinizde ya da panel içerikleri RaidProtect tarafından güncellendiğinde, bir gösterge güncel olmayan panelleri işaretler. Bu durumda yuvanın « ... » menüsünden “**Güncelle**” seçeneğini seçin.
 
-Botun dilini değiştirdiğinizde veya panellerin içeriği RaidProtect tarafından güncellendiğinde, bir gösterge güncel olmayan panelleri belirtir. Ardından paneli yenilemek için yuvasının “...” menüsünden “**Güncelle**”yi seçin.
-
-## ✏️ Bir paneli düzenleme veya silme {#edit}
+## <BotIcon name="Settings" />Bir paneli düzenleme veya silme {#edit}
 
 `/display public` veya `/display staff` menüsünden, dolu her yuvanın şunlar için bir “...” menüsü vardır:
 
-- **Düzenle**: Panelin kanalını, içeriğini, özelliklerini veya [kapsayıcı olmadan gösterimini](#plain) değiştirir.
-- **Sil**: Paneli kanaldan kaldırır ve yuvayı serbest bırakır.
+- **Düzenle**: panelin kanalını, içeriğini, özelliklerini veya [kapsayıcısız görünümünü](#plain) değiştirmek.
+- **Sil**: paneli kanaldan kaldırmak ve yuvayı boşaltmak.
 
 Ayrılmış yuvaların (Hapishane, DISCON) kanalı kendi modüllerinden değiştirilir.
 
 ## Sık sorulan sorular {#faq}
+
+### Discord'da bilgi paneli nasıl oluşturulur?
+
+`/display public` yazın, ardından panelin kanalını, içeriğini ve özelliklerini seçin. RaidProtect onu bu kanalda yayınlar. **Sunucuyu Yönet** iznine ihtiyacınız var.
+
+### Bir panelin çerçevesi ve renk çubuğu nasıl kaldırılır?
+
+Paneli oluştururken veya düzenlerken “**Kapsayıcı olmadan göster**” seçeneğini işaretleyin. Ayar yalnızca o paneli etkiler.
+
+### Üyeler bir paneli kendi dillerinde okuyabilir mi?
+
+Evet, **Çeviri** özelliğini etkinleştirirseniz. Bir düğme, üyelerin paneli Discord'un desteklediği tüm dillere çevirmesini sağlar.
 
 ### `/display public` ile `/display staff` arasındaki fark nedir?
 
@@ -103,7 +119,7 @@ Ayrılmış yuvaların (Hapishane, DISCON) kanalı kendi modüllerinden değişt
 
 ### Kaç panel oluşturabilirim?
 
-Herkese açıkta: ücretsiz sürümde 2 panel, premium sürümde 4, ayrıca Hapishane yuvası. Ekipte: ücretsiz sürümde 1 panel, premium sürümde 4, ayrıca DISCON yuvası.
+Herkese açık panellerde: ücretsiz sürümde 2 panel, [Premium](/premium) ile 4, ayrıca Hapishane yuvası. Ekip panellerinde: ücretsiz sürümde 1 panel, Premium ile 4, ayrıca DISCON yuvası.
 
 ### Captcha veya DISCON panelini neden silemiyorum?
 

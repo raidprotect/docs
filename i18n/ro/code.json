@@ -9220,7 +9220,7 @@
     "message": "Rol de menționat"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blochează mesajele care conțin un link, cu excepția celor către domeniile tale permise. Un GIF din selector contează ca link: permite `tenor.com` ca să lași GIF-urile să treacă."
+    "message": "Blochează mesajele care conțin un link, cu excepția celor către domeniile tale permise și site-urile de GIF-uri bifate."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord refuză orice mesaj care conține un link, cu excepția celor către domeniile tale permise. Aceasta este regula „Linkuri” din mesaje."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 săptămână"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 săptămâni"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 săptămâni"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 lună"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 luni"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 luni"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 luni"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 an"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 ore"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 zile"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 trepte"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Politici de moderare"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Ce face RaidProtect când sancțiunile unui membru se adună."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Escaladarea sancțiunilor"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Contează sancțiunile echipei, ale RaidProtect și ale AutoMod. Cele aplicate de o treaptă nu contează."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Perioada luată în calcul"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "După acest interval, o sancțiune nu mai contează. Nici o sancțiune ridicată nu contează."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Trepte"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "O treaptă se aplică o singură dată, când membrul atinge numărul ei de sancțiuni. Dincolo de acesta, urmează treapta următoare."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Trepte propuse de RaidProtect: modifică-le sau elimină-le. Nimic nu se aplică cât timp escaladarea este dezactivată."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Adaugă o treaptă"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Modifică sau elimină o treaptă"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Când un membru atinge acest număr de sancțiuni în perioada luată în calcul, RaidProtect îi aplică sancțiunea acestei trepte, o singură dată. Dacă mai multe trepte sunt atinse în același timp, se aplică doar cea mai grea."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Tipul de sancțiune numărat, dat de echipă, de RaidProtect sau de AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Câte astfel de sancțiuni trebuie să primească membrul ca să atingă treapta."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Ce aplică RaidProtect când treapta este atinsă, apoi durata, dacă sancțiunea are una."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Contează doar sancțiunile primite în această perioadă."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Cea a serverului (1 lună)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Până la 1 oră. Mai lung, un timeout contează ca mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Și timeout-urile de peste 1 oră, care trec prin rolul Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Salvează"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Modifică treapta"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sancțiune numărată"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Număr de sancțiuni"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Sancțiune aplicată"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Durata sancțiunii"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Elimină"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Peste 1 oră, trece prin rolul Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Site-uri de GIF-uri și imagini permise"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Un GIF ales din Discord este un link către unul dintre aceste site-uri: dacă e debifat, este blocat."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Niciunul: GIF-urile sunt blocate"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Invitațiile sunt închise, iar conturile valului sunt excluse. Pentru a-l dezactiva, folosește comanda"
+  },
+  "featureCard.experiment": {
+    "message": "Experiment"
+  },
+  "featureCard.cta": {
+    "message": "Vezi funcția"
+  },
+  "faq.expandAll": {
+    "message": "Deschide tot"
+  },
+  "command.permission": {
+    "message": "Permisiune cerută:"
+  },
+  "command.open": {
+    "message": "Apasă pentru detalii"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanentă"
+  },
+  "sanctionColors.temporary": {
+    "message": "Temporară"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Punctuală"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sancțiune ridicată"
+  },
+  "sanctionColors.mass": {
+    "message": "Acțiune în masă"
+  },
+  "inBrief.title": {
+    "message": "Pe scurt"
+  },
+  "mockup.v2.native.description": {
+    "message": "Trei filtre pe care Discord le aplică singur, înainte de trimiterea mesajului, reglate din RaidProtect. Discord păstrează doar unul din fiecare pe server."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Bun venit {user.mention} pe **{server.name}**! 🎉"
   }
 }

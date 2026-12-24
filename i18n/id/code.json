@@ -9220,7 +9220,7 @@
     "message": "Peran yang di-mention"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Memblokir pesan yang berisi tautan, kecuali ke domain yang kamu izinkan. GIF dari pemilih dihitung sebagai tautan: izinkan `tenor.com` agar GIF lolos."
+    "message": "Memblokir pesan yang berisi tautan, kecuali ke domain yang kamu izinkan dan situs GIF yang dicentang."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord menolak setiap pesan yang berisi tautan, kecuali ke domain yang kamu izinkan. Ini adalah aturan “Tautan” untuk pesan."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 minggu"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 minggu"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 minggu"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 bulan"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 bulan"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 bulan"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 bulan"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 tahun"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 jam"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 hari"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 tingkat"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Kebijakan moderasi"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Yang dilakukan RaidProtect saat sanksi seorang anggota menumpuk."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalasi sanksi"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Sanksi dari tim, RaidProtect, dan AutoMod dihitung. Sanksi yang diterapkan sebuah tingkat tidak dihitung."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Masa perhitungan"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Lewat masa ini, sanksi tidak lagi dihitung. Sanksi yang dicabut juga tidak dihitung."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Tingkat"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Sebuah tingkat diterapkan sekali, saat anggota mencapai jumlah sanksinya. Setelah itu, giliran tingkat berikutnya."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Tingkat yang disarankan RaidProtect: ubah atau hapus sesuai kebutuhan. Tidak ada yang diterapkan selama eskalasi dinonaktifkan."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Tambah tingkat"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Ubah atau hapus tingkat"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Saat seorang anggota mencapai jumlah sanksi ini dalam masa perhitungan, RaidProtect menerapkan sanksi tingkat ini kepadanya, sekali saja. Jika beberapa tingkat tercapai bersamaan, hanya yang terberat yang diterapkan."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Jenis sanksi yang dihitung, dari tim, RaidProtect, atau AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Berapa sanksi yang harus diterima anggota untuk mencapai tingkat ini."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Yang diterapkan RaidProtect saat tingkat tercapai, lalu durasinya jika ada."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Hanya sanksi yang diterima selama masa ini yang dihitung."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Masa perhitungan server (1 bulan)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Hingga 1 jam. Yang lebih lama dihitung sebagai mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Dan timeout lebih dari 1 jam, yang diberikan lewat peran Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Simpan"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Ubah tingkat"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sanksi yang dihitung"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Jumlah sanksi"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Sanksi yang diterapkan"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Durasi sanksi"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Hapus"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Lewat 1 jam, diberikan lewat peran Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Situs GIF dan gambar yang diizinkan"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF yang dipilih di Discord adalah tautan ke salah satu situs ini: jika tidak dicentang, GIF diblokir."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Tidak ada: GIF diblokir"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Selamat datang {user.mention} di **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Undangan ditutup dan akun dari gelombang itu di-kick. Untuk menonaktifkannya, gunakan perintah"
+  },
+  "featureCard.experiment": {
+    "message": "Eksperimen"
+  },
+  "featureCard.cta": {
+    "message": "Lihat fitur"
+  },
+  "faq.expandAll": {
+    "message": "Buka semua"
+  },
+  "command.permission": {
+    "message": "Izin yang dibutuhkan:"
+  },
+  "command.open": {
+    "message": "Klik untuk melihat detailnya"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanen"
+  },
+  "sanctionColors.temporary": {
+    "message": "Sementara"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Sekali"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sanksi dicabut"
+  },
+  "sanctionColors.mass": {
+    "message": "Aksi massal"
+  },
+  "inBrief.title": {
+    "message": "Ringkasnya"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tiga filter yang diterapkan Discord sendiri, sebelum pesan terkirim, diatur dari RaidProtect. Discord hanya menyimpan satu untuk setiap jenis per server."
   }
 }

@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
+## 3.18.0 処罰のエスカレーション（2026 年 12 月 24 日） {#3-18-0}
+
+アドベントカレンダーの 24 日目に、メンバーの処罰が積み重なると RaidProtect が次の処罰を適用するようになりました。
+
+- [処罰のエスカレーション](./features/sanctions.mdx#escalation)：警告 3 回目で 1 時間のタイムアウト、5 回目で 1 日のタイムアウト。段階はあらかじめ `/settings` > モデレーション > モデレーションポリシーに用意されています。既定では無効です。
+- [段階ごとに](./features/sanctions.mdx#escalation-steps)、数える処罰（警告、タイムアウト、ミュート、Jail）、達する回数、適用する処罰を選びます。最大 3 段階です。
+- [数える処罰](./features/sanctions.mdx#escalation-counted)：チーム、RaidProtect、AutoMod による処罰で、既定では直近 30 日が対象です（7 日から 1 年まで）。解除された処罰は数えません。
+- ログには、達した段階と、そこに至った処罰が表示されます。
+- [10 段階](./features/sanctions.mdx#escalation-limits)まで設定でき、段階ごとに 1 日から 2 年までのカウント対象期間を指定できます <span className="badge-premium">Premium</span>
+- [リンクのブロック](./features/automod.md#links-gifs)：このルールは Tenor、Klipy、Giphy、Imgur の GIF を通します。ブロックするには、そのサイトのチェックを外してください。
+- [ミュート](./features/sanctions.mdx#mute-threshold)：サーバーにミュートロールがある場合、自動保護の長いタイムアウトも、モデレーターのものと同じくこのロールで適用されます（既定では 1 時間超）。
+- 処罰、バックアップ、ログの不具合を修正しました。
+
 ## 3.17.0 Backup Update（2026 年 12 月 23 日） {#3-17-0}
 
 アドベントカレンダーの 23 日目に、RaidProtect がサーバーの自動バックアップを保管し、選んだ変更だけを元に戻せるようになりました。
@@ -217,7 +230,7 @@ Premium サーバーでの公開ベータを経て、Logging Update がすべて
   - 修正：[スパム対策](./features/anti-spam.mdx)は 1 メッセージにつき最大 2 つのリンクまでしか数えず、複数のリンクを含むメッセージだけでリンクのしきい値に達することはなくなりました。
 - **6 日目（12/06）、情報コマンド**：
   - 新コマンド [`/roleinfo`](./features/utilities.mdx#roleinfo)：チャンネルの権限の上書きで与えられる危険な権限を含め、ロールのすべてを表示します。モデレーターには、そのロールを使う RaidProtect の設定と、RaidProtect より上にある場合や全員がメンション可能な場合の警告も表示されます。 <SuggestionLink id="224" />
-  - 新コマンド [`/channel info`](./features/utilities.mdx#channel-info)：チャンネルを見られる人、各ロールの権限の上書き（危険な権限は太字）、@everyone が危険な権限を持つ場合の警告、そのチャンネルを使う RaidProtect のモジュールを表示します。
+  - 新コマンド [`/channel info`](./features/utilities.mdx#channel-info)：チャンネルを見られる人、各ロールの権限の上書き（危険な権限は太字）、`@everyone` が危険な権限を持つ場合の警告、そのチャンネルを使う RaidProtect のモジュールを表示します。
   - 新コマンド [`/emojis info`](./features/utilities.mdx#emojis-info)：サーバーの絵文字、他のサーバーの絵文字、標準の絵文字について、追加した人、使用できるロール、サーバーの残りのスロットを表示します。
   - 新コマンド [`/emojis roles`](./features/utilities.mdx#emojis-roles)：絵文字を使えるロール、または一部を除くすべてのロールを選べます。
 - **5 日目（12/05）、キャプチャ**：
@@ -225,7 +238,7 @@ Premium サーバーでの公開ベータを経て、Logging Update がすべて
   - [Activity](./features/captcha.md#activity) の新しい課題：指を離さずに、点を順番に結びます。
   - キャプチャの攻撃への耐性が高まり、成功のログに、通過した課題とかかった時間が表示されます。
   - キャプチャのメッセージが削除された場合、自動で投稿し直されます。
-  - 修正：@everyone が、参加時にもボットにも[自動ロール](./features/onboarding.md#autorole)として付与されなくなりました（参加のたびに Discord がエラーで拒否していました）。
+  - 修正：`@everyone` が、参加時にもボットにも[自動ロール](./features/onboarding.md#autorole)として付与されなくなりました（参加のたびに Discord がエラーで拒否していました）。
 - **4 日目（12/04）、ようこそメッセージの刷新**：
   - 新しい[外観](./features/onboarding.md#welcome-look)ウィンドウ：メッセージを埋め込みにするか Discord の新しいレイアウトにするか、そしてウェルカムカードの背景（RaidProtect のグラデーション、明るい無地または暗い無地、**Premium** ではお好みの色）を選べます。
   - [複数のようこそテキスト](./features/onboarding.md#welcome-text)を、参加のたびにランダムに選びます。2 つ、**Premium** では 4 つまでです。
@@ -262,7 +275,7 @@ Premium サーバーでの公開ベータを経て、Logging Update がすべて
 
 <ExperimentCard title="Identity Update">
 
-Identity Update は実験中で、すでにベータで利用できます。内容は今後変更される可能性があります。
+**Identity Update** は <PremiumTag /> サーバー限定の実験です。内容は今後変更される可能性があります。
 
 </ExperimentCard>
 

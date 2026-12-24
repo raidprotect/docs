@@ -1,15 +1,23 @@
 ---
-title: Invitations
-description: "La commande /invites de RaidProtect montre les invitations de votre serveur Discord face à la limite de 1 000, avec leurs statistiques, crée des invitations avancées et garde le serveur sous la limite."
+title: "Invitations Discord : suivi, limite et nettoyage"
+sidebar_label: Invitations
+description: "Voyez qui invite sur votre serveur Discord, créez des invitations sur mesure et restez sous la limite de 1 000 avec la commande /invites."
 ---
 
-Discord n'accepte pas plus de **1 000 invitations** par serveur : une fois ce nombre atteint, plus personne ne peut en créer, ni vos membres ni vos partenaires. La commande `/invites` vous montre où en est votre serveur, qui crée les invitations et lesquelles servent vraiment, et crée des invitations avec des réglages que Discord ne propose pas dans son interface.
+Un serveur Discord ne peut pas avoir plus de **1 000 invitations** : une fois ce nombre atteint, plus personne ne peut en créer, ni vos membres ni vos partenaires. La commande `/invites` de RaidProtect vous montre où en est votre serveur, qui crée les invitations et lesquelles servent vraiment. Elle crée aussi des invitations avec des réglages que Discord ne propose pas dans son interface.
 
-Utilisez la commande : ```/invites```
+<InBrief>
 
-La réponse est éphémère : vous seul la voyez, et rien n'y mentionne personne. La commande demande par défaut la permission **Gérer le serveur**, et RaidProtect en a besoin aussi pour lire les invitations.
+- <BotIcon name="Invite" />**À quoi ça sert :** suivre les invitations du serveur, en créer sur mesure et supprimer celles qui ne servent plus.
+- <BotIcon name="Settings" />**La commande :** `/invites`
 
-## 📊 Statistiques des invitations {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Vous seul voyez la réponse, et personne n'y est mentionné. RaidProtect a lui aussi besoin de la permission **Gérer le serveur** pour lire les invitations.
+
+## <BotIcon name="Activity" />Statistiques des invitations {#stats}
 
 Le panneau “**Invitations du serveur**” affiche le nombre d'invitations du serveur sur 1 000. Quand le serveur approche de la limite, ou l'a atteinte, un encart le signale et rappelle de supprimer les invitations inutiles dans Paramètres du serveur > Invitations.
 
@@ -27,12 +35,14 @@ En dessous, la section “**Statistiques**” détaille :
 Un graphique montre les invitations créées chaque jour sur les 15 derniers jours, avec le total, la période et le jour du pic. Il est lu dans le journal d'audit de Discord, donc les invitations supprimées depuis comptent aussi. Sans la permission **Voir les logs du serveur**, RaidProtect ne voit que les invitations encore actives, et le graphique l'indique.
 
 :::tip
-Beaucoup d'invitations sans expiration et jamais utilisées ? Ce sont elles qui remplissent la limite. Supprimez-les dans Paramètres du serveur > Invitations, et créez plutôt des invitations qui expirent. La [limite automatique](#auto-limit) s'en charge pour vous.
+Beaucoup d'invitations sans expiration et jamais utilisées ? Ce sont elles qui remplissent la limite. Supprimez-les dans Paramètres du serveur > Invitations, et créez plutôt des invitations qui expirent. La [limite automatique](#auto-limit) <PremiumTag /> s'en charge pour vous.
 :::
 
-## ➕ Créer une invitation {#create}
+## <BotIcon name="Invite" />Créer une invitation {#create}
 
-Le bouton “**Créer une invitation**”, à côté du titre du panneau, ouvre un éditeur. Réglez l'invitation avec ses menus, puis cliquez sur “**Créer**”.
+Le bouton “**Créer une invitation**”, à côté du titre du panneau, ouvre un éditeur. Réglez l'invitation avec ses menus, puis cliquez sur “**Créer**”. Le bouton est grisé quand le serveur a atteint 1 000 invitations.
+
+Il vous faut la permission **Créer une invitation** dans le salon choisi, et RaidProtect en a besoin aussi.
 
 | Réglage | Choix |
 |---|---|
@@ -51,38 +61,38 @@ Une fois l'invitation créée, RaidProtect récapitule ses réglages : salon, e
 Une invitation ne donne jamais un rôle qui porte une permission sensible (administrateur, gestion, modération…), même si c'est le propriétaire qui la crée : l'[audit de sécurité](./audit.md) signalerait aussitôt une telle invitation. L'éditeur refuse le rôle et nomme les permissions en cause.
 :::
 
-:::info
-Pour créer une invitation, il vous faut la permission **Créer une invitation** dans le salon choisi, et RaidProtect aussi. Le bouton est grisé quand le serveur a atteint 1 000 invitations.
-:::
+## <BotIcon name="Filter" />Limite automatique <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Limite automatique <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Une fois les 1 000 invitations atteintes, plus personne ne peut en créer : ni le membre qui veut faire venir un ami dans son salon vocal, ni votre équipe, ni vos partenaires. La limite automatique garde le serveur sous les 1 000 de Discord : chacun peut toujours créer une invitation quand il en a besoin, sans que personne ait à faire le ménage.
+La limite automatique garde le serveur sous les 1 000 invitations de Discord. Le membre qui veut faire venir un ami dans son salon vocal, votre équipe ou vos partenaires peuvent toujours créer une invitation, sans que personne ait à faire le ménage.
 
 Dans le panneau de `/invites`, choisissez la limite dans le sélecteur de la section “**Limite automatique**” : “**Désactivée**” *(par défaut)*, 999, 990 ou 950 invitations au plus.
 
 Au-delà de la limite, chaque nouvelle invitation en supprime une ancienne, qu'elle ait été créée avec `/invites`, depuis Discord ou par un autre bot :
 
-- **les plus anciennes et les moins utilisées partent d'abord.** Une invitation vieille de 300 jours et jamais utilisée part bien avant une invitation du même âge utilisée 50 fois ;
-- **ne sont jamais supprimées** : l'URL personnalisée, une invitation de moins d'un jour, l'invitation de RaidProtect pour votre serveur, et celle qui vient d'être créée.
+- **Les plus anciennes et les moins utilisées partent d'abord.** Une invitation vieille de 300 jours et jamais utilisée part bien avant une invitation du même âge utilisée 50 fois.
+- **Ne sont jamais supprimées** : l'URL personnalisée, une invitation de moins d'un jour, l'invitation de RaidProtect pour votre serveur, et celle qui vient d'être créée.
 
 Chaque suppression est consignée dans le journal d'audit de Discord. Si vous avez un salon de [logs](./logs.md) du serveur, RaidProtect y résume chaque passage : les invitations supprimées, et combien restent au-dessus de la limite faute d'invitations assez anciennes.
 
-:::tip
-Le serveur dépasse déjà la limite choisie ? Le panneau l'indique : à la prochaine création, RaidProtect supprimera les plus anciennes et les moins utilisées pour y revenir.
-:::
+Le serveur dépasse déjà la limite choisie ? Le panneau l'indique : à la prochaine création, RaidProtect supprimera les plus anciennes et les moins utilisées pour y revenir. Sans la permission **Gérer le serveur**, il ne peut supprimer aucune invitation, et le panneau le signale.
 
-:::warning
-Sans la permission **Gérer le serveur**, RaidProtect ne peut supprimer aucune invitation, et le panneau le signale.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-spam des invitations {#antispam}
+## <BotIcon name="AntispamWhite" />Anti-spam des invitations {#antispam}
 
-Un membre qui crée trop d'invitations en peu de temps est sanctionné, et les invitations de la rafale sont supprimées. Le réglage s'ouvre depuis `/invites` ou depuis l'anti-spam de `/settings` : voir [Anti-spam des invitations](./anti-spam.mdx#invites).
+Un membre crée beaucoup d'invitations en peu de temps ? L'anti-spam peut s'en charger. Le réglage s'ouvre depuis `/invites` ou depuis l'anti-spam de `/settings`.
 
-## 🧹 Prune des invitations <span className="badge-experiment">Expérimentation</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Le prune est en test sur quelques serveurs. Le bouton “**Prune**”, sous le panneau, supprime en une fois les invitations qui remplissent **toutes** les conditions choisies :
+Un membre qui crée trop d'invitations en peu de temps est sanctionné, et les invitations qu'il vient de créer à la suite sont supprimées.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune des invitations <span className="badge-experiment">Expérimentation</span> {#prune}
+
+Le prune est un grand nettoyage des invitations. Il est en test sur quelques serveurs. Le bouton “**Prune**”, sous le panneau, supprime en une fois les invitations qui remplissent **toutes** les conditions choisies :
 
 | Condition | Ce qu'elle retient |
 |---|---|
@@ -95,12 +105,28 @@ Le prune est en test sur quelques serveurs. Le bouton “**Prune**”, sous le p
 
 “**Aperçu**” compte les invitations concernées et en montre quelques-unes, avec leur créateur, leurs utilisations et leur salon. Rien n'est supprimé avant le clic sur “**Supprimer N invitations**”. La suppression continue même si vous fermez le message : le résumé arrive dans le message et dans les logs du serveur. L'URL personnalisée n'est jamais supprimée.
 
-| | Gratuit | <span className="badge-premium">Premium</span> |
+| | Gratuit | <PremiumTag /> |
 |---|---|---|
 | Fréquence | Un prune par semaine | Un prune par jour |
 | Invitations par prune | 100 au plus : les moins utilisées, puis les plus anciennes | Sans limite |
 
 ## Questions fréquentes {#faq}
+
+### Combien d'invitations un serveur Discord peut-il avoir ?
+
+1 000 au maximum. Faites `/invites` pour voir combien votre serveur en a déjà, et combien n'ont jamais servi.
+
+### Comment savoir qui invite le plus de monde sur un serveur Discord ?
+
+Faites `/invites` et regardez “**Principaux créateurs**” : la section montre les 3 membres qui ont fait venir le plus de monde. Vous pouvez aussi les classer par nombre d'invitations créées.
+
+### Comment créer une invitation Discord qui donne un rôle ?
+
+Dans `/invites`, cliquez sur “**Créer une invitation**”, choisissez les rôles dans “**Rôles donnés à l'arrivée**”, puis cliquez sur “**Créer**”. Les rôles qui portent une permission sensible sont refusés.
+
+### Comment supprimer les invitations Discord inutiles ?
+
+À la main, dans Paramètres du serveur > Invitations. Avec le [Premium](/premium), la [limite automatique](#auto-limit) supprime les plus anciennes et les moins utilisées quand le serveur dépasse le nombre choisi.
 
 ### Que se passe-t-il quand un serveur atteint 1 000 invitations ?
 

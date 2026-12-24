@@ -1,48 +1,47 @@
 ---
-title: Szervercímke szerepkör
-description: "A RaidProtect Szervercímke szerepköre automatikusan szerepkört ad azoknak a tagoknak, akik viselik a Discord-szervered címkéjét, és jutalmazza az elkötelezettségüket."
+title: "Discord szervercímke szerepkör: jutalmazd a címke viselőit"
+sidebar_label: Szervercímke szerepkör
+description: "Adj automatikusan szerepkört azoknak a tagoknak, akik a Discord-szervered címkéjét viselik, és további szerepköröket azoknak, akik sokáig megtartják."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
 
+Az a tag, aki a Discord-profilján megjeleníti [a szervered címkéjét](https://support.discord.com/hc/en-us/articles/31444248479639), a közösségedet képviseli. A RaidProtect **Szervercímke szerepköre** cserébe automatikusan szerepkört ad neki. Így megköszönheted a leghűségesebb tagjaidnak, és [másokat is erre ösztönözhetsz](https://dfr.gg/blog/2025/05/09/revolution-boosts-tags-serveur-publics#tags).
+
 <TagRoleConceptMockup />
 
-A Szervercímke szerepkörrel automatikusan szerepkört adhatsz azoknak a tagoknak, akik hozzáadják [a szervered címkéjét](https://support.discord.com/hc/en-us/articles/31444248479639) a Discord-profiljukhoz. Ha szerepkört adsz ezeknek a tagoknak, értékeled az elkötelezettségüket, és arra ösztönzöd őket, hogy aktívan képviseljék a szervered. Egyszerű, mégis hatékony módja annak, hogy erősítsd a közösségi identitást, és jutalmazd a közösséged leghűségesebb nagyköveteit.
+<InBrief>
 
-## ❓ A Szervercímke szerepkör működése {#working}
+- <BotIcon name="TagWhite" />**Mire jó:** szerepkört ad azoknak a tagoknak, akik a szerver címkéjét viselik, és elveszi azoktól, akik leveszik.
+- <BotIcon name="Settings" />**Hol állítható:** `/tagrole`, vagy <SettingsPath to={['Eszközök', 'Szervercímke szerepkör']} />
 
-A működés egyszerű. Amint egy tag hozzáadja a szerver címkéjét a Discord-profiljához, a RaidProtect automatikusan egy meghatározott szerepkört ad neki.
-Ha a tag eltávolítja a címkét, a szerepkört is elveszti.
+</InBrief>
 
-A változást a tag profiljának következő frissítésekor észleljük (becenév, avatar, borító, szerepkörök, címke…).
+## <BotIcon name="TagWhite" />Hogyan működik a Szervercímke szerepkör? {#working}
 
-:::info
-Ha a címke nincs bekapcsolva, vagy a szervered még nem rendelkezik a funkcióval, a Szervercímke szerepkörnek nincs hatása.
-:::
+Amikor egy tag felteszi a szerver címkéjét a Discord-profiljára, a RaidProtect megadja neki az általad kiválasztott szerepkört. Ha leveszi a címkét, a szerepkört is elveszíti.
 
-## 🎖️ A Szervercímke szerepkör beállítása {#config}
+A változást a tag profiljának következő frissítésekor látjuk: becenév, avatar, borító, szerepkörök, címke… Az a tag, aki már a beállításod előtt viselte a címkét, ezért a profilja következő módosításakor kapja meg a szerepkört.
 
-A beállítás néhány kattintással elvégezhető:
+A Szervercímke szerepkörnek nincs hatása, ha a szervered még nem rendelkezik a Discord címke funkciójával, vagy az nincs bekapcsolva.
+
+## <BotIcon name="Settings" />A Szervercímke szerepkör beállítása {#config}
+
 1. Add ki a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg az „**Eszközök**” lapot.
 3. Kattints a „**Beállítás**” gombra a „**Szervercímke szerepkör**” mellett.
 4. Válassz ki egy meglévő szerepkört a választóval, vagy kattints a „**Hozz létre egyet nekem**” gombra: egy `Tag` szerepkört hozunk létre, jogosultságok nélkül.
-5. A Szervercímke szerepkört bármikor kikapcsolhatod a „**Visszaállítás**” gombra kattintva.
 
-A Szervercímke szerepkör minden beállításváltozása bekerül a szerver naplóiba.
+A Szervercímke szerepkör kikapcsolásához kattints a „**Visszaállítás**” gombra. Minden beállításmódosítás bekerül a szervernaplóidba.
 
 <Settings start="tagrole" />
 
-:::tip
-A tagok a profiljuk következő módosításakor kapják meg a szerepkört (becenév, avatar, borító, szerepkörök, címke…).
-:::
-
 ### A /tagrole parancs {#command}
 
-Használd a parancsot: ```/tagrole```
+<Command name="/tagrole" />
 
-Közvetlenül megnyitja a Szervercímke szerepkör beállítási képernyőjét, a `/settings` megkerülésével. A „**Szerepkörök kezelése**” jogosultsággal rendelkező tagoknak van fenntartva.
+Közvetlenül a Szervercímke szerepkör beállítóképernyőjét nyitja meg, a `/settings` megkerülésével.
 
 ### Elutasított szerepkörök {#refused-roles}
 
@@ -52,7 +51,7 @@ A Szervercímke szerepkört automatikusan megkapja bármelyik tag, ezért elutas
 - **Kezelt szerepkör**, amelyet egy alkalmazás vagy a szerverboost kezel: a Discord tiltja a kézi kiosztását. Hozz létre helyette egy hagyományos szerepkört.
 - **A RaidProtect szerepköre fölött lévő szerepkör**: húzd a RaidProtect szerepkörét fölé a **Szerverbeállítások > Szerepkörök** menüben.
 - **A legmagasabb szerepköröd fölött lévő szerepkör** (a szerver tulajdonosát kivéve).
-- **Érzékeny jogosultságokkal rendelkező szerepkör**: Adminisztrátor, Tagok kitiltása, Tagok kirúgása, Szerver kezelése, valamint a csatornák, üzenetek, szerepkörök, webhookok, kifejezések, események vagy szálak kezelése.
+- **Érzékeny jogosultságokkal rendelkező szerepkör**: Adminisztrátor, Kitiltás, Kirúgás, Szerver kezelése, a csatornák, üzenetek, szerepkörök, webhookok, kifejezések, események vagy témák kezelése. A hiba alatti „**Jogosultságok elvétele**” gomb helyetted elveszi ezeket.
 
 ### Figyelmeztető keretek {#warnings}
 
@@ -63,41 +62,55 @@ A beállítási képernyő figyelmeztet, ha a Szervercímke szerepkör nem tud m
 
 A javítás után kattints a „**Frissítés**” gombra az újbóli ellenőrzéshez.
 
-## 🪜 Szintek {#tiers}
+### Mikor van felfüggesztve a Szervercímke szerepkör {#suspended}
 
-A szintek jutalmazzák azokat a tagokat, akik megtartják a szerver címkéjét: az általad választott viselési idő után további szerepköröket kapnak.
+Ha a RaidProtect már nem tudja kiosztani a címke szerepkörét („**Szerepkörök kezelése**” jogosultság elvéve, a szerepkör az övé fölé került, vagy moderációs jogosultságot kapott), a Szervercímke szerepkör felfüggesztésre kerül. A beállítás megmarad, a képernyő és a naplóid megmondják az okot, és a hiba javítása után magától újraindul. Ha a szerepkört törölték, válassz egy másikat.
+
+## <BotIcon name="TrendingUp" />Szintek {#tiers}
+
+A szintek azokat a tagokat jutalmazzák, akik megtartják a szerver címkéjét: egy általad választott viselési idő után további szerepköröket kapnak.
 
 A beállításhoz használd a `/tagrole` parancsot (vagy nyisd meg a Szervercímke szerepkört a `/settings` alatt), majd nyisd meg a „**Szintek**” sort.
 
-- **A címke szerepköre**: az első szint, amelyet a tag a címke megjelenítésétől kezdve megkap.
-- **További szintek**: adj hozzá egy szerepkört a választóban, majd válaszd ki a viselési idejét a „**Viselési idők módosítása**” gombbal. A `0` azonnal megadja a szerepkört, amint a tag kiteszi a címkét. Egyébként írj be egy időtartamot a `m` (perc), `h` (óra), `d` (nap), `w` (hét), `mo` (hónap) vagy `y` (év) egységekkel, legfeljebb 1 évig (példák: `1h`, `7d`, `1mo`). Ha egy szerepkört kiveszel a választóból, a szintje megszűnik.
-- **Összeadódó vagy lecserélődő szintek**: a tag minden elért szintet megtart, vagy csak a legmagasabbat. A címke szerepkörét mindkét esetben viseli.
-- **Türelmi idő**: ha a tag ennek az időnek a vége előtt visszateszi a címkét, megtartja a szerepköreit és a régiségét. Különben elveszíti az összes szintszerepkört, és előlről kezdi. Lehetséges értékek: nincs, 30 másodperc, 1, 5, 15 vagy 30 perc, 1 óra.
-- <span className="badge-premium">Premium</span> **Szintek bejelentése**: egy üzenet a választott csatornában, amely megemlíti a tagot, amikor szintet lép. Az üzenet személyre szabható olyan változókkal, mint a `{user.mention}`, a `{role.mention}` vagy a `{duration}`.
+- **A címke szerepköre**: az első szint, amit a tag azonnal megkap, amint megjeleníti a címkét.
+- **További szintek**: adj hozzá egy szerepkört a választóval, majd a „**Viselési idők módosítása**” gombbal add meg a viselési idejét. A `0` azonnal megadja a szerepkört, amint a tag megjeleníti a címkét. Egyébként írj be egy időtartamot `m` (perc), `h` (óra), `d` (nap), `w` (hét), `mo` (hónap) vagy `y` (év) egységgel, legfeljebb 1 évig (példák: `1h`, `7d`, `1mo`). Egy szint törléséhez vedd ki a szerepkört a választóból.
+- **Szintek halmozása vagy cseréje**: a tag megtartja az összes elért szintet, vagy csak a legmagasabbat. A címke szerepköre mindkét esetben megmarad.
+- **Türelmi idő**: ha a tag az idő lejárta előtt visszateszi a címkét, megtartja a szerepköreit és a régiségét. Ellenkező esetben elveszíti az összes szint-szerepkört, és előlről kezd. Lehetséges értékek: nincs, 30 másodperc, 1, 5, 15 vagy 30 perc, 1 óra.
+- **Szintek bejelentése** <PremiumTag />: egy üzenet az általad választott csatornában, amely megemlíti a tagot, amikor szintet lép. Az üzenetet változókkal szabhatod testre, például `{user.mention}`, `{role.mention}` vagy `{duration}`.
 
-| | Ingyenes | Premium |
+| | Ingyenes | <PremiumTag /> |
 |---|---|---|
 | Szintek a címke szerepköre mellett | 1 | 4 |
 | Türelmi idő | Legfeljebb 1 perc | Legfeljebb 1 óra |
-| Szintek bejelentése | ❌ | ✅ |
+| Szintek bejelentése | Nem | Igen |
 
-Az ingyenes határ fölötti szinteket megtartja a rendszer, ha a szerver elveszíti a Premiumot, de a visszatértéig nem érvényesülnek: a képernyő jelzi az érintett szintet.
+Az ingyenes határt meghaladó szintek megmaradnak, ha a szerver elveszíti a Premiumot, de a visszatéréséig nem érvényesülnek: a képernyő jelzi az érintett szintet.
 
-Az a tag, aki már rendelkezik a címke szerepkörével, amikor bekapcsolod a szinteket, **30 nap kölcsönzött régiséget** kap: úgy számítjuk, mintha 30 napja viselné a címkét.
+A törölt szint szerepköre megmarad azokon a tagokon, akik már megkapták: ha kell, vedd el a Discordon.
 
-A képernyő arra is figyelmeztet, ha egy szintszerepkört nem lehet megadni: a szerepkör a Discordon **törölve** lett (töröld ezt a szintet), **alkalmazás által kezelt** vagy a szerver boostja által kezelt szerepkör, a **RaidProtect szerepköre fölötti** szerepkör, vagy hiányzik a „**Szerepkörök kezelése**” jogosultság.
+Az a tag, akinek már megvan a címke szerepköre, amikor bekapcsolod a szinteket, **30 nap kölcsönzött régiséget** kap: úgy számít, mintha 30 napja viselné a címkét.
+
+A képernyő azt is jelzi, ha egy szint szerepköre nem adható ki: a Discordon **törölt** szerepkör (töröld a szintet), **alkalmazás által kezelt** vagy a szerverboost által kezelt szerepkör, a **RaidProtect szerepköre fölött lévő** szerepkör, vagy hiányzó „**Szerepkörök kezelése**” jogosultság.
 
 ### A tag régisége {#seniority}
 
 A régiség attól a pillanattól számít, amikor a RaidProtect a tagot a címkével látja. Aki elhagyja a szervert, elveszíti.
 
-A „**Tag régisége**” gomb kézzel állítja be ezt a régiséget: válaszd ki a tagot, és hogy mióta jeleníti meg a címkét (a `0` újrakezdi a mostani pillanattól). Megkapja a régisége által elért szinteket, a többit pedig elveszíti. A tagnak a szerver címkéjét kell megjelenítenie.
-
-:::info
-Ha a RaidProtect már nem tudja megadni a címke szerepkörét (elvett „**Szerepkörök kezelése**” jogosultság, a sajátja fölé helyezett szerepkör, vagy olyan szerepkör, amely moderációs jogosultságot kapott), a Szervercímke szerepkör szünetel: a beállítása megmarad, a képernyő és a naplóid megmondják, miért, és a probléma megoldása után magától újraindul. Ha a szerepkört törölték, válassz másikat. A törölt szint a már birtokló tagoknál megmarad: szükség esetén vedd le a szerepkört a Discordon.
-:::
+A „**Egy tag régisége**” gombbal kézzel állíthatod ezt a régiséget: válaszd ki a tagot és azt, mióta viseli a címkét (a `0` mostantól újraindítja). Megkapja a régiség által elért szinteket, a többit elveszíti. A tagnak viselnie kell a szerver címkéjét.
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan adjak szerepkört azoknak a tagoknak, akik a Discord-szerverem címkéjét viselik?
+
+Add ki a `/tagrole` parancsot, majd válassz egy meglévő szerepkört, vagy kattints a „**Hozz létre egyet nekem**” gombra. A RaidProtect ezután megadja ezt a szerepkört minden tagnak, aki megjeleníti a szerver címkéjét, és elveszi azoktól, akik leveszik.
+
+### Mi történik, ha egy tag leveszi a címkét?
+
+Elveszíti a szerepkört. Türelmi idővel megtartja a szerepköreit és a régiségét, ha az idő lejárta előtt visszateszi a címkét. Ellenkező esetben előlről kezd.
+
+### Ingyenes a Szervercímke szerepkör?
+
+Igen, a címke szerepkörén kívül 1 szinttel és legfeljebb 1 perc türelmi idővel. A [Premium](/premium) 4 szintre és 1 órára emel, és hozzáadja a szintek bejelentését egy csatornában.
 
 ### Miért nincs még szerepköre annak a tagnak, akinél ott van a címke?
 
@@ -105,7 +118,7 @@ A címkét a tag profiljának következő frissítésekor észleljük. Amíg nem
 
 ### Miért utasítják el a szerepkörömet?
 
-A Szervercímke szerepkör nem lehet olyan szerepkör, amelyet a RaidProtect már használ, amelyet egy alkalmazás kezel, amely a RaidProtect vagy te fölötted áll, és olyan sem, amely érzékeny jogosultságokkal rendelkezik. A hibaüzenet alatt a „**Jogosultságok elvétele**” gomb elveszi őket a szerepkörtől helyetted: ehhez a **Szerepkörök kezelése** jogosultság és az ennél magasabban álló szerepkör kell, és olyan jogosultságot nem vehetsz el, amellyel te magad nem rendelkezel. A RaidProtectnek is módosítania kell tudnia ezt a szerepkört.
+A Szervercímke szerepkör nem lehet olyan szerepkör, amelyet a RaidProtect már használ, sem alkalmazás által kezelt szerepkör, sem a RaidProtect vagy a te szerepköröd fölött lévő szerepkör, sem érzékeny jogosultságokkal rendelkező szerepkör. A hiba alatt a „**Jogosultságok elvétele**” gomb helyetted elveszi ezeket a szerepkörről: ehhez szükséged van a **Szerepkörök kezelése** jogosultságra és egy ennél magasabb szerepkörre, és olyan jogosultságot sem vehetsz el, amellyel te magad sem rendelkezel. A RaidProtectnek is módosítania kell tudnia ezt a szerepkört.
 
 ### Hogyan működnek a Szervercímke szerepkör szintjei?
 

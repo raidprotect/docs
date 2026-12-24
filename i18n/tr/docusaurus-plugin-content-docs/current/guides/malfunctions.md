@@ -1,72 +1,73 @@
 ---
-title: Aksaklıklar
-description: "RaidProtect'le ilgili bir sorun mu var? Botunuzu yeniden düzene sokmak için en yaygın aksaklıkların çözümlerini burada bulun."
+title: "RaidProtect çalışmıyor: ne yapmalı?"
+sidebar_label: Aksaklıklar
+description: "Komut hatası, tepki vermeyen anti-spam, aşılan captcha: RaidProtect'in Discord'daki en yaygın sorunlarının çözümleri."
 ---
 
-RaidProtect'le ilgili bir sorun mu var? Çözüm büyük olasılıkla burada.
+RaidProtect hata mı gösteriyor, bir spamcıya yaptırım uygulamıyor ya da captcha'sız üye mi alıyor? Bu sayfa, bir Discord sunucusundaki en yaygın sorunları ve nasıl çözüleceğini bir araya getirir.
 
-Bazen her şey beklendiği gibi çalışmayabilir. İşte karşılaşabileceğiniz **en yaygın sorunlar** ve bunları nasıl çözeceğiniz. 🤗 
+Önce aşağıdaki durumların çoğunda işe yarayan iki şeyi kontrol edin:
+- RaidProtect'in **Yönetici** izni var;
+- rolü yöneticilerin rolüyle aynı seviyede. `/settings` içindeki [“**Hiyerarşi**”](../setup.md#hierarchy) ekranı, botun üstündeki rolleri listeler.
 
-Bu sayfa karşılaştığınız bir soruna yanıt vermiyorsa [**destek ekibimizle iletişime geçmekten çekinmeyin**](https://raidprotect.bot/discord); size yardımcı olmaktan memnuniyet duyacaktır!
+Sorununuz bu sayfada yoksa ya da çözüm yetmediyse [destek ekibimizle iletişime geçin](https://raidprotect.bot/discord).
 
 ## Bir komut verdiğimde bot hata gösteriyor {#commands}
 
-Komut başarıyla çalışmazsa **RaidProtect**, beklenen sonucun yerine **bir hata gösterebilir**. Çoğu durumda mesajda bir ipucu verilir, ancak daha genel bir mesaj olabilir. İşte bu sorunu çoğu durumda nasıl çözeceğiniz. 🧐 
+Hata mesajı çoğu zaman neyin yanlış gittiğini söyler, ama daha genel de olabilir. Şu sırayla deneyin:
 
-- **Belirtileni yapın.** Bazı hatalar sorunu açıkça anlatır. Bot sizden bir şey yapmanızı istiyorsa yapın.
+1. **Belirtileni yapın.** Bot sizden bir şey yapmanızı istiyorsa yapın.
+2. **Komutun parametrelerini kontrol edin.** Nasıl yazılacağını [komut listesinde](../commands.mdx) görün. Köşeli parantezler (`[]`) yazılmaz.
+3. **Botun izinlerini kontrol edin**: **Yönetici** izni ve yöneticilerin rolüyle aynı seviyede bir rol.
+4. **Komutu yeniden deneyin.** Sorun geçici olabilir.
 
-- **Komutun parametrelerini kontrol edin.** Komut basitçe yanlış yazılmış olabilir; nasıl kullanılacağına yardımdan bakın. Köşeli parantezlerin ([]) dahil edilmemesi gerektiğini unutmayın.
-
-- **Botun izinlerini kontrol edin.** Botun **Yönetici** iznine sahip olması ve rol sıralamasında yöneticilerle aynı seviyede olması gerekir.
-
-- **Komutu yeniden deneyin.** Bazen sorun nedeni bilinmeden kendiliğinden çözülür.
-
-Bu önerileri uygulamanıza rağmen hata almaya devam ediyorsanız size yardımcı olabilmemiz için [destek ekibimizle iletişime geçin](https://raidprotect.bot/discord). 🤝 
+Hata sürüyor mu? [Destek ekibimizle iletişime geçin](https://raidprotect.bot/discord).
 
 ## Botun log kanalı kendiliğinden oluşmadı {#logs}
 
-Gerçekleştirdiği eylemler hakkında sizi bilgilendirmek için RaidProtect'in bir log kanalına ihtiyacı vardır. Bu kanal, bot sunucuya ilk kez katıldığında otomatik olarak oluşturulur, ancak bazen hiçbir kanal oluşturulmaz. İşte bu sorunu nasıl gidereceğiniz. ⚙️ 
+RaidProtect, eylemlerini bir log kanalında size bildirir. Sunucunuza ilk kez katıldığında bu kanalı oluşturur. Kanal yoksa:
 
-- **Botun gerçekten Yönetici olduğundan emin olun.** Botun düzgün çalışması için ona Yönetici izni vermek gerekir. Bu yapılmadıysa rol ayarlarına gidin ve bu izni RaidProtect rolüne verin. Geriye, her şeyin çalışması için botu elle başlatmak kalıyor (hemen aşağıya bakın)!
+1. **Bota Yönetici izni verin.** Sunucunuzun rol ayarlarını açın ve izni RaidProtect rolüne verin.
+2. **Kurulumu yeniden başlatın**, [`/setup` komutuyla](../setup.md#install): log kanalı onunla birlikte oluşturulur.
+3. **Hiçbir şey işe yaramazsa kanalı kendiniz seçin**: <SettingsPath to={['Araçlar', 'RaidProtect logları']} />, “**Yapılandır**” düğmesi.
 
-- **Botun doğru şekilde başlatıldığını kontrol edin.** Bu normalde otomatik yapılır, ancak [`/setup` komutuyla](../setup.md#install) başlatmayı zorlayabilirsiniz. Log kanalı otomatik olarak oluşmalıdır.
-
-- **Bir kanalı elle tanımlayın.** Hiçbir şey işe yaramazsa panik yapmayın, log kanalını kendiniz de seçebilirsiniz! [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Araçlar**” sekmesini açın, ardından “**RaidProtect logları**” yanındaki “**Yapılandır**” düğmesine tıklayın. Orada genel bir kanal ve isterseniz moderasyona ayrılmış bir kanal ile captcha'ya ayrılmış bir kanal seçebilirsiniz: boş bırakılırsa bu ikisi genel kanala döner.
+Bu ekranda genel bir kanal ve isterseniz moderasyon için bir kanal, captcha için bir kanal daha seçersiniz. Boş bırakılırsa bu ikisi genel kanalı kullanır.
 
 ## Bir kullanıcı spam yaptı ama bot ona yaptırım uygulamadı {#anti-spam}
 
-[Anti-spam](../features/anti-spam.mdx), RaidProtect'in ana özelliklerinden biridir ve çalışmaması can sıkıcı olabilir. Ama içiniz rahat olsun, çoğu zaman ciddi bir şey değildir. 😇 
+Bir simülasyonla başlayın. [Anti-spam](../features/anti-spam.mdx) “**Mesajlar**” ekranında “**Simüle et**”e tıklayın. Belirli bir üye, kanal ve spam türü için RaidProtect anti-spam'ın tetiklenip tetiklenmeyeceğini, tetiklenmezse nedenini söyler (modül kapalı, kanal ya da rol yok sayılıyor, üye botun üstünde…). Bir anti-spam hatası bildirdiğinizde [`/feedback` komutu](../features/utilities.mdx#feedback) de bu tanıyı sunar.
 
-- **Anti-spam spam'i durdurmayı isteyip yaptırım uygulamıyorsa** bu büyük olasılıkla izin eksikliğinden kaynaklanır. Unutmayın, botun Yönetici iznine sahip olması ve rol sıralamasında yöneticilerin seviyesinde olması gerekir. `/settings` içindeki [“**Hiyerarşi**”](../setup.md#hierarchy) ekranı, onun üstüne yerleştirilmiş rolleri listeler.
+Olası nedenler:
 
-- **Anti-spam yapılandırmasını kontrol edin.** Çok basit bir şey ama bazıları bir kanalı yok saydıklarını unutur. Adında “spam” geçen bir kanal da her zaman yok sayılır.
+- **Bot spamı durdurmanızı istiyor ama yaptırım uygulamıyor.** Muhtemelen bir izni eksik: Yönetici olmalı ve yöneticilerin rolüyle aynı seviyede bir rolü olmalı. `/settings` içindeki [“**Hiyerarşi**”](../setup.md#hierarchy) ekranı, botun üstündeki rolleri listeler.
+- **Kanal yok sayılıyor.** Anti-spam yapılandırmasındaki yok sayılan kanalları kontrol edin. Adında “spam” geçen bir kanal da, “**“spam” kanallarını yok say**” anahtarı [açık](../features/anti-spam.mdx#ignore) olduğu sürece yok sayılır.
+- **Spamcı ekipten biri.** Yönetici, Sunucuyu Yönet veya Mesajları Yönet izni olan üyeler, siz kendiniz hiçbir rolü ya da üyeyi yok saymadığınız sürece yok sayılır. Anti-spam'ı kendi sunucunuzda test ediyorsanız sizi algılamayabilir.
+- **Spam çok kısa.** Anti-spam tek bir mesaja değil, mesaj hacmine tepki verir.
+- **Yaptırım kapalı.** İlgili [tetikleyicinin](../features/anti-spam.mdx#triggers) yaptırımını kontrol edin.
 
-- **Bir simülasyon başlatın.** Anti-spam'in “**Mesajlar**” ekranındaki “**Simüle et**” düğmesi, verilen bir üye, bir kanal ve bir spam türü için anti-spam'in tetiklenip tetiklenmeyeceğini, tetiklenmeyecekse nedenini söyler (modül kapalı, kanal veya rol yok sayılıyor, üye botun üstünde…). [`/feedback` komutu](../features/utilities.mdx#feedback) da bir anti-spam hatası bildirdiğinizde bu tanıyı sunar.
-
-- **Spam yapanın izinlerini kontrol edin.** Ekip üyeleri (Yönetici, Sunucuyu Yönet, Mesajları Yönet), siz kendiniz hiçbir rolü ya da üyeyi yok saymadığınız sürece yok sayılır. Anti-spam'i kendi sunucunuzda test ediyorsanız sizi algılamayabilir.
-
-- **Spam yeterince uzun mu?** Anti-spam, tek bir mesaja değil bir mesaj hacmine tepki verir. Fazla acele etmeyin ve ilgili [tetikleyicinin](../features/anti-spam.mdx#triggers) yaptırımının devre dışı bırakılmadığını kontrol edin.
-
-Buna rağmen bir spam hâlâ algılanmıyorsa **sorunun ekran görüntüsünü** ekleyerek [destek sunucumuzdan bize ulaşın](https://raidprotect.bot/discord).
+Bir spam hâlâ algılanmıyorsa **sorunun ekran görüntüsüyle** [destek sunucumuzdan bize ulaşın](https://raidprotect.bot/discord).
 
 ## Kullanıcılar captcha'yı geçmeden sunucuya erişiyor {#captcha}
 
-Bu sorun nispeten yaygındır, ancak **sunucunuzun yapılandırmasına** bağlıdır. Nasıl giderileceğine bakalım. 🏥 
+Neden çoğunlukla **sunucunuzun yapılandırmasındadır**:
 
-- **Otomatik bir rolünüz var mı?** Sunucunuzdaki yeni gelenlere rol vermesi için bir bot (RaidProtect dışında) yapılandırdıysanız bu, captcha ile çakışabilir. Onu, captcha başarıyla geçildikten sonra verilen [RaidProtect'in otomatik rolleriyle](../features/onboarding.md#autorole) değiştirin.
+- **Captcha açık mı?** İsteğe bağlı bir özelliktir. [Captcha sayfasını](../features/captcha.md#config) izleyerek <SettingsPath to={['Katılımlar', 'Captcha']} /> bölümünden açın.
+- **Tetikleme nasıl ayarlı?** “**Otomatik**” modunda captcha yalnızca bir baskın sırasında ya da yüksek bir [DISCON](../features/discon.md) seviyesinde uygulanır: diğer zamanlarda gelenler doğrudan girer. Her gelenin captcha'yı geçmesi için “**Sürekli**”yi seçin.
+- **Başka bir bot girişte rol veriyor mu?** Bu rol, captcha'dan önce kanallarınızı açabilir. Onun yerine, captcha başarıyla geçildikten sonra verilen [RaidProtect otomatik rollerini](../features/onboarding.md#autorole) kullanın.
+- **Bir rol ya da kanal onu atlatıyor mu?** Captcha ekranı, doğrulama rolünün hâlâ görebildiği kanalları ve sunucuya captcha'yı geçmeden erişim veren rolleri bildirir; düzeltmek için bir düğme sunar.
 
-- **Captcha'yı etkinleştirdiniz mi?** İsteğe bağlı bir özelliktir: [`/settings`](../setup.md#settings) komutunun “**Katılımlar**” sekmesinden etkinleştirin. Daha fazla bilgi için [captcha sayfasına](../features/captcha.md#config) bakın.
-
-- **Tetiklemesi nedir?** “**Otomatik**” seçeneğinde captcha yalnızca bir baskın sırasında veya yüksek bir [DISCON](../features/discon.md) seviyesinde uygulanır: geri kalan zamanlarda gelenler doğrudan girer. Her gelenin captcha'yı geçmesi için “**Sürekli**”yi seçin.
-
-- **Bir rol veya kanal onu atlatıyor mu?** Captcha ekranı, doğrulama rolünün hâlâ görebildiği kanalları ve captcha'yı geçmeden sunucuya erişim veren rolleri, düzeltmek için bir düğmeyle birlikte bildirir.
+Doğrulama kanalı yeni üyelerde görünmüyor mu? [Discord karşılama süreci ve captcha](./onboarding.md) rehberini izleyin.
 
 ## /snipe komutu hiçbir mesaj bulamıyor {#snipe}
 
-[`/snipe` komutu](../features/moderation.mdx#snipe), RaidProtect'in bellekte 30 dakika boyunca (Premium'da 24 saat) tuttuğu mesajları okur. Etkin anti-spam veya bildirim yoksa bu önbellekleme varsayılan olarak kapalıdır: [`/settings`](../setup.md#settings) komutunun “**Araçlar**” sekmesinde “**Mesaj önbelleği**”ni etkinleştirin. Yalnızca etkinleştirildikten sonra silinen mesajlar bulunabilir.
+[`/snipe` komutu](../features/moderation.mdx#snipe), RaidProtect'in bellekte 30 dakika boyunca tuttuğu mesajları okur ([Premium](/premium) için 24 saat). Anti-spam ya da bildirimler etkin değilse varsayılan olarak hiçbir şey saklanmaz.
+
+<SettingsPath to={['Araçlar', 'Mesaj önbelleği']} /> bölümünde “**Mesaj önbelleği**”ni etkinleştirin. Yalnızca etkinleştirildikten sonra silinen mesajlar bulunabilir.
 
 ## Bir kanalı kilitlediğimde kullanıcılar hâlâ konuşabiliyor {#lock}
 
-Kilitleme komutu sihirli gibi görünür, ancak onun da zayıf yanları vardır. [Bu dokümantasyonda belirtildiği gibi](../features/channel-lock.md#lock), komut **yalnızca @everyone rolü üzerinde etki eder**. Bu, kilitlemek istediğiniz kanalda bir rolün konuşma izni açıkça verilmişse yine de konuşabileceği anlamına gelir. Bir resim bin kelimeye bedel olduğundan, somut olarak şöyle görünür. 🔍 
+[`/lock` komutu](../features/channel-lock.md#lock) **yalnızca `@everyone` rolü üzerinde işler**. Başka bir rolün bu kanalda yazmak için açık izni varsa üyeleri yine konuşabilir.
+
+Kanalın izinlerinde, o rol için “**Mesaj Gönder**” iznini yeşil onay yerine eğik çizgiye (/) getirin:
 
 ![Kanal kilitleme yapılandırması ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

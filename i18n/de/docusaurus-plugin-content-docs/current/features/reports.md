@@ -1,92 +1,98 @@
 ---
-title: Meldungen
-description: "Das Meldesystem von RaidProtect lässt Ihre Community verdächtige Inhalte und Mitglieder melden, mit einem klaren Ablauf für Ihre Moderatoren."
+title: "Discord Meldungen: Mitglieder Inhalte melden lassen"
+sidebar_label: Meldungen
+description: "Lassen Sie Mitglieder Nachrichten oder Profile melden. Ihre Moderatoren erhalten eine Warnung und bearbeiten sie in einem einzigen Kanal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Ihre Moderatoren können nicht ständig alle Kanäle Ihres Discord-Servers lesen, aber Ihre Mitglieder sehen die Probleme. Mit den **Meldungen** von RaidProtect machen sie Ihr Team auf eine verdächtige Nachricht oder ein verdächtiges Mitglied aufmerksam: per Rechtsklick, Schaltfläche oder mit dem Befehl `/report`. Jede Meldung geht in einem Kanal ein, in dem Ihre Moderatoren sie bearbeiten und sanktionieren können.
 
 <ReportsMockup />
 
-Das Meldesystem von RaidProtect ermöglicht es Ihrer Community, jede verdächtige Nachricht oder jedes verdächtige Mitglied mit wenigen Klicks an Ihre Moderatoren zu melden, per Rechtsklick, über eine eigene Schaltfläche oder mit dem Befehl `/report`. Es lässt sich konfigurieren, um die Bearbeitung der Meldungen durch Ihr Team zu optimieren.
+<InBrief>
 
-## ❓ Wie funktionieren die Meldungen? {#working}
-Mitglieder können einen Inhalt über 4 Hauptmethoden melden.
+- <BotIcon name="Report" />**Wofür:** alles, was Ihre Mitglieder für verdächtig halten, an einer Stelle erhalten.
+- <BotIcon name="ChannelText" />**Standard:** Die Warnungen gehen in Ihren allgemeinen Log-Kanal und erwähnen `@here`.
+- <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Moderation', 'Meldungen']} />
 
-1. **Rechtsklick auf eine Nachricht**
-Ein Mitglied kann per Rechtsklick auf eine Nachricht, die es als Regelverstoß betrachtet, **`Apps`** auswählen und dann auf **`Nachricht melden`** klicken. Es öffnet sich ein Fenster, in dem es den Grund der Meldung angibt.
+</InBrief>
 
-2. **Rechtsklick auf ein Profil**
-Auf die gleiche Weise kann ein Mitglied per Rechtsklick auf ein Profil, das es für problematisch hält, **`Apps`** auswählen und dann auf **`Benutzer melden`** klicken. Daraufhin öffnet sich ein Fenster, in dem es angeben kann, was es meldet (Profilbild, Benutzername, Bio, Aktivität im Sprachkanal, Aktivität in Direktnachrichten), und den Grund. Das Fenster bietet außerdem „**Nachrichten auf dem Server**“ an: Der Meldungs-Thread übernimmt dann die letzten Nachrichten des Kanals, **einschließlich gelöschter Nachrichten** (als gelöscht markiert, das gemeldete Mitglied fett), innerhalb des Zeitfensters der [gespeicherten Nachrichten](./logs.md#cache) (30 Minuten, 24 Stunden mit Premium).
+## <BotIcon name="Report" />Wie meldet man eine Nachricht oder ein Mitglied? {#working}
 
-3. **Schaltfläche auf einem Informationspanel**
-Wenn die Funktion „Meldung“ auf einem [Informationspanel (`/display public`)](./display.mdx) aktiviert ist, steht direkt unter dem Panel eine Schaltfläche „**Mitglied melden**“ zur Verfügung, über die Mitglieder schnell einen Nutzer melden können.
+Sind die Meldungen [aktiviert](#config), haben Ihre Mitglieder 4 Möglichkeiten. Nach einem Rechtsklick oder dem Befehl öffnet sich ein Fenster, in dem sie den Grund angeben.
 
-4. **Slash-Befehl**
-Mitglieder können einen Nutzer auch über den Befehl **`/report`** in einem beliebigen Kanal des Servers melden.
+1. **Rechtsklick auf eine Nachricht:** „**Apps**“ und dann „**Nachricht melden**“ wählen.
+2. **Rechtsklick auf ein Profil:** „**Apps**“ und dann „**Benutzer melden**“ wählen.
+3. **Schaltfläche eines Informationspanels:** Ist die Funktion „Meldung“ auf einem [Panel `/display public`](./display.mdx) aktiviert, erscheint direkt unter dem Panel eine Schaltfläche „**Mitglied melden**“.
+4. **Befehl `/report`:** Er funktioniert in jedem Kanal des Servers.
 
-Verwenden Sie den Befehl: ```/report (@member)```
+<Command name="/report (@member)" />
 
-Ersetzen Sie `(@member)` durch den gewünschten Nutzer. Der Grund wird anschließend in einem Fenster eingegeben, wie beim Rechtsklick auf ein Profil.
+Ersetzen Sie `(@member)` durch den gewünschten Nutzer.
+
+### Was das Mitglied melden kann {#content}
+
+Bei einem Mitglied, das per Rechtsklick auf sein Profil oder mit `/report` gemeldet wird, fragt das Fenster auch, was das Problem ist: Profilbild, Benutzername, Bio, Aktivität im Sprachkanal oder Aktivität in Direktnachrichten.
+
+Es bietet außerdem „**Nachrichten auf dem Server**“. Der Meldungs-Thread enthält dann die letzten Nachrichten des Kanals, **gelöschte Nachrichten eingeschlossen**: Sie sind als gelöscht markiert, und das gemeldete Mitglied erscheint fett. RaidProtect geht so weit zurück wie die [gespeicherten Nachrichten](./logs.md#cache): 30 Minuten oder 24 Stunden auf einem <PremiumTag />-Server.
 
 :::info
-Das Aktivieren der Meldungen aktiviert auch die [Zwischenspeicherung von Nachrichten](./moderation.mdx#snipe): RaidProtect hält Nachrichten 30 Minuten lang im Speicher (24 Stunden mit [Premium](/de/premium)), um den gemeldeten Inhalt der Warnung beizufügen.
+Das Aktivieren der Meldungen aktiviert auch die [Zwischenspeicherung von Nachrichten](./moderation.mdx#snipe): Sie ermöglicht es, den gemeldeten Inhalt der Warnung beizufügen.
 :::
 
-## 🚩 Konfiguration der Meldungen {#config}
-
-Die Meldungen landen in einem **Meldekanal**. Wählen Sie keinen aus, werden sie an Ihren allgemeinen Log-Kanal gesendet. Alle Einstellungen befinden sich auf einem einzigen Bildschirm:
+## <BotIcon name="Settings" />Meldungen konfigurieren {#config}
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
 3. Klicken Sie neben „**Meldungen**“ auf „**Konfigurieren**“.
 4. Klicken Sie rechts vom Titel des Bildschirms auf „**Aktivieren**“, um das Meldesystem einzuschalten.
 
+Alle folgenden Einstellungen finden Sie auf diesem Bildschirm.
+
 <Settings start="reports" />
 
 ### Den Kanal konfigurieren {#config-channel}
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Meldungen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Meldungen empfangen**“ auf „**Bearbeiten**“.
-5. Wählen Sie im Fenster den gewünschten Kanal (_z. B. #meldungen oder #reports_) oder kreuzen Sie „**Kanal für mich erstellen**“ an, damit RaidProtect einen privaten Kanal `meldungen` erstellt.
+<SettingsPath to={['Moderation', 'Meldungen', 'Meldungen empfangen']} />
+
+Klicken Sie auf „**Bearbeiten**“ und wählen Sie dann den gewünschten Kanal (_z. B. #meldungen oder #reports_). Sie können auch „**Kanal für mich erstellen**“ ankreuzen, damit RaidProtect einen privaten Kanal `meldungen` erstellt.
 
 Wählen Sie keinen Kanal oder den Log-Kanal, folgen die Meldungen Ihrem allgemeinen Log-Kanal.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Der Kanal muss Moderatoren und Administratoren vorbehalten sein, um eine ordnungsgemäße Bearbeitung der Meldungen zu gewährleisten.
+:::
+
 ### Die Benachrichtigungsrolle konfigurieren {#config-role}
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Meldungen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Benachrichtigungsrolle**“ auf „**Bearbeiten**“.
-5. Wählen Sie im Fenster die gewünschte Rolle (_z. B. @Moderator oder @Meldungs-Benachrichtigungen_) oder kreuzen Sie eine „**Andere Erwähnung**“ an: `@everyone`, `@here` oder „**Rolle für mich erstellen**“ (RaidProtect erstellt die Rolle `Neue Meldung`).
+<SettingsPath to={['Moderation', 'Meldungen', 'Benachrichtigungsrolle']} />
+
+Klicken Sie auf „**Bearbeiten**“ und wählen Sie dann die zu erwähnende Rolle (_z. B. @Moderator oder @Meldungs-Benachrichtigung_) oder kreuzen Sie eine „**Andere Erwähnung**“ an: `@everyone`, `@here` oder „**Rolle für mich erstellen**“ (RaidProtect erstellt die Rolle `Neue Meldung`).
 
 Ohne konfigurierte Rolle wird `@here` erwähnt.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Der Kanal muss Moderatoren und Administratoren vorbehalten sein, um eine ordnungsgemäße Bearbeitung der Meldungen zu gewährleisten.
-:::
-
 ### Gruppierung der Meldungen {#group}
 
-Der Schalter „**Gruppierung**“ legt fest, wie mehrere Meldungen gegen dasselbe Mitglied dargestellt werden:
+<SettingsPath to={['Moderation', 'Meldungen', 'Gruppierung']} />
 
-- **Aktiviert** *(Standard)*: Die Meldungen gegen dasselbe Mitglied werden in einer einzigen Warnung gebündelt.
-- **Deaktiviert**: Jede Meldung erzeugt ihre eigene, getrennte Warnung.
+Wenn mehrere Meldungen dasselbe Mitglied betreffen, können Sie sie gemeinsam oder getrennt erhalten. Klicken Sie auf „**Aktivieren**“ oder „**Deaktivieren**“:
 
-Klicken Sie auf dem Bildschirm Meldungen neben „**Gruppierung**“ auf „**Aktivieren**“ oder „**Deaktivieren**“.
+- **Aktiviert** *(Standard)*: Sie werden in einer einzigen Warnung gebündelt. Weitere Meldungen kommen dazu, zum Beispiel „**3 Nachrichten & 1 Profil gemeldet von 2 Nutzern**“.
+- **Deaktiviert**: Jede Meldung erzeugt ihre eigene Warnung.
 
 <a id="config-notify"></a>
 
 ### Benachrichtigung des Melders {#notify}
 
-Die Schaltfläche „**Bearbeiten**“ neben „**Benachrichtigung des Melders**“ öffnet ein Fenster, in dem Sie wählen, was das Mitglied, das die Meldung ausgelöst hat, nach der Bearbeitung seiner Meldung per DM erhält:
+<SettingsPath to={['Moderation', 'Meldungen', 'Benachrichtigung des Melders']} />
+
+Klicken Sie auf „**Bearbeiten**“, um zu wählen, was das Mitglied, das die Meldung abgegeben hat, per DM erhält, sobald seine Meldung bearbeitet wurde:
 
 | Stufe | Wirkung |
 |---|---|
@@ -103,74 +109,76 @@ Der Melder erhält pro Meldung nur eine einzige Nachricht, auch wenn sie mit and
 
 ### Vertrauensrolle <span className="badge-premium">Premium</span> {#trusted-role}
 
-Die „**Vertrauensrolle**“ ermöglicht Ihren zuverlässigsten Mitgliedern, im Notfall sofort zu handeln: Wenn ein Mitglied mit dieser Rolle eine Meldung abgibt, kann es die Option „**Präventive Maßnahme**“ ankreuzen, um dem gemeldeten Nutzer einen **präventiven Timeout von 24 Stunden** zu verhängen, bis ein Moderator die Meldung bearbeitet.
+<SettingsPath to={['Moderation', 'Meldungen', 'Vertrauensrolle']} />
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Meldungen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Vertrauensrolle**“ auf „**Bearbeiten**“.
-5. Wählen Sie im Fenster die Rolle oder kreuzen Sie „**Rolle für mich erstellen**“ an (RaidProtect erstellt die Rolle `Vertrauenswürdiger Melder`). Lassen Sie das Feld leer, um die Vertrauensrolle zu deaktivieren.
+<PremiumCard only compact>
+
+Die „**Vertrauensrolle**“ erlaubt Ihren zuverlässigsten Mitgliedern, in einem Notfall sofort zu handeln. Gibt ein Mitglied mit dieser Rolle eine Meldung ab, kann es „**Präventive Maßnahme**“ ankreuzen: Der gemeldete Nutzer erhält einen **präventiven Timeout von 24 Stunden**, bis ein Moderator die Meldung bearbeitet.
+
+Klicken Sie auf „**Bearbeiten**“ und wählen Sie dann die Rolle oder kreuzen Sie „**Rolle für mich erstellen**“ an (RaidProtect erstellt die Rolle `Vertrauenswürdiger Melder`). Lassen Sie das Feld leer, um die Vertrauensrolle zu deaktivieren.
 
 Funktionsweise des präventiven Timeouts:
 
-- Der präventive Timeout ist **still**: Der gemeldete Nutzer erhält keine DM, solange ein Moderator die Sanktion nicht bestätigt hat.
+- Er ist **still**: Der gemeldete Nutzer erhält keine DM, solange ein Moderator die Sanktion nicht bestätigt hat.
 - Sein Grund lautet „**Präventive Sanktion:**“ gefolgt vom Grund der Meldung.
 - Betrifft die Meldung eine Nachricht, wird diese gelöscht.
 - Die Warnung wird als dringend gekennzeichnet: Der Erwähnung geht „**🛑 Dringende Meldung**“ voran.
 - Die Sanktion ist mit der Meldung verknüpft: Der Moderator, der sie bearbeitet, kann sie bestätigen oder aufheben.
 
-:::info
-Diese Funktion ist [**Premium**](/de/premium)-Servern vorbehalten.
-:::
+</PremiumCard>
 
 ### Reputation der Melder {#bad-reporters}
 
-Die Schaltfläche „**Bearbeiten**“ neben „**Falschmelder**“ öffnet das Fenster „**Reputation der Melder**“, mit dem Sie gegen Mitglieder vorgehen können, deren Meldungen regelmäßig abgelehnt werden:
+<SettingsPath to={['Moderation', 'Meldungen', 'Falschmelder']} />
 
-- **Schwellenwert**: Anzahl abgelehnter Meldungen vor einer Aktion (3, 5, 6, 10 oder 15; standardmäßig „**Deaktiviert**“).
-- **Zeitraum**: Berechnungszeitraum (7, 14, 30, 60 oder 90 Tage; standardmäßig 30 Tage).
-- **Aktion**, sobald der Schwellenwert erreicht ist:
-  - „**Moderatoren benachrichtigen**“ *(Standard)*: Eine Warnung wird mit der Schaltfläche „**Meldungen blockieren**“ und einer Sanktionsschaltfläche (z. B. „**Den Melder verwarnen**“) gesendet.
-  - „**Automatisch blockieren**“: Das Mitglied kann keine Meldungen mehr senden.
-  - „**Automatisch sanktionieren**“: Die konfigurierte Sanktion wird angewendet.
-  - „**Blockieren und sanktionieren**“: kombiniert die beiden vorherigen Aktionen.
-- **Sanktion**: die gegen den falschen Melder verhängte Sanktion (standardmäßig Verwarnung, Timeout, Mute, Kick oder Bann).
+Manche Mitglieder melden immer wieder zu Unrecht. Klicken Sie auf „**Bearbeiten**“, um das Fenster „**Reputation der Melder**“ zu öffnen und festzulegen, was geschieht, wenn zu viele ihrer Meldungen abgelehnt werden:
+
+| Einstellung | Funktion | Werte | Standard |
+|---|---|---|---|
+| **Schwellenwert** | Anzahl abgelehnter Meldungen vor einer Maßnahme | 3, 5, 6, 10 oder 15 | „**Deaktiviert**“ |
+| **Zeitraum** | Berechnungszeitraum | 7, 14, 30, 60 oder 90 Tage | 30 Tage |
+| **Maßnahme** | Was geschieht, sobald der Schwellenwert erreicht ist | Siehe unten | „**Moderatoren benachrichtigen**“ |
+| **Sanktion** | Die Sanktion, die gegen den Falschmelder verhängt wird | Verwarnung, Timeout, Kick oder Bann | Verwarnung |
+
+Die möglichen Maßnahmen:
+
+- „**Moderatoren benachrichtigen**“: Eine Warnung wird gesendet, mit der Schaltfläche „**Meldungen blockieren**“ und einer Sanktionsschaltfläche (z. B. „**Melder verwarnen**“).
+- „**Automatisch blockieren**“: Das Mitglied kann keine Meldungen mehr abgeben.
+- „**Automatisch sanktionieren**“: Die eingestellte Sanktion wird verhängt.
+- „**Blockieren und sanktionieren**“: kombiniert die beiden vorherigen Maßnahmen.
 
 <SettingsModal name="reportBad" />
 
+Sie können ein Mitglied auch jederzeit selbst mit dem [Befehl `/block`](./utilities.mdx#block) von Meldungen ausschließen.
+
 :::info
-Ohne konfigurierte [Mute-Rolle](./sanctions.mdx#mute) fällt die Sanktion Mute auf einen Timeout zurück.
+Wenn Ihr Server eine [Mute-Rolle](./sanctions.mdx#mute) hat, läuft ein Timeout, das länger als Ihre [Mute-Schwelle](./sanctions.mdx#mute-threshold) ist, über diese Rolle.
 :::
 
-:::tip
-Sie können ein Mitglied auch jederzeit mit dem [Befehl `/block`](./utilities.mdx#block) manuell von den Meldungen ausschließen.
-:::
-
-## Meldungen verwalten {#manage}
+## <BotIcon name="Sanctions" />Meldungen bearbeiten {#manage}
 
 Jede Meldung landet im konfigurierten Kanal als Warnung mit mehreren Aktionen:
 
-- **🙋 Übernehmen:** Klicken Sie auf „**Übernehmen**“, um den anderen Moderatoren zu zeigen, dass Sie sich um diese Meldung kümmern. Die Schaltfläche wird dann zu „**Übernommen**“.
-
-- **✅ Erledigt:** Ist die Meldung berechtigt, aber keine Sanktion nötig (anderweitig geklärt: Ermahnung, Nachricht vom Autor gelöscht …), klicken Sie auf „**Erledigt**“. Die Meldung wird als akzeptiert markiert, ohne den gemeldeten Nutzer zu sanktionieren. Um zu sanktionieren, verwenden Sie stattdessen das Menü „**Dieses Mitglied sanktionieren…**“ weiter unten.
-
-- **❌ Ablehnen:** Ist die Meldung nicht berechtigt, klicken Sie auf „**Ablehnen**“. Ablehnungen werden für die [Reputation der Melder](#bad-reporters) gezählt.
-
-- **⚖️ Sanktionieren:** Das Menü „**Dieses Mitglied sanktionieren…**“, verfügbar, sobald die Meldung übernommen wurde, ermöglicht es, den gemeldeten Nutzer direkt zu sanktionieren, ohne den Meldekanal zu verlassen.
-
-Ist die [Gruppierung](#group) aktiviert, werden weitere Meldungen gegen dasselbe Mitglied der bestehenden Warnung hinzugefügt (zum Beispiel „**3 Nachrichten & 1 Profil gemeldet von 2 Nutzern**“), statt eine neue zu erstellen.
+- „**Übernehmen**“ zeigt den anderen Moderatoren an, dass Sie diese Meldung bearbeiten. Die Schaltfläche wird dann zu „**Übernommen**“.
+- „**Dieses Mitglied sanktionieren…**“ ist ein Menü, das verfügbar ist, sobald die Meldung übernommen wurde. Es verhängt direkt eine Sanktion gegen den gemeldeten Nutzer, ohne den Meldekanal zu verlassen.
+- „**Erledigt**“ markiert die Meldung als akzeptiert, ohne den gemeldeten Nutzer zu sanktionieren. Nutzen Sie es, wenn die Meldung berechtigt ist, die Situation aber schon geklärt ist: Ermahnung, von seinem Autor gelöschte Nachricht …
+- „**Ablehnen**“ weist eine nicht berechtigte Meldung ab. Ablehnungen zählen für die [Reputation der Melder](#bad-reporters).
 
 :::note
-Stellen Sie sicher, dass Ihre Moderatoren im Umgang mit dieser Funktion gut geschult sind, und ermutigen Sie Ihre aktiven Mitglieder, sie verantwortungsvoll zu nutzen!
+Stellen Sie sicher, dass Ihre Moderatoren diese Aktionen zu nutzen wissen, und ermutigen Sie Ihre aktiven Mitglieder, verantwortungsvoll zu melden.
 :::
 
 ## Häufig gestellte Fragen {#faq}
 
 ### Wie meldet man ein Mitglied oder eine Nachricht?
 
-Ein Mitglied kann per Rechtsklick auf eine Nachricht oder ein Profil „Apps“ und dann „Nachricht melden“ oder „Benutzer melden“ wählen. Es kann auch die Schaltfläche eines Informationspanels nutzen oder den Befehl `/report (@member)` in einem beliebigen Kanal: Der Grund wird anschließend in einem Fenster eingegeben.
+Ein Mitglied kann per Rechtsklick auf eine Nachricht oder ein Profil „**Apps**“ und dann „**Nachricht melden**“ oder „**Benutzer melden**“ wählen. Es kann auch die Schaltfläche eines Informationspanels oder den Befehl `/report (@member)` in einem beliebigen Kanal nutzen: Der Grund wird danach in einem Fenster eingegeben.
 
-### Wohin gehen die Meldungen?
+### Wie fügt man auf einem Discord-Server eine Meldeschaltfläche hinzu?
+
+Erstellen Sie mit `/display public` ein [Informationspanel](./display.mdx) und aktivieren Sie die Funktion „Meldung“. Eine Schaltfläche „**Mitglied melden**“ erscheint unter dem Panel, im Kanal Ihrer Wahl.
+
+### Wo gehen die Meldungen ein?
 
 Sie werden an den von Ihnen konfigurierten Meldekanal gesendet oder andernfalls an Ihren allgemeinen Log-Kanal. Dieser Kanal muss Moderatoren und Administratoren vorbehalten sein, damit die Meldungen ordnungsgemäß bearbeitet werden.
 
@@ -178,6 +186,18 @@ Sie werden an den von Ihnen konfigurierten Meldekanal gesendet oder andernfalls 
 
 Die von Ihnen konfigurierte Benachrichtigungsrolle oder `@everyone`. Ohne Einstellung erwähnt RaidProtect `@here`.
 
+### Wird das meldende Mitglied über den Ausgang informiert?
+
+Ja, standardmäßig: Es erhält eine Privatnachricht, sobald seine Meldung bearbeitet wurde. Sie können ihm auch das Ergebnis und den Namen des Moderators mitteilen oder nichts senden, mit der Einstellung [Benachrichtigung des Melders](#notify).
+
+### Kann man die gelöschten Nachrichten eines gemeldeten Mitglieds sehen?
+
+Ja, wenn die Meldung die „**Nachrichten auf dem Server**“ betrifft: Der Thread enthält die letzten Nachrichten des Kanals, auch gelöschte, bis zu 30 Minuten zurück (24 Stunden auf einem [Premium](/premium)-Server).
+
 ### Wie begrenzt man falsche Meldungen?
 
-Die Einstellung „Falschmelder“ wirkt auf Mitglieder, deren Meldungen regelmäßig abgelehnt werden. Sie legen einen Schwellenwert und ein Berechnungsfenster fest und dann eine Aktion: Moderatoren benachrichtigen, Meldungen blockieren, sanktionieren oder beides. Sie können ein Mitglied auch manuell mit dem [Befehl `/block`](./utilities.mdx#block) blockieren.
+Die Einstellung „**Falschmelder**“ wirkt auf Mitglieder, deren Meldungen regelmäßig abgelehnt werden. Sie legen einen Schwellenwert und einen Berechnungszeitraum fest, dann eine Maßnahme: Moderatoren benachrichtigen, Meldungen blockieren, sanktionieren oder beides. Sie können ein Mitglied auch manuell mit dem [Befehl `/block`](./utilities.mdx#block) blockieren.
+
+### Sind die Meldungen von RaidProtect kostenlos?
+
+Ja. Nur die [Vertrauensrolle](#trusted-role) und die auf 24 Stunden erhöhte Speicherung von Nachrichten sind [Premium](/premium)-Servern vorbehalten.

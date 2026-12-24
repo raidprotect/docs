@@ -1,77 +1,71 @@
 ---
-title: Uvítací proces a captcha
-description: "Nastavte uvítací proces Discordu, aby captcha RaidProtectu fungovala: zviditelněte ověřovací kanál novým členům."
+title: "Onboarding Discordu a captcha: jak je spojit"
+sidebar_label: Onboarding a captcha
+description: "Ověřovací kanál noví členové nevidí? Nastavte Onboarding Discordu tak, aby mohli projít captchou."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Pokud kanál `#ověření` není pro nové členy ve výchozím stavu viditelný, nemohou projít [captchou](../features/captcha.md) a zůstanou zablokovaní. Tento návod se týká **Onboardingu Discordu** (Nastavení serveru > Onboarding). Uvítací zprávu a automatické role RaidProtectu najdete na stránce [Příchody a uvítání](../features/onboarding.md).
+**Onboarding** Discordu určuje, které kanály noví členové vidí. Pokud `#overeni` mezi nimi není, [captchu](../features/captcha.md) nenajdou a zůstanou zablokovaní u vstupu. Ve většině případů RaidProtect problém opraví za vás: začněte krokem 1.
 
-Ve většině případů RaidProtect problém opraví za vás: začněte krokem 1.
+Onboarding najdete v **Nastavení serveru** > **Onboarding**. Uvítací zprávu a automatické role RaidProtectu najdete na stránce [Příchody a uvítání](../features/onboarding.md).
 
-## 1️⃣ Nechat RaidProtect opravit {#auto-fix}
+## <BotIcon name="Settings" />Krok 1: nechte RaidProtect opravit problém {#auto-fix}
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Příchody**“.
 3. Klikněte na „**Nastavit**“ vedle položky „**Captcha**“.
 4. Pokud rámeček upozorňuje, že ověřovací kanál **není ve výchozím stavu viditelný**, klikněte na:
    - „**Přesunout do** _kategorie_“, aby se kanál umístil do kategorie, kterou už noví členové vidí;
-   - nebo „**Vytvořit novou kategorii**“, abychom vytvořili kategorii „Vítejte“ přidanou mezi výchozí kanály.
+   - nebo „**Vytvořit novou kategorii**“, abychom vytvořili kategorii „Vítejte“ přidanou k výchozím kanálům.
 
-Oprávnění kanálu se při přesunu zachovají.
+Kanál si při přesunu zachová svá oprávnění.
 
 <Settings start="captcha" />
 
-:::tip
-Stejná obrazovka upozorňuje také na **úniky** role `@Neověřený`: role přidělené Onboardingem Discordu, které obcházejí ověření, a kanály, které členové v ověřování stále vidí. Tlačítko „**Opravit**“ příslušné kanály uzavře. Viz [upozornění na obrazovce Captcha](../features/captcha.md#alerts).
-:::
+Stejná obrazovka upozorňuje na **úniky** role `@Neověřený`: role udělená Onboardingem, která obchází ověření, nebo kanál, který stále vidí členové procházející ověřením. Tlačítko „**Opravit**“ dotčené kanály zavře. Viz [upozornění na obrazovce Captcha](../features/captcha.md#alerts).
 
-## 2️⃣ Zkontrolovat oprávnění kanálu {#permissions}
+## <BotIcon name="Key" />Krok 2: zkontrolujte oprávnění kanálu {#permissions}
 
-RaidProtect nastavuje oprávnění kanálu `#ověření` a role `@Neověřený` sám. Pokud jste je změnili, zkontrolujte je:
+RaidProtect nastavuje oprávnění kanálu `#overeni` a role `@Neověřený` sám. Pokud jste je změnili, zkontrolujte je:
 
-1. Otevřete nastavení kanálu `#ověření` (kliknutí pravým tlačítkem > **Upravit kanál**).
-2. Na záložce **Oprávnění**:
-   - Ujistěte se, že `@everyone` **nemá** oprávnění kanál zobrazit.
-   - Ověřte, že role `@Neověřený` **má** oprávnění **zobrazit kanál** a **zobrazit historii zpráv**.
-   - `@Neověřený` **nesmí** moci posílat zprávy: ověření se provádí tlačítkem „**Ověřit**“.
+1. Klikněte pravým tlačítkem na kanál `#overeni` a pak na „**Upravit kanál**“.
+2. Otevřete záložku „**Oprávnění**“ a zkontrolujte, že:
+   - `@everyone` **nemá** oprávnění kanál zobrazit;
+   - `@Neověřený` **má** oprávnění **zobrazit kanál** a **zobrazit starší zprávy**;
+   - `@Neověřený` **nemůže** posílat zprávy. To je v pořádku: ověření probíhá tlačítkem „**Ověřit**“.
 
-## 3️⃣ Zkontrolovat uvítací kategorii {#default-category}
+## <BotIcon name="ChannelText" />Krok 3: zkontrolujte výchozí kanály {#default-category}
 
-Pokud dáváte přednost ruční opravě:
+Pokud chcete problém opravit ručně, bez kroku 1:
 
-1. Přejděte do **Nastavení serveru** > **Onboarding**.
-2. V sekci **Výchozí kanály** ověřte, že kategorie obsahující `#ověření` je zaškrtnutá jako viditelná pro nové členy.
-3. V případě potřeby přesuňte `#ověření` do zaškrtnuté kategorie.
+1. Otevřete **Nastavení serveru** > **Onboarding**.
+2. V sekci **Výchozí kanály** zkontrolujte, že je zaškrtnutá kategorie obsahující `#overeni`.
+3. Pokud není, zaškrtněte ji nebo přesuňte `#overeni` do zaškrtnuté kategorie.
 4. Uložte změny.
 
 ![Snímek obrazovky kontroly uvítací kategorie](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Obnovit nastavení v RaidProtectu {#refresh-config}
+## <BotIcon name="Refresh" />Krok 4: znovu spusťte kontrolu v RaidProtectu {#refresh-config}
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Příchody**“.
-3. Klikněte na „**Nastavit**“ vedle položky „**Captcha**“.
-4. Pokud se stále zobrazuje rámeček, klikněte na „**Obnovit**“ a spusťte kontrolu znovu. Jakmile rámeček zmizí, captcha funguje správně.
+<SettingsPath to={['Příchody', 'Captcha']} />
 
-## 5️⃣ Vyzkoušet s testovacím účtem {#test-account}
+Pokud se ještě zobrazuje upozornění, klikněte na „**Aktualizovat**“. Až upozornění zmizí, captcha funguje správně.
 
-Abyste si ověřili, že je vše správně nastavené:
+## <BotIcon name="User" />Krok 5: vyzkoušejte to s jiným účtem {#test-account}
 
 1. Připojte se na server s jiným účtem Discordu.
-2. Zkontrolujte, že je kanál `#ověření` při příchodu viditelný.
-3. Klikněte na „**Ověřit**“ a vyřešte puzzle.
-4. Po ověření by měl mít účet přístup k ostatním kanálům.
+2. Zkontrolujte, že je kanál `#overeni` po příchodu vidět.
+3. Klikněte na „**Ověřit**“ a vyřešte hádanku.
+4. Zkontrolujte, že účet má nyní přístup k ostatním kanálům.
 
-## 🛠️ Časté problémy a řešení {#common-issues}
+## <BotIcon name="Warning" />Časté problémy a řešení {#common-issues}
 
 | Problém | Řešení |
 |---------|----------|
-| 🔴 Kanál `#ověření` zůstává neviditelný | Klikněte na „**Přesunout do** _kategorie_“ na obrazovce Captcha nebo kanál umístěte do **zaškrtnuté kategorie** Onboardingu Discordu. |
-| 🚫 Role `@Neověřený` nemůže psát | V pořádku: člen klikne na „**Ověřit**“. |
-| 🔓 Neověřený člen vidí další kanály | Klikněte na „**Opravit**“ v rámečku o úniku na obrazovce Captcha a odeberte role, které Onboarding Discordu přidělí při příchodu. |
-| ❌ Captcha po úpravě nefunguje | Klikněte na „**Obnovit**“ na obrazovce Captcha (záložka „**Příchody**“ v `/settings`). |
+| Kanál `#overeni` zůstává neviditelný | Klikněte na „**Přesunout do** _kategorie_“ na obrazovce Captcha nebo kanál umístěte do **zaškrtnuté kategorie** Onboardingu Discordu. |
+| Role `@Neověřený` nemůže psát | To je v pořádku: člen klikne na „**Ověřit**“. |
+| Neověřený člen vidí jiné kanály | Klikněte na „**Opravit**“ v upozornění na únik na obrazovce Captcha a odeberte role, které Onboarding uděluje při příchodu. |
+| Captcha po úpravě nefunguje | Klikněte na „**Aktualizovat**“ na obrazovce Captcha. |
 
----
-
-✅ Dodržíte-li tyto kroky, bude váš ověřovací systém plně funkční, aby bezpečně přivítal členy a účinně blokoval boty a raidy.
+Další problémy s captchou najdete v části [poruchy](./malfunctions.md#captcha).

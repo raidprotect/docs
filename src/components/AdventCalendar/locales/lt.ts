@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtruokite ir [pagal laikotarpį ar tipą](/docs/features/backup#undo-filters), pavyzdžiui „14/12 18:00“ arba tik roles.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sankcijos pakopa aukščiau",
+      items: [
+        "[Sankcijų eskalacija](/docs/features/sanctions#escalation) už jus pritaiko kitą. Pavyzdys: 3 įspėjimai reiškia valandos timeout, o 5 įspėjimai paros timeout.",
+        "Nustatykite [kiekvieną pakopą](/docs/features/sanctions#escalation-steps): skaičiuojamą sankciją, kiekį, kurį reikia pasiekti, ir kas vyksta toliau. 3 pakopos, o su Premium 10.",
+        "Žurnale nurodoma pasiekta pakopa ir sankcijos, kurios iki jos atvedė.",
+        "Nuorodas blokuojanti taisyklė [dabar praleidžia GIF](/docs/features/automod#links-gifs) iš Tenor, Klipy, Giphy ir Imgur.",
+      ],
+    },
   },
 };
 

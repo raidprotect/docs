@@ -1,44 +1,49 @@
 ---
-title: Captcha (Verificatie)
-description: "De captcha van RaidProtect blokkeert selfbots en raids: elk nieuw lid moet bewijzen dat het een mens is voordat het toegang krijgt tot je Discord-server."
+title: "Discord-captcha: nieuwe leden verifiëren"
+sidebar_label: Captcha (Verificatie)
+description: "Zet een captcha aan de ingang van je Discord-server: elk nieuw lid bewijst dat het een mens is en raids en selfbots blijven buiten."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raids](/learn/discord-raid) en [selfbots](/learn/self-bot) brengen automatische accounts je Discord-server op. De **captcha** van RaidProtect stopt ze bij de ingang: elk nieuw lid moet een klein puzzeltje oplossen voordat het bij je kanalen komt. Hij is optioneel en jij kiest wanneer hij geldt: bij elke aankomst, alleen tijdens een raid, of ook voor verdachte accounts.
+
 <CaptchaMockup />
 
-De **captcha** van RaidProtect vraagt elk nieuw lid een klein puzzeltje op te lossen voordat het toegang krijgt tot je Discord-server. Zo blokkeert hij [selfbots](/nl/learn/self-bot) en [raids](/nl/learn/discord-raid) door accounts die geen mens zijn eruit te filteren.
+<InBrief>
 
-Het is een van de populairste functies van RaidProtect en het blijft volledig optioneel. Jij bepaalt wanneer hij verplicht is: bij elke nieuwe aankomst, alleen tijdens een raid, of ook voor verdachte accounts.
+- <BotIcon name="CaptchaWhite" />**Waarvoor:** mensen binnenlaten en automatische accounts blokkeren vóór hun eerste bericht.
+- <BotIcon name="Time" />**Standaard:** eenmaal ingeschakeld geldt hij bij elke aankomst, met 3 pogingen en 30 seconden om de puzzel op te lossen.
+- <BotIcon name="Settings" />**Waar je het instelt:** <SettingsPath to={['Aankomsten', 'Captcha']} />
 
-:::tip Waarom een captcha?
-Een raid draait bijna altijd op wegwerpaccounts die in serie worden aangemaakt en allemaal binnen enkele seconden joinen. Een mens lost een klein puzzeltje moeiteloos op; een script lukt dat niet, of valt door de mand. De captcha stopt die accounts dus **voordat** ze ook maar één bericht kunnen sturen.
-:::
+</InBrief>
 
-## ❓ Hoe werkt de captcha? {#working}
+## <BotIcon name="CaptchaWhite" />Hoe werkt de captcha? {#working}
 
-De captcha werkt met een rol **@Niet geverifieerd** en een kanaal **#verificatie**. Wanneer een gebruiker op je server joint:
-- **In de wachtrij:** we geven hem de rol **@Niet geverifieerd**, waardoor hij alleen nog het kanaal **#verificatie** kan zien. Hij wordt daar vermeld, waarna de vermelding wordt verwijderd: zo vindt hij het kanaal terug.
-- **Opdracht:** in het kanaal klikt hij op de knop “**Verifiëren**” van het bericht “**Verificatiesysteem**” en lost hij een puzzel op in de [RaidProtect-Activity](#activity), zonder Discord te verlaten. Als je voor het [toetsenblok in Discord](#keypad) hebt gekozen, tikt hij in plaats daarvan een code in die op een afbeelding staat.
-- **Geslaagd:** de rol **@Niet geverifieerd** wordt verwijderd en het lid krijgt toegang tot de server. Op dat moment worden ook zijn [automatische rollen](./onboarding.md#autorole) en het [welkomstbericht](./onboarding.md#welcome-message) verstuurd.
-- **Mislukt:** als zijn pogingen op zijn, wordt hij gekickt, in de jail geplaatst of enkele minuten geblokkeerd voordat hij het opnieuw kan proberen, afhankelijk van je instelling. Elke ronde opgebruikte pogingen wordt bij het lid genoteerd, ook als het de server verlaat (ook na een mislukte poging): een [tweede mislukking binnen 24 uur](#lock) vergrendelt de captcha voor 24 uur.
-- **Logs:** elke aankomst wordt in het logkanaal vastgelegd met de aanmaakdatum van het account, evenals geslaagde pogingen, mislukte pogingen en verlopen termijnen. De log van een geslaagde verificatie vermeldt de afgelegde opdracht (“**Puzzel van de Activity**”, “**Toetsenblok in Discord**” of “**Ingevoerde code**”) en de benodigde tijd.
-- **Diagnose:** RaidProtect ontdekt zelf problemen met machtigingen, met de zichtbaarheid van het kanaal in de [Onboarding](../guides/onboarding.md) van Discord en met lekken van de rol **@Niet geverifieerd**, en stelt voor ze te herstellen.
+Een raid draait bijna altijd op wegwerpaccounts, in serie aangemaakt, die allemaal binnen enkele seconden joinen. Een mens lost een klein puzzeltje moeiteloos op; een script lukt dat niet, of valt op. De captcha stopt die accounts dus **voordat** ze één bericht kunnen schrijven.
 
-Het bericht “**Verificatiesysteem**” blijft staan voor alle nieuwkomers: één bericht, altijd hetzelfde, en niemand kan in **#verificatie** schrijven. Met de knop “**Translate**” wordt het vertaald naar de taal van het lid. Als het bericht wordt verwijderd, plaatst RaidProtect het zelf opnieuw bij de volgende aankomst, bij het openen van het Captcha-scherm of met `/display`.
+Hij draait op een rol **@Niet geverifieerd** en een kanaal **#verificatie**. Wanneer een gebruiker je server joint:
 
-:::info
-**Standaard geen kick.** Een nieuwe captcha kickt leden die hem niet oplossen niet: ze blijven zonder toegang op de server tot ze zijn geverifieerd. Je kunt een [tijd tot kick](#timeout) instellen.
-:::
+1. **Het wacht bij de ingang.** We geven het de rol **@Niet geverifieerd**, die de toegang beperkt tot alleen het kanaal **#verificatie**. Het wordt daar vermeld en de vermelding wordt daarna verwijderd: zo vindt het lid het kanaal terug.
+2. **Het legt de proef af.** Het klikt op de knop “**Verifiëren**” van het bericht “**Verificatiesysteem**” en lost een puzzel op in de [RaidProtect-Activity](#activity), zonder Discord te verlaten. Heb je het [toetsenblok in Discord](#keypad) gekozen, dan typt het in plaats daarvan een code die in een afbeelding staat.
+3. **Slaagt het, dan komt het binnen.** De rol **@Niet geverifieerd** wordt weggehaald en het lid krijgt toegang tot de server. Op dat moment krijgt het zijn [automatische rollen](./onboarding.md#autorole) en zijn [welkomstbericht](./onboarding.md#welcome-message).
+4. **Zijn de pogingen op, dan wordt het gesanctioneerd.** Volgens [jouw instelling](#difficulty) wordt het gekickt, in jail gezet of enkele minuten geblokkeerd voordat het opnieuw mag proberen. Een [tweede mislukking binnen 24 uur](#lock) vergrendelt de captcha voor 24 uur.
+
+**Een lid dat de captcha niet probeert, wordt standaard niet gekickt.** Het blijft op de server, zonder toegang, tot het is geverifieerd. Je kunt een [tijd tot kick](#timeout) instellen.
+
+**Het bericht “Verificatiesysteem”** is hetzelfde voor alle nieuwkomers en niemand kan in **#verificatie** schrijven. Met de knop “**Translate**” wordt het vertaald naar de taal van het lid. Als het bericht wordt verwijderd, plaatst RaidProtect het zelf opnieuw bij de volgende aankomst, bij het openen van het Captcha-scherm of met `/display`.
+
+**In de logs** wordt elke aankomst genoteerd met de aanmaakdatum van het account, evenals de geslaagde pogingen, de mislukkingen en de verlopen termijnen. De log van een geslaagde verificatie geeft de afgelegde proef aan (“**Puzzel van de Activity**”, “**Toetsenblok in Discord**” of “**Ingevoerde code**”) en de gebruikte tijd.
+
 :::warning
-**Beheer van machtigingen:** de machtigingen van de rol **@Niet geverifieerd** worden automatisch door RaidProtect ingesteld. Je mag de rol en het kanaal hernoemen, maar verwijder ze niet. RaidProtect heeft de machtigingen `KICK_MEMBERS` en `MANAGE_ROLES` nodig en moet boven de rol **@Niet geverifieerd** staan.
+RaidProtect stelt zelf de machtigingen van de rol **@Niet geverifieerd** in. Je kunt de rol en het kanaal hernoemen, maar verwijder ze niet. RaidProtect heeft de machtigingen `KICK_MEMBERS` en `MANAGE_ROLES` nodig en moet boven de rol **@Niet geverifieerd** staan.
 :::
 
 ### De puzzel in de Activity {#activity}
 
-De knop “**Verifiëren**” opent de **RaidProtect-Activity**: het lid lost direct in Discord een klein puzzeltje op, op computer en op mobiel, in de kleuren van je server en met de kanaallinks van je [Onboarding](../guides/onboarding.md). Op een [Premium](/nl/premium)-server met een pictogram wordt dat getoond in plaats van het RaidProtect-logo. Na de verificatie ontdekt het lid daar zijn [welkomstkaart](./onboarding.md#welcome-message).
+De knop “**Verifiëren**” opent de **RaidProtect-Activity**: het lid lost direct in Discord een klein puzzeltje op, op computer en op mobiel, in de kleuren van je server en met de kanaallinks van je [Onboarding](../guides/onboarding.md). Op een [Premium](/premium)-server met een pictogram wordt dat getoond in plaats van het RaidProtect-logo. Na de verificatie ontdekt het lid daar zijn [welkomstkaart](./onboarding.md#welcome-message).
 
 De Activity kiest willekeurig een van haar twee opdrachten, uit de opdrachten die in de [Moeilijkheid](#difficulty) zijn aangevinkt:
 
@@ -56,7 +61,6 @@ Tijdens een raid, of voor een lid dat net is mislukt, kan de Activity een veelei
 - **Beoordeling door je team:** bij twijfel blijft het lid bij de ingang geblokkeerd, zonder lopende termijn, en je team ontvangt een automatische captcha-melding. Die komt in het kanaal voor [meldingen](./reports.md), of anders in de [logs van de captcha](#logs), of anders in de logs van de server. Zodra de melding is opgepakt, biedt ze “**Toelaten**”, “**Koppelen aan een ander lid**” (met de [Identity Update](#activity-alts)) en “**Weigeren**”, dat je actie bij een mislukte captcha toepast (kick, jail of blokkade): het sanctiemenu staat daar niet bij.
 - **Jail na opgebruikte pogingen:** deze jail heeft geen duur en opent ook een beoordelingsmelding. “**Toelaten**” heft de jail op en valideert het lid; anders sanctioneer je het.
 - **Toestemming geweigerd:** als de stap voor [toestemming](#consent) wordt getoond en het lid weigert dat zijn apparaat wordt gecontroleerd, krijgt het de actie voor een mislukte captcha, net als na opgebruikte pogingen (kick, jail of blokkade).
-- **Gegevens wissen:** een lid kan via [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) vragen om zijn verificatiegegevens te wissen. Het doorloopt de captcha dan opnieuw, en zijn sancties blijven staan.
 
 </details>
 
@@ -66,7 +70,7 @@ Op sommige apparaten start de Activity niet. Na enkele seconden krijgt het lid d
 
 ### Het toetsenblok in Discord {#keypad}
 
-Sommige leden aarzelen om een Activity te openen, omdat ze die voor oplichting aanzien. Je kunt hun in plaats daarvan een captcha aanbieden die volledig in Discord blijft: kies in de keuzelijst “**Status**” voor “**Toetsenblok in Discord (afgeraden)**”.
+Sommige leden aarzelen om een Activity te openen, omdat ze die voor oplichting aanzien. Je kunt ze in plaats daarvan een code aanbieden die ze op een toetsenblok intikken, in een Discord-bericht: kies in de keuzelijst “**[Status](#display-mode)**” de optie “**Toetsenblok in Discord (afgeraden)**”.
 
 - De knop “**Verifiëren**” stuurt het lid, in een tijdelijk bericht, een afbeelding met een code van 5 tekens (cijfers en letters van A tot F) en een toetsenblok van 16 toetsen, dat bij elke captcha door elkaar wordt geschud. “**Wissen**” zet de invoer terug.
 - De code wordt beoordeeld zodra hij compleet is. Een foute code kost een poging, met dezelfde [pogingen en dezelfde actie bij mislukken](#difficulty) als de puzzel.
@@ -83,7 +87,7 @@ Wisselen van de Activity naar het toetsenblok, of andersom, laat het captcha-ber
 
 RaidProtect verzamelt het IP-adres niet van leden die de captcha doorlopen, en de Activity toont dat zelf aan het lid.
 
-- **Controle van het apparaat:** om automaten en dubbele accounts te herkennen, controleert de Activity het apparaat van het lid. Wat we vastleggen dient om een eerder gezien apparaat te herkennen, niet om te weten wie het gebruikt. De stap die het lid informeert en om toestemming vraagt, stel je in met de [toestemming](#consent).
+Om robots en dubbele accounts te herkennen, controleert de Activity het apparaat van het lid. Wat we vastleggen dient om een eerder gezien apparaat te herkennen, niet om te weten wie het gebruikt. De stap die het lid informeert en om zijn akkoord vraagt, stel je in met de [toestemming](#consent).
 
 <details>
 <summary>Wat RaidProtect wel en niet vastlegt</summary>
@@ -93,7 +97,9 @@ RaidProtect verzamelt het IP-adres niet van leden die de captcha doorlopen, en d
 
 </details>
 
-Een lid kan via [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) vragen om zijn verificatiegegevens te wissen. Lees ons artikel over [de captcha en verificatie op Discord](/nl/learn/captcha-discord) om de verschillende manieren om leden te verifiëren te begrijpen.
+Een lid kan het wissen van zijn verificatiegegevens vragen via [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Het doet dan de captcha opnieuw en zijn sancties blijven bestaan.
+
+Wil je de verschillende manieren begrijpen om leden te verifiëren, lees dan ons artikel over [de captcha en verificatie op Discord](/learn/captcha-discord).
 
 ### Door de captcha herkende dubbele accounts <span className="badge-experiment">Experiment</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Je krijgt alleen accounts van je eigen server te zien: over andere servers wordt
 
 <ExperimentCard title="Identity Update">
 
-Het herkennen van dubbele accounts maakt deel uit van de **Identity Update**, die nog een experiment is: hij is nog niet op alle servers beschikbaar.
+De **Identity Update** is een experiment, alleen voor <PremiumTag />-servers.
 
 </ExperimentCard>
 
-## 🚪 Hoe stel je de captcha in? {#config}
-
-De captcha instellen is eenvoudig en snel.
+## <BotIcon name="Settings" />Hoe stel je de captcha in? {#config}
 
 1. Gebruik het [commando `/settings`](../setup.md#settings).
 2. Open het tabblad “**Aankomsten**”.
@@ -126,11 +130,13 @@ De captcha instellen is eenvoudig en snel.
 4. Kies het kanaal waarin de captcha's worden afgelegd, of gebruik de knop “**Maak er een voor mij aan**”.
 5. Klik op “**Inschakelen**”. De rol **@Niet geverifieerd** wordt aangemaakt en zijn machtigingen worden in alle kanalen ingesteld.
 
-De captcha start met de activering **Altijd**, met 3 pogingen, 30 seconden om de puzzel op te lossen en zonder tijd tot kick. Daarna pas je elke instelling aan vanuit het Captcha-scherm, waarvan de volgende secties de volgorde van boven naar beneden aanhouden.
+De captcha start met de activering **Altijd**, met 3 pogingen, 30 seconden om de puzzel op te lossen en zonder tijd tot kick. Daarna wijzig je elke instelling op ditzelfde scherm. De onderstaande secties volgen het van boven naar beneden.
 
 <Settings start="captcha" />
 
 ### Status {#display-mode}
+
+<SettingsPath to={['Aankomsten', 'Captcha', 'Status']} />
 
 Met de keuzelijst “**Status**” zet je de captcha aan of uit:
 
@@ -146,6 +152,8 @@ Wil je dat de captcha buiten raids onopvallend blijft, zet dan liever zijn [acti
 :::
 
 ### Activering {#trigger}
+
+<SettingsPath to={['Aankomsten', 'Captcha', 'Activering']} />
 
 Met de keuzelijst “**Activering**” kies je wanneer nieuwkomers de captcha doorlopen:
 
@@ -166,7 +174,9 @@ De activering **Slim** beoordeelt het profiel van elke nieuwkomer. Een lid dat j
 
 ### Moeilijkheid {#difficulty}
 
-De regel “**Moeilijkheid**” vat deze instellingen samen. Klik ernaast op “**Bewerken**” om ze in een venster te wijzigen.
+<SettingsPath to={['Aankomsten', 'Captcha', 'Moeilijkheid']} />
+
+Klik op “**Bewerken**” naast de rij “**Moeilijkheid**”, die deze instellingen samenvat, om ze in een venster te wijzigen.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ De regel “**Moeilijkheid**” vat deze instellingen samen. Klik ernaast op “
 | “**Oplostijd**” | Uitgeschakeld, 15, 30 of 45 seconden, 1, 2, 3 of 5 minuten: de tijd die het lid krijgt om de puzzel op te lossen, geteld vanaf de eerste opdracht | 30 seconden |
 | “**Aangeboden opdrachten**” | “**Puzzel**” (het stuk naar zijn plek schuiven) en “**Punten verbinden**”, minstens één: elke nieuwe opdracht wordt willekeurig getrokken uit de aangevinkte. Alleen met de Activity | Beide |
 
-:::info
-De keuze “**Pogingen op: Jail**” zet het lid in de [jail](./sanctions.mdx#jail) in plaats van het te kicken. Daarvoor is een jailrol nodig die is ingesteld in het tabblad “**Moderatie**” > “**Sancties**”. De keuze “**Pogingen op: 10 min blokkeren**” houdt het lid op de server: het wacht 10 minuten en begint dan opnieuw met nieuwe pogingen.
-:::
+Wanneer de pogingen op zijn:
 
-:::note
-Welke actie je ook kiest, een tweede ronde opgebruikte pogingen binnen 24 uur vergrendelt de captcha voor 24 uur: zie de [vergrendeling van 24 uur](#lock).
-:::
+- “**Pogingen op: Kick**” zet het lid van de server.
+- “**Pogingen op: Jail**” zet het lid in de [jail](./sanctions.mdx#jail). Daarvoor is een Jail-rol nodig, die je instelt op het tabblad “**Moderatie**” > “**Sancties**”.
+- “**Pogingen op: 10 min blokkeren**” houdt het lid op de server: het wacht 10 minuten en begint dan opnieuw met nieuwe pogingen.
+
+In alle drie de gevallen activeert een tweede cyclus met opgebruikte pogingen binnen 24 uur de [vergrendeling van 24 uur](#lock).
 
 :::tip Voorbeeldinstelling
 Houd voor een community-server die voor iedereen openstaat de activering op **Altijd**, met 3 pogingen en 30 seconden, en “**Pogingen op: 10 min blokkeren**”: een echt lid dat zich vergist probeert snel opnieuw, terwijl een script zijn tijd verspilt. Kies voor een meer gesloten server, waar je vooral op uitnodiging binnenkomt, liever de activering **Automatisch**: de captcha geldt dan alleen tijdens een raid of een hoge DISCON-alert, afhankelijk van de [Auto RaidMode](./raid-mode.md#action).
@@ -191,9 +201,11 @@ Houd voor een community-server die voor iedereen openstaat de activering op **Al
 
 ### Herinnering aan niet-geverifieerden <span className="badge-premium">Premium</span> {#reminder}
 
-Een lid dat de captcha niet heeft opgelost, vergeet hem vaak. Met [Premium](/nl/premium) herinnert RaidProtect het eraan: op de gekozen dagen vermeldt hij de rol **@Niet geverifieerd** in het captcha-kanaal en verwijdert hij zijn bericht een tot twee seconden later. Elk lid dat de captcha niet heeft opgelost, krijgt een melding die hem terugbrengt naar de captcha, zonder dat het kanaal een spoor bewaart.
+<PremiumCard only compact>
 
-Klik op “**Herinnering**”, naast de regel “**Herinnering aan niet-geverifieerden**”, om hem in een venster in te stellen:
+Een lid dat de captcha niet heeft opgelost, vergeet hem vaak. RaidProtect herinnert eraan: op de gekozen dagen vermeldt het de rol **@Niet geverifieerd** in het captcha-kanaal en verwijdert het bericht één à twee seconden later. Elk lid dat hem niet heeft opgelost, krijgt een melding die terugleidt naar de captcha, zonder dat het kanaal een spoor bewaart.
+
+In <SettingsPath to={['Aankomsten', 'Captcha', 'Herinnering aan niet-geverifieerden']} /> klik je op “**Herinnering**” om hem in een venster in te stellen:
 
 | Instelling | Waarden |
 |---|---|
@@ -203,9 +215,11 @@ Klik op “**Herinnering**”, naast de regel “**Herinnering aan niet-geverifi
 
 Het verzendtijdstip verschilt elke dag binnen het tijdvak, volgens de [tijdzone van de server](./transparency.md#recap-schedule). Er wordt niets verstuurd als geen enkel lid de rol **@Niet geverifieerd** heeft. Als RaidProtect niet in het captcha-kanaal kan schrijven, toont de regel “**Herinnering aan niet-geverifieerden**” een alert en noemt hij de ontbrekende machtigingen.
 
+</PremiumCard>
+
 ### Vergrendeling van 24 uur bij de tweede mislukking {#lock}
 
-Elke ronde opgebruikte pogingen wordt bij het lid genoteerd, ook als het daarna de server verlaat; een lid dat vertrekt na een mislukte poging telt ook mee. Een **tweede mislukking binnen 24 uur** vergrendelt de captcha voor 24 uur: het lid kan het niet meer proberen, ook niet door de server te verlaten en opnieuw te joinen.
+Elke cyclus met opgebruikte pogingen wordt bij het lid genoteerd, ook als het daarna de server verlaat; een lid dat vertrekt na een mislukte poging telt ook mee. Een **tweede mislukking binnen 24 uur** vergrendelt de captcha voor 24 uur: het lid kan niet meer opnieuw proberen, ook niet door te vertrekken en terug te komen op de server.
 
 - Met de actie “**Blokkeren**” wordt de blokkade verlengd tot het einde van de vergrendeling, en de mislukkingslog vermeldt dat.
 - Een geslaagde captcha wist de vergrendeling.
@@ -213,17 +227,19 @@ Elke ronde opgebruikte pogingen wordt bij het lid genoteerd, ook als het daarna 
 
 ### Tijd tot kick {#timeout}
 
-De keuzelijst “**Tijd tot kick**” biedt “**Uitgeschakeld**” (standaard), 5, 15 of 30 minuten, 1 uur, of een “**Aangepaste waarde**” van 30 seconden tot 1 uur, tot 24 uur met [Premium](/nl/premium). Deze tijd wordt geteld vanaf de aankomst van het lid: als het niet op tijd is geverifieerd, krijgt het jouw actie bij mislukken (kick, jail of blokkade). De deadline blijft behouden na een herstart van de bot.
+<SettingsPath to={['Aankomsten', 'Captcha', 'Tijd tot kick']} />
+
+Deze tijd loopt vanaf de aankomst van het lid: is het niet op tijd geverifieerd, dan krijgt het jouw actie bij mislukken (kick, jail of blokkade). De deadline blijft bewaard, ook als de bot herstart.
+
+Kies “**Uitgeschakeld**” (standaard), 5, 15 of 30 minuten, 1 uur, of een “**Aangepaste waarde**” van 30 seconden tot 1 uur, tot 24 uur met <PremiumTag />. Een tijd van 15 tot 30 minuten geeft een echt lid de tijd om terug te komen op Discord en de captcha te doen, en zet accounts eruit die nooit meer terugkomen.
 
 :::warning
 Met de tijd uitgeschakeld blijven niet-geverifieerde accounts op de server en kunnen ze je leden een DM sturen. Stel een tijd in, of sluit de DM's met [DM's sluiten](./dm-lock.mdx). Boven 15 minuten vraagt het scherm je ook om DM's sluiten in te schakelen: gedurende die hele tijd blijven niet-geverifieerde accounts op de server.
 :::
 
-:::tip Welke tijd kies je?
-Een tijd van 15 tot 30 minuten geeft een echt lid de tijd om terug te keren naar Discord en de captcha te doorlopen, terwijl accounts die nooit terugkomen toch worden opgeruimd.
-:::
-
 ### Toestemming voor de Activity {#consent}
+
+<SettingsPath to={['Aankomsten', 'Captcha', 'Toestemming voor de Activity']} />
 
 Vóór de puzzel kan de Activity een stap tonen die het lid informeert over de vastgelegde gegevens en om toestemming vraagt. Met de keuzelijst “**Toestemming voor de Activity**” kies je aan wie ze wordt getoond:
 
@@ -236,19 +252,19 @@ Een lid dat weigert, krijgt jouw actie bij mislukken, net als na opgebruikte pog
 
 ### Logs {#logs}
 
-Als je server populair is, kunnen de logs van de captcha je hoofdlogkanaal vol laten lopen. Om ze naar een ander kanaal te sturen, klik je op “**Bewerken**” naast het verificatiekanaal en kies je er een in “**Logs van de captcha**”, onder dat kanaal. Zonder gekozen kanaal gaan ze naar het logkanaal van de server. Je vindt deze instelling ook in het tabblad “**Hulpmiddelen**” > “**RaidProtect-logs**”, op de regel “**Captcha**”.
+Als je server populair is, kunnen de logs van de captcha je hoofdlogkanaal volstoppen. Om ze naar een ander kanaal te sturen, open je <SettingsPath to={['Aankomsten', 'Captcha', 'Verificatiekanaal']} />, klik je op “**Bewerken**” en kies je er een bij “**Logs van de captcha**”, onder het verificatiekanaal. Zonder gekozen kanaal komen ze in het logkanaal van de server. Je vindt deze instelling ook op het tabblad “**Hulpmiddelen**” > “**RaidProtect-logs**”, op de regel “**Captcha**”.
 
 Het captcha-kanaal kan geen logs ontvangen, omdat niet-geverifieerde leden er toegang toe hebben: RaidProtect weigert het als logkanaal te kiezen, en weigert een kanaal dat logs ontvangt als captcha-kanaal.
 
 ### Alerts van het Captcha-scherm {#alerts}
 
-Het Captcha-scherm toont meldingsblokken wanneer iets de verificatie belemmert:
+RaidProtect herkent zelf de problemen met machtigingen, een verificatiekanaal dat onzichtbaar is in de [Onboarding](../guides/onboarding.md) van Discord en de lekken van de rol **@Niet geverifieerd**. Het Captcha-scherm toont ze in kaders en biedt aan ze te corrigeren:
 
 <details>
 <summary>De vier mogelijke alerts en hoe je ze oplost</summary>
 
 - **Kanaal onzichtbaar bij aankomst:** het verificatiekanaal staat in geen enkel standaardkanaal van de Onboarding van Discord. Klik op “**Verplaatsen naar** _categorie_” of “**Nieuwe categorie maken**” zodat wij het corrigeren, of volg de [gids over Onboarding](../guides/onboarding.md).
-- **Lekken van de rol @Niet geverifieerd:** rollen die de Onboarding van Discord tegelijk met **@Niet geverifieerd** toekent omzeilen de verificatie, de rol **@Niet geverifieerd** heeft machtigingen, **@everyone** heeft de machtiging `ADMINISTRATOR`, of er blijven kanalen zichtbaar voor leden in verificatie (of in de jail). De knop “**Corrigeren**” sluit de betrokken kanalen. Als het zo bedoeld is, houdt “**Markeren als OK**” de alert uit, net als de uitzonderingen van de [audit](./audit.md#ignore).
+- **Lekken van de rol @Niet geverifieerd:** rollen die de Onboarding van Discord tegelijk met **@Niet geverifieerd** toekent omzeilen de verificatie, de rol **@Niet geverifieerd** heeft machtigingen, `@everyone` heeft de machtiging `ADMINISTRATOR`, of er blijven kanalen zichtbaar voor leden in verificatie (of in de jail). De knop “**Corrigeren**” sluit de betrokken kanalen. Als het zo bedoeld is, houdt “**Markeren als OK**” de alert uit, net als de uitzonderingen van de [audit](./audit.md#ignore).
 - **Verificatieniveau Hoog:** dit niveau van Discord laat je 10 minuten wachten voordat je kunt schrijven. De captcha filtert al bij de ingang: het aanbevolen niveau bij de captcha is **Gemiddeld**.
 - **Ontbrekende machtigingen:** RaidProtect heeft `KICK_MEMBERS` en `MANAGE_ROLES` nodig.
 
@@ -262,38 +278,38 @@ Er hoeft niets te worden ingeschakeld: een al geverifieerd lid van je team (de e
 
 De knop “**Captcha testen**”, bovenaan het Captcha-scherm, opent de Activity ook op dezelfde manier (zelfde machtiging vereist), ook voordat je een verificatiekanaal hebt gekozen.
 
-## ✨ Extra functies {#additional-features}
+## <BotIcon name="Role" />Een rol geven na de captcha {#autorole}
 
-### Automatische rol {#autorole}
+<Anchor id="additional-features" />Wanneer de captcha actief is, worden de [automatische rollen](./onboarding.md#autorole) gegeven nadat hij is geslaagd. Je stelt ze in bij <SettingsPath to={['Aankomsten', 'Automatische rollen']} /> en niet meer bij de captcha. Je kunt er meerdere kiezen en je oude instelling is er automatisch overgenomen.
 
-De automatische rol stel je niet meer in bij de captcha: hij is opgegaan in de [Automatische rollen](./onboarding.md#autorole) van het tabblad “**Aankomsten**”, die meerdere rollen accepteren. Je oude instelling is daar automatisch overgenomen. Als de captcha actief is, worden die rollen gegeven nadat de captcha is geslaagd.
+Zet daar de rol die je kanalen opent. Zijn je kanalen voorbehouden aan die rol, dan ziet een niet-geverifieerd account ze niet.
 
-:::tip Geef de ledenrol na de verificatie
-Zet in de automatische rollen de rol die je kanalen opent: die wordt pas gegeven wanneer de captcha is geslaagd, dus een account dat niet is geverifieerd ziet je kanalen niet, als ze voor die rol zijn gereserveerd.
-:::
+## <BotIcon name="User" />Een lid terugsturen naar de captcha {#reverify}
 
-### Een lid terugsturen naar de captcha {#reverify}
+Komt een account je verdacht voor na zijn aankomst, of kwam het binnen voordat je de captcha inschakelde? Stuur het terug naar de captcha:
 
-Lijkt een account je na zijn aankomst verdacht, of is het geverifieerd voordat je de captcha inschakelde? Stuur het terug naar de captcha:
+<Command name="/reverify (member) [reason]" />
 
-- met het commando ```/reverify (member) [reason]```;
-- of met een rechtsklik op het lid: **Apps** → **Naar captcha sturen**.
+Je kunt ook met de rechtermuisknop op het lid klikken: **Apps** → **Naar captcha sturen**.
 
 Het lid verliest zijn rollen, krijgt **@Niet geverifieerd** en doet de verificatie opnieuw als een nieuwkomer. Als het slaagt, krijgt het zijn rollen terug. Als het mislukt, geldt jouw regel bij mislukken (kick, jail of blokkade), evenals de [tijd tot kick](#timeout). Het terugsturen wordt in zijn dossier vastgelegd als een sanctie “**Terug naar de captcha**”.
 
-Je hebt de machtiging **Leden time-out geven** nodig, en RaidProtect heeft **Rollen beheren** en **Leden kicken** nodig. Terugsturen wordt geweigerd voor de eigenaar van de server, voor een lid van wie de hoogste rol gelijk is aan of hoger is dan de jouwe, voor een lid dat al in verificatie zit, en voor een lid in de jail: hef eerst zijn jail op, anders zou het slagen voor de captcha hem de toegang teruggeven die de jail hem ontneemt.
+RaidProtect heeft de machtigingen **Rollen beheren** en **Leden kicken** nodig. Het terugsturen wordt geweigerd voor:
 
-### Captcha-bypass {#bypass}
+- de eigenaar van de server;
+- een lid van wie de hoogste rol gelijk is aan of hoger dan die van jou;
+- een lid dat al in verificatie is;
+- een lid in jail: hef eerst zijn jail op, anders zou het slagen voor de captcha hem de toegang teruggeven die de jail hem ontneemt.
 
-Gebruik het commando: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Een lid binnenlaten zonder captcha {#bypass}
 
-Vervang `[user]` door de gewenste [ID](../guides/id.mdx). Die gebruiker heeft 10 minuten om op de server te joinen zonder de captcha te hoeven oplossen. Als de gebruiker al aanwezig is, wordt de captcha automatisch opgelost. Je kunt het commando ook zonder gebruiker gebruiken om de huidige lijst van bypass-gebruikers te zien.
+Moet een partner, een gast of een net aangeworven moderator direct binnen kunnen? Stel hem vrij van de captcha:
 
-:::tip Voor wie is dit?
-Voor een vertrouwd persoon die zonder wachten binnen moet: een partner, een gast, een moderator die je net hebt aangeworven. Waarschuw hem dat hij binnen 10 minuten na het commando moet joinen.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha en anti-raid werken beter samen {#raid}
+Vervang `[user]` door zijn [ID](../guides/id.mdx). Het heeft 10 minuten om de server te joinen zonder de captcha op te lossen: waarschuw het dus. Is het al aanwezig, dan wordt de captcha automatisch opgelost. Zonder gebruiker toont het commando de lijst van de gebruikers die op dat moment zijn vrijgesteld.
+
+## <BotIcon name="AntiraidWhite" />De captcha gebruiken met de anti-raid {#raid}
 
 De captcha werkt samen met de andere beschermingen voor aankomsten:
 - **[Auto RaidMode](./raid-mode.md#action):** met de actie “**Naar de captcha sturen**” doorlopen de nieuwkomers van een golf de captcha in plaats van gekickt te worden. Met “**Captcha bevroren tijdens de raid**” wachten ze achter de captcha en doorlopen ze hem na de golf.
@@ -302,13 +318,33 @@ De captcha werkt samen met de andere beschermingen voor aankomsten:
 
 ## Veelgestelde vragen {#faq}
 
+### Hoe zet ik een captcha op mijn Discord-server?
+
+Voeg RaidProtect toe aan je server, voer `/settings` uit, open het tabblad “**Aankomsten**” en klik op “**Configureren**” naast “**Captcha**”. Kies een verificatiekanaal, of laat RaidProtect er een aanmaken, en klik op “**Inschakelen**”. De rol **@Niet geverifieerd** en zijn machtigingen worden voor je aangemaakt.
+
+### Is de captcha van RaidProtect gratis?
+
+Ja. [Premium](/premium) voegt opties toe: de [herinnering aan niet-geverifieerden](#reminder), een [tijd tot kick](#timeout) tot 24 uur en het pictogram van je server in de Activity.
+
+### Waarom zien nieuwe leden het verificatiekanaal niet?
+
+Controleer of het kanaal bij de standaardkanalen van de Onboarding van Discord hoort. Zo niet, dan toont het Captcha-scherm een [alert](#alerts) en stelt het voor het naar een categorie te verplaatsen of er een aan te maken. Je kunt ook de [gids over Onboarding](../guides/onboarding.md) volgen.
+
+### Verzamelt de captcha het IP-adres van leden?
+
+Nee. De Activity opent in Discord en loopt via zijn proxy, die ons het IP-adres niet doorgeeft. Dat geldt ook voor de verificatie in de browser. Zie [Privacy](#privacy).
+
+### Hoe laat ik een lid dat al op de server is de captcha doen?
+
+Gebruik `/reverify (member)`, of klik met de rechtermuisknop op het lid en kies **Apps** → **Naar captcha sturen**. Het verliest zijn rollen tijdens de verificatie en krijgt ze terug als het slaagt.
+
 ### Hoeveel tijd heeft een lid om de captcha op te lossen?
 
-Het lid heeft standaard 3 pogingen (1 tot 10) en standaard 30 seconden om de puzzel op te lossen (uit te schakelen, tot 5 minuten), geteld vanaf de eerste opdracht. Standaard geldt geen tijd tot kick, maar je kunt er een instellen tot 1 uur (24 uur met [Premium](/nl/premium)).
+Het lid heeft standaard 3 pogingen (1 tot 10) en standaard 30 seconden om de puzzel op te lossen (uit te schakelen, tot 5 minuten), geteld vanaf de eerste opdracht. Standaard geldt geen tijd tot kick, maar je kunt er een instellen tot 1 uur (24 uur met [Premium](/premium)).
 
 ### Wat gebeurt er als een lid de captcha niet haalt?
 
-Als zijn pogingen op zijn, wordt het uit de server gekickt, of, als je daarvoor hebt gekozen, in de jail geplaatst of 10 minuten geblokkeerd voordat het het opnieuw kan proberen. Elke opgebruikte ronde wordt bij het lid genoteerd, ook als het de server verlaat, na een mislukte poging net als bij opgebruikte pogingen: als het een tweede keer mislukt binnen 24 uur, wordt de captcha 24 uur vergrendeld en kan het niet meer proberen, ook niet door te vertrekken en terug te komen. Een geslaagde captcha wist de vergrendeling. Zie de [vergrendeling van 24 uur](#lock).
+Zijn de pogingen op, dan wordt het lid gekickt van de server, of in jail gezet of 10 minuten geblokkeerd voordat het opnieuw mag proberen, als je dat hebt gekozen. Mislukt het een tweede keer binnen 24 uur, dan wordt de captcha 24 uur vergrendeld en kan het niet meer opnieuw proberen, ook niet door te vertrekken en terug te komen. Een geslaagde verificatie wist de vergrendeling. Zie de [vergrendeling van 24 uur](#lock).
 
 ### Worden niet-geverifieerde leden automatisch gekickt?
 

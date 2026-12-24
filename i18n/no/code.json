@@ -3461,7 +3461,7 @@
     "message": "Apper"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Åpne ModView"
+    "message": "Åpne Modview"
   },
   "mockup.raidmode.joined": {
     "message": "ble med på serveren."
@@ -9220,7 +9220,7 @@
     "message": "Rolle som skal nevnes"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokkerer meldinger som inneholder en lenke, unntatt til de tillatte domenene dine. En GIF fra velgeren regnes som en lenke: tillat `tenor.com` for å slippe GIF-er gjennom."
+    "message": "Blokkerer meldinger som inneholder en lenke, unntatt til de tillatte domenene dine og de avkryssede GIF-sidene."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord nekter alle meldinger som inneholder en lenke, unntatt til de tillatte domenene dine. Dette er meldingsregelen «Lenker»."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 uke"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 uker"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 uker"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 måned"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 måneder"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 måneder"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 måneder"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 år"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 timer"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dager"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 trinn"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Modereringsregler"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Hva RaidProtect gjør når sanksjonene til et medlem hoper seg opp."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalering av sanksjoner"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Sanksjoner fra teamet, RaidProtect og Automod teller. Sanksjoner et trinn gir, teller ikke."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Tidsrom som telles"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Etter denne tiden teller ikke en sanksjon lenger. En opphevet sanksjon teller heller ikke."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Trinn"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Et trinn gjelder én gang, når medlemmet når antallet sanksjoner. Etter det er det neste trinn som tar over."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Trinn foreslått av RaidProtect: endre eller fjern dem. Ingenting gjelder så lenge eskaleringen er av."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Legg til et trinn"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Rediger eller fjern et trinn"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Når et medlem når dette antallet sanksjoner i tidsrommet som telles, gir RaidProtect sanksjonen i dette trinnet, én gang. Hvis flere trinn nås samtidig, gjelder bare det tyngste."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Typen sanksjon som telles, gitt av teamet, av RaidProtect eller av Automod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Hvor mange av disse sanksjonene medlemmet må få for å nå trinnet."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Det RaidProtect gir når trinnet nås, og varigheten hvis sanksjonen har en."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Bare sanksjoner mottatt i dette tidsrommet teller."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Serverens (1 måned)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Opptil 1 time. Lengre timeout teller som mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Og timeout på over 1 time, som går via Mute-rollen."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Lagre"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Rediger trinnet"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sanksjon som telles"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Antall sanksjoner"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Sanksjon som gis"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Sanksjonens varighet"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Fjern"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Over 1 time går den via Mute-rollen"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Tillatte GIF- og bildesider"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "En GIF fra velgeren i Discord er en lenke til en av disse sidene: fjerner du haken, blokkeres den."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Ingen: GIF-er blokkeres"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Invitasjonene er stengt, og kontoene fra bølgen blir kastet ut. For å slå det av, bruk kommandoen"
+  },
+  "featureCard.experiment": {
+    "message": "Eksperiment"
+  },
+  "featureCard.cta": {
+    "message": "Se funksjonen"
+  },
+  "faq.expandAll": {
+    "message": "Vis alle"
+  },
+  "command.permission": {
+    "message": "Nødvendig tillatelse:"
+  },
+  "command.open": {
+    "message": "Klikk for å se detaljene"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanent"
+  },
+  "sanctionColors.temporary": {
+    "message": "Midlertidig"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Engangs"
+  },
+  "sanctionColors.lifted": {
+    "message": "Opphevet sanksjon"
+  },
+  "sanctionColors.mass": {
+    "message": "Massehandling"
+  },
+  "inBrief.title": {
+    "message": "Kort fortalt"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tre filtre som Discord bruker selv, før meldingen sendes, og som du stiller inn fra RaidProtect. Discord beholder bare ett av hvert per server."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Velkommen {user.mention} til **{server.name}**! 🎉"
   }
 }

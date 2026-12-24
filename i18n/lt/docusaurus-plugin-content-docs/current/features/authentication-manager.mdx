@@ -1,36 +1,41 @@
 ---
-title: Authentication Manager
-description: "RaidProtect Authentication Manager saugo prieigą prie jautrių rolių tikra tapatybės patikra: passkey, PIN kodu ir OTP."
+title: "Discord administratoriaus rolių apsauga su 2FA"
+sidebar_label: Authentication Manager
+description: "Apsaugokite Discord serverio administratoriaus roles: moderatoriai tikrinami su passkey, 2FA kodu ar PIN, o po sesijos rolė pašalinama."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-RaidProtect **Authentication Manager** (AM) saugo prieigą prie jautriausių Jūsų Discord rolių tikra tapatybės patikra. Naudodamas passkey (WebAuthn), PIN kodus ir OTP, narys [jautrią rolę](/lt/learn/least-privilege) gauna tik prisijungęs ir tik ribotam laikui. Discord programoje modulis rodomas pavadinimu „**Authentication Manager**“.
+Jei administratoriaus Discord paskyra nulaužiama, įsilaužėlis gauna visas jo teises jūsų serveryje. RaidProtect **Authentication Manager** (AM) saugo [jautriausias roles](/learn/least-privilege) dviejų veiksnių autentifikacija: narys rolę gauna tik įrodęs tapatybę su passkey, 2FA kodu (OTP) ar PIN kodu, ir tik ribotam laikui. Discord modulis rodomas pavadinimu „**Authentication Manager**“.
 
-## ❓ Kaip veikia Authentication Manager? {#working}
+<AuthenticationManagerMockup />
 
-Authentication Manager remiasi **apsaugotomis rolėmis** ir **laikinomis sesijomis**. Kai administratorius apsaugo rolę per AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Kam skirtas:** suteikti jautrią rolę tik po tapatybės patikros, o sesijai pasibaigus ją atimti.
+- <BotIcon name="Time" />**Numatytieji nustatymai:** sesija trunka 10 minučių ir reikalauja A lygio (2FA kodas).
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'Authentication Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Kaip veikia Authentication Manager? {#working}
+
+Authentication Manager remiasi **apsaugotomis rolėmis** ir **laikinomis sesijomis**. Kai administratorius apsaugo rolę:
 
 1. Discord rolė nebėra suteikiama visam laikui: norint ją gauti, reikia autentifikuotis.
-2. Įgalioti nariai autentifikuojasi komanda `/auth` (arba mygtuku „**Gauti rolę**“ [personalo skydelyje](./display.mdx#staff)).
-3. Sukuriama **laikina sesija** rolei nustatytam laikui.
-4. Sesijai pasibaigus, rolę automatiškai pašaliname.
-
-:::info
-Kiekvienas narys pirmiausia turi sukurti savo **autentifikacijos profilį** komanda `/auth-profile`, ir tik tada galės autentifikuotis.
-:::
+2. Kiekvienas įgaliotas narys vieną kartą sukuria savo **autentifikacijos profilį** su `/auth-profile`. Be profilio jis negali autentifikuotis.
+3. Kai jam reikia rolės, jis autentifikuojasi komanda `/auth` arba mygtuku „**Gauti rolę**“ [personalo skydelyje](./display.mdx#staff).
+4. Prasideda **laikina sesija** rolei nustatytam laikui.
+5. Sesijai pasibaigus, rolę automatiškai pašaliname.
 
 Sesijos metu nario Discord veiksmai (blokavimai, žinučių ištrynimai, prisegimai, kanalų keitimai ir kita) įrašomi į AM žurnalą kartu su jų tikslu: žinote, kas buvo padaryta su kiekviena apsaugota role.
 
-## 🔐 Saugumo lygiai {#grades}
+## <BotIcon name="TrendingUp" />Saugumo lygiai {#grades}
 
 Kiekvienas autentifikacijos metodas suteikia **saugumo lygį**. Kiekvienai apsaugotai rolei reikalingas minimalus lygis, kurį narys turi pasiekti.
 
@@ -43,11 +48,9 @@ Kiekvienas autentifikacijos metodas suteikia **saugumo lygį**. Kiekvienai apsau
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Paprastas PIN iš 6 ar daugiau skaitmenų |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Paprastas PIN iš 4 ar daugiau skaitmenų |
 
-:::tip
-Automatiškai pasirenkamas aukščiausias lygis iš Jūsų nustatytų metodų. Pavyzdžiui, jei turite paprastą PIN (D lygis) ir passkey (S lygis), Jūsų lygis bus **S**.
-:::
+Jūsų lygis atitinka geriausią jūsų metodą. Pavyzdžiui, su paprastu PIN (D lygis) ir passkey (S lygis) jūsų lygis yra **S**.
 
-## 🛡️ Autentifikacijos metodai {#methods}
+## <BotIcon name="Key" />Autentifikacijos metodai {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP naudoja TOTP (Time-based One-Time Password) standartą ir veikia su autentif
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkey užtikrina aukščiausią saugumo lygį (S lygis). Autentifikacija vyksta naršyklėje:
+Passkey suteikia aukščiausią lygį (S). Autentifikacija vyksta naršyklėje su:
 
 - **Piršto atspaudu** arba **veido atpažinimu** (Touch ID, Face ID, Windows Hello).
 - **Fiziniu saugumo raktu** (YubiKey ir pan.).
@@ -83,9 +86,11 @@ Kai naudojate passkey, naršyklėje atsidaro išorinė nuoroda Jūsų Discord ka
 </Tabs>
 </SeparatedBox>
 
-## 👤 Autentifikacijos profilis (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Autentifikacijos profilis (`/auth-profile`) {#auth-profile}
 
-Komanda `/auth-profile` tvarko Jūsų asmeninį autentifikacijos profilį. Ji veikia bet kuriame serveryje ir privačiose žinutėse, o Jūsų profilis visur tas pats.
+<Command name="/auth-profile" />
+
+Ši komanda valdo jūsų asmeninį autentifikacijos profilį. Ji veikia bet kuriame serveryje ir privačiose žinutėse, o profilis visur tas pats.
 
 <Settings start="authProfile" />
 
@@ -120,32 +125,28 @@ Jūsų profilyje rodomi 3 paskutiniai Jūsų paskyroje atlikti veiksmai. Mygtuka
 
 Mygtukas „**Pamiršau savo autentifikaciją**“ visiškai atstato Jūsų paskyrą. Šis veiksmas:
 
-- ištrina visus Jūsų autentifikacijos metodus (PIN, 2FA, passkey);
-- išjungia Jūsų prieigą prie apsaugotų rolių visuose serveriuose;
+- ištrina visus jūsų autentifikacijos metodus (PIN, 2FA, passkey);
+- išjungia jūsų prieigą prie apsaugotų rolių visuose serveriuose;
 - priverčia viską nustatyti iš naujo.
 
 :::danger
 Šio veiksmo atšaukti negalima. Visa Jūsų prieiga panaikinama iš karto.
 :::
 
-## 🔑 Autentifikacija (`/auth`) {#auth}
+## <BotIcon name="Locking" />Autentifikacija (`/auth`) {#auth}
 
-Komanda `/auth` leidžia autentifikuotis ir gauti apsaugotą rolę.
+<Command name="/auth [role]" />
 
-Naudokite komandą: ```/auth [role]```
+Ši komanda leidžia autentifikuotis, kad gautumėte apsaugotą rolę.
 
 ### Autentifikacijos eiga {#auth-flow}
 
 1. Serveryje įveskite komandą `/auth` arba spustelėkite „**Gauti rolę**“ personalo skydelyje.
 2. Meniu parodomos galimos rolės su reikalingu lygiu ir sesijos trukme.
-3. Pasirinkite vieną ar kelias roles (iki 10). Vienas autentifikavimas pagal reikliausios rolės reikalavimus atrakina jas visas.
+3. Pasirinkite vieną ar kelias roles (iki 10). Rodomos tik tos rolės, prie kurių esate priskirtas su būsena [**Aktyvus**](#member-status). Vienas autentifikavimas, pagal reikliausią rolę, atveria jas visas.
 4. Pasirinkite autentifikacijos metodą iš tų, kurie pasiekia rolės lygį.
 5. Atlikite patikrą (PIN, OTP arba passkey).
 6. Sėkmės atveju suteikiame Jums Discord rolę ar roles ir kiekvienai sukuriame sesiją. Sesijos įrašomos į Authentication Manager žurnalus.
-
-:::info
-Meniu rodomos tik tos rolės, kurioms esate priskirtas su būsena **Aktyvus**.
-:::
 
 ### Sesijų valdymas {#sessions}
 
@@ -156,25 +157,27 @@ Skydelyje `/auth` išvardytos Jūsų aktyvios sesijos. Su kiekviena galite:
 
 ### Saugumas {#auth-security}
 
+Pakartotinės nesėkmės užblokuoja bandantį atspėti jūsų kodus:
+
 - **Įspėjimas**: po 3 nesėkmingų bandymų parodomas įspėjamasis pranešimas.
 - **Užrakinimas**: po 5 nesėkmių Jūsų paskyra užrakinama 1 valandai.
 - **Atstatymas**: po 10 nesėkmių Jūsų paskyra atstatoma ir visa Jūsų prieiga panaikinama.
 
-## ⚙️ Serverio konfigūracija {#auth-settings}
-
-Authentication Manager konfigūracijos skydelį galima atidaryti dviem būdais:
+## <BotIcon name="Settings" />Serverio konfigūracija {#auth-settings}
 
 1. Įveskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Apsauga**“.
 3. Spustelėkite „**Konfigūruoti**“ šalia „**Authentication Manager**“.
 
-Skydelis tuomet pakeičia valdymo skydą, o mygtukas „**Atgal**“ grąžina į skirtuką Apsauga. Taip pat galite tiesiogiai naudoti komandą `/auth-settings`, kuri atidaro tą patį skydelį.
+Skydelis tada pakeičia valdymo skydą, o mygtukas „**Atgal**“ grąžina į skirtuką Apsauga.
 
 <Settings start="auth" />
 
-:::info
-Komanda `/auth-settings` pagal numatytuosius nustatymus skirta tik administratoriams. Kad ją galėtų naudoti ne administratorius valdytojas, leiskite ją jam skiltyje **Serverio nustatymai > Integracijos > RaidProtect**.
-:::
+Viena komanda tiesiogiai atidaro tą patį skydelį:
+
+<Command name="/auth-settings" />
+
+Kad ne administratorius valdytojas galėtų ja naudotis, leiskite ją jam **Serverio nustatymai > Integracijos > RaidProtect**.
 
 ### Leidimai {#permissions}
 
@@ -188,13 +191,13 @@ Komanda `/auth-settings` pagal numatytuosius nustatymus skirta tik administrator
 
 Valdytojas, kuris nėra nei savininkas, nei administratorius, privalo autentifikuotis kaskart atidarydamas skydelį. Siūlome jam metodus, kurie pasiekia **minimalų valdytojų lygį**: „**Autentifikuotis PIN kodu**“, „**Autentifikuotis OTP**“ arba „**Autentifikuotis Passkey**“. Sustiprintas PIN įvedamas klaviatūra su sumaišytais klavišais.
 
-Taikomos tos pačios apsaugos kaip ir komandai `/auth`: įspėjimas po 3 nesėkmių, užrakinimas valandai po 5 nesėkmių, paskyros atstatymas po 10 nesėkmių.
+Nesėkmės traktuojamos [kaip su `/auth`](#auth-security): įspėjimas, valandos užrakinimas, tada paskyros atstatymas.
 
 ### Serverio nustatymai {#server-settings}
 
 Spustelėkite „**Redaguoti**“ šalia „**Serverio konfigūracija**“, kad atidarytumėte langą „**Serverio autentifikacijos konfigūracija**“:
 
-- **Numatytoji sesijos trukmė**: trukmė, siūloma naujoms rolėms, formatu `30m`, `2h` arba `1d`. Iki 8 valandų nemokamoje versijoje, iki 24 valandų [premium](/lt/premium) versijoje. Numatytoji reikšmė: 10 minučių.
+- **Numatytoji sesijos trukmė**: naujoms rolėms siūloma trukmė, formatu `30m`, `2h` ar `1d`. Iki 8 valandų nemokamoje versijoje, 24 valandos <PremiumTag /> serveryje. Numatyta: 10 minučių.
 - **Numatytasis minimalus lygis**: lygis, siūlomas naujoms rolėms. Numatytoji reikšmė: A.
 - **Minimalus valdytojų lygis**: lygis, kurį valdytojas turi pasiekti, kad galėtų atidaryti skydelį. Numatytoji reikšmė: A.
 - **Webhook URL (palikite tuščią, kad pašalintumėte)**: Discord webhook, gaunantis AM žurnalus (nebūtina). Priimami tik Discord webhook URL.
@@ -203,11 +206,9 @@ Valdytojai šių nustatymų keisti negali.
 
 ### Skirtukas Rolės {#roles-tab}
 
-Skirtuke Rolės išvardytos Jūsų apsaugotos rolės su jų lygiu, sesijos trukme ir naudotojų skaičiumi. Po skirtukais bloke „**Paskutinės sesijos**“ rodoma naujausia, o „**Peržiūrėti viską**“ atidaro visų sesijų sąrašą.
+Skirtuke Rolės pateikiamos apsaugotos rolės su jų lygiu, sesijos trukme ir naudotojų skaičiumi.
 
-:::info
-**Ribos:** 3 rolės nemokamoje versijoje, 10 rolių [premium](/lt/premium) versijoje. Išjungtos rolės vis tiek užima vietą.
-:::
+**Ribos:** 3 rolės nemokamoje versijoje, 10 <PremiumTag /> serveryje. Išjungtos rolės vis tiek užima vietą.
 
 #### Pridėti rolę {#add-role}
 
@@ -234,13 +235,13 @@ Atmetame integracijos valdomą rolę, rolę, naudojamą Discord Onboarding, rol�
 
 :::tip
 Jei Jūsų rolė narių sąraše **rodoma atskirai**, pasirinkite „**Sukurti atskirą leidimų rolę**“: Jūsų nariai išlaiko nuolat matomą rolę, o jautrūs leidimai suteikiami tik autentifikuotų sesijų metu.
-
-Naudojant atskirą rolę, rodymo rolės kanalų moderavimo leidimai taip pat pereina `🔑` rolei. Administratoriaus rolei parinktis „**Išlaikyti visų kanalų matomumą ne sesijos metu**“ palieka rodymo rolei visų kanalų matomumą už sesijų ribų; be jos ši rolė be administratoriaus nieko nebemato.
 :::
+
+Su atskira role rodymo rolės kanalų moderavimo leidimai taip pat perkeliami į `🔑` rolę. Administratoriaus rolei parinktis „**Išlaikyti visų kanalų matomumą ne sesijos metu**“ palieka rodymo rolei visų kanalų matomumą ne sesijų metu; be jos ji nieko nebemato be administratoriaus.
 
 #### Apsaugoti administratorių roles per `/audit` {#audit-bulk}
 
-[Audito](./audit.md) administratorių rolių patikra siūlo „**Įtraukti viską**“: vienu metu apsaugote dar neapsaugotas administratorių roles, daugiausia 5 roles per partiją ir neviršydami laisvų vietų. Siūlomos tik rolės, esančios žemiau už RaidProtect ir žemiau už Jūsų aukščiausią rolę.
+[Audito](./audit.md) administratoriaus rolių patikra siūlo „**Įtraukti visas**“: vienu metu apsaugote dar neapsaugotas administratoriaus roles, daugiausia 5 roles per partiją ir neviršydami laisvų vietų. Siūlomos tik rolės, esančios žemiau RaidProtect ir žemiau jūsų aukščiausios rolės.
 
 #### Keisti rolę {#edit-role}
 
@@ -258,9 +259,7 @@ Rolės kortelėje „**Išjungti**“ pristabdo rolę jos neištrindamas: jai ne
 
 Skirtuke Naudotojai išvardyti nariai, priskirti bent vienai apsaugotai rolei, su jų lygiu, rolių skaičiumi ir valdytojo būsena.
 
-:::info
-**Ribos:** 20 naudotojų nemokamoje versijoje, 50 [premium](/lt/premium) versijoje.
-:::
+**Ribos:** 20 naudotojų nemokamoje versijoje, 50 <PremiumTag /> serveryje.
 
 #### Pridėti naudotoją {#add-user}
 
@@ -268,11 +267,7 @@ Skirtuke Naudotojai išvardyti nariai, priskirti bent vienai apsaugotai rolei, s
 2. Spustelėkite „**Pridėti**“.
 3. Pasirinkite **naudotoją** ir jam priskirtiną **autentifikacijos rolę**.
 
-Narys gauna privačią žinutę: jei jo lygio pakanka, rolę gali naudoti iš karto, o jei ne, jis kviečiamas nustatyti pakankamo lygio metodą.
-
-:::info
-Kvietimai ribojami, kad būtų išvengta šlamšto. Užblokuotus kvietimus vėliau galima išsiųsti iš naujo iš nario kortelės.
-:::
+Narys gauna privačią žinutę: jei jo lygio pakanka, rolę gali naudoti iš karto, kitu atveju kviečiamas nustatyti pakankamo lygio metodą. Kvietimai ribojami, kad būtų išvengta šlamšto: užblokuotus galima vėliau išsiųsti iš nario kortelės.
 
 #### Naudotojo kortelė ir būsenos {#member-status}
 
@@ -299,7 +294,7 @@ Skirtuke Žurnalai rodomas Authentication Manager žurnalas, suskirstytas puslap
 
 ### Sesijos {#sessions-tab}
 
-Atskiro skirtuko nėra: skirtuko Rolės bloke „**Paskutinės sesijos**“ rodoma naujausia sesija, o „**Peržiūrėti viską**“ atidaro visų serverio sesijų sąrašą su jų būsena (Aktyvi, Pasibaigusi, Atšaukta). „**Peržiūrėti**“ parodo sesijos informaciją ir paskutinius jos veiksmus.
+Sesijos neturi atskiro skirtuko. Po skydelio skirtukais blokas „**Naujausios sesijos**“ rodo naujausią sesiją, o „**Peržiūrėti viską**“ atidaro visų serverio sesijų sąrašą su jų būsena (Aktyvi, Pasibaigusi, Atšaukta). „**Peržiūrėti**“ rodo sesijos informaciją ir paskutinius veiksmus.
 
 ### Onboarding apsauga {#onboarding-protection}
 
@@ -307,29 +302,45 @@ Jei apsaugota rolė pridedama prie Discord Onboarding klausimų, ją automatišk
 
 ### Premium pabaiga {#premium-end}
 
-Pasibaigus [Premium](/lt/premium) prenumeratai, aktyvios rolės, viršijančios 3, automatiškai išjungiamos (seniausios paliekamos), o ilgesnės nei 8 valandų sesijų trukmės sutrumpinamos iki 8 valandų.
+Pasibaigus [Premium](/premium) prenumeratai, aktyvios rolės, viršijančios 3, automatiškai išjungiamos (seniausios paliekamos), o ilgesnės nei 8 valandų sesijų trukmės sutrumpinamos iki 8 valandų.
 
 ## Dažnai užduodami klausimai {#faq}
+
+### Kaip apsaugoti Discord serverio administratoriaus roles?
+
+Pridėkite jas į Authentication Manager: rolė nebesuteikiama visam laikui, kiekvienas administratorius turi autentifikuotis, kad ją gautų sesijos laikui. Norėdami apsaugoti kelias iš karto, paleiskite [saugumo auditą](./audit.md#fix) su `/audit` ir paspauskite „**Įtraukti visas**“ (daugiausia 5 rolės per partiją).
+
+### Kaip neleisti nulaužtai administratoriaus paskyrai sunaikinti serverio?
+
+Nepalikite jautrių leidimų suteiktų visam laikui. Su apsaugota role įsilaužėlis, perėmęs Discord paskyrą, vis tiek turi pateikti nario passkey, 2FA kodą ar PIN, kad gautų rolę. Po 5 nesėkmių profilis užrakinamas 1 valandai, o po 10 nesėkmių visa jo prieiga atšaukiama.
+
+### Ar Authentication Manager nemokamas?
+
+Taip, 3 apsaugotoms rolėms ir 20 naudotojų, su ne ilgesnėmis nei 8 valandų sesijomis. [Premium](/premium) serveriai gali apsaugoti 10 rolių 50 naudotojų, su ne ilgesnėmis nei 24 valandų sesijomis.
+
+### Ar reikia autentifikuotis kiekviename serveryje?
+
+Profilį sukuriate tik vieną kartą: `/auth-profile` bendras visiems serveriams. Sesijos atidaromos su `/auth` serveryje, kuriame yra rolė.
 
 ### Kokie autentifikacijos metodai prieinami?
 
 Yra trys metodai: PIN kodas (paprastas ar sustiprintas), OTP (2FA kodas pagal TOTP standartą) ir passkey (WebAuthn). Passkey užtikrina aukščiausią saugumo lygį (S lygis).
 
-### Kur konfigūruoti Authentication Manager?
+### Kur nustatyti Authentication Manager?
 
-Komandoje `/settings`, skirtuke Apsauga, spustelėjus „Konfigūruoti“ šalia „Authentication Manager“, arba tiesiogiai komanda `/auth-settings`.
+`/settings` skirtuke Apsauga paspaudę „**Konfigūruoti**“ šalia „**Authentication Manager**“ arba tiesiogiai komanda `/auth-settings`.
 
-### Kas nutinka pasibaigus sesijai?
+### Kas nutinka, kai sesija baigiasi?
 
 Apsaugotą rolę nariui pašaliname automatiškai. Norėdamas ją vėl gauti, jis turi iš naujo autentifikuotis komanda `/auth` arba pratęsti sesiją, kol ji nepasibaigė.
 
-### Ką daryti, jei pamiršau savo autentifikacijos duomenis?
+### Ką daryti, jei pamiršau savo autentifikaciją?
 
-Savo profilyje `/auth-profile` mygtukas „Pamiršau savo autentifikaciją“ visiškai atstato Jūsų paskyrą: visi Jūsų metodai ištrinami, o prieiga panaikinama. Šio veiksmo atšaukti negalima, ir viską reikės nustatyti iš naujo.
+Savo `/auth-profile` profilyje mygtukas „**Pamiršau savo autentifikaciją**“ visiškai atstato jūsų paskyrą: visi metodai ištrinami, o prieiga atšaukiama. Šis veiksmas negrįžtamas ir reikalauja visiško iš naujo nustatymo.
 
 ### Kiek rolių galima apsaugoti su Authentication Manager?
 
-Nemokamoje versijoje galite apsaugoti 3 roles, o premium versijoje 10 rolių, atitinkamai 20 ir 50 naudotojų. Sesijos trunka daugiausia 8 valandas nemokamoje versijoje ir 24 valandas premium versijoje.
+Nemokamoje versijoje galite apsaugoti 3 roles, o [Premium](/premium) serveryje 10 rolių. Išjungta rolė vis tiek įskaičiuojama į šią ribą.
 
 ### Ar valdytojas gali keisti viską?
 

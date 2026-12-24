@@ -1,44 +1,49 @@
 ---
-title: Captcha (ellenőrzés)
-description: "A RaidProtect captchája kizárja a selfbotokat és a raideket: minden új tagnak be kell bizonyítania, hogy ember, mielőtt hozzáfér a Discord-szerveredhez."
+title: "Discord captcha: az új tagok ellenőrzése"
+sidebar_label: Captcha (Ellenőrzés)
+description: "Tegyél captchát a Discord szervered bejáratára: minden új tag bizonyítja, hogy ember, a raidek és a selfbotok pedig kint maradnak."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+A [raidek](/learn/discord-raid) és a [selfbotok](/learn/self-bot) automata fiókokat juttatnak a Discord szerveredre. A RaidProtect **captchája** megállítja őket a bejáratnál: minden új tagnak meg kell oldania egy kis puzzle-t, mielőtt hozzáférne a csatornáidhoz. Opcionális, és te döntöd el, mikor kötelező: minden érkezéskor, csak raid alatt, vagy a gyanús fiókoknál is.
+
 <CaptchaMockup />
 
-A RaidProtect **captchája** arra kéri az új tagokat, hogy oldjanak meg egy kis puzzle-t, mielőtt hozzáférnek a Discord-szerveredhez. Így kizárja a [selfbotokat](/hu/learn/self-bot) és a [raideket](/hu/learn/discord-raid), mert kiszűri azokat a fiókokat, amelyek nem emberek.
+<InBrief>
 
-Ez a RaidProtect egyik legnépszerűbb funkciója, és teljesen opcionális. Te döntöd el, mikor legyen kötelező: minden érkezéskor, csak raid alatt, vagy a gyanús fiókoknál is.
+- <BotIcon name="CaptchaWhite" />**Mire jó:** beengedi az embereket, és az első üzenetük előtt blokkolja az automata fiókokat.
+- <BotIcon name="Time" />**Alapértelmezés:** bekapcsolás után minden érkezésnél érvényes, 3 próbálkozással és 30 másodperc alatt megoldandó puzzle-lel.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Érkezések', 'Captcha']} />
 
-:::tip Miért kell captcha?
-Egy raid szinte mindig eldobható fiókokra épül, amelyeket sorozatban hoznak létre, és mind másodpercek alatt csatlakoznak. Egy ember könnyedén megold egy kis puzzle-t; egy szkript nem boldogul vele, vagy lelepleződik. A captcha tehát azelőtt megállítja ezeket a fiókokat, hogy akár egyetlen üzenetet is írhatnának.
-:::
+</InBrief>
 
-## ❓ Hogyan működik a captcha {#working}
+## <BotIcon name="CaptchaWhite" />Hogyan működik a captcha? {#working}
 
-A captcha egy **@Nem ellenőrzött** szerepkörre és egy **#ellenőrzés** csatornára épül. Amikor egy felhasználó csatlakozik a szerveredhez:
-- **Várakoztatás:** megkapja a **@Nem ellenőrzött** szerepkört, amely csak az **#ellenőrzés** csatornához engedi hozzáférni. Megemlítjük benne, majd az említést töröljük: így megtalálja a csatornát.
-- **Feladat:** a csatornában a „**Ellenőrző rendszer**” üzenet „**Ellenőrzés**” gombjára kattint, és az [RaidProtect Activityben](#activity) megold egy puzzle-t, anélkül, hogy elhagyná a Discordot. Ha a [Discordon belüli billentyűzetet](#keypad) választottad, helyette egy képen megjelenő kódot kell beírnia.
-- **Siker:** a **@Nem ellenőrzött** szerepkör eltűnik, és a tag hozzáfér a szerverhez. Ekkor érkeznek meg az [automatikus szerepkörei](./onboarding.md#autorole) és az [üdvözlő üzenet](./onboarding.md#welcome-message).
-- **Kudarc:** ha elfogynak a próbálkozásai, a beállításodtól függően kirúgjuk, jailbe kerül, vagy néhány percre blokkoljuk, mielőtt újra próbálkozhatna. Minden elfogyott próbálkozási kört feljegyzünk a tagnál, akkor is, ha elhagyja a szervert (egy elrontott próbálkozás után is): a [24 órán belüli második kudarc](#lock) 24 órára zárolja a captchát.
-- **Naplók:** minden érkezés bekerül a naplócsatornába a fiók létrehozásának dátumával, ahogyan a sikerek, a kudarcok és a lejárt határidők is. A sikeres ellenőrzés naplója megmutatja, melyik feladaton ment át („**Activity-feladvány**”, „**Billentyűzet a Discordban**” vagy „**Beírt kód**”), és mennyi idő alatt.
-- **Diagnosztika:** a RaidProtect magától felismeri a jogosultságok problémáit, a csatorna láthatóságát a Discord [Üdvözlés](../guides/onboarding.md) folyamatában, valamint a **@Nem ellenőrzött** szerepkör szivárgásait, és javítást javasol.
+Egy raid szinte mindig eldobható fiókokra épül, amelyeket sorozatban hoznak létre, és mind pár másodperc alatt csatlakoznak. Egy ember erőfeszítés nélkül megold egy kis puzzle-t; egy szkript nem tudja, vagy lebukik. A captcha tehát **még azelőtt** megállítja ezeket a fiókokat, hogy egyetlen üzenetet írhatnának.
 
-Az „**Ellenőrző rendszer**” üzenet minden érkezőnek a helyén marad: egyetlen üzenet, mindig ugyanaz, és az **#ellenőrzés** csatornába senki sem írhat. A „**Fordítás**” gombja lefordítja a tag nyelvére. Ha az üzenetet törlik, a RaidProtect magától újra elküldi a következő érkezéskor, a Captcha képernyő megnyitásakor vagy a `/display` paranccsal.
+Egy **@Nem ellenőrzött** szerepkörre és egy **#ellenorzes** csatornára épül. Amikor egy felhasználó csatlakozik a szerveredhez:
 
-:::info
-**Alapértelmezés szerint nincs kirúgás.** Egy új captcha nem rúgja ki azokat a tagokat, akik nem oldják meg: hozzáférés nélkül a szerveren maradnak, amíg át nem esnek az ellenőrzésen. Beállíthatsz [kirúgás előtti határidőt](#timeout).
-:::
+1. **A bejáratnál vár.** Megkapja a **@Nem ellenőrzött** szerepkört, amely csak az **#ellenorzes** csatornához engedi hozzáférni. Itt megemlítjük, majd az említést töröljük: így találja meg a csatornát.
+2. **Megoldja a feladatot.** Az „**Ellenőrző rendszer**” üzenet „**Ellenőrzés**” gombjára kattint, és a Discordból kilépés nélkül megold egy puzzle-t a [RaidProtect Activityben](#activity). Ha a [Discordon belüli billentyűzetet](#keypad) választottad, ehelyett egy képen megjelenő kódot ír be.
+3. **Ha sikerül, belép.** A **@Nem ellenőrzött** szerepkör törlődik, és a tag hozzáfér a szerverhez. Ekkor kapja meg az [automatikus szerepköreit](./onboarding.md#autorole) és az [üdvözlő üzenetét](./onboarding.md#welcome-message).
+4. **Ha elfogynak a próbálkozásai, szankciót kap.** A [beállításod](#difficulty) szerint kirúgjuk, jailbe kerül, vagy néhány percre blokkoljuk, mielőtt újra próbálkozhatna. A [24 órán belüli második kudarc](#lock) 24 órára zárolja a captchát.
+
+**Az a tag, aki meg sem próbálja a captchát, alapból nincs kirúgva.** A szerveren marad, hozzáférés nélkül, amíg ellenőrzésre nem kerül. Beállíthatsz [határidőt a kirúgás előtt](#timeout).
+
+**Az „Ellenőrző rendszer” üzenet** minden érkezőnek ugyanaz, és az **#ellenorzes** csatornába senki sem írhat. A „**Fordítás**” gomb a tag nyelvére fordítja. Ha az üzenetet törlik, a RaidProtect magától újra kiposztolja a következő érkezésnél, a Captcha képernyő megnyitásakor vagy a `/display` paranccsal.
+
+**A naplókban** minden érkezés szerepel a fiók létrehozási dátumával, valamint a sikerek, a kudarcok és a lejárt határidők. A siker naplója megadja az elvégzett feladatot („**Activity-feladvány**”, „**Billentyűzet a Discordban**” vagy „**Beírt kód**”) és a ráfordított időt.
+
 :::warning
-**Jogosultságok kezelése:** a **@Nem ellenőrzött** szerepkör jogosultságait a RaidProtect automatikusan beállítja. Átnevezheted a szerepkört és a csatornát, de ne töröld őket. A RaidProtectnek szüksége van a `KICK_MEMBERS` és a `MANAGE_ROLES` jogosultságra, és a **@Nem ellenőrzött** szerepkör fölött kell lennie.
+A RaidProtect maga állítja be a **@Nem ellenőrzött** szerepkör jogosultságait. Átnevezheted a szerepkört és a csatornát, de ne töröld őket. A RaidProtectnek szüksége van a `KICK_MEMBERS` és a `MANAGE_ROLES` jogosultságra, és a **@Nem ellenőrzött** szerepkör fölött kell lennie.
 :::
 
 ### A puzzle az Activityben {#activity}
 
-Az „**Ellenőrzés**” gomb megnyitja a **RaidProtect Activityt**: a tag közvetlenül a Discordban old meg egy kis puzzle-t, számítógépen és mobilon egyaránt, a szervered színeivel és az [Üdvözlés](../guides/onboarding.md) csatornalinkjeivel. Egy ikonnal rendelkező [Premium](/hu/premium) szerveren a RaidProtect logója helyett ez az ikon jelenik meg. Az ellenőrzés után itt találja meg az [üdvözlőkártyáját](./onboarding.md#welcome-message).
+Az „**Ellenőrzés**” gomb megnyitja a **RaidProtect Activityt**: a tag közvetlenül a Discordban old meg egy kis puzzle-t, számítógépen és mobilon egyaránt, a szervered színeivel és az [Üdvözlés](../guides/onboarding.md) csatornalinkjeivel. Egy ikonnal rendelkező [Premium](/premium) szerveren a RaidProtect logója helyett ez az ikon jelenik meg. Az ellenőrzés után itt találja meg az [üdvözlőkártyáját](./onboarding.md#welcome-message).
 
 Az Activity véletlenszerűen kiválaszt egyet a két feladatából, azok közül, amelyeket a [Nehézségnél](#difficulty) kipipáltál:
 
@@ -56,7 +61,6 @@ Raid alatt, vagy egy éppen elbukott tagnak az Activity nehezebb feladatot is ad
 - **A csapatod felülvizsgálata:** kétség esetén a tag a bejáratnál marad blokkolva, anélkül, hogy bármilyen határidő futna, a csapatod pedig automatikus captcha-jelentést kap. Ez a [jelentések](./reports.md) csatornájába érkezik, ennek hiányában a [captcha naplóiba](#logs), ennek is a hiányában a szerver naplóiba. Amint a jelentést átvették, ezt kínálja: „**Beengedés**”, „**Összekötés másik taggal**” (az [Identity Updatetel](#activity-alts)) és „**Elutasítás**”, amely a captcha kudarcának beállított műveletét hajtja végre (kirúgás, jail vagy blokkolás): a szankciók menüje itt nem jelenik meg.
 - **Jail az elfogyott próbálkozások után:** ennek a jailnek nincs időtartama, és felülvizsgálati jelentést is nyit. A „**Beengedés**” feloldja a jailt, és ellenőrzöttnek tekinti a tagot; különben szankcionáld.
 - **Megtagadott hozzájárulás:** ha a [hozzájárulás](#consent) lépése megjelenik, és a tag megtagadja az eszköze ellenőrzését, ugyanazt a kudarcműveletet kapja, mint az elfogyott próbálkozásoknál (kirúgás, jail vagy blokkolás).
-- **Adatok törlése:** a tag kérheti az ellenőrzési adatainak törlését a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) címen. Ilyenkor újra végig kell mennie a captchán, a szankciói pedig megmaradnak.
 
 </details>
 
@@ -66,7 +70,7 @@ Egyes eszközökön az Activity nem indul el. Néhány másodperc után a tag il
 
 ### A Discordon belüli billentyűzet {#keypad}
 
-Egyes tagok tartanak az Activity megnyitásától, mert átverésnek hiszik. Kínálhatsz nekik helyette egy olyan captchát, amely teljesen a Discordon belül marad: az „**Állapot**” választóban válaszd a „**Billentyűzet a Discordban (nem ajánlott)**” lehetőséget.
+Egyes tagok tétováznak megnyitni egy Activityt, mert csalásnak hiszik. Ehelyett felkínálhatsz nekik egy kódot, amelyet egy billentyűzeten kell beírni egy Discord üzenetben: az „**[Állapot](#display-mode)**” választóban válaszd a „**Billentyűzet a Discordban (nem ajánlott)**” lehetőséget.
 
 - Az „**Ellenőrzés**” gomb ideiglenes üzenetben elküld a tagnak egy képet egy 5 karakteres kóddal (számok és az A–F betűk) és egy 16 gombos billentyűzetet, amelynek gombjait minden captchánál összekeverjük. A „**Törlés**” újrakezdi a beírást.
 - A kódot akkor értékeljük, amikor teljes. A hibás kód egy próbálkozásba kerül, ugyanazokkal a [próbálkozásokkal és kudarcművelettel](#difficulty), mint a puzzle esetében.
@@ -83,7 +87,7 @@ Ha az Activityről a billentyűzetre váltasz, vagy fordítva, a captcha üzenet
 
 A RaidProtect nem gyűjti a captchán áteső tagok IP-címét, az Activity pedig ezt maga is kiírja a tagnak.
 
-- **Az eszköz ellenőrzése:** az automaták és a dupla fiókok felismeréséhez az Activity ellenőrzi a tag eszközét. Amit rögzítünk, az egy már látott eszköz felismerésére szolgál, nem arra, hogy kiderüljön, ki használja. A lépés, amely tájékoztatja a tagot, és kéri a hozzájárulását, a [hozzájárulás](#consent) beállításánál szabályozható.
+A robotok és a dupla fiókok felismeréséhez az Activity ellenőrzi a tag eszközét. Amit rögzítünk, az egy már látott eszköz felismerésére szolgál, nem arra, hogy ki használja. Azt a lépést, amely tájékoztatja a tagot, és kéri a hozzájárulását, a [hozzájárulás](#consent) beállításával szabályozhatod.
 
 <details>
 <summary>Amit a RaidProtect rögzít, és amit nem</summary>
@@ -93,7 +97,9 @@ A RaidProtect nem gyűjti a captchán áteső tagok IP-címét, az Activity pedi
 
 </details>
 
-A tag kérheti az ellenőrzési adatainak törlését a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) címen. Ha meg szeretnéd érteni a tagok ellenőrzésének különböző módjait, olvasd el a [captchákról és az ellenőrzésről a Discordon](/hu/learn/captcha-discord) szóló cikkünket.
+A tag kérheti az ellenőrzési adatai törlését a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot) címen. Ilyenkor újra végigmegy a captchán, a szankciói pedig megmaradnak.
+
+A tagok ellenőrzésének különféle módjait a [captchárról és a Discordon végzett ellenőrzésről](/learn/captcha-discord) szóló cikkünkben ismerheted meg.
 
 ### A captcha által felismert dupla fiókok <span className="badge-experiment">Kísérleti</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Csak a saját szervered fiókjait mutatjuk meg neked: a többi szerverről semmi
 
 <ExperimentCard title="Identity Update">
 
-A dupla fiókok felismerése az **Identity Update** része, amely kísérleti fázisban van: még nem érhető el minden szerveren.
+Az **Identity Update** kísérleti funkció, amely csak <PremiumTag /> szervereknek érhető el.
 
 </ExperimentCard>
 
-## 🚪 Hogyan állítsd be a captchát? {#config}
-
-A captcha beállítása egyszerű és gyors.
+## <BotIcon name="Settings" />Hogyan állítsam be a captchát? {#config}
 
 1. Add ki a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg az „**Érkezések**” lapot.
@@ -126,11 +130,13 @@ A captcha beállítása egyszerű és gyors.
 4. Válaszd ki azt a csatornát, ahol a captchákat megoldják, vagy használd a „**Hozz létre egyet nekem**” gombot.
 5. Kattints a „**Bekapcsolás**” gombra. A **@Nem ellenőrzött** szerepkör létrejön, és a jogosultságai minden csatornán beállítódnak.
 
-A captcha **Mindig** indítással, 3 próbálkozással, 30 másodperc megoldási idővel és kirúgás előtti határidő nélkül indul. Ezután minden beállítást a Captcha képernyőn módosíthatsz; az alábbi szakaszok ennek sorrendjét követik, fentről lefelé.
+A captcha **Mindig** indítással, 3 próbálkozással, 30 másodperc alatt megoldandó puzzle-lel és kirúgás előtti határidő nélkül indul. Ezután minden beállítást ugyanezen a képernyőn módosíthatsz. Az alábbi szakaszok fentről lefelé követik.
 
 <Settings start="captcha" />
 
 ### Állapot {#display-mode}
+
+<SettingsPath to={['Érkezések', 'Captcha', 'Állapot']} />
 
 Az „**Állapot**” választó be- vagy kikapcsolja a captchát:
 
@@ -146,6 +152,8 @@ Ha azt szeretnéd, hogy a captcha raidek idején kevésbé legyen feltűnő, ahe
 :::
 
 ### Indítás {#trigger}
+
+<SettingsPath to={['Érkezések', 'Captcha', 'Indítás']} />
 
 Az „**Indítás**” választó azt határozza meg, mikor teljesítik az érkezők a captchát:
 
@@ -166,7 +174,9 @@ Az **Intelligens** indítás kiértékeli minden érkező profilját. Azt a tago
 
 ### Nehézség {#difficulty}
 
-A „**Nehézség**” sor összefoglalja ezeket a beállításokat. Kattints mellette a „**Szerkesztés**” gombra, hogy egy ablakban módosítsd őket.
+<SettingsPath to={['Érkezések', 'Captcha', 'Nehézség']} />
+
+Kattints a „**Szerkesztés**” gombra a „**Nehézség**” sor mellett, amely összefoglalja ezeket a beállításokat, hogy egy ablakban módosítsd őket.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ A „**Nehézség**” sor összefoglalja ezeket a beállításokat. Kattints me
 | „**Megoldási idő**” | Kikapcsolva, 15, 30 vagy 45 másodperc, 1, 2, 3 vagy 5 perc: a puzzle megoldására hagyott idő, az első feladattól számítva | 30 másodperc |
 | „**Felkínált feladatok**” | „**Puzzle**” (a darab csúsztatása a helyére) és „**Pontok összekötése**”, legalább egy: minden új feladatot véletlenszerűen húzunk a kipipáltak közül. Csak az Activityvel | Mindkettő |
 
-:::info
-Az „**Elfogyott próbálkozás: Jail**” választás a tagot kirúgás helyett a [jailbe](./sanctions.mdx#jail) helyezi. Ehhez be kell állítani egy Jail szerepkört a „**Moderálás**” lap > „**Szankciók**” részén. Az „**Elfogyott próbálkozás: Blokkolás 10 percre**” választás a tagot a szerveren tartja: 10 percet vár, majd új próbálkozásokkal kezdi újra.
-:::
+Amikor elfogynak a próbálkozások:
 
-:::note
-Bármelyik műveletet választod, a 24 órán belüli második elfogyott próbálkozási kör 24 órára zárolja a captchát: lásd a [24 órás zárolást](#lock).
-:::
+- Az „**Elfogyott próbálkozás: Kirúgás**” kiküldi a tagot a szerverről.
+- Az „**Elfogyott próbálkozás: Jail**” a tagot [jailbe](./sanctions.mdx#jail) teszi. Ehhez Jail szerepkör kell, amelyet a „**Moderálás**” > „**Szankciók**” lapon állíthatsz be.
+- Az „**Elfogyott próbálkozás: Blokkolás 10 percre**” a tagot a szerveren tartja: 10 percet vár, majd új próbálkozásokkal kezdi újra.
+
+Mindhárom esetben egy 24 órán belüli második elfogyott próbálkozási ciklus bekapcsolja a [24 órás zárolást](#lock).
 
 :::tip Beállítási példa
 Egy mindenki számára nyitott közösségi szerveren hagyd az indítást **Mindig** értéken, 3 próbálkozással és 30 másodperccel, az „**Elfogyott próbálkozás: Blokkolás 10 percre**” beállítással: egy valódi tag, aki hibázik, gyorsan újra próbálkozhat, egy szkript viszont csak az idejét pazarolja. Egy zártabb szerveren, ahová főleg meghívóval lépnek be, válaszd inkább az **Automatikus** indítást: a captcha csak raid vagy magas DISCON-riasztás alatt kötelező, az [Auto RaidMode](./raid-mode.md#action) beállításától függően.
@@ -191,9 +201,11 @@ Egy mindenki számára nyitott közösségi szerveren hagyd az indítást **Mind
 
 ### Emlékeztető az ellenőrizetlenek számára <span className="badge-premium">Premium</span> {#reminder}
 
-Az a tag, aki nem oldotta meg a captchát, gyakran megfeledkezik róla. A [Premiummal](/hu/premium) a RaidProtect emlékezteti: a kiválasztott napokon megemlíti a **@Nem ellenőrzött** szerepkört a captcha csatornájában, majd egy-két másodperc múlva törli az üzenetét. Minden tag, aki nem oldotta meg, értesítést kap, amely visszavezeti a captchához, a csatornában pedig nem marad nyom.
+<PremiumCard only compact>
 
-Kattints az „**Emlékeztető**” gombra az „**Emlékeztető az ellenőrizetlenek számára**” sor mellett, hogy egy ablakban beállítsd:
+Aki nem oldotta meg a captchát, gyakran elfelejti. A RaidProtect emlékezteti: a választott napokon megemlíti a **@Nem ellenőrzött** szerepkört a captcha csatornájában, majd egy-két másodperccel később törli az üzenetét. Minden tag, aki még nem oldotta meg, értesítést kap, amely visszavezeti a captchához, a csatornában pedig nem marad nyom.
+
+Itt: <SettingsPath to={['Érkezések', 'Captcha', 'Emlékeztető az ellenőrizetlenek számára']} /> kattints az „**Emlékeztető**” gombra, hogy egy ablakban beállítsd:
 
 | Beállítás | Értékek |
 |---|---|
@@ -203,9 +215,11 @@ Kattints az „**Emlékeztető**” gombra az „**Emlékeztető az ellenőrizet
 
 A küldés időpontja a sávon belül minden nap változik, a [szerver időzónája](./transparency.md#recap-schedule) szerint. Nem megy ki semmi, ha egyetlen tag sem rendelkezik a **@Nem ellenőrzött** szerepkörrel. Ha a RaidProtect nem tud írni a captcha csatornájába, az „**Emlékeztető az ellenőrizetlenek számára**” sor riasztást mutat, és megnevezi a hiányzó jogosultságokat.
 
+</PremiumCard>
+
 ### 24 órás zárolás a második kudarcnál {#lock}
 
-Minden elfogyott próbálkozási kört feljegyzünk a tagnál, akkor is, ha utána elhagyja a szervert; az is beleszámít, aki egy elrontott próbálkozás után távozik. A **24 órán belüli második kudarc** 24 órára zárolja a captchát: a tag nem próbálkozhat újra, még akkor sem, ha elhagyja a szervert, majd visszatér.
+A próbálkozások minden elfogyott ciklusa feljegyződik a tagnál, akkor is, ha utána elhagyja a szervert; az elrontott próba után távozó tag is beleszámít. A **24 órán belüli második kudarc** 24 órára zárolja a captchát: a tag nem próbálkozhat újra, még ha elhagyja is a szervert, majd visszatér.
 
 - A „**Blokkolás**” művelettel a blokkolás a zárolás végéig meghosszabbodik, és a kudarcnapló jelzi ezt.
 - A captcha sikeres teljesítése törli a zárolást.
@@ -213,17 +227,19 @@ Minden elfogyott próbálkozási kört feljegyzünk a tagnál, akkor is, ha utá
 
 ### Kirúgás előtti határidő {#timeout}
 
-A „**Kirúgás előtti határidő**” választó ezeket kínálja: „**Kikapcsolva**” (alapértelmezett), 5, 15 vagy 30 perc, 1 óra, vagy egy „**Egyéni érték**” 30 másodperctől 1 óráig, a [Premiummal](/hu/premium) akár 24 óráig. Ez a határidő a tag érkezésétől számít: ha nem ellenőrzik időben, a kudarcnak beállított műveletet kapja (kirúgás, jail vagy blokkolás). A lejárati idő a bot újraindítását is túléli.
+<SettingsPath to={['Érkezések', 'Captcha', 'Kirúgás előtti határidő']} />
+
+Ez a határidő a tag érkezésétől számít: ha nem kerül ellenőrzésre időben, a kudarcnak beállított műveletet kapja (kirúgás, jail vagy blokkolás). A határidő akkor is megmarad, ha a bot újraindul.
+
+Válaszd a „**Kikapcsolva**” (alapértelmezett), 5, 15 vagy 30 perc, 1 óra lehetőséget, vagy egy „**Egyéni érték**”-et 30 másodperctől 1 óráig, a <PremiumTag /> esetén akár 24 óráig. A 15–30 perces határidő időt hagy egy valódi tagnak, hogy visszatérjen a Discordra és megoldja a captchát, és kiküldi azokat a fiókokat, amelyek soha nem fognak visszatérni.
 
 :::warning
 Kikapcsolt határidő mellett az ellenőrizetlen fiókok a szerveren maradnak, és privát üzenetet írhatnak a tagjaidnak. Állíts be határidőt, vagy zárd le a privát üzeneteket a [Privát üzenetek zárolásával](./dm-lock.mdx). 15 percen túl a képernyő azt is kéri, hogy kapcsold be a Privát üzenetek zárolását: ez alatt az egész határidő alatt az ellenőrizetlen fiókok a szerveren maradnak.
 :::
 
-:::tip Milyen határidőt válassz?
-A 15–30 perces határidő időt hagy egy valódi tagnak, hogy visszatérjen a Discordra és teljesítse a captchát, ugyanakkor kitakarítja azokat a fiókokat, amelyek soha nem fognak visszatérni.
-:::
-
 ### Az Activity hozzájárulása {#consent}
+
+<SettingsPath to={['Érkezések', 'Captcha', 'Az Activity hozzájárulása']} />
 
 A puzzle előtt az Activity megjeleníthet egy lépést, amely tájékoztatja a tagot a rögzített adatokról, és kéri a hozzájárulását. Az „**Az Activity hozzájárulása**” választó azt határozza meg, kinek jelenjen meg:
 
@@ -236,19 +252,19 @@ Az a tag, aki megtagadja, a kudarcnak beállított műveletet kapja, ugyanúgy, 
 
 ### Naplók {#logs}
 
-Ha a szervered népszerű, a captchához kapcsolódó naplók eltömíthetik a fő naplócsatornádat. Hogy egy másik csatornába irányítsd őket, kattints a „**Szerkesztés**” gombra az ellenőrző csatorna mellett, majd válassz egyet a „**Captcha-naplók**” alatt, a csatorna alatt. Csatorna kiválasztása nélkül a szerver naplócsatornájába kerülnek. Ezt a beállítást az „**Eszközök**” lap > „**RaidProtect-naplók**” részén is megtalálod, a „**Captcha**” sorban.
+Ha a szervered népszerű, a captcha naplói elárasztják a fő naplócsatornádat. Ha másik csatornába szeretnéd küldeni őket, nyisd meg ezt: <SettingsPath to={['Érkezések', 'Captcha', 'Ellenőrző csatorna']} />, kattints a „**Szerkesztés**” gombra, majd válassz egyet az ellenőrző csatorna alatti „**A Captcha naplói**” mezőben. Ha nincs csatorna kiválasztva, a szerver naplócsatornájába kerülnek. Ezt a beállítást az „**Eszközök**” > „**RaidProtect-naplók**” lapon is megtalálod, a „**Captcha**” sorban.
 
 A captcha csatornája nem kaphat naplókat, mert az ellenőrizetlen tagok hozzáférnek: a RaidProtect nem engedi naplócsatornának kiválasztani, és nem engedi captcha-csatornának azt a csatornát, amely naplókat kap.
 
 ### A Captcha képernyő riasztásai {#alerts}
 
-A Captcha képernyő figyelmeztető kártyákat mutat, ha valami akadályozza az ellenőrzés helyes működését:
+A RaidProtect magától észleli a jogosultsági problémákat, a Discord [üdvözlési folyamatában](../guides/onboarding.md) láthatatlan ellenőrző csatornát és a **@Nem ellenőrzött** szerepkör szivárgásait. A Captcha képernyő keretekben mutatja őket, és felkínálja a javításukat:
 
 <details>
 <summary>A négy lehetséges riasztás és a megoldásuk</summary>
 
 - **A csatorna érkezéskor nem látható:** az ellenőrző csatorna egyik alapértelmezett csatornában sincs a Discord Üdvözlés folyamatában. Kattints az „**Áthelyezés ide:** _kategória_” vagy az „**Új kategória létrehozása**” gombra, hogy kijavítsuk, vagy kövesd az [Üdvözlés útmutatóját](../guides/onboarding.md).
-- **A @Nem ellenőrzött szerepkör szivárgásai:** a Discord Üdvözlés folyamata által a **@Nem ellenőrzött** szerepkörrel egy időben adott szerepkörök megkerülik az ellenőrzést, a **@Nem ellenőrzött** szerepkör jogosultságokat hordoz, az **@everyone** rendelkezik az `ADMINISTRATOR` jogosultsággal, vagy az ellenőrzés alatt álló (vagy jailben lévő) tagok számára csatornák továbbra is láthatók. A „**Javítás**” gomb elrejti az érintett csatornákat. Ha ez szándékos, a „**Megjelölés rendben lévőként**” kikapcsolva tartja a riasztást, ugyanúgy, mint az [audit](./audit.md#ignore) kivételei.
+- **A @Nem ellenőrzött szerepkör szivárgásai:** a Discord Üdvözlés folyamata által a **@Nem ellenőrzött** szerepkörrel egy időben adott szerepkörök megkerülik az ellenőrzést, a **@Nem ellenőrzött** szerepkör jogosultságokat hordoz, az `@everyone` rendelkezik az `ADMINISTRATOR` jogosultsággal, vagy az ellenőrzés alatt álló (vagy jailben lévő) tagok számára csatornák továbbra is láthatók. A „**Javítás**” gomb elrejti az érintett csatornákat. Ha ez szándékos, a „**Megjelölés rendben lévőként**” kikapcsolva tartja a riasztást, ugyanúgy, mint az [audit](./audit.md#ignore) kivételei.
 - **Magas ellenőrzési szint:** ez a Discord-szint 10 percet vár, mielőtt írni lehetne. A captcha már szűri a belépést: a captchához ajánlott szint a **Közepes**.
 - **Hiányzó jogosultságok:** a RaidProtectnek szüksége van a `KICK_MEMBERS` és a `MANAGE_ROLES` jogosultságra.
 
@@ -262,38 +278,38 @@ Nincs mit bekapcsolni: a csapatod egy már ellenőrzött tagja (a tulajdonos, va
 
 A Captcha képernyő tetején lévő „**A captcha tesztelése**” gomb is ugyanígy nyitja meg az Activityt (ugyanazzal a szükséges jogosultsággal), még azelőtt is, hogy ellenőrző csatornát választottál volna.
 
-## ✨ További funkciók {#additional-features}
+## <BotIcon name="Role" />Szerepkör adása a captcha után {#autorole}
 
-### Automatikus szerepkör {#autorole}
+<Anchor id="additional-features" />Ha a captcha aktív, az [automatikus szerepköröket](./onboarding.md#autorole) a sikeres megoldás után kapják meg. Ezeket itt állíthatod be: <SettingsPath to={['Érkezések', 'Automatikus szerepkörök']} />, és már nem a captchában. Többet is választhatsz, és a korábbi beállításodat automatikusan átvettük.
 
-Az automatikus szerepkört már nem a captchában állítod be: átkerült az „**Érkezések**” lap [Automatikus szerepköreihez](./onboarding.md#autorole), amelyek több szerepkört is elfogadnak. A korábbi beállításod automatikusan átkerült oda. Ha a captcha aktív, ezeket a szerepköröket a captcha sikeres teljesítése után kapják meg.
+Tedd ide azt a szerepkört, amely megnyitja a csatornáidat. Ha a csatornáid ennek a szerepkörnek vannak fenntartva, az ellenőrizetlen fiók nem látja őket.
 
-:::tip Add meg a tagszerepkört az ellenőrzés után
-Az automatikus szerepkörök közé tedd azt, amelyik megnyitja a csatornáidat: csak a captcha sikeres teljesítésekor kapják meg, így az ellenőrizetlen fiók nem látja a csatornáidat, ha azok erre a szerepkörre vannak korlátozva.
-:::
+## <BotIcon name="User" />Tag visszaküldése a captchára {#reverify}
 
-### Tag visszaküldése a captchához {#reverify}
+Egy fiók gyanúsnak tűnik érkezése után, vagy a captcha bekapcsolása előtt lépett be? Küldd vissza a captchára:
 
-Egy fiók gyanúsnak tűnik az érkezése után, vagy még azelőtt ellenőrizték, hogy bekapcsoltad a captchát? Küldd vissza a captchához:
+<Command name="/reverify (member) [reason]" />
 
-- a ```/reverify (member) [reason]``` paranccsal;
-- vagy a tagra jobb kattintással: **Alkalmazások** → **Küldés a captchához**.
+Jobb gombbal is kattinthatsz a tagra: **Alkalmazások** → **Küldés a captchához**.
 
 A tag elveszíti a szerepköreit, megkapja a **@Nem ellenőrzött** szerepkört, és újra végigmegy az ellenőrzésen, mint egy érkező. Ha sikerül, visszakapja a szerepköreit. Ha elbukik, érvényes a kudarcszabályod (kirúgás, jail vagy blokkolás), valamint a [kirúgás előtti határidő](#timeout). A visszaküldés a tag előéletében szankcióként rögzül „**Visszaküldés a captchához**” néven.
 
-Ehhez a **Tagok időkorlátozása** jogosultság kell, a RaidProtectnek pedig a **Szerepkörök kezelése** és a **Tagok kirúgása** jogosultságra van szüksége. A visszaküldés elutasításra kerül a szerver tulajdonosánál, annál a tagnál, akinek a legmagasabb szerepköre a tiéddel azonos szintű vagy afölötti, az ellenőrzés alatt álló tagnál és a jailben lévő tagnál: előbb oldd fel a jailjét, különben a captcha teljesítése visszaadná neki a hozzáférést, amelyet a jail elvesz tőle.
+A RaidProtectnek szüksége van a **Szerepkörök kezelése** és a **Tagok kirúgása** jogosultságra. A visszaküldés elutasításra kerül, ha:
 
-### A captcha megkerülése (bypass) {#bypass}
+- a szerver tulajdonosáról van szó;
+- a tag legmagasabb szerepköre egy szinten van a tiéddel, vagy fölötte;
+- a tag már ellenőrzés alatt áll;
+- a tag jailben van: előbb oldd fel a jailt, különben a captcha megoldása visszaadná neki azt a hozzáférést, amelyet a jail elvesz.
 
-Használd a parancsot: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Tag beengedése captcha nélkül {#bypass}
 
-Cseréld ki a `[user]` részt a kívánt [azonosítóra](../guides/id.mdx), ő 10 percet kap arra, hogy a captcha megoldása nélkül csatlakozzon a szerverhez. Ha a felhasználó már a szerveren van, a captcha automatikusan megoldottnak számít. A parancsot felhasználó megadása nélkül is használhatod, hogy megtudd a bypassolt felhasználók aktuális listáját.
+Egy partnernek, vendégnek vagy most felvett moderátornak várakozás nélkül be kell lépnie? Mentesítsd a captcha alól:
 
-:::tip Kinek érdemes használni?
-Egy megbízható személynek, akinek várakozás nélkül kell belépnie: egy partnernek, egy vendégnek, egy frissen felvett moderátornak. Szólj neki, hogy a parancs után 10 percen belül csatlakozzon.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha és anti-raid: együtt jobb {#raid}
+Cseréld a `[user]` részt az [azonosítójára](../guides/id.mdx). 10 perce van, hogy a captcha megoldása nélkül csatlakozzon a szerverhez: értesítsd. Ha már a szerveren van, a captcha automatikusan megoldottnak számít. Felhasználó nélkül a parancs a jelenleg mentesített felhasználók listáját mutatja.
+
+## <BotIcon name="AntiraidWhite" />A captcha használata az anti-raiddel {#raid}
 
 A captcha az érkezések többi védelmével együtt dolgozik:
 - **[Auto RaidMode](./raid-mode.md#action):** a „**Küldés a captchára**” művelettel a hullám érkezői kirúgás helyett átmennek a captchán. A „**Captcha felfüggesztve a raid alatt**” esetén a captcha mögött várakoznak, és a hullám után teljesítik.
@@ -302,13 +318,33 @@ A captcha az érkezések többi védelmével együtt dolgozik:
 
 ## Gyakori kérdések {#faq}
 
+### Hogyan tegyek captchát a Discord szerveremre?
+
+Add hozzá a RaidProtectet a szerveredhez, futtasd a `/settings` parancsot, nyisd meg az „**Érkezések**” lapot, és kattints a „**Captcha**” melletti „**Beállítás**” gombra. Válassz ellenőrző csatornát, vagy hagyd, hogy a RaidProtect létrehozzon egyet, majd kattints a „**Bekapcsolás**” gombra. A **@Nem ellenőrzött** szerepkört és a jogosultságait helyetted létrehozzuk.
+
+### Ingyenes a RaidProtect captchája?
+
+Igen. A [Premium](/premium) további lehetőségeket ad: az [ellenőrizetlenek emlékeztetőjét](#reminder), akár 24 órás [kirúgás előtti határidőt](#timeout) és a szervered ikonját az Activityben.
+
+### Miért nem látják az új tagok az ellenőrző csatornát?
+
+Ellenőrizd, hogy a csatorna szerepel-e a Discord üdvözlési folyamatának alapértelmezett csatornái között. Ha nem, a Captcha képernyő [riasztást](#alerts) mutat, és felkínálja, hogy áthelyezd egy kategóriába, vagy létrehozz egyet. Követheted az [üdvözlési folyamat útmutatóját](../guides/onboarding.md) is.
+
+### Lekéri a captcha a tagok IP-címét?
+
+Nem. Az Activity a Discordon belül nyílik meg, és a Discord proxyján halad át, amely nem adja át nekünk az IP-címet. Ez igaz a böngészőben végzett ellenőrzésre is. Lásd: [Adatvédelem](#privacy).
+
+### Hogyan küldhetek captchára egy már a szerveren lévő tagot?
+
+Használd a `/reverify (tag)` parancsot, vagy kattints jobb gombbal a tagra, majd **Alkalmazások** → **Küldés a captchához**. Az ellenőrzés idejére elveszíti a szerepköreit, és sikeres megoldás esetén visszakapja őket.
+
 ### Mennyi idő van a captcha megoldására?
 
-A tag alapértelmezés szerint 3 próbálkozást kap (1–10), és alapértelmezés szerint 30 másodpercet a puzzle megoldására (kikapcsolható, legfeljebb 5 perc), az első feladattól számítva. Alapértelmezés szerint nincs kirúgási határidő, de beállíthatsz egyet legfeljebb 1 óráig (a [Premiummal](/hu/premium) 24 óráig).
+A tag alapértelmezés szerint 3 próbálkozást kap (1–10), és alapértelmezés szerint 30 másodpercet a puzzle megoldására (kikapcsolható, legfeljebb 5 perc), az első feladattól számítva. Alapértelmezés szerint nincs kirúgási határidő, de beállíthatsz egyet legfeljebb 1 óráig (a [Premiummal](/premium) 24 óráig).
 
 ### Mi történik, ha egy tag elbukik a captchán?
 
-Amikor elfogynak a próbálkozásai, kirúgjuk a szerverről, vagy jailbe kerül, esetleg 10 percre blokkoljuk, mielőtt újra próbálkozhatna, ha ezt választottad. Minden elfogyott kört feljegyzünk a tagnál, akkor is, ha elhagyja a szervert, egy elrontott próbálkozás után ugyanúgy, mint a próbálkozások elfogyásakor: ha 24 órán belül másodszor is kudarcot vall, a captcha 24 órára zárolva lesz, és a tag nem próbálkozhat újra, még akkor sem, ha elhagyja a szervert, majd visszatér. A sikeres captcha törli a zárolást. Lásd a [24 órás zárolást](#lock).
+Ha elfogynak a próbálkozásai, kirúgjuk a szerverről, vagy ha ezt választottad, jailbe kerül, illetve 10 percre blokkoljuk, mielőtt újra próbálkozhatna. Ha másodszor is elbukik 24 órán belül, a captcha 24 órára zárolódik, és a tag nem próbálkozhat újra, még ha elhagyja is a szervert, majd visszatér. A siker törli a zárolást. Lásd a [24 órás zárolást](#lock).
 
 ### Az ellenőrizetlen tagokat automatikusan kirúgják?
 
@@ -334,6 +370,6 @@ Nem, a captcha a Közösség nélkül is működik. Ha be van kapcsolva, ellenő
 
 Igen, a `/bypass captcha [user]` paranccsal. A tag 10 percet kap arra, hogy a captcha megoldása nélkül csatlakozzon, és ha már a szerveren van, a captcha automatikusan megoldottnak számít.
 
-### Átnevezhető a @Nem ellenőrzött szerepkör és az #ellenőrzés csatorna?
+### Átnevezhető a @Nem ellenőrzött szerepkör és az #ellenorzes csatorna?
 
 Igen, szabadon átnevezheted őket. Ne töröld őket, mert a RaidProtectnek szüksége van rájuk a captcha működéséhez, és a jogosultságaikat automatikusan beállítja.

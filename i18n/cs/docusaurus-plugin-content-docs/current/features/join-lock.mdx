@@ -1,67 +1,84 @@
 ---
-title: Uzavření příchodů
-description: "Uzavření příchodů v RaidProtectu trvale blokuje nové příchody na váš server Discord, nad rámec 24hodinového limitu Discordu."
+title: "Uzavření Discord serveru novým členům"
+sidebar_label: Uzavření příchodů
+description: "Zavřete svůj Discord server novým členům na jakkoli dlouho příkazem /joinlock, bez 24hodinového limitu, který stanovuje Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : zatím skryto */}
 
-Funkce **Uzavření příchodů** (neboli join lock) v RaidProtectu uzavírá přístup novým příchozím na server, dokud ji nevypnete. Překonává tak omezení samotného Discordu, které toto blokování umožňuje jen na 24 hodin pomocí bezpečnostní akce „Pozastavit pozvánky“.
+Discord umožňuje pozastavit příchody, ale jen na 24 hodin: pak je nutné začít znovu ručně. **Uzavření příchodů** (join lock) RaidProtectu zavře váš Discord server novým členům, dokud ho nevypnete.
 
-## 🚦 Případy použití a doporučení {#recommendations}
+<InBrief>
 
-- **Soukromé a uzavřené servery:** Uzavření příchodů se zvlášť doporučuje pro servery, které musí zůstat soukromé a nechtějí žádné nové příchozí (firemní servery, úzké týmy, soukromé skupiny).
-- **Servery týmu:** Pro servery určené moderátorskému nebo administrátorskému týmu, kde smějí mít přístup jen schválení členové.
-- **Firemní nebo profesionální servery:** Pro organizace, které používají Discord interně a chtějí zaručit, že na server mají přístup jen současní zaměstnanci.
-- **Komunity s omezenou velikostí:** Pro servery, které dosáhly požadované maximální velikosti a už nechtějí trvale přijímat nové členy.
+- <BotIcon name="Block" />**K čemu to je:** nikoho nepustit dovnitř, bez časového omezení.
+- <BotIcon name="Time" />**Výchozí stav:** vypnuté, zapíná se jen ručně.
+- <BotIcon name="SupportsCommand" />**Příkaz:** `/joinlock`
 
-## ❓ Jak Uzavření příchodů funguje {#working}
+</InBrief>
 
-Dokud je Uzavření příchodů zapnuté, RaidProtect uplatňuje na nově příchozí [akci během raidu](./raid-mode.md#action), kterou jste zvolili pro Auto RaidMode. Na rozdíl od nativní funkce Discordu, která vyžaduje ruční obnovení každých 24 hodin, blokování trvá bez zásahu, dokud ho nevypnete.
+## <BotIcon name="User" />Kdy server zavřít? {#recommendations}
 
-| Akce během raidu | Účinek Uzavření příchodů |
-|---|---|
-| „**Zablokovat pozvánky**“ (výchozí) | Pozvánky serveru jsou vypnuté: nikdo nový se nedostane dovnitř. |
-| „**Vyhazovat nově příchozí**“ ([Premium](/cs/premium)) | Každý nově příchozí je vyhozen a dostane soukromou zprávu, že příchody jsou uzavřené. |
-| „**Poslat na captchu**“ | Nově příchozí **mohou vstoupit po vyřešení [captchy](./captcha.md)**: server tedy není uzavřený. |
-| „**Captcha pozastavená během raidu**“ | Nově příchozí čekají za captchou, dokud je Uzavření příchodů zapnuté. |
+- **Soukromý server:** soukromá skupina nebo úzký tým, který nečeká žádné nové členy.
+- **Server pro personál:** přístup mají mít jen členové moderátorského nebo administrátorského týmu, kteří už mají povolení.
+- **Firemní server:** používáte Discord interně a na server mají mít přístup jen současní zaměstnanci.
+- **Komunita s omezenou velikostí:** server dosáhl velikosti, kterou jste chtěli.
+
+Chcete-li zastavit vlnu účtů na několik minut nebo hodin, použijte raději [režim raidu](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Jak to funguje? {#working}
+
+Uzavření příchodů uplatní na příchozí [akci během raidu](./raid-mode.md#action), kterou jste zvolili pro Auto RaidMode. O tom, zda je server skutečně zavřený, tedy rozhoduje tato akce:
+
+| Akce během raidu | Co se stane s novými členy | Server zavřený? |
+|---|---|---|
+| „**Zablokovat pozvánky**“ (výchozí) | Pozvánky serveru jsou vypnuté, nikdo nevstoupí. | Ano |
+| „**Vyhazovat nově příchozí**“ <PremiumTag /> | Každý příchozí je vyhozen a soukromou zprávou se dozví, že příchody jsou zavřené. | Ano |
+| „**Captcha pozastavená během raidu**“ | Příchozí čekají za captchou, dokud je Uzavření příchodů aktivní. | Ano |
+| „**Poslat na captchu**“ | Příchozí **vstoupí po vyřešení [captchy](./captcha.md)**. | Ne |
+
+Členové, kteří už na serveru jsou, žádný rozdíl nevidí. [Uvítací zpráva](./onboarding.md#welcome-message) je pozastavená, dokud je Uzavření příchodů aktivní.
 
 :::warning
-Pro server, který má zůstat skutečně uzavřený, zvolte „**Zablokovat pozvánky**“, „**Vyhazovat nově příchozí**“ nebo „**Captcha pozastavená během raidu**“. S akcí „**Poslat na captchu**“ Uzavření příchodů jen vynucuje captchu pro nově příchozí.
-:::
-:::info
-Členové, kteří už na serveru jsou, zůstávají aktivní a mohou server dál normálně používat. [Uvítací zpráva](./onboarding.md#welcome-message) mlčí, dokud je Uzavření příchodů zapnuté.
-:::
-:::warning
-S akcí „**Zablokovat pozvánky**“ jsou komunitní funkce Discordu pro Uzavření příchodů nezbytné. [Podle našeho návodu ověřte, zda je na vašem serveru komunita zapnutá.](../guides/community.md) Ostatní akce fungují i bez komunity.
+„**Zablokovat pozvánky**“ vyžaduje komunitní funkce Discordu. [Ověřte, že je na vašem serveru komunita zapnutá.](../guides/community.md) Ostatní akce fungují i bez ní.
 :::
 
-## 🚩 Nastavení Uzavření příchodů {#config}
+## <BotIcon name="Settings" />Zapnutí nebo vypnutí Uzavření příchodů {#config}
 
-Použijte příkaz: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Bez parametru příkaz zobrazí stav Uzavření příchodů s tlačítkem „**Zapnout**“ nebo „**Vypnout**“.
-- Nahraďte `[status]` hodnotou **True** pro zapnutí nebo **False** pro přímé vypnutí.
+- **Bez volby** příkaz zobrazí stav Uzavření příchodů s tlačítkem „**Zapnout**“ nebo „**Vypnout**“.
+- **`[status]`**: `True` pro zapnutí, `False` pro přímé vypnutí.
 
 ![Snímek obrazovky příkazu /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Příkaz vyžaduje oprávnění **Spravovat server** a při každé změně stavu se do kanálu logů odešle zpráva.
+Při každé změně stavu se do kanálu logů odešle zpráva. Příkaz lze také [používat s prefixem](../guides/prefix.md).
+
+Chcete-li změnit, co se stane s novými členy: <SettingsPath to={['Příchody', 'Auto RaidMode', 'Akce během raidu']} />
 
 :::info
-Příkaz `joinlock` lze [použít s prefixem](../guides/prefix.md). Dokud je Uzavření příchodů zapnuté, [příkaz `/raidmode`](./raid-mode.md#enable) není dostupný: nejprve Uzavření příchodů vypněte.
+Dokud je Uzavření příchodů aktivní, [příkaz `/raidmode`](./raid-mode.md#enable) není dostupný: nejdřív Uzavření příchodů vypněte.
 :::
 
 ## Časté otázky {#faq}
 
+### Jak zabránit novým členům v připojení k Discord serveru?
+
+Zadejte `/joinlock` a klikněte na „**Zapnout**“. Ve výchozím stavu jsou pozvánky serveru vypnuté a nikdo už nemůže vstoupit. Je potřeba oprávnění „**Spravovat server**“.
+
+### Jak dlouho lze Discord server zavřít?
+
+Jak dlouho chcete. Bezpečnostní akce Discordu se po 24 hodinách zastaví; Uzavření příchodů zůstává aktivní, dokud ho nevypnete, a nic se neobnovuje.
+
 ### Jaký je rozdíl oproti režimu raidu?
 
-[Režim raidu](./raid-mode.md) je dočasný (nejvýše 24 hodin) a může se zapnout sám během vlny příchodů. Uzavření příchodů se zapíná ručně a zůstává, dokud ho nevypnete.
+[Režim raidu](./raid-mode.md) je dočasný (nejvýše 24 hodin) a během vlny se může zapnout sám. Uzavření příchodů se zapíná ručně a zůstává, dokud ho nevypnete.
 
-### Je nutné zapnout komunitu Discordu?
+### Je nutné mít zapnutou komunitu Discordu?
 
 Jen pokud je akcí během raidu v Auto RaidMode „**Zablokovat pozvánky**“. U ostatních akcí Uzavření příchodů funguje i bez komunity.
 
-### Mohou noví členové stále vstoupit?
+### Mohou noví členové ještě vstoupit?
 
 Ne s akcemi „**Zablokovat pozvánky**“, „**Vyhazovat nově příchozí**“ nebo „**Captcha pozastavená během raidu**“. S akcí „**Poslat na captchu**“ vstoupí po vyřešení captchy.

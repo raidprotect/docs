@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtra anche [per periodo o per tipo](/docs/features/backup#undo-filters), come “14/12 18:00” o solo i ruoli.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanzioni che salgono di un gradino",
+      items: [
+        "L'[escalation delle sanzioni](/docs/features/sanctions#escalation) applica la successiva al posto tuo. Esempio: 3 avvertimenti, timeout di un'ora, poi 5 avvertimenti, timeout di un giorno.",
+        "Imposta [ogni soglia](/docs/features/sanctions#escalation-steps): la sanzione da contare, il numero da raggiungere e cosa succede dopo. 3 soglie, o 10 con il Premium.",
+        "Il log indica la soglia raggiunta e le sanzioni che vi hanno portato.",
+        "La regola che blocca i link [ora lascia passare le GIF](/docs/features/automod#links-gifs) di Tenor, Klipy, Giphy e Imgur.",
+      ],
+    },
   },
 };
 

@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "还可以[按时间段或类型](/docs/features/backup#undo-filters)筛选，比如“昨天 18 点”，或者只看身份组。",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "处罚逐级升级",
+      items: [
+        "[处罚升级](/docs/features/sanctions#escalation)替您执行下一个处罚。例如：3 次警告超时 1 小时，5 次警告超时 1 天。",
+        "设置[每个档位](/docs/features/sanctions#escalation-steps)：要计数的处罚、需达到的次数以及接下来怎么做。3 个档位，Premium 版 10 个。",
+        "日志会注明达到的档位以及导致达到该档位的处罚。",
+        "拦截链接的规则现在会[放行 Tenor、Klipy、Giphy 和 Imgur 的 GIF](/docs/features/automod#links-gifs)。",
+      ],
+    },
   },
 };
 

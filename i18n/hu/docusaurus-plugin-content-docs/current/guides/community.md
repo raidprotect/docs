@@ -1,45 +1,52 @@
 ---
-title: A Közösség bekapcsolása
-description: "Kapcsold be a Discord Közösség módot a szervereden, hogy elérhetővé váljanak a RaidProtect által igényelt biztonsági beállítások: Privát üzenetek zárolása, RaidMode és egyebek."
+title: "A Közösség bekapcsolása Discord-szerveren"
+sidebar_label: A Közösség bekapcsolása
+description: "Kapcsold be a Közösség módot a Discord-szervereden négy lépésben, hogy működjön a RaidProtect privátüzenet-zárolása és meghívóblokkolása."
 ---
 
-A Közösség bekapcsolása a Discord több fejlett biztonsági beállítását teszi elérhetővé, amelyekre a RaidProtect egyes funkcióinak szükségük van:
-- a [Privát üzenetek zárolása](../features/dm-lock.mdx) (**DM Lock**);
+A Közösség a Discord egy módja, amely további biztonsági beállításokat tesz elérhetővé a szervereden. A RaidProtect egyes védelmei erre épülnek. Ez az útmutató megmutatja, hogyan kapcsold be.
+
+A Közösség szükséges ezekhez:
+- a [Privát üzenetek zárolása](../features/dm-lock.mdx);
 - a [RaidMode](../features/raid-mode.md) és a [Join lock](../features/join-lock.mdx), **csak** a „**Meghívók blokkolása**” raid alatti művelettel (ez az alapértelmezett beállítás).
 
 A [captcha](../features/captcha.md) és a RaidMode többi művelete („**Az érkezők kirúgása**”, „**Küldés a captchára**”, „**Captcha felfüggesztve a raid alatt**”) a Közösség nélkül is működik.
 
-## 🚦 Előfeltételek {#requirement}
+## <BotIcon name="ServerOwner" />Mielőtt elkezdenéd {#requirement}
 
-- A Discord-szerver adminisztrátorának kell lenned.
+A Discord-szerveren adminisztrátornak kell lenned.
 
-## 🚩 A közösségi funkciók bekapcsolása {#steps}
+## <BotIcon name="Succeed" />A Közösség bekapcsolása {#steps}
 
-1. **Nyisd meg a szervered beállításait**
-   - Kattints a szerver nevére a bal felső sarokban > „Szerverbeállítások”.
+1. **Nyisd meg a szervered beállításait.** Kattints a szerver nevére a bal felső sarokban, majd a „**Szerverbeállítások**” elemre.
 
-2. **Lépj a „Közösség” szakaszhoz**
-   - Az oldalsávban nyisd meg a **Közösség engedélyezése** lapot, majd kattints a **Kezdés** gombra.
+2. **Nyisd meg a „Közösség engedélyezése” lapot** az oldalsávban, majd kattints a „**Kezdés**” gombra. Ha a lap neve „**Közösség áttekintése**”, akkor már be van kapcsolva: nincs dolgod.
 
-:::note
-Ha a Közösség már be van kapcsolva a szervereden, a szakasz neve **Közösség áttekintése** lesz.
-:::
+   ![Képernyőkép a Discord Közösség bekapcsolásáról](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Kövesd a bekapcsolási varázslót**
-   - Kapcsold be az e-mailes ellenőrzést minden tag számára.
-   - Kapcsold be az explicit tartalmak szűrőjét.
-   - Állíts be egy szabálycsatornát és egy hírcsatornát.
-   - Fogadd el a közösségi szerverek használati irányelveit.
+3. **Kövesd a Discord varázslóját**:
+   - kapcsold be az e-mailes ellenőrzést minden tag számára;
+   - kapcsold be az explicit tartalmak szűrőjét;
+   - válassz egy szabálycsatornát és egy hírcsatornát;
+   - fogadd el a közösségi szerverek használati irányelveit.
 
-4. **Fejezd be a beállítást**
-   - Kattints a „Beállítás befejezése” gombra. A „Közösség” jelvény megjelenik a szervereden, amint a bekapcsolás befejeződött.
+4. **Kattints a „Beállítás befejezése” gombra.** A „Közösség” jelvény ezután megjelenik a szervereden.
 
-![Képernyőkép a Discord Közösség bekapcsolásáról](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />A RaidProtect védelmeinek bekapcsolása {#use}
 
-## 💡 A DM Lock és a RaidMode modulok használata a bekapcsolás után {#use}
+Aktív a Közösség? Állítsd be most azokat a védelmeket, amelyeknek szükségük volt rá, a [`/settings` paranccsal](../setup.md#settings):
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. A [Privát üzenetek zárolásához](../features/dm-lock.mdx) nyisd meg a „**Védelem**” lapot, és kattints a „**Szerkesztés**” gombra a „**Privát üzenetek zárolása**” mellett.
-3. A [RaidMode](../features/raid-mode.md#config) használatához nyisd meg az „**Érkezések**” lapot, és kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
+- **[Privát üzenetek zárolása](../features/dm-lock.mdx)**: <SettingsPath to={['Védelem', 'Privát üzenetek zárolása']} />, „**Szerkesztés**” gomb.
+- **[Raid mód](../features/raid-mode.md#config)**: <SettingsPath to={['Érkezések', 'Auto RaidMode']} />, „**Beállítás**” gomb.
 
 Ha egy keret kérte a Közösség bekapcsolását, kattints a „**Frissítés**” gombra: a keret eltűnik, amint a Közösség be van kapcsolva.
+
+## Gyakori kérdések {#faq}
+
+### A Közösség bekapcsolása nyilvánossá teszi a Discord-szervert?
+
+Nem. A Discord ezt az aktiválási oldalon is jelzi: a Közösség nem teszi láthatóvá a szerveredet a Szerverfelfedező keresésében.
+
+### Használható a RaidProtect a Közösség bekapcsolása nélkül?
+
+Igen. A [captcha](../features/captcha.md) nélküle is működik, a [raid mód](../features/raid-mode.md#action) is, ha a „**Meghívók blokkolása**” helyett másik műveletet választasz. A [Privát üzenetek zárolása](../features/dm-lock.mdx) viszont mindig igényli a Közösséget.

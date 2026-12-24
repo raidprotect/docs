@@ -1,67 +1,64 @@
 ---
-title: Sikkerhedsaudit
-description: "RaidProtects kommando /audit analyserer sikkerheden på din Discord-server, finder svagheder i indstillingerne og tilbyder at rette dem med ét klik."
+title: "Sikkerhedsaudit af Discord: tjek din server"
+sidebar_label: Sikkerhedsaudit
+description: "Tjek din Discord-servers sikkerhed med /audit: en score ud af 100, listen over sårbarheder og en knap, der retter de fleste."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+En tilladelse for meget på `@everyone` eller en [ubeskyttet administratorrolle](/learn/least-privilege) er nok til at bringe en Discord-server i fare, og sådanne sårbarheder overses let. RaidProtects **sikkerhedsaudit** analyserer din servers konfiguration, lister sårbarhederne og tilbyder at rette de fleste med ét klik.
+
 <AuditMockup />
 
-Kommandoen `/audit` analyserer indstillingerne på din Discord-server og finder sikkerhedshuller: for lempelige tilladelser, for lavt verifikationsniveau, [ubeskyttede administratorroller](/da/learn/least-privilege) osv. Den tilbyder derefter at rette de fleste problemer med ét klik.
+<InBrief>
 
-Brug kommandoen: ```/audit```
+- <BotIcon name="Search" />**Hvad det bruges til:** at finde de farlige indstillinger på din server og rette dem.
+- <BotIcon name="TrendingUp" />**Resultat:** en score ud af 100 og et niveau fra S til E.
+- <BotIcon name="SupportsCommand" />**Kommando:** `/audit`
 
-:::info
-Kommandoen er forbeholdt medlemmer med tilladelsen `Administrator`. Rapporten kan kun ses af dig (skjult svar).
-:::
+</InBrief>
 
-## ❓ Sådan virker auditten {#working}
+## <BotIcon name="Search" />Start sikkerhedsauditten {#working}
 
-RaidProtect giver din server en **samlet score på 100** sammen med en karakter (fra **S** til **E**) og en vurdering: **Fremragende** (90 og derover), **God** (70 og derover), **Kan forbedres** (40 og derover) eller **Kritisk** (under 40).
+<Command name="/audit" />
 
-Rapporten er delt i tre kategorier, hver med sin egen score:
+Kun du ser rapporten (privat svar). RaidProtect giver din server en **samlet score ud af 100** med et niveau (fra **S** til **E**) og en vurdering:
 
-- **Serveropsætning**
-- **Roller**
-- **Kanaler**
+| Score | Vurdering |
+|---|---|
+| 90 og derover | **Fremragende** |
+| 70 og derover | **God** |
+| 40 og derover | **Kan forbedres** |
+| Under 40 | **Kritisk** |
 
-Klik på knappen »**Detaljer**« for en kategori for at se resultatet af hver kontrol, og derefter på »**Tilbage**« for at vende tilbage til rapporten. Knappen »**Opdatér**« kører analysen igen efter dine ændringer.
+Rapporten er delt i tre kategorier, hver med sin egen score: **Serverkonfiguration**, **Roller** og **Kanaler**.
+
+- »**Detaljer**« viser resultatet af hver kontrol i en kategori.
+- »**Tilbage**« går tilbage til rapporten.
+- »**Opdatér**« genstarter analysen efter dine ændringer.
 
 ### Udførte kontroller {#checks}
 
-| Kategori | Kontrol |
-|---|---|
-| Serveropsætning | **Verifikationsniveau** |
-| Serveropsætning | **Filter for eksplicit indhold** |
-| Serveropsætning | **To-faktor-godkendelse (2FA) til moderering** |
-| Serveropsætning | **Standardnotifikationer** |
-| Serveropsætning | **Raidadvarsler** |
-| Serveropsætning | **DM Lock (offentlig server)** * |
-| Serveropsætning | **Antal bots** * |
-| Roller | **Tilladelser for @everyone** |
-| Roller | **Roller, man kan tildele sig selv** |
-| Roller | **Roller givet via invitationer** |
-| Roller | **Administratorroller** |
-| Roller | **Administratorbots** * |
-| Kanaler | **Kanaltilladelser for @everyone** |
-| Kanaler | **Overflødige kanaltilladelser** |
-| Kanaler | **Taletilladelser for teamroller** * |
-| Kanaler | **Gamle webhooks** * |
+De **vejledende** kontroller vises i rapporten, men påvirker ikke scoren.
 
-Kontroller markeret med `*` er **vejledende**: de vises i rapporten, men påvirker ikke scoren. **DM Lock (offentlig server)** vises kun på community- eller offentlige servere.
+| Kategori | Tæller med i scoren | Vejledende |
+|---|---|---|
+| **Serverkonfiguration** | Verifikationsniveau, filter for eksplicit indhold, tofaktorgodkendelse (2FA) for moderation, standardnotifikationer, raidadvarsler | DM Lock (offentlig server), antal bots |
+| **Roller** | Tilladelser for `@everyone`, roller, man kan tildele sig selv, roller givet via invitationer, administratorroller | Administratorbots |
+| **Kanaler** | Kanaltilladelser for `@everyone`, overflødige kanaltilladelser | Udtrykstilladelser for teamroller, gamle webhooks |
 
 Nogle præciseringer om disse kontroller:
 
-- **Roller, man kan tildele sig selv:** det er de roller, et medlem får uden en moderator, med deres kilde: Discords velkomst, RaidProtects [automatiske rolle](./onboarding.md#autorole), boost, abonnement, integration eller tilknyttet rolle.
-- **Taletilladelser for teamroller:** en rolle med en modereringstilladelse, som i nogle kanaler har taletilladelser (skrive, tale…), der allerede er dækket andre steder. Vi beholder dem, fordi de lader teamet få ordet under en [`/lock`](./channel-lock.md) eller på niveau 1 i [DISCON](./discon.md). Kontrollér blot, at hver rolle på listen virkelig er en teamrolle: ellers slipper den uden om låsningerne.
+- **DM Lock (offentlig server):** vises kun på fællesskabsservere og offentlige servere.
+- **Roller, man kan tildele sig selv:** det er de roller, et medlem får uden en moderator. Rapporten angiver kilden: Discords velkomst, RaidProtects [automatiske rolle](./onboarding.md#autorole), boost, abonnement, integration eller tilknyttet rolle.
+- **Udtrykstilladelser for teamroller:** en rolle med en modereringstilladelse, der på nogle kanaler har udtrykstilladelser (skrive, tale…), som allerede er dækket andetsteds. Vi beholder dem, fordi de lader teamet tale under en [`/lock`](./channel-lock.md) eller på niveau 1 af [DISCON](./discon.md). Kontrollér, at hver rolle på listen virkelig er en teamrolle: ellers slipper den uden om låsningerne.
 
-Hvis RaidProtect mangler tilladelser for at fungere korrekt, vises en særskilt advarsel ud over scoren. En kontrol, der kræver en tilladelse, som mangler (for eksempel Administrer webhooks), meldes som ikke vurderet.
+### Når auditten ikke ser alt {#incomplete}
 
-:::info
-Hvis RaidProtect ikke kan se nogle af din servers kanaler, viser rapporten en boks med »**Ufuldstændig analyse**«: de kanaler analyseres ikke, og scoren omfatter kun resten.
-:::
+- **Manglende tilladelse:** hvis RaidProtect mangler tilladelser for at fungere korrekt, vises en advarsel ud over scoren. En kontrol, der kræver en manglende tilladelse (for eksempel Administrer webhooks), meldes som ikke vurderet.
+- **Usynlig kanal:** hvis RaidProtect ikke kan se nogle kanaler, viser rapporten en boks »**Ufuldstændig analyse**«. Disse kanaler analyseres ikke, og scoren gælder kun resten.
 
-## 🔧 Ret svaghederne med ét klik {#fix}
+## <BotIcon name="Custom" />Ret sårbarhederne med ét klik {#fix}
 
 De kontroller, der kan rettes automatisk, viser en knap »**Ret**«:
 
@@ -70,7 +67,7 @@ De kontroller, der kan rettes automatisk, viser en knap »**Ret**«:
 | Verifikationsniveau | Sætter serverens verifikationsniveau til **Middel** (»Middel« eller højere godkendes, »Lav« giver en advarsel, »Ingen« en fejl) |
 | Filter for eksplicit indhold | Aktiverer filteret for **alle medlemmer** |
 | Standardnotifikationer | Sætter standardnotifikationerne til **kun @omtaler** |
-| Tilladelser for @everyone | Fjerner de følsomme tilladelser fra rollen @everyone |
+| Tilladelser for `@everyone` | Fjerner de følsomme tilladelser fra rollen `@everyone` |
 | Overflødige kanaltilladelser | Åbner listen over kanaler, der skal ryddes op, derefter »**Ret alle**« |
 
 For **administratorroller** findes der ingen automatisk rettelse: auditten tilbyder at beskytte dem med knapperne »**Tilføj**« eller »**Tilføj alle**«, som føjer dem til [Authentification Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ For at anvende rettelserne skal RaidProtect have tilladelserne `Administrer serv
 
 ### Overflødige kanaltilladelser {#redundant}
 
-En kanaltilladelse er **overflødig**, når den ikke ændrer noget: den er allerede givet på serverniveau, allerede givet af kanalens @everyone-tilladelse, eller det er en nægtelse uden effekt. Så skal den ændres flere steder, for at den virkelig virker, og det skaber blinde vinkler.
+En kanaltilladelse er **overflødig**, når den ikke ændrer noget: den er allerede givet på serverniveau, allerede givet af kanalens `@everyone`-tilladelse, eller det er et afslag uden effekt. Den dag, du vil ændre den, skal den ændres flere steder, for at det virker, og det er let at glemme et.
 
 Listen gennemgår kanal for kanal hver tilladelse og årsagen til, at den er overflødig:
 
@@ -91,19 +88,39 @@ Listen gennemgår kanal for kanal hver tilladelse og årsagen til, at den er ove
 
 Analysen tager højde for igangværende låsninger via [`/lock`](./channel-lock.md) eller [DISCON](./discon.md).
 
-## ✅ Afvis en bevidst advarsel {#ignore}
+## <BotIcon name="Success" />Fravælg en bevidst alarm {#ignore}
 
-Nogle advarsler svarer til valg, du står inde for: en administratorrolle, du stoler på, en tilladelse, der med vilje er givet til `@everyone`, osv. Knappen »**Markér som OK**«, som findes i en kategoris detaljer, lader dig vælge et element og derefter »**Ignorér**« det.
+Nogle alarmer svarer til bevidste valg: en betroet administratorrolle, en tilladelse, der med vilje er givet til `@everyone`, osv.
 
-En ignoreret advarsel forsvinder fra rapporten og vejer ikke længere på din score. Du kan til enhver tid se listen over ignorerede elementer (knappen »**Ignorerede elementer**«) og gendanne hvert af dem med »**Gendan**« eller »**Gendan alle**«.
+1. Åbn »**Detaljer**« for kategorien.
+2. Klik på »**Markér som OK**«.
+3. Vælg elementet og derefter »**Ignorér**«.
+
+En ignoreret alarm forsvinder fra rapporten og påvirker ikke længere din score. Knappen »**Ignorerede elementer**« viser listen når som helst: »**Gendan**« sætter et element tilbage i analysen, »**Gendan alle**« sætter alle tilbage.
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvordan ved jeg, om min Discord-server er sikker?
+
+Kør RaidProtects kommando `/audit`. Den kontrollerer serverens konfiguration, roller og kanaler og giver derefter en score ud af 100: fra 90 er den fremragende, under 40 er den kritisk. Du skal have tilladelsen `Administrator`.
+
+### Hvordan sikrer jeg min Discord-server?
+
+Start med de punkter, auditten kontrollerer: et verifikationsniveau på »**Middel**« eller højere, filteret for eksplicit indhold aktivt for alle medlemmer, tofaktorgodkendelse krævet for moderation og ingen følsomme tilladelser på `@everyone`. Beskyt derefter dine administratorroller med [Authentication Manager](./authentication-manager.mdx).
+
+### Hvilke tilladelser skal jeg fjerne fra `@everyone` på Discord?
+
+Alle dem, der bruges til at administrere eller moderere, for hvert medlem af serveren får gavn af dem: Administrator, Administrer server, Administrer roller, Administrer kanaler, Administrer webhooks, Administrer beskeder, Administrer tråde, Administrer kaldenavne, Administrer udtryk, Administrer begivenheder, Bandlys medlemmer, Smid medlemmer ud, Timeout medlemmer, Se auditlog og Omtal `@everyone`. Det er princippet om [mindste privilegium](/learn/least-privilege). Auditten finder dem i kontrollen »**Tilladelser for `@everyone`**«, og knappen »**Ret**« fjerner dem. Den kontrollerer også de tilladelser, der er givet til `@everyone` kanal for kanal.
+
+### Hvorfor viser auditten »Ufuldstændig analyse«?
+
+RaidProtect kan ikke se nogle af din servers kanaler. De analyseres ikke, og scoren gælder kun resten. Giv RaidProtect adgang til disse kanaler, og klik derefter på »**Opdatér**«.
 
 ### Hvorfor er verifikationsniveauet »Middel« nok?
 
 Niveauet »Middel« holder allerede konti, der er oprettet for under 5 minutter siden, ude, hvilket blokerer de fleste engangskonti. Det er derfor det niveau, knappen »**Ret**« anvender.
 
-### Hvorfor fjerner auditten ikke kanaltilladelserne fra mine administratorroller?
+### Hvorfor fjerner auditten ikke kanaltilladelserne for mine administratorroller?
 
 Discord ignorerer kanaltilladelserne for en rolle, der har Administrator. Vi viser dem for sig uden at fjerne dem: de træder i kraft igen, hvis rollen mister Administrator.
 

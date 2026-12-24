@@ -1,6 +1,7 @@
 ---
-title: Låsning af kanaler
-description: "RaidProtects kommando /lock låser en kanal på et øjeblik, så der ikke kan sendes beskeder, midlertidigt eller indtil kanalen låses op."
+title: "Lås en Discord-kanal: kommandoerne /lock og /unlock"
+sidebar_label: Låsning af kanaler
+description: "Lås en Discord-kanal eller en hel kategori med /lock: ingen kan skrive der, så længe du vil eller indtil /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,67 +9,86 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : skjult for øjeblikket */}
 
-Nogle gange er det nødvendigt midlertidigt at låse en kanal, så brugerne ikke kan sende beskeder i den. Med låsekommandoen er det børnelet!
+En diskussion, der kører af sporet, spam, en meddelelse, der skal forblive synlig? Med `/lock` låser du en Discord-kanal: medlemmerne kan stadig læse den, men ikke længere skrive i den. Den åbnes igen med `/unlock` eller af sig selv efter den varighed, du vælger.
 
-## 🔒 Lås en kanal {#lock}
+<InBrief>
 
-Brug kommandoen: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**Hvad det bruges til:** at forhindre medlemmer i at skrive i en kanal eller en kategori, mens roen genoprettes.
+- <BotIcon name="Time" />**Som standard:** kanalen forbliver låst til `/unlock`, medmindre du angiver en varighed.
+- <BotIcon name="SupportsCommand" />**Kommandoerne:** `/lock` og `/unlock`
 
-Denne kommando fjerner fra rollen **@everyone** tilladelserne til at sende beskeder og til at sende beskeder i tråde i den pågældende kanal, så ingen brugere kan skrive i den.
+</InBrief>
 
-- Erstat `[#channel]` med omtalen eller [ID'et](../guides/id.mdx) på den kanal, der skal låses. Uden kanal låser vi den, hvor du bruger kommandoen. Tekstkanaler, opslagskanaler, talekanaler, forummer, mediekanaler, stagekanaler og kategorier accepteres. Tråde accepteres ikke.
-- Erstat `[reason]` for at angive, hvorfor kanalen er låst (fx *oprydning i chatten*, *vigtig meddelelse* osv.).
-- Tilføj `--silent` for ikke at annoncere noget i kanalen: kun du får bekræftelsen.
+## <BotIcon name="Locking" />Lås en kanal {#lock}
 
-:::info
-En og samme kanal kan kun låses én gang hvert 10. minut.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect fjerner rollen `@everyone`s tilladelse til at sende beskeder i kanalen og i dens tråde.
+
+- **`[#channel]`**: omtalen eller [ID'et](../guides/id.mdx) på kanalen. Uden kanal låser vi den, hvor du bruger kommandoen.
+- **`[duration]`**: kanalen [låses op af sig selv](#lock-duration) efter denne tid.
+- **`[reason]`**: hvorfor kanalen er låst (*oprydning i chatten*, *vigtig meddelelse*…).
+- **`--silent`**: intet annonceres i kanalen, kun du får bekræftelsen.
+
+Kommandoen accepterer tekstkanaler, opslagskanaler, talekanaler, fora, mediekanaler, konferencekanaler og kategorier, men ikke tråde. Den samme kanal kan kun låses én gang hvert 10. minut.
+
+:::warning
+`/lock` virker kun på `@everyone`. Hvis en rolle, som alle har, har den eksplicitte tilladelse til at skrive i kanalen, kan dens medlemmer stadig skrive: fjern denne tilladelse fra den.
+
+For dit teams roller er denne tilladelse derimod nyttig: staff beholder ordet under en `/lock`. [Auditten](./audit.md) markerer den ikke længere som overflødig.
 :::
-
-### Lås en kategori {#lock-category}
-
-Når du låser en kategori, låses alle dens synlige kanaler (undtagen tråde) også på én gang, og `/unlock` på kategorien låser dem op sammen. En kanal, der allerede er lukket for skrivning (regler, annonceringer), efterlades, som den er, både ved låsning og oplåsning. Når en midlertidig låsning af en kategori udløber, nævner én enkelt loglinje kategorien og antallet af kanaler, der er låst op.
 
 ### Midlertidig låsning {#lock-duration}
 
-Parameteren `[duration]` gør det muligt at **låse kanalen op automatisk** efter den angivne varighed (fx `15m`, `1h`, `2d`). Praktisk til hurtigt at skabe ro uden at skulle huske at låse kanalen op manuelt. Varigheden begrænses til den maksimale varighed af en sanktion.
+Tilføj en `[duration]`, for eksempel `15m`, `1h` eller `2d`, og RaidProtect **låser kanalen op automatisk**. Du behøver ikke tænke på det. Varigheden kan ikke overstige den maksimale varighed for en sanktion.
 
-## 🔓 Lås en kanal op {#unlock}
+### Lås en kategori {#lock-category}
 
-Brug kommandoen: ```/unlock [#channel] [reason] [--silent]```
+Angiv en kategori i stedet for kanalen: alle dens synlige kanaler (undtagen tråde) låses på én gang, og `/unlock` på kategorien låser dem op sammen.
 
-Denne kommando gendanner rollen **@everyone**s tilladelser til at sende beskeder, som de var før låsningen, så brugerne igen kan skrive i kanalen. Erstat `[reason]` for at angive, hvorfor kanalen låses op (fx *diskussionen genåbnet*, *annonceringen er forbi* osv.). Med `--silent` annonceres der ikke noget i kanalen.
+En kanal, der allerede er lukket for skrivning (regler, meddelelser), lades urørt, både ved låsning og oplåsning. Når en midlertidig låsning af en kategori udløber, nævner én enkelt loglinje kategorien og antallet af kanaler, der er låst op.
 
-:::warning
-For at låsningen fungerer korrekt, må ingen rolle, der er åben for alle, have en eksplicit tilladelse til at skrive i kanalen. Ellers kan medlemmer med disse roller stadig skrive. De tilladelser, du har sat for dit teams roller, er derimod nyttige: de bevarer staffs ret til at skrive under en `/lock`, og [auditten](./audit.md) markerer dem ikke længere som overflødige.
-:::
-:::info
-Kommandoerne `lock` og `unlock` kan [bruges med præfiks](../guides/prefix.md). De kræver tilladelsen »**Administrer beskeder**«. RaidProtect har brug for tilladelserne »**Administrer kanaler**« og »**Administrer roller**« for at ændre kanalens tilladelser.
-:::
+## <BotIcon name="Key" />Lås en kanal op {#unlock}
 
-## ✏️ Opsætning af hængelåsen {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Du kan vælge, om låste kanaler omdøbes med en hængelås: `/lock` omdøber så kanalen til `🔒-kanalens-navn`, og `/unlock` fjerner præfikset. Så kan du se kanalens status direkte i kanallisten. Denne indstilling er **deaktiveret som standard**.
+RaidProtect giver `@everyone` tilladelserne til at sende beskeder tilbage, som de var før låsningen. Du kan angive en `[reason]` (*diskussion genåbnet*, *meddelelse afsluttet*…). Med `--silent` annonceres intet i kanalen.
 
-Sådan aktiverer eller deaktiverer du hængelåsen:
+`/lock` og `/unlock` kan også [bruges med præfiks](../guides/prefix.md). For at ændre kanalens tilladelser har RaidProtect brug for »**Administrer kanaler**« og »**Administrer roller**«.
+
+## <BotIcon name="Settings" />Vis en hængelås i kanalens navn {#config}
+
+Med denne valgmulighed omdøber `/lock` kanalen til `🔒-kanalens-navn`, og `/unlock` fjerner hængelåsen. Dine medlemmer ser kanalens status direkte på listen. Den er **deaktiveret som standard**.
+
 1. Brug [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Værktøjer**«.
-3. Klik på »**Aktivér**« (eller »**Deaktivér**«) ud for »**Låsning af kanal**«. Knappen fungerer som en kontakt, ét enkelt klik er nok.
+3. Klik på »**Aktivér**« (eller »**Deaktivér**«) ud for »**Låsning af kanal**«.
 
 <Settings start="home:utilities" />
 
-:::info
 Omdøbningen kræver tilladelsen »**Administrer kanaler**«.
-:::
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvordan låser jeg en kanal på Discord?
+
+Skriv `/lock` i den kanal, der skal lukkes, eller `/lock #kanal` fra en anden kanal. Medlemmerne kan ikke længere skrive der, før du bruger `/unlock`. Du skal have tilladelsen »**Administrer beskeder**«.
+
+### Hvordan låser jeg en Discord-kanal midlertidigt?
+
+Tilføj en varighed til kommandoen, for eksempel `/lock #generelt 1h`. RaidProtect låser kanalen op af sig selv til sidst.
 
 ### Kan man låse en anden kanal end den, man er i?
 
 Ja, angiv kanalen som første argument: `/lock #generelt 30m Raid i gang`.
 
+### Hvordan låser jeg flere kanaler på én gang?
+
+Læg dem i en kategori, og lås kategorien med `/lock`: alle dens synlige kanaler låses på én gang. For at tage ordet på hele serveren under et angreb skal du hellere sætte [DISCON](./discon.md) på niveau 1.
+
 ### Hvorfor kan nogle medlemmer stadig skrive i en låst kanal?
 
-Låsningen fjerner kun skriveretten fra rollen @everyone. En rolle, der har en eksplicit tilladelse til at skrive i kanalen, beholder den.
+Låsningen fjerner kun skriveretten fra rollen `@everyone`. En rolle, der har en eksplicit tilladelse til at skrive i kanalen, beholder den.
 
 ### Hvordan tilføjer jeg en hængelås til navnet på låste kanaler?
 

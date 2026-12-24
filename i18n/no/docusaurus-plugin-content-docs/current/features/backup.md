@@ -1,37 +1,51 @@
 ---
-title: Sikkerhetskopier
-description: "Sikkerhetskopier Discord-serveren din med RaidProtect (kanaler, roller, tillatelser, innstillinger, emojier), gjenopprett den etter en raid og angre et medlems endringer med noen få klikk."
+title: "Sikkerhetskopi av Discord-server: opprett og gjenopprett"
+sidebar_label: Sikkerhetskopier
+description: "Sikkerhetskopier Discord-serveren din med RaidProtect, gjenopprett den etter et raid og angre et medlems endringer med noen få klikk."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-En raid, en kapret stabskonto eller en feilhandling? Med `/backup` setter du serveren tilbake slik den var, uten å gjøre alt om for hånd.
+Et raid, en kapret staff-konto eller en tabbe? Med sikkerhetskopiene i RaidProtect setter du Discord-serveren tilbake som den var, uten å gjøre alt om for hånd.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Hva den brukes til:** få tilbake kanalene, rollene og tillatelsene deres etter et raid eller en feil.
+- <BotIcon name="Time" />**Som standard:** en automatisk sikkerhetskopi lar deg gå tilbake 2 dager. Den starter ved din første `/backup`.
+- <BotIcon name="Settings" />**Hvor du finner den:** `/backup`, eller <SettingsPath to={['Verktøy', 'Sikkerhetskopier']} />
+
+</InBrief>
 
 | Situasjonen din | Hva du gjør |
 | --- | --- |
-| Et medlem har ødelagt alt, eller en kanal ble slettet ved en feil | [Gå tilbake i tid](#undo): bare endringene du velger, angres. |
-| Hele serveren er rammet | [Gjenopprett en sikkerhetskopi](#restore): serveren får tilbake tilstanden fra en bestemt dag. |
+| Et medlem har ødelagt alt, eller en kanal ble slettet ved en feil | [Gå tilbake i tid](#undo): bare endringene du velger angres. |
+| Hele serveren er rammet | [Gjenopprett en sikkerhetskopi](#restore): serveren går tilbake til tilstanden på en bestemt dag. |
 | Du forbereder en stor endring | [Opprett en sikkerhetskopi](#create) før du starter. |
 
-## ❓ Hvordan fungerer det? {#working}
+## <BotIcon name="Info" />Hvordan fungerer det? {#working}
 
-RaidProtect beholder to ting for deg:
+RaidProtect holder på to ting for deg:
 
-- **Tilstanden til serveren** fra for 2 dager siden: det er den [automatiske sikkerhetskopien](#automatic). Den starter med din første `/backup`.
-- **Hver endring siden da**, med forfatter og dato: det er dette som gjør det mulig å [gå tilbake i tid](#undo). Du trenger ikke å slå på noe.
+- **Tilstanden til serveren** for 2 dager siden: det er den [automatiske sikkerhetskopien](#automatic). Den starter ved din første `/backup`.
+- **Hver endring som er gjort siden**, med utfører og dato: det er det som gjør at du kan [gå tilbake i tid](#undo). Ingenting å slå på.
 
-Du kan legge til dine egne sikkerhetskopier. RaidProtect gjenoppretter aldri noe på egen hånd: en **forhåndsvisning** viser hva som kommer til å endres, og ingenting rører seg før du har bekreftet.
+Du kan legge til dine egne sikkerhetskopier. RaidProtect gjenoppretter aldri noe av seg selv: en **forhåndsvisning** viser hva som kommer til å endres, og ingenting flyttes før du har bekreftet.
 
-Alt skjer i `/backup`, eller i `/settings` > Verktøy > Sikkerhetskopier. Klikk på knappene for å prøve:
+<Command name="/backup" />
+
+Alt skjer i denne kommandoen. Klikk på knappene for å prøve:
 
 <Settings start="backup" />
 
-## 💾 Opprette en sikkerhetskopi {#create}
+## <BotIcon name="Backup" />Opprett en sikkerhetskopi {#create}
 
 1. Klikk på «**Opprett**» i `/backup`.
 2. Gi den et navn, og send.
 
-Den beholdes til du sletter den. Du har rett på **1 sikkerhetskopi**, eller **5** med <PremiumTag />
+Den beholdes til du sletter den. Du har rett til **1 sikkerhetskopi**, eller **5** med <PremiumTag />.
 
 | Lagres | Lagres ikke |
 | --- | --- |
@@ -44,11 +58,11 @@ Den beholdes til du sletter den. Du har rett på **1 sikkerhetskopi**, eller **5
 
 Klikk på «**Åpne**» for å se hva en sikkerhetskopi inneholder, og hva som har endret seg på serveren siden. Menyen «**…**» lar deg gi den nytt navn eller slette den.
 
-## 🕒 Den automatiske sikkerhetskopien {#automatic}
+## <BotIcon name="Time" />Den automatiske sikkerhetskopien {#automatic}
 
 Det finnes én per server. Den flyttes fram hver dag, slik at du alltid har en fersk tilstand for hånden, selv om du aldri har opprettet en sikkerhetskopi.
 
-**Åpne `/backup` én gang nå**: det er dette som starter den.
+**Åpne `/backup` én gang med en gang**: det er det som starter den.
 
 | | Uten Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect leser serveren din, rett etter at `/backup` ble åpnet for første g
 
 </details>
 
-## ⏪ Gå tilbake i tid {#undo}
+## <BotIcon name="Rollback" />Gå tilbake i tid {#undo}
 
 Å gå tilbake i tid angrer **bare endringene du velger**. Resten av serveren røres ikke.
 
@@ -83,11 +97,11 @@ RaidProtect leser serveren din, rett etter at `/backup` ble åpnet for første g
 2. Velg kontoen til medlemmet i «**Filtrer etter medlem**».
 3. Oppgi når det hele begynte i «**Filtrer etter periode**».
 
-Alt medlemmet har endret siden da, er allerede merket: du trenger bare å sjekke forhåndsvisningen.
+Alt medlemmet har endret siden, er allerede avkrysset: du trenger bare å sjekke forhåndsvisningen.
 
 ### Filtrene {#undo-filters}
 
-De tre filtrene kan kombineres. For en nøyaktig periode klikker du på «**Velg datoer…**» og skriver bare `14/12 18:00` eller `2026-12-14 18:00`.
+De tre filtrene kan kombineres. For en bestemt periode klikker du på «**Velg datoer…**» og skriver for eksempel `14/12 18:00` eller `2026-12-14 18:00`.
 
 Én tilbakegang angrer **maks 500 endringer**. Utover det starter du en til, eller [gjenoppretter en sikkerhetskopi](#restore).
 
@@ -102,17 +116,17 @@ De tre filtrene kan kombineres. For en nøyaktig periode klikker du på «**Velg
 | Bots, invitasjoner, tråder og AutoMod-regler som er lagt til | |
 
 :::warning
-En kanal som opprettes på nytt, kommer tilbake **uten meldingene sine**. En webhook som opprettes på nytt, får en ny adresse: erstatt den gamle overalt der du brukte den.
+En gjenopprettet kanal kommer tilbake **uten meldingene sine**. En gjenopprettet webhook får ny adresse: bytt ut den gamle overalt hvor du brukte den.
 :::
 
 <details>
 <summary>En merket endring er ikke med i forhåndsvisningen?</summary>
 
-Forhåndsvisningen sier hvor mange endringer som utelates, og hvorfor:
+Forhåndsvisningen sier hvor mange endringer som er utelatt, og hvorfor:
 
 - serveren er allerede som før;
-- kanalen eller rollen som ble endret, finnes ikke lenger: merk også slettingen av den for å få den tilbake;
-- rollen står over rollen til RaidProtect: flytt RaidProtects rolle opp, og klikk deretter på «**Oppdater**»;
+- kanalen eller rollen som ble endret, finnes ikke lenger: kryss også av for slettingen for å få den tilbake;
+- rollen står over RaidProtects rolle: flytt RaidProtects rolle opp, og klikk deretter på «**Oppdater**»;
 - det mangler opplysninger for å angre den.
 
 </details>
@@ -120,11 +134,11 @@ Forhåndsvisningen sier hvor mange endringer som utelates, og hvorfor:
 <details>
 <summary>Listen over endringer er tom?</summary>
 
-RaidProtect leser endringene i revisjonsloggen til Discord: den trenger tillatelsen «**Se revisjonsloggen**». Du trenger ikke å slå på [loggene](./logs.md).
+RaidProtect leser endringene i Discords handlingslogg: den trenger tillatelsen «**Se revisjonsloggen**». Du trenger ikke å slå på [loggene](./logs.md).
 
 </details>
 
-## ♻️ Gjenopprette en sikkerhetskopi {#restore}
+## <BotIcon name="Refresh" />Gjenopprett en sikkerhetskopi {#restore}
 
 1. Klikk på «**Åpne**» ved siden av en sikkerhetskopi i `/backup`, og deretter på «**Gjenopprett**».
 2. Velg en [modus](#modes).
@@ -132,13 +146,13 @@ RaidProtect leser endringene i revisjonsloggen til Discord: den trenger tillatel
 
 <Settings start="backupRestore" />
 
-### Hvilken modus skal du velge? {#modes}
+### Hvilken modus bør jeg velge? {#modes}
 
 | Modus | Oppretter på nytt det som mangler | Setter tilbake det som er endret | Sletter det som er nytt |
 | --- | :---: | :---: | :---: |
-| **Opprett det som mangler** | ✅ | ❌ | ❌ |
-| **Opprett og tilbakestill** | ✅ | ✅ | ❌ |
-| **Erstatt serveren** | ✅ | ✅ | ✅ |
+| **Opprett det som mangler** | Ja | Nei | Nei |
+| **Opprett og tilbakestill** | Ja | Ja | Nei |
+| **Erstatt serveren** | Ja | Ja | Ja |
 
 Er du i tvil, behold «**Opprett og tilbakestill**»: ingenting slettes.
 
@@ -158,8 +172,8 @@ I forhåndsvisningen lar menyen «**Elementer**» deg velge bare noen roller, ka
 | Rollen står over rollen til RaidProtect | Flytt RaidProtects rolle opp, og klikk deretter på «**Oppdater**». |
 | Rollen står over din | Be eieren, eller et medlem som står høyere. |
 | RaidProtect har ikke tillatelsen som skal gis tilbake | Gi den til RaidProtects rolle. |
-| En kanal stiller inn «**Administrer tillatelser**» | Gi tillatelsen «**Administrator**» til RaidProtect: Discord krever det. |
-| Det er rollen til en bot eller til boostene | Ingenting: bare Discord kan opprette den på nytt. |
+| En kanal har innstillingen «**Administrer tillatelser**» | Gi tillatelsen «**Administrator**» til RaidProtect: Discord krever det. |
+| Det er rollen til en bot eller til boosts | Ingenting: bare Discord kan opprette den på nytt. |
 
 RaidProtect sletter aldri sine egne roller, og heller ikke regelkanalen og oppdateringskanalen på en fellesskapsserver.
 
@@ -168,7 +182,7 @@ RaidProtect sletter aldri sine egne roller, og heller ikke regelkanalen og oppda
 <details>
 <summary>Forhåndsvisningen nevner farlige tillatelser?</summary>
 
-En rolle kommer til å få sensitive tillatelser, noen ganger til og med **alle medlemmene på serveren** (@everyone). Fortsett bare hvis du vet hvor de kommer fra.
+En rolle kommer til å få sensitive tillatelser, noen ganger til og med **alle medlemmene på serveren** (`@everyone`). Fortsett bare hvis du vet hvor de kommer fra.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect kopierer ikke bildene. De kommer tilbake så lenge Discord beholder 
 
 </details>
 
-## ⏳ Under operasjonen {#progress}
+## <BotIcon name="Activity" />Mens operasjonen pågår {#progress}
 
-RaidProtect gjør endringene én etter én. Du kan lukke meldingen: alt fortsetter, og sammendraget kommer i [loggene til RaidProtect](./moderation.mdx#logs). Du kan også avbryte, men det som allerede er gjort, blir stående.
+RaidProtect gjør endringene én etter én. Du kan lukke meldingen: alt fortsetter, og oppsummeringen kommer i [RaidProtect-loggene](./moderation.mdx#logs). Du kan også avbryte, men det som allerede er gjort, blir stående.
 
 <details>
 <summary>Hvorfor starter det ikke med en gang?</summary>
 
-Bare én operasjon kjører om gangen per server, og en kø deles av alle serverne. En server som allerede har gjort mange endringer den siste timen, venter også litt: skjermen oppgir starttidspunktet, og alt starter uten at du gjør noe. [Premium](/no/premium)-servere kommer foran og går raskere.
+Bare én operasjon kjører om gangen per server, og en kø deles mellom alle serverne. En server som allerede har gjort mange endringer på en time, venter også litt: skjermen viser starttidspunktet, og alt starter uten at du må gjøre noe. [Premium](/premium)-servere går foran og går raskere.
 
 </details>
 
 <details>
 <summary>Det er feil i resultatet?</summary>
 
-Resultatet oppgir årsaken til hver feil. Rett opp det som blokkerer, og start forhåndsvisningen på nytt: den viser bare det som gjenstår.
+Resultatet gir årsaken til hver feil. Rett opp det som blokkerer, og start forhåndsvisningen på nytt: den viser bare det som gjenstår.
 
 </details>
 
 ### Innstillingene dine i RaidProtect følger med {#rewire}
 
-Ble en loggkanal eller en jailrolle slettet og opprettet på nytt? RaidProtect bruker den nye versjonen, uten at du stiller inn noe. Eneste unntak: hvis kanalen til [captcha](./captcha.md) var borte, slår du captcha på igjen i `/settings`.
+Er en loggkanal eller en jail-rolle slettet og så opprettet på nytt? RaidProtect bruker den nye versjonen, uten at du trenger å stille inn noe. Eneste unntak: hvis kanalen til [captchaen](./captcha.md) har forsvunnet, slår du på captchaen igjen i `/settings`.
 
-## 🔐 Hvem kan gjenopprette? {#access}
+## <BotIcon name="Key" />Hvem kan gjenopprette? {#access}
 
 Som standard kan **bare eieren av serveren** gjenopprette, gå tilbake i tid eller slette en sikkerhetskopi. Eieren kan tillate det for alle administratorer i `/backup` > «**Hvem kan gjenopprette**».
 
@@ -211,6 +225,28 @@ Administratorer kan alltid opprette en sikkerhetskopi og se listen over endringe
 En kapret administratorkonto kunne erstattet hele serveren. Åpne gjenopprettingen bare hvis du stoler på hver administrator.
 :::
 
-## 📜 Historikk {#history}
+## <BotIcon name="AuditLogs" />Historikk {#history}
 
-Knappen «**Historikk**» i `/backup` viser de 10 siste gjenopprettingene og tilbakegangene: hvem, når og resultatet. [Serverloggene](./logs.md) noterer også hver sikkerhetskopi som opprettes eller slettes.
+Knappen «**Historikk**» i `/backup` viser de 10 siste gjenopprettingene og tilbakegangene: hvem, når, og resultatet. [Serverloggene](./logs.md) noterer også hver sikkerhetskopi som opprettes eller slettes.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hvordan henter jeg tilbake en slettet Discord-kanal?
+
+Kjør `/backup` og åpne «**Automatisk sikkerhetskopi**». Klikk på «**Se endringene**», kryss av for slettingen av kanalen, sjekk forhåndsvisningen, og klikk på «**Gå tilbake i tid**». Kanalen opprettes på nytt med tillatelsene sine, men uten meldingene. Du kan gå tilbake 2 dager, 30 med [Premium](/premium). Som standard kan [bare eieren av serveren](#access) gjøre det.
+
+### Kan man hente tilbake meldingene i en slettet Discord-kanal?
+
+Nei. En sikkerhetskopi inneholder kanalene, rollene, tillatelsene og innstillingene til serveren, aldri meldingene. En kanal som opprettes på nytt, kommer tilbake tom.
+
+### Hvordan tar jeg sikkerhetskopi av Discord-serveren min?
+
+Kjør `/backup`, klikk på «**Opprett**», gi sikkerhetskopien et navn, og send. Den beholdes til du sletter den. I tillegg oppdaterer RaidProtect en automatisk sikkerhetskopi hver dag, så snart du har åpnet `/backup` én gang.
+
+### Hva gjør jeg hvis en staff-konto er kapret?
+
+Fjern først tillatelsene til medlemmet, eller bann det. Åpne deretter «**Automatisk sikkerhetskopi**» i `/backup` og filtrer endringene på dette medlemmet: du kan [angre alt medlemmet har endret](#undo-member) uten å røre resten av serveren.
+
+### Er sikkerhetskopi av serveren gratis?
+
+Ja. Du har rett til 1 sikkerhetskopi som du oppretter selv, i tillegg til den automatiske sikkerhetskopien som går tilbake 2 dager. Med [Premium](/premium) går du til 5 sikkerhetskopier og 30 dager, og operasjonene dine går foran i køen.

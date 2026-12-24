@@ -1,36 +1,41 @@
 ---
-title: Authentication Manager
-description: "Authentication Manager RaidProtect melindungi akses ke peran sensitifmu dengan verifikasi identitas yang sungguhan: passkey, kode PIN, dan OTP."
+title: "Lindungi peran admin Discord: autentikasi dua langkah"
+sidebar_label: Authentication Manager
+description: "Lindungi peran admin server Discord kamu: moderator mengautentikasi diri dengan passkey, kode 2FA, atau PIN, dan perannya dilepas setelah sesi berakhir."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-**Authentication Manager** (AM) RaidProtect melindungi akses ke peran Discord yang paling sensitif dengan verifikasi identitas yang sungguhan. Berkat passkey (WebAuthn), kode PIN, dan OTP, seorang anggota mendapatkan [peran sensitif](/id/learn/least-privilege) setelah berhasil mengautentikasi diri, dan hanya untuk jangka waktu terbatas. Di Discord, modul ini tampil dengan nama "**Authentification Manager**".
+Jika akun Discord seorang administrator diretas, peretas mendapatkan semua haknya di server kamu. **Authentication Manager** (AM) RaidProtect melindungi [peran yang paling sensitif](/learn/least-privilege) dengan autentikasi dua langkah: anggota baru mendapat peran setelah membuktikan identitasnya dengan passkey, kode 2FA (OTP), atau kode PIN, dan hanya untuk waktu terbatas. Di Discord, modul ini tampil dengan nama "**Authentification Manager**".
 
-## ❓ Bagaimana Authentication Manager bekerja? {#working}
+<AuthenticationManagerMockup />
 
-Authentication Manager bertumpu pada **peran yang dilindungi** dan **sesi sementara**. Saat seorang administrator melindungi sebuah peran dengan AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Fungsinya:** memberikan peran sensitif hanya setelah verifikasi identitas, lalu melepasnya saat sesi berakhir.
+- <BotIcon name="Time" />**Default:** satu sesi berlangsung 10 menit dan meminta tingkat A (kode 2FA).
+- <BotIcon name="Settings" />**Tempat mengaturnya:** <SettingsPath to={['Perlindungan', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Bagaimana cara kerja Authentication Manager? {#working}
+
+Authentication Manager bertumpu pada **peran yang dilindungi** dan **sesi sementara**. Saat administrator melindungi sebuah peran:
 
 1. Peran Discord itu tidak lagi diberikan secara permanen: untuk mendapatkannya, kamu harus mengautentikasi diri.
-2. Anggota yang diizinkan mengautentikasi diri dengan perintah `/auth` (atau tombol "**Ambil peran**" di [panel staf](./display.mdx#staff)).
-3. Sebuah **sesi sementara** dibuat selama durasi yang ditetapkan pada peran tersebut.
-4. Saat sesi berakhir, kami mencabut peran itu secara otomatis.
-
-:::info
-Setiap anggota harus membuat **profil autentikasi** lebih dulu dengan `/auth-profile` sebelum bisa mengautentikasi diri.
-:::
+2. Setiap anggota yang diizinkan membuat **profil autentikasi** sekali saja dengan `/auth-profile`. Tanpa profil, dia tidak bisa mengautentikasi diri.
+3. Saat membutuhkan peran, dia mengautentikasi diri dengan perintah `/auth`, atau dengan tombol "**Ambil peran**" di [panel staf](./display.mdx#staff).
+4. Sebuah **sesi sementara** dimulai, selama durasi yang ditetapkan pada peran.
+5. Saat sesi berakhir, kami melepas peran secara otomatis.
 
 Selama sesi berlangsung, tindakan anggota di Discord (ban, penghapusan pesan, penyematan, perubahan kanal, dll.) dicatat di log AM beserta targetnya, jadi kamu tahu apa yang dilakukan dengan setiap peran yang dilindungi.
 
-## 🔐 Tingkat keamanan {#grades}
+## <BotIcon name="TrendingUp" />Tingkat keamanan {#grades}
 
 Setiap metode autentikasi memberi **tingkat keamanan**. Setiap peran yang dilindungi menuntut tingkat minimum yang harus dicapai anggota.
 
@@ -43,11 +48,9 @@ Setiap metode autentikasi memberi **tingkat keamanan**. Setiap peran yang dilind
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | PIN sederhana 6 digit atau lebih      |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | PIN sederhana 4 digit atau lebih      |
 
-:::tip
-Tingkat tertinggi di antara metode yang kamu atur otomatis dipakai. Misalnya, jika kamu punya PIN sederhana (tingkat D) dan sebuah passkey (tingkat S), tingkatmu adalah **S**.
-:::
+Tingkatmu adalah tingkat dari metode terbaikmu. Misalnya, dengan PIN sederhana (tingkat D) dan passkey (tingkat S), tingkatmu adalah **S**.
 
-## 🛡️ Metode autentikasi {#methods}
+## <BotIcon name="Key" />Metode autentikasi {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP memakai standar TOTP (Time-based One-Time Password), yang kompatibel dengan 
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkey menawarkan tingkat keamanan tertinggi (tingkat S). Autentikasi dilakukan di browser dengan:
+Passkey memberi tingkat tertinggi (S). Autentikasi dilakukan di browser dengan:
 
 - **Sidik jari** atau **pengenalan wajah** (Touch ID, Face ID, Windows Hello).
 - **Kunci keamanan fisik** (YubiKey, dll.).
@@ -83,9 +86,11 @@ Saat kamu memakai passkey, sebuah tautan eksternal terbuka di browsermu, dalam b
 </Tabs>
 </SeparatedBox>
 
-## 👤 Profil autentikasi (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil autentikasi (`/auth-profile`) {#auth-profile}
 
-Perintah `/auth-profile` mengelola profil autentikasi pribadimu. Perintah ini berfungsi di server mana pun dan di pesan langsung (DM), dan profilmu sama di mana-mana.
+<Command name="/auth-profile" />
+
+Perintah ini mengelola profil autentikasi pribadimu. Perintah ini berfungsi di server mana pun dan di pesan pribadi, dan profilmu sama di mana-mana.
 
 <Settings start="authProfile" />
 
@@ -128,24 +133,20 @@ Tombol "**Saya lupa autentikasi saya**" mereset seluruh akunmu. Tindakan ini:
 Tindakan ini tidak bisa dibatalkan. Semua aksesmu dicabut seketika.
 :::
 
-## 🔑 Mengautentikasi diri (`/auth`) {#auth}
+## <BotIcon name="Locking" />Mengautentikasi diri (`/auth`) {#auth}
 
-Perintah `/auth` dipakai untuk mengautentikasi diri dan mendapatkan peran yang dilindungi.
+<Command name="/auth [role]" />
 
-Gunakan perintah: ```/auth [role]```
+Perintah ini dipakai untuk mengautentikasi diri dan mendapatkan peran yang dilindungi.
 
 ### Proses autentikasi {#auth-flow}
 
 1. Jalankan perintah `/auth` di server, atau klik "**Ambil peran**" di panel staf.
 2. Sebuah menu menampilkan peran yang tersedia beserta tingkat yang dibutuhkan dan durasi sesinya.
-3. Pilih satu peran atau lebih (hingga 10). Satu kali autentikasi, pada tingkat peran yang paling menuntut, membuka semuanya.
+3. Pilih satu peran atau lebih (maksimal 10). Hanya peran yang ditetapkan kepadamu dengan status [**Aktif**](#member-status) yang tampil. Satu kali autentikasi, pada tingkat yang paling ketat, membuka semuanya.
 4. Pilih metode autentikasi di antara yang mencapai tingkat peran tersebut.
 5. Lakukan verifikasi (PIN, OTP, atau passkey).
 6. Jika berhasil, kami memberikan peran Discord itu kepadamu dan membuat sesi untuk masing-masing. Sesi dicatat di log Authentication Manager.
-
-:::info
-Hanya peran yang ditetapkan kepadamu dengan status **Aktif** yang muncul di menu.
-:::
 
 ### Mengelola sesi {#sessions}
 
@@ -156,25 +157,27 @@ Panel `/auth` menampilkan daftar sesi aktifmu. Untuk setiap sesi, kamu bisa:
 
 ### Keamanan {#auth-security}
 
+Kegagalan berulang memblokir siapa pun yang mencoba menebak kodemu:
+
 - **Peringatan**: pesan peringatan muncul mulai dari 3 percobaan yang gagal.
 - **Penguncian**: setelah 5 kegagalan, akunmu dikunci selama 1 jam.
 - **Reset**: setelah 10 kegagalan, akunmu direset dan semua aksesmu dicabut.
 
-## ⚙️ Konfigurasi server {#auth-settings}
-
-Panel konfigurasi Authentication Manager bisa dibuka dengan dua cara:
+## <BotIcon name="Settings" />Konfigurasi server {#auth-settings}
 
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab "**Perlindungan**".
 3. Klik "**Atur**" di samping "**Authentification Manager**".
 
-Panel ini lalu menggantikan dasbor, dengan tombol "**Kembali**" untuk kembali ke tab Perlindungan. Kamu juga bisa langsung memakai perintah `/auth-settings`, yang membuka panel yang sama.
+Panel ini lalu menggantikan dasbor, dengan tombol "**Kembali**" untuk kembali ke tab Perlindungan.
 
 <Settings start="auth" />
 
-:::info
-Perintah `/auth-settings` secara default hanya untuk administrator. Agar seorang manajer non-administrator bisa memakainya, izinkan perintah itu untuknya di **Pengaturan Server > Integrasi > RaidProtect**.
-:::
+Sebuah perintah membuka panel yang sama secara langsung:
+
+<Command name="/auth-settings" />
+
+Agar manajer non-administrator bisa memakainya, izinkan perintah itu untuknya di **Pengaturan Server > Integrasi > RaidProtect**.
 
 ### Izin {#permissions}
 
@@ -188,13 +191,13 @@ Perintah `/auth-settings` secara default hanya untuk administrator. Agar seorang
 
 Manajer yang bukan pemilik maupun administrator harus mengautentikasi diri setiap kali membuka panel. Kami menawarkan metode yang mencapai **tingkat minimum manajer**: "**Autentikasi dengan PIN**", "**Autentikasi dengan OTP**", atau "**Autentikasi dengan Passkey**". PIN diperkuat dimasukkan di papan dengan tombol yang diacak.
 
-Perlindungan yang sama seperti pada `/auth` berlaku: peringatan mulai dari 3 kegagalan, penguncian satu jam pada 5 kegagalan, reset akun pada 10 kegagalan.
+Kegagalan ditangani [seperti pada `/auth`](#auth-security): peringatan, penguncian satu jam, lalu reset akun.
 
 ### Pengaturan server {#server-settings}
 
 Klik "**Ubah**" di samping "**Konfigurasi server**" untuk membuka jendela "**Konfigurasi Autentikasi server**":
 
-- **Durasi sesi bawaan**: durasi yang ditawarkan untuk peran baru, dengan format `30m`, `2h`, atau `1d`. Hingga 8 jam di versi gratis, 24 jam di versi [premium](/id/premium). Default: 10 menit.
+- **Durasi sesi default**: durasi yang ditawarkan untuk peran baru, dalam format `30m`, `2h`, atau `1d`. Hingga 8 jam di versi gratis, 24 jam di server <PremiumTag />. Default: 10 menit.
 - **Tingkat minimum bawaan**: tingkat yang ditawarkan untuk peran baru. Default: A.
 - **Tingkat minimum manajer**: tingkat yang harus dicapai manajer untuk membuka panel. Default: A.
 - **URL Webhook (kosongkan untuk menghapus)**: webhook Discord yang menerima log AM (opsional). Hanya URL webhook Discord yang diterima.
@@ -203,11 +206,9 @@ Manajer tidak bisa mengubah pengaturan ini.
 
 ### Tab Peran {#roles-tab}
 
-Tab Peran menampilkan daftar peran yang kamu lindungi beserta tingkat, durasi sesi, dan jumlah penggunanya. Di bawah tab, blok "**Sesi terakhir**" menampilkan sesi paling baru, dan "**Lihat semua**" membuka daftar semua sesi.
+Tab Peran mendaftar peran yang dilindungi beserta tingkat, durasi sesi, dan jumlah penggunanya.
 
-:::info
-**Batas:** 3 peran di versi gratis, 10 peran di versi [premium](/id/premium). Peran yang dinonaktifkan tetap memakai satu slot.
-:::
+**Batas:** 3 peran di versi gratis, 10 di server <PremiumTag />. Peran yang dinonaktifkan tetap memakai satu slot.
 
 #### Menambah peran {#add-role}
 
@@ -234,13 +235,13 @@ Kami menolak peran yang dikelola oleh sebuah integrasi, peran yang dipakai di On
 
 :::tip
 Jika perananmu **ditampilkan terpisah** di daftar anggota, pilih "**Buat peran izin terpisah**": anggotamu tetap melihat peran mereka secara permanen, dan izin sensitif hanya diberikan selama sesi yang terautentikasi.
-
-Dengan peran terpisah, izin moderasi kanal milik peran tampilan juga berpindah ke peran `🔑`. Untuk peran administrator, opsi "**Tetap lihat semua kanal di luar sesi**" membuat peran tampilan tetap melihat semua kanal di luar sesi; tanpa opsi ini, peran tampilan tidak melihat apa pun tanpa administrator.
 :::
+
+Dengan peran terpisah, izin moderasi kanal dari peran tampilan juga berpindah ke peran `🔑`. Untuk peran administrator, opsi "**Tetap lihat semua kanal di luar sesi**" membiarkan peran tampilan melihat semua kanal di luar sesi; tanpa opsi ini, peran tampilan tidak melihat apa pun tanpa administrator.
 
 #### Melindungi peran administrator dari `/audit` {#audit-bulk}
 
-Pemeriksaan peran administrator di [audit](./audit.md) menawarkan "**Masukkan semua**": kamu langsung melindungi peran administrator yang belum terlindungi, maksimal 5 peran per kelompok dan sebatas slot kosongmu. Hanya peran yang berada di bawah RaidProtect dan di bawah peranmu yang tertinggi yang ditawarkan.
+Pemeriksaan peran administrator pada [audit](./audit.md) menawarkan "**Masukkan semua**": kamu melindungi sekaligus peran administrator yang belum dilindungi, maksimal 5 peran per kelompok dan sebatas slot kosongmu. Hanya peran yang berada di bawah RaidProtect dan di bawah peran tertinggimu yang ditawarkan.
 
 #### Mengubah peran {#edit-role}
 
@@ -258,9 +259,7 @@ Dari kartu peran, "**Nonaktifkan**" menjeda peran tanpa menghapusnya: tidak ada 
 
 Tab Pengguna menampilkan daftar anggota yang terkait dengan minimal satu peran yang dilindungi, beserta tingkat, jumlah peran, dan status manajer mereka.
 
-:::info
-**Batas:** 20 pengguna di versi gratis, 50 di versi [premium](/id/premium).
-:::
+**Batas:** 20 pengguna di versi gratis, 50 di server <PremiumTag />.
 
 #### Menambah pengguna {#add-user}
 
@@ -268,11 +267,7 @@ Tab Pengguna menampilkan daftar anggota yang terkait dengan minimal satu peran y
 2. Klik "**Tambah**".
 3. Pilih **pengguna** dan **peran Autentikasi** yang akan ditetapkan kepadanya.
 
-Anggota menerima DM: ia bisa langsung memakai peran itu jika tingkatnya cukup, jika tidak ia diajak mengatur metode dengan tingkat yang memadai.
-
-:::info
-Undangan dibatasi untuk mencegah spam. Undangan yang diblokir bisa dikirim ulang nanti dari kartu anggota.
-:::
+Anggota menerima DM: dia bisa langsung memakai peran jika tingkatnya cukup, jika tidak dia diminta mengatur metode dengan tingkat yang cukup. Undangan dibatasi untuk mencegah spam: undangan yang diblokir bisa dikirim ulang nanti dari kartu anggota.
 
 #### Kartu pengguna dan status {#member-status}
 
@@ -299,7 +294,7 @@ Tab Log menampilkan log Authentication Manager yang dibagi per halaman: sesi yan
 
 ### Sesi {#sessions-tab}
 
-Tidak ada tab khusus: blok "**Sesi terakhir**" di tab Peran menampilkan sesi paling baru, dan "**Lihat semua**" membuka daftar semua sesi server beserta statusnya (Aktif, Kedaluwarsa, Dicabut). "**Lihat**" menampilkan detail sebuah sesi dan tindakan terakhirnya.
+Sesi tidak punya tab tersendiri. Di bawah tab panel, blok "**Sesi terbaru**" menampilkan sesi paling baru, dan "**Lihat semua**" membuka daftar semua sesi server beserta statusnya (Aktif, Kedaluwarsa, Dicabut). "**Lihat**" menampilkan detail sebuah sesi dan tindakan terakhirnya.
 
 ### Perlindungan Onboarding {#onboarding-protection}
 
@@ -307,30 +302,46 @@ Jika peran yang dilindungi ditambahkan ke pertanyaan Onboarding Discord, kami ot
 
 ### Berakhirnya Premium {#premium-end}
 
-Saat langganan [Premium](/id/premium) berakhir, peran aktif di atas 3 dinonaktifkan secara otomatis (yang paling lama dipertahankan) dan durasi sesi di atas 8 jam diturunkan menjadi 8 jam.
+Saat langganan [Premium](/premium) berakhir, peran aktif di atas 3 dinonaktifkan secara otomatis (yang paling lama dipertahankan) dan durasi sesi di atas 8 jam diturunkan menjadi 8 jam.
 
 ## Pertanyaan yang sering diajukan {#faq}
+
+### Bagaimana cara melindungi peran administrator di server Discord?
+
+Tambahkan ke Authentication Manager: peran tidak lagi diberikan secara permanen, setiap administrator harus mengautentikasi diri untuk mendapatkannya selama satu sesi. Untuk melindungi beberapa sekaligus, jalankan [audit keamanan](./audit.md#fix) dengan `/audit` dan klik "**Masukkan semua**" (maksimal 5 peran per kelompok).
+
+### Bagaimana cara mencegah akun admin yang diretas merusak server?
+
+Jangan biarkan izin sensitif diberikan secara permanen. Dengan peran yang dilindungi, peretas yang mengambil alih akun Discord masih harus melewati passkey, kode 2FA, atau PIN milik anggota untuk mendapatkan peran. Setelah 5 kegagalan, profil dikunci selama 1 jam, dan setelah 10 kegagalan semua aksesnya dicabut.
+
+### Apakah Authentication Manager gratis?
+
+Ya, untuk 3 peran yang dilindungi dan 20 pengguna, dengan sesi paling lama 8 jam. Server [Premium](/premium) bisa melindungi 10 peran untuk 50 pengguna, dengan sesi paling lama 24 jam.
+
+### Apakah harus mengautentikasi diri di setiap server?
+
+Kamu hanya membuat profil sekali: `/auth-profile` berlaku di semua server. Sesi dibuka dengan `/auth` di server tempat peran itu berada.
 
 ### Metode autentikasi apa saja yang tersedia?
 
 Ada tiga metode: kode PIN (sederhana atau diperkuat), OTP (kode 2FA standar TOTP), dan passkey (WebAuthn). Passkey menawarkan tingkat keamanan tertinggi (tingkat S).
 
-### Di mana mengonfigurasi Authentication Manager?
+### Di mana mengatur Authentication Manager?
 
-Di `/settings`, tab Perlindungan, dengan mengklik "Atur" di samping "Authentification Manager", atau langsung dengan perintah `/auth-settings`.
+Di `/settings`, tab Perlindungan, dengan mengklik "**Atur**" di samping "**Authentification Manager**", atau langsung dengan perintah `/auth-settings`.
 
 ### Apa yang terjadi saat sesi berakhir?
 
 Kami otomatis mencabut peran yang dilindungi dari anggota. Ia harus mengautentikasi ulang dengan `/auth` untuk mendapatkannya lagi, atau memperpanjang sesinya sebelum berakhir.
 
-### Bagaimana jika aku lupa autentikasiku?
+### Apa yang harus dilakukan jika lupa autentikasi?
 
-Dari profil `/auth-profile`, tombol "Saya lupa autentikasi saya" mereset seluruh akunmu: semua metodemu dihapus dan aksesmu dicabut. Tindakan ini tidak bisa dibatalkan dan mengharuskan pengaturan ulang dari awal.
+Dari profil `/auth-profile`, tombol "**Saya lupa autentikasi saya**" mereset seluruh akunmu: semua metodemu dihapus dan aksesmu dicabut. Tindakan ini tidak bisa dibatalkan dan memerlukan konfigurasi ulang lengkap.
 
 ### Berapa banyak peran yang bisa dilindungi dengan Authentication Manager?
 
-Kamu bisa melindungi 3 peran di versi gratis dan 10 peran di versi premium, masing-masing untuk 20 dan 50 pengguna. Sesi berlangsung maksimal 8 jam di versi gratis dan 24 jam di versi premium.
+Kamu bisa melindungi 3 peran di versi gratis dan 10 peran di server [Premium](/premium). Peran yang dinonaktifkan tetap dihitung dalam batas ini.
 
-### Apakah manajer bisa mengubah segalanya?
+### Apakah manajer bisa mengubah semuanya?
 
 Tidak. Manajer harus mengautentikasi diri setiap kali membuka panel, hanya mengelola peran dan pengguna yang berada di bawahnya, dan tidak bisa mengubah konfigurasi server.

@@ -1,67 +1,64 @@
 ---
-title: Sicherheitsaudit
-description: "Der Befehl /audit von RaidProtect prüft die Sicherheit Ihres Discord-Servers, findet Konfigurationslücken und behebt sie auf Wunsch mit einem Klick."
+title: "Discord Server Sicherheitsaudit: Server prüfen mit /audit"
+sidebar_label: Sicherheitsaudit
+description: "Prüfen Sie die Sicherheit Ihres Discord-Servers mit /audit: Score bis 100, Liste der Lücken und ein Button, der die meisten davon behebt."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Eine Berechtigung zu viel für `@everyone` oder eine [ungeschützte Administrator-Rolle](/learn/least-privilege) genügt, um einen Discord-Server zu gefährden, und solche Lücken bleiben leicht unbemerkt. Das **Sicherheitsaudit** von RaidProtect analysiert die Konfiguration Ihres Servers, listet die Lücken auf und bietet an, die meisten mit einem Klick zu beheben.
+
 <AuditMockup />
 
-Der Befehl `/audit` analysiert die Konfiguration Ihres Discord-Servers und identifiziert Sicherheitslücken: zu großzügige Berechtigungen, unzureichende Verifizierungsstufe, [ungeschützte Administrator-Rollen](/de/learn/least-privilege) usw. Anschließend bietet er Ihnen an, die meisten Probleme mit einem Klick zu beheben.
+<InBrief>
 
-Verwenden Sie den Befehl: ```/audit```
+- <BotIcon name="Search" />**Wofür:** gefährliche Einstellungen Ihres Servers erkennen und beheben.
+- <BotIcon name="TrendingUp" />**Ergebnis:** ein Score von 100 und eine Note von S bis E.
+- <BotIcon name="SupportsCommand" />**Befehl:** `/audit`
 
-:::info
-Der Befehl ist Mitgliedern mit der Berechtigung `Administrator` vorbehalten. Der Bericht ist nur für Sie sichtbar (ephemere Antwort).
-:::
+</InBrief>
 
-## ❓ Funktionsweise des Audits {#working}
+## <BotIcon name="Search" />Das Sicherheitsaudit starten {#working}
 
-RaidProtect vergibt für Ihren Server einen **Gesamtscore von maximal 100 Punkten**, begleitet von einem Grad (von **S** bis **E**) und einer Bewertung: **Ausgezeichnet** (90 und mehr), **Gut** (70 und mehr), **Verbesserungswürdig** (40 und mehr) oder **Kritisch** (weniger als 40).
+<Command name="/audit" />
 
-Der Bericht ist in drei Kategorien unterteilt, jede mit ihrem eigenen Score:
+Nur Sie sehen den Bericht (ephemere Antwort). RaidProtect vergibt für Ihren Server einen **Gesamtscore von maximal 100 Punkten**, mit einer Note (von **S** bis **E**) und einer Bewertung:
 
-- **Serverkonfiguration**
-- **Rollen**
-- **Kanäle**
+| Score | Bewertung |
+|---|---|
+| 90 und mehr | **Ausgezeichnet** |
+| 70 und mehr | **Gut** |
+| 40 und mehr | **Verbesserungswürdig** |
+| Weniger als 40 | **Kritisch** |
 
-Klicken Sie auf die Schaltfläche „**Details**“ einer Kategorie, um das Ergebnis jeder Prüfung zu sehen, und dann auf „**Zurück**“, um zum Bericht zurückzukehren. Die Schaltfläche „**Aktualisieren**“ startet die Analyse nach Ihren Änderungen neu.
+Der Bericht ist in drei Kategorien unterteilt, jede mit ihrem eigenen Score: **Serverkonfiguration**, **Rollen** und **Kanäle**.
+
+- „**Details**“ zeigt das Ergebnis jeder Prüfung einer Kategorie.
+- „**Zurück**“ kehrt zum Bericht zurück.
+- „**Aktualisieren**“ startet die Analyse nach Ihren Änderungen neu.
 
 ### Durchgeführte Prüfungen {#checks}
 
-| Kategorie | Prüfung |
-|---|---|
-| Serverkonfiguration | **Verifizierungsstufe** |
-| Serverkonfiguration | **Filter für anstößige Inhalte** |
-| Serverkonfiguration | **Zwei-Faktor-Authentifizierung (2FA) für die Moderation** |
-| Serverkonfiguration | **Standard-Benachrichtigungen** |
-| Serverkonfiguration | **Raid-Warnungen** |
-| Serverkonfiguration | **DM Lock (öffentlicher Server)** * |
-| Serverkonfiguration | **Anzahl der Bots** * |
-| Rollen | **Berechtigungen von @everyone** |
-| Rollen | **Automatisch vergebene Rollen** |
-| Rollen | **Durch Einladungen gewährte Rollen** |
-| Rollen | **Administrator-Rollen** |
-| Rollen | **Administrator-Bots** * |
-| Kanäle | **Kanalberechtigungen für @everyone** |
-| Kanäle | **Redundante Kanalberechtigungen** |
-| Kanäle | **Ausdrucksfreigaben der Team-Rollen** * |
-| Kanäle | **Alte Webhooks** * |
+**Informative** Prüfungen erscheinen im Bericht, wirken sich aber nicht auf den Score aus.
 
-Mit `*` markierte Prüfungen sind **informativ**: Sie erscheinen im Bericht, wirken sich aber nicht auf den Score aus. **DM Lock (öffentlicher Server)** erscheint nur auf Community- oder öffentlichen Servern.
+| Kategorie | Zählen für den Score | Informativ |
+|---|---|---|
+| **Serverkonfiguration** | Verifizierungsstufe, Filter für anstößige Inhalte, Zwei-Faktor-Authentifizierung (2FA) für die Moderation, Standard-Benachrichtigungen, Raid-Warnungen | DM Lock (öffentlicher Server), Anzahl der Bots |
+| **Rollen** | Berechtigungen von `@everyone`, automatisch vergebene Rollen, durch Einladungen gewährte Rollen, Administrator-Rollen | Administrator-Bots |
+| **Kanäle** | Kanalberechtigungen für `@everyone`, redundante Kanalberechtigungen | Ausdrucksfreigaben der Team-Rollen, alte Webhooks |
 
 Einige Präzisierungen zu diesen Prüfungen:
 
-- **Automatisch vergebene Rollen**: Betroffen sind Rollen, die ein Mitglied ohne Moderator erhält, mit ihrer Quelle: Discord-Onboarding, [automatische Rolle](./onboarding.md#autorole) von RaidProtect, Boost, Abonnement, Integration oder verknüpfte Rolle.
-- **Ausdrucksfreigaben der Team-Rollen**: eine Rolle mit einer Moderationsberechtigung, die in bestimmten Kanälen Sprechfreigaben (schreiben, sprechen …) hat, die anderswo bereits abgedeckt sind. Wir behalten sie, denn sie lassen dem Team während eines [`/lock`](./channel-lock.md) oder auf Stufe 1 des [DISCON](./discon.md) das Wort. Prüfen Sie einfach, dass jede aufgeführte Rolle wirklich eine Team-Rolle ist: Andernfalls entgeht sie den Sperrungen.
+- **DM Lock (öffentlicher Server)**: erscheint nur auf Community- oder öffentlichen Servern.
+- **Automatisch vergebene Rollen**: Das sind Rollen, die ein Mitglied ohne Moderator erhält. Der Bericht nennt ihre Quelle: Discord-Onboarding, [automatische Rolle](./onboarding.md#autorole) von RaidProtect, Boost, Abonnement, Integration oder verknüpfte Rolle.
+- **Ausdrucksfreigaben der Team-Rollen**: eine Rolle mit einer Moderationsberechtigung, die in bestimmten Kanälen Sprechfreigaben (schreiben, sprechen …) hat, die anderswo bereits abgedeckt sind. Wir behalten sie, denn sie lassen dem Team während eines [`/lock`](./channel-lock.md) oder auf Stufe 1 des [DISCON](./discon.md) das Wort. Prüfen Sie, dass jede aufgeführte Rolle wirklich eine Team-Rolle ist: Andernfalls entgeht sie den Sperrungen.
 
-Wenn RaidProtect Berechtigungen fehlen, um ordnungsgemäß zu funktionieren, wird zusätzlich zum Score eine gesonderte Warnung angezeigt. Eine Prüfung, die eine fehlende Berechtigung erfordert (zum Beispiel Webhooks verwalten), wird als nicht bewertet gekennzeichnet.
+### Wenn das Audit nicht alles sieht {#incomplete}
 
-:::info
-Sieht RaidProtect bestimmte Kanäle Ihres Servers nicht, zeigt der Bericht einen Kasten „**Unvollständige Analyse**“ an: Diese Kanäle werden nicht analysiert, und der Score bezieht sich nur auf den Rest.
-:::
+- **Fehlende Berechtigung:** Fehlen RaidProtect Berechtigungen, um ordnungsgemäß zu funktionieren, erscheint zusätzlich zum Score eine Warnung. Eine Prüfung, die eine fehlende Berechtigung erfordert (zum Beispiel Webhooks verwalten), wird als nicht bewertet gekennzeichnet.
+- **Unsichtbarer Kanal:** Sieht RaidProtect bestimmte Kanäle nicht, zeigt der Bericht einen Kasten „**Unvollständige Analyse**“. Diese Kanäle werden nicht analysiert, und der Score bezieht sich nur auf den Rest.
 
-## 🔧 Lücken mit einem Klick beheben {#fix}
+## <BotIcon name="Custom" />Lücken mit einem Klick beheben {#fix}
 
 Die Prüfungen, die automatisch behoben werden können, zeigen eine Schaltfläche „**Beheben**“ an:
 
@@ -70,7 +67,7 @@ Die Prüfungen, die automatisch behoben werden können, zeigen eine Schaltfläch
 | Verifizierungsstufe | Setzt die Verifizierungsstufe des Servers auf **Mittel** („Mittel“ oder höher wird bestanden, „Niedrig“ ergibt eine Warnung, „Keine“ ein Nichtbestehen) |
 | Filter für anstößige Inhalte | Aktiviert den Filter für **alle Mitglieder** |
 | Standard-Benachrichtigungen | Setzt die Standard-Benachrichtigungen auf **nur @Erwähnungen** |
-| Berechtigungen von @everyone | Entfernt die sensiblen Berechtigungen der Rolle @everyone |
+| Berechtigungen von `@everyone` | Entfernt die sensiblen Berechtigungen der Rolle `@everyone` |
 | Redundante Kanalberechtigungen | Öffnet die Liste der zu bereinigenden Kanäle, dann „**Alles beheben**“ |
 
 Für die **Administrator-Rollen** gibt es keine automatische Korrektur: Das Audit bietet Ihnen an, sie mit den Schaltflächen „**Einbinden**“ oder „**Alle einbinden**“ zu schützen, die sie dem [Authentification Manager](./authentication-manager.mdx) hinzufügen.
@@ -81,7 +78,7 @@ Um die Korrekturen anzuwenden, muss RaidProtect über die Berechtigungen `Server
 
 ### Redundante Kanalberechtigungen {#redundant}
 
-Eine Kanalberechtigung ist **redundant**, wenn sie nichts ändert: Sie ist bereits auf Serverebene gewährt, bereits durch die @everyone-Berechtigung des Kanals gewährt oder ist eine wirkungslose Verweigerung. Man muss sie dann an mehreren Stellen ändern, damit sie wirklich wirkt, was blinde Flecken erzeugt.
+Eine Kanalberechtigung ist **redundant**, wenn sie nichts ändert: Sie ist bereits auf Serverebene gewährt, bereits durch die `@everyone`-Berechtigung des Kanals gewährt, oder es ist eine Verweigerung ohne Wirkung. Wollen Sie sie eines Tages ändern, müssen Sie sie an mehreren Stellen anpassen, damit sie wirklich greift, und leicht vergisst man eine.
 
 Die Liste führt Kanal für Kanal jede Berechtigung auf und den Grund, warum sie redundant ist:
 
@@ -91,13 +88,33 @@ Die Liste führt Kanal für Kanal jede Berechtigung auf und den Grund, warum sie
 
 Die Analyse berücksichtigt laufende Sperrungen, durch [`/lock`](./channel-lock.md) oder durch den [DISCON](./discon.md).
 
-## ✅ Eine bewusste Warnung verwerfen {#ignore}
+## <BotIcon name="Success" />Eine bewusste Warnung ausblenden {#ignore}
 
-Manche Warnungen entsprechen bewussten Entscheidungen: eine vertrauenswürdige Administrator-Rolle, eine `@everyone` wissentlich belassene Berechtigung usw. Mit der Schaltfläche „**Als OK markieren**“, die in der Detailansicht einer Kategorie verfügbar ist, wählen Sie ein Element aus und können es „**Ignorieren**“.
+Manche Warnungen entsprechen bewussten Entscheidungen: eine vertrauenswürdige Administrator-Rolle, eine Berechtigung, die `@everyone` mit Absicht behält, usw.
 
-Eine verworfene Warnung verschwindet aus dem Bericht und zählt nicht mehr in Ihren Score. Sie können die Liste der ignorierten Elemente jederzeit einsehen (Schaltfläche „**Ignorierte Elemente**“) und jedes davon mit „**Wiederherstellen**“ oder „**Alle wiederherstellen**“ wieder aufnehmen.
+1. Öffnen Sie die „**Details**“ der Kategorie.
+2. Klicken Sie auf „**Als OK markieren**“.
+3. Wählen Sie das Element und dann „**Ignorieren**“.
+
+Eine ignorierte Warnung verschwindet aus dem Bericht und belastet Ihren Score nicht mehr. Die Schaltfläche „**Ignorierte Elemente**“ zeigt die Liste jederzeit an: „**Wiederherstellen**“ nimmt ein Element wieder in die Analyse auf, „**Alle wiederherstellen**“ alle.
 
 ## Häufig gestellte Fragen {#faq}
+
+### Wie erkenne ich, ob mein Discord-Server sicher ist?
+
+Starten Sie den Befehl `/audit` von RaidProtect. Er prüft die Serverkonfiguration, die Rollen und die Kanäle und gibt dann einen Score von 100 aus: Ab 90 ist er ausgezeichnet, unter 40 kritisch. Dafür ist die Berechtigung `Administrator` nötig.
+
+### Wie sichere ich meinen Discord-Server ab?
+
+Beginnen Sie mit den Punkten, die das Audit prüft: eine Verifizierungsstufe „**Mittel**“ oder höher, der Filter für anstößige Inhalte für alle Mitglieder, die für die Moderation verlangte Zwei-Faktor-Authentifizierung und keine sensible Berechtigung für `@everyone`. Schützen Sie danach Ihre Administrator-Rollen mit dem [Authentication Manager](./authentication-manager.mdx).
+
+### Welche Berechtigungen sollte ich `@everyone` auf Discord entziehen?
+
+Alle, die der Verwaltung oder Moderation dienen, denn jedes Mitglied des Servers profitiert davon: Administrator, Server verwalten, Rollen verwalten, Kanäle verwalten, Webhooks verwalten, Nachrichten verwalten, Threads verwalten, Spitznamen verwalten, Ausdrücke verwalten, Events verwalten, Mitglieder bannen, Mitglieder kicken, Mitglieder timeouten, Audit-Log einsehen und `@everyone` erwähnen. Das ist das Prinzip der [geringsten Rechte](/learn/least-privilege). Das Audit erkennt sie in der Prüfung „**Berechtigungen von `@everyone`**“, und die Schaltfläche „**Beheben**“ entfernt sie. Es prüft auch die Berechtigungen, die `@everyone` Kanal für Kanal erhält.
+
+### Warum zeigt das Audit „Unvollständige Analyse“ an?
+
+RaidProtect sieht bestimmte Kanäle Ihres Servers nicht. Sie werden nicht analysiert, und der Score bezieht sich nur auf den Rest. Geben Sie RaidProtect Zugriff auf diese Kanäle und klicken Sie dann auf „**Aktualisieren**“.
 
 ### Warum genügt die Verifizierungsstufe „Mittel“?
 
@@ -107,6 +124,6 @@ Die Stufe „Mittel“ hält bereits Konten fern, die vor weniger als 5 Minuten 
 
 Discord ignoriert die Kanalberechtigungen einer Rolle mit Administrator. Wir führen sie gesondert auf, ohne sie zu entfernen: Sie greifen wieder, falls diese Rolle Administrator verliert.
 
-### Kann ich einen Kanal von der Analyse der redundanten Berechtigungen ausschließen?
+### Kann ich einen Kanal von der Analyse der redundanten Berechtigungen ausnehmen?
 
 Ja: Klicken Sie in der Liste der redundanten Berechtigungen neben dem Kanal auf „**Ignorieren**“. Er zählt dann nicht mehr im Score, und Sie können ihn über die ignorierten Elemente wiederherstellen.

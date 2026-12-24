@@ -1,6 +1,7 @@
 ---
-title: Csatorna zárolása
-description: "A RaidProtect /lock parancsa egy pillanat alatt lezár egy csatornát, hogy ne lehessen üzenetet küldeni, ideiglenesen vagy a feloldásig."
+title: "Discord csatorna zárolása: /lock és /unlock parancs"
+sidebar_label: Csatornazárolás
+description: "Zárolj egy Discord csatornát vagy egy egész kategóriát a /lock paranccsal: senki sem írhat, a megadott ideig vagy az /unlock-ig."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,68 +9,87 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : egyelőre elrejtve */}
 
-Néha szükség van arra, hogy ideiglenesen lezárj egy csatornát, hogy a felhasználók ne küldhessenek benne üzeneteket. A zárolási paranccsal ez gyerekjáték!
+Elfajuló vita, spam, egy bejelentés, amelynek láthatónak kell maradnia? A `/lock` paranccsal zárolhatsz egy Discord csatornát: a tagok továbbra is olvashatják, de írni már nem tudnak. Az `/unlock` paranccsal nyílik újra, vagy magától, a megadott idő után.
 
-## 🔒 Csatorna zárolása {#lock}
+<InBrief>
 
-Használd a parancsot: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**Mire jó:** megakadályozza, hogy a tagok írjanak egy csatornában vagy kategóriában, amíg helyreáll a nyugalom.
+- <BotIcon name="Time" />**Alapértelmezés:** a csatorna az `/unlock`-ig zárolva marad, hacsak nem adsz meg időtartamot.
+- <BotIcon name="SupportsCommand" />**A parancsok:** `/lock` és `/unlock`
 
-Ez a parancs elveszi az **@everyone** szerepkörtől az üzenetküldés és a szálakban való üzenetküldés jogosultságát az érintett csatornában, így senki sem tud írni benne.
+</InBrief>
 
-- Cseréld le a `[#channel]` részt a zárolandó csatorna megemlítésére vagy [azonosítójára](../guides/id.mdx). Csatorna nélkül azt a csatornát zároljuk, ahol a parancsot kiadod. Szöveges, hírcsatorna, hang-, fórum-, média- és színpadi csatornák, valamint kategóriák adhatók meg; a szálak nem.
-- Cseréld le a `[reason]` részt annak megadására, hogy miért van zárolva a csatorna (pl. *chat takarítása*, *fontos bejelentés* stb.).
-- Add hozzá a `--silent` kapcsolót, ha nem akarsz semmit bejelenteni a csatornában: csak te kapod meg a visszaigazolást.
+## <BotIcon name="Locking" />Csatorna zárolása {#lock}
 
-:::info
-Ugyanazt a csatornát csak 10 percenként egyszer lehet zárolni.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+A RaidProtect elveszi az `@everyone` szerepkörtől az üzenetküldés jogát a csatornában és a szálaiban.
+
+- **`[#channel]`**: a csatorna megemlítése vagy [azonosítója](../guides/id.mdx). Csatorna nélkül azt zároljuk, ahol a parancsot kiadod.
+- **`[duration]`**: a csatorna ennyi idő után [magától feloldódik](#lock-duration).
+- **`[reason]`**: miért van zárolva a csatorna (*csevegés takarítása*, *fontos bejelentés*…).
+- **`--silent`**: a csatornában semmit sem jelentünk be, a visszaigazolást csak te kapod meg.
+
+A parancs elfogad szöveges, hirdetési, hang-, fórum-, média- és színpadi csatornákat, valamint kategóriákat, de szálakat nem. Ugyanazt a csatornát csak 10 percenként egyszer lehet zárolni.
+
+:::warning
+A `/lock` csak az `@everyone` szerepkörre hat. Ha egy olyan szerepkör, amellyel mindenki rendelkezik, kifejezetten írhat ebben a csatornában, a tagjai továbbra is beszélgethetnek: vedd el tőle ezt a jogosultságot.
+
+A csapatod szerepköreinél viszont ez a jogosultság hasznos: a csapat a `/lock` alatt is megtartja a szót. Az [audit](./audit.md) már nem jelzi feleslegesként.
 :::
-
-### Kategória zárolása {#lock-category}
-
-Egy kategória zárolása egyszerre zárolja az összes látható csatornáját is (a szálak kivételével), és a kategórián kiadott `/unlock` együtt oldja fel őket. Az a csatorna, amely már le van zárva az írás elől (szabályok, hírek), úgy marad, ahogy van, zároláskor és feloldáskor is. Amikor egy kategória ideiglenes zárolása lejár, egyetlen naplósor nevezi meg a kategóriát és a feloldott csatornák számát.
 
 ### Ideiglenes zárolás {#lock-duration}
 
-A `[duration]` paraméterrel a **csatorna automatikusan feloldódik** a megadott idő után (pl. `15m`, `1h`, `2d`). Hasznos egy gyors lecsendesítéshez, anélkül, hogy emlékezned kellene a csatorna kézi feloldására. Az időtartam legfeljebb a szankciók maximális időtartama lehet.
+Adj meg egy `[duration]` értéket, például `15m`, `1h` vagy `2d`, és a RaidProtect **automatikusan feloldja a csatornát**. Nem kell rá gondolnod. Az időtartam nem haladhatja meg a szankciók maximális időtartamát.
 
-## 🔓 Csatorna feloldása {#unlock}
+### Kategória zárolása {#lock-category}
 
-Használd a parancsot: ```/unlock [#channel] [reason] [--silent]```
+Add meg a csatorna helyett egy kategóriát: az összes látható csatornája (a szálak kivételével) egyszerre zárolódik, és a kategórián kiadott `/unlock` együtt oldja fel őket.
 
-Ez a parancs visszaállítja az **@everyone** szerepkör üzenetküldési jogosultságait a zárolás előtti állapotra, így a felhasználók újra írhatnak. Cseréld le a `[reason]` részt annak megadására, hogy miért van feloldva a csatorna (pl. *a beszélgetés újranyílt*, *a bejelentés véget ért* stb.). A `--silent` kapcsolóval semmit sem jelentünk be a csatornában.
+Az írásra már zárt csatornát (szabályok, bejelentések) békén hagyjuk, zároláskor és feloldáskor is. Amikor egy kategória ideiglenes zárolása lejár, egyetlen naplósor nevezi meg a kategóriát és a feloldott csatornák számát.
 
-:::warning
-Ahhoz, hogy a zárolás megfelelően működjön, egyetlen mindenki számára nyitott szerepkörnek sem lehet kifejezett jogosultsága az írásra ebben a csatornában. Ellenkező esetben az ilyen szerepkörű tagok továbbra is beszélgethetnek. A csapatod szerepköreihez beállított engedélyek viszont hasznosak: megőrzik a csapat szólásjogát egy `/lock` alatt, és az [audit](./audit.md) már nem jelzi őket feleslegesként.
-:::
-:::info
-A `lock` és az `unlock` parancs [előtaggal is használható](../guides/prefix.md). Az „**Üzenetek kezelése**” jogosultságot igénylik. A RaidProtectnek a „**Csatornák kezelése**” és a „**Szerepkörök kezelése**” jogosultságra van szüksége a csatorna jogosultságainak módosításához.
-:::
+## <BotIcon name="Key" />Csatorna feloldása {#unlock}
 
-## ✏️ A lakat beállítása {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Kiválaszthatod, hogy a zárolt csatornák nevébe kerüljön-e lakat: a `/lock` ilyenkor átnevezi a csatornát `🔒-csatorna-neve` alakra, az `/unlock` pedig eltávolítja az előtagot. Így a csatorna állapota közvetlenül a csatornalistában látszik. Ez a beállítás **alapértelmezés szerint ki van kapcsolva**.
+A RaidProtect visszaadja az `@everyone` szerepkörnek az üzenetküldési jogosultságokat úgy, ahogy a zárolás előtt voltak. Megadhatsz egy `[reason]` értéket (*beszélgetés újranyitva*, *bejelentés lezárult*…). A `--silent` kapcsolóval a csatornában semmit sem jelentünk be.
 
-A lakat be- vagy kikapcsolása:
+A `/lock` és az `/unlock` [előtaggal is használható](../guides/prefix.md). A csatorna jogosultságainak módosításához a RaidProtectnek a „**Csatornák kezelése**” és a „**Szerepkörök kezelése**” jogosultságra van szüksége.
+
+## <BotIcon name="Settings" />Lakat megjelenítése a csatorna nevében {#config}
+
+Ezzel a beállítással a `/lock` átnevezi a csatornát `🔒-csatorna-neve` névre, az `/unlock` pedig leveszi a lakatot. A tagjaid közvetlenül a listában látják a csatorna állapotát. **Alapértelmezés szerint ki van kapcsolva**.
+
 1. Add ki a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg az „**Eszközök**” lapot.
-3. Kattints a „**Bekapcsolás**” (vagy „**Kikapcsolás**”) gombra a „**Csatorna zárolása**” mellett. A gomb kapcsolóként működik, egyetlen kattintás elég.
+3. Kattints a „**Bekapcsolás**” (vagy a „**Kikapcsolás**”) gombra a „**Csatorna zárolása**” mellett.
 
 <Settings start="home:utilities" />
 
-:::info
 Az átnevezéshez a „**Csatornák kezelése**” jogosultság szükséges.
-:::
 
 ## Gyakori kérdések {#faq}
 
-### Zárolhatok más csatornát is, mint amelyikben vagyok?
+### Hogyan zárolhatok le egy csatornát a Discordon?
+
+Írd be a `/lock` parancsot a zárolandó csatornába, vagy a `/lock #csatorna` parancsot egy másik csatornából. A tagok addig nem írhatnak benne, amíg ki nem adod az `/unlock` parancsot. Az „**Üzenetek kezelése**” jogosultság szükséges hozzá.
+
+### Hogyan zárolhatok egy Discord csatornát ideiglenesen?
+
+Adj időtartamot a parancshoz, például `/lock #általános 1h`. A RaidProtect a végén magától feloldja a csatornát.
+
+### Zárolhatok más csatornát is, nem csak azt, ahol éppen vagyok?
 
 Igen, add meg a csatornát első argumentumként: `/lock #általános 30m Raid folyamatban`.
 
+### Hogyan zárolhatok egyszerre több csatornát?
+
+Tedd őket egy kategóriába, és zároljd a kategóriát a `/lock` paranccsal: az összes látható csatornája egyszerre zárolódik. Ha egy támadás alatt az egész szerveren el akarod vágni a szót, inkább állítsd a [DISCON](./discon.md) 1. szintre.
+
 ### Miért írhatnak még egyes tagok egy zárolt csatornában?
 
-A zárolás csak az @everyone szerepkörtől veszi el a szót. Az a szerepkör, amelynek kifejezett jogosultsága van az íráshoz ebben a csatornában, megtartja azt.
+A zárolás csak az `@everyone` szerepkörtől veszi el a szót. Az a szerepkör, amelynek kifejezett jogosultsága van az íráshoz ebben a csatornában, megtartja azt.
 
-### Hogyan adhatok lakatot a zárolt csatornák nevéhez?
+### Hogyan tehetek lakatot a zárolt csatornák nevébe?
 
 A `/settings` Eszközök lapján kapcsold be a „Csatorna zárolása” beállítást. A beállítás alapértelmezés szerint ki van kapcsolva.

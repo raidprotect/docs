@@ -9220,7 +9220,7 @@
     "message": "Vai trò cần mention"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Chặn các tin nhắn chứa liên kết, trừ liên kết đến các tên miền được phép của bạn. GIF từ bộ chọn được tính là liên kết: hãy cho phép `tenor.com` để GIF được qua."
+    "message": "Chặn các tin nhắn chứa liên kết, trừ liên kết đến các tên miền được phép của bạn và các trang GIF được chọn."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord từ chối mọi tin nhắn chứa liên kết, trừ liên kết đến các tên miền được phép của bạn. Đây là quy tắc « Liên kết » của tin nhắn."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "hôm qua 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 tuần"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 tuần"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 tuần"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 tháng"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 tháng"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 tháng"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 tháng"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 năm"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 giờ"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 ngày"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 mốc phạt"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Chính sách kiểm duyệt"
+  },
+  "mockup.v2.policies.description": {
+    "message": "RaidProtect làm gì khi hình phạt của một thành viên cộng dồn."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Leo thang hình phạt"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Hình phạt của đội ngũ, RaidProtect và AutoMod đều được tính. Hình phạt do một mốc áp dụng thì không."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Thời gian tính"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Quá thời gian này, hình phạt không còn được tính. Hình phạt đã gỡ cũng không được tính."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Mốc phạt"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Mỗi mốc phạt chỉ áp dụng một lần, khi thành viên đạt số hình phạt của mốc đó. Vượt quá số đó, mốc tiếp theo sẽ đảm nhận."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Các mốc do RaidProtect đề xuất: hãy sửa hoặc gỡ chúng. Không có gì được áp dụng khi leo thang đang tắt."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Thêm mốc phạt"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Sửa hoặc gỡ một mốc phạt"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Khi một thành viên đạt số hình phạt này trong thời gian tính, RaidProtect áp dụng hình phạt của mốc đó, chỉ một lần. Nếu nhiều mốc cùng đạt, chỉ mốc nặng nhất được áp dụng."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Loại hình phạt cần tính, do đội ngũ, RaidProtect hoặc AutoMod đưa ra."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Số hình phạt thành viên phải nhận để đạt mốc."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Điều RaidProtect áp dụng khi đạt mốc, kèm thời lượng nếu có."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Chỉ những hình phạt nhận được trong khoảng thời gian này mới được tính."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Theo máy chủ (1 tháng)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Đến 1 giờ. Dài hơn, timeout được tính như mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Và các timeout dài hơn 1 giờ, dùng vai trò Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Lưu"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Sửa mốc phạt"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Hình phạt được tính"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Số hình phạt"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Hình phạt áp dụng"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Thời lượng hình phạt"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Gỡ"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Vượt 1 giờ, dùng vai trò Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Trang GIF và hình ảnh được phép"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF chọn trong Discord là liên kết đến một trong các trang này: bỏ chọn thì bị chặn."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Không có: GIF bị chặn"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Lời mời đã bị đóng và các tài khoản của đợt vào ồ ạt bị đuổi. Để tắt nó, hãy dùng lệnh"
+  },
+  "featureCard.experiment": {
+    "message": "Thử nghiệm"
+  },
+  "featureCard.cta": {
+    "message": "Xem tính năng"
+  },
+  "faq.expandAll": {
+    "message": "Mở rộng tất cả"
+  },
+  "command.permission": {
+    "message": "Quyền yêu cầu:"
+  },
+  "command.open": {
+    "message": "Nhấp để xem chi tiết"
+  },
+  "sanctionColors.permanent": {
+    "message": "Vĩnh viễn"
+  },
+  "sanctionColors.temporary": {
+    "message": "Tạm thời"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Một lần"
+  },
+  "sanctionColors.lifted": {
+    "message": "Hình phạt đã gỡ"
+  },
+  "sanctionColors.mass": {
+    "message": "Hành động hàng loạt"
+  },
+  "inBrief.title": {
+    "message": "Tóm tắt"
+  },
+  "mockup.v2.native.description": {
+    "message": "Ba bộ lọc do chính Discord áp dụng trước khi tin nhắn được gửi, được cấu hình từ RaidProtect. Discord chỉ giữ mỗi loại một bộ lọc cho mỗi máy chủ."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Chào mừng {user.mention} đến với **{server.name}**! 🎉"
   }
 }

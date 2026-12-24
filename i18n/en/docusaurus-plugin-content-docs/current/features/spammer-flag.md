@@ -1,33 +1,44 @@
 ---
-title: Accounts flagged by Discord
-description: "RaidProtect sanctions the accounts that Discord flags as spammers or with unusual DM activity: quarantine, kick or ban, as soon as the account arrives."
+title: "Discord spammer accounts: block them when they join"
+sidebar_label: Accounts flagged by Discord
+description: "Quarantine, kick or ban the accounts Discord flags as spammers as soon as they join your Discord server."
 ---
 
-Discord flags some accounts as spammers, but it lets them join servers. RaidProtect's **Accounts flagged by Discord** feature, reserved for [Premium](/en/premium) servers, applies a sanction to these accounts: when they arrive, and as soon as a member already present is flagged.
+Discord flags some accounts as spammers, but it still lets them join servers. With the **Accounts flagged by Discord** feature, RaidProtect sanctions these accounts: when they arrive, and as soon as a member already there gets flagged.
 
 <PremiumCard only />
 
-## ❓ How it works {#working}
+<InBrief>
 
-RaidProtect reads the flags that Discord makes visible, without any extra request. Two flags exist, each with its own sanction:
+- <BotIcon name="Warning" />**What it's for:** keeping out spammer accounts Discord already knows before they bother your members.
+- <BotIcon name="Sanctions" />**By default:** once the feature is on, a flagged account is put in quarantine.
+- <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Arrivals', 'Accounts flagged by Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />How does RaidProtect spot flagged accounts? {#working}
+
+Discord itself places a flag on these accounts. RaidProtect reads the flags Discord makes visible, with no extra request. There are two, and you choose a sanction for each:
 
 | Flag | What it is | Duration |
 |---|---|---|
 | "**Account flagged as a spammer**" | Discord hides the account's messages behind a warning. | The flag stays until Discord removes it. |
 | "**Unusual DM activity**" | The account sends private messages in bulk. | Discord removes it by itself, often within a few hours. |
 
-:::info Beta only
-The "**Unusual DM activity**" flag is only available on the beta version of RaidProtect.
-:::
+<ExperimentCard title="Unusual DM activity">
 
-## 🛠️ Configuration {#config}
+This flag is an experiment, only available on the RaidProtect beta version.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Set up sanctions {#config}
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Arrivals**" tab.
 3. Click "**Configure**" next to "**Accounts flagged by Discord**".
 4. Enable the feature, then choose the sanction for each flag.
 
-Acting on flagged accounts is reserved for Premium servers: without Premium, the screen can be viewed, but no sanction is applied.
+Without Premium, the screen can still be viewed, but no sanction is applied.
 
 ### Sanctions {#actions}
 
@@ -49,9 +60,29 @@ The sanctions appear in [`/sanctions`](./sanctions.mdx#search) with the moderato
 - **bots**;
 - the **team**: members who have the "**Manage Server**" or "**Manage Messages**" permission (administrators are covered too).
 
-RaidProtect's role must be **above** the member's highest role, and RaidProtect must have the matching permission ("**Manage Roles**", "**Kick Members**" or "**Ban Members**"). Otherwise, the sanction is not applied.
+### Required permissions {#permissions}
+
+RaidProtect's role must be **above** the member's highest role, and RaidProtect must have the permission that matches the sanction. Otherwise, the sanction is not applied.
+
+| Sanction | RaidProtect permission |
+|---|---|
+| Quarantine | "**Manage Roles**" |
+| Kick | "**Kick Members**" |
+| Ban | "**Ban Members**" |
 
 ## Frequently asked questions {#faq}
+
+### How do I block spammer accounts on Discord?
+
+With a [Premium](/premium) server, turn on "**Accounts flagged by Discord**" in the "**Arrivals**" tab of `/settings`, then choose quarantine, kick or ban. The sanction applies as soon as the account arrives. For members who spam without being flagged by Discord, use [anti-spam](./anti-spam.mdx).
+
+### Why does Discord flag an account as a spammer?
+
+Discord decides, not RaidProtect. An account flagged as a spammer has its messages hidden behind a warning. The "**Unusual DM activity**" flag targets accounts that send private messages in bulk.
+
+### Can RaidProtect remove a spam flag?
+
+No, only Discord can remove it. RaidProtect lifts the quarantine when the flag disappears.
 
 ### Why isn't a flagged member sanctioned?
 

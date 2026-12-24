@@ -1,37 +1,51 @@
 ---
-title: Yedekler
-description: "RaidProtect ile Discord sunucunuzu yedekleyin (kanallar, roller, izinler, ayarlar, emojiler), bir raidden sonra geri yükleyin ve bir üyenin yaptığı değişiklikleri birkaç tıkla geri alın."
+title: "Discord sunucu yedeği: oluşturma ve geri yükleme"
+sidebar_label: Yedekler
+description: "RaidProtect ile Discord sunucunuzu yedekleyin, bir raidden sonra geri yükleyin ve bir üyenin değişikliklerini birkaç tıkla geri alın."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Bir raid, ele geçirilmiş bir yetkili hesabı ya da yanlış bir işlem mi? `/backup` ile sunucunuzu her şeyi elle yeniden yapmadan eski haline getirirsiniz.
+Bir raid, ele geçirilmiş bir ekip hesabı ya da yanlış bir hamle mi? RaidProtect yedeğiyle Discord sunucunuzu her şeyi elle yeniden kurmadan eski haline getirirsiniz.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Ne işe yarar:** bir raid ya da hatadan sonra kanallarınızı, rollerinizi ve izinlerini geri getirmek.
+- <BotIcon name="Time" />**Varsayılan:** otomatik bir yedek 2 güne kadar geri dönmenizi sağlar. İlk `/backup` komutunuzla başlar.
+- <BotIcon name="Settings" />**Nerede bulunur:** `/backup` veya <SettingsPath to={['Araçlar', 'Yedekler']} />
+
+</InBrief>
 
 | Durumunuz | Yapmanız gereken |
 | --- | --- |
-| Bir üye her şeyi bozdu ya da bir kanal yanlışlıkla silindi | [Geri dönün](#undo): yalnızca seçtiğiniz değişiklikler geri alınır. |
-| Sunucunun tamamı etkilendi | [Bir yedeği geri yükleyin](#restore): sunucu belirli bir günün haline döner. |
+| Bir üye her şeyi bozdu ya da bir kanal yanlışlıkla silindi | [Geri alma](#undo): yalnızca seçtiğiniz değişiklikler geri alınır. |
+| Sunucunun tamamı etkilendi | [Yedeği geri yükleme](#restore): sunucu belirli bir günün durumuna döner. |
 | Büyük bir değişiklik hazırlıyorsunuz | Başlamadan önce [bir yedek oluşturun](#create). |
 
-## ❓ Nasıl çalışır? {#working}
+## <BotIcon name="Info" />Nasıl çalışır? {#working}
 
 RaidProtect sizin için iki şeyi saklar:
 
-- **Sunucunun 2 gün önceki hali**: bu, [otomatik yedektir](#automatic). Yedek, ilk `/backup` komutunuzla başlar.
-- **O günden beri yapılan her değişiklik**, yapanın adı ve tarihiyle: [geri dönmeyi](#undo) mümkün kılan budur. Hiçbir şeyi etkinleştirmenize gerek yoktur.
+- 2 gün öncesine ait **sunucunun durumu**: bu, [otomatik yedektir](#automatic). İlk `/backup` komutunuzla başlar.
+- **O günden beri yapılan her değişiklik**, yapan kişi ve tarihiyle: [geri almayı](#undo) mümkün kılan budur. Etkinleştirilecek bir şey yok.
 
-Buna kendi yedeklerinizi ekleyebilirsiniz. RaidProtect hiçbir şeyi kendiliğinden geri yüklemez: bir **önizleme** nelerin değişeceğini gösterir ve siz onaylamadan hiçbir şey değişmez.
+Buna kendi yedeklerinizi de ekleyebilirsiniz. RaidProtect kendi başına hiçbir şeyi geri yüklemez: bir **önizleme** nelerin değişeceğini gösterir ve siz onaylamadan hiçbir şey değişmez.
 
-Her şey `/backup` içinde ya da `/settings` > Araçlar > Yedekler bölümünde yapılır. Denemek için düğmelere tıklayın:
+<Command name="/backup" />
+
+Her şey bu komutta olur. Denemek için düğmelere tıklayın:
 
 <Settings start="backup" />
 
-## 💾 Yedek oluşturun {#create}
+## <BotIcon name="Backup" />Yedek oluşturma {#create}
 
 1. `/backup` içinde “**Oluştur**” düğmesine tıklayın.
 2. Ona bir ad verin, ardından gönderin.
 
-Yedek, siz silene kadar saklanır. **1 yedek** hakkınız var, <PremiumTag /> ile **5**.
+Siz silene kadar saklanır. **1 yedek** hakkınız var, <PremiumTag /> ile **5**.
 
 | Yedeklenenler | Yedeklenmeyenler |
 | --- | --- |
@@ -44,11 +58,11 @@ Yedek, siz silene kadar saklanır. **1 yedek** hakkınız var, <PremiumTag /> il
 
 Bir yedeğin içeriğini ve sunucuda o günden beri nelerin değiştiğini görmek için “**Aç**” düğmesine tıklayın. “**…**” menüsü yedeği yeniden adlandırmanızı ya da silmenizi sağlar.
 
-## 🕒 Otomatik yedek {#automatic}
+## <BotIcon name="Time" />Otomatik yedek {#automatic}
 
 Sunucu başına bir tane vardır. Her gün ilerler; böylece hiç yedek oluşturmamış olsanız bile elinizde hep yakın tarihli bir hal bulunur.
 
-**`/backup` komutunu şimdiden bir kez açın**: yedeği başlatan budur.
+**Şimdi `/backup` komutunu bir kez açın**: yedeği başlatan budur.
 
 | | Premium olmadan | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ Sunucu başına bir tane vardır. Her gün ilerler; böylece hiç yedek oluştur
 
 </details>
 
-## ⏪ Geri dönün {#undo}
+## <BotIcon name="Rollback" />Geri alma {#undo}
 
 Geri dönüş **yalnızca seçtiğiniz değişiklikleri** geri alır. Sunucunun geri kalanına dokunulmaz.
 
@@ -83,11 +97,11 @@ Geri dönüş **yalnızca seçtiğiniz değişiklikleri** geri alır. Sunucunun 
 2. “**Üyeye göre filtrele**” menüsünde üyenin hesabını seçin.
 3. “**Döneme göre filtrele**” menüsünde her şeyin ne zaman başladığını belirtin.
 
-Üyenin o günden beri yaptığı her şey zaten işaretlidir: yalnızca önizlemeyi kontrol etmeniz kalır.
+O günden beri yaptığı her şey zaten işaretlidir: yalnızca önizlemeyi kontrol etmeniz kalır.
 
 ### Filtreler {#undo-filters}
 
-Üç filtre birlikte kullanılabilir. Kesin bir dönem için “**Tarih seç…**” seçeneğine tıklayın ve `14/12 18:00` ya da `2026-12-14 18:00` yazın.
+Üç filtre birlikte kullanılabilir. Belirli bir dönem için “**Tarih seç…**” düğmesine tıklayın ve örneğin `14/12 18:00` ya da `2026-12-14 18:00` yazın.
 
 Bir geri dönüş **en fazla 500 değişikliği** geri alır. Fazlası için ikinci bir geri dönüş başlatın ya da [bir yedeği geri yükleyin](#restore).
 
@@ -102,17 +116,17 @@ Bir geri dönüş **en fazla 500 değişikliği** geri alır. Fazlası için iki
 | Eklenen botlar, davetler, alt başlıklar ve AutoMod kuralları | |
 
 :::warning
-Yeniden oluşturulan bir kanal **mesajları olmadan** geri gelir. Yeniden oluşturulan bir webhook'un adresi değişir: eski adresi kullandığınız her yerde yenisiyle değiştirin.
+Yeniden oluşturulan bir kanal **mesajları olmadan** döner. Yeniden oluşturulan bir webhook'un adresi değişir: eskisini kullandığınız her yerde yenisiyle değiştirin.
 :::
 
 <details>
 <summary>İşaretlediğim bir değişiklik önizlemede yok mu?</summary>
 
-Önizleme, kaç değişikliğin dışarıda bırakıldığını ve nedenini belirtir:
+Önizleme, kaç değişikliğin dışarıda bırakıldığını ve nedenini söyler:
 
-- sunucu zaten eski halindedir;
-- değiştirilen kanal ya da rol artık yoktur: onu geri getirmek için silinmesini de işaretleyin;
-- rol, RaidProtect'in rolünün üzerindedir: RaidProtect'in rolünü yukarı taşıyın, ardından “**Yenile**” düğmesine tıklayın;
+- sunucu zaten eskisi gibi;
+- değiştirilen kanal ya da rol artık yok: geri getirmek için silinmesini de işaretleyin;
+- rol RaidProtect'in rolünün üzerinde: RaidProtect'in rolünü yukarı taşıyın, ardından “**Yenile**” düğmesine tıklayın;
 - geri almak için gereken bilgiler eksiktir.
 
 </details>
@@ -120,11 +134,11 @@ Yeniden oluşturulan bir kanal **mesajları olmadan** geri gelir. Yeniden oluşt
 <details>
 <summary>Değişiklik listesi boş mu?</summary>
 
-RaidProtect değişiklikleri Discord'un denetim kaydından okur: “**Denetim Kaydını Görüntüle**” iznine ihtiyacı vardır. [Logları](./logs.md) etkinleştirmeniz gerekmez.
+RaidProtect değişiklikleri Discord'un eylem günlüğünden okur: “**Denetim Günlüğünü Görüntüle**” iznine ihtiyacı vardır. [Logları](./logs.md) etkinleştirmeniz gerekmez.
 
 </details>
 
-## ♻️ Bir yedeği geri yükleyin {#restore}
+## <BotIcon name="Refresh" />Yedeği geri yükleme {#restore}
 
 1. `/backup` içinde bir yedeğin yanındaki “**Aç**” düğmesine, ardından “**Geri yükle**” düğmesine tıklayın.
 2. Bir [mod](#modes) seçin.
@@ -136,11 +150,11 @@ RaidProtect değişiklikleri Discord'un denetim kaydından okur: “**Denetim Ka
 
 | Mod | Eksik olanı yeniden oluşturur | Değişen şeyi eski haline getirir | Yeni olanı siler |
 | --- | :---: | :---: | :---: |
-| **Eksikleri yeniden oluştur** | ✅ | ❌ | ❌ |
-| **Yeniden oluştur ve eski haline getir** | ✅ | ✅ | ❌ |
-| **Sunucuyu değiştir** | ✅ | ✅ | ✅ |
+| **Eksik olanı yeniden oluştur** | Evet | Hayır | Hayır |
+| **Yeniden oluştur ve eski haline getir** | Evet | Evet | Hayır |
+| **Sunucuyu değiştir** | Evet | Evet | Evet |
 
-Emin değilseniz “**Yeniden oluştur ve eski haline getir**” modunu tutun: hiçbir şey silinmez.
+Emin değilseniz “**Yeniden oluştur ve eski haline getir**” seçeneğini tutun: hiçbir şey silinmez.
 
 :::danger
 “**Sunucuyu değiştir**” geri alınamaz. Silinen bir kanal mesajlarını kaybeder, silinen bir rol de üyelerinden alınır. Bu yüzden RaidProtect başlamadan önce sunucunun adını yeniden yazmanızı ister.
@@ -159,7 +173,7 @@ Emin değilseniz “**Yeniden oluştur ve eski haline getir**” modunu tutun: h
 | Rol sizin rolünüzün üzerinde | Sunucu sahibinden ya da daha yukarıdaki bir üyeden isteyin. |
 | RaidProtect'in geri verilecek izni yok | Bu izni RaidProtect'in rolüne verin. |
 | Bir kanal “**İzinleri Yönet**” iznini ayarlıyor | RaidProtect'e “**Yönetici**” iznini verin: Discord bunu gerektirir. |
-| Bir botun ya da boost'ların rolü | Yapılacak bir şey yok: yalnızca Discord yeniden oluşturabilir. |
+| Bir botun ya da boostların rolü | Yapılacak bir şey yok: yalnızca Discord yeniden oluşturabilir. |
 
 RaidProtect kendi rollerini, ayrıca topluluk sunucusundaki kurallar ve güncellemeler kanalını asla silmez.
 
@@ -168,7 +182,7 @@ RaidProtect kendi rollerini, ayrıca topluluk sunucusundaki kurallar ve güncell
 <details>
 <summary>Önizleme tehlikeli izinlerden mi söz ediyor?</summary>
 
-Bir rol hassas izinler alacak, hatta bazen **sunucunun tüm üyeleri** (@everyone) alacak. Bu izinlerin nereden geldiğini biliyorsanız devam edin.
+Bir rol hassas izinler alacak, hatta bazen **sunucunun tüm üyeleri** (`@everyone`) alacak. Bu izinlerin nereden geldiğini biliyorsanız devam edin.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect görselleri kopyalamaz. Discord özgün dosyayı sakladığı sürec
 
 </details>
 
-## ⏳ İşlem sırasında {#progress}
+## <BotIcon name="Activity" />İşlem sırasında {#progress}
 
-RaidProtect değişiklikleri tek tek yapar. Mesajı kapatabilirsiniz: her şey sürer ve özet [RaidProtect loglarına](./moderation.mdx#logs) gelir. İşlemi iptal de edebilirsiniz, ancak yapılanlar yapılmış kalır.
+RaidProtect değişiklikleri tek tek yapar. Mesajı kapatabilirsiniz: her şey devam eder ve özet [RaidProtect loglarına](./moderation.mdx#logs) gelir. İptal de edebilirsiniz, ancak yapılanlar olduğu gibi kalır.
 
 <details>
 <summary>İşlem neden hemen başlamıyor?</summary>
 
-Sunucu başına aynı anda yalnızca bir işlem çalışır ve tüm sunucular ortak bir kuyruğu paylaşır. Bir saat içinde çok fazla değişiklik yapmış bir sunucu da biraz bekler: ekran başlama saatini verir ve her şey sizsiz başlar. [Premium](/tr/premium) sunucular öne geçer ve daha hızlı ilerler.
+Sunucu başına aynı anda yalnızca bir işlem çalışır ve tüm sunucular arasında ortak bir sıra vardır. Bir saatte çok değişiklik yapmış bir sunucu da biraz bekler: ekran başlangıç saatini verir ve her şey siz olmadan başlar. [Premium](/premium) sunucular öne geçer ve daha hızlı ilerler.
 
 </details>
 
 <details>
 <summary>Sonuçta başarısız olanlar mı var?</summary>
 
-Sonuç, her başarısızlığın nedenini verir. Engelleyen şeyi düzeltin, ardından önizlemeyi yeniden başlatın: yalnızca yapılacak kalanları gösterir.
+Sonuç, her hatanın nedenini verir. Engelleyeni düzeltin, ardından önizlemeyi yeniden başlatın: yalnızca yapılacak kalanı gösterir.
 
 </details>
 
 ### RaidProtect ayarlarınız takip eder {#rewire}
 
-Silinip yeniden oluşturulan bir log kanalı ya da jail rolü mü var? RaidProtect, hiçbir ayar yapmanız gerekmeden yenisini kullanır. Tek istisna: [captcha](./captcha.md) kanalı kaybolmuşsa `/settings` içinde captcha'yı yeniden etkinleştirin.
+Bir log kanalı ya da jail rolü silinip yeniden mi oluşturuldu? RaidProtect yeni sürümü kullanır, ayarlanacak bir şey yoktur. Tek istisna: [captcha](./captcha.md) kanalı kaybolmuşsa captcha'yı `/settings` içinden yeniden etkinleştirin.
 
-## 🔐 Kimler geri yükleyebilir? {#access}
+## <BotIcon name="Key" />Kimler geri yükleyebilir? {#access}
 
 Varsayılan olarak yalnızca **sunucu sahibi** bir yedeği geri yükleyebilir, geri dönüş yapabilir ya da silebilir. `/backup` > “**Kim geri yükleyebilir**” bölümünden tüm yöneticilere izin verebilir.
 
@@ -211,6 +225,28 @@ Yöneticiler her zaman bir yedek oluşturabilir ve değişiklik listesini göreb
 Ele geçirilmiş bir yönetici hesabı sunucunun tamamını değiştirebilir. Geri yüklemeyi yalnızca her yöneticiye güveniyorsanız açın.
 :::
 
-## 📜 Geçmiş {#history}
+## <BotIcon name="AuditLogs" />Geçmiş {#history}
 
-`/backup` içindeki “**Geçmiş**” düğmesi son 10 geri yüklemeyi ve geri dönüşü gösterir: kim yaptı, ne zaman ve sonuç. [Sunucu logları](./logs.md) ayrıca oluşturulan ya da silinen her yedeği not eder.
+`/backup` komutundaki “**Geçmiş**” düğmesi son 10 geri yüklemeyi ve geri almayı gösterir: kim, ne zaman ve sonucu. [Sunucu logları](./logs.md) da oluşturulan ya da silinen her yedeği kaydeder.
+
+## Sık sorulan sorular {#faq}
+
+### Silinen bir Discord kanalı nasıl geri getirilir?
+
+`/backup` yazın ve “**Otomatik yedek**” öğesini açın. “**Değişiklikleri gör**” düğmesine tıklayın, kanalın silinmesini işaretleyin, önizlemeyi kontrol edin, ardından “**Geri dön**” düğmesine tıklayın. Kanal izinleriyle birlikte yeniden oluşturulur, ancak mesajları olmadan. 2 güne, [Premium](/premium) ile 30 güne kadar geri dönebilirsiniz. Varsayılan olarak bunu [yalnızca sunucu sahibi](#access) yapabilir.
+
+### Silinen bir Discord kanalının mesajları geri getirilebilir mi?
+
+Hayır. Bir yedek kanalları, rolleri, izinleri ve sunucu ayarlarını içerir, mesajları asla. Yeniden oluşturulan kanal boş döner.
+
+### Discord sunucusunun yedeği nasıl alınır?
+
+`/backup` yazın, “**Oluştur**” düğmesine tıklayın, yedeğe bir ad verin ve gönderin. Siz silene kadar saklanır. Ayrıca `/backup` komutunu bir kez açtığınız andan itibaren RaidProtect otomatik bir yedeği her gün günceller.
+
+### Bir ekip hesabı ele geçirilirse ne yapmalı?
+
+Önce üyenin izinlerini alın ya da onu yasaklayın. Ardından `/backup` içinde “**Otomatik yedek**” öğesini açın ve değişiklikleri o üyeye göre filtreleyin: sunucunun geri kalanına dokunmadan [yaptığı her şeyi geri alabilirsiniz](#undo-member).
+
+### Sunucu yedeği ücretsiz mi?
+
+Evet. Otomatik yedeğe ek olarak (2 güne kadar geri gider) kendi oluşturduğunuz 1 yedek hakkınız var. [Premium](/premium) ile 5 yedeğe ve 30 güne çıkarsınız, işlemleriniz de sırada öne geçer.

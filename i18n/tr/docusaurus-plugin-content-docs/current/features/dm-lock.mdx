@@ -1,42 +1,47 @@
 ---
-title: DM Kapatma
-description: "RaidProtect'in DM Kapatma özelliği, Discord sunucunuzdan gelen özel mesajları kalıcı olarak engeller: spam ve dolandırıcılığa karşı bir kalkan."
+title: "Discord sunucusunda üyeler arası DM'leri engelleme"
+sidebar_label: DM Kapatma
+description: "Sunucunuzdaki üyeler arası DM'leri engelleyerek spam ve dolandırıcılığı durdurun, engeli her 24 saatte bir yenilemenize gerek kalmaz."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-RaidProtect'in **DM Kapatma** özelliği, sunucudan gönderilen özel mesajlara (DM) erişimi kalıcı olarak kapatmayı sağlar; böylece Discord'un bu engellemeye yalnızca “**DM'leri duraklat**” siber güvenlik eylemiyle 24 saat için izin veren yerel sınırlamasını aşar.
+Sunucunuza katılan kötü niyetli bir hesap, moderatörlerinizin göremediği yerden tüm üyelerinize özel mesaj yazabilir. RaidProtect'in **DM Kapatma** özelliği bu mesajları engeller. Discord bu engeli en fazla 24 saat için sunar; siz etkin tuttuğunuz sürece biz onu yenileriz.
 
-## 🚦 Kullanım durumları ve öneriler {#recommendations}
+<DmLockMockup />
 
-- **Spam veya tacize maruz kalan sunucular:** DM Kapatma, DM yoluyla kötüye kullanım risklerinin arttığı herkese açık veya geniş kitleli topluluklar için özellikle önerilir.
-- **Geçici etkinlikler veya hassas dönemler:** Lansmanlar, önemli duyurular veya yoğunluk dönemleri (örn.: yarışmalar, promosyonlar) sırasında DM Kapatma'yı etkinleştirmek, [phishing](/tr/learn/token-grabber) veya dolandırıcılık girişimlerini önlemeyi sağlar.
-- **Genç kitleli topluluklar:** Çok sayıda reşit olmayan üyesi olan sunucularda DM'leri sınırlamak güvenliği güçlendirebilir ve uygunsuz davranışları önleyebilir.
-- **Sürekli koruma:** Otomasyon sayesinde, elle yenilemenin unutulmasından kaynaklanan bir savunmasızlık penceresi yoktur.
+<InBrief>
 
-## ❓ DM Kapatma nasıl çalışır {#working}
+- <BotIcon name="DmlockWhite" />**Ne işe yarar:** spamcıların ve dolandırıcıların üyelerinize özelden yazmasını engeller.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Koruma', 'DM Kapatma']} /> ya da `/dmlock` komutu
 
-RaidProtect, DM engellemesini süresi dolmadan otomatik olarak yeniler; savunmasızlık dönemi olmaz.
+</InBrief>
 
-:::info
-Şunlarla mesaj göndermek ve almak mümkün kalmaya devam eder:
-- arkadaşlar
-- botlar
-- ekip
-:::
+## <BotIcon name="Alert" />DM'ler ne zaman kapatılmalı? {#recommendations}
+
+- **Herkese açık ya da çok kalabalık sunucu:** üye sayısı arttıkça DM'den spam ve taciz riski de artar.
+- **Hassas dönem:** bir lansman, önemli bir duyuru, bir yarışma ya da bir promosyon [kimlik avı](/learn/token-grabber) ve dolandırıcılık girişimlerini çeker.
+- **Genç topluluk:** çok sayıda reşit olmayan üyesi bulunan bir sunucuda DM'leri sınırlamak uygunsuz davranışları önlemeye yardımcı olur.
+
+## <BotIcon name="DmlockWhite" />Nasıl çalışır? {#working}
+
+RaidProtect, Discord'un 24 saatle sınırlı “Özel mesajları duraklat” güvenlik eylemini kullanır. Eylemi süresi dolmadan yeniler: bu sırada kimse düşünmese bile DM'ler hiçbir zaman yeniden açılmaz.
+
+Üyeleriniz şunlarla DM'leşmeye devam edebilir:
+- arkadaşlarıyla;
+- daha önce yazıştıkları kişilerle;
+- botlarla;
+- ekiple.
+
 :::warning
-Discord'un topluluk özellikleri DM Kapatma'nın düzgün çalışması için vazgeçilmezdir. [Sunucunuzda topluluğun etkinleştirildiğini kontrol etmek için rehberimizi izleyin.](../guides/community.md)
+DM Kapatma, Discord'un topluluk özelliklerini gerektirir. [Sunucunuzda topluluğun etkin olduğunu kontrol edin.](../guides/community.md)
 :::
 
-## 🚩 DM Kapatma yapılandırması {#config}
+## <BotIcon name="Settings" />DM'leri kapatma {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
@@ -47,22 +52,18 @@ Discord'un topluluk özellikleri DM Kapatma'nın düzgün çalışması için va
 
 ### /dmlock komutu {#dmlock}
 
-Şu komutu da kullanabilirsiniz: ```/dmlock```
+<Command name="/dmlock" />
 
-Korumayı etkinleştirmek veya devre dışı bırakmak için bir anahtarla birlikte “**Kapalı DM yapılandırması**” ekranını açar. Bir ön koşul eksikse (Topluluk modu veya “**Sunucuyu Yönet**” izni) bir kutu bunu size belirtir ve “**Yenile**” düğmesi, düzeltmeden sonra yeniden kontrol etmenizi sağlar. Komut, “**Sunucuyu Yönet**” iznine sahip üyelere ayrılmıştır.
+Komut “**Kapalı DM yapılandırması**” ekranını açar; korumayı etkinleştirmek ya da devre dışı bırakmak için bir anahtar bulunur. Bir ön koşul eksikse (topluluk ya da “**Sunucuyu Yönet**” izni), bir kutu bunu size bildirir. Düzeltin, ardından yeniden kontrol etmek için “**Yenile**”ye tıklayın.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ /dmlock-info komutu {#info}
+## <BotIcon name="Info" />/dmlock-info ile üyelerinizi bilgilendirme {#info}
 
-`/dmlock-info` komutu, üyeleri sunucudaki **DM Kapatma**'nın mevcut durumu hakkında bilgilendirmeyi sağlar. Kısıtlamanın **etkin** mi **devre dışı** mı olduğunu belirten, yararına dair öğretici bir açıklamayla birlikte net bir mesaj gösterir.
+<Command name="/dmlock-info" />
 
-**Amaç:**
-- DM'lerin neden sınırlandığını açıklamak (spam, dolandırıcılık, phishing ile mücadele).
-- Yeni üyelerin kafa karışıklığını ve tekrarlayan sorularını azaltmak.
-- DM ile yazışmaya devam etmenin koşullarını hatırlatmak (arkadaşlar, ekip, botlar, eski kişiler).
+DM gönderemeyen yeni bir üye ekibinize nedenini sorabilir. Bu komut ona yanıt verir: sunucuda DM'lerin kapalı mı açık mı olduğunu, nedenini (spam, dolandırıcılık, kimlik avı) ve hâlâ kimlerle yazışabileceğini (arkadaşlar, ekip, botlar, eski kişiler) gösterir.
 
-**Görünüm örneği**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Etkin" default>
@@ -78,17 +79,21 @@ Korumayı etkinleştirmek veya devre dışı bırakmak için bir anahtarla birli
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ İyi uygulamalar
+### İyi uygulamalar {#bonnes-pratiques}
 
-- Aktif üyeleri, yeni üyelerin sorularını yanıtlamak için `/dmlock-info` komutunu kullanmaya davet edin.
-- Komutu düzenli olarak gösterin ya da karşılama kanallarınıza sabitleyin.
-- Sunucunun anti-spam politikasını hatırlatmak için kurallarınızla veya duyurularınızla birleştirin.
+- Aktif üyeleri, yeni gelenlerin sorularını yanıtlamak için `/dmlock-info` kullanmaya davet edin.
+- Mesajı düzenli olarak gösterin ya da karşılama kanallarınıza sabitleyin.
+- Sunucunun anti-spam politikasını hatırlatmak için kurallarınıza ya da duyurularınıza ekleyin.
 
 ## Sık sorulan sorular {#faq}
 
+### Bir Discord sunucusunda üyelerin birbirine DM göndermesi nasıl engellenir?
+
+`/dmlock` ile DM Kapatma'yı etkinleştirin. Birbirini tanımayan üyeler arası DM'ler engellenir; arkadaşlar, eski kişiler, botlar ve ekip yazmaya devam edebilir.
+
 ### DM Kapatma nerede etkinleştirilir?
 
-`/settings` içinde Koruma sekmesinde, “**DM Kapatma**” yanındaki “**Düzenle**” düğmesine tıklayıp “**Sunucunun özel mesajlarını kapat**” seçeneğini işaretleyerek. `/dmlock` komutu da özel bir ekran açar.
+`/settings` içinde Koruma sekmesinde, “DM Kapatma” yanındaki “Düzenle” düğmesine tıklayıp “Sunucunun özel mesajlarını kapat” seçeneğini işaretleyerek. `/dmlock` komutu da özel bir ekran açar.
 
 ### DM Kapatma'yı neden etkinleştiremiyorum?
 
@@ -96,11 +101,15 @@ Bir ön koşul eksik: sunucunuzda Discord'un Topluluk modu etkin olmalı ve Raid
 
 ### DM'ler ne kadar süre kapalı kalır?
 
-Koruma etkin olduğu sürece. Discord güvenlik eylemini 24 saatle sınırlar ve biz DM Kapatma'yı devre dışı bırakana kadar onu otomatik olarak yenileriz.
+Koruma etkin olduğu sürece. Discord güvenlik eylemini 24 saatle sınırlar ve siz DM Kapatma'yı devre dışı bırakana kadar biz onu otomatik olarak yenileriz.
 
-### Üyeler hâlâ birbirlerine DM atabilir mi?
+### Üyeler hâlâ birbirine DM gönderebilir mi?
 
 Evet, arkadaşlarsa veya daha önce yazışmışlarsa. Botlar ve ekip de her zaman DM gönderebilir.
+
+### DM'ler yalnızca bir baskın sırasında kapatılabilir mi?
+
+Evet, Otomatik RaidMode'un [DM'leri kapat](./raid-mode.md#close-dm) seçeneğiyle. Baskın modu etkinleştiğinde DM'ler kapanır, sona erdiğinde önceki ayarına döner. Yalnızca “**Davetleri kilitle**” eylemiyle uygulanır.
 
 ### DISCON, DM Kapatma'yı etkinleştirir mi?
 

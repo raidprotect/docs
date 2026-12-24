@@ -1,37 +1,51 @@
 ---
-title: Backup
-description: "Fai il backup del tuo server Discord con RaidProtect (canali, ruoli, permessi, impostazioni, emoji), ripristinalo dopo un raid e annulla le modifiche di un membro in pochi clic."
+title: "Backup del server Discord: creare e ripristinare"
+sidebar_label: Backup
+description: "Fai il backup del tuo server Discord con RaidProtect (canali, ruoli, permessi), ripristinalo dopo un raid e annulla le modifiche di un membro in pochi clic."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Un raid, un account dello staff hackerato o un errore di manipolazione? Con `/backup` rimetti il server com'era, senza rifare tutto a mano.
+Un raid, un account dello staff violato o un errore di manovra? Con il backup di RaidProtect rimetti il tuo server Discord com'era prima, senza rifare tutto a mano.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**A cosa serve:** ritrovare i tuoi canali, i tuoi ruoli e i loro permessi dopo un raid o un errore.
+- <BotIcon name="Time" />**Predefinito:** un backup automatico ti permette di tornare indietro fino a 2 giorni. Parte al tuo primo `/backup`.
+- <BotIcon name="Settings" />**Dove trovarlo:** `/backup`, oppure <SettingsPath to={['Utilità', 'Backup']} />
+
+</InBrief>
 
 | La tua situazione | Cosa fare |
 | --- | --- |
-| Un membro ha rovinato tutto, o un canale è stato eliminato per errore | [Tornare indietro](#undo): vengono annullate solo le modifiche scelte. |
-| Tutto il server è colpito | [Ripristinare un backup](#restore): il server torna allo stato di un giorno preciso. |
+| Un membro ha rotto tutto, o un canale è stato eliminato per errore | [Torna indietro](#undo): solo le modifiche scelte vengono annullate. |
+| Tutto il server è colpito | [Ripristina un backup](#restore): il server torna allo stato di un giorno preciso. |
 | Prepari un grosso cambiamento | [Crea un backup](#create) prima di iniziare. |
 
-## ❓ Come funziona? {#working}
+## <BotIcon name="Info" />Come funziona? {#working}
 
 RaidProtect conserva due cose per te:
 
-- **Lo stato del server** di 2 giorni fa: è il [backup automatico](#automatic). Parte dal tuo primo `/backup`.
-- **Ogni modifica fatta da allora**, con il suo autore e la sua data: è ciò che permette di [tornare indietro](#undo). Non c'è niente da attivare.
+- **Lo stato del server** di 2 giorni fa: è il [backup automatico](#automatic). Parte al tuo primo `/backup`.
+- **Ogni modifica fatta da allora**, con il suo autore e la sua data: è ciò che permette di [tornare indietro](#undo). Non c'è nulla da attivare.
 
-Puoi aggiungere i tuoi backup. RaidProtect non ripristina mai nulla da solo: un'**anteprima** mostra cosa cambierà, e niente si muove finché non confermi.
+Puoi aggiungere i tuoi backup. RaidProtect non ripristina mai nulla da solo: un'**anteprima** mostra cosa cambierà, e nulla si muove finché non hai confermato.
 
-Tutto avviene in `/backup`, oppure in `/settings` > Utilità > Backup. Clicca sui pulsanti per provare:
+<Command name="/backup" />
+
+Tutto avviene in questo comando. Clicca sui pulsanti per provare:
 
 <Settings start="backup" />
 
-## 💾 Creare un backup {#create}
+## <BotIcon name="Backup" />Creare un backup {#create}
 
 1. In `/backup`, clicca su “**Crea**”.
 2. Dagli un nome, poi invia.
 
-Viene conservato finché non lo elimini. Hai diritto a **1 backup**, oppure **5** con <PremiumTag />
+Viene conservato finché non lo elimini. Hai diritto a **1 backup**, oppure **5** con <PremiumTag />.
 
 | Salvato | Non salvato |
 | --- | --- |
@@ -44,11 +58,11 @@ Viene conservato finché non lo elimini. Hai diritto a **1 backup**, oppure **5*
 
 Clicca su “**Apri**” per vedere cosa contiene un backup, e cosa è cambiato sul server da allora. Il menu “**…**” permette di rinominarlo o eliminarlo.
 
-## 🕒 Il backup automatico {#automatic}
+## <BotIcon name="Time" />Il backup automatico {#automatic}
 
 Ce n'è uno per server. Avanza ogni giorno, così hai sempre uno stato recente a portata di mano, anche se non hai mai creato un backup.
 
-**Apri `/backup` una volta già adesso**: è ciò che lo avvia.
+**Apri `/backup` una volta, subito**: è ciò che lo fa partire.
 
 | | Senza Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect sta leggendo il tuo server, subito dopo la prima apertura di `/backu
 
 </details>
 
-## ⏪ Tornare indietro {#undo}
+## <BotIcon name="Rollback" />Tornare indietro {#undo}
 
 Il ritorno indietro annulla **solo le modifiche che scegli**. Il resto del server non si muove.
 
@@ -83,11 +97,11 @@ Il ritorno indietro annulla **solo le modifiche che scegli**. Il resto del serve
 2. In “**Filtra per membro**”, scegli il suo account.
 3. In “**Filtra per periodo**”, indica quando è iniziato tutto.
 
-Tutto ciò che ha modificato da allora è già selezionato: resta solo da controllare l'anteprima.
+Tutto ciò che ha cambiato da allora è già spuntato: resta solo da controllare l'anteprima.
 
 ### I filtri {#undo-filters}
 
-I tre filtri si combinano. Per un periodo preciso, clicca su “**Scegli delle date…**” e scrivi semplicemente `14/12 18:00` o `3 ore fa`.
+I tre filtri si combinano. Per un periodo preciso, clicca su “**Scegli delle date…**” e scrivi per esempio `14/12 18:00` o `3 ore fa`.
 
 Un ritorno indietro annulla **al massimo 500 modifiche**. Oltre, lanciane un secondo, oppure [ripristina un backup](#restore).
 
@@ -102,7 +116,7 @@ Un ritorno indietro annulla **al massimo 500 modifiche**. Oltre, lanciane un sec
 | Bot, inviti, thread e regole AutoMod aggiunti | |
 
 :::warning
-Un canale ricreato torna **senza i suoi messaggi**. Un webhook ricreato cambia indirizzo: sostituisci quello vecchio ovunque lo usassi.
+Un canale ricreato torna **senza i suoi messaggi**. Un webhook ricreato cambia indirizzo: sostituisci il vecchio ovunque lo usavi.
 :::
 
 <details>
@@ -111,8 +125,8 @@ Un canale ricreato torna **senza i suoi messaggi**. Un webhook ricreato cambia i
 L'anteprima dice quante modifiche vengono lasciate da parte, e perché:
 
 - il server è già com'era prima;
-- il canale o il ruolo modificato non esiste più: seleziona anche la sua eliminazione per ritrovarlo;
-- il ruolo è sopra quello di RaidProtect: alza il ruolo di RaidProtect, poi clicca su “**Aggiornare**”;
+- il canale o il ruolo modificato non esiste più: spunta anche la sua eliminazione per ritrovarlo;
+- il ruolo è sopra quello di RaidProtect: alza il ruolo di RaidProtect, poi clicca su “**Aggiorna**”;
 - mancano delle informazioni per annullarla.
 
 </details>
@@ -120,11 +134,11 @@ L'anteprima dice quante modifiche vengono lasciate da parte, e perché:
 <details>
 <summary>L'elenco delle modifiche è vuoto?</summary>
 
-RaidProtect legge le modifiche nel registro di controllo di Discord: ha bisogno del permesso “**Visualizza il registro di controllo**”. Non devi attivare i [log](./logs.md).
+RaidProtect legge le modifiche nel registro delle azioni di Discord: gli serve il permesso “**Vedere i log di audit**”. Non hai bisogno di attivare i [log](./logs.md).
 
 </details>
 
-## ♻️ Ripristinare un backup {#restore}
+## <BotIcon name="Refresh" />Ripristinare un backup {#restore}
 
 1. In `/backup`, clicca su “**Apri**” accanto a un backup, poi su “**Ripristina**”.
 2. Scegli una [modalità](#modes).
@@ -136,9 +150,9 @@ RaidProtect legge le modifiche nel registro di controllo di Discord: ha bisogno 
 
 | Modalità | Ricrea ciò che manca | Rimette ciò che è cambiato | Elimina ciò che è nuovo |
 | --- | :---: | :---: | :---: |
-| **Ricrea ciò che manca** | ✅ | ❌ | ❌ |
-| **Ricrea e ripristina** | ✅ | ✅ | ❌ |
-| **Sostituisci il server** | ✅ | ✅ | ✅ |
+| **Ricrea ciò che manca** | Sì | No | No |
+| **Ricrea e ripristina** | Sì | Sì | No |
+| **Sostituisci il server** | Sì | Sì | Sì |
 
 Nel dubbio, tieni “**Ricrea e ripristina**”: non viene eliminato nulla.
 
@@ -158,7 +172,7 @@ Nell'anteprima, il menu “**Elementi**” permette di scegliere solo alcuni ruo
 | Il ruolo è sopra quello di RaidProtect | Alza il ruolo di RaidProtect, poi clicca su “**Aggiornare**”. |
 | Il ruolo è sopra il tuo | Chiedi al proprietario, o a un membro posto più in alto. |
 | RaidProtect non ha il permesso da ridare | Dallo al ruolo di RaidProtect. |
-| Un canale imposta “**Gestisci permessi**” | Dai il permesso “**Amministratore**” a RaidProtect: Discord lo richiede. |
+| Un canale imposta “**Gestire i permessi**” | Dai il permesso “**Amministratore**” a RaidProtect: Discord lo richiede. |
 | È il ruolo di un bot o dei boost | Niente: solo Discord può ricrearlo. |
 
 RaidProtect non elimina mai i propri ruoli, né il canale delle regole e quello degli aggiornamenti di un server community.
@@ -168,7 +182,7 @@ RaidProtect non elimina mai i propri ruoli, né il canale delle regole e quello 
 <details>
 <summary>L'anteprima parla di permessi pericolosi?</summary>
 
-Un ruolo sta per ricevere permessi sensibili, a volte anche **tutti i membri del server** (@everyone). Continua solo se sai da dove vengono.
+Un ruolo sta per ricevere permessi sensibili, a volte anche **tutti i membri del server** (`@everyone`). Continua solo se sai da dove vengono.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect non copia le immagini. Tornano finché Discord conserva il file orig
 
 </details>
 
-## ⏳ Durante l'operazione {#progress}
+## <BotIcon name="Activity" />Durante l'operazione {#progress}
 
 RaidProtect fa le modifiche una alla volta. Puoi chiudere il messaggio: tutto continua, e il riepilogo arriva nei [log di RaidProtect](./moderation.mdx#logs). Puoi anche annullare, ma ciò che è già stato fatto resta.
 
 <details>
 <summary>Perché non parte subito?</summary>
 
-Per ogni server gira una sola operazione alla volta, e una coda è condivisa tra tutti i server. Anche un server che ha già fatto molte modifiche in un'ora aspetta un po': la schermata indica l'orario di partenza, e tutto parte senza di te. I server [Premium](/it/premium) passano davanti e vanno più veloci.
+Una sola operazione alla volta gira per server, e una coda d'attesa è condivisa tra tutti i server. Anche un server che ha già fatto molte modifiche in un'ora aspetta un po': la schermata indica l'ora di partenza, e tutto parte senza di te. I server [Premium](/premium) passano avanti e vanno più veloci.
 
 </details>
 
 <details>
 <summary>Ci sono errori nel risultato?</summary>
 
-Il risultato indica il motivo di ogni errore. Correggi ciò che blocca, poi riavvia l'anteprima: mostra solo ciò che resta da fare.
+Il risultato indica il motivo di ogni errore. Correggi ciò che blocca, poi rilancia l'anteprima: mostra solo ciò che resta da fare.
 
 </details>
 
 ### Le tue impostazioni RaidProtect seguono {#rewire}
 
-Un canale dei log o un ruolo di jail eliminato, poi ricreato? RaidProtect usa la nuova versione, senza niente da impostare. Unica eccezione: se il canale del [captcha](./captcha.md) era sparito, riattiva il captcha in `/settings`.
+Un canale di log o un ruolo di jail eliminato, poi ricreato? RaidProtect usa la nuova versione, senza nulla da impostare. Unica eccezione: se il canale del [captcha](./captcha.md) era scomparso, riattiva il captcha in `/settings`.
 
-## 🔐 Chi può ripristinare? {#access}
+## <BotIcon name="Key" />Chi può ripristinare? {#access}
 
 Per impostazione predefinita, **solo il proprietario del server** può ripristinare, tornare indietro o eliminare un backup. Può autorizzare tutti gli amministratori in `/backup` > “**Chi può ripristinare**”.
 
@@ -211,6 +225,28 @@ Gli amministratori possono sempre creare un backup e vedere l'elenco delle modif
 Un account amministratore hackerato potrebbe sostituire tutto il server. Apri il ripristino solo se ti fidi di ogni amministratore.
 :::
 
-## 📜 Cronologia {#history}
+## <BotIcon name="AuditLogs" />Cronologia {#history}
 
-Il pulsante “**Cronologia**” di `/backup` mostra gli ultimi 10 ripristini e ritorni indietro: chi, quando e il risultato. I [log del server](./logs.md) annotano anche ogni backup creato o eliminato.
+Il pulsante “**Cronologia**” di `/backup` mostra gli ultimi 10 ripristini e ritorni indietro: chi, quando e il risultato. Anche i [log del server](./logs.md) registrano ogni backup creato o eliminato.
+
+## Domande frequenti {#faq}
+
+### Come recuperare un canale Discord eliminato?
+
+Usa `/backup` e apri il “**Backup automatico**”. Clicca su “**Vedi le modifiche**”, spunta l'eliminazione del canale, controlla l'anteprima, poi clicca su “**Torna indietro**”. Il canale viene ricreato con i suoi permessi, ma senza i suoi messaggi. Puoi tornare indietro fino a 2 giorni, 30 con il [Premium](/premium). Per impostazione predefinita, [solo il proprietario del server](#access) può farlo.
+
+### Si possono recuperare i messaggi di un canale Discord eliminato?
+
+No. Un backup contiene i canali, i ruoli, i permessi e le impostazioni del server, mai i messaggi. Un canale ricreato torna vuoto.
+
+### Come fare il backup del proprio server Discord?
+
+Usa `/backup`, clicca su “**Crea**”, dai un nome al backup, poi invia. Viene conservato finché non lo elimini. Inoltre, RaidProtect aggiorna un backup automatico ogni giorno, non appena hai aperto `/backup` una volta.
+
+### Cosa fare se un account dello staff è stato violato?
+
+Togli prima i permessi al membro, oppure bannalo. In `/backup`, apri poi il “**Backup automatico**” e filtra le modifiche su quel membro: puoi [annullare tutto ciò che ha cambiato](#undo-member) senza toccare il resto del server.
+
+### Il backup del server è gratuito?
+
+Sì. Hai diritto a 1 backup creato da te, oltre al backup automatico che arriva fino a 2 giorni indietro. Con il [Premium](/premium) passi a 5 backup e a 30 giorni, e le tue operazioni passano avanti nella coda d'attesa.

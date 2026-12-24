@@ -1,64 +1,81 @@
 ---
-title: Join lock
-description: "RaidProtects Join lock blockerar varaktigt nya medlemmar på din Discord-server, långt utöver Discords gräns på 24 timmar."
+title: "Stäng en Discord-server för nya medlemmar"
+sidebar_label: Join lock
+description: "Stäng din Discord-server för nya medlemmar så länge du vill med /joinlock, utan Discords gräns på 24 timmar."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : dold tills vidare */}
 
-Funktionen **Join lock** i RaidProtect stänger åtkomsten för nya medlemmar till servern tills du inaktiverar den. Den går därmed förbi Discords inbyggda begränsning, som bara tillåter den här blockeringen i 24 timmar via säkerhetsåtgärden ”Pausa inbjudningar”.
+Discord kan pausa nya inträden, men bara i 24 timmar: sedan måste du göra om det för hand. RaidProtects **Join lock** stänger din Discord-server för nya medlemmar tills du avaktiverar den.
 
-## 🚦 Användningsfall och rekommendationer {#recommendations}
+<InBrief>
 
-- **Privata och slutna servrar:** Join lock rekommenderas särskilt för servrar som ska förbli privata och inte vill ha några nya medlemmar (företagsservrar, små team, privata grupper).
-- **Personalservrar:** För servrar som är avsedda för moderations- eller administrationsteamet, där bara behöriga medlemmar ska ha åtkomst.
-- **Företagsservrar och yrkesservrar:** För organisationer som använder Discord internt och vill vara säkra på att bara nuvarande anställda kan komma åt servern.
-- **Communityn med begränsad storlek:** För servrar som har nått sin önskade maxstorlek och inte längre vill ta emot nya medlemmar, permanent.
+- <BotIcon name="Block" />**Vad den gör:** släpper inte in någon, under obegränsad tid.
+- <BotIcon name="Time" />**Som standard:** avaktiverad, den aktiveras bara för hand.
+- <BotIcon name="SupportsCommand" />**Kommandot:** `/joinlock`
 
-## ❓ Så fungerar Join lock {#working}
+</InBrief>
 
-Så länge Join lock är aktivt tillämpar RaidProtect på nya medlemmar den [åtgärd under raiden](./raid-mode.md#action) som du har valt för Auto RaidMode. Till skillnad från Discords inbyggda funktion, som måste förnyas manuellt var 24:e timme, varar blockeringen utan ingripande tills du inaktiverar den.
+## <BotIcon name="User" />När ska du stänga din server? {#recommendations}
 
-| Åtgärd under raiden | Effekt av Join lock |
-|---|---|
-| ”**Blockera inbjudningar**” (standard) | Serverns inbjudningar inaktiveras: ingen ny kommer in. |
-| ”**Kicka nyanlända**” ([Premium](/sv/premium)) | Varje ny medlem kickas och får ett direktmeddelande om att inträdet är stängt. |
-| ”**Skicka till captcha**” | Nya medlemmar **kan komma in efter att ha löst [captchan](./captcha.md)**: servern är alltså inte stängd. |
-| ”**Captcha fryst under raiden**” | Nya medlemmar väntar bakom captchan så länge Join lock är aktivt. |
+- **Privat server:** en privat grupp eller ett litet team som inte väntar sig några nya medlemmar.
+- **Personalserver:** bara de redan godkända medlemmarna i moderations- eller administrationsteamet ska ha åtkomst.
+- **Företagsserver:** ni använder Discord internt och bara nuvarande anställda ska komma åt servern.
+- **Community med begränsad storlek:** servern har nått den storlek ni ville ha.
+
+För att stoppa en våg av konton i några minuter eller timmar, använd i stället [raidläget](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Hur fungerar det? {#working}
+
+Join lock tillämpar på de nyanlända den [åtgärd under raiden](./raid-mode.md#action) som du har valt för Auto RaidMode. Det är alltså den åtgärden som avgör om servern verkligen är stängd:
+
+| Åtgärd under raiden | Vad som händer med nya medlemmar | Servern stängd? |
+|---|---|---|
+| ”**Blockera inbjudningar**” (standard) | Serverns inbjudningar är avstängda, ingen kommer in. | Ja |
+| ”**Kicka nyanlända**” <PremiumTag /> | Varje nyanländ kickas och får ett DM som talar om att inträdena är stängda. | Ja |
+| ”**Captcha fryst under raiden**” | De nyanlända väntar bakom captchan så länge Join lock är aktiv. | Ja |
+| ”**Skicka till captcha**” | De nyanlända **kommer in efter att ha löst [captchan](./captcha.md)**. | Nej |
+
+De medlemmar som redan finns ser ingen skillnad. [Välkomstmeddelandet](./onboarding.md#welcome-message) pausas så länge Join lock är aktiv.
 
 :::warning
-För en server som verkligen ska förbli stängd väljer du ”**Blockera inbjudningar**”, ”**Kicka nyanlända**” eller ”**Captcha fryst under raiden**”. Med ”**Skicka till captcha**” nöjer sig Join lock med att kräva captchan av nya medlemmar.
-:::
-:::info
-Medlemmar som redan finns på servern förblir aktiva och kan fortsätta använda servern som vanligt. [Välkomstmeddelandet](./onboarding.md#welcome-message) tystnar så länge Join lock är aktivt.
-:::
-:::warning
-Med åtgärden ”**Blockera inbjudningar**” är Discords Community-funktioner nödvändiga för Join lock. [Följ vår guide för att kontrollera att Community är aktiverat på din server.](../guides/community.md) De andra åtgärderna fungerar utan Community.
+”**Blockera inbjudningar**” kräver Discords communityfunktioner. [Kontrollera att Community är aktiverat på din server.](../guides/community.md) De andra åtgärderna fungerar utan.
 :::
 
-## 🚩 Konfigurera Join lock {#config}
+## <BotIcon name="Settings" />Aktivera eller avaktivera Join lock {#config}
 
-Använd kommandot: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Utan alternativ visar kommandot status för Join lock med en knapp ”**Aktivera**” eller ”**Inaktivera**”.
-- Ersätt `[status]` med **True** för att aktivera det eller **False** för att inaktivera det direkt.
+- **Utan alternativ** visar kommandot Join locks status, med en knapp ”**Aktivera**” eller ”**Avaktivera**”.
+- **`[status]`**: `True` för att aktivera den, `False` för att avaktivera den direkt.
 
 ![Skärmbild av kommandot /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Kommandot kräver behörigheten **Hantera server**, och ett meddelande skickas till loggkanalen vid varje ändring av status.
+Ett meddelande läggs upp i loggkanalen vid varje ändring av läget. Kommandot kan också [användas med prefix](../guides/prefix.md).
+
+För att ändra vad som händer med nya medlemmar: <SettingsPath to={['Ankomster', 'Auto RaidMode', 'Åtgärd under raiden']} />
 
 :::info
-Kommandot `joinlock` kan [användas med prefix](../guides/prefix.md). Så länge Join lock är aktivt är [kommandot `/raidmode`](./raid-mode.md#enable) inte tillgängligt: inaktivera Join lock först.
+Så länge Join lock är aktiv är [kommandot `/raidmode`](./raid-mode.md#enable) otillgängligt: avaktivera först Join lock.
 :::
 
 ## Vanliga frågor {#faq}
 
-### Vad är skillnaden mot RaidMode?
+### Hur hindrar jag nya medlemmar från att gå med i en Discord-server?
 
-[RaidMode](./raid-mode.md) är tillfälligt (högst 24 timmar) och kan aktiveras av sig självt under en våg. Join lock aktiveras manuellt och ligger kvar tills du inaktiverar det.
+Kör `/joinlock` och klicka på ”**Aktivera**”. Som standard är serverns inbjudningar avstängda och ingen kan längre komma in. Behörigheten ”**Hantera server**” krävs.
 
-### Måste Discord Community vara aktiverat?
+### Hur länge kan man stänga en Discord-server?
+
+Så länge du vill. Discords säkerhetsåtgärd upphör efter 24 timmar; Join lock förblir aktiv tills du avaktiverar den, utan att något behöver förnyas.
+
+### Vad är skillnaden mot raidläget?
+
+[Raidläget](./raid-mode.md) är tillfälligt (högst 24 timmar) och kan aktiveras av sig självt under en våg. Join lock aktiveras för hand och ligger kvar tills du avaktiverar den.
+
+### Måste jag aktivera Discord Community?
 
 Bara om åtgärden under raiden i Auto RaidMode är ”**Blockera inbjudningar**”. Med de andra åtgärderna fungerar Join lock utan Community.
 

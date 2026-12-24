@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.18.0 Kademeli yaptırım (24.12.2026) {#3-18-0}
+
+Advent takviminin 24. gününde RaidProtect, bir üyenin yaptırımları biriktiğinde bir sonrakini uyguluyor.
+
+- [Kademeli yaptırım](./features/sanctions.mdx#escalation): 3. uyarıda bir saatlik timeout, 5. uyarıda bir günlük timeout. Hazır kademeler `/settings` > Moderasyon > Moderasyon politikaları yolunda sizi bekliyor. Varsayılan olarak kapalıdır.
+- [Her kademe için](./features/sanctions.mdx#escalation-steps) sayılacak yaptırımı (uyarı, timeout, mute veya jail), ulaşılacak sayıyı ve uygulanacak yaptırımı seçin. En fazla 3 kademe.
+- [Sayılan yaptırımlar](./features/sanctions.mdx#escalation-counted): ekibinizin, RaidProtect'in ve AutoMod'un yaptırımları, varsayılan olarak son 30 gün içinde (7 gün ile 1 yıl arası). Kaldırılan bir yaptırım sayılmaz.
+- Log, ulaşılan kademeyi ve buna yol açan yaptırımları gösterir.
+- [10 kademe](./features/sanctions.mdx#escalation-limits), her biri 1 gün ile 2 yıl arasında kendi sayım süresiyle <span className="badge-premium">Premium</span>
+- [Bağlantıları engelleme](./features/automod.md#links-gifs): kural Tenor, Klipy, Giphy ve Imgur GIF'lerine izin verir. Bir siteyi engellemek için işaretini kaldırın.
+- [Mute](./features/sanctions.mdx#mute-threshold): sunucunuzda bir Mute rolü varsa, otomatik korumaların uzun timeout'ları da moderatörlerinizinkiler gibi bu rol üzerinden uygulanır (varsayılan olarak 1 saatin üzerinde).
+- Yaptırımlar, yedekler ve loglarla ilgili düzeltmeler.
+
 ## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
 
 Advent takviminin 23. gününde RaidProtect, sunucunuzun otomatik bir yedeğini tutuyor ve belirli değişiklikleri geri alabiliyor.
@@ -217,7 +230,7 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
   - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
 - **6. gün (06.12), bilgi kartları**:
   - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür. <SuggestionLink id="224" />
-  - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
+  - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), `@everyone`'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
   - Yeni [`/emojis info`](./features/utilities.mdx#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
   - Yeni [`/emojis roles`](./features/utilities.mdx#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
 - **5. gün (05.12), captcha**:
@@ -225,7 +238,7 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
   - [Activity'de](./features/captcha.md#activity) yeni sınav: parmağınızı kaldırmadan noktaları sırayla birleştirin.
   - Captcha saldırılara karşı daha dayanıklı ve bir başarının logu geçilen sınavı ve harcanan süreyi belirtir.
   - Captcha mesajı silinmişse otomatik olarak yeniden gönderilir.
-  - Düzeltme: @everyone artık ne gelişte ne de botlara [otomatik rol](./features/onboarding.md#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
+  - Düzeltme: `@everyone` artık ne gelişte ne de botlara [otomatik rol](./features/onboarding.md#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
 - **4. gün (04.12), karşılama mesajının yenilenmesi**:
   - Yeni [Görünüm](./features/onboarding.md#welcome-look) penceresi: mesaj embed olarak veya Discord'un yeni düzeninde, ve karşılama kartının arka planı (RaidProtect gradyanı, düz açık veya koyu ya da **Premium** ile istediğiniz bir renk).
   - Her katılımda rastgele seçilen [birden fazla karşılama metni](./features/onboarding.md#welcome-text): 2 veya **Premium** ile 4.
@@ -262,7 +275,7 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
 
 <ExperimentCard title="Identity Update">
 
-Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir. İçeriği hâlâ değişebilir.
+**Identity Update**, <PremiumTag /> sunuculara özel bir denemedir. İçeriği hâlâ değişebilir.
 
 </ExperimentCard>
 

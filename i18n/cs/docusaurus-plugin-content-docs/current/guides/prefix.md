@@ -1,53 +1,67 @@
 ---
-title: Příkazy ve zprávách
-description: "Zapněte příkazy ve zprávách RaidProtectu jako doplněk slash příkazů, zvolte jejich prefix a uplatněte na ně oprávnění z Discordu."
+title: "Příkazy s prefixem na Discordu"
+sidebar_label: Příkazy ve zprávách
+description: "Napište ?ban nebo ?mute do kanálu Discordu: zapněte příkazy s prefixem v RaidProtectu, zvolte prefix a nastavte oprávnění."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-## Prefix vypnutý (výchozí) {#disabled}
+Radši napíšete `?ban` do kanálu, než vyplňovat slash příkaz? RaidProtect na Discordu přijímá i příkazy s prefixem, které se v jeho nastavení nazývají **příkazy ve zprávách**.
 
-RaidProtect ve výchozím stavu používá jen slash příkazy (`/`). To zaručuje intuitivní používání v souladu se standardy Discordu.
+<Anchor id="disabled" />Ve výchozím stavu jsou vypnuté a fungují jen slash příkazy (`/`). Ty zůstávají dostupné i s prefixem.
 
-## Příkazy ve zprávách (volitelné) {#activated}
-
-Pokud některé příkazy raději píšete do zprávy, zvolte prefix, například `?`. Tyto příkazy pak lze s ním používat:
-
-- [`?raidmode`](../features/raid-mode.md) a [`?joinlock`](../features/join-lock.mdx)
-- [`?ban`](../features/moderation.mdx#ban), [`?tempban`](../features/moderation.mdx#tempban), [`?softban`](../features/moderation.mdx#softban) a [`?unban`](../features/moderation.mdx#unban)
-- [`?kick`](../features/moderation.mdx#kick)
-- [`?mute` | `?timeout` | `?tempmute`](../features/moderation.mdx#timeout) a [`?unmute` | `?untimeout` | `?untempmute`](../features/moderation.mdx#untimeout)
-- [`?jail`](../features/moderation.mdx#jail), [`?tempjail`](../features/moderation.mdx#tempjail) a [`?unjail`](../features/moderation.mdx#unjail)
-- [`?warn`](../features/moderation.mdx#warn)
-- [`?slowmode` | `?slow`](../features/moderation.mdx#slowmode)
-- [`?lock`](../features/channel-lock.md#lock) a [`?unlock`](../features/channel-lock.md#unlock)
-- [`?clear` | `?clean`](../features/moderation.mdx#clear)
-- [`?nick` | `?nickname` | `?rename` | `?setnick`](../features/moderation.mdx#nick)
-- [`?userinfo` | `?ui`](../features/utilities.mdx#userinfo), [`?serverinfo` | `?ginfo`](../features/utilities.mdx#serverinfo) a [`?inviteinfo` | `?ii`](../features/utilities.mdx#inviteinfo)
-
-## 💬 Volba prefixu {#config}
+## <BotIcon name="Settings" />Výběr prefixu {#config}
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Na záložce „**Obecné**“ klikněte na „**Upravit**“ vedle položky „**Příkazy ve zprávách**“.
-3. Vyberte prefix ze seznamu (`?`, `!`, `>` nebo `$`) nebo zadejte vlastní v poli „**Vlastní prefix**“ (nejvýše tři znaky, má přednost před seznamem). Zvolte „**Vypnuto**“, chcete-li příkazy ve zprávách vypnout.
+3. Vyberte prefix ze seznamu (`?`, `!`, `>` nebo `$`) nebo napište vlastní do pole „**Vlastní prefix**“ (nejvýše tři znaky, má přednost před seznamem).
 4. Zaškrtněte „**Smazat po zadání**“, pokud chcete, aby RaidProtect smazal zprávu obsahující příkaz, jakmile ji přečte.
+
+Chcete-li příkazy ve zprávách vypnout, zvolte ve stejném seznamu „**Vypnuto**“.
 
 <SettingsModal name="prefix" />
 
-:::note
-Slash příkazy (`/`) zůstávají dostupné i s prefixem.
-Vyhněte se prefixům, které už používají jiní boti, abyste předešli konfliktům příkazů.
+:::tip
+Nepoužívejte prefix, který už používá jiný bot na vašem serveru: jejich příkazy by se dostaly do konfliktu.
 :::
 
-## 🔒 Uplatnění oprávnění příkazů {#permissions}
+## <BotIcon name="SupportsCommand" />Příkazy dostupné s prefixem {#activated}
 
-Oprávnění příkazů RaidProtectu se nastavují v Discordu: **Nastavení serveru → Integrace → RaidProtect**. Můžete tam každý příkaz povolit nebo zakázat podle role, člena nebo kanálu. Discord je uplatňuje jen na slash příkazy.
+Tabulka používá prefix `?`: nahraďte ho svým. [Pravidla zápisu](../commands.mdx#prefix) (pořadí možností, doba, důvod) najdete v seznamu příkazů.
 
-Aby se uplatnila i na příkazy ve zprávách a na sankce nabízené v nabídce „**Sankcionovat**“ (kliknutí pravým tlačítkem na člena):
+| Příkaz | Další názvy |
+|---|---|
+| [`?raidmode`](../features/raid-mode.md) | |
+| [`?joinlock`](../features/join-lock.mdx) | |
+| [`?ban`](../features/moderation.mdx#ban) | |
+| [`?tempban`](../features/moderation.mdx#tempban) | |
+| [`?softban`](../features/moderation.mdx#softban) | |
+| [`?unban`](../features/moderation.mdx#unban) | |
+| [`?kick`](../features/moderation.mdx#kick) | |
+| [`?mute`](../features/moderation.mdx#timeout) | `?timeout`, `?tempmute` |
+| [`?unmute`](../features/moderation.mdx#untimeout) | `?untimeout`, `?untempmute` |
+| [`?jail`](../features/moderation.mdx#jail) | |
+| [`?tempjail`](../features/moderation.mdx#tempjail) | |
+| [`?unjail`](../features/moderation.mdx#unjail) | |
+| [`?warn`](../features/moderation.mdx#warn) | |
+| [`?slowmode`](../features/moderation.mdx#slowmode) | `?slow` |
+| [`?lock`](../features/channel-lock.md#lock) | |
+| [`?unlock`](../features/channel-lock.md#unlock) | |
+| [`?clear`](../features/moderation.mdx#clear) | `?clean` |
+| [`?nick`](../features/moderation.mdx#nick) | `?nickname`, `?rename`, `?setnick` |
+| [`?userinfo`](../features/utilities.mdx#userinfo) | `?ui` |
+| [`?serverinfo`](../features/utilities.mdx#serverinfo) | `?ginfo` |
+| [`?inviteinfo`](../features/utilities.mdx#inviteinfo) | `?ii` |
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Na záložce „**Obecné**“ klikněte na „**Upravit**“ vedle položky „**Oprávnění**“.
-3. Zaškrtněte „**Uplatnit oprávnění z integrací**“.
+## <BotIcon name="Key" />Uplatnění oprávnění příkazů {#permissions}
+
+V Discordu vám **Nastavení serveru → Integrace → RaidProtect** umožňuje povolit nebo zakázat každý příkaz podle role, člena nebo kanálu. Discord však tato oprávnění uplatňuje jen na slash příkazy.
+
+Možnost v RaidProtectu je rozšiřuje na příkazy ve zprávách a na sankce z nabídky „**Sankcionovat**“ (pravé tlačítko na členovi):
+
+<SettingsPath to={['Obecné', 'Oprávnění']} />
+
+Klikněte na „**Upravit**“ a zaškrtněte „**Uplatnit oprávnění z integrací**“.
 
 <SettingsModal name="permissions" />
 
@@ -56,3 +70,17 @@ Aby se uplatnila i na příkazy ve zprávách a na sankce nabízené v nabíd
 :::warning
 Nabídka **Integrace** v Discordu je dostupná jen v aplikaci pro počítač a na webu, ne na mobilu.
 :::
+
+## Časté otázky {#faq}
+
+### Jak napsat příkaz s prefixem na Discordu?
+
+Napište prefix, název příkazu a pak jeho možnosti ve správném pořadí, bez jejich názvů. Například `?warn @člen znovu jsi porušil pravidlo 3 serveru`: vše za členem se stane důvodem.
+
+### Jaký je rozdíl mezi slash příkazem a příkazem s prefixem?
+
+U slash příkazu vám Discord nabídne každou možnost v rozhraní: nemusíte si nic pamatovat. Příkaz s prefixem se píše do běžné zprávy: musíte znát syntaxi, ale na klávesnici je rychlejší.
+
+### Fungují s prefixem všechny příkazy RaidProtectu?
+
+Ne, jen ty z [tabulky výše](#activated). Ostatní, například `/sanctions`, `/modview`, `/snipe` nebo `/audit`, se používají jen jako slash příkazy.

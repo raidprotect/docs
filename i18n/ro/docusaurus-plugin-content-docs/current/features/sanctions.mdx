@@ -1,6 +1,7 @@
 ---
-title: Istoricul sancțiunilor
-description: "Istoricul sancțiunilor RaidProtect reunește toate acțiunile tale de moderare într-o bază de date care poate fi consultată și modificată, pentru o urmărire clară."
+title: "Istoricul sancțiunilor Discord: cazier și escaladare"
+sidebar_label: Istoricul sancțiunilor
+description: "Găsește toate sancțiunile serverului tău Discord: cine, când, de ce. Căutare, modificare, statistici și escaladare automată a sancțiunilor."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -11,50 +12,70 @@ import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctio
 
 import Icon from "@site/src/components/Icon";
 
-Istoricul sancțiunilor RaidProtect îți permite să urmărești și să gestionezi toate [sancțiunile](/ro/learn/discord-sanctions) aplicate pe serverul tău. Acest sistem reunește toate acțiunile de moderare într-o bază de date care poate fi consultată și modificată, ceea ce ușurează munca echipei tale de moderare.
+Un membru a mai fost avertizat? De cine și din ce motiv? **Istoricul sancțiunilor** din RaidProtect păstrează urma tuturor [sancțiunilor](/learn/discord-sanctions) aplicate pe serverul tău Discord. Echipa ta de moderare poate consulta cazierul unui membru, poate corecta o sancțiune și poate lăsa [escaladarea](#escalation) să sancționeze mai aspru recidivele.
 
-## ❓ Cum funcționează istoricul {#working}
+<InBrief>
 
-Istoricul sancțiunilor înregistrează automat toate acțiunile de moderare efectuate pe serverul tău:
+- <BotIcon name="Sanctions" />**La ce folosește:** afli cine a fost sancționat, când, de cine și de ce.
+- <BotIcon name="Time" />**Implicit:** toate sancțiunile sunt înregistrate. Escaladarea și accesul membrilor la propriile sancțiuni sunt dezactivate.
+- <BotIcon name="Settings" />**Unde se reglează:** <SettingsPath to={['Moderare', 'Sancțiuni']} />
 
-- **Sancțiuni manuale**: toate [comenzile de moderare](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) sunt înregistrate în istoric.
-- **Sancțiuni automate**: sancțiunile aplicate de modulele noastre de protecție ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) sunt și ele adăugate în istoric.
-- **Ban-uri, excluderi și timeout-uri**: sancțiunile aplicate fără să treacă prin RaidProtect sunt adăugate în istoric.
-- **AutoMod de la Discord**: timeout-urile date de AutoMod de la Discord sunt înregistrate. Fiecare mesaj blocat de o regulă AutoMod creează și un **avertisment** pe numele „**Discord Automod**”, silențios (fără mesaj privat), cu excepția cazului în care regula aplică deja un timeout. Avertismentul nu se dă nici atunci când membrul primește o sancțiune mai grea (timeout, mute, jail, excludere, softban, ban, carantină) în cele 10 secunde din jurul blocării, de exemplu din partea [HoneyPot](./honeypot.md) sau a [anti-spam](./anti-spam.mdx) pentru același mesaj. Motivul lui numește regula AutoMod declanșată și citează fragmentul blocat. Acest avertisment este activat implicit și se dezactivează din „**Opțiuni de sincronizare**”: rulează [comanda `/settings`](../setup.md#settings), fila „**Moderare**”, „**Sancțiuni**”, „**Modifică**”, apoi debifează „**Avertizează autorul mesajului blocat**”.
-- **Notificările sancțiunilor**: membrii sancționați primesc un mesaj privat care îi informează despre sancțiune și motivul ei. Botul trimite și o confirmare de primire detaliată, care arată starea trimiterii: **primit**, **mesaje private blocate**, **expirat** sau **silențios** (când se folosește opțiunea `[--silent]`). Pentru kick, softban și ban-urile temporare, acest mesaj conține și un **buton cu o invitație pe server**, ca membrul să poată reveni după încheierea sancțiunii.
+</InBrief>
 
-:::info
-Toate sancțiunile înregistrate conțin: utilizatorul sancționat, moderatorul responsabil, motivul (până la 512 caractere), data și ora, tipul sancțiunii și dacă utilizatorul a fost anunțat.
-:::
+## <BotIcon name="AuditLogs" />Cum funcționează istoricul {#working}
 
-## 🔍 Caută sancțiuni {#search}
+RaidProtect înregistrează automat acțiunile de moderare făcute pe serverul tău, fie că trec prin el sau nu:
 
-Comanda `/sanctions search` îți permite să cauți sancțiuni în istoric după diverse criterii.
+- **Sancțiuni manuale**: toate [comenzile de moderare](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`...).
+- **Sancțiuni automate**: cele ale modulelor noastre de protecție ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)...).
+- **Sancțiuni date fără RaidProtect**: banurile, excluderile și timeout-urile aplicate pe altă cale.
+- **AutoMod de la Discord**: timeout-urile pe care le pune și un [avertisment pentru fiecare mesaj blocat](#automod-warn).
 
-Folosește comanda: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Fiecare sancțiune înregistrată conține utilizatorul sancționat, moderatorul responsabil, tipul sancțiunii, motivul (până la 512 de caractere), data și ora, și dacă utilizatorul a fost anunțat.
 
-- `[user]`: caută toate sancțiunile unui utilizator anume. Dacă acest cont face parte dintr-un grup de [conturi duble](./alt-accounts.md), apar și sancțiunile conturilor legate.
-- `[moderator]`: caută toate sancțiunile aplicate de un anumit moderator.
-- `[type]`: filtrează după tipul sancțiunii (Ban, Unban, Excludere, Jail, Eliberare din jail, Carantină, Timeout, Untimeout, Mute, Unmute, Avertisment, Retrimitere la captcha).
-- `[reason]`: găsește o sancțiune după un cuvânt sau un fragment din motivul ei.
-- `[date]`: filtrează după data sancțiunii.
-- `[status]`: filtrează după starea sancțiunii (Activă, Expirată, Anulată).
-- `[moderator_type]`: filtrează după tipul moderatorului (Acțiuni umane, Acțiuni automate, Acțiuni RaidProtect, Acțiuni Discord, Anti-spam, Expirare, Anti-fraudă, HoneyPot, Discord Automod, Expirare Discord).
+### Mesaj privat către membrul sancționat {#notifications}
+
+Membrul sancționat primește un mesaj privat cu sancțiunea și motivul ei. Pentru excluderi, softbanuri și banuri temporare, acest mesaj conține și un **buton cu o invitație pe server**, ca membrul să poată reveni după încheierea sancțiunii.
+
+RaidProtect confirmă apoi starea acestei trimiteri: **primit**, **mesaje private închise**, **expirat** sau **silențios** (cu opțiunea `[--silent]`).
+
+### Mesaje blocate de AutoMod de la Discord {#automod-warn}
+
+Fiecare mesaj blocat de o regulă AutoMod creează un **avertisment** pe numele „**Discord Automod**”. Este silențios (niciun mesaj privat). Motivul lui numește regula declanșată și citează pasajul blocat.
+
+Avertismentul nu se dă:
+
+- dacă regula aplică deja un timeout;
+- dacă membrul primește o sancțiune mai grea (timeout, mute, jail, excludere, softban, ban, carantină) în cele 10 secunde din jurul blocării, de exemplu din partea [HoneyPot](./honeypot.md) sau a [anti-spamului](./anti-spam.mdx) pentru același mesaj.
+
+Această setare este activată implicit. Pentru a o opri, apasă „**Modifică**”, apoi debifează „**Avertizează autorul mesajului blocat**”:
+
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Opțiuni de sincronizare']} />
+
+## <BotIcon name="Search" />Caută sancțiuni {#search}
+
+`/sanctions search` găsește sancțiuni în istoric. Poți combina mai multe criterii, de exemplu toate banurile date de un anumit moderator.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: toate sancțiunile unui utilizator. Dacă acest cont face parte dintr-un grup de [conturi duble](./alt-accounts.md), apar și sancțiunile conturilor legate.
+- `[moderator]`: toate sancțiunile aplicate de un moderator.
+- `[type]`: tipul sancțiunii (Ban, Unban, Excludere, Jail, Eliberare din jail, Carantină, Timeout, Untimeout, Mute, Unmute, Avertisment, Retrimitere la captcha).
+- `[reason]`: un cuvânt sau un pasaj din motiv.
+- `[date]`: data sancțiunii.
+- `[status]`: [starea](#status) sancțiunii (Activă, Expirată, Anulată).
+- `[moderator_type]`: cine a sancționat (Acțiuni umane, Acțiuni automate, Acțiuni RaidProtect, Acțiuni Discord, Anti-spam, Expirare, Anti-fraudă, HoneyPot, Escaladare, Discord Automod, Discord Expiration).
 - `[public]`: [publică rezultatele în canal](#public) în loc să le păstrezi doar pentru tine.
 
 ![Captură de ecran a căutării sancțiunilor](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Poți combina mai multe criterii ca să îți rafinezi căutarea. De exemplu, poți căuta toate ban-urile date de un anumit moderator.
-:::
+## <BotIcon name="Info" />Consultă o sancțiune {#info}
 
-## ℹ️ Consultă o sancțiune {#info}
+`/sanctions info` afișează toate detaliile unei sancțiuni.
 
-Comanda `/sanctions info` îți permite să obții informații detaliate despre o sancțiune anume.
+<Command name="/sanctions info (id) [public]" />
 
-Folosește comanda: ```/sanctions info (id) [public]```
-
-Înlocuiește `(id)` cu identificatorul sancțiunii pe care vrei să o consulți. Adaugă `[public]` ca să [publici fișa în canal](#public).
+Înlocuiește `(id)` cu ID-ul sancțiunii. Adaugă `[public]` pentru a [publica fișa în canal](#public).
 
 ![Captură de ecran cu informațiile unei sancțiuni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ Meniul „...” de lângă titlul fișei cuprinde „**Modifică**”, „**Tra
 - Acțiunea apare doar pentru membrii care au permisiunile **Interzice accesul membrilor** și **Pune membri în timeout**, precum și pentru proprietarul serverului.
 - Este nevoie de un [rol de jail](#jail) configurat, plasat sub rolul RaidProtect. RaidProtect are nevoie de permisiunile **Interzice accesul membrilor** și **Gestionează rolurile**.
 
-## 📢 Distribuie un răspuns echipei {#public}
+## <BotIcon name="ChannelText" />Partajează un răspuns cu echipa {#public}
 
 Răspunsurile comenzilor `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) și [`/modview`](./moderation.mdx#modview) sunt vizibile doar pentru tine. Ca întreaga echipă să vadă același mesaj, publică-le în canal:
 
 - cu opțiunea `public` a comenzii: răspunsul apare direct în canal;
 - sau cu butonul „**Fă public**” al răspunsului. La `/modview` se deschide mai întâi o fereastră de confirmare, apoi copia ta privată este ștearsă.
 
+:::warning
 Răspunsul publicat este complet, nimic nu este ascuns. Pe o fișă `/modview`, nota internă, conturile legate și ultimul mesaj șters al membrului devin vizibile pentru tot canalul: public-o într-un canal rezervat echipei.
+:::
 
-Pe mesajul publicat, doar persoana care a rulat comanda poate folosi butoanele, atât timp cât mai poate rula comanda: permisiunile ei sunt reverificate la fiecare clic. O excepție pe o fișă [`/modview`](./moderation.mdx#modview) publicată: butoanele „**Vezi toate sancțiunile**” și „**Notă**” sunt deschise și membrilor care pot rula `/sanctions` sau `/note`.
+Doar persoana care a lansat comanda poate folosi butoanele mesajului publicat, atât timp cât mai poate lansa comanda: permisiunile ei sunt reverificate la fiecare clic. O excepție pe o fișă [`/modview`](./moderation.mdx#modview) publicată: butoanele „**Vezi toate sancțiunile**” și „**Notă**” se deschid și membrilor care pot lansa `/sanctions` sau `/note`.
+
+RaidProtect are nevoie de permisiunea **Trimite mesaje** în canal (**Trimite mesaje în fire** într-un fir). Fără ea, răspunsul rămâne privat, cu un avertisment care numește permisiunea lipsă.
 
 Un motiv prea lung pentru a încăpea în butoanele răspunsului (mai ales cu emoji compuse) este refuzat cu un mesaj.
 
-:::info
-RaidProtect are nevoie de permisiunea **Trimite mesaje** în canal (**Trimite mesaje în fire** într-un fir). Fără ea, răspunsul rămâne privat, cu un avertisment care numește permisiunea lipsă.
-:::
+## <BotIcon name="TrendingUp" />Statistici ale sancțiunilor {#stats}
 
-## 📈 Statistici despre sancțiuni {#stats}
+`/sanctions stats` face bilanțul sancțiunilor serverului tău pe o perioadă.
 
-Comanda `/sanctions stats` face bilanțul sancțiunilor serverului tău pe o perioadă.
-
-Folosește comanda: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: ultimele 7, 14, 30 *(implicit)* sau 90 de zile, ori ultimele 12 luni. Un selector de sub statistici îți permite să o schimbi.
 - `[moderator]`: doar sancțiunile date de acest moderator.
@@ -110,39 +131,49 @@ Acolo găsești:
 
 Ultimele 7 zile rămân mereu accesibile, indiferent de numărul de sancțiuni: ajung ca să urmărești un raid în desfășurare. Peste 100.000 de sancțiuni, alege o perioadă mai scurtă.
 
-## ✏️ Modifică o sancțiune {#edit}
+## <BotIcon name="Custom" />Modifică o sancțiune {#edit}
 
-Comanda `/sanctions edit` îți permite să modifici motivul sau durata unei sancțiuni existente, util pentru a corecta o greșeală sau a adăuga detalii.
+`/sanctions edit` schimbă motivul sau durata unei sancțiuni, pentru a corecta o greșeală sau a adăuga detalii.
 
-Folosește comanda: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-Înlocuiește `(id)` cu identificatorul sancțiunii de modificat, `[reason]` cu noul motiv (maximum 512 caractere) și `[duration]` cu noua durată (ex.: `1d 2h`).
+- `(id)`: ID-ul sancțiunii de modificat.
+- `[reason]`: noul motiv, cel mult 512 de caractere.
+- `[duration]`: noua durată, de exemplu `1d 2h`.
 
 ![Captură de ecran a modificării unei sancțiuni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-Modificarea unei sancțiuni actualizează înregistrarea din istoric, dar nu schimbă sancțiunea aplicată pe Discord (de exemplu, un utilizator cu ban rămâne cu ban).
+Modificarea actualizează istoricul, dar nu schimbă sancțiunea aplicată pe Discord. De exemplu, un utilizator cu ban va rămâne cu ban.
 :::
 
-## 🗑️ Șterge o sancțiune {#delete}
+## <BotIcon name="Trash" />Șterge o sancțiune {#delete}
 
-Comanda `/sanctions delete` îți permite să ștergi o sancțiune din istoric. Această acțiune este ireversibilă.
+O sancțiune dată din greșeală sau de ridicat înainte de final? `/sanctions delete` deschide o fereastră în care alegi:
 
-Folosește comanda: ```/sanctions delete (id) [reason]```
+- „**Anulează**” ridică sancțiunea și o păstrează în istoric, marcată ca anulată;
+- „**Anulează și șterge**” o ridică și o șterge din istoric;
+- „**Șterge**” o șterge din istoric fără să o ridice.
 
-Înlocuiește `(id)` cu identificatorul sancțiunii de șters. Parametrul `[reason]` îți permite să **justifici ștergerea**, care va fi înregistrată în loguri.
+O sancțiune ștearsă nu mai poate fi recuperată.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Înlocuiește `(id)` cu ID-ul sancțiunii. `[reason]` **justifică ștergerea** și va fi înregistrat în loguri.
 
 ![Captură de ecran a ștergerii unei sancțiuni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Golește un cazier {#clear}
+## <BotIcon name="Backup" />Golește un cazier {#clear}
 
-Comanda `/sanctions clear` șterge dintr-odată istoricul sancțiunilor unui membru sau pe cel al întregului server.
+`/sanctions clear` șterge dintr-odată istoricul sancțiunilor unui membru sau pe cel al întregului server.
 
-Folosește comanda: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: membrul al cărui cazier îl golești. Dacă îl lași gol, se golește cazierul **întregului server**.
 - `[reason]`: motivul ștergerii, înregistrat în loguri.
 - `[type]`, `[moderator]`, `[moderator_type]` și `[status]`: golește doar sancțiunile care corespund, cu aceleași filtre ca la [`/sanctions search`](#search). Filtrele alese sunt reamintite în previzualizare și în log.
+
+Golirea cazierului unui membru necesită permisiunea **Gestionează serverul**.
 
 Înainte de orice ștergere, o previzualizare arată numărul de sancțiuni șterse pe tipuri. Confirmă cu „**Șterge**” sau lasă cazierul așa cum este.
 
@@ -152,36 +183,30 @@ Golirea unui cazier șterge doar istoricul, nimic nu este ridicat pe Discord:
 - timeout-urile sunt șterse din istoric: Discord le ridică singur când se termină;
 - raportările și notele nu sunt afectate.
 
-Golirea cazierului unui membru necesită permisiunea **Gestionează serverul**.
-
 :::warning
 Golirea cazierului **întregului server** este rezervată **proprietarului serverului**, se poate face o dată la 24 de ore și este definitivă. Pentru confirmare, proprietarul rescrie numele serverului într-o fereastră.
 :::
 
-## Stările sancțiunilor {#status}
+## <BotIcon name="Success" />Stările sancțiunilor {#status}
 
-Sancțiunile pot avea mai multe stări:
-
-| **Stare**     | **Emoji**                                                                                                                   | **Semnificații**                                          |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Activă`      | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | Sancțiunea este în curs.                                  |
-| `Expirată`    | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Sancțiunea a expirat.                                     |
-| `Anulată`     | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Sancțiunea a fost anulată de un moderator.                |
-| `Eșuată`      | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Sancțiunea a eșuat (lipsă de permisiuni).                 |
+| **Stare** | **Pictogramă** | **Semnificație** |
+| --- | --- | --- |
+| `Activă` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Sancțiunea este în curs. |
+| `Expirată` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Sancțiunea a expirat. |
+| `Anulată` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Sancțiunea a fost anulată de un moderator. |
+| `Eșuată` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Sancțiunea a eșuat (lipsa permisiunilor). |
 
 ### Gestionarea dublurilor {#duplicates}
 
-Când se găsește o sancțiune activă și anterioară, poți:
+Dacă membrul are deja o sancțiune activă când îl sancționezi, poți:
 
-- să **Îmbini** cele două sancțiuni: duratele se vor aduna, dacă este posibil, iar motivele vor fi concatenate.
+- să **Îmbini** cele două sancțiuni: duratele se adună, dacă este posibil, iar motivele se pun cap la cap;
 - să **Anulezi** sancțiunea activă și să creezi o sancțiune nouă.
-- să **Suprascrii** sancțiunea activă cu informațiile sancțiunii introduse.
+- să **Suprascrii** sancțiunea activă cu informațiile celei noi.
 
 ![Captură de ecran a gestionării stărilor sancțiunilor](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ Configurarea sancțiunilor {#config}
-
-Toate setările sancțiunilor se găsesc pe același ecran. Comutatoarele sunt grupate acolo în două rânduri, fiecare reglat într-o fereastră cu „**Modifică**”: „**Opțiuni de sincronizare**” ([carantina Discord](#discord-quarantine) și avertismentul pentru mesajele blocate de AutoMod de la Discord) și „**Setări de vizibilitate**” ([confidențialitatea sancțiunilor](#sanctions-privacy) și [afișarea media](#show-medias)). Rândul „**Curățarea membrului sancționat**” reglează în același fel ce se șterge în urma unui membru sancționat: [mesajele lui](#ban-delete) și [invitațiile lui](#delete-invites).
+## <BotIcon name="Settings" />Configurarea sancțiunilor {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Moderare**”.
@@ -189,131 +214,128 @@ Toate setările sancțiunilor se găsesc pe același ecran. Comutatoarele sunt g
 
 <Settings start="sanctions" />
 
+Toate setările de mai jos se află pe acest ecran. Unele sunt grupate pe trei rânduri, fiecare setat într-o fereastră cu „**Modifică**”:
+
+| Rând | Ce setează |
+|---|---|
+| „**Opțiuni de sincronizare**” | [Carantina Discord](#discord-quarantine) și [avertismentul pentru mesajele blocate de AutoMod](#automod-warn) |
+| „**Setări de vizibilitate**” | [Confidențialitatea sancțiunilor](#sanctions-privacy) și [afișarea media](#show-medias) |
+| „**Curățarea membrului sancționat**” | Ștergerea [mesajelor lui](#ban-delete) și a [invitațiilor lui](#delete-invites) |
+
 ### Dezactivează sancțiunile {#disable}
 
-Poți **dezactiva complet sistemul de sancțiuni** pe serverul tău. Când sancțiunile sunt dezactivate, RaidProtect nu mai înregistrează nicio sancțiune în istoric, iar comenzile legate de ele nu mai sunt disponibile.
+Poți **dezactiva complet sistemul de sancțiuni**. RaidProtect nu mai înregistrează atunci nicio sancțiune în istoric, iar comenzile legate sunt indisponibile.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Dezactivează**”, în dreapta titlului ecranului (sau „**Activează**” ca să le pornești la loc).
+<SettingsPath to={['Moderare', 'Sancțiuni']} />
 
-### Jail {#jail}
+Apasă „**Dezactivează**” în dreapta titlului ecranului sau „**Activează**” pentru a-l reporni.
 
-Configurează **Jail** ca să activezi o sancțiune de moderare prin rol, mai restrictivă decât un mute obișnuit. Odată configurat, acest rol îți permite să izolezi un membru cu permisiuni foarte limitate și deblochează folosirea comenzilor [`/jail`](./moderation.mdx#jail) și [`/tempjail`](./moderation.mdx#tempjail).
+### <BotIcon name="Block" />Jail {#jail}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Jail**”.
-5. Alege un rol existent din selector sau apasă „**Creează unul pentru mine**”.
+**Jailul** izolează un membru cu un rol cu permisiuni puternic limitate. Este mai restrictiv decât un mute clasic. Fără rol Jail, comenzile [`/jail`](./moderation.mdx#jail) și [`/tempjail`](./moderation.mdx#tempjail) sunt indisponibile.
+
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Jail']} />
+
+Apasă „**Modifică**”, apoi alege un rol existent în selector sau apasă „**Creează unul pentru mine**”.
 
 <Settings start="jail" />
 
-Butonul „**Creează unul pentru mine**” deschide o fereastră în care dai un nume rolului (implicit `În jail`) și configurezi **canalul de informații** destinat membrilor din jail:
+Butonul „**Creează unul pentru mine**” deschide o fereastră în care dai un nume rolului (implicit `În jail`) și alegi **canalul de informații** destinat membrilor din jail:
 
 - **Selectează un canal existent**: își păstrează vizibilitatea actuală.
 - **Creează un canal nou** introducând un nume (implicit `acces-restrictionat`).
 
-Îi retragem rolului permisiunea de a vedea canalele serverului. În canalul de informații, membrii din jail pot citi mesajul și istoricul, dar nu pot scrie, reacționa sau crea fire. Acest canal corespunde locului rezervat din [panourile de informare](./display.mdx), gestionat automat de configurarea Jail.
+Retragem rolului permisiunea de a vedea canalele serverului. În canalul de informații, membrii din jail pot citi mesajul și istoricul, dar nu pot scrie, reacționa sau crea subiecte. Acest canal corespunde locului rezervat în [panourile de informare](./display.mdx), gestionat automat de configurarea Jail. Pentru a-l schimba mai târziu, folosește butonul „**Modifică canalul**” din ecranul Jail.
 
-:::info
-Dacă un rol Jail este deja configurat, poți schimba canalul de informații cu butonul „**Modifică canalul**” de pe ecranul Jail.
-:::
+Modulele automate ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [raportori falși](./reports.md#bad-reporters)) propun Jail chiar și fără rol configurat, cu mențiunea „**Neconfigurat, revine la Timeout**”: sancțiunea aplicată este atunci un timeout.
 
 :::warning
-Dacă rolul Jail mai lasă să se vadă anumite canale, ecranul Jail le listează într-un chenar: refuză-i permisiunea `Vezi canalul` în aceste canale sau creează un rol nou cu „**Creează unul pentru mine**”. Cât timp există sancțiuni active care se sprijină pe rolul Jail sau Mute, nu îl poți schimba: ridică aceste sancțiuni sau așteaptă să expire.
-:::
+Dacă rolul Jail lasă încă vizibile unele canale, ecranul Jail le listează într-o casetă: refuză-i permisiunea `Vezi canalul` în aceste canale sau creează un rol nou cu „**Creează unul pentru mine**”.
 
-:::info
-Fără rol Jail, comenzile `/jail` și `/tempjail` nu sunt disponibile. Modulele automate ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [raportori abuzivi](./reports.md#bad-reporters)) oferă totuși Jail și Mute, cu mențiunea „**Neconfigurat, revine la Timeout**”: sancțiunea aplicată este atunci un timeout.
+Cât timp sancțiuni active se sprijină pe rolul Jail sau Mute, nu îl poți schimba: ridică acele sancțiuni sau așteaptă să expire.
 :::
 
 #### Roluri la jail {#jail-roles}
 
-Pe ecranul Jail, selectorul „**Gestionarea rolurilor la jail**” controlează ce face RaidProtect cu rolurile membrului când acesta este pus în jail. Două moduri:
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Jail', 'Gestionarea rolurilor la jail']} />
+
+Acest selector decide ce face RaidProtect cu rolurile membrului atunci când este pus în jail:
 
 - „**Adaugă rolul de jail**” *(implicit)*: membrul își păstrează rolurile, iar rolul de jail se adaugă.
-- „**Înlocuiește toate rolurile**”: **îi retragem membrului toate rolurile** pe durata jail-ului și i le restabilim la eliberare. Este mai strict și evită ca un rol cu permisiuni explicite să ocolească restricțiile rolului Jail.
+- „**Înlocuiește toate rolurile**”: **retragem toate rolurile membrului** pe durata jailului și i le redăm la eliberare. Este mai strict: un alt rol al membrului, cu permisiuni explicite, nu mai poate ocoli restricțiile rolului Jail.
 
 #### Lacăt pe poreclă {#jail-nickname}
 
-Activează „**Lacăt pe poreclă**” pe ecranul Jail ca să îi recunoști dintr-o privire pe membrii din jail: la jail, RaidProtect adaugă 🔒 în fața poreclei membrului și îl scoate la eliberare. Setarea este dezactivată implicit.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Jail', 'Lacăt pe poreclă']} />
+
+Cu această setare, recunoști dintr-o privire membrii din jail: la jail, RaidProtect adaugă 🔒 în fața poreclei membrului și îl scoate la eliberare. Este dezactivată implicit.
 
 RaidProtect are nevoie de permisiunea **Gestionează poreclele**, iar rolul lui trebuie să fie deasupra celui mai înalt rol al membrului. Porecla proprietarului serverului nu poate fi schimbată. Când lacătul nu poate fi pus sau scos, RaidProtect indică motivul.
 
-### Carantină Discord sincronizată {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Carantină Discord sincronizată {#discord-quarantine}
 
-AutoMod de la Discord poate pune în carantină un membru al cărui profil încalcă o regulă (poreclă, tag de server). Cu această setare, urmărim această carantină: membrul primește **rolul de jail**, iar o sancțiune **Carantină** este înregistrată în istoric, cu motivul a ceea ce a blocat AutoMod (porecla de pe server, numele afișat, numele de utilizator sau tagul de server). Iese din ea de îndată ce Discord ridică carantina.
+AutoMod de la Discord poate pune în carantină un membru al cărui profil încalcă o regulă (poreclă, tag de server). Cu această setare, RaidProtect urmărește această carantină: membrul primește **rolul de jail**, iar o sancțiune **Carantină** este înregistrată în istoric. Motivul ei indică ce a blocat AutoMod: porecla de pe server, numele afișat, numele de utilizator sau tagul de server. Membrul iese din ea de îndată ce Discord ridică carantina.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Opțiuni de sincronizare**”, apoi bifează „**Sincronizează carantina**” și validează.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Opțiuni de sincronizare']} />
 
-:::info
-Această setare cere un [rol Jail](#jail). Dezactivarea ei eliberează carantinele pe care le-a pus.
-:::
+Apasă „**Modifică**”, bifează „**Sincronizează carantina**” și validează. Această setare cere un [rol Jail](#jail). Dezactivarea ei eliberează carantinele pe care le-a pus.
 
-### Curățarea membrului sancționat {#cleanup}
+### <BotIcon name="Trash" />Curățarea membrului sancționat {#cleanup}
 
-Pe ecranul „**Sancțiuni**”, apasă „**Modifică**” lângă „**Curățarea membrului sancționat**”. Fereastra care se deschide reglează ce șterge RaidProtect în urma unui membru sancționat: mesajele lui la ban și invitațiile lui.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Curățarea membrului sancționat']} />
+
+Apasă „**Modifică**”. Fereastra care se deschide setează ce șterge RaidProtect în urma unui membru sancționat: mesajele lui la ban și invitațiile lui.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Mesaje șterse la ban {#ban-delete}
 
-Selectorul „**Mesaje șterse la ban**” fixează istoricul șters implicit atunci când un moderator dă ban fără să precizeze o fereastră de timp, indiferent de punctul de intrare: `/ban`, `?ban`, `/tempban`, dar și butoanele de ban de pe fișe și din raportări (fără `--delete-messages`), precum și ban-urile extinse la [conturile legate](./alt-accounts.md#modes). Ban-urile automate (anti-spam, HoneyPot…) nu sunt vizate. Alege „**Nicio ștergere**” (implicit), 1 oră, 6 ore, 12 ore, 1 zi, 3 zile sau 7 zile. O valoare dată în comandă are prioritate.
+Selectorul „**Mesaje șterse la ban**” fixează mesajele șterse implicit când un moderator dă ban fără să precizeze o durată. Alege „**Nicio ștergere**” (implicit), 1 oră, 6 ore, 12 ore, 1 zi, 3 zile sau 7 zile. O valoare dată în comandă are prioritate.
+
+Se aplică peste tot unde un moderator poate da ban: `/ban`, `?ban`, `/tempban`, dar și butoanele de ban din fișe și din rapoarte (fără `--delete-messages`) și banurile extinse la [conturile legate](./alt-accounts.md#modes). Banurile automate (anti-spam, HoneyPot...) nu sunt vizate.
 
 #### Invitațiile membrului sancționat {#delete-invites}
 
 Un membru cu ban sau exclus își păstrează invitațiile create, iar acestea continuă să aducă oameni. RaidProtect le poate șterge după aplicarea sancțiunii. Atinge doar invitațiile create de membru și le șterge în ritmul permis de Discord. Logul sancțiunii arată numărul de invitații șterse.
 
 - **La cerere**: opțiunea `delete-invites` de la `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` și `/tempjail`, sau caseta „**Șterge invitațiile lui**” din fereastra [Sancționează](./moderation.mdx#context-menu) a clicului dreapta.
-- **Automat** <span className="badge-premium">Premium</span>: în fereastră, bifează sancțiunile după care RaidProtect șterge invitațiile („**Ban**”, „**Softban**”, „**Excludere**”, „**Jail**”). Un ban sau o excludere date de pe Discord contează și ele. Nicio sancțiune nu este bifată implicit. Fără Premium, rândul afișează „**Doar la cerere (automat cu premium)**”.
+- **Automat** <PremiumTag />: în fereastră, bifează sancțiunile după care RaidProtect șterge invitațiile („**Ban**”, „**Softban**”, „**Excludere**”, „**Jail**”). Un ban sau o excludere date din Discord contează și ele. Nicio sancțiune nu este bifată implicit. Fără Premium, rândul afișează „**Doar la cerere (automat cu premium)**”.
 
 Opțiunea comenzii și caseta ferestrei Sancționează au prioritate față de această setare.
 
-:::info
 RaidProtect are nevoie de permisiunea **Gestionează serverul** ca să citească și să șteargă invitațiile. Fără ea, logul sancțiunii o semnalează.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Configurează **rolul Mute** ca să folosești o sancțiune prin rol în locul timeout-ului Discord pentru duratele lungi. Când durata mute-ului depășește pragul definit, botul atribuie automat rolul Mute membrului vizat, în loc să aplice un timeout Discord.
+Timeout-ul Discord este limitat la 28 de zile. Pentru durate mai lungi, configurează un **rol Mute**: când durata unui mute depășește [pragul definit](#mute-threshold), botul dă membrului acest rol în loc să aplice un timeout Discord.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Mute**”.
-5. Alege un rol existent din selectorul „**Rol Mute**” sau apasă „**Creează unul pentru mine**” (creăm rolul `Mute` și îi retragem dreptul de a scrie în toate canalele).
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Mute']} />
+
+Apasă „**Modifică**”, apoi alege un rol existent în selectorul „**Rol Mute**” sau apasă „**Creează unul pentru mine**” (creăm rolul `Mut` și îi retragem dreptul de a scrie în toate canalele).
+
+<Settings start="mute" />
 
 #### Pragul Mute {#mute-threshold}
 
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Mute', 'Pragul Mute']} />
+
 **Pragul de mute** se reglează pe același ecran cu rolul. El definește de la ce durată folosește botul rolul Mute în loc de timeout-ul Discord.
 
-1. Pe ecranul Mute, deschide selectorul „**Pragul Mute**”.
-2. Alege „**Tot timpul**”, „**1 oră**” (implicit), „**1 zi**”, „**Timeout extins (=28 de zile)**” sau „**Valoare personalizată**” (de la 0 la 28 de zile, ex.: `3d 1h 15m`).
+Alege „**Tot timpul**”, „**1 oră**” (implicit), „**1 zi**”, „**Timeout extins (=28 de zile)**” sau „**Valoare personalizată**” (de la 0 la 28 de zile, de exemplu `3d 1h 15m`). „**Tot timpul**” (o valoare de 0) nu folosește niciodată timeout-ul Discord: fiecare mute trece prin rol.
 
-„**Tot timpul**” (o valoare de 0) nu folosește niciodată timeout-ul Discord: fiecare mute trece prin rol.
-
-:::info
-Limita de 28 de zile pentru timeout este impusă de Discord. Peste această durată, rolul Mute este folosit sistematic, dacă este configurat. Opțiunea `[--force-timeout]` a [comenzii `/mute`](./moderation.mdx#timeout) forțează timeout-ul Discord în ciuda pragului.
-:::
+Peste 28 de zile, rolul Mute este folosit mereu, dacă este configurat. Opțiunea `[--force-timeout]` a [comenzii `/mute`](./moderation.mdx#timeout) forțează timeout-ul Discord în ciuda pragului.
 
 :::info
-**Timeout-urile aplicate de AutoMod de la Discord** sunt convertite automat în mute prin rol dacă durata lor depășește pragul configurat, pentru a fi în acord cu sancțiunile tale manuale.
+Pragul se aplică **tuturor timeout-urilor**: cele ale moderatorilor tăi, cele ale protecțiilor automate RaidProtect ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) și cele ale AutoMod de la Discord. De aceea, aceste protecții nu mai oferă Mute separat: alege un timeout, care devine mute peste prag. O protecție deja setată pe Mute îl păstrează.
 :::
 
-### Confidențialitatea sancțiunilor {#sanctions-privacy}
+### <BotIcon name="Key" />Confidențialitatea sancțiunilor {#sanctions-privacy}
 
-Configurează nivelul de confidențialitate al sancțiunilor ca să controlezi la ce informații pot avea acces membrii despre **propriile sancțiuni**, prin comanda [`/my-sanctions`](./utilities.mdx#my-sanctions) sau butonul **Vezi sancțiunile mele**.
+Alege ce pot vedea membrii din **propriile lor sancțiuni**, cu comanda [`/my-sanctions`](./utilities.mdx#my-sanctions) sau butonul **Vezi sancțiunile mele**.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Setări de vizibilitate**”.
-5. În fereastră, alege nivelul dorit în „**Nivel de acces**”:
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Setări de vizibilitate', 'Nivel de acces']} />
+
+Apasă „**Modifică**”, apoi alege „**Nivel de acces**”:
 
 | **Nivel**                            | **Descriere**                                                                                       |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ Configurează nivelul de confidențialitate al sancțiunilor ca să controlezi l
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-Indiferent de nivelul selectat, **moderatorii păstrează acces complet** la istoricul sancțiunilor prin instrumentele de moderare.
-:::
+Indiferent de nivel, **moderatorii păstrează un acces complet** la istoricul sancțiunilor cu instrumentele de moderare.
 
-### Afișează media {#show-medias}
+### <BotIcon name="Display" />Afișează media {#show-medias}
 
-Configurează afișarea media în motivele sancțiunilor. Când această opțiune este dezactivată (implicit), linkurile care conțin extensiile următoare sunt eliminate automat din motivele sancțiunilor atunci când sunt afișate membrilor (prin [`/my-sanctions`](./utilities.mdx#my-sanctions) sau prin notificările sancțiunilor):
+Această setare decide dacă membrii văd linkurile către imagini și videoclipuri în motivul sancțiunilor lor, cu [`/my-sanctions`](./utilities.mdx#my-sanctions) sau în mesajul privat primit. Este dezactivată implicit: linkurile care conțin aceste extensii sunt atunci scoase din motivul afișat.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Setări de vizibilitate**”.
-5. Bifează sau debifează „**Afișează imaginile motivului**”, apoi validează.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Setări de vizibilitate']} />
 
-## ✨ Numele sancțiunilor <span className="badge-premium">Premium</span> {#custom-names}
+Apasă „**Modifică**”, bifează sau debifează „**Afișează imaginile motivului**”, apoi validează.
 
-Cu versiunea [Premium](/ro/premium), poți personaliza numele fiecărui tip de sancțiune ca să îl adaptezi la vocabularul serverului tău. Numele personalizate înlocuiesc numele implicite în loguri, în căutări și în meniuri. Pentru fiecare tip, poți configura:
+## <BotIcon name="Warning" />Escaladarea sancțiunilor {#escalation}
 
-- **Nume**: înlocuiește numele implicit cu cel ales de tine, până la 32 de caractere (ex.: „Avertisment” → „Cartonaș galben”).
-- **Verb**: definește verbul folosit în mesaje, până la 32 de caractere (ex.: „cartonat”). Dacă îl lași gol, se folosește numele.
-- **Mod mesaj privat**: alege formularea mesajului privat trimis membrului sancționat:
-  - „Ai fost [verb]” (implicit)
-  - „Ai primit un [nume]”
+Când sancțiunile unui membru se adună, escaladarea o aplică pe următoarea în locul tău. De exemplu: la al 3-lea avertisment, un timeout de o oră, iar la al 5-lea, un timeout de o zi. Fiecare dintre aceste etape se numește **treaptă**.
 
-Tipurile de sancțiuni personalizabile sunt: Ban, Softban, Unban, Excludere, Jail, Eliberare din jail, Timeout, Untimeout, Mute, Unmute și Avertisment.
+Escaladarea este dezactivată implicit. Ca să o activezi:
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă butonul „**Numele sancțiunilor**”.
-5. Alege din selector tipul de sancțiune de personalizat, apoi completează numele, verbul și modul mesaj privat în fereastră.
+<SettingsPath to={['Moderare', 'Politici de moderare']} />
+
+RaidProtect propune deja trepte: păstrează-le, modifică-le sau elimină-le. Apasă apoi „**Activează**” lângă „**Escaladarea sancțiunilor**”.
+
+<Settings start="policies" />
+
+### Configurarea unei trepte {#escalation-steps}
+
+Apasă „**Adaugă o treaptă**” sau alege o treaptă din meniul „**Modifică sau elimină o treaptă**”.
+
+| Setare | Ce alegi |
+| --- | --- |
+| „**Sancțiune numărată**” | Avertisment, timeout, mute sau jail. |
+| „**Număr de sancțiuni**” | De la 1 la 50. |
+| „**Sancțiune aplicată**” | Avertisment, timeout, jail, excludere, softban sau ban, apoi durata, dacă are una. |
+| „**Perioada luată în calcul**” | Cea a serverului sau o durată proprie acestei trepte <PremiumTag /> |
+
+Nimic nu se schimbă până nu apeși pe „**Salvează**”.
+
+<Settings start="policiesStep" />
+
+:::info
+Ca să aplici un **mute**, alege un timeout mai lung decât [pragul Mute](#mute-threshold): atunci trece prin rolul Mute. O treaptă care aplică Jail are nevoie de un [rol Jail](#jail).
+:::
+
+### Sancțiunile care contează {#escalation-counted}
+
+RaidProtect numără sancțiunile date de echipa ta, de RaidProtect și de AutoMod în **perioada luată în calcul**: 30 de zile implicit, de la 7 zile la 1 an. O sancțiune ajunsă la termen contează în continuare.
+
+Nu contează:
+
+- o sancțiune ridicată;
+- o sancțiune aplicată de o treaptă;
+- sancțiunile date la sosirea unui membru: [captcha](./captcha.md), [vârsta minimă a contului](./onboarding.md#minage) și [Auto RaidMode](./raid-mode.md);
+- o sancțiune extinsă de la un [cont asociat](./alt-accounts.md).
+
+### Când o treaptă este atinsă {#escalation-reached}
+
+- O treaptă se aplică **o singură dată**, când membrul atinge exact acest număr de sancțiuni. Dincolo de el, urmează treapta următoare.
+- Dacă mai multe trepte sunt atinse în același timp, se aplică doar cea mai grea.
+- O treaptă nu scurtează niciodată o sancțiune în curs.
+- [Logul sancțiunii](#logs) indică treapta atinsă și sancțiunile care au dus la ea.
+
+### Limite {#escalation-limits}
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Trepte** | 3 | 10 |
+| **Perioada luată în calcul** | De la 7 zile la 1 an, dintr-o listă | Și a ta, de la 1 zi la 2 ani |
+| **Perioadă proprie pentru fiecare treaptă** | Nu | Da |
+
+Dacă serverul tău pierde Premium, treptele în plus și cele cu perioadă proprie rămân salvate, dar nu se mai aplică.
+
+## <BotIcon name="Language" />Numele sancțiunilor <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Adaptează numele fiecărui tip de sancțiune la vocabularul serverului tău. Numele tale înlocuiesc numele implicite în loguri, căutări și meniuri.
+
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Numele sancțiunilor']} />
+
+Alege tipul de sancțiune în selector, apoi completează fereastra:
+
+- **Nume**: numele ales de tine, până la 32 de caractere (de exemplu „Avertisment” → „Cartonaș galben”).
+- **Verb**: verbul folosit în mesaje, până la 32 de caractere (de exemplu „cartonat”). Lăsat gol, se folosește numele.
+- **Mod mesaj privat**: formularea mesajului privat trimis membrului sancționat, „Ai fost [verb]” (implicit) sau „Ai primit un [nume]”.
+
+Poți personaliza: Ban, Softban, Unban, Excludere, Jail, Eliberare din jail, Timeout, Untimeout, Mute, Unmute și Avertisment.
+
+Lasă câmpurile goale pentru a reda unui tip de sancțiune numele implicit. Butonul „**Resetează tot**” readuce toate numele la zero.
+
+Butoanele „**Exportă**” și „**Importă**” salvează numele tale într-un fișier JSON, apoi le lipesc la loc (câmpul „**Lipește conținutul JSON**”), de exemplu pentru a le prelua pe un alt server.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-Butoanele „**Exportă**” și „**Importă**” de pe ecran îți permit să salvezi numele într-un fișier JSON și să le lipești la loc (câmpul „**Lipește conținutul JSON**”), de exemplu ca să le reiei pe un alt server.
+## <BotIcon name="Support" />Link de contestare <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Lasă câmpurile goale ca să readuci un tip de sancțiune la numele lui implicit. Butonul „**Resetează tot**” readuce toate numele la zero.
-:::
-
-## 📨 Link de contestare <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 **Linkul de contestare** le permite membrilor sancționați să conteste sancțiunea: un buton către linkul tău este adăugat în mesajele private ale tuturor sancțiunilor, cu excepția avertismentelor.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă butonul „**Link de contestare**”.
-5. Lipește linkul în fereastră sau golește câmpul ca să îl elimini.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Link de contestare']} />
 
-Platforme acceptate: Discord, Google Forms, appeal.gg, Appy, DraftBot și FlaviBot.
+Lipește linkul în fereastră sau golește câmpul pentru a-l retrage.
 
-:::info
-Butonul „**Link de contestare**” apare doar pe serverele [Premium](/ro/premium).
-:::
+</PremiumCard>
 
-## 🔗 Conturi duble {#alt}
+## <BotIcon name="User" />Conturi duble {#alt}
 
-Cu Identity Update (în experimentare, deja în beta), conturile pe care le folosește aceeași persoană pot fi legate cu comanda `/alt`: dacă dai ban unuia, le dai ban și celorlalte, iar fiecare sancțiune se extinde la grup potrivit setărilor tale. Totul este explicat pe pagina [Conturi duble](./alt-accounts.md).
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 Logurile sancțiunilor {#logs}
+Cu **Identity Update**, rezervat serverelor <PremiumTag />, leagă conturile aceleiași persoane cu `/alt`: banul dat unuia îl dă și celorlalte, iar fiecare sancțiune se extinde la grup conform setărilor tale.
 
-Pentru o organizare mai bună, poți configura un canal de loguri dedicat special sancțiunilor, separat de logurile tale generale.
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logurile sancțiunilor {#logs}
+
+Fiecare sancțiune lasă o urmă în logurile tale. Poți rezerva un canal pentru logurile sancțiunilor, separat de logurile tale generale.
 
 ![Captură de ecran a unui log de sancțiune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### Configurează canalul de loguri al sancțiunilor {#config-logs}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Sancțiuni**”.
-4. Apasă „**Modifică**” lângă „**Loguri**”.
-5. Alege canalul în care vor fi trimise logurile sancțiunilor sau folosește butonul „**Creează unul pentru mine**”.
+<SettingsPath to={['Moderare', 'Sancțiuni', 'Loguri']} />
 
-Găsești aceeași setare, împreună cu celelalte canale de loguri, pe ecranul „**Logurile RaidProtect**” din fila „**Utilitare**” (vezi [logurile de moderare](./moderation.mdx#logs)). Fără un canal dedicat, logurile sancțiunilor merg în canalul de loguri general.
+Apasă „**Modifică**”, apoi alege canalul sau folosește butonul „**Creează unul pentru mine**”. Fără canal dedicat, logurile sancțiunilor ajung în canalul de loguri general.
 
-:::note
-Comutatorul „**Loguri de moderare pasive**” (activat implicit) alege dacă RaidProtect înregistrează în log și acțiunile efectuate fără să treacă prin bot (ban de pe Discord, AutoMod de la Discord…).
-:::
+Găsești aceeași setare, alături de celelalte canale de loguri, în ecranul „**Logurile RaidProtect**” din fila „**Utilitare**” (vezi [logurile de moderare](./moderation.mdx#logs)). Pe acest ecran, comutatorul „**Loguri de moderare pasive**” (activat implicit) alege dacă RaidProtect înregistrează și acțiunile făcute fără să treacă prin bot (ban din Discord, AutoMod de la Discord...).
 
 ### Logica culorilor {#logs-color}
 
-![Configurarea logurilor sancțiunilor](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Culoarea pictogramei indică tipul acțiunii: roșu pentru o sancțiune permanentă, portocaliu pentru o sancțiune temporară, galben pentru o acțiune punctuală, verde pentru o sancțiune ridicată, violet pentru o acțiune în masă.
 
-## 📦 Importă / Exportă sancțiuni {#import-export}
+<SanctionColors />
 
-RaidProtect îți permite să imporți sau să exporți istoricul sancțiunilor serverului tău. Butoanele „**Exportă**” și „**Importă**” de pe ecranul Sancțiuni te îndrumă spre [serverul nostru de suport](https://raidprotect.bot/discord): contactează-ne indicând invitația serverului tău și, pentru un import, botul sau boții de moderare pe care îi foloseai.
+## <BotIcon name="Changelog" />Importă / Exportă sancțiuni {#import-export}
+
+Poți importa sau exporta istoricul sancțiunilor serverului tău, de exemplu dacă foloseai un alt bot de moderare. Butoanele „**Exportă**” și „**Importă**” din ecranul Sancțiuni te îndrumă către [serverul nostru de suport](https://raidprotect.bot/discord): contactează-ne indicând invitația serverului tău și, pentru un import, botul sau boții de moderare pe care îi foloseai.
 
 ## Întrebări frecvente {#faq}
+
+### Cum văd istoricul sancțiunilor unui membru pe Discord?
+
+Folosește `/sanctions search` cu membrul în opțiunea `[user]`: toate sancțiunile lui se afișează, cu motivul și starea lor. Pentru o privire rapidă cu ultimele lui sancțiuni și nota echipei, folosește mai degrabă [`/modview`](./moderation.mdx#modview).
+
+### Cum șterg un avertisment (warn) pe Discord?
+
+Află ID-ul lui cu `/sanctions search`, apoi lansează [`/sanctions delete`](#delete) cu acest ID. Ștergerea este definitivă, iar motivul ei este înregistrat în loguri.
+
+### Cum sancționez automat un membru după mai multe avertismente?
+
+Activează [escaladarea sancțiunilor](#escalation) și setează o treaptă: de exemplu, un timeout de o oră la al 3-lea avertisment. Sancțiunea se aplică singură atunci când membrul atinge acest număr. Escaladarea este dezactivată implicit.
+
+### Este istoricul sancțiunilor gratuit?
+
+Da. Înregistrarea, căutarea, modificarea și escaladarea până la 3 trepte sunt gratuite. [Premium](/premium) adaugă numele de sancțiuni personalizate, linkul de contestare, ștergerea automată a invitațiilor, mai multe trepte și statistici până la 100.000 de sancțiuni.
 
 ### De ce nu este disponibilă comanda /jail?
 
@@ -430,4 +517,4 @@ Da, dacă setezi [confidențialitatea sancțiunilor](#sanctions-privacy) pe un a
 
 ### Mesajele blocate de AutoMod de la Discord contează ca sancțiuni?
 
-Da, implicit: fiecare mesaj blocat creează un avertisment silențios pe numele „**Discord Automod**”, cu excepția cazului în care regula aplică deja un timeout sau membrul primește în același moment o sancțiune mai grea. Poți dezactiva acest avertisment în `/settings`, fila „**Moderare**”, „**Sancțiuni**”, „**Opțiuni de sincronizare**”: „**Modifică**”, apoi debifează „**Avertizează autorul mesajului blocat**”. Aceste avertismente sunt înregistrate în loguri doar dacă logurile de moderare pasive sunt activate.
+Da, implicit: fiecare mesaj blocat creează un avertisment silențios pe numele „**Discord Automod**”, cu excepția cazului în care regula aplică deja un timeout sau membrul primește în același timp o sancțiune mai grea. Poți opri acest warn în `/settings`, fila „**Moderare**”, „**Sancțiuni**”, „**Opțiuni de sincronizare**”: „**Modifică**”, apoi debifează „**Avertizează autorul mesajului blocat**”. Aceste avertismente sunt înregistrate doar dacă logurile de moderare pasive sunt activate.

@@ -1,6 +1,7 @@
 ---
-title: Verrouillage de salons
-description: "La commande /lock de RaidProtect verrouille un salon en un instant pour empêcher l'envoi de messages, temporairement ou jusqu'à déverrouillage."
+title: "Verrouiller un salon Discord : /lock et /unlock"
+sidebar_label: Verrouillage de salons
+description: "Verrouillez un salon Discord ou une catégorie entière avec /lock : plus personne n'y écrit, le temps que vous choisissez ou jusqu'à /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,68 +9,87 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : masquée pour le moment */}
 
-Il arrive parfois qu’il soit nécessaire de verrouiller temporairement un salon pour empêcher les utilisateurs d’y envoyer des messages. Grâce à la commande de verrouillage, cela devient un jeu d’enfant !
+Une dispute qui s'envenime, du spam, une annonce à laisser visible ? Avec `/lock`, vous verrouillez un salon Discord : les membres peuvent toujours le lire, mais plus y écrire. Il se rouvre avec `/unlock`, ou tout seul après la durée de votre choix.
 
-## 🔒 Verrouiller un salon {#lock}
+<InBrief>
 
-Utilisez la commande : ```/lock [#salon] [durée] [raison] [--silent]```
+- <BotIcon name="Locking" />**À quoi ça sert :** empêcher les membres d'écrire dans un salon ou une catégorie, le temps de ramener le calme.
+- <BotIcon name="Time" />**Par défaut :** le salon reste verrouillé jusqu'à `/unlock`, sauf si vous donnez une durée.
+- <BotIcon name="SupportsCommand" />**Les commandes :** `/lock` et `/unlock`
 
-Cette commande retire au rôle **@everyone** les permissions d’envoyer des messages et d’envoyer des messages dans les fils, dans le salon visé, empêchant ainsi tous les utilisateurs d’y poster.
+</InBrief>
 
-- Remplacez `[#salon]` par la mention ou l'[identifiant](../guides/id.mdx) du salon à verrouiller. Sans salon, nous verrouillons celui où vous faites la commande. Les salons textuels, d'annonces, vocaux, forums, médias, de conférence et les catégories sont acceptés ; les fils ne le sont pas.
-- Remplacez `[raison]` pour indiquer pourquoi le salon est verrouillé (ex. : *nettoyage du chat*, *annonce importante*, etc.).
-- Ajoutez `--silent` pour ne rien annoncer dans le salon : vous seul recevez la confirmation.
+## <BotIcon name="Locking" />Verrouiller un salon {#lock}
 
-:::info
-Un même salon ne peut être verrouillé qu'une fois toutes les 10 minutes.
+<Command name="/lock [#salon] [durée] [raison] [--silent]" />
+
+RaidProtect retire au rôle `@everyone` la permission d'envoyer des messages dans le salon et dans ses fils.
+
+- **`[#salon]`** : la mention ou l'[identifiant](../guides/id.mdx) du salon. Sans salon, nous verrouillons celui où vous faites la commande.
+- **`[durée]`** : le salon se [déverrouille tout seul](#lock-duration) après ce délai.
+- **`[raison]`** : pourquoi le salon est verrouillé (*nettoyage du chat*, *annonce importante*…).
+- **`--silent`** : rien n'est annoncé dans le salon, vous seul recevez la confirmation.
+
+La commande accepte les salons textuels, d'annonces, vocaux, forums, médias, de conférence et les catégories, mais pas les fils. Un même salon ne peut être verrouillé qu'une fois toutes les 10 minutes.
+
+:::warning
+`/lock` n'agit que sur `@everyone`. Si un rôle que tout le monde possède a la permission explicite d'écrire dans ce salon, ses membres pourront toujours discuter : retirez-lui cette permission.
+
+Pour les rôles de votre équipe, au contraire, cette permission est utile : le staff garde la parole pendant un `/lock`. L'[audit](./audit.md) ne la signale plus comme redondante.
 :::
-
-### Verrouiller une catégorie {#lock-category}
-
-Verrouiller une catégorie verrouille aussi tous ses salons visibles (hors fils) en une fois, et `/unlock` sur la catégorie les déverrouille ensemble. Un salon déjà fermé à l'écriture (règles, annonces) est laissé tel quel, au verrouillage comme au déverrouillage. Quand un verrouillage temporaire de catégorie expire, une seule ligne de log nomme la catégorie et le nombre de salons déverrouillés.
 
 ### Verrouillage temporaire {#lock-duration}
 
-Le paramètre `[durée]` permet de **déverrouiller automatiquement le salon** après la durée indiquée (par ex. `15m`, `1h`, `2d`). Utile pour une mise au calme rapide sans avoir à penser à débloquer le salon manuellement. La durée est plafonnée à la durée maximale d'une sanction.
+Ajoutez une `[durée]`, par exemple `15m`, `1h` ou `2d`, et RaidProtect **déverrouille le salon automatiquement**. Vous n'avez pas à y penser. La durée ne peut pas dépasser la durée maximale d'une sanction.
 
-## 🔓 Déverrouiller un salon {#unlock}
+### Verrouiller une catégorie {#lock-category}
 
-Utilisez la commande : ```/unlock [#salon] [raison] [--silent]```
+Donnez une catégorie à la place du salon : tous ses salons visibles (hors fils) sont verrouillés en une fois, et `/unlock` sur la catégorie les déverrouille ensemble.
 
-Cette commande rétablit au rôle **@everyone** les permissions d’envoyer des messages telles qu'elles étaient avant le verrouillage, permettant à nouveau aux utilisateurs d’y poster. Remplacez `[raison]` pour indiquer pourquoi le salon est déverrouillé (ex. : *discussion rouverte*, *annonce terminée*, etc.). Avec `--silent`, rien n'est annoncé dans le salon.
+Un salon déjà fermé à l'écriture (règles, annonces) est laissé tel quel, au verrouillage comme au déverrouillage. Quand un verrouillage temporaire de catégorie expire, une seule ligne de log nomme la catégorie et le nombre de salons déverrouillés.
 
-:::warning
-Pour que le verrouillage fonctionne correctement, aucun rôle ouvert à tous ne doit avoir de permission explicite d'écrire dans ce salon. Sinon, les membres avec ces rôles pourront toujours discuter. Les accords posés pour les rôles de votre équipe, eux, sont utiles : ils gardent la parole au staff pendant un `/lock`, et l'[audit](./audit.md) ne les signale plus comme redondants.
-:::
-:::info
-Les commandes `lock` et `unlock` sont [utilisables par préfixe](../guides/prefix.md). Elles demandent la permission “**Gérer les messages**”. RaidProtect a besoin des permissions “**Gérer les salons**” et “**Gérer les rôles**” pour modifier les permissions du salon.
-:::
+## <BotIcon name="Key" />Déverrouiller un salon {#unlock}
 
-## ✏️ Configuration du cadenas {#config}
+<Command name="/unlock [#salon] [raison] [--silent]" />
 
-Vous pouvez choisir si les salons verrouillés sont renommés avec un cadenas : `/lock` renomme alors le salon en `🔒-nom-du-salon`, et `/unlock` retire le préfixe. On voit ainsi l'état du salon directement dans la liste des salons. Cette option est **désactivée par défaut**.
+RaidProtect rend à `@everyone` les permissions d'envoyer des messages telles qu'elles étaient avant le verrouillage. Vous pouvez donner une `[raison]` (*discussion rouverte*, *annonce terminée*…). Avec `--silent`, rien n'est annoncé dans le salon.
 
-Pour activer ou désactiver le cadenas :
+`/lock` et `/unlock` sont aussi [utilisables par préfixe](../guides/prefix.md). Pour modifier les permissions du salon, RaidProtect a besoin de “**Gérer les salons**” et “**Gérer les rôles**”.
+
+## <BotIcon name="Settings" />Afficher un cadenas dans le nom du salon {#config}
+
+Avec cette option, `/lock` renomme le salon en `🔒-nom-du-salon` et `/unlock` retire le cadenas. Vos membres voient l'état du salon directement dans la liste. Elle est **désactivée par défaut**.
+
 1. Faites la [commande `/settings`](../setup.md#settings).
 2. Ouvrez l'onglet “**Utilitaires**”.
-3. Cliquez sur “**Activer**” (ou “**Désactiver**”) à côté de “**Verrouillage de salon**”. Le bouton fonctionne comme un interrupteur, un simple clic suffit.
+3. Cliquez sur “**Activer**” (ou “**Désactiver**”) à côté de “**Verrouillage de salon**”.
 
 <Settings start="home:utilities" />
 
-:::info
 Le renommage demande la permission “**Gérer les salons**”.
-:::
 
 ## Questions fréquentes {#faq}
 
-### Peut-on verrouiller un autre salon que celui où l'on se trouve ?
+### Comment verrouiller un salon sur Discord ?
+
+Tapez `/lock` dans le salon à fermer, ou `/lock #salon` depuis un autre salon. Les membres ne peuvent plus y écrire jusqu'à ce que vous fassiez `/unlock`. Il faut la permission “**Gérer les messages**”.
+
+### Comment verrouiller un salon Discord temporairement ?
+
+Ajoutez une durée à la commande, par exemple `/lock #général 1h`. RaidProtect déverrouille le salon tout seul à la fin.
+
+### Peut-on verrouiller un autre salon que celui où l'on se trouve ?
 
 Oui, indiquez le salon en premier argument : `/lock #général 30m Raid en cours`.
 
-### Pourquoi certains membres peuvent-ils encore écrire dans un salon verrouillé ?
+### Comment verrouiller plusieurs salons à la fois ?
 
-Le verrouillage ne retire la parole qu'au rôle @everyone. Un rôle qui a une permission explicite d'écrire dans ce salon la garde.
+Rangez-les dans une catégorie et verrouillez la catégorie avec `/lock` : tous ses salons visibles sont verrouillés en une fois. Pour couper la parole sur tout le serveur pendant une attaque, passez plutôt le [DISCON](./discon.md) au niveau 1.
 
-### Comment ajouter un cadenas au nom des salons verrouillés ?
+### Pourquoi certains membres peuvent-ils encore écrire dans un salon verrouillé ?
+
+Le verrouillage ne retire la parole qu'au rôle `@everyone`. Un rôle qui a une permission explicite d'écrire dans ce salon la garde.
+
+### Comment ajouter un cadenas au nom des salons verrouillés ?
 
 Dans `/settings`, onglet Utilitaires, activez “Verrouillage de salon”. L'option est désactivée par défaut.

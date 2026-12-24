@@ -1,33 +1,44 @@
 ---
-title: Door Discord gemarkeerde accounts
-description: "RaidProtect sanctioneert de accounts die Discord markeert als spammer of met ongebruikelijke DM-activiteit: quarantaine, kick of ban, zodra het account binnenkomt."
+title: "Spammeraccounts op Discord blokkeren bij binnenkomst"
+sidebar_label: Door Discord gemarkeerde accounts
+description: "Zet accounts die Discord als spammer markeert in quarantaine, kick of ban ze zodra ze je Discord-server joinen."
 ---
 
-Discord markeert sommige accounts als spammer, maar laat ze wel servers joinen. De functie **Door Discord gemarkeerde accounts** van RaidProtect, voorbehouden aan [Premium](/nl/premium)-servers, past een sanctie toe op deze accounts: bij hun aankomst, en zodra een lid dat al aanwezig is wordt gemarkeerd.
+Discord markeert sommige accounts als spammer, maar laat ze servers wel joinen. Met de functie **Door Discord gemarkeerde accounts** past RaidProtect een sanctie toe op die accounts: bij binnenkomst, en zodra een lid dat er al is wordt gemarkeerd.
 
 <PremiumCard only />
 
-## ❓ Werking {#working}
+<InBrief>
 
-RaidProtect leest de markeringen die Discord zichtbaar maakt, zonder extra verzoek. Er bestaan twee markeringen, elk met zijn eigen sanctie:
+- <BotIcon name="Warning" />**Waarvoor:** spammeraccounts die Discord al kent weren voor ze je leden storen.
+- <BotIcon name="Sanctions" />**Standaard:** zodra de functie is ingeschakeld, wordt een gemarkeerd account in quarantaine gezet.
+- <BotIcon name="Settings" />**Waar instellen:** <SettingsPath to={['Aankomsten', 'Door Discord gemarkeerde accounts']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Hoe herkent RaidProtect de gemarkeerde accounts? {#working}
+
+Discord zet zelf een markering op deze accounts. RaidProtect leest de markeringen die Discord zichtbaar maakt, zonder extra verzoek. Er zijn er twee, en je kiest voor elk een sanctie:
 
 | Markering | Wat het is | Duur |
 |---|---|---|
 | “**Account gemarkeerd als spammer**” | Discord verbergt de berichten van het account achter een waarschuwing. | De markering blijft tot Discord haar verwijdert. |
 | “**Ongebruikelijke DM-activiteit**” | Het account verstuurt privéberichten in bulk. | Discord verwijdert haar zelf, vaak binnen enkele uren. |
 
-:::info Alleen beta
-De markering “**Ongebruikelijke DM-activiteit**” is alleen beschikbaar in de bètaversie van RaidProtect.
-:::
+<ExperimentCard title="Ongebruikelijke DM-activiteit">
 
-## 🛠️ Instellen {#config}
+Deze markering is een experiment, alleen beschikbaar in de bètaversie van RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />De sancties instellen {#config}
 
 1. Gebruik het [commando `/settings`](../setup.md#settings).
 2. Open het tabblad “**Aankomsten**”.
 3. Klik op “**Instellen**” naast “**Door Discord gemarkeerde accounts**”.
 4. Schakel de functie in en kies daarna de sanctie voor elke markering.
 
-Handelen op gemarkeerde accounts is voorbehouden aan Premium-servers: zonder Premium blijft het scherm raadpleegbaar, maar wordt er geen sanctie toegepast.
+Zonder Premium is het scherm wel te bekijken, maar er wordt geen sanctie toegepast.
 
 ### De sancties {#actions}
 
@@ -49,9 +60,29 @@ De sancties verschijnen in [`/sanctions`](./sanctions.mdx#search) met de moderat
 - de **bots**;
 - het **team**: de leden met de machtiging “**Server beheren**” of “**Berichten beheren**” (beheerders vallen er ook onder).
 
-De rol van RaidProtect moet **boven** de hoogste rol van het lid staan, en RaidProtect moet de bijbehorende machtiging hebben (“**Rollen beheren**”, “**Leden kicken**” of “**Leden bannen**”). Anders wordt de sanctie niet toegepast.
+### Benodigde machtigingen {#permissions}
+
+De rol van RaidProtect moet **boven** de hoogste rol van het lid staan, en RaidProtect moet de machtiging hebben die bij de sanctie hoort. Anders wordt de sanctie niet toegepast.
+
+| Sanctie | Machtiging van RaidProtect |
+|---|---|
+| Quarantaine | “**Rollen beheren**” |
+| Kick | “**Leden kicken**” |
+| Ban | “**Leden bannen**” |
 
 ## Veelgestelde vragen {#faq}
+
+### Hoe blokkeer je spammeraccounts op Discord?
+
+Schakel met een [Premium](/premium)-server “**Door Discord gemarkeerde accounts**” in via het tabblad “**Aankomsten**” van `/settings` en kies dan quarantaine, kick of ban. De sanctie wordt toegepast zodra het account binnenkomt. Voor leden die spammen zonder door Discord te zijn gemarkeerd, gebruik je de [antispam](./anti-spam.mdx).
+
+### Waarom markeert Discord een account als spammer?
+
+Dat beslist Discord, niet RaidProtect. Bij een account dat als spammer is gemarkeerd, worden de berichten achter een waarschuwing verborgen. De markering “**Ongebruikelijke DM-activiteit**” richt zich op accounts die privéberichten in bulk versturen.
+
+### Kan RaidProtect een spammarkering verwijderen?
+
+Nee, alleen Discord kan dat. RaidProtect heft de quarantaine op zodra de markering verdwijnt.
 
 ### Waarom wordt een gemarkeerd lid niet gesanctioneerd?
 

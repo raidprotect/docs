@@ -1,60 +1,81 @@
 ---
-title: Szankciótörténet
-description: "A RaidProtect szankciótörténete egy kereshető és szerkeszthető adatbázisban gyűjti össze az összes moderálási műveletedet, az átlátható követésért."
+title: "Discord szankciók előzményei: nyilvántartás és eszkaláció"
+sidebar_label: Szankciók előzményei
+description: "Találd meg a Discord szervered összes szankcióját: ki, mikor, miért. Keresés, módosítás, statisztikák és a szankciók automatikus eszkalációja."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> ideiglenesen elrejtve: a mockupot javítani kell */}
+{/* <SanctionsMockup /> ideiglenesen elrejtve: a mockupot fejleszteni kell */}
 
 import Icon from "@site/src/components/Icon";
 
-A RaidProtect szankciótörténetével nyomon követheted és kezelheted a szervereden alkalmazott összes [szankciót](/hu/learn/discord-sanctions). Ez a rendszer egyetlen, kereshető és szerkeszthető adatbázisban gyűjti össze az összes moderálási műveletet, ezzel megkönnyítve a moderátorcsapat munkáját.
+Kapott már egy tag figyelmeztetést? Ki adta, és mi volt az oka? A RaidProtect **szankciók előzményei** nyomon követik a Discord szervereden alkalmazott összes [szankciót](/learn/discord-sanctions). A moderátor csapatod megnézheti egy tag nyilvántartását, kijavíthat egy szankciót, és hagyhatja, hogy az [eszkaláció](#escalation) súlyosabban szankcionálja az ismétlőket.
 
-## ❓ A történet működése {#working}
+<InBrief>
 
-A szankciótörténet automatikusan rögzíti a szervereden végrehajtott összes moderálási műveletet:
+- <BotIcon name="Sanctions" />**Mire jó:** megtudhatod, ki kapott szankciót, mikor, ki által és miért.
+- <BotIcon name="Time" />**Alapértelmezés:** minden szankció rögzül. Az eszkaláció és a tagok hozzáférése a saját szankcióikhoz ki van kapcsolva.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Moderálás', 'Szankciók']} />
 
-- **Kézi szankciók**: az összes [moderálási parancs](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) bekerül a történetbe.
-- **Automatikus szankciók**: a védelmi moduljaink ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) által alkalmazott szankciók szintén bekerülnek a történetbe.
-- **Kitiltások, kirúgások és időkorlátok**: a RaidProtecten kívül alkalmazott szankciók is bekerülnek a történetbe.
-- **A Discord AutoModja**: a Discord AutoModja által kiszabott időkorlátok rögzítésre kerülnek. Az AutoMod-szabályok által blokkolt minden üzenet egy **figyelmeztetést** is létrehoz „**Discord Automod**” néven, csendesen (privát üzenet nélkül), kivéve, ha a szabály már időkorlátot alkalmaz. Akkor sem jár figyelmeztetés, ha a tag a blokkolás körüli 10 másodpercben súlyosabb szankciót kap (időkorlát, némítás, jail, kirúgás, softban, kitiltás, karantén), például a [HoneyPottól](./honeypot.md) vagy az [anti-spamtől](./anti-spam.mdx) ugyanarra az üzenetre. Az indoka megnevezi a kiváltott AutoMod-szabályt, és idézi a blokkolt részletet. Ez a figyelmeztetés alapértelmezés szerint be van kapcsolva, és a „**Szinkronizálási beállítások**” között kapcsolható ki: futtasd a [`/settings` parancsot](../setup.md#settings), majd válaszd a „**Moderálás**” lapot, a „**Szankciók**” elemet, a „**Szerkesztés**” gombot, és vedd ki a pipát az „**A blokkolt üzenet szerzőjének figyelmeztetése**” elől.
-- **A szankciók értesítései**: a szankcionált tagok privát üzenetben értesülnek a szankcióról és annak indokáról. A bot részletes visszaigazolást is küld a kézbesítés állapotáról: **megkapta**, **zárt privát üzenetek**, **lejárt** vagy **csendes** (ha a `[--silent]` opciót használod). Kirúgásnál, softbannál és ideiglenes kitiltásnál ez az üzenet egy **szerver-meghívót tartalmazó gombot** is tartalmaz, hogy a tag a szankció lejárta után visszatérhessen.
+</InBrief>
 
-:::info
-Minden rögzített szankció tartalmazza a szankcionált felhasználót, a felelős moderátort, az indokot (legfeljebb 512 karakter), a dátumot és az időpontot, valamint a szankció típusát és azt, hogy a felhasználó értesítést kapott-e.
-:::
+## <BotIcon name="AuditLogs" />Hogyan működnek az előzmények {#working}
 
-## 🔍 Szankciók keresése {#search}
+A RaidProtect automatikusan rögzíti a szervereden végrehajtott moderációs műveleteket, akár rajta keresztül történtek, akár nem:
 
-A `/sanctions search` paranccsal különböző szempontok szerint kereshetsz a szankciótörténetben.
+- **Kézi szankciók**: az összes [moderációs parancs](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`...).
+- **Automatikus szankciók**: a védelmi moduljainké ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)...).
+- **A RaidProtect nélkül kiszabott szankciók**: más módon alkalmazott kitiltások, kirúgások és időkorlátok.
+- **A Discord AutoModja**: az általa kiszabott időkorlátok és a [blokkolt üzenetenkénti figyelmeztetés](#automod-warn).
 
-Használd a parancsot: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Minden rögzített szankció tartalmazza a szankcionált felhasználót, a felelős moderátort, a szankció típusát, az indokot (legfeljebb 512 karakter), a dátumot és az időpontot, valamint hogy értesítették-e a felhasználót.
 
-- `[user]`: egy adott felhasználó összes szankciójának keresése. Ha ez a fiók egy [többes fiókokból](./alt-accounts.md) álló csoport tagja, a kapcsolt fiókok szankciói is megjelennek.
-- `[moderator]`: egy adott moderátor által alkalmazott összes szankció keresése.
-- `[type]`: szűrés a szankció típusa szerint (Kitiltás, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Karantén, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása, Figyelmeztetés, Visszaküldés a captchához).
-- `[reason]`: szankció megkeresése az indokának egy szava vagy részlete alapján.
-- `[date]`: szűrés a szankció dátuma szerint.
-- `[status]`: szűrés a szankció állapota szerint (Aktív, Lejárt, Visszavonva).
-- `[moderator_type]`: szűrés a moderátor típusa szerint (Emberi műveletek, Automatikus műveletek, A RaidProtect műveletei, A Discord műveletei, Anti-spam, Lejárat, Anti-átverés, HoneyPot, Discord Automod, Discord lejárat).
+### Privát üzenet a szankcionált tagnak {#notifications}
+
+A szankcionált tag privát üzenetet kap a szankcióról és az indokáról. Kirúgásnál, softbannál és ideiglenes kitiltásnál ez az üzenet egy **szerver-meghívót tartalmazó gombot** is tartalmaz, hogy a tag a szankció végén visszatérhessen.
+
+A RaidProtect ezután megerősíti a küldés állapotát: **megkapta**, **zárt privát üzenetek**, **lejárt** vagy **csendes** (a `[--silent]` opcióval).
+
+### A Discord AutoModja által blokkolt üzenetek {#automod-warn}
+
+Minden AutoMod szabály által blokkolt üzenet **figyelmeztetést** hoz létre a „**Discord Automod**” nevében. Csendes (nincs privát üzenet). Az indoka megnevezi a kiváltott szabályt, és idézi a blokkolt részt.
+
+A figyelmeztetést nem adjuk ki:
+
+- ha a szabály már időkorlátot alkalmaz;
+- ha a tag a blokkolás körüli 10 másodpercben súlyosabb szankciót kap (időkorlát, némítás, jail, kirúgás, softban, kitiltás, karantén), például a [HoneyPottól](./honeypot.md) vagy az [antispamtól](./anti-spam.mdx) ugyanarra az üzenetre.
+
+Ez a beállítás alapból be van kapcsolva. Kikapcsolásához kattints a „**Szerkesztés**” gombra, majd vedd ki a pipát a „**A blokkolt üzenet szerzőjének figyelmeztetése**” mezőből:
+
+<SettingsPath to={['Moderálás', 'Szankciók', 'Szinkronizálási beállítások']} />
+
+## <BotIcon name="Search" />Szankciók keresése {#search}
+
+A `/sanctions search` megtalálja a szankciókat az előzményekben. Több szempontot is kombinálhatsz, például egy adott moderátor összes kitiltását.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: egy felhasználó összes szankciója. Ha ez a fiók egy [többes fiókok](./alt-accounts.md) csoportjába tartozik, az összekötött fiókok szankciói is megjelennek.
+- `[moderator]`: egy moderátor által alkalmazott összes szankció.
+- `[type]`: a szankció típusa (Kitiltás, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Karantén, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása, Figyelmeztetés, Visszaküldés a captchához).
+- `[reason]`: egy szó vagy részlet az indokból.
+- `[date]`: a szankció dátuma.
+- `[status]`: a szankció [állapota](#status) (Aktív, Lejárt, Visszavonva).
+- `[moderator_type]`: ki szankcionált (Emberi műveletek, Automatikus műveletek, A RaidProtect műveletei, A Discord műveletei, Anti-spam, Lejárat, Anti-átverés, HoneyPot, Eszkaláció, Discord Automod, Discord lejárat).
 - `[public]`: [az eredmények közzététele a csatornában](#public) ahelyett, hogy csak te látnád.
 
 ![A szankciók keresésének képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Több szempontot is kombinálhatsz a keresés finomításához. Például megkeresheted egy adott moderátor összes kitiltását.
-:::
+## <BotIcon name="Info" />Szankció megtekintése {#info}
 
-## ℹ️ Szankció megtekintése {#info}
+A `/sanctions info` egy szankció összes részletét megmutatja.
 
-A `/sanctions info` paranccsal részletes információkat kaphatsz egy adott szankcióról.
+<Command name="/sanctions info (id) [public]" />
 
-Használd a parancsot: ```/sanctions info (id) [public]```
-
-Az `(id)` helyére írd be a megtekinteni kívánt szankció azonosítóját. A `[public]` hozzáadásával [közzéteheted az adatlapot a csatornában](#public).
+Cseréld az `(id)` részt a szankció azonosítójára. Add hozzá a `[public]` opciót, hogy [közzétedd az adatlapot a csatornában](#public).
 
 ![A szankció adatainak képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ Egy folyamatban lévő kitiltás (végleges, vagy ideiglenes, de még le nem já
 - A művelet csak azoknak a tagoknak jelenik meg, akik rendelkeznek a **Tagok kitiltása** és a **Tagok időkorlátozása** jogosultsággal, valamint a szerver tulajdonosának.
 - Szükség van egy beállított [jail szerepkörre](#jail), amely a RaidProtect szerepköre alatt van. A RaidProtectnek szüksége van a **Tagok kitiltása** és a **Szerepkörök kezelése** jogosultságra.
 
-## 📢 Válasz megosztása a csapattal {#public}
+## <BotIcon name="ChannelText" />Válasz megosztása a csapattal {#public}
 
 A `/sanctions search`, a `/sanctions info`, a [`/sanctions stats`](#stats) és a [`/modview`](./moderation.mdx#modview) válaszait csak te látod. Hogy az egész csapat ugyanazt az üzenetet lássa, tedd közzé őket a csatornában:
 
 - a parancs `public` opciójával: a válasz közvetlenül a csatornában jelenik meg;
 - vagy a válasz „**Nyilvánossá tétel**” gombjával. A `/modview` esetén először egy megerősítő ablak nyílik meg, majd a privát másolatod törlődik.
 
+:::warning
 A közzétett válasz teljes, semmi sincs elrejtve. A `/modview` adatlapján a tag belső jegyzete, a kapcsolt fiókjai és az utoljára törölt üzenete az egész csatorna számára láthatóvá válik: egy csak a csapatnak fenntartott csatornában tedd közzé.
+:::
 
-A közzétett üzeneten csak a parancsot elindító személy használhatja a gombokat, amíg még ki tudja adni a parancsot: a jogosultságait minden kattintásnál újra ellenőrizzük. Egy kivétel a közzétett [`/modview`](./moderation.mdx#modview) lapon: az „**Összes szankció megtekintése**” és a „**Jegyzet**” gomb azoknak a tagoknak is megnyílik, akik használhatják a `/sanctions` vagy a `/note` parancsot.
+A közzétett üzenet gombjait csak az használhatja, aki a parancsot futtatta, amíg még futtathatja: a jogosultságait minden kattintásnál újra ellenőrizzük. Egy kivétel egy közzétett [`/modview`](./moderation.mdx#modview) adatlapon: az „**Az összes szankció megtekintése**” és a „**Jegyzet**” gomb azoknak a tagoknak is megnyílik, akik futtathatják a `/sanctions` vagy a `/note` parancsot.
+
+A RaidProtectnek szüksége van az **Üzenetek küldése** jogosultságra a csatornában (az **Üzenetek küldése szálakban** jogosultságra egy szálban). Enélkül a válasz privát marad, és egy figyelmeztetés megnevezi a hiányzó jogosultságot.
 
 A válasz gombjaiba nem férő, túl hosszú indokot (főleg összetett emojikkal) üzenettel elutasítjuk.
 
-:::info
-A RaidProtectnek szüksége van az **Üzenetek küldése** jogosultságra a csatornában (az **Üzenetek küldése szálakban** jogosultságra egy szálban). Enélkül a válasz privát marad, és egy figyelmeztetés megnevezi a hiányzó jogosultságot.
-:::
+## <BotIcon name="TrendingUp" />Szankciók statisztikái {#stats}
 
-## 📈 A szankciók statisztikája {#stats}
+A `/sanctions stats` összegzi a szervered szankcióit egy időszakra.
 
-A `/sanctions stats` parancs összegzi a szervered szankcióit egy adott időszakra.
-
-Használd a parancsot: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: az utolsó 7, 14, 30 *(alapértelmezett)* vagy 90 nap, illetve az utolsó 12 hónap. A statisztika alatti választóval módosíthatod.
 - `[moderator]`: csak az adott moderátor által kiszabott szankciók.
@@ -104,45 +125,55 @@ Ezeket találod benne:
 - az automatikus szankciók és a csapatod szankcióinak aránya;
 - az 5 legaktívabb moderátor és az 5 legtöbbször szankcionált tag.
 
-| | Ingyenes | <span className="badge-premium">Prémium</span> |
+| | Ingyenes | <span className="badge-premium">Premium</span> |
 |---|---|---|
 | **Szankciók időszakonként** | Legfeljebb 2 000 | Legfeljebb 100 000 |
 
 Az utolsó 7 nap mindig elérhető marad, a szankciók számától függetlenül: így követhetsz egy folyamatban lévő raidet. 100 000 szankció fölött válassz rövidebb időszakot.
 
-## ✏️ Szankció módosítása {#edit}
+## <BotIcon name="Custom" />Szankció módosítása {#edit}
 
-A `/sanctions edit` paranccsal módosíthatod egy meglévő szankció indokát vagy időtartamát, ami hasznos egy hiba kijavításához vagy részletek hozzáadásához.
+A `/sanctions edit` módosítja egy szankció indokát vagy időtartamát, hogy kijavíts egy hibát, vagy részleteket adj hozzá.
 
-Használd a parancsot: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-Az `(id)` helyére írd be a módosítandó szankció azonosítóját, a `[reason]` helyére az új indokot (legfeljebb 512 karakter), a `[duration]` helyére pedig az új időtartamot (pl.: `1d 2h`).
+- `(id)`: a módosítandó szankció azonosítója.
+- `[reason]`: az új indok, legfeljebb 512 karakter.
+- `[duration]`: az új időtartam, például `1d 2h`.
 
 ![A szankció módosításának képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-A szankció módosítása frissíti a történetben lévő bejegyzést, de nem változtatja meg a Discordon alkalmazott szankciót (például a kitiltott felhasználó kitiltva marad).
+A módosítás frissíti az előzményeket, de nem változtatja meg a Discordon alkalmazott szankciót. Például egy kitiltott felhasználó kitiltva marad.
 :::
 
-## 🗑️ Szankció törlése {#delete}
+## <BotIcon name="Trash" />Szankció törlése {#delete}
 
-A `/sanctions delete` paranccsal törölhetsz egy szankciót a történetből. Ez a művelet nem vonható vissza.
+Tévedésből kiszabott szankció, vagy a lejárta előtt feloldandó? A `/sanctions delete` egy ablakot nyit, ahol választhatsz:
 
-Használd a parancsot: ```/sanctions delete (id) [reason]```
+- a „**Mégse**” feloldja a szankciót, és megtartja az előzményekben, visszavontként megjelölve;
+- a „**Mégse és törlés**” feloldja, és törli az előzményekből;
+- a „**Törlés**” törli az előzményekből, a szankció feloldása nélkül.
 
-Az `(id)` helyére írd be a törlendő szankció azonosítóját. A `[reason]` paraméterrel **megindokolhatod a törlést**, amely rögzül a naplókban.
+A törölt szankció nem állítható vissza.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Cseréld az `(id)` részt a szankció azonosítójára. Az `[reason]` **indokolja a törlést**, és a naplókba kerül.
 
 ![A szankció törlésének képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Szankciótörténet ürítése {#clear}
+## <BotIcon name="Backup" />Nyilvántartás ürítése {#clear}
 
-A `/sanctions clear` parancs egy lépésben törli egy tag szankciótörténetét, vagy az egész szerverét.
+A `/sanctions clear` egyszerre törli egy tag, vagy az egész szerver szankcióinak előzményeit.
 
-Használd a parancsot: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: az a tag, akinek a szankciótörténetét üríted. Ha üresen hagyod, az **egész szerver** szankciótörténete törlődik.
 - `[reason]`: a törlés indoka, amely rögzül a naplókban.
 - `[type]`, `[moderator]`, `[moderator_type]` és `[status]`: csak a megfelelő szankciók törlése, ugyanazokkal a szűrőkkel, mint a [`/sanctions search`](#search) esetében. A kiválasztott szűrők megjelennek az előnézetben és a naplóban.
+
+Egy tag szankciótörténetének ürítéséhez a **Szerver kezelése** jogosultság szükséges.
 
 Minden törlés előtt egy előnézet megadja a törölt szankciók számát típusonként. Erősítsd meg a „**Törlés**” gombbal, vagy hagyd úgy a szankciótörténetet, ahogy van.
 
@@ -152,36 +183,30 @@ A szankciótörténet ürítése csak a történetet törli, a Discordon semmi s
 - az időkorlátok törlődnek a történetből: a Discord magától feloldja őket, amikor lejárnak;
 - a jelentések és a jegyzetek érintetlenek maradnak.
 
-Egy tag szankciótörténetének ürítéséhez a **Szerver kezelése** jogosultság szükséges.
-
 :::warning
 Az **egész szerver** szankciótörténetének ürítése a **szerver tulajdonosának** van fenntartva, 24 óránként egyszer lehetséges, és végleges. A megerősítéshez egy ablakban be kell írnia a szerver nevét.
 :::
 
-## Szankciók állapotai {#status}
+## <BotIcon name="Success" />A szankciók állapotai {#status}
 
-A szankcióknak különböző állapotai lehetnek:
-
-| **Állapot**   | **Emojik**                                                                                                                  | **Jelentés**                                              |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Aktív`       | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | A szankció folyamatban van.                               |
-| `Lejárt`      | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | A szankció lejárt.                                        |
-| `Visszavonva` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | A szankciót egy moderátor visszavonta.                    |
-| `Sikertelen`  | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | A szankció sikertelen volt (hiányzó jogosultságok).       |
+| **Állapot** | **Ikon** | **Jelentés** |
+| --- | --- | --- |
+| `Aktív` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | A szankció folyamatban van. |
+| `Lejárt` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | A szankció lejárt. |
+| `Visszavonva` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | A szankciót egy moderátor visszavonta. |
+| `Sikertelen` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | A szankció sikertelen volt (hiányzó jogosultságok). |
 
 ### Ütköző szankciók kezelése {#duplicates}
 
-Ha a rendszer talál egy korábbi, még aktív szankciót, a következők közül választhatsz:
+Ha a tagnak már van aktív szankciója, amikor szankcionálod, a következőket teheted:
 
-- **Egyesítés**: a két szankció időtartama összeadódik, ha lehetséges, az indokok pedig összefűzésre kerülnek.
+- **Egyesítés**: a két szankció időtartama összeadódik, ha lehetséges, az indokok pedig egymás mögé kerülnek.
 - **Mégse**: az aktív szankció visszavonása és új szankció létrehozása.
-- **Felülírás**: az aktív szankció felülírása a megadott szankció adataival.
+- **Felülírás**: az aktív szankció felülírása az újnak az adataival.
 
 ![A szankciók állapotkezelésének képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ A szankciók beállítása {#config}
-
-A szankciók összes beállítása egyetlen képernyőn található. A kapcsolók két sorba vannak csoportosítva, és mindegyik sor egy ablakban állítható a „**Szerkesztés**” gombbal: „**Szinkronizálási beállítások**” (a [Discord-karantén](#discord-quarantine) és a Discord AutoModja által blokkolt üzenetek figyelmeztetése) és „**Láthatósági beállítások**” (a [szankciók adatvédelme](#sanctions-privacy) és a [médiák megjelenítése](#show-medias)). A „**A szankcionált tag takarítása**” sor ugyanígy azt állítja be, mit töröl a rendszer a szankcionált tag után: [az üzeneteit](#ban-delete) és [a meghívóit](#delete-invites).
+## <BotIcon name="Settings" />A szankciók beállítása {#config}
 
 1. Futtasd a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg a „**Moderálás**” lapot.
@@ -189,131 +214,128 @@ A szankciók összes beállítása egyetlen képernyőn található. A kapcsoló
 
 <Settings start="sanctions" />
 
+Az alábbi beállítások mind ezen a képernyőn találhatók. Néhány három sorba van csoportosítva, mindegyik egy ablakban állítható a „**Szerkesztés**” gombbal:
+
+| Sor | Mit állít |
+|---|---|
+| „**Szinkronizálási beállítások**” | A [Discord karanténja](#discord-quarantine) és az [AutoMod által blokkolt üzenetek által blokkolt üzenetek figyelmeztetése](#automod-warn) |
+| „**Láthatósági beállítások**” | A [szankciók titkossága](#sanctions-privacy) és a [médiák megjelenítése](#show-medias) |
+| „**A szankcionált tag takarítása**” | [Az üzenetei](#ban-delete) és [a meghívói](#delete-invites) törlése |
+
 ### Szankciók kikapcsolása {#disable}
 
-A szervereden **teljesen kikapcsolhatod a szankciórendszert**. Ha a szankciók ki vannak kapcsolva, a RaidProtect már nem rögzít szankciókat a történetben, és a kapcsolódó parancsok elérhetetlenek.
+**Teljesen kikapcsolhatod a szankciórendszert.** A RaidProtect ekkor semmilyen szankciót nem rögzít többé az előzményekben, és a kapcsolódó parancsok elérhetetlenné válnak.
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Kikapcsolás**” gombra a képernyő címétől jobbra (vagy a „**Bekapcsolás**” gombra az újrakapcsoláshoz).
+<SettingsPath to={['Moderálás', 'Szankciók']} />
 
-### Jail {#jail}
+Kattints a „**Kikapcsolás**” gombra a képernyő címétől jobbra, vagy a „**Bekapcsolás**” gombra az újrabekapcsoláshoz.
 
-Állítsd be a **Jailt**, hogy használhass egy szerepkörön alapuló moderálási szankciót, amely szigorúbb egy hagyományos némításnál. Beállítás után ez a szerepkör lehetővé teszi, hogy egy tagot erősen korlátozott jogosultságokkal elszigetelj, és feloldja a [`/jail`](./moderation.mdx#jail) és a [`/tempjail`](./moderation.mdx#tempjail) parancsok használatát.
+### <BotIcon name="Block" />Jail {#jail}
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Jail**” mellett.
-5. Válassz egy meglévő szerepkört a választóból, vagy kattints a „**Hozz létre egyet nekem**” gombra.
+A **jail** egy erősen korlátozott jogosultságú szerepkörrel különít el egy tagot. Szigorúbb egy hagyományos némításnál. Jail szerepkör nélkül a [`/jail`](./moderation.mdx#jail) és a [`/tempjail`](./moderation.mdx#tempjail) parancs nem érhető el.
+
+<SettingsPath to={['Moderálás', 'Szankciók', 'Jail']} />
+
+Kattints a „**Szerkesztés**” gombra, majd válassz egy meglévő szerepkört a választóból, vagy kattints a „**Hozz létre egyet nekem**” gombra.
 
 <Settings start="jail" />
 
-A „**Hozz létre egyet nekem**” gomb egy ablakot nyit meg, amelyben megadod a szerepkör nevét (alapértelmezés szerint `Bebörtönözött`), és beállítod a jailben lévő tagoknak szánt **információs csatornát**:
+A „**Hozz létre egyet nekem**” gomb egy ablakot nyit, ahol megadod a szerepkör nevét (alapértelmezés szerint `Bebörtönözött`) és kiválasztod a jailben lévő tagoknak szánt **tájékoztató csatornát**:
 
 - **Meglévő csatorna kiválasztása**: megtartja a jelenlegi láthatóságát.
 - **Új csatorna létrehozása** egy név megadásával (alapértelmezés szerint `korlatozott-hozzaferes`).
 
-A szerepkörtől elvesszük a szerver csatornáinak megtekintési jogosultságát. Az információs csatornában a jailben lévő tagok elolvashatják az üzenetet és az előzményeket, de nem írhatnak, nem reagálhatnak, és nem hozhatnak létre szálat. Ez a csatorna az [információs panelek](./display.mdx) fenntartott helyének felel meg, amelyet a Jail beállítása automatikusan kezel.
+A szerepkörtől elvesszük a szerver csatornáinak megtekintési jogát. A tájékoztató csatornában a jailben lévő tagok olvashatják az üzenetet és az előzményeket, de nem írhatnak, nem reagálhatnak és nem hozhatnak létre szálat. Ez a csatorna a [tájékoztató panelek](./display.mdx) fenntartott helyének felel meg, amelyet a Jail beállítása automatikusan kezel. Későbbi módosításához használd a Jail képernyő „**Csatorna módosítása**” gombját.
 
-:::info
-Ha már be van állítva egy Jail szerepkör, az információs csatornát a Jail képernyő „**Csatorna módosítása**” gombjával változtathatod meg.
-:::
+Az automatikus modulok ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [hamis bejelentők](./reports.md#bad-reporters)) a Jailt akkor is felkínálják, ha nincs szerepkör beállítva, a „**Nincs beállítva, a(z) Időkorlát érvényes**” megjegyzéssel: ilyenkor a szankció időkorlát lesz.
 
 :::warning
-Ha a Jail szerepkör még lát bizonyos csatornákat, a Jail képernyő egy kiemelt részben felsorolja őket: tiltsd meg neki a `Csatorna megtekintése` jogosultságot ezekben a csatornákban, vagy hozz létre új szerepkört a „**Hozz létre egyet nekem**” gombbal. Amíg aktív szankciók támaszkodnak a Jail vagy a Mute szerepkörre, nem változtathatod meg őket: oldd fel ezeket a szankciókat, vagy várd meg, amíg lejárnak.
-:::
+Ha a Jail szerepkör még lát bizonyos csatornákat, a Jail képernyő egy keretben felsorolja őket: tiltsd meg neki a `Csatorna megtekintése` jogosultságot ezekben a csatornákban, vagy hozz létre új szerepkört a „**Hozz létre egyet nekem**” gombbal.
 
-:::info
-Jail szerepkör nélkül a `/jail` és a `/tempjail` parancs nem érhető el. Az automatikus modulok ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [hamis jelentők](./reports.md#bad-reporters)) ettől még felkínálják a Jailt és a Mute-ot, a „**Nincs beállítva, a(z) Időkorlát érvényes**” megjegyzéssel: ilyenkor a kiszabott szankció egy időkorlát.
+Amíg aktív szankciók támaszkodnak a Jail vagy a Mute szerepkörre, nem módosíthatod: oldd fel ezeket a szankciókat, vagy várd meg, amíg lejárnak.
 :::
 
 #### Szerepkörök jailkor {#jail-roles}
 
-A Jail képernyőn a „**Szerepkörök kezelése jailkor**” választó azt szabályozza, mit tesz a RaidProtect a tag szerepköreivel, amikor jailbe kerül. Két mód van:
+<SettingsPath to={['Moderálás', 'Szankciók', 'Jail', 'Szerepkörök kezelése jailkor']} />
+
+Ez a választó határozza meg, mit tesz a RaidProtect a tag szerepköreivel, amikor jailbe kerül:
 
 - „**Jail szerepkör hozzáadása**” *(alapértelmezett)*: a tag megtartja a szerepköreit, a jail szerepkör hozzáadódik.
-- „**Minden szerepkör lecserélése**”: a jail idejére **elvesszük a tag összes szerepkörét**, és a kiengedésekor visszaállítjuk őket. Szigorúbb, és megakadályozza, hogy egy explicit jogosultságokkal rendelkező szerepkör kijátssza a Jail szerepkör korlátozásait.
+- „**Minden szerepkör lecserélése**”: a jail idejére **elvesszük a tag összes szerepkörét**, és a kiengedésekor visszaadjuk őket. Ez szigorúbb: a tag másik, kifejezett jogosultságokkal rendelkező szerepköre már nem kerülheti meg a Jail szerepkör korlátozásait.
 
 #### Lakat a becenéven {#jail-nickname}
 
-Kapcsold be a „**Lakat a becenéven**” beállítást a Jail képernyőn, hogy első pillantásra felismerhesd a jailben lévő tagokat: jailbe záráskor a RaidProtect egy 🔒 jelet tesz a tag beceneve elé, kiengedéskor pedig eltávolítja. A beállítás alapértelmezés szerint ki van kapcsolva.
+<SettingsPath to={['Moderálás', 'Szankciók', 'Jail', 'Lakat a becenéven']} />
+
+Ezzel a beállítással egy pillantással kiszúrhatod a jailben lévő tagokat: jailbe kerüléskor a RaidProtect egy 🔒 jelet tesz a tag beceneve elé, és kiengedéskor leveszi. Alapból ki van kapcsolva.
 
 A RaidProtectnek szüksége van a **Becenevek kezelése** jogosultságra, és a szerepkörének a tag legmagasabb szerepköre fölött kell lennie. A szerver tulajdonosának beceneve nem módosítható. Ha a lakatot nem lehet felvenni vagy levenni, a RaidProtect megadja ennek az okát.
 
-### Szinkronizált Discord-karantén {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Szinkronizált Discord-karantén {#discord-quarantine}
 
-A Discord AutoModja karanténba helyezhet egy tagot, akinek a profilja megszeg egy szabályt (becenév, szervercímke). Ezzel a beállítással követjük ezt a karantént: a tag megkapja a **jail szerepkört**, és a történetben egy **Karantén** szankció rögzül, indokként azzal, amit az AutoMod blokkolt (szerverbecenév, megjelenített név, felhasználónév vagy szervercímke). Amint a Discord feloldja a karantént, a tag kikerül a jailből.
+A Discord AutoModja karanténba tehet egy tagot, akinek a profilja szabályt sért (becenév, szervertag). Ezzel a beállítással a RaidProtect követi ezt a karantént: a tag megkapja a **jail szerepkört**, és egy **Karantén** szankció rögzül az előzményekben. Az indoka megmondja, mit blokkolt az AutoMod: a szerver beceneve, a megjelenített név, a felhasználónév vagy a szervertag. A tag kikerül belőle, amint a Discord feloldja a karantént.
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Szinkronizálási beállítások**” mellett, jelöld be a „**Karantén szinkronizálása**” négyzetet, és erősítsd meg.
+<SettingsPath to={['Moderálás', 'Szankciók', 'Szinkronizálási beállítások']} />
 
-:::info
-Ehhez a beállításhoz [Jail szerepkör](#jail) szükséges. A kikapcsolása felszabadítja azokat a karanténokat, amelyeket kiszabott.
-:::
+Kattints a „**Szerkesztés**” gombra, jelöld be a „**Karantén szinkronizálása**” mezőt, és erősítsd meg. Ehhez a beállításhoz [Jail szerepkör](#jail) kell. Kikapcsolása feloldja az általa kiszabott karanténokat.
 
-### A szankcionált tag takarítása {#cleanup}
+### <BotIcon name="Trash" />A szankcionált tag takarítása {#cleanup}
 
-A „**Szankciók**” képernyőn kattints a „**Szerkesztés**” gombra a „**A szankcionált tag takarítása**” mellett. A megnyíló ablak azt állítja be, mit töröl a RaidProtect a szankcionált tag után: az üzeneteit kitiltáskor és a meghívóit.
+<SettingsPath to={['Moderálás', 'Szankciók', 'A szankcionált tag takarítása']} />
+
+Kattints a „**Szerkesztés**” gombra. A megnyíló ablak azt állítja be, mit töröl a RaidProtect a szankcionált tag után: az üzeneteit kitiltáskor és a meghívóit.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Kitiltáskor törölt üzenetek {#ban-delete}
 
-A „**Kitiltáskor törölt üzenetek**” választó azt az üzenetelőzményt rögzíti, amelyet alapértelmezés szerint töröl a rendszer, ha egy moderátor időablak megadása nélkül tilt ki valakit, bármelyik belépési ponton át: `/ban`, `?ban`, `/tempban`, de az adatlapok és jelentések kitiltás gombjai is (`--delete-messages` nélkül), valamint a [kapcsolt fiókokra](./alt-accounts.md#modes) kiterjesztett kitiltások. Az automatikus kitiltásokra (anti-spam, HoneyPot…) ez nem vonatkozik. Válaszd a „**Nincs törlés**” (alapértelmezett), az 1 óra, 6 óra, 12 óra, 1 nap, 3 nap vagy 7 nap lehetőséget. A parancsban megadott érték elsőbbséget élvez.
+A „**Kitiltáskor törölt üzenetek**” választó határozza meg az alapból törölt üzeneteket, amikor egy moderátor időtartam megadása nélkül tilt ki. Válaszd a „**Nincs törlés**” (alapértelmezett), 1 óra, 6 óra, 12 óra, 1 nap, 3 nap vagy 7 nap lehetőséget. A parancsban megadott érték elsőbbséget élvez.
+
+Mindenhol érvényes, ahol egy moderátor kitilthat: `/ban`, `?ban`, `/tempban`, de az adatlapok és bejelentések kitiltás gombjainál (`--delete-messages` nélkül) és az [összekötött fiókokra](./alt-accounts.md#modes) kiterjesztett kitiltásoknál is. Az automatikus kitiltásokra (anti-spam, HoneyPot...) nem vonatkozik.
 
 #### A szankcionált tag meghívói {#delete-invites}
 
 A kitiltott vagy kirúgott tag megtartja az általa létrehozott meghívókat, és azok tovább hoznak új tagokat. A RaidProtect törölheti őket a szankció alkalmazása után. Csak a tag által létrehozott meghívókhoz nyúl, és a Discord által engedélyezett ütemben törli őket. A szankció naplója megadja a törölt meghívók számát.
 
 - **Kérésre**: a `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` és `/tempjail` `delete-invites` opciója, vagy a jobb klikkes [Sanction User](./moderation.mdx#context-menu) ablak „**Meghívóinak törlése**” négyzete.
-- **Automatikusan** <span className="badge-premium">Prémium</span>: az ablakban jelöld be azokat a szankciókat, amelyek után a RaidProtect törli a meghívókat („**Kitiltás**”, „**Softban**”, „**Kirúgás**”, „**Jailbe zárás**”). A Discordról végrehajtott kitiltás vagy kirúgás is számít. Alapértelmezés szerint egy szankció sincs bejelölve. Prémium nélkül a sor ezt mutatja: „**Csak kérésre (prémiummal automatikus)**”.
+- **Automatikusan** <PremiumTag />: az ablakban jelöld be azokat a szankciókat, amelyek után a RaidProtect törli a meghívókat („**Kitiltás**”, „**Softban**”, „**Kirúgás**”, „**Jailbe zárás**”). A Discordból végrehajtott kitiltás vagy kirúgás is számít. Alapból egy szankció sincs bejelölve. Premium nélkül a sor azt mutatja: „**Csak kérésre (prémiummal automatikus)**”.
 
 A parancs opciója és a Sanction User ablak négyzete elsőbbséget élvez ezzel a beállítással szemben.
 
-:::info
 A RaidProtectnek szüksége van a **Szerver kezelése** jogosultságra a meghívók olvasásához és törléséhez. Enélkül a szankció naplója jelzi ezt.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Állítsd be a **Mute szerepkört**, hogy a hosszabb időtartamoknál a Discord időkorlátja helyett egy szerepkörön alapuló szankciót használj. Ha a mute időtartama meghaladja a megadott küszöböt, a bot Discord-időkorlát alkalmazása helyett automatikusan hozzárendeli a Mute szerepkört az érintett taghoz.
+A Discord időkorlátja 28 napra korlátozott. Hosszabb időtartamokhoz állíts be egy **Mute szerepkört**: ha egy mute időtartama meghaladja a [beállított küszöböt](#mute-threshold), a bot ezt a szerepkört adja a tagnak a Discord időkorlátja helyett.
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Mute**” mellett.
-5. Válassz egy meglévő szerepkört a „**Mute szerepkör**” választóból, vagy kattints a „**Hozz létre egyet nekem**” gombra (létrehozzuk a `Némított` szerepkört, és minden csatornában elvesszük tőle az írás jogát).
+<SettingsPath to={['Moderálás', 'Szankciók', 'Mute']} />
+
+Kattints a „**Szerkesztés**” gombra, majd válassz egy meglévő szerepkört a „**Mute szerepkör**” választóból, vagy kattints a „**Hozz létre egyet nekem**” gombra (létrehozzuk a `Némított` szerepkört, és elvesszük tőle az írás jogát az összes csatornában).
+
+<Settings start="mute" />
 
 #### Mute küszöb {#mute-threshold}
 
+<SettingsPath to={['Moderálás', 'Szankciók', 'Mute', 'Mute küszöb']} />
+
 A **mute küszöb** ugyanazon a képernyőn állítható be, mint a szerepkör. Ez határozza meg, hogy mekkora időtartamtól használja a bot a Mute szerepkört a Discord időkorlátja helyett.
 
-1. A Mute képernyőn nyisd meg a „**Mute küszöb**” választót.
-2. Válaszd a „**Mindig**”, az „**1 óra**” (alapértelmezett), az „**1 nap**”, az „**Időkorlát meghosszabbítva (=28 nap)**” vagy az „**Egyéni érték**” lehetőséget (0 és 28 nap között, pl.: `3d 1h 15m`).
+Válaszd a „**Mindig**”, „**1 óra**” (alapértelmezett), „**1 nap**”, „**Időkorlát meghosszabbítva (=28 nap)**” vagy „**Egyéni érték**” lehetőséget (0 és 28 nap között, például `3d 1h 15m`). A „**Mindig**” (0 érték) soha nem használja a Discord időkorlátját: minden mute a szerepkörön át megy.
 
-A „**Mindig**” (0 érték) soha nem használja a Discord időkorlátját: minden mute a szerepkörön keresztül történik.
-
-:::info
-Az időkorlát 28 napos határát a Discord szabja meg. Ennél hosszabb időtartamnál a Mute szerepkört mindig használja a rendszer, ha be van állítva. A [`/mute` parancs](./moderation.mdx#timeout) `[--force-timeout]` opciója a küszöb ellenére is a Discord időkorlátját kényszeríti.
-:::
+28 napon túl a Mute szerepkör mindig használatos, ha be van állítva. A [`/mute` parancs](./moderation.mdx#timeout) `[--force-timeout]` opciója a küszöb ellenére is a Discord időkorlátját erőlteti.
 
 :::info
-A **Discord AutoModja által kiszabott időkorlátok** automatikusan szerepkörös mute-tá alakulnak, ha az időtartamuk meghaladja a beállított küszöböt, hogy összhangban legyenek a kézi szankcióiddal.
+A küszöb **minden időkorlátra** érvényes: a moderátoraidéra, a RaidProtect automatikus védelmeiére ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) és a Discord AutoModjáéra is. Ezért ezek a védelmek már nem kínálják külön a Mute-ot: válassz időkorlátot, és a küszöb fölött mute lesz belőle. A már Mute-ra állított védelem megtartja azt.
 :::
 
-### A szankciók adatvédelme {#sanctions-privacy}
+### <BotIcon name="Key" />A szankciók titkossága {#sanctions-privacy}
 
-Állítsd be a szankciók adatvédelmi szintjét, hogy szabályozd, milyen információkhoz férhetnek hozzá a tagok **a saját szankcióikról** a [`/my-sanctions`](./utilities.mdx#my-sanctions) parancson vagy a **Szankcióim megtekintése** gombon keresztül.
+Válaszd ki, mit láthatnak a tagok a **saját szankcióikból** a [`/my-sanctions`](./utilities.mdx#my-sanctions) paranccsal vagy a **Szankcióim megtekintése** gombbal.
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Láthatósági beállítások**” mellett.
-5. Az ablakban válaszd ki a kívánt „**Hozzáférési szintet**”:
+<SettingsPath to={['Moderálás', 'Szankciók', 'Láthatósági beállítások', 'Hozzáférési szint']} />
+
+Kattints a „**Szerkesztés**” gombra, majd válaszd ki a „**Hozzáférési szint**” értékét:
 
 | **Szint**                            | **Leírás**                                                                                          |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ A **Discord AutoModja által kiszabott időkorlátok** automatikusan szerepkör�
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-A kiválasztott szinttől függetlenül **a moderátorok teljes hozzáférést kapnak** a szankciótörténethez a moderálási eszközökön keresztül.
-:::
+Szinttől függetlenül **a moderátorok teljes hozzáférést kapnak** a szankciók előzményeihez a moderációs eszközökkel.
 
-### Médiák megjelenítése {#show-medias}
+### <BotIcon name="Display" />Médiák megjelenítése {#show-medias}
 
-Állítsd be a médiák megjelenítését a szankciók indokaiban. Ha ez a beállítás ki van kapcsolva (alapértelmezés), a következő kiterjesztéseket tartalmazó linkek automatikusan eltávolításra kerülnek a szankciók indokaiból, amikor azokat megjelenítjük a tagoknak (a [`/my-sanctions`](./utilities.mdx#my-sanctions) parancson vagy a szankciók értesítésein keresztül):
+Ez a beállítás határozza meg, hogy a tagok látják-e a képekre és videókra mutató linkeket a szankcióik indokában, a [`/my-sanctions`](./utilities.mdx#my-sanctions) paranccsal vagy a kapott privát üzenetben. Alapból ki van kapcsolva: az ilyen kiterjesztést tartalmazó linkek ilyenkor törlődnek a megjelenített indokból.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Láthatósági beállítások**” mellett.
-5. Jelöld be vagy vedd ki a pipát az „**Az indok képeinek megjelenítése**” elől, majd erősítsd meg.
+<SettingsPath to={['Moderálás', 'Szankciók', 'Láthatósági beállítások']} />
 
-## ✨ A szankciók nevei <span className="badge-premium">Prémium</span> {#custom-names}
+Kattints a „**Szerkesztés**” gombra, jelöld be vagy vedd ki a „**Az indok képeinek megjelenítése**” mezőt, majd erősítsd meg.
 
-A [Prémium](/hu/premium) verzióval testre szabhatod az egyes szankciótípusok nevét, hogy illeszkedjen a szervered szóhasználatához. Az egyéni nevek felváltják az alapértelmezett neveket a naplókban, a keresésekben és a menükben. Minden típushoz beállíthatod a következőket:
+## <BotIcon name="Warning" />A szankciók eszkalációja {#escalation}
 
-- **Név**: cseréld le az alapértelmezett nevet egy tetszőlegesre, legfeljebb 32 karakter hosszan (pl.: „Figyelmeztetés” → „Sárga lap”).
-- **Ige**: add meg az üzenetekben használt igét, legfeljebb 32 karakter hosszan (pl.: „lapot kapott”). Ha üresen hagyod, a név kerül felhasználásra.
-- **DM mód**: válaszd ki a szankcionált tagnak küldött privát üzenet megfogalmazását:
-  - „Ezt kaptad: [ige]” (alapértelmezett)
-  - „Kaptál egy ilyet: [név]”
+Amikor egy tag szankciói felgyűlnek, az eszkaláció helyetted alkalmazza a következőt. Például: a 3. figyelmeztetésnél egyórás időkorlát, az 5.-nél egynapos időkorlát. Ezeket a lépcsőket **fokozatnak** hívjuk.
 
-Az egyénileg átnevezhető szankciótípusok: Kitiltás, Softban, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása és Figyelmeztetés.
+Az eszkaláció alapból ki van kapcsolva. Így kapcsolhatod be:
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**A szankciók nevei**” gombra.
-5. A választóban válaszd ki a testreszabandó szankciótípust, majd az ablakban add meg a nevet, az igét és a DM módot.
+<SettingsPath to={['Moderálás', 'Moderálási irányelvek']} />
+
+A RaidProtect már kínál fokozatokat: tartsd meg, módosítsd vagy töröld őket. Ezután kattints a „**Bekapcsolás**” gombra a „**Szankciók eszkalációja**” mellett.
+
+<Settings start="policies" />
+
+### Egy fokozat beállítása {#escalation-steps}
+
+Kattints a „**Fokozat hozzáadása**” gombra, vagy válassz egy fokozatot a „**Fokozat módosítása vagy eltávolítása**” menüben.
+
+| Beállítás | Amit kiválasztasz |
+| --- | --- |
+| „**Számolt szankció**” | Figyelmeztetés, időkorlát, némítás vagy jail. |
+| „**Szankciók száma**” | 1-től 50-ig. |
+| „**Alkalmazott szankció**” | Figyelmeztetés, időkorlát, jail, kirúgás, softban vagy kitiltás, majd az időtartama, ha van neki. |
+| „**Beszámítási időszak**” | A szerveré, vagy ennek a fokozatnak egy saját időszaka <PremiumTag /> |
+
+Addig semmi sem változik, amíg a „**Mentés**” gombra nem kattintasz.
+
+<Settings start="policiesStep" />
+
+:::info
+**Némításhoz** válassz a [mute küszöbnél](#mute-threshold) hosszabb időkorlátot: így a Mute szerepkörön át megy. A bebörtönző fokozathoz [Jail szerepkör](#jail) kell.
+:::
+
+### A számító szankciók {#escalation-counted}
+
+A RaidProtect a csapatod, a RaidProtect és az AutoMod által kiosztott szankciókat számolja a **beszámítási időszakon** belül: alapból 30 nap, 7 naptól 1 évig. A lejárt szankció továbbra is számít.
+
+Nem számítanak:
+
+- a feloldott szankciók;
+- a fokozat által alkalmazott szankciók;
+- a tag csatlakozásakor kiosztott szankciók: [captcha](./captcha.md), [minimális fiókéletkor](./onboarding.md#minage) és [Auto RaidMode](./raid-mode.md);
+- a [kapcsolt fiókról](./alt-accounts.md) átterjesztett szankciók.
+
+### Amikor egy tag elér egy fokozatot {#escalation-reached}
+
+- Egy fokozat **csak egyszer** érvényesül, amikor a tag pontosan ennyi szankciót ér el. Efölött a következő fokozat jön.
+- Ha egyszerre több fokozatot ér el, csak a legsúlyosabb érvényesül.
+- Egy fokozat soha nem rövidít le egy folyamatban lévő szankciót.
+- A [szankció naplója](#logs) jelzi az elért fokozatot és az odáig vezető szankciókat.
+
+### Korlátok {#escalation-limits}
+
+| | Ingyenes | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Fokozatok** | 3 | 10 |
+| **Beszámítási időszak** | 7 naptól 1 évig, egy listából | Saját is, 1 naptól 2 évig |
+| **Saját időszak fokozatonként** | Nem | Igen |
+
+Ha a szervered elveszíti a Premiumot, a fölös fokozatok és a saját időszakkal rendelkezők mentve maradnak, de már nem érvényesülnek.
+
+## <BotIcon name="Language" />A szankciók nevei <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Igazítsd az egyes szankciótípusok nevét a szervered szóhasználatához. A neveid felváltják az alapértelmezett neveket a naplókban, a keresésekben és a menükben.
+
+<SettingsPath to={['Moderálás', 'Szankciók', 'A szankciók nevei']} />
+
+Válaszd ki a szankció típusát a választóban, majd töltsd ki az ablakot:
+
+- **Név**: az általad választott név, legfeljebb 32 karakter (például „Figyelmeztetés” → „Sárga lap”).
+- **Ige**: az üzenetekben használt ige, legfeljebb 32 karakter (például „lapot kapott”). Ha üresen hagyod, a nevet használjuk.
+- **DM mód**: a szankcionált tagnak küldött privát üzenet megfogalmazása, „Ezt kaptad: [ige]” (alapértelmezett) vagy „Kaptál egy ilyet: [név]”.
+
+Testreszabható: Kitiltás, Softban, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Időkorlát, Időkorlát feloldása, Mute, Unmute és Figyelmeztetés.
+
+Hagyd üresen a mezőket, hogy egy szankciótípus visszakapja az alapértelmezett nevét. A „**Mindent alaphelyzetbe**” gomb minden nevet nullára állít.
+
+Az „**Exportálás**” és az „**Importálás**” gomb JSON-fájlba menti a neveidet, majd visszailleszti őket („**Illeszd be a JSON tartalmat**” mező), például hogy átvidd őket egy másik szerverre.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-A képernyő „**Exportálás**” és „**Importálás**” gombjaival JSON-fájlba mentheted a neveidet, majd visszaillesztheted őket („**Illeszd be a JSON tartalmat**” mező), például hogy egy másik szerveren is felhasználd őket.
+## <BotIcon name="Support" />Fellebbezési link <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Hagyd üresen a mezőket, hogy egy szankciótípust visszaállíts az alapértelmezett nevére. A „**Mindent alaphelyzetbe**” gomb minden nevet visszaállít.
-:::
-
-## 📨 Fellebbezési link <span className="badge-premium">Prémium</span> {#appeal}
+<PremiumCard only compact>
 
 A **fellebbezési link** lehetővé teszi a szankcionált tagoknak, hogy megtámadják a szankciójukat: az összes szankció privát üzenetéhez bekerül egy, a linkedre mutató gomb, a figyelmeztetések kivételével.
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Fellebbezési link**” gombra.
-5. Illeszd be a linkedet az ablakban, vagy az eltávolításhoz ürítsd ki a mezőt.
+<SettingsPath to={['Moderálás', 'Szankciók', 'Fellebbezési link']} />
 
-Elfogadott platformok: Discord, Google Forms, appeal.gg, Appy, DraftBot és FlaviBot.
+Illeszd be a linkedet az ablakban, vagy ürítsd ki a mezőt az eltávolításához.
 
-:::info
-A „**Fellebbezési link**” gomb csak a [Prémium](/hu/premium) szervereken jelenik meg.
-:::
+</PremiumCard>
 
-## 🔗 Többes fiókok {#alt}
+## <BotIcon name="User" />Többes fiókok {#alt}
 
-Az Identity Updatettel (kísérleti fázisban, már elérhető a bétában) az egy személy által használt fiókok összekapcsolhatók a `/alt` paranccsal: az egyik kitiltása a többit is kitiltja, és minden szankció a beállításaid szerint kiterjed a csoportra. Minden részlet a [Többes fiókok](./alt-accounts.md) oldalon olvasható.
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 A szankciók naplói {#logs}
+Az **Identity Update** funkcióval, amely <PremiumTag /> szervereknek fenntartott, kösd össze egy személy fiókjait az `/alt` paranccsal: az egyik kitiltása a többit is kitiltja, és minden szankció a beállításaid szerint kiterjed a csoportra.
 
-A jobb szervezettség érdekében beállíthatsz egy kifejezetten a szankcióknak szánt naplócsatornát, az általános naplóidtól elkülönítve.
+</FeatureCard>
+
+## <BotIcon name="Logs" />A szankciók naplói {#logs}
+
+Minden szankció nyomot hagy a naplóidban. Egy csatornát fenntarthatsz a szankciók naplóinak, elkülönítve az általános naplóidtól.
 
 ![A szankciók naplójának képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### A szankciók naplócsatornájának beállítása {#config-logs}
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg a „**Moderálás**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**Szankciók**” mellett.
-4. Kattints a „**Szerkesztés**” gombra a „**Naplók**” mellett.
-5. Válaszd ki a csatornát, amelybe a szankciók naplói érkeznek, vagy használd a „**Hozz létre egyet nekem**” gombot.
+<SettingsPath to={['Moderálás', 'Szankciók', 'Naplók']} />
 
-Ugyanez a beállítás a többi naplócsatornával együtt az „**Eszközök**” lap „**RaidProtect-naplók**” képernyőjén is megtalálható (lásd a [moderálási naplókat](./moderation.mdx#logs)). Külön csatorna nélkül a szankciók naplói az általános naplócsatornába kerülnek.
+Kattints a „**Szerkesztés**” gombra, majd válaszd ki a csatornát, vagy használd a „**Hozz létre egyet nekem**” gombot. Külön csatorna nélkül a szankciók naplói az általános naplócsatornába kerülnek.
 
-:::note
-A „**Passzív moderációs naplók**” kapcsoló (alapértelmezés szerint be van kapcsolva) azt dönti el, hogy a RaidProtect naplózza-e a bot megkerülésével végrehajtott műveleteket is (Discordról végzett kitiltás, a Discord AutoModja…).
-:::
+Ugyanezt a beállítást a többi naplócsatornával együtt az „**Eszközök**” lap „**RaidProtect-naplók**” képernyőjén is megtalálod (lásd a [moderációs naplókat](./moderation.mdx#logs)). Ezen a képernyőn a „**Passzív moderációs naplók**” kapcsoló (alapból bekapcsolva) határozza meg, hogy a RaidProtect azokat a műveleteket is naplózza-e, amelyek a bot nélkül történtek (kitiltás a Discordból, a Discord AutoModja...).
 
 ### A színek logikája {#logs-color}
 
-![A szankciók naplóbeállításának képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Az ikon színe a művelet típusát jelzi: piros a végleges szankciót, narancs az ideiglenes szankciót, sárga az egyszeri műveletet, zöld a feloldott szankciót, lila a tömeges műveletet.
 
-## 📦 Szankciók importálása / exportálása {#import-export}
+<SanctionColors />
 
-A RaidProtect lehetővé teszi a szervered szankciótörténetének importálását vagy exportálását. A Szankciók képernyő „**Exportálás**” és „**Importálás**” gombjai a [support szerverünkre](https://raidprotect.bot/discord) irányítanak: lépj velünk kapcsolatba a szervered meghívójának megadásával, importálás esetén pedig az addig használt moderálóbot(ok) megnevezésével.
+## <BotIcon name="Changelog" />Szankciók importálása / exportálása {#import-export}
+
+Importálhatod vagy exportálhatod a szervered szankcióinak előzményeit, például ha korábban másik moderációs botot használtál. A Szankciók képernyő „**Exportálás**” és „**Importálás**” gombja a [támogatói szerverünkre](https://raidprotect.bot/discord) irányít: írj nekünk a szervered meghívójával, importálásnál pedig a korábban használt moderációs bot(ok) megnevezésével.
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan nézhetem meg egy tag szankcióinak előzményeit Discordon?
+
+Használd a `/sanctions search` parancsot a taggal az `[user]` opcióban: az összes szankciója megjelenik az indokával és az állapotával. Gyors áttekintéshez az utolsó szankcióival és a csapat jegyzetével inkább a [`/modview`](./moderation.mdx#modview) parancsot használd.
+
+### Hogyan törölhetek egy figyelmeztetést (warn) Discordon?
+
+Kérd le az azonosítóját a `/sanctions search` paranccsal, majd futtasd a [`/sanctions delete`](#delete) parancsot ezzel az azonosítóval. A törlés végleges, az indoka pedig a naplókba kerül.
+
+### Hogyan szankcionálhatok automatikusan egy tagot több figyelmeztetés után?
+
+Kapcsold be a [szankciók eszkalációját](#escalation), és állíts be egy fokozatot: például egyórás időkorlátot a 3. figyelmeztetésnél. A szankció magától érvényesül, amikor a tag eléri ezt a számot. Az eszkaláció alapból ki van kapcsolva.
+
+### Ingyenesek a szankciók előzményei?
+
+Igen. A rögzítés, a keresés, a módosítás és az eszkaláció 3 fokozatig ingyenes. A [Premium](/premium) hozzáadja az egyéni szankcióneveket, a fellebbezési linket, a meghívók automatikus törlését, több fokozatot és a statisztikákat 100 000 szankcióig.
 
 ### Miért nem érhető el a /jail parancs?
 
@@ -430,4 +517,4 @@ Igen, ha a [szankciók adatvédelmét](#sanctions-privacy) a „**Kikapcsolva**�
 
 ### A Discord AutoModja által blokkolt üzenetek szankciónak számítanak?
 
-Igen, alapértelmezés szerint: minden blokkolt üzenet egy csendes figyelmeztetést hoz létre „**Discord Automod**” néven, kivéve, ha a szabály már időkorlátot alkalmaz, vagy ha a tag ugyanabban a pillanatban súlyosabb szankciót kap. Ezt a figyelmeztetést kikapcsolhatod a `/settings` parancsban, a „**Moderálás**” lapon, a „**Szankciók**” elemnél, a „**Szinkronizálási beállítások**” között: „**Szerkesztés**”, majd vedd ki a pipát az „**A blokkolt üzenet szerzőjének figyelmeztetése**” elől. Ezek a figyelmeztetések csak akkor kerülnek naplózásra, ha a passzív moderációs naplók be vannak kapcsolva.
+Igen, alapból: minden blokkolt üzenet csendes figyelmeztetést hoz létre a „**Discord Automod**” nevében, kivéve ha a szabály már időkorlátot alkalmaz, vagy ha a tag ugyanabban a pillanatban súlyosabb szankciót kap. Ezt a figyelmeztetést kikapcsolhatod a `/settings` parancsban, a „**Moderálás**” lapon, a „**Szankciók**”, majd a „**Szinkronizálási beállítások**” alatt: „**Szerkesztés**”, majd vedd ki a pipát a „**A blokkolt üzenet szerzőjének figyelmeztetése**” mezőből.

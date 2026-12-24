@@ -1,6 +1,7 @@
 ---
-title: Utilities
-description: "Discover RaidProtect's utility commands to make day-to-day management of your Discord server easier."
+title: "Discord utility commands: userinfo, prune, channels"
+sidebar_label: Utilities
+description: "RaidProtect's handy commands for managing a Discord server: duplicate a channel, kick inactive members, check a member's or a role's profile."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,218 +10,113 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Extra features to simplify the management of your server. 🔧
+Duplicate a category, kick inactive members, see who can view a channel or check an invite: these RaidProtect commands save you from doing it by hand on your Discord server.
 
-In addition to core features like the captcha, anti-spam or anti-raid, RaidProtect offers several secondary tools that can make managing your server even smoother.
+| You want to… | Command |
+|---|---|
+| Copy a channel or a category | [`/channel duplicate`](#channel-duplicate) |
+| Delete all the messages of a channel | [`/channel clear`](#channel-clear) |
+| See who can access a channel | [`/channel info`](#channel-info) |
+| See a user's profile | [`/userinfo`](#userinfo) |
+| Kick inactive members | [`/prune`](#prune) |
+| Stop someone from using RaidProtect | [`/block add`](#block) |
+| See the sanctions Discord gave to an account | [`/discord-sanctions`](#discord-sanctions) |
+| View your own sanctions | [`/my-sanctions`](#my-sanctions) |
+| Spot a role's dangerous permissions | [`/roleinfo`](#roleinfo) |
+| Reserve an emoji for certain roles | [`/emojis roles`](#emojis-roles) |
+| See the server's information | [`/serverinfo`](#serverinfo) |
+| Check an invite before clicking it | [`/inviteinfo`](#inviteinfo) |
+| Know what data we keep | [`/privacy`](#privacy) |
+| Give feedback or report a bug | [`/feedback`](#feedback) |
 
-## 📋 Duplicate a channel {#channel-duplicate}
+This page also covers [message caching](#message-cache), which `/snipe` needs, and the [RaidProtect home mini-games](#activity-home).
 
-The `/channel duplicate` command allows you to fully duplicate a channel, including all its settings, permissions and configurations. It goes beyond Discord's native feature, which cannot duplicate **categories** and **certain specific settings** such as forum channel tags.
+## <BotIcon name="LogChannelTextCreated" />Duplicate a channel {#channel-duplicate}
 
-Use the command: ```/channel duplicate (#channel)```
+Discord can't duplicate **categories**, nor **some settings** such as the tags of forum channels. This command copies the whole channel.
+
+<Command name="/channel duplicate (#channel)" />
 
 Replace `(#channel)` with the mention or the [ID](../guides/id.mdx) of the channel to duplicate.
 
-### 🎯 Features {#duplicate-features}
+### What is copied {#duplicate-features}
 
-This command duplicates all of the following elements:
+- The channel **name**
+- The **permissions** of roles and users
+- The channel **type** (text, voice, forum, etc.)
+- The **settings specific** to the channel type
+- The **position** in the category, if the channel has one
 
-- **Channel name**
-- **Permissions** (roles and users)
-- **Channel type** (text, voice, forum, etc.)
-- **Specific settings** depending on the channel type
-- **Position** within the category (if applicable)
+### If RaidProtect already uses this channel {#duplicate-config}
 
-### ⚙️ RaidProtect configurations {#duplicate-config}
+When the channel is used by a RaidProtect setting, the bot offers to:
 
-When you duplicate a channel that has internal RaidProtect configurations, the bot automatically offers you the option to:
+- **replace** the existing configuration, to use the new channel;
+- **duplicate** the configuration, to keep both channels configured.
 
-- **Replace** the existing configuration to use the new channel
-- **Duplicate** the configuration to keep both channels configured
+For example, if you duplicate the logs channel, you choose whether logs go to the new channel or both channels stay configured.
 
-**Example**: If you duplicate the logs channel, RaidProtect will offer to update its configuration so that the new channel becomes the logs channel, or to keep both channels configured, according to your preference.
+## <BotIcon name="Refresh" />Delete and recreate a channel {#channel-clear}
 
-## 🗑️ Delete and re-create a channel {#channel-clear}
+This command deletes a channel and recreates it identically, with its settings, its permissions and its RaidProtect configurations.
 
-The `/channel clear` command allows you to delete a channel and re-create it identically, keeping its settings, permissions and RaidProtect configurations.
+<Command name="/channel clear (#channel)" />
 
-Use the command: ```/channel clear (#channel)```
-
-Replace `(#channel)` with the mention or the [ID](../guides/id.mdx) of the channel to re-create.
+Replace `(#channel)` with the mention or the [ID](../guides/id.mdx) of the channel to recreate.
 
 :::warning
 The channel's messages and webhooks will be permanently deleted. A confirmation will be requested before execution.
 :::
 
-## 🧹 Prune members {#prune}
+## <BotIcon name="ChannelText" />Channel information {#channel-info}
 
-The `/prune` command allows you to kick inactive members from your server via an interactive menu.
+A channel's card shows who can see it, the overrides of each role (its permissions specific to the channel) and the RaidProtect modules that use it.
 
-Use the command: ```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-Replace `[duration]` with the desired number of days of inactivity, from 1 to 30. The bot displays an interactive menu allowing you to:
-- Select the inactivity duration
-- Include or exclude specific roles
-- See the number of affected members before confirmation
+Without a channel, the card is for the channel where you run the command. The response is ephemeral: only you can see it. The command is limited to 5 cards per minute and per member.
 
-The confirmation text shows who will really leave:
+The card shows:
 
-| Mode | No role selected | Roles selected |
-|---|---|---|
-| **Include** | Only inactive members with **no role at all** | Inactive members who have **no role other than** the selected ones |
-| **Exclude** | All inactive members, **whatever their roles** | Inactive members who have **none of the** selected roles |
+- **The channel's identity**: type (text, voice, announcements, forum, media, stage, category or thread), parent category or channel, creation date, topic, slowmode, and depending on the type the user limit, the bitrate, the region, the tags, the number of messages or the archiving of a thread. A disabled setting is not shown.
+- **Archived**, **Locked**, **Age-restricted** and **Synced with the category**, only when that is the case.
+- **Access**: visible to all members or private, then the role overrides (dangerous permissions in bold), the first 3 and a "**View N overrides**" button for the rest. Member overrides are only counted.
+- **The alerts**: a **broken setting** when RaidProtect uses the channel without being able to see it or write in it, and an alert when `@everyone` has a dangerous permission in the channel.
+- **Used by RaidProtect**: the settings that use the channel (captcha, logs, welcome, reports, HoneyPot, DISCON...), and a [`/lock`](./channel-lock.md#lock) or a [`/slowmode`](./moderation.mdx#slowmode) in progress.
 
-:::info
-The `/prune` command is reserved for administrators. Only the 100 lowest roles are offered; members who have a higher role are excluded outright. On a server where Discord requires the **Administrator** permission to prune members (community feature), RaidProtect must have it too.
-:::
-
-![Screenshot of the prune command](../assets/rp-prune.webp)
-
-## 🚫 Block users {#block}
-
-The `/block` command allows you to prevent a user from using certain RaidProtect features on your server (for example, sending reports or receiving the tag role).
-
-When blocking or unblocking, RaidProtect lets you choose which features are affected:
-
-| Type | Effect |
-|---|---|
-| **All interactions** | Blocks every interaction with the bot |
-| **Reports** | The user will no longer be able to send a [report](./reports.md) |
-| **Tag Role** | The user will no longer be able to receive the [tag role](./tag-role.md) |
-
-### Block a user {#block-add}
-
-Use the command: ```/block add [@user] [reason]```
-
-### Unblock a user {#block-remove}
-
-Use the command: ```/block remove [@user] [reason]```
-
-### List blocked users {#block-list}
-
-Use the command: ```/block list```
-
-## 📢 Information panels {#display}
-
-See the [dedicated information panels page](./display.mdx) to learn more about the `/display public` and [`/display staff`](./display.mdx#staff) commands.
-
-## 📜 My sanctions {#my-sanctions}
-
-The `/my-sanctions` command allows members to view their own sanctions on the server, according to the [privacy level](./sanctions.mdx#sanctions-privacy) configured by administrators.
-
-Use the command: ```/my-sanctions```
+[Logs](./logs.md#families) about a channel or a thread have a "**Channel**" button that opens this card, limited to 10 openings per minute and per member.
 
 :::info
-This command is also accessible via the **View my sanctions** button on the [information panels](./display.mdx) if the feature is enabled.
+A channel you can't see, a channel from another server and a deleted channel all get the same response: RaidProtect doesn't reveal that a private channel exists. Private threads are reserved for moderators.
 :::
 
-## 🏠 Server information {#serverinfo}
+## <BotIcon name="LogUserInfo" />User information {#userinfo}
 
-The `/serverinfo` command displays the **information of the current server**: name, owner, creation date, member count, boost level, enabled features, etc.
+An account looks suspicious? Its card gives its creation date and, if it is on your server, its join date and its roles.
 
-Use the command: ```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-The `serverinfo` command is [usable via prefix](../guides/prefix.md) (alias `ginfo`). It only works on a server where RaidProtect is installed.
-:::
+Replace `[user]` with the mention or the [ID](../guides/id.mdx) you want. The `userinfo` command can also be [used with a prefix](../guides/prefix.md) (alias `ui`). If you add RaidProtect to your Discord account, you can use it in DMs and private groups.
 
-## 🔗 Invite information {#inviteinfo}
-
-The `/inviteinfo` command analyzes a Discord invite before you click on it: useful to check a partnership, an advertisement or a link received in DMs.
-
-Use the command: ```/inviteinfo (invite)```
-
-Replace `(invite)` with the invite's code or link (e.g., `discord.gg/raidprotect`).
-
-For a server invite, we display in particular:
-
-- **The server**: name, badge and tag, ID, number of members and online members, verification level, tier and boosts.
-- **The invite**: destination channel (text, voice or stage), creator, number of uses, expiration date, roles assigned on arrival.
-- **The themes and games** highlighted by the server (games are clickable).
-- **An activity profile**: peak and low hours, regularity.
-- A "**Join the server**" button.
-
-Friend, private group, activity and live invites are also recognized. For your own server's invites, see [`/invites`](./invites.md).
-
-:::info
-On a server, the response is ephemeral and the command requires the "**Manage Messages**" permission by default. If you add RaidProtect to your Discord account, you can also use `/inviteinfo` in DMs and private groups: the response is then visible in the conversation. The `inviteinfo` command is [usable via prefix](../guides/prefix.md) (alias `ii`).
-:::
-
-## 🔐 Your data on this server {#privacy}
-
-The `/privacy` command shows what RaidProtect stores about your server. It is open to all members and the response is only visible to you.
-
-Use the command: ```/privacy```
-
-- **Always**: the configuration chosen in `/settings` (kept as long as RaidProtect is on the server) and sanctions (member, moderator, reason and dates) for the moderation history.
-- **Depending on your settings**: messages (30 minutes, 24 hours with Premium, in memory, never written to the database) if the anti-spam, reports or [message caching](#message-cache) are active; reports (author, reason and copy of the reported message) if they are enabled.
-
-The response links to our privacy policy, which details durations, sharing and your rights.
-
-## 🗂️ Message caching {#message-cache}
-
-Caching keeps **recent messages in memory**, never written to the database: **30 minutes** in the free version, **24 hours** in [Premium](/en/premium). It feeds the [`/snipe`](./moderation.mdx#snipe) command and the snipe part of `/modview`. Without it, these commands find no deleted message.
-
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Utilities**" tab.
-3. Click "**Enable**" next to "**Message caching**".
-
-<Settings start="home:utilities" />
-
-:::info
-Caching is **disabled by default**. It is enabled automatically, and cannot be turned off, when the [anti-spam](./anti-spam.mdx) or [reports](./reports.md) are active: these features need to read messages. The button then appears grayed out.
-:::
-
-## 💬 Share feedback {#feedback}
-
-The `/feedback` command lets you **share feedback, a suggestion or a bug report** directly from Discord, without having to join the support server. On a server, it requires the "**Manage Messages**" permission by default; it also works in DMs with RaidProtect.
-
-Use the command: ```/feedback```
-
-Choose the type of feedback, then fill in the window that opens:
-
-- **Suggestion**: we redirect you to the suggestions page.
-- **Report a bug**: choose the category (anti-spam, anti-raid, captcha, sanctions, Authentification Manager, configuration, commands, logs, other); your report is passed on to our team.
-- **General feedback**: rate your experience from 1 to 5.
-- **Compliment**.
-
-## 🎮 RaidProtect home {#activity-home}
-
-RaidProtect's "**Launch**" button opens the **RaidProtect home** in the Discord Activity. It works on your server, in DMs with the bot, and from RaidProtect added to your Discord account. Nothing is posted in the channel.
-
-- **Demos**: our protections in action in a miniature Discord channel (anti-spam, anti-raid, captcha and the [HoneyPot](./honeypot.md) trap channel).
-- **Mini-games**: Firewall, where you defend your server's icon against waves of robots, Snek, Ban Hammer and Quick sort.
-- **Leaderboards**: for each game, the top ten players of your server and of all servers, with your rank.
-
-## 👤 User information {#userinfo}
-
-The `/userinfo` command lets you get detailed information about a user.
-
-Use the command: ```/userinfo [user]```
-
-Replace `[user]` with the desired mention or ID.
-
-:::info
-The `userinfo` command is [usable via prefix](../guides/prefix.md) (alias `ui`). If you add RaidProtect to your Discord account, you can also use it in DMs and private groups.
-:::
-
-### 📋 Displayed information {#displayed-userinfo}
+### For all Discord users {#displayed-userinfo}
 
 - **Discord account creation date**
-- User's **profile picture**
+- **Profile picture**
 - **Profile banner**
-- **Profile badges**
-  - The Nitro, Booster, Quest and Former name badges are not displayed.
+- **Profile badges**, except the Nitro, Booster, Quest and Former username badges
 
+### For a member of your server {#displayed-memberinfo}
 
-### 🎭 Information about a server member {#displayed-memberinfo}
+The card also shows:
 
-If the target is a server member, additional info includes:
-
-- **Date joined the server**
+- **Server join date**
 - **Server nickname**
 - **Number of roles** and **list of the first 6 roles**
-- **Permission category** (visible only to moderators):
+- **Permission category** (visible to moderators only)
+- **Member flags** (visible to moderators only)
+
+The **permission category** sums up what the member can do on the server:
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Animator" default>
@@ -260,7 +156,7 @@ If the target is a server member, additional info includes:
   </TabItem>
   <TabItem value="supervisor" label="Supervisor">
 
-    The **Supervisor** category is shown if the member has **all three of the following permissions at the same time**, without `ADMINISTRATOR`:
+    The **Supervisor** category is shown if the member has **all three of the following permissions at once**, without `ADMINISTRATOR`:
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -282,7 +178,10 @@ If the target is a server member, additional info includes:
 </Tabs>
 </SeparatedBox>
 
-- **Member flags** (visible only to moderators):
+**Member flags** are indications from Discord, shown as icons:
+
+<details>
+<summary>See what each member flag means</summary>
 
 | **Flags**                                | **Emojis**                                                                                                             | **Meanings**                                                      |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,13 +196,121 @@ If the target is a server member, additional info includes:
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | The user can bypass server verification.                          |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account marked as a spammer or unusual activity detected. See [Accounts flagged by Discord](./spammer-flag.md). |
 
-## 🎨 Role information {#roleinfo}
+</details>
 
-The `/roleinfo` command shows the card of a server role, including the dangerous permissions it receives in channel overrides, which Discord's role list never shows.
+## <BotIcon name="Filter" />Kick inactive members {#prune}
 
-Use the command: ```/roleinfo [role]```
+This command kicks, in one go, the members who haven't connected for a given time. Discord calls this "pruning" members.
 
-The response is ephemeral: only you see it. Everyone can run the command, within a limit of 5 cards per minute and per member, but part of the card is reserved for moderators (the owner, or a member who has the **Administrator** permission, a management permission or a moderation permission).
+<Command name="/prune [duration]" />
+
+Replace `[duration]` with the number of days of inactivity you want, from 1 to 30. The bot shows a menu where you can:
+
+- choose the inactivity duration;
+- include or exclude roles;
+- see the number of members concerned before confirming.
+
+![RaidProtect's /prune command menu to prune inactive members](../assets/rp-prune.webp)
+
+The confirmation text shows who will really leave:
+
+| Mode | No role selected | Roles selected |
+|---|---|---|
+| **Include** | Only inactive members with **no role at all** | Inactive members who have **no role other than** the selected ones |
+| **Exclude** | All inactive members, **whatever their roles** | Inactive members who have **none of the** selected roles |
+
+Only the 100 lowest roles are offered. Members who have a higher role are excluded automatically.
+
+:::info
+The `/prune` command is reserved for administrators. On a server where Discord requires the **Administrator** permission to prune members (a community feature), RaidProtect must have it too.
+:::
+
+## <BotIcon name="Block" />Block a user {#block}
+
+A user abuses reports or another RaidProtect feature? You can stop them from using it on your server. When you block or unblock them, you choose the features concerned:
+
+| Type | Effect |
+|---|---|
+| **All interactions** | Blocks every interaction with the bot |
+| **Reports** | The user will no longer be able to send a [report](./reports.md) |
+| **Tag Role** | The user will no longer be able to receive the [tag role](./tag-role.md) |
+
+### Block a user {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Unblock a user {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### List blocked users {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Sanctions given by Discord {#discord-sanctions}
+
+Discord can sanction an account itself, and publishes these sanctions to comply with [European regulations](https://transparency.dsa.ec.europa.eu/). This command shows a user's sanctions.
+
+<Command name="/discord-sanctions [@user]" />
+
+Replace `[@user]` with the mention or the ID you want. The command is also available by right-clicking a profile, through **`Apps`** then **`Discord Sanctions`**.
+
+Without a user, it shows Discord's global safety statistics for the last 7 days ("**Categories**", "**Detection**" and "**Enforcement**" tabs).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Reports found" default>
+
+![Reports found by RaidProtect's /discord-sanctions command](../assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="No reports found">
+
+![/discord-sanctions response when no report exists](../assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+The command lets you view the reports issued between August 22, 2024 and August 14, 2025. This information comes directly from Discord and **can't be modified** by RaidProtect.
+:::
+
+### Information shown {#displayed-sanctions}
+
+Each report shows the **issue date**, the **content type**, the **sanction type** and its **flags**.
+
+**Sanction type:**
+
+| **Sanctions**                            | **Emojis**                                                                                                             | **Meanings**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Content posted by the user has been deleted.                      |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | The user account has been restricted.                             |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | The user account has been suspended.                              |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | The user account has been terminated.                             |
+
+**Sanction flags:**
+
+| **Flags**                                | **Emojis**                                                                                                             | **Meanings**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanction applied for illegal content.                             |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanction applied through automated detection.                     |
+
+## <BotIcon name="Sanctions" />View your own sanctions {#my-sanctions}
+
+Each member can view their own sanctions on the server, depending on the [privacy level](./sanctions.mdx#sanctions-privacy) set by the administrators.
+
+<Command name="/my-sanctions" />
+
+If the feature is enabled, the "**View my sanctions**" button of the [information panels](./display.mdx) opens the same list.
+
+## <BotIcon name="Role" />Role information {#roleinfo}
+
+A role can get dangerous permissions in a single channel, through an override. Discord's role list never shows it, RaidProtect's card does.
+
+<Command name="/roleinfo (@&role)" />
+
+The response is ephemeral: only you can see it. Anyone can run the command, limited to 5 cards per minute and per member, but part of the card is reserved for moderators (the owner, or a member with the **Administrator** permission, a management permission or a moderation permission).
 
 **For everyone:**
 
@@ -317,42 +324,23 @@ The response is ephemeral: only you see it. Everyone can run the command, within
 
 **For moderators, in addition:**
 
-- **Alerts** at the top of the card: a **broken setting** (the role is used by a RaidProtect module but is placed above RaidProtect's own role, so RaidProtect can neither give nor remove it), a role **above RaidProtect** (RaidProtect cannot sanction a member who has it), a role **mentionable by everyone**.
+- **Alerts** at the top of the card:
+  - a **broken setting**: the role is used by a RaidProtect module but is placed above RaidProtect's role, so RaidProtect can neither give nor remove it;
+  - a role **above RaidProtect**: RaidProtect can't sanction a member who has it;
+  - a role **mentionable by everyone**.
 - The details of the **dangerous permissions** and the **other permissions**.
-- The **channel overrides**: the first 3, those that give a dangerous permission first, then a "**Show all N overrides**" button that sends the full list.
+- The **channel overrides**: the first 3, those granting a dangerous permission first, then a "**View N overrides**" button that sends the full list.
 - **Used by RaidProtect**: the settings that use the role (captcha, automatic roles, bot roles, jail, mute, Tag Role, on-duty role, reports trusted role, ignored roles...), with a link to each one, 10 lines at most.
 
-:::info
-The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. [Logs](./logs.md#families) related to a role have a "**Role**" button that opens this card, within a limit of 10 openings per minute and per member.
-:::
+The `roleinfo` command can also be [used with a prefix](../guides/prefix.md) (alias `ri`), on a server only. [Logs](./logs.md#families) about a role have a "**Role**" button that opens this card, limited to 10 openings per minute and per member.
 
-## 📺 Channel information {#channel-info}
-
-The `/channel info` command shows the card of a channel: who can see it, each role's overrides and the RaidProtect modules that use it.
-
-Use the command: ```/channel info [#channel]```
-
-Without a channel, the card is the one of the channel where you run the command. The response is ephemeral. Like the other `/channel` commands, it requires the **Manage Channels** permission by default, and it is limited to 5 cards per minute and per member.
-
-The card shows:
-
-- **The channel's identity**: type (text, voice, announcements, forum, media, stage, category or thread), parent category or channel, creation date, topic, slowmode, and depending on the type the user limit, the bitrate, the region, the tags, the number of messages or the archiving of a thread. A disabled setting is not shown.
-- **Archived**, **Locked**, **Age-restricted** and **Synced with the category**, only when that is the case.
-- **The access**: visible to all members or private, then the role overrides (dangerous permissions in bold), the first 3 and a "**Show all N overrides**" button for the rest. Member overrides are only counted.
-- **The alerts**: a **broken setting** when RaidProtect uses the channel without being able to see it or write in it, and an alert when **@everyone** has a dangerous permission in the channel.
-- **Used by RaidProtect**: the settings that use the channel (captcha, logs, welcome, reports, HoneyPot, DISCON...), and a [`/lock`](./channel-lock.md#lock) or a [`/slowmode`](./moderation.mdx#slowmode) in progress.
-
-:::info
-A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. [Logs](./logs.md#families) related to a channel or a thread have a "**Channel**" button that opens this card, within a limit of 10 openings per minute and per member.
-:::
-
-## 😀 Server emojis {#emojis}
+## <BotIcon name="Emoji" />Server emojis {#emojis}
 
 The `/emojis` command shows the card of an emoji and sets which roles can use it. It follows Discord's default permission, **Manage Expressions**, which you can adjust in the server's Integrations. The responses are ephemeral.
 
 ### Emoji card {#emojis-info}
 
-Use the command: ```/emojis info (emoji)```
+<Command name="/emojis info (emoji)" />
 
 Replace `(emoji)` with a server emoji (suggested as you type), its name, its ID, or paste an emoji directly. The card shows:
 
@@ -363,85 +351,140 @@ Replace `(emoji)` with a server emoji (suggested as you type), its name, its ID,
 - An alert when the emoji is **unavailable**, because the server lost the boost level that gave its slot.
 - The "**Open image**" and "**Manage access**" buttons, the latter opening `/emojis roles`.
 
-An emoji pasted from another server gets a reduced card, and a default Discord emoji its own card. The command is limited to 5 uses per minute and per member; the "**Emoji**" button in the logs, to 10 openings per minute.
+An emoji pasted from another server gets a reduced card, and a default Discord emoji gets its own card. The command is limited to 5 uses per minute and per member.
 
-### Emoji roles {#emojis-roles}
+[Logs](./logs.md#families) about an emoji have an "**Emoji**" button that opens its card, limited to 10 openings per minute.
 
-Use the command: ```/emojis roles (emoji)```
+### Reserve an emoji for certain roles {#emojis-roles}
 
-Discord lets you reserve a custom emoji for certain roles, but without the interface to do it. With `/emojis roles`:
+Discord lets you reserve a custom emoji for certain roles, but has no screen to do it. This command opens one.
+
+<Command name="/emojis roles (emoji)" />
 
 1. In "**Who can use it**", choose "**Only these roles**" or "**Everyone except these roles**".
 2. Select the roles.
 3. Click "**Save**", active as soon as the selection changes.
 
-With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member without any role loses it. Without a chosen role, everyone can use the emoji. The command is limited to 5 uses per minute and per member, and saves to 3 per minute.
+With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member with no role at all loses it. With no role chosen, everyone can use the emoji.
+
+The command is limited to 5 uses per minute and per member, and saves to 3 per minute.
 
 :::info
-You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) cannot be reserved: Discord does not allow it. [Logs](./logs.md#families) related to an emoji have an "**Emoji**" button that opens its card.
+You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) can't be reserved: Discord doesn't allow it.
 :::
 
-## ⚖️ Discord sanctions {#discord-sanctions}
+## <BotIcon name="Info" />Server information {#serverinfo}
 
-The `/discord-sanctions` command allows you to view the **sanctions issued by Discord** against a user, in accordance with [European regulations](https://transparency.dsa.ec.europa.eu/).
+The card of the server you are in: name, owner, creation date, member count, boost level, enabled features, etc.
 
-Use the command: ```/discord-sanctions [@user]```
+<Command name="/serverinfo" />
 
-Replace `[@user]` with the desired mention or ID. The command is also accessible by right-clicking on a profile, via **`Apps`** then **`Discord Sanctions`**. Without a user, it shows Discord's global safety statistics over the last 7 days ("**Categories**", "**Detection**" and "**Enforcement**" tabs).
+The `serverinfo` command can also be [used with a prefix](../guides/prefix.md) (alias `ginfo`). It only works on a server where RaidProtect is installed.
 
-### 📋 Displayed information {#displayed-sanctions}
+## <BotIcon name="Invite" />Invite information {#inviteinfo}
 
-- **Sanction type**:
+A partnership, an ad or a link received in DMs? Analyze the invite before clicking it.
 
-| **Sanctions**                            | **Emojis**                                                                                                             | **Meanings**                                                      |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Content posted by the user has been deleted.                      |
-| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | The user account has been restricted.                             |
-| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | The user account has been suspended.                              |
-| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | The user account has been terminated.                             |
+<Command name="/inviteinfo (invite)" />
 
-- **Date of issue**
-- **Type of content**
-- **Sanction flags**:
+Replace `(invite)` with the invite's code or link (e.g., `discord.gg/raidprotect`).
 
-| **Flags**                                | **Emojis**                                                                                                             | **Meanings**                                                      |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanction applied for illegal content.                             |
-| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanction applied through automated detection.                     |
+For a server invite, we display in particular:
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="Reports found" default>
+- **The server**: name, badge and tag, ID, number of members and online members, verification level, tier and boosts.
+- **The invite**: destination channel (text, voice or stage), creator, number of uses, expiration date, roles assigned on arrival.
+- **The themes and games** highlighted by the server (games are clickable).
+- **An activity profile**: peak and low hours, regularity.
+- A "**Join the server**" button.
 
-![Screenshot of Discord Sanctions](../assets/rp-ds-report-found.webp)
+Friend, private group, activity and live invites are also recognized. For your own server's invites, see [`/invites`](./invites.md).
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="No reports found">
+On a server, the response is ephemeral. If you add RaidProtect to your Discord account, you can also use `/inviteinfo` in DMs and private groups: the response is then visible in the conversation. The `inviteinfo` command can be [used with a prefix](../guides/prefix.md) (alias `ii`).
 
-![Screenshot of Discord Sanctions with no report found](../assets/rp-ds-report-not-found.webp)
+## <BotIcon name="Time" />Message caching {#message-cache}
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+To find a deleted message, RaidProtect must have kept it before it was deleted. Caching therefore keeps **recent messages in memory**, never written to a database: **30 minutes** on the free version, **24 hours** with <PremiumTag />. Without it, the [`/snipe`](./moderation.mdx#snipe) command and the snipe part of `/modview` find no message.
 
-:::note
-The command lets you view the reports issued between August 22, 2024 and August 14, 2025. This information is provided directly by Discord and **cannot be modified** by RaidProtect.
-:::
+1. Run the [`/settings` command](../setup.md#settings).
+2. Open the "**Utilities**" tab.
+3. Click "**Enable**" next to "**Message caching**".
+
+<Settings start="home:utilities" />
+
+Caching is **disabled by default**. It is enabled automatically, and cannot be turned off, when the [anti-spam](./anti-spam.mdx) or [reports](./reports.md) are active: these features need to read messages. The button then appears grayed out.
+
+## <BotIcon name="Display" />Information panels {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Publish panels with buttons in your channels: `/display public` for your members, `/display staff` for your team.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Your data on this server {#privacy}
+
+Any member can see what RaidProtect keeps about the server. The response is visible only to you.
+
+<Command name="/privacy" />
+
+- **Always**: the configuration chosen in `/settings` (kept as long as RaidProtect is on the server) and sanctions (member, moderator, reason and dates) for the moderation history.
+- **Depending on your settings**:
+  - messages, if the anti-spam, reports or [message caching](#message-cache) are on: 30 minutes, 24 hours with Premium, in memory, never written to a database;
+  - reports (author, reason and copy of the reported message), if enabled.
+
+The response links to our privacy policy, which details durations, sharing and your rights.
+
+## <BotIcon name="Support" />Give feedback {#feedback}
+
+Share feedback, a suggestion or a bug straight from Discord, without joining the support server.
+
+<Command name="/feedback" />
+
+The command also works in DMs with RaidProtect. Choose the type of feedback, then fill in the window that opens:
+
+- **Suggestion**: we redirect you to the suggestions page.
+- **Report a bug**: choose the category (anti-spam, anti-raid, captcha, sanctions, Authentication Manager, configuration, commands, logs, other); your report is sent to our team.
+- **General feedback**: rate your experience from 1 to 5.
+- **Compliment**.
+
+## <BotIcon name="Activity" />RaidProtect home {#activity-home}
+
+RaidProtect's "**Launch**" button opens the **RaidProtect home** in the Discord Activity. It works on your server, in DMs with the bot, and from RaidProtect added to your Discord account. Nothing is posted in the channel.
+
+- **Demos**: our protections in action in a miniature Discord channel (anti-spam, anti-raid, captcha and the trap channel of the [HoneyPot](./honeypot.md)).
+- **Mini-games**: Firewall, where you defend your server's icon against waves of bots, Snek, Ban Hammer and Speed Sort.
+- **Leaderboards**: for each game, the ten best players of your server and of all servers, with your rank.
 
 ## Frequently asked questions {#faq}
 
+### How do I kick inactive members from a Discord server?
+
+Run `/prune`, choose an inactivity duration from 1 to 30 days, then the roles to include or exclude. RaidProtect shows the number of members concerned before asking you to confirm.
+
+### Who can use `/prune`?
+
+Only administrators, by default. A preview shows the number of members concerned before any kick.
+
+### How do I duplicate a category on Discord?
+
+Discord doesn't allow it, but RaidProtect does: run `/channel duplicate` with the mention or the [ID](../guides/id.mdx) of the category. Its name, permissions and settings are copied.
+
+### How do I delete all the messages of a Discord channel?
+
+Run `/channel clear`: the channel is deleted then recreated identically, without its messages. It is permanent, and the channel's webhooks are lost too. To delete only some messages, use [`/clear`](./moderation.mdx#clear).
+
+### How do I see when a Discord account was created?
+
+Run `/userinfo` with the mention or the [ID](../guides/id.mdx) of the account. The card shows its creation date, and its join date if it is a member of your server.
+
 ### Why does `/snipe` find no message?
 
-`/snipe` reads the messages kept in memory for 30 minutes (24 hours with [Premium](/en/premium)). Enable [message caching](#message-cache) in the Utilities tab of `/settings`, or enable the anti-spam or reports, which enable it automatically.
+`/snipe` reads messages kept in memory for 30 minutes (24 hours with [Premium](/premium)). Enable [message caching](#message-cache) in the Utilities tab of `/settings`, or enable the anti-spam or reports, which turn it on automatically.
 
 ### How do I check a Discord invite before joining a server?
 
 Use `/inviteinfo` with the invite's code or link: we display the server, its creator, its activity and the roles assigned on arrival.
 
-### What does RaidProtect store about my server?
+### What does RaidProtect keep about my server?
 
-The `/privacy` command details it: the configuration and sanctions permanently, and depending on your settings messages in memory (30 minutes, 24 hours with Premium) and reports.
-
-### Who can use `/prune`?
-
-Only administrators, by default. A preview shows the number of members concerned before any kick.
+The `/privacy` command details it: the configuration and sanctions permanently, and depending on your settings the messages in memory (30 minutes, 24 hours with Premium) and the reports.

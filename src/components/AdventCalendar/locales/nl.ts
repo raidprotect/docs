@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filter ook [op periode of type](/docs/features/backup#undo-filters), zoals “gisteren 18:00” of alleen de rollen.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sancties die een stap hoger gaan",
+      items: [
+        "De [escalatie van sancties](/docs/features/sanctions#escalation) past de volgende voor je toe. Voorbeeld: 3 waarschuwingen, time-out van een uur, daarna 5 waarschuwingen, time-out van een dag.",
+        "Stel [elke stap](/docs/features/sanctions#escalation-steps) in: de sanctie die wordt geteld, het te bereiken aantal en wat er daarna gebeurt. 3 stappen, of 10 met Premium.",
+        "De log toont de bereikte stap en de sancties die ertoe hebben geleid.",
+        "De regel die links blokkeert, [laat nu GIF's door](/docs/features/automod#links-gifs) van Tenor, Klipy, Giphy en Imgur.",
+      ],
+    },
   },
 };
 

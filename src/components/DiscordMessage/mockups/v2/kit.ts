@@ -135,6 +135,10 @@ const IDS = {
   iconCustomize: "1484589022281076777",
   iconExportWhite: "1398382597431759039",
   iconTrashWhite: "/img/icons/bot/iconTrashWhite.png",
+  iconTrendingUp: "/img/icons/bot/iconTrendingUp.png",
+  iconSticker: "/img/icons/bot/iconSticker.png",
+  iconPlusWhite: "/img/icons/bot/iconPlusWhite.png",
+  iconChevronRight: "/img/icons/bot/iconChevronRight.png",
   iconNSFW: "/img/icons/bot/iconNSFW.png",
   iconGore: "/img/icons/bot/iconGore.png",
   iconGambling: "/img/icons/bot/iconGambling.png",
@@ -308,6 +312,9 @@ export const userSelect = (placeholder: string, values?: string[], disabled?: bo
   row({ type: 5, custom_id: `v2-user-${autoId++}`, placeholder, values, disabled });
 
 export const custom = (): Opt => ({ label: t("custom", "Valeur personnalisée"), emoji: "iconCustomWhite" });
+
+/* Timeout d'un sélecteur de sanction : le serveur d'exemple a un rôle Mute, au seuil d'une heure. */
+export const timeoutMutes = (): string => t("timeoutMutes", "Au-delà de 1 heure, il passe par le rôle Mute");
 
 /* --- Boutons standards --- */
 

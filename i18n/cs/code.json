@@ -3290,7 +3290,7 @@
     "message": "Arthur byl ověřen a připojil se k serveru!"
   },
   "mockup.captcha.inputPlaceholder": {
-    "message": "Zpráva #ověření"
+    "message": "Zpráva #overeni"
   },
   "mockup.lock.title": {
     "message": "Kanál je uzamčen."
@@ -9220,7 +9220,7 @@
     "message": "Role ke zmínění"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokuje zprávy obsahující odkaz, kromě odkazů na vaše povolené domény. GIF z výběru se počítá jako odkaz: povolte `tenor.com`, aby GIFy prošly."
+    "message": "Blokuje zprávy obsahující odkaz, kromě odkazů na vaše povolené domény a zaškrtnuté weby s GIFy."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord odmítne každou zprávu s odkazem, kromě odkazů na vaše povolené domény. Jde o pravidlo zpráv „Odkazy“."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 týden"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 týdny"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 týdny"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 měsíc"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 měsíce"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 měsíce"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 měsíců"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 rok"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 hodin"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dny"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 stupně"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Zásady moderace"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Co RaidProtect udělá, když se členovi nahromadí sankce."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalace sankcí"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Počítají se sankce od týmu, od RaidProtectu i od AutoModu. Sankce uplatněné stupněm se nepočítají."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Započítávané období"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Po uplynutí této doby se sankce nepočítá. Nepočítá se ani zrušená sankce."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Stupně"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Stupeň se uplatní jednou, když člen dosáhne jeho počtu sankcí. Dál se pokračuje následujícím stupněm."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Stupně navržené RaidProtectem: upravte je nebo odeberte. Dokud je eskalace vypnutá, nic se neuplatňuje."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Přidat stupeň"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Upravit nebo odebrat stupeň"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Když člen dosáhne tohoto počtu sankcí v započítávaném období, RaidProtect mu uplatní sankci tohoto stupně, jen jednou. Pokud je dosaženo více stupňů najednou, uplatní se pouze nejtěžší."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Typ sankce, která se počítá: od týmu, od RaidProtectu nebo od AutoModu."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Kolik takových sankcí musí člen dostat, aby dosáhl stupně."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Co RaidProtect uplatní po dosažení stupně, případně i na jak dlouho."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Počítají se jen sankce udělené během této doby."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Období serveru (1 měsíc)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Až do 1 hodiny. Delší timeout se počítá jako mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "A timeouty delší než 1 hodina, které jdou přes roli Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Uložit"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Upravit stupeň"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Počítaná sankce"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Počet sankcí"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Udělená sankce"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Délka sankce"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Odebrat"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Po překročení 1 hodiny přes roli Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Povolené weby s GIFy a obrázky"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF vybraný v Discordu je odkaz na jeden z těchto webů: když ho odškrtnete, je blokován."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Žádný: GIFy jsou blokovány"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Pozvánky jsou zavřené a účty z vlny se vyhazují. Vypnete to příkazem"
+  },
+  "featureCard.experiment": {
+    "message": "Experiment"
+  },
+  "featureCard.cta": {
+    "message": "Zobrazit funkci"
+  },
+  "faq.expandAll": {
+    "message": "Rozbalit vše"
+  },
+  "command.permission": {
+    "message": "Požadované oprávnění:"
+  },
+  "command.open": {
+    "message": "Kliknutím zobrazíte podrobnosti"
+  },
+  "sanctionColors.permanent": {
+    "message": "Trvalá"
+  },
+  "sanctionColors.temporary": {
+    "message": "Dočasná"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Jednorázová"
+  },
+  "sanctionColors.lifted": {
+    "message": "Zrušená sankce"
+  },
+  "sanctionColors.mass": {
+    "message": "Hromadná akce"
+  },
+  "inBrief.title": {
+    "message": "Ve zkratce"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tři filtry, které Discord uplatňuje sám ještě před odesláním zprávy, nastavené z RaidProtectu. Discord jich na serveru drží jen po jednom od každého typu."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Vítejte {user.mention} na **{server.name}**! 🎉"
   }
 }

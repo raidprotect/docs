@@ -1,19 +1,31 @@
 ---
-title: Dołączenia i powitania
-description: "Powitania RaidProtect witają nowych członków Twojego serwera Discord, nadają im role i filtrują zbyt świeże konta."
+title: "Wiadomość powitalna Discord i automatyczne role"
+sidebar_label: Dołączenia i powitania
+description: "Powitaj nowych członków serwera Discord wiadomością i kartą, nadaj im automatyczną rolę i odfiltruj świeżo założone konta."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Powitania** RaidProtect zajmują się nowymi członkami Twojego serwera Discord od momentu dołączenia: **wiadomość powitalna** z kartą z ich imieniem, **role automatyczne** i **minimalny wiek konta**, który trzyma z daleka konta założone na tę okazję, często używane podczas [rajdów](/pl/learn/discord-raid). Te trzy ustawienia znajdują się w zakładce „**Dołączenia**” komendy `/settings`, obok [captcha](./captcha.md) i [Auto RaidMode](./raid-mode.md).
+Nowy członek serwera Discord powinien czuć się oczekiwany i dostać właściwą rolę, bez udziału kogokolwiek z zespołu. RaidProtect wysyła mu **wiadomość powitalną** z kartą z jego nazwą i nadaje **role automatyczne**. Kontroluje też dodawane **boty** i trzyma z daleka **konta założone na tę okazję**, często używane podczas [rajdów](/learn/discord-raid).
 
-## ❓ Jak to działa? {#working}
+<InBrief>
 
-Gdy użytkownik dołącza do Twojego serwera, przed przyjęciem obowiązują kolejno [RaidMode](./raid-mode.md#action), [minimalny wiek konta](#minage) i [captcha](./captcha.md). Po przyjęciu otrzymuje swoje [role automatyczne](#autorole) i [wiadomość powitalną](#welcome-message).
+- <BotIcon name="User" />**Do czego służy:** wita każdego nowego członka, nadaje mu role i odrzuca zbyt świeże konta.
+- <BotIcon name="Time" />**Domyślnie:** brak wiadomości powitalnej, dopóki nie wybierzesz kanału.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Dołączenia']} />, obok [captcha](./captcha.md) i [Auto RaidMode](./raid-mode.md).
 
-## 👋 Wiadomość powitalna {#welcome-message}
+</InBrief>
 
-Wiadomość powitalna jest wysyłana na wybrany przez Ciebie kanał, gdy członek zostaje przyjęty na serwer. Zawiera **kartę powitalną** wygenerowaną dla każdego członka (jego awatar, „Witaj na” i nazwę serwera oraz jego numer członkowski, bez botów), poprzedzoną Twoim tekstem, jeśli został ustawiony. Aby rozpoznawać boty, RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**: bez niego ekran wiadomości powitalnej ostrzega Cię, a numer na karcie oraz `{server.human_count}` liczą też boty.
+## <BotIcon name="User" />Co się dzieje, gdy ktoś dołącza do serwera? {#working}
+
+RaidProtect najpierw sprawdza konto, a potem je wita. Odrzucone konto nie dostaje więc ani roli automatycznej, ani wiadomości powitalnej.
+
+1. **Kontroluje dołączenie.** Działają [tryb rajdu](./raid-mode.md#action), [minimalny wiek konta](#minage), a potem [captcha](./captcha.md), jeśli są włączone.
+2. **Wita członka.** Po przyjęciu członek dostaje [role automatyczne](#autorole) i [wiadomość powitalną](#welcome-message).
+
+## <BotIcon name="ChannelText" />Wiadomość powitalna {#welcome-message}
+
+Wiadomość powitalna jest wysyłana na wybrany kanał, gdy członek zostaje przyjęty na serwer. Zawiera Twój tekst, jeśli go napisałeś, oraz **kartę powitalną** generowaną dla każdego członka: jego awatar, „Witaj na” i nazwę serwera oraz numer członka, bez botów.
 
 <Settings start="welcome" />
 
@@ -24,25 +36,25 @@ Wiadomość powitalna jest wysyłana na wybrany przez Ciebie kanał, gdy człone
 3. Kliknij „**Konfiguruj**” obok „**Wiadomość powitalna**”.
 4. W „**Kanał powitalny**” wybierz kanał tekstowy, na który zostanie wysłana wiadomość. Wybranie kanału włącza wiadomość.
 
-Przycisk „**Usuń kanał**”, wyświetlany pod selektorem, gdy kanał jest wybrany, usuwa go: wiadomość nie jest wtedy już publikowana publicznie, aktywna zostaje tylko karta powitalna z [Activity captcha](./captcha.md#activity).
+Kanał powitalny nie może być kanałem captcha, jail, HoneyPot ani DISCON. Jeśli kanał zostanie usunięty, ustawienie jest czyszczone.
 
 Przełącznik w prawym górnym rogu ekranu włącza lub wyłącza wiadomość powitalną. Podgląd wiadomości wyświetla się pod ekranem i aktualizuje po każdej zmianie.
 
+Przycisk „**Usuń kanał**”, wyświetlany pod selektorem, gdy kanał jest wybrany, usuwa go: wiadomość nie jest wtedy już publikowana publicznie, aktywna zostaje tylko karta powitalna z [Activity captcha](./captcha.md#activity).
+
 :::info
-Kanał powitalny nie może być kanałem captcha, jail, HoneyPot ani DISCON. Jeśli kanał zostanie usunięty, ustawienie jest czyszczone.
+Aby rozpoznawać boty, RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**. Bez niego ekran wiadomości powitalnej ostrzega, a numer na karcie oraz `{server.human_count}` liczą też boty.
 :::
 
 ### Tekst i zmienne {#welcome-text}
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Wiadomość powitalna**”.
-4. W „**Treść wiadomości**” kliknij „**Tekst**”.
-5. Napisz swoją wiadomość w „**Wiadomość 1**” (maksymalnie 400 znaków na wiadomość), a potem zatwierdź. Zostaw wszystkie pola puste, aby wysyłać samą kartę: wiadomość wychodzi wtedy bez tekstu, a karta i [przyciski](#welcome-buttons) wyświetlają się same, bez kolorowego paska.
+<SettingsPath to={['Dołączenia', 'Wiadomość powitalna', 'Treść wiadomości', 'Tekst']} />
+
+Napisz wiadomość w „**Wiadomość 1**” (najwyżej 400 znaków na wiadomość), a potem zatwierdź. Zostaw wszystkie pola puste, aby wysłać samą kartę: wiadomość idzie wtedy bez tekstu, a karta i [przyciski](#welcome-buttons) wyświetlają się same, bez kolorowego paska.
 
 <SettingsModal name="welcomeText" />
 
-**Kilka losowo wybieranych wiadomości:** wypełnij też „**Wiadomość 2**”, aby urozmaicić powitanie. Każde dołączenie dostaje jedną z wypełnionych wiadomości, wylosowaną, a podgląd na ekranie pokazuje pierwszą. Masz 2 wiadomości w wersji bezpłatnej i 4 z [Premium](/pl/premium) („**Wiadomość 3 (Premium)**” i „**Wiadomość 4 (Premium)**”).
+**Kilka losowo wybieranych wiadomości:** wypełnij też „**Wiadomość 2**”, aby urozmaicić powitanie. Każde dołączenie dostaje jedną z wypełnionych wiadomości, wylosowaną, a podgląd na ekranie pokazuje pierwszą. Masz 2 wiadomości w wersji bezpłatnej i 4 z [Premium](/premium) („**Wiadomość 3 (Premium)**” i „**Wiadomość 4 (Premium)**”).
 
 Dopóki nie ustawisz żadnego tekstu, wiadomość używa domyślnego, „Witaj `{user.mention}` na **`{server.name}`**! 🎉”, w języku serwera. Możesz używać tych zmiennych:
 
@@ -64,106 +76,124 @@ Dopóki nie ustawisz żadnego tekstu, wiadomość używa domyślnego, „Witaj `
 
 ### Wygląd {#welcome-look}
 
-Przycisk „**Wygląd**” w „**Treść wiadomości**” otwiera okno z dwoma ustawieniami:
+<SettingsPath to={['Dołączenia', 'Wiadomość powitalna', 'Treść wiadomości', 'Wygląd']} />
+
+Przycisk „**Wygląd**” otwiera okno z dwoma ustawieniami:
 
 <SettingsModal name="welcomeLook" />
 
 | Ustawienie | Wybór |
 |---|---|
 | „**Format wiadomości**” | „**Embed**” *(domyślnie)*: format klasyczny, tekst i karta w embedzie. „**Komponenty V2**”: tekst, karta i przyciski w jednym bloku, z nowym układem Discorda. |
-| „**Tło karty**” | „**RaidProtect**” *(domyślnie)*: gradient RaidProtect. „**Jednolite jasne**” lub „**Jednolite ciemne**”: jednolite tło, bez gradientu. „**Kolor niestandardowy**” (**Premium**): dowolny kolor, z selektorem kolorów „**Kolor tła (premium)**”. |
+| „**Tło karty**” | „**RaidProtect**” *(domyślnie)*: gradient RaidProtect. „**Jednolite jasne**” lub „**Jednolite ciemne**”: jednolite tło, bez gradientu. „**Kolor niestandardowy**” (<PremiumTag />): dowolny kolor, wybierany selektorem „**Kolor tła (premium)**”. |
 
 Bez Premium kolor niestandardowy nie jest zapisywany, ale pozostałe Twoje wybory tak.
 
 ### Opcje {#welcome-mention}
 
+<SettingsPath to={['Dołączenia', 'Wiadomość powitalna', 'Opcje']} />
+
 Wiersz „**Opcje**” podsumowuje opcje wiadomości. Kliknij „**Ustaw**”, aby zmienić je w oknie:
 
 <SettingsModal name="welcomeOptions" />
 
-- „**Wzmiankuj członka**”, domyślnie zaznaczona: wzmianka powiadamia go, gdy jego wiadomość powitalna zostaje opublikowana. Wzmiankuje tylko nowo przybyłych, nigdy @everyone ani role.
-- „**Usuń powitanie, jeśli członek szybko odejdzie**”, domyślnie odznaczona: jeśli członek opuści serwer w ciągu 30 minut (24 godzin z [Premium](/pl/premium)), jego wiadomość powitalna zostaje usunięta. Grupowe odejścia, na przykład po rajdzie, są obsługiwane razem.
+- „**Wzmiankuj członka**”, domyślnie zaznaczona: wzmianka powiadamia go, gdy jego wiadomość powitalna zostaje opublikowana. Wzmiankuje tylko nowo przybyłych, nigdy `@everyone` ani role.
+- „**Usuń powitanie, jeśli członek szybko odejdzie**”, domyślnie odznaczona: jeśli członek opuści serwer w ciągu 30 minut (24 godzin z [Premium](/premium)), jego wiadomość powitalna zostaje usunięta. Grupowe odejścia, na przykład po rajdzie, są obsługiwane razem.
 
 ### Przyciski {#welcome-buttons}
 
-Pod wiadomością możesz dodać przyciski prowadzące do kanału serwera, na przykład „Przeczytaj regulamin”.
+<SettingsPath to={['Dołączenia', 'Wiadomość powitalna', 'Zarządzaj przyciskami']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Wiadomość powitalna**”.
-4. W „**Zarządzaj przyciskami**” wybierz „**Dodaj przycisk**”.
-5. Nadaj przyciskowi nazwę, wybierz kanał do powiązania i, jeśli chcesz, **emoji**: standardowe emoji albo emoji z tego serwera (`<:nazwa:id>`, `:nazwa:` lub jego identyfikator). Nieprawidłowe emoji nie blokuje zapisu: przycisk zostaje utworzony bez emoji.
+Pod wiadomością możesz dodać przyciski prowadzące do kanału serwera, na przykład „Przeczytaj regulamin”. Wybierz „**Dodaj przycisk**”, nadaj mu nazwę i wskaż kanał, do którego ma prowadzić.
+
+Możesz też nadać mu **emoji**: standardowe albo z tego serwera (`<:nazwa:id>`, `:nazwa:` lub jego identyfikator). Nieprawidłowe emoji nie blokuje zapisu: przycisk powstaje bez emoji.
 
 Aby edytować lub usunąć przycisk, wybierz go na tej samej liście.
 
 Jeśli Twój serwer ma przewodnik po serwerze (Server Guide) z akcjami, „**Zarządzaj przyciskami**” oferuje też „**Dodaj z przewodnika serwera**” („Przejmuje akcje z przewodnika serwera”). Okno „**Przyciski przewodnika serwera**” wyświetla akcje przewodnika: każda zaznaczona akcja staje się przyciskiem prowadzącym do jej kanału, z jej tytułem i emoji. Przycisk już istniejący dla tego samego kanału zostaje zastąpiony. Łączna liczba mieści się w limicie poniżej: po jego przekroczeniu nic nie jest zapisywane, a komunikat podaje maksimum.
 
-**Limity:** 2 przyciski w wersji bezpłatnej, 4 przyciski w wersji [premium](/pl/premium). Jeśli Premium wygaśnie, wyświetlane są tylko 2 pierwsze przyciski.
+**Limity:** 2 przyciski w wersji bezpłatnej, 4 przyciski w wersji [premium](/premium). Jeśli Premium wygaśnie, wyświetlane są tylko 2 pierwsze przyciski.
 
 ### Kolor <span className="badge-premium">Premium</span> {#welcome-color}
 
-Z [Premium](/pl/premium) kliknij „**Kolor**” w „**Treść wiadomości**”, aby wybrać kolor paska po lewej stronie wiadomości: kolor RaidProtect z listy albo dowolny kolor z selektorem kolorów „**Kolor niestandardowy**”. Jeśli go zmienisz, zastąpi kolor wybrany z listy. Bez wyboru wiadomość przyjmuje kolor pseudonimu bota, jeśli [został dostosowany](/pl/premium), a w przeciwnym razie kolor domyślny. Karta powitalna jest zabarwiona tym samym kolorem.
+<PremiumCard only compact>
+
+Nadaj wiadomości powitalnej swój kolor: pasek po lewej i karta przyjmą ten sam odcień.
+
+W „**Treść wiadomości**” kliknij „**Kolor**”, a potem weź kolor z listy albo wybierz własny przez „**Kolor niestandardowy**”.
+
+Bez wyboru wiadomość przyjmuje kolor Twojego [spersonalizowanego bota](/premium), a jeśli go nie ma, kolor domyślny.
+
+</PremiumCard>
 
 ### Napływ i rajdy {#welcome-raid}
 
 - **Grupowanie:** gdy wielu członków dołącza jednocześnie, dołączenia są grupowane, aby nie zalać kanału.
 - **Pauza podczas rajdu:** dopóki aktywny jest [RaidMode](./raid-mode.md) RaidProtect lub [Join lock](./join-lock.mdx), żadna wiadomość powitalna nie jest wysyłana.
 
-## 🏷️ Role automatyczne {#autorole}
+## <BotIcon name="Role" />Role automatyczne {#autorole}
 
 Role automatyczne są nadawane każdemu nowemu członkowi zaraz po dołączeniu albo po pomyślnym przejściu [captcha](./captcha.md), jeśli jest aktywna. Zastępują dawną rolę automatyczną captcha, której ustawienie zostało przejęte automatycznie.
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Role automatyczne**”.
-4. Wybierz jedną lub kilka ról.
+<SettingsPath to={['Dołączenia', 'Role automatyczne']} />
 
-Aby usunąć wszystkie role automatyczne, kliknij „**Zresetuj**”.
+Wybierz jedną lub kilka ról. Aby usunąć wszystkie role automatyczne, kliknij „**Zresetuj**”.
 
 <Settings start="autorole" />
 
-**Limity:** 3 role w wersji bezpłatnej, 10 ról w wersji [premium](/pl/premium).
+**Limity:** 3 role w wersji bezpłatnej, 10 ról w wersji [premium](/premium).
+
+**Wybieraj role bez uprawnień:** rola nadawana przy dołączeniu nie powinna dawać żadnej władzy. RaidProtect odrzuca:
+
+- role zarządzane przez integrację;
+- role umieszczone nad jego rolą lub Twoją;
+- role z uprawnieniem moderacyjnym;
+- niezweryfikowaną rolę captcha.
+
+Ostrzega, jeśli wybrana rola później zyska uprawnienia. Gdy wybrana rola ma niedozwolone uprawnienia, ramka błędu proponuje przycisk „**Usuń te uprawnienia**” („**Napraw @rola**”, gdy ról jest kilka), który usuwa je za Ciebie. Warunki są takie same jak dla [Roli tagu](./tag-role.md): uprawnienie **Zarządzaj rolami**, rola umieszczona wyżej i brak uprawnień, których sam nie masz.
 
 :::warning
-Wybieraj role bez uprawnień: rola nadawana przy dołączeniu nie powinna dawać żadnej władzy. RaidProtect odrzuca role zarządzane przez integrację, role umieszczone powyżej jego roli lub Twojej, role dające uprawnienie moderacyjne oraz rolę niezweryfikowanych z captcha. Ostrzega Cię, jeśli wybrana rola zyska uprawnienia później. Gdy wybrana rola ma odrzucone uprawnienia, komunikat o błędzie oferuje przycisk „**Usuń te uprawnienia**” („**Napraw @rola**”, jeśli ról jest kilka), który usuwa je za Ciebie, na tych samych warunkach co przy [Roli Tagu](./tag-role.md): uprawnienie **Zarządzaj rolami**, rola umieszczona wyżej i brak uprawnienia, którego sam nie masz.
-:::
-:::info
 Jeśli Twój serwer używa innego bota do roli automatycznej, może on nadać rolę przed captcha. Zastąp go rolami automatycznymi RaidProtect.
 :::
 
-## 🤖 Dołączanie botów {#bots}
+## <BotIcon name="Bots" />Dołączanie botów {#bots}
 
-To **antybot** RaidProtect: kontroluje boty, które dołączają do Twojego serwera.
+**Antybot** RaidProtect kontroluje boty, które dołączają do Twojego serwera.
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Boty**”.
+<SettingsPath to={['Dołączenia', 'Boty']} />
 
-- **Role botów**: nadawane każdemu botowi zaraz po dołączeniu, **zamiast** [ról automatycznych](#autorole). Bez wybranej roli boty dostają role automatyczne. **Limity:** 1 rola w wersji bezpłatnej, 15 z [Premium](/pl/premium).
-- **Wyrzucaj nieautoryzowane boty**: każdy dodany bot jest wyrzucany, chyba że został wcześniej [autoryzowany](#bypass-bot). Domyślnie wyłączone.
-- **Zarządzanie dołączaniem botów**: kto może włączyć lub wyłączyć wyrzucanie i autoryzować bota przez `/bypass bot`: „**Tylko właściciel**”, „**Uwierzytelnieni administratorzy**” (uprawnienie Administrator i otwarta na serwerze sesja [Authentication Manager](./authentication-manager.mdx)) albo „**Administratorzy**” (wystarcza uprawnienie Administrator). Właściciel serwera może zawsze i tylko on zmienia to ustawienie. Domyślnie: tylko właściciel na serwerach, które już miały RaidProtect, uwierzytelnieni administratorzy na nowych.
+- **Role botów:** nadawane każdemu botowi zaraz po dołączeniu, **zamiast** [ról automatycznych](#autorole). Bez wybranej roli boty dostają role automatyczne. **Limity:** 1 rola w wersji bezpłatnej, 15 z [Premium](/premium).
+- **Wyrzucaj nieautoryzowane boty:** każdy dodany bot jest wyrzucany, chyba że został wcześniej [autoryzowany](#bypass-bot). Domyślnie wyłączone.
+- **Zarządzanie dołączaniem botów:** kto może włączać i wyłączać wyrzucanie oraz autoryzować bota przez `/bypass bot`.
 
-RaidProtect odrzuca role zarządzane przez integrację, role umieszczone powyżej jego roli lub Twojej oraz role dające uprawnienie **Administrator**. Rola z uprawnieniem moderacyjnym jest akceptowana, z ostrzeżeniem: zarezerwuj ją dla zaufanych botów.
+| Zarządzanie dołączaniem botów | Kto może to zrobić |
+|---|---|
+| „**Tylko właściciel**” | Właściciel serwera. |
+| „**Uwierzytelnieni administratorzy**” | Członkowie z uprawnieniem Administrator i otwartą na serwerze sesją [Authentication Managera](./authentication-manager.mdx). |
+| „**Administratorzy**” | Członkowie z uprawnieniem Administrator, bez sesji. |
+
+Domyślnie jest to sam właściciel na serwerach, które miały już RaidProtect, i uwierzytelnieni administratorzy na nowych. Właściciel serwera zawsze może to zrobić i tylko on zmienia to ustawienie.
+
+Dla ról botów RaidProtect odrzuca role zarządzane przez integrację, umieszczone nad jego rolą lub Twoją oraz te z uprawnieniem **Administrator**. Rola z uprawnieniem moderacyjnym jest przyjmowana z ostrzeżeniem: zostaw ją zaufanym botom.
 
 ### Autoryzowanie bota {#bypass-bot}
 
-Użyj komendy: ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-Zastąp `[bot]` botem do autoryzowania: będzie mógł dołączyć do serwera **raz**, w ciągu następnych 10 minut, bez wyrzucenia. Bez bota komenda wyświetla listę aktualnie autoryzowanych botów. Każda autoryzacja jest zapisywana w Twoich logach.
+Ta komenda podlega [zarządzaniu dołączaniem botów](#bots): domyślnie trzeba być właścicielem serwera albo uwierzytelnionym administratorem. Zastąp `[bot]` botem do autoryzowania: będzie mógł dołączyć do serwera **raz**, w ciągu następnych 10 minut, bez wyrzucenia. Bez bota komenda wyświetla listę aktualnie autoryzowanych botów. Każda autoryzacja jest zapisywana w logach.
 
 :::info
 RaidProtect potrzebuje uprawnienia „**Wyrzucaj członków**” i roli powyżej roli bota, aby go wyrzucić. W przeciwnym razie log to wskazuje, a bot zostaje.
 :::
 
-## 🎂 Minimalny wiek konta {#minage}
+## <BotIcon name="Calendar" />Minimalny wiek konta {#minage}
 
-Aby wzmocnić bezpieczeństwo, możesz wymagać minimalnego wieku kont Discord nowych członków. Konta założone tuż przed rajdem nie przechodzą przez drzwi. Filtr działa przy każdym dołączeniu.
+Rajdy często używają kont założonych tuż wcześniej. Wymagaj minimalnego wieku kont Discord nowych członków: zbyt świeże konta są wyrzucane albo wstrzymywane. Filtr działa przy każdym dołączeniu, nie tylko podczas rajdu.
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Minimalny wiek konta**”.
-4. W „**Minimalny wiek konta**” wybierz 2 godziny, 12 godzin, 1 dzień lub 2 dni, albo „**Wartość niestandardowa**” (na przykład `0y 3d 1h`, maksymalnie 10 lat).
-5. W „**Akcja**” wybierz, co spotyka zbyt świeże konta.
+<SettingsPath to={['Dołączenia', 'Minimalny wiek konta']} />
+
+1. W „**Minimalny wiek konta**” wybierz 2 godziny, 12 godzin, 1 dzień lub 2 dni albo „**Wartość niestandardowa**” (na przykład `0y 3d 1h`, najwyżej 10 lat).
+2. W „**Akcja**” wybierz, co dzieje się ze zbyt świeżymi kontami.
 
 Aby wyłączyć filtr, kliknij „**Zresetuj**”. RaidProtect potrzebuje uprawnienia `KICK_MEMBERS`.
 
@@ -179,18 +209,40 @@ Aby wyłączyć filtr, kliknij „**Zresetuj**”. RaidProtect potrzebuje uprawn
 
 Konto dostaje wiadomość prywatną z datą, od której będzie miało dostęp do serwera. Wyrzucenia, kwarantanny i bany są zapisywane na kanale logów.
 
-:::info
-- „**Kwarantanna do wymaganego wieku**” wymaga Roli Jail, skonfigurowanej w zakładce „**Moderacja**” > „**Kary**”. Bez niej RaidProtect proponuje jej skonfigurowanie albo przejście na „**Ban do wymaganego wieku**”: konto opuszcza serwer, a jego ban jest automatycznie zdejmowany we właściwym dniu.
+Dwie akcje wymagają dodatkowego ustawienia:
+
+- „**Kwarantanna do wymaganego wieku**” wymaga roli Jail, skonfigurowanej w zakładce „**Moderacja**” > „**Kary**”. Bez niej RaidProtect proponuje jej skonfigurowanie albo wybranie zamiast tego „**Ban do wymaganego wieku**”: konto opuszcza serwer, a jego ban jest zdejmowany automatycznie we właściwym dniu.
 - „**Zatrzymaj przy wejściu**” wymaga aktywnej [captcha](./captcha.md).
-:::
 
-### 🎫 Bypass minimalnego wieku {#bypass-minage}
+### Autoryzowanie zbyt świeżego konta {#bypass-minage}
 
-Użyj komendy: ```/bypass minage [user]```
+<Command name="/bypass minage [user]" />
 
-Zastąp `[user]` wybranym [identyfikatorem](../guides/id.mdx), a ten użytkownik będzie miał 10 minut na dołączenie do serwera bez blokady przez wymagany wiek. Możesz też użyć komendy bez podawania użytkownika, aby poznać aktualną listę użytkowników z bypassem. Zdejmuje też kwarantannę ze zbyt świeżego konta. `/unjail` jej nie zdejmuje: wskazuje komendę, której należy użyć.
+Zastąp `[user]` [identyfikatorem](../guides/id.mdx) członka: ma 10 minut, aby dołączyć do serwera bez blokady z powodu wymaganego wieku. Bez użytkownika komenda wyświetla listę aktualnie autoryzowanych użytkowników.
+
+Komenda zdejmuje też kwarantannę ze zbyt świeżego konta. `/unjail` jej nie zdejmuje: wskazuje komendę, której trzeba użyć.
 
 ## Często zadawane pytania {#faq}
+
+### Jak ustawić wiadomość powitalną na Discordzie?
+
+Z RaidProtect wpisz `/settings`, otwórz zakładkę „**Dołączenia**” i kliknij „**Konfiguruj**” obok „**Wiadomość powitalna**”. Wybierz kanał: wiadomość jest włączona, z domyślnym tekstem i kartą z nazwą członka. Potem możesz zmienić [tekst](#welcome-text), [wygląd](#welcome-look) i [przyciski](#welcome-buttons).
+
+### Jak automatycznie nadawać rolę nowym członkom na Discordzie?
+
+W `/settings` otwórz zakładkę „**Dołączenia**”, kliknij „**Konfiguruj**” obok „**Role automatyczne**” i wybierz role. Każdy nowy członek dostaje je zaraz po dołączeniu albo po pomyślnym przejściu [captcha](./captcha.md), jeśli jest włączona.
+
+### Dlaczego wiadomość powitalna się nie wysyła?
+
+Sprawdź, czy przełącznik jest włączony i czy wybrano kanał: jeśli kanał został usunięty, ustawienie jest czyszczone. Przy captcha wiadomość idzie dopiero po jej przejściu. Jest też wstrzymywana podczas rajdu albo [Join locka](./join-lock.mdx).
+
+### Jak zablokować dodawanie botów na serwerze Discord?
+
+Włącz „**Wyrzucaj nieautoryzowane boty**” w ustawieniach [dołączania botów](#bots): każdy dodany bot jest wyrzucany, chyba że wcześniej autoryzowałeś go przez `/bypass bot [bot]`.
+
+### Czy wiadomość powitalna jest darmowa?
+
+Tak, z kartą, 2 losowo wybieranymi wiadomościami i 2 przyciskami. [Premium](/premium) daje 4 wiadomości i 4 przyciski oraz dodaje kolor wiadomości i własny kolor tła karty.
 
 ### Kiedy wysyłana jest wiadomość powitalna?
 

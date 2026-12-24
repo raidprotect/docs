@@ -1,62 +1,79 @@
 ---
-title: Join Lock
-description: "Join Lock w RaidProtect na stałe blokuje nowe dołączenia na Twój serwer Discord, wykraczając poza 24-godzinny limit Discorda."
+title: "Zamknięcie serwera Discord dla nowych członków"
+sidebar_label: Join Lock
+description: "Zamknij serwer Discord dla nowych członków na tak długo, jak chcesz, komendą /joinlock, bez 24-godzinnego limitu narzuconego przez Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : na razie ukryta */}
 
-Funkcja **Join Lock** w RaidProtect zamyka dostęp nowym osobom, które chcą dołączyć do serwera, dopóki jej nie wyłączysz. Wychodzi w ten sposób poza natywne ograniczenie Discorda, który pozwala na taką blokadę tylko na 24 godziny, za pomocą akcji bezpieczeństwa „Wstrzymaj zaproszenia”.
+Discord pozwala wstrzymać dołączanie, ale tylko na 24 godziny: potem trzeba zaczynać od nowa ręcznie. **Join Lock** RaidProtect zamyka Twój serwer Discord dla nowych członków, dopóki go nie wyłączysz.
 
-## 🚦 Przypadki użycia i zalecenia {#recommendations}
+<InBrief>
 
-- **Serwery prywatne i zamknięte:** Join Lock jest szczególnie zalecany dla serwerów, które mają pozostać prywatne i nie chcą żadnych nowych członków (serwery firmowe, wąskie zespoły, grupy prywatne).
-- **Serwery staffu:** Dla serwerów przeznaczonych dla zespołu moderacji lub administracji, do których dostęp mają mieć wyłącznie upoważnieni członkowie.
-- **Serwery firmowe lub zawodowe:** Dla organizacji, które używają Discorda wewnętrznie i chcą mieć pewność, że na serwer wejdą tylko obecni pracownicy.
-- **Społeczności o ograniczonej wielkości:** Dla serwerów, które osiągnęły docelowy maksymalny rozmiar i na stałe nie chcą już przyjmować nowych członków.
+- <BotIcon name="Block" />**Do czego służy:** nikogo już nie wpuszczać, bez ograniczenia czasu.
+- <BotIcon name="Time" />**Domyślnie:** wyłączony, włącza się tylko ręcznie.
+- <BotIcon name="SupportsCommand" />**Komenda:** `/joinlock`
 
-## ❓ Jak działa Join Lock {#working}
+</InBrief>
 
-Dopóki Join Lock jest aktywny, RaidProtect stosuje wobec nowych członków [akcję w trakcie rajdu](./raid-mode.md#action), którą wybrano dla Auto RaidMode. W przeciwieństwie do natywnej funkcji Discorda, która wymaga ręcznego odnawiania co 24 godziny, blokada trwa bez Twojej ingerencji, aż ją wyłączysz.
+## <BotIcon name="User" />Kiedy zamknąć serwer? {#recommendations}
 
-| Akcja w trakcie rajdu | Efekt Join Lock |
-|---|---|
-| „**Zablokuj zaproszenia**” (domyślnie) | Zaproszenia na serwer są wyłączone: nikt nowy nie wejdzie. |
-| „**Wyrzucaj dołączających**” ([Premium](/pl/premium)) | Każdy nowy członek zostaje wyrzucony i dostaje wiadomość prywatną z informacją, że dołączanie jest zamknięte. |
-| „**Wyślij do captchy**” | Nowi członkowie **mogą wejść po rozwiązaniu [captchy](./captcha.md)**: serwer nie jest więc zamknięty. |
-| „**Captcha wstrzymana na czas rajdu**” | Nowi członkowie czekają za captchą, dopóki Join Lock jest aktywny. |
+- **Serwer prywatny:** prywatna grupa albo wąski zespół, który nie oczekuje nowych osób.
+- **Serwer zespołu:** dostęp mają mieć tylko członkowie zespołu moderacji lub administracji, którzy już go mają.
+- **Serwer firmowy:** używasz Discorda wewnętrznie i dostęp do serwera mają mieć tylko obecni pracownicy.
+- **Społeczność o ograniczonej wielkości:** serwer osiągnął rozmiar, jaki chciałeś.
+
+Aby zatrzymać falę kont na kilka minut lub godzin, użyj raczej [trybu rajdu](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Jak to działa? {#working}
+
+Join Lock stosuje wobec dołączających [akcję w trakcie rajdu](./raid-mode.md#action), którą wybrano dla Auto RaidMode. To ta akcja decyduje więc, czy serwer jest naprawdę zamknięty:
+
+| Akcja w trakcie rajdu | Co dzieje się z nowymi członkami | Serwer zamknięty? |
+|---|---|---|
+| „**Zablokuj zaproszenia**” (domyślnie) | Zaproszenia na serwer są wyłączone, nikt nie wchodzi. | Tak |
+| „**Wyrzucaj dołączających**” <PremiumTag /> | Każdy dołączający jest wyrzucany, z wiadomością prywatną informującą, że dołączanie jest zamknięte. | Tak |
+| „**Captcha wstrzymana na czas rajdu**” | Dołączający czekają za captchą, dopóki Join Lock jest aktywny. | Tak |
+| „**Wyślij do captchy**” | Dołączający **wchodzą po rozwiązaniu [captchy](./captcha.md)**. | Nie |
+
+Członkowie, którzy już są na serwerze, nie widzą żadnej różnicy. [Wiadomość powitalna](./onboarding.md#welcome-message) jest wstrzymana, dopóki Join Lock jest aktywny.
 
 :::warning
-Jeśli serwer ma pozostać naprawdę zamknięty, wybierz „**Zablokuj zaproszenia**”, „**Wyrzucaj dołączających**” albo „**Captcha wstrzymana na czas rajdu**”. Przy „**Wyślij do captchy**” Join Lock ogranicza się do narzucenia captchy nowym członkom.
-:::
-:::info
-Członkowie, którzy już są na serwerze, pozostają aktywni i nadal mogą normalnie z niego korzystać. [Wiadomość powitalna](./onboarding.md#welcome-message) milczy, dopóki Join Lock jest aktywny.
-:::
-:::warning
-Przy akcji „**Zablokuj zaproszenia**” funkcje społecznościowe Discorda są niezbędne do działania Join Lock. [Skorzystaj z naszego poradnika, aby sprawdzić, czy Społeczność jest włączona na Twoim serwerze.](../guides/community.md) Pozostałe akcje działają bez Społeczności.
+„**Zablokuj zaproszenia**” wymaga funkcji społecznościowych Discorda. [Sprawdź, czy społeczność jest włączona na Twoim serwerze.](../guides/community.md) Pozostałe akcje działają bez niej.
 :::
 
-## 🚩 Konfiguracja Join Lock {#config}
+## <BotIcon name="Settings" />Włączanie i wyłączanie Join Lock {#config}
 
-Użyj komendy: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Bez opcji komenda wyświetla stan Join Lock z przyciskiem „**Włącz**” lub „**Wyłącz**”.
-- Zamień `[status]` na **True**, aby go włączyć, albo na **False**, aby go od razu wyłączyć.
+- **Bez opcji** komenda pokazuje stan Join Lock, z przyciskiem „**Włącz**” lub „**Wyłącz**”.
+- **`[status]`**: `True`, aby go włączyć, `False`, aby go od razu wyłączyć.
 
 ![Zrzut ekranu komendy /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Komenda wymaga uprawnienia **Zarządzaj serwerem**, a przy każdej zmianie stanu na kanale logów pojawia się wiadomość.
+Przy każdej zmianie stanu na kanale logów pojawia się wiadomość. Komendy można też [używać z prefiksem](../guides/prefix.md).
+
+Aby zmienić to, co dzieje się z nowymi członkami: <SettingsPath to={['Dołączenia', 'Auto RaidMode', 'Akcja w trakcie rajdu']} />
 
 :::info
-Komendy `joinlock` można [używać z prefiksem](../guides/prefix.md). Dopóki Join Lock jest aktywny, [komenda `/raidmode`](./raid-mode.md#enable) jest niedostępna: najpierw wyłącz Join Lock.
+Dopóki Join Lock jest aktywny, [komenda `/raidmode`](./raid-mode.md#enable) jest niedostępna: najpierw wyłącz Join Lock.
 :::
 
 ## Najczęstsze pytania {#faq}
 
-### Czym to się różni od RaidMode?
+### Jak uniemożliwić nowym członkom dołączanie do serwera Discord?
 
-[RaidMode](./raid-mode.md) jest tymczasowy (maksymalnie 24 godziny) i może włączyć się sam podczas fali dołączeń. Join Lock włącza się ręcznie i pozostaje aktywny, dopóki go nie wyłączysz.
+Wpisz `/joinlock` i kliknij „**Włącz**”. Domyślnie zaproszenia na serwer są wyłączone i nikt już nie może wejść. Potrzebne jest uprawnienie „**Zarządzaj serwerem**”.
+
+### Jak długo można zamknąć serwer Discord?
+
+Tak długo, jak chcesz. Akcja bezpieczeństwa Discorda kończy się po 24 godzinach; Join Lock pozostaje aktywny, dopóki go nie wyłączysz, bez odnawiania.
+
+### Czym różni się od trybu rajdu?
+
+[Tryb rajdu](./raid-mode.md) jest tymczasowy (maksymalnie 24 godziny) i może włączyć się sam podczas fali. Join Lock włącza się ręcznie i zostaje, dopóki go nie wyłączysz.
 
 ### Czy trzeba włączyć Społeczność Discorda?
 

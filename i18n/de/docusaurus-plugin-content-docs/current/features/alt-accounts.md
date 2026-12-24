@@ -1,54 +1,68 @@
 ---
-title: Zweitkonten
-description: "Die Zweitkonten von RaidProtect verknüpfen die Konten ein und derselben Person auf Ihrem Discord-Server: Wird eines gebannt, werden die anderen mitgebannt, ohne Umgehung."
+title: "Doppelkonten auf Discord erkennen und sanktionieren"
+sidebar_label: Doppelkonten
+description: "Erkennen Sie Doppelkonten auf Ihrem Discord-Server, verknüpfen Sie sie mit /alt und verhindern Sie, dass ein gebannter Nutzer mit einem Zweitkonto zurückkehrt."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-Mit den **Zweitkonten** kann Ihr Team festlegen, dass mehrere Discord-Konten zu ein und derselben Person gehören. Die [Sanktionen](./sanctions.mdx) des einen erstrecken sich dann auf die anderen: Ein gebanntes Mitglied kommt nicht mehr mit einem zweiten Konto zurück, um seine Sanktion zu umgehen.
+Sie bannen ein Mitglied von Ihrem Discord-Server, und am nächsten Tag kommt es mit einem Zweitkonto zurück. Mit den **Doppelkonten** von RaidProtect legt Ihr Team fest, dass mehrere Konten zur selben Person gehören. Die [Sanktionen](./sanctions.mdx) eines Kontos gelten dann auch für die anderen.
 
 <ExperimentCard title="Identity Update">
 
-Die Zweitkonten gehören zur **Identity Update**, die sich in der Experimentierphase befindet und bereits als Beta verfügbar ist.
+Die **Identity Update** ist ein Experiment, das <PremiumTag />-Servern vorbehalten ist.
 
 </ExperimentCard>
 
-## ❓ Wie funktioniert es? {#working}
+<InBrief>
 
-- **Eine Gruppe pro Person**: Eine Gruppe vereint die Konten, die Ihr Team als ein und dieselbe Person betrachtet. Die Gruppen gehören zu Ihrem Server: Nichts wird mit anderen Servern geteilt.
-- **Geteilte Sanktionen** ([Premium](/de/premium)): Bann, Kick, Mute, Jail und Timeout erstrecken sich auf die anderen Konten der Gruppe, je nach dem [Modus](#modes), den Sie für jede Sanktion wählen. Die Sanktion bleibt auf den Namen des betroffenen Kontos eingetragen, die anderen erhalten ihren Status. Sie erstreckt sich nie auf Konten, die den Server moderieren (Administrator, Server verwalten, Mitglieder bannen, Mitglieder kicken oder Timeout für Mitglieder), auf den Eigentümer oder auf Bots. Ohne Premium lassen sich die Konten verknüpfen und einsehen, aber keine Sanktion wird ausgeweitet: Das Log der Sanktion nennt dann die anderen Konten des Mitglieds.
-- **Gemeinsame Aufhebung**: Die Sanktion eines beliebigen Kontos aufzuheben, hebt sie für alle auf, mit oder ohne Premium.
+- <BotIcon name="User" />**Wofür:** die Konten einer Person verknüpfen, damit sie ihre Sanktionen nicht umgeht.
+- <BotIcon name="Alert" />**Standard:** Beim Captcha meldet ein wahrscheinliches Doppelkonto sich bei Ihrem Team. Der Bot verknüpft nur Konten mit dem Vertrauen „**Hoch**“ von selbst.
+- <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Moderation', 'Doppelkonten']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Wie funktionieren Doppelkonten? {#working}
+
+Eine **Gruppe** vereint die Konten, die Ihr Team für dieselbe Person hält. Gruppen gehören zu Ihrem Server: Nichts wird mit anderen Servern geteilt. Ein Konto kommt auf zwei Wegen in eine Gruppe:
+
+- **Durch Ihr Team**, mit dem [Befehl `/alt`](#alt).
+- **Durch das Captcha**: Die [Activity des Captchas](./captcha.md#activity-alts) kann zwei Konten, bei denen sie sich sicher ist, selbst verknüpfen oder [Ihr Team warnen](#alerts), wenn eine Verbindung wahrscheinlich ist. Sie stützt sich auf das Gerät, [nie auf die IP-Adresse](#ip).
+
+Sobald Konten verknüpft sind:
+
+- **Geteilte Sanktionen** <PremiumTag />: Bann, Kick, Mute, Jail und Timeout gelten auch für die anderen Konten der Gruppe, je nach [Modus](#modes), den Sie für jede Sanktion wählen Sie. Die Sanktion bleibt auf den Namen des betroffenen Kontos eingetragen, die anderen erhalten ihren Status. Auch Timeouts und Mutes durch den AutoMod von Discord gelten für die Gruppe.
+- **Gemeinsame Aufhebung**: Wird die Sanktion eines Kontos aufgehoben, egal welches, gilt das für alle.
 - **Gruppierte Suche**: Die [Suche nach Sanktionen](./sanctions.mdx#search) eines Kontos zeigt auch die der anderen Konten der Gruppe.
-- **AutoMod von Discord**: Die vom AutoMod von Discord verhängten Timeouts und Mutes erstrecken sich ebenfalls auf die verknüpften Konten.
-- **Vom Captcha erkannt**: Die [Activity des Captchas](./captcha.md#activity-alts) kann zwei Konten, bei denen sie sicher ist, dass es dieselbe Person ist, selbst verknüpfen oder Ihr Team über eine wahrscheinliche Verknüpfung [alarmieren](#alerts). Sie stützt sich auf das Gerät, [nie auf die IP-Adresse](#ip).
 - **Logs**: Verknüpfungen, Entfernungen und Wechsel des Hauptkontos werden in den [Moderationslogs](./moderation.mdx#logs) aufgezeichnet. Das Log einer Sanktion nennt die verknüpften Konten mit ihrem Benutzernamen und trägt im Embed-Format eine Schaltfläche „**Verknüpfte Konten**“, die das `/alt`-Panel des sanktionierten Mitglieds öffnet.
 
-**Grenzen:** keine bei der Anzahl der Konten pro Gruppe oder der Anzahl der Gruppen. Eine Sanktion erstreckt sich auf einmal auf **10 verknüpfte Konten**: Die weiteren werden bei ihrer nächsten Nachricht oder bei ihrer Ankunft sanktioniert, und die Schaltfläche unter der Sanktion sanktioniert sie sofort.
+Eine Sanktion gilt **nie** für Konten, die den Server moderieren (Administration, Serververwaltung, Bannen, Kicken oder Ausschließen von Mitgliedern), für den Besitzer und für Bots.
 
-## 🔗 Konten mit /alt verknüpfen {#alt}
+**Grenzen:** keine für die Anzahl der Konten pro Gruppe und der Gruppen. Eine Sanktion gilt für höchstens **10 verknüpfte Konten** auf einmal: Die übrigen werden bei ihrer nächsten Nachricht oder ihrer Ankunft sanktioniert, und die Schaltfläche unter der Sanktion sanktioniert sie sofort.
 
-Verwenden Sie den Befehl: ```/alt [@mitglied] [@anderes]```
+## <BotIcon name="Invite" />Konten mit /alt verknüpfen {#alt}
 
-- Ohne Option: zeigt die Liste der Gruppen verknüpfter Konten des Servers an. Mit der Schaltfläche „**Zwei Konten verknüpfen**“ verknüpfen Sie dort zwei Mitglieder des Servers oder zwei nicht anwesende Konten über ihre Kennungen.
-- Mit `[@mitglied]`: zeigt die Gruppe dieses Kontos an oder dieses Konto allein, wenn es mit keinem anderen verknüpft ist. Jedes Konto erscheint dort mit seinem Status (auf dem Server gebannt, auf dem Server, nicht auf dem Server, in Quarantäne), das Hauptkonto an erster Stelle.
-- Mit `[@mitglied]` und `[@anderes]`: verknüpft die beiden Konten direkt, als dieselbe Person deklariert.
+<Command name="/alt [mitglied] [anderes]" />
 
-Ist eines der Konten der Gruppe bereits gebannt ([Premium](/de/premium)), teilen sich die verknüpften Konten denselben Bann: RaidProtect bietet Ihnen „**Ebenfalls bannen**“ für die anderen Konten, „**Bann aufheben**“ für das gebannte Konto und damit für alle, oder „**Später**“, um es danach zu entscheiden.
+- **Ohne Option** zeigt der Befehl die Liste der Gruppen verknüpfter Konten des Servers. Mit der Schaltfläche „**Konten verknüpfen**“ verknüpfen Sie dort zwei Mitglieder des Servers oder zwei Konten, die nicht auf dem Server sind, über ihre Kennungen.
+- **Mit `[mitglied]`** zeigt er die Gruppe dieses Kontos oder das Konto allein, wenn es mit keinem anderen verknüpft ist. Jedes Konto erscheint mit seinem Status (auf dem Server gebannt, auf dem Server, nicht auf dem Server, in Quarantäne), das Hauptkonto zuerst.
+- **Mit `[mitglied]` und `[anderes]`** verknüpft er die beiden Konten direkt als dieselbe Person.
 
-Ersetzen Sie `[@mitglied]` und `[@anderes]` durch die Erwähnung oder die [Kennung](../guides/id.mdx) der gewünschten Konten. Bots können nicht verknüpft werden.
+Ersetzen Sie `[mitglied]` und `[anderes]` durch die Erwähnung oder die [Kennung](../guides/id.mdx) der gewünschten Konten. Bots können nicht verknüpft werden. Die Schaltflächen von `/alt` erfordern dieselbe Berechtigung wie der Befehl.
 
-Im Panel einer Gruppe:
+Ist eines der Konten der Gruppe schon gebannt, teilen die verknüpften Konten einen gemeinsamen Bann <PremiumTag />. RaidProtect bietet Ihnen an, die anderen Konten „**Auch zu bannen**“, den Bann des gebannten Kontos für alle „**Aufzuheben**“ oder „**Später**“ zu entscheiden.
 
-- „**Mitglied verknüpfen**“ fügt der Gruppe ein Konto hinzu: ein Mitglied des Servers oder die Discord-Kennung eines Kontos, das nicht auf dem Server ist.
-- Jedes Konto hat sein Menü „...“: „**Hauptkonto**“ macht es zum Konto, das bleibt, wenn [Nur ein Konto pro Person](#single-account) aktiv ist, „**/alt dieses Kontos öffnen**“ zeigt sein Panel und „**Aus der Gruppe entfernen**“ hebt die Verknüpfung auf. Ein entferntes Konto wird nicht mehr als dieselbe Person behandelt, aber wenn es mit der Gruppe gebannt wurde, bleibt es gebannt.
+### Eine Gruppe verwalten {#manage-group}
+
+Im Panel einer Gruppe fügt „**Mitglied verknüpfen**“ ein Konto hinzu: ein Mitglied des Servers oder die Discord-Kennung eines Kontos, das nicht auf dem Server ist. Jedes Konto hat außerdem sein Menü „...“:
+
+- „**Hauptkonto**“ macht es zum Konto, das bleibt, wenn [Nur ein Konto pro Person](#single-account) aktiv ist.
+- „**Sein /alt öffnen**“ zeigt sein Panel.
+- „**Aus der Gruppe entfernen**“ löst die Verknüpfung. Ein entferntes Konto gilt nicht mehr als dieselbe Person, aber wurde es mit der Gruppe gebannt, bleibt es gebannt.
 
 Die verknüpften Konten eines Mitglieds finden Sie auch in der [Moderationsansicht `/modview`](./moderation.mdx#modview), mit der Schaltfläche „**Verwalten**“.
 
-:::info
-Der Befehl `/alt` und seine Schaltflächen erfordern die Berechtigung **Mitglieder bannen**.
-:::
-
-## 🛠️ Die Zweitkonten einrichten {#config}
+## <BotIcon name="Settings" />Doppelkonten einstellen {#config}
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
@@ -56,16 +70,17 @@ Der Befehl `/alt` und seine Schaltflächen erfordern die Berechtigung **Mitglied
 
 <Settings start="alts" />
 
-Der Bildschirm öffnet sich mit der kostenlosen Einstellung [Nur ein Konto pro Person](#single-account), danach folgen die Sanktionen der verknüpften Konten, dort als Premium gekennzeichnet, wo sie es sind.
+Der Bildschirm öffnet sich mit der Einstellung [Nur ein Konto pro Person](#single-account), danach folgen die Sanktionen der verknüpften Konten.
 
 ### Sanktionen verknüpfter Konten <span className="badge-premium">Premium</span> {#modes}
 
-Wählen Sie für jede Sanktion, wie sie sich auf die Gruppe erstreckt:
+<SettingsPath to={['Moderation', 'Doppelkonten', 'Sanktionen verknüpfter Konten']} />
 
-1. Klicken Sie auf dem Bildschirm Doppelkonten neben „**Sanktionen verknüpfter Konten**“ auf „**Bearbeiten**“.
-2. Wählen Sie im Fenster für jede Sanktion einen Modus.
+<PremiumCard only compact>
 
-Mit der Auswahl „**Alle einstellen auf…**“ auf dem Bildschirm wenden Sie auf einen Schlag denselben Modus auf alle Sanktionen an.
+Wählen Sie für jede Sanktion, wie sie sich auf die Gruppe ausdehnt: Klicken Sie auf „**Bearbeiten**“ und wähle dann für jede einen Modus. Die Auswahl „**Alle einstellen auf…**“ wendet denselben Modus auf alle Sanktionen auf einmal an.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Mit der Auswahl „**Alle einstellen auf…**“ auf dem Bildschirm wenden Sie a
 
 ### Gruppensanktion {#group-sanction}
 
-Erstreckt sich eine Sanktion auf mehrere Konten, erscheint sie im Verlauf ([`/sanctions`](./sanctions.mdx#search), `/modview`) als **eine einzige Gruppensanktion** (zum Beispiel „**Gruppenbann**“), die die betroffenen Konten („**Konten**“) mit dem Status jedes einzelnen auflistet. Jedes Konto behält seine eigene Zeile, markiert mit „Teil der Gruppensanktion“. Das Abbrechen, Löschen oder Ändern (Grund, Dauer) der Gruppensanktion wirkt auf alle Konten gleichzeitig. Ein Konto sieht in `/meine-sanktionen` nur seine eigene Zeile.
+Wenn sich eine Sanktion auf mehrere Konten ausdehnt, zeigt der Verlauf ([`/sanctions`](./sanctions.mdx#search), `/modview`) **eine einzige Gruppensanktion**, zum Beispiel „**Gruppenbann**“. Sie listet die betroffenen Konten („**Konten**“) mit dem Status jedes Kontos auf.
+
+- Eine Gruppensanktion aufzuheben, zu löschen oder zu ändern (Grund, Dauer) wirkt auf alle Konten gleichzeitig.
+- Jedes Konto behält seine eigene Zeile, markiert mit „Teil der Gruppensanktion“. Nur diese sieht es in `/meine-sanktionen`.
 
 ### Sanktion bei Umgehung {#evasion}
 
-Die Umgehungssanktion gilt für ein im Modus „**Falle**“ erwischtes verknüpftes Konto: Es kommt während der Sanktion seiner Gruppe auf den Server oder schreibt dort.
+<SettingsPath to={['Moderation', 'Doppelkonten', 'Sanktion bei Umgehung']} />
 
-1. Klicken Sie auf dem Bildschirm Doppelkonten neben „**Sanktion bei Umgehung**“ auf „**Bearbeiten**“.
-2. Wählen Sie im Fenster die „**Sanktion**“ und gegebenenfalls ihre „**Dauer**“.
-
-<SettingsModal name="altsEvasion" />
+Sie gilt für ein verknüpftes Konto im Modus „**Falle**“: Es kommt auf den Server oder schreibt dort, während die Sanktion seiner Gruppe läuft. Klicken Sie auf „**Bearbeiten**“ und wählen Sie dann die „**Sanktion**“ und bei Bedarf ihre „**Dauer**“:
 
 - „**Rest der Sanktion**“ *(Standard)*: Das Konto teilt die Sanktion der Gruppe bis zu ihrem Ende, ohne Sanktion auf seinen Namen.
 - **Eine Sanktion** (Bann, Kick, Mute, Jail oder Timeout): Sie wird auf seinen Namen verhängt, mit eigener Dauer, und gilt danach für die ganze Gruppe. Ein Mute oder Jail kehrt zurück, wenn das Konto den Server verlässt und ihm wieder beitritt. Lassen Sie die Dauer leer für eine endgültige Sanktion (z. B. `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Ein Timeout erfordert immer eine Dauer von höchstens 28 Tagen. Mute und Jail erfordern, dass ihre [Rolle](./sanctions.mdx#config) konfiguriert ist.
@@ -98,12 +115,9 @@ Ein Timeout erfordert immer eine Dauer von höchstens 28 Tagen. Mute und Jail er
 
 ### Nur ein Konto pro Person {#single-account}
 
-Mit dieser Einstellung, die wie die Erkennung durch das Captcha kostenlos ist, bewegt sich nur das **Hauptkonto** jeder Gruppe auf dem Server. Die anderen Konten werden mit der [Jail-Rolle](./sanctions.mdx#jail) in **Quarantäne** gesetzt (Sanktion „**Quarantäne**“ im Verlauf). Sie verlassen sie von selbst, wenn sie zum Hauptkonto werden oder aus der Gruppe entfernt werden.
+<SettingsPath to={['Moderation', 'Doppelkonten', 'Nur ein Konto pro Person']} />
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Doppelkonten**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Nur ein Konto pro Person**“ auf „**Aktivieren**“.
+Klicken Sie auf „**Aktivieren**“, damit nur das **Hauptkonto** jeder Gruppe sich auf dem Server bewegt. Die anderen Konten kommen mit der [Jail-Rolle](./sanctions.mdx#jail) in **Quarantäne** (Sanktion „**Quarantäne**“ im Verlauf). Sie verlassen sie von selbst, wenn sie das Hauptkonto werden oder aus der Gruppe entfernt werden.
 
 :::info
 Diese Einstellung erfordert eine [Jail-Rolle](./sanctions.mdx#jail). Fehlt sie, bietet Ihnen ein Fenster „**Aktivieren und Jail einrichten**“ an: Die Einstellung wird aktiviert, und die Zweitkonten werden in Quarantäne gesetzt, sobald die Rolle existiert.
@@ -115,12 +129,14 @@ RaidProtect merkt sich, ob eine Verknüpfung von Ihrem Team oder vom Bot stammt 
 
 ### Doppelkonto-Warnungen {#alerts}
 
-Ein Neuankömmling, der wahrscheinlich mit einem Mitglied Ihres Servers verknüpft ist, alarmiert beim Captcha Ihr Team, das die Konten verknüpft oder nicht. Eine automatisch gesetzte Verknüpfung löst keine Warnung aus. Auch bei einem Mitglied, das Sie sanktionieren und von dem RaidProtect wahrscheinliche Doppelkonten kennt, werden Sie benachrichtigt, in der Bestätigung der Sanktion oder durch eine Warnung „**Wahrscheinliches Doppelkonto: … (sanktioniertes Mitglied)**“.
+<SettingsPath to={['Moderation', 'Doppelkonten', 'Doppelkonto-Warnungen']} />
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Doppelkonten**“ auf „**Konfigurieren**“.
-4. Klicken Sie in der Zeile „**Doppelkonto-Warnungen**“ auf „**Schwellen**“ oder „**Kanal und Rolle**“. Die Zusammenfassung der Zeile beschreibt jede Schwelle und nennt Kanal und Rolle.
+Dein Team wird in zwei Fällen gewarnt:
+
+- **Beim Captcha**, wenn ein Neuankömmling wahrscheinlich mit einem Mitglied Ihres Servers verknüpft ist. Dein Team entscheidet, ob es verknüpft. Eine automatisch gesetzte Verknüpfung löst keine Warnung aus.
+- **Bei einer Sanktion**, wenn RaidProtect wahrscheinliche Doppelkonten des sanktionierten Mitglieds kennt. Sie werden Ihnen in der Bestätigung der Sanktion oder durch eine Warnung „**Wahrscheinliches Doppelkonto: … (sanktioniertes Mitglied)**“ gemeldet.
+
+Klicken Sie auf „**Schwellen**“ oder „**Kanal und Rolle**“, um diese Warnungen einzustellen. Die Zusammenfassung der Zeile beschreibt jede Schwelle und nennt den Kanal und die Rolle.
 
 **Schwellen:**
 
@@ -131,19 +147,35 @@ Ein Neuankömmling, der wahrscheinlich mit einem Mitglied Ihres Servers verknüp
 
 Die Warnschwelle bleibt strikt unter der Schwelle für die automatische Verknüpfung.
 
-**Kanal und Rolle:** Wählen Sie den „**Warnkanal**“ (optional: sonst der Kanal der [Meldungen](./reports.md), dann die Captcha-Logs, ohne Erwähnung) und die „**Erwähnung**“: eine Rolle, @everyone oder @here. Mit den Kästchen „**Kanal erstellen**“ und „**Rolle erstellen**“ legt RaidProtect einen Kanal #doppelkonto-warnungen, für @everyone gesperrt, und eine Rolle „Doppelkonto-Warnungen“ an; ein angekreuztes Kästchen hat Vorrang vor dem gewählten Kanal oder der gewählten Rolle. Die Rolle wird beim ersten Verdacht benachrichtigt, danach alle 5 Warnungen oder jede Stunde.
+**Kanal und Rolle:**
 
-In einer Warnung hat jedes wahrscheinliche Konto seine Zeile und sein Menü „...“: „**Verknüpfen**“ oder „**Getrennt lassen**“ bei einem Zweifel, „**Trennen**“ oder „**Verknüpft lassen**“ bei einer automatisch gesetzten Verknüpfung. Eine Auswahl ersetzt das Menü durch das Ergebnis und den Namen der Person, die entschieden hat; die Warnung ist erledigt, wenn alle ihre Zeilen erledigt sind.
+- „**Warnkanal**“: optional. Ohne gewählten Kanal gehen die Warnungen in den Kanal der [Meldungen](./reports.md), dann in die Captcha-Logs, ohne Erwähnung.
+- „**Erwähnung**“: eine Rolle, `@everyone` oder `@here`. Die Rolle wird beim ersten Verdacht benachrichtigt, danach alle 5 Warnungen oder jede Stunde.
+- „**Kanal erstellen**“ und „**Rolle erstellen**“: RaidProtect erstellt einen Kanal #zweitaccount-warnungen, der für `@everyone` gesperrt ist, und eine Rolle „Zweitaccount-Warnungen“. Ein angehaktes Feld hat Vorrang vor dem gewählten Kanal oder der gewählten Rolle.
+
+**Eine Warnung bearbeiten:** Jedes wahrscheinliche Konto hat seine Zeile und sein Menü „...“. Wählen Sie „**Verknüpfen**“ oder „**Unverknüpft lassen**“ bei einem Zweifel, „**Trennen**“ oder „**Verknüpft lassen**“ bei einer automatisch gesetzten Verknüpfung. Eine Auswahl ersetzt das Menü durch das Ergebnis und den Namen der Person, die entschieden hat. Die Warnung ist erledigt, wenn alle ihre Zeilen erledigt sind.
 
 ## Häufig gestellte Fragen {#faq}
 
-### Werden die Zweitkonten zwischen Servern geteilt?
+### Wie erkenne ich, ob ein Mitglied ein Doppelkonto auf Discord hat?
+
+Mit dem [Captcha](./captcha.md#activity-alts) von RaidProtect wird Ihr Team auf einen Neuankömmling hingewiesen, der wahrscheinlich von derselben Person geführt wird wie ein Mitglied Ihres Servers. Um die Konten zu sehen, die bereits mit einem Mitglied verknüpft sind, verwenden Sie `/alt` mit seiner Erwähnung oder seiner [Kennung](../guides/id.mdx).
+
+### Wie verhindere ich, dass ein gebannter Nutzer mit einem anderen Konto zurückkehrt?
+
+Verknüpfen Sie seine Konten mit `/alt`. Im Modus „**Sofort**“ bannt der Bann eines Kontos auch alle anderen, selbst die, die nicht auf dem Server sind. Die Ausdehnung der Sanktionen ist [Premium](/premium)-Servern vorbehalten.
+
+### Wie verbiete ich Doppelkonten auf einem Discord-Server?
+
+Aktivieren Sie [Nur ein Konto pro Person](#single-account): Nur das Hauptkonto jeder Gruppe behält Zugang zum Server, die anderen kommen mit der Jail-Rolle in Quarantäne. Die Einstellung wirkt auf Konten, die Ihr Team oder das Captcha verknüpft hat.
+
+### Werden Doppelkonten zwischen Servern geteilt?
 
 Nein. Die Gruppen gehören zu Ihrem Server, und nichts wird mit anderen Servern geteilt.
 
-### Verwendet RaidProtect die IP-Adresse, um Zweitkonten zu erkennen? {#ip}
+### Verwendet RaidProtect die IP-Adresse, um Doppelkonten zu erkennen? {#ip}
 
-Nein. Wir rufen die IP-Adresse nie ab: Der Bot erhält sie nicht von Discord, und die [Activity des Captchas](./captcha.md#privacy) läuft über den Proxy von Discord, der sie nicht weitergibt. Zweitkonten werden von Ihrem Team mit `/alt` verknüpft oder durch die Geräteprüfung erkannt, die mit dem Einverständnis des Mitglieds erfolgt. Eine Verknüpfung, die nur auf dem Gerät beruht, wird nie automatisch angewendet: Sie wird Ihrem Team vorgeschlagen. Mehr dazu erfahren Sie in unserem Artikel über [das Captcha und die Verifizierung auf Discord](/de/learn/captcha-discord#alts).
+Nein. Wir rufen die IP-Adresse nie ab: Der Bot erhält sie nicht von Discord, und die [Activity des Captchas](./captcha.md#privacy) läuft über den Proxy von Discord, der sie nicht weitergibt. Zweitkonten werden von Ihrem Team mit `/alt` verknüpft oder durch die Geräteprüfung erkannt, die mit dem Einverständnis des Mitglieds erfolgt. Eine Verknüpfung, die nur auf dem Gerät beruht, wird nie automatisch angewendet: Sie wird Ihrem Team vorgeschlagen. Mehr dazu erfahren Sie in unserem Artikel über [das Captcha und die Verifizierung auf Discord](/learn/captcha-discord#alts).
 
 ### Was passiert, wenn ich eines der Konten entbanne?
 

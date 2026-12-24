@@ -1585,7 +1585,7 @@
     "message": "ihr macht hier echt totalen Unsinn"
   },
   "mockup.modview.ctxOpen": {
-    "message": "ModView öffnen"
+    "message": "Modview öffnen"
   },
   "mockup.modview.ephemeral": {
     "message": "Nur du kannst das sehen"
@@ -9220,7 +9220,7 @@
     "message": "Zu erwähnende Rolle"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blockiert Nachrichten mit einem Link, außer zu deinen erlaubten Domains. Ein GIF aus der Auswahl zählt als Link: Erlaube `tenor.com`, um GIFs durchzulassen."
+    "message": "Blockiert Nachrichten mit einem Link, außer zu deinen erlaubten Domains und den ausgewählten GIF-Seiten."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord lehnt jede Nachricht mit einem Link ab, außer zu deinen erlaubten Domains. Das ist die Nachrichtenregel „Links“."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "gestern 18 Uhr"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 Woche"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 Wochen"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 Wochen"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 Monat"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 Monate"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 Monate"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 Monate"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 Jahr"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 Stunden"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 Tage"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 Stufen"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderationsrichtlinien"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Was RaidProtect tut, wenn sich die Sanktionen eines Mitglieds häufen."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalation der Sanktionen"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Die Sanktionen des Teams, von RaidProtect und von AutoMod zählen. Die, die eine Stufe verhängt, zählen nicht."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Berücksichtigter Zeitraum"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Nach dieser Zeit zählt eine Sanktion nicht mehr. Eine aufgehobene Sanktion zählt ebenfalls nicht."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Stufen"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Eine Stufe greift einmal, wenn das Mitglied ihre Anzahl an Sanktionen erreicht. Darüber hinaus gilt die nächste Stufe."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Von RaidProtect vorgeschlagene Stufen: Passe sie an oder entferne sie. Nichts greift, solange die Eskalation deaktiviert ist."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Stufe hinzufügen"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Stufe bearbeiten oder entfernen"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Erreicht ein Mitglied diese Anzahl an Sanktionen im berücksichtigten Zeitraum, verhängt RaidProtect die Sanktion dieser Stufe, und zwar einmal. Werden mehrere Stufen gleichzeitig erreicht, greift nur die schwerste."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Die Art der zu zählenden Sanktion, verhängt vom Team, von RaidProtect oder von AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Wie viele dieser Sanktionen das Mitglied erhalten muss, um die Stufe zu erreichen."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Was RaidProtect beim Erreichen der Stufe anwendet, danach ihre Dauer, falls vorhanden."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Nur Sanktionen aus diesem Zeitraum zählen."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Wie beim Server (1 Monat)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Bis 1 Stunde. Ein längeres Timeout zählt als Mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Und Timeouts über 1 Stunde, die über die Mute-Rolle laufen."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Speichern"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Stufe bearbeiten"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Gezählte Sanktion"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Anzahl der Sanktionen"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Verhängte Sanktion"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Dauer der Sanktion"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Entfernen"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Über 1 Stunde läuft es über die Mute-Rolle"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Erlaubte GIF- und Bild-Seiten"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Ein in Discord gewähltes GIF ist ein Link zu einer dieser Seiten: Ist die Seite abgewählt, wird es blockiert."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Keine: GIFs werden blockiert"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Einladungen sind geschlossen und die Konten der Welle werden gekickt. Um ihn zu deaktivieren, verwende den Befehl"
+  },
+  "featureCard.experiment": {
+    "message": "Experiment"
+  },
+  "featureCard.cta": {
+    "message": "Funktion ansehen"
+  },
+  "faq.expandAll": {
+    "message": "Alle aufklappen"
+  },
+  "command.permission": {
+    "message": "Erforderliche Berechtigung:"
+  },
+  "command.open": {
+    "message": "Klicken, um Details zu sehen"
+  },
+  "sanctionColors.permanent": {
+    "message": "Dauerhaft"
+  },
+  "sanctionColors.temporary": {
+    "message": "Befristet"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Einmalig"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sanktion aufgehoben"
+  },
+  "sanctionColors.mass": {
+    "message": "Massenaktion"
+  },
+  "inBrief.title": {
+    "message": "Kurz gefasst"
+  },
+  "mockup.v2.native.description": {
+    "message": "Drei Filter, die Discord selbst vor dem Senden der Nachricht anwendet und die du über RaidProtect einstellst. Discord erlaubt pro Server nur je einen davon."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Willkommen {user.mention} auf **{server.name}**! 🎉"
   }
 }

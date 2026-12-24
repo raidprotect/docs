@@ -1,77 +1,71 @@
 ---
-title: Onboarding og captcha
-description: "Indstil Discords onboarding, så RaidProtects captcha fungerer: gør verificeringskanalen synlig for nye medlemmer."
+title: "Discord-onboarding og captcha: få dem til at virke sammen"
+sidebar_label: Onboarding og captcha
+description: "Er verificeringskanalen usynlig for nye medlemmer? Indstil Discords onboarding, så de kan bestå captchaen."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Hvis kanalen `#verificering` ikke er synlig som standard for nye medlemmer, kan de ikke komme igennem [captchaen](../features/captcha.md) og sidder fast. Denne guide handler om **Discords onboarding** (Serverindstillinger > Onboarding). For RaidProtects velkomstbesked og automatiske roller, se siden [Ankomster og velkomst](../features/onboarding.md).
+Discords **onboarding** bestemmer, hvilke kanaler nye medlemmer ser. Hvis `#verificering` ikke er en af dem, finder de ikke [captchaen](../features/captcha.md) og sidder fast ved indgangen. I de fleste tilfælde retter RaidProtect problemet for dig: start med trin 1.
 
-I de fleste tilfælde retter RaidProtect problemet for dig: start med trin 1.
+Onboarding findes under **Serverindstillinger** > **Onboarding**. For RaidProtects velkomstbesked og automatiske roller, se i stedet siden [Ankomster og velkomst](../features/onboarding.md).
 
-## 1️⃣ Lad RaidProtect rette det {#auto-fix}
+## <BotIcon name="Settings" />Trin 1: lad RaidProtect rette det {#auto-fix}
 
 1. Brug [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Ankomster**«.
 3. Klik på »**Indstil**« ud for »**Captcha**«.
 4. Hvis en boks fortæller, at verificeringskanalen **ikke er synlig som standard**, skal du klikke på:
-   - »**Flyt til** _kategori_« for at placere kanalen i en kategori, som nye medlemmer allerede kan se,
-   - eller »**Opret en ny kategori**«, så vi opretter en kategori »Velkomst«, som føjes til standardkanalerne.
+   - »**Flyt til** _kategori_«, for at placere kanalen i en kategori, som nye medlemmer allerede kan se.
+   - eller »**Opret en ny kategori**«, så vi opretter en kategori »Velkommen«, der føjes til standardkanalerne.
 
-Kanalens tilladelser bevares ved flytningen.
+Kanalen beholder sine tilladelser, når den flyttes.
 
 <Settings start="captcha" />
 
-:::tip
-Den samme skærm advarer også om **lækager** fra rollen `@Ikke verificeret`: roller, som Discords onboarding giver, og som omgår verificeringen, og kanaler, der stadig er synlige for medlemmer under verificering. Knappen »**Ret**« lukker de berørte kanaler. Se [advarslerne på captchaens skærm](../features/captcha.md#alerts).
-:::
+Den samme skærm viser **lækager** fra rollen `@Ikke verificeret`: en rolle, som onboarding giver, og som omgår verificeringen, eller en kanal, som medlemmer under verificering stadig kan se. Knappen »**Ret**« lukker de berørte kanaler. Se [advarslerne på captcha-skærmen](../features/captcha.md#alerts).
 
-## 2️⃣ Tjek kanalens tilladelser {#permissions}
+## <BotIcon name="Key" />Trin 2: tjek kanalens tilladelser {#permissions}
 
 RaidProtect sætter selv tilladelserne for kanalen `#verificering` og rollen `@Ikke verificeret`. Hvis du har ændret dem, så tjek dem:
 
-1. Åbn indstillingerne for kanalen `#verificering` (højreklik > **Rediger kanal**).
-2. I fanen **Tilladelser**:
-   - Sørg for, at `@everyone` **ikke** har tilladelse til at se kanalen.
-   - Tjek, at rollen `@Ikke verificeret` **har** tilladelse til at **se kanalen** og **læse beskedhistorik**.
-   - `@Ikke verificeret` **må ikke** kunne sende beskeder: verificeringen sker med knappen »**Verificér**«.
+1. Højreklik på kanalen `#verificering`, og klik på **Rediger kanal**.
+2. Åbn fanen **Tilladelser**, og tjek, at:
+   - `@everyone` **ikke har** tilladelse til at se kanalen.
+   - `@Ikke verificeret` **har** tilladelserne **se kanalen** og **læse beskedhistorik**.
+   - `@Ikke verificeret` **ikke kan** sende beskeder. Det er normalt: verificeringen sker med knappen »**Verificér**«.
 
-## 3️⃣ Tjek velkomstkategorien {#default-category}
+## <BotIcon name="ChannelText" />Trin 3: tjek standardkanalerne {#default-category}
 
-Hvis du foretrækker at rette det manuelt:
+Hvis du hellere vil rette det i hånden uden trin 1:
 
-1. Gå til **Serverindstillinger** > **Onboarding**.
-2. I afsnittet **Standardkanaler** skal du tjekke, at den kategori, der indeholder `#verificering`, er markeret som synlig for nye medlemmer.
-3. Flyt om nødvendigt `#verificering` til en markeret kategori.
+1. Åbn **Serverindstillinger** > **Onboarding**.
+2. I afsnittet **Standardkanaler** skal du tjekke, at den kategori, der indeholder `#verificering`, er markeret.
+3. Hvis den ikke er det, så markér den, eller flyt `#verificering` til en markeret kategori.
 4. Gem ændringerne.
 
 ![Skærmbillede af kontrol af velkomstkategorien](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Opdatér opsætningen i RaidProtect {#refresh-config}
+## <BotIcon name="Refresh" />Trin 4: genstart verificeringen i RaidProtect {#refresh-config}
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Ankomster**«.
-3. Klik på »**Indstil**« ud for »**Captcha**«.
-4. Hvis en boks stadig vises, skal du klikke på »**Opdatér**« for at starte kontrollen igen. Når boksen forsvinder, fungerer captchaen korrekt.
+<SettingsPath to={['Ankomster', 'Captcha']} />
 
-## 5️⃣ Test med en testkonto {#test-account}
+Hvis en boks stadig vises, skal du klikke på »**Opdatér**«. Når boksen forsvinder, virker captchaen korrekt.
 
-For at bekræfte, at alt er sat rigtigt op:
+## <BotIcon name="User" />Trin 5: test med en anden konto {#test-account}
 
 1. Tilslut dig serveren med en anden Discord-konto.
 2. Tjek, at kanalen `#verificering` er synlig ved ankomsten.
 3. Klik på »**Verificér**«, og løs derefter puslespillet.
-4. Når kontoen er verificeret, bør den have adgang til de andre kanaler.
+4. Tjek, at kontoen nu har adgang til de andre kanaler.
 
-## 🛠️ Almindelige problemer og løsninger {#common-issues}
+## <BotIcon name="Warning" />Hyppige problemer og løsninger {#common-issues}
 
 | Problem | Løsning |
 |---------|----------|
-| 🔴 Kanalen `#verificering` forbliver usynlig | Klik på »**Flyt til** _kategori_« på captchaens skærm, eller læg kanalen i en **markeret kategori** i Discords onboarding. |
-| 🚫 Rollen `@Ikke verificeret` kan ikke skrive | Det er normalt: medlemmet klikker på »**Verificér**«. |
-| 🔓 Et ikke-verificeret medlem kan se andre kanaler | Klik på »**Ret**« i lækageboksen på captchaens skærm, og fjern de roller, som Discords onboarding giver ved ankomsten. |
-| ❌ Captchaen fungerer ikke efter en ændring | Klik på »**Opdatér**« på captchaens skærm (fanen »**Ankomster**« i `/settings`). |
+| Kanalen `#verificering` forbliver usynlig | Klik på »**Flyt til** _kategori_« på captcha-skærmen, eller læg kanalen i en **markeret kategori** i onboarding. |
+| Rollen `@Ikke verificeret` kan ikke skrive | Det er normalt: medlemmet klikker på »**Verificér**«. |
+| Et ikke-verificeret medlem ser andre kanaler | Klik på »**Ret**« i lækageboksen på captcha-skærmen, og fjern de roller, som onboarding giver ved ankomsten. |
+| Captchaen virker ikke efter en ændring | Klik på »**Opdatér**« på captcha-skærmen. |
 
----
-
-✅ Hvis du følger disse trin, bliver dit verificeringssystem fuldt funktionelt, så du kan byde medlemmerne trygt velkommen og effektivt blokere bots og raids.
+Ved andre captcha-problemer kan du se [fejl og problemer](./malfunctions.md#captcha).

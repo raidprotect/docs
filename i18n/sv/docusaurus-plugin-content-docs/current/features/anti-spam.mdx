@@ -1,6 +1,7 @@
 ---
-title: Antispam
-description: "RaidProtects antispam upptäcker och sanktionerar automatiskt spam på din Discord-server: flood, länkar, omnämnanden, selfbots och spam i flera kanaler."
+title: "Antispam för Discord: blockera spam automatiskt"
+sidebar_label: Antispam
+description: "RaidProtects antispam sanktionerar spam på din Discord-server helt automatiskt: flood, länkar, omnämnanden, selfbots. Inställningar, sanktioner och undantag."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Ett enda konto som [spammar](/learn/spam-discord) kan dränka en Discord-kanal på några sekunder: meddelanden i rasande takt, kopiera och klistra in, länkar, massomnämnanden. RaidProtects **antispam** upptäcker kontot och sanktionerar det automatiskt, utan att en moderator behöver ingripa. Den känner också igen [selfbots](/learn/self-bot) och spam som sprids över flera kanaler.
+
 <AntiSpamMockup />
 
-RaidProtects **antispam** upptäcker och sanktionerar automatiskt [spam](/sv/learn/spam-discord) på din Discord-server: meddelanden i snabb följd, en skärm som fylls med meddelanden, kopierad och inklistrad text, länkar, massomnämnanden, [selfbots](/sv/learn/self-bot) och spam som sprids över flera kanaler. När den är aktiverad sköter den allt utan att någon moderator behöver ingripa.
+<InBrief>
 
-## ❓ Hur fungerar antispam? {#working}
+- <BotIcon name="AntispamWhite" />**Vad den gör:** sanktionerar en medlem som skickar för många meddelanden, eller skapar för många trådar eller inbjudningar.
+- <BotIcon name="Time" />**Som standard:** den är avstängd. När den är aktiverad använder den [förinställningen Standard](#presets).
+- <BotIcon name="Settings" />**Var du ställer in den:** <SettingsPath to={['Skydd', 'Antispam']} />
 
-Vi analyserar varje meddelande genom att jämföra det med författarens senaste meddelanden.
+</InBrief>
 
-- **Tio utlösare**: varje typ av spam har sin egen utlösare (spam, flood, filer, dubbletter, länkar, omnämnanden, selfbot, externa kommandon, meddelanden blockerade av AutoMod, flera kanaler). Detaljerna finns i [tabellen över utlösare](#triggers).
-- **Fyra familjer**: utlösarna är grupperade efter art (**Överdrift**, **Spam**, **Automatiserat** och **Spam i flera kanaler**), så att du kan ställa in sanktionerna med några klick.
-- **Den strängaste sanktionen gäller**: när ett spam passerar flera utlösare samtidigt tillämpar vi den kraftigaste sanktionen.
-- **Tydlig orsak**: sanktionens orsak anger vilken typ av spam som upptäcktes.
-- **Loggar**: varje sanktion skickas till din loggkanal tillsammans med de borttagna meddelandena (se [loggarna](#logs)).
+## <BotIcon name="AntispamWhite" />Hur fungerar antispam? {#working}
 
-Antispam är **avstängd som standard**. Den aktiveras under [kommandot `/setup`](../setup.md) om du kryssar i den, eller när som helst från `/settings`.
+Ett enstaka meddelande är inte spam: det är upprepningen som räknas. Vi jämför därför varje meddelande med avsändarens senaste meddelanden.
 
-## 🛡️ Konfigurera antispam {#config}
+1. **Den känner igen typen av spam.** Tio utlösare bevakar varsin typ av spam: för många meddelanden, länkar, omnämnanden, kopierade meddelanden… Detaljerna finns i [tabellen över utlösare](#triggers).
+2. **Den väljer sanktion.** Utlösarna är grupperade i fyra familjer (**Överdrift**, **Spam**, **Automatiserat** och **Spam i flera kanaler**), och varje familj har sin sanktion. Om ett spam utlöser flera utlösare samtidigt gäller den strängaste sanktionen.
+3. **Den sanktionerar medlemmen.** Sanktionens orsak anger vilken typ av spam som upptäckts.
+4. **Den meddelar dig.** Sanktionen skickas till din [loggkanal](#logs) tillsammans med de borttagna meddelandena.
 
-Antispam finns på fliken ”**Skydd**” i `/settings`. Skärmen är en meny, med en post för varje typ av spam:
+## <BotIcon name="Settings" />Ställ in antispam {#config}
 
-- ”**Meddelanden**”: spam i kanalerna (flood, dubbletter, länkar, omnämnanden, selfbots med mera). Dess skärm samlar strömbrytaren, sanktionerna, förinställningen, standardvaraktigheten, det offentliga sanktionsmeddelandet och simuleringen.
-- ”**Trådar och inlägg**”: skurar av skapade trådar och foruminlägg (se [Antispam för trådar](#threads)).
-- ”**Inbjudningar**”: skurar av skapade inbjudningar (se [Antispam för inbjudningar](#invites)).
-- ”**Ankomster**”: massinträden hanteras av [Auto RaidMode](./raid-mode.md), som knappen öppnar.
+Antispam-skärmen är en meny med en post för varje typ av spam:
 
-Under posterna samlar ”**Ignorera**” de kanaler, roller och medlemmar som ingen antispam i menyn övervakar.
+| Post | Vad den bevakar |
+|---|---|
+| ”**Meddelanden**” | Spam i kanalerna: flood, dubbletter, länkar, omnämnanden, selfbots… |
+| ”**Trådar och inlägg**” | Trådar och foruminlägg som skapas i rasande takt (se [Antispam för trådar](#threads)). |
+| ”**Inbjudningar**” | Inbjudningar som skapas i rasande takt (se [Antispam för inbjudningar](#invites)). |
+| ”**Ankomster**” | Massankomster. Knappen öppnar [Auto RaidMode](./raid-mode.md), som tar hand om dem. |
+
+Under posterna samlar ”**Ignorera**” de [kanaler, roller och medlemmar](#ignore) som ingen antispam i menyn bevakar.
 
 <Settings start="antispam" />
 
 ### Aktivera eller stänga av antispam {#toggle}
+
+Du kan kryssa i antispam under [kommandot `/setup`](../setup.md), eller aktivera den när som helst:
 
 1. Kör [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Skydd**”.
@@ -47,9 +57,17 @@ Under posterna samlar ”**Ignorera**” de kanaler, roller och medlemmar som in
 4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
 5. Klicka på ”**Aktivera**” (eller ”**Stäng av**”) uppe till höger på skärmen.
 
+Skärmen ”**Meddelanden**” samlar reglaget, sanktionerna, förinställningen, standardvaraktigheten, det offentliga sanktionsmeddelandet och simuleringen.
+
+:::warning Behörigheter som krävs
+Antispam sanktionerar ingen om inte RaidProtect har alla behörigheterna `Banna medlemmar`, `Kicka medlemmar` och `Tidsgränsa medlemmar`.
+:::
+
 ### Välja en förinställning {#presets}
 
-Det enklaste sättet att ställa in antispam är att välja en **förinställning**. Den bestämmer sanktionen för varje familj på en gång:
+<SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Välj en förinställning']} />
+
+En **förinställning** bestämmer sanktionen för varje familj på en gång. Det är det enklaste sättet att ställa in antispam:
 
 | Förinställning | Överdrift | Spam | Automatiserat | Spam i flera kanaler |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Det enklaste sättet att ställa in antispam är att välja en **förinställnin
 | **Standard** *(standard)* | Timeout | Timeout | Jail | Jail |
 | **Sträng** *(rekommenderas inte)* | Softban | Ban | Ban | Ban |
 
-Förinställningen **Mild** kickar eller bannar aldrig: som mest en timeout eller jail.
+**Mild** och **Standard** håller kvar medlemmen utan att skicka iväg hen: om antispam har fel förlorar hen inte sin plats på servern. En Jail utan konfigurerad roll blir en Timeout.
 
-Som standard håller RaidProtect kvar medlemmen utan att skicka iväg hen: ett falskt positivt kostar inte hen platsen på servern. En Jail utan konfigurerad roll blir en Timeout. En server som hade valt en egen sanktion behåller den, och servrar som redan använder Sträng behåller bannlysningen av automatiserade konton.
-
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Välj en förinställning i väljaren ”**Välj en förinställning**”.
+En server som hade valt en egen sanktion behåller den, och servrar som redan använder Sträng behåller bannlysningen av automatiserade konton.
 
 Väljaren visar ”**Anpassad**” när dina inställningar inte motsvarar någon förinställning. I så fall skriver en förinställning över dina inställningar: vi ber dig bekräfta genom att kryssa i ”**Jag förstår, använd förinställningen**”. De varaktigheter som är specifika för vissa utlösare återgår då till [standardvaraktigheten](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Hantera ignorerade kanaler, roller och medlemmar {#ignore}
+### Ignorera en kanal, en roll eller en medlem {#ignore}
 
-Du kan undanta vissa kanaler, roller eller medlemmar från antispamövervakningen.
+<SettingsPath to={['Skydd', 'Antispam', 'Ignorera']} />
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Under ”**Ignorera**” väljer du dina undantag i väljarna ”**Ignorerade kanaler**”, ”**Ignorerade roller**” och ”**Ignorerade medlemmar**” (högst 25 vardera).
+Välj dina undantag i väljarna ”**Ignorerade kanaler**”, ”**Ignorerade roller**” och ”**Ignorerade medlemmar**” (högst 25 vardera).
 
 Kanalväljaren godtar **kategorier** (alla deras kanaler ignoreras då) samt röstkanaler, scener och forum. Trådar följer sin överordnade kanal.
 
-:::info Vem ignoreras automatiskt?
-- Kanaler vars namn innehåller ”**spam**” (för en tråd är det den överordnade kanalens namn som räknas). Med omkopplaren ”**Ignorera «spam»-kanaler**” under ”**Ignorera**” kan du övervaka dem också.
-- Medlemmar som RaidProtect inte kan moderera (roll högre än dess egen).
-- **Staff** (behörigheten `Administratör`, `Hantera server` eller `Hantera meddelanden`), **så länge ingen roll eller medlem ignoreras**. Så fort du lägger till en roll eller en medlem i listan räknas bara den listan: staffmedlemmar som inte står på den kan då sanktioneras. En rad under väljarna visar vilket av de två fallen som gäller.
+RaidProtect ignorerar som standard:
+
+- **Kanaler vars namn innehåller ”spam”.** För en tråd är det den överordnade kanalens namn som räknas. Reglaget ”**Ignorera «spam»-kanaler**” under ”**Ignorera**” låter dig bevaka dem också.
+- **Medlemmar som RaidProtect inte kan moderera**, eftersom deras roll ligger högre än botens.
+- **Staben** (behörigheten `Administratör`, `Hantera server` eller `Hantera meddelanden`), så länge du inte har ignorerat någon roll eller medlem.
+
+:::warning Din stab kan bli sanktionerad
+Så snart du lägger till en roll eller en medlem i listan är det bara den listan som gäller: stabsmedlemmar som inte finns med kan sanktioneras. En rad under väljarna visar vilket av de två fallen som gäller.
 :::
 
-### Ställa in sanktioner per utlösare {#triggers}
+### Välj sanktion för varje typ av spam {#triggers}
 
-Sanktionernas detaljer öppnas från skärmen ”**Meddelanden**”.
+<SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Sanktioner']} />
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Klicka på ”**Visa detaljer**” till höger om ”**Sanktioner**”.
-6. Klicka på ”**Ändra**” bredvid den familj du vill ställa in och välj sedan ”**Sanktion**” och, vid behov, ”**Varaktighet**”.
+Klicka på ”**Visa detaljer**” till höger om ”**Sanktioner**” och sedan på ”**Ändra**” bredvid familjen du vill ställa in. Välj ”**Sanktion**” och vid behov ”**Varaktighet**”. För att återställa alla sanktioner till standard klickar du på ”**Återställ**” uppe till höger på skärmen.
 
 <Settings start="antispamSanctions" />
 
-Varje familj samlar utlösare av samma art. Här är de utlösare vi upptäcker, med standardsanktion (förinställningen **Standard**):
+Varje familj samlar utlösare av samma slag. Så här upptäcker vi spam, med standardsanktionen (förinställningen **Standard**):
 
 | Familj | Utlösare | Vad som upptäcks | Standardsanktion |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Varje familj samlar utlösare av samma art. Här är de utlösare vi upptäcker,
 | **Spam** | Spam av dubbletter | Kopierade och inklistrade eller nästan identiska meddelanden | Timeout |
 | **Spam** | Spam av länkar | Massutskick av länkar (en Discord-inbjudan räknas som en länk, även utan `https://`, flera avsnitt på samma sida räknas bara en gång, andra Discord-länkar och GIF:ar är neutrala) | Timeout |
 | **Spam** | Spam av omnämnanden | Massomnämnanden | Timeout |
-| **Automatiserat** | Spam med selfbot | Användning av [selfbots](/sv/learn/self-bot) för att spamma | Jail |
-| **Automatiserat** | Spam av externa kommandon | Användning av [externa kommandon](/sv/learn/server-raidable) för att spamma | Jail |
+| **Automatiserat** | Spam med selfbot | Användning av [selfbots](/learn/self-bot) för att spamma | Jail |
+| **Automatiserat** | Spam av externa kommandon | Användning av [externa kommandon](/learn/server-raidable) för att spamma | Jail |
 | **Automatiserat** | Spam av blockerade meddelanden (AutoMod) | Upprepade meddelanden som blockeras av [Discords AutoMod](#automod) | Jail |
 | *(separat)* | Spam i flera kanaler | Samma meddelande som postas i flera kanaler på kort tid | Jail |
 
-:::info Spam i flera kanaler
-**Spam i flera kanaler** är speciellt: dess sanktion ersätter den ursprungliga utlösarens när spammet drabbar flera kanaler, men bara om den är strängare. Om du stänger av den stängs också all övervakning på serverns nivå av.
-:::
+**Spam i flera kanaler** är speciellt: när spammet drabbar flera kanaler ersätter dess sanktion den ursprungliga utlösarens, men bara om den är strängare. Om du stänger av den stängs också all bevakning på servernivå av.
 
-Här är de **[tillgängliga sanktionerna](/sv/learn/discord-sanctions)** för varje familj eller utlösare:
+Här är de [tillgängliga sanktionerna](/learn/discord-sanctions) för varje familj eller utlösare:
 
-- **Varning (Warn)**: skickar en varning till medlemmen.
-- **Timeout**: gör medlemmen tyst under en bestämd tid (högst 28 dagar, Discords gräns).
-- **Mute**: ger den [Mute-roll](./sanctions.mdx#mute) som är konfigurerad på din server.
-- **Jail**: ger den [Jail-roll](./sanctions.mdx#jail) som är konfigurerad på din server.
-- **Kick**: kickar medlemmen från servern.
-- **Softban**: bannar och häver sedan bannen direkt, vilket tar bort medlemmens meddelanden.
-- **Ban**: bannar medlemmen.
-- **Stäng av**: stänger av utlösaren helt, ingen sanktion tillämpas.
+| Sanktion | Vad som händer med medlemmen |
+|---|---|
+| **Varning (Warn)** | Hen får en varning. |
+| **Timeout** | Hen blir tyst under en bestämd tid. Om din server har en [Mute-roll](./sanctions.mdx#mute) går en timeout som är längre än din [Mute-tröskel](./sanctions.mdx#mute-threshold) via den rollen. Utan den rollen begränsar Discord den till 28 dagar. |
+| **Jail** | Hen får den [Jail-roll](./sanctions.mdx#jail) som är konfigurerad på din server. |
+| **Kick** | Hen kickas från servern. |
+| **Softban** | Hen bannas och får direkt bannet hävt, vilket tar bort hens meddelanden. |
+| **Ban** | Hen bannas. |
+| **Stäng av** | Ingenting: utlösaren är helt avstängd. |
 
 :::info
-En **Jail** eller **Mute** utan konfigurerad roll blir en **Timeout**: skärmen visar det med ”**→ Timeout**”. Kom ihåg att ställa in de rollerna på fliken ”**Moderering**”, modulen ”**Sanktioner**”.
+När en **Jail** blir en **Timeout** för att ingen roll är konfigurerad visar skärmen det med ”**→ Timeout**”. Kom ihåg att ställa in den rollen på fliken ”**Moderering**”, modulen ”**Sanktioner**”.
 :::
-
-För att återställa alla sanktioner till standard klickar du på ”**Återställ**” uppe till höger på sanktionsskärmen.
 
 #### Avancerat läge: ställ in varje utlösare {#advanced}
 
-Om du vill ha en annan sanktion för bara en utlösare (till exempel banna länkspam men behålla en Softban för omnämnanden) byter du till avancerat läge.
+<SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Sanktioner', 'Avancerat läge']} />
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Klicka på ”**Visa detaljer**” och sedan på ”**Avancerat läge**”.
-6. Välj en eller flera utlösare i ”**Välj utlösare att ändra**” och ställ sedan in deras sanktion och varaktighet.
+Vill du ha en annan sanktion för bara en utlösare, till exempel banna länkspam men behålla en Softban för omnämnanden? Klicka på ”**Visa detaljer**” och sedan på ”**Avancerat läge**”. Välj en eller flera utlösare under ”**Välj utlösare att ändra**” och ställ sedan in deras sanktion och varaktighet.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Det avancerade läget visas så länge en familj har olika inställningar beroen
 
 #### Sanktionernas varaktighet {#duration}
 
-Sanktioner som har en varaktighet (mute, timeout, jail) använder **standardvaraktigheten**, som är 1 timme. Du kan ändra den för hela antispam eller ge en familj eller en utlösare en egen varaktighet.
+<SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Standardvaraktighet']} />
 
-**Standardvaraktighet:**
+Timeout och jail använder **standardvaraktigheten**, som är 1 timme. För att ändra den i hela antispam väljer du Permanent, 5 minuter, 1 timme eller 1 dag, eller ”**Eget värde**” för att skriva in din egen (till exempel `30m`, `2h`, `7d`).
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Välj en varaktighet i väljaren ”**Standardvaraktighet**” (Permanent, 5 minuter, 1 timme eller 1 dag), eller ”**Eget värde**” för att ange din egen (till exempel `30m`, `2h`, `7d`).
+För att ge en **egen varaktighet till en familj eller en utlösare** väljer du en ”**Varaktighet**” i fönstret som öppnas av ”**Ändra**” (eller av avancerat läge), eller skriver in en ”**Egen varaktighet**”. Alternativet ”**Standard (global varaktighet)**” går tillbaka till standardvaraktigheten.
 
-**Egen varaktighet för en familj eller en utlösare:** i fönstret som öppnas av ”**Ändra**” (eller av det avancerade läget) väljer du en ”**Varaktighet**” eller anger en ”**Egen varaktighet**”. Alternativet ”**Standard (global varaktighet)**” går tillbaka till standardvaraktigheten.
-
-:::info
 - En egen varaktighet måste vara **minst 1 minut**.
-- ”**Permanent**” på en Timeout sänks till 28 dagar, det högsta Discord tillåter.
+- ”**Permanent**” på en Timeout sänks till 28 dagar, det maximum som Discord tillåter, om inte en [Mute-roll](./sanctions.mdx#mute-threshold) är konfigurerad: då tar den över.
 - Varaktigheten ignoreras för sanktioner som inte har någon (varning, kick, softban, ban).
 - När spam i flera kanaler tar över är det dess varaktighet som gäller.
-:::
 
 ### Offentligt sanktionsmeddelande <span className="badge-premium">Premium</span> {#public-message}
 
-Som standard meddelas varje antispamsanktion med ett **offentligt meddelande** i kanalen (till exempel ”medlem har muteats”). [Premium](/sv/premium)-servrar kan dölja det för en mer diskret moderering.
+Som standard meddelas varje sanktion från antispam med ett **offentligt meddelande** i kanalen (till exempel ”medlemmen har blivit mutead”).
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Klicka på ”**Stäng av**” bredvid ”**Offentligt sanktionsmeddelande**”.
+<PremiumCard only compact>
 
-:::info
+Du kan dölja meddelandet för en mer diskret moderering: <SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Offentligt sanktionsmeddelande']} />, och klicka sedan på ”**Avaktivera**”.
+
 Den här inställningen delas med [ScamLens bildfilter](./scam-images.md): om du stänger av den döljs också meddelandena om borttagna bedrägeribilder.
-:::
 
-## 🧵 Antispam för trådar {#threads}
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Antispam för trådar {#threads}
 
 En medlem som skapar för många trådar eller foruminlägg på kort tid får den sanktion du väljer. Trådarna från skuren raderas, liksom de hen skapar under de följande 5 minuterna.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Trådar och inlägg**”.
-5. Klicka på ”**Aktivera**” och ställ sedan in ”**Tröskel**” och ”**Sanktion**”.
+<SettingsPath to={['Skydd', 'Antispam', 'Trådar och inlägg']} />
 
-- **Tröskel**: 3, 5, 10 eller 20 trådar och inlägg som samma medlem skapar på 60 sekunder. 5 som standard.
-- **Sanktion**: alla sanktioner är möjliga, jail som standard. För en sanktion med varaktighet väljer du den eller anger en egen (minst 1 minut). ”**Bara trådar tas bort**” raderar trådarna utan att sanktionera medlemmen.
+Klicka på ”**Aktivera**” och ställ sedan in:
 
-Kanaler, roller och medlemmar som antispam ignorerar gäller även här: en tråd följer sin kanal eller sitt forum. Så länge ingen roll eller medlem ignoreras omfattas inte teamet, och behörigheten `Hantera trådar` räknas som teamet. Botar och serverns ägare omfattas aldrig.
+- **”Tröskel”**: 3, 5, 10 eller 20 trådar och inlägg som skapas av samma medlem på 60 sekunder. 5 som standard.
+- **”Sanktion”**: alla sanktioner är möjliga, jail som standard. För en sanktion som har en varaktighet väljer du den eller skriver in din egen (minst 1 minut). ”**Bara trådar tas bort**” raderar trådarna utan att sanktionera medlemmen.
+
+Antispams [ignorerade kanaler, roller och medlemmar](#ignore) gäller här: en tråd följer sin kanal eller sitt forum. Så länge ingen roll eller medlem är ignorerad omfattas inte serverns team, och behörigheten `Hantera trådar` räknas som team. Botar och serverns ägare omfattas aldrig.
 
 :::warning Behörighet som krävs
 Utan behörigheten `Hantera trådar` kan RaidProtect inte radera trådarna från skuren, och privata trådar ser den inte.
 :::
 
-## 🔗 Antispam för inbjudningar {#invites}
+## <BotIcon name="Invite" />Antispam för inbjudningar {#invites}
 
 En medlem som skapar för många inbjudningar på kort tid får den sanktion du väljer. Inbjudningarna från skuren raderas, liksom de hen skapar under de följande 5 minuterna.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Inbjudningar**”.
-5. Klicka på ”**Aktivera**” och ställ sedan in ”**Tröskel**”, ”**Botar**” och ”**Sanktion**”.
+<SettingsPath to={['Skydd', 'Antispam', 'Inbjudningar']} />
+
+Klicka på ”**Aktivera**” och ställ sedan in:
+
+- **”Tröskel”**: 3, 5, 10 eller 20 inbjudningar som skapas av samma medlem på 60 sekunder, eller ett antal du väljer mellan 2 och 50. 5 som standard.
+- **”Botar”**: en bot som skapar inbjudningar (inbjudningsspårning, partnerskap) ignoreras som standard. Du kan räkna den som medlemmarna: dess behörigheter skyddar den då inte längre, bara ”**Ignorera**” och en roll över RaidProtects gör det.
+- **”Sanktion”**: alla sanktioner är möjliga, jail som standard. För en sanktion som har en varaktighet väljer du den eller skriver in din egen (minst 1 minut). ”**Bara inbjudningar tas bort**” raderar inbjudningarna utan att sanktionera medlemmen.
+
+Antispams [ignorerade kanaler, roller och medlemmar](#ignore) gäller här. Så länge ingen roll eller medlem är ignorerad omfattas inte serverns team. Serverns ägare omfattas aldrig.
 
 Samma skärm öppnas från [kommandot `/invites`](./invites.md), med inbjudningarnas [automatiska gräns](./invites.md#auto-limit). De två inställningarna är oberoende: gränsen håller servern under ett visst antal inbjudningar, antispam sanktionerar den som skapar för många på en gång.
-
-- **Tröskel**: 3, 5, 10 eller 20 inbjudningar som samma medlem skapar på 60 sekunder, eller ett valfritt antal mellan 2 och 50. 5 som standard.
-- **Botar**: en bot som skapar inbjudningar (spårning av inbjudningar, partnerskap) ignoreras som standard. Du kan räkna den som medlemmarna: dess behörigheter skyddar den då inte längre, bara ”**Ignorera**” och en roll ovanför RaidProtects gör det.
-- **Sanktion**: alla sanktioner är möjliga, jail som standard. För en sanktion med varaktighet väljer du den eller anger en egen (minst 1 minut). ”**Bara inbjudningar tas bort**” raderar inbjudningarna utan att sanktionera medlemmen.
-
-Kanaler, roller och medlemmar som antispam ignorerar gäller även här. Så länge ingen roll eller medlem ignoreras omfattas inte teamet. Serverns ägare omfattas aldrig.
 
 :::warning Behörigheter som krävs
 - Utan behörigheten `Hantera kanaler` meddelar Discord inte RaidProtect om skapade inbjudningar: antispam ser ingenting.
 - Utan behörigheten `Hantera server` kan RaidProtect inte radera inbjudningarna från skuren.
 :::
 
-## 🔎 Simulera ett spam {#simulation}
+## <BotIcon name="Search" />Simulera spam {#simulation}
 
-Har en medlem spammat utan att bli sanktionerad, eller har tvärtom en medlem sanktionerats av misstag? **Simuleringen** talar om för dig om antispam skulle utlösas i en viss situation, och varför.
+Har en medlem spammat utan att sanktioneras, eller har en medlem tvärtom sanktionerats av misstag? **Simuleringen** visar om antispam skulle utlösas i en bestämd situation, och varför.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Meddelanden**”.
-5. Klicka på ”**Simulera**”.
-6. Välj ”**Medlem att testa**”, ”**Kanal att testa**” och ”**Typ av spam**”.
+<SettingsPath to={['Skydd', 'Antispam', 'Meddelanden', 'Simulera']} />
+
+Välj ”**Medlem att testa**”, ”**Kanal att testa**” och ”**Typ av spam**”.
 
 <SettingsModal name="antispamSimulate" />
 
-Simuleringen kontrollerar behörigheterna, undantagen och den planerade sanktionen.
+Simuleringen kontrollerar behörigheter, undantag och den planerade sanktionen. Resultatet visar:
 
-Resultatet visar också **toppen den senaste timmen** för medlemmen, som procent av tröskeln, och sedan utslaget och den sanktion som skulle tillämpas.
+- medlemmens **topp under den senaste timmen**, som procent av tröskeln,
+- utslaget och den sanktion som skulle tillämpas.
 
-:::warning Behörigheter som krävs
-Antispam sanktionerar ingen om inte RaidProtect har alla behörigheterna `Banna medlemmar`, `Kicka medlemmar` och `Tidsgränsa medlemmar`.
-:::
+## <BotIcon name="Bots" />Discords AutoMod {#automod}
 
-## 🤖 Discords AutoMod {#automod}
+**Discords AutoMod** blockerar meddelanden enligt dina regler. RaidProtect använder den på två sätt:
 
-RaidProtect arbetar tillsammans med **Discords AutoMod**:
+- **Sanktionera upprepning**: när en medlem skickar ett blockerat meddelande efter ett annat sanktionerar utlösaren ”**Spam av blockerade meddelanden (AutoMod)**” hen (familjen **Automatiserat**). För det måste AutoMod-regeln skicka sina **aviseringar** till en kanal som RaidProtect kan se: tack vare de aviseringarna upptäcker vi blockerade meddelanden.
+- **Notera varje blockerat meddelande**: om sanktioner är aktiva på din server registreras varje meddelande som blockeras av en AutoMod-regel som en varning i medlemmens historik, om inte regeln redan ger en timeout. Medlemmen får inget DM för den varningen. Mer information på sidan om [sanktioner](./sanctions.mdx).
 
-- **Spam av blockerade meddelanden**: när en medlem skickar ett meddelande efter ett annat som blockeras av dina AutoMod-regler sanktionerar utlösaren ”**Spam av blockerade meddelanden (AutoMod)**” medlemmen (familjen **Automatiserat**). För det måste AutoMod-regeln skicka sina **varningar** till en kanal som RaidProtect kan se: det är tack vare de varningarna vi upptäcker de blockerade meddelandena.
-- **Varning för varje blockerat meddelande**: om sanktionerna är aktiva på din server registreras varje meddelande som blockeras av en AutoMod-regel som en varning i medlemmens historik, utom när regeln redan tillämpar en timeout. Medlemmen får inget DM om den varningen. Mer information finns på sidan om [sanktioner](./sanctions.mdx).
+## <BotIcon name="Time" />Förebyggande slowmode <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Förebyggande slowmode <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-För att lugna en mycket aktiv kanal utan att sanktionera någon justerar det [förebyggande slowmode](./slowmode.md) (Premium) automatiskt det långsamma läget i dina kanaler efter hur många meddelanden de får.
+Skenar en kanal utan att någon spammar? Slowmode i dina kanaler justeras av sig självt efter meddelandeflödet, utan att sanktionera någon.
 
-## 📑 Antispamloggar {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Loggar för antispam {#logs}
 
 Varje sanktion skickas till din loggkanal, med typen av spam som orsak. För alla sanktioner utom varning bifogas en fil med de borttagna meddelandena: du kan ladda ned den eller vika ut den.
 
-För trådar och inbjudningar nämner loggen medlemmen och listar det som raderades. Om medlemmen skapar fler under de följande 5 minuterna listar en andra logg dem i sin tur.
+För trådar och inbjudningar anger loggen medlemmen och listar vad som har raderats. Om medlemmen skapar fler under de följande 5 minuterna listar en andra logg dem i sin tur.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Hopfälld" default>
 
-![Skärmbild av antispamloggarna](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![RaidProtects antispam-logg med filen över borttagna meddelanden hopfälld](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
-  <TabItem value="moderator" label="Utvikt">
+  <TabItem value="moderator" label="Utfälld">
 
-![Skärmbild av de utvikta antispamloggarna](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![RaidProtects antispam-logg med listan över borttagna meddelanden utfälld](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ För trådar och inbjudningar nämner loggen medlemmen och listar det som radera
 
 ## Vanliga frågor {#faq}
 
-### Fungerar antispam utan konfiguration?
+### Hur blockerar man spam på en Discord-server?
 
-Du behöver bara aktivera den, under kommandot `/setup` eller i `/settings`, fliken Skydd. Den använder då förinställningen Standard, som passar de flesta servrar. Sedan kan du byta förinställning eller justera varje familj.
+Lägg till RaidProtect och aktivera sedan antispam i `/settings`, fliken ”**Skydd**”. Den sanktionerar automatiskt medlemmar som skickar för många meddelanden, länkar, filer eller omnämnanden. [HoneyPot](./honeypot.md) kompletterar skyddet genom att fånga spamkonton i en fälla.
+
+### Är RaidProtects antispam gratis?
+
+Ja. Detektering, förinställningar och val av sanktioner är gratis. Bara döljandet av det [offentliga sanktionsmeddelandet](#public-message) och det [förebyggande slowmode](./slowmode.md) är förbehållna [Premium](/premium)-servrar.
+
+### Fungerar antispam utan inställningar?
+
+Du behöver bara aktivera den, under kommandot `/setup` eller i `/settings`, fliken ”**Skydd**”. Den använder då förinställningen Standard, som passar de flesta servrar. Du kan sedan byta förinställning eller justera varje familj.
+
+### Varför sanktionerade inte boten en medlem som spammar?
+
+Använd [simuleringen](#simulation): den kontrollerar RaidProtects behörigheter, rollhierarkin, undantagen, kanalen och sanktionen för typen av spam, och visar sedan medlemmens aktivitetstopp i förhållande till tröskeln. Om du testar med ditt eget konto är det ofta normalt: staben ignoreras som standard.
+
+### Vad är skillnaden mellan antispam och Discords AutoMod?
+
+Discords AutoMod blockerar meddelanden som bryter mot dina regler. Antispam tittar på upprepningen och sanktionerar medlemmen. De två fungerar tillsammans: en medlem som skickar ett blockerat meddelande efter ett annat av [AutoMod](#automod) sanktioneras av antispam.
 
 ### Har antispam säkerhetsnivåer (hög, medel, låg)?
 
 Det finns ingen känslighetsnivå: antispam är antingen på eller av. Däremot finns tre sanktionsförinställningar (Mild, Standard och Sträng), och varje familj eller utlösare kan få sin egen sanktion.
 
-### Kan man undanta vissa kanaler eller medlemmar från antispam?
+### Kan man utesluta vissa kanaler eller medlemmar från antispam?
 
-Ja, du kan ignorera särskilda kanaler, kategorier, roller eller medlemmar. Kanaler vars namn innehåller ”spam” ignoreras automatiskt. Staff (Administratör, Hantera server, Hantera meddelanden) ignoreras så länge du inte har lagt till någon roll eller medlem i listan.
+Ja, du kan [ignorera](#ignore) kanaler, kategorier, roller eller bestämda medlemmar. Kanaler vars namn innehåller ”spam” ignoreras automatiskt. Staben (Administratör, Hantera server, Hantera meddelanden) ignoreras så länge du inte har lagt till någon roll eller medlem i listan.
 
-### Kan man välja vilken sanktion som tillämpas på spam?
+### Kan man välja sanktionen som tillämpas på spam?
 
-Ja. Välj en förinställning, ställ in sanktionen för varje familj eller byt till avancerat läge för att ställa in varje utlösare, från varning till ban. Du kan också stänga av en utlösare helt och ge var och en en egen varaktighet.
-
-### Varför sanktionerades inte en medlem?
-
-Använd [simuleringen](#simulation): den kontrollerar RaidProtects behörigheter, rollhierarkin, undantagen, kanalen och sanktionen för typen av spam, och visar sedan medlemmens aktivitetstopp i förhållande till tröskeln.
+Ja. Välj en [förinställning](#presets), ställ in sanktionen för varje familj, eller byt till [avancerat läge](#advanced) för att ställa in varje utlösare, från varning till bannlysning. Du kan också stänga av en utlösare helt och ge var och en en egen varaktighet.

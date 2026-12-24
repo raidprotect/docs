@@ -1,35 +1,41 @@
 ---
-title: Discord'a ihlal bildirme
-description: "Discord'da kötü niyetli bir kullanıcıyla mı karşılaştınız? Kaynağında cezalandırılması için onu Discord'a nasıl bildireceğinizi öğrenin."
+title: "Discord'a mesaj veya hesap bildirme"
+sidebar_label: Discord'a ihlal bildirme
+description: "Bir mesajı ya da hesabı Discord'a bildirin: hangi ihlaller bildirilir, hangi kanıtlar toplanır, form nasıl doldurulur ve nasıl bir yanıt beklenir."
 ---
-Discord'da kötü niyetli bir kullanıcıyla mı karşılaştınız? Cezalandırılması için onu bildirin.
 
-Discord'da bazı kullanıcıların niyeti her zaman iyi değildir. Bu kullanıcılar topluluk için özellikle zararlı bir davranış sergiliyorsa **onları Discord'un Güven ve Güvenlik ekibine bildirmeniz** önerilir. İhlal doğru çıkarsa kullanıcı, uyarıdan hesabın silinmesine kadar varan yaptırımlarla karşılaşabilir. 😖 
+Bir kullanıcı üyelerinize taciz mi ediyor, yasa dışı içerik mi yayıyor ya da özel bilgi mi paylaşıyor? Onu yasaklamak sunucunuzu korur, ancak hesabı başka yerlerde aktif kalır. Discord'un **Güven ve Güvenlik** ekibine bildirin: ihlal doğrulanırsa uyarı alabilir, hesabı silinene kadar gidebilir.
 
-## 🧐 Hangi tür ihlaller bildirilmeli? {#types-of-violations}
+## <BotIcon name="Warning" />Hangi ihlaller bildirilmeli? {#types-of-violations}
 
-Elbette her ihlal türü hesabın silinmesine yol açmaz. Cezayı gerektiren davranışlar **Discord'un [Topluluk Kuralları](https://discord.com/guidelines)'nda** açıklanır (ayrıca [Kullanım Şartları](https://discord.com/terms)'nda da, ancak bu metin net ve somut talimatlardan çok hukuki bir karmaşadır). Bildirim sayfasındaki rapor türleri listesi, okumaya isteksiz olanlar için çok iyi bir özettir.
+- **Discord'a bildirilecekler:** **topluluğa zararlı** davranışlar (spam, yasa dışı içerik tanıtımı…) ve **bir kişiye yönelik ağır saldırılar** (doxxing, taciz).
+- **Discord olmadan çözülecekler:** daha hafif davranışlarda kullanıcıyı sunucunuzdan **yasaklayın** ya da tüm Discord'da [engelleyin](https://support.discordapp.com/hc/tr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9).
+- **Sunucunun moderatörü değilseniz:** moderasyon ekibini de bilgilendirin, harekete geçmesi gerekir.
 
-Genel kural olarak, **topluluğa zararlı** davranışlar (spam, yasa dışı içeriğin tanıtımı vb.) veya **bir kullanıcıya ciddi zarar veren** davranışlar (doxxing, taciz) bildirilmelidir.
+Discord'un kuralları [Topluluk Kuralları](https://discord.com/guidelines)'nda anlatılır. [Kullanım Koşulları](https://discord.com/terms) daha hukuki ve okuması daha zordur. Hızlı olmak için bildirim formundaki rapor türleri listesi iyi bir özettir.
 
-Daha az uç davranışlarda **yasaklamayı tercih edin** (bir sunucuda) veya [engellemeyi](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (tüm Discord'da). Olayların yaşandığı sunucuda moderatör değilseniz bunu o sunucunun moderasyon ekibine bildirmekten çekinmeyin; harekete geçmekle yükümlüdürler.
+## <BotIcon name="Search" />Kanıt toplama {#recover-evidences}
 
-## 🕵️ Kanıtları toplama {#recover-evidences}
+En az bir **mesaj bağlantısı** gerekir, mümkünse birkaç tane. **Ekran görüntüleri işe yaramaz**: sahtesini yapmak çok kolaydır.
 
-Bir bildirim yapmak için kanıt sunmanız gerekir. Öncelikle, **ekran görüntülerinin hiçbir işe yaramadığını** unutmayın; çok kolay taklit edilebilirler. Mutlaka bir (veya birden fazla, daha da iyi) mesaj bağlantısı gerekir.
+Bildirmek istediğiniz mesajda:
 
-**Bu meşhur bağlantıları almak çok kolaydır**. Bildirmek istediğiniz ihlale karşılık gelen mesajda Sağ tık > Mesaj bağlantısını kopyala (bilgisayarda) veya Uzun basma > Paylaş > Panoya kopyala (mobilde) yapın. 
+- **Bilgisayarda:** sağ tık > “**Mesaj bağlantısını kopyala**”.
+- **Mobilde:** uzun basma > “**Paylaş**” > “**Panoya kopyala**”.
 
-## 📪 İhlali _Güven ve Güvenlik_ ekibine bildirme {#report-to-tns}
+## <BotIcon name="Report" />Bildirimi gönderme {#report-to-tns}
 
-Bir bildirim yapmak çok kolaydır ve yalnızca birkaç dakika sürer. Öncelikle **https://dis.gd/report** bağlantısını izleyerek **ilgili forma** gidin.
+Bildirim birkaç dakika sürer:
+
+1. Discord'un formunu açın: **https://dis.gd/report**.
+2. Rapor türünü seçin. **İstenen bilgiler** seçiminize göre değişir.
+3. Mesaj bağlantısını ilgili alana yapıştırın. Başkaları varsa açıklamaya ekleyin.
+4. Olguları mümkün olduğunca eksiksiz ve kibar bir dille anlatın, ardından gönderin.
 
 ![Discord bildirimi ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Seçtiğiniz rapor türüne göre **farklı bilgiler istenecektir**. Önceki adımda aldığınız mesaj bağlantısını doğru yere girin (ve isteğe bağlı olarak diğerlerini açıklamaya ekleyin). **Mümkün olduğunca ayrıntılı** olmaktan çekinmeyin ve temel nezaket kurallarını unutmayın. 😇 
+### Discord'un yanıtı {#discord-response}
 
-### 📨 Discord'un yanıtı {#discord-response}
-
-Bildiriminizden birkaç gün sonra (genellikle bir haftadan kısa sürede) Discord'dan **e-posta ile bir yanıt** almanız gerekir. Bildirilen kullanıcıya karşı alınan (veya alınmayan) yaptırımları öğrenemeyeceğinizi unutmayın. 😒
+Discord birkaç gün sonra, genellikle bir haftadan kısa sürede **e-postayla yanıt verir**. Kullanıcıya yaptırım uygulanıp uygulanmadığını ya da nasıl uygulandığını söylemez.
 
 ![Discord yanıtı ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

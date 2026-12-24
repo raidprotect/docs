@@ -1,150 +1,166 @@
 ---
-title: Chống raid
-description: "Chế độ raid của RaidProtect chặn tức thì các đợt người vào ồ ạt trên máy chủ Discord của bạn, tự động ngay khi phát hiện một đợt sóng đáng ngờ."
+title: "Chống raid Discord: bảo vệ máy chủ của bạn"
+sidebar_label: Chống raid
+description: "Chống raid của RaidProtect phát hiện đợt tài khoản ồ ạt vào máy chủ Discord và tự động chặn. Thiết lập, lệnh và câu hỏi thường gặp."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : obsolète en 3.5.0 (montre l'expulsion comme seule action du mode raid) */}
+[Raid Discord](/learn/discord-raid) là một đợt tài khoản ồ ạt vào máy chủ của bạn trong vài giây để spam hoặc quấy rối thành viên. **Chống raid** của RaidProtect nhận ra đợt này và tự dừng nó, kể cả khi không có người kiểm duyệt nào trực tuyến. Bạn chọn bot làm gì với những người mới vào: chặn lời mời, đuổi họ hoặc gửi họ tới [captcha](./captcha.md).
 
-## Chế độ raid {#raid-mode}
+<RaidModeMockup />
 
-**Chế độ raid** của RaidProtect là một tính năng khẩn cấp xử lý những người dùng mới cố tham gia máy chủ của bạn trong một [đợt người vào đáng ngờ](/vi/learn/discord-raid), trong tối đa 24 giờ. Bot bảo vệ của chúng tôi tự bật nó ngay khi phát hiện một đợt sóng, và bạn cũng có thể kích hoạt nó thủ công. Bạn chọn chúng tôi làm gì với những người vào: chặn lời mời, đuổi họ hoặc gửi họ tới [captcha](./captcha.md). Để đóng máy chủ lâu dài với thành viên mới, hãy dùng [lệnh `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Chế độ raid hoạt động thế nào? {#working}
+- <BotIcon name="AntiraidWhite" />**Công dụng:** ngăn một đợt tài khoản vào ồ ạt, rồi mở lại máy chủ khi đợt đó đã qua.
+- <BotIcon name="Time" />**Mặc định:** kích hoạt khi có 10 người vào trong 10 giây và kéo dài 5 phút.
+- <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Thành viên mới', 'Auto RaidMode']} />
 
-- **Phát hiện:** **Auto RaidMode** bật chế độ raid khi có quá nhiều người dùng tham gia máy chủ của bạn cùng lúc. Theo mặc định, nó kích hoạt ở 10 lượt vào trong 10 giây.
-- **Phản ứng:** trong chế độ raid, những người vào được xử lý theo [hành động trong đợt tấn công](#action) mà bạn đã chọn. Các tài khoản của đợt sóng đã kích hoạt chế độ cũng được xử lý: bị đuổi, hoặc bị đưa lại sau captcha với các hành động captcha.
-- **Kết thúc:** chế độ raid tự tắt sau [thời lượng đã cấu hình](#duration), mặc định 5 phút.
-- **Nhật ký:** một tin nhắn được đăng trong kênh nhật ký mỗi lần bật và tắt.
-- **Chào đón:** [tin nhắn chào mừng](./onboarding.md#welcome-message) im lặng trong đợt sóng, để không làm ngập kênh chào mừng.
+</InBrief>
 
-:::warning
-Với hành động “**Khoá lời mời**” (mặc định), các chức năng cộng đồng của Discord là không thể thiếu cho chế độ raid. [Hãy làm theo hướng dẫn của chúng tôi để kiểm tra việc bật cộng đồng trên máy chủ của bạn.](../guides/community.md) Các hành động khác hoạt động mà không cần cộng đồng.
-:::
+## <BotIcon name="AntiraidWhite" />Chống raid hoạt động thế nào? {#raid-mode}
 
-#### Kích hoạt {#enable}
+<Anchor id="working" />Khi bị raid, các tài khoản vào nhanh hơn người kiểm duyệt có thể cấm. Vì vậy RaidProtect không xử lý từng tài khoản: nó chuyển máy chủ sang **chế độ raid**, tác động lên mọi người vào cùng một lúc.
 
-Một người dùng có quyền đuổi có thể bật chế độ raid thủ công.
+1. **Nó phát hiện đợt vào.** **Auto RaidMode** đếm số người vào trong 10 giây. Vượt ngưỡng của bạn, nó bật chế độ raid.
+2. **Nó chặn người mới vào.** Mặc định, Discord đóng lời mời. Bạn có thể chọn [hành động khác](#action).
+3. **Nó xử lý đợt vào.** Các tài khoản đã vào bị đuổi, hoặc bị đưa về sau captcha nếu bạn chọn hành động captcha.
+4. **Nó mở lại máy chủ.** Chế độ raid tắt sau [thời lượng đã chọn](#duration), tối đa 24 giờ.
 
-Dùng lệnh: ```/raidmode [status] [duration]```
+Một tin nhắn trong kênh nhật ký của bạn thông báo mỗi lần bật và mỗi lần tắt. [Tin nhắn chào mừng](./onboarding.md#welcome-message) được tạm dừng trong thời gian này, để không làm đầy kênh chào mừng.
 
-- Không có tùy chọn, lệnh hiển thị trạng thái của chế độ raid kèm một nút để bật hoặc tắt nó.
-- Hãy thay `[status]` bằng **True** để bật, **False** để tắt.
-- Hãy thay `[duration]` bằng thời lượng mong muốn (ví dụ `30m` hoặc `2h`, tối đa 24 giờ). Không có thời lượng, chúng tôi lấy thời lượng của Auto RaidMode.
-
-Một tin nhắn được tự động đăng trong kênh nhật ký để báo việc kích hoạt. Chế độ raid thủ công áp dụng cùng [hành động](#action) như Auto RaidMode.
-
-#### Tắt {#disable}
-
-Chế độ raid tự tắt khi hết thời lượng. Bạn cũng có thể dừng nó sớm hơn bằng lệnh `/raidmode`, khi mối đe dọa đã qua. 😇
-
-:::info
-Lệnh `raidmode` có thể [dùng qua tiền tố](../guides/prefix.md).
-:::
-
-### 🚨 Cấu hình chế độ raid tự động {#config}
-
-Nếu máy chủ của bạn thường đón nhiều thành viên mới cùng lúc, bạn nên chỉnh ngưỡng để tránh báo động giả. Mọi thiết lập đều nằm trên cùng một màn hình.
+## <BotIcon name="Settings" />Cấu hình chống raid tự động {#config}
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Thành viên mới**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Auto RaidMode**”.
+4. Bật nó bằng công tắc ở trên cùng bên phải.
 
-Công tắc ở phía trên bên phải màn hình bật hoặc tắt Auto RaidMode. RaidProtect cần quyền `MANAGE_GUILD`.
+Mọi thiết lập bên dưới đều nằm trên màn hình này. RaidProtect cần quyền **Quản lý máy chủ**.
 
 <Settings start="antiraid" />
 
-#### Ngưỡng thành viên {#threshold}
+### Số người vào {#threshold}
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Thành viên mới**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Auto RaidMode**”.
-4. Trong “**Số thành viên / 10 giây**”, chọn 10, 15, 20 hoặc 30 thành viên, hoặc một “**Giá trị tùy chỉnh**”.
+<SettingsPath to={['Thành viên mới', 'Auto RaidMode', 'Số thành viên / 10 giây']} />
 
-Ngưỡng được tính trên một khung 10 giây. Giá trị mặc định là 10 thành viên.
+Chọn 10, 15, 20 hoặc 30 thành viên trong 10 giây, hoặc một “**Giá trị tùy chỉnh**”. Từ 10 đến 20 phù hợp với hầu hết máy chủ. Nếu máy chủ của bạn thường có nhiều thành viên vào cùng lúc, hãy tăng số này: nếu không, một thông báo hay một đợt hợp tác cũng có thể bật chế độ raid dù không có raid (một báo động giả).
 
-:::note
-Chúng tôi khuyên dùng một giá trị từ 10 đến 20 thành viên trong 10 giây để hệ thống hoạt động hiệu quả.
-:::
+### Thời lượng {#duration}
 
-#### Thời lượng của raidmode {#duration}
+<SettingsPath to={['Thành viên mới', 'Auto RaidMode', 'Thời lượng trước khi tắt']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Thành viên mới**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Auto RaidMode**”.
-4. Trong “**Thời lượng trước khi tắt**”, chọn 1, 2, 5 hoặc 10 phút, hoặc một “**Giá trị tùy chỉnh**” từ 10 giây đến 24 giờ (ví dụ `5m 30s`).
+Chọn 1, 2, 5 hoặc 10 phút, hoặc một “**Giá trị tùy chỉnh**” từ 10 giây đến 24 giờ (ví dụ `5m 30s`). Mặc định, chế độ raid kéo dài 5 phút.
 
-Thời lượng mặc định là 5 phút.
+### Hành động trong đợt raid {#action}
 
-#### Hành động trong đợt tấn công {#action}
+<SettingsPath to={['Thành viên mới', 'Auto RaidMode', 'Hành động trong đợt tấn công']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Thành viên mới**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Auto RaidMode**”.
-4. Trong “**Hành động trong đợt tấn công**”, chọn hành động cần áp dụng cho những người vào.
-
-| Hành động | Hiệu lực với những người vào | Khả dụng |
+| Hành động | Điều xảy ra với tài khoản mới | Khả dụng |
 |---|---|---|
-| “**Khoá lời mời**” (mặc định) | Discord đóng các lời mời của máy chủ, không ai vào được nữa. | Miễn phí, cần cộng đồng |
-| “**Đuổi những người vào**” | Mỗi người vào bị đuổi và nhận một tin nhắn riêng mời họ quay lại khi chế độ raid đã tắt. | [Premium](/vi/premium) |
-| “**Gửi tới captcha**” | Những người vào qua captcha thay vì bị đuổi. | Miễn phí, cần captcha đang hoạt động |
-| “**Captcha bị đóng băng trong đợt tấn công**” | Những người vào chờ sau captcha và qua nó sau đợt sóng. | Miễn phí, cần captcha đang hoạt động |
-
-:::tip
-Với các hành động captcha, hãy đặt [kích hoạt của captcha](./captcha.md#trigger) ở **Tự động**: khi đó captcha chỉ được áp dụng trong các đợt raid, và những người vào của bạn vào thẳng phần thời gian còn lại.
-:::
-
-#### Chế độ đuổi <span className="badge-premium">Premium</span> {#kick-mode}
-
-Công tắc “**Chế độ đuổi**” cũ đã trở thành hành động “**Đuổi những người vào**” của [hành động trong đợt tấn công](#action). Nó vẫn dành riêng cho các máy chủ [**Premium**](/vi/premium) và hoạt động mà không cần cộng đồng Discord. Nếu Premium hết hạn, hành động trở về “**Khoá lời mời**”. Tương tự, một hành động captcha mà captcha không dùng được sẽ quay về chế độ bình thường (đợt sóng bị đuổi, rồi lời mời bị khóa), không bao giờ là đuổi.
-
-#### Tự động đóng tin nhắn riêng {#close-dm}
-
-Bạn có thể cấu hình **Auto RaidMode** để nó **tự động đóng tin nhắn riêng của máy chủ** ngay khi kích hoạt. Điều này thêm một lớp bảo vệ trong một đợt raid: các tài khoản mới không thể liên hệ riêng với các thành viên của bạn để [phish](/vi/learn/token-grabber) hoặc lừa đảo họ.
-
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Thành viên mới**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Auto RaidMode**”.
-4. Nhấp vào “**Bật**” bên cạnh “**Đóng tin nhắn riêng**”.
-
-Khi chế độ raid kết thúc, tin nhắn riêng trở về cấu hình trước đó.
-
-:::info
-Tùy chọn này chỉ áp dụng với hành động “**Khoá lời mời**”, vốn đi qua các hành động an ninh của Discord. Nó bổ sung cho [Đóng tin nhắn riêng vĩnh viễn](./dm-lock.mdx): nếu không có việc đóng vĩnh viễn, tin nhắn riêng chỉ bị đóng trong một đợt raid đang hoạt động.
-:::
-
-### 🎫 Bypass chế độ raid {#bypass-raid}
-
-Bạn đang chờ một thành viên hợp lệ trong khi một đợt raid đang diễn ra? Hãy cho phép họ tham gia bất chấp chế độ raid:
-
-Dùng lệnh: ```/bypass raid [user]```
-
-Hãy thay `[user]` bằng [ID](../guides/id.mdx) mong muốn, người đó sẽ có 10 phút để tham gia máy chủ mà không bị chế độ raid đuổi. Bạn cũng có thể dùng lệnh mà không chỉ định người dùng để biết danh sách người dùng bypass hiện tại (tối đa 7 người dùng cùng lúc).
+| “**Khoá lời mời**” (mặc định) | Discord đóng lời mời của máy chủ, không ai vào được. | Miễn phí, cần bật cộng đồng |
+| “**Đuổi những người vào**” | Mỗi người vào bị đuổi, kèm một tin nhắn riêng mời họ quay lại sau đợt raid. | <PremiumTag /> |
+| “**Gửi tới captcha**” | Người mới vào phải qua captcha để vào. | Miễn phí, cần captcha đang bật |
+| “**Captcha bị đóng băng trong đợt tấn công**” | Người mới vào chờ đến hết đợt raid rồi mới qua captcha. | Miễn phí, cần captcha đang bật |
 
 :::warning
-Bypass chế độ raid chỉ áp dụng với hành động “**Đuổi những người vào**”: một người dùng bị chặn ở mức lời mời không thể được bypass. Với các hành động captcha, hãy dùng [bypass captcha](./captcha.md#bypass).
+“**Khoá lời mời**” cần các tính năng cộng đồng của Discord. [Hãy kiểm tra máy chủ của bạn đã bật cộng đồng.](../guides/community.md) Các hành động khác hoạt động mà không cần.
+
+Nếu bạn chọn hành động captcha trong khi captcha không dùng được, RaidProtect đuổi đợt vào rồi chặn lời mời.
 :::
 
-## Tuổi tối thiểu {#minage}
+:::tip
+Với hành động captcha, hãy đặt [kích hoạt captcha](./captcha.md#trigger) ở **Tự động**: khi đó thành viên mới chỉ phải qua captcha trong lúc có raid.
+:::
 
-Tuổi tối thiểu của tài khoản có phần riêng trong trang [Thành viên mới và chào đón](./onboarding.md#minage): chỉnh độ lâu đời, chọn hành động (đuổi, jail đến khi đủ tuổi, giữ lại ở cửa) và bypass.
+#### Đuổi những người vào <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass tuổi tài khoản tối thiểu {#bypass-minage}
+<PremiumCard only compact>
 
-Dùng lệnh ```/bypass minage [user]```, được nêu chi tiết trong [bypass tuổi tối thiểu](./onboarding.md#bypass-minage).
+Hành động “**Đuổi những người vào**” hoạt động mà không cần cộng đồng Discord. Nó thay cho công tắc “**Chế độ đuổi**” cũ. Nếu Premium hết hạn, hành động trở về “**Khoá lời mời**”.
+
+</PremiumCard>
+
+### Đóng tin nhắn riêng trong đợt raid {#close-dm}
+
+<SettingsPath to={['Thành viên mới', 'Auto RaidMode', 'Đóng tin nhắn riêng']} />
+
+Kẻ raid thường tranh thủ gửi [lừa đảo](/learn/token-grabber) và phishing cho thành viên của bạn qua tin nhắn riêng. Với tùy chọn này, tin nhắn riêng giữa các thành viên máy chủ bị đóng ngay khi Auto RaidMode bật, và trở về thiết lập trước đó khi kết thúc.
+
+Tùy chọn chỉ áp dụng với hành động “**Khoá lời mời**”. Để đóng tin nhắn riêng thường xuyên, hãy dùng [Đóng tin nhắn riêng](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Bật hoặc dừng chế độ raid bằng tay {#enable}
+
+Bạn thấy một đợt raid bắt đầu dưới ngưỡng, hoặc bạn đang chờ một cuộc tấn công? Đừng chờ phát hiện.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Không có tùy chọn**, lệnh hiển thị trạng thái chế độ raid, kèm một nút để bật hoặc dừng.
+- <Anchor id="disable" />**`[status]`**: `True` để bật, `False` để dừng.
+- **`[duration]`**: ví dụ `30m` hoặc `2h`, tối đa 24 giờ. Nếu không có, thời lượng của Auto RaidMode được áp dụng.
+
+Chế độ raid thủ công áp dụng cùng [hành động](#action) với Auto RaidMode. Lệnh này cũng [dùng được bằng tiền tố](../guides/prefix.md).
+
+Để đóng máy chủ với thành viên mới quá 24 giờ, hãy dùng [Đóng tham gia](./join-lock.mdx) với `/joinlock`.
+
+## <BotIcon name="User" />Cho một thành viên vào trong lúc có raid {#bypass-raid}
+
+Bạn đang chờ một người đáng tin? Cho họ 10 phút để vào máy chủ mà không bị đuổi.
+
+<Command name="/bypass raid [user]" />
+
+Thay `[user]` bằng [ID](../guides/id.mdx) của họ. Nếu không nêu người dùng, lệnh hiển thị danh sách thành viên được phép, tối đa 7 người cùng lúc.
+
+:::warning
+Lệnh này chỉ dùng với hành động “**Đuổi những người vào**”. Nếu lời mời bị chặn, Discord không cho ai vào. Với hành động captcha, hãy dùng [bypass captcha](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Từ chối tài khoản quá mới {#minage}
+
+Các đợt raid thường dùng tài khoản tạo trong ngày. Bạn có thể từ chối chúng quanh năm, không chỉ trong một đợt.
+
+<FeatureCard icon="Calendar" title="Tuổi tối thiểu của tài khoản" to="/docs/features/onboarding#minage">
+
+Chọn độ tuổi yêu cầu và điều xảy ra với tài khoản quá trẻ: đuổi, cách ly cho đến khi đủ tuổi, hoặc chờ sau captcha.
+
+</FeatureCard>
+
+### Cho phép một tài khoản mới {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Mọi thứ được giải thích trong [bypass tuổi tối thiểu](./onboarding.md#bypass-minage).
 
 ## Câu hỏi thường gặp {#faq}
 
+### Máy chủ Discord của tôi đang bị raid, phải làm gì?
+
+Bật ngay chế độ raid bằng `/raidmode` để dừng người vào. Nếu những kẻ raid đã vào đang spam, hãy khóa các kênh bị nhắm bằng [`/lock`](./channel-lock.md), hoặc đưa [DISCON](./discon.md) lên cấp 1 để gỡ quyền nhắn của `@everyone`. Khi mọi việc đã yên, hãy cấm các tài khoản còn lại và sửa các kênh hoặc vai trò bị ảnh hưởng bằng [bản sao lưu](./backup.md).
+
+### Làm sao để bảo vệ máy chủ Discord khỏi raid?
+
+Bật Auto RaidMode, yêu cầu [tuổi tối thiểu của tài khoản](./onboarding.md#minage) và thêm [captcha](./captcha.md) ở cửa vào. [Chống spam](./anti-spam.mdx) lo các tin nhắn của những người vẫn lọt qua.
+
+### Chống raid của RaidProtect có miễn phí không?
+
+Có. Phát hiện tự động, lệnh `/raidmode`, chặn lời mời và hai hành động captcha đều miễn phí. Chỉ hành động “**Đuổi những người vào**” dành riêng cho các máy chủ [Premium](/premium).
+
+### Chế độ raid bật mà không có raid, làm sao tránh?
+
+Nhiều thành viên đã vào cùng lúc, ví dụ sau một thông báo. Hãy tắt nó bằng `/raidmode`, rồi tăng [số người vào](#threshold) trong thiết lập Auto RaidMode.
+
+### Chống raid khác chống spam thế nào?
+
+Chống raid theo dõi **lượt vào**: nó dừng một đợt tài khoản vào máy chủ. [Chống spam](./anti-spam.mdx) theo dõi **tin nhắn**: nó xử phạt thành viên gửi quá nhiều.
+
 ### Chế độ raid có tự động bật không?
 
-Có. Theo mặc định, chúng tôi bật chế độ raid ngay khi 10 người dùng tham gia máy chủ của bạn trong 10 giây. Ngưỡng này có thể cấu hình trong các thiết lập của Auto RaidMode.
+Có. Mặc định, chúng tôi bật chế độ raid khi có 10 người dùng vào máy chủ của bạn trong 10 giây. Ngưỡng này chỉnh được trong thiết lập Auto RaidMode.
 
 ### Chế độ raid làm gì với những người mới vào?
 
-Tùy hành động đã chọn: chặn lời mời (mặc định), đuổi những người vào ([Premium](/vi/premium)), gửi họ tới captcha, hoặc bắt họ chờ sau một captcha bị đóng băng cho đến khi đợt sóng kết thúc.
+Tùy hành động đã chọn: chặn lời mời (mặc định), đuổi những người vào ([Premium](/premium)), gửi họ tới captcha, hoặc bắt họ chờ sau một captcha bị đóng băng cho đến khi đợt sóng kết thúc.
 
 ### Làm sao bật chế độ raid thủ công?
 
@@ -152,7 +168,7 @@ Một người dùng có quyền đuổi chạy lệnh `/raidmode`. Khi đó m�
 
 ### Chế độ raid có tự tắt không?
 
-Có. Nó tự tắt sau thời lượng chọn trong `/raidmode`, hoặc nếu không thì sau thời lượng của Auto RaidMode (mặc định 5 phút, tối đa 24 giờ). Bạn có thể dừng nó sớm hơn bằng cùng lệnh đó.
+Có. Chế độ raid tắt sau thời lượng đã chọn trong `/raidmode`, hoặc nếu không có thì sau thời lượng của Auto RaidMode (mặc định 5 phút, tối đa 24 giờ). Bạn có thể dừng sớm hơn bằng cùng lệnh.
 
 ### Có cần bật cộng đồng Discord không?
 
@@ -160,4 +176,4 @@ Chỉ với hành động “**Khoá lời mời**”, vốn dùng việc đóng
 
 ### Có thể cho một thành viên hợp lệ tham gia trong một đợt raid không?
 
-Có, bằng lệnh `/bypass raid [user]` khi hành động là “**Đuổi những người vào**”: thành viên khi đó có 10 phút để tham gia mà không bị đuổi (tối đa 7 người dùng bypass cùng lúc). Với các hành động captcha, hãy dùng `/bypass captcha [user]`.
+Có, bằng lệnh `/bypass raid [user]` khi hành động là “**Đuổi những người vào**”: thành viên khi đó có 10 phút để vào mà không bị đuổi (tối đa 7 người dùng bypass cùng lúc). Với các hành động captcha, hãy dùng `/bypass captcha [user]`.

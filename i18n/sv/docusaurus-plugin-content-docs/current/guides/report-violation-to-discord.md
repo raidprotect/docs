@@ -1,35 +1,41 @@
 ---
-title: Anmäl ett regelbrott till Discord
-description: "Har du stött på en illasinnad användare på Discord? Lär dig hur du anmäler användaren till Discord så att hen sanktioneras vid källan."
+title: "Anmäl ett meddelande eller konto till Discord"
+sidebar_label: Anmäl ett regelbrott till Discord
+description: "Anmäl ett meddelande eller konto till Discord: vilka regelbrott som ska anmälas, vilka bevis du behöver, hur du fyller i formuläret och vad du kan vänta dig."
 ---
-Har du stött på en illasinnad användare på Discord? Anmäl användaren så att hen sanktioneras.
 
-På Discord har vissa användare inte alltid goda avsikter. Om de uppför sig på ett särskilt skadligt sätt mot communityn rekommenderas du att **anmäla dem till Discords Trust & Safety-team**. Om regelbrottet bekräftas riskerar användaren sanktioner som sträcker sig från en varning till att kontot raderas. 😖 
+Trakasserar en användare dina medlemmar, sprider olagligt innehåll eller publicerar privat information? Att banna användaren skyddar din server, men kontot finns kvar på andra ställen. Anmäl det till Discords **Trust & Safety**-team: om regelbrottet bekräftas riskerar användaren en varning, och i värsta fall att kontot raderas.
 
-## 🧐 Vilka typer av regelbrott ska anmälas? {#types-of-violations}
+## <BotIcon name="Warning" />Vilka regelbrott ska anmälas? {#types-of-violations}
 
-Naturligtvis leder inte alla typer av regelbrott till att kontot raderas. De straffbara beteendena beskrivs i **Discords [Communityriktlinjer](https://discord.com/guidelines)** (och i [användarvillkoren](https://discord.com/terms), men de är mer juridiskt svammel än tydliga riktlinjer). Listan över typer av anmälningar på anmälningssidan är en mycket bra sammanfattning för dem som drar sig för att läsa.
+- **Anmäl till Discord:** beteenden som är **skadliga för communityn** (spam, spridning av olagligt innehåll osv.) och **allvarlig skada för en person** (doxxing, trakasserier).
+- **Lös utan Discord:** vid mindre allvarliga beteenden kan du **banna** användaren från din server eller [blockera hen](https://support.discordapp.com/hc/sv-se/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) på hela Discord.
+- **Om du inte är moderator på servern:** meddela även serverns modereringsteam, som är skyldigt att agera.
 
-Som tumregel bör beteenden som är **skadliga för communityn** (spam, spridning av olagligt innehåll osv.) eller som innebär **allvarlig skada för en användare** (doxxing, trakasserier) anmälas.
+Discords regler beskrivs i dess [Communityriktlinjer](https://discord.com/guidelines). [Användarvillkoren](https://discord.com/terms) är mer juridiska och svårare att läsa. För att gå snabbt är listan över anmälningstyper i anmälningsformuläret en bra sammanfattning.
 
-För mindre extrema beteenden bör du **hellre banna** (på en server) eller [blockera](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (på hela Discord). Om du inte är moderator på servern där händelserna sker, tveka inte att anmäla det till serverns modereringsteam, som är skyldigt att agera.
+## <BotIcon name="Search" />Samla in bevis {#recover-evidences}
 
-## 🕵️ Samla in bevis {#recover-evidences}
+Du behöver minst en **meddelandelänk**, helst flera. **Skärmbilder är värdelösa**: de är för lätta att förfalska.
 
-För att göra en anmälan behöver du bevis att lämna in. Först och främst: observera att **skärmbilder är värdelösa**, eftersom de är mycket lätta att förfalska. Du behöver absolut en (eller flera, det är ännu bättre) meddelandelänkar.
+På meddelandet du vill anmäla:
 
-**De här länkarna är mycket enkla att få tag på**. På ett meddelande som motsvarar regelbrottet du vill anmäla väljer du Högerklick > Kopiera meddelandelänk (på dator) eller Tryck länge > Dela > Kopiera till urklipp (på mobil). 
+- **På dator:** högerklick > ”**Kopiera meddelandelänk**”.
+- **På mobil:** tryck länge > ”**Dela**” > ”**Kopiera till urklipp**”.
 
-## 📪 Anmäl regelbrottet till teamet _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Skicka anmälan {#report-to-tns}
 
-Att göra en anmälan är mycket enkelt och tar bara några minuter. Gå först till **det särskilda formuläret** via länken **https://dis.gd/report**.
+Anmälan tar några minuter:
+
+1. Öppna Discords formulär: **https://dis.gd/report**.
+2. Välj typ av anmälan. **Uppgifterna som efterfrågas ändras** beroende på ditt val.
+3. Klistra in meddelandelänken på rätt ställe. Har du fler länkar lägger du till dem i beskrivningen.
+4. Beskriv händelserna så utförligt som möjligt och var artig, skicka sedan.
 
 ![Skärmbild av Discords anmälan](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Beroende på vilken typ av anmälan du valt **efterfrågas olika uppgifter**. Fyll i meddelandelänken du hämtade i föregående steg på rätt ställe (och eventuellt de andra i beskrivningen). Tveka inte att vara **så utförlig som möjligt** och glöm inte de elementära artighetsreglerna. 😇 
+### Discords svar {#discord-response}
 
-### 📨 Discords svar {#discord-response}
-
-Några dagar efter din anmälan, oftast inom en vecka, bör du få **ett svar via e-post** från Discord. Observera att du inte kommer att kunna få veta vilka sanktioner som har tagits (eller inte) mot den anmälda användaren. 😒
+Discord **svarar via e-post** några dagar senare, oftast inom en vecka. Du får inte veta om användaren har sanktionerats, eller hur.
 
 ![Skärmbild av Discords svar](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

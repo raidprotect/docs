@@ -1,47 +1,57 @@
 ---
-title: Pannelli informativi
-description: "Il comando /display di RaidProtect crea e gestisce pannelli informativi pubblici e pannelli riservati allo staff sul tuo server Discord."
+title: "Pannelli informativi Discord per i tuoi membri"
+sidebar_label: Pannelli informativi
+description: "Pubblica sul tuo server Discord pannelli che spiegano ai membri MP, sanzioni e segnalazioni, e altri pannelli per il tuo staff."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Perché i MP sono chiusi? Dove vedo le mie sanzioni? Come segnalo qualcuno? Un **pannello informativo** risponde a queste domande in un canale del tuo server Discord, con pulsanti per agire subito. Lo crei con il comando `/display`, e RaidProtect lo pubblica.
+
 <DisplayMockup />
 
-Il comando `/display` ti permette di creare e gestire pannelli informativi pubblicati da RaidProtect sul tuo server. Ha due ambiti:
+<InBrief>
 
-- `/display public`: pannelli per i tuoi membri (chiusura dei MP, sanzioni, segnalazione…).
-- `/display staff`: pannelli riservati al tuo team ([DISCON](./discon.md), presa di ruolo, documentazione, presa di servizio).
+- <BotIcon name="DisplayWhite" />**A cosa serve:** informare i tuoi membri in un canale, o dare al tuo team dei pulsanti per lavorare.
+- <BotIcon name="Settings" />**I comandi:** `/display public` e `/display staff`
 
-Usa il comando: ```/display public``` o ```/display staff```
+</InBrief>
 
-:::info
-Entrambi i sottocomandi richiedono il permesso “**Gestire il server**”.
-:::
+## <BotIcon name="DisplayWhite" />Come funzionano i pannelli? {#working}
 
-## ❓ Funzionamento {#working}
+Ogni pannello è un messaggio pubblicato dal bot nel canale che scegli. Occupa uno slot, con il suo contenuto e le sue funzionalità. Ne esistono due tipi, e ognuno ha il suo comando.
 
-Ogni pannello informativo viene pubblicato dal bot in un canale a tua scelta. Disponi di più slot per creare pannelli indipendenti, ciascuno con il proprio contenuto e le proprie funzionalità.
+<Command name="/display public" />
 
-:::info
-**Limiti dei pannelli pubblici:** 2 slot nella versione gratuita, 4 nella versione [premium](/it/premium), più 1 slot riservato al contenuto Prigione. Il pannello del [captcha](./captcha.md) non consuma uno slot.
-:::
+Pannelli per i tuoi membri: chiusura dei MP, sanzioni, segnalazione…
 
-## 📄 Tipi di contenuto {#content}
+<Command name="/display staff" />
+
+Pannelli riservati al tuo team: [DISCON](./discon.md), presa di ruolo, documentazione, presa di servizio.
+
+| Slot | Gratuito | <PremiumTag /> | In più, riservato |
+|---|---|---|---|
+| Pannelli pubblici | 2 | 4 | 1 per il contenuto Prigione |
+| Pannelli staff | 1 | 4 | 1 per il pannello [DISCON](./discon.md) |
+
+Il pannello del [captcha](./captcha.md) non occupa uno slot.
+
+## <BotIcon name="Info" />Tipi di contenuto {#content}
 
 Ogni pannello pubblico può contenere uno o più dei seguenti contenuti:
 
-- **Blocco dei MD**: Informa i membri sullo stato della [chiusura dei MP](./dm-lock.mdx). Mostra se i MP sono bloccati o meno, e spiega che solo amici, staff, bot e contatti precedenti possono inviare MP.
-- **Prigione**: Mostra un messaggio destinato ai membri in jail, che indica che il loro accesso al server è stato limitato a seguito del mancato rispetto delle regole.
-- **Sanzioni**: Indica ai membri come consultare la cronologia delle proprie sanzioni personali tramite il comando `/mie-sanzioni`.
-- **Segnalazione**: Spiega ai membri come segnalare un utente o un messaggio tramite il comando `/report` o il menu contestuale (clic destro).
+- **Blocco dei MD**: informa i membri sullo stato della [chiusura dei MP](./dm-lock.mdx). Mostra se i MP sono bloccati o no, e spiega che solo amici, staff, bot e contatti precedenti possono inviare MP.
+- **Prigione**: mostra un messaggio destinato ai membri in jail, per dire loro che il loro accesso al server è stato limitato perché non hanno rispettato le regole.
+- **Sanzioni**: indica ai membri come consultare la cronologia delle loro sanzioni personali con il comando `/mie-sanzioni`.
+- **Segnalazione**: spiega ai membri come segnalare un utente o un messaggio con il comando `/report` o il menu contestuale (clic destro).
 
-## ⚙️ Funzionalità {#features}
+## <BotIcon name="Custom" />Funzionalità {#features}
 
 Oltre al contenuto, ogni pannello pubblico può attivare funzionalità interattive:
 
-- **Traduzione**: Aggiunge un pulsante che permette ai membri di tradurre il pannello in tutte le lingue supportate da Discord.
-- **Accesso alle sanzioni**: Aggiunge un pulsante “**Consultare le mie sanzioni**” che permette ai membri di consultare direttamente le proprie sanzioni.
-- **Segnalazione**: Aggiunge un pulsante “**Segnalare un membro**” per segnalare rapidamente un utente.
+- **Traduzione**: aggiunge un pulsante che permette ai membri di tradurre il pannello in tutte le lingue supportate da Discord.
+- **Accesso alle sanzioni**: aggiunge un pulsante “**Consultare le mie sanzioni**” che permette ai membri di consultare direttamente le loro sanzioni.
+- **Segnalazione**: aggiunge un pulsante “**Segnalare un membro**” per segnalare rapidamente un utente.
 
 ### Mostrare senza contenitore {#plain}
 
@@ -49,22 +59,20 @@ Perché un pannello si integri nel tuo canale, senza cornice né barra colorata,
 
 {/* TODO: Ajouter une capture d'écran de /display public */}
 
-## 📌 Slot riservati {#reserved-slot}
+## <BotIcon name="Pin" />Slot riservati {#reserved-slot}
 
 Alcuni pannelli sono gestiti dal loro modulo, non da `/display`:
 
-- **Prigione**: l'ultimo slot pubblico è riservato al contenuto Prigione. Il suo canale si regola solo in `/settings`, scheda “**Moderazione**”, “**Sanzioni**”, poi [Jail](./sanctions.mdx#jail) (“**Modificare il canale**”). Puoi invece aggiungervi contenuti e funzionalità da `/display public`.
-- **Captcha**: il pannello del [captcha](./captcha.md) viene posato e rimosso dal captcha stesso (`/settings`, scheda “**Arrivi**”, “**Captcha**”). Non può essere né creato né eliminato da `/display`.
+- **Prigione**: l'ultimo slot pubblico è riservato al contenuto Prigione. Il suo canale si imposta solo in <SettingsPath to={['Moderazione', 'Sanzioni', 'Jail']} />, con “**Modificare il canale**” ([vedi la prigione](./sanctions.mdx#jail)). Puoi invece aggiungervi contenuti e funzionalità da `/display public`.
+- **Captcha**: il pannello del [captcha](./captcha.md) viene messo e tolto dal captcha stesso (<SettingsPath to={['Arrivi', 'Captcha']} />). Non può essere creato né eliminato da `/display`.
 - **DISCON**: il pannello [DISCON](./discon.md#panel) occupa lo slot riservato di `/display staff`. Il suo canale si regola solo con `/discon`.
 
-## 🛡️ Pannelli staff {#staff}
+## <BotIcon name="User" />Pannelli staff {#staff}
 
-Il comando `/display staff` gestisce pannelli destinati al tuo team, da pubblicare in canali riservati allo staff.
+Il comando `/display staff` gestisce pannelli destinati al tuo team, da pubblicare in canali riservati allo staff. Hai diritto a 1 slot, oppure 4 con <PremiumTag />, più quello del [DISCON](./discon.md).
 
-Usa il comando: ```/display staff```
-
-:::info
-**Limiti dei pannelli staff:** 1 slot nella versione gratuita, 4 nella versione [premium](/it/premium), più 1 slot riservato al pannello [DISCON](./discon.md).
+:::warning
+I pulsanti dei pannelli staff non verificano i permessi di chi clicca: **è l'accesso al canale a fare da controllo**. Pubblicali solo in canali riservati al tuo team.
 :::
 
 ### Contenuti riservati allo staff {#staff-content}
@@ -78,24 +86,32 @@ Ogni contenuto staff aggiunge automaticamente il suo pulsante al pannello:
 
 La funzionalità **Traduzione** è disponibile anche sui pannelli staff.
 
-:::warning
-I pulsanti dei pannelli staff non verificano i permessi di chi clicca: **è l'accesso al canale a fare da controllo**. Pubblicali solo in canali riservati al tuo team.
-:::
+## <BotIcon name="Refresh" />Aggiornamento dei pannelli {#update}
 
-## 🔄 Aggiornamento dei pannelli {#update}
+Quando cambi la lingua del bot o quando il contenuto dei pannelli viene aggiornato da RaidProtect, un indicatore segnala i pannelli non aggiornati. Scegli allora “**Aggiornare**” nel menu « ... » del loro slot.
 
-Quando modifichi la lingua del bot o il contenuto dei pannelli viene aggiornato da RaidProtect, un indicatore segnala i pannelli non aggiornati. Scegli allora “**Aggiornare**” nel menu “...” del suo slot per aggiornare il pannello.
-
-## ✏️ Modificare o eliminare un pannello {#edit}
+## <BotIcon name="Settings" />Modificare o eliminare un pannello {#edit}
 
 Dal menu `/display public` o `/display staff`, ogni slot occupato ha un menu “...” per:
 
-- **Modificare**: Cambiare il canale, il contenuto, le funzionalità o la [visualizzazione senza contenitore](#plain) del pannello.
-- **Eliminare**: Rimuovere il pannello dal canale e liberare lo slot.
+- **Modificare**: cambiare il canale, il contenuto, le funzionalità o la [visualizzazione senza contenitore](#plain) del pannello.
+- **Eliminare**: togliere il pannello dal canale e liberare lo slot.
 
 Il canale degli slot riservati (Prigione, DISCON) si modifica dal loro modulo.
 
 ## Domande frequenti {#faq}
+
+### Come creare un pannello informativo su Discord?
+
+Usa `/display public`, poi scegli il canale, il contenuto e le funzionalità del pannello. RaidProtect lo pubblica in quel canale. Ti serve il permesso **Gestire il server**.
+
+### Come togliere la cornice e la barra colorata di un pannello?
+
+Spunta “**Mostra senza contenitore**” quando crei o modifichi il pannello. L'impostazione cambia solo quel pannello.
+
+### I membri possono leggere un pannello nella loro lingua?
+
+Sì, se attivi la funzionalità **Traduzione**. Un pulsante permette loro allora di tradurre il pannello in tutte le lingue supportate da Discord.
 
 ### Qual è la differenza tra `/display public` e `/display staff`?
 
@@ -103,7 +119,7 @@ Il canale degli slot riservati (Prigione, DISCON) si modifica dal loro modulo.
 
 ### Quanti pannelli posso creare?
 
-In pubblico: 2 pannelli nella versione gratuita, 4 in premium, più lo slot Prigione. In staff: 1 pannello nella versione gratuita, 4 in premium, più lo slot DISCON.
+In pubblico: 2 pannelli nella versione gratuita, 4 con il [Premium](/premium), più lo slot Prigione. In staff: 1 pannello nella versione gratuita, 4 con il Premium, più lo slot DISCON.
 
 ### Perché non posso eliminare il pannello del captcha o del DISCON?
 

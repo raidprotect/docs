@@ -7,6 +7,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.18.0 Eskalation der Sanktionen (24/12/2026) {#3-18-0}
+
+An Tag 24 des Adventskalenders verhängt RaidProtect die nächste Sanktion, wenn sich die Sanktionen eines Mitglieds häufen.
+
+- [Eskalation der Sanktionen](./features/sanctions.mdx#escalation): bei der 3. Verwarnung ein Timeout von einer Stunde und bei der 5. ein Timeout von einem Tag. Stufen werden bereits vorgeschlagen, unter `/settings` > Moderation > Moderationsrichtlinien. Standardmäßig deaktiviert.
+- [Für jede Stufe](./features/sanctions.mdx#escalation-steps) wählen Sie die zu zählende Sanktion (Verwarnung, Timeout, Mute oder Jail), die zu erreichende Anzahl und die zu verhängende Sanktion. Bis zu 3 Stufen.
+- [Gezählte Sanktionen](./features/sanctions.mdx#escalation-counted): die Ihres Teams, von RaidProtect und von AutoMod, standardmäßig aus den letzten 30 Tagen (von 7 Tagen bis 1 Jahr). Eine aufgehobene Sanktion zählt nicht.
+- Das Log zeigt die erreichte Stufe und die Sanktionen, die dazu geführt haben.
+- [10 Stufen](./features/sanctions.mdx#escalation-limits), jede mit eigenem berücksichtigtem Zeitraum, von 1 Tag bis 2 Jahren <span className="badge-premium">Premium</span>
+- [Links blockieren](./features/automod.md#links-gifs): Die Regel lässt GIFs von Tenor, Klipy, Giphy und Imgur durch. Wählen Sie eine Seite ab, um sie zu blockieren.
+- [Mute](./features/sanctions.mdx#mute-threshold): Hat Ihr Server eine Mute-Rolle, laufen jetzt auch lange Timeouts der automatischen Schutzfunktionen über diese Rolle, wie die Ihrer Moderatoren (standardmäßig über 1 Stunde).
+- Korrekturen bei Sanktionen, Backups und Logs.
+
 ## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
 
 An Tag 23 des Adventskalenders führt RaidProtect ein automatisches Backup Ihres Servers und kann genau bestimmte Änderungen rückgängig machen.
@@ -184,7 +197,7 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
 
 - **Tag 11 (11/12), Captcha und Willkommen**:
   - Neuer Befehl [`/reverify`](./features/captcha.md#reverify) und Rechtsklick **Zum Captcha schicken** bei einem Mitglied: Es verliert seine Rollen, durchläuft das Captcha erneut und erhält sie nach der Verifizierung zurück. Auf allen Servern verfügbar. <SuggestionLink id="556" /> <SuggestionLink id="33" />
-  - [Erinnerung an Unverifizierte](./features/captcha.md#reminder) (**Premium**): An den gewählten Tagen erwähnt RaidProtect die Rolle **@Nicht verifiziert** im Captcha-Kanal und löscht dann die Nachricht, um alle zu benachrichtigen, die es nicht gelöst haben.
+  - [Erinnerung an Unverifizierte](./features/captcha.md#reminder) (**Premium**): An den gewählten Tagen erwähnt RaidProtect die Rolle **@Unverifiziert** im Captcha-Kanal und löscht dann die Nachricht, um alle zu benachrichtigen, die es nicht gelöst haben.
   - [Frist vor dem Kick](./features/captcha.md#timeout) des Captchas: bis zu 1 Stunde, 24 Stunden mit **Premium**. Ab 15 Minuten fordert der Bildschirm dazu auf, die DM-Sperre zu aktivieren. <SuggestionLink id="590" />
   - Willkommensnachricht: neue [Option](./features/onboarding.md#welcome-mention) „**Willkommensnachricht löschen, wenn das Mitglied schnell geht**“, wenn das Mitglied den Server innerhalb von 30 Minuten verlässt (24 Stunden mit **Premium**).
   - Neue Variable [`{server.human_count}`](./features/onboarding.md#welcome-text), die Mitgliederzahl ohne Bots. Die Willkommenskarte zählt Bots in der Mitgliedsnummer nicht mehr. <SuggestionLink id="610" />
@@ -218,7 +231,7 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
   - Korrektur: Der [Anti-Spam](./features/anti-spam.mdx) zählt höchstens 2 Links pro Nachricht, und eine Nachricht mit mehreren Links löst die Link-Schwelle nicht mehr allein aus.
 - **Tag 6 (06/12), Informationsprofile**:
   - Neuer Befehl [`/roleinfo`](./features/utilities.mdx#roleinfo): alles über eine Rolle, einschließlich der gefährlichen Berechtigungen, die sie in den Überschreibungen der Kanäle erhält. Moderatoren sehen außerdem die Einstellungen von RaidProtect, die sie verwenden, und eine Warnung, wenn sie über RaidProtect steht oder für alle erwähnbar ist. <SuggestionLink id="224" />
-  - Neuer Befehl [`/channel info`](./features/utilities.mdx#channel-info): wer einen Kanal sieht, die Überschreibungen jeder Rolle (gefährliche Berechtigungen fett), eine Warnung, wenn @everyone dort eine gefährliche Berechtigung hat, und die Module von RaidProtect, die ihn verwenden.
+  - Neuer Befehl [`/channel info`](./features/utilities.mdx#channel-info): wer einen Kanal sieht, die Überschreibungen jeder Rolle (gefährliche Berechtigungen fett), eine Warnung, wenn `@everyone` dort eine gefährliche Berechtigung hat, und die Module von RaidProtect, die ihn verwenden.
   - Neuer Befehl [`/emojis info`](./features/utilities.mdx#emojis-info): ein Emoji des Servers, eines anderen Servers oder ein Standard-Emoji, mit der Person, die es hinzugefügt hat, den Rollen, denen es vorbehalten ist, und den verbleibenden Plätzen des Servers.
   - Neuer Befehl [`/emojis roles`](./features/utilities.mdx#emojis-roles): Wählen Sie die Rollen, die ein Emoji verwenden dürfen, oder alle Rollen außer einigen.
 - **Tag 5 (05/12), Captcha**:
@@ -226,7 +239,7 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
   - Neue Aufgabe in der [Activity](./features/captcha.md#activity): die Punkte in der richtigen Reihenfolge verbinden, ohne den Finger abzusetzen.
   - Das Captcha widersteht Angriffen besser, und der Log einer erfolgreichen Verifizierung nennt die bestandene Aufgabe und die benötigte Zeit.
   - Die Nachricht des Captchas wird automatisch neu gepostet, wenn sie gelöscht wurde.
-  - Korrektur: @everyone wird nicht mehr als [automatische Rolle](./features/onboarding.md#autorole) vergeben, weder bei der Ankunft noch an Bots (Discord lehnte das bei jeder Ankunft mit einem Fehler ab).
+  - Korrektur: `@everyone` wird nicht mehr als [automatische Rolle](./features/onboarding.md#autorole) vergeben, weder bei der Ankunft noch an Bots (Discord lehnte das bei jeder Ankunft mit einem Fehler ab).
 - **Tag 4 (04/12), Überarbeitung der Willkommensnachricht**:
   - Neues Fenster [Aussehen](./features/onboarding.md#welcome-look): die Nachricht als Embed oder im neuen Layout von Discord, und der Hintergrund der Willkommenskarte (RaidProtect-Farbverlauf, einfarbig hell oder dunkel oder eine Farbe Ihrer Wahl mit **Premium**).
   - [Mehrere Willkommenstexte](./features/onboarding.md#welcome-text), bei jeder Ankunft zufällig ausgewählt: 2, oder 4 mit **Premium**.
@@ -245,7 +258,7 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
   - Ende des klassischen Captchas: Die gesamte Verifizierung läuft über das [Puzzle in der Activity](./features/captcha.md#activity), das interaktive Captcha. Server, die noch das alte Captcha nutzen, wechseln automatisch dorthin, behalten ihre Einstellungen und erhalten eine erklärende Nachricht in ihren Logs. Die Details stehen in [unserem Artikel](/blog/3.7.0-interactive-captcha).
   - [Wenn sich die Activity nicht öffnet](./features/captcha.md#fallback), kann sich das Mitglied in seinem Browser verifizieren, auf einer Seite, die über den Proxy von Discord läuft.
   - Neue Einstellung für die [Einwilligung der Activity](./features/captcha.md#consent): deaktiviert, von Mitgliedern des EWR oder von allen eingeholt.
-  - Die [Warnungen des Captcha-Bildschirms](./features/captcha.md#alerts) zu den Berechtigungen der Rolle **@Nicht verifiziert** und den Kanälen, die sie sieht, können als OK markiert werden.
+  - Die [Warnungen des Captcha-Bildschirms](./features/captcha.md#alerts) zu den Berechtigungen der Rolle **@Unverifiziert** und den Kanälen, die sie sieht, können als OK markiert werden.
   - Die durch die [Frist vor dem Kick](./features/captcha.md#timeout) geplanten Kicks gehen nicht mehr verloren, wenn der Bot neu startet.
   - Der [Anti-Spam](./features/anti-spam.mdx) ist toleranter gegenüber GIFs, die über Discord gesendet werden.
   - Die meisten alten Befehle wechseln von Embeds zu den Komponenten V2 von Discord.
@@ -263,7 +276,7 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
 
 <ExperimentCard title="Identity Update">
 
-Die Identity Update befindet sich in der Experimentierphase und ist bereits als Beta verfügbar. Ihr Inhalt kann sich noch ändern.
+Die **Identity Update** ist ein Experiment, das <PremiumTag />-Servern vorbehalten ist. Ihr Inhalt kann sich noch ändern.
 
 </ExperimentCard>
 

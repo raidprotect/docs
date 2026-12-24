@@ -1770,3 +1770,11 @@ html[data-theme="light"] .auditLogItem {
   height: 14px;
   flex-shrink: 0;
 }
+
+/* Sur téléphone, les animations plus larges que l'écran sont coupées au lieu d'élargir la page. */
+@media (max-width: 600px) {
+  .animWrap {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}

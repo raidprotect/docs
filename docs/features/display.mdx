@@ -1,47 +1,57 @@
 ---
-title: Panneaux d'information
-description: "La commande /display de RaidProtect crée et gère des panneaux d'information publics et des panneaux réservés au staff sur votre serveur Discord."
+title: "Panneaux d'information Discord pour vos membres"
+sidebar_label: Panneaux d'information
+description: "Publiez sur votre serveur Discord des panneaux qui expliquent à vos membres les MP, les sanctions et les signalements, et d'autres pour votre staff."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Pourquoi les MP sont-ils fermés ? Où voir ses sanctions ? Comment signaler quelqu'un ? Un **panneau d'information** répond à ces questions dans un salon de votre serveur Discord, avec des boutons pour agir tout de suite. Vous le créez avec la commande `/display`, et RaidProtect le publie.
+
 <DisplayMockup />
 
-La commande `/display` vous permet de créer et gérer des panneaux d'information publiés par RaidProtect sur votre serveur. Elle a deux volets :
+<InBrief>
 
-- `/display public` : des panneaux pour vos membres (fermeture des MP, sanctions, signalement…).
-- `/display staff` : des panneaux réservés à votre équipe ([DISCON](./discon.md), prise de rôle, documentation, prise de service).
+- <BotIcon name="DisplayWhite" />**À quoi ça sert :** informer vos membres dans un salon, ou donner à votre équipe des boutons pour travailler.
+- <BotIcon name="Settings" />**Les commandes :** `/display public` et `/display staff`
 
-Utilisez la commande : ```/display public``` ou ```/display staff```
+</InBrief>
 
-:::info
-Les deux sous-commandes demandent la permission “**Gérer le serveur**”.
-:::
+## <BotIcon name="DisplayWhite" />Comment fonctionnent les panneaux ? {#working}
 
-## ❓ Fonctionnement {#working}
+Chaque panneau est un message publié par le bot dans le salon de votre choix. Il occupe un emplacement, avec son propre contenu et ses propres fonctionnalités. Il en existe deux sortes, et chacune a sa commande.
 
-Chaque panneau d'information est publié par le bot dans un salon de votre choix. Vous disposez de plusieurs emplacements pour créer des panneaux indépendants, chacun avec son propre contenu et ses fonctionnalités.
+<Command name="/display public" />
 
-:::info
-**Limites des panneaux publics :** 2 emplacements en version gratuite, 4 en version [premium](/premium), plus 1 emplacement réservé au contenu Prison. Le panneau du [captcha](./captcha.md) ne consomme pas d'emplacement.
-:::
+Des panneaux pour vos membres : fermeture des MP, sanctions, signalement…
 
-## 📄 Types de contenu {#content}
+<Command name="/display staff" />
+
+Des panneaux réservés à votre équipe : [DISCON](./discon.md), prise de rôle, documentation, prise de service.
+
+| Emplacements | Gratuit | <PremiumTag /> | En plus, réservé |
+|---|---|---|---|
+| Panneaux publics | 2 | 4 | 1 pour le contenu Prison |
+| Panneaux staff | 1 | 4 | 1 pour le panneau [DISCON](./discon.md) |
+
+Le panneau du [captcha](./captcha.md) ne prend pas d'emplacement.
+
+## <BotIcon name="Info" />Types de contenu {#content}
 
 Chaque panneau public peut contenir un ou plusieurs des contenus suivants :
 
-- **Verrouillage des MP** : Informe les membres de l'état de la [fermeture des MP](./dm-lock.mdx). Affiche si les MP sont verrouillés ou non, et explique que seuls les amis, le staff, les bots et les contacts précédents peuvent envoyer des MP.
-- **Prison** : Affiche un message destiné aux membres en jail, indiquant que leur accès au serveur a été limité suite à un non-respect des règles.
-- **Sanctions** : Indique aux membres comment consulter l'historique de leurs sanctions personnelles via la commande `/mes-sanctions`.
-- **Signalement** : Explique aux membres comment signaler un utilisateur ou un message via la commande `/report` ou le menu contextuel (clic droit).
+- **Verrouillage des MP** : informe les membres de l'état de la [fermeture des MP](./dm-lock.mdx). Affiche si les MP sont verrouillés ou non, et explique que seuls les amis, le staff, les bots et les contacts précédents peuvent envoyer des MP.
+- **Prison** : affiche un message destiné aux membres en jail, pour leur dire que leur accès au serveur a été limité parce qu'ils n'ont pas respecté les règles.
+- **Sanctions** : indique aux membres comment consulter l'historique de leurs sanctions personnelles via la commande `/mes-sanctions`.
+- **Signalement** : explique aux membres comment signaler un utilisateur ou un message via la commande `/report` ou le menu contextuel (clic droit).
 
-## ⚙️ Fonctionnalités {#features}
+## <BotIcon name="Custom" />Fonctionnalités {#features}
 
 En plus du contenu, chaque panneau public peut activer des fonctionnalités interactives :
 
-- **Traduction** : Ajoute un bouton permettant aux membres de traduire le panneau dans toutes les langues supportées par Discord.
-- **Accès aux sanctions** : Ajoute un bouton “**Consulter mes sanctions**” permettant aux membres de consulter directement leurs sanctions.
-- **Signalement** : Ajoute un bouton “**Signaler un membre**” pour signaler rapidement un utilisateur.
+- **Traduction** : ajoute un bouton permettant aux membres de traduire le panneau dans toutes les langues supportées par Discord.
+- **Accès aux sanctions** : ajoute un bouton “**Consulter mes sanctions**” permettant aux membres de consulter directement leurs sanctions.
+- **Signalement** : ajoute un bouton “**Signaler un membre**” pour signaler rapidement un utilisateur.
 
 ### Afficher sans conteneur {#plain}
 
@@ -49,22 +59,20 @@ Pour qu'un panneau se fonde dans votre salon, sans cadre ni barre de couleur, co
 
 {/* TODO: Ajouter une capture d'écran de /display public */}
 
-## 📌 Emplacements réservés {#reserved-slot}
+## <BotIcon name="Pin" />Emplacements réservés {#reserved-slot}
 
 Certains panneaux sont gérés par leur module, pas par `/display` :
 
-- **Prison** : le dernier emplacement public est réservé au contenu Prison. Son salon se règle uniquement dans `/settings`, onglet “**Modération**”, “**Sanctions**”, puis [Jail](./sanctions.mdx#jail) (“**Modifier le salon**”). Vous pouvez en revanche y ajouter des contenus et des fonctionnalités depuis `/display public`.
-- **Captcha** : le panneau du [captcha](./captcha.md) est posé et retiré par le captcha lui-même (`/settings`, onglet “**Arrivées**”, “**Captcha**”). Il ne peut être ni créé ni supprimé depuis `/display`.
+- **Prison** : le dernier emplacement public est réservé au contenu Prison. Son salon se règle uniquement dans <SettingsPath to={['Modération', 'Sanctions', 'Jail']} />, avec “**Modifier le salon**” ([voir la prison](./sanctions.mdx#jail)). Vous pouvez en revanche y ajouter des contenus et des fonctionnalités depuis `/display public`.
+- **Captcha** : le panneau du [captcha](./captcha.md) est posé et retiré par le captcha lui-même (<SettingsPath to={['Arrivées', 'Captcha']} />). Il ne peut être ni créé ni supprimé depuis `/display`.
 - **DISCON** : le panneau [DISCON](./discon.md#panel) occupe l'emplacement réservé de `/display staff`. Son salon se règle uniquement avec `/discon`.
 
-## 🛡️ Panneaux staff {#staff}
+## <BotIcon name="User" />Panneaux staff {#staff}
 
-La commande `/display staff` gère des panneaux destinés à votre équipe, à publier dans des salons réservés au staff.
+La commande `/display staff` gère des panneaux destinés à votre équipe, à publier dans des salons réservés au staff. Vous avez droit à 1 emplacement, ou 4 avec <PremiumTag />, plus celui du [DISCON](./discon.md).
 
-Utilisez la commande : ```/display staff```
-
-:::info
-**Limites des panneaux staff :** 1 emplacement en version gratuite, 4 en version [premium](/premium), plus 1 emplacement réservé au panneau [DISCON](./discon.md).
+:::warning
+Les boutons des panneaux staff ne vérifient pas les permissions de celui qui clique : **c'est l'accès au salon qui fait office de contrôle**. Publiez-les uniquement dans des salons réservés à votre équipe.
 :::
 
 ### Contenus réservés au staff {#staff-content}
@@ -78,24 +86,32 @@ Chaque contenu staff ajoute automatiquement son bouton au panneau :
 
 La fonctionnalité **Traduction** est aussi disponible sur les panneaux staff.
 
-:::warning
-Les boutons des panneaux staff ne vérifient pas les permissions de celui qui clique : **c'est l'accès au salon qui fait office de contrôle**. Publiez-les uniquement dans des salons réservés à votre équipe.
-:::
+## <BotIcon name="Refresh" />Mise à jour des panneaux {#update}
 
-## 🔄 Mise à jour des panneaux {#update}
+Lorsque vous modifiez la langue du bot ou que le contenu des panneaux est mis à jour par RaidProtect, un indicateur signale les panneaux qui ne sont pas à jour. Choisissez alors “**Mettre à jour**” dans le menu « ... » de leur emplacement.
 
-Lorsque vous modifiez la langue du bot ou que le contenu des panneaux est mis à jour par RaidProtect, un indicateur signale les panneaux qui ne sont pas à jour. Choisissez alors “**Mettre à jour**” dans le menu « ... » de son emplacement pour actualiser le panneau.
-
-## ✏️ Modifier ou supprimer un panneau {#edit}
+## <BotIcon name="Settings" />Modifier ou supprimer un panneau {#edit}
 
 Depuis le menu `/display public` ou `/display staff`, chaque emplacement occupé a un menu « ... » pour :
 
-- **Modifier** : Changer le salon, le contenu, les fonctionnalités ou l'[affichage sans conteneur](#plain) du panneau.
-- **Supprimer** : Retirer le panneau du salon et libérer l'emplacement.
+- **Modifier** : changer le salon, le contenu, les fonctionnalités ou l'[affichage sans conteneur](#plain) du panneau.
+- **Supprimer** : retirer le panneau du salon et libérer l'emplacement.
 
 Le salon des emplacements réservés (Prison, DISCON) se modifie depuis leur module.
 
 ## Questions fréquentes {#faq}
+
+### Comment créer un panneau d'information sur Discord ?
+
+Faites `/display public`, puis choisissez le salon, le contenu et les fonctionnalités du panneau. RaidProtect le publie dans ce salon. Il vous faut la permission **Gérer le serveur**.
+
+### Comment retirer le cadre et la barre de couleur d'un panneau ?
+
+Cochez “**Afficher sans conteneur**” quand vous créez ou modifiez le panneau. Le réglage ne change que ce panneau.
+
+### Les membres peuvent-ils lire un panneau dans leur langue ?
+
+Oui, si vous activez la fonctionnalité **Traduction**. Un bouton leur permet alors de traduire le panneau dans toutes les langues supportées par Discord.
 
 ### Quelle différence entre `/display public` et `/display staff` ?
 
@@ -103,7 +119,7 @@ Le salon des emplacements réservés (Prison, DISCON) se modifie depuis leur mod
 
 ### Combien de panneaux puis-je créer ?
 
-En public : 2 panneaux en version gratuite, 4 en premium, plus l'emplacement Prison. En staff : 1 panneau en version gratuite, 4 en premium, plus l'emplacement DISCON.
+En public : 2 panneaux en version gratuite, 4 en [Premium](/premium), plus l'emplacement Prison. En staff : 1 panneau en version gratuite, 4 en Premium, plus l'emplacement DISCON.
 
 ### Pourquoi ne puis-je pas supprimer le panneau du captcha ou du DISCON ?
 

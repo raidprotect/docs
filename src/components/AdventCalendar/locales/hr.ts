@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtrirajte i [po razdoblju ili vrsti](/docs/features/backup#undo-filters), na primjer `14/12 18:00` ili samo uloge.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sankcije stupanj više",
+      items: [
+        "[Eskalacija sankcija](/docs/features/sanctions#escalation) umjesto vas primjenjuje sljedeću. Primjer: 3 upozorenja znače privremeno isključivanje na sat vremena, a 5 upozorenja na jedan dan.",
+        "Postavite [svaki stupanj](/docs/features/sanctions#escalation-steps): sankciju koja se broji, broj koji treba dosegnuti i što se događa nakon toga. 3 stupnja, ili 10 uz Premium.",
+        "Zapisnik navodi dosegnuti stupanj i sankcije koje su do njega dovele.",
+        "Pravilo koje blokira poveznice [sada propušta GIF-ove](/docs/features/automod#links-gifs) s Tenora, Klipyja, Giphyja i Imgura.",
+      ],
+    },
   },
 };
 

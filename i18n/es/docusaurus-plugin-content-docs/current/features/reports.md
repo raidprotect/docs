@@ -1,92 +1,98 @@
 ---
-title: Reportes
-description: "El sistema de reportes de RaidProtect permite a tu comunidad señalar contenidos y miembros sospechosos, con una gestión clara para tus moderadores."
+title: "Reportes en Discord: deja que tus miembros den la alerta"
+sidebar_label: Reportes
+description: "Deja que tus miembros reporten un mensaje o un perfil en tu servidor de Discord. Tus moderadores reciben una alerta y la gestionan desde un solo canal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Tus moderadores no pueden leer todos los canales de tu servidor de Discord a todas horas, pero tus miembros ven pasar los problemas. Con el **reporte** de RaidProtect, avisan a tu equipo de un mensaje o de un miembro sospechoso con un clic derecho, un botón o el comando `/reportar`. Cada alerta llega a un canal donde tus moderadores pueden tratarla y sancionar.
 
 <ReportsMockup />
 
-El sistema de reportes de RaidProtect permite a tu comunidad hacer llegar en unos clics cualquier mensaje o miembro sospechoso a tus moderadores, mediante un clic derecho, un botón dedicado o el comando `/reportar`. Se configura para optimizar el tratamiento de los reportes por parte de tu equipo.
+<InBrief>
 
-## ❓ ¿Cómo funcionan los reportes? {#working}
-Los miembros pueden reportar contenido a través de 4 métodos principales.
+- <BotIcon name="Report" />**Para qué sirve:** recibir en un mismo sitio todo lo que tus miembros consideran sospechoso.
+- <BotIcon name="ChannelText" />**Por defecto:** las alertas llegan a tu canal de logs general y mencionan a `@here`.
+- <BotIcon name="Settings" />**Dónde configurarlo:** <SettingsPath to={['Moderación', 'Reportes']} />
 
-1. **Clic derecho en un mensaje**
-Un miembro puede hacer clic derecho en un mensaje que considere que infringe el reglamento, seleccionar **`Aplicaciones`** y luego hacer clic en **`Reportar Mensaje`**. Se abre una ventana en la que precisa la razón del reporte.
+</InBrief>
 
-2. **Clic derecho en un perfil**
-De la misma manera, un miembro puede hacer clic derecho en un perfil que considere problemático, elegir **`Aplicaciones`** y luego hacer clic en **`Reportar Usuario`**. Se abre entonces una ventana para que precise lo que reporta (foto de perfil, nombre de usuario, biografía, actividad en voz, actividad en mensajes privados) y la razón. La ventana también ofrece “**Mensajes en el servidor**”: el hilo del reporte recoge entonces los últimos mensajes del canal, **incluidos los mensajes eliminados** (marcados como eliminados, con el miembro reportado en negrita), dentro de la ventana de los [mensajes en memoria](./logs.md#cache) (30 minutos, 24 horas en Premium).
+## <BotIcon name="Report" />¿Cómo reportar un mensaje o un miembro? {#working}
 
-3. **Botón en un panel de información**
-Si la función “Reporte” está activada en un [panel de información (`/display public`)](./display.mdx), un botón “**Reportar un miembro**” está disponible directamente bajo el panel, lo que permite a los miembros reportar rápidamente a un usuario.
+Una vez [activados](#config) los reportes, tus miembros disponen de 4 métodos. Tras un clic derecho o el comando, se abre una ventana para indicar el motivo.
 
-4. **Comando Slash**
-Los miembros también pueden reportar a un usuario mediante el comando **`/reportar`** en cualquier canal del servidor.
+1. **Clic derecho en un mensaje:** elegir “**Aplicaciones**” y luego “**Reportar Mensaje**”.
+2. **Clic derecho en un perfil:** elegir “**Aplicaciones**” y luego “**Reportar Usuario**”.
+3. **Botón de un panel de información:** si la función “Reporte” está activada en un [panel `/display public`](./display.mdx), aparece un botón “**Reportar un miembro**” directamente bajo el panel.
+4. **Comando `/reportar`:** se usa en cualquier canal del servidor.
 
-Usa el comando: ```/reportar (member)```
+<Command name="/reportar (member)" />
 
-Reemplaza `(member)` con el usuario deseado. La razón se introduce después en una ventana, como con el clic derecho en un perfil.
+Sustituye `(member)` por el usuario que quieras.
+
+### Lo que el miembro puede reportar {#content}
+
+Para un miembro, reportado con un clic derecho en su perfil o con `/reportar`, la ventana pregunta también qué es lo que molesta: foto de perfil, nombre de usuario, biografía, actividad en voz o actividad en mensajes privados.
+
+También ofrece “**Mensajes en el servidor**”. El hilo del reporte recoge entonces los últimos mensajes del canal, **incluidos los mensajes borrados**: aparecen marcados como borrados y el miembro reportado se muestra en negrita. RaidProtect llega tan atrás como los [mensajes en memoria](./logs.md#cache): 30 minutos, o 24 horas en un servidor <PremiumTag />.
 
 :::info
-Activar los reportes activa también la [caché de mensajes](./moderation.mdx#snipe): RaidProtect guarda los mensajes en memoria 30 minutos (24 horas en [Premium](/es/premium)) para adjuntar el contenido reportado a la alerta.
+Activar los reportes activa también la [caché de mensajes](./moderation.mdx#snipe): es lo que permite adjuntar a la alerta el contenido reportado.
 :::
 
-## 🚩 Configuración de los reportes {#config}
-
-Los reportes llegan a un **canal de reportes**. Si no eliges ninguno, se envían a tu canal de logs general. Todos los ajustes están en una misma pantalla:
+## <BotIcon name="Settings" />Configuración de los reportes {#config}
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
 2. Abre la pestaña “**Moderación**”.
 3. Haz clic en “**Configurar**” junto a “**Reportes**”.
 4. Haz clic en “**Activar**” a la derecha del título de la pantalla para encender el sistema de reportes.
 
+Todos los ajustes de abajo están en esta pantalla.
+
 <Settings start="reports" />
 
 ### Configurar el canal {#config-channel}
 
-1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Abre la pestaña “**Moderación**”.
-3. Haz clic en “**Configurar**” junto a “**Reportes**”.
-4. Haz clic en “**Editar**” junto a “**Recibir reportes**”.
-5. En la ventana, selecciona el canal deseado (_por ejemplo: #reportes o #reports_), o marca “**Crear un canal para mí**” para que RaidProtect cree un canal privado `reportes`.
+<SettingsPath to={['Moderación', 'Reportes', 'Recibir reportes']} />
+
+Haz clic en “**Modificar**” y selecciona el canal que quieras (_p. ej.: #reportes o #reports_). También puedes marcar “**Crear un canal para mí**” para que RaidProtect cree un canal privado `reportes`.
 
 Si no seleccionas ningún canal, o el canal de logs, los reportes siguen tu canal de logs general.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+El canal debe estar reservado a los moderadores y administradores para garantizar una gestión correcta de los reportes.
+:::
+
 ### Configurar el rol de notificación {#config-role}
 
-1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Abre la pestaña “**Moderación**”.
-3. Haz clic en “**Configurar**” junto a “**Reportes**”.
-4. Haz clic en “**Editar**” junto a “**Rol de notificación**”.
-5. En la ventana, selecciona el rol deseado (_por ejemplo: @Moderador o @Notifs reportes_), o marca “**Otra mención**”: `@everyone`, `@here` o “**Crear un rol para mí**” (RaidProtect crea el rol `Nuevo reporte`).
+<SettingsPath to={['Moderación', 'Reportes', 'Rol de notificación']} />
+
+Haz clic en “**Modificar**” y selecciona el rol que se mencionará (_p. ej.: @Moderador o @Avisos reports_), o marca una “**Otra mención**”: `@everyone`, `@here` o “**Crear un rol para mí**” (RaidProtect crea el rol `Nuevo reporte`).
 
 Sin rol configurado, se menciona a `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-El canal debe estar reservado a los moderadores y administradores para garantizar una gestión correcta de los reportes.
-:::
-
 ### Agrupación de los reportes {#group}
 
-El interruptor “**Agrupación**” determina cómo se presentan varios reportes que apuntan al mismo miembro:
+<SettingsPath to={['Moderación', 'Reportes', 'Agrupación']} />
 
-- **Activado** *(por defecto)*: los reportes que apuntan al mismo miembro se agrupan en una sola alerta.
-- **Desactivado**: cada reporte crea su propia alerta separada.
+Cuando varios reportes apuntan al mismo miembro, puedes recibirlos juntos o por separado. Haz clic en “**Activar**” o “**Desactivar**”:
 
-Haz clic en “**Activar**” o “**Desactivar**” junto a “**Agrupación**” en la pantalla Reportes.
+- **Activado** *(por defecto)*: se agrupan en una sola alerta. Los reportes siguientes se añaden a ella, por ejemplo “**3 mensajes y 1 perfil reportados por 2 usuarios**”.
+- **Desactivado**: cada reporte crea su propia alerta.
 
 <a id="config-notify"></a>
 
 ### Notificación del reportante {#notify}
 
-El botón “**Editar**” junto a “**Notificación al denunciante**” abre una ventana en la que eliges lo que el miembro que originó el reporte recibe por MD una vez tratado su reporte:
+<SettingsPath to={['Moderación', 'Reportes', 'Notificación al autor del reporte']} />
+
+Haz clic en “**Modificar**” para elegir lo que recibe por MD el miembro que hizo el reporte una vez tratado:
 
 | Nivel | Efecto |
 |---|---|
@@ -103,72 +109,74 @@ El reportante solo recibe un mensaje por reporte, aunque se haya agrupado con ot
 
 ### Rol de confianza <span className="badge-premium">Premium</span> {#trusted-role}
 
-El “**Rol de confianza**” permite a tus miembros más fiables actuar de inmediato en caso de urgencia: cuando un miembro que dispone de este rol realiza un reporte, puede marcar la opción “**Acción preventiva**” para aplicar un **timeout preventivo de 24 horas** al usuario reportado, a la espera de que un moderador trate el reporte.
+<SettingsPath to={['Moderación', 'Reportes', 'Rol de confianza']} />
 
-1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Abre la pestaña “**Moderación**”.
-3. Haz clic en “**Configurar**” junto a “**Reportes**”.
-4. Haz clic en “**Editar**” junto a “**Rol de confianza**”.
-5. En la ventana, selecciona el rol, o marca “**Crear un rol para mí**” (RaidProtect crea el rol `Reportante de confianza`). Deja el campo vacío para desactivar el rol de confianza.
+<PremiumCard only compact>
+
+El “**Rol de confianza**” permite a tus miembros más fiables actuar de inmediato en caso de urgencia. Cuando un miembro que tiene este rol hace un reporte, puede marcar “**Acción preventiva**”: el usuario reportado recibe un **timeout preventivo de 24 horas**, a la espera de que un moderador trate el reporte.
+
+Haz clic en “**Modificar**” y selecciona el rol, o marca “**Crear un rol para mí**” (RaidProtect crea el rol `Autor de reportes de confianza`). Deja el campo vacío para desactivar el rol de confianza.
 
 Funcionamiento del timeout preventivo:
 
-- El timeout preventivo es **silencioso**: el usuario reportado no recibe ningún MD mientras un moderador no haya confirmado la sanción.
+- Es **silencioso**: el usuario reportado no recibe ningún MD hasta que un moderador confirme la sanción.
 - Su razón es “**Sanción preventiva:**” seguida de la razón del reporte.
 - Si el reporte se refiere a un mensaje, este se elimina.
 - La alerta se marca como urgente: la mención va precedida de “**🛑 Denuncia urgente**”.
 - La sanción está vinculada al reporte: el moderador que lo trata puede confirmarla o anularla.
 
-:::info
-Esta función está reservada a los servidores [**Premium**](/es/premium).
-:::
+</PremiumCard>
 
 ### Reputación de los reportantes {#bad-reporters}
 
-El botón “**Editar**” junto a “**Falsos denunciantes**” abre la ventana “**Reputación de los denunciantes**”, que permite actuar sobre los miembros cuyos reportes son rechazados con regularidad:
+<SettingsPath to={['Moderación', 'Reportes', 'Autores de falsos reportes']} />
 
-- **Umbral**: número de reportes rechazados antes de actuar (3, 5, 6, 10 o 15; “**Desactivado**” por defecto).
-- **Ventana**: periodo de cálculo (7, 14, 30, 60 o 90 días; 30 días por defecto).
-- **Acción** una vez alcanzado el umbral:
-  - “**Notificar a los moderadores**” *(por defecto)*: se envía una alerta con el botón “**Bloquear las denuncias**” y un botón de sanción (p. ej.: “**Advertir al denunciante**”).
-  - “**Bloquear automáticamente**”: el miembro ya no puede enviar reportes.
-  - “**Sancionar automáticamente**”: se aplica la sanción configurada.
-  - “**Bloquear y sancionar**”: combina las dos acciones anteriores.
-- **Sanción**: la sanción aplicada al reportante falso (Advertencia por defecto, Timeout, Silencio, Expulsión o Baneo).
+Algunos miembros reportan sin motivo, una y otra vez. Haz clic en “**Modificar**” para abrir la ventana “**Reputación de quienes reportan**” y decidir qué hacer cuando se rechazan demasiados de sus reportes:
+
+| Ajuste | Función | Valores | Por defecto |
+|---|---|---|---|
+| **Umbral** | Número de reportes rechazados antes de actuar | 3, 5, 6, 10 o 15 | “**Desactivado**” |
+| **Ventana** | Periodo de cálculo | 7, 14, 30, 60 o 90 días | 30 días |
+| **Acción** | Lo que pasa al alcanzar el umbral | Ver abajo | “**Notificar a los moderadores**” |
+| **Sanción** | La sanción aplicada al autor de falsos reportes | Aviso, Timeout, Expulsión o Baneo | Aviso |
+
+Las acciones posibles:
+
+- “**Notificar a los moderadores**”: se envía una alerta con el botón “**Bloquear los reportes**” y un botón de sanción (p. ej.: “**Advertir a quien reportó**”).
+- “**Bloquear automáticamente**”: el miembro ya no puede enviar reportes.
+- “**Sancionar automáticamente**”: se aplica la sanción configurada.
+- “**Bloquear y sancionar**”: combina las dos acciones anteriores.
 
 <SettingsModal name="reportBad" />
 
+También puedes bloquear tú mismo a un miembro de los reportes en cualquier momento con el [comando `/block`](./utilities.mdx#block).
+
 :::info
-Sin [rol de Silencio](./sanctions.mdx#mute) configurado, la sanción Silencio se convierte en un timeout.
+Si tu servidor tiene un [rol de Silencio](./sanctions.mdx#mute), un timeout más largo que tu [umbral de Silencio](./sanctions.mdx#mute-threshold) pasa por ese rol.
 :::
 
-:::tip
-También puedes bloquear manualmente a un miembro de los reportes en cualquier momento con el [comando `/block`](./utilities.mdx#block).
-:::
-
-## Gestionar los reportes {#manage}
+## <BotIcon name="Sanctions" />Gestionar los reportes {#manage}
 
 Cada reporte llega al canal configurado en forma de una alerta con varias acciones:
 
-- **🙋 Encargarse:** Haz clic en “**Encargarse**” para indicar a los demás moderadores que te ocupas de este reporte. El botón se convierte entonces en “**En curso**”.
-
-- **✅ Resuelto:** Si el reporte es válido pero no es necesaria ninguna sanción (situación resuelta de otra forma: llamada de atención, mensaje eliminado por su autor…), haz clic en “**Resuelto**”. El reporte se marca como aceptado, sin sancionar al usuario reportado. Para sancionar, usa más bien el menú “**Sancionar a este miembro…**” que aparece a continuación.
-
-- **❌ Rechazar:** Si el reporte no es legítimo, haz clic en “**Rechazar**”. Los rechazos se contabilizan para la [reputación de los reportantes](#bad-reporters).
-
-- **⚖️ Sancionar:** El menú “**Sancionar a este miembro…**”, disponible una vez que el reporte está en curso, permite aplicar directamente una sanción al usuario reportado, sin salir del canal de reportes.
-
-Cuando la [agrupación](#group) está activada, los reportes siguientes que apuntan al mismo miembro se añaden a la alerta existente (por ejemplo “**3 mensajes y 1 perfil denunciado por 2 usuarios**”) en lugar de crear una nueva.
+- “**Encargarse**” indica a los demás moderadores que te ocupas de ese reporte. El botón pasa entonces a “**En curso**”.
+- “**Sancionar a este miembro…**” es un menú, disponible una vez que el reporte está en curso. Aplica directamente una sanción al usuario reportado, sin salir del canal de reportes.
+- “**Resuelto**” marca el reporte como aceptado, sin sancionar al usuario reportado. Úsalo si el reporte es válido pero la situación ya está resuelta: llamada al orden, mensaje borrado por su autor…
+- “**Rechazar**” descarta un reporte que no es legítimo. Los rechazos cuentan para la [reputación de quienes reportan](#bad-reporters).
 
 :::note
-Asegúrate de que tus moderadores estén bien formados en el uso de esta función y anima a tus miembros activos a usarla de manera responsable.
+Asegúrate de que tus moderadores saben usar estas acciones y anima a tus miembros activos a reportar de forma responsable.
 :::
 
 ## Preguntas frecuentes {#faq}
 
 ### ¿Cómo reportar a un miembro o un mensaje?
 
-Un miembro puede hacer clic derecho en un mensaje o en un perfil, elegir “Aplicaciones” y luego “Reportar Mensaje” o “Reportar Usuario”. También puede usar el botón de un panel de información, o el comando `/reportar (member)` en cualquier canal: la razón se introduce después en una ventana.
+Un miembro puede hacer clic derecho en un mensaje o un perfil, elegir “**Aplicaciones**” y luego “**Reportar Mensaje**” o “**Reportar Usuario**”. También puede usar el botón de un panel de información, o el comando `/report (miembro)` en cualquier canal: el motivo se escribe después en una ventana.
+
+### ¿Cómo añadir un botón de reporte en un servidor de Discord?
+
+Crea un [panel de información](./display.mdx) con `/display public` y activa la función “Reporte”. Aparece un botón “**Reportar un miembro**” bajo el panel, en el canal que elijas.
 
 ### ¿Adónde llegan los reportes?
 
@@ -178,6 +186,18 @@ Se envían al canal de reportes que configures o, en su defecto, a tu canal de l
 
 El rol de notificación que configures, o `@everyone`. Sin ajuste, RaidProtect menciona a `@here`.
 
-### ¿Cómo limitar los reportes falsos?
+### ¿Se avisa al miembro que reporta de lo que ocurre después?
 
-El ajuste “Falsos denunciantes” actúa sobre los miembros cuyos reportes son rechazados con regularidad. Defines un umbral y una ventana de cálculo, y luego una acción: notificar a los moderadores, bloquear los reportes, sancionar, o ambas cosas. También puedes bloquear a un miembro manualmente con el [comando `/block`](./utilities.mdx#block).
+Sí, por defecto: recibe un mensaje privado cuando su reporte se ha tratado. También puedes indicarle el resultado y el nombre del moderador, o no enviar nada, con el ajuste [Notificación al autor del reporte](#notify).
+
+### ¿Se pueden ver los mensajes borrados de un miembro reportado?
+
+Sí, si el reporte trata de los “**Mensajes en el servidor**”: el hilo recoge los últimos mensajes del canal, incluidos los que se han borrado, con un límite de 30 minutos (24 horas en un servidor [Premium](/premium)).
+
+### ¿Cómo limitar los falsos reportes?
+
+El ajuste “**Autores de falsos reportes**” actúa sobre los miembros cuyos reportes se rechazan con frecuencia. Defines un umbral y una ventana de cálculo, y luego una acción: notificar a los moderadores, bloquear los reportes, sancionar, o ambas cosas. También puedes bloquear a un miembro manualmente con el [comando `/block`](./utilities.mdx#block).
+
+### ¿Los reportes de RaidProtect son gratuitos?
+
+Sí. Solo el [rol de confianza](#trusted-role) y la memoria de mensajes ampliada a 24 horas están reservados a los servidores [Premium](/premium).

@@ -1,47 +1,57 @@
 ---
-title: Panele informacyjne
-description: "Komenda /display w RaidProtect tworzy i zarządza publicznymi panelami informacyjnymi oraz panelami tylko dla staffu na Twoim serwerze Discord."
+title: "Panele informacyjne Discord dla członków serwera"
+sidebar_label: Panele informacyjne
+description: "Publikuj na serwerze Discord panele, które tłumaczą członkom wiadomości prywatne, kary i zgłoszenia, oraz panele dla swojego zespołu."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Dlaczego wiadomości prywatne są zamknięte? Gdzie zobaczyć swoje kary? Jak zgłosić kogoś? **Panel informacyjny** odpowiada na te pytania na kanale Twojego serwera Discord, z przyciskami do natychmiastowego działania. Tworzysz go komendą `/display`, a RaidProtect go publikuje.
+
 <DisplayMockup />
 
-Komenda `/display` pozwala tworzyć panele informacyjne publikowane przez RaidProtect na Twoim serwerze i nimi zarządzać. Ma dwie części:
+<InBrief>
 
-- `/display public`: panele dla Twoich członków (blokada wiadomości prywatnych, kary, zgłaszanie…).
-- `/display staff`: panele tylko dla Twojego zespołu ([DISCON](./discon.md), branie roli, dokumentacja, rozpoczęcie służby).
+- <BotIcon name="DisplayWhite" />**Do czego służy:** informuje członków na kanale albo daje zespołowi przyciski do pracy.
+- <BotIcon name="Settings" />**Komendy:** `/display public` i `/display staff`
 
-Użyj komendy: ```/display public``` lub ```/display staff```
+</InBrief>
 
-:::info
-Obie podkomendy wymagają uprawnienia „**Zarządzaj serwerem**”.
-:::
+## <BotIcon name="DisplayWhite" />Jak działają panele? {#working}
 
-## ❓ Jak to działa {#working}
+Każdy panel to wiadomość opublikowana przez bota na wybranym kanale. Zajmuje jedno miejsce, ze swoją treścią i funkcjami. Są dwa rodzaje, każdy z własną komendą.
 
-Każdy panel informacyjny jest publikowany przez bota na wybranym przez Ciebie kanale. Masz do dyspozycji kilka miejsc na niezależne panele, każdy z własną treścią i funkcjami.
+<Command name="/display public" />
 
-:::info
-**Limity paneli publicznych:** 2 miejsca w wersji darmowej, 4 w wersji [premium](/pl/premium), plus 1 miejsce zarezerwowane na treść Więzienie. Panel [captcha](./captcha.md) nie zajmuje miejsca.
-:::
+Panele dla członków: zamknięcie wiadomości prywatnych, kary, zgłaszanie…
 
-## 📄 Rodzaje treści {#content}
+<Command name="/display staff" />
+
+Panele tylko dla zespołu: [DISCON](./discon.md), branie roli, dokumentacja, rozpoczęcie służby.
+
+| Miejsca | Darmowe | <PremiumTag /> | Dodatkowo zarezerwowane |
+|---|---|---|---|
+| Panele publiczne | 2 | 4 | 1 na treść Więzienie |
+| Panele staffu | 1 | 4 | 1 na panel [DISCON](./discon.md) |
+
+Panel [captcha](./captcha.md) nie zajmuje miejsca.
+
+## <BotIcon name="Info" />Rodzaje treści {#content}
 
 Każdy panel publiczny może zawierać jedną lub kilka z następujących treści:
 
-- **Blokada wiadomości prywatnych**: informuje członków o stanie [blokady wiadomości prywatnych](./dm-lock.mdx). Pokazuje, czy wiadomości prywatne są zablokowane, i wyjaśnia, że wiadomości prywatne mogą wysyłać tylko znajomi, staff, boty i wcześniejsze kontakty.
-- **Więzienie**: wyświetla wiadomość dla członków w jail, informującą, że ich dostęp do serwera został ograniczony z powodu złamania zasad.
-- **Kary**: wyjaśnia członkom, jak sprawdzić historię własnych kar za pomocą komendy `/my-sanctions`.
-- **Zgłoszenie**: wyjaśnia członkom, jak zgłosić użytkownika lub wiadomość za pomocą komendy `/report` albo menu kontekstowego (prawy przycisk myszy).
+- **Blokada wiadomości prywatnych**: informuje członków o stanie [blokady wiadomości prywatnych](./dm-lock.mdx). Pokazuje, czy wiadomości prywatne są zablokowane, i wyjaśnia, że mogą je wysyłać tylko znajomi, zespół, boty i wcześniejsze kontakty.
+- **Więzienie**: pokazuje wiadomość dla członków w jailu, że ich dostęp do serwera został ograniczony, bo nie przestrzegali zasad.
+- **Kary**: pokazuje członkom, jak sprawdzić historię własnych kar komendą `/my-sanctions`.
+- **Zgłoszenie**: wyjaśnia członkom, jak zgłosić użytkownika lub wiadomość komendą `/report` albo z menu kontekstowego (prawy przycisk myszy).
 
-## ⚙️ Funkcje {#features}
+## <BotIcon name="Custom" />Funkcje {#features}
 
 Oprócz treści każdy panel publiczny może włączyć interaktywne funkcje:
 
-- **Tłumaczenie**: dodaje przycisk, który pozwala członkom przetłumaczyć panel na wszystkie języki obsługiwane przez Discord.
+- **Tłumaczenie**: dodaje przycisk, dzięki któremu członkowie mogą przetłumaczyć panel na wszystkie języki obsługiwane przez Discorda.
 - **Dostęp do kar**: dodaje przycisk „**Zobacz moje sankcje**”, dzięki któremu członkowie od razu sprawdzą swoje kary.
-- **Zgłoszenie**: dodaje przycisk „**Zgłoś członka**”, aby szybko zgłosić użytkownika.
+- **Zgłoszenie**: dodaje przycisk „**Zgłoś członka**” do szybkiego zgłoszenia użytkownika.
 
 ### Wyświetl bez kontenera {#plain}
 
@@ -49,22 +59,20 @@ Aby panel wtopił się w Twój kanał, bez ramki i kolorowego paska, zaznacz „
 
 {/* TODO: Dodać zrzut ekranu /display public */}
 
-## 📌 Zarezerwowane miejsca {#reserved-slot}
+## <BotIcon name="Pin" />Miejsca zarezerwowane {#reserved-slot}
 
 Niektórymi panelami zarządza ich moduł, a nie `/display`:
 
-- **Więzienie**: ostatnie miejsce publiczne jest zarezerwowane na treść Więzienie. Jego kanał ustawisz tylko w `/settings`, w zakładce „**Moderacja**”, „**Kary**”, a potem [Jail](./sanctions.mdx#jail) („**Edytuj kanał**”). Możesz za to dodawać do niego treści i funkcje z poziomu `/display public`.
-- **Captcha**: panel [captcha](./captcha.md) jest ustawiany i usuwany przez samą captchę (`/settings`, zakładka „**Dołączenia**”, „**Captcha**”). Nie można go utworzyć ani usunąć z poziomu `/display`.
+- **Więzienie**: ostatnie miejsce publiczne jest zarezerwowane na treść Więzienie. Jego kanał ustawisz tylko w <SettingsPath to={['Moderacja', 'Kary', 'Jail']} />, przez „**Edytuj kanał**” ([zobacz więzienie](./sanctions.mdx#jail)). Możesz za to dodawać do niego treści i funkcje z poziomu `/display public`.
+- **Captcha**: panel [captcha](./captcha.md) jest umieszczany i usuwany przez samo captcha (<SettingsPath to={['Dołączenia', 'Captcha']} />). Nie można go utworzyć ani usunąć z `/display`.
 - **DISCON**: panel [DISCON](./discon.md#panel) zajmuje zarezerwowane miejsce w `/display staff`. Jego kanał ustawisz tylko komendą `/discon`.
 
-## 🛡️ Panele staffu {#staff}
+## <BotIcon name="User" />Panele staffu {#staff}
 
-Komenda `/display staff` zarządza panelami przeznaczonymi dla Twojego zespołu, które publikuje się na kanałach tylko dla staffu.
+Komenda `/display staff` zarządza panelami dla Twojego zespołu, do publikowania na kanałach tylko dla staffu. Masz 1 miejsce, albo 4 z <PremiumTag />, plus miejsce [DISCON](./discon.md).
 
-Użyj komendy: ```/display staff```
-
-:::info
-**Limity paneli staffu:** 1 miejsce w wersji darmowej, 4 w wersji [premium](/pl/premium), plus 1 miejsce zarezerwowane na panel [DISCON](./discon.md).
+:::warning
+Przyciski paneli staffu nie sprawdzają uprawnień osoby, która klika: **kontrolą jest dostęp do kanału**. Publikuj je wyłącznie na kanałach tylko dla Twojego zespołu.
 :::
 
 ### Treści tylko dla staffu {#staff-content}
@@ -78,24 +86,32 @@ Każda treść staffu automatycznie dodaje do panelu swój przycisk:
 
 Funkcja **Tłumaczenie** jest dostępna także w panelach staffu.
 
-:::warning
-Przyciski paneli staffu nie sprawdzają uprawnień osoby, która klika: **kontrolą jest dostęp do kanału**. Publikuj je wyłącznie na kanałach tylko dla Twojego zespołu.
-:::
+## <BotIcon name="Refresh" />Aktualizacja paneli {#update}
 
-## 🔄 Aktualizacja paneli {#update}
+Gdy zmienisz język bota albo RaidProtect zaktualizuje treść paneli, wskaźnik pokazuje panele, które są nieaktualne. Wybierz wtedy „**Zaktualizuj**” w menu „...” ich miejsca.
 
-Gdy zmienisz język bota albo RaidProtect zaktualizuje treść paneli, wskaźnik oznaczy panele, które są nieaktualne. Wybierz wtedy „**Zaktualizuj**” w menu „...” jego miejsca, aby odświeżyć panel.
-
-## ✏️ Edycja lub usunięcie panelu {#edit}
+## <BotIcon name="Settings" />Edycja i usuwanie panelu {#edit}
 
 W menu `/display public` lub `/display staff` każde zajęte miejsce ma menu „...” do:
 
-- **Edytuj**: zmiana kanału, treści, funkcji lub [wyświetlania bez kontenera](#plain) panelu.
-- **Usuń**: usunięcie panelu z kanału i zwolnienie miejsca.
+- **Edytuj**: zmienia kanał, treść, funkcje albo [wyświetlanie bez kontenera](#plain) panelu.
+- **Usuń**: zdejmuje panel z kanału i zwalnia miejsce.
 
 Kanał zarezerwowanych miejsc (Więzienie, DISCON) zmienia się w ich module.
 
 ## Najczęstsze pytania {#faq}
+
+### Jak utworzyć panel informacyjny na Discordzie?
+
+Wpisz `/display public`, a potem wybierz kanał, treść i funkcje panelu. RaidProtect opublikuje go na tym kanale. Potrzebujesz uprawnienia **Zarządzaj serwerem**.
+
+### Jak usunąć ramkę i kolorowy pasek z panelu?
+
+Zaznacz „**Wyświetl bez kontenera**” podczas tworzenia lub edycji panelu. Ustawienie dotyczy tylko tego panelu.
+
+### Czy członkowie mogą czytać panel w swoim języku?
+
+Tak, jeśli włączysz funkcję **Tłumaczenie**. Przycisk pozwala im wtedy przetłumaczyć panel na wszystkie języki obsługiwane przez Discorda.
 
 ### Jaka jest różnica między `/display public` a `/display staff`?
 
@@ -103,7 +119,7 @@ Kanał zarezerwowanych miejsc (Więzienie, DISCON) zmienia się w ich module.
 
 ### Ile paneli mogę utworzyć?
 
-Publicznych: 2 panele w wersji darmowej, 4 w premium, plus miejsce Więzienie. Staffu: 1 panel w wersji darmowej, 4 w premium, plus miejsce DISCON.
+Publicznie: 2 panele w wersji darmowej, 4 w [Premium](/premium), plus miejsce Więzienie. Dla staffu: 1 panel w wersji darmowej, 4 w Premium, plus miejsce DISCON.
 
 ### Dlaczego nie mogę usunąć panelu captcha ani DISCON?
 

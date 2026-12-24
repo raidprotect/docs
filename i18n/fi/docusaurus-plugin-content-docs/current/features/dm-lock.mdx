@@ -1,42 +1,47 @@
 ---
-title: Yksityisviestien lukitus
-description: "RaidProtectin yksityisviestien lukitus estää pysyvästi Discord-palvelimeltasi lähtevät yksityisviestit ja suojaa roskaviesteiltä ja huijauksilta."
+title: "Estä yksityisviestit Discord-palvelimen jäsenten välillä"
+sidebar_label: Yksityisviestien lukitus
+description: "Estä yksityisviestit Discord-palvelimesi jäsenten välillä spämmin ja huijausten torjumiseksi ilman, että estoa tarvitsee uusia 24 tunnin välein."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-RaidProtectin **Yksityisviestien lukitus** -toiminto sulkee palvelimelta lähetettyjen yksityisviestien (YV) saannin pysyvästi. Se ylittää Discordin oman rajoituksen, joka sallii eston vain 24 tunniksi tietoturvatoiminnolla ”Keskeytä yksityisviestit”.
+Haitallinen tili, joka liittyy Discord-palvelimellesi, voi kirjoittaa yksityisviestin kaikille jäsenillesi moderaattoreidesi näkymättömissä. RaidProtectin **Yksityisviestien lukitus** estää nämä viestit. Discord tarjoaa tämän eston enintään 24 tunniksi; uusimme sen niin kauan kuin pidät sen käytössä.
 
-## 🚦 Käyttötapaukset ja suositukset {#recommendations}
+<DmLockMockup />
 
-- **Roskaviesteille tai häirinnälle alttiit palvelimet:** Yksityisviestien lukitusta suositellaan erityisesti julkisille tai suuren yleisön yhteisöille, joissa yksityisviestien väärinkäytön riski on suurempi.
-- **Tilapäiset tapahtumat tai herkät ajanjaksot:** Lanseerausten, tärkeiden tiedotteiden tai vilkkaiden jaksojen (esim. kilpailut, kampanjat) aikana yksityisviestien lukituksen käyttöönotto estää [kalastelu](/fi/learn/token-grabber)- ja huijausyritykset.
-- **Nuorta yleisöä palvelevat yhteisöt:** Palvelimilla, joilla on paljon alaikäisiä, yksityisviestien rajoittaminen voi parantaa turvallisuutta ja ehkäistä sopimatonta käytöstä.
-- **Jatkuva suojaus:** Automaation ansiosta ei synny haavoittuvaa hetkeä, joka johtuisi manuaalisen uusinnan unohtamisesta.
+<InBrief>
 
-## ❓ Yksityisviestien lukituksen toiminta {#working}
+- <BotIcon name="DmlockWhite" />**Mihin sitä käytetään:** estämään spämmääjiä ja huijareita kirjoittamasta jäsenillesi yksityisviestejä.
+- <BotIcon name="Settings" />**Mistä sen asetukset löytyvät:** <SettingsPath to={['Suojaus', 'Yksityisviestien lukitus']} /> tai komento `/dmlock`
 
-RaidProtect uusii yksityisviestien eston automaattisesti ennen sen päättymistä, joten suojaamatonta aikaa ei synny.
+</InBrief>
 
-:::info
-Viestejä voi edelleen lähettää ja vastaanottaa näiden kanssa:
-- omat ystävät
-- botit
-- tiimi
-:::
+## <BotIcon name="Alert" />Milloin yksityisviestit kannattaa sulkea? {#recommendations}
+
+- **Julkinen tai vilkas palvelin:** mitä enemmän jäseniä, sitä suurempi on yksityisviestien spämmin ja häirinnän riski.
+- **Herkkä ajanjakso:** lanseeraus, tärkeä ilmoitus, kilpailu tai kampanja houkuttelevat [tietojenkalastelu-](/learn/token-grabber) ja huijausyrityksiä.
+- **Nuori yhteisö:** palvelimella, jolla on paljon alaikäisiä, yksityisviestien rajoittaminen auttaa ehkäisemään sopimatonta käytöstä.
+
+## <BotIcon name="DmlockWhite" />Miten se toimii? {#working}
+
+RaidProtect käyttää Discordin tietoturvatoimintoa ”Keskeytä yksityisviestit”, joka on rajattu 24 tuntiin. Se uusii toiminnon ennen sen päättymistä: yksityisviestit eivät aukea välillä, vaikka kukaan ei muistaisi sitä.
+
+Jäsenesi voivat yhä lähettää yksityisviestejä:
+- ystävilleen;
+- ihmisille, joiden kanssa he ovat jo vaihtaneet viestejä;
+- boteille;
+- tiimille.
+
 :::warning
-Discordin yhteisötoiminnot ovat välttämättömiä yksityisviestien lukituksen toimivuudelle. [Seuraa oppaamme tarkistaaksesi, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md)
+Yksityisviestien lukitus vaatii Discordin yhteisötoiminnot. [Tarkista, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md)
 :::
 
-## 🚩 Yksityisviestien lukituksen asetukset {#config}
+## <BotIcon name="Settings" />Yksityisviestien sulkeminen {#config}
 
 1. Suorita [`/settings`-komento](../setup.md#settings).
 2. Avaa ”**Suojaus**”-välilehti.
@@ -47,22 +52,18 @@ Discordin yhteisötoiminnot ovat välttämättömiä yksityisviestien lukituksen
 
 ### /dmlock-komento {#dmlock}
 
-Voit käyttää myös komentoa: ```/dmlock```
+<Command name="/dmlock" />
 
-Se avaa näkymän ”**Suljettujen yksityisviestien asetukset**”, jossa on kytkin suojauksen ottamiseksi käyttöön tai poistamiseksi käytöstä. Jos jokin edellytys puuttuu (Yhteisö-tila tai ”**Hallinnoi palvelinta**” -oikeus), kehys kertoo siitä, ja ”**Päivitä**”-painikkeella voit tarkistaa uudelleen korjauksen jälkeen. Komento on varattu jäsenille, joilla on ”**Hallinnoi palvelinta**” -oikeus.
+Komento avaa ”**Suljettujen yksityisviestien asetukset**” -näkymän, jossa on kytkin suojauksen käyttöön ottamiseen tai poistamiseen. Jos jokin edellytys puuttuu (yhteisö tai oikeus ”**Hallinnoi palvelinta**”), ruutu kertoo siitä. Korjaa se ja napsauta sitten ”**Päivitä**” tarkistaaksesi uudelleen.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ /dmlock-info-komento {#info}
+## <BotIcon name="Info" />Jäsenten ohjeistaminen komennolla /dmlock-info {#info}
 
-`/dmlock-info`-komennolla voit kertoa jäsenille **yksityisviestien lukituksen** nykyisen tilan palvelimella. Se näyttää selkeän viestin, joka kertoo, onko rajoitus **käytössä** vai **pois käytöstä**, sekä opastavan selityksen sen tarkoituksesta.
+<Command name="/dmlock-info" />
 
-**Tavoite:**
-- Selittää, miksi yksityisviestejä rajoitetaan (roskaviestien, huijausten ja kalastelun torjunta).
-- Vähentää uusien jäsenten hämmennystä ja toistuvia kysymyksiä.
-- Muistuttaa ehdoista, joilla yksityisviestejä voi jatkaa (ystävät, tiimi, botit, aiemmat yhteyshenkilöt).
+Uusi jäsen, joka ei saa lähetettyä yksityisviestiä, saattaa kysyä syytä tiimiltäsi. Tämä komento vastaa hänelle: se näyttää, onko yksityisviestit suljettu vai auki palvelimella, miksi (spämmi, huijaukset, tietojenkalastelu) ja kenen kanssa hän voi yhä viestiä (ystävät, tiimi, botit, aiemmat yhteystiedot).
 
-**Esimerkkinäkymä**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Käytössä" default>
@@ -78,30 +79,38 @@ Se avaa näkymän ”**Suljettujen yksityisviestien asetukset**”, jossa on kyt
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Hyvät käytännöt
+### Hyvät käytännöt {#bonnes-pratiques}
 
-- Pyydä aktiivisia jäseniä käyttämään `/dmlock-info`-komentoa vastaamaan uusien jäsenten kysymyksiin.
-- Näytä se säännöllisesti tai kiinnitä se tervetulokanaviisi.
-- Yhdistä se sääntöihisi tai tiedotteisiisi muistuttaaksesi palvelimen roskaviestikäytännöstä.
+- Pyydä aktiivisia jäseniä käyttämään komentoa `/dmlock-info` uusien kysymyksiin vastaamiseksi.
+- Näytä viesti säännöllisesti tai kiinnitä se tervetulokanaviisi.
+- Liitä se sääntöihisi tai ilmoituksiisi muistuttamaan palvelimen spämminvastaisesta käytännöstä.
 
 ## Usein kysytyt kysymykset {#faq}
 
-### Mistä yksityisviestien lukituksen saa käyttöön?
+### Miten estän Discord-palvelimen jäseniä lähettämästä toisilleen yksityisviestejä?
+
+Ota Yksityisviestien lukitus käyttöön komennolla `/dmlock`. Toisilleen tuntemattomien jäsenten väliset yksityisviestit estetään; ystävät, aiemmat yhteystiedot, botit ja tiimi voivat yhä kirjoittaa.
+
+### Mistä otan Yksityisviestien lukituksen käyttöön?
 
 `/settings`-komennon Suojaus-välilehdeltä napsauttamalla ”Muokkaa” kohdan ”Yksityisviestien lukitus” vieressä ja valitsemalla ”Sulje palvelimen yksityisviestit”. `/dmlock`-komento avaa myös oman näkymänsä.
 
-### Miksi en voi ottaa yksityisviestien lukitusta käyttöön?
+### Miksi en voi ottaa Yksityisviestien lukitusta käyttöön?
 
 Jokin edellytys puuttuu: Discordin Yhteisö-tilan täytyy olla käytössä palvelimellasi, ja RaidProtectilla täytyy olla ”Hallinnoi palvelinta” -oikeus.
 
 ### Kuinka kauan yksityisviestit pysyvät suljettuina?
 
-Niin kauan kuin suojaus on käytössä. Discord rajoittaa tietoturvatoimintonsa 24 tuntiin, ja me uusimme sen automaattisesti, kunnes poistat yksityisviestien lukituksen käytöstä.
+Niin kauan kuin suojaus on käytössä. Discord rajaa tietoturvatoimintonsa 24 tuntiin, ja uusimme sen automaattisesti, kunnes poistat Yksityisviestien lukituksen käytöstä.
 
-### Voivatko jäsenet edelleen kirjoittaa toisilleen yksityisviestejä?
+### Voivatko jäsenet yhä kirjoittaa toisilleen yksityisviestejä?
 
 Kyllä, jos he ovat ystäviä tai ovat jo keskustelleet. Botit ja tiimi voivat myös aina lähettää yksityisviestejä.
 
-### Ottaako DISCON yksityisviestien lukituksen käyttöön?
+### Voiko yksityisviestit sulkea vain raidin ajaksi?
+
+Kyllä, Auto RaidModen valinnalla [Sulje yksityisviestit](./raid-mode.md#close-dm). Yksityisviestit suljetaan, kun raid-tila aktivoituu, ja ne palaavat aiempaan asetukseensa lopussa. Se toimii vain toiminnolla ”**Estä kutsut**”.
+
+### Aktivoiko DISCON Yksityisviestien lukituksen?
 
 Kyllä, [DISCONin](./discon.md) tasosta 3 alkaen. Kun taso laskee, poistamme lukituksen käytöstä vain, jos DISCON oli ottanut sen käyttöön.

@@ -1,6 +1,7 @@
 ---
-title: Uzamčení kanálů
-description: "Příkaz /lock v RaidProtectu v okamžiku uzamkne kanál a zabrání odesílání zpráv, dočasně nebo do odemčení."
+title: "Uzamčení kanálu na Discordu: /lock a /unlock"
+sidebar_label: Uzamčení kanálů
+description: "Uzamkněte kanál Discordu nebo celou kategorii příkazem /lock: nikdo v něm nenapíše na zvolenou dobu nebo do /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,67 +9,86 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : zatím skryto */}
 
-Občas je potřeba kanál dočasně uzamknout, aby do něj uživatelé nemohli posílat zprávy. S příkazem pro uzamčení je to hračka!
+Hádka graduje, spam, oznámení, které má zůstat vidět? Příkazem `/lock` uzamknete kanál na Discordu: členové ho stále přečtou, ale nic do něj nenapíšou. Otevře se příkazem `/unlock` nebo sám po zvolené době.
 
-## 🔒 Uzamknout kanál {#lock}
+<InBrief>
 
-Použijte příkaz: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**K čemu to je:** zabránit členům psát do kanálu nebo kategorie, než se situace uklidní.
+- <BotIcon name="Time" />**Ve výchozím stavu:** kanál zůstane uzamčený do `/unlock`, pokud nezadáte dobu.
+- <BotIcon name="SupportsCommand" />**Příkazy:** `/lock` a `/unlock`
 
-Tento příkaz odebere roli **@everyone** v daném kanálu oprávnění posílat zprávy a posílat zprávy ve vláknech, takže tam nemůže psát žádný uživatel.
+</InBrief>
 
-- Nahraďte `[#channel]` zmínkou nebo [ID](../guides/id.mdx) kanálu, který chcete uzamknout. Bez kanálu uzamkneme ten, ve kterém příkaz zadáváte. Přijímají se textové kanály, kanály oznámení, hlasové kanály, fóra, mediální kanály, pódia a kategorie. Vlákna ne.
-- Nahraďte `[reason]` důvodem, proč je kanál uzamčený (např. *úklid chatu*, *důležité oznámení* apod.).
-- Přidejte `--silent`, pokud se v kanálu nemá nic oznamovat: potvrzení dostanete jen vy.
+## <BotIcon name="Locking" />Uzamknutí kanálu {#lock}
 
-:::info
-Jeden kanál lze uzamknout jen jednou za 10 minut.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect odebere roli `@everyone` oprávnění posílat zprávy v kanálu i v jeho vláknech.
+
+- **`[#channel]`**: zmínka nebo [ID](../guides/id.mdx) kanálu. Bez kanálu uzamkneme ten, ve kterém příkaz zadáte.
+- **`[duration]`**: po uplynutí této doby se kanál [odemkne sám](#lock-duration).
+- **`[reason]`**: proč je kanál uzamčený (*úklid chatu*, *důležité oznámení*…).
+- **`--silent`**: v kanálu se nic neohlásí, potvrzení dostanete jen vy.
+
+Příkaz funguje pro textové kanály, kanály oznámení, hlasové kanály, fóra, média, přednáškové kanály a kategorie, ne však pro vlákna. Stejný kanál lze uzamknout jen jednou za 10 minut.
+
+:::warning
+`/lock` působí jen na `@everyone`. Pokud role, kterou má každý, má v kanálu výslovné oprávnění psát, její členové budou moct dál diskutovat: toto oprávnění jí odeberte.
+
+U rolí vašeho týmu je naopak toto oprávnění užitečné: tým smí psát i během `/lock`. [Audit](./audit.md) ho už nehlásí jako nadbytečné.
 :::
-
-### Uzamknout kategorii {#lock-category}
-
-Uzamčení kategorie uzamkne najednou i všechny její viditelné kanály (kromě vláken) a `/unlock` na kategorii je odemkne společně. Kanál, který je už uzavřený pro psaní (pravidla, oznámení), zůstane tak, jak je, při uzamčení i odemčení. Když dočasné uzamčení kategorie vyprší, jediný řádek logu uvede kategorii a počet odemčených kanálů.
 
 ### Dočasné uzamčení {#lock-duration}
 
-Parametr `[duration]` umožňuje **kanál po uvedené době automaticky odemknout** (např. `15m`, `1h`, `2d`). Hodí se pro rychlé zklidnění, aniž byste museli myslet na ruční odemčení kanálu. Doba je omezena na maximální délku sankce.
+Přidejte `[dobu]`, například `15m`, `1h` nebo `2d`, a RaidProtect **kanál odemkne automaticky**. Nemusíte na to myslet. Doba nesmí přesáhnout maximální dobu sankce.
 
-## 🔓 Odemknout kanál {#unlock}
+### Uzamknout kategorii {#lock-category}
 
-Použijte příkaz: ```/unlock [#channel] [reason] [--silent]```
+Zadejte místo kanálu kategorii: všechny její viditelné kanály (kromě vláken) se uzamknou najednou a `/unlock` na kategorii je odemkne společně.
 
-Tento příkaz vrátí roli **@everyone** oprávnění posílat zprávy do stavu před uzamčením, takže tam uživatelé mohou opět psát. Nahraďte `[reason]` důvodem, proč je kanál odemčený (např. *diskuze znovu otevřena*, *oznámení skončilo* apod.). S `--silent` se v kanálu nic neoznamuje.
+Kanál, do kterého se už nedá psát (pravidla, oznámení), zůstane při uzamčení i odemčení beze změny. Když dočasné uzamčení kategorie vyprší, jediný řádek v logu uvede kategorii a počet odemčených kanálů.
 
-:::warning
-Aby uzamčení fungovalo správně, žádná role otevřená všem nesmí mít v tomto kanálu výslovné oprávnění psát. Jinak budou moci členové s těmito rolemi dál chatovat. Výjimky nastavené pro role vašeho týmu naopak prospívají: nechávají týmu slovo během `/lock` a [audit](./audit.md) je už nehlásí jako nadbytečné.
-:::
-:::info
-Příkazy `lock` a `unlock` lze [použít s prefixem](../guides/prefix.md). Vyžadují oprávnění „**Spravovat zprávy**“. RaidProtect potřebuje k úpravě oprávnění kanálu oprávnění „**Spravovat kanály**“ a „**Spravovat role**“.
-:::
+## <BotIcon name="Key" />Odemknutí kanálu {#unlock}
 
-## ✏️ Nastavení zámku {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Můžete zvolit, zda se uzamčené kanály přejmenují se zámkem: `/lock` pak přejmenuje kanál na `🔒-nazev-kanalu` a `/unlock` předponu odebere. Stav kanálu tak vidíte přímo v seznamu kanálů. Tato možnost je ve výchozím stavu **vypnutá**.
+RaidProtect vrátí roli `@everyone` oprávnění posílat zprávy tak, jak byla před uzamčením. Můžete uvést `[reason]` (*diskuse znovu otevřena*, *oznámení skončilo*…). S `--silent` se v kanálu nic neohlásí.
 
-Zapnutí nebo vypnutí zámku:
+`/lock` a `/unlock` lze používat i [s prefixem](../guides/prefix.md). K úpravě oprávnění kanálu potřebuje RaidProtect „**Spravovat kanály**“ a „**Spravovat role**“.
+
+## <BotIcon name="Settings" />Zámek v názvu kanálu {#config}
+
+S touto volbou `/lock` přejmenuje kanál na `🔒-název-kanálu` a `/unlock` zámek odstraní. Členové vidí stav kanálu přímo v seznamu. Ve výchozím stavu je **vypnutá**.
+
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Nástroje**“.
-3. Klikněte na „**Zapnout**“ (nebo „**Vypnout**“) vedle položky „**Uzamčení kanálu**“. Tlačítko funguje jako přepínač, stačí jedno kliknutí.
+3. Klikněte na „**Zapnout**“ (nebo „**Vypnout**“) vedle položky „**Uzamčení kanálu**“.
 
 <Settings start="home:utilities" />
 
-:::info
 Přejmenování vyžaduje oprávnění „**Spravovat kanály**“.
-:::
 
 ## Časté otázky {#faq}
 
-### Lze uzamknout jiný kanál než ten, ve kterém se nacházím?
+### Jak uzamknout kanál na Discordu?
+
+Napište `/lock` do kanálu, který chcete zavřít, nebo `/lock #kanál` z jiného kanálu. Členové do něj nemohou psát, dokud nezadáte `/unlock`. Potřebujete oprávnění „**Spravovat zprávy**“.
+
+### Jak uzamknout kanál na Discordu dočasně?
+
+Přidejte k příkazu dobu, například `/lock #obecné 1h`. RaidProtect kanál na konci sám odemkne.
+
+### Dá se uzamknout jiný kanál než ten, ve kterém jsem?
 
 Ano, uveďte kanál jako první argument: `/lock #obecné 30m Probíhá raid`.
 
-### Proč mohou někteří členové v uzamčeném kanálu stále psát?
+### Jak uzamknout více kanálů najednou?
 
-Uzamčení odebírá slovo jen roli @everyone. Role, která má v tomto kanálu výslovné oprávnění psát, si ho ponechá.
+Dejte je do jedné kategorie a uzamkněte kategorii příkazem `/lock`: všechny její viditelné kanály se uzamknou najednou. Chcete-li při útoku umlčet celý server, nastavte raději [DISCON](./discon.md) na úroveň 1.
+
+### Proč někteří členové v uzamčeném kanálu stále píšou?
+
+Uzamčení odebírá slovo jen roli `@everyone`. Role, která má v tomto kanálu výslovné oprávnění psát, si ho ponechá.
 
 ### Jak přidat zámek do názvu uzamčených kanálů?
 

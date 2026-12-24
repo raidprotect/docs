@@ -6,13 +6,13 @@ import concept from "./concept.module.css";
 
 /* Mockup animée du parcours d'ouverture de la vue de modération :
  * 1. Dans #général, le curseur fait un clic droit sur le message d'Arthur,
- *    passe par Applications et choisit "Ouvrir ModView" (icône RaidProtect).
+ *    passe par Applications et choisit "Ouvrir Modview" (icône RaidProtect).
  * 2. La ModView s'ouvre en réponse éphémère sous le message : identité, infos
  *    compte, note, dernières sanctions et menu de sanction rapide.
  * 3. Après quelques secondes la boucle repart. Statique si mouvement réduit.
  *
  * Phases : 0 repos, 1 curseur vers le message, 2 clic droit, 3 vers
- * Applications, 4 vers "Ouvrir ModView", 5 clic, 6 ModView affichée. */
+ * Applications, 4 vers "Ouvrir Modview", 5 clic, 6 ModView affichée. */
 const PHASE_DURATIONS = [1600, 800, 1100, 900, 700, 300, 6000];
 
 /* Position du curseur (pointe) par phase, relative à la scène. */
@@ -21,7 +21,7 @@ const CURSOR_POS: Array<[number, number]> = [
   [160, 36], // 1 sur le message
   [160, 36], // 2 clic droit
   [150, 140], // 3 vers Applications
-  [340, 146], // 4 vers "Ouvrir ModView"
+  [340, 146], // 4 vers "Ouvrir Modview"
   [340, 146], // 5 clic
   [400, 200], // 6 ModView ouverte
 ];
@@ -165,10 +165,12 @@ export default function ModerationMockup({ animate = true }: { animate?: boolean
                 custom_id: "modview-sanction",
                 placeholder: translate({ id: "mockup.modview.sanctionPlaceholder", message: "Sanctionner l'utilisateur" }),
                 options: [
-                  { label: "Warn", value: "warn", emoji: { name: "/img/icons/SanctionsWARN.svg" } },
-                  { label: "Timeout", value: "timeout", emoji: { name: "/img/icons/SanctionsTIMEOUT.svg" } },
-                  { label: "Kick", value: "kick", emoji: { name: "/img/icons/SanctionsKICK.svg" } },
-                  { label: "Ban", value: "ban", emoji: { name: "/img/icons/SanctionsBAN.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Bannissement", message: "Bannissement" }), value: "ban", emoji: { name: "/img/icons/SanctionsBAN.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Softban", message: "Softban" }), value: "softban", emoji: { name: "/img/icons/SanctionsSOFTBAN.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Emprisonnement", message: "Emprisonnement" }), value: "jail", emoji: { name: "/img/icons/SanctionsJAIL.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Expulsion", message: "Expulsion" }), value: "kick", emoji: { name: "/img/icons/SanctionsKICK.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Timeout", message: "Timeout" }), value: "timeout", emoji: { name: "/img/icons/SanctionsTIMEOUT.svg" } },
+                  { label: translate({ id: "mockup.v2.sanction.Avertissement", message: "Avertissement" }), value: "warn", emoji: { name: "/img/icons/SanctionsWARN.svg" } },
                 ],
               },
             ],
@@ -240,7 +242,7 @@ export default function ModerationMockup({ animate = true }: { animate?: boolean
           <div className={concept.ctxSub} style={{ top: 125, left: 288 }}>
             <div className={`${concept.ctxItem} ${concept.ctxItemApp} ${subItemHover ? concept.ctxItemHover : ""}`}>
               <img className={concept.ctxAppIcon} src="/img/logo.png" alt="" loading="lazy" />
-              {translate({ id: "mockup.modview.ctxOpen", message: "Ouvrir ModView" })}
+              {translate({ id: "mockup.modview.ctxOpen", message: "Ouvrir Modview" })}
             </div>
           </div>
         )}

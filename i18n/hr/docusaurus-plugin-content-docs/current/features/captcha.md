@@ -1,44 +1,49 @@
 ---
-title: Captcha (provjera)
-description: "RaidProtectova captcha blokira selfbotove i raidove: svaki novi član mora dokazati da je čovjek prije nego što pristupi vašem Discord poslužitelju."
+title: "Captcha za Discord: provjera novih članova"
+sidebar_label: Captcha (provjera)
+description: "Dodajte captchu na ulaz svog Discord poslužitelja: svaki novi član dokazuje da je čovjek, a raidovi i selfbotovi ostaju vani."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raidovi](/learn/discord-raid) i [selfbotovi](/learn/self-bot) na vaš Discord poslužitelj dovode automatske račune. RaidProtectova **captcha** zaustavlja ih na ulazu: svaki novi član mora riješiti malu zagonetku prije pristupa vašim kanalima. Neobavezna je, a vi birate kada je nametnuti: pri svakom dolasku, samo tijekom raida ili i za sumnjive račune.
+
 <CaptchaMockup />
 
-RaidProtectova **captcha** traži od svakog novog člana da riješi malu zagonetku prije pristupa vašem Discord poslužitelju, čime blokira [selfbotove](/hr/learn/self-bot) i [raidove](/hr/learn/discord-raid) filtriranjem računa koji nisu ljudski.
+<InBrief>
 
-To je jedna od najpopularnijih značajki RaidProtecta, a ostaje potpuno neobavezna. Vi birate kada će se primjenjivati: pri svakom dolasku, samo tijekom raida ili i za sumnjive račune.
+- <BotIcon name="CaptchaWhite" />**Čemu služi:** propušta ljude i blokira automatske račune prije njihove prve poruke.
+- <BotIcon name="Time" />**Prema zadanim postavkama:** nakon uključivanja primjenjuje se pri svakom dolasku, s 3 pokušaja i 30 sekundi za rješavanje zagonetke.
+- <BotIcon name="Settings" />**Gdje se postavlja:** <SettingsPath to={['Dolasci', 'Captcha']} />
 
-:::tip Zašto captcha?
-Raid se gotovo uvijek temelji na jednokratnim računima, izrađenima serijski, koji se svi pridružuju u nekoliko sekundi. Čovjek riješi malu zagonetku bez napora, a skripta u tome ne uspijeva ili se otkrije. Captcha zato zaustavlja te račune **prije** nego što napišu i jednu poruku.
-:::
+</InBrief>
 
-## ❓ Kako captcha funkcionira {#working}
+## <BotIcon name="CaptchaWhite" />Kako radi captcha? {#working}
 
-Captcha se temelji na ulozi **@Neprovjereno** i kanalu **#provjera**. Kad se korisnik pridruži vašem poslužitelju:
-- **Čekanje:** dajemo mu ulogu **@Neprovjereno**, koja mu ograničava pristup samo na kanal **#provjera**. U njemu ga se spomene, a zatim se spominjanje briše: tako pronalazi kanal.
-- **Zadatak:** u kanalu klikne gumb „**Provjeri**“ na poruci „**Sustav provjere**“ i rješava zagonetku u [RaidProtect Activityju](#activity), bez napuštanja Discorda. Ako ste odabrali [tipkovnicu u Discordu](#keypad), umjesto toga upisuje kod prikazan na slici.
-- **Uspjeh:** uloga **@Neprovjereno** se uklanja i član pristupa poslužitelju. Njegove [automatske uloge](./onboarding.md#autorole) i [poruka dobrodošlice](./onboarding.md#welcome-message) šalju se u tom trenutku.
-- **Neuspjeh:** kad iskoristi sve pokušaje, izbacuje se, stavlja u jail ili blokira na nekoliko minuta prije nego što može ponovno pokušati, ovisno o vašoj postavci. Svaki krug iskorištenih pokušaja bilježi se na članu, čak i ako napusti poslužitelj (također nakon jednog neuspjelog pokušaja): [drugi neuspjeh unutar 24 h](#lock) zaključava captchu na 24 h.
-- **Zapisnici:** svaki dolazak bilježi se u kanalu zapisnika s datumom izrade računa, a bilježe se i uspjesi, neuspjesi i istekla vremena. Zapisnik uspjeha navodi položeni zadatak („**Zagonetka Activityja**“, „**Tipkovnica u Discordu**“ ili „**Upisani kod**“) i utrošeno vrijeme.
-- **Dijagnostika:** RaidProtect sam otkriva probleme s dopuštenjima, s vidljivošću kanala u Discordovu [Onboardingu](../guides/onboarding.md) i curenja uloge **@Neprovjereno** te predlaže njihovo ispravljanje.
+Raid se gotovo uvijek temelji na jednokratnim računima, izrađenima u nizu, koji se svi pridružuju u nekoliko sekundi. Čovjek bez truda rješava malu zagonetku; skripta ne uspijeva ili se otkrije. Captcha stoga zaustavlja te račune **prije** nego što napišu i jednu poruku.
 
-Poruka „**Sustav provjere**“ ostaje na mjestu za sve pridošlice: jedna poruka, uvijek ista, a nitko ne može pisati u **#provjera**. Njezin gumb „**Translate**“ prevodi je na jezik člana. Ako se poruka izbriše, RaidProtect je sam ponovno objavljuje pri sljedećem dolasku, pri otvaranju zaslona Captcha ili naredbom `/display`.
+Temelji se na ulozi **@Neprovjereni** i kanalu **#provjera**. Kad se korisnik pridruži vašem poslužitelju:
 
-:::info
-**Zadano nema izbacivanja.** Nova captcha ne izbacuje članove koji je ne riješe: ostaju na poslužitelju, bez pristupa, dok se ne provjere. Možete postaviti [rok prije izbacivanja](#timeout).
-:::
+1. **Čeka na ulazu.** Dodjeljujemo mu ulogu **@Neprovjereni**, koja mu ograničava pristup samo na kanal **#provjera**. Ondje se spominje, a spominjanje se zatim briše: tako ponovno pronalazi kanal.
+2. **Prolazi provjeru.** Klikne gumb „**Provjeri**“ na poruci „**Sustav provjere**“ i rješava zagonetku u [RaidProtect Activityju](#activity), ne napuštajući Discord. Ako ste odabrali [tipkovnicu u Discordu](#keypad), umjesto toga upisuje kod prikazan na slici.
+3. **Ako uspije, ulazi.** Uloga **@Neprovjereni** se uklanja i član pristupa poslužitelju. Tada dobiva svoje [automatske uloge](./onboarding.md#autorole) i [poruku dobrodošlice](./onboarding.md#welcome-message).
+4. **Ako iscrpi pokušaje, sankcionira se.** Prema [vašoj postavci](#difficulty) izbacuje se, stavlja u jail ili blokira na nekoliko minuta prije ponovnog pokušaja. [Drugi neuspjeh u manje od 24 h](#lock) zaključava captchu na 24 h.
+
+**Član koji ne pokuša captchu prema zadanim postavkama se ne izbacuje.** Ostaje na poslužitelju, bez pristupa, do provjere. Možete postaviti [rok prije izbacivanja](#timeout).
+
+**Poruka „Sustav provjere“** ista je za sve pridošlice, a u **#provjera** nitko ne može pisati. Njezin gumb „**Translate**“ prevodi je na jezik člana. Ako se poruka izbriše, RaidProtect je sam ponovno objavljuje pri sljedećem dolasku, pri otvaranju zaslona Captcha ili naredbom `/display`.
+
+**U zapisnicima** se bilježi svaki dolazak s datumom izrade računa, kao i uspjesi, neuspjesi i istekli rokovi. Zapisnik uspjeha navodi položenu provjeru („**Zagonetka Activityja**“, „**Tipkovnica u Discordu**“ ili „**Upisani kod**“) i utrošeno vrijeme.
+
 :::warning
-**Upravljanje dopuštenjima:** dopuštenja uloge **@Neprovjereno** RaidProtect postavlja automatski. Ulogu i kanal možete preimenovati, ali ih nemojte brisati. RaidProtectu su potrebna dopuštenja `KICK_MEMBERS` i `MANAGE_ROLES` te mora biti smješten iznad uloge **@Neprovjereno**.
+RaidProtect sam postavlja dopuštenja uloge **@Neprovjereni**. Ulogu i kanal možete preimenovati, ali ih nemojte brisati. RaidProtectu su potrebna dopuštenja `KICK_MEMBERS` i `MANAGE_ROLES` te mora biti postavljen iznad uloge **@Neprovjereni**.
 :::
 
 ### Zagonetka u Activityju {#activity}
 
-Gumb „**Provjeri**“ otvara **RaidProtect Activity**: član rješava malu zagonetku izravno u Discordu, na računalu i na mobitelu, u bojama vašeg poslužitelja i s poveznicama na kanale iz vašeg [Onboardinga](../guides/onboarding.md). Na [Premium](/hr/premium) poslužitelju koji ima ikonu ona se prikazuje umjesto RaidProtectova loga. Nakon provjere član ondje otkriva svoju [karticu dobrodošlice](./onboarding.md#welcome-message).
+Gumb „**Provjeri**“ otvara **RaidProtect Activity**: član rješava malu zagonetku izravno u Discordu, na računalu i na mobitelu, u bojama vašeg poslužitelja i s poveznicama na kanale iz vašeg [Onboardinga](../guides/onboarding.md). Na [Premium](/premium) poslužitelju koji ima ikonu ona se prikazuje umjesto RaidProtectova loga. Nakon provjere član ondje otkriva svoju [karticu dobrodošlice](./onboarding.md#welcome-message).
 
 Activity nasumično bira jedan od svoja dva zadatka, među onima označenima u [Težini](#difficulty):
 
@@ -56,7 +61,6 @@ Tijekom raida ili za člana koji je upravo pogriješio Activity može poslužiti
 - **Pregled vašeg tima:** u slučaju sumnje član ostaje blokiran na ulazu, bez odbrojavanja roka, a vaš tim dobiva automatsko izvješće captche. Ono stiže u kanal [prijava](./reports.md), a ako ga nema, u [zapisnike captche](#logs), a ako ni njih nema, u zapisnike poslužitelja. Kad se izvješće preuzme, nudi „**Pusti unutra**“, „**Poveži s drugim članom**“ (uz [Identity Update](#activity-alts)) i „**Odbij**“, što primjenjuje vašu radnju za neuspjeh captche (izbacivanje, jail ili blokiranje): izbornik sankcija ondje se ne prikazuje.
 - **Jail nakon iscrpljenih pokušaja:** taj jail nema trajanje i također otvara izvješće za pregled. „**Pusti unutra**“ ukida jail i potvrđuje člana; u protivnom ga sankcionirajte.
 - **Odbijena privola:** ako se prikazuje korak [privole](#consent), a član odbije provjeru svog uređaja, na njega se primjenjuje radnja za neuspjeh kao nakon iscrpljenih pokušaja (izbacivanje, jail ili blokiranje).
-- **Brisanje podataka:** član može zatražiti brisanje svojih podataka o provjeri na [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Tada ponovno prolazi captchu, a njegove sankcije ostaju.
 
 </details>
 
@@ -66,7 +70,7 @@ Na nekim se uređajima Activity ne pokreće. Nakon nekoliko sekundi član tada d
 
 ### Tipkovnica u Discordu {#keypad}
 
-Neki članovi oklijevaju otvoriti Activity jer ga smatraju prijevarom. Možete im umjesto toga ponuditi captchu koja ostaje u potpunosti u Discordu: u izborniku „**Stanje**“ odaberite „**Tipkovnica u Discordu (ne preporučuje se)**“.
+Neki članovi oklijevaju otvoriti Activity jer ga smatraju prijevarom. Možete im umjesto toga ponuditi kod za upisivanje na tipkovnici, u Discordovoj poruci: u izborniku „**[Stanje](#display-mode)**“ odaberite „**Tipkovnica u Discordu (ne preporučuje se)**“.
 
 - Gumb „**Provjeri**“ šalje članu, u privremenoj poruci, sliku s kodom od 5 znakova (znamenke i slova od A do F) i tipkovnicu s 16 tipki, izmiješanih pri svakoj captchi. „**Obriši**“ poništava unos.
 - Kod se ocjenjuje čim je potpun. Pogrešan kod košta jedan pokušaj, s [istim pokušajima i istom radnjom za neuspjeh](#difficulty) kao zagonetka.
@@ -83,7 +87,7 @@ Prelazak s Activityja na tipkovnicu, ili obrnuto, ostavlja poruku captche na mje
 
 RaidProtect ne dohvaća IP adresu članova koji prolaze captchu, a Activity je sam prikazuje članu.
 
-- **Provjera uređaja:** kako bi otkrio automate i dvostruke račune, Activity provjerava uređaj člana. Ono što bilježimo služi za prepoznavanje već viđenog uređaja, a ne za saznanje tko ga koristi. Korak koji obavještava člana i traži njegovu privolu postavlja se u [privoli](#consent).
+Kako bi otkrio automate i dupli račune, Activity provjerava uređaj člana. Ono što bilježimo služi za prepoznavanje već viđenog uređaja, a ne za saznanje tko ga koristi. Korak koji obavještava člana i traži njegov pristanak postavlja se u [privoli](#consent).
 
 <details>
 <summary>Što RaidProtect bilježi, a što ne</summary>
@@ -93,7 +97,9 @@ RaidProtect ne dohvaća IP adresu članova koji prolaze captchu, a Activity je s
 
 </details>
 
-Član može zatražiti brisanje svojih podataka o provjeri na [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Kako biste razumjeli različite načine provjere članova, pročitajte naš članak o [captchi i provjeri na Discordu](/hr/learn/captcha-discord).
+Član može zatražiti brisanje svojih podataka o provjeri na [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Tada ponovno prolazi captchu, a njegove sankcije ostaju.
+
+Za razumijevanje različitih načina provjere članova pročitajte naš članak o [captchi i provjeri na Discordu](/learn/captcha-discord).
 
 ### Dupli računi koje otkriva captcha <span className="badge-experiment">Eksperiment</span> {#activity-alts}
 
@@ -112,25 +118,25 @@ Prikazuju vam se samo računi vašeg poslužitelja: o drugim se poslužiteljima 
 
 <ExperimentCard title="Identity Update">
 
-Otkrivanje duplih računa dio je **Identity Updatea**, koji je u eksperimentu: još nije dostupan na svim poslužiteljima.
+**Identity Update** je eksperiment samo za <PremiumTag /> servere.
 
 </ExperimentCard>
 
-## 🚪 Kako postaviti captchu? {#config}
-
-Postavljanje captche jednostavno je i brzo.
+## <BotIcon name="Settings" />Kako postaviti captchu? {#config}
 
 1. Izvršite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Dolasci**“.
 3. Kliknite „**Podesi**“ pokraj „**Captcha**“.
 4. Odaberite kanal u kojem će se captche rješavati ili upotrijebite gumb „**Stvori jedan za mene**“.
-5. Kliknite „**Uključi**“. Uloga **@Neprovjereno** se izrađuje, a njezina se dopuštenja postavljaju u svim kanalima.
+5. Kliknite „**Uključi**“. Uloga **@Neprovjereni** se izrađuje, a njezina se dopuštenja postavljaju u svim kanalima.
 
-Captcha se pokreće s pokretanjem **Uvijek**, s 3 pokušaja, 30 sekundi za rješavanje zagonetke i bez roka prije izbacivanja. Zatim svaku postavku podešavate na zaslonu Captcha, a sljedeći odjeljci prate njegov redoslijed, od vrha prema dnu.
+Captcha počinje s pokretanjem **Uvijek**, s 3 pokušaja, 30 sekundi za rješavanje zagonetke i bez roka prije izbacivanja. Zatim svaku postavku mijenjate na istom zaslonu. Odjeljci u nastavku prate ga odozgo prema dolje.
 
 <Settings start="captcha" />
 
 ### Stanje {#display-mode}
+
+<SettingsPath to={['Dolasci', 'Captcha', 'Stanje']} />
 
 Izbornik „**Stanje**“ uključuje ili isključuje captchu:
 
@@ -147,6 +153,8 @@ Da bi captcha bila nenametljiva izvan raidova, radije postavite njezino [pokreta
 
 ### Pokretanje {#trigger}
 
+<SettingsPath to={['Dolasci', 'Captcha', 'Pokretanje']} />
+
 Izbornik „**Pokretanje**“ određuje kada pridošlice prolaze captchu:
 
 | Pokretanje | Kada se captcha primjenjuje |
@@ -162,11 +170,13 @@ Uz **Automatsko** captcha se tijekom raida nameće samo ako je [Auto RaidMode](.
 ### Kanal i uloga {#channel}
 
 - **Kanal za provjeru:** gumb „**Uredi**“ mijenja kanal u kojem se objavljuje poruka „**Sustav provjere**“. Ondje se prikazuje ikona upozorenja kad kanal ima problem, vidi [upozorenja zaslona](#alerts). Isti zaslon bira i kanal za [zapisnike captche](#logs).
-- **Uloga članova na provjeri:** uloga **@Neprovjereno**, izrađena pri uključivanju. Ne mijenja se sa zaslona, ali je možete preimenovati u postavkama poslužitelja.
+- **Uloga članova na provjeri:** uloga **@Neprovjereni**, izrađena pri uključivanju. Ne mijenja se sa zaslona, ali je možete preimenovati u postavkama poslužitelja.
 
 ### Težina {#difficulty}
 
-Redak „**Težina**“ sažima ove postavke. Kliknite „**Uredi**“ pokraj njega da ih promijenite u prozoru.
+<SettingsPath to={['Dolasci', 'Captcha', 'Težina']} />
+
+Kliknite „**Izmijeni**“ pokraj retka „**Težina**“, koji sažima te postavke, da ih promijenite u prozoru.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Redak „**Težina**“ sažima ove postavke. Kliknite „**Uredi**“ pokraj nj
 | „**Vrijeme rješavanja**“ | Isključeno, 15, 30 ili 45 sekundi, 1, 2, 3 ili 5 minuta: vrijeme dano za rješavanje zagonetke, računa se od prvog zadatka | 30 sekundi |
 | „**Ponuđeni zadaci**“ | „**Zagonetka**“ (povlačenje dijela na njegovo mjesto) i „**Spoji točkice**“, barem jedan: svaki novi zadatak nasumično se bira među označenima. Samo uz Activity | Oba |
 
-:::info
-Odabir „**Pokušaji iscrpljeni: jail**“ stavlja člana u [jail](./sanctions.mdx#jail) umjesto da ga izbaci. Za to je potrebna uloga Jail postavljena na kartici „**Moderacija**“ > „**Sankcije**“. Odabir „**Pokušaji iscrpljeni: blokiraj 10 min**“ ostavlja člana na poslužitelju: čeka 10 minuta, a zatim počinje ispočetka s novim pokušajima.
-:::
+Kad se pokušaji iscrpe:
 
-:::note
-Bez obzira na odabranu radnju, drugi krug iskorištenih pokušaja unutar 24 h zaključava captchu na 24 h: vidi [zaključavanje od 24 h](#lock).
-:::
+- „**Pokušaji iscrpljeni: izbaci**“ izbacuje člana s poslužitelja.
+- „**Pokušaji iscrpljeni: jail**“ stavlja člana u [jail](./sanctions.mdx#jail). Za to je potrebna uloga Jail, postavljena na kartici „**Moderacija**“ > „**Sankcije**“.
+- „**Pokušaji iscrpljeni: blokiraj 10 min**“ drži člana na poslužitelju: čeka 10 minuta, a zatim počinje ispočetka s novim pokušajima.
+
+U sva tri slučaja drugi ciklus iscrpljenih pokušaja u manje od 24 h aktivira [zaključavanje od 24 h](#lock).
 
 :::tip Primjer postavki
 Za zajednički poslužitelj otvoren svima zadržite pokretanje **Uvijek**, 3 pokušaja i 30 sekundi, uz „**Pokušaji iscrpljeni: blokiraj 10 min**“: pravi član koji pogriješi brzo ponovno pokušava, dok skripta gubi vrijeme. Za zatvoreniji poslužitelj, na koji se uglavnom ulazi preko pozivnice, radije odaberite pokretanje **Automatsko**: captcha se nameće samo tijekom raida ili visokog upozorenja DISCON-a, ovisno o [Auto RaidModeu](./raid-mode.md#action).
@@ -191,9 +201,11 @@ Za zajednički poslužitelj otvoren svima zadržite pokretanje **Uvijek**, 3 pok
 
 ### Podsjetnik neprovjerenima <span className="badge-premium">Premium</span> {#reminder}
 
-Član koji nije riješio captchu često je zaboravi. Uz [Premium](/hr/premium) RaidProtect ga podsjeća: u odabrane dane spominje ulogu **@Neprovjereno** u kanalu captche, a zatim njegovu poruku briše jednu do dvije sekunde poslije. Svaki član koji je nije riješio dobiva obavijest koja ga vraća na captchu, a da kanal ne zadrži nikakav trag.
+<PremiumCard only compact>
 
-Kliknite „**Podsjetnik**“, pokraj retka „**Podsjetnik neprovjerenima**“, da ga postavite u prozoru:
+Član koji nije riješio captchu često je zaboravi. RaidProtect ga podsjeća: odabranim danima spominje ulogu **@Neprovjereni** u kanalu captche, a zatim izbriše poruku nakon jedne do dvije sekunde. Svaki član koji je nije riješio dobiva obavijest koja ga vraća na captchu, a kanal ne zadržava nikakav trag.
+
+U <SettingsPath to={['Dolasci', 'Captcha', 'Podsjetnik neprovjerenima']} /> kliknite „**Podsjetnik**“ da ga postavite u prozoru:
 
 | Postavka | Vrijednosti |
 |---|---|
@@ -201,11 +213,13 @@ Kliknite „**Podsjetnik**“, pokraj retka „**Podsjetnik neprovjerenima**“,
 | „**Termin, u vremenskoj zoni poslužitelja**“ | raspon od 3 sata, od „**Između 0 h i 3 h**“ do „**Između 21 h i 0 h**“ |
 | „**Osim ovih dana**“ | dani u tjednu kad se podsjetnik ne šalje, na primjer vikendom |
 
-Vrijeme slanja mijenja se svaki dan unutar termina, prema [vremenskoj zoni poslužitelja](./transparency.md#recap-schedule). Ništa se ne šalje ako nijedan član nema ulogu **@Neprovjereno**. Ako RaidProtect ne može pisati u kanal captche, redak „**Podsjetnik neprovjerenima**“ prikazuje upozorenje i navodi dopuštenja koja nedostaju.
+Vrijeme slanja mijenja se svaki dan unutar termina, prema [vremenskoj zoni poslužitelja](./transparency.md#recap-schedule). Ništa se ne šalje ako nijedan član nema ulogu **@Neprovjereni**. Ako RaidProtect ne može pisati u kanal captche, redak „**Podsjetnik neprovjerenima**“ prikazuje upozorenje i navodi dopuštenja koja nedostaju.
+
+</PremiumCard>
 
 ### Zaključavanje od 24 h pri drugom neuspjehu {#lock}
 
-Svaki krug iskorištenih pokušaja bilježi se na članu, čak i ako nakon toga napusti poslužitelj; broji se i član koji ode nakon jednog neuspjelog pokušaja. **Drugi neuspjeh unutar 24 h** zaključava captchu na 24 h: član više ne može pokušati ponovno, čak ni napuštanjem poslužitelja i povratkom.
+Svaki ciklus iscrpljenih pokušaja bilježi se na članu, čak i ako poslije napusti poslužitelj; računa se i član koji ode nakon neuspjelog pokušaja. **Drugi neuspjeh u manje od 24 h** zaključava captchu na 24 h: član više ne može pokušati ponovno, čak ni ako napusti pa se vrati na poslužitelj.
 
 - Uz radnju „**Blokiraj**“ blokada se produljuje do kraja zaključavanja, a zapisnik neuspjeha to navodi.
 - Uspješno prolaženje captche briše zaključavanje.
@@ -213,17 +227,19 @@ Svaki krug iskorištenih pokušaja bilježi se na članu, čak i ako nakon toga 
 
 ### Rok prije izbacivanja {#timeout}
 
-Izbornik „**Rok prije izbacivanja**“ nudi „**Isključeno**“ (zadano), 5, 15 ili 30 minuta, 1 sat ili „**Prilagođenu vrijednost**“ od 30 sekundi do 1 sata, do 24 sata uz [Premium](/hr/premium). Rok se računa od dolaska člana: ako se ne provjeri na vrijeme, na njega se primjenjuje vaša radnja za neuspjeh (izbacivanje, jail ili blokiranje). Rok preživljava ponovno pokretanje bota.
+<SettingsPath to={['Dolasci', 'Captcha', 'Rok prije izbacivanja']} />
+
+Ovaj se rok računa od dolaska člana: ako se ne provjeri na vrijeme, na njega se primjenjuje vaša radnja za neuspjeh (izbacivanje, jail ili blokiranje). Rok se čuva čak i ako se bot ponovno pokrene.
+
+Odaberite „**Isključeno**“ (zadano), 5, 15 ili 30 minuta, 1 sat ili „**Prilagođenu vrijednost**“ od 30 sekundi do 1 sata, do 24 sata uz <PremiumTag />. Rok od 15 do 30 minuta daje pravom članu vremena da se vrati na Discord i prođe captchu, a uklanja račune koji se nikad neće vratiti.
 
 :::warning
 Dok je rok isključen, neprovjereni računi ostaju na poslužitelju i mogu pisati vašim članovima u privatnim porukama. Postavite rok ili zatvorite privatne poruke pomoću [Zatvaranja privatnih poruka](./dm-lock.mdx). Za rok dulji od 15 minuta zaslon vas također traži da uključite Zatvaranje privatnih poruka: tijekom cijelog tog roka neprovjereni računi ostaju na poslužitelju.
 :::
 
-:::tip Koji rok odabrati?
-Rok od 15 do 30 minuta daje pravom članu vremena da se vrati na Discord i prođe captchu, a istodobno uklanja račune koji se nikad neće vratiti.
-:::
-
 ### Privola za Activity {#consent}
+
+<SettingsPath to={['Dolasci', 'Captcha', "Privola za Activity"]} />
 
 Prije zagonetke Activity može prikazati korak koji obavještava člana o bilježenim podacima i traži njegovu privolu. Izbornik „**Privola za Activity**“ određuje kome se prikazuje:
 
@@ -236,19 +252,19 @@ Na člana koji odbije primjenjuje se vaša radnja za neuspjeh, kao nakon iscrplj
 
 ### Zapisnici {#logs}
 
-Ako je vaš poslužitelj popularan, zapisnici vezani uz captchu mogu zatrpati vaš glavni kanal zapisnika. Da ih pošaljete u drugi kanal, kliknite „**Uredi**“ pokraj kanala za provjeru, a zatim ispod tog kanala odaberite jedan u „**Zapisnici captche**“. Bez odabranog kanala idu u kanal zapisnika poslužitelja. Tu postavku nalazite i na kartici „**Alati**“ > „**Zapisnici RaidProtecta**“, u retku „**Captcha**“.
+Ako je vaš poslužitelj popularan, zapisnici captche mogu zatrpati vaš glavni kanal zapisnika. Da ih pošaljete u drugi kanal, otvorite <SettingsPath to={['Dolasci', 'Captcha', 'Kanal za provjeru']} />, kliknite „**Izmijeni**“, a zatim odaberite kanal u „**Zapisnici captche**“, ispod kanala za provjeru. Bez odabranog kanala idu u kanal zapisnika poslužitelja. Ovu postavku nalazite i na kartici „**Alati**“ > „**Zapisnici RaidProtecta**“, u retku „**Captcha**“.
 
 Kanal captche ne može primati zapisnike jer neprovjereni članovi imaju pristup njemu: RaidProtect odbija odabrati ga kao kanal zapisnika i odbija kanal koji prima zapisnike kao kanal captche.
 
 ### Upozorenja zaslona Captcha {#alerts}
 
-Zaslon Captcha prikazuje okvire kad nešto sprječava ispravan rad provjere:
+RaidProtect sam otkriva probleme s dopuštenjima, kanal za provjeru nevidljiv u Discordovu [onboardingu](../guides/onboarding.md) i propuštanja uloge **@Neprovjereni**. Zaslon Captcha ih prikazuje u okvirima i nudi njihov ispravak:
 
 <details>
 <summary>Četiri moguća upozorenja i kako ih riješiti</summary>
 
 - **Kanal nevidljiv pri dolasku:** kanal za provjeru nije ni u jednom zadanom kanalu Discordova Onboardinga. Kliknite „**Premjesti u** _kategoriju_“ ili „**Izradi novu kategoriju**“ da to ispravimo mi ili slijedite [vodič za Onboarding](../guides/onboarding.md).
-- **Curenja uloge @Neprovjereno:** uloge koje Discordov Onboarding daje istodobno s ulogom **@Neprovjereno** zaobilaze provjeru, uloga **@Neprovjereno** ima dopuštenja, **@everyone** ima dopuštenje `ADMINISTRATOR` ili kanali ostaju vidljivi članovima na provjeri (ili u jailu). Gumb „**Ispravi**“ zatvara dotične kanale. Ako je to namjerno, „**Označi kao u redu**“ drži upozorenje ugašenim, kao i iznimke [revizije](./audit.md#ignore).
+- **Curenja uloge @Neprovjereni:** uloge koje Discordov Onboarding daje istodobno s ulogom **@Neprovjereni** zaobilaze provjeru, uloga **@Neprovjereni** ima dopuštenja, `@everyone` ima dopuštenje `ADMINISTRATOR` ili kanali ostaju vidljivi članovima na provjeri (ili u jailu). Gumb „**Ispravi**“ zatvara dotične kanale. Ako je to namjerno, „**Označi kao u redu**“ drži upozorenje ugašenim, kao i iznimke [revizije](./audit.md#ignore).
 - **Razina provjere Visoka:** ta Discordova razina tjera na čekanje od 10 minuta prije pisanja. Captcha već filtrira ulaz: razina preporučena uz captchu je **Srednja**.
 - **Nedostajuća dopuštenja:** RaidProtectu su potrebna `KICK_MEMBERS` i `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Ništa se ne mora uključivati: član vašeg tima koji je već provjeren (vlasni
 
 Gumb „**Testiraj captchu**“, na vrhu zaslona Captcha, također otvara Activity na isti način (potrebno je isto dopuštenje), čak i prije odabira kanala za provjeru.
 
-## ✨ Dodatne značajke {#additional-features}
+## <BotIcon name="Role" />Dodjela uloge nakon captche {#autorole}
 
-### Automatska uloga {#autorole}
+<Anchor id="additional-features" />Kad je captcha aktivna, [automatske uloge](./onboarding.md#autorole) dodjeljuju se nakon njezina uspjeha. Postavljaju se u <SettingsPath to={['Dolasci', 'Automatske uloge']} />, a ne više u captchi. Možete odabrati više njih, a vaša je stara postavka ondje automatski preuzeta.
 
-Automatska uloga više se ne postavlja u captchi: pridružila se [Automatskim ulogama](./onboarding.md#autorole) na kartici „**Dolasci**“, koje prihvaćaju više uloga. Vaša je prijašnja postavka ondje automatski preuzeta. Kad je captcha aktivna, te se uloge dodjeljuju nakon uspješno riješene captche.
+Stavite ondje ulogu koja otvara vaše kanale. Ako su vaši kanali rezervirani za tu ulogu, neprovjereni račun ih ne vidi.
 
-:::tip Dajte ulogu člana nakon provjere
-U automatske uloge stavite onu koja otvara vaše kanale: dodjeljuje se tek nakon uspješne captche, pa račun koji nije provjeren ne vidi vaše kanale ako su rezervirani za tu ulogu.
-:::
+## <BotIcon name="User" />Vraćanje člana na captchu {#reverify}
 
-### Vraćanje člana na captchu {#reverify}
+Račun vam se čini sumnjivim nakon dolaska ili je ušao prije nego što ste uključili captchu? Vratite ga na captchu:
 
-Čini vam se da je neki račun sumnjiv nakon dolaska ili je provjeren prije nego što ste uključili captchu? Vratite ga na captchu:
+<Command name="/reverify (member) [reason]" />
 
-- naredbom ```/reverify (member) [reason]```;
-- ili desnim klikom na člana: **Aplikacije** → **Pošalji na captchu**.
+Možete i desnom tipkom miša kliknuti člana: **Aplikacije** → **Pošalji na captchu**.
 
-Član gubi svoje uloge, dobiva **@Neprovjereno** i ponovno prolazi provjeru kao pridošlica. Ako je uspješno prođe, njegove mu se uloge vraćaju. Ako ne uspije, primjenjuje se vaše pravilo za neuspjeh (izbacivanje, jail ili blokiranje), kao i [rok prije izbacivanja](#timeout). Vraćanje se bilježi u njegovu dosjeu kao sankcija „**Povratak na captchu**“.
+Član gubi svoje uloge, dobiva **@Neprovjereni** i ponovno prolazi provjeru kao pridošlica. Ako je uspješno prođe, njegove mu se uloge vraćaju. Ako ne uspije, primjenjuje se vaše pravilo za neuspjeh (izbacivanje, jail ili blokiranje), kao i [rok prije izbacivanja](#timeout). Vraćanje se bilježi u njegovu dosjeu kao sankcija „**Povratak na captchu**“.
 
-Potrebno je dopuštenje **Privremeno isključivanje članova**, a RaidProtectu su potrebna **Upravljanje ulogama** i **Izbacivanje članova**. Vraćanje se odbija za vlasnika poslužitelja, za člana čija je najviša uloga na razini vaše ili iznad nje, za člana koji je već na provjeri i za člana u jailu: najprije mu ukinite jail, jer bi mu uspješna captcha vratila pristup koji mu jail oduzima.
+RaidProtectu su potrebna dopuštenja **Upravljanje ulogama** i **Izbacivanje članova**. Vraćanje se odbija za:
 
-### Zaobilaženje captche {#bypass}
+- vlasnika poslužitelja;
+- člana čija je najviša uloga na razini vaše ili iznad nje;
+- člana koji je već na provjeri;
+- člana u jailu: najprije mu ukinite jail, inače bi ga uspješna captcha vratila u pristup koji jail oduzima.
 
-Upotrijebite naredbu: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Propuštanje člana bez captche {#bypass}
 
-Zamijenite `[user]` željenim [ID-om](../guides/id.mdx), a taj će korisnik imati 10 minuta da se pridruži poslužitelju bez potrebe za rješavanjem captche. Ako je korisnik već prisutan, captcha će se riješiti automatski. Naredbu možete upotrijebiti i bez navođenja korisnika kako biste vidjeli trenutačni popis korisnika koji zaobilaze captchu.
+Partner, gost ili moderator kojeg ste upravo zaposlili treba ući bez čekanja? Izuzmite ga od captche:
 
-:::tip Za koga je upotrijebiti?
-Za osobu od povjerenja koja mora ući bez čekanja: partnera, gosta, moderatora kojeg ste upravo zaposlili. Upozorite je da se pridruži u 10 minuta nakon naredbe.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha i anti-raid, zajedno je bolje {#raid}
+Zamijenite `[user]` njegovim [identifikatorom](../guides/id.mdx). Ima 10 minuta da se pridruži poslužitelju bez rješavanja captche: obavijestite ga. Ako je već prisutan, captcha se rješava automatski. Bez korisnika naredba prikazuje popis korisnika koji su trenutačno izuzeti.
+
+## <BotIcon name="AntiraidWhite" />Korištenje captche uz zaštitu od raidova {#raid}
 
 Captcha radi zajedno s ostalim zaštitama dolazaka:
 - **[Auto RaidMode](./raid-mode.md#action):** uz radnju „**Pošalji na captchu**“ pridošlice iz vala prolaze captchu umjesto da budu izbačene. Uz „**Captcha zamrznuta tijekom raida**“ čekaju iza captche i prolaze je nakon vala.
@@ -302,13 +318,33 @@ Captcha radi zajedno s ostalim zaštitama dolazaka:
 
 ## Često postavljana pitanja {#faq}
 
+### Kako staviti captchu na svoj Discord poslužitelj?
+
+Dodajte RaidProtect na svoj poslužitelj, zatim pokrenite `/settings`, otvorite karticu „**Dolasci**“ i kliknite „**Podesi**“ pokraj „**Captcha**“. Odaberite kanal za provjeru ili pustite RaidProtect da ga izradi, a zatim kliknite „**Uključi**“. Uloga **@Neprovjereni** i njezina dopuštenja izrađuju se umjesto vas.
+
+### Je li RaidProtectova captcha besplatna?
+
+Da. [Premium](/premium) dodaje opcije: [podsjetnik neprovjerenima](#reminder), [rok prije izbacivanja](#timeout) do 24 sata i ikonu vašeg poslužitelja u Activityju.
+
+### Zašto novi članovi ne vide kanal za provjeru?
+
+Provjerite je li kanal među zadanim kanalima Discordova onboardinga. Ako nije, zaslon Captcha prikazuje [upozorenje](#alerts) i nudi da ga premjesti u kategoriju ili izradi novu. Možete slijediti i [vodič za onboarding](../guides/onboarding.md).
+
+### Dohvaća li captcha IP adresu članova?
+
+Ne. Activity se otvara u Discordu i prolazi kroz njegov proxy, koji nam ne prosljeđuje IP adresu. Isto vrijedi i za provjeru u pregledniku. Vidi [Privatnost](#privacy).
+
+### Kako natjerati člana koji je već prisutan da prođe captchu?
+
+Upotrijebite `/reverify (user)` ili desni klik na člana pa **Aplikacije** → **Pošalji na captchu**. Gubi uloge za vrijeme provjere i vraća ih ako je uspješno prođe.
+
 ### Koliko vremena imamo za rješavanje captche?
 
-Član ima zadano 3 pokušaja (od 1 do 10) i zadano 30 sekundi za rješavanje zagonetke (može se isključiti, do 5 minuta), računajući od prvog zadatka. Zadano se ne primjenjuje nikakav rok izbacivanja, ali možete postaviti rok do 1 sata (24 sata uz [Premium](/hr/premium)).
+Član ima zadano 3 pokušaja (od 1 do 10) i zadano 30 sekundi za rješavanje zagonetke (može se isključiti, do 5 minuta), računajući od prvog zadatka. Zadano se ne primjenjuje nikakav rok izbacivanja, ali možete postaviti rok do 1 sata (24 sata uz [Premium](/premium)).
 
 ### Što se događa ako član ne prođe captchu?
 
-Kad iskoristi sve pokušaje, izbacuje se s poslužitelja ili, ako ste tako odabrali, stavlja u jail ili blokira na 10 minuta prije nego što može ponovno pokušati. Svaki iskorišteni krug bilježi se na članu, čak i ako napusti poslužitelj, nakon neuspjelog pokušaja kao i pri iscrpljivanju pokušaja: ako ne uspije i drugi put unutar 24 h, captcha se zaključava na 24 h i ne može pokušati ponovno, čak ni napuštanjem poslužitelja i povratkom. Uspjeh briše zaključavanje. Vidi [zaključavanje od 24 h](#lock).
+Kad iscrpi pokušaje, izbacuje se s poslužitelja ili se, ako ste tako odabrali, stavlja u jail ili blokira 10 minuta prije ponovnog pokušaja. Ako ne uspije i drugi put u manje od 24 h, captcha se zaključava 24 h i više ne može pokušati ponovno, čak ni ako napusti pa se vrati. Uspjeh briše zaključavanje. Vidi [zaključavanje od 24 h](#lock).
 
 ### Izbacuju li se neprovjereni članovi automatski?
 
@@ -334,6 +370,6 @@ Ne, captcha radi i bez zajednice. Ako je uključena, provjerite je li kanal za p
 
 Da, naredbom `/bypass captcha [user]`. Član ima 10 minuta da se pridruži bez rješavanja captche, a ako je već prisutan, captcha se rješava automatski.
 
-### Mogu li se uloga @Neprovjereno i kanal #provjera preimenovati?
+### Mogu li se uloga @Neprovjereni i kanal #provjera preimenovati?
 
 Da, možete ih slobodno preimenovati. Nemojte ih brisati, jer ih RaidProtect treba za rad captche i automatski im postavlja dopuštenja.

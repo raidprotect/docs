@@ -1,42 +1,47 @@
 ---
-title: Blocarea mesajelor private
-description: "Blocarea mesajelor private din RaidProtect blochează durabil mesajele private venite de pe serverul tău Discord, un scut împotriva spamului și a înșelăciunilor."
+title: "Blochează mesajele private între membrii unui server Discord"
+sidebar_label: Blocarea mesajelor private
+description: "Blochează mesajele private între membrii serverului tău Discord ca să oprești spamul și înșelătoriile, fără să reînnoiești blocarea la fiecare 24 de ore."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Funcția **Blocarea mesajelor private** din RaidProtect îți permite să închizi permanent accesul la mesajele private (MP) trimise de pe server, depășind astfel limitarea nativă din Discord, care permite acest blocaj doar timp de 24 de ore prin acțiunea de securitate „Pune mesajele private pe pauză”.
+Un cont rău intenționat care intră pe serverul tău Discord poate scrie în mesaj privat tuturor membrilor tăi, departe de ochii moderatorilor. **Blocarea mesajelor private** RaidProtect oprește aceste mesaje. Discord oferă această blocare pentru cel mult 24 de ore; noi o reînnoim cât timp o păstrezi activă.
 
-## 🚦 Cazuri de utilizare și recomandări {#recommendations}
+<DmLockMockup />
 
-- **Servere expuse la spam sau hărțuire:** Blocarea mesajelor private este recomandată mai ales comunităților publice sau cu audiență mare, unde riscurile de abuz prin mesaje private sunt mai mari.
-- **Evenimente temporare sau perioade sensibile:** La lansări, anunțuri importante sau perioade cu mulți vizitatori (de exemplu: concursuri, promoții), activarea blocării mesajelor private previne tentativele de [phishing](/ro/learn/token-grabber) sau de înșelăciune.
-- **Comunități cu public tânăr:** Pentru serverele cu mulți minori, limitarea mesajelor private poate întări securitatea și poate preveni comportamentele nepotrivite.
-- **Protecție continuă:** Datorită automatizării, nu există nicio fereastră de vulnerabilitate cauzată de uitarea reînnoirii manuale.
+<InBrief>
 
-## ❓ Cum funcționează Blocarea mesajelor private {#working}
+- <BotIcon name="DmlockWhite" />**La ce servește:** să împiedici spammerii și înșelătorii să scrie în mesaje private membrilor tăi.
+- <BotIcon name="Settings" />**Unde o reglezi:** <SettingsPath to={['Protecție', 'Blocarea mesajelor private']} /> sau comanda `/dmlock`
 
-RaidProtect reînnoiește automat blocarea mesajelor private înainte să expire, fără nicio perioadă de vulnerabilitate.
+</InBrief>
 
-:::info
-Rămâne posibil să trimiți și să primești mesaje cu:
-- prietenii tăi
-- boții
-- echipa
-:::
+## <BotIcon name="Alert" />Când să închizi mesajele private? {#recommendations}
+
+- **Server public sau foarte frecventat:** cu cât sunt mai mulți membri, cu atât riscul de spam și de hărțuire în mesaje private este mai mare.
+- **Perioadă sensibilă:** o lansare, un anunț important, un concurs sau o promoție atrag încercările de [phishing](/learn/token-grabber) și de înșelătorie.
+- **Comunitate tânără:** pe un server cu mulți minori, limitarea mesajelor private ajută la prevenirea comportamentelor nepotrivite.
+
+## <BotIcon name="DmlockWhite" />Cum funcționează? {#working}
+
+RaidProtect folosește acțiunea de securitate Discord „Pune mesajele private în pauză”, limitată la 24 de ore. O reînnoiește înainte să expire: mesajele private nu se redeschid niciodată între timp, chiar dacă nimeni nu se gândește la asta.
+
+Membrii tăi pot în continuare să schimbe mesaje private cu:
+- prietenii lor;
+- persoanele cu care au mai discutat;
+- boți;
+- staff.
+
 :::warning
-Funcțiile de comunitate ale Discord sunt indispensabile pentru buna funcționare a Blocării mesajelor private. [Urmează ghidul nostru pentru a verifica dacă Comunitatea este activată pe serverul tău.](../guides/community.md)
+Blocarea mesajelor private cere funcțiile de comunitate ale Discord. [Verifică dacă Comunitatea este activată pe serverul tău.](../guides/community.md)
 :::
 
-## 🚩 Configurarea Blocării mesajelor private {#config}
+## <BotIcon name="Settings" />Închide mesajele private {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Protecție**”.
@@ -47,22 +52,18 @@ Funcțiile de comunitate ale Discord sunt indispensabile pentru buna funcționar
 
 ### Comanda /dmlock {#dmlock}
 
-Poți folosi și comanda: ```/dmlock```
+<Command name="/dmlock" />
 
-Ea deschide ecranul „**Configurarea mesajelor private blocate**”, cu un comutator pentru a activa sau dezactiva protecția. Dacă lipsește o condiție prealabilă (modul Comunitate sau permisiunea „**Gestionează serverul**”), un chenar te anunță, iar butonul „**Reîmprospătează**” îți permite să verifici din nou după corectare. Comanda este rezervată membrilor care au permisiunea „**Gestionează serverul**”.
+Comanda deschide ecranul „**Configurarea mesajelor private blocate**”, cu un comutator ca să activezi sau să dezactivezi protecția. Dacă lipsește o condiție prealabilă (Comunitatea sau permisiunea „**Gestionează serverul**”), un chenar te anunță. Corectează-o, apoi apasă „**Reîmprospătează**” ca să verifici din nou.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Comanda /dmlock-info {#info}
+## <BotIcon name="Info" />Avertizează-ți membrii cu /dmlock-info {#info}
 
-Comanda `/dmlock-info` permite informarea membrilor despre starea actuală a **Blocării mesajelor private** pe server. Afișează un mesaj clar care arată dacă restricția este **activată** sau **dezactivată**, însoțit de o explicație pe înțelesul tuturor despre utilitatea ei.
+<Command name="/dmlock-info" />
 
-**Obiectiv:**
-- Să explice de ce mesajele private sunt limitate (lupta împotriva spamului, a înșelăciunilor, a phishingului).
-- Să reducă confuzia și întrebările repetate ale membrilor noi.
-- Să amintească condițiile pentru a continua să discutați în mesaje private (prieteni, echipă, boți, contacte anterioare).
+Un membru nou care nu reușește să trimită un mesaj privat riscă să întrebe de ce echipa ta. Această comandă îi răspunde: afișează dacă mesajele private sunt închise sau deschise pe server, de ce (spam, înșelătorii, phishing) și cu cine poate încă să vorbească (prieteni, staff, boți, contacte vechi).
 
-**Exemplu de afișare**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Activat" default>
@@ -78,13 +79,17 @@ Comanda `/dmlock-info` permite informarea membrilor despre starea actuală a **B
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Bune practici
+### Bune practici {#bonnes-pratiques}
 
-- Invită membrii activi să folosească `/dmlock-info` pentru a răspunde la întrebările membrilor noi.
-- Afișează-l regulat sau fixează-l în canalele tale de bun venit.
-- Combină-l cu regulile sau anunțurile tale pentru a reaminti politica anti-spam a serverului.
+- Invită membrii activi să folosească `/dmlock-info` ca să răspundă întrebărilor celor noi.
+- Afișează mesajul regulat sau fixează-l în canalele tale de întâmpinare.
+- Alătură-l regulilor sau anunțurilor tale ca să amintești politica anti-spam a serverului.
 
 ## Întrebări frecvente {#faq}
+
+### Cum împiedic membrii unui server Discord să-și trimită mesaje private?
+
+Activează Blocarea mesajelor private cu `/dmlock`. Mesajele private între membri care nu se cunosc sunt blocate; prietenii, contactele vechi, boții și staff-ul pot în continuare să scrie.
 
 ### Unde activez Blocarea mesajelor private?
 
@@ -94,13 +99,17 @@ Comanda `/dmlock-info` permite informarea membrilor despre starea actuală a **B
 
 Lipsește o condiție prealabilă: modul Comunitate din Discord trebuie să fie activat pe serverul tău, iar RaidProtect trebuie să aibă permisiunea „Gestionează serverul”.
 
-### Cât timp rămân blocate mesajele private?
+### Cât timp rămân mesajele private închise?
 
-Cât timp protecția este activă. Discord limitează acțiunea sa de securitate la 24 de ore, iar noi o reînnoim automat până când dezactivezi Blocarea mesajelor private.
+Cât timp protecția este activă. Discord limitează acțiunea sa de securitate la 24 de ore, iar noi o reînnoim automat până dezactivezi Blocarea mesajelor private.
 
 ### Pot membrii să-și mai scrie în mesaje private?
 
 Da, dacă sunt prieteni sau au mai discutat deja. Boții și echipa pot trimite oricând mesaje private.
+
+### Pot închide mesajele private doar în timpul unui raid?
+
+Da, cu opțiunea [Închide mesajele private](./raid-mode.md#close-dm) din Auto RaidMode. Mesajele private se închid când modul raid se activează și revin la setarea anterioară la final. Se aplică doar cu acțiunea „**Blochează invitațiile**”.
 
 ### Activează DISCON Blocarea mesajelor private?
 

@@ -1,19 +1,31 @@
 ---
-title: Ankomster och välkomst
-description: "RaidProtects välkomstfunktion hälsar nya medlemmar på din Discord-server välkomna, ger dem deras roller och filtrerar bort för nya konton."
+title: "Välkomstmeddelande på Discord och automatiska roller"
+sidebar_label: Ankomster och välkomst
+description: "Välkomna nya medlemmar på din Discord-server med ett meddelande och ett kort, ge dem en automatisk roll och filtrera nya konton."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtects **välkomstfunktion** tar hand om nya medlemmar på din Discord-server redan när de kommer: ett **välkomstmeddelande** med ett kort i deras namn, **automatiska roller** och en **minsta kontoålder** som håller borta konton som skapats för tillfället och ofta används vid [raider](/sv/learn/discord-raid). De tre inställningarna finns på fliken ”**Ankomster**” i `/settings`, bredvid [captchan](./captcha.md) och [Auto RaidMode](./raid-mode.md).
+En ny medlem på din Discord-server ska känna sig väntad och få rätt roll, utan att någon i teamet behöver ta hand om det. RaidProtect skickar ett **välkomstmeddelande** med ett kort i medlemmens namn och ger hen sina **automatiska roller**. Boten kontrollerar också tillagda **botar** och håller **konton som skapats för tillfället** borta, ofta använda vid [raider](/learn/discord-raid).
 
-## ❓ Hur fungerar det? {#working}
+<InBrief>
 
-När en användare går med i din server gäller [raidläget](./raid-mode.md#action), den [minsta kontoåldern](#minage) och därefter [captchan](./captcha.md) innan hen släpps in. När hen har släppts in får hen sina [automatiska roller](#autorole) och sitt [välkomstmeddelande](#welcome-message).
+- <BotIcon name="User" />**Vad den gör:** välkomnar varje ny medlem, ger rollerna och nekar för nya konton.
+- <BotIcon name="Time" />**Som standard:** inget välkomstmeddelande förrän du har valt en kanal.
+- <BotIcon name="Settings" />**Var den ställs in:** <SettingsPath to={['Ankomster']} />, bredvid [captchan](./captcha.md) och [Auto RaidMode](./raid-mode.md).
 
-## 👋 Välkomstmeddelande {#welcome-message}
+</InBrief>
 
-Välkomstmeddelandet skickas till den kanal du väljer när en medlem släpps in på servern. Det innehåller ett **välkomstkort** som skapas för varje medlem (hens avatar, ”Välkommen till” följt av serverns namn och hens medlemsnummer, utan att räkna botar), föregått av din text om du har skrivit en. För att känna igen botar behöver RaidProtect behörigheten **Hantera server**: utan den varnar välkomstmeddelandets skärm dig, och kortets nummer liksom `{server.human_count}` räknar då också botarna.
+## <BotIcon name="User" />Vad händer när en medlem kommer? {#working}
+
+RaidProtect kontrollerar först kontot och välkomnar sedan. Ett nekat konto får därför varken automatisk roll eller välkomstmeddelande.
+
+1. **Boten kontrollerar ankomsten.** [Raidläget](./raid-mode.md#action), [minsta kontoåldern](#minage) och därefter [captchan](./captcha.md) gäller, om de är aktiva.
+2. **Boten välkomnar medlemmen.** När medlemmen släppts in får hen sina [automatiska roller](#autorole) och sitt [välkomstmeddelande](#welcome-message).
+
+## <BotIcon name="ChannelText" />Välkomstmeddelande {#welcome-message}
+
+Välkomstmeddelandet skickas i den kanal du väljer när en medlem släpps in på servern. Det innehåller din text, om du har skrivit en, och ett **välkomstkort** som skapas för varje medlem: avataren, ”Välkommen till” följt av serverns namn, och medlemsnumret, utan att räkna botar.
 
 <Settings start="welcome" />
 
@@ -24,25 +36,25 @@ Välkomstmeddelandet skickas till den kanal du väljer när en medlem släpps in
 3. Klicka på ”**Konfigurera**” bredvid ”**Välkomstmeddelande**”.
 4. Under ”**Välkomstkanal**” väljer du den textkanal dit meddelandet ska skickas. När du väljer en kanal aktiveras meddelandet.
 
-Knappen ”**Ta bort kanalen**”, som visas under väljaren när en kanal är vald, tar bort den: meddelandet postas då inte längre offentligt, bara välkomstkortet i [captchans Activity](./captcha.md#activity) är kvar.
+Välkomstkanalen kan inte vara kanalen för captchan, jail, HoneyPot eller DISCON. Om kanalen raderas töms inställningen.
 
 Omkopplaren uppe till höger på skärmen aktiverar eller stänger av välkomstmeddelandet. En förhandsvisning av meddelandet visas under skärmen och uppdateras vid varje ändring.
 
+Knappen ”**Ta bort kanalen**”, som visas under väljaren när en kanal är vald, tar bort den: meddelandet postas då inte längre offentligt, bara välkomstkortet i [captchans Activity](./captcha.md#activity) är kvar.
+
 :::info
-Välkomstkanalen kan inte vara kanalen för captchan, jail, HoneyPot eller DISCON. Om kanalen raderas töms inställningen.
+För att känna igen botar behöver RaidProtect behörigheten **Hantera server**. Utan den varnar skärmen för välkomstmeddelandet dig, och kortets nummer liksom `{server.human_count}` räknar också botar.
 :::
 
 ### Text och variabler {#welcome-text}
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Välkomstmeddelande**”.
-4. Under ”**Meddelandets innehåll**” klickar du på ”**Text**”.
-5. Skriv ditt meddelande i ”**Meddelande 1**” (högst 400 tecken per meddelande) och bekräfta. Lämna alla fält tomma om du bara vill skicka kortet: meddelandet skickas då utan text, och kortet och [knapparna](#welcome-buttons) visas ensamma, utan färgfältet.
+<SettingsPath to={['Ankomster', 'Välkomstmeddelande', 'Meddelandets innehåll', 'Text']} />
+
+Skriv ditt meddelande i ”**Meddelande 1**” (högst 400 tecken per meddelande) och bekräfta. Lämna alla fält tomma för att bara skicka kortet: meddelandet skickas då utan text, och kortet och [knapparna](#welcome-buttons) visas ensamma, utan färgstapel.
 
 <SettingsModal name="welcomeText" />
 
-**Flera slumpmässigt valda meddelanden:** fyll också i ”**Meddelande 2**” för att variera välkomsten. Varje ny medlem får ett av de ifyllda meddelandena, slumpmässigt valt, och förhandsvisningen på skärmen visar det första. Du har 2 meddelanden i gratisversionen och 4 med [Premium](/sv/premium) (”**Meddelande 3 (Premium)**” och ”**Meddelande 4 (Premium)**”).
+**Flera slumpmässigt valda meddelanden:** fyll också i ”**Meddelande 2**” för att variera välkomsten. Varje ny medlem får ett av de ifyllda meddelandena, slumpmässigt valt, och förhandsvisningen på skärmen visar det första. Du har 2 meddelanden i gratisversionen och 4 med [Premium](/premium) (”**Meddelande 3 (Premium)**” och ”**Meddelande 4 (Premium)**”).
 
 Så länge du aldrig har ställt in någon text används standardtexten, ”Välkommen `{user.mention}` till **`{server.name}`**! 🎉”, på serverns språk. Du kan använda de här variablerna:
 
@@ -64,106 +76,124 @@ Så länge du aldrig har ställt in någon text används standardtexten, ”Väl
 
 ### Utseende {#welcome-look}
 
-Knappen ”**Utseende**” under ”**Meddelandets innehåll**” öppnar ett fönster med två inställningar:
+<SettingsPath to={['Ankomster', 'Välkomstmeddelande', 'Meddelandets innehåll', 'Utseende']} />
+
+Knappen ”**Utseende**” öppnar ett fönster med två inställningar:
 
 <SettingsModal name="welcomeLook" />
 
 | Inställning | Val |
 |---|---|
 | ”**Meddelandets format**” | ”**Embed**” *(standard)*: det klassiska formatet, texten och kortet i en embed. ”**Komponenter V2**”: texten, kortet och knapparna i ett enda block, med Discords nya layout. |
-| ”**Kortets bakgrund**” | ”**RaidProtect**” *(standard)*: RaidProtects toning. ”**Enfärgad ljus**” eller ”**Enfärgad mörk**”: en enfärgad bakgrund, utan toning. ”**Egen färg**” (**Premium**): valfri färg, med färgväljaren ”**Bakgrundsfärg (premium)**”. |
+| ”**Kortets bakgrund**” | ”**RaidProtect**” *(standard)*: RaidProtects toning. ”**Enfärgad ljus**” eller ”**Enfärgad mörk**”: en enfärgad bakgrund, utan toning. ”**Egen färg**” (<PremiumTag />): den färg du vill ha, med färgväljaren ”**Bakgrundsfärg (premium)**”. |
 
 Utan Premium sparas inte en egen färg, men dina andra val sparas.
 
 ### Alternativ {#welcome-mention}
 
+<SettingsPath to={['Ankomster', 'Välkomstmeddelande', 'Alternativ']} />
+
 Raden ”**Alternativ**” sammanfattar meddelandets alternativ. Klicka på ”**Ställ in**” för att ändra dem i ett fönster:
 
 <SettingsModal name="welcomeOptions" />
 
-- ”**Nämn medlemmen**”, ikryssad som standard: omnämnandet aviserar medlemmen när hens välkomstmeddelande postas. Det nämner bara nyanlända, aldrig @everyone eller roller.
-- ”**Ta bort välkomsten om medlemmen lämnar snabbt**”, inte ikryssad som standard: om medlemmen lämnar servern inom 30 minuter (24 timmar med [Premium](/sv/premium)) tas hens välkomstmeddelande bort. Många avhopp samtidigt, till exempel efter en raid, hanteras tillsammans.
+- ”**Nämn medlemmen**”, ikryssad som standard: omnämnandet aviserar medlemmen när hens välkomstmeddelande postas. Det nämner bara nyanlända, aldrig `@everyone` eller roller.
+- ”**Ta bort välkomsten om medlemmen lämnar snabbt**”, inte ikryssad som standard: om medlemmen lämnar servern inom 30 minuter (24 timmar med [Premium](/premium)) tas hens välkomstmeddelande bort. Många avhopp samtidigt, till exempel efter en raid, hanteras tillsammans.
 
 ### Knappar {#welcome-buttons}
 
-Du kan lägga till knappar under meddelandet som leder till en kanal på servern, till exempel ”Läs reglerna”.
+<SettingsPath to={['Ankomster', 'Välkomstmeddelande', 'Hantera knapparna']} />
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Välkomstmeddelande**”.
-4. Under ”**Hantera knapparna**” väljer du ”**Lägg till en knapp**”.
-5. Ge knappen ett namn, välj den kanal som ska länkas och, om du vill, en **emoji**: en vanlig emoji eller en emoji från den här servern (`<:namn:id>`, `:namn:` eller dess ID). En ogiltig emoji hindrar inte att knappen sparas: knappen skapas utan emoji.
+Du kan lägga till knappar under meddelandet som leder till en kanal på servern, till exempel ”Läs reglerna”. Välj ”**Lägg till en knapp**”, ge den ett namn och välj kanalen att länka till.
+
+Du kan också ge den en **emoji**: en standardemoji eller en emoji från den här servern (`<:namn:id>`, `:namn:` eller dess ID). En ogiltig emoji hindrar inte sparandet: knappen skapas utan emoji.
 
 Om du vill ändra eller ta bort en knapp väljer du den i samma lista.
 
 Om din server har en serverguide (Server Guide) med åtgärder erbjuder ”**Hantera knapparna**” också ”**Lägg till från serverguiden**” (”Hämtar åtgärderna från din serverguide”). Ett fönster, ”**Serverguidens knappar**”, listar guidens åtgärder: varje ikryssad åtgärd blir en knapp till sin kanal, med sin rubrik och sin emoji. En knapp som redan finns för samma kanal ersätts. Totalen håller sig inom gränsen nedan: går den över sparas ingenting och ett meddelande anger maxgränsen.
 
-**Gränser:** 2 knappar i gratisversionen, 4 knappar i [premium](/sv/premium)-versionen. Om Premium upphör visas bara de 2 första knapparna.
+**Gränser:** 2 knappar i gratisversionen, 4 knappar i [premium](/premium)-versionen. Om Premium upphör visas bara de 2 första knapparna.
 
 ### Färg <span className="badge-premium">Premium</span> {#welcome-color}
 
-Med [Premium](/sv/premium) klickar du på ”**Färg**” under ”**Meddelandets innehåll**” för att välja färgen på fältet till vänster om meddelandet: en RaidProtect-färg i listan eller valfri färg med färgväljaren ”**Egen färg**”. Om du ändrar den ersätter den färgen i listan. Om du inte väljer något använder meddelandet färgen på botens smeknamn om du har [anpassat](/sv/premium) den, annars standardfärgen. Välkomstkortet tonas i samma färg.
+<PremiumCard only compact>
+
+Ge välkomstmeddelandet din egen färg: fältet till vänster och kortet får samma nyans.
+
+Under ”**Meddelandets innehåll**” klickar du på ”**Färg**” och tar en färg i listan eller väljer din egen med ”**Egen färg**”.
+
+Om du inte väljer något får meddelandet färgen från din [anpassade bot](/premium), annars standardfärgen.
+
+</PremiumCard>
 
 ### Tillströmning och raider {#welcome-raid}
 
 - **Gruppering:** när många medlemmar kommer samtidigt grupperas ankomsterna så att kanalen inte översvämmas.
 - **Paus under en raid:** så länge RaidProtects [raidläge](./raid-mode.md) eller [Join lock](./join-lock.mdx) är aktivt skickas inget välkomstmeddelande.
 
-## 🏷️ Automatiska roller {#autorole}
+## <BotIcon name="Role" />Automatiska roller {#autorole}
 
 De automatiska rollerna ges till varje ny medlem direkt när hen kommer, eller efter att [captchan](./captcha.md) har klarats om den är aktiv. De ersätter captchans tidigare automatiska roll, vars inställning har tagits över automatiskt.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Automatiska roller**”.
-4. Välj en eller flera roller.
+<SettingsPath to={['Ankomster', 'Automatiska roller']} />
 
-Om du vill ta bort alla automatiska roller klickar du på ”**Återställ**”.
+Välj en eller flera roller. För att ta bort alla automatiska roller klickar du på ”**Återställ**”.
 
 <Settings start="autorole" />
 
-**Gränser:** 3 roller i gratisversionen, 10 roller i [premium](/sv/premium)-versionen.
+**Gränser:** 3 roller i gratisversionen, 10 roller i [premium](/premium)-versionen.
+
+**Välj roller utan behörigheter:** en roll som ges vid ankomsten bör inte ge någon makt. RaidProtect nekar:
+
+- roller som hanteras av en integration,
+- roller placerade över dess egen eller din,
+- roller som ger en modereringsbehörighet,
+- captchans overifierade roll.
+
+Boten varnar dig om en vald roll senare får behörigheter. När en vald roll har nekade behörigheter har felrutan en knapp ”**Ta bort dessa behörigheter**” (”**Åtgärda @roll**” om det finns flera roller) som tar bort dem åt dig. Villkoren är desamma som för [Tagg-rollen](./tag-role.md): behörigheten **Hantera roller**, en roll placerad högre och ingen behörighet som du inte själv har.
 
 :::warning
-Välj roller utan behörigheter: en roll som ges vid ankomsten bör inte ge någon makt. RaidProtect nekar roller som hanteras av en integration, roller som ligger över dess egen eller över din, roller som ger en modereringsbehörighet och captchans overifierade roll. Den varnar dig om en vald roll får behörigheter senare. När en vald roll har nekade behörigheter erbjuder felrutan en knapp ”**Ta bort dessa behörigheter**” (”**Åtgärda @roll**” om det finns flera roller) som tar bort dem åt dig, på samma villkor som för [Tagg-rollen](./tag-role.md): behörigheten **Hantera roller**, en roll som ligger högre och ingen behörighet som du inte själv har.
-:::
-:::info
 Om din server använder en annan bot för sin automatiska roll finns risk att den ger rollen före captchan. Ersätt den med RaidProtects automatiska roller.
 :::
 
-## 🤖 Botars ankomst {#bots}
+## <BotIcon name="Bots" />Botars ankomst {#bots}
 
-Det här är RaidProtects **antibot**: den kontrollerar de botar som går med i din server.
+RaidProtects **antibot** kontrollerar botar som går med i din server.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Botar**”.
+<SettingsPath to={['Ankomster', 'Botar']} />
 
-- **Botroller**: ges till varje bot direkt när den kommer, **i stället för** de [automatiska rollerna](#autorole). Om ingen roll är vald får botarna de automatiska rollerna. **Gränser:** 1 roll i gratisversionen, 15 med [Premium](/sv/premium).
-- **Kicka obehöriga botar**: varje bot som läggs till kickas, om den inte har [godkänts](#bypass-bot) innan. Avstängt som standard.
-- **Hantering av botars ankomst**: vem som kan aktivera eller avaktivera kicken och godkänna en bot med `/bypass bot`: ”**Bara ägaren**”, ”**Autentiserade administratörer**” (behörigheten Administratör och en öppen [Authentication Manager](./authentication-manager.mdx)-session på servern) eller ”**Administratörer**” (behörigheten Administratör räcker). Serverns ägare kan alltid, och bara hen ändrar den här inställningen. Standard: bara ägaren på servrar som redan hade RaidProtect, autentiserade administratörer på nya.
+- **Botroller:** ges till varje bot när den kommer, **i stället för** de [automatiska rollerna](#autorole). Utan vald roll får botarna de automatiska rollerna. **Gränser:** 1 roll i gratisversionen, 15 med [Premium](/premium).
+- **Kicka obehöriga botar:** varje tillagd bot kickas, om den inte [godkänts](#bypass-bot) i förväg. Inaktiverat som standard.
+- **Hantering av botars ankomst:** vem som kan aktivera eller inaktivera kickningen och godkänna en bot med `/bypass bot`.
 
-RaidProtect nekar roller som hanteras av en integration, roller som ligger över dess egen eller över din och roller som ger behörigheten **Administratör**. En roll med en modereringsbehörighet godkänns, med en varning: reservera den för betrodda botar.
+| Hantering av botars ankomst | Vem som kan göra det |
+|---|---|
+| ”**Bara ägaren**” | Serverns ägare. |
+| ”**Autentiserade administratörer**” | Medlemmar med behörigheten Administratör och en öppen [Authentication Manager](./authentication-manager.mdx)-session på servern. |
+| ”**Administratörer**” | Medlemmar med behörigheten Administratör, utan session. |
+
+Som standard är det bara ägaren på servrar som redan hade RaidProtect, och autentiserade administratörer på nya. Serverns ägare kan alltid göra det, och bara hen ändrar den här inställningen.
+
+För botroller nekar RaidProtect roller som hanteras av en integration, de som är placerade över dess egen eller din och de som ger behörigheten **Administratör**. En roll med en modereringsbehörighet accepteras, med en varning: reservera den för betrodda botar.
 
 ### Godkänna en bot {#bypass-bot}
 
-Använd kommandot: ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-Ersätt `[bot]` med den bot som ska godkännas: den kan gå med i servern **en gång**, inom 10 minuter, utan att kickas. Utan bot listar kommandot de botar som just nu är godkända. Varje godkännande noteras i dina loggar.
+Kommandot följer [hanteringen av botars ankomst](#bots): som standard måste du vara serverns ägare eller en autentiserad administratör. Ersätt `[bot]` med botten som ska godkännas: den kan gå med i servern **en gång**, inom 10 minuter, utan att kickas. Utan bot listar kommandot de botar som just nu är godkända. Varje godkännande noteras i dina loggar.
 
 :::info
 RaidProtect behöver behörigheten ”**Kicka medlemmar**” och en roll över botens för att kicka den. Annars anges det i loggen och botens stannar kvar.
 :::
 
-## 🎂 Minsta kontoålder {#minage}
+## <BotIcon name="Calendar" />Minsta kontoålder {#minage}
 
-För att stärka säkerheten kan du kräva en minsta ålder för nya medlemmars Discord-konton. Konton som skapats strax före en raid kommer inte in. Filtret gäller vid varje ankomst.
+Raider använder ofta konton som skapats precis innan. Kräv en minsta ålder för nya medlemmars Discord-konton: konton som är för nya kickas eller hålls tillbaka. Filtret gäller vid varje ankomst, inte bara under en raid.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Minsta kontoålder**”.
-4. Under ”**Minsta kontoålder**” väljer du 2 timmar, 12 timmar, 1 dag eller 2 dagar, eller ett ”**Eget värde**” (till exempel `0y 3d 1h`, högst 10 år).
-5. Under ”**Åtgärd**” väljer du vad som händer med för nya konton.
+<SettingsPath to={['Ankomster', 'Minsta kontoålder']} />
+
+1. Under ”**Minsta kontoålder**” väljer du 2 timmar, 12 timmar, 1 dag eller 2 dagar, eller ett ”**Eget värde**” (till exempel `0y 3d 1h`, högst 10 år).
+2. Under ”**Åtgärd**” väljer du vad som händer med konton som är för nya.
 
 Om du vill stänga av filtret klickar du på ”**Återställ**”. RaidProtect behöver behörigheten `KICK_MEMBERS`.
 
@@ -179,18 +209,40 @@ Om du vill stänga av filtret klickar du på ”**Återställ**”. RaidProtect 
 
 Kontot får ett DM med datumet då det får tillgång till servern. Kickningar, karantäner och bannlysningar noteras i loggkanalen.
 
-:::info
-- ”**Karantän tills kontot är gammalt nog**” kräver en Jail-roll, konfigurerad på fliken ”**Moderering**” > ”**Sanktioner**”. Utan den erbjuder RaidProtect dig att konfigurera den eller att falla tillbaka på ”**Banna tills kontot är gammalt nog**”: kontot lämnar servern och dess ban hävs automatiskt vid rätt datum.
+Två åtgärder kräver en annan inställning:
+
+- ”**Karantän tills kontot är gammalt nog**” kräver en Jail-roll, inställd under fliken ”**Moderering**” > ”**Sanktioner**”. Utan den erbjuder RaidProtect dig att ställa in den eller i stället välja ”**Banna tills kontot är gammalt nog**”: kontot lämnar servern och bannet hävs automatiskt vid rätt datum.
 - ”**Håll kvar vid ingången**” kräver en aktiv [captcha](./captcha.md).
-:::
 
-### 🎫 Kringgå minsta ålder {#bypass-minage}
+### Godkänn ett för nytt konto {#bypass-minage}
 
-Använd kommandot: ```/bypass minage [user]```
+<Command name="/bypass minage [user]" />
 
-Ersätt `[user]` med önskat [ID](../guides/id.mdx), så har användaren 10 minuter på sig att gå med i servern utan att blockeras av den ålder som krävs. Du kan också använda kommandot utan att ange någon användare för att se den aktuella listan över användare som får kringgå. Det hävar också karantänen för ett för nytt konto. `/unjail` hävar den inte: det anger vilket kommando som ska användas.
+Ersätt `[user]` med medlemmens [ID](../guides/id.mdx): hen har 10 minuter på sig att gå med i servern utan att stoppas av kravet på ålder. Utan användare visar kommandot listan över de användare som just nu är godkända.
+
+Kommandot häver också karantänen för ett för nytt konto. `/unjail` häver den inte: det anger vilket kommando som ska användas.
 
 ## Vanliga frågor {#faq}
+
+### Hur sätter jag ett välkomstmeddelande på Discord?
+
+Med RaidProtect kör du `/settings`, öppnar fliken ”**Ankomster**” och klickar på ”**Konfigurera**” bredvid ”**Välkomstmeddelande**”. Välj en kanal: meddelandet aktiveras, med en standardtext och ett kort i medlemmens namn. Därefter kan du ändra [texten](#welcome-text), [utseendet](#welcome-look) och [knapparna](#welcome-buttons).
+
+### Hur ger jag nya medlemmar en roll automatiskt på Discord?
+
+Öppna fliken ”**Ankomster**” i `/settings`, klicka på ”**Konfigurera**” bredvid ”**Automatiska roller**” och välj rollerna. Varje ny medlem får dem direkt när hen kommer, eller efter att [captchan](./captcha.md) klarats om den är aktiv.
+
+### Varför skickas inte välkomstmeddelandet?
+
+Kontrollera att omkopplaren är aktiverad och att en kanal är vald: om kanalen har raderats töms inställningen. Med captcha skickas meddelandet först när captchan är klarad. Det pausas också under en raid eller en [Join lock](./join-lock.mdx).
+
+### Hur hindrar jag att botar läggs till på en Discord-server?
+
+Aktivera ”**Kicka obehöriga botar**” i inställningarna för [botars ankomst](#bots): varje tillagd bot kickas, om du inte godkänt den i förväg med `/bypass bot [bot]`.
+
+### Är välkomstmeddelandet gratis?
+
+Ja, med kortet, 2 slumpmässigt valda meddelanden och 2 knappar. [Premium](/premium) ger 4 meddelanden och 4 knappar, och lägger till meddelandets färg och en egen färg för kortets bakgrund.
 
 ### När skickas välkomstmeddelandet?
 

@@ -1,45 +1,52 @@
 ---
-title: Zapnutí komunity
-description: "Zapněte komunitu Discordu na svém serveru a odemkněte bezpečnostní nastavení, která RaidProtect potřebuje: Uzavření soukromých zpráv, režim raidu a další."
+title: "Zapnutí komunity na serveru Discord"
+sidebar_label: Zapnutí komunity
+description: "Zapněte komunitu na svém Discord serveru ve čtyřech krocích a odemkněte uzavření soukromých zpráv a blokování pozvánek v RaidProtectu."
 ---
 
-Zapnutí komunity zpřístupní několik pokročilých bezpečnostních nastavení Discordu, která některé funkce RaidProtectu potřebují:
-- [Uzavření soukromých zpráv](../features/dm-lock.mdx) (**DM Lock**);
+Komunita je režim Discordu, který na vašem serveru odemyká další bezpečnostní nastavení. Některé ochrany RaidProtectu na něm závisejí. Tento návod ukazuje, jak ji zapnout.
+
+Komunita je nutná pro:
+- [Uzavření soukromých zpráv](../features/dm-lock.mdx);
 - [režim raidu](../features/raid-mode.md) a [Uzavření příchodů](../features/join-lock.mdx), **jen** s akcí během raidu „**Zablokovat pozvánky**“ (výchozí nastavení).
 
 [Captcha](../features/captcha.md) a ostatní akce režimu raidu („**Vyhazovat nově příchozí**“, „**Poslat na captchu**“, „**Captcha pozastavená během raidu**“) fungují i bez komunity.
 
-## 🚦 Předpoklady {#requirement}
+## <BotIcon name="ServerOwner" />Než začnete {#requirement}
 
-- Být administrátorem serveru Discord.
+Musíte být administrátorem serveru Discord.
 
-## 🚩 Zapnutí komunitních funkcí {#steps}
+## <BotIcon name="Succeed" />Zapnutí komunity {#steps}
 
-1. **Otevřete nastavení svého serveru**
-   - Klikněte na název serveru vlevo nahoře > „Nastavení serveru“.
+1. **Otevřete nastavení svého serveru.** Klikněte vlevo nahoře na název serveru a pak na „**Nastavení serveru**“.
 
-2. **Přejděte do sekce „Komunita“**
-   - V postranním panelu přejděte na záložku **Povolit komunitu** a klikněte na **Začít**.
+2. **Otevřete záložku „Povolit komunitu“** v postranním panelu a klikněte na „**Začít**“. Pokud se záložka jmenuje „**Přehled komunity**“, komunita je už zapnutá: nemusíte nic dělat.
 
-:::note
-Pokud je na vašem serveru komunita už zapnutá, bude se sekce jmenovat **Přehled komunity**.
-:::
+   ![Snímek obrazovky zapnutí komunity Discordu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Projděte průvodce zapnutím**
-   - Zapněte ověření e-mailem pro všechny členy.
-   - Zapněte filtr explicitního obsahu.
-   - Nastavte kanál s pravidly a kanál s oznámeními.
-   - Přijměte zásady pro komunitní servery.
+3. **Projděte průvodce Discordu**:
+   - zapněte ověření e-mailem pro všechny členy;
+   - zapněte filtr explicitního obsahu;
+   - vyberte kanál s pravidly a kanál s oznámeními;
+   - přijměte zásady pro komunitní servery.
 
-4. **Dokončete nastavení**
-   - Klikněte na „Dokončit nastavení“. Po dokončení zapnutí se na vašem serveru zobrazí odznak „Komunita“.
+4. **Klikněte na „Dokončit nastavení“.** Na vašem serveru se pak zobrazí odznak „Komunita“.
 
-![Snímek obrazovky zapnutí komunity Discordu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Zapnutí ochran RaidProtectu {#use}
 
-## 💡 Použití modulů DM Lock a režimu raidu po zapnutí {#use}
+Komunita je zapnutá? Nastavte teď ochrany, které ji potřebovaly, pomocí [příkazu `/settings`](../setup.md#settings):
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Pro [Uzavření soukromých zpráv](../features/dm-lock.mdx) otevřete záložku „**Ochrana**“ a klikněte na „**Upravit**“ vedle položky „**Uzavření soukromých zpráv**“.
-3. Pro [režim raidu](../features/raid-mode.md#config) otevřete záložku „**Příchody**“ a klikněte na „**Nastavit**“ vedle položky „**Auto RaidMode**“.
+- **[Uzavření soukromých zpráv](../features/dm-lock.mdx)**: <SettingsPath to={['Ochrana', 'Uzavření soukromých zpráv']} />, tlačítko „**Upravit**“.
+- **[Režim raidu](../features/raid-mode.md#config)**: <SettingsPath to={['Příchody', 'Auto RaidMode']} />, tlačítko „**Nastavit**“.
 
 Pokud vás rámeček vyzýval k zapnutí komunity, klikněte na „**Obnovit**“: po zapnutí komunity zmizí.
+
+## Často kladené otázky {#faq}
+
+### Zveřejní zapnutí komunity server Discord?
+
+Ne. Discord to uvádí na stránce zapnutí: komunita váš server nezviditelní ve vyhledávání v Objevování serverů.
+
+### Lze RaidProtect používat bez zapnutí komunity?
+
+Ano. [Captcha](../features/captcha.md) funguje bez ní a [režim raidu](../features/raid-mode.md#action) také, pokud zvolíte jinou akci než „**Zablokovat pozvánky**“. [Uzavření soukromých zpráv](../features/dm-lock.mdx) naopak komunitu vyžaduje vždy.

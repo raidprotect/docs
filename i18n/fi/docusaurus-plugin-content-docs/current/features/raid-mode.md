@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidProtectin RaidMode estää välittömästi massaliittymiset Discord-palvelimellasi ja käynnistyy automaattisesti heti, kun epäilyttävä aalto havaitaan."
+title: "Discordin raidinesto: suojaa palvelimesi raideilta"
+sidebar_label: RaidMode
+description: "RaidProtectin raidinesto tunnistaa tilien aallot Discord-palvelimellasi ja estää ne automaattisesti. Asetukset, komennot ja usein kysytyt kysymykset."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : vanhentunut versiosta 3.5.0 (näyttää poiston palvelimelta RaidModen ainoana toimintona) */}
+[Discord-raidi](/learn/discord-raid) on tilien aalto, joka liittyy palvelimellesi muutamassa sekunnissa spämmätäkseen tai häiritäkseen jäseniäsi. RaidProtectin **raidinesto** tunnistaa aallon ja pysäyttää sen itse, vaikka yksikään moderaattori ei olisi paikalla. Sinä valitset, mitä botti tekee saapuville: estää kutsut, poistaa heidät palvelimelta tai ohjaa heidät [captchaan](./captcha.md).
 
-## RaidMode {#raid-mode}
+<RaidModeMockup />
 
-RaidProtectin **RaidMode** on hätätoiminto, joka käsittelee uudet käyttäjät, jotka yrittävät liittyä palvelimellesi [epäilyttävän liittymisaallon](/fi/learn/discord-raid) aikana, enintään 24 tunnin ajan. Suojabottimme ottaa sen käyttöön itse heti, kun se havaitsee aallon, ja voit myös käynnistää sen käsin. Valitset itse, mitä saapujille tehdään: estetäänkö kutsut, poistetaanko heidät palvelimelta vai ohjataanko heidät [captchaan](./captcha.md). Jos haluat sulkea palvelimen pysyvästi uusilta jäseniltä, käytä [komentoa `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Miten RaidMode toimii? {#working}
+- <BotIcon name="AntiraidWhite" />**Mihin tämä on:** pysäyttää tilien massaliittyminen ja avata palvelin uudelleen, kun aalto on ohi.
+- <BotIcon name="Time" />**Oletus:** se käynnistyy 10 liittymisestä 10 sekunnissa ja kestää 5 minuuttia.
+- <BotIcon name="Settings" />**Mistä säädetään:** <SettingsPath to={['Saapuvat', 'Auto RaidMode']} />
 
-- **Havaitseminen:** **Auto RaidMode** ottaa RaidModen käyttöön, kun palvelimellesi liittyy liian monta käyttäjää yhtä aikaa. Oletuksena se laukeaa 10 liittymisestä 10 sekunnin aikana.
-- **Reagointi:** RaidModen aikana saapujia käsitellään valitsemasi [raidin aikaisen toiminnon](#action) mukaan. Myös tilit, jotka kuuluvat tilan käynnistäneeseen aaltoon, käsitellään: ne poistetaan palvelimelta tai ohjataan takaisin captchan taakse captcha-toiminnoilla.
-- **Päättyminen:** RaidMode sammuu itsestään [määritetyn keston](#duration) jälkeen, oletuksena 5 minuutin kuluttua.
-- **Lokit:** lokikanavalle lähetetään viesti jokaisesta käyttöönotosta ja käytöstä poistosta.
-- **Vastaanotto:** [tervetuloviesti](./onboarding.md#welcome-message) vaikenee aallon ajaksi, jotta tervetulokanava ei täyty.
+</InBrief>
 
-:::warning
-Toiminnolla ”**Estä kutsut**” (oletus) Discordin yhteisötoiminnot ovat välttämättömiä RaidModelle. [Tarkista oppaastamme, onko yhteisö otettu käyttöön palvelimellasi.](../guides/community.md) Muut toiminnot toimivat ilman yhteisötilaa.
-:::
+## <BotIcon name="AntiraidWhite" />Miten raidinesto toimii? {#raid-mode}
 
-#### Käyttöönotto {#enable}
+<Anchor id="working" />Raidin aikana tilit saapuvat nopeammin kuin moderaattorisi ehtivät antaa niille porttikieltoja. RaidProtect ei siksi käsittele niitä yksitellen: se siirtää palvelimen **RaidModeen**, joka vaikuttaa kaikkiin saapuviin kerralla.
 
-Käyttäjä, jolla on oikeus poistaa jäseniä palvelimelta, voi ottaa RaidModen käyttöön käsin.
+1. **Se tunnistaa aallon.** **Auto RaidMode** laskee liittymiset 10 sekunnin ajalta. Kun raja ylittyy, se ottaa RaidModen käyttöön.
+2. **Se pysäyttää saapuvat.** Oletuksena Discord sulkee kutsut. Voit valita [toisen toiminnon](#action).
+3. **Se käsittelee aallon.** Jo sisään päässeet tilit poistetaan palvelimelta, tai ne ohjataan takaisin captchan taakse, jos valitsit captcha-toiminnon.
+4. **Se avaa palvelimen uudelleen.** RaidMode päättyy [valitun keston](#duration) jälkeen, enintään 24 tunnin kuluttua.
 
-Käytä komentoa: ```/raidmode [status] [duration]```
+Lokikanavasi viesti kertoo jokaisesta käyttöönotosta ja käytöstä poistosta. [Tervetuloviesti](./onboarding.md#welcome-message) on sillä välin tauolla, jotta tervetulokanava ei täyty.
 
-- Ilman valintoja komento näyttää RaidModen tilan sekä painikkeen, jolla sen voi ottaa käyttöön tai poistaa käytöstä.
-- Korvaa `[status]` arvolla **True** ottaaksesi sen käyttöön ja arvolla **False** poistaaksesi sen käytöstä.
-- Korvaa `[duration]` haluamallasi kestolla (esimerkiksi `30m` tai `2h`, enintään 24 tuntia). Ilman kestoa käytämme Auto RaidModen kestoa.
-
-Lokikanavalle lähetetään automaattisesti viesti, joka ilmoittaa käyttöönotosta. Käsin käynnistetty RaidMode käyttää samaa [toimintoa](#action) kuin Auto RaidMode.
-
-#### Käytöstä poisto {#disable}
-
-RaidMode sammuu itsestään keston päätyttyä. Voit myös pysäyttää sen aiemmin komennolla `/raidmode`, kun uhka on ohi. 😇
-
-:::info
-Komentoa `raidmode` voi [käyttää etuliitteellä](../guides/prefix.md).
-:::
-
-### 🚨 Automaattisen RaidModen määritys {#config}
-
-Jos palvelimellesi liittyy usein paljon uusia jäseniä samanaikaisesti, kynnystä kannattaa muuttaa väärien hälytysten välttämiseksi. Kaikki asetukset ovat samassa näkymässä.
+## <BotIcon name="Settings" />Määritä automaattinen raidinesto {#config}
 
 1. Anna [komento `/settings`](../setup.md#settings).
 2. Avaa ”**Saapuvat**”-välilehti.
 3. Napsauta ”**Auto RaidMode**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
+4. Ota se käyttöön oikean yläkulman kytkimellä.
 
-Näkymän oikeassa yläkulmassa oleva kytkin ottaa Auto RaidModen käyttöön tai poistaa sen käytöstä. RaidProtect tarvitsee oikeuden `MANAGE_GUILD`.
+Kaikki alla olevat asetukset ovat tässä näkymässä. RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**.
 
 <Settings start="antiraid" />
 
-#### Jäsenmäärän kynnys {#threshold}
+### Liittymisten määrä {#threshold}
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Saapuvat**”-välilehti.
-3. Napsauta ”**Auto RaidMode**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-4. Valitse kohdassa ”**Jäseniä / 10 sekuntia**” 10, 15, 20 tai 30 jäsentä tai ”**Mukautettu arvo**”.
+<SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Jäseniä / 10 sekuntia']} />
 
-Kynnystä lasketaan 10 sekunnin ikkunassa. Oletusarvo on 10 jäsentä.
+Valitse 10, 15, 20 tai 30 jäsentä 10 sekunnissa tai ”**Mukautettu arvo**”. Useimmille palvelimille sopii 10 ja 20 väliltä. Jos palvelimellesi liittyy usein monta jäsentä yhtä aikaa, nosta lukua: muuten pelkkä ilmoitus tai kumppanuus voi käynnistää RaidModen ilman, että kyse on raidista (väärä hälytys).
 
-:::note
-Suosittelemme arvoa 10–20 jäsentä 10 sekunnissa, jotta järjestelmä toimii hyvin.
-:::
+### Kesto {#duration}
 
-#### RaidModen kesto {#duration}
+<SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Kesto ennen sammumista']} />
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Saapuvat**”-välilehti.
-3. Napsauta ”**Auto RaidMode**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-4. Valitse kohdassa ”**Kesto ennen sammumista**” 1, 2, 5 tai 10 minuuttia tai ”**Mukautettu arvo**” väliltä 10 sekuntia–24 tuntia (esimerkiksi `5m 30s`).
+Valitse 1, 2, 5 tai 10 minuuttia tai ”**Mukautettu arvo**” väliltä 10 sekuntia ja 24 tuntia (esimerkiksi `5m 30s`). Oletuksena RaidMode kestää 5 minuuttia.
 
-Oletuskesto on 5 minuuttia.
+### Toiminto raidin aikana {#action}
 
-#### Toiminto raidin aikana {#action}
+<SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Toimi raidin aikana']} />
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Saapuvat**”-välilehti.
-3. Napsauta ”**Auto RaidMode**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-4. Valitse kohdassa ”**Toimi raidin aikana**” toiminto, joka kohdistetaan saapujiin.
-
-| Toiminto | Vaikutus saapujiin | Saatavuus |
+| Toiminto | Mitä uusille tileille tapahtuu | Saatavuus |
 |---|---|---|
-| ”**Estä kutsut**” (oletus) | Discord sulkee palvelimen kutsut, eikä kukaan uusi pääse sisään. | Ilmainen, vaatii yhteisön |
-| ”**Poista saapuvat**” | Jokainen saapuja poistetaan palvelimelta ja saa yksityisviestin, jossa häntä kehotetaan palaamaan, kun RaidMode on poistettu käytöstä. | [Premium](/fi/premium) |
-| ”**Ohjaa captchaan**” | Saapujat suorittavat captchan sen sijaan, että heidät poistettaisiin palvelimelta. | Ilmainen, vaatii käytössä olevan captchan |
-| ”**Captcha jäädytetty raidin ajaksi**” | Saapujat odottavat captchan takana ja suorittavat sen aallon jälkeen. | Ilmainen, vaatii käytössä olevan captchan |
-
-:::tip
-Captcha-toiminnoilla aseta [captchan laukaisu](./captcha.md#trigger) tilaan **Automaattinen**: silloin captcha vaaditaan vain raidien aikana, ja saapujat pääsevät muulloin suoraan sisään.
-:::
-
-#### Poistotila <span className="badge-premium">Premium</span> {#kick-mode}
-
-Entinen ”**Poistotila**”-kytkin on nyt [raidin aikaisen toiminnon](#action) vaihtoehto ”**Poista saapuvat**”. Se on edelleen varattu [**Premium**](/fi/premium)-palvelimille ja toimii ilman Discordin yhteisöä. Jos Premium päättyy, toiminto palaa vaihtoehtoon ”**Estä kutsut**”. Samoin captcha-toiminto, jonka captcha ei ole käytettävissä, palaa tavalliseen tilaan (aalto poistetaan palvelimelta, sitten kutsut estetään), ei koskaan poistoon.
-
-#### Yksityisviestien sulkeminen automaattisesti {#close-dm}
-
-Voit määrittää **Auto RaidModen** **sulkemaan palvelimen yksityisviestit automaattisesti** heti, kun se käynnistyy. Tämä lisää suojakerroksen raidin ajaksi: uudet tilit eivät voi enää ottaa yksityisesti yhteyttä jäseniisi [kalastellakseen](/fi/learn/token-grabber) heidän tietojaan tai huijatakseen heitä.
-
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Saapuvat**”-välilehti.
-3. Napsauta ”**Auto RaidMode**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-4. Napsauta ”**Sulje yksityisviestit**”-kohdan vieressä olevaa ”**Ota käyttöön**”-painiketta.
-
-Kun RaidMode päättyy, yksityisviestit palaavat aiempaan asetukseensa.
-
-:::info
-Tämä vaihtoehto koskee vain toimintoa ”**Estä kutsut**”, joka käyttää Discordin turvallisuustoimia. Se täydentää [pysyvää yksityisviestien sulkemista](./dm-lock.mdx): ilman pysyvää sulkemista yksityisviestit suljetaan vain raidin ollessa käynnissä.
-:::
-
-### 🎫 RaidModen ohitus {#bypass-raid}
-
-Odotatko oikeaa jäsentä, vaikka raid on käynnissä? Salli hänen liittyä RaidModesta huolimatta:
-
-Käytä komentoa: ```/bypass raid [user]```
-
-Korvaa `[user]` halutulla [tunnuksella](../guides/id.mdx). Tällä käyttäjällä on 10 minuuttia aikaa liittyä palvelimeen niin, ettei RaidMode poista häntä. Voit myös käyttää komentoa ilman käyttäjää nähdäksesi ohituslistan nykyiset käyttäjät (enintään 7 käyttäjää samanaikaisesti).
+| ”**Estä kutsut**” (oletus) | Discord sulkee palvelimen kutsut, kukaan ei pääse sisään. | Ilmainen, yhteisö vaaditaan |
+| ”**Poista saapuvat**” | Jokainen saapuva poistetaan palvelimelta, ja hän saa yksityisviestin, joka kehottaa palaamaan raidin jälkeen. | <PremiumTag /> |
+| ”**Ohjaa captchaan**” | Saapuvien täytyy läpäistä captcha päästäkseen sisään. | Ilmainen, aktiivinen captcha vaaditaan |
+| ”**Captcha jäädytetty raidin ajaksi**” | Saapuvat odottavat aallon loppuun ennen kuin suorittavat captchan. | Ilmainen, aktiivinen captcha vaaditaan |
 
 :::warning
-RaidModen ohitus koskee vain toimintoa ”**Poista saapuvat**”: kutsutasolla estettyä käyttäjää ei voi ohittaa. Käytä captcha-toiminnoilla sen sijaan [captchan ohitusta](./captcha.md#bypass).
+”**Estä kutsut**” vaatii Discordin yhteisöominaisuudet. [Tarkista, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md) Muut toiminnot toimivat ilman sitä.
+
+Jos valitset captcha-toiminnon, vaikka captchaa ei voi käyttää, RaidProtect poistaa aallon palvelimelta ja estää sitten kutsut.
 :::
 
-## Vähimmäisikä {#minage}
+:::tip
+Captcha-toiminnon kanssa aseta [captchan laukaisuksi](./captcha.md#trigger) **Automaattinen**: uudet jäsenet suorittavat sen silloin vain raidin aikana.
+:::
 
-Tilin vähimmäisiällä on oma osionsa sivulla [Saapujat ja vastaanotto](./onboarding.md#minage): iän asetus, toiminnon valinta (poisto palvelimelta, jail vaaditun iän täyttymiseen asti, pidätys sisäänkäynnillä) ja ohitus.
+#### Poista saapuvat <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Tilin vähimmäisiän ohitus {#bypass-minage}
+<PremiumCard only compact>
 
-Käytä komentoa ```/bypass minage [user]```, joka on kuvattu kohdassa [vähimmäisiän ohitus](./onboarding.md#bypass-minage).
+Toiminto ”**Poista saapuvat**” toimii ilman Discord-yhteisöä. Se korvaa aiemman ”**Poistotila**”-kytkimen. Jos Premium päättyy, toiminnoksi palaa ”**Estä kutsut**”.
+
+</PremiumCard>
+
+### Sulje yksityisviestit raidin aikana {#close-dm}
+
+<SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Sulje yksityisviestit']} />
+
+Raidaajat käyttävät usein tilaisuutta lähettää jäsenillesi [huijauksia](/learn/token-grabber) ja tietojenkalastelua yksityisviesteinä. Tällä valinnalla palvelimen jäsenten väliset yksityisviestit suljetaan heti, kun Auto RaidMode käynnistyy, ja ne palautuvat aiempaan asetukseensa lopuksi.
+
+Se toimii vain toiminnolla ”**Estä kutsut**”. Jos haluat sulkea yksityisviestit pysyvästi, käytä [yksityisviestien lukitusta](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Ota RaidMode käyttöön tai pysäytä se käsin {#enable}
+
+Näetkö raidin alkavan rajan alapuolella tai odotatko hyökkäystä? Älä odota tunnistusta.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Ilman valintaa** komento näyttää RaidModen tilan sekä painikkeen sen käynnistämiseen tai pysäyttämiseen.
+- <Anchor id="disable" />**`[status]`**: `True` käynnistää sen ja `False` pysäyttää sen.
+- **`[duration]`**: esimerkiksi `30m` tai `2h`, enintään 24 tuntia. Ilman kestoa käytetään Auto RaidModen kestoa.
+
+Käsin käynnistetty RaidMode käyttää samaa [toimintoa](#action) kuin Auto RaidMode. Komentoa voi käyttää myös [etuliitteellä](../guides/prefix.md).
+
+Jos haluat sulkea palvelimen uusilta jäseniltä yli 24 tunniksi, käytä mieluummin [Join lockia](./join-lock.mdx) komennolla `/joinlock`.
+
+## <BotIcon name="User" />Päästä jäsen sisään raidin aikana {#bypass-raid}
+
+Odotatko luotettavaa henkilöä? Anna hänelle 10 minuuttia liittyä palvelimelle ilman, että hänet poistetaan.
+
+<Command name="/bypass raid [user]" />
+
+Korvaa `[user]` hänen [tunnisteellaan](../guides/id.mdx). Ilman käyttäjää komento näyttää sallittujen jäsenten luettelon, enintään 7 yhtä aikaa.
+
+:::warning
+Tämä komento on tarpeen vain toiminnolla ”**Poista saapuvat**”. Jos kutsut on estetty, Discord ei päästä ketään sisään. Captcha-toiminnon kanssa käytä [captchan ohitusta](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Hylkää liian uudet tilit {#minage}
+
+Raidit käyttävät usein samana päivänä luotuja tilejä. Voit hylätä ne ympäri vuoden, ei vain aallon aikana.
+
+<FeatureCard icon="Calendar" title="Tilin vähimmäisikä" to="/docs/features/onboarding#minage">
+
+Valitse vaadittava ikä ja se, mitä liian nuorille tileille tapahtuu: poisto palvelimelta, karanteeni vaadittuun ikään asti tai odotus captchan takana.
+
+</FeatureCard>
+
+### Salli uusi tili {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Kaikki selitetään kohdassa [vähimmäisiän ohitus](./onboarding.md#bypass-minage).
 
 ## Usein kysytyt kysymykset {#faq}
 
+### Discord-palvelimelleni tehdään raidi, mitä teen?
+
+Ota RaidMode heti käyttöön komennolla `/raidmode`, jotta liittymiset pysähtyvät. Jos jo sisään päässeet raidaajat spämmäävät, lukitse kohteena olevat kanavat komennolla [`/lock`](./channel-lock.md) tai siirrä [DISCON](./discon.md) tasolle 1, jolloin `@everyone` ei voi enää kirjoittaa. Kun tilanne on rauhoittunut, anna jäljelle jääneille tileille porttikielto ja korjaa vahingoittuneet kanavat tai roolit [varmuuskopioilla](./backup.md).
+
+### Miten suojaan Discord-palvelimeni raideilta?
+
+Ota Auto RaidMode käyttöön, vaadi [tilin vähimmäisikä](./onboarding.md#minage) ja lisää sisäänkäynnille [captcha](./captcha.md). [Anti-spam](./anti-spam.mdx) hoitaa niiden viestit, jotka pääsevät silti läpi.
+
+### Onko RaidProtectin raidinesto ilmainen?
+
+Kyllä. Automaattinen tunnistus, `/raidmode`-komento, kutsujen esto ja kummatkin captcha-toiminnot ovat ilmaisia. Vain toiminto ”**Poista saapuvat**” on varattu [Premium](/premium)-palvelimille.
+
+### RaidMode käynnistyi ilman raidia, miten sen estän?
+
+Moni jäsen liittyi yhtä aikaa, esimerkiksi ilmoituksen jälkeen. Pysäytä se komennolla `/raidmode` ja nosta sitten [liittymisten määrää](#threshold) Auto RaidModen asetuksissa.
+
+### Mitä eroa on raidinestolla ja anti-spamilla?
+
+Raidinesto valvoo **liittymisiä**: se pysäyttää palvelimelle liittyvien tilien aallon. [Anti-spam](./anti-spam.mdx) valvoo **viestejä**: se rankaisee jäsentä, joka lähettää niitä liikaa.
+
 ### Käynnistyykö RaidMode automaattisesti?
 
-Kyllä. Oletuksena otamme RaidModen käyttöön heti, kun palvelimellesi liittyy 10 käyttäjää 10 sekunnin aikana. Tämä kynnys on muutettavissa Auto RaidModen asetuksissa.
+Kyllä. Oletuksena otamme RaidModen käyttöön heti, kun 10 käyttäjää liittyy palvelimellesi 10 sekunnin aikana. Tämä raja on säädettävissä Auto RaidModen asetuksissa.
 
 ### Mitä RaidMode tekee uusille saapujille?
 
-Se riippuu valitusta toiminnosta: kutsujen esto (oletus), saapujien poisto palvelimelta ([Premium](/fi/premium)), saapujien ohjaus captchaan tai saapujien odotus jäädytetyn captchan takana aallon loppuun asti.
+Se riippuu valitusta toiminnosta: kutsujen esto (oletus), saapujien poisto palvelimelta ([Premium](/premium)), saapujien ohjaus captchaan tai saapujien odotus jäädytetyn captchan takana aallon loppuun asti.
 
 ### Miten RaidModen voi ottaa käyttöön käsin?
 
@@ -152,7 +168,7 @@ Käyttäjä, jolla on oikeus poistaa jäseniä palvelimelta, antaa komennon `/ra
 
 ### Sammuuko RaidMode itsestään?
 
-Kyllä. Se sammuu komennossa `/raidmode` valitun keston jälkeen tai muuten Auto RaidModen keston jälkeen (oletuksena 5 minuuttia, enintään 24 tuntia). Voit pysäyttää sen aiemmin samalla komennolla.
+Kyllä. Se päättyy `/raidmode`-komennossa valitun keston jälkeen tai muuten Auto RaidModen keston jälkeen (oletuksena 5 minuuttia, enintään 24 tuntia). Voit pysäyttää sen aiemmin samalla komennolla.
 
 ### Pitääkö Discordin yhteisö ottaa käyttöön?
 

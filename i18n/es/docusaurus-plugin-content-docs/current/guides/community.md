@@ -1,45 +1,52 @@
 ---
-title: Activar la comunidad
-description: "Activa la comunidad de Discord de tu servidor para desbloquear los ajustes de seguridad que RaidProtect necesita: Bloqueo de MD, modo raid y más."
+title: "Activar la comunidad en un servidor de Discord"
+sidebar_label: Activar la comunidad
+description: "Activa la comunidad en tu servidor de Discord en cuatro pasos para desbloquear el bloqueo de MD y el bloqueo de invitaciones de RaidProtect."
 ---
 
-Activar la función de comunidad hace que varios ajustes de seguridad avanzados de Discord estén disponibles, y algunas funciones de RaidProtect los necesitan:
-- el [Bloqueo de MD](../features/dm-lock.mdx) (**DM Lock**);
+La comunidad es un modo de Discord que desbloquea ajustes de seguridad adicionales en tu servidor. Algunas protecciones de RaidProtect dependen de ella. Esta guía te muestra cómo activarla.
+
+La comunidad es necesaria para:
+- el [Bloqueo de MD](../features/dm-lock.mdx);
 - el [modo raid](../features/raid-mode.md) y el [Bloqueo de acceso](../features/join-lock.mdx), **solo** con la acción durante el raid “**Bloquear las invitaciones**” (el ajuste por defecto).
 
 El [captcha](../features/captcha.md) y las demás acciones del modo raid (“**Expulsar a quienes llegan**”, “**Enviar al captcha**”, “**Captcha congelado durante el raid**”) funcionan sin la comunidad.
 
-## 🚦 Requisitos previos {#requirement}
+## <BotIcon name="ServerOwner" />Antes de empezar {#requirement}
 
-- Ser administrador del servidor de Discord.
+Debes ser administrador del servidor de Discord.
 
-## 🚩 Activar las funciones de comunidad {#steps}
+## <BotIcon name="Succeed" />Activar la comunidad {#steps}
 
-1. **Abre la configuración de tu servidor**
-   - Haz clic en el nombre del servidor en la esquina superior izquierda > “Configuración del servidor”.
+1. **Abre los ajustes de tu servidor.** Haz clic en el nombre del servidor arriba a la izquierda y luego en “**Ajustes del servidor**”.
 
-2. **Ve a la sección “Comunidad”**
-   - En la barra lateral, navega a la pestaña **Activar comunidad** y luego haz clic en **Comenzar**.
+2. **Abre la pestaña “Activar comunidad”**, en la barra lateral, y haz clic en “**Comenzar**”. Si la pestaña se llama “**Vista general de la comunidad**”, ya está activada: no tienes que hacer nada.
 
-:::note
-Si la comunidad ya está activada en tu servidor, la sección se llamará **Vista general de la comunidad**.
-:::
+   ![Captura de pantalla de la activación de la comunidad en Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Sigue el asistente de configuración**
-   - Activa la verificación por correo electrónico para todos los miembros.
-   - Activa el filtro de contenido explícito.
-   - Configura un canal de reglas y un canal de anuncios.
-   - Acepta las directrices de uso del servidor comunitario.
+3. **Sigue el asistente de Discord**:
+   - activa la verificación por correo electrónico para todos los miembros;
+   - activa el filtro de contenido explícito;
+   - elige un canal de reglas y un canal de anuncios;
+   - acepta las directrices de uso de los servidores de comunidad.
 
-4. **Completa la configuración**
-   - Haz clic en “Finalizar configuración”. La insignia de “Comunidad” aparecerá en tu servidor una vez que la activación esté finalizada.
+4. **Haz clic en “Finalizar configuración”.** La insignia “Comunidad” aparece entonces en tu servidor.
 
-![Captura de pantalla de la activación de comunidad en Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Activar las protecciones de RaidProtect {#use}
 
-## 💡 Usar los módulos Bloqueo de MD y modo raid tras la activación {#use}
+¿La comunidad está activa? Ajusta ahora las protecciones que la necesitaban, con el [comando `/settings`](../setup.md#settings):
 
-1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Para el [Bloqueo de MD](../features/dm-lock.mdx), abre la pestaña “**Protección**” y haz clic en “**Editar**” junto a “**Bloqueo de MD**”.
-3. Para el [modo raid](../features/raid-mode.md#config), abre la pestaña “**Llegadas**” y haz clic en “**Configurar**” junto a “**Auto RaidMode**”.
+- **[Bloqueo de MD](../features/dm-lock.mdx)**: <SettingsPath to={['Protección', 'Bloqueo de MD']} />, botón “**Editar**”.
+- **[Modo raid](../features/raid-mode.md#config)**: <SettingsPath to={['Llegadas', 'Auto RaidMode']} />, botón “**Configurar**”.
 
 Si un recuadro te pedía activar la comunidad, haz clic en “**Actualizar**”: desaparece una vez que la comunidad está activada.
+
+## Preguntas frecuentes {#faq}
+
+### ¿Activar la comunidad hace público el servidor de Discord?
+
+No. Discord lo aclara en la página de activación: la comunidad no hace que tu servidor sea visible en las búsquedas del Descubrimiento de servidores.
+
+### ¿Se puede usar RaidProtect sin activar la comunidad?
+
+Sí. El [captcha](../features/captcha.md) funciona sin ella, y el [modo raid](../features/raid-mode.md#action) también, si eliges una acción distinta de “**Bloquear las invitaciones**”. El [Bloqueo de MD](../features/dm-lock.mdx), en cambio, siempre exige la comunidad.

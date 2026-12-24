@@ -1,53 +1,67 @@
 ---
-title: Команди чрез съобщения
-description: "Включи командите чрез съобщения на RaidProtect в допълнение към slash командите, избери префикса им и им приложи разрешенията на Discord."
+title: "Команди с префикс в Discord"
+sidebar_label: Команди чрез съобщения
+description: "Напиши ?ban или ?mute в канал на Discord: включи командите с префикс на RaidProtect, избери префикса и настрой разрешенията."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-## Префиксът е изключен (по подразбиране) {#disabled}
+Предпочиташ да напишеш `?ban` в канала, вместо да попълваш slash команда? RaidProtect приема и команди с префикс в Discord, наречени **команди чрез съобщения** в настройките му.
 
-По подразбиране RaidProtect използва само slash команди (`/`). Така употребата е интуитивна и съобразена със стандартите на Discord.
+<Anchor id="disabled" />По подразбиране са изключени и работят само slash командите (`/`). Те остават налични и при зададен префикс.
 
-## Команди чрез съобщения (по избор) {#activated}
-
-Ако предпочиташ да пишеш някои команди в съобщение, избери префикс, например `?`. Тогава тези команди стават използваеми с него:
-
-- [`?raidmode`](../features/raid-mode.md) и [`?joinlock`](../features/join-lock.mdx)
-- [`?ban`](../features/moderation.mdx#ban), [`?tempban`](../features/moderation.mdx#tempban), [`?softban`](../features/moderation.mdx#softban) и [`?unban`](../features/moderation.mdx#unban)
-- [`?kick`](../features/moderation.mdx#kick)
-- [`?mute` | `?timeout` | `?tempmute`](../features/moderation.mdx#timeout) и [`?unmute` | `?untimeout` | `?untempmute`](../features/moderation.mdx#untimeout)
-- [`?jail`](../features/moderation.mdx#jail), [`?tempjail`](../features/moderation.mdx#tempjail) и [`?unjail`](../features/moderation.mdx#unjail)
-- [`?warn`](../features/moderation.mdx#warn)
-- [`?slowmode` | `?slow`](../features/moderation.mdx#slowmode)
-- [`?lock`](../features/channel-lock.md#lock) и [`?unlock`](../features/channel-lock.md#unlock)
-- [`?clear` | `?clean`](../features/moderation.mdx#clear)
-- [`?nick` | `?nickname` | `?rename` | `?setnick`](../features/moderation.mdx#nick)
-- [`?userinfo` | `?ui`](../features/utilities.mdx#userinfo), [`?serverinfo` | `?ginfo`](../features/utilities.mdx#serverinfo) и [`?inviteinfo` | `?ii`](../features/utilities.mdx#inviteinfo)
-
-## 💬 Избор на префикс {#config}
+## <BotIcon name="Settings" />Избор на префикс {#config}
 
 1. Изпълни [командата `/settings`](../setup.md#settings).
 2. В раздела „**Общи**“ натисни „**Промени**“ до „**Команди чрез съобщения**“.
-3. Избери префикс от списъка (`?`, `!`, `>` или `$`) или въведи свой в „**Собствен префикс**“ (най-много три знака, с приоритет пред списъка). Избери „**Изключен**“, за да изключиш командите чрез съобщения.
+3. Избери префикс от списъка (`?`, `!`, `>` или `$`) или въведи свой в „**Собствен префикс**“ (най-много три знака, има приоритет пред списъка).
 4. Сложи отметка на „**Изтриване при извикване**“, ако искаш RaidProtect да изтрива съобщението с командата веднага щом я прочете.
+
+За да изключиш командите чрез съобщения, избери „**Изключено**“ от същия списък.
 
 <SettingsModal name="prefix" />
 
-:::note
-Slash командите (`/`) остават налични и при зададен префикс.
-Избягвай префикси, които вече използват други ботове, за да не се получават конфликти между команди.
+:::tip
+Избягвай префикс, който вече ползва друг бот на сървъра ти: командите им ще си пречат.
 :::
 
-## 🔒 Прилагане на разрешенията на командите {#permissions}
+## <BotIcon name="SupportsCommand" />Команди с префикс {#activated}
 
-Разрешенията на командите на RaidProtect се настройват в Discord: **Настройки на сървъра → Интеграции → RaidProtect**. Там можеш да разрешиш или забраниш всяка команда по роля, член или канал. Discord ги прилага само за slash командите.
+Таблицата използва префикса `?`: замени го със своя. [Правилата за писане](../commands.mdx#prefix) (ред на опциите, срок, причина) са в списъка с команди.
 
-За да важат и за командите чрез съобщения, и за санкциите, предлагани от менюто „**Санкционирай**“ (щракване с десния бутон върху член):
+| Команда | Други имена |
+|---|---|
+| [`?raidmode`](../features/raid-mode.md) | |
+| [`?joinlock`](../features/join-lock.mdx) | |
+| [`?ban`](../features/moderation.mdx#ban) | |
+| [`?tempban`](../features/moderation.mdx#tempban) | |
+| [`?softban`](../features/moderation.mdx#softban) | |
+| [`?unban`](../features/moderation.mdx#unban) | |
+| [`?kick`](../features/moderation.mdx#kick) | |
+| [`?mute`](../features/moderation.mdx#timeout) | `?timeout`, `?tempmute` |
+| [`?unmute`](../features/moderation.mdx#untimeout) | `?untimeout`, `?untempmute` |
+| [`?jail`](../features/moderation.mdx#jail) | |
+| [`?tempjail`](../features/moderation.mdx#tempjail) | |
+| [`?unjail`](../features/moderation.mdx#unjail) | |
+| [`?warn`](../features/moderation.mdx#warn) | |
+| [`?slowmode`](../features/moderation.mdx#slowmode) | `?slow` |
+| [`?lock`](../features/channel-lock.md#lock) | |
+| [`?unlock`](../features/channel-lock.md#unlock) | |
+| [`?clear`](../features/moderation.mdx#clear) | `?clean` |
+| [`?nick`](../features/moderation.mdx#nick) | `?nickname`, `?rename`, `?setnick` |
+| [`?userinfo`](../features/utilities.mdx#userinfo) | `?ui` |
+| [`?serverinfo`](../features/utilities.mdx#serverinfo) | `?ginfo` |
+| [`?inviteinfo`](../features/utilities.mdx#inviteinfo) | `?ii` |
 
-1. Изпълни [командата `/settings`](../setup.md#settings).
-2. В раздела „**Общи**“ натисни „**Промени**“ до „**Разрешения**“.
-3. Сложи отметка на „**Прилагай разрешенията на интеграциите**“.
+## <BotIcon name="Key" />Прилагане на разрешенията на командите {#permissions}
+
+В Discord, **Настройки на сървъра → Интеграции → RaidProtect** ти позволява да разрешиш или забраниш всяка команда по роля, член или канал. Но Discord прилага тези разрешения само за slash командите.
+
+Една опция на RaidProtect ги разпростира върху командите чрез съобщения и върху санкциите от менюто „**Санкционирай**“ (десен бутон върху член):
+
+<SettingsPath to={['Общи', 'Разрешения']} />
+
+Натисни „**Промени**“, после сложи отметка на „**Прилагай разрешенията на интеграциите**“.
 
 <SettingsModal name="permissions" />
 
@@ -56,3 +70,17 @@ Slash командите (`/`) остават налични и при зада�
 :::warning
 Менюто **Интеграции** на Discord е налично само в приложението за компютър и в уеб версията, не и в мобилното.
 :::
+
+## Често задавани въпроси {#faq}
+
+### Как да напиша команда с префикс в Discord?
+
+Напиши префикса, името на командата, после опциите ѝ по ред, без имената им. Например `?warn @член пак наруши правило 3 на сървъра`: всичко след члена става причина.
+
+### Каква е разликата между slash команда и команда с префикс?
+
+При slash команда Discord ти предлага всяка опция в интерфейс: не е нужно да помниш нищо. Командата с префикс се пише в обикновено съобщение: трябва да знаеш синтаксиса, но е по-бърза от клавиатурата.
+
+### Работят ли всички команди на RaidProtect с префикс?
+
+Не, само тези от [таблицата по-горе](#activated). Останалите, като `/sanctions`, `/modview`, `/snipe` или `/audit`, се ползват само като slash.

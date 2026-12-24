@@ -1,33 +1,44 @@
 ---
-title: Konta oznaczone przez Discord
-description: "RaidProtect karze konta, które Discord oznacza jako spamerskie lub z nietypową aktywnością w wiadomościach prywatnych: kwarantanna, wyrzucenie lub ban, od chwili dołączenia konta."
+title: "Konta spamerskie na Discordzie: blokada przy dołączeniu"
+sidebar_label: Konta oznaczone przez Discord
+description: "Izoluj, wyrzucaj albo banuj konta, które Discord oznacza jako spamerskie, gdy tylko dołączą do Twojego serwera Discord."
 ---
 
-Discord oznacza niektóre konta jako spamerskie, ale pozwala im dołączać do serwerów. Funkcja **Konta oznaczone przez Discord** w RaidProtect, zarezerwowana dla serwerów [Premium](/pl/premium), nakłada karę na te konta: przy ich dołączeniu oraz gdy tylko obecny już członek zostanie oznaczony.
+Discord oznacza niektóre konta jako spamerskie, ale pozwala im dołączać do serwerów. Dzięki funkcji **Konta oznaczone przez Discord** RaidProtect nakłada karę na te konta: przy dołączeniu i gdy tylko oznaczony zostanie członek, który już jest na serwerze.
 
 <PremiumCard only />
 
-## ❓ Jak to działa? {#working}
+<InBrief>
 
-RaidProtect odczytuje oznaczenia, które Discord udostępnia, bez dodatkowych zapytań. Istnieją dwa oznaczenia, każde z własną karą:
+- <BotIcon name="Warning" />**Do czego służy:** odsunięcie kont spamerskich znanych już Discordowi, zanim zaczną przeszkadzać Twoim członkom.
+- <BotIcon name="Sanctions" />**Domyślnie:** po włączeniu funkcji oznaczone konto trafia na kwarantannę.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Dołączenia', 'Konta oznaczone przez Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Jak RaidProtect rozpoznaje oznaczone konta? {#working}
+
+Discord sam nakłada oznaczenie na te konta. RaidProtect odczytuje oznaczenia, które Discord udostępnia, bez dodatkowych zapytań. Są dwa i dla każdego wybierasz karę:
 
 | Oznaczenie | Co to jest | Czas trwania |
 |---|---|---|
 | „**Konto oznaczone jako spamerskie**” | Discord ukrywa wiadomości konta za ostrzeżeniem. | Oznaczenie trwa, dopóki Discord go nie usunie. |
 | „**Nietypowa aktywność w wiadomościach prywatnych**” | Konto masowo wysyła wiadomości prywatne. | Discord usuwa je sam, często po kilku godzinach. |
 
-:::info Tylko beta
-Oznaczenie „**Nietypowa aktywność w wiadomościach prywatnych**” jest dostępne tylko w wersji beta RaidProtect.
-:::
+<ExperimentCard title="Nietypowa aktywność w wiadomościach prywatnych">
 
-## 🛠️ Konfiguracja {#config}
+To oznaczenie jest eksperymentem, dostępnym tylko w wersji beta RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Konfiguracja kar {#config}
 
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Dołączenia**”.
 3. Kliknij „**Konfiguruj**” obok „**Konta oznaczone przez Discord**”.
 4. Włącz funkcję, a potem wybierz karę dla każdego oznaczenia.
 
-Reagowanie na oznaczone konta jest zarezerwowane dla serwerów Premium: bez Premium ekran można przeglądać, ale żadna kara nie jest nakładana.
+Bez Premium ekran można przeglądać, ale żadna kara nie jest nakładana.
 
 ### Kary {#actions}
 
@@ -49,9 +60,29 @@ Kary pojawiają się w [`/sanctions`](./sanctions.mdx#search) z moderatorem �
 - **botów**;
 - **zespołu**: członków z uprawnieniem „**Zarządzaj serwerem**” lub „**Zarządzaj wiadomościami**” (administratorzy też są objęci).
 
-Rola RaidProtect musi być **powyżej** najwyższej roli członka, a RaidProtect musi mieć odpowiednie uprawnienie („**Zarządzaj rolami**”, „**Wyrzucaj członków**” lub „**Banuj członków**”). W przeciwnym razie kara nie jest nakładana.
+### Wymagane uprawnienia {#permissions}
+
+Rola RaidProtect musi być **powyżej** najwyższej roli członka, a RaidProtect musi mieć uprawnienie odpowiadające karze. W przeciwnym razie kara nie jest nakładana.
+
+| Kara | Uprawnienie RaidProtect |
+|---|---|
+| Kwarantanna | „**Zarządzaj rolami**” |
+| Wyrzucenie | „**Wyrzucaj członków**” |
+| Ban | „**Banuj członków**” |
 
 ## Najczęstsze pytania {#faq}
+
+### Jak zablokować konta spamerskie na Discordzie?
+
+Na serwerze [Premium](/premium) włącz „**Konta oznaczone przez Discord**” w zakładce „**Dołączenia**” w `/settings`, a potem wybierz kwarantannę, wyrzucenie albo ban. Kara jest nakładana od razu po dołączeniu konta. Dla członków, którzy spamują, ale nie są oznaczeni przez Discord, użyj [anti-spamu](./anti-spam.mdx).
+
+### Dlaczego Discord oznacza konto jako spamerskie?
+
+Decyduje o tym Discord, nie RaidProtect. Konto oznaczone jako spamerskie ma wiadomości ukryte za ostrzeżeniem. Oznaczenie „**Nietypowa aktywność w wiadomościach prywatnych**” dotyczy kont, które masowo wysyłają wiadomości prywatne.
+
+### Czy RaidProtect może usunąć oznaczenie spamu?
+
+Nie, tylko Discord może je usunąć. RaidProtect zdejmuje kwarantannę, gdy oznaczenie znika.
 
 ### Dlaczego oznaczony członek nie został ukarany?
 

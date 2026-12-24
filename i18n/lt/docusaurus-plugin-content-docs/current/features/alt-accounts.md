@@ -1,54 +1,68 @@
 ---
-title: Dvigubos paskyros
-description: "RaidProtect dvigubos paskyros susieja to paties asmens paskyras Jūsų Discord serveryje: užblokavus vieną, blokuojamos ir kitos, apeiti sankcijos nepavyks."
+title: "Dvigubos paskyros Discord: aptikimas ir sankcijos"
+sidebar_label: Dvigubos paskyros
+description: "Aptikite dvigubas paskyras Discord serveryje, susiekite jas su /alt ir neleiskite užblokuotam nariui sugrįžti su antra paskyra."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Dvigubos paskyros** leidžia Jūsų komandai nurodyti, kad kelios Discord paskyros priklauso tam pačiam asmeniui. Vienos paskyros [sankcijos](./sanctions.mdx) tada išplečiamos ir kitoms: užblokuotas narys nebegrįžta su antra paskyra, kad apeitų savo sankciją.
+Užblokuojate narį savo Discord serveryje, o kitą dieną jis sugrįžta su antra paskyra. RaidProtect **dvigubos paskyros** leidžia Jūsų komandai nurodyti, kad kelios paskyros priklauso vienam žmogui. Vienos paskyros [sankcijos](./sanctions.mdx) tada taikomos ir kitoms.
 
 <ExperimentCard title="Identity Update">
 
-Dvigubos paskyros įeina į **Identity Update**, kuris dar bandomas ir jau prieinamas beta versijoje.
+**Identity Update** yra eksperimentas, skirtas tik <PremiumTag /> serveriams.
 
 </ExperimentCard>
 
-## ❓ Kaip tai veikia? {#working}
+<InBrief>
 
-- **Viena grupė asmeniui**: grupė sujungia paskyras, kurias Jūsų komanda laiko tuo pačiu asmeniu. Grupės priklauso tik Jūsų serveriui: niekas nesidalijama su kitais serveriais.
-- **Bendros sankcijos** ([Premium](/lt/premium)): užblokavimas, pašalinimas, mute, jail ir timeout išplečiami kitoms grupės paskyroms pagal [režimą](#modes), kurį pasirenkate kiekvienai sankcijai. Sankcija lieka pasirinktos paskyros vardu, o kitos gauna jos būseną. Ji niekada neišplečiama paskyroms, kurios moderuoja serverį (administravimas, serverio tvarkymas, narių blokavimas, šalinimas ar laikinas apribojimas), savininkui ir botams. Be Premium paskyras galima susieti ir peržiūrėti, bet jokia sankcija neišplečiama: sankcijos žurnale tuomet nurodomos kitos nario paskyros.
-- **Bendras panaikinimas**: panaikinus bet kurios paskyros sankciją, ji panaikinama visoms, su Premium ar be jo.
+- <BotIcon name="User" />**Kam skirta:** susieti to paties žmogaus paskyras, kad jis neapeitų sankcijų.
+- <BotIcon name="Alert" />**Pagal numatytuosius nustatymus:** per captcha tikėtina dviguba paskyra įspėja Jūsų komandą; botas pats susieja tik paskyras su pasitikėjimu „**Stipri**“.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Moderavimas', 'Dvigubos paskyros']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Kaip veikia dvigubos paskyros? {#working}
+
+**Grupė** sujungia paskyras, kurias Jūsų komanda laiko tuo pačiu žmogumi. Grupės priklauso tik Jūsų serveriui: niekas nesidalijama su kitais serveriais. Paskyra į grupę patenka dviem būdais:
+
+- **Jūsų komandos veiksmu**, [komanda `/alt`](#alt).
+- **Per captcha**: [captcha Activity](./captcha.md#activity-alts) gali pati susieti dvi paskyras, kai tikrai tas pats žmogus, arba [įspėti Jūsų komandą](#alerts) apie tikėtiną ryšį. Ji remiasi įrenginiu, [niekada IP adresu](#ip).
+
+Kai paskyros susietos:
+
+- **Bendros sankcijos** <PremiumTag />: užblokavimas, pašalinimas, mute, jail ir timeout taikomi ir kitoms grupės paskyroms pagal [režimą](#modes), kurį pasirenkate kiekvienai sankcijai. Sankcija lieka nurodytos paskyros vardu, kitos gauna jos būseną. Discord AutoMod skirti timeout ir mute taip pat taikomi kitoms.
+- **Bendras panaikinimas**: panaikinus bet kurios paskyros sankciją, ji panaikinama visoms.
 - **Grupinė paieška**: [ieškant paskyros sankcijų](./sanctions.mdx#search) rodomos ir kitų grupės paskyrų sankcijos.
-- **Discord AutoMod**: Discord AutoMod skirti timeout ir mute taip pat išplečiami susietoms paskyroms.
-- **Aptinka captcha**: [captcha Activity](./captcha.md#activity-alts) gali pati susieti dvi paskyras, kurios tikrai yra tas pats asmuo, arba [įspėti Jūsų komandą](#alerts) apie tikėtiną ryšį. Ji remiasi įrenginiu, [niekada IP adresu](#ip).
 - **Žurnalai**: ryšiai, pašalinimai ir pagrindinės paskyros pakeitimai įrašomi į [moderavimo žurnalus](./moderation.mdx#logs). Sankcijos žurnale susietos paskyros nurodomos su naudotojo vardu, o embed formatu pateikiamame žurnale yra mygtukas „**Susietos paskyros**“, atidarantis nubausto nario `/alt` skydelį.
 
-**Ribos:** paskyrų skaičius grupėje ir grupių skaičius neribojami. Sankcija vienu metu išplečiama **10 susietų paskyrų**: kitos baudžiamos po kitos žinutės arba atėjus į serverį, o mygtukas po sankcija nubaudžia jas iškart.
+Sankcija **niekada** netaikoma paskyroms, moderuojančioms serverį (administravimas, serverio valdymas, narių blokavimas, pašalinimas ar apribojimas), savininkui ir botams.
 
-## 🔗 Paskyrų susiejimas su /alt {#alt}
+**Ribos:** paskyrų skaičius grupėje ir grupių skaičius neribojami. Sankcija vienu metu taikoma iki **10 susietų paskyrų**: kitos baudžiamos kitą kartą parašius žinutę ar prisijungus, o mygtukas po sankcija nubaudžia jas iškart.
 
-Naudokite komandą: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Paskyrų susiejimas su /alt {#alt}
 
-- Be parinkčių: parodo serverio susietų paskyrų grupių sąrašą. Jame mygtukas „**Susieti paskyras**“ susieja du serverio narius arba dvi serveryje nesančias paskyras pagal jų ID.
-- Su `[user]`: parodo tos paskyros grupę arba vien tą paskyrą, jei ji nesusieta su jokia kita. Kiekviena paskyra rodoma su savo būsena (užblokuota serveryje, serveryje, ne serveryje, karantine), pagrindinė paskyra pirma.
-- Su `[user]` ir `[other]`: tiesiogiai susieja abi paskyras, paskelbdama jas tuo pačiu asmeniu.
+<Command name="/alt [user] [other]" />
 
-Jei viena grupės paskyra jau užblokuota ([Premium](/lt/premium)), susietos paskyros dalijasi tuo pačiu ban: RaidProtect siūlo „**Taip pat užblokuoti**“ kitas paskyras, „**Panaikinti blokavimą**“ užblokuotai paskyrai visiems arba nuspręsti „**Vėliau**“.
+- **Be parinkčių** komanda parodo serverio susietų paskyrų grupių sąrašą. Mygtukas „**Susieti paskyras**“ ten susieja du serverio narius arba dvi paskyras, kurių serveryje nėra, pagal jų ID.
+- **Su `[user]`** ji parodo tos paskyros grupę arba tik tą paskyrą, jei ji su niekuo nesusieta. Kiekviena paskyra rodoma su savo būsena (užblokuota serveryje, serveryje, ne serveryje, karantine), pagrindinė paskyra pirma.
+- **Su `[user]` ir `[other]`** ji tiesiogiai susieja abi paskyras kaip tą patį žmogų.
 
-Vietoj `[user]` ir `[other]` įrašykite norimų paskyrų paminėjimą arba [ID](../guides/id.mdx). Botų susieti negalima.
+Vietoje `[user]` ir `[other]` įrašykite norimų paskyrų paminėjimą arba [ID](../guides/id.mdx). Botų susieti negalima. `/alt` mygtukams reikia to paties leidimo kaip ir komandai.
 
-Grupės skydelyje:
+Jei viena grupės paskyra jau užblokuota, susietos paskyros dalijasi tuo pačiu užblokavimu <PremiumTag />. RaidProtect siūlo „**Taip pat užblokuoti**“ kitas paskyras, „**Panaikinti blokavimą**“ užblokuotai paskyrai visiems arba nuspręsti „**Vėliau**“.
 
-- „**Susieti narį**“ prideda paskyrą į grupę: serverio narį arba serveryje nesančios paskyros Discord ID.
-- Kiekviena paskyra turi savo meniu „...“: „**Pagrindinė paskyra**“ ją paverčia paskyra, kuri lieka, kai įjungta [Viena paskyra asmeniui](#single-account), „**Atidaryti jo /alt**“ parodo jo skydelį, o „**Pašalinti iš grupės**“ nutraukia ryšį. Pašalinta paskyra nebelaikoma tuo pačiu asmeniu, bet jei ji buvo užblokuota kartu su grupe, ji lieka užblokuota.
+### Grupės valdymas {#manage-group}
+
+Grupės skydelyje „**Susieti narį**“ prideda paskyrą: serverio narį arba Discord ID paskyros, kurios serveryje nėra. Kiekviena paskyra turi ir meniu „...“:
+
+- „**Pagrindinė paskyra**“ padaro ją paskyra, kuri lieka, kai [Viena paskyra asmeniui](#single-account) įjungta.
+- „**Atidaryti jo /alt**“ parodo jos skydelį.
+- „**Pašalinti iš grupės**“ nutraukia ryšį. Pašalinta paskyra nebelaikoma tuo pačiu žmogumi, bet jei buvo užblokuota kartu su grupe, lieka užblokuota.
 
 Nario susietas paskyras rasite ir [moderavimo rodinyje `/modview`](./moderation.mdx#modview), su mygtuku „**Valdyti**“.
 
-:::info
-Komandai `/alt` ir jos mygtukams reikia leidimo **Blokuoti narius**.
-:::
-
-## 🛠️ Dvigubų paskyrų konfigūracija {#config}
+## <BotIcon name="Settings" />Dvigubų paskyrų nustatymas {#config}
 
 1. Paleiskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Moderavimas**“.
@@ -56,16 +70,17 @@ Komandai `/alt` ir jos mygtukams reikia leidimo **Blokuoti narius**.
 
 <Settings start="alts" />
 
-Ekranas atsidaro nuo nemokamo nustatymo [Viena paskyra asmeniui](#single-account), po jo eina susietų paskyrų sankcijos, kurios pažymėtos Premium ten, kur jos tokios yra.
+Ekranas prasideda nustatymu [Viena paskyra asmeniui](#single-account), toliau eina susietų paskyrų sankcijos.
 
 ### Susietų paskyrų sankcijos <span className="badge-premium">Premium</span> {#modes}
 
-Kiekvienai sankcijai pasirinkite, kaip ji išplečiama grupei:
+<SettingsPath to={['Moderavimas', 'Dvigubos paskyros', 'Susietų paskyrų sankcijos']} />
 
-1. Dvigubų paskyrų ekrane spustelėkite „**Keisti**“ šalia „**Susietų paskyrų sankcijos**“.
-2. Lange kiekvienai sankcijai pasirinkite režimą.
+<PremiumCard only compact>
 
-Ekrano parinkiklis „**Nustatyti viską į…**“ vienu metu pritaiko tą patį režimą visoms sankcijoms.
+Kiekvienai sankcijai pasirinkite, kaip ji taikoma grupei: spustelėkite „**Keisti**“, tada pasirinkite režimą kiekvienai. Parinkiklis „**Nustatyti viską į…**“ ekrane vienu metu pritaiko tą patį režimą visoms sankcijoms.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Ekrano parinkiklis „**Nustatyti viską į…**“ vienu metu pritaiko tą pat�
 
 ### Grupinė sankcija {#group-sanction}
 
-Kai sankcija išplečiama kelioms paskyroms, istorijoje ([`/sanctions`](./sanctions.mdx#search), `/modview`) ji rodoma kaip **viena grupinė sankcija** (pavyzdžiui, „**Grupinis blokavimas**“), kurioje išvardytos susijusios paskyros („**Paskyros**“) su kiekvienos būsena. Kiekviena paskyra išlaiko savo eilutę, pažymėtą „Priklauso grupinei sankcijai“. Grupinės sankcijos atšaukimas, ištrynimas ar keitimas (priežasties, trukmės) veikia visas paskyras vienu metu. Paskyra `/my-sanctions` mato tik savo eilutę.
+Kai sankcija taikoma keliose paskyrose, istorijoje ([`/sanctions`](./sanctions.mdx#search), `/modview`) rodoma **viena grupinė sankcija**, pavyzdžiui, „**Grupinis blokavimas**“. Joje išvardytos susijusios paskyros („**Paskyros**“) su kiekvienos būsena.
+
+- Grupinės sankcijos atšaukimas, ištrynimas ar keitimas (priežastis, trukmė) veikia visas paskyras vienu metu.
+- Kiekviena paskyra turi savo eilutę su žyma „Priklauso grupinei sankcijai“. Tik ją narys mato komandoje `/my-sanctions`.
 
 ### Apėjimo sankcija {#evasion}
 
-Apėjimo sankcija taikoma susietai paskyrai, pagautai „**Spąstų**“ režimu: ji atvyksta į serverį arba rašo jame, kol galioja jos grupės sankcija.
+<SettingsPath to={['Moderavimas', 'Dvigubos paskyros', 'Apėjimo sankcija']} />
 
-1. Dvigubų paskyrų ekrane spustelėkite „**Keisti**“ šalia „**Apėjimo sankcija**“.
-2. Lange pasirinkite „**Sankcija**“ ir, jei reikia, jos „**Trukmė**“.
-
-<SettingsModal name="altsEvasion" />
+Ji taikoma susietai paskyrai, kuriai nustatytas režimas „**Spąstai**“: ji prisijungia prie serverio arba jame rašo vykstant jos grupės sankcijai. Spustelėkite „**Keisti**“, tada pasirinkite „**Sankcija**“ ir, jei reikia, jos „**Trukmė**“:
 
 - „**Likusi sankcijos dalis**“ *(numatytoji)*: paskyra dalijasi grupės sankcija iki jos pabaigos, be sankcijos savo vardu.
 - **Sankcija** (užblokavimas, pašalinimas, mute, jail ar timeout): ji skiriama paskyros vardu, su sava trukme, o tada galioja visai grupei. Mute ar jail grįžta, jei paskyra palieka serverį ir vėl prie jo prisijungia. Palikite trukmę tuščią, jei sankcija turi būti visam laikui (pvz., `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Timeout visada reikalauja trukmės, daugiausia 28 dienų. Mute ir jail reikalauja, kad būtų sukonfigūruota jų [rolė](./sanctions.mdx#config).
@@ -98,12 +115,9 @@ Timeout visada reikalauja trukmės, daugiausia 28 dienų. Mute ir jail reikalauj
 
 ### Viena paskyra asmeniui {#single-account}
 
-Su šiuo nustatymu, kuris nemokamas, kaip ir aptikimas per captcha, serveryje laisvai juda tik kiekvienos grupės **pagrindinė paskyra**. Kitos paskyros patalpinamos į **karantiną**, suteikiant jiems [jail rolę](./sanctions.mdx#jail) (sankcija „**Karantinas**“ istorijoje). Jos iš jo išeina pačios, jei tampa pagrindine paskyra arba pašalinamos iš grupės.
+<SettingsPath to={['Moderavimas', 'Dvigubos paskyros', 'Viena paskyra asmeniui']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Moderavimas**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Dvigubos paskyros**“.
-4. Spustelėkite „**Įjungti**“ šalia „**Viena paskyra asmeniui**“.
+Spustelėkite „**Įjungti**“, kad serveryje liktų tik kiekvienos grupės **pagrindinė paskyra**. Kitos paskyros patalpinamos į **karantiną** su [jail role](./sanctions.mdx#jail) (sankcija „**Karantinas**“ istorijoje). Jos išeina iš jo pačios, jei tampa pagrindine paskyra arba pašalinamos iš grupės.
 
 :::info
 Šiam nustatymui reikia [jail rolės](./sanctions.mdx#jail). Jei jos nėra, langas siūlo „**Įjungti ir sukonfigūruoti jail**“: nustatymas įjungiamas, o antrinės paskyros patalpinamos į karantiną, kai tik rolė atsiranda.
@@ -115,12 +129,14 @@ RaidProtect prisimena, ar ryšį nustatė Jūsų komanda, ar botas ([captcha](./
 
 ### Dvigubų paskyrų įspėjimai {#alerts}
 
-Per captcha naujokas, tikėtinai susijęs su Jūsų serverio nariu, įspėja Jūsų komandą, kuri susieja arba ne. Iš anksto nustatytas ryšys neįspėja. Apie narį, kurį baudžiate ir kurio tikėtinas dvigubas paskyras RaidProtect žino, taip pat pranešama sankcijos patvirtinime arba įspėjimu „**Tikėtina dviguba paskyra: … (nubaustas narys)**“.
+<SettingsPath to={['Moderavimas', 'Dvigubos paskyros', 'Dvigubų paskyrų įspėjimai']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Moderavimas**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Dvigubos paskyros**“.
-4. Eilutėje „**Dvigubų paskyrų įspėjimai**“ spustelėkite „**Ribos**“ arba „**Kanalas ir rolė**“. Eilutės santrauka aprašo kiekvieną ribą ir nurodo kanalą bei rolę.
+Jūsų komanda įspėjama dviem atvejais:
+
+- **Per captcha**, kai atvykėlis tikėtinai susijęs su Jūsų serverio nariu. Jūsų komanda pasirenka, ar susieti. Iš karto nustatytas ryšys neįspėja.
+- **Skiriant sankciją**, kai RaidProtect žino tikėtinas nubausto nario dvigubas paskyras. Jos nurodomos sankcijos patvirtinime arba įspėjime „**Tikėtina dviguba paskyra: … (nubaustas narys)**“.
+
+Spustelėkite „**Ribos**“ arba „**Kanalas ir rolė**“, kad nustatytumėte šiuos įspėjimus. Eilutės santrauka aprašo kiekvieną ribą ir nurodo kanalą bei rolę.
 
 **Ribos:**
 
@@ -131,19 +147,35 @@ Per captcha naujokas, tikėtinai susijęs su Jūsų serverio nariu, įspėja Jū
 
 Įspėjimo riba visada griežtai žemesnė už automatinio susiejimo ribą.
 
-**Kanalas ir rolė:** pasirinkite „**Įspėjimų kanalas**“ (nebūtina: kitaip naudojamas [pranešimų](./reports.md) kanalas, tada captcha žurnalai, be paminėjimo) ir „**Paminėjimas**“: rolę, @everyone arba @here. Žymimieji langeliai „**Sukurti kanalą**“ ir „**Sukurti rolę**“ leidžia RaidProtect sukurti kanalą #dvigubu-paskyru-ispejimai, uždarytą @everyone, ir rolę „Dvigubų paskyrų įspėjimai“; pažymėtas langelis viršesnis už pasirinktą kanalą ar rolę. Rolė informuojama apie pirmą įtariamą paskyrą, o paskui kas 5 įspėjimus arba kas valandą.
+**Kanalas ir rolė:**
 
-Įspėjime kiekviena tikėtina paskyra turi savo eilutę ir savo meniu „...“: „**Susieti**“ arba „**Palikti nesusietą**“ abejonės atveju, „**Atsieti**“ arba „**Palikti susietą**“ iš anksto nustatytam ryšiui. Pasirinkimas pakeičia meniu rezultatu ir sprendusiojo vardu; įspėjimas apdorotas, kai apdorotos visos jo eilutės.
+- „**Įspėjimų kanalas**“: neprivaloma. Nepasirinkus kanalo, įspėjimai siunčiami į [pranešimų](./reports.md) kanalą, o tada į captcha žurnalus, be paminėjimo.
+- „**Paminėjimas**“: rolė, `@everyone` arba `@here`. Rolė įspėjama pirmo įtariamo atveju, tada kas 5 įspėjimus arba kas valandą.
+- „**Sukurti kanalą**“ ir „**Sukurti rolę**“: RaidProtect sukuria kanalą #dvigubu-paskyru-ispejimai, uždarytą `@everyone`, ir rolę „Dvigubų paskyrų įspėjimai“. Pažymėtas langelis turi pirmenybę prieš pasirinktą kanalą ar rolę.
+
+**Įspėjimo tvarkymas:** kiekviena tikėtina paskyra turi savo eilutę ir meniu „...“. Esant abejonei pasirinkite „**Susieti**“ arba „**Palikti nesusietą**“, o iškart nustatytam ryšiui „**Atsieti**“ arba „**Palikti susietą**“. Pasirinkimas pakeičia meniu rezultatu ir sprendusiojo vardu; įspėjimas laikomas sutvarkytu, kai sutvarkytos visos jo eilutės.
 
 ## Dažniausiai užduodami klausimai {#faq}
 
-### Ar dvigubos paskyros bendros keliuose serveriuose?
+### Kaip sužinoti, ar narys turi dvigubą paskyrą Discord?
+
+Su RaidProtect [captcha](./captcha.md#activity-alts) atvykėlis, tikėtinai valdomas to paties žmogaus kaip ir Jūsų serverio narys, pranešamas Jūsų komandai. Norėdami pamatyti paskyras, jau susietas su nariu, naudokite `/alt` su jo paminėjimu arba [ID](../guides/id.mdx).
+
+### Kaip neleisti užblokuotam nariui sugrįžti su kita paskyra?
+
+Susiekite jo paskyras su `/alt`. Su režimu „**Iškart**“ vienos paskyros užblokavimas užblokuoja ir visas kitas, net tas, kurios nėra serveryje. Sankcijų taikymas grupei skirtas tik [Premium](/premium) serveriams.
+
+### Kaip uždrausti dvigubas paskyras Discord serveryje?
+
+Įjunkite [Viena paskyra asmeniui](#single-account): prieigą prie serverio išlaiko tik kiekvienos grupės pagrindinė paskyra, kitos patalpinamos į karantiną su Jail role. Nustatymas veikia susietas paskyras, susietas Jūsų komandos ar per captcha.
+
+### Ar dvigubos paskyros bendros skirtinguose serveriuose?
 
 Ne. Grupės priklauso tik Jūsų serveriui ir niekas nesidalijama su kitais serveriais.
 
-### Ar RaidProtect dviguboms paskyroms aptikti naudoja IP adresą? {#ip}
+### Ar RaidProtect naudoja IP adresą dvigubų paskyrų aptikimui? {#ip}
 
-Ne. Mes niekada negauname IP adreso: botas jo negauna iš Discord, o [captcha Activity](./captcha.md#privacy) veikia per Discord tarpinį serverį, kuris jo neperduoda. Dvigubas paskyras susieja Jūsų komanda su `/alt` arba jas aptinka įrenginio patikra, atliekama gavus nario sutikimą. Ryšys, pagrįstas vien įrenginiu, niekada netaikomas automatiškai: jis siūlomas Jūsų komandai. Daugiau sužinosite perskaitę mūsų straipsnį apie [captcha ir patikrą Discord](/lt/learn/captcha-discord#alts).
+Ne. Mes niekada negauname IP adreso: botas jo negauna iš Discord, o [captcha Activity](./captcha.md#privacy) veikia per Discord tarpinį serverį, kuris jo neperduoda. Dvigubas paskyras susieja Jūsų komanda su `/alt` arba jas aptinka įrenginio patikra, atliekama gavus nario sutikimą. Ryšys, pagrįstas vien įrenginiu, niekada netaikomas automatiškai: jis siūlomas Jūsų komandai. Daugiau sužinosite perskaitę mūsų straipsnį apie [captcha ir patikrą Discord](/learn/captcha-discord#alts).
 
 ### Kas nutinka, kai atblokuoju vieną iš paskyrų?
 

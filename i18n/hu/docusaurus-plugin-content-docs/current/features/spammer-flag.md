@@ -1,33 +1,44 @@
 ---
-title: A Discord által megjelölt fiókok
-description: "A RaidProtect szankcionálja azokat a fiókokat, amelyeket a Discord spammerként vagy szokatlan privátüzenet-aktivitással jelöl meg: karantén, kirúgás vagy kitiltás, a fiók érkezésekor."
+title: "Discordos spammerfiókok: blokkold őket belépéskor"
+sidebar_label: Discord által megjelölt fiókok
+description: "Tedd karanténba, rúgd ki vagy tiltsd ki azokat a fiókokat, amelyeket a Discord spammerként jelöl meg, amint csatlakoznak a Discord-szervereden."
 ---
 
-A Discord bizonyos fiókokat spammerként jelöl meg, de megengedi nekik, hogy szerverekhez csatlakozzanak. A RaidProtect **Discord által megjelölt fiókok** funkciója, amely a [Premium](/hu/premium) szervereknek van fenntartva, szankciót alkalmaz ezekre a fiókokra: az érkezésükkor, és amint egy már jelen lévő tagot megjelölnek.
+A Discord megjelöl bizonyos fiókokat spammerként, de beengedi őket a szerverekre. A **Discord által megjelölt fiókok** funkcióval a RaidProtect szankciót alkalmaz ezekre a fiókokra: belépésükkor, és akkor is, ha egy már jelen lévő tagot jelölnek meg.
 
 <PremiumCard only />
 
-## ❓ Működés {#working}
+<InBrief>
 
-A RaidProtect a Discord által láthatóvá tett jelöléseket olvassa, külön kérés nélkül. Két jelölés létezik, mindegyik a saját szankciójával:
+- <BotIcon name="Warning" />**Mire jó:** kizárja a Discord által már ismert spammerfiókokat, mielőtt zavarnák a tagjaidat.
+- <BotIcon name="Sanctions" />**Alapértelmezés szerint:** a funkció bekapcsolása után a megjelölt fiók karanténba kerül.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Érkezések', 'Discord által megjelölt fiókok']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Hogyan ismeri fel a RaidProtect a megjelölt fiókokat? {#working}
+
+A jelölést maga a Discord teszi ezekre a fiókokra. A RaidProtect azokat a jelöléseket olvassa, amelyeket a Discord láthatóvá tesz, külön lekérdezés nélkül. Kétféle létezik, és mindegyikhez választasz egy szankciót:
 
 | Jelölés | Mi ez | Időtartam |
 |---|---|---|
 | „**Spammerként megjelölt fiók**” | A Discord figyelmeztetés mögé rejti a fiók üzeneteit. | A jelölés addig marad, amíg a Discord el nem távolítja. |
 | „**Szokatlan privátüzenet-aktivitás**” | A fiók tömegesen küld privát üzeneteket. | A Discord magától eltávolítja, gyakran néhány óra után. |
 
-:::info Csak béta
-A „**Szokatlan privátüzenet-aktivitás**” jelölés csak a RaidProtect béta verzióján érhető el.
-:::
+<ExperimentCard title="Szokatlan privátüzenet-aktivitás">
 
-## 🛠️ Beállítás {#config}
+Ez a jelölés kísérlet, és csak a RaidProtect béta verziójában érhető el.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />A szankciók beállítása {#config}
 
 1. Add ki a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg az „**Érkezések**” lapot.
 3. Kattints a „**Beállítás**” gombra a „**Discord által megjelölt fiókok**” mellett.
 4. Kapcsold be a funkciót, majd válaszd ki az egyes jelölések szankcióját.
 
-A megjelölt fiókokkal szembeni fellépés a Premium szervereknek van fenntartva: Premium nélkül a képernyő megtekinthető, de semmilyen szankció nem érvényesül.
+Premium nélkül a képernyő megtekinthető marad, de semmilyen szankció nem érvényesül.
 
 ### A szankciók {#actions}
 
@@ -49,9 +60,29 @@ A szankciók a [`/sanctions`](./sanctions.mdx#search) parancsban jelennek meg a 
 - a **botok**;
 - a **csapat**: azok a tagok, akik rendelkeznek a „**Szerver kezelése**” vagy az „**Üzenetek kezelése**” jogosultsággal (az adminisztrátorokra is vonatkozik).
 
-A RaidProtect szerepkörének a tag legmagasabb szerepköre **fölött** kell lennie, és a RaidProtectnek rendelkeznie kell a megfelelő jogosultsággal („**Szerepkörök kezelése**”, „**Tagok kirúgása**” vagy „**Tagok kitiltása**”). Különben a szankció nem érvényesül.
+### Szükséges jogosultságok {#permissions}
+
+A RaidProtect szerepkörének a tag legmagasabb szerepköre **fölött** kell lennie, és a RaidProtectnek rendelkeznie kell a szankcióhoz tartozó jogosultsággal. Különben a szankció nem érvényesül.
+
+| Szankció | A RaidProtect jogosultsága |
+|---|---|
+| Karantén | „**Szerepkörök kezelése**” |
+| Kirúgás | „**Tagok kirúgása**” |
+| Kitiltás | „**Tagok kitiltása**” |
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan blokkoljam a spammerfiókokat a Discordon?
+
+[Premium](/premium) szerverrel kapcsold be a `/settings` „**Érkezések**” lapján a „**Discord által megjelölt fiókok**” funkciót, majd válaszd a karantént, a kirúgást vagy a kitiltást. A szankció a fiók érkezésekor érvényesül. Azokra a tagokra, akik spamelnek, de a Discord nem jelölte meg őket, használd az [anti-spamet](./anti-spam.mdx).
+
+### Miért jelöl meg a Discord egy fiókot spammerként?
+
+Ezt a Discord dönti el, nem a RaidProtect. Egy spammerként megjelölt fiók üzenetei figyelmeztetés mögé rejtve jelennek meg. A „**Szokatlan privátüzenet-aktivitás**” jelölés azokat a fiókokat célozza, amelyek tömegesen küldenek privátüzeneteket.
+
+### Eltávolíthatja a RaidProtect a spamjelölést?
+
+Nem, csak a Discord távolíthatja el. A RaidProtect feloldja a karantént, amikor a jelölés eltűnik.
 
 ### Miért nincs szankcionálva egy megjelölt tag?
 

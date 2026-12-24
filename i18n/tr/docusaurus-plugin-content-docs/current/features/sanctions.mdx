@@ -1,60 +1,81 @@
 ---
-title: Yaptırım geçmişi
-description: "RaidProtect'in yaptırım geçmişi, tüm moderasyon eylemlerinizi net bir takip için görüntülenebilir ve değiştirilebilir bir veritabanında toplar."
+title: "Discord yaptırım geçmişi: sicil ve kademeli yaptırım"
+sidebar_label: Yaptırım geçmişi
+description: "Discord sunucunuzdaki tüm yaptırımları bulun: kim, ne zaman, neden. Arama, düzenleme, istatistik ve otomatik kademeli yaptırım."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> geçici olarak gizli: mockup iyileştirilecek */}
+{/* <SanctionsMockup /> geçici olarak gizlendi: mockup geliştirilecek */}
 
 import Icon from "@site/src/components/Icon";
 
-RaidProtect'in yaptırım geçmişi, sunucunuzda uygulanan tüm [yaptırımları](/tr/learn/discord-sanctions) takip etmenizi ve yönetmenizi sağlar. Bu sistem tüm moderasyon eylemlerini görüntülenebilir ve değiştirilebilir bir veritabanında toplayarak moderasyon ekibinizin işini kolaylaştırır.
+Bir üye daha önce uyarılmış mıydı? Kim tarafından, hangi sebeple? RaidProtect **yaptırım geçmişi**, Discord sunucunuzda uygulanan tüm [yaptırımların](/learn/discord-sanctions) kaydını tutar. Moderasyon ekibiniz bir üyenin sicilini görebilir, bir yaptırımı düzeltebilir ve [kademeli yaptırımın](#escalation) tekrar edenlere daha ağır yaptırım uygulamasına izin verebilir.
 
-## ❓ Geçmiş nasıl çalışır {#working}
+<InBrief>
 
-Yaptırım geçmişi, sunucunuzda yapılan tüm moderasyon eylemlerini otomatik olarak kaydeder:
+- <BotIcon name="Sanctions" />**Ne işe yarar:** kimin, ne zaman, kim tarafından ve neden cezalandırıldığını bilmek.
+- <BotIcon name="Time" />**Varsayılan:** tüm yaptırımlar kaydedilir. Kademeli yaptırım ve üyelerin kendi yaptırımlarına erişimi devre dışıdır.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Moderasyon', 'Yaptırımlar']} />
 
-- **Manuel yaptırımlar**: tüm [moderasyon komutları](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) geçmişe kaydedilir.
-- **Otomatik yaptırımlar**: koruma modüllerimizin ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) uyguladığı yaptırımlar da geçmişe eklenir.
-- **Yasaklamalar, atmalar ve timeout'lar**: RaidProtect üzerinden geçmeden uygulanan yaptırımlar geçmişe eklenir.
-- **Discord AutoMod**: Discord AutoMod'un uyguladığı timeout'lar kaydedilir. Bir AutoMod kuralı tarafından engellenen her mesaj ayrıca “**Discord Automod**” adına, sessiz (DM yok) bir **uyarı** oluşturur; kural zaten bir timeout uygulamıyorsa. Üye, engellemenin öncesi ve sonrasındaki 10 saniye içinde daha ağır bir yaptırım (timeout, mute, jail, atma, softban, yasaklama, karantina) aldığında da verilmez, örneğin aynı mesaj için [HoneyPot](./honeypot.md) veya [anti-spam](./anti-spam.mdx) tarafından. Sebebi, tetiklenen AutoMod kuralını belirtir ve engellenen bölümü alıntılar. Bu uyarı varsayılan olarak etkindir ve “**Senkronizasyon seçenekleri**” içinden kapatılır: [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Moderasyon**” sekmesi, “**Yaptırımlar**”, “**Düzenle**”, ardından “**Engellenen mesajın yazarını uyar**” seçeneğinin işaretini kaldırın.
-- **Yaptırım bildirimleri**: yaptırım uygulanan üyeler yaptırımı ve sebebini bildiren bir özel mesaj alır. Bot ayrıca gönderim durumunu doğrulayan ayrıntılı bir alındı bildirimi gönderir: **alındı**, **DM kapalı**, **süresi doldu** veya **sessiz** (`[--silent]` seçeneği kullanıldığında). Kick, softban ve geçici ban için bu mesaj ayrıca, üyenin yaptırım bittikten sonra geri dönebilmesi için **sunucuya bir davet içeren bir düğme** de barındırır.
+</InBrief>
 
-:::info
-Kaydedilen tüm yaptırımlar şunları içerir: yaptırım uygulanan kullanıcı, sorumlu moderatör, sebep (en fazla 512 karakter), tarih ve saat, yaptırım türü ve kullanıcının bilgilendirilip bilgilendirilmediği.
-:::
+## <BotIcon name="AuditLogs" />Geçmiş nasıl çalışır? {#working}
 
-## 🔍 Yaptırımları arama {#search}
+RaidProtect, sunucunuzda yapılan moderasyon eylemlerini, kendisi üzerinden yapılsın ya da yapılmasın otomatik olarak kaydeder:
 
-`/sanctions search` komutu, geçmişte çeşitli ölçütlere göre yaptırım aramanızı sağlar.
+- **Elle uygulanan yaptırımlar**: tüm [moderasyon komutları](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Otomatik yaptırımlar**: koruma modüllerimizin uyguladıkları ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **RaidProtect olmadan uygulanan yaptırımlar**: başka bir yolla uygulanan yasaklamalar, atmalar ve timeout'lar.
+- **Discord AutoMod**: uyguladığı timeout'lar ve [engellenen her mesaj için bir uyarı](#automod-warn).
 
-Şu komutu kullanın: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Kaydedilen her yaptırım şunları içerir: yaptırım uygulanan kullanıcı, sorumlu moderatör, yaptırım türü, sebep (en fazla 512 karakter), tarih ve saat, kullanıcının bilgilendirilip bilgilendirilmediği.
 
-- `[user]`: belirli bir kullanıcının tüm yaptırımlarını arar. Bu hesap bir [çift hesap](./alt-accounts.md) grubunun parçasıysa bağlı hesapların yaptırımları da görünür.
-- `[moderator]`: belirli bir moderatörün uyguladığı tüm yaptırımları arar.
-- `[type]`: yaptırım türüne göre filtreler (Yasaklama, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Karantina, Timeout, Timeout kaldırma, Susturma, Susturma kaldırma, Uyarı, Captcha'ya geri gönderme).
-- `[reason]`: bir yaptırımı sebebindeki bir kelime veya ifadeyle bulur.
-- `[date]`: yaptırımın tarihine göre filtreler.
-- `[status]`: yaptırımın durumuna göre filtreler (Aktif, Süresi doldu, İptal edildi).
-- `[moderator_type]`: moderatör türüne göre filtreler (İnsan işlemleri, Otomatik işlemler, RaidProtect işlemleri, Discord işlemleri, Antispam, Süre dolumu, Antiscam, HoneyPot, Discord Automod, Discord Süre Dolumu).
+### Cezalandırılan üyeye özel mesaj {#notifications}
+
+Cezalandırılan üye, yaptırımı ve sebebini içeren bir özel mesaj alır. Atma, softban ve geçici yasaklamalarda bu mesaj ayrıca **sunucuya bir davet içeren bir düğme** taşır; böylece üye yaptırım bittiğinde geri dönebilir.
+
+RaidProtect ardından gönderimin durumunu bildirir: **alındı**, **DM kapalı**, **süresi doldu** veya **sessiz** (`[--silent]` seçeneğiyle).
+
+### Discord AutoMod tarafından engellenen mesajlar {#automod-warn}
+
+Bir AutoMod kuralının engellediği her mesaj, “**Discord Automod**” adına bir **uyarı** oluşturur. Sessizdir (DM yok). Sebebi tetiklenen kuralı belirtir ve engellenen bölümü alıntılar.
+
+Uyarı şu durumlarda verilmez:
+
+- kural zaten bir timeout uyguluyorsa;
+- üye, engellemenin çevresindeki 10 saniye içinde daha ağır bir yaptırım alıyorsa (timeout, mute, jail, atma, softban, yasaklama, karantina), örneğin aynı mesaj için [HoneyPot](./honeypot.md) veya [anti-spam](./anti-spam.mdx) tarafından.
+
+Bu ayar varsayılan olarak etkindir. Kapatmak için “**Düzenle**”ye tıklayın, ardından “**Engellenen mesajın yazarını uyar**” kutusunun işaretini kaldırın:
+
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Senkronizasyon seçenekleri']} />
+
+## <BotIcon name="Search" />Yaptırım arama {#search}
+
+`/sanctions search`, geçmişteki yaptırımları bulur. Birden fazla ölçütü birleştirebilirsiniz, örneğin belirli bir moderatörün yaptığı tüm yasaklamalar.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: bir kullanıcının tüm yaptırımları. Bu hesap bir [çift hesap](./alt-accounts.md) grubuna aitse, bağlı hesapların yaptırımları da görünür.
+- `[moderator]`: bir moderatörün uyguladığı tüm yaptırımlar.
+- `[type]`: yaptırım türü (Yasaklama, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Karantina, Timeout, Timeout kaldırma, Susturma, Susturma kaldırma, Uyarı, Captcha'ya geri gönderme).
+- `[reason]`: sebepte geçen bir kelime veya bölüm.
+- `[date]`: yaptırımın tarihi.
+- `[status]`: yaptırımın [durumu](#status) (Aktif, Süresi doldu, İptal edildi).
+- `[moderator_type]`: yaptırımı kimin uyguladığı (İnsan işlemleri, Otomatik işlemler, RaidProtect işlemleri, Discord işlemleri, Antispam, Süre dolumu, Antiscam, HoneyPot, Kademeli yaptırım, Discord Automod, Discord Süre Dolumu).
 - `[public]`: sonuçları kendinize saklamak yerine [kanalda yayınlar](#public).
 
 ![Yaptırım arama ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Aramanızı daraltmak için birkaç ölçütü birleştirebilirsiniz. Örneğin belirli bir moderatörün yaptığı tüm yasaklamaları aramak.
-:::
+## <BotIcon name="Info" />Bir yaptırımı görüntüleme {#info}
 
-## ℹ️ Bir yaptırımı görüntüleme {#info}
+`/sanctions info`, bir yaptırımın tüm ayrıntılarını gösterir.
 
-`/sanctions info` komutu, belirli bir yaptırım hakkında ayrıntılı bilgi almanızı sağlar.
+<Command name="/sanctions info (id) [public]" />
 
-Şu komutu kullanın: ```/sanctions info (id) [public]```
-
-`(id)` yerine görüntülemek istediğiniz yaptırımın kimliğini yazın. [Yaptırım kartını kanalda yayınlamak](#public) için `[public]` ekleyin.
+`(id)` yerine yaptırımın kimliğini yazın. [Kartı kanalda yayınlamak](#public) için `[public]` ekleyin.
 
 ![Bir yaptırımın bilgisinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ Devam eden bir yasaklamanın (kalıcı ya da süresi henüz dolmamış geçici) 
 - Eylem yalnızca **Üyeleri Yasakla** ve **Üyelere Zaman Aşımı Uygula** izinlerine sahip üyelere ve sunucu sahibine görünür.
 - RaidProtect rolünün altına yerleştirilmiş, yapılandırılmış bir [jail rolü](#jail) gerekir. RaidProtect'in **Üyeleri Yasakla** ve **Rolleri Yönet** izinlerine ihtiyacı vardır.
 
-## 📢 Bir yanıtı ekiple paylaşma {#public}
+## <BotIcon name="ChannelText" />Bir yanıtı ekiple paylaşma {#public}
 
 `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) ve [`/modview`](./moderation.mdx#modview) yanıtlarını yalnızca siz görürsünüz. Tüm ekibin aynı mesajı inceleyebilmesi için bunları kanalda yayınlayın:
 
 - komutun `public` seçeneğiyle: yanıt doğrudan kanalda görüntülenir;
 - ya da yanıttaki “**Herkese aç**” düğmesiyle. `/modview` için önce bir onay penceresi açılır, ardından size özel kopya silinir.
 
+:::warning
 Yayınlanan yanıt eksiksizdir, hiçbir şey gizlenmez. Bir `/modview` görünümünde üyenin dahili notu, bağlı hesapları ve son silinen mesajı kanaldaki herkese görünür hâle gelir: görünümü ekibe ayrılmış bir kanalda yayınlayın.
+:::
 
-Yayınlanan mesajdaki düğmeleri, komutu hâlâ çalıştırabildiği sürece yalnızca komutu çalıştıran kişi kullanabilir: izinleri her tıklamada yeniden denetlenir. Yayınlanan bir [`/modview`](./moderation.mdx#modview) görünümünde bir istisna vardır: “**Tüm yaptırımları gör**” ve “**Not**” düğmeleri, `/sanctions` veya `/note` komutunu kullanabilen üyelere de açıktır.
+Yayınlanan mesajın düğmelerini yalnızca komutu çalıştıran kişi kullanabilir, komutu hâlâ çalıştırabildiği sürece: izinleri her tıklamada yeniden kontrol edilir. Yayınlanmış bir [`/modview`](./moderation.mdx#modview) kartında bir istisna vardır: “**Tüm yaptırımları gör**” ve “**Not**” düğmeleri, `/sanctions` veya `/note` komutunu çalıştırabilen üyelere de açıktır.
+
+RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başlıklarda mesaj gönder** iznine) ihtiyacı vardır. Bu izin olmadan yanıt size özel kalır ve eksik izni belirten bir uyarı gösterilir.
 
 Yanıtın düğmelerine sığmayacak kadar uzun bir sebep (özellikle birleşik emojilerle) bir mesajla reddedilir.
 
-:::info
-RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başlıklarda mesaj gönder** iznine) ihtiyacı vardır. Bu izin olmadan yanıt size özel kalır ve eksik izni belirten bir uyarı gösterilir.
-:::
+## <BotIcon name="TrendingUp" />Yaptırım istatistikleri {#stats}
 
-## 📈 Yaptırım istatistikleri {#stats}
+`/sanctions stats`, sunucunuzun yaptırımlarının bir dönem için bilançosunu çıkarır.
 
-`/sanctions stats` komutu, sunucunuzun bir dönemdeki yaptırımlarının özetini çıkarır.
-
-Şu komutu kullanın: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: son 7, 14, 30 *(varsayılan)* veya 90 gün ya da son 12 ay. İstatistiklerin altındaki bir seçiciyle dönemi değiştirebilirsiniz.
 - `[moderator]`: yalnızca bu moderatörün uyguladığı yaptırımlar.
@@ -110,39 +131,49 @@ RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başl�
 
 Yaptırım sayısı ne olursa olsun son 7 gün her zaman erişilebilir kalır: devam eden bir raidi takip etmek için yeterli. 100.000 yaptırımın üzerinde daha kısa bir dönem seçin.
 
-## ✏️ Bir yaptırımı değiştirme {#edit}
+## <BotIcon name="Custom" />Bir yaptırımı düzenleme {#edit}
 
-`/sanctions edit` komutu, mevcut bir yaptırımın sebebini veya süresini değiştirmenizi sağlar; bir hatayı düzeltmek veya ayrıntı eklemek için yararlıdır.
+`/sanctions edit`, bir yaptırımın sebebini veya süresini değiştirir; bir hatayı düzeltmek ya da ayrıntı eklemek için kullanılır.
 
-Şu komutu kullanın: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-`(id)` yerine değiştirilecek yaptırımın kimliğini, `[reason]` yerine yeni sebebi (en fazla 512 karakter) ve `[duration]` yerine yeni süreyi (örn.: `1d 2h`) yazın.
+- `(id)`: düzenlenecek yaptırımın kimliği.
+- `[reason]`: yeni sebep, en fazla 512 karakter.
+- `[duration]`: yeni süre, örneğin `1d 2h`.
 
 ![Bir yaptırımın değiştirilmesinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-Bir yaptırımı değiştirmek geçmişteki kaydı günceller ama Discord'da uygulanan yaptırımı değiştirmez (örneğin yasaklanmış bir kullanıcı yasaklı kalır).
+Düzenleme geçmişi günceller ancak Discord'da uygulanan yaptırımı değiştirmez. Örneğin yasaklı bir kullanıcı yasaklı kalır.
 :::
 
-## 🗑️ Bir yaptırımı silme {#delete}
+## <BotIcon name="Trash" />Bir yaptırımı silme {#delete}
 
-`/sanctions delete` komutu, bir yaptırımı geçmişten silmenizi sağlar. Bu eylem geri alınamaz.
+Yanlışlıkla verilmiş ya da bitmeden kaldırılacak bir yaptırım mı? `/sanctions delete` seçim yapabileceğiniz bir pencere açar:
 
-Şu komutu kullanın: ```/sanctions delete (id) [reason]```
+- “**İptal**” yaptırımı kaldırır ve geçmişte iptal edildi olarak saklar;
+- “**İptal Et & Sil**” yaptırımı kaldırır ve geçmişten siler;
+- “**Sil**” yaptırımı kaldırmadan geçmişten siler.
 
-`(id)` yerine silinecek yaptırımın kimliğini yazın. `[reason]` parametresi, loglara kaydedilecek **silmenin gerekçesini belirtmeyi** sağlar.
+Silinen bir yaptırım geri getirilemez.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+`(id)` yerine yaptırımın kimliğini yazın. `[reason]` **silmeyi gerekçelendirir** ve loglara kaydedilir.
 
 ![Bir yaptırımın silinmesinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Bir sicili temizleme {#clear}
+## <BotIcon name="Backup" />Bir sicili temizleme {#clear}
 
-`/sanctions clear` komutu, bir üyenin ya da tüm sunucunun yaptırım geçmişini tek seferde siler.
+`/sanctions clear`, bir üyenin ya da tüm sunucunun yaptırım geçmişini tek seferde siler.
 
-Şu komutu kullanın: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: sicilini temizlediğiniz üye. Boş bırakılırsa **tüm sunucunun** sicili temizlenir.
 - `[reason]`: silmenin sebebi, loglara kaydedilir.
 - `[type]`, `[moderator]`, `[moderator_type]` ve `[status]`: [`/sanctions search`](#search) ile aynı filtrelerle yalnızca eşleşen yaptırımları temizler. Seçilen filtreler önizlemede ve logda hatırlatılır.
+
+Bir üyenin sicilini temizlemek **Sunucuyu Yönet** izni gerektirir.
 
 Herhangi bir silme işleminden önce bir önizleme, silinecek yaptırımların sayısını türe göre gösterir. “**Sil**” ile onaylayın ya da sicili olduğu gibi bırakın.
 
@@ -152,168 +183,159 @@ Bir sicili temizlemek yalnızca geçmişi siler, Discord'da hiçbir yaptırım k
 - timeout'lar geçmişten silinir: Discord bunları süreleri dolunca kendiliğinden kaldırır;
 - bildirimlere ve notlara dokunulmaz.
 
-Bir üyenin sicilini temizlemek **Sunucuyu Yönet** izni gerektirir.
-
 :::warning
 **Tüm sunucunun** sicilini temizlemek **sunucu sahibine** ayrılmıştır, 24 saatte bir yapılabilir ve kalıcıdır. Onaylamak için sunucu sahibi, açılan pencereye sunucunun adını aynen yazar.
 :::
 
-## Yaptırım durumları {#status}
+## <BotIcon name="Success" />Yaptırım durumları {#status}
 
-Yaptırımlar farklı durumlara sahip olabilir:
-
-| **Durum**     | **Emojiler**                                                                                                                | **Anlamları**                                             |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Aktif`       | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | Yaptırım sürüyor.                                         |
-| `Süresi doldu`| <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Yaptırımın süresi doldu.                                  |
-| `İptal edildi`| <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Yaptırım bir moderatör tarafından iptal edildi.           |
-| `Başarısız`   | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Yaptırım başarısız oldu (izin eksikliği).                 |
+| **Durum** | **Simge** | **Anlamı** |
+| --- | --- | --- |
+| `Aktif` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Yaptırım sürüyor. |
+| `Süresi doldu` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Yaptırımın süresi doldu. |
+| `İptal edildi` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Yaptırım bir moderatör tarafından iptal edildi. |
+| `Başarısız` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Yaptırım başarısız oldu (izin eksikliği). |
 
 ### Kopyaların yönetimi {#duplicates}
 
-Daha önceki bir aktif yaptırım bulunduğunda şunları yapabilirsiniz:
+Üyenin zaten etkin bir yaptırımı varken ona yaptırım uyguladığınızda şunları yapabilirsiniz:
 
-- İki yaptırımı **Birleştir**: süreler mümkünse toplanır ve sebepler birleştirilir.
+- İki yaptırımı **birleştirmek**: süreler mümkünse toplanır, sebepler art arda eklenir.
 - Aktif yaptırımı **İptal** edip yeni bir yaptırım oluştur.
-- Aktif yaptırımı girilen yaptırımın bilgileriyle **Değiştir**.
+- Etkin yaptırımın üzerine yenisinin bilgilerini **yazmak**.
 
 ![Yaptırım durumlarının yönetiminin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ Cezaların yapılandırması {#config}
-
-Cezaların tüm ayarları tek bir ekranda bulunur. Anahtarlar orada iki satırda toplanır ve her biri “**Düzenle**” ile açılan bir pencerede ayarlanır: “**Senkronizasyon seçenekleri**” ([Discord karantinası](#discord-quarantine) ve Discord AutoMod tarafından engellenen mesajların uyarısı) ve “**Görünürlük ayarları**” ([yaptırımların gizliliği](#sanctions-privacy) ve [medyaların gösterimi](#show-medias)). “**Cezalandırılan üyenin temizliği**” satırı da aynı şekilde, cezalandırılan bir üyenin ardından silinecekleri ayarlar: [mesajları](#ban-delete) ve [davetleri](#delete-invites).
+## <BotIcon name="Settings" />Yaptırım ayarları {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+3. “**Yaptırımlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 
 <Settings start="sanctions" />
 
+Aşağıdaki tüm ayarlar bu ekrandadır. Bazıları üç satırda toplanır ve her biri “**Düzenle**” ile bir pencerede ayarlanır:
+
+| Satır | Neyi ayarlar |
+|---|---|
+| “**Senkronizasyon seçenekleri**” | [Discord karantinası](#discord-quarantine) ve [AutoMod'un engellediği mesajların uyarısı](#automod-warn) |
+| “**Görünürlük ayarları**” | [Yaptırımların gizliliği](#sanctions-privacy) ve [medya gösterimi](#show-medias) |
+| “**Cezalandırılan üyenin temizliği**” | [Mesajlarının](#ban-delete) ve [davetlerinin](#delete-invites) silinmesi |
+
 ### Cezaları devre dışı bırakma {#disable}
 
-Sunucunuzdaki **ceza sistemini tamamen devre dışı bırakabilirsiniz**. Cezalar devre dışı olduğunda RaidProtect geçmişe hiçbir yaptırım kaydetmez ve ilgili komutlar kullanılamaz.
+**Yaptırım sistemini tamamen devre dışı bırakabilirsiniz**. RaidProtect o zaman geçmişe hiçbir yaptırım kaydetmez ve ilgili komutlar kullanılamaz.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. Ekran başlığının sağındaki “**Devre dışı bırak**”a tıklayın (yeniden açmak için “**Etkinleştir**”).
+<SettingsPath to={['Moderasyon', 'Yaptırımlar']} />
 
-### Jail {#jail}
+Ekran başlığının sağındaki “**Devre dışı bırak**”a tıklayın; yeniden açmak için “**Etkinleştir**”e tıklayın.
 
-Klasik bir mute'tan daha kısıtlayıcı, rol tabanlı bir moderasyon yaptırımını etkinleştirmek için **Jail**'i yapılandırın. Yapılandırıldıktan sonra bu rol, bir üyeyi güçlü biçimde sınırlanmış izinlerle izole etmeyi sağlar ve [`/jail`](./moderation.mdx#jail) ile [`/tempjail`](./moderation.mdx#tempjail) komutlarının kullanımının kilidini açar.
+### <BotIcon name="Block" />Jail {#jail}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Jail**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Seçiciden mevcut bir rol seçin ya da “**Benim için bir tane oluştur**”a tıklayın.
+**Jail**, bir üyeyi izinleri ciddi ölçüde kısıtlanmış bir rolle izole eder. Klasik bir mute'tan daha kısıtlayıcıdır. Jail rolü olmadan [`/jail`](./moderation.mdx#jail) ve [`/tempjail`](./moderation.mdx#tempjail) komutları kullanılamaz.
+
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Jail']} />
+
+“**Düzenle**”ye tıklayın, ardından seçicide mevcut bir rol seçin ya da “**Benim için bir tane oluştur**”a tıklayın.
 
 <Settings start="jail" />
 
-“**Benim için bir tane oluştur**” düğmesi, rolü adlandırdığınız (varsayılan `Hapsedilmiş`) ve jail'deki üyelere ayrılmış **bilgi kanalını** yapılandırdığınız bir pencere açar:
+“**Benim için bir tane oluştur**” düğmesi, rolü adlandırdığınız (varsayılan `Hapsedilmiş`) ve jail'deki üyelere ayrılmış **bilgi kanalını** seçtiğiniz bir pencere açar:
 
 - **Mevcut bir kanal seçin**: mevcut görünürlüğünü korur.
 - Bir ad girerek **yeni bir kanal oluşturun** (varsayılan `kısıtlı-erişim`).
 
-Rolden sunucunun kanallarını görme iznini kaldırırız. Bilgi kanalında jail'deki üyeler mesajı ve geçmişi okuyabilir ama yazamaz, tepki veremez ve alt başlık oluşturamaz. Bu kanal, Jail yapılandırması tarafından otomatik olarak yönetilen, [bilgi panellerindeki](./display.mdx) ayrılmış yuvaya karşılık gelir.
+Role sunucunun kanallarını görme iznini kaldırırız. Bilgi kanalında jail'deki üyeler mesajı ve geçmişi okuyabilir, ancak yazamaz, tepki veremez ya da alt başlık oluşturamaz. Bu kanal, [bilgi panolarındaki](./display.mdx) ayrılmış yere karşılık gelir ve Jail yapılandırması tarafından otomatik yönetilir. Sonradan değiştirmek için Jail ekranındaki “**Kanalı düzenle**” düğmesini kullanın.
 
-:::info
-Bir Jail rolü zaten yapılandırılmışsa bilgi kanalını Jail ekranındaki “**Kanalı düzenle**” düğmesiyle değiştirebilirsiniz.
-:::
+Otomatik modüller ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [sahte bildirimciler](./reports.md#bad-reporters)) rol yapılandırılmamış olsa bile Jail'i önerir; “**Yapılandırılmamış, Timeout yaptırımına döner**” notuyla: uygulanan yaptırım o zaman bir timeout olur.
 
 :::warning
-Jail rolü bazı kanalları hâlâ gösteriyorsa Jail ekranı bunları bir kutuda listeler: bu kanallarda ona `Kanalı Görüntüle` iznini reddedin ya da “**Benim için bir tane oluştur**” ile yeni bir rol oluşturun. Jail veya Mute rolüne dayanan aktif yaptırımlar sürdükçe rolü değiştiremezsiniz: bu yaptırımları kaldırın veya sürelerinin dolmasını bekleyin.
-:::
+Jail rolü bazı kanalları hâlâ görmeye izin veriyorsa Jail ekranı bunları bir kutuda listeler: bu kanallarda ona `Kanalı Görüntüle` iznini vermeyin ya da “**Benim için bir tane oluştur**” ile yeni bir rol oluşturun.
 
-:::info
-Jail rolü olmadan `/jail` ve `/tempjail` komutları kullanılamaz. Otomatik modüller ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [sahte bildiriciler](./reports.md#bad-reporters)) yine de Jail ve Mute seçeneklerini “**Yapılandırılmamış, Timeout cezasına döner**” notuyla sunar: uygulanan yaptırım bu durumda bir timeout'tur.
+Jail veya Mute rolüne dayanan etkin yaptırımlar olduğu sürece rolü değiştiremezsiniz: bu yaptırımları kaldırın ya da sona ermelerini bekleyin.
 :::
 
 #### Jail sırasındaki roller {#jail-roles}
 
-Jail ekranında “**Jail sırasında rol yönetimi**” seçicisi, bir üye hapsedildiğinde RaidProtect'in üyenin rolleriyle ne yapacağını belirler. İki mod:
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Jail', 'Jail sırasında rol yönetimi']} />
+
+Bu seçici, üye jail'e alındığında RaidProtect'in üyenin rollerine ne yapacağını belirler:
 
 - “**Jail rolünü ekle**” *(varsayılan)*: üye rollerini korur, jail rolü eklenir.
-- “**Tüm rolleri değiştir**”: hapis süresince **üyenin tüm rollerini kaldırırız** ve serbest bırakıldığında onları geri yükleriz. Daha katıdır; açık izinleri olan bir rolün Jail rolünün kısıtlamalarını atlatmasını önler.
+- “**Tüm rolleri değiştir**”: hapis süresince **üyenin tüm rollerini kaldırırız** ve serbest bırakıldığında geri veririz. Daha katıdır: üyenin açık izinleri olan başka bir rolü, Jail rolünün kısıtlamalarını artık aşamaz.
 
 #### Takma ad kilidi {#jail-nickname}
 
-Hapsedilen üyeleri bir bakışta ayırt etmek için Jail ekranında “**Takma ad kilidi**” ayarını etkinleştirin: jail sırasında RaidProtect üyenin takma adının başına 🔒 ekler ve üye serbest bırakıldığında kaldırır. Ayar varsayılan olarak devre dışıdır.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Jail', 'Takma ad kilidi']} />
+
+Bu ayarla jail'deki üyeleri bir bakışta ayırt edersiniz: jail'e alındığında RaidProtect üyenin takma adının önüne 🔒 ekler, serbest bırakıldığında kaldırır. Varsayılan olarak devre dışıdır.
 
 RaidProtect'in **Takma Adları Yönet** iznine ihtiyacı vardır ve rolü, üyenin en yüksek rolünün üzerinde olmalıdır. Sunucu sahibinin takma adı değiştirilemez. Kilit eklenemediğinde veya kaldırılamadığında RaidProtect bunun nedenini belirtir.
 
-### Senkronize Discord karantinası {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Senkronize Discord karantinası {#discord-quarantine}
 
-Discord AutoMod, profili bir kuralı ihlal eden (takma ad, sunucu etiketi) bir üyeyi karantinaya alabilir. Bu ayarla bu karantinayı izleriz: üye **jail rolünü** alır ve geçmişe bir **Karantina** yaptırımı kaydedilir, sebep olarak AutoMod'un engellediği şey yazılır (sunucu takma adı, görünen ad, kullanıcı adı veya sunucu etiketi). Discord karantinayı kaldırdığı anda üye karantinadan çıkar.
+Discord AutoMod, profili bir kuralı ihlal eden (takma ad, sunucu etiketi) bir üyeyi karantinaya alabilir. Bu ayarla RaidProtect bu karantinayı takip eder: üye **jail rolünü** alır ve geçmişe bir **Karantina** yaptırımı kaydedilir. Sebebi, AutoMod'un neyi engellediğini belirtir: sunucu takma adı, görünen ad, kullanıcı adı veya sunucu etiketi. Discord karantinayı kaldırdığı anda üye karantinadan çıkar.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Senkronizasyon seçenekleri**” yanındaki “**Düzenle**” düğmesine tıklayın, ardından “**Karantinayı senkronize et**” seçeneğini işaretleyip onaylayın.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Senkronizasyon seçenekleri']} />
 
-:::info
-Bu ayar bir [Jail rolü](#jail) gerektirir. Devre dışı bırakmak, koyduğu karantinaları serbest bırakır.
-:::
+“**Düzenle**”ye tıklayın, “**Karantinayı senkronize et**”i işaretleyin ve onaylayın. Bu ayar bir [Jail rolü](#jail) gerektirir. Devre dışı bırakmak, onun koyduğu karantinaları kaldırır.
 
-### Cezalandırılan üyenin temizliği {#cleanup}
+### <BotIcon name="Trash" />Cezalandırılan üyenin temizliği {#cleanup}
 
-“**Cezalar**” ekranında, “**Cezalandırılan üyenin temizliği**” yanındaki “**Düzenle**”ye tıklayın. Açılan pencere, RaidProtect'in cezalandırılan bir üyenin ardından neleri sileceğini ayarlar: yasaklamada mesajlarını ve davetlerini.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Cezalandırılan üyenin temizliği']} />
+
+“**Düzenle**”ye tıklayın. Açılan pencere, RaidProtect'in cezalandırılan bir üyenin arkasından neyi sileceğini ayarlar: yasaklandığında mesajlarını ve davetlerini.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Yasaklamada silinen mesajlar {#ban-delete}
 
-“**Yasaklamada silinen mesaj süresi**” seçicisi, bir moderatör pencere belirtmeden yasakladığında, giriş noktası ne olursa olsun, varsayılan olarak silinen geçmişi belirler: `/ban`, `?ban`, `/tempban`, ayrıca kartların ve bildirimlerin yasaklama düğmeleri (`--delete-messages` olmadan) ve [bağlı hesaplara](./alt-accounts.md#modes) genişletilen yasaklamalar. Otomatik yasaklamalar (anti-spam, HoneyPot…) kapsam dışıdır. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+“**Yasaklamada silinen mesaj süresi**” seçicisi, bir moderatör süre belirtmeden yasakladığında varsayılan olarak silinen mesajları belirler. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+
+Bir moderatörün yasaklayabildiği her yerde uygulanır: `/ban`, `?ban`, `/tempban`, ayrıca kartlardaki ve bildirimlerdeki yasaklama düğmeleri (`--delete-messages` olmadan) ve [bağlı hesaplara](./alt-accounts.md#modes) yayılan yasaklamalar. Otomatik yasaklamalar (anti-spam, HoneyPot…) kapsam dışıdır.
 
 #### Cezalandırılan üyenin davetleri {#delete-invites}
 
 Yasaklanan veya atılan bir üye oluşturduğu davetleri korur ve bu davetler sunucuya insan getirmeye devam eder. RaidProtect, ceza uygulandıktan sonra bunları silebilir. Yalnızca üyenin oluşturduğu davetlere dokunur ve bunları Discord'un izin verdiği hızda siler. Cezanın logu, silinen davet sayısını belirtir.
 
 - **İstek üzerine**: `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarının `delete-invites` seçeneği ya da sağ tıkla açılan [Yaptırım uygula](./moderation.mdx#context-menu) penceresindeki “**Davetlerini sil**” kutusu.
-- **Otomatik olarak** <span className="badge-premium">Premium</span>: pencerede, RaidProtect'in ardından davetleri sileceği cezaları işaretleyin (“**Yasaklama**”, “**Softban**”, “**Atma**”, “**Hapsetme**”). Discord üzerinden yapılan bir yasaklama veya atma da sayılır. Varsayılan olarak hiçbir ceza işaretli değildir. Premium olmadan satır “**Yalnızca istek üzerine (otomatik silme premium)**” gösterir.
+- **Otomatik olarak** <PremiumTag />: pencerede, ardından RaidProtect'in davetleri sileceği yaptırımları işaretleyin (“**Yasaklama**”, “**Softban**”, “**Atma**”, “**Hapsetme**”). Discord'dan yapılan bir yasaklama veya atma da sayılır. Varsayılan olarak hiçbir yaptırım işaretli değildir. Premium olmadan satır “**Yalnızca istek üzerine (otomatik silme premium)**” gösterir.
 
 Komut seçeneği ve Yaptırım uygula penceresindeki kutu bu ayardan önceliklidir.
 
-:::info
 RaidProtect'in davetleri okuyup silebilmesi için **Sunucuyu Yönet** iznine ihtiyacı vardır. Bu izin yoksa cezanın logu bunu belirtir.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Uzun süreler için Discord timeout'u yerine rol tabanlı bir yaptırım kullanmak üzere **Mute rolünü** yapılandırın. Mute süresi tanımlanan eşiği aştığında bot, Discord timeout'u uygulamak yerine ilgili üyeye otomatik olarak Mute rolünü verir.
+Discord timeout'u 28 günle sınırlıdır. Daha uzun süreler için bir **Mute rolü** ayarlayın: bir mute'un süresi [tanımlanan eşiği](#mute-threshold) aştığında bot, Discord timeout'u yerine üyeye bu rolü verir.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Mute**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. “**Mute rolü**” seçicisinde mevcut bir rol seçin ya da “**Benim için bir tane oluştur**”a tıklayın (`Susturulmuş` rolünü oluştururuz ve tüm kanallarda yazma iznini kaldırırız).
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Mute']} />
+
+“**Düzenle**”ye tıklayın, ardından “**Mute Rolü**” seçicisinde mevcut bir rol seçin ya da “**Benim için bir tane oluştur**”a tıklayın (`Susturulmuş` rolünü oluştururuz ve tüm kanallarda yazma iznini kaldırırız).
+
+<Settings start="mute" />
 
 #### Mute eşiği {#mute-threshold}
 
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Mute', 'Mute Eşiği']} />
+
 **Mute eşiği**, rolle aynı ekranda ayarlanır. Botun hangi süreden itibaren Discord timeout'u yerine Mute rolünü kullanacağını tanımlar.
 
-1. Mute ekranında “**Mute Eşiği**” seçicisini açın.
-2. “**Her zaman**”, “**1 saat**” (varsayılan), “**1 gün**”, “**Uzatılmış timeout (=28 gün)**” veya “**Özel değer**” (0 ile 28 gün arası, örn.: `3d 1h 15m`) seçin.
+“**Her zaman**”, “**1 saat**” (varsayılan), “**1 gün**”, “**Uzatılmış timeout (=28 gün)**” veya “**Özel değer**” (0 ile 28 gün arası, örneğin `3j 1h 15m`) seçin. “**Her zaman**” (0 değeri) Discord timeout'unu hiç kullanmaz: her mute rol üzerinden geçer.
 
-“**Her zaman**” (0 değeri) Discord timeout'unu asla kullanmaz: her mute rolden geçer.
-
-:::info
-Timeout için 28 günlük sınır Discord tarafından dayatılır. Bu sürenin ötesinde, yapılandırılmışsa Mute rolü sistematik olarak kullanılır. [`/mute` komutunun](./moderation.mdx#timeout) `[--force-timeout]` seçeneği, eşiğe rağmen Discord timeout'unu zorlar.
-:::
+28 günün üzerinde, ayarlıysa Mute rolü her zaman kullanılır. [`/mute` komutunun](./moderation.mdx#timeout) `[--force-timeout]` seçeneği, eşiğe rağmen Discord timeout'unu zorlar.
 
 :::info
-**Discord AutoMod'un uyguladığı timeout'lar**, süreleri yapılandırılan eşiği aşarsa manuel yaptırımlarınızla tutarlılığı sağlamak için otomatik olarak rol tabanlı mute'a dönüştürülür.
+Eşik **tüm timeout'lar** için geçerlidir: moderatörlerinizin verdikleri, RaidProtect'in otomatik korumalarının verdikleri ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) ve Discord AutoMod'un verdikleri. Bu yüzden bu korumalar artık ayrıca Mute seçeneği sunmaz: bir timeout seçin, eşiğin üzerinde mute'a dönüşür. Daha önce Mute olarak ayarlanmış bir koruma bu ayarı korur.
 :::
 
-### Cezaların Gizliliği {#sanctions-privacy}
+### <BotIcon name="Key" />Yaptırımların gizliliği {#sanctions-privacy}
 
-Üyelerin **kendi yaptırımları** hakkında erişebilecekleri bilgileri, [`/yaptirimlarim`](./utilities.mdx#my-sanctions) komutu veya **Yaptırımlarımı görüntüle** düğmesi aracılığıyla denetlemek için yaptırımların gizlilik düzeyini yapılandırın.
+Üyelerin **kendi yaptırımlarından** neyi görebileceğini, [`/yaptirimlarim`](./utilities.mdx#my-sanctions) komutuyla ya da **Yaptırımlarımı görüntüle** düğmesiyle seçin.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Görünürlük ayarları**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Pencerede istediğiniz “**Erişim seviyesi**”ni seçin:
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Görünürlük ayarları', 'Erişim seviyesi']} />
+
+“**Düzenle**”ye tıklayın, ardından “**Erişim seviyesi**”ni seçin:
 
 | **Seviye**                           | **Açıklama**                                                                                        |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ Timeout için 28 günlük sınır Discord tarafından dayatılır. Bu sürenin �
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-Seçilen düzey ne olursa olsun **moderatörler**, moderasyon araçları aracılığıyla yaptırım geçmişine **tam erişimlerini korur**.
-:::
+Seviye ne olursa olsun, **moderatörler, moderasyon araçlarıyla yaptırım geçmişine tam erişimini korur**.
 
-### Medyaları göster {#show-medias}
+### <BotIcon name="Display" />Medyaları gösterme {#show-medias}
 
-Yaptırım sebeplerinde medyaların gösterimini yapılandırın. Bu seçenek devre dışı olduğunda (varsayılan), aşağıdaki uzantıları içeren bağlantılar, üyelere gösterilirken ([`/yaptirimlarim`](./utilities.mdx#my-sanctions) veya yaptırım bildirimleri aracılığıyla) yaptırım sebeplerinden otomatik olarak kaldırılır:
+Bu ayar, üyelerin yaptırımlarının sebebindeki görsel ve video bağlantılarını [`/yaptirimlarim`](./utilities.mdx#my-sanctions) ile ya da aldıkları özel mesajda görüp görmeyeceğini belirler. Varsayılan olarak devre dışıdır: bu uzantıları içeren bağlantılar görüntülenen sebepten çıkarılır.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Görünürlük ayarları**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. “**Gerekçedeki görselleri göster**” seçeneğini işaretleyin veya işaretini kaldırın, ardından onaylayın.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Görünürlük ayarları']} />
 
-## ✨ Cezaların isimleri <span className="badge-premium">Premium</span> {#custom-names}
+“**Düzenle**”ye tıklayın, “**Gerekçedeki görselleri göster**” kutusunu işaretleyin ya da işaretini kaldırın, ardından onaylayın.
 
-[Premium](/tr/premium) sürümle, her yaptırım türünün adını sunucunuzun kelime dağarcığına uyacak şekilde özelleştirebilirsiniz. Özel adlar; loglarda, aramalarda ve menülerde varsayılan adların yerini alır. Her tür için şunları yapılandırabilirsiniz:
+## <BotIcon name="Warning" />Kademeli yaptırım {#escalation}
 
-- **İsim**: varsayılan adı seçtiğiniz adla değiştirin, en fazla 32 karakter (örn.: “Uyarı” → “Sarı Kart”).
-- **Fiil**: mesajlarda kullanılan fiili tanımlayın, en fazla 32 karakter (örn.: “kart gösterildi”). Boş bırakılırsa isim kullanılır.
-- **DM modu**: yaptırım uygulanan üyeye gönderilen özel mesajın ifadesini seçin:
-  - “[fiil]” (varsayılan)
-  - “Bir [isim] aldınız”
+Bir üyenin yaptırımları biriktiğinde, kademeli yaptırım bir sonrakini sizin yerinize uygular. Örneğin: 3. uyarıda bir saatlik timeout, 5. uyarıda bir günlük timeout. Bu adımların her birine **kademe** denir.
 
-Özelleştirilebilir yaptırım türleri şunlardır: Yasaklama, Softban, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Timeout, Timeout kaldırma, Susturma, Susturma kaldırma ve Uyarı.
+Kademeli yaptırım varsayılan olarak kapalıdır. Etkinleştirmek için:
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Cezaların isimleri**” düğmesine tıklayın.
-5. Seçicide özelleştirilecek yaptırım türünü seçin, ardından pencerede ismi, fiili ve DM modunu girin.
+<SettingsPath to={['Moderasyon', 'Moderasyon politikaları']} />
+
+RaidProtect zaten kademeler önerir: bunları koruyun, değiştirin ya da kaldırın. Ardından “**Kademeli yaptırım**” yanındaki “**Etkinleştir**”e tıklayın.
+
+<Settings start="policies" />
+
+### Bir kademeyi ayarlama {#escalation-steps}
+
+“**Kademe ekle**” düğmesine tıklayın ya da “**Bir kademeyi düzenle veya kaldır**” menüsünden bir kademe seçin.
+
+| Ayar | Neyi seçersiniz |
+| --- | --- |
+| “**Sayılan yaptırım**” | Uyarı, timeout, mute veya jail. |
+| “**Yaptırım sayısı**” | 1 ile 50 arası. |
+| “**Uygulanan yaptırım**” | Uyarı, timeout, jail, atma, softban veya yasaklama, ardından varsa süresi. |
+| “**Sayım süresi**” | Sunucununki ya da bu kademeye özel bir süre <PremiumTag /> |
+
+“**Kaydet**” düğmesine tıklamadığınız sürece hiçbir şey değişmez.
+
+<Settings start="policiesStep" />
+
+:::info
+**Mute** uygulamak için [mute eşiğinizden](#mute-threshold) uzun bir timeout seçin: bu timeout Mute rolüyle uygulanır. Jail veren bir kademe için [Jail rolü](#jail) gerekir.
+:::
+
+### Sayılan yaptırımlar {#escalation-counted}
+
+RaidProtect; ekibinizin, RaidProtect'in ve AutoMod'un verdiği yaptırımları **sayım süresi** boyunca sayar: varsayılan olarak 30 gün, 7 gün ile 1 yıl arasında. Süresi dolmuş bir yaptırım da sayılır.
+
+Şunlar sayılmaz:
+
+- kaldırılan bir yaptırım;
+- bir kademenin uyguladığı yaptırım;
+- üye sunucuya katılırken verilen yaptırımlar: [captcha](./captcha.md), [minimum hesap yaşı](./onboarding.md#minage) ve [Auto RaidMode](./raid-mode.md);
+- [bağlı bir hesaptan](./alt-accounts.md) yayılan bir yaptırım.
+
+### Bir kademeye ulaşıldığında {#escalation-reached}
+
+- Bir kademe **yalnızca bir kez** uygulanır: üye tam olarak o yaptırım sayısına ulaştığında. Sonrasında sıra bir sonraki kademededir.
+- Aynı anda birden fazla kademeye ulaşılırsa yalnızca en ağırı uygulanır.
+- Bir kademe, devam eden bir yaptırımı asla kısaltmaz.
+- [Yaptırım logu](#logs), ulaşılan kademeyi ve buna yol açan yaptırımları gösterir.
+
+### Sınırlar {#escalation-limits}
+
+| | Ücretsiz | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Kademeler** | 3 | 10 |
+| **Sayım süresi** | 7 günden 1 yıla, bir listeden | Kendiniz de belirleyebilirsiniz, 1 günden 2 yıla |
+| **Her kademeye özel süre** | Hayır | Evet |
+
+Sunucunuz Premium'u kaybederse fazla kademeler ve kendi süresi olan kademeler kayıtlı kalır, ancak artık uygulanmaz.
+
+## <BotIcon name="Language" />Yaptırım isimleri <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Her yaptırım türünün adını sunucunuzun diline uyarlayın. Adlarınız; loglarda, aramalarda ve menülerde varsayılan adların yerine geçer.
+
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Yaptırımların isimleri']} />
+
+Seçicide yaptırım türünü seçin, ardından pencereyi doldurun:
+
+- **İsim**: seçtiğiniz ad, en fazla 32 karakter (örneğin “Uyarı” → “Sarı Kart”).
+- **Fiil**: mesajlarda kullanılan fiil, en fazla 32 karakter (örneğin “kart gösterildi”). Boş bırakılırsa ad kullanılır.
+- **DM modu**: cezalandırılan üyeye gönderilen özel mesajın ifadesi: “[fiil] size uygulandı” (varsayılan) ya da “Bir [ad] aldınız”.
+
+Özelleştirebileceğiniz türler: Yasaklama, Softban, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Timeout, Timeout kaldırma, Mute, Mute kaldırma ve Uyarı.
+
+Bir yaptırım türüne varsayılan adını geri vermek için alanları boş bırakın. “**Hepsini sıfırla**” düğmesi tüm adları sıfırlar.
+
+“**Dışa aktar**” ve “**İçe aktar**” düğmeleri adlarınızı bir JSON dosyasına kaydeder, ardından geri yapıştırır (“**JSON içeriğini yapıştırın**” alanı), örneğin başka bir sunucuya taşımak için.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-Ekrandaki “**Dışa aktar**” ve “**İçe aktar**” düğmeleri, adlarınızı bir JSON dosyasına kaydetmeyi ve ardından yeniden yapıştırmayı (“**JSON içeriğini yapıştırın**” alanı) sağlar; örneğin bunları başka bir sunucuda kullanmak için.
+## <BotIcon name="Support" />İtiraz bağlantısı <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Bir yaptırım türünü varsayılan adına sıfırlamak için alanları boş bırakın. “**Hepsini sıfırla**” düğmesi tüm adları sıfırlar.
-:::
-
-## 📨 İtiraz bağlantısı <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 **İtiraz bağlantısı**, yaptırım uygulanan üyelerin yaptırımlarına itiraz etmesini sağlar: uyarılar dışındaki tüm yaptırımların DM'lerine bağlantınıza giden bir düğme eklenir.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**İtiraz bağlantısı**” düğmesine tıklayın.
-5. Pencereye bağlantınızı yapıştırın ya da kaldırmak için alanı boşaltın.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'İtiraz bağlantısı']} />
 
-Kabul edilen platformlar: Discord, Google Forms, appeal.gg, Appy, DraftBot ve FlaviBot.
+Bağlantınızı pencereye yapıştırın ya da kaldırmak için alanı boşaltın.
 
-:::info
-“**İtiraz bağlantısı**” düğmesi yalnızca [Premium](/tr/premium) sunucularda görünür.
-:::
+</PremiumCard>
 
-## 🔗 Çift hesaplar {#alt}
+## <BotIcon name="User" />Çift hesaplar {#alt}
 
-Identity Update ile (deneme aşamasında, şimdiden beta olarak kullanılabilir), aynı kişinin kullandığı hesaplar `/alt` komutuyla bağlanabilir: birini yasaklamak diğerlerini de yasaklar ve her yaptırım ayarlarınıza göre gruba yayılır. Her şey [Çift hesaplar](./alt-accounts.md) sayfasında açıklanır.
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 Yaptırım logları {#logs}
+**Identity Update** ile, <PremiumTag /> sunuculara özel olarak, aynı kişinin hesaplarını `/alt` ile bağlayın: birini yasaklamak diğerlerini de yasaklar ve her yaptırım ayarlarınıza göre gruba yayılır.
 
-Daha iyi bir düzen için genel loglarınızdan ayrı, yalnızca yaptırımlara ayrılmış bir log kanalı yapılandırabilirsiniz.
+</FeatureCard>
+
+## <BotIcon name="Logs" />Yaptırım logları {#logs}
+
+Her yaptırım loglarınızda bir iz bırakır. Yaptırım loglarına, genel loglarınızdan ayrı bir kanal ayırabilirsiniz.
 
 ![Bir yaptırım logunun ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### Yaptırım log kanalını yapılandırma {#config-logs}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Loglar**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Yaptırım loglarının gönderileceği kanalı seçin ya da “**Benim için bir tane oluştur**” düğmesini kullanın.
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Loglar']} />
 
-Aynı ayarı, diğer log kanallarıyla birlikte “**Araçlar**” sekmesinin “**RaidProtect logları**” ekranında da bulursunuz ([moderasyon loglarına](./moderation.mdx#logs) bakın). Özel bir kanal yoksa yaptırım logları genel log kanalına gider.
+“**Düzenle**”ye tıklayın, ardından kanalı seçin ya da “**Benim için bir tane oluştur**” düğmesini kullanın. Ayrı kanal yoksa yaptırım logları genel log kanalına gider.
 
-:::note
-“**Pasif moderasyon logları**” anahtarı (varsayılan olarak etkin), RaidProtect'in bot üzerinden geçmeden yapılan eylemleri (Discord'dan ban, Discord AutoMod…) de kaydedip kaydetmeyeceğini seçer.
-:::
+Aynı ayarı, diğer log kanallarıyla birlikte, “**Araçlar**” sekmesindeki “**RaidProtect logları**” ekranında da bulursunuz ([moderasyon loglarına](./moderation.mdx#logs) bakın). Bu ekranda “**Pasif moderasyon logları**” anahtarı (varsayılan olarak etkin), RaidProtect'in bot üzerinden geçmeden yapılan eylemleri de (Discord'dan yasaklama, Discord AutoMod…) kaydedip kaydetmeyeceğini seçer.
 
 ### Renk mantığı {#logs-color}
 
-![Yaptırım loglarının yapılandırması](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Simgenin rengi eylemin türünü gösterir: kalıcı bir yaptırım için kırmızı, geçici bir yaptırım için turuncu, tek seferlik bir eylem için sarı, kaldırılmış bir yaptırım için yeşil, toplu bir eylem için mor.
 
-## 📦 Yaptırımları içe / dışa aktarma {#import-export}
+<SanctionColors />
 
-RaidProtect, sunucunuzun yaptırım geçmişini içe veya dışa aktarmanızı sağlar. Yaptırımlar ekranındaki “**Dışa aktar**” ve “**İçe aktar**” düğmeleri sizi [destek sunucumuza](https://raidprotect.bot/discord) yönlendirir: sunucunuzun davetini ve içe aktarma için kullandığınız moderasyon botunu (botlarını) belirterek bizimle iletişime geçin.
+## <BotIcon name="Changelog" />Yaptırımları içe / dışa aktarma {#import-export}
+
+Sunucunuzun yaptırım geçmişini içe ya da dışa aktarabilirsiniz, örneğin başka bir moderasyon botu kullanıyorsanız. Yaptırımlar ekranındaki “**Dışa aktar**” ve “**İçe aktar**” düğmeleri sizi [destek sunucumuza](https://raidprotect.bot/discord) yönlendirir: sunucunuzun davetini ve içe aktarma için kullandığınız moderasyon botlarını belirterek bize ulaşın.
 
 ## Sık sorulan sorular {#faq}
+
+### Discord'da bir üyenin yaptırım geçmişini nasıl görürüm?
+
+`/sanctions search` komutunu `[user]` seçeneğinde üyeyle kullanın: tüm yaptırımları sebepleri ve durumlarıyla görünür. Son yaptırımlarının ve ekibin notunun hızlı bir özeti için bunun yerine [`/modview`](./moderation.mdx#modview) kullanın.
+
+### Discord'da bir uyarı (warn) nasıl silinir?
+
+Kimliğini `/sanctions search` ile bulun, ardından bu kimlikle [`/sanctions delete`](#delete) çalıştırın. Silme kalıcıdır ve sebebi loglara kaydedilir.
+
+### Birkaç uyarıdan sonra bir üyeye otomatik yaptırım nasıl uygulanır?
+
+[Kademeli yaptırımı](#escalation) etkinleştirin ve bir kademe ayarlayın: örneğin 3. uyarıda bir saatlik timeout. Üye bu sayıya ulaştığında yaptırım kendiliğinden uygulanır. Kademeli yaptırım varsayılan olarak devre dışıdır.
+
+### Yaptırım geçmişi ücretsiz mi?
+
+Evet. Kayıt, arama, düzenleme ve 3 kademeye kadar kademeli yaptırım ücretsizdir. [Premium](/premium) özel yaptırım adlarını, itiraz bağlantısını, davetlerin otomatik silinmesini, daha fazla kademeyi ve 100.000 yaptırıma kadar istatistikleri ekler.
 
 ### /jail komutu neden kullanılamıyor?
 
@@ -430,4 +517,4 @@ Evet, [yaptırımların gizliliğini](#sanctions-privacy) “**Devre dışı**�
 
 ### Discord AutoMod tarafından engellenen mesajlar yaptırım sayılır mı?
 
-Evet, varsayılan olarak: engellenen her mesaj, kural zaten bir timeout uygulamıyorsa veya üye aynı anda daha ağır bir yaptırım almıyorsa “**Discord Automod**” adına sessiz bir uyarı oluşturur. Bu uyarıyı `/settings` içinde, “**Moderasyon**” sekmesi, “**Yaptırımlar**”, “**Senkronizasyon seçenekleri**” altında kapatabilirsiniz: “**Düzenle**”, ardından “**Engellenen mesajın yazarını uyar**” seçeneğinin işaretini kaldırın. Bu uyarılar yalnızca pasif moderasyon logları etkinse kaydedilir.
+Evet, varsayılan olarak: engellenen her mesaj “**Discord Automod**” adına sessiz bir uyarı oluşturur. Kural zaten bir timeout uyguluyorsa ya da üye aynı anda daha ağır bir yaptırım alıyorsa oluşmaz. Bu uyarıyı `/settings` içinde “**Moderasyon**” sekmesi, “**Yaptırımlar**”, “**Senkronizasyon seçenekleri**”nden “**Düzenle**”ye tıklayıp “**Engellenen mesajın yazarını uyar**” kutusunun işaretini kaldırarak kapatabilirsiniz. Bu uyarılar yalnızca pasif moderasyon logları etkinse kaydedilir.

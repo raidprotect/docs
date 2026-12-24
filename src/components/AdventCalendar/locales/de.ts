@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtern Sie auch [nach Zeitraum oder Typ](/docs/features/backup#undo-filters), etwa „gestern 18 Uhr“ oder nur die Rollen.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanktionen, die sich steigern",
+      items: [
+        "Die [Eskalation der Sanktionen](/docs/features/sanctions#escalation) verhängt die nächste für Sie. Beispiel: 3 Verwarnungen, Timeout von einer Stunde, dann 5 Verwarnungen, Timeout von einem Tag.",
+        "Stellen Sie [jede Stufe](/docs/features/sanctions#escalation-steps) ein: die zu zählende Sanktion, die zu erreichende Anzahl und was dann passiert. 3 Stufen, oder 10 mit Premium.",
+        "Das Log zeigt die erreichte Stufe und die Sanktionen, die dazu geführt haben.",
+        "Die Regel, die Links blockiert, [lässt jetzt GIFs durch](/docs/features/automod#links-gifs) von Tenor, Klipy, Giphy und Imgur.",
+      ],
+    },
   },
 };
 

@@ -1,23 +1,34 @@
 ---
-title: Ennakoiva slowmode
-description: "RaidProtectin ennakoiva slowmode säätää automaattisesti Discord-palvelimesi kanavien hidastilaa, jotta viestitahti pysyy luettavana."
+title: "Discord-slowmode automaattisesti: hidasta kanavaa"
+sidebar_label: Ennakoiva slowmode
+description: "Ennakoiva slowmode säätää Discord-kanaviesi hidastilaa itsestään: se kiristyy, kun viestit tulevat liian tiheään, ja löystyy rauhoituttua."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtectin **ennakoiva slowmode** on varattu [Premium](/fi/premium)-palvelimille ja säätää kanaviesi [hidastilaa](./moderation.mdx#slowmode) automaattisesti, jotta **viestitahti** pysyy tavoitteessa viestiä minuutissa. Kun kanava kuumenee (tiedote, livelähetys, uusien jäsenten tulva, [raidin](/fi/learn/discord-raid) alku), nostamme hidastilaa. Kun se rauhoittuu, lasku jatkuu alaspäin. Moderaattoreidesi ei tarvitse enää vahtia chattia säätääkseen sitä käsin.
+Ilmoitus, livelähetys, uusien jäsenten tulva tai [raidin](/learn/discord-raid) alku, ja kanava vierii liian nopeasti luettavaksi. RaidProtectin **ennakoiva slowmode** säätää silloin automaattisesti Discord-kanaviesi [hidastilaa](./moderation.mdx#slowmode): se kiristyy, kun kanava kuumenee, ja löystyy, kun se rauhoittuu. Moderaattoreidesi ei tarvitse säätää sitä käsin.
 
 <PremiumCard only />
 
-## ❓ Miten se toimii? {#working}
+<InBrief>
 
-- **Viestitahti**: jokaiselle säädellylle kanavalle valitset, montako viestiä minuutissa se voi saada (oletus 30). Sen ylittyessä hidastila nousee itsestään.
-- **Rajat**: hidastila pysyy aina kanavalle asettamasi **slowmoden vähimmäisarvon** ja **slowmoden enimmäisarvon** välillä.
-- **Jatkuva säätö**: säädämme hidastilaa todellisen tahdin mukaan, ja se nousee heti, kun kanava kuumenee.
-- **Asteittainen lasku**: kun kanava rauhoittuu, hidastila palaa vähitellen kohti vähimmäisarvoa.
-- **Tarkastusloki**: jokaisen muutoksen syynä on ”Automaattinen slowmode”.
+- <BotIcon name="Time" />**Mihin sitä käytetään:** pidetään kanava luettavana, kun viestejä tulee paljon, rankaisematta ketään.
+- <BotIcon name="Filter" />**Oletus:** 30 viestiä minuutissa, hidastila 0 sekunnin ja 2 minuutin välillä.
+- <BotIcon name="Settings" />**Mistä se määritetään:** <SettingsPath to={['Suojaus', 'Ennakoiva slowmode']} />
 
-## 🛠️ Ennakoivan slowmoden asetukset {#config}
+</InBrief>
+
+## <BotIcon name="Time" />Miten ennakoiva slowmode toimii? {#working}
+
+Kiinteä hidastila haittaa kaikkia, kun kanava on rauhallinen, eikä välttämättä riitä, kun se kuumenee. RaidProtect mukauttaa sen siksi todellisuudessa lähetettyjen viestien määrään.
+
+1. **Asetat tahdin.** Kullekin säädeltävälle kanavalle valitset, montako viestiä minuutissa se saa vastaanottaa (oletus 30).
+2. **Hidastila kiristyy.** Heti kun kanava ylittää tämän tahdin, kasvatamme välittömästi saman jäsenen kahden viestin välistä viivettä.
+3. **Se löystyy.** Kun kanava rauhoittuu, hidastila palaa vähitellen kohti vähimmäisarvoa.
+
+Hidastila pysyy aina kanavalle asettamasi **vähimmäisarvon** ja **enimmäisarvon** välissä. Discordin tarkastusloki näyttää jokaisen muutoksen syynä ”Automaattinen slowmode”.
+
+## <BotIcon name="Settings" />Ennakoivan slowmoden määrittäminen {#config}
 
 ### Säädeltävän kanavan lisääminen {#add}
 
@@ -25,23 +36,21 @@ RaidProtectin **ennakoiva slowmode** on varattu [Premium](/fi/premium)-palvelimi
 2. Avaa ”**Suojaus**”-välilehti.
 3. Napsauta ”**Määritä**” kohdan ”**Ennakoiva slowmode**” vieressä.
 4. Napsauta ”**Lisää**” vapaan paikan vieressä.
-5. Valitse kanava (tekstikanava, ilmoituskanava, äänikanava tai Stage-kanava: äänikanavan hidastila säätelee sen sisäänrakennettua tekstikanavaa).
+5. Valitse kanava: tekstikanava, ilmoituskanava, äänikanava tai Stage-kanava.
 
 <Settings start="slowmode" />
 
-**Rajat:** 6 säädeltyä kanavaa palvelinta kohti.
+Voit säädellä **6 kanavaa** palvelinta kohden. Äänikanavalla hidastila koskee sen sisäänrakennettua tekstikanavaa.
 
-:::warning Tarvittavat oikeudet
+:::warning Vaadittu oikeus
 RaidProtectilla täytyy olla `Hallinnoi kanavia` -oikeus jokaisella säädellyllä kanavalla.
 :::
 
 ### Kanavan säätäminen {#channel}
 
-1. Suorita [`/settings`-komento](../setup.md#settings).
-2. Avaa ”**Suojaus**”-välilehti.
-3. Napsauta ”**Määritä**” kohdan ”**Ennakoiva slowmode**” vieressä.
-4. Napsauta ”**Muokkaa**” kanavan vieressä.
-5. Valitse ”**Viestitahti**”, ”**Slowmoden vähimmäisarvo**” ja ”**Slowmoden enimmäisarvo**”.
+<SettingsPath to={['Suojaus', 'Ennakoiva slowmode']} />
+
+Napsauta ”**Muokkaa**” kanavan vieressä ja valitse sitten ”**Viestitahti**”, ”**Slowmoden vähimmäisarvo**” ja ”**Slowmoden enimmäisarvo**”.
 
 <Settings start="slowmodeChannel" />
 
@@ -56,15 +65,28 @@ Jos haluamasi arvo ei ole luettelossa, napsauta ”**Mukauta**” ja anna omat a
 <SettingsModal name="slowmodeCustom" />
 
 Kanavan näkymässä voit myös:
-- pysäyttää tai käynnistää säätelyn oikean yläkulman kytkimellä. Säätelyn pysäyttäminen palauttaa kanavan hidastilan arvoon 0;
-- napsauttaa ”**Käytä kaikille säädellyille kanaville**” kopioidaksesi nämä asetukset kaikille säädellyille kanavillesi;
-- napsauttaa ”**Poista**” vapauttaaksesi paikan.
 
-## 🕒 Ennakoiva slowmode ja /slowmode-komento {#manual}
+- **keskeytä tai käynnistä säätely uudelleen** oikean yläkulman kytkimellä. Sen keskeyttäminen palauttaa kanavan hidastilan arvoon 0;
+- **kopioi nämä asetukset** kaikille säädellyille kanavillesi ”**Käytä kaikille säädellyille kanaville**”-painikkeella;
+- **vapauta paikka** ”**Poista**”-painikkeella.
 
-Jos moderaattori käyttää [`/slowmode`-komentoa](./moderation.mdx#slowmode) säädellyllä kanavalla, hänen käsin antamansa arvo otetaan käyttöön ja kanavan **automaattinen säätely poistetaan käytöstä**. Siitä ilmoitetaan viestillä. Käynnistääksesi säätelyn uudelleen ota se takaisin käyttöön kanavan näkymästä `/settings`-komennossa.
+## <BotIcon name="ChannelText" />Hidastilan säätö käsin komennolla /slowmode {#manual}
+
+Jos moderaattori käyttää [`/slowmode`-komentoa](./moderation.mdx#slowmode) säädellyllä kanavalla, hänen arvonsa otetaan käyttöön ja kanavan **automaattinen säätely poistetaan käytöstä**. Viesti ilmoittaa asiasta. Ottaaksesi sen takaisin käyttöön avaa kanavan näkymä `/settings`-komennossa.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten Discordiin laitetaan automaattinen slowmode?
+
+[Premium](/premium)-palvelimella avaa `/settings`, ”**Suojaus**”-välilehti ja sitten ”**Ennakoiva slowmode**” ja [lisää kanava](#add). RaidProtect säätää sen jälkeen hidastilaa viestien määrän mukaan minuutissa.
+
+### Onko ennakoiva slowmode ilmainen?
+
+Ei, se on varattu [Premium](/premium)-palvelimille. [`/slowmode`-komento](./moderation.mdx#slowmode), joka säätää kanavan hidastilan käsin, ei kuulu siihen.
+
+### Mikä on Discordin slowmoden enimmäiskesto?
+
+6 tuntia kahden viestin välillä: se on Discordin raja. Ennakoivalla slowmodella valitset kunkin kanavan enimmäisarvon, oletuksena 2 minuuttia.
 
 ### Mitä eroa on ennakoivalla slowmodella ja anti-spamilla?
 
@@ -72,12 +94,8 @@ Jos moderaattori käyttää [`/slowmode`-komentoa](./moderation.mdx#slowmode) s�
 
 ### Montako kanavaa voi säädellä?
 
-Enintään 6 kanavaa palvelinta kohti, jokaisella oma viestitahtinsa ja omat rajansa.
+Enintään 6 kanavaa palvelinta kohden, kullakin oma viestitahti, vähimmäis- ja enimmäisarvo.
 
-### Onko ennakoiva slowmode ilmainen?
+### Mitä tapahtuu, jos säädän hidastilan käsin?
 
-Ei, se on varattu Premium-palvelimille.
-
-### Mitä tapahtuu, jos asetan hidastilan käsin?
-
-/slowmode-komento ottaa arvosi käyttöön ja poistaa kanavan automaattisen säätelyn käytöstä. Voit ottaa sen takaisin käyttöön kohdassa /settings, Suojaus-välilehti, Ennakoiva slowmode.
+Komento `/slowmode` ottaa arvosi käyttöön ja poistaa kanavan automaattisen säätelyn käytöstä. Voit ottaa sen takaisin käyttöön `/settings`-komennossa, ”**Suojaus**”-välilehdellä, ”**Ennakoiva slowmode**”.

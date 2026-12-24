@@ -4,7 +4,7 @@ import TierBadge from '@site/src/components/TierBadge';
 import styles from './styles.module.css';
 
 // Icônes dont on n'a que le PNG du bot (static/img/icons/bot).
-const PNG = new Set(['Backup', 'Refresh', 'Rollback']);
+const PNG = new Set(['Backup', 'Changelog', 'ChevronRight', 'Emoji', 'Gambling', 'Gore', 'LogChannelCategoryCreated', 'LogChannelCategoryDeleted', 'LogChannelTextCreated', 'LogChannelTextDeleted', 'LogChannelTextEdited', 'LogEmojiCreated', 'LogEmojiDeleted', 'LogEmojiEdited', 'LogInviteCreated', 'LogMemberRoleAdded', 'LogRoleEdited', 'LogUserInfo', 'LogWebhookEdited', 'NSFW', 'Piracy', 'PlusWhite', 'Refresh', 'Rollback', 'RollbackWhite', 'Rules', 'ServerOwner', 'SanctionsMUTE', 'SanctionsQUARANTINE', 'Sticker', 'TrendingUp', 'Unchecking']);
 
 /* Icône du bot (static/img/icons/icon<Name>.svg), à la place d'un emoji dans un titre ou un texte. */
 export default function BotIcon({name}: {name: string}) {

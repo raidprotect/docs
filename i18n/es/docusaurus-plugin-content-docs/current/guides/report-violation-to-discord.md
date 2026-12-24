@@ -1,35 +1,41 @@
 ---
-title: Reportar una infracción a Discord
-description: "¿Te has topado con un usuario malintencionado en Discord? Aprende a reportarlo a Discord para que sea sancionado en la fuente."
+title: "Reportar un mensaje o una cuenta a Discord"
+sidebar_label: Reportar una infracción a Discord
+description: "Reporta un mensaje o una cuenta a Discord: qué infracciones reportar, qué pruebas reunir, cómo rellenar el formulario y qué respuesta esperar."
 ---
-¿Te has encontrado con un usuario malintencionado en Discord? Repórtalo para que pueda ser sancionado.
 
-En Discord, algunos usuarios no siempre tienen buenas intenciones. Si su comportamiento es particularmente dañino para la comunidad, se recomienda **reportarlos al equipo de Trust & Safety de Discord**. Si la infracción es verificada, el usuario puede enfrentar sanciones que van desde una advertencia hasta la eliminación de la cuenta.
+¿Un usuario acosa a tus miembros, difunde contenido ilegal o publica información privada? Banearlo protege tu servidor, pero su cuenta sigue activa en otros sitios. Repórtalo al equipo de **Confianza y Seguridad** de Discord: si la infracción se confirma, arriesga un aviso y hasta la eliminación de su cuenta.
 
-## 🧐 ¿Qué tipos de infracciones se deben reportar? {#types-of-violations}
+## <BotIcon name="Warning" />¿Qué infracciones reportar? {#types-of-violations}
 
-Obviamente, no todos los tipos de infracciones son motivo de eliminación de cuenta. Los comportamientos sancionables se describen en las **[Normas de la comunidad](https://discord.com/guidelines) de Discord** (así como en los [Términos de servicio](https://discord.com/terms), pero estos son más jerga legal que directrices claras). La lista de tipos de reporte en la página de reportes es un muy buen resumen para quienes no quieran leer.
+- **Para reportar a Discord:** los comportamientos **nocivos para la comunidad** (spam, promoción de contenido ilegal…) y las **agresiones graves contra una persona** (doxxing, acoso).
+- **Para resolver sin Discord:** ante comportamientos menos graves, **banea** al usuario de tu servidor, o [bloquéalo](https://support.discordapp.com/hc/es/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) en todo Discord.
+- **Si no eres moderador del servidor:** avisa también a su equipo de moderación, que debe actuar.
 
-Como regla general, los comportamientos que son **dañinos para la comunidad** (spam, promoción de contenido ilegal, etc.) o que constituyen un **daño grave a un usuario** (doxxing, acoso) deben ser reportados.
+Las reglas de Discord se describen en sus [Normas de la comunidad](https://discord.com/guidelines). Sus [Términos de servicio](https://discord.com/terms) son más jurídicos y más difíciles de leer. Para ir rápido, la lista de tipos de reporte del formulario es un buen resumen.
 
-Para comportamientos menos extremos, **prefiere banear** (en un servidor) o [bloquear](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (en todo Discord). Si no eres moderador en el servidor donde ocurren los hechos, no dudes en reportarlo al equipo de moderación de ese servidor, que debería tomar medidas.
+## <BotIcon name="Search" />Reunir las pruebas {#recover-evidences}
 
-## 🕵️ Recopilar pruebas {#recover-evidences}
+Necesitas al menos un **enlace de mensaje**, y varios si es posible. Las **capturas de pantalla no sirven de nada**: son demasiado fáciles de falsificar.
 
-Para presentar un reporte, necesitas pruebas que proporcionar. Antes que nada, ten en cuenta que **las capturas de pantalla son inútiles**, ya que son muy fácilmente falsificables. Necesitarás absolutamente uno (o varios, lo cual es aún mejor) enlace(s) de mensaje.
+En el mensaje que quieres reportar:
 
-**Estos enlaces son muy fáciles de obtener**. En un mensaje correspondiente a la infracción que deseas reportar, haz clic derecho > Copiar enlace del mensaje (en escritorio) o mantén presionado > Compartir > Copiar al portapapeles (en móvil).
+- **En ordenador:** clic derecho > “**Copiar enlace del mensaje**”.
+- **En móvil:** pulsación larga > “**Compartir**” > “**Copiar al portapapeles**”.
 
-## 📪 Reportar la infracción al equipo de _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Enviar el reporte {#report-to-tns}
 
-Presentar un reporte es muy fácil y solo toma unos minutos. Primero, ve al **formulario dedicado** siguiendo el enlace **https://dis.gd/report**.
+El reporte lleva unos minutos:
+
+1. Abre el formulario de Discord: **https://dis.gd/report**.
+2. Elige el tipo de reporte. **La información que se pide cambia** según tu elección.
+3. Pega el enlace del mensaje en el sitio previsto. Si tienes más, añádelos en la descripción.
+4. Describe los hechos de la forma más completa posible y con educación, y envía.
 
 ![Captura de pantalla del reporte de Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Dependiendo del tipo de reporte elegido, **se solicitará diferente información**. Ingresa el enlace del mensaje obtenido en el paso anterior en el campo correspondiente (y opcionalmente otros en la descripción). No dudes en ser **lo más detallado posible** y no olvides las reglas básicas de cortesía.
+### La respuesta de Discord {#discord-response}
 
-### 📨 La respuesta de Discord {#discord-response}
-
-Unos días después de tu reporte, generalmente dentro de una semana, deberías recibir **una respuesta por correo electrónico** de Discord. Ten en cuenta que no podrás saber qué sanciones (si las hay) se tomaron contra el usuario reportado.
+Discord te **responde por correo electrónico** unos días después, por lo general en menos de una semana. No te dirá si el usuario ha sido sancionado ni cómo.
 
 ![Captura de pantalla de la respuesta de Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

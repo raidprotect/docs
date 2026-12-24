@@ -1,99 +1,85 @@
 ---
-title: Using Identifiers
-description: "Learn how to get a Discord ID (user, channel, message) using developer mode, to use it in RaidProtect commands."
+title: "How to find a Discord ID (user, server, channel)"
+sidebar_label: Using IDs
+description: "Find the ID of a Discord user, channel, server or message with Developer Mode, on desktop and mobile."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord identifiers are unique numbers that allow you to precisely identify each user, channel, server or message on Discord. They provide a reliable and permanent way to identify elements on the platform.
+A Discord ID is a unique number given to every user, channel, server and message. Unlike a username, it never changes. To copy it, you first have to turn on Discord's Developer Mode.
 
-:::note Usefulness for moderation
-Using Discord identifiers is particularly useful for moderation actions because it allows you to:
-- **Sanction an absent user**: Ban someone who has left the server
-- **Avoid mistakes**: Precisely identify the right person even with similar usernames
-- **Keep a record**: Identifiers never change, unlike usernames
-- **Resolve conflicts**: Clear identification in case of special characters
-:::
+In moderation, the ID lets you:
+- **sanction someone who is gone**: ban someone who has already left the server;
+- **target the right person**, even when several members have similar usernames or lots of special characters;
+- **keep a record**: a member can change their username, not their ID.
 
-## Enabling Developer Mode
+## <BotIcon name="Settings" />Turn on Developer Mode {#developer-mode}
 
-You need to enable Developer Mode to use Discord identifiers.
+<Anchor id="activation-du-mode-développeur" />Without this mode, Discord doesn't show the option to copy an ID.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="On Discord Desktop/Web" default>
 
-    1. **Open user settings**
-    - Click the gear icon in the bottom left of the interface
-
-    2. **Access advanced settings**
-    - In the sidebar, navigate to the **Advanced** tab
-
-    3. **Enable Developer Mode**
-    - Enable the **"Developer Mode"** option by clicking the toggle switch
-    - The button should turn blue once enabled
+    1. **Open User Settings**: click the gear icon at the bottom left.
+    2. **Open the "Advanced" tab** in the sidebar.
+    3. **Turn on "Developer Mode".** The switch turns blue.
 
   </TabItem>
   <TabItem value="mobile" label="On Discord Mobile">
 
-    1. **Open user settings**
-    - Tap your avatar in the bottom right
-    - Tap the gear icon in the top right of the interface
-
-    2. **Access advanced settings**
-    - Scroll down and tap **"Advanced"**
-
-    3. **Enable Developer Mode**
-    - Enable the **"Developer Mode"** option
+    1. **Open User Settings**: tap your avatar at the bottom right, then the gear icon at the top right.
+    2. **Open "Advanced"**, by scrolling the list.
+    3. **Turn on "Developer Mode".**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Copying an identifier
+## <BotIcon name="ID" />Copy an ID {#copier-un-identifiant}
 
-Once Developer Mode is enabled, you can copy the identifier of any element:
+Choose what you want the ID of:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="User ID" default>
 
-    - **Right-click** on the avatar or username
-    - Select **"Copy User ID"**
+    1. **Right-click** the avatar or the username.
+    2. Click "**Copy User ID**".
 
   </TabItem>
   <TabItem value="channel" label="Channel ID">
 
-    - **Right-click** on the channel name in the channel list
-    - Select **"Copy Channel ID"**
+    1. **Right-click** the channel name, in the channel list.
+    2. Click "**Copy Channel ID**".
 
   </TabItem>
   <TabItem value="server" label="Server ID">
 
-    - **Right-click** on the server name in the top left
-    - Select **"Copy Server ID"**
+    1. **Right-click** the server name, at the top left.
+    2. Click "**Copy Server ID**".
 
   </TabItem>
   <TabItem value="message" label="Message ID">
 
-    - **Right-click** on a message
-    - Select **"Copy Message ID"**
+    1. **Right-click** the message.
+    2. Click "**Copy Message ID**".
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Usage with RaidProtect
+## <BotIcon name="SupportsCommand" />Use an ID with RaidProtect {#utilisation-avec-raidprotect}
 
-Identifiers can be used in RaidProtect commands instead of mentions:
+In RaidProtect's commands, paste the ID instead of the mention:
 
-- [`/ban user:123456789012345678 reason:Violation des règles du serveur`](../features/moderation#ban)
+- [`/ban user:123456789012345678 reason:Violation of the server rules`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-You can ban a user using their Discord identifier, even if they are not online or present on your server.
+:::tip
+You can ban a user by their ID even if they are offline, or not on your server.
 :::

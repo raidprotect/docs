@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.18.0 Leo thang hình phạt (24/12/2026) {#3-18-0}
+
+Vào ngày 24 của lịch Mùa Vọng, RaidProtect áp dụng hình phạt tiếp theo khi hình phạt của một thành viên cộng dồn.
+
+- [Leo thang hình phạt](./features/sanctions.mdx#escalation): ở lần cảnh cáo thứ 3, timeout một giờ, và ở lần thứ 5, timeout một ngày. Các mốc phạt được đề xuất sẵn trong `/settings` > Kiểm duyệt > Chính sách kiểm duyệt. Tắt theo mặc định.
+- [Với mỗi mốc phạt](./features/sanctions.mdx#escalation-steps), hãy chọn hình phạt cần tính (cảnh cáo, timeout, mute hoặc jail), số lần cần đạt và hình phạt sẽ áp dụng. Tối đa 3 mốc.
+- [Hình phạt được tính](./features/sanctions.mdx#escalation-counted): của đội ngũ bạn, của RaidProtect và của AutoMod, mặc định trong 30 ngày gần nhất (từ 7 ngày đến 1 năm). Hình phạt đã gỡ không được tính.
+- Nhật ký cho biết mốc đã đạt và những hình phạt dẫn đến nó.
+- [10 mốc phạt](./features/sanctions.mdx#escalation-limits), mỗi mốc có thời gian tính riêng, từ 1 ngày đến 2 năm <span className="badge-premium">Premium</span>
+- [Chặn liên kết](./features/automod.md#links-gifs): quy tắc cho qua GIF của Tenor, Klipy, Giphy và Imgur. Bỏ chọn một trang để chặn nó.
+- [Mute](./features/sanctions.mdx#mute-threshold): nếu máy chủ của bạn có vai trò Mute, các timeout dài của lớp bảo vệ tự động cũng đi qua vai trò này, giống như timeout của người kiểm duyệt (mặc định là trên 1 giờ).
+- Sửa lỗi về hình phạt, bản sao lưu và nhật ký.
+
 ## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
 
 Vào ngày 23 của lịch Mùa Vọng, RaidProtect giữ một bản sao lưu tự động cho máy chủ của bạn và biết hoàn tác những thay đổi cụ thể.
@@ -217,7 +230,7 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
   - Sửa lỗi: [chống spam](./features/anti-spam.mdx) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
 - **Ngày 6 (06/12), thông tin chi tiết**:
   - Lệnh mới [`/roleinfo`](./features/utilities.mdx#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến. <SuggestionLink id="224" />
-  - Lệnh mới [`/channel info`](./features/utilities.mdx#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu @everyone có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
+  - Lệnh mới [`/channel info`](./features/utilities.mdx#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu `@everyone` có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
   - Lệnh mới [`/emojis info`](./features/utilities.mdx#emojis-info): một emoji của máy chủ, của máy chủ khác hoặc mặc định, kèm người đã thêm nó, các vai trò được dành riêng và các ô emoji còn lại của máy chủ.
   - Lệnh mới [`/emojis roles`](./features/utilities.mdx#emojis-roles): chọn các vai trò được dùng một emoji, hoặc mọi vai trò trừ một vài vai trò.
 - **Ngày 5 (05/12), captcha**:
@@ -225,7 +238,7 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
   - Thử thách mới trong [Activity](./features/captcha.md#activity): nối các điểm theo thứ tự, không nhấc ngón tay.
   - Captcha chống chịu các cuộc tấn công tốt hơn, và nhật ký của một lần thành công cho biết thử thách đã vượt qua và thời gian đã dùng.
   - Tin nhắn của captcha được tự động đăng lại nếu nó đã bị xóa.
-  - Sửa lỗi: @everyone không còn được cấp như một [vai trò tự động](./features/onboarding.md#autorole), cho người mới vào cũng như cho bot (Discord từ chối nó với một lỗi ở mỗi lượt vào).
+  - Sửa lỗi: `@everyone` không còn được cấp như một [vai trò tự động](./features/onboarding.md#autorole), cho người mới vào cũng như cho bot (Discord từ chối nó với một lỗi ở mỗi lượt vào).
 - **Ngày 4 (04/12), làm mới tin nhắn chào mừng**:
   - Cửa sổ mới [Giao diện](./features/onboarding.md#welcome-look): tin nhắn dạng embed hoặc theo bố cục mới của Discord, và nền của thẻ chào mừng (màu chuyển sắc RaidProtect, trơn sáng hoặc tối, hoặc một màu bạn chọn với **Premium**).
   - [Nhiều văn bản chào mừng](./features/onboarding.md#welcome-text), chọn ngẫu nhiên cho mỗi người mới vào: 2, hoặc 4 với **Premium**.
@@ -262,7 +275,7 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
 
 <ExperimentCard title="Identity Update">
 
-Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội dung của nó vẫn có thể thay đổi.
+**Identity Update** là một thử nghiệm dành riêng cho máy chủ <PremiumTag />. Nội dung của nó vẫn có thể thay đổi.
 
 </ExperimentCard>
 

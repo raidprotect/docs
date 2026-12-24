@@ -3461,7 +3461,7 @@
     "message": "Εφαρμογές"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Άνοιγμα του ModView"
+    "message": "Άνοιγμα Modview"
   },
   "mockup.raidmode.joined": {
     "message": "εισήλθε στον διακομιστή."
@@ -9220,7 +9220,7 @@
     "message": "Ρόλος προς αναφορά"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Αποκλείει τα μηνύματα που περιέχουν σύνδεσμο, εκτός από προς τα επιτρεπόμενα domain σας. Ένα GIF από τον επιλογέα μετρά ως σύνδεσμος: επιτρέψτε το `tenor.com` για να περνούν τα GIF."
+    "message": "Αποκλείει τα μηνύματα που περιέχουν σύνδεσμο, εκτός από προς τα επιτρεπόμενα domain σας και τα επιλεγμένα sites GIF."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Το Discord απορρίπτει κάθε μήνυμα που περιέχει σύνδεσμο, εκτός από προς τα επιτρεπόμενα domain σας. Είναι ο κανόνας «Σύνδεσμοι» των μηνυμάτων."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 εβδομάδα"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 εβδομάδες"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 εβδομάδες"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 μήνας"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 μήνες"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 μήνες"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 μήνες"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 έτος"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 ώρες"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 ημέρες"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 βαθμίδες"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Πολιτικές συντονισμού"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Τι κάνει το RaidProtect όταν συσσωρεύονται οι κυρώσεις ενός μέλους."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Κλιμάκωση κυρώσεων"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Μετρούν οι κυρώσεις της ομάδας, του RaidProtect και του AutoMod. Όσες εφαρμόζει μια βαθμίδα δεν μετρούν."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Περίοδος υπολογισμού"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Μετά από αυτό το διάστημα, μια κύρωση δεν μετρά πια. Ούτε μια κύρωση που έχει αρθεί."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Βαθμίδες"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Μια βαθμίδα εφαρμόζεται μία φορά, όταν το μέλος φτάσει τον αριθμό κυρώσεών της. Μετά από αυτόν, αναλαμβάνει η επόμενη βαθμίδα."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Βαθμίδες που προτείνει το RaidProtect: τροποποιήστε ή αφαιρέστε τες. Τίποτα δεν εφαρμόζεται όσο η κλιμάκωση είναι απενεργοποιημένη."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Προσθήκη βαθμίδας"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Επεξεργασία ή αφαίρεση βαθμίδας"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Όταν ένα μέλος φτάσει αυτόν τον αριθμό κυρώσεων μέσα στην περίοδο υπολογισμού, το RaidProtect του εφαρμόζει την κύρωση αυτής της βαθμίδας, μία φορά. Αν φτάσουν ταυτόχρονα περισσότερες βαθμίδες, εφαρμόζεται μόνο η βαρύτερη."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Ο τύπος κύρωσης που μετρά, από την ομάδα, το RaidProtect ή το AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Πόσες από αυτές τις κυρώσεις πρέπει να λάβει το μέλος για να φτάσει τη βαθμίδα."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Τι εφαρμόζει το RaidProtect όταν φτάσει η βαθμίδα, και η διάρκειά της αν έχει."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Μετρούν μόνο οι κυρώσεις που λήφθηκαν μέσα σε αυτό το διάστημα."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Του διακομιστή (1 μήνας)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Έως 1 ώρα. Πιο μακρύ, ένα χρονικό όριο μετρά ως σίγαση."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Και τα χρονικά όρια πάνω από 1 ώρα, που περνούν από τον ρόλο Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Αποθήκευση"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Επεξεργασία της βαθμίδας"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Κύρωση που μετρά"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Αριθμός κυρώσεων"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Κύρωση που εφαρμόζεται"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Διάρκεια της κύρωσης"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Αφαίρεση"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Πέρα από 1 ώρα, περνά από τον ρόλο Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Επιτρεπόμενα sites GIF και εικόνων"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Ένα GIF που επιλέγεται μέσα στο Discord είναι σύνδεσμος προς ένα από αυτά τα sites: αν το αποεπιλέξετε, αποκλείεται."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Κανένα: τα GIF αποκλείονται"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Καλώς ήρθατε {user.mention} στον **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Οι προσκλήσεις είναι κλειστές και οι λογαριασμοί του κύματος αποβάλλονται. Για να το απενεργοποιήσετε, χρησιμοποιήστε την εντολή"
+  },
+  "featureCard.experiment": {
+    "message": "Πειραματικό"
+  },
+  "featureCard.cta": {
+    "message": "Δείτε τη λειτουργία"
+  },
+  "faq.expandAll": {
+    "message": "Ανάπτυξη όλων"
+  },
+  "command.permission": {
+    "message": "Απαιτούμενο δικαίωμα:"
+  },
+  "command.open": {
+    "message": "Πατήστε για να δείτε τις λεπτομέρειες"
+  },
+  "sanctionColors.permanent": {
+    "message": "Μόνιμη"
+  },
+  "sanctionColors.temporary": {
+    "message": "Προσωρινή"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Εφάπαξ"
+  },
+  "sanctionColors.lifted": {
+    "message": "Κύρωση που άρθηκε"
+  },
+  "sanctionColors.mass": {
+    "message": "Μαζική ενέργεια"
+  },
+  "inBrief.title": {
+    "message": "Εν συντομία"
+  },
+  "mockup.v2.native.description": {
+    "message": "Τρία φίλτρα που εφαρμόζει το ίδιο το Discord, πριν από την αποστολή του μηνύματος, ρυθμισμένα από το RaidProtect. Το Discord κρατά μόνο ένα από το καθένα ανά διακομιστή."
   }
 }

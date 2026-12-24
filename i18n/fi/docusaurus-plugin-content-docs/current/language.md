@@ -1,56 +1,21 @@
 ---
-title: Kieli
-description: "Vaihda RaidProtectin kieli yhteisöösi sopivaksi: botti puhuu kaikkia Discordin kieliä tai seuraa palvelimesi kieltä."
+title: "RaidProtectin kielen vaihtaminen Discordissa"
+sidebar_label: Kieli
+description: "Vaihda RaidProtectin kieli Discord-palvelimellasi: 30 kieltä, myös suomi, tai anna botin seurata palvelimesi kieltä automaattisesti."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtectilla voit valita botin käyttämän kielen, jotta se sopii mahdollisimman hyvin Discord-yhteisöösi.
+RaidProtect puhuu kaikkia Discordin kieliä. Valitset kielen, jolla jäsenesi näkevät botin julkiset viestit, tai annat botin seurata palvelimesi kieltä.
 
-**Julkiset viestit:** määritetty kieli koskee viestejä, jotka RaidProtect lähettää palvelimellesi julkisesti (lokit, captcha, ilmoitukset jne.).
+- **Julkiset viestit** (lokit, captcha, ilmoitukset…): ne näytetään palvelimelle valitulla kielellä.
+- **Yksityiset tai väliaikaiset viestit**: ne pysyvät botin käyttäjän omalla kielellä.
 
-**Vain käyttäjälle näkyvät viestit:** yksityiset tai tilapäiset viestit näytetään botin kanssa vuorovaikuttavan käyttäjän kielellä.
-
-## 🌐 Tuetut kielet {#supported}
-
-- **ranska**
-- **englanti**
-- **espanja**
-- **saksa**
-- **brasilianportugali**
-- **italia**
-- **turkki**
-- **vietnam**
-- **indonesia**
-- **tšekki**
-- **tanska**
-- **kroatia**
-- **liettua**
-- **unkari**
-- **hollanti**
-- **norja**
-- **puola**
-- **romania**
-- **suomi**
-- **ruotsi**
-- **japani**
-- **yksinkertaistettu kiina**
-- **perinteinen kiina**
-- **korea**
-- **venäjä**
-- **ukraina**
-- **bulgaria**
-- **kreikka**
-- **hindi**
-- **thai**
-
-Nämä ovat kaikki Discordin kielet: jäsen, joka käyttää brittienglantia tai Latinalaisen Amerikan espanjaa, saa englannin tai espanjan.
-
-## ⚙️ Botin kielen vaihtaminen {#change}
+## <BotIcon name="Settings" />Botin kielen vaihtaminen {#change}
 
 1. Anna [komento `/settings`](./setup.md#settings).
 2. ”**Yleiset**”-välilehdellä napsauta ”**Muokkaa**” ”**Kieli**”-rivin vieressä.
-3. Valitse haluamasi kieli ja vahvista valinta. Latinalaista aakkostoa käyttävät kielet ovat ensimmäisessä luettelossa, muut (japani, kiina, korea, venäjä, ukraina, bulgaria, kreikka, hindi, thai) toisessa, ”**Muut kielet**”.
+3. Valitse haluamasi kieli ja vahvista. Latinalaista aakkostoa käyttävät kielet ovat ensimmäisessä luettelossa, muut toisessa, ”**Muut kielet**”.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Muutos tulee voimaan heti, ja se näkyy palvelimen lokeissa.
 
 Ensimmäinen vaihtoehto, ”**Seuraa palvelimen kieltä**”, käyttää pääkieltä, joka on määritetty Discordin yhteisöasetuksissa. Tämä on oletusasetus.
 
-:::info
-RaidProtectin kielituki kehittyy jatkuvasti! [Ehdota](https://suggestions.raidprotect.bot) kieliä, jotka haluaisit botille, tai [äänestä](https://suggestions.raidprotect.bot) jo ehdotettuja kieliä, jotta ne lisättäisiin.
-:::
+## <BotIcon name="Language" />Käytettävissä olevat kielet {#supported}
+
+| Luettelo | Kielet |
+|---|---|
+| **Latinalainen aakkosto** | ranska, englanti, espanja, saksa, brasilianportugali, italia, turkki, vietnam, indonesia, tšekki, tanska, kroatia, liettua, unkari, hollanti, norja, puola, romania, suomi, ruotsi |
+| ”**Muut kielet**” | japani, yksinkertaistettu kiina, perinteinen kiina, korea, venäjä, ukraina, bulgaria, kreikka, hindi, thai |
+
+Britannianenglantia tai Latinalaisen Amerikan espanjaa käyttävä jäsen saa englannin tai espanjan.
+
+Puuttuuko kieli? [Ehdota sitä tai äänestä](https://suggestions.raidprotect.bot) jo ehdotettujen puolesta.
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miten RaidProtectin saa suomeksi?
+
+Avaa `/settings`, ”**Yleiset**”-välilehti, napsauta ”**Muokkaa**” ”**Kieli**”-rivin vieressä ja valitse suomi. Voit valita kielen myös asennuksen aikana komennolla `/setup`.
+
+### Miksi botti vastaa eri kielellä kuin palvelimen kieli?
+
+Yksityiset tai väliaikaiset vastaukset näytetään botin käyttäjän kielellä, ei palvelimen kielellä. Vain julkiset viestit seuraavat `/settings`-komennossa valittua kieltä.

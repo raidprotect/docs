@@ -1,45 +1,58 @@
 ---
-title: Serverlogger
-description: "RaidProtect-loggene følger alt som skjer på Discord-serveren din: kanaler, roller, medlemmer, meldinger, tale, emojier og reaksjoner, med utføreren av hver handling."
+title: "Discord-logger: følg med på alt som skjer"
+sidebar_label: Serverlogger
+description: "Se hvem som slettet en melding, opprettet en kanal eller endret en rolle på Discord-serveren din: RaidProtect-loggene noterer hver handling og hvem som gjorde den."
 ---
 
-**Serverloggene** holder oversikt over det som skjer på serveren din: hvem som opprettet en kanal, endret en rolle, slettet en melding eller koblet et medlem fra en talekanal. Hver logg begynner med utføreren («@mod opprettet kanalen #generelt.») og viser før og etter en endring.
+En melding har forsvunnet, en kanal har skiftet navn, et medlem har mistet rollen sin: hvem gjorde det? **Serverloggene** i RaidProtect holder oversikt over det som skjer på Discord-serveren din: hvem som opprettet en kanal, endret en rolle, slettet en melding eller koblet et medlem fra en talekanal. Hver logg begynner med den som gjorde det («@modo opprettet kanalen #generelt.») og viser før og etter en endring.
 
-## ⚙️ Sett opp loggene {#config}
+<InBrief>
+
+- <BotIcon name="Logs" />**Hva den brukes til:** vite hvem som har gjort hva, og når, på serveren din.
+- <BotIcon name="ChannelText" />**Hvordan det er ordnet:** loggene er delt inn i 5 familier, og du velger en kanal for hver.
+- <BotIcon name="Settings" />**Hvor du stiller det inn:** <SettingsPath to={['Moderering', 'Serverlogger']} />
+
+</InBrief>
+
+## <BotIcon name="Settings" />Sett opp loggene {#config}
 
 1. Kjør [kommandoen `/settings`](../setup.md#settings).
 2. Åpne fanen «**Moderering**».
 3. Klikk på «**Konfigurer**» ved siden av «**Serverlogger**».
 4. Velg en kanal for hver familie. [Loggformatet](#format) velger du øverst på samme skjerm.
 
-Åpne en familie for å velge typene, med to lister:
+Hver familie samler flere typer logger. Åpne en familie for å stille dem inn én etter én, med to lister:
 
 - **Typer som sendes**: fjern avkrysningen for en type for ikke å sende den noe sted lenger.
 - **Typer i en annen kanal**: gi en type sin egen kanal. En type uten egen kanal følger kanalen til familien sin.
 
-**Grenser:** 3 forskjellige loggkanaler i gratisversjonen, 15 med [Premium](/no/premium). Uten Premium er det bare de 3 første kanalene som mottar logger: de andre settes på pause, og innstillingene deres beholdes.
+Du kan bruke **3 ulike loggkanaler**, eller **15** med <PremiumTag />. Uten Premium er det bare de 3 første kanalene som får logger: de andre settes på pause, og innstillingene deres beholdes.
 
-RaidProtects egne logger (kanalene «**Generelt**», «**Moderasjon**» og «**Captcha**») settes opp separat, i fanen «**Verktøy**» > «**RaidProtect-logger**»: se [modereringsloggene](./moderation.mdx#logs).
+RaidProtects egne logger (kanalene «**Generelt**», «**Moderasjon**» og «**Captcha**») stilles inn for seg, i <SettingsPath to={['Verktøy', 'RaidProtect-logger']} />. De forklares sammen med [modereringsloggene](./moderation.mdx#logs).
 
-## 📚 Loggfamilier {#families}
+## <BotIcon name="Filter" />Loggfamilier {#families}
 
 | Familie | Det som registreres |
 | --- | --- |
-| **Teknisk (server, kanaler og roller)** | Endringer på serveren. Kategorier, kanaler, talekanaler og tråder som opprettes, endres, slettes, blir med i, forlates eller får et medlem fjernet, tillatelser inkludert, og ny rekkefølge på kanalene (med kanalene som er flyttet, maks 15). Roller (og ny rekkefølge) og webhooks. Boter som legges til eller fjernes med rollen sin, integrasjoner, Discords AutoMod-regler (med ord og uttrykk som legges til eller fjernes) og planlagte arrangementer. Medlemmer som er interessert i et arrangement, er forbeholdt [Premium](/no/premium). |
+| **Teknisk (server, kanaler og roller)** | **Server:** endringene på den.<br />**Kanaler:** kategorier, kanaler, talekanaler og tråder som opprettes, endres eller slettes, tillatelser inkludert. Tråder man blir med i, forlater eller får et medlem fjernet fra. Ny rekkefølge på kanalene, med kanalene som er flyttet (maks 15).<br />**Roller og webhooks:** endringene deres, og ny rekkefølge på rollene.<br />**Boter og integrasjoner:** boter som legges til eller fjernes med rollen sin, integrasjoner.<br />**Discords AutoMod:** reglene, med ord og uttrykk som legges til eller fjernes.<br />**Planlagte arrangementer:** endringene deres, og interesserte medlemmer <PremiumTag />. |
 | **Medlemmer** | Ankomster (med kontoens alder) og avganger (med ankomstdato og roller), invitasjoner som opprettes eller slettes, regler som godtas, roller som legges til eller fjernes, kallenavn, avatarer, inaktive medlemmer som fjernes og boosts. |
 | **Meldinger** | Slettede meldinger, med hvem som slettet dem, redigerte meldinger, masseslettinger, meldinger som festes eller løsnes. |
-| **Tale** <span className="badge-premium">Premium</span> | Ankomster, avganger med øktens varighet, kanalbytter, mikrofon, lyd, kamera og skjermdeling. Handlinger fra staben (dempe, døve, flytte, koble fra) logges separat, med utføreren. Stages som startes, endres eller avsluttes, og medlemmer som får ordet eller rekker opp hånden. |
-| **Emojier og reaksjoner** | Emojier, klistremerker og lyder i Soundboard som opprettes, endres eller slettes. Bildet av emojien vises ved siden av loggen når den opprettes eller endres. Reaksjoner som legges til eller fjernes er forbeholdt [Premium](/no/premium) og er ikke avkrysset som standard. |
+| **Tale** <PremiumTag /> | Ankomster, avganger med øktens varighet, kanalbytter, mikrofon, lyd, kamera og skjermdeling. Handlinger fra staben (dempe, døve, flytte, koble fra) logges separat, med utføreren. Stages som startes, endres eller avsluttes, og medlemmer som får ordet eller rekker opp hånden. |
+| **Emojier og reaksjoner** | Emojier, klistremerker og lyder i Soundboard som opprettes, endres eller slettes. Bildet av emojien vises ved siden av loggen når den opprettes eller endres. Reaksjoner som legges til eller fjernes <PremiumTag /> er ikke avkrysset som standard. |
+
+### Hva en logg viser {#content}
 
 En redigert melding viser før og etter. For en lang melding vises bare linjene som er endret.
 
 Medlemmer som omtales i en logg, vises med navnet sitt, selv om de ikke ser loggkanalen eller nettopp har forlatt serveren. De blir aldri varslet. Invitasjoner vises som kode, ikke som klikkbar lenke.
 
-Når utføreren av en handling har oppgitt en **årsak** (synlig i Discords revisjonslogg), vises den i loggen. Logger knyttet til en rolle har en knapp «**Rolle**» som åpner kortet [`/roleinfo`](./utilities.mdx#roleinfo), logger knyttet til en kanal eller en tråd har en knapp «**Kanal**» til [`/channel info`](./utilities.mdx#channel-info), og logger knyttet til en emoji har en knapp «**Emoji**» til [`/emojis info`](./utilities.mdx#emojis-info).
+Når den som utførte en handling har oppgitt en **begrunnelse** (synlig i Discords revisjonslogg), vises den i loggen.
 
-Meldinger som RaidProtect selv sletter (antispam, HoneyPot, anti-svindel, `/clear`) blir værende i loggene til modulen det gjelder, uten duplikater. Når RaidProtect sletter en melding uten sanksjon, for eksempel under [HoneyPots ventetid før sanksjon](./honeypot.md#grace), avsluttes loggen for den slettede meldingen med årsaken: `Honeypot (frist før sanksjonen)`.
+### Meldinger slettet av RaidProtect {#raidprotect-deletions}
 
-## 🎨 Loggformat {#format}
+Meldinger som RaidProtect selv sletter (anti-spam, HoneyPot, anti-svindel, `/clear`) blir værende i loggene til den aktuelle modulen, uten duplikater. Når RaidProtect sletter en melding uten sanksjon, for eksempel under [fristen før sanksjon i HoneyPot](./honeypot.md#grace), slutter loggen over den slettede meldingen med årsaken: `Honeypot (frist før sanksjonen)`.
+
+## <BotIcon name="Custom" />Loggformat {#format}
 
 Velg formatet i «**Loggformat**», øverst på skjermen for serverloggene.
 
@@ -47,16 +60,48 @@ Velg formatet i «**Loggformat**», øverst på skjermen for serverloggene.
 | --- | --- |
 | **Standard** | Klokkeslett, ikon, omtaler med navn, deretter detaljene. |
 | **Innramming** | En farget boks per logg, med tittel og detaljer. |
-| **Kompakt** <span className="badge-premium">Premium</span> | Én linje per logg: klokkeslett, ikon og omtaler. |
+| **Kompakt** <PremiumTag /> | Én linje per logg: klokkeslett, ikon og omtaler. |
 
 En server som mister Premium, går tilbake til formatet Standard. Valget beholdes til serveren får det tilbake.
 
-## 🔘 Loggknapper {#buttons}
+## <BotIcon name="Search" />Knapper i loggene {#buttons}
 
-Avhengig av loggtypen følger det med knapper: «**Se kanalen**», «**Se meldingen**», «**Se arrangementet**», «**Se emojien**» (lenker) og «**Medlemsinfo**». «**Medlemsinfo**» åpner medlemmets modereringskort ([`/modview`](./moderation.mdx)) i et vindu som gjengir tekstene; avkrysningsboksen «**Send meg det fullstendige kortet, med handlinger**» nederst i vinduet sender hele kortet til chatten, med knappene. Du må ha tilgang til kommandoen `/modview`.
+Avhengig av loggtypen vises knapper under:
 
-## 💾 Meldinger i minnet {#cache}
+| Knapp | Hva den gjør |
+| --- | --- |
+| «**Se kanalen**», «**Se meldingen**», «**Se arrangementet**», «**Se emojien**» | En lenke til elementet det gjelder. |
+| «**Rolle**» | Åpner kortet [`/roleinfo`](./utilities.mdx#roleinfo) for rollen. |
+| «**Kanal**» | Åpner kortet [`/channel info`](./utilities.mdx#channel-info) for kanalen eller tråden. |
+| «**Emoji**» | Åpner kortet [`/emojis info`](./utilities.mdx#emojis-info) for emojien. |
+| «**Medlemsinfo**» | Åpner modereringskortet til medlemmet ([`/modview`](./moderation.mdx)) i et vindu. Du må ha tilgang til kommandoen `/modview`. |
 
-For å finne innholdet i en slettet melding lagrer RaidProtect nylige meldinger i minnet: **30 minutter** i gratisversjonen, **24 timer** med [Premium](/no/premium). Etter det viser loggen at innholdet ikke ble lagret. Samme tidsrom gjelder for [`/snipe`](./moderation.mdx#snipe), snipe-delen av `/modview` og avkrysningsboksen «**Meldinger på serveren**» i [rapporter](./reports.md).
+Vinduet «**Medlemsinfo**» gjengir tekstene i kortet. For å få hele kortet i chatten, med knappene, krysser du av for «**Send meg det fullstendige kortet, med handlinger**» nederst i vinduet.
 
-Med Premium kopieres også vedleggene til slettede meldinger inn i loggen (10 MB per fil, 100 MB per server, de eldste erstattes først).
+## <BotIcon name="Time" />Meldinger i minnet {#cache}
+
+For å finne innholdet i en slettet melding igjen holder RaidProtect de siste meldingene i minnet: **30 minutter** i gratisversjonen, **24 timer** med [Premium](/premium). Slå på [mellomlagring av meldinger](./utilities.mdx#message-cache) i fanen «**Verktøy**» for det. Den er allerede på hvis [anti-spam](./anti-spam.mdx) eller [rapporter](./reports.md) er aktive. Etter det tidsrommet viser loggen at innholdet ikke ble beholdt. Det samme tidsrommet gjelder for [`/snipe`](./moderation.mdx#snipe), snipe-delen av `/modview` og boksen «**Meldinger på serveren**» i [rapporter](./reports.md).
+
+Med <PremiumTag /> kopieres også vedleggene til slettede meldinger inn i loggen: 10 MB per fil, 100 MB per server. De eldste erstattes først.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hvordan ser jeg hvem som slettet en melding på Discord?
+
+Velg en kanal for familien «**Meldinger**» i [serverloggene](#config). Hver slettede melding noteres der, med personen som slettet den. Innholdet vises hvis [mellomlagring av meldinger](#cache) er aktiv og meldingen er under 30 minutter gammel, eller under 24 timer med [Premium](/premium).
+
+### Hvordan slår jeg på logger på en Discord-server?
+
+Kjør `/settings`, åpne fanen «**Moderering**», og klikk på «**Konfigurer**» ved siden av «**Serverlogger**». Velg deretter en kanal for hver loggfamilie.
+
+### Hvorfor vises ikke innholdet i en slettet melding i loggene?
+
+Enten var [mellomlagring av meldinger](#cache) slått av, eller så var meldingen for gammel: RaidProtect holder dem i 30 minutter, eller 24 timer med [Premium](/premium). Loggen viser da at innholdet ikke ble beholdt.
+
+### Hvordan ser jeg hvem som koblet et medlem fra en talekanal?
+
+Familien «**Tale**», forbeholdt [Premium](/premium), noterer handlingene fra staben med utføreren: dempe, døve, flytte eller koble fra et medlem.
+
+### Er Discord-loggene til RaidProtect gratis?
+
+Ja, med 3 ulike loggkanaler og 30 minutter med meldinger i minnet. [Premium](/premium) øker til 15 kanaler og 24 timer, og legger til talelogger, reaksjoner, formatet Kompakt og kopiering av slettede vedlegg.

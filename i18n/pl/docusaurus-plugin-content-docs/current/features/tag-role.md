@@ -1,48 +1,47 @@
 ---
-title: Rola Tagu
-description: "Rola Tagu w RaidProtect automatycznie nadaje rolę członkom, którzy noszą tag Twojego serwera Discord, i nagradza ich zaangażowanie."
+title: "Rola tagu na Discordzie: nagradzaj noszących tag"
+sidebar_label: Rola Tagu
+description: "Automatycznie nadawaj rolę członkom, którzy noszą tag Twojego serwera Discord, a kolejne role tym, którzy noszą go długo."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
 
+Członek, który wyświetla [tag Twojego serwera](https://support.discord.com/hc/pl/articles/31444248479639) na swoim profilu Discorda, reprezentuje Twoją społeczność. **Rola Tagu** RaidProtect automatycznie nadaje mu w zamian rolę. Dziękujesz w ten sposób najwierniejszym członkom i [zachęcasz innych, żeby robili to samo](https://dfr.gg/blog/2025/05/09/revolution-boosts-tags-serveur-publics#tags).
+
 <TagRoleConceptMockup />
 
-Rola Tagu pozwala automatycznie nadawać rolę członkom, którzy dodają [tag Twojego serwera](https://support.discord.com/hc/pl/articles/31444248479639) do swojego profilu Discord. Nadając rolę tym członkom, doceniasz ich zaangażowanie i zachęcasz ich do aktywnego reprezentowania Twojego serwera. To proste, a skuteczne narzędzie, które wzmacnia wspólną tożsamość i nagradza najwierniejszych ambasadorów Twojej społeczności.
+<InBrief>
 
-## ❓ Jak działa Rola Tagu {#working}
+- <BotIcon name="TagWhite" />**Do czego służy:** do nadawania roli członkom, którzy noszą tag serwera, i odbierania jej tym, którzy go zdejmą.
+- <BotIcon name="Settings" />**Gdzie ustawić:** `/tagrole` lub <SettingsPath to={['Narzędzia', 'Rola Tagu']} />
 
-Działa to prosto. Gdy tylko członek doda tag serwera do swojego profilu Discord, RaidProtect automatycznie nadaje mu określoną rolę.
-Jeśli członek usunie tag, rola zostanie mu odebrana.
+</InBrief>
 
-Zmianę wykrywamy przy następnej aktualizacji profilu członka (pseudonim, awatar, baner, role, tag…).
+## <BotIcon name="TagWhite" />Jak działa Rola Tagu? {#working}
 
-:::info
-Jeśli Tag nie jest włączony albo Twój serwer nie ma jeszcze tej funkcji, Rola Tagu nie będzie miała żadnego efektu.
-:::
+Gdy członek doda tag serwera do swojego profilu Discorda, RaidProtect nadaje mu wybraną przez Ciebie rolę. Jeśli zdejmie tag, rola zostanie mu odebrana.
 
-## 🎖️ Konfiguracja Roli Tagu {#config}
+Widzimy zmianę przy następnej aktualizacji profilu członka: pseudonimu, awatara, banera, ról, tagu… Członek, który nosił tag przed Twoją konfiguracją, dostanie więc rolę przy następnej zmianie profilu.
 
-Konfiguracja zajmuje kilka kliknięć:
+Rola Tagu nie działa, jeśli Twój serwer nie ma jeszcze funkcji Tag na Discordzie albo nie jest ona włączona.
+
+## <BotIcon name="Settings" />Konfiguracja Roli Tagu {#config}
+
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Narzędzia**”.
 3. Kliknij „**Skonfiguruj**” obok „**Rola Tagu**”.
 4. Wybierz istniejącą rolę w selektorze albo kliknij „**Utwórz dla mnie**”: utworzymy rolę `Tag` bez żadnych uprawnień.
-5. Rolę Tagu możesz w każdej chwili wyłączyć, klikając przycisk „**Zresetuj**”.
 
-Każda zmiana konfiguracji Roli Tagu jest zapisywana w logach Twojego serwera.
+Aby wyłączyć Rolę Tagu, kliknij „**Zresetuj**”. Każda zmiana konfiguracji trafia do logów serwera.
 
 <Settings start="tagrole" />
 
-:::tip
-Twoi członkowie dostaną rolę przy następnej zmianie profilu (pseudonim, awatar, baner, role, tag…).
-:::
-
 ### Komenda /tagrole {#command}
 
-Użyj komendy: ```/tagrole```
+<Command name="/tagrole" />
 
-Otwiera od razu ekran konfiguracji Roli Tagu, bez przechodzenia przez `/settings`. Jest zarezerwowana dla członków z uprawnieniem „**Zarządzaj rolami**”.
+Otwiera od razu ekran konfiguracji Roli Tagu, z pominięciem `/settings`.
 
 ### Odrzucane role {#refused-roles}
 
@@ -52,7 +51,7 @@ Rola Tagu jest nadawana automatycznie każdemu członkowi, dlatego odrzucamy rol
 - **Rola zarządzana** przez aplikację lub przez boost serwera: Discord zabrania nadawania jej ręcznie. Utwórz zamiast niej zwykłą rolę.
 - **Rola umieszczona wyżej niż rola RaidProtect**: przeciągnij rolę RaidProtect wyżej w **Ustawienia serwera > Role**.
 - **Rola umieszczona wyżej niż Twoja najwyższa rola** (poza właścicielem serwera).
-- **Rola z wrażliwymi uprawnieniami**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, wiadomościami, rolami, webhookami, wyrażeniami, wydarzeniami lub wątkami.
+- **Rola z wrażliwymi uprawnieniami**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, wiadomościami, rolami, webhookami, wyrażeniami, wydarzeniami lub wątkami. Przycisk „**Usuń te uprawnienia**” pod błędem usuwa je za Ciebie.
 
 ### Ramki z alertami {#warnings}
 
@@ -63,41 +62,55 @@ Ekran konfiguracji ostrzega Cię, gdy Rola Tagu nie może działać:
 
 Po poprawieniu kliknij „**Odśwież**”, aby sprawdzić ponownie.
 
-## 🪜 Progi {#tiers}
+### Kiedy Rola Tagu jest zawieszona {#suspended}
 
-Progi nagradzają członków, którzy zachowują tag serwera: po wybranym przez Ciebie czasie noszenia otrzymują kolejne role.
+Jeśli RaidProtect nie może już nadawać roli tagu (odebrano uprawnienie „**Zarządzaj rolami**”, rola znalazła się nad jego rolą albo dostała uprawnienie moderacyjne), Rola Tagu zostaje zawieszona. Ustawienia są zachowane, ekran i logi podają przyczynę, a po jej usunięciu funkcja wznawia się sama. Jeśli rola została usunięta, wybierz inną.
+
+## <BotIcon name="TrendingUp" />Progi {#tiers}
+
+Progi nagradzają członków, którzy zachowują tag serwera: po wybranym przez Ciebie czasie noszenia dostają kolejne role.
 
 Aby je ustawić, użyj `/tagrole` (albo otwórz Rolę Tagu w `/settings`), a następnie otwórz wiersz „**Progi**”.
 
-- **Rola tagu**: pierwszy próg, nadawany od razu, gdy członek wyświetla tag.
-- **Kolejne progi**: dodaj rolę w selektorze, a potem wybierz czas jej noszenia przyciskiem „**Edytuj czasy noszenia**”. `0` nadaje rolę od razu, gdy członek wyświetla tag. W przeciwnym razie wpisz czas z jednostkami `m` (minuty), `h` (godziny), `d` (dni), `w` (tygodnie), `mo` (miesiące) lub `y` (rok), do 1 roku (przykłady: `1h`, `7d`, `1mo`). Usuń rolę z selektora, aby skasować jej próg.
-- **Progi kumulowane albo zastępowane**: członek zachowuje każdy osiągnięty próg albo tylko najwyższy. Rola tagu pozostaje noszona w obu przypadkach.
+- **Rola tagu**: pierwszy próg, nadawany, gdy tylko członek wyświetla tag.
+- **Kolejne progi**: dodaj rolę w selektorze, a potem wybierz czas noszenia przyciskiem „**Zmień czasy noszenia**”. `0` nadaje rolę, gdy tylko członek wyświetla tag. W przeciwnym razie wpisz czas z jednostkami `m` (minuty), `h` (godziny), `d` (dni), `w` (tygodnie), `mo` (miesiące) lub `y` (rok), do 1 roku (przykłady: `1h`, `7d`, `1mo`). Usuń rolę z selektora, aby usunąć jej próg.
+- **Progi kumulowane lub zastępowane**: członek zachowuje każdy osiągnięty próg albo tylko najwyższy. Rola tagu pozostaje w obu przypadkach.
 - **Czas na powrót**: jeśli członek założy tag z powrotem przed upływem tego czasu, zachowuje role i staż. W przeciwnym razie traci wszystkie role progów i zaczyna od zera. Do wyboru: brak, 30 sekund, 1, 5, 15 lub 30 minut, 1 godzina.
-- <span className="badge-premium">Premium</span> **Ogłoszenie progów**: wiadomość na wybranym przez Ciebie kanale, która oznacza członka, gdy osiągnie próg. Wiadomość personalizujesz zmiennymi takimi jak `{user.mention}`, `{role.mention}` czy `{duration}`.
+- **Ogłaszanie progów** <PremiumTag />: wiadomość na wybranym kanale, która wspomina członka, gdy osiągnie próg. Wiadomość można dostosować zmiennymi takimi jak `{user.mention}`, `{role.mention}` czy `{duration}`.
 
-| | Za darmo | Premium |
+| | Darmowa | <PremiumTag /> |
 |---|---|---|
 | Progi oprócz roli tagu | 1 | 4 |
 | Czas na powrót | Do 1 minuty | Do 1 godziny |
-| Ogłoszenie progów | ❌ | ✅ |
+| Ogłaszanie progów | Nie | Tak |
 
-Progi ponad limit darmowy zostają zachowane, jeśli serwer straci Premium, ale nie działają do jego powrotu: ekran wskazuje, którego progu to dotyczy.
+Progi ponad darmowy limit są zachowane, jeśli serwer straci Premium, ale nie działają do jego powrotu: ekran wskazuje, którego progu to dotyczy.
 
-Członek, który już ma rolę tagu w chwili włączenia progów, dostaje **30 dni pożyczonego stażu**: jest traktowany tak, jakby nosił tag od 30 dni.
+Usunięty próg zostaje u członków, którzy już go mają: w razie potrzeby odbierz rolę z poziomu Discorda.
 
-Ekran ostrzega też, gdy roli progu nie można nadać: rola **usunięta** z Discorda (usuń ten próg), rola **zarządzana przez aplikację** lub przez boost serwera, rola **powyżej roli RaidProtect** albo brak uprawnienia „**Zarządzaj rolami**”.
+Członek, który ma już rolę tagu w chwili włączenia progów, dostaje **30 dni pożyczonego stażu**: uznajemy, że nosi tag od 30 dni.
+
+Ekran ostrzega też, gdy roli progu nie można nadać: rola **usunięta** na Discordzie (usuń ten próg), rola **zarządzana przez aplikację** lub przez boost serwera, rola **nad rolą RaidProtect** albo brak uprawnienia „**Zarządzaj rolami**”.
 
 ### Staż członka {#seniority}
 
 Staż liczy się od chwili, gdy RaidProtect zobaczy członka z tagiem. Członek, który opuści serwer, go traci.
 
-Przycisk „**Staż członka**” ustawia ten staż ręcznie: wybierz członka i od jak dawna wyświetla tag (`0` zaczyna odliczanie od teraz). Otrzymuje progi osiągnięte przy tym stażu i traci pozostałe. Członek musi wyświetlać tag serwera.
-
-:::info
-Jeśli RaidProtect nie może już nadawać roli tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo taka, która dostała uprawnienie moderacyjne), Rola Tagu zostaje wstrzymana: jej ustawienia są zachowane, ekran i Twoje logi podają powód, a po naprawieniu problemu wznawia się sama. Jeśli rola została usunięta, wybierz inną. Usunięty próg pozostaje u członków, którzy już go mają: w razie potrzeby zabierz rolę z poziomu Discorda.
-:::
+Przycisk „**Staż członka**” ustawia ten staż ręcznie: wybierz członka i od jak dawna wyświetla tag (`0` zaczyna odliczanie od teraz). Dostaje progi, które ten staż osiąga, i traci pozostałe. Członek musi wyświetlać tag serwera.
 
 ## Najczęstsze pytania {#faq}
+
+### Jak nadać rolę członkom, którzy noszą tag mojego serwera Discord?
+
+Użyj `/tagrole`, a potem wybierz istniejącą rolę albo kliknij „**Utwórz dla mnie**”. RaidProtect nadaje tę rolę każdemu członkowi, który wyświetla tag serwera, i odbiera ją tym, którzy go zdejmą.
+
+### Co się dzieje, gdy członek zdejmie tag?
+
+Traci rolę. Przy czasie na powrót zachowuje role i staż, jeśli założy tag z powrotem przed końcem tego czasu. W przeciwnym razie zaczyna od zera.
+
+### Czy Rola Tagu jest darmowa?
+
+Tak, z 1 progiem oprócz roli tagu i do 1 minuty czasu na powrót. [Premium](/premium) daje 4 progi i 1 godzinę oraz dodaje ogłaszanie progów na kanale.
 
 ### Dlaczego członek z tagiem nie ma jeszcze roli?
 
@@ -105,7 +118,7 @@ Tag wykrywamy przy następnej aktualizacji profilu członka. Dopóki nic nie zmi
 
 ### Dlaczego moja rola jest odrzucana?
 
-Rolą Tagu nie może być rola już używana przez RaidProtect, rola zarządzana przez aplikację, rola umieszczona wyżej niż RaidProtect albo Ty, ani rola z wrażliwymi uprawnieniami. Pod komunikatem o błędzie przycisk „**Usuń te uprawnienia**” zabiera je roli za Ciebie: potrzebujesz uprawnienia **Zarządzaj rolami** i roli wyższej niż ta rola, a nie możesz odebrać uprawnienia, którego sam nie masz. RaidProtect również musi móc edytować tę rolę.
+Rola Tagu nie może być rolą już używaną przez RaidProtect, rolą zarządzaną przez aplikację, rolą umieszczoną nad RaidProtect lub nad Tobą ani rolą z wrażliwymi uprawnieniami. Pod błędem przycisk „**Usuń te uprawnienia**” usuwa je z roli za Ciebie: potrzebujesz uprawnienia **Zarządzaj rolami** i roli wyżej niż ta, a nie możesz odebrać uprawnienia, którego sam nie masz. RaidProtect też musi móc edytować tę rolę.
 
 ### Jak działają progi Roli Tagu?
 

@@ -1,67 +1,64 @@
 ---
-title: Biztonsági audit
-description: "A RaidProtect /audit parancsa elemzi a Discord-szervered biztonságát, megtalálja a beállítási hibákat, és egy kattintással javítást kínál rájuk."
+title: "Discord szerver biztonsági ellenőrzése és auditja"
+sidebar_label: Biztonsági audit
+description: "Ellenőrizd a Discord szervered biztonságát az /audit paranccsal: 100-as pontszám, a hibák listája, és egy gomb a legtöbb javításához."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Egyetlen felesleges jogosultság az `@everyone` szerepkörön vagy egy [védetlen adminisztrátori szerepkör](/learn/least-privilege) is veszélybe sodorhat egy Discord szervert, és ezek a hibák könnyen elkerülik a figyelmet. A RaidProtect **biztonsági auditja** elemzi a szervered beállításait, felsorolja a hibákat, és a legtöbbet egyetlen kattintással kijavíthatod.
+
 <AuditMockup />
 
-Az `/audit` parancs elemzi a Discord-szervered beállításait, és azonosítja a biztonsági réseket: túl megengedő jogosultságokat, elégtelen ellenőrzési szintet, [védtelen adminisztrátori szerepköröket](/hu/learn/least-privilege) és így tovább. Ezután felkínálja, hogy a legtöbb problémát egy kattintással kijavítsa.
+<InBrief>
 
-Használd a parancsot: ```/audit```
+- <BotIcon name="Search" />**Mire jó:** felderíti a szervered veszélyes beállításait, és kijavítja őket.
+- <BotIcon name="TrendingUp" />**Eredmény:** 100-as pontszám és egy fokozat, S-től E-ig.
+- <BotIcon name="SupportsCommand" />**Parancs:** `/audit`
 
-:::info
-A parancs az `Adminisztrátor` jogosultsággal rendelkező tagoknak van fenntartva. A jelentést csak te látod (ideiglenes válasz).
-:::
+</InBrief>
 
-## ❓ Az audit működése {#working}
+## <BotIcon name="Search" />A biztonsági audit indítása {#working}
 
-A RaidProtect a szervered számára **100-ból számított összpontszámot** ad, egy osztályzattal (**S**-től **E**-ig) és egy értékeléssel: **Kiváló** (90 vagy több), **Jó** (70 vagy több), **Javítandó** (40 vagy több) vagy **Kritikus** (40 alatt).
+<Command name="/audit" />
 
-A jelentés három kategóriára oszlik, mindegyiknek saját pontszáma van:
+A jelentést csak te látod (rejtett válasz). A RaidProtect a szerveredhez egy **összpontszámot ad 100-ból**, egy fokozattal (**S**-től **E**-ig) és egy értékeléssel:
 
-- **Szerverbeállítások**
-- **Szerepkörök**
-- **Csatornák**
+| Pontszám | Értékelés |
+|---|---|
+| 90 vagy több | **Kiváló** |
+| 70 vagy több | **Jó** |
+| 40 vagy több | **Javítandó** |
+| 40 alatt | **Kritikus** |
 
-Kattints egy kategória „**Részletek**” gombjára, hogy lásd az egyes ellenőrzések eredményét, majd a „**Vissza**” gombra, hogy visszatérj a jelentéshez. A „**Frissítés**” gomb újraindítja az elemzést a módosításaid után.
+A jelentés három kategóriára oszlik, mindegyiknek külön pontszáma van: **Szerverbeállítások**, **Szerepkörök** és **Csatornák**.
+
+- A „**Részletek**” egy kategória minden ellenőrzésének eredményét mutatja.
+- A „**Vissza**” visszavisz a jelentéshez.
+- A „**Frissítés**” a módosításaid után újraindítja az elemzést.
 
 ### Elvégzett ellenőrzések {#checks}
 
-| Kategória | Ellenőrzés |
-|---|---|
-| Szerverbeállítások | **Ellenőrzési szint** |
-| Szerverbeállítások | **Szókimondó tartalom szűrője** |
-| Szerverbeállítások | **Kétlépcsős hitelesítés (2FA) a moderációhoz** |
-| Szerverbeállítások | **Alapértelmezett értesítések** |
-| Szerverbeállítások | **Raidriasztások** |
-| Szerverbeállítások | **DM Lock (nyilvános szerver)** * |
-| Szerverbeállítások | **Botok száma** * |
-| Szerepkörök | **Az @everyone jogosultságai** |
-| Szerepkörök | **Magától megszerezhető szerepkörök** |
-| Szerepkörök | **Meghívók által adott szerepkörök** |
-| Szerepkörök | **Adminisztrátori szerepkörök** |
-| Szerepkörök | **Adminisztrátor botok** * |
-| Csatornák | **Csatornajogosultságok az @everyone számára** |
-| Csatornák | **Felesleges csatornajogosultságok** |
-| Csatornák | **A csapatszerepkörök megszólalási engedélyei** * |
-| Csatornák | **Régi webhookok** * |
+A **tájékoztató** ellenőrzések megjelennek a jelentésben, de nem befolyásolják a pontszámot.
 
-A `*` jellel jelölt ellenőrzések **tájékoztató jellegűek**: megjelennek a jelentésben, de nem befolyásolják a pontszámot. A **DM Lock (nyilvános szerver)** csak közösségi vagy nyilvános szervereken jelenik meg.
+| Kategória | Számítanak a pontszámba | Tájékoztató |
+|---|---|---|
+| **Szerverbeállítások** | Ellenőrzési szint, szókimondó tartalom szűrője, kétlépcsős azonosítás (2FA) a moderáláshoz, alapértelmezett értesítések, raid riasztások | DM Lock (nyilvános szerver), botok száma |
+| **Szerepkörök** | Az `@everyone` jogosultságai, önállóan felvehető szerepkörök, meghívókkal kapott szerepkörök, adminisztrátori szerepkörök | Adminisztrátor botok |
+| **Csatornák** | Csatornajogosultságok az `@everyone` számára, felesleges csatornajogosultságok | A csapatszerepkörök beszédengedélyei, régi webhookok |
 
 Néhány pontosítás ezekről az ellenőrzésekről:
 
-- **Magától megszerezhető szerepkörök**: azok a szerepkörök érintettek, amelyeket a tag moderátor nélkül szerez meg, a forrásukkal együtt: a Discord üdvözlése, a RaidProtect [automatikus szerepköre](./onboarding.md#autorole), boost, előfizetés, integráció vagy kapcsolt szerepkör.
-- **A csapatszerepkörök megszólalási engedélyei**: olyan szerepkör, amely moderációs jogosultságot hordoz, és egyes csatornákon olyan megszólalási engedélyei (írás, beszéd…) vannak, amelyeket máshol már lefed valami. Megtartjuk őket, mert a [`/lock`](./channel-lock.md) alatt vagy a [DISCON](./discon.md) 1. szintjén a csapatnak meghagyják a szót. Csak ellenőrizd, hogy minden felsorolt szerepkör valóban csapatszerepkör-e: ha nem, kibújik a lezárások alól.
+- **DM Lock (nyilvános szerver)**: csak közösségi vagy nyilvános szervereken jelenik meg.
+- **Önállóan felvehető szerepkörök**: olyan szerepkörök, amelyeket egy tag moderátor nélkül megkaphat. A jelentés megmutatja a forrásukat: a Discord üdvözlőképernyője, a RaidProtect [automatikus szerepköre](./onboarding.md#autorole), boost, előfizetés, integráció vagy kapcsolt szerepkör.
+- **A csapatszerepkörök beszédengedélyei**: olyan szerepkör, amely moderációs jogosultsággal rendelkezik, és egyes csatornákon olyan beszédengedélyei (írás, beszéd…) vannak, amelyeket máshol már megkapott. Megtartjuk őket, mert a [`/lock`](./channel-lock.md) alatt vagy a [DISCON](./discon.md) 1. szintjén a csapat így beszélhet tovább. Ellenőrizd, hogy minden felsorolt szerepkör valóban csapatszerepkör-e: ha nem, kibújik a zárolások alól.
 
-Ha a RaidProtectnek hiányzik valamilyen jogosultsága a megfelelő működéshez, a pontszám mellett külön figyelmeztetés jelenik meg. Az az ellenőrzés, amelyhez hiányzó jogosultság kell (például Webhookok kezelése), nem értékeltként van jelezve.
+### Amikor az audit nem lát mindent {#incomplete}
 
-:::info
-Ha a RaidProtect nem lát néhány csatornát a szervereden, a jelentés egy „**Hiányos elemzés**” figyelmeztetést mutat: ezeket a csatornákat nem elemezzük, a pontszám csak a többire vonatkozik.
-:::
+- **Hiányzó jogosultság:** ha a RaidProtectnek hiányzik valamilyen jogosultsága a megfelelő működéshez, a pontszám mellett figyelmeztetés jelenik meg. Az az ellenőrzés, amelyhez hiányzó jogosultság kell (például a Webhookok kezelése), nem értékelt elemként jelenik meg.
+- **Láthatatlan csatorna:** ha a RaidProtect néhány csatornát nem lát, a jelentésben egy „**Hiányos elemzés**” doboz jelenik meg. Ezeket a csatornákat nem elemzi, a pontszám csak a többire vonatkozik.
 
-## 🔧 Rések javítása egy kattintással {#fix}
+## <BotIcon name="Custom" />A hibák javítása egy kattintással {#fix}
 
 Az automatikusan javítható ellenőrzéseknél „**Javítás**” gomb jelenik meg:
 
@@ -70,7 +67,7 @@ Az automatikusan javítható ellenőrzéseknél „**Javítás**” gomb jelenik
 | Ellenőrzési szint | A szerver ellenőrzési szintjét **Közepesre** állítja („Közepes” vagy több megfelelő, az „Alacsony” figyelmeztetést ad, a „Nincs” hibát) |
 | Szókimondó tartalom szűrője | Bekapcsolja a szűrőt **minden tagra** |
 | Alapértelmezett értesítések | Az alapértelmezett értesítéseket **csak @megemlítésekre** állítja |
-| Az @everyone jogosultságai | Eltávolítja az érzékeny jogosultságokat az @everyone szerepkörről |
+| Az `@everyone` jogosultságai | Eltávolítja az érzékeny jogosultságokat az `@everyone` szerepkörről |
 | Felesleges csatornajogosultságok | Megnyitja a megtisztítandó csatornák listáját, majd „**Mind javítása**” |
 
 Az **adminisztrátori szerepköröknél** nincs automatikus javítás: az audit azt javasolja, hogy védd őket a „**Felvétel**” vagy a „**Mind felvétele**” gombokkal, amelyek felveszik őket az [Authentication Managerbe](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ A javítások alkalmazásához a RaidProtectnek rendelkeznie kell a `Szerver kez
 
 ### Felesleges csatornajogosultságok {#redundant}
 
-A csatornajogosultság **felesleges**, ha semmin sem változtat: a szerver szintjén már megvan, az @everyone csatornajogosultsága már megadja, vagy egy hatástalan tiltás. Ilyenkor több helyen kell módosítani, hogy valóban hasson, ami vakfoltokat hoz létre.
+A csatornajogosultság **felesleges**, ha semmin sem változtat: a szerver szintjén már megvan, a csatorna `@everyone` jogosultsága már megadja, vagy egy hatástalan tiltás. Amikor módosítani akarod, több helyen kell átírni, hogy valóban hasson, és könnyű egyet kihagyni.
 
 A lista csatornánként részletezi az egyes jogosultságokat és azt, hogy miért feleslegesek:
 
@@ -91,19 +88,39 @@ A lista csatornánként részletezi az egyes jogosultságokat és azt, hogy mié
 
 Az elemzés figyelembe veszi a folyamatban lévő lezárásokat, akár a [`/lock`](./channel-lock.md), akár a [DISCON](./discon.md) okozza őket.
 
-## ✅ Szándékos riasztás elvetése {#ignore}
+## <BotIcon name="Success" />Tudatos riasztás elhagyása {#ignore}
 
-Egyes riasztások tudatos döntéseknek felelnek meg: egy megbízható adminisztrátori szerepkör, egy tudatosan az `@everyone` szerepkörnél hagyott jogosultság és így tovább. A „**Megjelölés rendben lévőként**” gombbal, amely egy kategória részleteiben érhető el, kiválaszthatsz egy elemet, majd „**Figyelmen kívül hagyhatod**”.
+Egyes riasztások tudatos döntéseknek felelnek meg: egy megbízható adminisztrátori szerepkör, egy tudatosan az `@everyone` szerepkörnél hagyott jogosultság és így tovább.
 
-A figyelmen kívül hagyott riasztás eltűnik a jelentésből, és már nem nyom a latban a pontszámodnál. Bármikor megnézheted a figyelmen kívül hagyott elemek listáját („**Figyelmen kívül hagyott elemek**” gomb), és bármelyiket visszaállíthatod a „**Visszaállítás**” vagy a „**Mind visszaállítása**” gombbal.
+1. Nyisd meg a kategória „**Részletek**” oldalát.
+2. Kattints a „**Megjelölés rendben lévőként**” gombra.
+3. Válaszd ki az elemet, majd a „**Figyelmen kívül hagyás**” gombot.
+
+A figyelmen kívül hagyott riasztás eltűnik a jelentésből, és már nem rontja a pontszámodat. A „**Figyelmen kívül hagyott elemek**” gomb bármikor megmutatja a listát: a „**Visszaállítás**” egyet visszatesz az elemzésbe, a „**Mind visszaállítása**” mindet.
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan derítsem ki, hogy a Discord szerverem biztonságos-e?
+
+Futtasd a RaidProtect `/audit` parancsát. Ellenőrzi a szerver beállításait, a szerepköröket és a csatornákat, majd 100-as pontszámot ad: 90-től kiváló, 40 alatt kritikus. Az `Adminisztrátor` jogosultság szükséges hozzá.
+
+### Hogyan tehetem biztonságossá a Discord szerveremet?
+
+Kezdd az audit által ellenőrzött pontokkal: „**Közepes**” vagy magasabb ellenőrzési szint, a szókimondó tartalom szűrője minden tagra bekapcsolva, a moderációhoz kötelező kétlépcsős azonosítás, és semmilyen érzékeny jogosultság az `@everyone` szerepkörön. Ezután védd meg az adminisztrátori szerepköreidet az [Authentication Managerrel](./authentication-manager.mdx).
+
+### Milyen jogosultságokat vegyek el az `@everyone` szerepkörtől a Discordon?
+
+Mindazokat, amelyek kezelésre vagy moderálásra szolgálnak, mert a szerver minden tagja élvez őket: Adminisztrátor, Szerver kezelése, Szerepkörök kezelése, Csatornák kezelése, Webhookok kezelése, Üzenetek kezelése, Szálak kezelése, Becenevek kezelése, Kifejezések kezelése, Események kezelése, Tagok kitiltása, Tagok kirúgása, Tagok időkorlátozása, Naplók megtekintése és az `@everyone` megemlítése. Ez a [legkisebb jogosultság](/learn/least-privilege) elve. Az audit ezeket az „**Az `@everyone` jogosultságai**” ellenőrzésben találja meg, a „**Javítás**” gomb pedig eltávolítja őket. A csatornánként az `@everyone` számára adott jogosultságokat is ellenőrzi.
+
+### Miért jelenik meg az auditban a „Hiányos elemzés”?
+
+A RaidProtect nem lát néhány csatornát a szerveredről. Ezeket nem elemzi, a pontszám csak a többire vonatkozik. Add meg a RaidProtectnek a hozzáférést ezekhez a csatornákhoz, majd kattints a „**Frissítés**” gombra.
 
 ### Miért elég a „Közepes” ellenőrzési szint?
 
 A „Közepes” szint már kizárja az 5 percnél frissebb fiókokat, ami blokkolja az eldobható fiókok többségét. Ezért ezt a szintet alkalmazza a „**Javítás**” gomb.
 
-### Miért nem távolítja el az audit az adminisztrátori szerepköreim csatornajogosultságait?
+### Miért nem veszi el az audit az adminisztrátori szerepköreim csatornajogosultságait?
 
 A Discord figyelmen kívül hagyja annak a szerepkörnek a csatornajogosultságait, amelynek Adminisztrátor jogosultsága van. Külön listázzuk őket, eltávolítás nélkül: újra érvényesek lesznek, ha a szerepkör elveszíti az Adminisztrátor jogosultságot.
 

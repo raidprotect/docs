@@ -1,67 +1,84 @@
 ---
-title: Join lock
-description: "RaidProtectin Join lock estää pysyvästi uusien jäsenten liittymisen Discord-palvelimellesi ja ylittää Discordin 24 tunnin rajan."
+title: "Sulje Discord-palvelin uusilta jäseniltä"
+sidebar_label: Join lock
+description: "Sulje Discord-palvelimesi uusilta jäseniltä niin pitkäksi aikaa kuin haluat /joinlock-komennolla, ilman Discordin 24 tunnin rajaa."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : piilotettu toistaiseksi */}
 
-RaidProtectin **Join lock** -toiminto sulkee pääsyn uusilta tulijoilta, kunnes poistat sen käytöstä. Se ylittää Discordin oman rajoituksen, joka sallii eston vain 24 tunniksi tietoturvatoiminnolla ”Keskeytä liittymiset”.
+Discord antaa keskeyttää uudet liittymiset, mutta vain 24 tunniksi: sen jälkeen se pitää tehdä uudestaan käsin. RaidProtectin **Join lock** sulkee Discord-palvelimesi uusilta jäseniltä, kunnes poistat sen käytöstä.
 
-## 🚦 Käyttötapaukset ja suositukset {#recommendations}
+<InBrief>
 
-- **Yksityiset ja suljetut palvelimet:** Join lockia suositellaan erityisesti palvelimille, joiden pitää pysyä yksityisinä ja joille ei haluta uusia tulijoita (yrityspalvelimet, suppeat tiimit, yksityiset ryhmät).
-- **Tiimin palvelimet:** Moderointi- tai ylläpitotiimille omistetuille palvelimille, joille vain valtuutettujen jäsenten pitää päästä.
-- **Yritys- tai ammattikäytön palvelimet:** Organisaatioille, jotka käyttävät Discordia sisäisesti ja haluavat varmistaa, että vain nykyiset työntekijät pääsevät palvelimelle.
-- **Kokoa rajoittavat yhteisöt:** Palvelimille, jotka ovat saavuttaneet halutun enimmäiskokonsa eivätkä enää halua ottaa uusia jäseniä pysyvästi.
+- <BotIcon name="Block" />**Mihin tämä on:** ettei kukaan pääse sisään, rajattoman ajan.
+- <BotIcon name="Time" />**Oletus:** pois käytöstä, se otetaan käyttöön vain käsin.
+- <BotIcon name="SupportsCommand" />**Komento:** `/joinlock`
 
-## ❓ Join lockin toiminta {#working}
+</InBrief>
 
-Kun Join lock on käytössä, RaidProtect soveltaa tulijoihin Auto RaidModelle valitsemaasi [toimintoa raidin aikana](./raid-mode.md#action). Toisin kuin Discordin oma toiminto, joka vaatii manuaalisen uusinnan 24 tunnin välein, esto kestää ilman toimenpiteitä, kunnes poistat sen käytöstä.
+## <BotIcon name="User" />Milloin palvelin kannattaa sulkea? {#recommendations}
 
-| Toiminto raidin aikana | Join lockin vaikutus |
-|---|---|
-| ”**Estä kutsut**” (oletus) | Palvelimen kutsut poistetaan käytöstä: kukaan uusi ei pääse sisään. |
-| ”**Poista saapuvat**” ([Premium](/fi/premium)) | Jokainen tulija poistetaan palvelimelta ja saa yksityisviestin, jonka mukaan liittymiset on suljettu. |
-| ”**Ohjaa captchaan**” | Tulijat **pääsevät sisään ratkaistuaan [captchan](./captcha.md)**: palvelin ei siis ole suljettu. |
-| ”**Captcha jäädytetty raidin ajaksi**” | Tulijat odottavat captchan takana niin kauan kuin Join lock on käytössä. |
+- **Yksityinen palvelin:** yksityinen ryhmä tai pieni tiimi, joka ei odota uusia jäseniä.
+- **Tiimipalvelin:** vain moderointi- tai ylläpitotiimin jo hyväksytyt jäsenet saavat päästä sinne.
+- **Yrityspalvelin:** käytät Discordia sisäisesti, ja vain nykyisten työntekijöiden kuuluu päästä palvelimelle.
+- **Rajatun kokoinen yhteisö:** palvelin on saavuttanut haluamasi koon.
+
+Jos haluat pysäyttää tilien aallon muutamaksi minuutiksi tai tunniksi, käytä mieluummin [RaidModea](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Miten se toimii? {#working}
+
+Join lock soveltaa saapuviin jäseniin [toimintoa raidin aikana](./raid-mode.md#action), jonka olet valinnut Auto RaidModelle. Tämä toiminto ratkaisee, onko palvelin oikeasti suljettu:
+
+| Toiminto raidin aikana | Mitä uusille jäsenille tapahtuu | Palvelin suljettu? |
+|---|---|---|
+| ”**Estä kutsut**” (oletus) | Palvelimen kutsut poistetaan käytöstä, kukaan ei pääse sisään. | Kyllä |
+| ”**Poista saapuvat**” <PremiumTag /> | Jokainen saapuva poistetaan palvelimelta, ja hän saa yksityisviestin, jonka mukaan liittymiset on suljettu. | Kyllä |
+| ”**Captcha jäädytetty raidin ajaksi**” | Saapuvat odottavat captchan takana niin kauan kuin Join lock on käytössä. | Kyllä |
+| ”**Ohjaa captchaan**” | Saapuvat **pääsevät sisään ratkaistuaan [captchan](./captcha.md)**. | Ei |
+
+Palvelimella jo olevat jäsenet eivät huomaa eroa. [Tervetuloviesti](./onboarding.md#welcome-message) on tauolla, kunnes Join lock poistetaan käytöstä.
 
 :::warning
-Jos palvelimen pitää pysyä todella suljettuna, valitse ”**Estä kutsut**”, ”**Poista saapuvat**” tai ”**Captcha jäädytetty raidin ajaksi**”. Valinnalla ”**Ohjaa captchaan**” Join lock vain vaatii captchan tulijoilta.
-:::
-:::info
-Palvelimella jo olevat jäsenet pysyvät aktiivisina ja voivat jatkaa palvelimen käyttöä normaalisti. [Tervetuloviesti](./onboarding.md#welcome-message) vaikenee niin kauan kuin Join lock on käytössä.
-:::
-:::warning
-Toiminnolla ”**Estä kutsut**” Discordin yhteisötoiminnot ovat välttämättömiä Join lockille. [Seuraa oppaamme tarkistaaksesi, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md) Muut toiminnot toimivat ilman yhteisöä.
+”**Estä kutsut**” vaatii Discordin yhteisöominaisuudet. [Tarkista, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md) Muut toiminnot toimivat ilman sitä.
 :::
 
-## 🚩 Join lockin asetukset {#config}
+## <BotIcon name="Settings" />Ota Join lock käyttöön tai poista se käytöstä {#config}
 
-Käytä komentoa: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Ilman valintaa komento näyttää Join lockin tilan ja ”**Ota käyttöön**”- tai ”**Poista käytöstä**” -painikkeen.
-- Korvaa `[status]` arvolla **True** ottaaksesi sen suoraan käyttöön tai arvolla **False** poistaaksesi sen suoraan käytöstä.
+- **Ilman valintaa** komento näyttää Join lockin tilan sekä ”**Ota käyttöön**”- tai ”**Poista käytöstä**”-painikkeen.
+- **`[status]`**: `True` ottaa sen käyttöön ja `False` poistaa sen käytöstä suoraan.
 
 ![Kuvakaappaus /joinlock-komennosta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Komento vaatii **Hallinnoi palvelinta** -oikeuden, ja lokikanavalle lähetetään viesti jokaisesta tilanmuutoksesta.
+Jokaisesta tilan muutoksesta lähetetään viesti lokikanavalle. Komentoa voi käyttää myös [etuliitteellä](../guides/prefix.md).
+
+Muuttaaksesi sitä, mitä uusille jäsenille tapahtuu: <SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Toimi raidin aikana']} />
 
 :::info
-`joinlock`-komentoa voi [käyttää etuliitteellä](../guides/prefix.md). Niin kauan kuin Join lock on käytössä, [`/raidmode`-komento](./raid-mode.md#enable) ei ole käytettävissä: poista ensin Join lock käytöstä.
+Kun Join lock on käytössä, [`/raidmode`-komento](./raid-mode.md#enable) ei ole käytettävissä: poista ensin Join lock käytöstä.
 :::
 
 ## Usein kysytyt kysymykset {#faq}
 
-### Mitä eroa on RaidModeen?
+### Miten estän uusia jäseniä liittymästä Discord-palvelimeen?
 
-[RaidMode](./raid-mode.md) on tilapäinen (enintään 24 tuntia) ja voi käynnistyä itsestään hyökkäysaallon aikana. Join lock otetaan käyttöön käsin, ja se pysyy voimassa, kunnes poistat sen käytöstä.
+Käytä `/joinlock` ja napsauta ”**Ota käyttöön**”. Oletuksena palvelimen kutsut poistetaan käytöstä, eikä kukaan pääse enää sisään. Tarvitset oikeuden ”**Hallinnoi palvelinta**”.
 
-### Pitääkö Discordin yhteisö ottaa käyttöön?
+### Kuinka pitkäksi aikaa Discord-palvelimen voi sulkea?
+
+Niin pitkäksi kuin haluat. Discordin turvatoiminto päättyy 24 tunnin jälkeen; Join lock pysyy käytössä, kunnes poistat sen, eikä sitä tarvitse uusia.
+
+### Mitä eroa on RaidModella?
+
+[RaidMode](./raid-mode.md) on tilapäinen (enintään 24 tuntia) ja voi käynnistyä itsestään raidin aikana. Join lock otetaan käyttöön käsin, ja se pysyy päällä, kunnes poistat sen.
+
+### Pitääkö Discord-yhteisö ottaa käyttöön?
 
 Vain jos Auto RaidModen toiminto raidin aikana on ”**Estä kutsut**”. Muilla toiminnoilla Join lock toimii ilman yhteisöä.
 
-### Pääsevätkö uudet jäsenet edelleen sisään?
+### Pääsevätkö uudet jäsenet silti sisään?
 
 Ei, kun toiminto on ”**Estä kutsut**”, ”**Poista saapuvat**” tai ”**Captcha jäädytetty raidin ajaksi**”. Toiminnolla ”**Ohjaa captchaan**” he pääsevät sisään ratkaistuaan captchan.

@@ -1,37 +1,51 @@
 ---
-title: Backups
+title: "Discord server backup: create and restore"
+sidebar_label: Backups
 description: "Back up your Discord server with RaidProtect (channels, roles, permissions, settings, emojis), restore it after a raid and undo a member's changes in a few clicks."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-A raid, a hacked staff account or a wrong move? With `/backup`, you put your server back as it was, without redoing everything by hand.
+A raid, a hacked staff account or a wrong click? With RaidProtect's backup, you put your Discord server back as it was, without rebuilding everything by hand.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**What it does:** gets back your channels, roles and their permissions after a raid or a mistake.
+- <BotIcon name="Time" />**By default:** an automatic backup lets you go back 2 days. It starts at your first `/backup`.
+- <BotIcon name="Settings" />**Where to find it:** `/backup`, or <SettingsPath to={['Utilities', 'Backups']} />
+
+</InBrief>
 
 | Your situation | What to do |
 | --- | --- |
 | A member broke everything, or a channel was deleted by mistake | [Roll back](#undo): only the changes you choose are undone. |
-| The whole server is affected | [Restore a backup](#restore): the server goes back to its state on a given day. |
+| The whole server is affected | [Restore a backup](#restore): the server goes back to the state of a given day. |
 | You are preparing a big change | [Create a backup](#create) before you start. |
 
-## ❓ How does it work? {#working}
+## <BotIcon name="Info" />How does it work? {#working}
 
 RaidProtect keeps two things for you:
 
-- **The state of the server** from 2 days ago: this is the [automatic backup](#automatic). It starts with your first `/backup`.
-- **Every change made since**, with its author and date: this is what lets you [roll back](#undo). There is nothing to enable.
+- **The server state** from 2 days ago: this is the [automatic backup](#automatic). It starts at your first `/backup`.
+- **Every change made since**, with its author and date: this is what lets you [roll back](#undo). Nothing to enable.
 
-You can add your own backups. RaidProtect never restores anything on its own: a **preview** shows what is going to change, and nothing moves until you confirm.
+You can add your own backups to it. RaidProtect never restores anything by itself: a **preview** shows what is going to change, and nothing moves until you confirm.
 
-Everything happens in `/backup`, or in `/settings` > Utilities > Backups. Click the buttons to try it:
+<Command name="/backup" />
+
+Everything happens in this command. Click the buttons to try it:
 
 <Settings start="backup" />
 
-## 💾 Create a backup {#create}
+## <BotIcon name="Backup" />Create a backup {#create}
 
 1. In `/backup`, click "**Create**".
 2. Give it a name, then submit.
 
-It is kept until you delete it. You can have **1 backup**, or **5** with <PremiumTag />
+It is kept until you delete it. You can have **1 backup**, or **5** with <PremiumTag />.
 
 | Backed up | Not backed up |
 | --- | --- |
@@ -44,11 +58,11 @@ It is kept until you delete it. You can have **1 backup**, or **5** with <Premiu
 
 Click "**Open**" to see what a backup contains, and what has changed on the server since. The "**…**" menu lets you rename or delete it.
 
-## 🕒 The automatic backup {#automatic}
+## <BotIcon name="Time" />The automatic backup {#automatic}
 
 There is one per server. It moves forward every day, so you always have a recent state at hand, even if you never created a backup.
 
-**Open `/backup` once now**: that is what starts it.
+**Open `/backup` once right now**: this is what starts it.
 
 | | Without Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect is reading your server, right after `/backup` was opened for the fir
 
 </details>
 
-## ⏪ Roll back {#undo}
+## <BotIcon name="Rollback" />Roll back {#undo}
 
 Rolling back undoes **only the changes you choose**. The rest of the server does not move.
 
@@ -83,11 +97,11 @@ Rolling back undoes **only the changes you choose**. The rest of the server does
 2. In "**Filter by member**", choose their account.
 3. In "**Filter by period**", say when it all started.
 
-Everything they have changed since is already checked: all that is left is to check the preview.
+Everything they changed since is already checked: all that is left is to check the preview.
 
 ### The filters {#undo-filters}
 
-The three filters can be combined. For a precise period, click "**Choose dates…**" and simply write `12/14 18:00`, `yesterday 6pm` or `3 hours ago`.
+The three filters can be combined. For a specific period, click “**Choose dates…**” and write for example `12/14 18:00`, `yesterday 6pm` or `3 hours ago`.
 
 A rollback undoes **500 changes at most**. Beyond that, run a second one, or [restore a backup](#restore).
 
@@ -102,17 +116,17 @@ A rollback undoes **500 changes at most**. Beyond that, run a second one, or [re
 | Bots, invites, threads and AutoMod rules added | |
 
 :::warning
-A recreated channel comes back **without its messages**. A recreated webhook gets a new address: replace the old one everywhere you used it.
+A recreated channel comes back **without its messages**. A recreated webhook changes its address: replace the old one everywhere you used it.
 :::
 
 <details>
 <summary>A checked change is not in the preview?</summary>
 
-The preview says how many changes are left aside, and why:
+The preview says how many changes are left out, and why:
 
-- the server is already as it was before;
-- the channel or role that was edited no longer exists: also check its deletion to get it back;
-- the role is above RaidProtect's role: move RaidProtect's role up, then click "**Refresh**";
+- the server is already as it was;
+- the edited channel or role no longer exists: also check its deletion to get it back;
+- the role is above RaidProtect's: move RaidProtect's role up, then click “**Refresh**”;
 - some information needed to undo it is missing.
 
 </details>
@@ -120,11 +134,11 @@ The preview says how many changes are left aside, and why:
 <details>
 <summary>The list of changes is empty?</summary>
 
-RaidProtect reads the changes in Discord's audit log: it needs the "**View Audit Log**" permission. You do not need to enable the [logs](./logs.md).
+RaidProtect reads the changes in Discord's audit log: it needs the “**View Audit Log**” permission. You do not need to enable the [logs](./logs.md).
 
 </details>
 
-## ♻️ Restore a backup {#restore}
+## <BotIcon name="Refresh" />Restore a backup {#restore}
 
 1. In `/backup`, click "**Open**" next to a backup, then "**Restore**".
 2. Choose a [mode](#modes).
@@ -132,15 +146,15 @@ RaidProtect reads the changes in Discord's audit log: it needs the "**View Audit
 
 <Settings start="backupRestore" />
 
-### Which mode to choose? {#modes}
+### Which mode should I choose? {#modes}
 
 | Mode | Recreates what is missing | Puts back what has changed | Deletes what is new |
 | --- | :---: | :---: | :---: |
-| **Recreate what is missing** | ✅ | ❌ | ❌ |
-| **Recreate and restore** | ✅ | ✅ | ❌ |
-| **Replace the server** | ✅ | ✅ | ✅ |
+| **Recreate what is missing** | Yes | No | No |
+| **Recreate and restore** | Yes | Yes | No |
+| **Replace the server** | Yes | Yes | Yes |
 
-If in doubt, keep "**Recreate and restore**": nothing is deleted.
+When in doubt, keep “**Recreate and restore**”: nothing is deleted.
 
 :::danger
 "**Replace the server**" cannot be undone. A deleted channel loses its messages, and a deleted role is removed from its members. RaidProtect therefore asks you to retype the server name before it starts.
@@ -158,7 +172,7 @@ In the preview, the "**Items**" menu lets you pick only some roles, channels or 
 | The role is above RaidProtect's role | Move RaidProtect's role up, then click "**Refresh**". |
 | The role is above yours | Ask the owner, or a member placed higher. |
 | RaidProtect lacks the permission it has to give back | Give it to RaidProtect's role. |
-| A channel sets "**Manage Permissions**" | Give the "**Administrator**" permission to RaidProtect: Discord requires it. |
+| A channel sets “**Manage Permissions**” | Give the “**Administrator**” permission to RaidProtect: Discord requires it. |
 | It is the role of a bot or of boosts | Nothing: only Discord can recreate it. |
 
 RaidProtect never deletes its own roles, nor the rules channel and the updates channel of a community server.
@@ -168,7 +182,7 @@ RaidProtect never deletes its own roles, nor the rules channel and the updates c
 <details>
 <summary>The preview mentions dangerous permissions?</summary>
 
-A role is going to receive sensitive permissions, sometimes even **all the members of the server** (@everyone). Only continue if you know where they come from.
+A role is going to receive sensitive permissions, sometimes even **all the members of the server** (`@everyone`). Only continue if you know where they come from.
 
 </details>
 
@@ -179,14 +193,14 @@ RaidProtect does not copy images. They come back as long as Discord keeps the or
 
 </details>
 
-## ⏳ During the operation {#progress}
+## <BotIcon name="Activity" />During the operation {#progress}
 
 RaidProtect makes the changes one by one. You can close the message: everything continues, and the summary arrives in the [RaidProtect logs](./moderation.mdx#logs). You can also cancel, but what is already done stays done.
 
 <details>
 <summary>Why does it not start right away?</summary>
 
-Only one operation runs at a time per server, and a queue is shared between all servers. A server that has already made a lot of changes within an hour also waits a little: the screen gives the start time, and everything starts without you. [Premium](/en/premium) servers go first and are faster.
+Only one operation runs at a time per server, and a queue is shared between all servers. A server that has already made many changes in an hour also waits a little: the screen gives the start time, and everything starts without you. [Premium](/premium) servers go first and are faster.
 
 </details>
 
@@ -199,9 +213,9 @@ The result gives the reason for each failure. Fix what blocks, then run the prev
 
 ### Your RaidProtect settings follow {#rewire}
 
-A logs channel or a jail role that was deleted, then recreated? RaidProtect uses the new one, with nothing to set. One exception: if the [captcha](./captcha.md) channel had disappeared, enable the captcha again in `/settings`.
+A logs channel or a jail role deleted, then recreated? RaidProtect uses the new one, with nothing to set. Only exception: if the [captcha](./captcha.md) channel had disappeared, turn the captcha on again in `/settings`.
 
-## 🔐 Who can restore? {#access}
+## <BotIcon name="Key" />Who can restore? {#access}
 
 By default, **only the server owner** can restore, roll back or delete a backup. They can allow all administrators in `/backup` > "**Who can restore**".
 
@@ -211,6 +225,28 @@ Administrators can always create a backup and see the list of changes.
 A hacked administrator account could replace the whole server. Only open restoring if you trust every administrator.
 :::
 
-## 📜 History {#history}
+## <BotIcon name="AuditLogs" />History {#history}
 
-The "**History**" button in `/backup` shows the last 10 restores and rollbacks: who, when, and the result. The [server logs](./logs.md) also note every backup created or deleted.
+The “**History**” button of `/backup` shows the last 10 restores and rollbacks: who, when, and the result. The [server logs](./logs.md) also note each backup created or deleted.
+
+## Frequently asked questions {#faq}
+
+### How do I recover a deleted Discord channel?
+
+Run `/backup` and open the “**Automatic backup**”. Click “**View the changes**”, check the channel's deletion, look at the preview, then click “**Roll back**”. The channel is recreated with its permissions, but without its messages. You can go back 2 days, 30 with [Premium](/premium). By default, [only the server owner](#access) can do it.
+
+### Can I recover the messages of a deleted Discord channel?
+
+No. A backup contains the channels, roles, permissions and settings of the server, never the messages. A recreated channel comes back empty.
+
+### How do I back up my Discord server?
+
+Run `/backup`, click “**Create**”, give the backup a name, then submit. It is kept until you delete it. On top of that, RaidProtect updates an automatic backup every day, as soon as you have opened `/backup` once.
+
+### What should I do if a staff account was hacked?
+
+First remove the member's permissions, or ban them. Then, in `/backup`, open the “**Automatic backup**” and filter the changes on that member: you can [undo everything they changed](#undo-member) without touching the rest of the server.
+
+### Is the server backup free?
+
+Yes. You get 1 backup created by you, on top of the automatic backup that goes back 2 days. With [Premium](/premium), you go up to 5 backups and 30 days, and your operations go first in the queue.

@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtre também [por período ou por tipo](/docs/features/backup#undo-filters), como “ontem 18:00” ou só os cargos.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanções que sobem um nível",
+      items: [
+        "O [escalonamento de sanções](/docs/features/sanctions#escalation) aplica a seguinte por você. Exemplo: 3 avisos, timeout de uma hora, depois 5 avisos, timeout de um dia.",
+        "Configure [cada nível](/docs/features/sanctions#escalation-steps): a sanção a contar, o número a atingir e o que acontece em seguida. 3 níveis, ou 10 com o Premium.",
+        "O log indica o nível atingido e as sanções que levaram até ele.",
+        "A regra que bloqueia links [agora deixa passar os GIFs](/docs/features/automod#links-gifs) do Tenor, Klipy, Giphy e Imgur.",
+      ],
+    },
   },
 };
 

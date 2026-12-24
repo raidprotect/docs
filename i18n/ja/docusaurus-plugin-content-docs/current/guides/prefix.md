@@ -1,53 +1,67 @@
 ---
-title: メッセージコマンド
-description: "スラッシュコマンドに加えて RaidProtect のメッセージコマンドを有効にし、プレフィックスを選んで、Discord の権限を適用します。"
+title: "Discord のプレフィックスコマンドの使い方"
+sidebar_label: メッセージコマンド
+description: "?ban や ?mute のようなプレフィックスコマンドを有効にし、プレフィックスと権限を設定できます。"
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-## プレフィックスは無効（既定） {#disabled}
+スラッシュコマンドを入力するより、`?ban` のようにチャンネルへ直接入力したいですか？RaidProtect は、設定画面で**メッセージコマンド**と呼ばれるプレフィックスコマンドにも対応しています。
 
-既定では、RaidProtect はスラッシュコマンド（`/`）のみを使用します。これにより、Discord の標準に沿った直感的で一貫した操作が保証されます。
+<Anchor id="disabled" />既定では無効で、スラッシュコマンド（`/`）だけが使えます。プレフィックスを設定しても、スラッシュコマンドは引き続き使えます。
 
-## メッセージコマンド（任意） {#activated}
-
-一部のコマンドをメッセージとして入力したい場合は、`?` などのプレフィックスを選んでください。次のコマンドがプレフィックス付きで使えるようになります。
-
-- [`?raidmode`](../features/raid-mode.md) と [`?joinlock`](../features/join-lock.mdx)
-- [`?ban`](../features/moderation.mdx#ban)、[`?tempban`](../features/moderation.mdx#tempban)、[`?softban`](../features/moderation.mdx#softban)、[`?unban`](../features/moderation.mdx#unban)
-- [`?kick`](../features/moderation.mdx#kick)
-- [`?mute` | `?timeout` | `?tempmute`](../features/moderation.mdx#timeout) と [`?unmute` | `?untimeout` | `?untempmute`](../features/moderation.mdx#untimeout)
-- [`?jail`](../features/moderation.mdx#jail)、[`?tempjail`](../features/moderation.mdx#tempjail)、[`?unjail`](../features/moderation.mdx#unjail)
-- [`?warn`](../features/moderation.mdx#warn)
-- [`?slowmode` | `?slow`](../features/moderation.mdx#slowmode)
-- [`?lock`](../features/channel-lock.md#lock) と [`?unlock`](../features/channel-lock.md#unlock)
-- [`?clear` | `?clean`](../features/moderation.mdx#clear)
-- [`?nick` | `?nickname` | `?rename` | `?setnick`](../features/moderation.mdx#nick)
-- [`?userinfo` | `?ui`](../features/utilities.mdx#userinfo)、[`?serverinfo` | `?ginfo`](../features/utilities.mdx#serverinfo)、[`?inviteinfo` | `?ii`](../features/utilities.mdx#inviteinfo)
-
-## 💬 プレフィックスを選ぶ {#config}
+## <BotIcon name="Settings" />プレフィックスを選ぶ {#config}
 
 1. [`/settings` コマンド](../setup.md#settings)を実行します。
 2. 「**全般**」タブで、「**メッセージコマンド**」の横にある「**編集**」をクリックします。
-3. 一覧（`?`、`!`、`>`、`$`）からプレフィックスを選ぶか、「**カスタムプレフィックス**」に好きなものを入力します（3 文字まで。一覧より優先されます）。メッセージコマンドを無効にするには「**無効**」を選びます。
+3. 一覧（`?`、`!`、`>`、`$`）からプレフィックスを選ぶか、「**カスタムプレフィックス**」に好きなものを入力します（3 文字まで。一覧より優先されます）。
 4. コマンドを含むメッセージを RaidProtect が読み取った時点で削除するようにしたい場合は、「**実行時に削除**」にチェックを入れます。
+
+メッセージコマンドを無効にするには、同じ一覧で「**無効**」を選びます。
 
 <SettingsModal name="prefix" />
 
-:::note
-プレフィックスを設定しても、スラッシュコマンド（`/`）は引き続き使えます。
-コマンドの競合を避けるため、他のボットがすでに使っているプレフィックスは避けてください。
+:::tip
+サーバーの他のボットがすでに使っているプレフィックスは避けてください。コマンドが競合します。
 :::
 
-## 🔒 コマンドの権限を適用する {#permissions}
+## <BotIcon name="SupportsCommand" />プレフィックスで使えるコマンド {#activated}
 
-RaidProtect のコマンドの権限は、Discord 側で設定します：**サーバー設定 → 連携サービス → RaidProtect**。ここで、ロール、メンバー、チャンネルごとにコマンドを許可または禁止できます。ただし、Discord が適用するのはスラッシュコマンドのみです。
+表は `?` をプレフィックスとした例です。ご自身のプレフィックスに置き換えてください。[書き方のルール](../commands.mdx#prefix)（オプションの順序、期間、理由）は、コマンド一覧にあります。
 
-メッセージコマンドや、「**ユーザーを処罰**」メニュー（メンバーを右クリック）から行える処罰にも権限を適用するには、次の手順を行います。
+| コマンド | 別名 |
+|---|---|
+| [`?raidmode`](../features/raid-mode.md) | |
+| [`?joinlock`](../features/join-lock.mdx) | |
+| [`?ban`](../features/moderation.mdx#ban) | |
+| [`?tempban`](../features/moderation.mdx#tempban) | |
+| [`?softban`](../features/moderation.mdx#softban) | |
+| [`?unban`](../features/moderation.mdx#unban) | |
+| [`?kick`](../features/moderation.mdx#kick) | |
+| [`?mute`](../features/moderation.mdx#timeout) | `?timeout`, `?tempmute` |
+| [`?unmute`](../features/moderation.mdx#untimeout) | `?untimeout`, `?untempmute` |
+| [`?jail`](../features/moderation.mdx#jail) | |
+| [`?tempjail`](../features/moderation.mdx#tempjail) | |
+| [`?unjail`](../features/moderation.mdx#unjail) | |
+| [`?warn`](../features/moderation.mdx#warn) | |
+| [`?slowmode`](../features/moderation.mdx#slowmode) | `?slow` |
+| [`?lock`](../features/channel-lock.md#lock) | |
+| [`?unlock`](../features/channel-lock.md#unlock) | |
+| [`?clear`](../features/moderation.mdx#clear) | `?clean` |
+| [`?nick`](../features/moderation.mdx#nick) | `?nickname`, `?rename`, `?setnick` |
+| [`?userinfo`](../features/utilities.mdx#userinfo) | `?ui` |
+| [`?serverinfo`](../features/utilities.mdx#serverinfo) | `?ginfo` |
+| [`?inviteinfo`](../features/utilities.mdx#inviteinfo) | `?ii` |
 
-1. [`/settings` コマンド](../setup.md#settings)を実行します。
-2. 「**全般**」タブで、「**権限**」の横にある「**編集**」をクリックします。
-3. 「**連携サービスの権限を適用する**」にチェックを入れます。
+## <BotIcon name="Key" />コマンドの権限を適用する {#permissions}
+
+Discord の**サーバー設定 → 連携サービス → RaidProtect** では、ロール、メンバー、チャンネルごとに、各コマンドを許可または禁止できます。ただし、Discord がこの権限を適用するのはスラッシュコマンドだけです。
+
+RaidProtect のオプションを使うと、メッセージコマンドと、「**ユーザーを処罰**」メニュー（メンバーを右クリック）からの処罰にも権限を適用できます。
+
+<SettingsPath to={['全般', '権限']} />
+
+「**編集**」をクリックし、「**連携サービスの権限を適用する**」にチェックを入れます。
 
 <SettingsModal name="permissions" />
 
@@ -56,3 +70,17 @@ RaidProtect のコマンドの権限は、Discord 側で設定します：**サ�
 :::warning
 Discord の**連携サービス**メニューは、PC アプリと Web 版でのみ利用でき、モバイルでは利用できません。
 :::
+
+## よくある質問 {#faq}
+
+### Discord でプレフィックスコマンドを入力するには？
+
+プレフィックス、コマンド名、オプションの順に、オプション名なしで入力します。例：`?warn @メンバー ルール 3 にまた違反しました`。メンバーの後ろにあるものがすべて理由になります。
+
+### スラッシュコマンドとプレフィックスコマンドの違いは何ですか？
+
+スラッシュコマンドでは、Discord が各オプションを画面で案内するので、何も覚える必要がありません。プレフィックスコマンドは通常のメッセージとして入力します。書き方を知っている必要がありますが、キーボードだけで素早く打てます。
+
+### RaidProtect のすべてのコマンドをプレフィックスで使えますか？
+
+いいえ。[上の表](#activated)のコマンドだけです。`/sanctions`、`/modview`、`/snipe`、`/audit` などは、スラッシュコマンドでしか使えません。

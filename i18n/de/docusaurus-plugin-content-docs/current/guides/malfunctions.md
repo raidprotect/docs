@@ -1,72 +1,73 @@
 ---
-title: Fehlfunktionen
-description: "Ein Problem mit RaidProtect? Hier finden Sie Lösungen für die häufigsten Störungen, um Ihren Bot wieder flottzumachen."
+title: "RaidProtect funktioniert nicht: Was tun?"
+sidebar_label: Fehlfunktionen
+description: "Befehlsfehler, Anti-Spam reagiert nicht, Captcha umgangen: die Lösungen für die häufigsten Probleme von RaidProtect auf Discord."
 ---
 
-Ein Problem mit RaidProtect? Die Lösung finden Sie wahrscheinlich hier.
+RaidProtect zeigt einen Fehler an, sanktioniert einen Spammer nicht oder lässt Mitglieder ohne Captcha herein? Diese Seite bündelt die häufigsten Probleme auf einem Discord-Server und zeigt, wie Sie sie lösen.
 
-Manchmal funktioniert nicht alles wie erwartet. Hier sind die **häufigsten Probleme**, die auftreten können, und wie Sie sie beheben können.
+Prüfen Sie zuerst zwei Dinge, die in den meisten der folgenden Fälle helfen:
+- RaidProtect hat die Berechtigung **Administrator**;
+- seine Rolle steht auf derselben Ebene wie die der Administratoren. Der Bildschirm [„**Hierarchie**“](../setup.md#hierarchy) in `/settings` listet die Rollen auf, die über ihm stehen.
 
-Wenn diese Seite keine Antwort auf ein Problem bietet, das Sie haben, [**zögern Sie nicht, unser Support-Team zu kontaktieren**](https://raidprotect.bot/discord), das Ihnen gerne weiterhilft!
+Steht Ihr Problem nicht auf dieser Seite oder reicht die Lösung nicht aus, [kontaktieren Sie unseren Support](https://raidprotect.bot/discord).
 
 ## Der Bot zeigt einen Fehler an, wenn ich einen Befehl ausführe {#commands}
 
-Wenn der Befehl nicht erfolgreich ausgeführt wird, **kann RaidProtect einen Fehler anzeigen** anstelle des erwarteten Ergebnisses. In den meisten Fällen wird ein Hinweis in der Nachricht gegeben, aber es kann sich auch um eine allgemeinere Meldung handeln. So beheben Sie dieses Problem in den meisten Fällen.
+Die Fehlermeldung nennt oft, was nicht stimmt, kann aber auch allgemeiner sein. Versuchen Sie in dieser Reihenfolge:
 
-- **Tun Sie, was angegeben ist.** Einige Fehler erklären das Problem deutlich. Wenn der Bot Sie auffordert, etwas zu tun, tun Sie es.
+1. **Folgen Sie dem Hinweis.** Bittet der Bot Sie, etwas zu tun, tun Sie es.
+2. **Prüfen Sie die Parameter des Befehls.** Schauen Sie in der [Befehlsliste](../commands.mdx) nach, wie er geschrieben wird. Die eckigen Klammern (`[]`) werden nicht mitgetippt.
+3. **Prüfen Sie die Berechtigungen des Bots**: die Berechtigung **Administrator** und eine Rolle auf derselben Ebene wie die der Administratoren.
+4. **Wiederholen Sie den Befehl.** Das Problem kann vorübergehend sein.
 
-- **Überprüfen Sie die Befehlsparameter.** Der Befehl ist möglicherweise einfach falsch geschrieben; schauen Sie in der Hilfe nach, wie er verwendet wird. Vergessen Sie nicht, dass eckige Klammern ([]) nicht mit eingegeben werden sollen.
-
-- **Überprüfen Sie die Berechtigungen des Bots.** Er muss die **Administrator**-Berechtigung haben und sich auf der Ebene der Administratoren in der Rollenhierarchie befinden.
-
-- **Versuchen Sie den Befehl erneut.** Manchmal löst sich das Problem von selbst ohne erkennbaren Grund.
-
-Wenn Sie trotz dieser Tipps weiterhin einen Fehler erhalten, [kontaktieren Sie unseren Support](https://raidprotect.bot/discord), damit wir Ihnen helfen können.
+Der Fehler bleibt bestehen? [Kontaktieren Sie unseren Support](https://raidprotect.bot/discord).
 
 ## Der Log-Kanal des Bots wurde nicht automatisch erstellt {#logs}
 
-Um Sie über die durchgeführten Aktionen zu informieren, benötigt RaidProtect einen Log-Kanal. Dieser Kanal wird automatisch erstellt, wenn der Bot zum ersten Mal beitritt, aber manchmal wird kein Kanal erstellt. So beheben Sie dieses Problem.
+RaidProtect informiert Sie in einem Logkanal über seine Aktionen. Er erstellt ihn, wenn er Ihrem Server zum ersten Mal beitritt. Wenn der Kanal nicht existiert:
 
-- **Stellen Sie sicher, dass der Bot Administrator-Berechtigungen hat.** Für das ordnungsgemäße Funktionieren des Bots müssen Sie ihm die Administrator-Berechtigung erteilen. Falls dies noch nicht geschehen ist, gehen Sie zu den Rolleneinstellungen und gewähren Sie der RaidProtect-Rolle diese Berechtigung. Dann müssen Sie den Bot nur noch manuell initialisieren, damit alles funktioniert (siehe unten)!
+1. **Geben Sie dem Bot die Berechtigung Administrator.** Öffnen Sie die Rolleneinstellungen Ihres Servers und erteilen Sie sie der Rolle RaidProtect.
+2. **Starten Sie die Installation neu** mit dem [Befehl `/setup`](../setup.md#install): Der Logkanal wird dabei erstellt.
+3. **Wählen Sie selbst einen Kanal**, wenn nichts hilft: <SettingsPath to={['Werkzeuge', 'RaidProtect-Logs']} />, Schaltfläche „**Konfigurieren**“.
 
-- **Überprüfen Sie, ob der Bot korrekt initialisiert ist.** Dies geschieht normalerweise automatisch, aber Sie können diese Initialisierung mit dem [Befehl `/setup`](../setup.md#install) erzwingen. Der Log-Kanal sollte automatisch erstellt werden.
-
-- **Legen Sie manuell einen Kanal fest.** Wenn nichts funktioniert, keine Panik, Sie können den Log-Kanal selbst wählen! Führen Sie den [Befehl `/settings`](../setup.md#settings) aus, öffnen Sie den Tab „**Werkzeuge**“ und klicken Sie neben „**RaidProtect-Logs**“ auf „**Konfigurieren**“. Dort können Sie einen allgemeinen Kanal wählen und, wenn Sie möchten, einen Kanal für die Moderation und einen weiteren für das Captcha: Bleiben diese beiden leer, fallen sie auf den allgemeinen Kanal zurück.
+Auf diesem Bildschirm wählen Sie einen allgemeinen Kanal und, wenn Sie möchten, je einen Kanal für die Moderation und für das Captcha. Bleiben diese beiden leer, nutzen sie den allgemeinen Kanal.
 
 ## Ein Benutzer hat gespammt, aber der Bot hat ihn nicht sanktioniert {#anti-spam}
 
-Der [Anti-Spam](../features/anti-spam.mdx) ist eine der Hauptfunktionen von RaidProtect, und es kann ärgerlich sein, wenn er nicht funktioniert. Aber seien Sie beruhigt, meistens ist es nichts Ernstes.
+Beginnen Sie mit einer Simulation. Klicken Sie auf dem Bildschirm „**Nachrichten**“ des [Anti-Spam](../features/anti-spam.mdx) auf „**Simulieren**“. Für ein bestimmtes Mitglied, einen Kanal und eine Spam-Art sagt RaidProtect Ihnen, ob der Anti-Spam auslösen würde, und wenn nicht, warum (Modul ausgeschaltet, Kanal oder Rolle ignoriert, Mitglied über dem Bot …). Der [Befehl `/feedback`](../features/utilities.mdx#feedback) bietet diese Diagnose ebenfalls an, wenn Sie einen Anti-Spam-Fehler melden.
 
-- **Wenn der Anti-Spam auffordert, das Spammen zu stoppen**, aber nicht sanktioniert, liegt dies wahrscheinlich an fehlenden Berechtigungen. Denken Sie daran, der Bot muss die Administrator-Berechtigung haben und sich auf der Ebene der Administratoren in der Rollenhierarchie befinden. Der Bildschirm [„**Hierarchie**“](../setup.md#hierarchy) von `/settings` listet die Rollen auf, die über ihm stehen.
+Mögliche Ursachen:
 
-- **Überprüfen Sie die Anti-Spam-Konfiguration.** Es klingt banal, aber manche vergessen, dass sie einen Kanal ignoriert haben. Ein Kanal, dessen Name „spam“ enthält, wird ebenfalls immer ignoriert.
+- **Der Bot fordert auf, den Spam zu beenden, sanktioniert aber nicht.** Wahrscheinlich fehlt ihm eine Berechtigung: Er muss Administrator sein, mit einer Rolle auf derselben Ebene wie die der Administratoren. Der Bildschirm [„**Hierarchie**“](../setup.md#hierarchy) in `/settings` listet die Rollen auf, die über ihm stehen.
+- **Der Kanal wird ignoriert.** Prüfen Sie die ignorierten Kanäle in der Konfiguration des Anti-Spam. Ein Kanal, dessen Name „spam“ enthält, wird ebenfalls ignoriert, solange der Schalter „**„Spam“-Kanäle ignorieren**“ [aktiviert](../features/anti-spam.mdx#ignore) ist.
+- **Der Spammer gehört zum Team.** Mitglieder mit Administrator, Server verwalten oder Nachrichten verwalten werden ignoriert, solange Sie selbst keine Rolle und kein Mitglied ignoriert haben. Wenn Sie den Anti-Spam auf Ihrem eigenen Server testen, erkennt er Sie daher möglicherweise nicht.
+- **Der Spam ist zu kurz.** Der Anti-Spam reagiert auf eine Menge von Nachrichten, nicht auf eine einzelne Nachricht.
+- **Die Sanktion ist deaktiviert.** Prüfen Sie die des betreffenden [Auslösers](../features/anti-spam.mdx#triggers).
 
-- **Starten Sie eine Simulation.** Auf dem Bildschirm „**Nachrichten**“ des Anti-Spam sagt Ihnen die Schaltfläche „**Simulieren**“ für ein bestimmtes Mitglied, einen Kanal und eine Spam-Art, ob der Anti-Spam ausgelöst würde und andernfalls warum (Modul abgeschaltet, Kanal oder Rolle ignoriert, Mitglied über dem Bot …). Der [Befehl `/feedback`](../features/utilities.mdx#feedback) bietet diese Diagnose auch an, wenn Sie einen Anti-Spam-Fehler melden.
-
-- **Überprüfen Sie die Berechtigungen des Spammers.** Staff-Mitglieder (Administrator, Server verwalten, Nachrichten verwalten) werden ignoriert, solange Sie selbst keine Rolle und kein Mitglied ignoriert haben. Wenn Sie den Anti-Spam auf Ihrem eigenen Server testen, wird er Sie daher möglicherweise nicht erkennen.
-
-- **Ist der Spam lang genug?** Der Anti-Spam reagiert auf ein Nachrichtenvolumen, nicht auf eine einzelne Nachricht. Seien Sie nicht zu ungeduldig, und überprüfen Sie, dass die Sanktion des betroffenen [Auslösers](../features/anti-spam.mdx#triggers) nicht deaktiviert ist.
-
-Wenn trotz alledem Spam immer noch nicht erkannt wird, [kontaktieren Sie uns auf unserem Support-Server](https://raidprotect.bot/discord) und fügen Sie einen **Screenshot des Problems** bei.
+Wird ein Spam weiterhin nicht erkannt, [kontaktieren Sie uns auf unserem Support-Server](https://raidprotect.bot/discord) mit einem **Screenshot des Problems**.
 
 ## Benutzer haben Zugang zum Server, ohne das Captcha zu bestehen {#captcha}
 
-Dieses Problem tritt relativ häufig auf, hängt aber von **der Konfiguration Ihres Servers** ab. Sehen wir uns an, wie es behoben werden kann.
+Die Ursache liegt meist in **der Konfiguration Ihres Servers**:
 
-- **Haben Sie eine automatische Rolle?** Wenn Sie einen Bot (außer RaidProtect) konfiguriert haben, der neuen Mitgliedern auf Ihrem Server automatisch eine Rolle zuweist, kann dies das Captcha beeinträchtigen. Ersetzen Sie ihn durch die [automatischen Rollen von RaidProtect](../features/onboarding.md#autorole), die nach bestandenem Captcha vergeben werden.
+- **Ist das Captcha aktiviert?** Es ist eine optionale Funktion. Aktivieren Sie es unter <SettingsPath to={['Ankünfte', 'Captcha']} /> anhand der [Captcha-Seite](../features/captcha.md#config).
+- **Wie ist der Auslöser eingestellt?** Bei „**Automatisch**“ gilt das Captcha nur während eines Raids oder bei einer hohen [DISCON](../features/discon.md)-Stufe: Sonst kommen Neuankömmlinge direkt herein. Wählen Sie „**Dauerhaft**“, damit jeder Neuankömmling das Captcha bestehen muss.
+- **Vergibt ein anderer Bot beim Beitritt eine Rolle?** Diese Rolle kann Ihre Kanäle vor dem Captcha öffnen. Ersetzen Sie sie durch die [automatischen Rollen von RaidProtect](../features/onboarding.md#autorole), die nach bestandenem Captcha vergeben werden.
+- **Umgeht eine Rolle oder ein Kanal es?** Der Captcha-Bildschirm meldet die Kanäle, die für die Verifizierungsrolle noch sichtbar sind, und die Rollen, die Zugang zum Server geben, ohne es zu bestehen, mit einer Schaltfläche zum Beheben.
 
-- **Haben Sie das Captcha aktiviert?** Dies ist eine optionale Funktion: Aktivieren Sie sie im Tab „**Ankünfte**“ von [`/settings`](../setup.md#settings). Lesen Sie die [Dokumentationsseite zum Captcha](../features/captcha.md#config) für weitere Informationen.
-
-- **Wie ist sein Auslöser?** Bei „**Automatisch**“ gilt das Captcha nur während eines Raids oder bei einer hohen [DISCON](../features/discon.md)-Stufe: In der übrigen Zeit treten die Neuankömmlinge direkt bei. Wählen Sie „**Dauerhaft**“, damit jeder Neuankömmling das Captcha durchläuft.
-
-- **Umgeht eine Rolle oder ein Kanal es?** Der Captcha-Bildschirm weist auf Kanäle hin, die für die Verifizierungsrolle noch sichtbar sind, und auf Rollen, die Zugang zum Server geben, ohne es zu durchlaufen, mit einer Schaltfläche zur Korrektur.
+Der Verifizierungskanal erscheint für neue Mitglieder nicht? Folgen Sie der Anleitung [Discord-Willkommensprozess und Captcha](./onboarding.md).
 
 ## Der Befehl /snipe findet keine Nachricht {#snipe}
 
-Der [Befehl `/snipe`](../features/moderation.mdx#snipe) liest die Nachrichten, die RaidProtect 30 Minuten lang im Speicher hält (24 Stunden mit [Premium](/de/premium)). Ohne aktiven Anti-Spam oder aktive Meldungen ist diese Zwischenspeicherung standardmäßig abgeschaltet: Aktivieren Sie „**Nachrichten-Zwischenspeicher**“ im Tab „**Werkzeuge**“ von [`/settings`](../setup.md#settings). Nur Nachrichten, die nach der Aktivierung gelöscht wurden, können wiedergefunden werden.
+Der [Befehl `/snipe`](../features/moderation.mdx#snipe) liest die Nachrichten, die RaidProtect im Speicher hält, 30 Minuten lang (24 Stunden mit [Premium](/premium)). Ohne aktiven Anti-Spam oder aktive Meldungen wird standardmäßig nichts gespeichert.
+
+Aktivieren Sie „**Nachrichten-Zwischenspeicher**“ unter <SettingsPath to={['Werkzeuge', 'Nachrichten-Zwischenspeicher']} />. Nur Nachrichten, die nach der Aktivierung gelöscht wurden, können wiedergefunden werden.
 
 ## Benutzer können weiterhin schreiben, wenn ich einen Kanal sperre {#lock}
 
-Der Sperrbefehl scheint magisch zu sein, hat aber auch seine Schwächen. Wie [in dieser Dokumentation erwähnt](../features/channel-lock.md#lock), **wirkt der Befehl nur auf die Rolle @everyone**. Das bedeutet: Hat eine Rolle in dem Kanal, den Sie sperren möchten, ausdrücklich die Berechtigung zum Schreiben, kann sie trotzdem schreiben. Da ein Bild mehr als tausend Worte sagt, hier ist, wie das in der Praxis aussieht.
+Der [Befehl `/lock`](../features/channel-lock.md#lock) **wirkt nur auf die Rolle `@everyone`**. Hat eine andere Rolle die ausdrückliche Berechtigung, in diesem Kanal zu schreiben, können ihre Mitglieder weiterhin sprechen.
+
+Setzen Sie in den Berechtigungen des Kanals „**Nachrichten senden**“ für diese Rolle auf den Schrägstrich (/) statt auf das grüne Häkchen:
 
 ![Screenshot Kanalsperre-Konfiguration](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

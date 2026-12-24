@@ -1,92 +1,98 @@
 ---
-title: Pranešimai
-description: "RaidProtect pranešimų sistema leidžia Jūsų bendruomenei pranešti apie įtartiną turinį ir narius, o Jūsų moderatoriams aiškiai juos tvarkyti."
+title: "Discord pranešimai: leiskite nariams pranešti apie pažeidimus"
+sidebar_label: Pranešimai
+description: "Leiskite nariams pranešti apie žinutę ar profilį jūsų Discord serveryje. Moderatoriai gauna įspėjimą ir sprendžia jį viename kanale."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Moderatoriai negali nuolat skaityti visų jūsų Discord serverio kanalų, bet nariai pastebi problemas. Su RaidProtect **pranešimais** jie įspėja komandą apie įtartiną žinutę ar narį dešiniuoju pelės klavišu, mygtuku arba komanda `/report`. Kiekvienas įspėjimas patenka į kanalą, kuriame moderatoriai gali jį išnagrinėti ir skirti sankciją.
 
 <ReportsMockup />
 
-RaidProtect pranešimų sistema leidžia Jūsų bendruomenei per kelis paspaudimus pranešti moderatoriams apie bet kurią įtartiną žinutę ar narį: dešiniuoju pelės klavišu, specialiu mygtuku arba komanda `/report`. Ją galima sukonfigūruoti taip, kad Jūsų komandai būtų patogiau tvarkyti pranešimus.
+<InBrief>
 
-## ❓ Kaip veikia pranešimai? {#working}
-Nariai gali pranešti apie turinį keturiais pagrindiniais būdais.
+- <BotIcon name="Report" />**Kam skirta:** gauti vienoje vietoje viską, ką nariai laiko įtartinu.
+- <BotIcon name="ChannelText" />**Numatytieji nustatymai:** įspėjimai patenka į bendrą žurnalų kanalą ir mini `@here`.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Moderavimas', 'Pranešimai']} />
 
-1. **Dešinysis pelės klavišas ant žinutės**
-Narys gali dešiniuoju pelės klavišu spustelėti žinutę, kuri, jo manymu, pažeidžia taisykles, pasirinkti **`Programėlės`**, tada spustelėti **`Pranešti apie žinutę`**. Atsidaro langas, kuriame jis nurodo pranešimo priežastį.
+</InBrief>
 
-2. **Dešinysis pelės klavišas ant profilio**
-Panašiai narys gali dešiniuoju pelės klavišu spustelėti profilį, kurį laiko problemišku, pasirinkti **`Programėlės`**, tada spustelėti **`Pranešti apie naudotoją`**. Atsidaro langas, kuriame jis nurodo, apie ką pranešama (profilio nuotrauka, naudotojo vardas, aprašymas, veikla balso kanale, veikla privačiose žinutėse), ir priežastį. Lange taip pat siūloma „**Žinutės serveryje**“: tuomet pranešimo gija apima paskutines kanalo žinutes, **įskaitant ištrintas** (pažymėtas kaip ištrintos, o nario, apie kurį pranešta, vardas paryškintas), [atmintyje esančių žinučių](./logs.md#cache) laikotarpiu (30 minučių, 24 valandos su Premium).
+## <BotIcon name="Report" />Kaip pranešti apie žinutę ar narį? {#working}
 
-3. **Mygtukas informaciniame skydelyje**
-Jei funkcija „Pranešimai“ įjungta [informaciniame skydelyje (`/display public`)](./display.mdx), tiesiai po skydeliu pateikiamas mygtukas „**Pranešti apie narį**“, kad nariai galėtų greitai pranešti apie naudotoją.
+Kai pranešimai [įjungti](#config), nariai turi 4 būdus. Paspaudus dešinįjį pelės klavišą arba panaudojus komandą atsidaro langas priežasčiai nurodyti.
 
-4. **Slash komanda**
-Nariai taip pat gali pranešti apie naudotoją komanda **`/report`** bet kuriame serverio kanale.
+1. **Dešinysis pelės klavišas ant žinutės:** pasirinkti „**Programėlės**“, tada „**Pranešti apie žinutę**“.
+2. **Dešinysis pelės klavišas ant profilio:** pasirinkti „**Programėlės**“, tada „**Pranešti apie naudotoją**“.
+3. **Informacinio skydelio mygtukas:** jei [`/display public` skydelyje](./display.mdx) įjungta funkcija „Pranešimai“, tiesiai po skydeliu rodomas mygtukas „**Pranešti apie narį**“.
+4. **Komanda `/report`:** ją galima naudoti bet kuriame serverio kanale.
 
-Naudokite komandą: ```/report (member)```
+<Command name="/report (member)" />
 
-Vietoj `(member)` įrašykite norimą naudotoją. Priežastis tada įvedama lange, kaip ir spustelėjus profilį dešiniuoju pelės klavišu.
+Vietoje `(narys)` nurodykite pasirinktą naudotoją.
+
+### Apie ką narys gali pranešti {#content}
+
+Pranešant apie narį dešiniuoju pelės klavišu ant profilio arba su `/report`, lange taip pat klausiama, kas kelia problemų: profilio nuotrauka, naudotojo vardas, aprašas, veikla balso kanale ar veikla privačiose žinutėse.
+
+Taip pat siūloma „**Žinutės serveryje**“. Tuomet pranešimo gijoje rodomos paskutinės kanalo žinutės, **įskaitant ištrintas**: jos pažymimos kaip ištrintos, o narys, apie kurį pranešta, rodomas pastorintas. RaidProtect grįžta tiek, kiek siekia [atmintyje esančios žinutės](./logs.md#cache): 30 minučių arba 24 valandas <PremiumTag /> serveryje.
 
 :::info
-Įjungus pranešimus įjungiamas ir [žinučių išsaugojimas talpykloje](./moderation.mdx#snipe): RaidProtect laiko žinutes atmintyje 30 minučių (24 valandas su [Premium](/lt/premium)), kad prie įspėjimo galėtų prijungti pranešamą turinį.
+Įjungus pranešimus įjungiamas ir [žinučių kaupimas atmintyje](./moderation.mdx#snipe): būtent dėl jo pranešamas turinys prijungiamas prie įspėjimo.
 :::
 
-## 🚩 Pranešimų konfigūracija {#config}
-
-Pranešimai patenka į **pranešimų kanalą**. Jei jo nepasirinksite, jie siunčiami į Jūsų bendrą žurnalų kanalą. Visi nustatymai yra viename ekrane:
+## <BotIcon name="Settings" />Pranešimų nustatymas {#config}
 
 1. Paleiskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Moderavimas**“.
 3. Spustelėkite „**Konfigūruoti**“ šalia „**Pranešimai**“.
 4. Spustelėkite „**Įjungti**“ ekrano pavadinimo dešinėje, kad įjungtumėte pranešimų sistemą.
 
+Visi toliau aprašyti nustatymai yra šiame ekrane.
+
 <Settings start="reports" />
 
 ### Kanalo nustatymas {#config-channel}
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Moderavimas**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Pranešimai**“.
-4. Spustelėkite „**Keisti**“ šalia „**Pranešimų gavimas**“.
-5. Lange pasirinkite norimą kanalą (_pvz.: #pranesimai arba #reports_) arba pažymėkite „**Sukurti kanalą už mane**“, kad RaidProtect sukurtų privatų kanalą `pranesimai`.
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Pranešimų gavimas']} />
+
+Paspauskite „**Keisti**“, tada pasirinkite kanalą (_pvz., #pranesimai arba #reports_). Taip pat galite pažymėti „**Sukurti kanalą už mane**“, kad RaidProtect sukurtų privatų kanalą `pranesimai`.
 
 Jei nepasirinksite jokio kanalo arba pasirinksite žurnalų kanalą, pranešimai eis į Jūsų bendrą žurnalų kanalą.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Kanalas turi būti skirtas tik moderatoriams ir administratoriams, kad pranešimai būtų tvarkomi tinkamai.
+:::
+
 ### Pranešimų rolės nustatymas {#config-role}
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Moderavimas**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Pranešimai**“.
-4. Spustelėkite „**Keisti**“ šalia „**Pranešimų rolė**“.
-5. Lange pasirinkite norimą rolę (_pvz.: @Moderatorius arba @Pranešimų žinutės_) arba pažymėkite „**Kitas minėjimas**“: `@everyone`, `@here` arba „**Sukurti rolę už mane**“ (RaidProtect sukuria rolę `Naujas pranešimas`).
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Pranešimų rolė']} />
+
+Paspauskite „**Keisti**“, tada pasirinkite minėtiną rolę (_pvz., @Moderatorius arba @Pranešimai_), arba pažymėkite „**Kitas paminėjimas**“: `@everyone`, `@here` ar „**Sukurti rolę už mane**“ (RaidProtect sukuria rolę `Naujas pranešimas`).
 
 Jei rolė nenustatyta, minimas `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Kanalas turi būti skirtas tik moderatoriams ir administratoriams, kad pranešimai būtų tvarkomi tinkamai.
-:::
-
 ### Pranešimų grupavimas {#group}
 
-Jungiklis „**Grupavimas**“ nustato, kaip pateikiami keli pranešimai apie tą patį narį:
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Grupavimas']} />
 
-- **Įjungta** *(numatytoji)*: pranešimai apie tą patį narį sugrupuojami į vieną įspėjimą.
-- **Išjungta**: kiekvienas pranešimas sukuria atskirą įspėjimą.
+Kai keli pranešimai skirti tam pačiam nariui, galite gauti juos kartu arba atskirai. Paspauskite „**Įjungti**“ arba „**Išjungti**“:
 
-Pranešimų ekrane spustelėkite „**Įjungti**“ arba „**Išjungti**“ šalia „**Grupavimas**“.
+- **Įjungta** *(numatyta)*: jie sugrupuojami į vieną įspėjimą. Vėlesni pranešimai prie jo pridedami, pavyzdžiui, „**3 žinutės ir 1 profilis, apie kuriuos pranešė 2 naudotojai**“.
+- **Išjungta**: kiekvienas pranešimas sukuria savo įspėjimą.
 
 <a id="config-notify"></a>
 
 ### Pranešėjo pranešimas {#notify}
 
-Mygtukas „**Keisti**“ šalia „**Pranešėjo pranešimas**“ atidaro langą, kuriame pasirenkate, ką narys, pateikęs pranešimą, gauna PM, kai jo pranešimas išnagrinėjamas:
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Pranešėjo pranešimas']} />
+
+Paspauskite „**Keisti**“, kad pasirinktumėte, ką pranešimą pateikęs narys gauna privačia žinute, kai jo pranešimas išnagrinėtas:
 
 | Lygis | Poveikis |
 |---|---|
@@ -103,81 +109,95 @@ Pranešėjas gauna tik vieną žinutę apie kiekvieną pranešimą, net jei jis 
 
 ### Patikima rolė <span className="badge-premium">Premium</span> {#trusted-role}
 
-„**Patikima rolė**“ leidžia patikimiausiems nariams skubiai imtis veiksmų: kai šią rolę turintis narys pateikia pranešimą, jis gali pažymėti parinktį „**Prevencinis veiksmas**“ ir pranešamam naudotojui skirti **24 valandų prevencinį timeout**, kol moderatorius išnagrinės pranešimą.
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Patikima rolė']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Moderavimas**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Pranešimai**“.
-4. Spustelėkite „**Keisti**“ šalia „**Patikima rolė**“.
-5. Lange pasirinkite rolę arba pažymėkite „**Sukurti rolę už mane**“ (RaidProtect sukuria rolę `Patikimas pranešėjas`). Palikite lauką tuščią, kad išjungtumėte patikimą rolę.
+<PremiumCard only compact>
+
+„**Patikima rolė**“ leidžia patikimiausiems nariams veikti nedelsiant, kai kyla skubi situacija. Kai šią rolę turintis narys pateikia pranešimą, jis gali pažymėti „**Prevencinis veiksmas**“: naudotojui, apie kurį pranešta, skiriamas **24 valandų prevencinis timeout**, kol moderatorius išnagrinės pranešimą.
+
+Paspauskite „**Keisti**“, tada pasirinkite rolę arba pažymėkite „**Sukurti rolę už mane**“ (RaidProtect sukuria rolę `Patikimas pranešėjas`). Palikite lauką tuščią, kad išjungtumėte patikimą rolę.
 
 Kaip veikia prevencinis timeout:
 
-- Prevencinis timeout yra **tylus**: pranešamas naudotojas negauna PM, kol moderatorius nepatvirtina sankcijos.
+- Jis **tylus**: naudotojas, apie kurį pranešta, negauna privačios žinutės, kol moderatorius nepatvirtina sankcijos.
 - Jo priežastis yra „**Prevencinė sankcija:**“ ir po jos pranešimo priežastis.
 - Jei pranešama apie žinutę, ji ištrinama.
 - Įspėjimas pažymimas kaip skubus: prieš paminėjimą rašoma „**🛑 Skubus pranešimas**“.
 - Sankcija susieta su pranešimu: ją tvarkantis moderatorius gali ją patvirtinti arba atšaukti.
 
-:::info
-Ši funkcija skirta tik [**Premium**](/lt/premium) serveriams.
-:::
+</PremiumCard>
 
 ### Pranešėjų reputacija {#bad-reporters}
 
-Mygtukas „**Keisti**“ šalia „**Melagingi pranešėjai**“ atidaro langą „**Pranešėjų reputacija**“, leidžiantį veikti prieš narius, kurių pranešimai nuolat atmetami:
+<SettingsPath to={['Moderavimas', 'Pranešimai', 'Melagingi pranešėjai']} />
 
-- **Riba**: atmestų pranešimų skaičius iki veiksmo (3, 5, 6, 10 arba 15; numatytoji „**Išjungta**“).
-- **Langas**: skaičiavimo laikotarpis (7, 14, 30, 60 arba 90 dienų; numatytoji 30 dienų).
-- **Veiksmas** pasiekus ribą:
-  - „**Informuoti moderatorius**“ *(numatytasis)*: išsiunčiamas įspėjimas su mygtuku „**Blokuoti pranešimus**“ ir sankcijos mygtuku (pvz.: „**Įspėti pranešėją**“).
-  - „**Blokuoti automatiškai**“: narys nebegali siųsti pranešimų.
-  - „**Skirti sankciją automatiškai**“: pritaikoma sukonfigūruota sankcija.
-  - „**Blokuoti ir skirti sankciją**“: sujungia abu ankstesnius veiksmus.
-- **Sankcija**: melagingam pranešėjui taikoma sankcija (numatytasis Įspėjimas, Timeout, Mute, Pašalinimas arba Užblokavimas).
+Kai kurie nariai kartkartėmis klaidingai praneša vėl ir vėl. Paspauskite „**Keisti**“, kad atidarytumėte langą „**Pranešėjų reputacija**“ ir nuspręstumėte, ką daryti, kai per daug jų pranešimų atmetama:
+
+| Nustatymas | Paskirtis | Reikšmės | Numatytoji |
+|---|---|---|---|
+| **Riba** | Atmestų pranešimų skaičius prieš veiksmą | 3, 5, 6, 10 arba 15 | „**Išjungta**“ |
+| **Langas** | Skaičiavimo laikotarpis | 7, 14, 30, 60 arba 90 dienų | 30 dienų |
+| **Veiksmas** | Kas vyksta pasiekus ribą | Žr. toliau | „**Informuoti moderatorius**“ |
+| **Sankcija** | Melagingam pranešėjui taikoma sankcija | Įspėjimas, Timeout, Pašalinimas arba Blokavimas | Įspėjimas |
+
+Galimi veiksmai:
+
+- „**Informuoti moderatorius**“: išsiunčiamas įspėjimas su mygtuku „**Blokuoti pranešimus**“ ir sankcijos mygtuku (pvz., „**Įspėti pranešėją**“).
+- „**Blokuoti automatiškai**“: narys nebegali siųsti pranešimų.
+- „**Skirti sankciją automatiškai**“: pritaikoma nustatyta sankcija.
+- „**Blokuoti ir skirti sankciją**“: sujungia abu ankstesnius veiksmus.
 
 <SettingsModal name="reportBad" />
 
+Bet kuriuo metu galite patys užblokuoti narį nuo pranešimų su [komanda `/block`](./utilities.mdx#block).
+
 :::info
-Jei nesukonfigūruota [Mute rolė](./sanctions.mdx#mute), sankcija Mute virsta timeout.
+Jei jūsų serveryje yra [Mute rolė](./sanctions.mdx#mute), timeout, ilgesnis už jūsų [mute ribą](./sanctions.mdx#mute-threshold), vyksta per šią rolę.
 :::
 
-:::tip
-Narį galite bet kada užblokuoti ir nuo pranešimų rankiniu būdu [komanda `/block`](./utilities.mdx#block).
-:::
-
-## Pranešimų tvarkymas {#manage}
+## <BotIcon name="Sanctions" />Pranešimų tvarkymas {#manage}
 
 Kiekvienas pranešimas patenka į sukonfigūruotą kanalą kaip įspėjimas su keliais veiksmais:
 
-- **🙋 Perimti:** spustelėkite „**Perimti**“, kad kiti moderatoriai žinotų, jog šiuo pranešimu užsiimate Jūs. Mygtukas tada virsta „**Perimta**“.
-
-- **✅ Išspręsta:** jei pranešimas pagrįstas, bet sankcijos nereikia (situacija išspręsta kitaip: pastaba, žinutę ištrynė jos autorius ir pan.), spustelėkite „**Išspręsta**“. Pranešimas pažymimas kaip priimtas, nebaudžiant pranešamo naudotojo. Jei norite bausti, geriau naudokite žemiau esantį meniu „**Skirti sankciją šiam nariui…**“.
-
-- **❌ Atmesti:** jei pranešimas nepagrįstas, spustelėkite „**Atmesti**“. Atmetimai įskaičiuojami į [pranešėjų reputaciją](#bad-reporters).
-
-- **⚖️ Skirti sankciją:** meniu „**Skirti sankciją šiam nariui…**“, prieinamas, kai pranešimas perimtas, leidžia tiesiogiai skirti sankciją pranešamam naudotojui neišėjus iš pranešimų kanalo.
-
-Kai [grupavimas](#group) įjungtas, vėlesni pranešimai apie tą patį narį pridedami prie esamo įspėjimo (pavyzdžiui, „**3 žinutės ir 1 profilis, apie kuriuos pranešė 2 naudotojai**“), užuot kuriant naują.
+- „**Perimti**“ praneša kitiems moderatoriams, kad jūs tvarkote šį pranešimą. Mygtukas tada tampa „**Perimta**“.
+- „**Skirti sankciją šiam nariui…**“ yra meniu, prieinamas, kai pranešimas perimtas. Jis iškart skiria sankciją naudotojui, apie kurį pranešta, neišeinant iš pranešimų kanalo.
+- „**Išspręsta**“ pažymi pranešimą kaip priimtą, nenubaudžiant naudotojo, apie kurį pranešta. Naudokite, jei pranešimas pagrįstas, bet situacija jau išspręsta: įspėjimas žodžiu, žinutę ištrynė jos autorius...
+- „**Atmesti**“ atmeta nepagrįstą pranešimą. Atmetimai įskaičiuojami į [pranešėjų reputaciją](#bad-reporters).
 
 :::note
-Įsitikinkite, kad Jūsų moderatoriai gerai išmokyti naudotis šia funkcija, ir skatinkite aktyvius narius ja naudotis atsakingai!
+Įsitikinkite, kad moderatoriai moka naudotis šiais veiksmais, ir skatinkite aktyvius narius pranešti atsakingai.
 :::
 
 ## Dažniausiai užduodami klausimai {#faq}
 
 ### Kaip pranešti apie narį ar žinutę?
 
-Narys gali dešiniuoju pelės klavišu spustelėti žinutę ar profilį, pasirinkti „Programėlės“, tada „Pranešti apie žinutę“ arba „Pranešti apie naudotoją“. Taip pat galima naudoti informacinio skydelio mygtuką arba komandą `/report (member)` bet kuriame kanale: priežastis tada įvedama lange.
+Narys gali paspausti dešinįjį pelės klavišą ant žinutės ar profilio, pasirinkti „**Programėlės**“, tada „**Pranešti apie žinutę**“ arba „**Pranešti apie naudotoją**“. Taip pat gali naudoti informacinio skydelio mygtuką arba komandą `/report (member)` bet kuriame kanale: priežastis įrašoma lange.
+
+### Kaip pridėti pranešimo mygtuką Discord serveryje?
+
+Sukurkite [informacinį skydelį](./display.mdx) su `/display public` ir įjunkite funkciją „Pranešimai“. Po skydeliu pasirinktame kanale rodomas mygtukas „**Pranešti apie narį**“.
 
 ### Kur patenka pranešimai?
 
 Jie siunčiami į Jūsų sukonfigūruotą pranešimų kanalą, o jei jo nėra, į Jūsų bendrą žurnalų kanalą. Šis kanalas turi būti skirtas tik moderatoriams ir administratoriams, kad pranešimai būtų tvarkomi tinkamai.
 
-### Kokia rolė minima per kiekvieną pranešimą?
+### Kuri rolė minima kiekvieno pranešimo metu?
 
 Jūsų sukonfigūruota pranešimų rolė arba `@everyone`. Jei nieko nenustatyta, RaidProtect mini `@here`.
 
+### Ar pranešantis narys sužino, kas buvo toliau?
+
+Taip, pagal numatytuosius nustatymus: kai jo pranešimas išnagrinėjamas, jis gauna privačią žinutę. Taip pat galite nurodyti jam rezultatą ir moderatoriaus vardą arba nesiųsti nieko, per nustatymą [Pranešėjo pranešimas](#notify).
+
+### Ar galima matyti pranešto nario ištrintas žinutes?
+
+Taip, jei pranešama apie „**Žinutės serveryje**“: gijoje rodomos paskutinės kanalo žinutės, įskaitant ištrintas, ne senesnės nei 30 minučių (24 valandos [Premium](/premium) serveryje).
+
 ### Kaip apriboti melagingus pranešimus?
 
-Nustatymas „Melagingi pranešėjai“ veikia narius, kurių pranešimai nuolat atmetami. Nustatote ribą ir skaičiavimo langą, tada veiksmą: informuoti moderatorius, blokuoti pranešimus, skirti sankciją arba abu. Narį taip pat galite užblokuoti rankiniu būdu [komanda `/block`](./utilities.mdx#block).
+Nustatymas „**Melagingi pranešėjai**“ veikia narius, kurių pranešimai reguliariai atmetami. Nustatote ribą ir skaičiavimo langą, tada veiksmą: informuoti moderatorius, blokuoti pranešimus, skirti sankciją arba abu. Narį taip pat galite užblokuoti rankiniu būdu su [komanda `/block`](./utilities.mdx#block).
+
+### Ar RaidProtect pranešimai nemokami?
+
+Taip. Tik [patikima rolė](#trusted-role) ir žinučių atmintis, pailginta iki 24 valandų, skirtos [Premium](/premium) serveriams.

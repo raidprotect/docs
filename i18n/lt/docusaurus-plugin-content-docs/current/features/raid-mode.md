@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidProtect RaidMode akimirksniu blokuoja masinį prisijungimą prie jūsų Discord serverio ir įsijungia automatiškai, vos aptikus įtartiną bangą."
+title: "Discord anti-raid botas: serverio apsauga nuo reidų"
+sidebar_label: Anti-raid
+description: "RaidProtect anti-raid aptinka paskyrų bangas Jūsų Discord serveryje ir automatiškai jas sustabdo. Nustatymai, komandos ir dažni klausimai."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : pasenęs nuo 3.5.0 (rodo pašalinimą kaip vienintelį RaidMode veiksmą) */}
+[Discord reidas](/learn/discord-raid) yra paskyrų banga, per kelias sekundes prisijungianti prie Jūsų serverio, kad siųstų šlamštą ar priekabiautų prie narių. RaidProtect **anti-raid** pastebi šią bangą ir sustabdo ją pats, net kai nėra prisijungusio moderatoriaus. Jūs pasirenkate, ką botas daro su atvykstančiais: blokuoja kvietimus, šalina juos ar siunčia į [captcha](./captcha.md).
 
-## RaidMode {#raid-mode}
+<RaidModeMockup />
 
-RaidProtect **RaidMode** yra skubios pagalbos funkcija, kuri ne ilgiau kaip 24 valandas apdoroja naujus naudotojus, bandančius prisijungti prie jūsų serverio per [įtartiną prisijungimų bangą](/lt/learn/discord-raid). Mūsų apsaugos botas jį įjungia pats, vos aptikęs bangą, o galite jį paleisti ir rankiniu būdu. Jūs pasirenkate, ką darome su atvykstančiais: blokuojame kvietimus, juos pašaliname arba siunčiame į [captcha](./captcha.md). Norėdami ilgam uždaryti serverį naujiems nariams, naudokite [komandą `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Kaip veikia RaidMode? {#working}
+- <BotIcon name="AntiraidWhite" />**Kam skirta:** sustabdyti masinį paskyrų antplūdį, o praėjus bangai vėl atverti serverį.
+- <BotIcon name="Time" />**Pagal numatymą:** įsijungia, kai per 10 sekundžių prisijungia 10 narių, ir trunka 5 minutes.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Atvykimai', 'Auto RaidMode']} />
 
-- **Aptikimas:** **Auto RaidMode** įjungia RaidMode, kai per daug naudotojų prisijungia prie jūsų serverio vienu metu. Pagal numatytuosius nustatymus jis suveikia, kai per 10 sekundžių prisijungia 10 narių.
-- **Reakcija:** per RaidMode atvykstantieji apdorojami pagal jūsų pasirinktą [veiksmą reido metu](#action). Apdorojamos ir tos bangos, kuri įjungė režimą, paskyros: jos pašalinamos arba su captcha veiksmais grąžinamos už captcha.
-- **Pabaiga:** RaidMode išsijungia pats po [nustatytos trukmės](#duration), numatytai po 5 minučių.
-- **Žurnalai:** kiekvieną kartą įjungus ir išjungus, žurnalų kanale paskelbiama žinutė.
-- **Pasveikinimas:** [sveikinimo žinutė](./onboarding.md#welcome-message) bangos metu tyli, kad nebūtų užverstas pasveikinimo kanalas.
+</InBrief>
 
-:::warning
-Su veiksmu „**Blokuoti kvietimus**“ (numatytasis) RaidMode neapsieina be Discord bendruomenės funkcijų. [Vadovaukitės mūsų gidu, kad patikrintumėte, ar jūsų serveryje įjungta bendruomenė.](../guides/community.md) Kiti veiksmai veikia ir be bendruomenės.
-:::
+## <BotIcon name="AntiraidWhite" />Kaip veikia anti-raid? {#raid-mode}
 
-#### Įjungimas {#enable}
+<Anchor id="working" />Per reidą paskyros atvyksta greičiau, nei moderatoriai spėja jas blokuoti. Todėl RaidProtect jų netvarko po vieną: jis perjungia serverį į **reido režimą**, kuris veikia visus atvykimus vienu metu.
 
-Naudotojas, turintis šalinimo leidimą, gali įjungti RaidMode rankiniu būdu.
+1. **Aptinka bangą.** **Auto RaidMode** skaičiuoja atvykimus per 10 sekundžių. Viršijus Jūsų slenkstį, jis įjungia reido režimą.
+2. **Blokuoja atvykstančius.** Pagal numatymą Discord uždaro kvietimus. Galite pasirinkti [kitą veiksmą](#action).
+3. **Sutvarko bangą.** Jau įėjusios paskyros pašalinamos arba grąžinamos už captcha, jei pasirinkote captcha veiksmą.
+4. **Vėl atveria serverį.** Reido režimas išsijungia po [pasirinktos trukmės](#duration), daugiausia po 24 valandų.
 
-Naudokite komandą: ```/raidmode [status] [duration]```
+Žinutė žurnalų kanale praneša apie kiekvieną įjungimą ir išjungimą. [Sveikinimo žinutė](./onboarding.md#welcome-message) tuo metu pristabdoma, kad neužpildytų pasisveikinimo kanalo.
 
-- Be parinkčių komanda parodo RaidMode būseną su mygtuku jam įjungti arba išjungti.
-- `[status]` pakeiskite į **True**, kad įjungtumėte, arba **False**, kad išjungtumėte.
-- `[duration]` pakeiskite norima trukme (pavyzdžiui, `30m` arba `2h`, daugiausia 24 valandos). Be trukmės naudojame Auto RaidMode trukmę.
-
-Žurnalų kanale automatiškai paskelbiama žinutė apie įjungimą. Rankinis RaidMode taiko tą patį [veiksmą](#action) kaip Auto RaidMode.
-
-#### Išjungimas {#disable}
-
-RaidMode išsijungia pats pasibaigus trukmei. Pasibaigus grėsmei, galite jį sustabdyti ir anksčiau komanda `/raidmode`. 😇
-
-:::info
-Komandą `raidmode` galima [naudoti su prefiksu](../guides/prefix.md).
-:::
-
-### 🚨 Automatinio RaidMode nustatymas {#config}
-
-Jei jūsų serveryje dažnai vienu metu atsiranda daug naujų narių, verta pakeisti ribą, kad išvengtumėte klaidingų aptikimų. Visi nustatymai yra viename ekrane.
+## <BotIcon name="Settings" />Automatinio anti-raid konfigūravimas {#config}
 
 1. Paleiskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Atvykimai**“.
 3. Spustelėkite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
+4. Įjunkite jį jungikliu viršuje dešinėje.
 
-Jungiklis ekrano viršuje dešinėje įjungia arba išjungia Auto RaidMode. RaidProtect reikia leidimo `MANAGE_GUILD`.
+Visi toliau aprašyti nustatymai yra šiame ekrane. RaidProtect reikia leidimo **Valdyti serverį**.
 
 <Settings start="antiraid" />
 
-#### Narių riba {#threshold}
+### Atvykimų skaičius {#threshold}
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Atvykimai**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
-4. Skiltyje „**Narių skaičius / 10 sekundžių**“ pasirinkite 10, 15, 20 ar 30 narių arba „**Pasirinktinę reikšmę**“.
+<SettingsPath to={['Atvykimai', 'Auto RaidMode', 'Narių skaičius / 10 sekundžių']} />
 
-Riba skaičiuojama per 10 sekundžių langą. Numatytoji reikšmė yra 10 narių.
+Pasirinkite 10, 15, 20 ar 30 narių per 10 sekundžių arba „**Pasirinktinę reikšmę**“. Daugumai serverių tinka nuo 10 iki 20. Jei pas Jus dažnai vienu metu atvyksta daug narių, padidinkite šį skaičių: kitaip paprastas pranešimas ar partnerystė gali įjungti reido režimą be jokio reido (klaidingas aptikimas).
 
-:::note
-Kad sistema veiktų veiksmingai, rekomenduojame reikšmę nuo 10 iki 20 narių per 10 sekundžių.
-:::
+### Trukmė {#duration}
 
-#### RaidMode trukmė {#duration}
+<SettingsPath to={['Atvykimai', 'Auto RaidMode', 'Trukmė iki išjungimo']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Atvykimai**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
-4. Skiltyje „**Trukmė iki išjungimo**“ pasirinkite 1, 2, 5 ar 10 minučių arba „**Pasirinktinę reikšmę**“ nuo 10 sekundžių iki 24 valandų (pavyzdžiui, `5m 30s`).
+Pasirinkite 1, 2, 5 ar 10 minučių arba „**Pasirinktinę reikšmę**“ nuo 10 sekundžių iki 24 valandų (pavyzdžiui `5m 30s`). Pagal numatymą reido režimas trunka 5 minutes.
 
-Numatytoji trukmė yra 5 minutės.
+### Veiksmas reido metu {#action}
 
-#### Veiksmas reido metu {#action}
+<SettingsPath to={['Atvykimai', 'Auto RaidMode', 'Veiksmas reido metu']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Atvykimai**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
-4. Skiltyje „**Veiksmas reido metu**“ pasirinkite veiksmą, taikomą atvykstantiesiems.
-
-| Veiksmas | Poveikis atvykstantiesiems | Prieinamumas |
+| Veiksmas | Kas nutinka naujoms paskyroms | Prieinamumas |
 |---|---|---|
-| „**Blokuoti kvietimus**“ (numatytasis) | Discord uždaro serverio kvietimus, niekas naujas neįeina. | Nemokama, reikalinga bendruomenė |
-| „**Šalinti atvykstančius**“ | Kiekvienas atvykstantysis pašalinamas ir gauna privačią žinutę, kviečiančią grįžti išjungus RaidMode. | [Premium](/lt/premium) |
-| „**Siųsti į captcha**“ | Atvykstantieji išlaiko captcha, užuot buvę pašalinti. | Nemokama, reikalinga aktyvi captcha |
-| „**Captcha užšaldyta reido metu**“ | Atvykstantieji laukia už captcha ir ją išlaiko pasibaigus bangai. | Nemokama, reikalinga aktyvi captcha |
-
-:::tip
-Su captcha veiksmais [captcha suveikimą](./captcha.md#trigger) nustatykite į **Automatinis**: tada captcha taikoma tik reidų metu, o likusį laiką atvykstantieji įeina tiesiogiai.
-:::
-
-#### Pašalinimo režimas <span className="badge-premium">Premium</span> {#kick-mode}
-
-Ankstesnis jungiklis „**Pašalinimo režimas**“ tapo veiksmu „**Šalinti atvykstančius**“ skiltyje [veiksmas reido metu](#action). Jis ir toliau skirtas tik [**Premium**](/lt/premium) serveriams ir veikia be Discord bendruomenės. Jei Premium pasibaigia, veiksmas grįžta į „**Blokuoti kvietimus**“. Taip pat captcha veiksmas, kurio captcha negalima naudoti, grįžta į įprastą režimą (banga pašalinama, tada kvietimai užblokuojami), niekada ne į pašalinimą.
-
-#### Automatiškai uždaryti PM {#close-dm}
-
-**Auto RaidMode** galite nustatyti, kad jam įsijungus jis **automatiškai uždarytų serverio PM**. Tai prideda apsaugos sluoksnį reido metu: naujos paskyros nebegali privačiai rašyti jūsų nariams, kad juos [pažvejotų](/lt/learn/token-grabber) ar apgautų.
-
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Atvykimai**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
-4. Spustelėkite „**Įjungti**“ šalia „**Uždaryti PM**“.
-
-Kai RaidMode baigiasi, PM grįžta į ankstesnę konfigūraciją.
-
-:::info
-Ši parinktis taikoma tik su veiksmu „**Blokuoti kvietimus**“, kuris naudoja Discord saugumo veiksmus. Ji papildo [nuolatinį PM uždarymą](./dm-lock.mdx): be nuolatinio uždarymo PM uždaromi tik aktyvaus reido metu.
-:::
-
-### 🎫 RaidMode apėjimas {#bypass-raid}
-
-Laukiate teisėto nario, kol vyksta reidas? Leiskite jam prisijungti nepaisant RaidMode:
-
-Naudokite komandą: ```/bypass raid [user]```
-
-`[user]` pakeiskite pageidaujamu [ID](../guides/id.mdx): šis naudotojas turės 10 minučių prisijungti prie serverio, kad RaidMode jo nepašalintų. Komandą galite naudoti ir nenurodydami naudotojo, kad pamatytumėte dabartinį apėjimą turinčių naudotojų sąrašą (daugiausia 7 naudotojai vienu metu).
+| „**Blokuoti kvietimus**“ (pagal numatymą) | Discord uždaro serverio kvietimus, niekas neįeina. | Nemokama, reikalinga bendruomenė |
+| „**Šalinti atvykstančius**“ | Kiekvienas atvykstantysis pašalinamas ir gauna privačią žinutę, kviečiančią grįžti po reido. | <PremiumTag /> |
+| „**Siųsti į captcha**“ | Norėdami įeiti, atvykstantieji turi išspręsti captcha. | Nemokama, reikalinga aktyvi captcha |
+| „**Captcha užšaldyta reido metu**“ | Atvykstantieji laukia bangos pabaigos ir tik tada sprendžia captcha. | Nemokama, reikalinga aktyvi captcha |
 
 :::warning
-RaidMode apėjimas taikomas tik su veiksmu „**Šalinti atvykstančius**“: naudotojo, užblokuoto jau kvietimo lygiu, apeiti negalima. Su captcha veiksmais verčiau naudokite [captcha apėjimą](./captcha.md#bypass).
+„**Blokuoti kvietimus**“ reikalauja Discord bendruomenės funkcijų. [Patikrinkite, ar Jūsų serveryje įjungta bendruomenė.](../guides/community.md) Kiti veiksmai veikia be jos.
+
+Jei pasirenkate captcha veiksmą, kai captcha negalima naudoti, RaidProtect pašalina bangą, o tada užblokuoja kvietimus.
 :::
 
-## Minimalus amžius {#minage}
+:::tip
+Su captcha veiksmu nustatykite [captcha paleidimą](./captcha.md#trigger) į **Automatinį**: tada nauji nariai ją sprendžia tik per reidą.
+:::
 
-Minimalus paskyros amžius turi savo skiltį puslapyje [Atvykimai ir pasveikinimas](./onboarding.md#minage): amžiaus nustatymas, veiksmo pasirinkimas (pašalinimas, jail iki reikiamo amžiaus, sulaikymas prie įėjimo) ir apėjimas.
+#### Atvykstančiųjų šalinimas <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Minimalaus paskyros amžiaus apėjimas {#bypass-minage}
+<PremiumCard only compact>
 
-Naudokite komandą ```/bypass minage [user]```, aprašytą skiltyje [minimalaus amžiaus apėjimas](./onboarding.md#bypass-minage).
+Veiksmas „**Šalinti atvykstančius**“ veikia be Discord bendruomenės. Jis pakeitė ankstesnį jungiklį „**Pašalinimo režimas**“. Jei Premium pasibaigia, veiksmas grįžta į „**Blokuoti kvietimus**“.
+
+</PremiumCard>
+
+### PM uždarymas reido metu {#close-dm}
+
+<SettingsPath to={['Atvykimai', 'Auto RaidMode', 'Uždaryti PM']} />
+
+Reiderai dažnai pasinaudoja proga siųsti Jūsų nariams [sukčiavimus](/learn/token-grabber) ir phishing privačiomis žinutėmis. Su šia parinktimi PM tarp serverio narių užsidaro, kai tik įsijungia Auto RaidMode, o pabaigoje grįžta prie ankstesnio nustatymo.
+
+Ji taikoma tik su veiksmu „**Blokuoti kvietimus**“. Norėdami PM uždaryti visam laikui, naudokite [PM užrakinimą](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Reido režimo įjungimas ar sustabdymas rankiniu būdu {#enable}
+
+Matote, kad reidas prasideda žemiau slenksčio, ar laukiate atakos? Nelaukite aptikimo.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Be parinkčių** komanda parodo reido režimo būseną su mygtuku jam įjungti ar sustabdyti.
+- <Anchor id="disable" />**`[status]`**: `True` įjungia, `False` sustabdo.
+- **`[duration]`**: pavyzdžiui `30m` ar `2h`, daugiausia 24 valandos. Be trukmės taikoma Auto RaidMode trukmė.
+
+Rankinis reido režimas taiko tą patį [veiksmą](#action) kaip Auto RaidMode. Komandą taip pat galima [naudoti su prefiksu](../guides/prefix.md).
+
+Norėdami uždaryti serverį naujiems nariams ilgiau nei 24 valandoms, verčiau naudokite [Join Lock](./join-lock.mdx) su `/joinlock`.
+
+## <BotIcon name="User" />Nario įleidimas per reidą {#bypass-raid}
+
+Laukiate patikimo asmens? Suteikite jam 10 minučių prisijungti prie serverio nebūnant pašalintam.
+
+<Command name="/bypass raid [user]" />
+
+Vietoj `[user]` įrašykite jo [ID](../guides/id.mdx). Be naudotojo komanda parodo leidžiamų narių sąrašą, vienu metu daugiausia 7.
+
+:::warning
+Ši komanda reikalinga tik su veiksmu „**Šalinti atvykstančius**“. Jei kvietimai užblokuoti, Discord niekam neleidžia įeiti. Su captcha veiksmu naudokite [captcha bypass](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Per naujų paskyrų atmetimas {#minage}
+
+Reidai dažnai naudoja tą pačią dieną sukurtas paskyras. Galite jas atmesti ištisus metus, ne tik per bangą.
+
+<FeatureCard icon="Calendar" title="Mažiausias paskyros amžius" to="/docs/features/onboarding#minage">
+
+Pasirinkite reikalaujamą amžių ir tai, kas nutinka per jaunoms paskyroms: pašalinimas, karantinas iki reikalaujamo amžiaus ar laukimas už captcha.
+
+</FeatureCard>
+
+### Naujos paskyros leidimas {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Viskas paaiškinta skyriuje [minimalaus amžiaus bypass](./onboarding.md#bypass-minage).
 
 ## Dažniausiai užduodami klausimai {#faq}
 
+### Mano Discord serveris puolamas reido, ką daryti?
+
+Iškart įjunkite reido režimą su `/raidmode`, kad sustabdytumėte atvykimus. Jei jau įėję reiderai siunčia šlamštą, užrakinkite paveiktus kanalus su [`/lock`](./channel-lock.md) arba perjunkite [DISCON](./discon.md) į 1 lygį, kad `@everyone` prarastų teisę rašyti. Kai nurims, užblokuokite likusias paskyras ir atkurkite paveiktus kanalus ar roles iš [atsarginių kopijų](./backup.md).
+
+### Kaip apsaugoti Discord serverį nuo reidų?
+
+Įjunkite Auto RaidMode, reikalaukite [mažiausio paskyros amžiaus](./onboarding.md#minage) ir pridėkite [captcha](./captcha.md) prie įėjimo. [Anti-spam](./anti-spam.mdx) sutvarko žinutes tų, kurie vis tiek praeina.
+
+### Ar RaidProtect anti-raid nemokamas?
+
+Taip. Automatinis aptikimas, komanda `/raidmode`, kvietimų blokavimas ir abu captcha veiksmai nemokami. Tik veiksmas „**Šalinti atvykstančius**“ skirtas [Premium](/premium) serveriams.
+
+### Reido režimas įsijungė be reido, kaip to išvengti?
+
+Daug narių atvyko vienu metu, pavyzdžiui, po pranešimo. Sustabdykite jį su `/raidmode`, tada padidinkite [atvykimų skaičių](#threshold) Auto RaidMode nustatymuose.
+
+### Kuo skiriasi anti-raid ir anti-spam?
+
+Anti-raid stebi **atvykimus**: jis sustabdo prisijungiančių paskyrų bangą. [Anti-spam](./anti-spam.mdx) stebi **žinutes**: jis baudžia narį, siunčiantį jų per daug.
+
 ### Ar RaidMode įsijungia automatiškai?
 
-Taip. Pagal numatytuosius nustatymus RaidMode įjungiame, kai per 10 sekundžių prie jūsų serverio prisijungia 10 naudotojų. Ši riba keičiama Auto RaidMode nustatymuose.
+Taip. Pagal numatymą reido režimą įjungiame, kai per 10 sekundžių prie Jūsų serverio prisijungia 10 naudotojų. Šį slenkstį galima keisti Auto RaidMode nustatymuose.
 
 ### Ką RaidMode daro naujai atvykusiems?
 
-Tai priklauso nuo pasirinkto veiksmo: blokuoti kvietimus (numatytasis), šalinti atvykstančius ([Premium](/lt/premium)), siųsti juos į captcha arba priversti juos laukti už užšaldytos captcha iki bangos pabaigos.
+Tai priklauso nuo pasirinkto veiksmo: blokuoti kvietimus (numatytasis), šalinti atvykstančius ([Premium](/premium)), siųsti juos į captcha arba priversti juos laukti už užšaldytos captcha iki bangos pabaigos.
 
 ### Kaip įjungti RaidMode rankiniu būdu?
 
@@ -152,7 +168,7 @@ Naudotojas, turintis šalinimo leidimą, paleidžia komandą `/raidmode`. Žurna
 
 ### Ar RaidMode išsijungia pats?
 
-Taip. Jis išsijungia po trukmės, pasirinktos komandoje `/raidmode`, arba, jei jos nėra, po Auto RaidMode trukmės (numatytai 5 minutės, daugiausia 24 valandos). Galite jį sustabdyti ir anksčiau ta pačia komanda.
+Taip. Jis išsijungia po `/raidmode` pasirinktos trukmės, o jei jos nėra, po Auto RaidMode trukmės (pagal numatymą 5 minutės, daugiausia 24 valandos). Galite jį sustabdyti anksčiau ta pačia komanda.
 
 ### Ar reikia įjungti Discord bendruomenę?
 
@@ -160,4 +176,4 @@ Tik veiksmui „**Blokuoti kvietimus**“, kuris naudoja Discord kvietimų užda
 
 ### Ar galima leisti teisėtam nariui prisijungti per reidą?
 
-Taip, komanda `/bypass raid [user]`, kai veiksmas yra „**Šalinti atvykstančius**“: narys tada turi 10 minučių prisijungti nebūdamas pašalintas (daugiausia 7 apėjimą turintys naudotojai vienu metu). Su captcha veiksmais naudokite `/bypass captcha [user]`.
+Taip, su komanda `/bypass raid [naudotojas]`, kai veiksmas yra „**Šalinti atvykstančius**“: narys tada turi 10 minučių prisijungti nebūdamas pašalintas (vienu metu daugiausia 7 bypass naudotojai). Su captcha veiksmais naudokite `/bypass captcha [naudotojas]`.

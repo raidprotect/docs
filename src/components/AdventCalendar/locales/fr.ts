@@ -236,7 +236,17 @@ const locale: AdventLocale = {
         "Une [sauvegarde automatique](/docs/features/backup#automatic) garde l'état du serveur d'il y a 2 jours (30 jours avec le Premium). Elle démarre à votre premier `/backup`.",
         "Avec le [retour en arrière](/docs/features/backup#undo), défaites seulement les changements que vous choisissez.",
         "Un compte piraté ? Choisissez le membre, et [tout ce qu'il a changé](/docs/features/backup#undo-member) est déjà coché.",
-        "Filtrez aussi [par période ou par type](/docs/features/backup#undo-filters), comme « hier 18h » ou seulement les rôles.",
+        "Filtrez aussi [par période ou par type](/docs/features/backup#undo-filters), comme « hier 18h » ou seulement les rôles.",
+      ],
+    },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Les sanctions qui montent d'un cran",
+      items: [
+        "L'[escalade des sanctions](/docs/features/sanctions#escalation) applique la suivante à votre place. Exemple : 3 avertissements, timeout d'une heure, puis 5 avertissements, timeout d'un jour.",
+        "Réglez [chaque palier](/docs/features/sanctions#escalation-steps) : la sanction à compter, le nombre à atteindre et ce qui se passe ensuite. 3 paliers, ou 10 avec le Premium.",
+        "Le log indique le palier atteint et les sanctions qui y ont mené.",
+        "La règle qui bloque les liens [laisse maintenant passer les GIF](/docs/features/automod#links-gifs) de Tenor, Klipy, Giphy et Imgur.",
       ],
     },
   },

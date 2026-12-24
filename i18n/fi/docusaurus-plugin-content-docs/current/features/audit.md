@@ -1,67 +1,64 @@
 ---
-title: Tietoturvatarkastus
-description: "RaidProtectin komento /audit analysoi Discord-palvelimesi turvallisuuden, löytää asetusten heikkoudet ja tarjoaa niiden korjaamista yhdellä napsautuksella."
+title: "Discordin tietoturvatarkistus: palvelimen suojaus"
+sidebar_label: Tietoturvatarkistus
+description: "Tarkista Discord-palvelimesi turvallisuus komennolla /audit: pisteet sadasta, luettelo puutteista ja painike, joka korjaa useimmat."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Yksi ylimääräinen oikeus `@everyone`-roolilla tai [suojaamaton ylläpitäjärooli](/learn/least-privilege) riittää vaarantamaan Discord-palvelimen, ja nämä puutteet jäävät helposti huomaamatta. RaidProtectin **tietoturvatarkistus** analysoi palvelimesi asetukset, luettelee puutteet ja ehdottaa useimpien korjaamista yhdellä napsautuksella.
+
 <AuditMockup />
 
-Komento `/audit` analysoi Discord-palvelimesi asetukset ja tunnistaa tietoturvan heikkoudet: liian väljät oikeudet, riittämätön vahvistustaso, [suojaamattomat ylläpitäjäroolit](/fi/learn/least-privilege) ja niin edelleen. Sen jälkeen se tarjoutuu korjaamaan useimmat ongelmat yhdellä napsautuksella.
+<InBrief>
 
-Käytä komentoa: ```/audit```
+- <BotIcon name="Search" />**Mihin sitä käytetään:** löytämään palvelimesi vaaralliset asetukset ja korjaamaan ne.
+- <BotIcon name="TrendingUp" />**Tulos:** pisteet sadasta ja arvosana S:stä E:hen.
+- <BotIcon name="SupportsCommand" />**Komento:** `/audit`
 
-:::info
-Komento on varattu jäsenille, joilla on oikeus `Ylläpitäjä`. Raportti näkyy vain sinulle (vain sinulle näkyvä vastaus).
-:::
+</InBrief>
 
-## ❓ Tarkastuksen toiminta {#working}
+## <BotIcon name="Search" />Tietoturvatarkistuksen suorittaminen {#working}
 
-RaidProtect antaa palvelimellesi **kokonaispisteet asteikolla 100**, arvosanan (**S**:stä **E**:hen) ja arvion: **Erinomainen** (90 tai enemmän), **Hyvä** (70 tai enemmän), **Parannettavaa** (40 tai enemmän) tai **Kriittinen** (alle 40).
+<Command name="/audit" />
 
-Raportti on jaettu kolmeen luokkaan, joilla kullakin on omat pisteensä:
+Vain sinä näet raportin (tilapäinen vastaus). RaidProtect antaa palvelimellesi **kokonaispisteet sadasta**, arvosanan (**S**:stä **E**:hen) ja arvion:
 
-- **Palvelimen asetukset**
-- **Roolit**
-- **Kanavat**
+| Pisteet | Arvio |
+|---|---|
+| 90 tai enemmän | **Erinomainen** |
+| 70 tai enemmän | **Hyvä** |
+| 40 tai enemmän | **Parannettavaa** |
+| Alle 40 | **Kriittinen** |
 
-Napsauta luokan ”**Tiedot**”-painiketta nähdäksesi jokaisen tarkistuksen tuloksen ja palaa raporttiin napsauttamalla ”**Takaisin**”. ”**Päivitä**”-painike käynnistää analyysin uudelleen muutostesi jälkeen.
+Raportti on jaettu kolmeen luokkaan, joilla kullakin on omat pisteensä: **Palvelimen asetukset**, **Roolit** ja **Kanavat**.
+
+- ”**Tiedot**” näyttää luokan jokaisen tarkistuksen tuloksen.
+- ”**Takaisin**” palaa raporttiin.
+- ”**Päivitä**” suorittaa analyysin uudelleen muutostesi jälkeen.
 
 ### Tehtävät tarkistukset {#checks}
 
-| Luokka | Tarkistus |
-|---|---|
-| Palvelimen asetukset | **Vahvistustaso** |
-| Palvelimen asetukset | **Selkeän sisällön suodatin** |
-| Palvelimen asetukset | **Kaksivaiheinen todennus (2FA) moderointiin** |
-| Palvelimen asetukset | **Oletusilmoitukset** |
-| Palvelimen asetukset | **Raid-hälytykset** |
-| Palvelimen asetukset | **DM Lock (julkinen palvelin)** * |
-| Palvelimen asetukset | **Bottien määrä** * |
-| Roolit | **@everyone-oikeudet** |
-| Roolit | **Itse hankittavat roolit** |
-| Roolit | **Kutsuilla annettavat roolit** |
-| Roolit | **Ylläpitäjäroolit** |
-| Roolit | **Ylläpitäjä-botit** * |
-| Kanavat | **@everyone-kanavaoikeudet** |
-| Kanavat | **Tarpeettomat kanavaoikeudet** |
-| Kanavat | **Tiimiroolien puheoikeudet** * |
-| Kanavat | **Vanhat webhookit** * |
+**Suuntaa antavat** tarkistukset näkyvät raportissa, mutta eivät vaikuta pisteisiin.
 
-Tarkistukset, joissa on `*`, ovat **ohjeellisia**: ne näkyvät raportissa, mutta eivät vaikuta pisteisiin. **DM Lock (julkinen palvelin)** näkyy vain yhteisö- tai julkisilla palvelimilla.
+| Luokka | Lasketaan pisteisiin | Suuntaa antavat |
+|---|---|---|
+| **Palvelimen asetukset** | Vahvistustaso, selkeän sisällön suodatin, kaksivaiheinen tunnistautuminen (2FA) moderointiin, oletusilmoitukset, raid-hälytykset | YV-lukko (julkinen palvelin), bottien määrä |
+| **Roolit** | `@everyone`-oikeudet, itse otettavat roolit, kutsuilla annettavat roolit, ylläpitäjäroolit | Ylläpitäjäbotit |
+| **Kanavat** | `@everyone`-kanavaoikeudet, tarpeettomat kanavaoikeudet | Tiimiroolien puheoikeudet, vanhat webhookit |
 
 Joitakin tarkennuksia näihin tarkistuksiin:
 
-- **Itse hankittavat roolit**: koskee rooleja, jotka jäsen saa ilman moderaattoria, lähteen kera: Discordin perehdytys, RaidProtectin [automaattinen rooli](./onboarding.md#autorole), tehostus, tilaus, integraatio tai linkitetty rooli.
-- **Tiimiroolien puheoikeudet**: rooli, jolla on moderointioikeus ja jolla on joillakin kanavilla puheoikeuksia (kirjoittaminen, puhuminen…), jotka on jo katettu muualla. Säilytämme ne, koska ne jättävät tiimille puheoikeuden [`/lock`](./channel-lock.md)-komennon tai [DISCONin](./discon.md) tason 1 aikana. Tarkista vain, että jokainen listattu rooli on todella tiimirooli: muuten se välttää lukitukset.
+- **YV-lukko (julkinen palvelin):** näkyy vain yhteisö- tai julkisilla palvelimilla.
+- **Itse otettavat roolit:** roolit, jotka jäsen saa ilman moderaattoria. Raportti kertoo lähteen: Discordin tervetulo-oppaan, RaidProtectin [automaattisen roolin](./onboarding.md#autorole), boostin, tilauksen, integraation tai linkitetyn roolin.
+- **Tiimiroolien puheoikeudet:** rooli, jolla on moderointioikeus ja jolla on joillakin kanavilla puheoikeuksia (kirjoittaa, puhua…), jotka on jo katettu muualla. Säilytämme ne, koska ne jättävät tiimille puheoikeuden [`/lock`](./channel-lock.md)-komennon aikana tai [DISCONin](./discon.md) tasolla 1. Tarkista, että jokainen listattu rooli on todella tiimirooli: muuten se pääsee lukituksista.
 
-Jos RaidProtectilta puuttuu toimintaansa tarvittavia oikeuksia, pisteiden lisäksi näytetään erillinen varoitus. Tarkistus, joka vaatii puuttuvan oikeuden (esimerkiksi Hallinnoi webhookeja), merkitään arvioimattomaksi.
+### Kun tarkistus ei näe kaikkea {#incomplete}
 
-:::info
-Jos RaidProtect ei näe joitakin palvelimesi kanavia, raportissa näkyy ”**Analyysi on vajaa**”-huomautus: näitä kanavia ei analysoida, ja pisteet koskevat vain muuta.
-:::
+- **Puuttuva oikeus:** jos RaidProtectilta puuttuu oikeuksia toimiakseen oikein, pisteiden lisäksi näytetään varoitus. Tarkistus, joka vaatii puuttuvaa oikeutta (esimerkiksi Hallinnoi webhookeja), ilmoitetaan arvioimattomaksi.
+- **Näkymätön kanava:** jos RaidProtect ei näe joitakin kanavia, raportissa on ruutu ”**Analyysi on vajaa**”. Näitä kanavia ei analysoida, ja pisteet koskevat vain muuta.
 
-## 🔧 Heikkouksien korjaus yhdellä napsautuksella {#fix}
+## <BotIcon name="Custom" />Korjaa puutteet yhdellä napsautuksella {#fix}
 
 Tarkistuksissa, jotka voidaan korjata automaattisesti, on ”**Korjaa**”-painike:
 
@@ -70,7 +67,7 @@ Tarkistuksissa, jotka voidaan korjata automaattisesti, on ”**Korjaa**”-paini
 | Vahvistustaso | Asettaa palvelimen vahvistustasoksi **Keskitaso** (”Keskitaso” tai korkeampi läpäisee, ”Matala” antaa varoituksen, ”Ei mitään” hylkäyksen) |
 | Selkeän sisällön suodatin | Ottaa suodattimen käyttöön **kaikille jäsenille** |
 | Oletusilmoitukset | Asettaa oletusilmoituksiksi **vain @maininnat** |
-| @everyone-oikeudet | Poistaa arkaluonteiset oikeudet @everyone-roolilta |
+| `@everyone`-oikeudet | Poistaa arkaluonteiset oikeudet `@everyone`-roolilta |
 | Tarpeettomat kanavaoikeudet | Avaa siivottavien kanavien listan, sitten ”**Korjaa kaikki**” |
 
 **Ylläpitäjärooleille** ei ole automaattista korjausta: tarkastus ehdottaa niiden suojaamista ”**Lisää**”- tai ”**Lisää kaikki**”-painikkeilla, jotka lisäävät ne [Authentication Manageriin](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ Korjausten tekemiseen RaidProtectilla on oltava oikeudet `Hallinnoi palvelinta` 
 
 ### Tarpeettomat kanavaoikeudet {#redundant}
 
-Kanavaoikeus on **tarpeeton**, kun se ei muuta mitään: se on jo myönnetty palvelintasolla, jo myönnetty kanavan @everyone-oikeudella tai kyseessä on kielto ilman vaikutusta. Silloin oikeutta on muutettava useassa paikassa, jotta se todella vaikuttaa, mikä luo sokeita pisteitä.
+Kanavaoikeus on **tarpeeton**, kun se ei muuta mitään: se on jo annettu palvelimen tasolla, jo annettu kanavan `@everyone`-oikeudella tai kyseessä on kielto, jolla ei ole vaikutusta. Kun haluat muuttaa sitä, se pitää muuttaa useassa paikassa, jotta se todella vaikuttaa, ja yksi on helppo unohtaa.
 
 Lista erittelee kanava kanavalta jokaisen oikeuden ja syyn, miksi se on tarpeeton:
 
@@ -91,19 +88,39 @@ Lista erittelee kanava kanavalta jokaisen oikeuden ja syyn, miksi se on tarpeeto
 
 Analyysi ottaa huomioon käynnissä olevat lukitukset, jotka on tehty komennolla [`/lock`](./channel-lock.md) tai [DISCONilla](./discon.md).
 
-## ✅ Tietoisen hälytyksen ohittaminen {#ignore}
+## <BotIcon name="Success" />Tietoisen varoituksen sivuuttaminen {#ignore}
 
-Jotkin hälytykset vastaavat tietoisia valintoja: luotettu ylläpitäjärooli, oikeus, joka on tietoisesti jätetty `@everyone`-roolille, ja niin edelleen. ”**Merkitse kunnossa olevaksi**”-painike, joka on luokan tiedoissa, antaa valita kohteen ja ohittaa sen painikkeella ”**Ohita**”.
+Jotkin varoitukset vastaavat tietoisia valintoja: luotettu ylläpitäjärooli, `@everyone`-roolille tietoisesti jätetty oikeus ja niin edelleen.
 
-Ohitettu hälytys katoaa raportista eikä enää vaikuta pisteisiisi. Voit milloin tahansa tarkastella ohitettujen kohteiden listaa (”**Ohitetut kohteet**”-painike) ja palauttaa minkä tahansa niistä painikkeella ”**Palauta**” tai ”**Palauta kaikki**”.
+1. Avaa luokan ”**Tiedot**”.
+2. Napsauta ”**Merkitse kunnossa olevaksi**”.
+3. Valitse kohde ja sitten ”**Ohita**”.
+
+Ohitettu varoitus poistuu raportista, eikä se enää vaikuta pisteisiisi. ”**Ohitetut kohteet**”-painike näyttää niiden luettelon milloin tahansa: ”**Palauta**” palauttaa yhden analyysiin, ”**Palauta kaikki**” kaikki.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Mistä tiedän, onko Discord-palvelimeni hyvin suojattu?
+
+Suorita RaidProtectin komento `/audit`. Se tarkistaa palvelimen asetukset, roolit ja kanavat ja antaa pisteet sadasta: 90:stä alkaen ne ovat erinomaiset, alle 40 kriittiset. Tarvitset oikeuden `Ylläpitäjä`.
+
+### Miten suojaan Discord-palvelimeni?
+
+Aloita asioista, joita tarkistus katsoo: vahvistustaso ”**Keskitaso**” tai korkeampi, selkeän sisällön suodatin käytössä kaikille jäsenille, moderointiin vaadittu kaksivaiheinen tunnistautuminen ja ei arkaluonteisia oikeuksia `@everyone`-roolilla. Suojaa sitten ylläpitäjäroolisi [Authentication Managerilla](./authentication-manager.mdx).
+
+### Mitkä oikeudet kannattaa poistaa `@everyone`-roolilta Discordissa?
+
+Kaikki, jotka palvelevat hallintaa tai moderointia, koska jokainen palvelimen jäsen hyötyy niistä: Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi rooleja, Hallinnoi kanavia, Hallinnoi webhookeja, Hallinnoi viestejä, Hallinnoi ketjuja, Hallinnoi lempinimiä, Hallinnoi ilmaisuja, Hallinnoi tapahtumia, Anna porttikielto jäsenille, Poista jäseniä, Aseta jäsenille aikakatkaisu, Näytä tarkastusloki ja Mainitse `@everyone`. Tämä on [vähimpien oikeuksien](/learn/least-privilege) periaate. Tarkistus löytää ne kohdassa ”**`@everyone`-oikeudet**”, ja ”**Korjaa**”-painike poistaa ne. Se tarkistaa myös `@everyone`-roolille kanavakohtaisesti annetut oikeudet.
+
+### Miksi tarkistus näyttää ”Analyysi on vajaa”?
+
+RaidProtect ei näe joitakin palvelimesi kanavia. Niitä ei analysoida, ja pisteet koskevat vain muuta. Anna RaidProtectille pääsy näille kanaville ja napsauta sitten ”**Päivitä**”.
 
 ### Miksi vahvistustaso ”Keskitaso” riittää?
 
 Taso ”Keskitaso” sulkee jo pois alle 5 minuuttia sitten luodut tilit, mikä estää useimmat kertakäyttötilit. Siksi ”**Korjaa**”-painike asettaa tämän tason.
 
-### Miksei tarkastus poista ylläpitäjäroolieni kanavaoikeuksia?
+### Miksi tarkistus ei poista ylläpitäjäroolieni kanavaoikeuksia?
 
 Discord ohittaa kanavaoikeudet roolilta, jolla on Ylläpitäjä-oikeus. Listaamme ne erikseen poistamatta niitä: ne tulevat takaisin voimaan, jos tämä rooli menettää Ylläpitäjä-oikeuden.
 

@@ -1,42 +1,47 @@
 ---
-title: Uzavření soukromých zpráv
-description: "Uzavření soukromých zpráv v RaidProtectu trvale blokuje soukromé zprávy ze serveru Discord, štít proti spamu a podvodům."
+title: "Zákaz soukromých zpráv mezi členy Discord serveru"
+sidebar_label: Uzavření soukromých zpráv
+description: "Zablokujte soukromé zprávy mezi členy svého Discord serveru a zastavte spam i podvody, aniž byste museli blokaci každých 24 hodin obnovovat."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Funkce **Uzavření soukromých zpráv** v RaidProtectu trvale uzavírá přístup k soukromým zprávám odesílaným ze serveru. Překonává tak omezení samotného Discordu, které toto blokování umožňuje jen na 24 hodin pomocí bezpečnostní akce „Pozastavit přímé zprávy“.
+Škodlivý účet, který vstoupí na váš Discord server, může napsat soukromou zprávu všem vašim členům mimo dohled moderátorů. **Uzavření soukromých zpráv** v RaidProtectu tyto zprávy blokuje. Discord nabízí blokaci nejvýše na 24 hodin, my ji obnovujeme, dokud ji máte zapnutou.
 
-## 🚦 Případy použití a doporučení {#recommendations}
+<DmLockMockup />
 
-- **Servery vystavené spamu nebo obtěžování:** Uzavření soukromých zpráv se zvlášť doporučuje pro veřejné nebo hodně navštěvované komunity, kde je riziko zneužití soukromých zpráv vyšší.
-- **Dočasné události nebo citlivá období:** Při spuštěních, důležitých oznámeních nebo ve chvílích velkého náporu (např. soutěže, akce) zapnutí Uzavření soukromých zpráv předchází pokusům o [phishing](/cs/learn/token-grabber) nebo podvod.
-- **Komunity s mladým publikem:** U serverů s velkým počtem nezletilých může omezení soukromých zpráv posílit bezpečnost a předejít nevhodnému chování.
-- **Nepřetržitá ochrana:** Díky automatizaci nevzniká žádné zranitelné okno kvůli zapomenutému ručnímu obnovení.
+<InBrief>
 
-## ❓ Jak Uzavření soukromých zpráv funguje {#working}
+- <BotIcon name="DmlockWhite" />**K čemu to je:** zabránit spammerům a podvodníkům psát vašim členům soukromé zprávy.
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'Uzavření soukromých zpráv']} /> nebo příkaz `/dmlock`
 
-RaidProtect blokování soukromých zpráv automaticky obnovuje před jeho vypršením, bez zranitelného období.
+</InBrief>
 
-:::info
-Stále je možné posílat a přijímat zprávy od:
-- svých přátel
-- botů
-- týmu
-:::
+## <BotIcon name="Alert" />Kdy soukromé zprávy uzavřít? {#recommendations}
+
+- **Veřejný nebo velmi navštěvovaný server:** čím víc členů, tím větší riziko spamu a obtěžování v soukromých zprávách.
+- **Citlivé období:** spuštění, důležité oznámení, soutěž nebo akce přitahují pokusy o [phishing](/learn/token-grabber) a podvody.
+- **Mladá komunita:** na serveru s mnoha nezletilými pomáhá omezení soukromých zpráv předcházet nevhodnému chování.
+
+## <BotIcon name="DmlockWhite" />Jak to funguje? {#working}
+
+RaidProtect používá bezpečnostní akci Discordu „Pozastavit soukromé zprávy“, omezenou na 24 hodin. Obnoví ji, než vyprší: soukromé zprávy se mezitím nikdy neotevřou, i když na to nikdo nemyslí.
+
+Vaši členové si mohou soukromé zprávy dál vyměňovat s:
+- přáteli;
+- lidmi, se kterými si už psali;
+- boty;
+- týmem.
+
 :::warning
-Komunitní funkce Discordu jsou pro správné fungování Uzavření soukromých zpráv nezbytné. [Podle našeho návodu ověřte, zda je na vašem serveru komunita zapnutá.](../guides/community.md)
+Uzavření soukromých zpráv vyžaduje komunitní funkce Discordu. [Ověřte, že je na vašem serveru zapnutá komunita.](../guides/community.md)
 :::
 
-## 🚩 Nastavení Uzavření soukromých zpráv {#config}
+## <BotIcon name="Settings" />Uzavření soukromých zpráv {#config}
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Ochrana**“.
@@ -47,22 +52,18 @@ Komunitní funkce Discordu jsou pro správné fungování Uzavření soukromých
 
 ### Příkaz /dmlock {#dmlock}
 
-Můžete také použít příkaz: ```/dmlock```
+<Command name="/dmlock" />
 
-Otevře obrazovku „**Nastavení uzavřených soukromých zpráv**“ s přepínačem pro zapnutí nebo vypnutí ochrany. Pokud chybí některý předpoklad (režim Komunita nebo oprávnění „**Spravovat server**“), upozorní vás na to rámeček a tlačítko „**Obnovit**“ vám umožní po nápravě znovu zkontrolovat. Příkaz je vyhrazen členům, kteří mají oprávnění „**Spravovat server**“.
+Příkaz otevře obrazovku „**Nastavení uzavřených soukromých zpráv**“ s přepínačem pro zapnutí nebo vypnutí ochrany. Pokud chybí některý předpoklad (komunita nebo oprávnění „**Spravovat server**“), upozorní vás na to panel. Opravte to a kliknutím na „**Aktualizovat**“ ověřte znovu.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Příkaz /dmlock-info {#info}
+## <BotIcon name="Info" />Upozornění členů příkazem /dmlock-info {#info}
 
-Příkaz `/dmlock-info` umožňuje informovat členy o aktuálním stavu **Uzavření soukromých zpráv** na serveru. Zobrazí srozumitelnou zprávu, která uvádí, zda je omezení **zapnuté** nebo **vypnuté**, spolu s názorným vysvětlením, k čemu slouží.
+<Command name="/dmlock-info" />
 
-**Cíl:**
-- Vysvětlit, proč jsou soukromé zprávy omezené (boj proti spamu, podvodům a phishingu).
-- Omezit zmatek a opakující se dotazy nových členů.
-- Připomenout podmínky, za kterých lze v soukromých zprávách dál komunikovat (přátelé, tým, boti, dřívější kontakty).
+Nový člen, který nemůže poslat soukromou zprávu, se může začít ptát vašeho týmu proč. Tento příkaz mu odpoví: ukáže, zda jsou na serveru soukromé zprávy uzavřené, nebo otevřené, proč (spam, podvody, phishing) a s kým si může stále psát (přátelé, tým, boti, dřívější kontakty).
 
-**Příklad zobrazení**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Zapnuto" default>
@@ -78,29 +79,37 @@ Příkaz `/dmlock-info` umožňuje informovat členy o aktuálním stavu **Uzav
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Osvědčené postupy
+### Osvědčené postupy {#bonnes-pratiques}
 
-- Vyzvěte aktivní členy, aby používali `/dmlock-info` a odpovídali na dotazy nových členů.
-- Zobrazujte ho pravidelně nebo ho připněte v uvítacích kanálech.
-- Spojte ho s pravidly nebo oznámeními a připomínejte tak antispamovou politiku serveru.
+- Vyzvěte aktivní členy, aby používali `/dmlock-info` a odpovídali na dotazy nováčků.
+- Zprávu zobrazujte pravidelně nebo ji připněte v uvítacích kanálech.
+- Přiložte ji k pravidlům nebo oznámením jako připomenutí antispamové politiky serveru.
 
 ## Časté otázky {#faq}
 
-### Kde Uzavření soukromých zpráv zapnu?
+### Jak zabránit členům Discord serveru posílat si soukromé zprávy?
+
+Zapněte Uzavření soukromých zpráv příkazem `/dmlock`. Soukromé zprávy mezi členy, kteří se neznají, jsou zablokované; přátelé, dřívější kontakty, boti a tým mohou psát dál.
+
+### Kde zapnout Uzavření soukromých zpráv?
 
 V `/settings`, na záložce Ochrana, kliknutím na „Upravit“ vedle „Uzavření soukromých zpráv“ a zaškrtnutím „Uzavřít soukromé zprávy serveru“. Příkaz `/dmlock` také otevře vlastní obrazovku.
 
-### Proč Uzavření soukromých zpráv nemohu zapnout?
+### Proč nemohu Uzavření soukromých zpráv zapnout?
 
 Chybí některý předpoklad: na vašem serveru musí být zapnutý režim Komunita Discordu a RaidProtect musí mít oprávnění „Spravovat server“.
 
-### Jak dlouho zůstávají soukromé zprávy uzavřené?
+### Jak dlouho zůstanou soukromé zprávy uzavřené?
 
-Dokud je ochrana zapnutá. Discord omezuje svou bezpečnostní akci na 24 hodin a my ji automaticky obnovujeme, dokud Uzavření soukromých zpráv nevypnete.
+Dokud je ochrana zapnutá. Discord omezuje svou bezpečnostní akci na 24 hodin a my ji automaticky obnovujeme, dokud Uzavření soukromých zpráv nevypnete.
 
-### Mohou si členové stále psát v soukromých zprávách?
+### Mohou si členové stále psát soukromé zprávy?
 
 Ano, pokud jsou přátelé nebo si už dříve psali. Boti a tým mohou soukromé zprávy posílat vždy.
+
+### Dají se soukromé zprávy uzavřít jen během raidu?
+
+Ano, volbou [Zavřít soukromé zprávy](./raid-mode.md#close-dm) v Auto RaidMode. Soukromé zprávy se uzavřou při aktivaci režimu raid a na konci se vrátí k předchozímu nastavení. Platí jen s akcí „**Zablokovat pozvánky**“.
 
 ### Zapíná DISCON Uzavření soukromých zpráv?
 

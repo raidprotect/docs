@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "กรอง[ตามช่วงเวลาหรือประเภท](/docs/features/backup#undo-filters)ได้ด้วย เช่น yesterday 6pm หรือเฉพาะบทบาท",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "บทลงโทษที่ขยับขึ้นอีกขั้น",
+      items: [
+        "[การเพิ่มระดับบทลงโทษ](/docs/features/sanctions#escalation)จะใช้บทลงโทษถัดไปแทนคุณ เช่น เตือน 3 ครั้ง โดน Timeout หนึ่งชั่วโมง แล้วเตือน 5 ครั้ง โดน Timeout หนึ่งวัน",
+        "ตั้งค่า[แต่ละขั้น](/docs/features/sanctions#escalation-steps) ได้แก่ บทลงโทษที่จะนับ จำนวนที่ต้องถึง และสิ่งที่จะเกิดต่อจากนั้น ได้ 3 ขั้น หรือ 10 ขั้นกับ Premium",
+        "Logs ระบุขั้นที่ถึงและบทลงโทษที่นำมาถึงขั้นนั้น",
+        "กฎที่บล็อกลิงก์[ตอนนี้ปล่อย GIF ผ่านแล้ว](/docs/features/automod#links-gifs) ทั้งจาก Tenor, Klipy, Giphy และ Imgur",
+      ],
+    },
   },
 };
 

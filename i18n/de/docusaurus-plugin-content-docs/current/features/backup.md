@@ -1,37 +1,51 @@
 ---
-title: Backups
-description: "Sichern Sie Ihren Discord-Server mit RaidProtect (Kanäle, Rollen, Berechtigungen, Einstellungen, Emojis), stellen Sie ihn nach einem Raid wieder her und machen Sie die Änderungen eines Mitglieds mit wenigen Klicks rückgängig."
+title: "Discord-Server-Backup: erstellen und wiederherstellen"
+sidebar_label: Backups
+description: "Sichern Sie Ihren Discord-Server mit RaidProtect, stellen Sie ihn nach einem Raid wieder her und machen Sie Änderungen eines Mitglieds rückgängig."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Ein Raid, ein gehacktes Team-Konto oder eine Fehlbedienung? Mit `/backup` bringen Sie Ihren Server wieder in den alten Zustand, ohne alles von Hand neu aufzubauen.
+Ein Raid, ein gehacktes Teamkonto oder ein Fehlgriff? Mit dem Backup von RaidProtect setzen Sie Ihren Discord-Server wieder auf den alten Stand, ohne alles von Hand neu zu machen.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Wofür:** Ihre Kanäle, Rollen und deren Berechtigungen nach einem Raid oder einem Fehler zurückholen.
+- <BotIcon name="Time" />**Standard:** Eine automatische Sicherung lässt Sie 2 Tage zurückgehen. Sie startet bei Ihrem ersten `/backup`.
+- <BotIcon name="Settings" />**Wo zu finden:** `/backup` oder <SettingsPath to={['Werkzeuge', 'Backups']} />
+
+</InBrief>
 
 | Ihre Situation | Was zu tun ist |
 | --- | --- |
-| Ein Mitglied hat alles zerstört, oder ein Kanal wurde versehentlich gelöscht | [Rückgängig machen](#undo): Nur die gewählten Änderungen werden zurückgenommen. |
+| Ein Mitglied hat alles kaputt gemacht, oder ein Kanal wurde versehentlich gelöscht | [Rückgängig machen](#undo): Nur die gewählten Änderungen werden zurückgenommen. |
 | Der ganze Server ist betroffen | [Ein Backup wiederherstellen](#restore): Der Server kehrt zum Zustand eines bestimmten Tages zurück. |
 | Sie planen eine große Änderung | [Ein Backup erstellen](#create), bevor Sie anfangen. |
 
-## ❓ Wie funktioniert das? {#working}
+## <BotIcon name="Info" />Wie funktioniert das? {#working}
 
-RaidProtect hält zwei Dinge für Sie fest:
+RaidProtect bewahrt zwei Dinge für Sie auf:
 
-- **Den Zustand des Servers** von vor 2 Tagen: Das ist das [automatische Backup](#automatic). Es startet mit Ihrem ersten `/backup`.
-- **Jede Änderung seitdem**, mit Urheber und Datum: Damit können Sie [rückgängig machen](#undo). Sie müssen nichts aktivieren.
+- **Den Zustand des Servers** von vor 2 Tagen: Das ist die [automatische Sicherung](#automatic). Sie startet bei Ihrem ersten `/backup`.
+- **Jede Änderung seitdem**, mit Urheber und Datum: Dadurch können Sie [rückgängig machen](#undo). Nichts zu aktivieren.
 
-Dazu kommen Ihre eigenen Backups. RaidProtect stellt nie von selbst etwas wieder her: Eine **Vorschau** zeigt, was sich ändern wird, und nichts passiert, bevor Sie bestätigt haben.
+Sie können eigene Backups hinzufügen. RaidProtect stellt nie von selbst etwas wieder her: Eine **Vorschau** zeigt, was sich ändern wird, und nichts bewegt sich, bis Sie bestätigt haben.
 
-Alles läuft über `/backup` oder über `/settings` > Werkzeuge > Backups. Klicken Sie auf die Schaltflächen, um es auszuprobieren:
+<Command name="/backup" />
+
+Alles läuft über diesen Befehl. Klicken Sie auf die Schaltflächen, um es auszuprobieren:
 
 <Settings start="backup" />
 
-## 💾 Ein Backup erstellen {#create}
+## <BotIcon name="Backup" />Ein Backup erstellen {#create}
 
 1. Klicken Sie in `/backup` auf „**Erstellen**“.
 2. Geben Sie ihm einen Namen und senden Sie ab.
 
-Es bleibt erhalten, bis Sie es löschen. Sie haben Anspruch auf **1 Backup**, oder auf **5** mit <PremiumTag />
+Es wird aufbewahrt, bis Sie es löschen. Sie haben Anspruch auf **1 Backup**, oder auf **5** mit <PremiumTag />.
 
 | Gesichert | Nicht gesichert |
 | --- | --- |
@@ -44,11 +58,11 @@ Es bleibt erhalten, bis Sie es löschen. Sie haben Anspruch auf **1 Backup**, od
 
 Klicken Sie auf „**Öffnen**“, um zu sehen, was ein Backup enthält und was sich seitdem auf dem Server geändert hat. Über das Menü „**…**“ benennen Sie es um oder löschen es.
 
-## 🕒 Das automatische Backup {#automatic}
+## <BotIcon name="Time" />Die automatische Sicherung {#automatic}
 
 Es gibt eines pro Server. Es rückt jeden Tag weiter, damit Sie immer einen aktuellen Zustand zur Hand haben, auch wenn Sie nie ein Backup erstellt haben.
 
-**Öffnen Sie `/backup` jetzt einmal**: Damit startet es.
+**Öffnen Sie `/backup` gleich einmal**: Dadurch startet sie.
 
 | | Ohne Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect liest Ihren Server, direkt nachdem `/backup` zum ersten Mal geöffne
 
 </details>
 
-## ⏪ Rückgängig machen {#undo}
+## <BotIcon name="Rollback" />Rückgängig machen {#undo}
 
 Beim Rückgängigmachen werden **nur die Änderungen zurückgenommen, die Sie auswählen**. Der Rest des Servers bleibt unberührt.
 
@@ -87,7 +101,7 @@ Alles, was es seitdem geändert hat, ist bereits angehakt: Sie müssen nur noch 
 
 ### Die Filter {#undo-filters}
 
-Die drei Filter lassen sich kombinieren. Für einen genauen Zeitraum klicken Sie auf „**Daten wählen…**“ und schreiben ganz einfach `14.12.2026 18:00`, `gestern 18 Uhr` oder `vor 3 Stunden`.
+Die drei Filter lassen sich kombinieren. Für einen genauen Zeitraum klicken Sie auf „**Daten wählen…**“ und schreiben zum Beispiel `14.12.2026 18:00`, `gestern 18 Uhr` oder `vor 3 Stunden`.
 
 Ein Rückgängigmachen nimmt **höchstens 500 Änderungen** zurück. Darüber hinaus starten Sie ein zweites oder [stellen ein Backup wieder her](#restore).
 
@@ -102,17 +116,17 @@ Ein Rückgängigmachen nimmt **höchstens 500 Änderungen** zurück. Darüber hi
 | Hinzugefügte Bots, Einladungen, Threads und AutoMod-Regeln | |
 
 :::warning
-Ein neu erstellter Kanal kommt **ohne seine Nachrichten** zurück. Ein neu erstellter Webhook bekommt eine neue Adresse: Ersetzen Sie die alte überall, wo Sie sie verwendet haben.
+Ein neu erstellter Kanal kommt **ohne seine Nachrichten** zurück. Ein neu erstellter Webhook ändert seine Adresse: Ersetzen Sie die alte überall, wo Sie sie verwendet haben.
 :::
 
 <details>
 <summary>Eine angehakte Änderung fehlt in der Vorschau?</summary>
 
-Die Vorschau sagt, wie viele Änderungen ausgelassen werden und warum:
+Die Vorschau nennt, wie viele Änderungen ausgelassen werden und warum:
 
-- Der Server ist bereits wie vorher.
-- Der geänderte Kanal oder die geänderte Rolle existiert nicht mehr: Haken Sie auch ihr Löschen an, um sie zurückzuholen.
-- Die Rolle steht über der Rolle von RaidProtect: Schieben Sie die Rolle von RaidProtect nach oben und klicken Sie dann auf „**Aktualisieren**“.
+- Der Server ist schon wie zuvor;
+- der geänderte Kanal oder die geänderte Rolle existiert nicht mehr: Haken Sie auch ihre Löschung an, um sie zurückzuholen;
+- die Rolle steht über der von RaidProtect: Schieben Sie die Rolle von RaidProtect nach oben und klicken Sie dann auf „**Aktualisieren**“;
 - Es fehlen Informationen, um sie rückgängig zu machen.
 
 </details>
@@ -120,11 +134,11 @@ Die Vorschau sagt, wie viele Änderungen ausgelassen werden und warum:
 <details>
 <summary>Die Liste der Änderungen ist leer?</summary>
 
-RaidProtect liest die Änderungen aus dem Audit-Log von Discord: Es braucht dafür die Berechtigung „**Audit-Log anzeigen**“. Sie müssen die [Logs](./logs.md) nicht aktivieren.
+RaidProtect liest die Änderungen im Aktionsprotokoll von Discord: Es braucht die Berechtigung „**Server-Logs ansehen**“. Sie müssen die [Logs](./logs.md) nicht aktivieren.
 
 </details>
 
-## ♻️ Ein Backup wiederherstellen {#restore}
+## <BotIcon name="Refresh" />Ein Backup wiederherstellen {#restore}
 
 1. Klicken Sie in `/backup` neben einem Backup auf „**Öffnen**“ und dann auf „**Wiederherstellen**“.
 2. Wählen Sie einen [Modus](#modes).
@@ -136,11 +150,11 @@ RaidProtect liest die Änderungen aus dem Audit-Log von Discord: Es braucht daf�
 
 | Modus | Erstellt Fehlendes neu | Setzt Geändertes zurück | Löscht Neues |
 | --- | :---: | :---: | :---: |
-| **Fehlendes neu erstellen** | ✅ | ❌ | ❌ |
-| **Neu erstellen und angleichen** | ✅ | ✅ | ❌ |
-| **Server ersetzen** | ✅ | ✅ | ✅ |
+| **Fehlendes neu erstellen** | Ja | Nein | Nein |
+| **Neu erstellen und zurücksetzen** | Ja | Ja | Nein |
+| **Server ersetzen** | Ja | Ja | Ja |
 
-Im Zweifel bleiben Sie bei „**Neu erstellen und angleichen**“: Es wird nichts gelöscht.
+Im Zweifel behalten Sie „**Neu erstellen und zurücksetzen**“: Nichts wird gelöscht.
 
 :::danger
 „**Server ersetzen**“ lässt sich nicht rückgängig machen. Ein gelöschter Kanal verliert seine Nachrichten, und eine gelöschte Rolle wird ihren Mitgliedern entzogen. RaidProtect bittet Sie deshalb, vor dem Start den Namen des Servers abzutippen.
@@ -158,7 +172,7 @@ In der Vorschau können Sie im Menü „**Elemente**“ nur bestimmte Rollen, Ka
 | Die Rolle steht über der Rolle von RaidProtect | Schieben Sie die Rolle von RaidProtect nach oben und klicken Sie dann auf „**Aktualisieren**“. |
 | Die Rolle steht über Ihrer | Fragen Sie den Inhaber oder ein Mitglied, das weiter oben steht. |
 | RaidProtect hat die Berechtigung nicht, die es zurückgeben soll | Geben Sie sie der Rolle von RaidProtect. |
-| Ein Kanal legt „**Berechtigungen verwalten**“ fest | Geben Sie RaidProtect die Berechtigung „**Administrator**“: Discord verlangt es. |
+| Ein Kanal stellt „**Berechtigungen verwalten**“ ein | Geben Sie RaidProtect die Berechtigung „**Administrator**“: Discord verlangt das. |
 | Es ist die Rolle eines Bots oder der Boosts | Nichts: Nur Discord kann sie neu erstellen. |
 
 RaidProtect löscht nie seine eigenen Rollen, auch nicht den Regelkanal und den Updates-Kanal eines Community-Servers.
@@ -168,7 +182,7 @@ RaidProtect löscht nie seine eigenen Rollen, auch nicht den Regelkanal und den 
 <details>
 <summary>Die Vorschau spricht von gefährlichen Berechtigungen?</summary>
 
-Eine Rolle bekommt sensible Berechtigungen, manchmal sogar **alle Mitglieder des Servers** (@everyone). Fahren Sie nur fort, wenn Sie wissen, woher sie kommen.
+Eine Rolle bekommt sensible Berechtigungen, manchmal sogar **alle Mitglieder des Servers** (`@everyone`). Fahren Sie nur fort, wenn Sie wissen, woher sie kommen.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect kopiert keine Bilder. Sie kommen zurück, solange Discord die Origin
 
 </details>
 
-## ⏳ Während des Vorgangs {#progress}
+## <BotIcon name="Activity" />Während des Vorgangs {#progress}
 
-RaidProtect führt die Änderungen eine nach der anderen aus. Sie können die Nachricht schließen: Alles läuft weiter, und die Zusammenfassung erscheint in den [Logs von RaidProtect](./moderation.mdx#logs). Sie können auch abbrechen, aber was schon erledigt ist, bleibt.
+RaidProtect führt die Änderungen eine nach der anderen aus. Sie können die Nachricht schließen: Alles läuft weiter, und die Zusammenfassung kommt in die [Logs von RaidProtect](./moderation.mdx#logs). Sie können auch abbrechen, aber was schon erledigt ist, bleibt.
 
 <details>
 <summary>Warum startet es nicht sofort?</summary>
 
-Pro Server läuft nur ein Vorgang gleichzeitig, und eine Warteschlange wird von allen Servern geteilt. Ein Server, der in einer Stunde schon viele Änderungen gemacht hat, wartet ebenfalls ein wenig: Der Bildschirm nennt die Startzeit, und alles beginnt ohne Ihr Zutun. [Premium](/de/premium)-Server werden vorgezogen und sind schneller.
+Pro Server läuft jeweils nur ein Vorgang, und eine Warteschlange wird von allen Servern geteilt. Ein Server, der in einer Stunde schon viele Änderungen gemacht hat, wartet ebenfalls etwas: Der Bildschirm nennt die Startzeit, und alles startet ohne Ihr Zutun. [Premium](/premium)-Server werden vorgezogen und sind schneller.
 
 </details>
 
 <details>
 <summary>Im Ergebnis stehen Fehlschläge?</summary>
 
-Das Ergebnis nennt den Grund für jeden Fehlschlag. Beheben Sie, was blockiert, und starten Sie die Vorschau erneut: Sie zeigt nur, was noch zu tun bleibt.
+Das Ergebnis nennt den Grund jedes Fehlschlags. Beheben Sie, was blockiert, und starten Sie dann die Vorschau erneut: Sie zeigt nur, was noch zu tun ist.
 
 </details>
 
 ### Ihre RaidProtect-Einstellungen folgen {#rewire}
 
-Ein Log-Kanal oder eine Jail-Rolle wurde gelöscht und neu erstellt? RaidProtect verwendet die neue Version, ohne dass Sie etwas einstellen müssen. Einzige Ausnahme: Wenn der Kanal des [Captchas](./captcha.md) verschwunden war, aktivieren Sie das Captcha in `/settings` erneut.
+Ein gelöschter und neu erstellter Log-Kanal oder eine Jail-Rolle? RaidProtect nutzt die neue Version, ohne dass Sie etwas einstellen müssen. Einzige Ausnahme: Ist der Kanal des [Captchas](./captcha.md) verschwunden, aktivieren Sie das Captcha in `/settings` erneut.
 
-## 🔐 Wer kann wiederherstellen? {#access}
+## <BotIcon name="Key" />Wer darf wiederherstellen? {#access}
 
 Standardmäßig kann **nur der Inhaber des Servers** wiederherstellen, rückgängig machen oder ein Backup löschen. Er kann es in `/backup` > „**Wer wiederherstellen kann**“ für alle Administratoren freigeben.
 
@@ -211,6 +225,28 @@ Administratoren können immer ein Backup erstellen und die Liste der Änderungen
 Ein gehacktes Administrator-Konto könnte den ganzen Server ersetzen. Öffnen Sie die Wiederherstellung nur, wenn Sie jedem Administrator vertrauen.
 :::
 
-## 📜 Verlauf {#history}
+## <BotIcon name="AuditLogs" />Verlauf {#history}
 
-Die Schaltfläche „**Verlauf**“ in `/backup` zeigt die letzten 10 Wiederherstellungen und Rückgängigmachungen: wer, wann und das Ergebnis. Die [Logs des Servers](./logs.md) halten außerdem jedes erstellte oder gelöschte Backup fest.
+Die Schaltfläche „**Verlauf**“ in `/backup` zeigt die 10 letzten Wiederherstellungen und Rücknahmen: wer, wann und das Ergebnis. Die [Logs des Servers](./logs.md) halten auch jedes erstellte oder gelöschte Backup fest.
+
+## Häufig gestellte Fragen {#faq}
+
+### Wie stelle ich einen gelöschten Discord-Kanal wieder her?
+
+Geben Sie `/backup` ein und öffnen Sie die „**Automatische Sicherung**“. Klicken Sie auf „**Änderungen ansehen**“, haken Sie die Löschung des Kanals an, prüfen Sie die Vorschau und klicken Sie dann auf „**Rückgängig machen**“. Der Kanal wird mit seinen Berechtigungen neu erstellt, aber ohne seine Nachrichten. Sie können 2 Tage zurückgehen, 30 mit [Premium](/premium). Standardmäßig kann [nur der Serverinhaber](#access) das tun.
+
+### Kann man die Nachrichten eines gelöschten Discord-Kanals wiederherstellen?
+
+Nein. Ein Backup enthält die Kanäle, Rollen, Berechtigungen und Einstellungen des Servers, nie die Nachrichten. Ein neu erstellter Kanal kommt leer zurück.
+
+### Wie erstelle ich ein Backup meines Discord-Servers?
+
+Geben Sie `/backup` ein, klicken Sie auf „**Erstellen**“, geben Sie dem Backup einen Namen und senden Sie ab. Es wird aufbewahrt, bis Sie es löschen. Zusätzlich aktualisiert RaidProtect jeden Tag eine automatische Sicherung, sobald Sie `/backup` einmal geöffnet haben.
+
+### Was tun, wenn ein Teamkonto gehackt wurde?
+
+Entziehen Sie dem Mitglied zuerst seine Berechtigungen oder bannen Sie es. Öffnen Sie dann in `/backup` die „**Automatische Sicherung**“ und filtern Sie die Änderungen auf dieses Mitglied: So können Sie [alles rückgängig machen, was es geändert hat](#undo-member), ohne den Rest des Servers anzufassen.
+
+### Ist das Server-Backup kostenlos?
+
+Ja. Sie haben Anspruch auf 1 selbst erstelltes Backup, zusätzlich zur automatischen Sicherung, die 2 Tage zurückreicht. Mit [Premium](/premium) erhalten Sie 5 Backups und 30 Tage, und Ihre Vorgänge werden in der Warteschlange vorgezogen.

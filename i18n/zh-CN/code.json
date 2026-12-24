@@ -9220,7 +9220,7 @@
     "message": "要提及的身份组"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "拦截包含链接的消息，指向您允许的域名的链接除外。选择器中的 GIF 也算作链接：允许 `tenor.com` 即可放行 GIF。"
+    "message": "拦截包含链接的消息，指向您允许的域名和已勾选 GIF 网站的链接除外。"
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord 会拒绝任何包含链接的消息，指向您允许的域名的链接除外。这是消息的“链接”规则。"
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "昨天 18 点"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 周"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 周"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 周"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 个月"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 个月"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 个月"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 个月"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 年"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 小时"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 天"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 个档位"
+  },
+  "mockup.v2.policies.name": {
+    "message": "管理策略"
+  },
+  "mockup.v2.policies.description": {
+    "message": "当成员的处罚累积时，RaidProtect 会怎么做。"
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "处罚升级"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "团队、RaidProtect 和 AutoMod 的处罚都会计数，档位自身执行的处罚不计数。"
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "计数时限"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "超过此期限的处罚不再计数。已解除的处罚也不计数。"
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "档位"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "每个档位只生效一次，即成员的处罚数达到该档位设定的数量时。超出之后，由下一个档位接手。"
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "以下是 RaidProtect 建议的档位，可修改或移除。处罚升级停用期间，这些档位不会生效。"
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "添加档位"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "修改或移除档位"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "当成员在计数时限内达到此处罚次数时，RaidProtect 会对其执行该档位的处罚，且只执行一次。若同时达到多个档位，只执行最重的一个。"
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "要计数的处罚类型，可来自团队、RaidProtect 或 AutoMod。"
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "成员需收到多少次此类处罚才会达到该档位。"
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "达到档位时 RaidProtect 执行的处罚，若有时长，还包括其时长。"
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "只有在此时长内收到的处罚才会计数。"
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "沿用服务器的设置（1 个月）"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "最长 1 小时。超过后，超时按禁言计数。"
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "以及超过 1 小时 的超时，它们改由禁言身份组执行。"
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "保存"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "修改档位"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "计数的处罚"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "处罚次数"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "执行的处罚"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "处罚时长"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "移除"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "超过 1 小时 后，改由禁言身份组执行"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "允许的 GIF 和图片网站"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "在 Discord 中选取的 GIF 是指向这些网站之一的链接：取消勾选后，该网站的 GIF 会被拦截。"
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "无：GIF 会被拦截"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "邀请已关闭，同一波的账号会被踢出。如需停用，请使用命令"
+  },
+  "featureCard.experiment": {
+    "message": "实验性功能"
+  },
+  "featureCard.cta": {
+    "message": "查看功能"
+  },
+  "faq.expandAll": {
+    "message": "全部展开"
+  },
+  "command.permission": {
+    "message": "所需权限："
+  },
+  "command.open": {
+    "message": "点击查看详情"
+  },
+  "sanctionColors.permanent": {
+    "message": "永久"
+  },
+  "sanctionColors.temporary": {
+    "message": "临时"
+  },
+  "sanctionColors.oneOff": {
+    "message": "一次性"
+  },
+  "sanctionColors.lifted": {
+    "message": "已撤销的处罚"
+  },
+  "sanctionColors.mass": {
+    "message": "批量操作"
+  },
+  "inBrief.title": {
+    "message": "简介"
+  },
+  "mockup.v2.native.description": {
+    "message": "三个由 Discord 自己在消息发送前应用的过滤器，通过 RaidProtect 设置。Discord 每个服务器每种过滤器只保留一个。"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "欢迎 {user.mention} 来到 **{server.name}**！ 🎉"
   }
 }

@@ -1,92 +1,98 @@
 ---
-title: Rapoarte
-description: "Sistemul de raportare din RaidProtect permite comunității tale să semnaleze conținutul și membrii suspecți, cu o gestionare clară pentru moderatorii tăi."
+title: "Raportare pe Discord: lasă membrii să alerteze"
+sidebar_label: Rapoarte
+description: "Lasă-ți membrii să raporteze un mesaj sau un profil pe serverul tău Discord. Moderatorii primesc o alertă și o tratează dintr-un singur canal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Moderatorii tăi nu pot citi mereu toate canalele serverului tău Discord, dar membrii văd problemele trecând. Cu **raportarea** RaidProtect, ei alertează echipa despre un mesaj sau un membru suspect, cu un clic dreapta, un buton sau comanda `/report`. Fiecare alertă ajunge într-un canal unde moderatorii o pot trata și sancționa.
 
 <ReportsMockup />
 
-Sistemul de raportare din RaidProtect permite comunității tale să semnaleze în câteva clicuri orice mesaj sau membru suspect către moderatorii tăi, printr-un clic dreapta, un buton dedicat sau comanda `/report`. Se configurează pentru a optimiza tratarea rapoartelor de către echipa ta.
+<InBrief>
 
-## ❓ Cum funcționează rapoartele? {#working}
-Membrii pot raporta un conținut prin 4 metode principale.
+- <BotIcon name="Report" />**La ce folosește:** să primești într-un singur loc tot ce membrii tăi consideră suspect.
+- <BotIcon name="ChannelText" />**Implicit:** alertele ajung în canalul tău general de loguri și menționează `@here`.
+- <BotIcon name="Settings" />**Unde se setează:** <SettingsPath to={['Moderare', 'Rapoarte']} />
 
-1. **Clic dreapta pe un mesaj**
-Un membru poate face clic dreapta pe un mesaj despre care crede că încalcă regulamentul, poate selecta **`Aplicații`**, apoi poate apăsa pe **`Raportează mesajul`**. Se deschide o fereastră în care precizează motivul raportului.
+</InBrief>
 
-2. **Clic dreapta pe un profil**
-La fel, un membru poate face clic dreapta pe un profil pe care îl consideră problematic, poate alege **`Aplicații`**, apoi poate apăsa pe **`Raportează utilizatorul`**. Se deschide atunci o fereastră în care poate preciza ce raportează (poza de profil, numele de utilizator, bio, activitatea în canalele vocale, activitatea în mesajele private) și motivul. Fereastra oferă și „**Mesaje pe server**”: firul raportului preia atunci ultimele mesaje din canal, **inclusiv mesajele șterse** (marcate ca șterse, cu membrul raportat îngroșat), în intervalul [mesajelor din memorie](./logs.md#cache) (30 de minute, 24 de ore cu Premium).
+## <BotIcon name="Report" />Cum raportezi un mesaj sau un membru? {#working}
 
-3. **Buton pe un panou de informare**
-Dacă funcția „Raportare” este activată pe un [panou de informare (`/display public`)](./display.mdx), un buton „**Raportează un membru**” este disponibil direct sub panou, permițând membrilor să raporteze rapid un utilizator.
+După ce rapoartele sunt [activate](#config), membrii tăi au 4 metode. După clic dreapta sau comandă, se deschide o fereastră pentru a preciza motivul.
 
-4. **Comanda slash**
-Membrii pot raporta un utilizator și prin comanda **`/report`**, în orice canal al serverului.
+1. **Clic dreapta pe un mesaj:** alege „**Aplicații**”, apoi „**Raportează mesajul**”.
+2. **Clic dreapta pe un profil:** alege „**Aplicații**”, apoi „**Raportează utilizatorul**”.
+3. **Butonul unui panou de informare:** dacă funcția „Raportare” este activată pe un [panou `/display public`](./display.mdx), un buton „**Raportează un membru**” apare chiar sub panou.
+4. **Comanda `/report`:** se folosește în orice canal al serverului.
 
-Folosește comanda: ```/report (member)```
+<Command name="/report (member)" />
 
-Înlocuiește `(member)` cu utilizatorul dorit. Motivul se introduce apoi într-o fereastră, ca la clic dreapta pe un profil.
+Înlocuiește `(member)` cu utilizatorul dorit.
+
+### Ce poate raporta membrul {#content}
+
+Pentru un membru, raportat cu clic dreapta pe profil sau cu `/report`, fereastra întreabă și ce anume este problematic: poza de profil, numele de utilizator, bio, activitatea în canalele vocale sau activitatea în mesajele private.
+
+Propune și „**Mesaje pe server**”. Firul raportului preia atunci ultimele mesaje din canal, **inclusiv mesajele șterse**: ele sunt marcate ca șterse, iar membrul raportat apare cu litere aldine. RaidProtect merge înapoi atât cât permit [mesajele din memorie](./logs.md#cache): 30 de minute sau 24 de ore pe un server <PremiumTag />.
 
 :::info
-Activarea rapoartelor activează și [memorarea în cache a mesajelor](./moderation.mdx#snipe): RaidProtect păstrează mesajele în memorie 30 de minute (24 de ore cu [Premium](/ro/premium)) pentru a atașa conținutul raportat la alertă.
+Activarea rapoartelor activează și [păstrarea mesajelor în memorie](./moderation.mdx#snipe): ea permite atașarea conținutului raportat la alertă.
 :::
 
-## 🚩 Configurarea rapoartelor {#config}
-
-Rapoartele ajung într-un **canal de rapoarte**. Dacă nu alegi unul, ele sunt trimise în canalul tău general de loguri. Toate setările se găsesc pe același ecran:
+## <BotIcon name="Settings" />Configurarea rapoartelor {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Moderare**”.
 3. Apasă pe „**Configurează**” lângă „**Rapoarte**”.
 4. Apasă pe „**Activează**” în dreapta titlului ecranului pentru a porni sistemul de raportare.
 
+Toate setările de mai jos se află pe acest ecran.
+
 <Settings start="reports" />
 
 ### Configurează canalul {#config-channel}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă pe „**Configurează**” lângă „**Rapoarte**”.
-4. Apasă pe „**Modifică**” lângă „**Primirea rapoartelor**”.
-5. În fereastră, selectează canalul dorit (_ex.: #rapoarte sau #reports_) sau bifează „**Creează un canal pentru mine**” pentru ca RaidProtect să creeze un canal privat `rapoarte`.
+<SettingsPath to={['Moderare', 'Rapoarte', 'Primirea rapoartelor']} />
+
+Apasă pe „**Modifică**”, apoi selectează canalul dorit (_ex.: #rapoarte sau #reports_). Poți bifa și „**Creează un canal pentru mine**” ca RaidProtect să creeze un canal privat `rapoarte`.
 
 Dacă nu selectezi niciun canal sau selectezi canalul de loguri, rapoartele urmează canalul tău general de loguri.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Canalul trebuie rezervat moderatorilor și administratorilor pentru a asigura o gestionare corectă a rapoartelor.
+:::
+
 ### Configurează rolul de notificare {#config-role}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă pe „**Configurează**” lângă „**Rapoarte**”.
-4. Apasă pe „**Modifică**” lângă „**Rol de notificare**”.
-5. În fereastră, selectează rolul dorit (_ex.: @Moderator sau @Notificări rapoarte_) sau bifează o „**Altă mențiune**”: `@everyone`, `@here` sau „**Creează un rol pentru mine**” (RaidProtect creează rolul `Raport nou`).
+<SettingsPath to={['Moderare', 'Rapoarte', 'Rol de notificare']} />
+
+Apasă pe „**Modifică**”, apoi selectează rolul de menționat (_ex.: @Moderator sau @Notifs reports_) sau bifează o „**Altă mențiune**”: `@everyone`, `@here` sau „**Creează un rol pentru mine**” (RaidProtect creează rolul `Raport nou`).
 
 Fără un rol configurat, se menționează `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Canalul trebuie rezervat moderatorilor și administratorilor pentru a asigura o gestionare corectă a rapoartelor.
-:::
-
 ### Gruparea rapoartelor {#group}
 
-Comutatorul „**Grupare**” stabilește cum sunt prezentate mai multe rapoarte care vizează același membru:
+<SettingsPath to={['Moderare', 'Rapoarte', 'Grupare']} />
 
-- **Activat** *(implicit)*: rapoartele care vizează același membru sunt grupate într-o singură alertă.
-- **Dezactivat**: fiecare raport creează propria alertă separată.
+Când mai multe rapoarte vizează același membru, le poți primi împreună sau separat. Apasă pe „**Activează**” sau „**Dezactivează**”:
 
-Apasă pe „**Activează**” sau „**Dezactivează**” lângă „**Grupare**” în ecranul Rapoarte.
+- **Activat** *(implicit)*: sunt grupate într-o singură alertă. Rapoartele următoare se adaugă la ea, de exemplu „**3 mesaje & 1 profil raportate de 2 utilizatori**”.
+- **Dezactivat**: fiecare raport creează propria alertă.
 
 <a id="config-notify"></a>
 
 ### Notificarea raportorului {#notify}
 
-Butonul „**Modifică**” de lângă „**Notificarea raportorului**” deschide o fereastră în care alegi ce primește în mesaj privat membrul care a făcut raportul, după ce raportul este tratat:
+<SettingsPath to={['Moderare', 'Rapoarte', 'Notificarea raportorului']} />
+
+Apasă pe „**Modifică**” pentru a alege ce primește în mesaj privat membrul care a făcut raportul, după ce raportul a fost tratat:
 
 | Nivel | Efect |
 |---|---|
@@ -103,72 +109,74 @@ Raportorul primește un singur mesaj pe raport, chiar dacă raportul a fost grup
 
 ### Rol de încredere <span className="badge-premium">Premium</span> {#trusted-role}
 
-„**Rolul de încredere**” permite celor mai demni de încredere membri ai tăi să acționeze imediat în caz de urgență: când un membru care are acest rol face un raport, poate bifa opțiunea „**Acțiune preventivă**” pentru a aplica utilizatorului raportat un **timeout preventiv de 24 de ore**, până când un moderator tratează raportul.
+<SettingsPath to={['Moderare', 'Rapoarte', 'Rol de încredere']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă pe „**Configurează**” lângă „**Rapoarte**”.
-4. Apasă pe „**Modifică**” lângă „**Rol de încredere**”.
-5. În fereastră, selectează rolul sau bifează „**Creează un rol pentru mine**” (RaidProtect creează rolul `Raportor de încredere`). Lasă câmpul gol pentru a dezactiva rolul de încredere.
+<PremiumCard only compact>
+
+„**Rolul de încredere**” le permite membrilor tăi cei mai de încredere să acționeze imediat în caz de urgență. Când un membru cu acest rol face un raport, poate bifa „**Acțiune preventivă**”: utilizatorul raportat primește un **timeout preventiv de 24 de ore**, până când un moderator tratează raportul.
+
+Apasă pe „**Modifică**”, apoi selectează rolul sau bifează „**Creează un rol pentru mine**” (RaidProtect creează rolul `Raportor de încredere`). Lasă câmpul gol pentru a dezactiva rolul de încredere.
 
 Cum funcționează timeout-ul preventiv:
 
-- Timeout-ul preventiv este **silențios**: utilizatorul raportat nu primește mesaj privat cât timp un moderator nu a confirmat sancțiunea.
+- Este **silențios**: utilizatorul raportat nu primește mesaj privat până când un moderator nu confirmă sancțiunea.
 - Motivul lui este „**Sancțiune preventivă:**” urmat de motivul raportului.
 - Dacă raportul vizează un mesaj, acesta este șters.
 - Alerta este marcată ca urgentă: mențiunea este precedată de „**🛑 Raport urgent**”.
 - Sancțiunea este legată de raport: moderatorul care îl tratează o poate confirma sau anula.
 
-:::info
-Această funcție este rezervată serverelor [**Premium**](/ro/premium).
-:::
+</PremiumCard>
 
 ### Reputația raportorilor {#bad-reporters}
 
-Butonul „**Modifică**” de lângă „**Raportori abuzivi**” deschide fereastra „**Reputația raportorilor**”, care permite să acționezi asupra membrilor ale căror rapoarte sunt refuzate în mod repetat:
+<SettingsPath to={['Moderare', 'Rapoarte', 'Raportori abuzivi']} />
 
-- **Prag**: numărul de rapoarte refuzate înainte de acțiune (3, 5, 6, 10 sau 15; „**Dezactivat**” implicit).
-- **Fereastră**: perioada de calcul (7, 14, 30, 60 sau 90 de zile; 30 de zile implicit).
-- **Acțiune** odată ce pragul este atins:
-  - „**Notifică moderatorii**” *(implicit)*: se trimite o alertă cu butonul „**Blochează rapoartele**” și un buton de sancțiune (ex.: „**Avertizează raportorul**”).
-  - „**Blochează automat**”: membrul nu mai poate trimite rapoarte.
-  - „**Sancționează automat**”: se aplică sancțiunea configurată.
-  - „**Blochează și sancționează**”: combină cele două acțiuni anterioare.
-- **Sancțiune**: sancțiunea aplicată raportorului abuziv (Avertisment implicit, Timeout, Mute, Excludere sau Ban).
+Unii membri raportează pe nedrept, din nou și din nou. Apasă pe „**Modifică**” pentru a deschide fereastra „**Reputația raportorilor**” și a decide ce se întâmplă când prea multe dintre rapoartele lor sunt refuzate:
+
+| Setare | Rol | Valori | Implicit |
+|---|---|---|---|
+| **Prag** | Numărul de rapoarte refuzate înainte de acțiune | 3, 5, 6, 10 sau 15 | „**Dezactivat**” |
+| **Fereastră** | Perioada de calcul | 7, 14, 30, 60 sau 90 de zile | 30 de zile |
+| **Acțiune** | Ce se întâmplă după atingerea pragului | Vezi mai jos | „**Notifică moderatorii**” |
+| **Sancțiune** | Sancțiunea aplicată raportorului abuziv | Avertisment, Timeout, Expulzare sau Ban | Avertisment |
+
+Acțiunile posibile:
+
+- „**Notifică moderatorii**”: se trimite o alertă cu butonul „**Blochează rapoartele**” și un buton de sancțiune (ex.: „**Avertizează raportorul**”).
+- „**Blochează automat**”: membrul nu mai poate trimite rapoarte.
+- „**Sancționează automat**”: se aplică sancțiunea configurată.
+- „**Blochează și sancționează**”: combină cele două acțiuni de mai sus.
 
 <SettingsModal name="reportBad" />
 
+Poți și tu să blochezi oricând un membru din rapoarte cu [comanda `/block`](./utilities.mdx#block).
+
 :::info
-Fără un [rol Mute](./sanctions.mdx#mute) configurat, sancțiunea Mute se transformă într-un timeout.
+Dacă serverul tău are un [rol Mute](./sanctions.mdx#mute), un timeout mai lung decât [pragul Mute](./sanctions.mdx#mute-threshold) trece prin acest rol.
 :::
 
-:::tip
-Poți bloca manual un membru de la rapoarte oricând cu [comanda `/block`](./utilities.mdx#block).
-:::
-
-## Gestionează rapoartele {#manage}
+## <BotIcon name="Sanctions" />Tratează rapoartele {#manage}
 
 Fiecare raport ajunge în canalul configurat sub forma unei alerte cu mai multe acțiuni:
 
-- **🙋 Preia:** Apasă pe „**Preia**” pentru a le arăta celorlalți moderatori că te ocupi de acest raport. Butonul devine atunci „**Preluat**”.
-
-- **✅ Rezolvat:** Dacă raportul este valid, dar nu este nevoie de nicio sancțiune (situație rezolvată altfel: atenționare, mesaj șters de autorul lui...), apasă pe „**Rezolvat**”. Raportul este marcat ca acceptat, fără a sancționa utilizatorul raportat. Pentru a sancționa, folosește mai bine meniul „**Sancționează acest membru…**” de mai jos.
-
-- **❌ Refuză:** Dacă raportul nu este legitim, apasă pe „**Refuză**”. Refuzurile sunt numărate pentru [reputația raportorilor](#bad-reporters).
-
-- **⚖️ Sancționează:** Meniul „**Sancționează acest membru…**”, disponibil după preluarea raportului, permite să aplici direct o sancțiune utilizatorului raportat, fără a părăsi canalul de rapoarte.
-
-Când [gruparea](#group) este activată, rapoartele următoare care vizează același membru se adaugă la alerta existentă (de exemplu „**3 mesaje & 1 profil raportat de 2 utilizatori**”) în loc să creeze una nouă.
+- „**Preia**” le arată celorlalți moderatori că te ocupi de acest raport. Butonul devine apoi „**Preluat**”.
+- „**Sancționează acest membru…**” este un meniu, disponibil după preluarea raportului. Aplică direct o sancțiune utilizatorului raportat, fără să părăsești canalul de rapoarte.
+- „**Rezolvat**” marchează raportul ca acceptat, fără a sancționa utilizatorul raportat. Folosește-l dacă raportul este valid, dar situația este deja rezolvată: avertisment verbal, mesaj șters de autorul lui…
+- „**Refuză**” înlătură un raport nelegitim. Refuzurile contează pentru [reputația raportorilor](#bad-reporters).
 
 :::note
-Asigură-te că moderatorii tăi sunt bine instruiți în folosirea acestei funcții și încurajează-ți membrii activi să o folosească responsabil!
+Asigură-te că moderatorii tăi știu să folosească aceste acțiuni și încurajează-ți membrii activi să raporteze responsabil.
 :::
 
 ## Întrebări frecvente {#faq}
 
-### Cum raportez un membru sau un mesaj?
+### Cum raportezi un membru sau un mesaj?
 
-Un membru poate face clic dreapta pe un mesaj sau pe un profil, poate alege „Aplicații”, apoi „Raportează mesajul” sau „Raportează utilizatorul”. Poate folosi și butonul unui panou de informare sau comanda `/report (member)` în orice canal: motivul se introduce apoi într-o fereastră.
+Un membru poate da clic dreapta pe un mesaj sau pe un profil, alege „**Aplicații**”, apoi „**Raportează mesajul**” sau „**Raportează utilizatorul**”. Poate folosi și butonul unui panou de informare sau comanda `/report (member)` în orice canal: motivul se scrie apoi într-o fereastră.
+
+### Cum adaugi un buton de raportare pe un server Discord?
+
+Creează un [panou de informare](./display.mdx) cu `/display public` și activează funcția „Raportare”. Un buton „**Raportează un membru**” apare sub panou, în canalul ales de tine.
 
 ### Unde ajung rapoartele?
 
@@ -178,6 +186,18 @@ Ele sunt trimise în canalul de rapoarte pe care îl configurezi sau, în lipsă
 
 Rolul de notificare pe care îl configurezi sau `@everyone`. Fără setare, RaidProtect menționează `@here`.
 
-### Cum limitez rapoartele false?
+### Este anunțat membrul care raportează despre urmare?
 
-Setarea „Raportori abuzivi” acționează asupra membrilor ale căror rapoarte sunt refuzate în mod repetat. Definești un prag și o fereastră de calcul, apoi o acțiune: notificarea moderatorilor, blocarea rapoartelor, sancționarea sau ambele. Poți bloca un membru și manual cu [comanda `/block`](./utilities.mdx#block).
+Da, implicit: primește un mesaj privat când raportul lui a fost tratat. Îi poți indica și rezultatul și numele moderatorului sau poți să nu trimiți nimic, cu setarea [Notificarea raportorului](#notify).
+
+### Se pot vedea mesajele șterse ale unui membru raportat?
+
+Da, dacă raportul vizează „**Mesaje pe server**”: firul preia ultimele mesaje din canal, inclusiv cele șterse, în limita a 30 de minute (24 de ore pe un server [Premium](/premium)).
+
+### Cum limitezi rapoartele false?
+
+Setarea „**Raportori abuzivi**” acționează asupra membrilor ale căror rapoarte sunt refuzate regulat. Definești un prag și o fereastră de calcul, apoi o acțiune: notifici moderatorii, blochezi rapoartele, sancționezi sau ambele. Poți bloca și manual un membru cu [comanda `/block`](./utilities.mdx#block).
+
+### Sunt gratuite rapoartele RaidProtect?
+
+Da. Doar [rolul de încredere](#trusted-role) și memoria mesajelor extinsă la 24 de ore sunt rezervate serverelor [Premium](/premium).

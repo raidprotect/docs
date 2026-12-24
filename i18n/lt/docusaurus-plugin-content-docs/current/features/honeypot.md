@@ -1,34 +1,41 @@
 ---
-title: HoneyPot
-description: "RaidProtect HoneyPot yra antispamo spąstų kanalas, kuris automatiškai aptinka ir baudžia nulaužtas paskyras ir šlamšto botus jūsų Discord serveryje."
+title: "Discord HoneyPot: spąstų kanalas prieš spamerius"
+sidebar_label: HoneyPot
+description: "Sukurkite spąstų kanalą Discord serveryje: ten parašę nulaužtos paskyros ir spam botai baudžiami, o jų žinutės ištrinamos."
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
+[Nulaužta paskyra](/learn/token-grabber) arba spam botas dažnai paskelbia tą pačią žinutę visuose Discord serverio kanaluose. RaidProtect **HoneyPot** tuo pasinaudoja, kad juos sugautų: tai antispam spąstų kanalas, kuriame **[niekas neturi rašyti](/learn/honeypot-warming)**. Tikri nariai jo vengia, o tie, kurie vis tiek ten rašo, baudžiami automatiškai.
+
 <HoneypotMockup />
 
-RaidProtect **HoneyPot** (spąstų kanalas) yra antispamo funkcija: kanalas, kuriame **[niekas neturi rašyti](/lt/learn/honeypot-warming)**. Tikri nariai žino, kad šio kanalo reikia vengti, todėl ten rašo tik **[nulaužtos paskyros](/lt/learn/token-grabber)** arba šlamšto botai: RaidProtect juos baudžia automatiškai.
+<InBrief>
 
-:::info
-**ScamLens jau įjungtas pagal numatytuosius nustatymus.** Apsauga nuo sukčiavimo [ScamLens](./scam-images.md) jūsų serveryje veikia be jokių nustatymų: ji specializuojasi **sukčiavimo vaizduose**, labai patikimai juos aptinka, ištrina ir nubaudžia pažeistą paskyrą. Nuo sukčiavimo vaizdais ScamLens visiškai pakanka. HoneyPot ypač naudingas, kai norite maksimalaus saugumo ir **kitų rūšių šlamšto** blokavimo: nuorodų šlamšto, teksto reidų, botų.
-:::
+- <BotIcon name="HoneyPotWhite" />**Kam skirta:** gaudyti nulaužtas paskyras ir botus, kurie siunčia nuorodų ar teksto spam.
+- <BotIcon name="Sanctions" />**Pagal numatytuosius nustatymus:** įjungtas iškart taiko softban.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'HoneyPot']} />
 
-## ❓ Kaip tai veikia? {#working}
+</InBrief>
+
+## <BotIcon name="HoneyPotWhite" />Kaip veikia spąstų kanalas? {#working}
 
 Kai įjungiate HoneyPot, RaidProtect sukuria teksto kanalą **pačioje jūsų serverio viršuje**, su aiškiu, atsitiktinai parinktu pavadinimu. Šis kanalas turi tris ypatybes:
+
 - **Rašyti jame gali visi**, įskaitant narius, kurie dar neišlaikė captcha, ir tuos, kurie turi [Jail rolę](./sanctions.mdx#jail). Tai daroma tyčia: nulaužta paskyra ar botas neturi galėti apeiti spąstų.
 - Sukūrus kanalą, paskelbiama **įspėjamoji žinutė** („NESIŲSKITE ČIA JOKIŲ ŽINUČIŲ“) su mygtuku „**Translate**“, kad kiekvienas galėtų ją perskaityti savo kalba.
 - Kai pagaunama pirmoji paskyra, šalia „**Translate**“ pasirodo mygtukas su **pažymėtų paskyrų skaitikliu**.
 
 Vos narys parašo šiame kanale:
-- RaidProtect pritaiko **jūsų pasirinktą sankciją** (blokavimą, softban, pašalinimą, timeout, jail arba mute), nesiųsdamas jam privačios žinutės.
-- **Šio nario per paskutines 10 minučių išsiųstos žinutės** ištrinamos visame serveryje, kad šlamštas būtų sustabdytas, jei jis jau pasklido kituose kanaluose.
-- Veiksmas įrašomas į automatinio moderavimo žurnalus (priežastis: *Šlamštas iš pažeistos naudotojo paskyros*).
+
+1. RaidProtect pritaiko **jūsų pasirinktą sankciją** (blokavimą, softban, kick, timeout ar jail), nesiųsdamas jam asmeninės žinutės.
+2. **Šio nario per paskutines 10 minučių išsiųstos žinutės** ištrinamos visame serveryje, kad spam būtų sustabdytas, jei jau pasklido kituose kanaluose.
+3. Veiksmas įrašomas į automatinio moderavimo žurnalus (priežastis: *Šlamštas iš pažeistos naudotojo paskyros*).
 
 Jei pasirinkote [laiką iki sankcijos](#grace), narys pirmiausia gauna galimybę pasakyti, kad tai buvo klaida.
 
-## 🛠️ HoneyPot nustatymas {#config}
+## <BotIcon name="Settings" />HoneyPot nustatymas {#config}
 
 1. Paleiskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Apsauga**“.
@@ -38,6 +45,7 @@ Jei pasirinkote [laiką iki sankcijos](#grace), narys pirmiausia gauna galimybę
 <Settings start="honeypot" />
 
 Sukūrę kanalą, galite:
+
 - **Sukurti kanalą iš naujo** (mygtukas šalia „**HoneyPot kanalas**“): ištrina seną kanalą ir sukuria naują su nauju pavadinimu. Tai naudinga, jei įtariate, kad narys paskelbė spąstų kanalo pavadinimą, kad padėtų kitoms paskyroms jo išvengti.
 - **Išjungti** (jungiklis viršuje dešinėje): ištrina kanalą ir sustabdo funkciją.
 
@@ -45,58 +53,54 @@ Sukūrę kanalą, galite:
 RaidProtect reikia leidimų `Tvarkyti kanalus` ir `Blokuoti narius`. Be jų rodomas klaidos langelis, o mygtukai lieka pilki.
 :::
 
+### Ekrano atidarymas su /honeypot {#command}
+
+Komanda `/honeypot` tiesiogiai atidaro šį ekraną, neinant per `/settings`.
+
+<Command name="/honeypot" />
+
 ### Sankcijos pasirinkimas {#sanction}
 
-Pagal numatytuosius nustatymus HoneyPot taiko **Softban**. Parinkiklyje „**Taikoma sankcija**“ galima rinktis iš kelių [sankcijų](/lt/learn/discord-sanctions):
+<SettingsPath to={['Apsauga', 'HoneyPot', 'Taikoma sankcija']} />
 
-| Sankcija | Poveikis | Prieinamumas |
-|---|---|---|
-| **Blokavimas** | Pašalina narį iš serverio ir ištrina jo naujausias žinutes. Laikinas (numatytai 1 diena). | Nemokama |
-| **Softban** | Užblokuoja, tada atblokuoja: žinutės ištrinamos, bet narys gali sugrįžti | Nemokama |
-| **Pašalinimas (Kick)** | Pašalina narį, kuris gali laisvai sugrįžti | Premium |
-| **Timeout** | Neleidžia nariui kalbėti pasirinktą laiką (daugiausia 28 dienas) | Premium |
-| **Jail** | Suteikia jūsų serveryje sukonfigūruotą [Jail rolę](./sanctions.mdx#jail) | Premium |
-| **Mute** | Suteikia jūsų serveryje sukonfigūruotą [Mute rolę](./sanctions.mdx#mute) | Premium |
+Pagal numatytuosius nustatymus HoneyPot taiko **Softban**. Tai geras kompromisas: ištrinamos žinutės ir nulaužta paskyra pašalinama, bet tikrasis jos savininkas gali sugrįžti, kai paskyrą apsaugos. Yra ir kitų [sankcijų](/learn/discord-sanctions):
 
-Sankcijoms su trukme (Blokavimas, Timeout, Jail, Mute) parinkiklyje „**Trukmė**“ pasirinkite trukmę (numatytai 1 diena) arba „**Pasirinktinė reikšmė**“, kad įvestumėte savo (pavyzdžiui, `5m`, `1h`, `2d`; mažiausiai 1 minutė). Softban ir Pašalinimo atveju, kurie trukmės neturi, parinkiklis pilkas.
+| Sankcija | Poveikis | Siūlomos trukmės | Prieinamumas |
+|---|---|---|---|
+| **Blokavimas** | Pašalina narį iš serverio ir ištrina jo naujausias žinutes. Laikinas (numatyta 1 diena). | Visam laikui, 1 diena, 7 dienos, 30 dienų | Nemokama |
+| **Softban** | Užblokuoja, tada atblokuoja: žinutės ištrinamos, bet narys gali sugrįžti | Nėra | Nemokama |
+| **Pašalinimas (Kick)** | Pašalina narį, kuris gali laisvai sugrįžti | Nėra | <PremiumTag /> |
+| **Timeout** | Neleidžia nariui rašyti pasirinktą laiką (daugiausia 28 dienos be Mute rolės) | 5 minutės, 1 valanda, 1 diena, 28 dienos | <PremiumTag /> |
+| **Jail** | Suteikia jūsų serveryje nustatytą [Jail rolę](./sanctions.mdx#jail) | Visam laikui, 1 valanda, 1 diena, 7 dienos | <PremiumTag /> |
 
-Parinkiklio siūlomos reikšmės priklauso nuo sankcijos:
+Sankcijoms su trukme pasirinkite ją parinkiklyje „**Trukmė**“ (numatyta 1 diena) arba „**Pasirinktinė reikšmė**“, kad įvestumėte savo (pavyzdžiui, `5m`, `1h`, `2d`; mažiausiai 1 minutė). Softban ir Pašalinimui parinkiklis pilkas.
 
-| Sankcija | Siūlomos reikšmės |
-|---|---|
-| **Blokavimas** | Nuolatinis, 1 diena, 7 dienos, 30 dienų |
-| **Jail** | Nuolatinis, 1 valanda, 1 diena, 7 dienos |
-| **Mute** | 5 minutės, 1 valanda, 1 diena, 7 dienos |
-| **Timeout** | 5 minutės, 1 valanda, 1 diena, 28 dienos |
+**Visam laikui** skirtas Blokavimas ar Jail pats nepasibaigia. Pakeitus sankciją, pasirinkta trukmė išlaikoma, kai tai įmanoma (neterminuota sankcija netampa Timeout).
 
-Blokavimas ir Jail gali būti **nuolatiniai**: sankcija savaime nenusiima. Keičiant sankciją, pasirinkta trukmė išsaugoma, jei ji vis dar galima (nuolatinė netampa Timeout ar Mute, o Timeout neviršija 28 dienų).
+Tik **Blokavimas** ir **Softban** leidžia Discord vienu metu savaime ištrinti nulaužtos paskyros žinutes **visame serveryje**.
 
-:::tip
-**Softban** yra geras kompromisas: jis išvalo žinutes ir pašalina nulaužtą paskyrą, bet tikrasis savininkas gali sugrįžti, kai apsaugos savo paskyrą.
-:::
+<PremiumCard only>
 
-:::info
-Tik **Blokavimas** ir **Softban** leidžia Discord vienu metu savaime ištrinti nulaužtos paskyros žinutes **visame serveryje**.  
-Kitoms sankcijoms (Kick, Timeout, Jail, Mute) žinutes ištrina pats RaidProtect: jos skirtos tik [Premium](/lt/premium) serveriams.
-:::
+Kitoms sankcijoms (Kick, Timeout, Jail) žinutes ištrina pats RaidProtect.
 
-:::info
-- **Jail** arba **Mute** be sukonfigūruotos rolės tampa **Timeout**. Parinkiklis tai nurodo po sankcija.
+</PremiumCard>
+
+:::info Kai sankcija keičiasi
+- **Jail** be sukonfigūruotos rolės tampa **Timeout**. Parinkiklis tai nurodo po sankcija.
+- Jei jūsų serveryje yra [Mute rolė](./sanctions.mdx#mute), timeout, ilgesnis už jūsų [mute ribą](./sanctions.mdx#mute-threshold), vyksta per šią rolę.
 - Jei jūsų serveris praranda Premium, Premium sankcija kito suveikimo metu automatiškai grįžta į **Softban**.
 :::
 
 ### Laikas iki sankcijos {#grace}
 
-Sąžiningas narys gali per klaidą parašyti HoneyPot kanale. **Laikas iki sankcijos** suteikia jam laiko apie tai pranešti, kol jis dar nenubaustas.
+<SettingsPath to={['Apsauga', 'HoneyPot', 'Laikas iki sankcijos']} />
 
-1. Paleiskite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Apsauga**“.
-3. Spustelėkite „**Konfigūruoti**“ šalia „**HoneyPot**“.
-4. Skiltyje „**Laikas iki sankcijos**“ pasirinkite „**Nedelsiama sankcija**“ (numatyta) arba „**Pirma paklausti, sankcija po**“ 30 sekundžių, 1 minutės, 2 minučių arba 5 minučių.
+Sąžiningas narys gali parašyti HoneyPot kanale per klaidą. **Laikas iki sankcijos** palieka jam laiko apie tai pranešti, kol dar nenubaustas. Pasirinkite „**Nedelsiama sankcija**“ (numatyta) arba „**Pirma paklausti, sankcija po**“ 30 sekundžių, 1 minutės, 2 minučių ar 5 minučių.
 
 Su laiku iki sankcijos:
-- žinutė **pašalinama**, o narys spąstų kanale **paminimas** su mygtuku „**Tai buvo klaida**“;
-- mygtuką gali spustelėti tik šis narys. Jei spusteli laiku, jokia sankcija netaikoma;
+
+- žinutė **pašalinama**, o narys **paminimas** spąstų kanale su mygtuku „**Tai buvo klaida**“;
+- mygtuką gali spustelėti tik šis narys. Jei spustelės laiku, sankcija netaikoma;
 - jei iki laiko pabaigos nespusteli, sankcija pritaikoma.
 
 :::info
@@ -105,34 +109,40 @@ Su laiku iki sankcijos:
 
 ### Ignoruojami nariai {#ignore}
 
-Parinkiklyje „**Ignoruojami nariai**“ galite pasirinkti, **kas nebaudžiamas** už žinutę HoneyPot kanale:
+<SettingsPath to={['Apsauga', 'HoneyPot', 'Ignoruojami nariai']} />
+
+Pasirinkite, **kas nebaudžiamas**, kai žinutė parašoma HoneyPot kanale:
+
 - „**Niekas (išskyrus nemoderuojamus narius)**“ *(numatyta)*: baudžiami visi, net komanda. Automatiškai išvengia tik nariai, kurių botas negali moderuoti (rolė aukštesnė nei RaidProtect).
 - „**Komanda (Admin / Tvarkyti serverį / Tvarkyti kanalus)**“: nariai su leidimu `Administratorius`, `Tvarkyti serverį` arba `Tvarkyti kanalus` nebaudžiami.
 - „**Antispam ignoruojami nariai**“: RaidProtect pakartotinai naudoja [Anti-spam](./anti-spam.mdx#ignore) ignoruojamas roles ir narius. Jei šis sąrašas tuščias, ignoruojami nariai su leidimu `Administratorius`, `Tvarkyti serverį` arba `Tvarkyti žinutes`.
 
-:::info
-Bet kuriuo atveju RaidProtect **niekada nebaudžia savęs ir kitų botų**. Botai HoneyPot nesuaktyvina.
-:::
+Bet kuriuo atveju RaidProtect **niekada nebaudžia savęs ir kitų botų**: botai HoneyPot nesuaktyvina.
 
-## ℹ️ Komanda /honeypot {#command}
+## <BotIcon name="ScamLens" />HoneyPot ir ScamLens: kas ką daro? {#scamlens-combo}
 
-Komanda `/honeypot` tiesiogiai atidaro HoneyPot nustatymų ekraną, nesinaudojant `/settings`. Jai reikia leidimo `Tvarkyti serverį`.
+**[ScamLens](./scam-images.md)** yra RaidProtect apsauga nuo sukčiavimo. Jūsų serveryje jis įjungtas pagal numatytuosius nustatymus, be jokio nustatymo: analizuoja vaizdus, ištrina žinomus sukčiavimo vaizdus (kriptovaliuta, netikri giveaway, netikros kazino akcijos) ir nubaudžia nulaužtą paskyrą, labai patikimai.
 
-Naudokite komandą: ```/honeypot```
+Todėl nuo sukčiavimo vaizdais ScamLens visiškai pakanka. HoneyPot jį papildo, jei norite maksimalaus saugumo ir **kitų rūšių spam** blokavimo. Kai įjungti abu:
 
-## 🤝 HoneyPot ir ScamLens: kartu geriau {#scamlens-combo}
-
-RaidProtect jau turi integruotą **[ScamLens](./scam-images.md)**, kuris analizuoja vaizdus ir ištrina žinomus sukčiavimo vaizdus (kriptovaliutos, netikros dovanų akcijos, netikri kazino pasiūlymai).
-
-Abu veikia išvien:
-- **ScamLens veikia pirmas.** Jei HoneyPot paskelbtas vaizdas jau žinomas, žinutę ištrina ir pažeistą paskyrą nubaudžia ScamLens; HoneyPot sankcija papildomai netaikoma. Jei ScamLens žinutę ištrina, bet nenubaudžia, HoneyPot nubaudžia nedelsdamas, be [laiko iki sankcijos](#grace).
+- **ScamLens veikia pirmas.** Jei HoneyPot paskelbtas vaizdas jau žinomas, žinutę ištrina ir nulaužtą paskyrą nubaudžia ScamLens; HoneyPot sankcija papildomai netaikoma. Jei ScamLens žinutę ištrina, bet nenubaudžia, HoneyPot nubaudžia iškart, be [laiko](#grace).
 - **HoneyPot perima visa kita:** naujus, dar nežinomus vaizdus, nuorodų šlamštą, masinius paminėjimus, teksto reidus, botus.
 - **Kiekvienas naujas HoneyPot pagautas vaizdas praturtina ScamLens**, kuris vėliau galės jį blokuoti visuose saugomuose serveriuose.
 - **ScamLens seka jūsų HoneyPot**: kol jam nenustatote atskiro nustatymo, jis taiko jūsų HoneyPot [sankciją ir trukmę](./scam-images.md#config).
 
-ScamLens jūsų serveryje jau įjungtas pagal numatytuosius nustatymus. **HoneyPot įjungimas nieko nesugadina**: jis tik papildo tai, kas jau yra, ir padeda RaidProtect geriau apsaugoti visą bendruomenę.
-
 ## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip užblokuoti spam botus Discord?
+
+Įjunkite HoneyPot `/settings` skirtuke Apsauga: botas, rašantis visuose kanaluose, parašo ir spąstų kanale, ir yra nubaudžiamas automatiškai. [Antispam](./anti-spam.mdx) pasirūpina nariais, kurie kituose kanaluose siunčia per daug žinučių, o [ScamLens](./scam-images.md) sukčiavimo vaizdais.
+
+### Kaip sukurti HoneyPot kanalą Discord?
+
+Kanalo kurti patiems nereikia. Įvykdykite komandą `/honeypot`, tada paspauskite „**Įjungti**“: RaidProtect sukuria spąstų kanalą serverio viršuje, nustato jo leidimus ir paskelbia įspėjamąją žinutę.
+
+### Ar HoneyPot nemokamas?
+
+Taip. Spąstų kanalas nemokamas su Softban ar Blokavimo sankcija. Pašalinimas, Timeout ir Jail skirti tik [Premium](/premium) serveriams.
 
 ### Ar HoneyPot naudingas, jei jau turiu ScamLens?
 
@@ -140,16 +150,16 @@ Nuo sukčiavimo vaizdais ScamLens visiškai pakanka: jis įjungtas pagal numatyt
 
 ### Kokią sankciją taiko HoneyPot?
 
-Numatytai Softban. Galite pasirinkti kitą sankciją: Blokavimas ir Softban yra nemokami, o Kick, Timeout, Jail ir Mute skirti tik Premium serveriams. HoneyPot Blokavimas numatytai trunka 1 dieną; šią trukmę galite keisti.
+Numatytai Softban. Galite pasirinkti kitą sankciją: Blokavimas ir Softban yra nemokami, o Kick, Timeout ir Jail skirti tik Premium serveriams. HoneyPot Blokavimas numatytai trunka 1 dieną; šią trukmę galite keisti.
 
-### Narys per klaidą parašė HoneyPot kanale. Ką daryti?
+### Narys parašė HoneyPot kanale per klaidą, ką daryti?
 
-Įjunkite laiką iki sankcijos: žinutė pašalinama, narys paminimas ir turi nuo 30 sekundžių iki 5 minučių spustelėti „Tai buvo klaida“. Jei spusteli laiku, jis nebaudžiamas. Tačiau paskyra, kuri tą pačią žinutę paskelbė kitur, baudžiama iš karto.
+Įjunkite laiką iki sankcijos: žinutė pašalinama, narys paminimas ir turi nuo 30 sekundžių iki 5 minučių paspausti „**Tai buvo klaida**“. Jei paspaus laiku, nebus nubaustas. Paskyra, kuri tą pačią žinutę paskelbė kitur, baudžiama iškart.
 
-### Ar komandos nariai baudžiami, jei parašo HoneyPot kanale?
+### Ar komandos nariai baudžiami, jei rašo HoneyPot kanale?
 
-Tai priklauso nuo parinkties „Ignoruojami nariai“. Pagal numatytuosius nustatymus baudžiami visi, net komanda. RaidProtect niekada nebaudžia savęs, o botai spąstų niekada nesuaktyvina.
+Tai priklauso nuo parinkties „**Ignoruojami nariai**“. Pagal numatytuosius nustatymus baudžiami visi, net komanda. RaidProtect niekada nebaudžia savęs, o botai spąstų niekada nesuaktyvina.
 
-### Kas nutinka paskyros, kurią pagavo HoneyPot, žinutėms?
+### Kas nutinka paskyros, kurią sugavo HoneyPot, žinutėms?
 
 Be sankcijos, šio nario per paskutines 10 minučių išsiųstos žinutės ištrinamos visame serveryje, kad šlamštas būtų sustabdytas, jei jis jau pasklido kituose kanaluose.

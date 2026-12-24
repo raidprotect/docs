@@ -1,33 +1,44 @@
 ---
-title: Discord tarafından işaretlenen hesaplar
-description: "RaidProtect, Discord'un spam yapan veya olağandışı DM etkinliği olan olarak işaretlediği hesaplara karantina, atma veya yasaklama uygular; hesap katıldığı anda devreye girer."
+title: "Discord spam hesapları: katılırken engelleyin"
+sidebar_label: Discord tarafından işaretlenen hesaplar
+description: "Discord'un spam yapan olarak işaretlediği hesapları sunucunuza katıldıkları anda karantinaya alın, atın veya yasaklayın."
 ---
 
-Discord bazı hesapları spam yapan olarak işaretler ama sunuculara katılmalarına izin verir. RaidProtect'in yalnızca [Premium](/tr/premium) sunuculara ayrılmış **Discord tarafından işaretlenen hesaplar** özelliği bu hesaplara bir yaptırım uygular: katıldıkları anda ve sunucudaki bir üye işaretlendiği anda.
+Discord bazı hesapları spam yapan olarak işaretler ama sunuculara katılmalarına izin verir. **Discord tarafından işaretlenen hesaplar** özelliğiyle RaidProtect bu hesaplara yaptırım uygular: katıldıkları anda ve sunucudaki bir üye işaretlendiği anda.
 
 <PremiumCard only />
 
-## ❓ Nasıl çalışır {#working}
+<InBrief>
 
-RaidProtect, Discord'un görünür kıldığı işaretleri ek bir istek yapmadan okur. Her birinin kendi yaptırımı olan iki işaret vardır:
+- <BotIcon name="Warning" />**Ne işe yarar:** Discord'un zaten tanıdığı spam hesaplarını üyelerinizi rahatsız etmeden önce uzaklaştırır.
+- <BotIcon name="Sanctions" />**Varsayılan:** özellik etkinleştirildiğinde işaretlenen hesap karantinaya alınır.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Katılımlar', 'Discord tarafından işaretlenen hesaplar']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />RaidProtect işaretlenen hesapları nasıl tespit eder? {#working}
+
+İşareti Discord'un kendisi koyar. RaidProtect, Discord'un görünür kıldığı işaretleri ek bir istek yapmadan okur. İki işaret vardır ve her biri için bir yaptırım seçersiniz:
 
 | İşaret | Ne olduğu | Süre |
 |---|---|---|
 | “**Spam yapan olarak işaretlenen hesap**” | Discord, hesabın mesajlarını bir uyarının arkasına gizler. | İşaret, Discord kaldırana kadar sürer. |
 | “**Olağandışı DM etkinliği**” | Hesap toplu olarak özel mesaj gönderir. | Discord onu kendiliğinden, çoğunlukla birkaç saat içinde kaldırır. |
 
-:::info Yalnızca beta
-“**Olağandışı DM etkinliği**” işareti yalnızca RaidProtect'in beta sürümünde mevcuttur.
-:::
+<ExperimentCard title="Olağandışı DM etkinliği">
 
-## 🛠️ Yapılandırma {#config}
+Bu işaret deneysel bir özelliktir ve yalnızca RaidProtect'in beta sürümünde kullanılabilir.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Yaptırımları ayarlama {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Katılımlar**” sekmesini açın.
 3. “**Discord tarafından işaretlenen hesaplar**” yanındaki “**Yapılandır**”a tıklayın.
 4. Özelliği etkinleştirin, ardından her işaret için yaptırımı seçin.
 
-İşaretlenen hesaplara işlem yapmak yalnızca Premium sunuculara ayrılmıştır: Premium olmadan ekran görüntülenebilir kalır ama hiçbir yaptırım uygulanmaz.
+Premium olmadan ekran görüntülenebilir ama hiçbir yaptırım uygulanmaz.
 
 ### Yaptırımlar {#actions}
 
@@ -49,9 +60,29 @@ Yaptırımlar, “**Discord işareti**” moderatörüyle [`/sanctions`](./sanct
 - **botlar**;
 - **ekip**: “**Sunucuyu Yönet**” veya “**Mesajları Yönet**” iznine sahip üyeler (yöneticiler de kapsanır).
 
-RaidProtect'in rolü, üyenin en yüksek rolünün **üstünde** olmalı ve RaidProtect'in ilgili izne (“**Rolleri Yönet**”, “**Üyeleri At**” veya “**Üyeleri Yasakla**”) sahip olması gerekir. Aksi halde yaptırım uygulanmaz.
+### Gereken izinler {#permissions}
+
+RaidProtect'in rolü, üyenin en yüksek rolünün **üstünde** olmalı ve RaidProtect'te yaptırıma karşılık gelen izin bulunmalıdır. Aksi halde yaptırım uygulanmaz.
+
+| Yaptırım | RaidProtect'in izni |
+|---|---|
+| Karantina | “**Rolleri Yönet**” |
+| Atma | “**Üyeleri At**” |
+| Yasaklama | “**Üyeleri Yasakla**” |
 
 ## Sık sorulan sorular {#faq}
+
+### Discord'da spam hesapları nasıl engellenir?
+
+[Premium](/premium) bir sunucuda `/settings` içindeki “**Katılımlar**” sekmesinden “**Discord tarafından işaretlenen hesaplar**” özelliğini etkinleştirin, ardından karantina, atma veya yasaklamayı seçin. Yaptırım hesap katılır katılmaz uygulanır. Discord tarafından işaretlenmeden spam yapan üyeler için [anti-spam](./anti-spam.mdx) özelliğini kullanın.
+
+### Discord neden bir hesabı spam yapan olarak işaretler?
+
+Bunu RaidProtect değil, Discord belirler. Spam yapan olarak işaretlenen bir hesabın mesajları bir uyarının arkasında gizlenir. “**Olağandışı DM etkinliği**” işareti, toplu olarak özel mesaj gönderen hesapları hedefler.
+
+### RaidProtect bir spam işaretini kaldırabilir mi?
+
+Hayır, yalnızca Discord kaldırabilir. İşaret kalktığında RaidProtect karantinayı kaldırır.
 
 ### İşaretli bir üyeye neden yaptırım uygulanmadı?
 

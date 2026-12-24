@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidMode RaidProtect natychmiast blokuje masowe dołączenia na Twoim serwerze Discord i włącza się automatycznie, gdy tylko wykryje podejrzaną falę."
+title: "Anti-raid Discord: ochrona serwera przed rajdami"
+sidebar_label: Anti-raid
+description: "Anti-raid RaidProtect wykrywa fale kont na Twoim serwerze Discord i automatycznie je blokuje. Ustawienia, komendy i najczęstsze pytania."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : przestarzałe od wersji 3.5.0 (pokazuje wyrzucanie jako jedyną akcję RaidMode) */}
+[Rajd na Discordzie](/learn/discord-raid) to fala kont, które w kilka sekund wchodzą na Twój serwer, żeby go zaspamować albo nękać członków. **Anti-raid** RaidProtect wykrywa taką falę i zatrzymuje ją sam, nawet gdy żaden moderator nie jest online. Ty wybierasz, co bot robi z nowo przybyłymi: blokuje zaproszenia, wyrzuca ich albo wysyła do [captchy](./captcha.md).
 
-## RaidMode {#raid-mode}
+<RaidModeMockup />
 
-**RaidMode** RaidProtect to funkcja awaryjna, która obsługuje nowych użytkowników próbujących dołączyć do Twojego serwera podczas [podejrzanej fali dołączeń](/pl/learn/discord-raid), przez maksymalnie 24 godziny. Nasz bot ochronny włącza go sam, gdy tylko wykryje falę, a Ty możesz też uruchomić go ręcznie. Sam wybierasz, co robimy z nowo przybyłymi: blokujemy zaproszenia, wyrzucamy ich albo wysyłamy do [captchy](./captcha.md). Aby na stałe zamknąć serwer dla nowych członków, użyj [komendy `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Jak działa RaidMode? {#working}
+- <BotIcon name="AntiraidWhite" />**Do czego służy:** zatrzymuje masowe dołączanie kont, a po przejściu fali znów otwiera serwer.
+- <BotIcon name="Time" />**Domyślnie:** uruchamia się przy 10 dołączeniach w 10 sekund i trwa 5 minut.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Dołączenia', 'Auto RaidMode']} />
 
-- **Wykrywanie:** **Auto RaidMode** włącza RaidMode, gdy zbyt wielu użytkowników dołącza do Twojego serwera w tym samym czasie. Domyślnie uruchamia się przy 10 dołączeniach w 10 sekund.
-- **Reakcja:** podczas RaidMode nowo przybyli są traktowani zgodnie z wybraną przez Ciebie [akcją w trakcie rajdu](#action). Konta z fali, która uruchomiła tryb, są traktowane tak samo: wyrzucane albo odsyłane za captchę przy akcjach captchy.
-- **Koniec:** RaidMode wyłącza się sam po [skonfigurowanym czasie](#duration), domyślnie po 5 minutach.
-- **Logi:** przy każdym włączeniu i wyłączeniu na kanale logów pojawia się wiadomość.
-- **Powitanie:** [wiadomość powitalna](./onboarding.md#welcome-message) milknie na czas fali, żeby nie zalać kanału powitalnego.
+</InBrief>
 
-:::warning
-Przy akcji „**Zablokuj zaproszenia**” (domyślnej) funkcje społecznościowe Discorda są niezbędne dla RaidMode. [Skorzystaj z naszego poradnika, żeby sprawdzić, czy Społeczność jest włączona na Twoim serwerze.](../guides/community.md) Pozostałe akcje działają bez Społeczności.
-:::
+## <BotIcon name="AntiraidWhite" />Jak działa anti-raid? {#raid-mode}
 
-#### Włączanie {#enable}
+<Anchor id="working" />Podczas rajdu konta wchodzą szybciej, niż moderatorzy zdążą je banować. RaidProtect nie zajmuje się więc nimi po kolei: przełącza serwer w **tryb rajdu**, który działa na wszystkie dołączenia naraz.
 
-Użytkownik z uprawnieniem do wyrzucania członków może włączyć RaidMode ręcznie.
+1. **Wykrywa falę.** **Auto RaidMode** liczy dołączenia w ciągu 10 sekund. Po przekroczeniu Twojego progu włącza tryb rajdu.
+2. **Blokuje nowo przybyłych.** Domyślnie Discord zamyka zaproszenia. Możesz wybrać [inną akcję](#action).
+3. **Obsługuje falę.** Konta, które już weszły, są wyrzucane albo odsyłane za captchę, jeśli wybrano akcję captchy.
+4. **Otwiera serwer.** Tryb rajdu wyłącza się po [wybranym czasie](#duration), maksymalnie po 24 godzinach.
 
-Użyj komendy: ```/raidmode [status] [duration]```
+Wiadomość na kanale logów informuje o każdym włączeniu i wyłączeniu. [Wiadomość powitalna](./onboarding.md#welcome-message) jest w tym czasie wstrzymana, żeby nie zapychać kanału powitalnego.
 
-- Bez opcji komenda wyświetla stan RaidMode z przyciskiem do jego włączenia lub wyłączenia.
-- Zastąp `[status]` wartością **True**, żeby go włączyć, albo **False**, żeby go wyłączyć.
-- Zastąp `[duration]` wybranym czasem (na przykład `30m` lub `2h`, maksymalnie 24 godziny). Bez podania czasu przyjmujemy czas z Auto RaidMode.
-
-Na kanale logów automatycznie pojawia się wiadomość o włączeniu. Ręczny RaidMode stosuje tę samą [akcję](#action) co Auto RaidMode.
-
-#### Wyłączanie {#disable}
-
-RaidMode wyłącza się sam po upływie swojego czasu. Możesz też zatrzymać go wcześniej komendą `/raidmode`, gdy zagrożenie minie. 😇
-
-:::info
-Komendy `raidmode` można [używać z prefiksem](../guides/prefix.md).
-:::
-
-### 🚨 Konfiguracja automatycznego RaidMode {#config}
-
-Jeśli na Twój serwer często dołącza naraz wielu nowych członków, warto zmienić próg, żeby uniknąć fałszywych alarmów. Wszystkie ustawienia znajdują się na jednym ekranie.
+## <BotIcon name="Settings" />Konfiguracja automatycznego anti-raidu {#config}
 
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Dołączenia**”.
 3. Kliknij „**Konfiguruj**” obok „**Auto RaidMode**”.
+4. Włącz go przełącznikiem w prawym górnym rogu.
 
-Przełącznik w prawym górnym rogu ekranu włącza lub wyłącza Auto RaidMode. RaidProtect potrzebuje uprawnienia `MANAGE_GUILD`.
+Wszystkie poniższe ustawienia są na tym ekranie. RaidProtect potrzebuje uprawnienia **Zarządzanie serwerem**.
 
 <Settings start="antiraid" />
 
-#### Próg liczby członków {#threshold}
+### Liczba dołączeń {#threshold}
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Auto RaidMode**”.
-4. W polu „**Liczba członków / 10 sekund**” wybierz 10, 15, 20 lub 30 członków albo „**Wartość własna**”.
+<SettingsPath to={['Dołączenia', 'Auto RaidMode', 'Liczba członków / 10 sekund']} />
 
-Próg liczy się w oknie 10 sekund. Wartość domyślna to 10 członków.
+Wybierz 10, 15, 20 lub 30 członków w 10 sekund albo „**Wartość niestandardowa**”. Od 10 do 20 pasuje do większości serwerów. Jeśli u Ciebie często wielu członków dołącza naraz, zwiększ tę liczbę: inaczej zwykłe ogłoszenie czy partnerstwo może włączyć tryb rajdu bez rajdu (fałszywy alarm).
 
-:::note
-Dla dobrej skuteczności systemu zalecamy wartość od 10 do 20 członków w 10 sekund.
-:::
+### Czas trwania {#duration}
 
-#### Czas trwania RaidMode {#duration}
+<SettingsPath to={['Dołączenia', 'Auto RaidMode', 'Czas do wyłączenia']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Auto RaidMode**”.
-4. W polu „**Czas do wyłączenia**” wybierz 1, 2, 5 lub 10 minut albo „**Wartość własna**” od 10 sekund do 24 godzin (na przykład `5m 30s`).
+Wybierz 1, 2, 5 lub 10 minut albo „**Wartość niestandardowa**” od 10 sekund do 24 godzin (na przykład `5m 30s`). Domyślnie tryb rajdu trwa 5 minut.
 
-Domyślny czas to 5 minut.
+### Akcja w trakcie rajdu {#action}
 
-#### Akcja w trakcie rajdu {#action}
+<SettingsPath to={['Dołączenia', 'Auto RaidMode', 'Akcja w trakcie rajdu']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Auto RaidMode**”.
-4. W polu „**Akcja w trakcie rajdu**” wybierz akcję stosowaną wobec nowo przybyłych.
-
-| Akcja | Efekt dla nowo przybyłych | Dostępność |
+| Akcja | Co się dzieje z nowymi kontami | Dostępność |
 |---|---|---|
-| „**Zablokuj zaproszenia**” (domyślnie) | Discord zamyka zaproszenia na serwer, nikt nowy nie wchodzi. | Za darmo, wymaga Społeczności |
-| „**Wyrzucaj dołączających**” | Każdy nowo przybyły zostaje wyrzucony i dostaje wiadomość prywatną z zaproszeniem do powrotu po wyłączeniu RaidMode. | [Premium](/pl/premium) |
-| „**Wyślij do captchy**” | Nowo przybyli przechodzą captchę zamiast być wyrzucani. | Za darmo, wymaga aktywnej captchy |
-| „**Captcha wstrzymana na czas rajdu**” | Nowo przybyli czekają za captchą i przechodzą ją po zakończeniu fali. | Za darmo, wymaga aktywnej captchy |
-
-:::tip
-Przy akcjach captchy ustaw [uruchamianie captchy](./captcha.md#trigger) na **Automatyczne**: captcha jest wtedy wymagana tylko podczas rajdów, a w pozostałym czasie nowi członkowie wchodzą bezpośrednio.
-:::
-
-#### Tryb wyrzucania <span className="badge-premium">Premium</span> {#kick-mode}
-
-Dawny przełącznik „**Tryb wyrzucania**” stał się akcją „**Wyrzucaj dołączających**” w [akcji w trakcie rajdu](#action). Nadal jest zarezerwowana dla serwerów [**Premium**](/pl/premium) i działa bez Społeczności Discorda. Gdy Premium wygaśnie, akcja wraca do „**Zablokuj zaproszenia**”. Podobnie akcja captchy, której captcha nie da się użyć, wraca do trybu zwykłego (fala zostaje wyrzucona, potem zaproszenia są blokowane), a nigdy do wyrzucania.
-
-#### Automatyczne zamykanie wiadomości prywatnych {#close-dm}
-
-Możesz skonfigurować **Auto RaidMode** tak, żeby **automatycznie zamykał wiadomości prywatne serwera** w chwili włączenia. To dodatkowa warstwa ochrony podczas rajdu: nowe konta nie mogą już pisać prywatnie do Twoich członków, żeby ich [phishingować](/pl/learn/token-grabber) lub oszukiwać.
-
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Dołączenia**”.
-3. Kliknij „**Konfiguruj**” obok „**Auto RaidMode**”.
-4. Kliknij „**Włącz**” obok „**Zamknij wiadomości prywatne**”.
-
-Gdy RaidMode się kończy, wiadomości prywatne wracają do poprzedniej konfiguracji.
-
-:::info
-Ta opcja działa tylko z akcją „**Zablokuj zaproszenia**”, która korzysta z alertów bezpieczeństwa Discorda. Uzupełnia [stałą blokadę wiadomości prywatnych](./dm-lock.mdx): bez stałej blokady wiadomości prywatne są zamknięte tylko podczas aktywnego rajdu.
-:::
-
-### 🎫 Bypass RaidMode {#bypass-raid}
-
-Czekasz na prawowitego członka, a rajd właśnie trwa? Pozwól mu dołączyć mimo RaidMode:
-
-Użyj komendy: ```/bypass raid [user]```
-
-Zastąp `[user]` wybranym [identyfikatorem](../guides/id.mdx). Ta osoba będzie miała 10 minut na dołączenie do serwera bez wyrzucenia przez RaidMode. Możesz też użyć komendy bez podawania użytkownika, żeby zobaczyć aktualną listę użytkowników z bypassem (maksymalnie 7 użytkowników jednocześnie).
+| „**Zablokuj zaproszenia**” (domyślnie) | Discord zamyka zaproszenia na serwer, nikt nie wchodzi. | Za darmo, wymaga społeczności |
+| „**Wyrzucaj dołączających**” | Każdy dołączający jest wyrzucany, z wiadomością prywatną z prośbą o powrót po rajdzie. | <PremiumTag /> |
+| „**Wyślij do captchy**” | Dołączający muszą przejść captchę, żeby wejść. | Za darmo, wymaga aktywnej captchy |
+| „**Captcha wstrzymana na czas rajdu**” | Dołączający czekają na koniec fali, zanim przejdą captchę. | Za darmo, wymaga aktywnej captchy |
 
 :::warning
-Bypass RaidMode działa tylko z akcją „**Wyrzucaj dołączających**”: użytkownika zablokowanego na poziomie zaproszenia nie można zwolnić z bypassem. Przy akcjach captchy użyj raczej [bypassu captchy](./captcha.md#bypass).
+„**Zablokuj zaproszenia**” wymaga funkcji społecznościowych Discorda. [Sprawdź, czy społeczność jest włączona na Twoim serwerze.](../guides/community.md) Pozostałe akcje działają bez niej.
+
+Jeśli wybierzesz akcję captchy, a captcha nie nadaje się do użycia, RaidProtect wyrzuca falę, a potem blokuje zaproszenia.
 :::
 
-## Minimalny wiek {#minage}
+:::tip
+Przy akcji captchy ustaw [wyzwalanie captchy](./captcha.md#trigger) na **Automatyczne**: nowi członkowie przechodzą ją wtedy tylko podczas rajdu.
+:::
 
-Minimalny wiek konta ma własną sekcję na stronie [Dołączenia i powitanie](./onboarding.md#minage): ustawienie wieku konta, wybór akcji (wyrzucenie, jail do wymaganego wieku, wstrzymanie przy wejściu) i bypass.
+#### Wyrzucanie dołączających <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass minimalnego wieku konta {#bypass-minage}
+<PremiumCard only compact>
 
-Użyj komendy ```/bypass minage [user]```, opisanej w [bypassie minimalnego wieku](./onboarding.md#bypass-minage).
+Akcja „**Wyrzucaj dołączających**” działa bez społeczności Discorda. Zastępuje dawny przełącznik „**Tryb wyrzucania**”. Jeśli Premium wygaśnie, akcja wraca do „**Zablokuj zaproszenia**”.
+
+</PremiumCard>
+
+### Zamykanie wiadomości prywatnych w czasie rajdu {#close-dm}
+
+<SettingsPath to={['Dołączenia', 'Auto RaidMode', 'Zamknij wiadomości prywatne']} />
+
+Rajderzy często wykorzystują swoją obecność, by wysyłać członkom [oszustwa](/learn/token-grabber) i phishing w wiadomościach prywatnych. Z tą opcją wiadomości prywatne między członkami serwera zamykają się, gdy tylko włączy się Auto RaidMode, a po jego końcu wracają do poprzedniego ustawienia.
+
+Działa tylko z akcją „**Zablokuj zaproszenia**”. Aby zamknąć wiadomości prywatne na stałe, użyj [blokady wiadomości prywatnych](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Ręczne włączanie i zatrzymywanie trybu rajdu {#enable}
+
+Widzisz, że rajd zaczyna się poniżej progu, albo spodziewasz się ataku? Nie czekaj na wykrycie.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Bez opcji** komenda pokazuje stan trybu rajdu, z przyciskiem do jego włączenia lub zatrzymania.
+- <Anchor id="disable" />**`[status]`**: `True`, aby go włączyć, `False`, aby go zatrzymać.
+- **`[duration]`**: na przykład `30m` lub `2h`, maksymalnie 24 godziny. Bez czasu obowiązuje ten z Auto RaidMode.
+
+Ręczny tryb rajdu stosuje tę samą [akcję](#action) co Auto RaidMode. Komendy można też [używać z prefiksem](../guides/prefix.md).
+
+Aby zamknąć serwer dla nowych członków na dłużej niż 24 godziny, użyj raczej [blokady dołączeń](./join-lock.mdx) z `/joinlock`.
+
+## <BotIcon name="User" />Wpuszczenie członka podczas rajdu {#bypass-raid}
+
+Czekasz na kogoś zaufanego? Daj mu 10 minut na dołączenie do serwera bez wyrzucenia.
+
+<Command name="/bypass raid [user]" />
+
+Zamień `[user]` na jego [identyfikator](../guides/id.mdx). Bez użytkownika komenda pokazuje listę dopuszczonych członków, maksymalnie 7 naraz.
+
+:::warning
+Ta komenda przydaje się tylko z akcją „**Wyrzucaj dołączających**”. Jeśli zaproszenia są zablokowane, Discord nikogo nie wpuści. Przy akcji captchy użyj [obejścia captchy](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Odrzucanie zbyt nowych kont {#minage}
+
+Rajdy często używają kont założonych tego samego dnia. Możesz je odrzucać przez cały rok, nie tylko podczas fali.
+
+<FeatureCard icon="Calendar" title="Minimalny wiek konta" to="/docs/features/onboarding#minage">
+
+Wybierz wymagany wiek i to, co dzieje się ze zbyt młodymi kontami: wyrzucenie, kwarantanna do wymaganego wieku albo oczekiwanie za captchą.
+
+</FeatureCard>
+
+### Zezwolenie na nowe konto {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Wszystko wyjaśnia [obejście minimalnego wieku](./onboarding.md#bypass-minage).
 
 ## Najczęstsze pytania {#faq}
 
+### Mój serwer Discord jest rajdowany, co robić?
+
+Natychmiast włącz tryb rajdu komendą `/raidmode`, aby zatrzymać dołączenia. Jeśli rajderzy, którzy już weszli, spamują, zablokuj zaatakowane kanały komendą [`/lock`](./channel-lock.md) albo przełącz [DISCON](./discon.md) na poziom 1, aby odebrać `@everyone` prawo pisania. Gdy się uspokoi, zbanuj pozostałe konta i napraw dotknięte kanały lub role dzięki [kopiom zapasowym](./backup.md).
+
+### Jak chronić serwer Discord przed rajdami?
+
+Włącz Auto RaidMode, wymagaj [minimalnego wieku konta](./onboarding.md#minage) i dodaj [captchę](./captcha.md) przy wejściu. [Anti-spam](./anti-spam.mdx) zajmie się wiadomościami tych, którzy mimo to przejdą.
+
+### Czy anti-raid RaidProtect jest darmowy?
+
+Tak. Automatyczne wykrywanie, komenda `/raidmode`, blokowanie zaproszeń i obie akcje captchy są darmowe. Tylko akcja „**Wyrzucaj dołączających**” jest zarezerwowana dla serwerów [Premium](/premium).
+
+### Tryb rajdu włączył się bez rajdu, jak tego uniknąć?
+
+Wielu członków dołączyło w tym samym czasie, na przykład po ogłoszeniu. Zatrzymaj go komendą `/raidmode`, a potem zwiększ [liczbę dołączeń](#threshold) w ustawieniach Auto RaidMode.
+
+### Jaka jest różnica między anti-raidem a anti-spamem?
+
+Anti-raid pilnuje **dołączeń**: zatrzymuje falę kont wchodzących na serwer. [Anti-spam](./anti-spam.mdx) pilnuje **wiadomości**: karze członka, który wysyła ich za dużo.
+
 ### Czy RaidMode włącza się automatycznie?
 
-Tak. Domyślnie włączamy RaidMode, gdy tylko 10 użytkowników dołączy do Twojego serwera w 10 sekund. Ten próg można zmienić w ustawieniach Auto RaidMode.
+Tak. Domyślnie włączamy tryb rajdu, gdy 10 użytkowników dołączy do Twojego serwera w 10 sekund. Ten próg można zmienić w ustawieniach Auto RaidMode.
 
 ### Co RaidMode robi z nowo przybyłymi?
 
-To zależy od wybranej akcji: blokowanie zaproszeń (domyślnie), wyrzucanie dołączających ([Premium](/pl/premium)), wysyłanie ich do captchy albo kazanie im czekać za wstrzymaną captchą do końca fali.
+To zależy od wybranej akcji: blokowanie zaproszeń (domyślnie), wyrzucanie dołączających ([Premium](/premium)), wysyłanie ich do captchy albo kazanie im czekać za wstrzymaną captchą do końca fali.
 
 ### Jak włączyć RaidMode ręcznie?
 
@@ -152,7 +168,7 @@ Użytkownik z uprawnieniem do wyrzucania członków wykonuje komendę `/raidmod
 
 ### Czy RaidMode wyłącza się sam?
 
-Tak. Wyłącza się po czasie wybranym w `/raidmode`, a w razie jego braku po czasie z Auto RaidMode (domyślnie 5 minut, maksymalnie 24 godziny). Możesz zatrzymać go wcześniej tą samą komendą.
+Tak. Wyłącza się po czasie wybranym w `/raidmode`, a w razie braku po czasie Auto RaidMode (domyślnie 5 minut, maksymalnie 24 godziny). Możesz zatrzymać go wcześniej tą samą komendą.
 
 ### Czy trzeba włączyć Społeczność Discorda?
 
@@ -160,4 +176,4 @@ Tylko dla akcji „**Zablokuj zaproszenia**”, która korzysta z zamykania zap
 
 ### Czy można pozwolić prawowitemu członkowi dołączyć podczas rajdu?
 
-Tak, komendą `/bypass raid [user]`, gdy akcją jest „**Wyrzucaj dołączających**”: członek ma wtedy 10 minut na dołączenie bez wyrzucenia (maksymalnie 7 użytkowników z bypassem jednocześnie). Przy akcjach captchy użyj `/bypass captcha [user]`.
+Tak, komendą `/bypass raid [user]`, gdy akcją jest „**Wyrzucaj dołączających**”: członek ma wtedy 10 minut na dołączenie bez wyrzucenia (maksymalnie 7 użytkowników z obejściem naraz). Przy akcjach captchy użyj `/bypass captcha [user]`.

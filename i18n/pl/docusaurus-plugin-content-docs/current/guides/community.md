@@ -1,45 +1,52 @@
 ---
-title: Włączanie Społeczności
-description: "Włącz Społeczność Discorda na swoim serwerze, aby odblokować ustawienia bezpieczeństwa potrzebne RaidProtect: Blokadę wiadomości prywatnych, RaidMode i więcej."
+title: "Włączanie Społeczności na serwerze Discord"
+sidebar_label: Włączanie Społeczności
+description: "Włącz Społeczność na swoim serwerze Discord w czterech krokach, aby odblokować blokadę wiadomości prywatnych i blokowanie zaproszeń w RaidProtect."
 ---
 
-Włączenie Społeczności udostępnia kilka zaawansowanych ustawień bezpieczeństwa Discorda, których potrzebują niektóre funkcje RaidProtect:
-- [Blokada wiadomości prywatnych](../features/dm-lock.mdx) (**DM Lock**);
+Społeczność to tryb Discorda, który odblokowuje dodatkowe ustawienia bezpieczeństwa na Twoim serwerze. Niektóre zabezpieczenia RaidProtect na nim bazują. Ten przewodnik pokazuje, jak ją włączyć.
+
+Społeczność jest potrzebna do:
+- [blokady wiadomości prywatnych](../features/dm-lock.mdx);
 - [RaidMode](../features/raid-mode.md) i [Join Lock](../features/join-lock.mdx), **tylko** z akcją w trakcie rajdu „**Zablokuj zaproszenia**” (ustawienie domyślne).
 
 [Captcha](../features/captcha.md) i pozostałe akcje RaidMode („**Wyrzucaj dołączających**”, „**Wyślij do captchy**”, „**Captcha wstrzymana na czas rajdu**”) działają bez Społeczności.
 
-## 🚦 Wymagania {#requirement}
+## <BotIcon name="ServerOwner" />Zanim zaczniesz {#requirement}
 
-- Bycie administratorem serwera Discord.
+Musisz być administratorem serwera Discord.
 
-## 🚩 Włączanie funkcji społecznościowych {#steps}
+## <BotIcon name="Succeed" />Włączanie Społeczności {#steps}
 
-1. **Otwórz ustawienia swojego serwera**
-   - Kliknij nazwę serwera w lewym górnym rogu > „Ustawienia serwera”.
+1. **Otwórz ustawienia serwera.** Kliknij nazwę serwera w lewym górnym rogu, a potem „**Ustawienia serwera**”.
 
-2. **Przejdź do sekcji „Społeczność”**
-   - Na pasku bocznym wejdź do zakładki **Włącz Społeczność**, a następnie kliknij **Zaczynamy**.
+2. **Otwórz zakładkę „Włącz Społeczność”** na pasku bocznym, a potem kliknij „**Zaczynamy**”. Jeśli zakładka nazywa się „**Przegląd Społeczności**”, Społeczność jest już włączona: nie musisz nic robić.
 
-:::note
-Jeśli Społeczność jest już włączona na Twoim serwerze, sekcja będzie się nazywać **Przegląd Społeczności**.
-:::
+   ![Zrzut ekranu włączania Społeczności Discorda](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Przejdź przez kreator włączania**
-   - Włącz weryfikację e-mailem dla wszystkich członków.
-   - Włącz filtr treści niecenzuralnych.
-   - Skonfiguruj kanał z regulaminem i kanał z ogłoszeniami.
-   - Zaakceptuj wytyczne dla serwerów społecznościowych.
+3. **Przejdź przez kreator Discorda**:
+   - włącz weryfikację e-mailem dla wszystkich członków;
+   - włącz filtr treści jawnych;
+   - wybierz kanał z regułami i kanał z ogłoszeniami;
+   - zaakceptuj wytyczne dla serwerów społecznościowych.
 
-4. **Zakończ konfigurację**
-   - Kliknij „Zakończ konfigurację”. Odznaka „Społeczność” pojawi się na Twoim serwerze po zakończeniu włączania.
+4. **Kliknij „Zakończ konfigurację”.** Na serwerze pojawi się odznaka „Społeczność”.
 
-![Zrzut ekranu włączania Społeczności Discorda](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Włączanie zabezpieczeń RaidProtect {#use}
 
-## 💡 Korzystanie z modułów DM Lock i RaidMode po włączeniu {#use}
+Społeczność jest aktywna? Ustaw teraz zabezpieczenia, które jej potrzebowały, za pomocą [komendy `/settings`](../setup.md#settings):
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Aby skorzystać z [Blokady wiadomości prywatnych](../features/dm-lock.mdx), otwórz zakładkę „**Ochrona**” i kliknij „**Edytuj**” obok „**Blokada wiadomości prywatnych**”.
-3. Aby skorzystać z [RaidMode](../features/raid-mode.md#config), otwórz zakładkę „**Dołączenia**” i kliknij „**Skonfiguruj**” obok „**Auto RaidMode**”.
+- **[Blokada wiadomości prywatnych](../features/dm-lock.mdx)**: <SettingsPath to={['Ochrona', 'Blokada wiadomości prywatnych']} />, przycisk „**Edytuj**”.
+- **[Tryb rajdu](../features/raid-mode.md#config)**: <SettingsPath to={['Dołączenia', 'Auto RaidMode']} />, przycisk „**Konfiguruj**”.
 
 Jeśli ramka prosiła o włączenie Społeczności, kliknij „**Odśwież**”: zniknie po włączeniu Społeczności.
+
+## Najczęstsze pytania {#faq}
+
+### Czy włączenie Społeczności czyni serwer Discord publicznym?
+
+Nie. Discord wyjaśnia to na stronie włączania: Społeczność nie sprawia, że serwer jest widoczny w wyszukiwarce Odkrywania serwerów.
+
+### Czy można używać RaidProtect bez włączania Społeczności?
+
+Tak. [Captcha](../features/captcha.md) działa bez niej, a [tryb rajdu](../features/raid-mode.md#action) też, jeśli wybierzesz inną akcję niż „**Zablokuj zaproszenia**”. [Blokada wiadomości prywatnych](../features/dm-lock.mdx) zawsze jednak wymaga Społeczności.

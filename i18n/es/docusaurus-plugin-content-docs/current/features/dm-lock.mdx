@@ -1,42 +1,47 @@
 ---
-title: Bloqueo de MD
-description: "El Bloqueo de MD de RaidProtect cierra de forma duradera los mensajes privados originados en tu servidor de Discord, un escudo contra el spam y las estafas."
+title: "Bloquear los MD entre miembros de un servidor de Discord"
+sidebar_label: Bloqueo de MD
+description: "Bloquea los MD entre los miembros de tu servidor de Discord para frenar el spam y las estafas, sin tener que renovar el bloqueo cada 24 horas."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-La función **Bloqueo de MD** de RaidProtect permite cerrar de forma permanente el acceso a los mensajes directos (MD) enviados desde el servidor, superando así la limitación nativa de Discord que solo permite este bloqueo durante 24 horas mediante la acción de ciberseguridad “Pausar los MD”.
+Una cuenta maliciosa que entra en tu servidor de Discord puede escribir por mensaje privado a todos tus miembros, fuera de la vista de tus moderadores. El **Bloqueo de MD** de RaidProtect bloquea esos mensajes. Discord ofrece este bloqueo durante 24 horas como máximo; nosotros lo renovamos mientras lo mantengas activo.
 
-## 🚦 Casos de uso y recomendaciones {#recommendations}
+<DmLockMockup />
 
-- **Servidores expuestos al spam o al acoso:** El Bloqueo de MD es especialmente recomendable para las comunidades públicas o con gran audiencia, donde los riesgos de abuso por MD son mayores.
-- **Eventos temporales o periodos sensibles:** Durante lanzamientos, anuncios importantes o periodos de mucha afluencia (por ejemplo: concursos, promociones), activar el Bloqueo de MD ayuda a prevenir los intentos de [phishing](/es/learn/token-grabber) o de estafa.
-- **Comunidades con público joven:** Para los servidores con un gran número de menores, limitar los MD puede reforzar la seguridad y prevenir comportamientos inapropiados.
-- **Protección continua:** Gracias a la automatización, no hay ventana de vulnerabilidad ligada al olvido de la renovación manual.
+<InBrief>
 
-## ❓ Funcionamiento del Bloqueo de MD {#working}
+- <BotIcon name="DmlockWhite" />**Para qué sirve:** impedir que los spammers y los estafadores escriban por MD a tus miembros.
+- <BotIcon name="Settings" />**Dónde ajustarlo:** <SettingsPath to={['Protección', 'Bloqueo de MD']} /> o el comando `/dmlock`
 
-RaidProtect renueva automáticamente el bloqueo de los MD antes de que expire, sin ningún periodo de vulnerabilidad.
+</InBrief>
 
-:::info
-Sigue siendo posible enviar y recibir mensajes con:
-- tus amigos
-- los bots
-- el staff
-:::
+## <BotIcon name="Alert" />¿Cuándo cerrar los MD? {#recommendations}
+
+- **Servidor público o muy concurrido:** cuantos más miembros hay, mayor es el riesgo de spam y de acoso por MD.
+- **Periodo sensible:** un lanzamiento, un anuncio importante, un concurso o una promoción atraen los intentos de [phishing](/learn/token-grabber) y de estafa.
+- **Comunidad joven:** en un servidor con muchos menores, limitar los MD ayuda a prevenir comportamientos inapropiados.
+
+## <BotIcon name="DmlockWhite" />¿Cómo funciona? {#working}
+
+RaidProtect usa la acción de seguridad de Discord “Pausar los MD”, limitada a 24 horas. La renueva antes de que expire: los MD nunca se reabren entretanto, aunque nadie se acuerde.
+
+Tus miembros pueden seguir intercambiando MD con:
+- sus amigos;
+- las personas con las que ya han hablado;
+- los bots;
+- el staff.
+
 :::warning
-Las funciones de comunidad de Discord son indispensables para el buen funcionamiento del Bloqueo de MD. [Sigue nuestra guía para verificar la activación de la comunidad en tu servidor.](../guides/community.md)
+El Bloqueo de MD requiere las funciones de comunidad de Discord. [Comprueba que la comunidad está activada en tu servidor.](../guides/community.md)
 :::
 
-## 🚩 Configuración del Bloqueo de MD {#config}
+## <BotIcon name="Settings" />Cerrar los MD {#config}
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
 2. Abre la pestaña “**Protección**”.
@@ -47,22 +52,18 @@ Las funciones de comunidad de Discord son indispensables para el buen funcionami
 
 ### Comando /dmlock {#dmlock}
 
-También puedes usar el comando: ```/dmlock```
+<Command name="/dmlock" />
 
-Abre la pantalla “**Configuración de Bloqueo de MD**”, con un interruptor para activar o desactivar la protección. Si falta un requisito previo (modo Comunidad o permiso “**Gestionar servidor**”), un recuadro te lo indica y el botón “**Actualizar**” te permite volver a comprobar tras la corrección. El comando está reservado a los miembros que tienen el permiso “**Gestionar servidor**”.
+El comando abre la pantalla “**Configuración de Bloqueo de MD**”, con un interruptor para activar o desactivar la protección. Si falta algún requisito previo (la comunidad, o el permiso “**Gestionar servidor**”), un recuadro te lo indica. Corrígelo y haz clic en “**Actualizar**” para comprobarlo de nuevo.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Comando /dmlock-info {#info}
+## <BotIcon name="Info" />Avisar a tus miembros con /dmlock-info {#info}
 
-El comando `/dmlock-info` permite informar a los miembros sobre el estado actual del **Bloqueo de MD** en el servidor. Muestra un mensaje claro que indica si la restricción está **activada** o **desactivada**, acompañado de una explicación pedagógica sobre su utilidad.
+<Command name="/dmlock-info" />
 
-**Objetivo:**
-- Explicar por qué los MD están limitados (lucha contra el spam, las estafas, el phishing).
-- Reducir la confusión y las preguntas recurrentes de los nuevos miembros.
-- Recordar las condiciones para seguir comunicándose por MD (amigos, staff, bots, contactos previos).
+Un miembro nuevo que no consigue enviar un MD puede preguntar el motivo a tu equipo. Este comando le responde: muestra si los MD están cerrados o abiertos en el servidor, por qué (spam, estafas, phishing) y con quién puede seguir hablando (amigos, staff, bots, contactos anteriores).
 
-**Ejemplo de visualización**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Activado" default>
@@ -78,13 +79,17 @@ El comando `/dmlock-info` permite informar a los miembros sobre el estado actual
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Buenas prácticas
+### Buenas prácticas {#bonnes-pratiques}
 
-- Invita a los miembros activos a usar `/dmlock-info` para responder a las preguntas de los nuevos miembros.
-- Muéstralo regularmente o fíjalo en tus canales de bienvenida.
-- Combínalo con tus reglas o anuncios para recordar la política anti-spam del servidor.
+- Invita a los miembros activos a usar `/dmlock-info` para responder a las preguntas de los nuevos.
+- Muestra el mensaje con regularidad, o fíjalo en tus canales de bienvenida.
+- Añádelo a tus reglas o a tus anuncios para recordar la política antispam del servidor.
 
 ## Preguntas frecuentes {#faq}
+
+### ¿Cómo impedir que los miembros de un servidor de Discord se envíen MD?
+
+Activa el Bloqueo de MD con `/dmlock`. Los MD entre miembros que no se conocen quedan bloqueados; los amigos, los contactos anteriores, los bots y el staff pueden seguir escribiendo.
 
 ### ¿Dónde activar el Bloqueo de MD?
 
@@ -101,6 +106,10 @@ Mientras la protección esté activa. Discord limita su acción de seguridad a 2
 ### ¿Los miembros pueden seguir escribiéndose por MD?
 
 Sí, si son amigos o ya han intercambiado mensajes. Los bots y el staff también pueden seguir enviando MD.
+
+### ¿Se pueden cerrar los MD solo durante un raid?
+
+Sí, con la opción [Cerrar los MD](./raid-mode.md#close-dm) del Auto RaidMode. Los MD se cierran cuando se activa el modo raid y recuperan su ajuste anterior al terminar. Solo se aplica con la acción “**Bloquear las invitaciones**”.
 
 ### ¿El DISCON activa el Bloqueo de MD?
 

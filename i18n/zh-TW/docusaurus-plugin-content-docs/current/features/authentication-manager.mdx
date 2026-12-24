@@ -1,36 +1,41 @@
 ---
-title: Authentification Manager
-description: "RaidProtect 的 Authentification Manager 透過真正的身份驗證來保護您敏感角色的存取：passkey、PIN 碼與 OTP。"
+title: "保護 Discord 管理員身分組：雙重驗證"
+sidebar_label: Authentication Manager
+description: "保護 Discord 伺服器的管理員身分組：管理人員以 passkey、2FA 碼或 PIN 驗證，會話結束後自動移除身分組。"
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-RaidProtect 的 **Authentification Manager**（AM）透過真正的身份驗證，保護對您最敏感的 Discord 角色的存取。藉由 passkey（WebAuthn）、PIN 碼與 OTP，成員必須先通過驗證，才能取得[敏感角色](/zh-TW/learn/least-privilege)，且僅限一段有限的時間。在 Discord 中，該模組顯示的名稱為「**Authentification Manager**」。
+如果管理員的 Discord 帳號被盜，駭客就會取得他在您伺服器上的所有權限。RaidProtect 的 **Authentication Manager**（AM）以雙重驗證保護您[最敏感的身分組](/learn/least-privilege)：成員必須先用 passkey、2FA 碼（OTP）或 PIN 碼證明身分，才能取得身分組，而且只在限定的時間內有效。在 Discord 中，此模組顯示為「**身份驗證管理器**」。
 
-## ❓ Authentification Manager 的運作方式 {#working}
+<AuthenticationManagerMockup />
 
-Authentification Manager 建立在**受保護的角色**與**臨時會話**之上。當管理員以 AM 保護某個角色時：
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**用途**：只在通過身分驗證後才授予敏感身分組，並在會話結束時移除。
+- <BotIcon name="Time" />**預設值**：會話為 10 分鐘，並要求 A 級（2FA 碼）。
+- <BotIcon name="Settings" />**設定位置**：<SettingsPath to={['防護', '身份驗證管理器']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Authentication Manager 如何運作？ {#working}
+
+Authentication Manager 以**受保護的身分組**與**臨時會話**為基礎。當管理員保護一個身分組時：
 
 1. 該 Discord 角色不再是永久授予的：必須通過驗證才能取得。
-2. 獲授權的成員使用 `/auth` 指令（或[工作人員面板](./display.mdx#staff)上的「**獲取角色**」按鈕）進行驗證。
-3. 系統會依該角色所定義的時長建立**臨時會話**。
-4. 會話到期時，我們會自動移除該角色。
-
-:::info
-每位成員必須先使用 `/auth-profile` 建立自己的**驗證設定檔**，才能進行驗證。
-:::
+2. 每位獲授權的成員使用 `/auth-profile` 建立一次自己的**驗證設定檔**。沒有設定檔就無法驗證。
+3. 需要該身分組時，成員使用 `/auth` 指令驗證，或點擊[工作人員面板](./display.mdx#staff)中的「**獲取角色**」按鈕。
+4. **臨時會話**開始，時長為該身分組所設定的時間。
+5. 會話到期時，我們會自動移除該身分組。
 
 在會話期間，成員的 Discord 動作（停權、刪除訊息、釘選、修改頻道……）會連同其對象一併記錄在 AM 的日誌中：您可以知道每個受保護的角色做了什麼。
 
-## 🔐 安全等級 {#grades}
+## <BotIcon name="TrendingUp" />安全等級 {#grades}
 
 每種驗證方式都對應一個**安全等級**。每個受保護的角色都要求成員達到一個最低等級。
 
@@ -43,11 +48,9 @@ Authentification Manager 建立在**受保護的角色**與**臨時會話**之�
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | 6 位數以上的簡易 PIN                  |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | 4 位數以上的簡易 PIN                  |
 
-:::tip
-系統會自動採用您已設定的各種方式中最高的等級。例如，如果您有簡易 PIN（D 級）和 passkey（S 級），您的等級就是 **S**。
-:::
+您的等級取決於您最好的驗證方式。例如，您有簡易 PIN（D 級）與 passkey（S 級），您的等級就是 **S**。
 
-## 🛡️ 驗證方式 {#methods}
+## <BotIcon name="Key" />驗證方式 {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP 採用 TOTP（Time-based One-Time Password）標準，相容於驗證器應�
 </TabItem>
 <TabItem value="passkey" label="Passkey（WebAuthn）">
 
-Passkey 提供最高的安全等級（S 級）。驗證在瀏覽器中進行，可使用：
+Passkey 提供最高的等級（S）。驗證在瀏覽器中進行，使用：
 
 - **指紋**或**臉部辨識**（Touch ID、Face ID、Windows Hello）。
 - **實體安全金鑰**（YubiKey 等）。
@@ -83,9 +86,11 @@ Passkey 提供最高的安全等級（S 級）。驗證在瀏覽器中進行，�
 </Tabs>
 </SeparatedBox>
 
-## 👤 驗證設定檔（`/auth-profile`） {#auth-profile}
+## <BotIcon name="User" />驗證設定檔（`/auth-profile`） {#auth-profile}
 
-`/auth-profile` 指令用來管理您個人的驗證設定檔。它可在任何伺服器以及私訊中使用，且您的設定檔在各處都相同。
+<Command name="/auth-profile" />
+
+這個指令管理您個人的驗證設定檔。它能在任何伺服器與私訊中使用，您的設定檔在各處都相同。
 
 <Settings start="authProfile" />
 
@@ -121,31 +126,27 @@ Passkey 提供最高的安全等級（S 級）。驗證在瀏覽器中進行，�
 「**我忘記了驗證方式**」按鈕會完全重設您的帳號。此動作會：
 
 - 刪除您所有的驗證方式（PIN、2FA、passkey）；
-- 停用您在所有伺服器上對受保護角色的存取權；
+- 停用您在所有伺服器上對受保護身分組的存取權；
 - 要求您重新設定所有項目。
 
 :::danger
 此動作無法復原。您所有的存取權會立即被撤銷。
 :::
 
-## 🔑 進行驗證（`/auth`） {#auth}
+## <BotIcon name="Locking" />驗證（`/auth`） {#auth}
 
-`/auth` 指令用來進行驗證以取得受保護的角色。
+<Command name="/auth [role]" />
 
-使用指令：```/auth [role]```
+這個指令用於驗證身分，以取得受保護的身分組。
 
 ### 驗證流程 {#auth-flow}
 
 1. 在伺服器上執行 `/auth` 指令，或點擊工作人員面板中的「**獲取角色**」。
 2. 選單會顯示可用的角色及其所需等級與會話時長。
-3. 選擇一個或多個角色（最多 10 個）。只需以其中要求最高的等級驗證一次，即可全部開啟。
+3. 選擇一個或多個身分組（最多 10 個）。只會顯示您已被指派且狀態為[**有效**](#member-status)的身分組。只需進行一次驗證，以其中要求最高的等級為準，就能開啟全部身分組。
 4. 從達到該角色等級的驗證方式中選擇一種。
 5. 進行驗證（PIN、OTP 或 passkey）。
-6. 成功後，我們會授予您該（或這些）Discord 角色，並為每個角色建立一個會話。這些會話會記錄在 Authentification Manager 的紀錄中。
-
-:::info
-選單中只會顯示您被指派且狀態為**有效**的角色。
-:::
+6. 成功後，我們會授予您該（或這些）Discord 角色，並為每個角色建立一個會話。這些會話會記錄在 Authentication Manager 的紀錄中。
 
 ### 管理會話 {#sessions}
 
@@ -156,25 +157,27 @@ Passkey 提供最高的安全等級（S 級）。驗證在瀏覽器中進行，�
 
 ### 安全性 {#auth-security}
 
+重複失敗會封鎖試圖猜測您驗證碼的人：
+
 - **警告**：失敗 3 次嘗試後會出現警告訊息。
 - **鎖定**：失敗 5 次後，您的帳號會被鎖定 1 小時。
 - **重設**：失敗 10 次後，您的帳號會被重設，且您所有的存取權都會被撤銷。
 
-## ⚙️ 伺服器設定 {#auth-settings}
-
-Authentification Manager 的設定面板有兩種開啟方式：
+## <BotIcon name="Settings" />伺服器設定 {#auth-settings}
 
 1. 使用 [`/settings` 指令](../setup.md#settings)。
 2. 開啟「**防護**」分頁。
-3. 點擊「**Authentification Manager**」旁的「**設定**」。
+3. 點擊「**身份驗證管理器**」旁的「**設定**」。
 
-面板會取代儀表板，並附有「**返回**」按鈕以回到防護分頁。您也可以直接使用 `/auth-settings` 指令，它會開啟相同的面板。
+面板會取代儀表板，並有一個「**返回**」按鈕可回到防護分頁。
 
 <Settings start="auth" />
 
-:::info
-`/auth-settings` 指令預設僅限管理員使用。若要讓非管理員的管理者使用它，請在**伺服器設定 > 整合 > RaidProtect** 中為他授權。
-:::
+有一個指令可直接開啟同一個面板：
+
+<Command name="/auth-settings" />
+
+若要讓非管理員的管理者也能使用，請在 **伺服器設定 > 整合 > RaidProtect** 中為他授權此指令。
 
 ### 權限 {#permissions}
 
@@ -188,13 +191,13 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 既非擁有者也非管理員的管理者，每次開啟面板時都必須通過驗證。我們會提供達到**管理者最低等級**的驗證方式：「**使用 PIN 驗證身份**」、「**使用 OTP 驗證身份**」或「**使用 Passkey 驗證身份**」。強化 PIN 須在按鍵位置會變動的鍵盤上輸入。
 
-與 `/auth` 相同的保護機制同樣適用：失敗 3 次後警告、失敗 5 次後鎖定一小時、失敗 10 次後重設帳號。
+失敗的處理方式[與 `/auth` 相同](#auth-security)：警告、鎖定一小時，然後重設帳號。
 
 ### 伺服器參數 {#server-settings}
 
 點擊「**伺服器設定**」旁的「**編輯**」，即可開啟「**伺服器身份驗證設定**」視窗：
 
-- **預設會話時長**：新角色所採用的時長，格式如 `30m`、`2h` 或 `1d`。免費版最長 8 小時，[Premium](/zh-TW/premium) 版最長 24 小時。預設：10 分鐘。
+- **預設會話時長**：新角色所採用的時長，格式為 `30m`、`2h` 或 `1d`。免費版最長 8 小時，<PremiumTag /> 伺服器最長 24 小時。預設：10 分鐘。
 - **預設最低等級**：新角色所採用的等級。預設：A。
 - **管理者最低等級**：管理者開啟面板所必須達到的等級。預設：A。
 - **Webhook URL（留空以清除）**：接收 AM 紀錄的 Discord Webhook（選填）。僅接受 Discord Webhook 的 URL。
@@ -203,15 +206,13 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 ### 角色分頁 {#roles-tab}
 
-角色分頁會列出您受保護的角色，以及其等級、會話時長與使用者數量。在分頁下方，「**最近的會話**」區塊會顯示最新的會話，「**檢視全部**」則會開啟所有會話的清單。
+「角色」分頁會列出您受保護的身分組，並附上其等級、會話時長與使用者數量。
 
-:::info
-**限制**：免費版 3 個角色，[Premium](/zh-TW/premium) 版 10 個角色。已停用的角色仍會佔用一個欄位。
-:::
+**上限**：免費版 3 個身分組，<PremiumTag /> 伺服器 10 個。已停用的身分組仍會佔用一個欄位。
 
 #### 新增角色 {#add-role}
 
-1. 開啟 Authentification Manager 面板（見[上方](#auth-settings)）。
+1. 開啟 Authentication Manager 面板（見[上方](#auth-settings)）。
 2. 在「**角色**」分頁中，點擊「**新增**」。
 3. 選擇要保護的 **Discord 角色**。
 4. 選擇**最低安全等級**。
@@ -234,13 +235,13 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 :::tip
 如果您的角色在成員清單中是**獨立顯示**的，請選擇「**建立獨立的權限角色**」：您的成員會永久保有可見的角色，而敏感權限只會在通過驗證的會話期間授予。
-
-使用獨立角色時，顯示角色的頻道管理權限也會轉移到 `🔑` 角色。對於管理員角色，「**在會話以外保留所有頻道的檢視權限**」選項可讓顯示角色在會話以外仍能檢視所有頻道；若未啟用，它在沒有管理員權限時將看不到任何頻道。
 :::
+
+使用獨立的權限角色時，顯示用身分組的頻道管理權限也會轉移到 `🔑` 身分組。對於管理員身分組，「**會話之外保留所有頻道的檢視權限**」選項會讓顯示用身分組在會話之外仍能看到所有頻道；沒有這個選項時，沒有管理員身分組就什麼都看不到。
 
 #### 從 `/audit` 保護管理員角色 {#audit-bulk}
 
-[稽核](./audit.md)中的管理員角色檢查提供了「**全部整合**」：您可以一次保護尚未受保護的管理員角色，每批最多 5 個角色，並受限於您的空位數量。只會提供位階低於 RaidProtect 與您最高角色的角色。
+[稽核](./audit.md)中對管理員身分組的檢查提供「**全部整合**」：您可一次保護尚未受保護的管理員身分組，每批最多 5 個，並受限於您剩餘的欄位。只會提供位階低於 RaidProtect 與您最高身分組的身分組。
 
 #### 編輯角色 {#edit-role}
 
@@ -252,15 +253,13 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 #### 刪除角色 {#delete-role}
 
-「**刪除**」會將該角色及所有使用者指派從 Authentification Manager 中永久移除。系統會要求您確認。
+「**刪除**」會將該角色及所有使用者指派從 Authentication Manager 中永久移除。系統會要求您確認。
 
 ### 使用者分頁 {#users-tab}
 
 使用者分頁會列出與至少一個受保護角色相關聯的成員，以及其等級、角色數量與管理者狀態。
 
-:::info
-**限制**：免費版 20 位使用者，[Premium](/zh-TW/premium) 版 50 位。
-:::
+**上限**：免費版 20 位使用者，<PremiumTag /> 伺服器 50 位。
 
 #### 新增使用者 {#add-user}
 
@@ -268,11 +267,7 @@ Authentification Manager 的設定面板有兩種開啟方式：
 2. 點擊「**新增**」。
 3. 選擇要指派給他的**使用者**與**身份驗證角色**。
 
-成員會收到一則私訊：若其等級足夠，就可以立即使用該角色，否則會被邀請設定等級足夠的驗證方式。
-
-:::info
-邀請數量受到限制，以避免垃圾訊息。被擋下的邀請可稍後從成員的資料卡重新發送。
-:::
+成員會收到一則私訊：若其等級足夠，可立即使用該身分組，否則會被邀請設定等級足夠的驗證方式。為避免垃圾訊息，邀請有數量限制：被擋下的邀請可稍後從成員的資料卡重新發送。
 
 #### 使用者資料卡與狀態 {#member-status}
 
@@ -295,11 +290,11 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 ### 紀錄分頁 {#logs-tab}
 
-紀錄分頁會以分頁方式顯示 Authentification Manager 的日誌：已授予、延長或撤銷的會話、設定變更……。眼睛形狀的按鈕可開啟某筆記錄的詳細資訊（使用者、動作、類型、日期、角色與對象）。紀錄也會發送到所設定的 Webhook。
+紀錄分頁會以分頁方式顯示 Authentication Manager 的日誌：已授予、延長或撤銷的會話、設定變更……。眼睛形狀的按鈕可開啟某筆記錄的詳細資訊（使用者、動作、類型、日期、角色與對象）。紀錄也會發送到所設定的 Webhook。
 
 ### 會話 {#sessions-tab}
 
-沒有專屬的分頁：角色分頁的「**最近的會話**」區塊會顯示最新的會話，「**檢視全部**」則會開啟伺服器所有會話的清單及其狀態（有效、已過期、已撤銷）。「**檢視**」會顯示某個會話的詳細資訊及其最近的動作。
+會話沒有專屬的分頁。在面板分頁下方，「**最近的會話**」區塊會顯示最新的一個會話，「**檢視全部**」會開啟伺服器所有會話的清單及其狀態（有效、已過期、已撤銷）。「**檢視**」會顯示某個會話的詳細資訊與其最近的動作。
 
 ### 新成員引導保護 {#onboarding-protection}
 
@@ -307,30 +302,46 @@ Authentification Manager 的設定面板有兩種開啟方式：
 
 ### Premium 結束時 {#premium-end}
 
-[Premium](/zh-TW/premium) 訂閱結束時，超過 3 個的啟用中角色會被自動停用（保留最舊的），且超過 8 小時的會話時長會被調整為 8 小時。
+[Premium](/premium) 訂閱結束時，超過 3 個的啟用中角色會被自動停用（保留最舊的），且超過 8 小時的會話時長會被調整為 8 小時。
 
 ## 常見問題 {#faq}
+
+### 如何保護 Discord 伺服器的管理員身分組？
+
+將它們加入 Authentication Manager：該身分組不再永久授予，每位管理員都必須先驗證，才能在一次會話期間取得它。若要一次保護多個，請用 `/audit` 執行[安全稽核](./audit.md#fix)，並點擊「**全部整合**」（每批最多 5 個身分組）。
+
+### 如何防止被盜的管理員帳號摧毀伺服器？
+
+不要讓敏感權限永久授予。使用受保護的身分組時，控制了 Discord 帳號的駭客仍須通過該成員的 passkey、2FA 碼或 PIN，才能取得身分組。失敗 5 次後，設定檔會被鎖定 1 小時；失敗 10 次後，所有存取權都會被撤銷。
+
+### Authentication Manager 是免費的嗎？
+
+是的，可保護 3 個身分組、20 位使用者，會話最長 8 小時。[Premium](/premium) 伺服器可保護 10 個身分組、50 位使用者，會話最長 24 小時。
+
+### 每個伺服器都要驗證嗎？
+
+您的設定檔只需建立一次：`/auth-profile` 在所有伺服器通用。會話則是在身分組所在的伺服器上用 `/auth` 開啟。
 
 ### 有哪些驗證方式可用？
 
 共有三種方式：PIN 碼（簡易或強化）、OTP（採 TOTP 標準的 2FA 碼）以及 passkey（WebAuthn）。Passkey 提供最高的安全等級（S 級）。
 
-### 在哪裡設定 Authentification Manager？
+### 在哪裡設定 Authentication Manager？
 
-在 `/settings` 的「防護」分頁中，點擊「Authentification Manager」旁的「設定」，或直接使用 `/auth-settings` 指令。
+在 `/settings` 的「防護」分頁中，點擊「**身份驗證管理器**」旁的「**設定**」，或直接使用 `/auth-settings` 指令。
 
 ### 會話到期時會發生什麼事？
 
 我們會自動從成員身上移除受保護的角色。他必須使用 `/auth` 重新驗證才能再次取得，或在會話到期前延長會話。
 
-### 如果我忘記了驗證方式怎麼辦？
+### 忘記驗證方式怎麼辦？
 
-在您的 `/auth-profile` 設定檔中，「我忘記了驗證方式」按鈕會完全重設您的帳號：您所有的驗證方式都會被刪除，存取權也會被撤銷。此動作無法復原，且需要完整重新設定。
+在您的 `/auth-profile` 設定檔中，「**我忘記了驗證方式**」按鈕會完全重設您的帳號：所有驗證方式都會被刪除，存取權也會被撤銷。此動作無法復原，需要完整重新設定。
 
-### Authentification Manager 可以保護多少個角色？
+### Authentication Manager 可以保護多少個身分組？
 
-免費版可保護 3 個角色，Premium 版可保護 10 個角色，使用者數量分別為 20 與 50 位。會話的時長，免費版最長 8 小時，Premium 版最長 24 小時。
+免費版可保護 3 個身分組，[Premium](/premium) 伺服器可保護 10 個。已停用的身分組仍計入此上限。
 
-### 管理者可以修改所有項目嗎？
+### 管理者可以修改所有設定嗎？
 
 不行。管理者每次開啟面板時都必須通過驗證，只能管理位階在他之下的角色與使用者，且不能修改伺服器設定。

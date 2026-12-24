@@ -1,36 +1,41 @@
 ---
-title: Authentification Manager
-description: "Authentification Manager của RaidProtect bảo vệ quyền truy cập vào các vai trò nhạy cảm của bạn bằng một bước xác minh danh tính thực sự: passkey, mã PIN và OTP."
+title: "Bảo vệ vai trò admin Discord: xác thực hai lớp"
+sidebar_label: Authentication Manager
+description: "Bảo vệ vai trò admin của máy chủ Discord: điều hành viên xác thực bằng passkey, mã 2FA hoặc PIN, vai trò bị gỡ khi hết phiên."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-**Authentification Manager** (AM) của RaidProtect bảo vệ quyền truy cập vào các vai trò Discord nhạy cảm nhất của bạn bằng một bước xác minh danh tính thực sự. Nhờ passkey (WebAuthn), mã PIN và OTP, một thành viên chỉ nhận được một [vai trò nhạy cảm](/vi/learn/least-privilege) sau khi đã xác thực, và chỉ trong một thời gian giới hạn. Trong Discord, mô-đun này hiển thị với tên “**Authentification Manager**”.
+Nếu tài khoản Discord của một quản trị viên bị chiếm, kẻ tấn công có toàn bộ quyền của họ trên máy chủ của bạn. **Authentication Manager** (AM) của RaidProtect bảo vệ [các vai trò nhạy cảm nhất](/learn/least-privilege) bằng xác thực hai lớp: thành viên chỉ nhận được vai trò sau khi chứng minh danh tính bằng passkey, mã 2FA (OTP) hoặc mã PIN, và chỉ trong một khoảng thời gian giới hạn. Trong Discord, mô-đun hiển thị với tên “**Authentification Manager**”.
 
-## ❓ Authentification Manager hoạt động thế nào? {#working}
+<AuthenticationManagerMockup />
 
-Authentification Manager dựa trên các **vai trò được bảo vệ** và các **phiên tạm thời**. Khi một quản trị viên bảo vệ một vai trò bằng AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Công dụng:** chỉ cấp vai trò nhạy cảm sau khi xác minh danh tính, rồi gỡ lại khi hết phiên.
+- <BotIcon name="Time" />**Mặc định:** một phiên kéo dài 10 phút và yêu cầu cấp A (mã 2FA).
+- <BotIcon name="Settings" />**Nơi thiết lập:** <SettingsPath to={['Bảo vệ', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Authentication Manager hoạt động như thế nào? {#working}
+
+Authentication Manager dựa trên **vai trò được bảo vệ** và **phiên tạm thời**. Khi một quản trị viên bảo vệ một vai trò:
 
 1. Vai trò Discord không còn được cấp vĩnh viễn nữa: phải xác thực mới nhận được nó.
-2. Các thành viên được phép xác thực bằng lệnh `/auth` (hoặc nút “**Nhận một vai trò**” của một [bảng đội ngũ](./display.mdx#staff)).
-3. Một **phiên tạm thời** được tạo với thời lượng đã định trên vai trò.
-4. Khi phiên hết hạn, chúng tôi tự động gỡ vai trò.
-
-:::info
-Mỗi thành viên trước hết phải tạo **hồ sơ xác thực** của mình bằng `/auth-profile` trước khi có thể xác thực.
-:::
+2. Mỗi thành viên được phép tạo một lần **hồ sơ xác thực** của mình bằng `/auth-profile`. Không có hồ sơ thì không thể xác thực.
+3. Khi cần vai trò, họ xác thực bằng lệnh `/auth`, hoặc bằng nút “**Nhận một vai trò**” của một [bảng đội ngũ](./display.mdx#staff).
+4. Một **phiên tạm thời** bắt đầu, với thời lượng đã đặt cho vai trò.
+5. Khi phiên hết hạn, chúng tôi tự động gỡ vai trò.
 
 Trong một phiên, các hành động Discord của thành viên (cấm, xóa tin nhắn, ghim, sửa kênh…) được ghi vào nhật ký của AM, kèm đối tượng của chúng: bạn biết điều gì đã được thực hiện với từng vai trò được bảo vệ.
 
-## 🔐 Cấp bảo mật {#grades}
+## <BotIcon name="TrendingUp" />Cấp bảo mật {#grades}
 
 Mỗi phương thức xác thực mang lại một **cấp bảo mật**. Mỗi vai trò được bảo vệ yêu cầu một cấp tối thiểu mà thành viên phải đạt.
 
@@ -43,11 +48,9 @@ Mỗi phương thức xác thực mang lại một **cấp bảo mật**. Mỗi 
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | PIN đơn giản từ 6 chữ số trở lên      |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | PIN đơn giản từ 4 chữ số trở lên      |
 
-:::tip
-Cấp cao nhất trong các phương thức bạn đã cấu hình được tự động chọn. Ví dụ, nếu bạn có một PIN đơn giản (cấp D) và một passkey (cấp S), cấp của bạn sẽ là **S**.
-:::
+Cấp của bạn là cấp của phương thức tốt nhất. Ví dụ, với PIN đơn giản (cấp D) và một passkey (cấp S), cấp của bạn là **S**.
 
-## 🛡️ Các phương thức xác thực {#methods}
+## <BotIcon name="Key" />Phương thức xác thực {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP dùng chuẩn TOTP (Time-based One-Time Password), tương thích với các
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkey mang lại mức bảo mật cao nhất (cấp S). Việc xác thực diễn ra trong trình duyệt bằng:
+Passkey cho cấp cao nhất (S). Việc xác thực diễn ra trong trình duyệt bằng:
 
 - **Vân tay** hoặc **nhận diện khuôn mặt** (Touch ID, Face ID, Windows Hello).
 - **Khóa bảo mật vật lý** (YubiKey, v.v.).
@@ -83,9 +86,11 @@ Khi bạn dùng passkey, một liên kết bên ngoài mở trong trình duyệt
 </Tabs>
 </SeparatedBox>
 
-## 👤 Hồ sơ xác thực (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Hồ sơ xác thực (`/auth-profile`) {#auth-profile}
 
-Lệnh `/auth-profile` quản lý hồ sơ xác thực cá nhân của bạn. Lệnh hoạt động trên bất kỳ máy chủ nào và trong tin nhắn riêng, và hồ sơ của bạn giống nhau ở mọi nơi.
+<Command name="/auth-profile" />
+
+Lệnh này quản lý hồ sơ xác thực cá nhân của bạn. Nó dùng được trên mọi máy chủ và trong tin nhắn riêng, và hồ sơ của bạn giống nhau ở mọi nơi.
 
 <Settings start="authProfile" />
 
@@ -121,31 +126,27 @@ Hồ sơ của bạn hiển thị 3 hành động gần nhất được thực h
 Nút “**Tôi quên thông tin xác thực**” đặt lại hoàn toàn tài khoản của bạn. Thao tác này:
 
 - xóa mọi phương thức xác thực của bạn (PIN, 2FA, passkey);
-- vô hiệu hóa quyền truy cập của bạn vào các vai trò được bảo vệ trên tất cả các máy chủ;
+- vô hiệu hóa quyền truy cập của bạn vào các vai trò được bảo vệ trên mọi máy chủ;
 - buộc bạn phải cấu hình lại mọi thứ.
 
 :::danger
 Thao tác này không thể hoàn tác. Mọi quyền truy cập của bạn bị thu hồi ngay lập tức.
 :::
 
-## 🔑 Xác thực (`/auth`) {#auth}
+## <BotIcon name="Locking" />Xác thực (`/auth`) {#auth}
 
-Lệnh `/auth` cho phép xác thực để nhận một vai trò được bảo vệ.
+<Command name="/auth [role]" />
 
-Dùng lệnh: ```/auth [role]```
+Lệnh này cho phép xác thực để nhận một vai trò được bảo vệ.
 
 ### Quy trình xác thực {#auth-flow}
 
 1. Dùng lệnh `/auth` trên máy chủ, hoặc nhấp vào “**Nhận một vai trò**” trong một bảng đội ngũ.
 2. Một menu hiển thị các vai trò khả dụng kèm cấp yêu cầu và thời lượng phiên của chúng.
-3. Chọn một hoặc nhiều vai trò (tối đa 10). Một lần xác thực duy nhất, ở mức của vai trò khắt khe nhất, mở tất cả các vai trò đó.
+3. Chọn một hoặc nhiều vai trò (tối đa 10). Chỉ các vai trò bạn được gán với trạng thái [**Hoạt động**](#member-status) mới hiển thị. Chỉ cần một lần xác thực, ở mức của vai trò đòi hỏi cao nhất, là mở được tất cả.
 4. Chọn một phương thức xác thực trong số những phương thức đạt cấp của vai trò.
 5. Thực hiện bước xác minh (PIN, OTP hoặc passkey).
 6. Nếu thành công, chúng tôi cấp cho bạn một hoặc các vai trò Discord và tạo một phiên cho mỗi vai trò. Các phiên được ghi vào nhật ký của Authentication Manager.
-
-:::info
-Chỉ những vai trò mà bạn được gán với trạng thái **Hoạt động** mới xuất hiện trong menu.
-:::
 
 ### Quản lý phiên {#sessions}
 
@@ -156,25 +157,27 @@ Bảng `/auth` liệt kê các phiên đang hoạt động của bạn. Với m�
 
 ### Bảo mật {#auth-security}
 
+Các lần thất bại liên tiếp sẽ chặn người đang cố đoán mã của bạn:
+
 - **Cảnh cáo**: một tin nhắn cảnh cáo xuất hiện từ lần thử thất bại thứ 3.
 - **Khóa**: sau 5 lần thất bại, tài khoản của bạn bị khóa trong 1 giờ.
 - **Đặt lại**: sau 10 lần thất bại, tài khoản của bạn bị đặt lại và mọi quyền truy cập bị thu hồi.
 
-## ⚙️ Cấu hình máy chủ {#auth-settings}
-
-Bảng cấu hình của Authentification Manager được mở theo hai cách:
+## <BotIcon name="Settings" />Cấu hình máy chủ {#auth-settings}
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Authentification Manager**”.
 
-Khi đó bảng thay thế bảng điều khiển, với một nút “**Quay lại**” để trở về thẻ Bảo vệ. Bạn cũng có thể dùng trực tiếp lệnh `/auth-settings`, lệnh này mở cùng một bảng.
+Bảng này sau đó thay thế bảng điều khiển, với nút “**Quay lại**” để trở về thẻ Bảo vệ.
 
 <Settings start="auth" />
 
-:::info
-Lệnh `/auth-settings` mặc định chỉ dành cho quản trị viên. Để một người quản lý không phải quản trị viên có thể dùng nó, hãy cho phép lệnh này cho họ trong **Cài đặt máy chủ > Tích hợp > RaidProtect**.
-:::
+Một lệnh mở trực tiếp cùng bảng này:
+
+<Command name="/auth-settings" />
+
+Để một người quản lý không phải quản trị viên dùng được, hãy cho phép lệnh này với họ trong **Cài đặt máy chủ > Tích hợp > RaidProtect**.
 
 ### Quyền {#permissions}
 
@@ -188,13 +191,13 @@ Lệnh `/auth-settings` mặc định chỉ dành cho quản trị viên. Để 
 
 Một người quản lý không phải chủ sở hữu cũng không phải quản trị viên phải xác thực mỗi lần mở bảng. Chúng tôi đề xuất cho họ các phương thức đạt **cấp tối thiểu của người quản lý**: “**Xác thực bằng PIN**”, “**Xác thực bằng OTP**” hoặc “**Xác thực bằng Passkey**”. PIN tăng cường được nhập trên bàn phím có các phím xáo trộn.
 
-Áp dụng các biện pháp bảo vệ giống như với `/auth`: cảnh cáo từ lần thất bại thứ 3, khóa một giờ ở lần thất bại thứ 5, đặt lại tài khoản ở lần thất bại thứ 10.
+Các lần thất bại được xử lý [như với `/auth`](#auth-security): cảnh cáo, khóa một giờ, rồi đặt lại tài khoản.
 
 ### Thiết lập máy chủ {#server-settings}
 
 Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cấu hình máy chủ**” để mở cửa sổ “**Cấu hình Xác thực của máy chủ**”:
 
-- **Thời lượng phiên mặc định**: thời lượng được đề xuất cho các vai trò mới, theo định dạng `30m`, `2h` hoặc `1d`. Tối đa 8 giờ ở bản miễn phí, 24 giờ ở bản [premium](/vi/premium). Mặc định: 10 phút.
+- **Thời lượng phiên mặc định**: thời lượng đề xuất cho các vai trò mới, theo dạng `30m`, `2h` hoặc `1d`. Tối đa 8 giờ ở bản miễn phí, 24 giờ trên máy chủ <PremiumTag />. Mặc định: 10 phút.
 - **Cấp tối thiểu mặc định**: cấp được đề xuất cho các vai trò mới. Mặc định: A.
 - **Cấp tối thiểu của người quản lý**: cấp mà một người quản lý phải đạt để mở bảng. Mặc định: A.
 - **URL Webhook (để trống để xóa)**: webhook Discord nhận nhật ký của AM (tùy chọn). Chỉ chấp nhận URL webhook của Discord.
@@ -203,11 +206,9 @@ Người quản lý không thể sửa các thiết lập này.
 
 ### Thẻ Vai trò {#roles-tab}
 
-Thẻ Vai trò liệt kê các vai trò được bảo vệ của bạn kèm cấp, thời lượng phiên và số người dùng của chúng. Bên dưới các thẻ, khối “**Các phiên gần nhất**” hiển thị phiên mới nhất, và “**Xem tất cả**” mở danh sách mọi phiên.
+Thẻ Vai trò liệt kê các vai trò được bảo vệ của bạn kèm cấp, thời lượng phiên và số người dùng.
 
-:::info
-**Giới hạn:** 3 vai trò ở bản miễn phí, 10 vai trò ở bản [premium](/vi/premium). Các vai trò bị tắt vẫn chiếm một chỗ.
-:::
+**Giới hạn:** 3 vai trò ở bản miễn phí, 10 trên máy chủ <PremiumTag />. Các vai trò đã tắt vẫn chiếm một chỗ.
 
 #### Thêm một vai trò {#add-role}
 
@@ -234,13 +235,13 @@ Chúng tôi từ chối một vai trò do tích hợp quản lý, một vai trò
 
 :::tip
 Nếu vai trò của bạn được **hiển thị riêng** trong danh sách thành viên, hãy chọn “**Tạo một vai trò quyền riêng biệt**”: các thành viên của bạn giữ vai trò hiển thị vĩnh viễn, còn các quyền nhạy cảm chỉ được cấp trong các phiên đã xác thực.
-
-Với một vai trò riêng biệt, các quyền kiểm duyệt kênh của vai trò hiển thị cũng được chuyển sang vai trò `🔑`. Với một vai trò quản trị viên, tùy chọn “**Giữ quyền xem tất cả các kênh ngoài phiên**” để vai trò hiển thị xem được tất cả các kênh ngoài các phiên; nếu không có tùy chọn này, vai trò đó không còn thấy gì khi không có quyền quản trị viên.
 :::
+
+Với vai trò riêng biệt, các quyền kiểm duyệt kênh của vai trò hiển thị cũng chuyển sang vai trò `🔑`. Với vai trò quản trị viên, tùy chọn “**Giữ quyền xem mọi kênh ngoài phiên**” để vai trò hiển thị vẫn thấy mọi kênh ngoài các phiên; nếu không có nó, vai trò này không thấy gì khi thiếu quyền quản trị viên.
 
 #### Bảo vệ các vai trò quản trị viên từ `/audit` {#audit-bulk}
 
-Mục kiểm tra các vai trò quản trị viên của [bản kiểm tra bảo mật](./audit.md) có đề xuất “**Tích hợp tất cả**”: bạn bảo vệ cùng lúc các vai trò quản trị viên chưa được bảo vệ, tối đa 5 vai trò mỗi lượt và trong giới hạn các chỗ trống của bạn. Chỉ những vai trò nằm dưới RaidProtect và dưới vai trò cao nhất của bạn được đề xuất.
+Phần kiểm tra vai trò quản trị viên của [audit](./audit.md) đề xuất “**Tích hợp tất cả**”: bạn bảo vệ cùng lúc các vai trò quản trị viên chưa được bảo vệ, tối đa 5 vai trò mỗi lô và trong giới hạn chỗ trống của bạn. Chỉ các vai trò nằm dưới RaidProtect và dưới vai trò cao nhất của bạn mới được đề xuất.
 
 #### Sửa một vai trò {#edit-role}
 
@@ -258,9 +259,7 @@ Từ thẻ thông tin của vai trò, “**Tắt**” tạm dừng vai trò mà 
 
 Thẻ Người dùng liệt kê các thành viên được gắn vào ít nhất một vai trò được bảo vệ, kèm cấp, số vai trò và trạng thái người quản lý của họ.
 
-:::info
-**Giới hạn:** 20 người dùng ở bản miễn phí, 50 ở bản [premium](/vi/premium).
-:::
+**Giới hạn:** 20 người dùng ở bản miễn phí, 50 trên máy chủ <PremiumTag />.
 
 #### Thêm một người dùng {#add-user}
 
@@ -268,11 +267,7 @@ Thẻ Người dùng liệt kê các thành viên được gắn vào ít nhất
 2. Nhấp vào “**Thêm**”.
 3. Chọn **người dùng** và **vai trò Xác thực** cần gán cho họ.
 
-Thành viên nhận một tin nhắn riêng: họ có thể dùng vai trò ngay nếu cấp của họ đủ, nếu không họ được mời cấu hình một phương thức có cấp đủ.
-
-:::info
-Các lời mời bị giới hạn để tránh spam. Những lời mời bị chặn có thể được gửi lại sau từ thẻ thông tin của thành viên.
-:::
+Thành viên nhận một tin nhắn riêng: họ dùng được vai trò ngay nếu cấp của họ đủ, nếu không sẽ được mời cấu hình một phương thức đủ cấp. Số lời mời bị giới hạn để tránh spam: những lời mời bị chặn có thể gửi lại sau từ thẻ thông tin của thành viên.
 
 #### Thẻ người dùng và trạng thái {#member-status}
 
@@ -299,7 +294,7 @@ Thẻ Nhật ký hiển thị nhật ký của Authentification Manager, có ph�
 
 ### Phiên {#sessions-tab}
 
-Không có thẻ riêng: khối “**Các phiên gần nhất**” của thẻ Vai trò hiển thị phiên mới nhất, và “**Xem tất cả**” mở danh sách mọi phiên của máy chủ kèm trạng thái của chúng (Hoạt động, Đã hết hạn, Đã thu hồi). “**Xem**” hiển thị chi tiết một phiên và các hành động gần nhất của nó.
+Các phiên không có thẻ riêng. Bên dưới các thẻ của bảng, khối “**Phiên gần nhất**” hiển thị phiên mới nhất, và “**Xem tất cả**” mở danh sách mọi phiên của máy chủ kèm trạng thái (Đang hoạt động, Hết hạn, Đã thu hồi). “**Xem**” hiển thị chi tiết một phiên và các hành động gần đây của nó.
 
 ### Bảo vệ Quy trình chào đón {#onboarding-protection}
 
@@ -307,17 +302,33 @@ Nếu một vai trò được bảo vệ được thêm vào các câu hỏi c�
 
 ### Khi Premium kết thúc {#premium-end}
 
-Khi một gói đăng ký [Premium](/vi/premium) kết thúc, các vai trò đang hoạt động vượt quá 3 sẽ bị tắt tự động (những vai trò cũ nhất được giữ lại) và các thời lượng phiên trên 8 giờ được đưa về 8 giờ.
+Khi một gói đăng ký [Premium](/premium) kết thúc, các vai trò đang hoạt động vượt quá 3 sẽ bị tắt tự động (những vai trò cũ nhất được giữ lại) và các thời lượng phiên trên 8 giờ được đưa về 8 giờ.
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao bảo vệ các vai trò quản trị viên của máy chủ Discord?
+
+Hãy thêm chúng vào Authentication Manager: vai trò không còn được cấp vĩnh viễn, mỗi quản trị viên phải xác thực để nhận nó trong một phiên. Để bảo vệ nhiều vai trò cùng lúc, hãy chạy [kiểm tra bảo mật](./audit.md#fix) bằng `/audit` rồi nhấp vào “**Tích hợp tất cả**” (tối đa 5 vai trò mỗi lô).
+
+### Làm sao ngăn một tài khoản admin bị chiếm phá hoại máy chủ?
+
+Đừng để các quyền nhạy cảm được cấp vĩnh viễn. Với vai trò được bảo vệ, kẻ chiếm tài khoản Discord vẫn phải vượt qua passkey, mã 2FA hoặc PIN của thành viên để nhận vai trò. Sau 5 lần thất bại, hồ sơ bị khóa 1 giờ, và sau 10 lần thất bại mọi quyền truy cập bị thu hồi.
+
+### Authentication Manager có miễn phí không?
+
+Có, với 3 vai trò được bảo vệ và 20 người dùng, phiên tối đa 8 giờ. Các máy chủ [Premium](/premium) có thể bảo vệ 10 vai trò cho 50 người dùng, phiên tối đa 24 giờ.
+
+### Có phải xác thực trên từng máy chủ không?
+
+Bạn chỉ tạo hồ sơ một lần: `/auth-profile` dùng chung cho mọi máy chủ. Còn các phiên được mở bằng `/auth` trên máy chủ có vai trò đó.
 
 ### Có những phương thức xác thực nào?
 
 Có ba phương thức: mã PIN (đơn giản hoặc tăng cường), OTP (mã 2FA theo chuẩn TOTP) và passkey (WebAuthn). Passkey mang lại mức bảo mật cao nhất (cấp S).
 
-### Cấu hình Authentification Manager ở đâu?
+### Cấu hình Authentication Manager ở đâu?
 
-Trong `/settings`, thẻ Bảo vệ, nhấp vào “Cấu hình” bên cạnh “Authentification Manager”, hoặc trực tiếp bằng lệnh `/auth-settings`.
+Trong `/settings`, thẻ Bảo vệ, nhấp vào “**Cấu hình**” bên cạnh “**Authentification Manager**”, hoặc trực tiếp bằng lệnh `/auth-settings`.
 
 ### Điều gì xảy ra khi một phiên hết hạn?
 
@@ -325,12 +336,12 @@ Chúng tôi tự động gỡ vai trò được bảo vệ khỏi thành viên. 
 
 ### Làm gì nếu tôi quên thông tin xác thực?
 
-Từ hồ sơ `/auth-profile` của bạn, nút “Tôi quên thông tin xác thực” đặt lại hoàn toàn tài khoản của bạn: mọi phương thức bị xóa và quyền truy cập bị thu hồi. Thao tác này không thể hoàn tác và đòi hỏi cấu hình lại hoàn toàn.
+Từ hồ sơ `/auth-profile` của bạn, nút “**Tôi quên thông tin xác thực**” đặt lại hoàn toàn tài khoản: mọi phương thức bị xóa và quyền truy cập bị thu hồi. Thao tác này không thể hoàn tác và phải cấu hình lại hoàn toàn.
 
-### Có thể bảo vệ bao nhiêu vai trò bằng Authentification Manager?
+### Có thể bảo vệ bao nhiêu vai trò với Authentication Manager?
 
-Bạn có thể bảo vệ 3 vai trò ở bản miễn phí và 10 vai trò ở bản premium, tương ứng cho 20 và 50 người dùng. Các phiên kéo dài tối đa 8 giờ ở bản miễn phí và 24 giờ ở bản premium.
+Bạn có thể bảo vệ 3 vai trò ở bản miễn phí và 10 vai trò trên máy chủ [Premium](/premium). Vai trò đã tắt vẫn tính vào giới hạn này.
 
-### Người quản lý có thể sửa mọi thứ không?
+### Người quản lý có sửa được mọi thứ không?
 
 Không. Một người quản lý phải xác thực mỗi lần mở bảng, chỉ quản lý các vai trò và người dùng nằm dưới họ, và không thể sửa cấu hình máy chủ.

@@ -14,14 +14,14 @@ export function PremiumTag({children}: {children?: ReactNode}): ReactNode {
   );
 }
 
-/** Encart Premium pleine largeur. Le contenu (une liste d'avantages) s'écrit en Markdown entre les balises. `only` : page entièrement réservée au Premium. */
-export function PremiumCard({title, only, children}: {title?: string; only?: boolean; children?: ReactNode}): ReactNode {
+/** Encart Premium pleine largeur. Le contenu (une liste d'avantages) s'écrit en Markdown entre les balises. `only` : réservé au Premium. `compact` : version discrète, pour une section au milieu d'une page. */
+export function PremiumCard({title, only, compact, children}: {title?: string; only?: boolean; compact?: boolean; children?: ReactNode}): ReactNode {
   const defaultTitle = only
     ? translate({id: 'premiumPromo.only', message: 'Réservé aux serveurs Premium'})
     : translate({id: 'premiumPromo.title', message: 'Allez plus loin avec le Premium'});
 
   return (
-    <aside className={styles.card} data-tier-hover>
+    <aside className={compact ? `${styles.card} ${styles.compact}` : styles.card} data-tier-hover>
       <TierBadge tier="founder" className={styles.watermark} />
       <p className={styles.title}>
         <TierBadge tier="founder" className={styles.titleBadge} />

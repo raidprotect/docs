@@ -1,250 +1,268 @@
 ---
-title: Moderation
-description: "Die Moderationsbefehle von RaidProtect (Ban, Kick, Mute, Jail, Warn) und die zentrale ModView helfen Ihren Moderatoren, Ihren Discord-Server zu verwalten."
+title: "Discord-Moderationsbefehle: Ban, Kick, Mute und mehr"
+sidebar_label: Moderation
+description: "Alle Discord-Moderationsbefehle von RaidProtect: Ban, Kick, Mute, Jail, Warn, Nachrichten löschen, Notizen und das komplette Mitgliedsprofil."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
 
-{/* <ModerationMockup /> : veraltet seit 3.5.0 (Beschriftungen der Sanktionsauswahl und des Menüs „Modview öffnen“) */}
-
 import Icon from "@site/src/components/Icon";
 
-Um die Arbeit Ihrer Moderatoren zu erleichtern, integriert RaidProtect sehr praktische Moderationsbefehle, mit denen Sie direkt auf die nativen Funktionen von Discord zugreifen können, wie etwa das **[Bannen](/de/learn/discord-sanctions)** und **Kicken** von Benutzern.
+Ein Mitglied beleidigt, spammt oder umgeht Ihre Regeln: Ihre Moderatoren müssen schnell reagieren, und das ganze Team muss wissen, was getan wurde. Mit den **Moderationsbefehlen** von RaidProtect können Sie ein Mitglied Ihres Discord-Servers verwarnen, stummschalten, kicken oder [bannen](/learn/discord-sanctions). Das Mitglied erhält den Grund per Privatnachricht, und die Sanktion wird im [Sanktionsverlauf](./sanctions.mdx) und in den Logs gespeichert.
 
-Zusätzlich zu diesen Aktionen sendet RaidProtect dem sanktionierten Benutzer private Nachrichten, um ihm den Grund seiner Sanktion zu erläutern. Dies wird zudem im [Sanktionsverlauf](./sanctions.mdx) und in den Server-Logs vermerkt, damit Sie den Überblick behalten.
+<InBrief>
 
-:::info
-Die Sanktionsbefehle (`/ban`, `/kick`, `/mute`, `/jail`, `/warn` …) sowie `/nick`, `/clear` und `/slowmode` sind [per Präfix nutzbar](../guides/prefix). `/modview`, `/note`, `/snipe` und `/onduty` nicht.
-:::
+- <BotIcon name="Sanctions" />**Wofür:** ein Mitglied sanktionieren, sein Profil ansehen und einen Kanal aufräumen.
+- <BotIcon name="Support" />**Standard:** Die sanktionierte Person wird per Privatnachricht benachrichtigt, außer mit der Option `--silent`.
+- <BotIcon name="ModView" />**Zum Einstieg:** `/modview` öffnet das Profil eines Mitglieds, mit einer Auswahl, um es zu sanktionieren.
 
-:::info
-Alle Sanktionsbefehle akzeptieren die Option `[--silent]`, um die Zielperson nicht per DM zu benachrichtigen. Die Benachrichtigungs-DMs (Kick, Softban, temporärer Ban) enthalten eine Schaltfläche mit einer Server-Einladung.
+</InBrief>
 
-`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` akzeptieren außerdem `[--delete-invites]`: Sobald die Sanktion angewendet wurde, [löscht RaidProtect die vom Mitglied erstellten Einladungen](./sanctions.mdx#delete-invites). Ohne die Option entscheidet die Einstellung des Servers.
-:::
+| Sie möchten … | Befehl |
+|---|---|
+| Alles sehen, was das Team über ein Mitglied weiß | `/modview` |
+| Bannen, dauerhaft oder für eine bestimmte Zeit | `/ban` |
+| Die Nachrichten eines gehackten Kontos löschen, ohne es auszuschließen | `/softban` |
+| Ein Mitglied kicken, das zurückkommen kann | `/kick` |
+| Ein Mitglied am Schreiben hindern | `/mute` |
+| Ein Mitglied in einem Kanal isolieren | `/jail` |
+| Ein Mitglied verwarnen | `/warn` |
+| Eine Notiz für das Team hinterlassen | `/note` |
+| Einen Spitznamen ändern | `/nick` |
+| Mehrere Nachrichten löschen | `/clear` |
+| Einen Kanal verlangsamen | `/slowmode` |
+| Eine gelöschte Nachricht wiederfinden | `/snipe` |
+| Sich als verfügbar melden | `/onduty` |
 
-## 🔍 Moderationsansicht eines Mitglieds {#modview}
+## <BotIcon name="SupportsCommand" />Gemeinsame Optionen der Befehle {#options}
 
-Der Befehl `/modview` öffnet eine **zentrale Moderationsansicht** eines Mitglieds, in einer einzigen Antwort zusammengefasst:
+In den Befehlen dieser Seite ist alles in runden Klammern `( )` Pflicht, alles in eckigen Klammern `[ ]` optional.
+
+| Option | Was sie bewirkt | Befehle |
+|---|---|---|
+| `(@user)` oder `(@user)` | Die betroffene Person: ihre Erwähnung oder ihre [ID](../guides/id). | Alle Befehle, die jemanden betreffen |
+| `[reason]` | Der Grund der Sanktion. | Alle Sanktionen |
+| `[--silent]` | Sendet der betroffenen Person keine Privatnachricht. | Alle Sanktionen |
+| `[--delete-invites]` | [Löscht die vom Mitglied erstellten Einladungen](./sanctions.mdx#delete-invites), sobald die Sanktion angewendet wurde. Ohne die Option entscheidet die Einstellung des Servers. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` |
+
+Nach einem Kick, einem Softban oder einem temporären Bann enthält die Privatnachricht eine Schaltfläche mit einer Einladung, um auf den Server zurückzukehren.
+
+Die Sanktionsbefehle (`/ban`, `/kick`, `/mute`, `/jail`, `/warn` …) sowie `/nick`, `/clear` und `/slowmode` sind auch [per Präfix nutzbar](../guides/prefix). `/modview`, `/note`, `/snipe` und `/onduty` nicht.
+
+## <BotIcon name="ModView" />Das Profil eines Mitglieds mit ModView ansehen {#modview}
+
+Bevor Sie sanktionieren, sehen Sie nach, was das Team schon über das Mitglied weiß. `/modview` zeigt alles in einer einzigen Antwort.
+
+<Command name="/modview (@user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Sie finden dort:
 
 - seine **letzten Sanktionen**, mit der Schaltfläche „**Alle Sanktionen anzeigen**“;
-- seine interne **Moderationsnotiz**, änderbar mit „**Bearbeiten**“ (siehe [`/note`](#note));
+- seine interne **Moderationsnotiz**, bearbeitbar mit „**Bearbeiten**“ (siehe [`/note`](#note));
 - seine **zuletzt gelöschte Nachricht**, mit dem Link „**Alle gelöschten Nachrichten anzeigen (1 Std.)**“ (siehe [`/snipe`](#snipe));
-- seine **verknüpften Konten**, wenn Ihr Server Zugang zu den [Zweitkonten](./alt-accounts.md) hat, mit der Schaltfläche „**Verwalten**“ für Moderatoren, die bannen dürfen;
+- seine **verknüpften Konten**, wenn Ihr Server Zugriff auf [Doppelkonten](./alt-accounts.md) hat, mit der Schaltfläche „**Verwalten**“ für Moderatoren, die bannen dürfen;
 - die Auswahl „**Benutzer sanktionieren**“, um sofort zu handeln.
 
-Verwenden Sie den Befehl: ```/modview (@user) [public]```
+Das Profil öffnet sich auch per Rechtsklick auf ein Profil: **Apps** → **Modview öffnen**.
 
-Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID.
+### Das Profil für das Team veröffentlichen {#modview-public}
 
-Mit der Option `[public]` oder der Schaltfläche „**Veröffentlichen**“ unter der Ansicht [veröffentlichen Sie die Ansicht im Kanal](./sanctions.mdx#public), damit das ganze Team sie einsehen kann. Sie wird vollständig veröffentlicht: interne Notiz, verknüpfte Konten und zuletzt gelöschte Nachricht eingeschlossen. Die Schaltfläche öffnet zuerst ein Bestätigungsfenster und löscht dann Ihre private Kopie.
+Mit der Option `[public]` oder der Schaltfläche „**Veröffentlichen**“ unter dem Profil [veröffentlichen Sie das Profil im Kanal](./sanctions.mdx#public), damit das ganze Team es einsehen kann. Die Schaltfläche öffnet zuerst ein Bestätigungsfenster und löscht dann Ihre private Kopie.
 
-Auf der veröffentlichten Ansicht stehen die Schaltflächen „**Alle Sanktionen anzeigen**“ und „**Notiz**“ auch Mitgliedern offen, die `/sanctions` oder `/note` ausführen können.
+Das Profil wird vollständig veröffentlicht, einschließlich interner Notiz, verknüpfter Konten und zuletzt gelöschter Nachricht. Seine Schaltflächen „**Alle Sanktionen anzeigen**“ und „**Notiz**“ stehen auch Mitgliedern offen, die `/sanctions` oder `/note` ausführen dürfen.
 
-:::tip
-Der Befehl ist auch über das Kontextmenü erreichbar: Rechtsklick auf ein Profil → **Apps** → **Modview öffnen**.
-:::
+## <BotIcon name="Sanctions" />Per Rechtsklick sanktionieren {#context-menu}
 
-## 🖱️ Über das Kontextmenü sanktionieren {#context-menu}
+Sie können ein Mitglied sanktionieren, ohne einen Befehl zu tippen: Rechtsklick auf sein Profil, dann **Apps** → **Benutzer sanktionieren**. Ein Fenster öffnet sich:
 
-Neben den Slash-Befehlen können Sie ein Mitglied auch direkt über sein Profil per Rechtsklick sanktionieren: **Apps** → **Sanktionieren**.
-
-Es öffnet sich dann ein Fenster, in dem Sie Folgendes angeben können:
-- **Sanktionstyp**: Den Typ der zu verhängenden Sanktion (erforderlich).
-- **Dauer**: Eine Dauer für einen Bann, einen Timeout oder ein Jail (optional, z. B. `1d 2h 30m`).
+- **Sanktionstyp**: die anzuwendende Sanktion (Pflicht).
+- **Dauer**: für einen Bann, einen Timeout oder ein Jail (optional, zum Beispiel `1d 2h 30m`).
 - **Grund**: Den Grund der Sanktion.
-- **Optionen**: „**Sanktion stumm ausführen**“ sendet der sanktionierten Person keine Privatnachricht. „**Seine Einladungen löschen**“ löscht die vom Mitglied erstellten Einladungen, bei einem Bann, einem Softban, einem Kick oder einem Jail; ist das Kästchen leer, entscheidet die [Einstellung des Servers](./sanctions.mdx#delete-invites).
+- **Optionen**:
+  - „**Sanktion stumm ausführen**“ sendet der sanktionierten Person keine Privatnachricht.
+  - „**Seine Einladungen löschen**“ löscht die vom Mitglied erstellten Einladungen, bei einem Bann, einem Softban, einem Kick oder einem Jail. Ist das Kästchen leer, entscheidet die [Einstellung des Servers](./sanctions.mdx#delete-invites).
 
 Die angebotenen Typen hängen von Ihren Berechtigungen für jeden Befehl ab (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), einschließlich der Einstellungen der Discord-Integrationen. Das Einsperren erscheint nur, wenn eine [Jail-Rolle](./sanctions.mdx#jail) konfiguriert ist. Bei einem Bot werden nur Bann, Softban, Kick und Timeout angeboten.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Einen Benutzer bannen {#ban}
 
-Der Befehl `/ban` ermöglicht es Ihnen, einem Benutzer den Zugang zu Ihrem Server dauerhaft oder für eine bestimmte Dauer zu verwehren.
+`/ban` verwehrt einem Benutzer den Zugang zu Ihrem Server, dauerhaft oder für eine bestimmte Dauer.
 
-Verwenden Sie den Befehl: ```/ban (@user) [duration] [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
+<Command name="/ban (@user) [duration] [--delete-messages=dauer] [--delete-invites] [--silent] [reason]" />
 
-Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
-
-- `[duration]`: Wird sie angegeben, wird der Bann temporär (wie bei [`/tempban`](#tempban)).
-- `[--delete-messages]`: Dauer des zu löschenden Nachrichtenverlaufs (zum Beispiel `1h`, `1d`, `7d`). Discord begrenzt die Löschung auf maximal 7 Tage. Ohne diese Option gilt der Wert der [Nachrichtenlöschung beim Bann](./sanctions.mdx#ban-delete).
-- `[--delete-invites]`: die vom Mitglied erstellten Einladungen löschen, sobald die Sanktion angewendet wurde (siehe [Einladungen des sanktionierten Mitglieds](./sanctions.mdx#delete-invites)).
-- `[--silent]`: keine DM an die Zielperson senden.
+- `[duration]`: Wenn Sie sie angeben, wird der Bann temporär, wie bei [`/tempban`](#tempban).
+- `[--delete-messages]`: löscht seine letzten Nachrichten über die gewählte Zeitspanne (zum Beispiel `1h`, `1d`, `7d`). Discord begrenzt das Löschen auf 7 Tage. Ohne diese Option gilt die Einstellung [Beim Bann gelöschte Nachrichten](./sanctions.mdx#ban-delete).
 
 :::tip
-Sie können einen Benutzer über seine [Discord-ID](../guides/id) bannen, selbst wenn er nicht online oder nicht auf Ihrem Server anwesend ist.
+Sie können einen Benutzer über seine [Discord-ID](../guides/id) bannen, auch wenn er nicht verbunden oder nicht auf Ihrem Server ist.
 :::
 
-### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Einen Benutzer temporär bannen {#tempban}
+### Einen Benutzer temporär bannen {#tempban}
 
-Der Befehl `/tempban` ermöglicht es Ihnen, einem Benutzer den Zugang zu Ihrem Server vorübergehend zu verwehren.
+`/tempban` verwehrt einem Benutzer den Zugang zu Ihrem Server für die angegebene `(duration)`.
 
-Verwenden Sie den Befehl: ```/tempban (@user) (duration) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
+<Command name="/tempban (@user) (duration) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]" />
 
-Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID, `(duration)` durch die Dauer der Sperre und `[reason]` durch den Grund der Sanktion. Der Parameter `[--delete-messages]` ermöglicht es, den Nachrichtenverlauf des Mitglieds zu löschen (bis zu 7 Tage).
+`[--delete-messages]` löscht auch seine letzten Nachrichten, bis zu 7 Tage.
 
-### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Einen Benutzer softbannen {#softban}
+### Einen Benutzer softbannen {#softban}
 
-Der Befehl `/softban` bannt ein Mitglied und entbannt es sofort wieder. Damit können Sie **seinen Nachrichtenverlauf löschen**, ohne es dauerhaft vom Server auszuschließen: Es kann mit einer neuen Einladung zurückkehren.
+`/softban` bannt ein Mitglied und hebt den Bann sofort wieder auf. Das **löscht den Verlauf seiner Nachrichten**, ohne es dauerhaft auszuschließen: Es kann mit einer neuen Einladung zurückkommen.
 
-Verwenden Sie den Befehl: ```/softban (@member) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
+<Command name="/softban (@member) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]" />
 
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion. Der Parameter `[--delete-messages]` ermöglicht es, die Dauer der zu löschenden Nachrichten zu wählen.
+`[--delete-messages]` legt fest, über welche Zeitspanne Nachrichten gelöscht werden.
 
 :::tip
-Der Softban eignet sich besonders für **gehackte Konten**: Der Spam wird bereinigt und das Konto freigegeben, ohne das Mitglied dauerhaft auszuschließen, sobald es sein Konto gesichert hat.
+Der Softban eignet sich gut für **gehackte Konten**: Er löscht den vom Konto gesendeten Spam, und das Mitglied kann zurückkommen, sobald sein Konto gesichert ist.
 :::
 
-### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Einen Benutzer entbannen {#unban}
+### Einen Benutzer entbannen {#unban}
 
-Der Befehl `/unban` ermöglicht es Ihnen, die Sperre eines zuvor gesperrten Benutzers aufzuheben, sodass dieser Ihrem Server erneut beitreten kann.
+`/unban` hebt den Bann eines Benutzers auf, der Ihrem Server dann wieder beitreten kann.
 
-Verwenden Sie den Befehl: ```/unban (@user) [--silent] [reason]```
+<Command name="/unban (@user) [--silent] [reason]" />
 
-Ersetzen Sie `(@user)` durch die gewünschte Kennung und `[reason]` durch den Grund der Entbannung.
+Ersetzen Sie `(@user)` durch seine [ID](../guides/id).
 
 ## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Einen Benutzer kicken {#kick}
 
-Der Befehl `/kick` ermöglicht es Ihnen, ein Mitglied von Ihrem Server zu entfernen, ohne es zu bannen. Der Benutzer kann dem Server erneut beitreten, wenn er über eine gültige Einladung verfügt.
+`/kick` wirft ein Mitglied von Ihrem Server, ohne es zu bannen. Es kann zurückkommen, wenn es eine gültige Einladung hat.
 
-Verwenden Sie den Befehl: ```/kick (@member) [--delete-invites] [--silent] [reason]```
-
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
+<Command name="/kick (@member) [--delete-invites] [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Einen Benutzer stummschalten (oder Mute) {#timeout}
 
-Der Befehl `/mute` ermöglicht es Ihnen, die Interaktionsmöglichkeiten eines Mitglieds auf dem Server vorübergehend einzuschränken. Während dieser Zeit kann das Mitglied keine Nachrichten senden, nicht reagieren, keinen Sprachkanälen beitreten und keine Direktnachrichten an andere Mitglieder senden.
+`/mute` hindert ein Mitglied für eine bestimmte Zeit daran, auf dem Server zu interagieren. Es kann keine Nachrichten mehr senden, nicht reagieren, keinem Sprachkanal beitreten und keine Privatnachrichten an andere Mitglieder senden.
 
-Verwenden Sie den Befehl: ```/mute (@member) (duration) [--force-timeout] [--silent] [reason]```
+<Command name="/mute (@member) (duration) [--force-timeout] [--silent] [reason]" />
 
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID, `(duration)` durch die Mute-Dauer (z. B. `10m`, `1h`, `1d`) und `[reason]` durch den Grund der Sanktion.
+Ersetzen Sie `(duration)` durch die Dauer des Mutes, zum Beispiel `10m`, `1h` oder `1d`.
 
-:::tip
-Die Option `[--force-timeout]` (Alias `ft` per Präfix) ermöglicht es, die Schwellenwertregel zu umgehen und die Verwendung des Discord-Timeouts zu erzwingen, auch wenn eine Mute-Rolle konfiguriert ist. Die Dauer darf dann 28 Tage nicht überschreiten.
+### Discord-Timeout oder Mute-Rolle? {#mute-type}
 
-Sie können eine [Mute-Rolle](./sanctions.mdx#mute) und einen [Mute-Schwelle](./sanctions.mdx#mute-threshold) in `/settings`, Tab „**Moderation**“, „**Sanktionen**“, Zeile „**Mute**“ konfigurieren. Oberhalb der festgelegten Schwelle wendet der Bot automatisch die Mute-Rolle anstelle des Discord-Timeouts an, was Dauern von mehr als 28 Tagen ermöglicht.
-:::
+Der Timeout von Discord darf 28 Tage nicht überschreiten. Um darüber hinauszugehen, konfigurieren Sie eine [Mute-Rolle](./sanctions.mdx#mute) und einen [Mute-Schwellenwert](./sanctions.mdx#mute-threshold):
 
-### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Stummschaltung eines Benutzers aufheben {#untimeout}
+<SettingsPath to={['Moderation', 'Sanktionen', 'Mute']} />
 
-Der Befehl `/unmute` ermöglicht es Ihnen, die Einschränkungen eines stummgeschalteten Mitglieds sofort aufzuheben, sodass es alle Interaktionsmöglichkeiten auf dem Server wiedererlangt.
+Oberhalb des Schwellenwerts wendet der Bot automatisch die Mute-Rolle statt des Discord-Timeouts an.
 
-Verwenden Sie den Befehl: ```/unmute (@member) [--silent] [reason]```
+Die Option `[--force-timeout]` (Alias `ft` beim Präfix) ignoriert diesen Schwellenwert und erzwingt den Discord-Timeout, auch wenn eine Mute-Rolle konfiguriert ist. Die Dauer darf dann 28 Tage nicht überschreiten.
 
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund für das Aufheben des Timeouts.
+### Einen Benutzer wieder freigeben {#untimeout}
+
+`/unmute` hebt sofort die Einschränkungen eines Mitglieds im Timeout oder Mute auf. Es kann auf dem Server wieder uneingeschränkt interagieren.
+
+<Command name="/unmute (@member) [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Einen Benutzer einsperren {#jail}
 
-Der Befehl `/jail` ermöglicht es Ihnen, ein Mitglied zu isolieren, indem ihm eine restriktive Rolle zugewiesen wird. Das Jail soll eine Alternative zum Ban bieten: Das Mitglied behält einen sehr eingeschränkten Zugang zum Server, anstatt vollständig ausgeschlossen zu werden.
+`/jail` isoliert ein Mitglied, indem es ihm eine einschränkende Rolle gibt. Das ist eine Alternative zum Bann: Das Mitglied behält einen sehr begrenzten Zugang zum Server, statt ganz ausgeschlossen zu werden. Außerdem wird es aus seinem Sprachkanal getrennt.
 
-Verwenden Sie den Befehl: ```/jail (@member) [--delete-invites] [--silent] [reason]```
-
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
+<Command name="/jail (@member) [--delete-invites] [--silent] [reason]" />
 
 :::warning
-Die [Jail-Rolle](./sanctions.mdx#jail) muss über `/settings` konfiguriert werden, bevor dieser Befehl verwendet werden kann. Die automatischen Module fallen dagegen auf einen Timeout zurück, wenn keine Jail-Rolle konfiguriert ist. Ein eingesperrtes Mitglied wird außerdem aus seinem Sprachkanal getrennt.
+Konfigurieren Sie die [Jail-Rolle](./sanctions.mdx#jail) in `/settings`, bevor Sie diesen Befehl verwenden. Die automatischen Module wenden einen Timeout an, wenn keine Jail-Rolle konfiguriert ist.
 :::
 
-### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Einen Benutzer temporär einsperren {#tempjail}
+### Einen Benutzer temporär einsperren {#tempjail}
 
-Der Befehl `/tempjail` ermöglicht es Ihnen, ein Mitglied für eine festgelegte Dauer vorübergehend einzusperren.
+`/tempjail` sperrt ein Mitglied für die angegebene `(duration)` ein.
 
-Verwenden Sie den Befehl: ```/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]```
+<Command name="/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]" />
 
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID, `(duration)` durch die Dauer des Einsperrens und `[reason]` durch den Grund der Sanktion.
+### Einen Benutzer freilassen {#unjail}
 
-### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Einen Benutzer freilassen {#unjail}
+`/unjail` entfernt die Jail-Rolle eines Mitglieds, das dann wieder normalen Zugang zum Server hat.
 
-Der Befehl `/unjail` ermöglicht es Ihnen, einem Mitglied die Jail-Rolle zu entziehen, sodass es seine normalen Zugänge zum Server wiedererlangt.
+<Command name="/unjail (@member) [--silent] [reason]" />
 
-Verwenden Sie den Befehl: ```/unjail (@member) [--silent] [reason]```
-
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Freilassung.
-
-Ein Mitglied in Quarantäne (Mindestalter des Kontos, Discord-Quarantäne) ist nicht im Jail: `/unjail` lehnt es ab und gibt an, wie seine Quarantäne aufgehoben wird.
+Ein Mitglied in Quarantäne (Mindestalter des Kontos, Discord-Quarantäne) ist nicht im Jail: `/unjail` lehnt es ab und zeigt, wie Sie die Quarantäne aufheben.
 
 ## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Einen Benutzer verwarnen {#warn}
 
-Der Befehl `/warn` ermöglicht es Ihnen, ein Mitglied formell über eine vom Bot gesendete Privatnachricht zu verwarnen.
+`/warn` verwarnt ein Mitglied offiziell per Privatnachricht vom Bot.
 
-Verwenden Sie den Befehl: ```/warn (@member) [--silent] [reason]```
+<Command name="/warn (@member) [--silent] [reason]" />
 
-Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Verwarnung.
+Damit nach mehreren Verwarnungen automatisch eine schwerere Sanktion folgt, aktivieren Sie die [Sanktionseskalation](./sanctions.mdx#escalation).
 
-## 📝 Moderationsnotiz {#note}
+## <BotIcon name="Custom" />Moderationsnotiz {#note}
 
-Der Befehl `/note` ermöglicht es, die **interne Moderationsnotiz** eines Mitglieds hinzuzufügen oder zu ändern, ohne den Umweg über [`/modview`](#modview). Die Notiz ist nur für Moderatoren sichtbar.
+`/note` fügt die **interne Moderationsnotiz** eines Mitglieds hinzu oder ändert sie, ohne den Umweg über [`/modview`](#modview). Nur Moderatoren sehen sie.
 
-Verwenden Sie den Befehl: ```/note (@user)```
+<Command name="/note (@user)" />
 
-Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID. Ein Fenster öffnet sich, um die Notiz einzugeben oder zu ändern, bis zu 300 Zeichen. Das Hinzufügen, Ändern und Löschen einer Notiz wird in den [Moderationslogs](#logs) festgehalten.
+Ein Fenster öffnet sich, um die Notiz zu schreiben, bis zu 300 Zeichen. Das Hinzufügen, Ändern und Löschen einer Notiz wird in den [Moderationslogs](#logs) festgehalten.
 
-## 🏷️ Den Spitznamen eines Mitglieds ändern {#nick}
+## <BotIcon name="ID" />Den Spitznamen eines Mitglieds ändern {#nick}
 
-Der Befehl `/nick` ermöglicht es Ihnen, den Spitznamen eines Mitglieds auf dem Server zu ändern oder zurückzusetzen.
+`/nick` ändert den Spitznamen eines Mitglieds auf dem Server oder setzt ihn zurück.
 
-Verwenden Sie den Befehl: ```/nick (@user) [pseudo]```
+<Command name="/nick (@user) [pseudo]" />
 
-Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID. Der Parameter `[pseudo]` ist der neue Spitzname (höchstens 32 Zeichen). Wird er weggelassen, wird der Spitzname des Mitglieds zurückgesetzt.
+`[pseudo]` ist der neue Spitzname, höchstens 32 Zeichen. Ohne ihn wird der Spitzname des Mitglieds zurückgesetzt.
 
-:::info
-Der Befehl erfordert die Discord-Berechtigung **Spitznamen verwalten** und ist als [Präfixbefehl](../guides/prefix) auch über die Aliase `nickname`, `rename` und `setnick` erreichbar. Die Änderungen werden in den Server-Logs festgehalten.
-:::
+Die Änderungen werden in den Serverlogs festgehalten. Als [Präfixbefehl](../guides/prefix) funktionieren auch die Aliase `nickname`, `rename` und `setnick`.
 
-## 🧹 Eine Gruppe von Nachrichten löschen {#clear}
+## <BotIcon name="Trash" />Mehrere Nachrichten löschen {#clear}
 
-Der Befehl `/clear` ermöglicht es Ihnen, schnell eine bestimmte Anzahl von Nachrichten in einem Textkanal zu löschen. Sie können einen Benutzer angeben, um nur seine Nachrichten zu löschen.
+`/clear` löscht in einem Textkanal mehrere Nachrichten auf einmal.
 
-Verwenden Sie den Befehl: ```/clear (amount) [@user]```
+<Command name="/clear (amount) [@user]" />
 
-Ersetzen Sie `(amount)` durch die Anzahl der Nachrichten, die Sie löschen möchten (von 2 bis 100). Fügen Sie `[@user]` per Erwähnung oder ID hinzu, um nur seine Nachrichten im Kanal zu erfassen. Als Präfixbefehl reagiert der Befehl auch auf den Alias `clean`.
+- `(amount)`: die Anzahl der zu löschenden Nachrichten, von 2 bis 100.
+- `[@user]`: um nur die Nachrichten dieser Person im Kanal zu löschen.
 
-## 🕒 Slowmode in einem Kanal aktivieren {#slowmode}
+Beim Präfix reagiert der Befehl auch auf den Alias `clean`.
 
-Der Befehl `/slowmode` ermöglicht es Ihnen, den Langsam-Modus eines Kanals zu aktivieren oder anzupassen, um die Häufigkeit der von den Benutzern gesendeten Nachrichten zu begrenzen.
+## <BotIcon name="Time" />Den Slowmode in einem Kanal aktivieren {#slowmode}
 
-Verwenden Sie den Befehl: ```/slowmode (delay) [duration] [#channel] [reason] [--silent]```
+`/slowmode` aktiviert oder ändert den Langsammodus eines Kanals: Jedes Mitglied muss zwischen zwei Nachrichten eine Wartezeit einhalten.
 
-- Ersetzen Sie `(delay)` durch die gewünschte Zeit zwischen zwei Nachrichten (z. B. `5s`, `1m`, `10m`, `1h`, bis zu 6 Stunden; `0` zum Deaktivieren).
-- Fügen Sie `[duration]` hinzu, um den Slowmode nach dieser Dauer automatisch zu deaktivieren (z. B. `30m`, `2h`).
-- Fügen Sie `[#channel]` hinzu, wenn Sie den Slowmode in einem anderen Kanal anwenden möchten als in dem, in dem Sie den Befehl eingeben.
-- Fügen Sie `--silent` hinzu, um im Kanal nichts anzukündigen.
-- Fügen Sie `[reason]` hinzu, um den Grund anzugeben, der in den Server-Logs festgehalten wird.
+<Command name="/slowmode (delay) [duration] [#channel] [reason] [--silent]" />
 
-## 🕵️ Eine gelöschte Nachricht abrufen {#snipe}
+- `(delay)`: die Zeit zwischen zwei Nachrichten, zum Beispiel `5s`, `1m`, `10m` oder `1h`, bis zu 6 Stunden. `0` deaktiviert den Slowmode.
+- `[duration]`: deaktiviert den Slowmode nach dieser Dauer automatisch, zum Beispiel `30m` oder `2h`.
+- `[#channel]`: wendet den Slowmode auf einen anderen Kanal an als den, in dem Sie den Befehl eingeben.
+- `[reason]`: der Grund, der in den Serverlogs festgehalten wird.
+- `[--silent]`: kündigt nichts im Kanal an.
 
-Der Befehl `/snipe` zeigt die **gelöschten Nachrichten** eines Kanals an, Seite für Seite, von der neuesten zur ältesten. Er reicht so weit zurück wie die [gespeicherten Nachrichten](./logs.md#cache): **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium). Der Snipe-Teil von `/modview` folgt demselben Zeitfenster.
+## <BotIcon name="Search" />Eine gelöschte Nachricht wiederfinden {#snipe}
 
-Verwenden Sie den Befehl: ```/snipe [@user] [--channel=#channel]```
+`/snipe` zeigt die **gelöschten Nachrichten** eines Kanals seitenweise an, von der neuesten zur ältesten.
 
-- Ohne Argument: zeigt die gelöschten Nachrichten des aktuellen Kanals an.
-- Mit `[@user]`: zeigt nur die gelöschten Nachrichten dieses Benutzers an.
-- Mit `[--channel]`: sucht in einem anderen Kanal als dem, in dem Sie den Befehl eingeben.
+<Command name="/snipe [@user] [--channel=#channel]" />
 
-Von der Antwort aus können Sie den **Autor** einer Nachricht **sanktionieren**. Die Antwort ist nur für Sie sichtbar.
+- **Ohne Option**: die gelöschten Nachrichten des Kanals, in dem Sie sind.
+- **`[@user]`**: nur die gelöschten Nachrichten dieser Person.
+- **`[--channel]`**: sucht in einem anderen Kanal als dem, in dem Sie den Befehl eingeben.
 
-:::warning
-`/snipe` sieht nur die Nachrichten, die RaidProtect 30 Minuten lang im Speicher hält (24 Stunden mit [Premium](/de/premium)). Sie werden nur aufbewahrt, wenn der „**Nachrichten-Zwischenspeicher**“ aktiviert ist (`/settings`, Tab „**Werkzeuge**“, standardmäßig deaktiviert) oder wenn der [Anti-Spam](./anti-spam.mdx) oder die [Meldungen](./reports.md) aktiv sind, was sie automatisch aktiviert: Wird `/snipe` in diesem Moment verwendet, wird die Einstellung gespeichert und bleibt aktiv, auch wenn der Anti-Spam und die Meldungen später abgeschaltet werden. Andernfalls gibt der Befehl an, dass der Nachrichten-Zwischenspeicher deaktiviert ist, und schlägt einem Administrator vor, ihn zu aktivieren (oder einem Mitglied, das `/settings` verwenden darf, wenn die Berechtigungen der Integrationen angewendet werden).
-:::
+In der Antwort, die nur Sie sehen, können Sie den **Autor einer Nachricht sanktionieren**.
 
-So aktivieren Sie die Zwischenspeicherung von Nachrichten:
+### Das Zwischenspeichern von Nachrichten aktivieren {#snipe-cache}
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Werkzeuge**“.
-3. Klicken Sie neben „**Nachrichten-Zwischenspeicher**“ auf „**Aktivieren**“.
+`/snipe` sieht nur die [Nachrichten, die RaidProtect im Speicher behält](./logs.md#cache): **30 Minuten** lang oder **24 Stunden** <PremiumTag />. Der Snipe-Teil von `/modview` folgt derselben Dauer. Diese Nachrichten werden nie in einer Datenbank gespeichert, und der Befehl `/privacy` zeigt, was RaidProtect auf Ihrem Server aufbewahrt.
 
-:::info
-Diese Nachrichten bleiben 30 Minuten im Speicher (24 Stunden mit [Premium](/de/premium)) und werden nie in die Datenbank geschrieben. Der Befehl `/privacy` zeigt an, was RaidProtect auf Ihrem Server speichert.
-:::
+Um sie aufzubewahren, aktivieren Sie das Zwischenspeichern, das standardmäßig deaktiviert ist:
 
-## 🟢 Rolle „im Dienst“ {#onduty}
+<SettingsPath to={['Werkzeuge', 'Nachrichten-Zwischenspeicher']} />
 
-Die **Rolle „im Dienst“** ermöglicht es Ihren Moderatoren, zu signalisieren, dass sie verfügbar sind: Mit dem Befehl `/onduty` setzt sich jeder in den Dienst oder außer Dienst, und wir fügen die konfigurierte Rolle hinzu oder entfernen sie.
+Klicken Sie neben der Einstellung auf „**Aktivieren**“. Wenn der [Anti-Spam](./anti-spam.mdx) oder die [Meldungen](./reports.md) aktiv sind, läuft es bereits von selbst: Wenn Sie dann `/snipe` verwenden, wird die Einstellung gespeichert und bleibt aktiv, auch wenn Anti-Spam und Meldungen später ausgeschaltet werden.
 
-Verwenden Sie den Befehl: ```/onduty```
+Ist der Zwischenspeicher deaktiviert, weist `/snipe` darauf hin und bietet einem Administrator an, ihn zu aktivieren, oder einem Mitglied, das `/settings` nutzen darf, wenn die Berechtigungen der Integrationen angewendet werden.
 
-Die Antwort ist nur für Sie sichtbar. Derselbe Effekt ist mit der Schaltfläche „**Im Dienst**“ eines [Staff-Panels (`/display staff`)](./display.mdx#staff) verfügbar.
+## <BotIcon name="Success" />Dienst-Rolle {#onduty}
+
+Mit der **Dienst-Rolle** können Ihre Moderatoren signalisieren, dass sie verfügbar sind. Mit `/onduty` meldet sich jeder in den Dienst oder aus dem Dienst ab, und wir fügen die konfigurierte Rolle hinzu oder entfernen sie.
+
+<Command name="/onduty" />
+
+Die Antwort ist nur für Sie sichtbar. Die Schaltfläche „**Im Dienst**“ eines [Team-Panels (`/display staff`)](./display.mdx#staff) bewirkt dasselbe.
 
 ### Die Rolle „im Dienst“ konfigurieren {#onduty-config}
 
@@ -255,30 +273,59 @@ Die Antwort ist nur für Sie sichtbar. Derselbe Effekt ist mit der Schaltfläche
 
 <Settings start="onduty" />
 
+RaidProtect braucht die Berechtigung **Rollen verwalten**, mit einer Rolle, die über der Dienst-Rolle liegt, und muss diese Rolle bearbeiten können.
+
 :::warning
-Die Rolle „im Dienst“ wird von Ihren Moderatoren in Selbstbedienung übernommen: Sie darf keine sensible Berechtigung tragen. Wir lehnen eine Rolle ab, die Administrator, Server verwalten, Rollen verwalten, Kanäle verwalten, Webhooks verwalten, Nachrichten verwalten, Threads verwalten, Ausdrücke verwalten, Events verwalten, Mitglieder kicken oder bannen hat. RaidProtect muss außerdem die Berechtigung **Rollen verwalten** haben, mit einer Rolle über der Rolle „im Dienst“. Unter dem Fehler entfernt die Schaltfläche „**Diese Berechtigungen entfernen**“ sie für Sie von der Rolle: Dafür sind die Berechtigung **Rollen verwalten** und eine Rolle über dieser nötig, und Sie können keine Berechtigung entfernen, die Sie selbst nicht haben. RaidProtect muss diese Rolle außerdem bearbeiten können.
+Ihre Moderatoren übernehmen diese Rolle selbstständig: Sie darf keine sensible Berechtigung enthalten. Wir lehnen eine Rolle ab, die Administrator, Server verwalten, Rollen verwalten, Kanäle verwalten, Webhooks verwalten, Nachrichten verwalten, Threads verwalten, Expressions verwalten, Events verwalten, Mitglieder kicken oder Mitglieder bannen hat.
+
+Unter dem Fehler entfernt die Schaltfläche „**Berechtigungen entfernen**“ diese Berechtigungen für Sie aus der Rolle. Dafür brauchen Sie die Berechtigung **Rollen verwalten** und eine höhere Rolle als diese, und Sie können keine Berechtigung entfernen, die Sie selbst nicht haben.
 :::
 
-## 📋 Moderationslogs {#logs}
+## <BotIcon name="Logs" />Moderationslogs {#logs}
 
-Standardmäßig werden die Moderationslogs an den allgemeinen Log-Kanal von RaidProtect gesendet. Sie können einen eigenen Log-Kanal konfigurieren, um die Moderationsaktionen von den übrigen Logs zu trennen.
+Standardmäßig landen die Moderationslogs im allgemeinen Logkanal von RaidProtect. Sie können ihnen einen eigenen Kanal geben, um sie von den übrigen Logs zu trennen.
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Werkzeuge**“.
-3. Klicken Sie neben „**RaidProtect-Logs**“ auf „**Konfigurieren**“.
-4. Wählen Sie in der Auswahl „**Moderation**“ den Kanal, an den die Moderationslogs gesendet werden, oder verwenden Sie die Schaltfläche „**Für mich erstellen**“.
+<SettingsPath to={['Werkzeuge', 'RaidProtect-Logs', 'Moderation']} />
+
+Wählen Sie den Kanal in der Auswahl „**Moderation**“ oder nutzen Sie die Schaltfläche „**Für mich erstellen**“.
 
 <Settings start="logs" />
 
-Der Bildschirm „**RaidProtect-Logs**“ vereint drei Kanäle: „**Allgemein**“, „**Moderation**“ und „**Captcha**“. Ein leer gelassener Kanal „**Moderation**“ oder „**Captcha**“ leitet seine Logs an den allgemeinen Kanal weiter. Der Schalter „**Passive Moderationslogs**“ legt fest, ob RaidProtect auch Aktionen protokolliert, die nicht über den Bot erfolgen. Kanäle, Rollen, Mitglieder, Nachrichten und Sprachkanäle haben ihre eigenen [Server-Logs](./logs.md), die im Tab „**Moderation**“ eingestellt werden.
+Der Bildschirm „**RaidProtect-Logs**“ fasst drei Kanäle zusammen: „**Allgemein**“, „**Moderation**“ und „**Captcha**“. Bleibt „**Moderation**“ oder „**Captcha**“ leer, gehen die Logs in den allgemeinen Kanal. Der Schalter „**Passive Moderationslogs**“ legt fest, ob RaidProtect auch Aktionen protokolliert, die nicht über den Bot ausgeführt wurden.
 
-Jede in `/settings` geänderte Einstellung hinterlässt außerdem eine Spur im Log-Kanal „**Allgemein**“: „@modo hat **Modul › Option** geändert: vorher → nachher.“ Erfasst sind unter anderem das Captcha, der Anti-Spam, der Anti-Raid, ScamLens und die Bildlisten, Andere Server, der HoneyPot, der präventive Slowmode, das Mindestalter, die Sanktionen, Zweitkonten, die Transparenz-Zusammenfassungen, die Zeitzone und das Zwischenspeichern von Nachrichten. Eine von RaidProtect automatisch deaktivierte Einstellung wird mit „automatisch“ vermerkt. Es wird nichts geschrieben, wenn sich der Wert nicht ändert.
+Kanäle, Rollen, Mitglieder, Nachrichten und der Sprachbereich haben ihre eigenen [Serverlogs](./logs.md), die im Tab „**Moderation**“ eingestellt werden.
+
+### Änderungen an den Einstellungen nachverfolgen {#settings-logs}
+
+Jede in `/settings` geänderte Einstellung hinterlässt auch eine Spur im Logkanal „**Allgemein**“: „@modo hat **Modul › Option** geändert: vorher → nachher.“ Eine von RaidProtect automatisch ausgeschaltete Einstellung wird mit „automatisch“ vermerkt. Ändert sich der Wert nicht, wird nichts geschrieben.
+
+Abgedeckt sind unter anderem Captcha, Anti-Spam, Anti-Raid, ScamLens und die Bildlisten, Andere Server, der HoneyPot, der präventive Slowmode, das Mindestalter, die Sanktionen, die Doppelkonten, die Transparenz-Zusammenfassungen, die Zeitzone und das Zwischenspeichern von Nachrichten.
 
 ## Häufig gestellte Fragen {#faq}
 
+### Was ist der Unterschied zwischen Ban, Kick und Mute auf Discord?
+
+Ein **Ban** verwehrt den Zugang zum Server, dauerhaft oder für eine bestimmte Dauer. Ein **Kick** wirft das Mitglied vom Server, es kann mit einer gültigen Einladung zurückkommen. Ein **Mute** lässt es auf dem Server, hindert es aber eine Zeit lang daran, zu schreiben, zu reagieren und Sprachkanälen beizutreten.
+
+### Wie bannt man jemanden auf Discord temporär?
+
+Verwenden Sie `/tempban` mit der Person und der Dauer, zum Beispiel `1d` für einen Tag, oder fügen Sie `/ban` eine Dauer hinzu. Die Privatnachricht an das Mitglied enthält eine Schaltfläche mit einer Einladung, um zurückzukommen.
+
+### Wie löscht man auf Discord mehrere Nachrichten auf einmal?
+
+Mit `/clear`, gefolgt von der Anzahl der zu löschenden Nachrichten, von 2 bis 100. Fügen Sie einen Benutzer hinzu, um nur dessen Nachrichten im Kanal zu löschen.
+
+### Wie sieht man eine gelöschte Nachricht auf Discord?
+
+Führen Sie [`/snipe`](#snipe) im betreffenden Kanal aus. Die Nachricht muss vor dem Löschen von RaidProtect im Speicher gehalten worden sein: Aktivieren Sie dafür das [Zwischenspeichern von Nachrichten](#snipe-cache).
+
+### Sind die Moderationsbefehle von RaidProtect kostenlos?
+
+Ja. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` und die übrigen Befehle dieser Seite sind kostenlos. Mit [Premium](/premium) reicht `/snipe` bis zu 24 Stunden zurück statt 30 Minuten, und die Einladungen eines sanktionierten Mitglieds können automatisch gelöscht werden.
+
 ### Warum findet /snipe keine Nachricht?
 
-RaidProtect hält die Nachrichten nur dann im Speicher, wenn die Zwischenspeicherung von Nachrichten im Tab „**Werkzeuge**“ von `/settings` aktiviert ist oder wenn der Anti-Spam oder die Meldungen aktiv sind. Nur die Nachrichten der letzten 30 Minuten sind verfügbar, 24 Stunden mit [Premium](/de/premium).
+RaidProtect hält die Nachrichten nur dann im Speicher, wenn die Zwischenspeicherung von Nachrichten im Tab „**Werkzeuge**“ von `/settings` aktiviert ist oder wenn der Anti-Spam oder die Meldungen aktiv sind. Nur die Nachrichten der letzten 30 Minuten sind verfügbar, 24 Stunden mit [Premium](/premium).
 
 ### Welche Berechtigung braucht man für /onduty?
 

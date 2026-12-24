@@ -1,60 +1,81 @@
 ---
-title: Lịch sử hình phạt
-description: "Lịch sử hình phạt của RaidProtect tập trung mọi hành động kiểm duyệt của bạn trong một cơ sở dữ liệu có thể tra cứu và chỉnh sửa, để theo dõi rõ ràng."
+title: "Lịch sử hình phạt Discord: hồ sơ và leo thang"
+sidebar_label: Lịch sử hình phạt
+description: "Xem lại mọi hình phạt trên máy chủ Discord: ai phạt, khi nào, vì sao. Tìm kiếm, chỉnh sửa, thống kê và tự động leo thang hình phạt."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> masqué temporairement : mockup à améliorer */}
+{/* <SanctionsMockup /> tạm ẩn: mockup cần cải thiện */}
 
 import Icon from "@site/src/components/Icon";
 
-Lịch sử hình phạt của RaidProtect cho phép bạn theo dõi và quản lý mọi [hình phạt](/vi/learn/discord-sanctions) được áp dụng trên máy chủ của bạn. Hệ thống này tập trung mọi hành động kiểm duyệt trong một cơ sở dữ liệu có thể tra cứu và chỉnh sửa, qua đó giúp công việc của đội kiểm duyệt dễ dàng hơn.
+Một thành viên đã bị cảnh cáo chưa? Bởi ai, vì lý do gì? **Lịch sử hình phạt** của RaidProtect lưu lại mọi [hình phạt](/learn/discord-sanctions) đã áp dụng trên máy chủ Discord của bạn. Đội ngũ kiểm duyệt có thể xem hồ sơ của một thành viên, sửa một hình phạt, và để [leo thang](#escalation) phạt nặng hơn những người tái phạm.
 
-## ❓ Cách lịch sử hoạt động {#working}
+<InBrief>
 
-Lịch sử hình phạt tự động ghi lại mọi hành động kiểm duyệt được thực hiện trên máy chủ của bạn:
+- <BotIcon name="Sanctions" />**Dùng để làm gì:** biết ai đã bị phạt, khi nào, bởi ai và vì sao.
+- <BotIcon name="Time" />**Mặc định:** mọi hình phạt đều được ghi lại. Leo thang hình phạt và quyền để thành viên xem hình phạt của chính mình đều đang tắt.
+- <BotIcon name="Settings" />**Cài đặt ở đâu:** <SettingsPath to={['Kiểm duyệt', 'Hình phạt']} />
 
-- **Hình phạt thủ công**: mọi [lệnh kiểm duyệt](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) đều được ghi vào lịch sử.
-- **Hình phạt tự động**: các hình phạt do các mô-đun bảo vệ của chúng tôi áp dụng ([chống spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) cũng được thêm vào lịch sử.
-- **Cấm, đuổi và timeout**: các hình phạt được áp dụng mà không qua RaidProtect cũng được thêm vào lịch sử.
-- **AutoMod của Discord**: các timeout do AutoMod của Discord áp dụng được ghi lại. Mỗi tin nhắn bị một quy tắc AutoMod chặn cũng tạo một **cảnh cáo** mang tên “**Discord Automod**”, im lặng (không có tin nhắn riêng), trừ khi quy tắc đã áp dụng một timeout. Cảnh cáo này cũng không được đưa ra khi thành viên nhận một hình phạt nặng hơn (timeout, mute, jail, đuổi, softban, cấm, cách ly) trong vòng 10 giây quanh lần chặn, ví dụ từ [HoneyPot](./honeypot.md) hoặc [chống spam](./anti-spam.mdx) cho cùng tin nhắn đó. Lý do của nó nêu tên quy tắc AutoMod đã kích hoạt và trích đoạn bị chặn. Cảnh cáo này được bật theo mặc định và có thể tắt trong “**Tùy chọn đồng bộ**”: dùng [lệnh `/settings`](../setup.md#settings), thẻ “**Kiểm duyệt**”, “**Hình phạt**”, “**Cấu hình**”, rồi bỏ chọn “**Cảnh cáo tác giả tin nhắn bị chặn**”.
-- **Thông báo hình phạt**: các thành viên bị xử phạt nhận một tin nhắn riêng cho biết hình phạt và lý do. Bot cũng gửi một biên nhận chi tiết xác nhận trạng thái gửi: **đã nhận**, **tin nhắn riêng đã đóng**, **hết hạn** hoặc **im lặng** (khi dùng tùy chọn `[--silent]`). Với kick, softban và cấm tạm thời, tin nhắn này còn chứa một **nút kèm lời mời vào máy chủ** để thành viên có thể quay lại khi hình phạt kết thúc.
+</InBrief>
 
-:::info
-Mọi hình phạt được ghi lại đều chứa: người dùng bị xử phạt, người kiểm duyệt chịu trách nhiệm, lý do (tối đa 512 ký tự), ngày và giờ, cũng như loại hình phạt và việc người dùng đã được thông báo hay chưa.
-:::
+## <BotIcon name="AuditLogs" />Lịch sử hoạt động thế nào {#working}
 
-## 🔍 Tìm kiếm hình phạt {#search}
+RaidProtect tự động ghi lại các hành động kiểm duyệt trên máy chủ của bạn, dù có qua bot hay không:
 
-Lệnh `/sanctions search` cho phép bạn tìm các hình phạt trong lịch sử theo nhiều tiêu chí khác nhau.
+- **Hình phạt thủ công**: mọi [lệnh kiểm duyệt](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Hình phạt tự động**: của các mô-đun bảo vệ ([chống spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **Hình phạt không qua RaidProtect**: lệnh cấm, đuổi và timeout được áp dụng bằng cách khác.
+- **AutoMod của Discord**: các timeout do nó đặt, và [một cảnh cáo cho mỗi tin nhắn bị chặn](#automod-warn).
 
-Dùng lệnh: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Mỗi hình phạt được ghi gồm người dùng bị phạt, người kiểm duyệt phụ trách, loại hình phạt, lý do (tối đa 512 ký tự), ngày giờ, và việc người dùng đã được thông báo hay chưa.
 
-- `[user]`: tìm mọi hình phạt của một người dùng cụ thể. Nếu tài khoản này thuộc một nhóm [tài khoản phụ](./alt-accounts.md), các hình phạt của các tài khoản liên kết cũng xuất hiện.
-- `[moderator]`: tìm mọi hình phạt do một người kiểm duyệt cụ thể áp dụng.
-- `[type]`: lọc theo loại hình phạt (Cấm, Gỡ cấm, Đuổi, Giam giữ, Trả tự do, Cách ly, Timeout, Gỡ timeout, Mute, Gỡ mute, Cảnh cáo, Gửi lại tới captcha).
-- `[reason]`: tìm một hình phạt theo một từ hoặc một đoạn trong lý do của nó.
-- `[date]`: lọc theo ngày của hình phạt.
-- `[status]`: lọc theo trạng thái của hình phạt (Đang hoạt động, Đã hết hạn, Đã hủy).
-- `[moderator_type]`: lọc theo loại người kiểm duyệt (Hành động của con người, Hành động tự động, Hành động của RaidProtect, Hành động của Discord, Antispam, Hết hạn, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+### Tin nhắn riêng gửi thành viên bị phạt {#notifications}
+
+Thành viên bị phạt nhận một tin nhắn riêng nêu hình phạt và lý do. Với đuổi, softban và cấm tạm thời, tin nhắn này còn có một **nút kèm lời mời vào máy chủ**, để thành viên có thể quay lại khi hình phạt kết thúc.
+
+Sau đó RaidProtect xác nhận trạng thái gửi: **đã nhận**, **tin nhắn riêng đóng**, **hết hạn** hoặc **im lặng** (với tùy chọn `[--silent]`).
+
+### Tin nhắn bị AutoMod của Discord chặn {#automod-warn}
+
+Mỗi tin nhắn bị một quy tắc AutoMod chặn sẽ tạo một **cảnh cáo** dưới tên “**Discord Automod**”. Cảnh cáo này im lặng (không gửi tin nhắn riêng). Lý do nêu quy tắc đã kích hoạt và trích đoạn bị chặn.
+
+Cảnh cáo không được tạo:
+
+- nếu quy tắc đã áp dụng một timeout;
+- nếu thành viên nhận hình phạt nặng hơn (timeout, mute, jail, đuổi, softban, cấm, cách ly) trong vòng 10 giây quanh lúc chặn, ví dụ bởi [HoneyPot](./honeypot.md) hoặc [chống spam](./anti-spam.mdx) cho cùng tin nhắn đó.
+
+Thiết lập này bật theo mặc định. Để tắt, nhấp “**Chỉnh sửa**”, rồi bỏ chọn “**Cảnh báo tác giả của tin nhắn bị chặn**”:
+
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Tùy chọn đồng bộ']} />
+
+## <BotIcon name="Search" />Tìm hình phạt {#search}
+
+`/sanctions search` tìm các hình phạt trong lịch sử. Bạn có thể kết hợp nhiều tiêu chí, ví dụ mọi lệnh cấm của một người kiểm duyệt cụ thể.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: mọi hình phạt của một người dùng. Nếu tài khoản này thuộc một nhóm [tài khoản phụ](./alt-accounts.md), hình phạt của các tài khoản liên kết cũng hiển thị.
+- `[moderator]`: mọi hình phạt do một người kiểm duyệt áp dụng.
+- `[type]`: loại hình phạt (Cấm, Gỡ cấm, Đuổi, Giam giữ, Thả, Cách ly, Timeout, Untimeout, Mute, Unmute, Cảnh cáo, Chuyển về captcha).
+- `[reason]`: một từ hoặc một đoạn trong lý do.
+- `[date]`: ngày của hình phạt.
+- `[status]`: [trạng thái](#status) của hình phạt (Đang hiệu lực, Hết hạn, Đã hủy).
+- `[moderator_type]`: ai đã phạt (Hành động của con người, Hành động tự động, Hành động của RaidProtect, Hành động của Discord, Chống spam, Hết hạn, Chống lừa đảo, HoneyPot, Leo thang, Discord Automod, Discord hết hạn).
 - `[public]`: [đăng kết quả lên kênh](#public) thay vì chỉ mình bạn xem.
 
 ![Ảnh chụp màn hình tìm kiếm hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Bạn có thể kết hợp nhiều tiêu chí để thu hẹp kết quả tìm kiếm. Ví dụ, tìm mọi lệnh cấm do một người kiểm duyệt cụ thể thực hiện.
-:::
+## <BotIcon name="Info" />Xem một hình phạt {#info}
 
-## ℹ️ Xem một hình phạt {#info}
+`/sanctions info` hiển thị mọi chi tiết của một hình phạt.
 
-Lệnh `/sanctions info` cho phép bạn lấy thông tin chi tiết về một hình phạt cụ thể.
+<Command name="/sanctions info (id) [public]" />
 
-Dùng lệnh: ```/sanctions info (id) [public]```
-
-Hãy thay `(id)` bằng ID của hình phạt bạn muốn xem. Thêm `[public]` để [đăng thông tin hình phạt lên kênh](#public).
+Thay `(id)` bằng mã định danh của hình phạt. Thêm `[public]` để [đăng thông tin lên kênh](#public).
 
 ![Ảnh chụp màn hình thông tin của một hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ Trong menu “...” của thông tin một lệnh cấm đang hiệu lực (vĩ
 - Hành động chỉ hiển thị với các thành viên có quyền **Cấm thành viên** và **Timeout thành viên**, và với chủ máy chủ.
 - Cần một [vai trò jail](#jail) đã được cấu hình, đặt bên dưới vai trò của RaidProtect. RaidProtect cần các quyền **Cấm thành viên** và **Quản lý vai trò**.
 
-## 📢 Chia sẻ phản hồi với đội ngũ {#public}
+## <BotIcon name="ChannelText" />Chia sẻ phản hồi với đội ngũ {#public}
 
 Phản hồi của `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) và [`/modview`](./moderation.mdx#modview) chỉ hiển thị với bạn. Để cả đội ngũ cùng xem một tin nhắn, hãy đăng chúng lên kênh:
 
 - bằng tùy chọn `public` của lệnh: phản hồi hiển thị trực tiếp trong kênh;
 - hoặc bằng nút “**Đăng công khai**” của phản hồi. Với `/modview`, một cửa sổ xác nhận sẽ mở ra trước, sau đó bản riêng của bạn bị xóa.
 
+:::warning
 Phản hồi được đăng đầy đủ, không có gì bị ẩn. Với `/modview`, ghi chú nội bộ, các tài khoản liên kết và tin nhắn bị xóa gần nhất của thành viên sẽ hiển thị với mọi người trong kênh: hãy đăng nó trong một kênh dành riêng cho đội ngũ.
+:::
 
-Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút, chừng nào họ vẫn có thể chạy lệnh: quyền của họ được kiểm tra lại ở mỗi lần nhấp. Một ngoại lệ trên phản hồi [`/modview`](./moderation.mdx#modview) đã đăng: các nút “**Xem tất cả hình phạt**” và “**Ghi chú**” cũng mở cho những thành viên có thể dùng `/sanctions` hoặc `/note`.
+Chỉ người đã chạy lệnh mới dùng được các nút của tin nhắn đã đăng, miễn là họ vẫn có thể chạy lệnh đó: quyền của họ được kiểm tra lại ở mỗi lần nhấp. Một ngoại lệ ở thông tin [`/modview`](./moderation.mdx#modview) đã đăng: các nút “**Xem tất cả hình phạt**” và “**Ghi chú**” cũng mở cho những thành viên có thể chạy `/sanctions` hoặc `/note`.
+
+RaidProtect cần quyền **Gửi tin nhắn** trong kênh (**Gửi tin nhắn trong luồng** nếu là luồng). Nếu thiếu quyền này, phản hồi vẫn ở chế độ riêng tư, kèm một cảnh báo nêu tên quyền còn thiếu.
 
 Một lý do quá dài để nằm vừa trong các nút của phản hồi (nhất là với emoji ghép) sẽ bị từ chối kèm một thông báo.
 
-:::info
-RaidProtect cần quyền **Gửi tin nhắn** trong kênh (**Gửi tin nhắn trong luồng** nếu là luồng). Nếu thiếu quyền này, phản hồi vẫn ở chế độ riêng tư, kèm một cảnh báo nêu tên quyền còn thiếu.
-:::
+## <BotIcon name="TrendingUp" />Thống kê hình phạt {#stats}
 
-## 📈 Thống kê hình phạt {#stats}
+`/sanctions stats` tổng kết các hình phạt của máy chủ trong một khoảng thời gian.
 
-Lệnh `/sanctions stats` tổng kết các hình phạt trên máy chủ của bạn trong một khoảng thời gian.
-
-Dùng lệnh: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: 7, 14, 30 *(mặc định)* hoặc 90 ngày gần nhất, hoặc 12 tháng gần nhất. Một bộ chọn bên dưới thống kê cho phép đổi khoảng thời gian.
 - `[moderator]`: chỉ các hình phạt do người kiểm duyệt này áp dụng.
@@ -110,39 +131,49 @@ Bạn sẽ thấy:
 
 7 ngày gần nhất luôn xem được, bất kể số hình phạt: đủ để theo dõi một đợt raid đang diễn ra. Khi vượt quá 100 000 hình phạt, hãy chọn khoảng thời gian ngắn hơn.
 
-## ✏️ Sửa một hình phạt {#edit}
+## <BotIcon name="Custom" />Sửa một hình phạt {#edit}
 
-Lệnh `/sanctions edit` cho phép bạn sửa lý do hoặc thời lượng của một hình phạt hiện có, hữu ích để sửa lỗi hoặc thêm chi tiết.
+`/sanctions edit` đổi lý do hoặc thời lượng của một hình phạt, để sửa lỗi hoặc thêm chi tiết.
 
-Dùng lệnh: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-Hãy thay `(id)` bằng ID của hình phạt cần sửa, `[reason]` bằng lý do mới (tối đa 512 ký tự) và `[duration]` bằng thời lượng mới (ví dụ: `1d 2h`).
+- `(id)`: mã định danh của hình phạt cần sửa.
+- `[reason]`: lý do mới, tối đa 512 ký tự.
+- `[duration]`: thời lượng mới, ví dụ `1d 2h`.
 
 ![Ảnh chụp màn hình sửa một hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-Việc sửa một hình phạt cập nhật bản ghi trong lịch sử nhưng không thay đổi hình phạt đã áp dụng trên Discord (ví dụ, một người dùng bị cấm sẽ vẫn bị cấm).
+Việc sửa cập nhật lịch sử, nhưng không đổi hình phạt đang áp dụng trên Discord. Ví dụ, người dùng bị cấm vẫn bị cấm.
 :::
 
-## 🗑️ Xóa một hình phạt {#delete}
+## <BotIcon name="Trash" />Xóa một hình phạt {#delete}
 
-Lệnh `/sanctions delete` cho phép bạn xóa một hình phạt khỏi lịch sử. Thao tác này không thể hoàn tác.
+Một hình phạt đưa nhầm, hoặc cần gỡ trước khi hết hạn? `/sanctions delete` mở một cửa sổ để bạn chọn:
 
-Dùng lệnh: ```/sanctions delete (id) [reason]```
+- “**Hủy**” gỡ hình phạt và giữ nó trong lịch sử, đánh dấu là đã hủy;
+- “**Hủy & Xóa**” gỡ hình phạt và xóa nó khỏi lịch sử;
+- “**Xóa**” xóa nó khỏi lịch sử mà không gỡ.
 
-Hãy thay `(id)` bằng ID của hình phạt cần xóa. Tham số `[reason]` cho phép **giải thích việc xóa**, được ghi vào nhật ký.
+Hình phạt đã xóa không thể khôi phục.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Thay `(id)` bằng mã định danh của hình phạt. `[reason]` **giải thích việc xóa** và sẽ được ghi vào nhật ký.
 
 ![Ảnh chụp màn hình xóa một hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Xóa hồ sơ {#clear}
+## <BotIcon name="Backup" />Xóa hồ sơ {#clear}
 
-Lệnh `/sanctions clear` xóa trong một lần toàn bộ lịch sử hình phạt của một thành viên, hoặc của cả máy chủ.
+`/sanctions clear` xóa cùng lúc lịch sử hình phạt của một thành viên, hoặc của cả máy chủ.
 
-Dùng lệnh: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: thành viên có hồ sơ cần xóa. Nếu để trống, hồ sơ của **toàn bộ máy chủ** sẽ bị xóa.
 - `[reason]`: lý do xóa, được ghi vào nhật ký.
 - `[type]`, `[moderator]`, `[moderator_type]` và `[status]`: chỉ xóa các hình phạt khớp, với cùng các bộ lọc như [`/sanctions search`](#search). Các bộ lọc đã chọn được nhắc lại trong bản xem trước và trong nhật ký.
+
+Xóa hồ sơ của một thành viên cần quyền **Quản lý máy chủ**.
 
 Trước khi xóa, một bản xem trước cho biết số hình phạt sẽ bị xóa theo từng loại. Xác nhận bằng “**Xóa**”, hoặc giữ nguyên hồ sơ.
 
@@ -152,36 +183,30 @@ Xóa hồ sơ chỉ làm trống lịch sử, không gỡ hình phạt nào trê
 - các timeout bị xóa khỏi lịch sử: Discord tự gỡ chúng khi hết hạn;
 - báo cáo và ghi chú không bị ảnh hưởng.
 
-Xóa hồ sơ của một thành viên cần quyền **Quản lý máy chủ**.
-
 :::warning
 Xóa hồ sơ của **toàn bộ máy chủ** chỉ dành cho **chủ máy chủ**, chỉ làm được một lần mỗi 24 giờ, và không thể hoàn tác. Để xác nhận, chủ máy chủ phải nhập lại tên máy chủ trong một cửa sổ.
 :::
 
-## Trạng thái của hình phạt {#status}
+## <BotIcon name="Success" />Trạng thái hình phạt {#status}
 
-Các hình phạt có thể có nhiều trạng thái khác nhau:
-
-| **Trạng thái** | **Emoji**                                                                                                                   | **Ý nghĩa**                                               |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Đang hoạt động` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>     | Hình phạt đang diễn ra.                                   |
-| `Đã hết hạn`  | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Hình phạt đã hết hạn.                                     |
-| `Đã hủy`      | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Hình phạt đã bị một người kiểm duyệt hủy.                 |
-| `Thất bại`    | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Hình phạt thất bại (thiếu quyền).                         |
+| **Trạng thái** | **Biểu tượng** | **Ý nghĩa** |
+| --- | --- | --- |
+| `Đang hiệu lực` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Hình phạt đang diễn ra. |
+| `Hết hạn` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Hình phạt đã hết hạn. |
+| `Đã hủy` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Hình phạt đã bị người kiểm duyệt hủy. |
+| `Thất bại` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Hình phạt thất bại (thiếu quyền). |
 
 ### Xử lý trùng lặp {#duplicates}
 
-Khi tìm thấy một hình phạt đang hoạt động có trước, bạn có thể:
+Nếu thành viên đã có một hình phạt đang hiệu lực khi bạn phạt họ, bạn có thể:
 
-- **Hợp nhất** hai hình phạt: các thời lượng sẽ được cộng lại nếu có thể và các lý do sẽ được nối với nhau.
+- **Gộp** hai hình phạt: thời lượng được cộng lại nếu có thể và các lý do được nối với nhau.
 - **Hủy** hình phạt đang hoạt động và tạo một hình phạt mới.
-- **Ghi đè** hình phạt đang hoạt động bằng thông tin của hình phạt vừa nhập.
+- **Ghi đè** hình phạt đang hiệu lực bằng thông tin của hình phạt mới.
 
 ![Ảnh chụp màn hình xử lý trạng thái của các hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ Cấu hình hình phạt {#config}
-
-Mọi thiết lập của hình phạt nằm trên cùng một màn hình. Các công tắc ở đó được gom thành hai dòng, mỗi dòng được chỉnh trong một cửa sổ bằng “**Chỉnh sửa**”: “**Tùy chọn đồng bộ**” ([cách ly Discord](#discord-quarantine) và cảnh cáo cho các tin nhắn bị AutoMod của Discord chặn) và “**Cài đặt hiển thị**” ([quyền riêng tư của hình phạt](#sanctions-privacy) và [hiển thị nội dung đa phương tiện](#show-medias)). Dòng “**Dọn dẹp thành viên bị phạt**” chỉnh theo cách tương tự những gì bị xóa theo sau một thành viên bị phạt: [tin nhắn của họ](#ban-delete) và [lời mời của họ](#delete-invites).
+## <BotIcon name="Settings" />Cấu hình hình phạt {#config}
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
@@ -189,131 +214,128 @@ Mọi thiết lập của hình phạt nằm trên cùng một màn hình. Các 
 
 <Settings start="sanctions" />
 
+Mọi thiết lập bên dưới đều nằm trên màn hình này. Một số được gom trên ba dòng, mỗi dòng chỉnh trong một cửa sổ với “**Chỉnh sửa**”:
+
+| Dòng | Chỉnh gì |
+|---|---|
+| “**Tùy chọn đồng bộ**” | [Cách ly của Discord](#discord-quarantine) và [cảnh cáo tin nhắn bị AutoMod chặn](#automod-warn) |
+| “**Cài đặt hiển thị**” | [Quyền riêng tư của hình phạt](#sanctions-privacy) và [hiển thị phương tiện](#show-medias) |
+| “**Dọn dẹp thành viên bị phạt**” | Xóa [tin nhắn](#ban-delete) và [lời mời](#delete-invites) của họ |
+
 ### Tắt hình phạt {#disable}
 
-Bạn có thể **tắt hoàn toàn hệ thống hình phạt** trên máy chủ của mình. Khi các hình phạt bị tắt, RaidProtect không còn ghi hình phạt nào vào lịch sử và các lệnh liên quan không khả dụng.
+Bạn có thể **tắt hoàn toàn hệ thống hình phạt**. Khi đó RaidProtect không còn ghi hình phạt nào vào lịch sử và các lệnh liên quan không khả dụng.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Tắt**” ở bên phải tiêu đề màn hình (hoặc “**Bật**” để bật lại).
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt']} />
 
-### Jail {#jail}
+Nhấp “**Tắt**” ở bên phải tiêu đề màn hình, hoặc “**Bật**” để bật lại.
 
-Hãy cấu hình **Jail** để bật một hình phạt kiểm duyệt theo vai trò, hạn chế hơn một mute thông thường. Khi đã cấu hình, vai trò này cho phép cô lập một thành viên với các quyền bị hạn chế nghiêm ngặt và mở khóa việc dùng các lệnh [`/jail`](./moderation.mdx#jail) và [`/tempjail`](./moderation.mdx#tempjail).
+### <BotIcon name="Block" />Jail {#jail}
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Jail**”.
-5. Chọn một vai trò có sẵn trong bộ chọn, hoặc nhấp vào “**Tạo một cái cho tôi**”.
+**Jail** cô lập một thành viên bằng một vai trò bị hạn chế quyền rất nhiều. Nghiêm hơn một mute thông thường. Khi chưa có vai trò Jail, các lệnh [`/jail`](./moderation.mdx#jail) và [`/tempjail`](./moderation.mdx#tempjail) không khả dụng.
+
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Jail']} />
+
+Nhấp “**Chỉnh sửa**”, rồi chọn một vai trò có sẵn trong bộ chọn, hoặc nhấp “**Tạo một cái cho tôi**”.
 
 <Settings start="jail" />
 
-Nút “**Tạo một cái cho tôi**” mở một cửa sổ nơi bạn đặt tên cho vai trò (mặc định `Bị giam`) và cấu hình **kênh thông tin** dành cho các thành viên ở jail:
+Nút “**Tạo một cái cho tôi**” mở một cửa sổ để bạn đặt tên vai trò (mặc định `Bị giam`) và chọn **kênh thông tin** dành cho các thành viên bị jail:
 
 - **Chọn một kênh có sẵn**: nó giữ nguyên khả năng hiển thị hiện tại.
 - **Tạo một kênh mới** bằng cách nhập một cái tên (mặc định `truy-cập-hạn-chế`).
 
-Chúng tôi gỡ khỏi vai trò quyền xem các kênh của máy chủ. Trong kênh thông tin, các thành viên ở jail có thể đọc tin nhắn và lịch sử, nhưng không thể viết, thả biểu cảm hay tạo luồng. Kênh này tương ứng với vị trí dành riêng trong các [bảng thông tin](./display.mdx), được cấu hình Jail tự động quản lý.
+Chúng tôi gỡ quyền xem các kênh của máy chủ khỏi vai trò. Trong kênh thông tin, thành viên bị jail có thể đọc tin nhắn và lịch sử, nhưng không thể viết, thả biểu cảm hay tạo luồng. Kênh này tương ứng với vị trí dành sẵn trong [bảng thông tin](./display.mdx), do cấu hình Jail tự quản lý. Để đổi sau này, dùng nút “**Chỉnh sửa kênh**” trên màn hình Jail.
 
-:::info
-Nếu một vai trò Jail đã được cấu hình, bạn có thể đổi kênh thông tin bằng nút “**Chỉnh sửa kênh**” của màn hình Jail.
-:::
+Các mô-đun tự động ([chống spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [người báo cáo sai](./reports.md#bad-reporters)) vẫn đề xuất Jail dù chưa có vai trò, kèm dòng “**Chưa được cấu hình, dùng tạm Timeout**”: hình phạt áp dụng khi đó là một timeout.
 
 :::warning
-Nếu vai trò Jail vẫn còn cho thấy một số kênh, màn hình Jail liệt kê chúng trong một khung: hãy từ chối quyền `Xem kênh` của nó trong các kênh đó, hoặc tạo một vai trò mới bằng “**Tạo một cái cho tôi**”. Chừng nào còn các hình phạt đang hoạt động dựa trên vai trò Jail hoặc Mute, bạn không thể đổi nó: hãy gỡ các hình phạt đó hoặc chờ chúng hết hạn.
-:::
+Nếu vai trò Jail vẫn cho xem một số kênh, màn hình Jail liệt kê chúng trong một khung: hãy từ chối quyền `Xem kênh` của vai trò ở các kênh đó, hoặc tạo vai trò mới bằng “**Tạo một cái cho tôi**”.
 
-:::info
-Nếu không có vai trò Jail, các lệnh `/jail` và `/tempjail` không khả dụng. Tuy vậy, các mô-đun tự động ([chống spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [người báo cáo sai](./reports.md#bad-reporters)) vẫn đề xuất Jail và Mute, kèm dòng “**Chưa được cấu hình, dùng tạm Timeout**”: khi đó hình phạt được áp dụng là một timeout.
+Khi vẫn còn hình phạt đang hiệu lực dựa trên vai trò Jail hoặc Mute, bạn không thể đổi vai trò đó: hãy gỡ các hình phạt này hoặc chờ chúng hết hạn.
 :::
 
 #### Vai trò khi jail {#jail-roles}
 
-Trong màn hình Jail, bộ chọn “**Quản lý vai trò khi jail**” điều khiển việc RaidProtect làm gì với các vai trò của thành viên khi họ bị giam. Hai chế độ:
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Jail', 'Quản lý vai trò khi jail']} />
+
+Bộ chọn này quyết định RaidProtect xử lý các vai trò của thành viên thế nào khi họ bị jail:
 
 - “**Thêm vai trò jail**” *(mặc định)*: thành viên giữ các vai trò của mình, vai trò jail được thêm vào.
-- “**Thay thế mọi vai trò**”: chúng tôi **gỡ mọi vai trò của thành viên** trong thời gian bị giam và khôi phục chúng khi họ được thả. Nghiêm ngặt hơn, cách này tránh việc một vai trò có quyền tường minh qua mặt các hạn chế của vai trò Jail.
+- “**Thay thế mọi vai trò**”: chúng tôi **gỡ mọi vai trò của thành viên** trong thời gian jail và trả lại khi họ được thả. Nghiêm hơn: một vai trò khác của thành viên, có quyền được cấp rõ ràng, không còn lách được các hạn chế của vai trò Jail.
 
 #### Khóa biệt danh {#jail-nickname}
 
-Bật “**Khóa biệt danh**” trong màn hình Jail để nhận ra ngay các thành viên đang bị giam: khi jail, RaidProtect thêm 🔒 trước biệt danh của thành viên, và gỡ đi khi họ được thả. Thiết lập này tắt theo mặc định.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Jail', 'Khóa biệt danh']} />
+
+Với thiết lập này, bạn nhận ra ngay các thành viên bị jail: khi jail, RaidProtect thêm 🔒 trước biệt danh của thành viên, và gỡ đi khi họ được thả. Mặc định tắt.
 
 RaidProtect cần quyền **Quản lý biệt danh**, và vai trò của bot phải cao hơn vai trò cao nhất của thành viên. Không thể đổi biệt danh của chủ máy chủ. Khi không thể thêm hoặc gỡ khóa, RaidProtect sẽ cho biết lý do.
 
-### Đồng bộ cách ly Discord {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Đồng bộ cách ly của Discord {#discord-quarantine}
 
-AutoMod của Discord có thể cách ly một thành viên có hồ sơ vi phạm một quy tắc (biệt danh, tag máy chủ). Với thiết lập này, chúng tôi theo dõi việc cách ly đó: thành viên nhận **vai trò jail** và một hình phạt **Cách ly** được ghi vào lịch sử, với lý do là nội dung AutoMod đã chặn (biệt danh trên máy chủ, tên hiển thị, tên người dùng hoặc tag máy chủ). Họ ra khỏi cách ly ngay khi Discord gỡ nó.
+AutoMod của Discord có thể cách ly một thành viên có hồ sơ vi phạm quy tắc (biệt danh, thẻ máy chủ). Với thiết lập này, RaidProtect theo dõi việc cách ly đó: thành viên nhận **vai trò jail** và một hình phạt **Cách ly** được ghi vào lịch sử. Lý do cho biết AutoMod đã chặn gì: biệt danh trên máy chủ, tên hiển thị, tên người dùng hoặc thẻ máy chủ. Thành viên thoát khỏi jail ngay khi Discord gỡ cách ly.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tùy chọn đồng bộ**”, rồi chọn “**Đồng bộ cách ly**” và xác nhận.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Tùy chọn đồng bộ']} />
 
-:::info
-Thiết lập này yêu cầu một [vai trò Jail](#jail). Tắt nó sẽ giải phóng các cách ly mà nó đã đặt.
-:::
+Nhấp “**Chỉnh sửa**”, chọn “**Đồng bộ cách ly**” rồi xác nhận. Thiết lập này cần một [vai trò Jail](#jail). Tắt nó sẽ giải phóng các thành viên mà nó đã cách ly.
 
-### Dọn dẹp thành viên bị phạt {#cleanup}
+### <BotIcon name="Trash" />Dọn dẹp thành viên bị phạt {#cleanup}
 
-Trong màn hình “**Hình phạt**”, nhấp vào “**Chỉnh sửa**” bên cạnh “**Dọn dẹp thành viên bị phạt**”. Cửa sổ mở ra cho phép chỉnh những gì RaidProtect xóa theo sau một thành viên bị phạt: tin nhắn của họ khi bị cấm và lời mời của họ.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Dọn dẹp thành viên bị phạt']} />
+
+Nhấp “**Chỉnh sửa**”. Cửa sổ mở ra quy định những gì RaidProtect xóa sau một thành viên bị phạt: tin nhắn của họ khi bị cấm và lời mời của họ.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Xóa tin nhắn khi cấm {#ban-delete}
 
-Bộ chọn “**Xóa tin nhắn khi cấm**” đặt khoảng lịch sử bị xóa mặc định khi một người kiểm duyệt cấm mà không nêu khoảng thời gian, dù từ điểm vào nào: `/ban`, `?ban`, `/tempban`, và cả các nút cấm của hồ sơ và báo cáo (không có `--delete-messages`), và các lượt cấm mở rộng sang [tài khoản liên kết](./alt-accounts.md#modes). Các lượt cấm tự động (chống spam, HoneyPot…) không bị ảnh hưởng. Chọn “**Không xóa**” (mặc định), 1 giờ, 6 giờ, 12 giờ, 1 ngày, 3 ngày hoặc 7 ngày. Giá trị được nêu trong lệnh sẽ được ưu tiên.
+Bộ chọn “**Xóa tin nhắn khi cấm**” đặt số tin nhắn bị xóa mặc định khi một người kiểm duyệt cấm mà không nêu khoảng thời gian. Chọn “**Không xóa**” (mặc định), 1 giờ, 6 giờ, 12 giờ, 1 ngày, 3 ngày hoặc 7 ngày. Giá trị nhập trong lệnh được ưu tiên.
+
+Nó áp dụng ở mọi nơi người kiểm duyệt có thể cấm: `/ban`, `?ban`, `/tempban`, cả các nút cấm trên thông tin và báo cáo (không có `--delete-messages`), và các lệnh cấm mở rộng sang [tài khoản liên kết](./alt-accounts.md#modes). Các lệnh cấm tự động (chống spam, HoneyPot…) không bị ảnh hưởng.
 
 #### Lời mời của thành viên bị phạt {#delete-invites}
 
 Một thành viên bị cấm hoặc bị đuổi vẫn giữ các lời mời họ đã tạo, và các lời mời này tiếp tục đưa người mới vào máy chủ. RaidProtect có thể xóa chúng sau khi hình phạt được áp dụng. Nó chỉ động đến các lời mời do thành viên đó tạo, và xóa chúng theo tốc độ Discord cho phép. Nhật ký của hình phạt cho biết số lời mời đã bị xóa.
 
 - **Khi yêu cầu**: tùy chọn `delete-invites` của `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail`, hoặc ô “**Xóa lời mời của họ**” trong cửa sổ [Xử phạt](./moderation.mdx#context-menu) khi nhấp chuột phải.
-- **Tự động** <span className="badge-premium">Premium</span>: trong cửa sổ, đánh dấu các hình phạt mà sau đó RaidProtect sẽ xóa lời mời (“**Cấm**”, “**Softban**”, “**Đuổi**”, “**Giam giữ**”). Lệnh cấm hoặc đuổi thực hiện trực tiếp trên Discord cũng được tính. Theo mặc định, không có hình phạt nào được đánh dấu. Nếu không có Premium, dòng này hiển thị “**Chỉ khi yêu cầu (tự động với premium)**”.
+- **Tự động** <PremiumTag />: trong cửa sổ, chọn các hình phạt mà sau đó RaidProtect xóa lời mời (“**Cấm**”, “**Softban**”, “**Đuổi**”, “**Giam giữ**”). Lệnh cấm hoặc đuổi thực hiện từ Discord cũng được tính. Mặc định không chọn hình phạt nào. Khi không có Premium, dòng hiển thị “**Chỉ khi yêu cầu (tự động với premium)**”.
 
 Tùy chọn của lệnh và ô chọn trong cửa sổ Xử phạt được ưu tiên hơn thiết lập này.
 
-:::info
 RaidProtect cần quyền **Quản lý máy chủ** để đọc và xóa lời mời. Nếu thiếu quyền này, nhật ký của hình phạt sẽ báo điều đó.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Hãy cấu hình **vai trò Mute** để dùng một hình phạt theo vai trò thay cho timeout của Discord với các thời lượng kéo dài. Khi thời lượng mute vượt ngưỡng đã định, bot sẽ tự động gán vai trò Mute cho thành viên liên quan thay vì áp dụng timeout của Discord.
+Timeout của Discord bị giới hạn 28 ngày. Với thời lượng dài hơn, hãy cấu hình một **vai trò Mute**: khi thời lượng mute vượt [ngưỡng đã đặt](#mute-threshold), bot gán vai trò này cho thành viên thay vì áp dụng timeout của Discord.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Mute**”.
-5. Chọn một vai trò có sẵn trong bộ chọn “**Vai trò Mute**”, hoặc nhấp vào “**Tạo một cái cho tôi**” (chúng tôi tạo vai trò `Bị tắt tiếng` và gỡ quyền viết của nó trong tất cả các kênh).
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Mute']} />
+
+Nhấp “**Chỉnh sửa**”, rồi chọn một vai trò có sẵn trong bộ chọn “**Vai trò Mute**”, hoặc nhấp “**Tạo một cái cho tôi**” (chúng tôi tạo vai trò `Câm` và gỡ quyền viết của vai trò này ở mọi kênh).
+
+<Settings start="mute" />
 
 #### Ngưỡng Mute {#mute-threshold}
 
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Mute', 'Ngưỡng Mute']} />
+
 **Ngưỡng mute** được chỉnh trên cùng màn hình với vai trò. Nó xác định từ thời lượng nào bot dùng vai trò Mute thay cho timeout của Discord.
 
-1. Trên màn hình Mute, mở bộ chọn “**Ngưỡng Mute**”.
-2. Chọn “**Mọi lúc**”, “**1 giờ**” (mặc định), “**1 ngày**”, “**Timeout mở rộng (=28 ngày)**” hoặc “**Giá trị tùy chỉnh**” (từ 0 đến 28 ngày, ví dụ: `3d 1h 15m`).
+Chọn “**Mọi lúc**”, “**1 giờ**” (mặc định), “**1 ngày**”, “**Timeout mở rộng (=28 ngày)**” hoặc “**Giá trị tùy chỉnh**” (từ 0 đến 28 ngày, ví dụ `3d 1h 15m`). “**Mọi lúc**” (giá trị 0) không bao giờ dùng timeout của Discord: mọi mute đều đi qua vai trò.
 
-“**Mọi lúc**” (giá trị 0) không bao giờ dùng timeout của Discord: mọi mute đều đi qua vai trò.
-
-:::info
-Giới hạn 28 ngày của timeout do Discord áp đặt. Vượt quá thời lượng này, vai trò Mute luôn được dùng nếu đã cấu hình. Tùy chọn `[--force-timeout]` của [lệnh `/mute`](./moderation.mdx#timeout) buộc dùng timeout của Discord bất chấp ngưỡng.
-:::
+Quá 28 ngày, vai trò Mute luôn được dùng nếu đã cấu hình. Tùy chọn `[--force-timeout]` của [lệnh `/mute`](./moderation.mdx#timeout) buộc dùng timeout của Discord bất chấp ngưỡng.
 
 :::info
-Các **timeout do AutoMod của Discord áp dụng** được tự động chuyển thành mute theo vai trò nếu thời lượng của chúng vượt ngưỡng đã cấu hình, để nhất quán với các hình phạt thủ công của bạn.
+Ngưỡng áp dụng cho **mọi timeout**: của người kiểm duyệt, của các lớp bảo vệ tự động của RaidProtect ([chống spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) và của AutoMod của Discord. Vì vậy các lớp bảo vệ này không còn đề xuất Mute riêng: hãy chọn một timeout, vượt ngưỡng nó sẽ thành mute. Lớp bảo vệ đã đặt là Mute từ trước vẫn giữ nguyên.
 :::
 
-### Quyền riêng tư của Hình phạt {#sanctions-privacy}
+### <BotIcon name="Key" />Quyền riêng tư của hình phạt {#sanctions-privacy}
 
-Hãy cấu hình mức riêng tư của hình phạt để kiểm soát những thông tin mà các thành viên có thể truy cập về **hình phạt của chính họ**, qua lệnh [`/my-sanctions`](./utilities.mdx#my-sanctions) hoặc nút **Xem hình phạt của tôi**.
+Chọn những gì thành viên có thể xem về **hình phạt của chính họ**, bằng lệnh [`/my-sanctions`](./utilities.mdx#my-sanctions) hoặc nút **Xem hình phạt của tôi**.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cài đặt hiển thị**”.
-5. Trong cửa sổ, chọn “**Mức truy cập**” mong muốn:
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Cài đặt hiển thị', 'Mức truy cập']} />
+
+Nhấp “**Chỉnh sửa**”, rồi chọn “**Mức truy cập**”:
 
 | **Mức**                              | **Mô tả**                                                                                           |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ Hãy cấu hình mức riêng tư của hình phạt để kiểm soát những 
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-Bất kể mức nào được chọn, **những người kiểm duyệt vẫn có toàn quyền truy cập** lịch sử hình phạt qua các công cụ kiểm duyệt.
-:::
+Dù ở mức nào, **người kiểm duyệt luôn có toàn quyền truy cập** lịch sử hình phạt bằng các công cụ kiểm duyệt.
 
-### Hiển thị nội dung đa phương tiện {#show-medias}
+### <BotIcon name="Display" />Hiển thị phương tiện {#show-medias}
 
-Hãy cấu hình việc hiển thị nội dung đa phương tiện trong lý do hình phạt. Khi tùy chọn này bị tắt (mặc định), các liên kết chứa những phần mở rộng sau tự động bị gỡ khỏi lý do hình phạt khi hiển thị cho thành viên (qua [`/my-sanctions`](./utilities.mdx#my-sanctions) hoặc các thông báo hình phạt):
+Thiết lập này quyết định thành viên có thấy liên kết đến hình ảnh và video trong lý do hình phạt của họ hay không, qua [`/my-sanctions`](./utilities.mdx#my-sanctions) hoặc trong tin nhắn riêng nhận được. Mặc định tắt: các liên kết chứa những phần mở rộng này sẽ bị gỡ khỏi lý do hiển thị.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cài đặt hiển thị**”.
-5. Đánh dấu hoặc bỏ đánh dấu “**Hiện hình ảnh của lý do**”, rồi xác nhận.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Cài đặt hiển thị']} />
 
-## ✨ Tên các hình phạt <span className="badge-premium">Premium</span> {#custom-names}
+Nhấp “**Chỉnh sửa**”, chọn hoặc bỏ chọn “**Hiện hình ảnh của lý do**”, rồi xác nhận.
 
-Với phiên bản [Premium](/vi/premium), bạn có thể tùy chỉnh tên của từng loại hình phạt cho phù hợp với từ vựng của máy chủ. Các tên tùy chỉnh thay thế tên mặc định trong nhật ký, tìm kiếm và menu. Với mỗi loại, bạn có thể cấu hình:
+## <BotIcon name="Warning" />Leo thang hình phạt {#escalation}
 
-- **Tên**: thay tên mặc định bằng tên bạn chọn, tối đa 32 ký tự (ví dụ: “Cảnh cáo” → “Thẻ Vàng”).
-- **Động từ**: xác định động từ dùng trong các tin nhắn, tối đa 32 ký tự (ví dụ: “bị rút thẻ”). Nếu để trống, tên sẽ được dùng.
-- **Chế độ DM**: chọn cách diễn đạt của tin nhắn riêng gửi cho thành viên bị xử phạt:
-  - “Bạn đã [động từ]” (mặc định)
-  - “Bạn đã nhận một [tên]”
+Khi hình phạt của một thành viên cộng dồn, leo thang hình phạt sẽ thay bạn áp dụng hình phạt tiếp theo. Ví dụ: ở lần cảnh cáo thứ 3, timeout một giờ, và ở lần thứ 5, timeout một ngày. Mỗi bước như vậy được gọi là một **mốc phạt**.
 
-Các loại hình phạt có thể tùy chỉnh là: Cấm, Softban, Gỡ cấm, Đuổi, Giam giữ, Trả tự do, Timeout, Gỡ timeout, Mute, Gỡ mute và Cảnh cáo.
+Leo thang hình phạt tắt theo mặc định. Để bật:
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào nút “**Tên các hình phạt**”.
-5. Chọn loại hình phạt cần tùy chỉnh trong bộ chọn, rồi nhập tên, động từ và chế độ DM trong cửa sổ.
+<SettingsPath to={['Kiểm duyệt', 'Chính sách kiểm duyệt']} />
+
+RaidProtect đã đề xuất sẵn các mốc: giữ nguyên, sửa hoặc gỡ chúng. Sau đó nhấp “**Bật**” bên cạnh “**Leo thang hình phạt**”.
+
+<Settings start="policies" />
+
+### Chỉnh một mốc phạt {#escalation-steps}
+
+Nhấp vào “**Thêm mốc phạt**”, hoặc chọn một mốc trong menu “**Sửa hoặc gỡ một mốc phạt**”.
+
+| Cài đặt | Bạn chọn gì |
+| --- | --- |
+| “**Hình phạt được tính**” | Cảnh cáo, timeout, mute hoặc jail. |
+| “**Số hình phạt**” | Từ 1 đến 50. |
+| “**Hình phạt áp dụng**” | Cảnh cáo, timeout, jail, đuổi, softban hoặc cấm, rồi thời lượng nếu có. |
+| “**Thời gian tính**” | Của máy chủ, hoặc một thời gian riêng cho mốc này <PremiumTag /> |
+
+Không có gì thay đổi cho đến khi bạn nhấp vào “**Lưu**”.
+
+<Settings start="policiesStep" />
+
+:::info
+Để áp dụng **mute**, hãy chọn một timeout dài hơn [ngưỡng mute](#mute-threshold) của bạn: khi đó nó đi qua vai trò Mute. Mốc phạt jail cần có [vai trò Jail](#jail).
+:::
+
+### Những hình phạt được tính {#escalation-counted}
+
+RaidProtect tính các hình phạt do đội ngũ của bạn, RaidProtect và AutoMod đưa ra trong **thời gian tính**: mặc định 30 ngày, từ 7 ngày đến 1 năm. Hình phạt đã hết hạn vẫn được tính.
+
+Không được tính:
+
+- hình phạt đã gỡ;
+- hình phạt do một mốc phạt áp dụng;
+- hình phạt đưa ra khi thành viên tham gia: [captcha](./captcha.md), [tuổi tài khoản tối thiểu](./onboarding.md#minage) và [Auto RaidMode](./raid-mode.md);
+- hình phạt được áp sang từ một [tài khoản liên kết](./alt-accounts.md).
+
+### Khi đạt một mốc phạt {#escalation-reached}
+
+- Mỗi mốc phạt chỉ áp dụng **một lần**, khi thành viên đạt đúng số hình phạt đó. Vượt quá số đó, mốc tiếp theo sẽ đảm nhận.
+- Nếu nhiều mốc cùng đạt một lúc, chỉ mốc nặng nhất được áp dụng.
+- Một mốc phạt không bao giờ rút ngắn hình phạt đang diễn ra.
+- [Nhật ký hình phạt](#logs) cho biết mốc đã đạt và những hình phạt dẫn đến nó.
+
+### Giới hạn {#escalation-limits}
+
+| | Miễn phí | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Mốc phạt** | 3 | 10 |
+| **Thời gian tính** | Từ 7 ngày đến 1 năm, trong một danh sách | Có thể tự đặt, từ 1 ngày đến 2 năm |
+| **Thời gian riêng cho từng mốc** | Không | Có |
+
+Nếu máy chủ của bạn mất Premium, các mốc vượt giới hạn và các mốc có thời gian riêng vẫn được lưu, nhưng không còn áp dụng.
+
+## <BotIcon name="Language" />Tên các hình phạt <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Điều chỉnh tên của từng loại hình phạt theo cách gọi của máy chủ bạn. Tên bạn đặt thay cho tên mặc định trong nhật ký, tìm kiếm và menu.
+
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Tên các hình phạt']} />
+
+Chọn loại hình phạt trong bộ chọn, rồi điền vào cửa sổ:
+
+- **Tên**: tên bạn chọn, tối đa 32 ký tự (ví dụ “Cảnh cáo” → “Thẻ vàng”).
+- **Động từ**: động từ dùng trong tin nhắn, tối đa 32 ký tự (ví dụ “bị thẻ vàng”). Để trống thì dùng tên.
+- **Chế độ DM**: cách diễn đạt của tin nhắn riêng gửi thành viên bị phạt, “Bạn đã [động từ]” (mặc định) hoặc “Bạn đã nhận một [tên]”.
+
+Bạn có thể tùy chỉnh: Cấm, Softban, Gỡ cấm, Đuổi, Giam giữ, Thả, Timeout, Untimeout, Mute, Unmute và Cảnh cáo.
+
+Để trống các trường để trả một loại hình phạt về tên mặc định. Nút “**Đặt lại tất cả**” đưa mọi tên về mặc định.
+
+Các nút “**Xuất**” và “**Nhập**” lưu tên của bạn vào một tệp JSON rồi dán lại (trường “**Dán nội dung JSON**”), ví dụ để dùng lại trên máy chủ khác.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-Các nút “**Xuất**” và “**Nhập**” của màn hình cho phép lưu các tên của bạn vào một tệp JSON rồi dán lại chúng (trường “**Dán nội dung JSON**”), ví dụ để dùng lại trên một máy chủ khác.
+## <BotIcon name="Support" />Liên kết kháng cáo <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Để trống các trường để đặt lại một loại hình phạt về tên mặc định. Nút “**Đặt lại tất cả**” đưa mọi tên về ban đầu.
-:::
-
-## 📨 Liên kết kháng cáo <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 **Liên kết kháng cáo** cho phép các thành viên bị xử phạt phản đối hình phạt của mình: một nút dẫn đến liên kết của bạn được thêm vào tin nhắn riêng của mọi hình phạt, trừ cảnh cáo.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào nút “**Liên kết kháng cáo**”.
-5. Dán liên kết của bạn vào cửa sổ, hoặc xóa trống trường để gỡ nó.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Liên kết kháng cáo']} />
 
-Các nền tảng được chấp nhận: Discord, Google Forms, appeal.gg, Appy, DraftBot và FlaviBot.
+Dán liên kết của bạn vào cửa sổ, hoặc để trống trường để gỡ nó.
 
-:::info
-Nút “**Liên kết kháng cáo**” chỉ xuất hiện trên các máy chủ [Premium](/vi/premium).
-:::
+</PremiumCard>
 
-## 🔗 Tài khoản phụ {#alt}
+## <BotIcon name="User" />Tài khoản phụ {#alt}
 
-Với Identity Update (đang thử nghiệm, đã có ở bản beta), các tài khoản mà cùng một người sử dụng có thể được liên kết bằng lệnh `/alt`: cấm một tài khoản là cấm các tài khoản còn lại, và mỗi hình phạt được mở rộng sang nhóm theo thiết lập của bạn. Mọi thứ được giải thích ở trang [Tài khoản phụ](./alt-accounts.md).
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 Nhật ký hình phạt {#logs}
+Với **Identity Update**, dành cho máy chủ <PremiumTag />, hãy liên kết các tài khoản của cùng một người bằng `/alt`: cấm một tài khoản sẽ cấm các tài khoản còn lại, và mỗi hình phạt lan sang cả nhóm theo thiết lập của bạn.
 
-Để tổ chức tốt hơn, bạn có thể cấu hình một kênh nhật ký dành riêng cho các hình phạt, tách khỏi nhật ký chung của bạn.
+</FeatureCard>
+
+## <BotIcon name="Logs" />Nhật ký hình phạt {#logs}
+
+Mỗi hình phạt để lại dấu vết trong nhật ký. Bạn có thể dành riêng một kênh cho nhật ký hình phạt, tách khỏi nhật ký chung.
 
 ![Ảnh chụp màn hình một nhật ký hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### Cấu hình kênh nhật ký hình phạt {#config-logs}
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Nhật ký**”.
-5. Chọn kênh sẽ nhận nhật ký hình phạt, hoặc dùng nút “**Tạo một cái cho tôi**”.
+<SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Nhật ký']} />
 
-Bạn cũng thấy thiết lập này, cùng các kênh nhật ký khác, trong màn hình “**Nhật ký RaidProtect**” của thẻ “**Tiện ích**” (xem [nhật ký kiểm duyệt](./moderation.mdx#logs)). Nếu không có kênh riêng, nhật ký hình phạt đi vào kênh nhật ký chung.
+Nhấp “**Chỉnh sửa**”, rồi chọn kênh, hoặc dùng nút “**Tạo một cái cho tôi**”. Khi chưa có kênh riêng, nhật ký hình phạt đi vào kênh nhật ký chung.
 
-:::note
-Công tắc “**Nhật ký kiểm duyệt thụ động**” (bật theo mặc định) chọn xem RaidProtect có ghi cả những hành động thực hiện mà không qua bot hay không (cấm từ Discord, AutoMod của Discord…).
-:::
+Bạn thấy cùng thiết lập này, cùng các kênh nhật ký khác, trên màn hình “**Nhật ký RaidProtect**” của thẻ “**Tiện ích**” (xem [nhật ký kiểm duyệt](./moderation.mdx#logs)). Trên màn hình đó, công tắc “**Nhật ký kiểm duyệt thụ động**” (bật mặc định) quyết định RaidProtect có ghi cả những hành động thực hiện không qua bot hay không (cấm từ Discord, AutoMod của Discord…).
 
 ### Logic màu sắc {#logs-color}
 
-![Cấu hình nhật ký hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Màu của biểu tượng cho biết loại hành động: đỏ cho hình phạt vĩnh viễn, cam cho hình phạt tạm thời, vàng cho hành động đơn lẻ, xanh lá cho hình phạt đã gỡ, tím cho hành động hàng loạt.
 
-## 📦 Nhập / Xuất hình phạt {#import-export}
+<SanctionColors />
 
-RaidProtect cho phép bạn nhập hoặc xuất lịch sử hình phạt của máy chủ. Các nút “**Xuất**” và “**Nhập**” của màn hình Hình phạt dẫn bạn đến [máy chủ hỗ trợ](https://raidprotect.bot/discord) của chúng tôi: hãy liên hệ chúng tôi kèm lời mời của máy chủ bạn và, với việc nhập, (các) bot kiểm duyệt mà bạn đã dùng.
+## <BotIcon name="Changelog" />Nhập / Xuất hình phạt {#import-export}
+
+Bạn có thể nhập hoặc xuất lịch sử hình phạt của máy chủ, ví dụ nếu trước đây bạn dùng một bot kiểm duyệt khác. Các nút “**Xuất**” và “**Nhập**” trên màn hình Hình phạt sẽ đưa bạn đến [máy chủ hỗ trợ](https://raidprotect.bot/discord) của chúng tôi: hãy liên hệ và cho biết lời mời máy chủ của bạn, và với việc nhập, các bot kiểm duyệt bạn đã dùng.
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao xem lịch sử hình phạt của một thành viên trên Discord?
+
+Dùng `/sanctions search` với thành viên ở tùy chọn `[user]`: mọi hình phạt của họ hiển thị, kèm lý do và trạng thái. Để xem nhanh với các hình phạt gần nhất và ghi chú của đội ngũ, hãy dùng [`/modview`](./moderation.mdx#modview).
+
+### Làm sao xóa một cảnh cáo (warn) trên Discord?
+
+Lấy mã định danh của nó bằng `/sanctions search`, rồi chạy [`/sanctions delete`](#delete) với mã đó. Việc xóa là vĩnh viễn và lý do được ghi vào nhật ký.
+
+### Làm sao tự động phạt một thành viên sau nhiều lần cảnh cáo?
+
+Bật [leo thang hình phạt](#escalation) và đặt một mốc: ví dụ, timeout một giờ ở lần cảnh cáo thứ 3. Hình phạt tự áp dụng khi thành viên đạt số đó. Leo thang mặc định tắt.
+
+### Lịch sử hình phạt có miễn phí không?
+
+Có. Việc ghi lại, tìm kiếm, chỉnh sửa và leo thang đến 3 mốc đều miễn phí. [Premium](/premium) thêm tên hình phạt tùy chỉnh, liên kết kháng cáo, tự động xóa lời mời, nhiều mốc hơn và thống kê đến 100 000 hình phạt.
 
 ### Vì sao lệnh /jail không khả dụng?
 
@@ -430,4 +517,4 @@ Có, nếu bạn đặt [quyền riêng tư của hình phạt](#sanctions-priva
 
 ### Các tin nhắn bị AutoMod của Discord chặn có được tính là hình phạt không?
 
-Có, theo mặc định: mỗi tin nhắn bị chặn tạo một cảnh cáo im lặng mang tên “**Discord Automod**”, trừ khi quy tắc đã áp dụng một timeout hoặc thành viên cùng lúc nhận một hình phạt nặng hơn. Bạn có thể tắt cảnh cáo này trong `/settings`, thẻ “**Kiểm duyệt**”, “**Hình phạt**”, “**Tùy chọn đồng bộ**”: “**Cấu hình**”, rồi bỏ chọn “**Cảnh cáo tác giả tin nhắn bị chặn**”. Các cảnh cáo này chỉ được ghi nhật ký nếu nhật ký kiểm duyệt thụ động được bật.
+Có, theo mặc định: mỗi tin nhắn bị chặn tạo một cảnh cáo im lặng dưới tên “**Discord Automod**”, trừ khi quy tắc đã áp dụng timeout hoặc thành viên nhận cùng lúc một hình phạt nặng hơn. Bạn có thể tắt cảnh cáo này trong `/settings`, thẻ “**Kiểm duyệt**”, “**Hình phạt**”, “**Tùy chọn đồng bộ**”: “**Chỉnh sửa**”, rồi bỏ chọn “**Cảnh báo tác giả của tin nhắn bị chặn**”. Các cảnh cáo này chỉ được ghi nhật ký nếu nhật ký kiểm duyệt thụ động đang bật.

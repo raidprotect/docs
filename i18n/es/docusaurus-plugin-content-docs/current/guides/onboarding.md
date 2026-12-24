@@ -1,77 +1,71 @@
 ---
-title: Proceso de bienvenida y Captcha
-description: "Configura la bienvenida de Discord para que el captcha de RaidProtect funcione: haz visible el canal de verificación para los nuevos miembros."
+title: "Bienvenida de Discord y captcha: que funcionen juntos"
+sidebar_label: Proceso de bienvenida y Captcha
+description: "¿El canal de verificación es invisible para tus nuevos miembros? Ajusta el Proceso de bienvenida de Discord para que puedan pasar el captcha."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Si el canal `#verificación` no es visible por defecto para los nuevos miembros, no pueden pasar el [captcha](../features/captcha.md) y se quedan bloqueados. Esta guía se refiere al **Proceso de bienvenida de Discord** (Ajustes del servidor > Proceso de bienvenida). Para el mensaje de bienvenida y los roles automáticos de RaidProtect, consulta la página [Llegadas y bienvenida](../features/onboarding.md).
+El **Proceso de bienvenida** de Discord elige los canales que ven tus nuevos miembros. Si `#verificación` no está entre ellos, no encuentran el [captcha](../features/captcha.md) y se quedan bloqueados en la entrada. En la mayoría de los casos, RaidProtect corrige el problema por ti: empieza por el paso 1.
 
-En la mayoría de los casos, RaidProtect corrige el problema por ti: empieza por el paso 1.
+El Proceso de bienvenida está en **Ajustes del servidor** > **Proceso de bienvenida**. Para el mensaje de bienvenida y los roles automáticos de RaidProtect, consulta mejor la página [Llegadas y bienvenida](../features/onboarding.md).
 
-## 1️⃣ Dejar que RaidProtect lo corrija {#auto-fix}
+## <BotIcon name="Settings" />Paso 1: dejar que RaidProtect corrija {#auto-fix}
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
 2. Abre la pestaña “**Llegadas**”.
 3. Haz clic en “**Configurar**” junto a “**Captcha**”.
 4. Si un recuadro señala que el canal de verificación **no es visible por defecto**, haz clic en:
-   - “**Mover a** _categoría_” para colocar el canal en una categoría que ya sea visible para los nuevos miembros;
-   - o “**Crear una nueva categoría**” para que creemos una categoría “Bienvenida” añadida a los canales por defecto.
+   - “**Mover a** _categoría_” para colocar el canal en una categoría ya visible para los nuevos miembros;
+   - o “**Crear una nueva categoría**” para que creemos una categoría «Bienvenida» añadida a los canales por defecto.
 
-Los permisos del canal se conservan al moverlo.
+El canal conserva sus permisos al moverse.
 
 <Settings start="captcha" />
 
-:::tip
-La misma pantalla señala las **fugas** del rol `@No verificado`: roles dados por el Proceso de bienvenida de Discord que eluden la verificación, canales aún visibles para los miembros en verificación. El botón “**Corregir**” cierra los canales afectados. Consulta las [alertas de la pantalla Captcha](../features/captcha.md#alerts).
-:::
+La misma pantalla señala las **fugas** del rol `@No verificado`: un rol dado por el Proceso de bienvenida que elude la verificación, o un canal aún visible para los miembros en verificación. El botón “**Corregir**” cierra los canales afectados. Consulta las [alertas de la pantalla Captcha](../features/captcha.md#alerts).
 
-## 2️⃣ Verificar los permisos del canal {#permissions}
+## <BotIcon name="Key" />Paso 2: comprobar los permisos del canal {#permissions}
 
 RaidProtect establece por sí mismo los permisos del canal `#verificación` y del rol `@No verificado`. Si los has modificado, verifícalos:
 
-1. Abre los ajustes del canal `#verificación` (clic derecho > **Editar canal**).
-2. En la pestaña **Permisos**:
-   - Asegúrate de que `@everyone` **no** tenga permiso para ver el canal.
-   - Verifica que el rol `@No verificado` **tenga** permiso para **ver el canal** y **leer el historial de mensajes**.
-   - `@No verificado` **no debe** poder enviar mensajes: la verificación se hace con el botón “**Verificar**”.
+1. Haz clic derecho en el canal `#verificación` y luego en “**Editar canal**”.
+2. Abre la pestaña “**Permisos**” y comprueba que:
+   - `@everyone` **no tiene** el permiso de ver el canal;
+   - `@No verificado` **tiene** los permisos **ver el canal** y **ver el historial de mensajes**;
+   - `@No verificado` **no puede** enviar mensajes. Es normal: la verificación se hace con el botón “**Verificar**”.
 
-## 3️⃣ Verificar la categoría de bienvenida {#default-category}
+## <BotIcon name="ChannelText" />Paso 3: comprobar los canales por defecto {#default-category}
 
-Si prefieres corregirlo a mano:
+Si prefieres corregirlo a mano, sin el paso 1:
 
-1. Ve a **Ajustes del servidor** > **Proceso de bienvenida**.
-2. En la sección **Canales predeterminados**, verifica que la categoría que contiene `#verificación` esté marcada como visible para los nuevos miembros.
-3. Si es necesario, mueve `#verificación` a una categoría marcada.
+1. Abre **Ajustes del servidor** > **Proceso de bienvenida**.
+2. En la sección **Canales por defecto**, comprueba que la categoría que contiene `#verificación` esté marcada.
+3. Si no lo está, márcala o mueve `#verificación` a una categoría marcada.
 4. Guarda los cambios.
 
 ![Captura de pantalla de la verificación de la categoría de bienvenida](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Actualizar la configuración en RaidProtect {#refresh-config}
+## <BotIcon name="Refresh" />Paso 4: volver a comprobar en RaidProtect {#refresh-config}
 
-1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Abre la pestaña “**Llegadas**”.
-3. Haz clic en “**Configurar**” junto a “**Captcha**”.
-4. Si todavía se muestra un recuadro, haz clic en “**Actualizar**” para volver a lanzar la verificación. Cuando el recuadro desaparece, el captcha funciona correctamente.
+<SettingsPath to={['Llegadas', 'Captcha']} />
 
-## 5️⃣ Probar con una cuenta de prueba {#test-account}
+Si todavía se muestra un recuadro, haz clic en “**Actualizar**”. Cuando el recuadro desaparece, el captcha funciona correctamente.
 
-Para confirmar que todo está configurado correctamente:
+## <BotIcon name="User" />Paso 5: probar con otra cuenta {#test-account}
 
 1. Únete al servidor con otra cuenta de Discord.
-2. Verifica que el canal `#verificación` sea visible al llegar.
-3. Haz clic en “**Verificar**” y luego resuelve el puzle.
-4. Una vez verificada, la cuenta debería tener acceso a los demás canales.
+2. Comprueba que el canal `#verificación` es visible al llegar.
+3. Haz clic en “**Verificar**” y resuelve el puzle.
+4. Comprueba que la cuenta tiene ahora acceso a los demás canales.
 
-## 🛠️ Problemas comunes y soluciones {#common-issues}
+## <BotIcon name="Warning" />Problemas frecuentes y soluciones {#common-issues}
 
 | Problema | Solución |
 |---------|----------|
-| 🔴 El canal `#verificación` sigue invisible | Haz clic en “**Mover a** _categoría_” en la pantalla Captcha, o coloca el canal en una **categoría marcada** de la incorporación de Discord. |
-| 🚫 El rol `@No verificado` no puede escribir | Es normal: el miembro hace clic en “**Verificar**”. |
-| 🔓 Un miembro no verificado ve otros canales | Haz clic en “**Corregir**” en el recuadro de fuga de la pantalla Captcha, y quita los roles que el Proceso de bienvenida de Discord da al llegar. |
-| ❌ El Captcha no funciona después de la modificación | Haz clic en “**Actualizar**” en la pantalla Captcha (pestaña “**Llegadas**” de `/settings`). |
+| El canal `#verificación` sigue invisible | Haz clic en “**Mover a** _categoría_” en la pantalla Captcha, o pon el canal en una **categoría marcada** del Proceso de bienvenida. |
+| El rol `@No verificado` no puede escribir | Es normal: el miembro hace clic en “**Verificar**”. |
+| Un miembro no verificado ve otros canales | Haz clic en “**Corregir**” en el recuadro de fuga de la pantalla Captcha, y quita los roles que el Proceso de bienvenida da al llegar. |
+| El captcha no funciona tras una modificación | Haz clic en “**Actualizar**” en la pantalla Captcha. |
 
----
-
-✅ Siguiendo estos pasos, tu sistema de verificación estará completamente operativo para recibir a los miembros de forma segura y bloquear eficazmente bots o raids.
+Para los demás problemas de captcha, consulta los [problemas frecuentes](./malfunctions.md#captcha).

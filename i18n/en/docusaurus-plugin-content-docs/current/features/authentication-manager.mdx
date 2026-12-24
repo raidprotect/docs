@@ -1,36 +1,41 @@
 ---
-title: Authentification Manager
-description: "RaidProtect's Authentification Manager protects access to your sensitive roles with real identity verification: passkeys, PIN code and OTP."
+title: "Protect Discord admin roles with two-factor authentication"
+sidebar_label: Authentication Manager
+description: "Protect your Discord server's admin roles: moderators authenticate with a passkey, 2FA code or PIN, and the role is removed when the session ends."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-RaidProtect's **Authentification Manager** (AM) protects access to your most sensitive Discord roles through real identity verification. Using passkeys (WebAuthn), PIN codes and OTP, a member only obtains a [sensitive role](/en/learn/least-privilege) after authenticating, and only for a limited time. In Discord, the module is displayed under the name "**Authentification Manager**".
+If an administrator's Discord account is hacked, the attacker gets all their rights on your server. RaidProtect's **Authentication Manager** (AM) protects your [most sensitive roles](/learn/least-privilege) with two-factor authentication: a member only gets the role after proving their identity with a passkey, a 2FA code (OTP) or a PIN, and only for a limited time. In Discord, the module appears under the name "**Authentification Manager**".
 
-## ❓ How does the Authentification Manager work? {#working}
+<AuthenticationManagerMockup />
 
-The Authentification Manager is based on **protected roles** and **temporary sessions**. When an administrator protects a role with AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**What it does:** gives a sensitive role only after an identity check, then removes it at the end of the session.
+- <BotIcon name="Time" />**By default:** a session lasts 10 minutes and requires grade A (2FA code).
+- <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Protection', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />How does the Authentication Manager work? {#working}
+
+The Authentication Manager relies on **protected roles** and **temporary sessions**. When an administrator protects a role:
 
 1. The Discord role is no longer permanently assigned: you have to authenticate to obtain it.
-2. Authorized members authenticate with the `/auth` command (or the "**Take a role**" button of a [staff panel](./display.mdx#staff)).
-3. A **temporary session** is created for the duration set on the role.
-4. When the session expires, we automatically remove the role.
-
-:::info
-Each member must first create their **authentication profile** with `/auth-profile` before they can authenticate.
-:::
+2. Each authorized member creates their **authentication profile** once with `/auth-profile`. Without a profile, they cannot authenticate.
+3. When they need the role, they authenticate with the `/auth` command, or with the "**Take a role**" button of a [staff panel](./display.mdx#staff).
+4. A **temporary session** starts, for the duration set on the role.
+5. When the session expires, we automatically remove the role.
 
 During a session, the member's Discord actions (bans, message deletions, pins, channel changes...) are recorded in the AM log, with their target: you know what was done with each protected role.
 
-## 🔐 Security grades {#grades}
+## <BotIcon name="TrendingUp" />Security grades {#grades}
 
 Each authentication method gives a **security grade**. Each protected role requires a minimum grade that the member must reach.
 
@@ -43,11 +48,9 @@ Each authentication method gives a **security grade**. Each protected role requi
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Simple PIN of 6 digits or more        |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Simple PIN of 4 digits or more        |
 
-:::tip
-The highest grade among your configured methods is automatically retained. For example, if you have a simple PIN (grade D) and a passkey (grade S), your grade will be **S**.
-:::
+Your grade is the one of your best method. For example, with a simple PIN (grade D) and a passkey (grade S), your grade is **S**.
 
-## 🛡️ Authentication methods {#methods}
+## <BotIcon name="Key" />Authentication methods {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP uses the TOTP (Time-based One-Time Password) standard, compatible with authe
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkeys offer the highest level of security (grade S). Authentication is done in the browser using:
+Passkeys give the highest grade (S). Authentication happens in the browser with:
 
 - **Fingerprint** or **facial recognition** (Touch ID, Face ID, Windows Hello).
 - **Physical security key** (YubiKey, etc.).
@@ -83,9 +86,11 @@ When you use a passkey, an external link opens in your browser, in your Discord'
 </Tabs>
 </SeparatedBox>
 
-## 👤 Authentication profile (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Authentication profile (`/auth-profile`) {#auth-profile}
 
-The `/auth-profile` command manages your personal authentication profile. It works on any server and in private messages, and your profile is the same everywhere.
+<Command name="/auth-profile" />
+
+This command manages your personal authentication profile. It works on any server and in private messages, and your profile is the same everywhere.
 
 <Settings start="authProfile" />
 
@@ -128,24 +133,20 @@ The "**I forgot my auths**" button completely resets your account. This action:
 This action is irreversible. All your access is revoked immediately.
 :::
 
-## 🔑 Authenticate (`/auth`) {#auth}
+## <BotIcon name="Locking" />Authenticate (`/auth`) {#auth}
 
-The `/auth` command allows you to authenticate to obtain a protected role.
+<Command name="/auth [role]" />
 
-Use the command: ```/auth [role]```
+This command lets you authenticate to obtain a protected role.
 
 ### Authentication process {#auth-flow}
 
 1. Run the `/auth` command on the server, or click "**Take a role**" in a staff panel.
 2. A menu displays the available roles with their required grade and session duration.
-3. Select one or more roles (up to 10). A single authentication, at the level of the most demanding one, opens them all.
+3. Select one or more roles (up to 10). Only the roles you are assigned to with the [**Active**](#member-status) status appear. A single authentication, at the level of the most demanding one, opens them all.
 4. Choose an authentication method from those that reach the role's grade.
 5. Complete the verification (PIN, OTP or passkey).
 6. On success, we assign you the Discord role or roles and create a session for each. The sessions are recorded in the Authentication Manager logs.
-
-:::info
-Only roles you are assigned to with the **Active** status appear in the menu.
-:::
 
 ### Session management {#sessions}
 
@@ -156,25 +157,27 @@ The `/auth` panel lists your active sessions. For each one, you can:
 
 ### Security {#auth-security}
 
+Repeated failures block anyone trying to guess your codes:
+
 - **Warning**: a warning message appears starting from 3 failed attempts.
 - **Lockout**: after 5 failures, your account is locked for 1 hour.
 - **Reset**: after 10 failures, your account is reset and all your access is revoked.
 
-## ⚙️ Server configuration {#auth-settings}
-
-The Authentification Manager configuration panel opens in two ways:
+## <BotIcon name="Settings" />Server configuration {#auth-settings}
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Authentification Manager**".
 
-The panel then replaces the dashboard, with a "**Back**" button to return to the Protection tab. You can also directly use the `/auth-settings` command, which opens the same panel.
+The panel then replaces the dashboard, with a "**Back**" button to return to the Protection tab.
 
 <Settings start="auth" />
 
-:::info
-The `/auth-settings` command is reserved for administrators by default. For a non-administrator manager to be able to use it, allow it for them in **Server Settings > Integrations > RaidProtect**.
-:::
+A command opens the same panel directly:
+
+<Command name="/auth-settings" />
+
+For a manager who is not an administrator to use it, allow it for them in **Server Settings > Integrations > RaidProtect**.
 
 ### Permissions {#permissions}
 
@@ -188,13 +191,13 @@ The `/auth-settings` command is reserved for administrators by default. For a no
 
 A manager who is neither owner nor administrator must authenticate every time they open the panel. We offer them the methods that reach the **minimum manager grade**: "**Authenticate with PIN**", "**Authenticate with OTP**" or "**Authenticate with Passkey**". The reinforced PIN is entered on the shuffled-key keypad.
 
-The same protections as for `/auth` apply: warning from 3 failures, one-hour lockout at 5 failures, account reset at 10 failures.
+Failures are handled [as for `/auth`](#auth-security): warning, one-hour lockout, then account reset.
 
 ### Server settings {#server-settings}
 
 Click "**Edit**" next to "**Server Configuration**" to open the "**Server Authentication Configuration**" window:
 
-- **Default Session Time**: duration offered for new roles, in the format `30m`, `2h` or `1d`. Up to 8 hours in the free version, 24 hours in the [premium](/en/premium) version. Default: 10 minutes.
+- **Default Session Time**: duration offered for new roles, in the format `30m`, `2h` or `1d`. Up to 8 hours on the free version, 24 hours on a <PremiumTag /> server. Default: 10 minutes.
 - **Default Minimum Grade**: grade offered for new roles. Default: A.
 - **Min Managers Grade**: grade a manager must reach to open the panel. Default: A.
 - **Webhook URL (leave empty to clear)**: Discord webhook that receives the AM logs (optional). Only Discord webhook URLs are accepted.
@@ -203,11 +206,9 @@ Managers cannot change these settings.
 
 ### Roles tab {#roles-tab}
 
-The Roles tab lists your protected roles with their grade, session duration and number of users. Below the tabs, the "**Last sessions**" block shows the most recent one, and "**View all**" opens the list of all sessions.
+The Roles tab lists your protected roles with their grade, session duration and number of users.
 
-:::info
-**Limits:** 3 roles in the free version, 10 roles in the [premium](/en/premium) version. Disabled roles still occupy a slot.
-:::
+**Limits:** 3 roles on the free version, 10 on a <PremiumTag /> server. Disabled roles still take a slot.
 
 #### Add a role {#add-role}
 
@@ -234,13 +235,13 @@ We refuse a role managed by an integration, a role used in Discord's Onboarding 
 
 :::tip
 If your role is **displayed separately** in the member list, choose "**Create a separate permissions role**": your members keep their visible role permanently, and the sensitive permissions are only granted during authenticated sessions.
+:::
 
 With a separate role, the channel moderation permissions of the display role also move to the `🔑` role. For an administrator role, the "**Keep view of all channels outside sessions**" option leaves the display role able to view all channels outside sessions; without it, it no longer sees anything without the administrator permission.
-:::
 
 #### Protect administrator roles from `/audit` {#audit-bulk}
 
-The [audit](./audit.md)'s administrator roles check offers "**Integrate all**": you protect in one go the administrator roles that are not yet protected, 5 roles at most per batch and within your free slots. Only roles below RaidProtect and below your highest role are offered.
+The administrator roles check of the [audit](./audit.md) offers "**Integrate all**": you protect in one go the administrator roles that are not yet protected, 5 roles at most per batch and within your free slots. Only roles below RaidProtect and below your highest role are offered.
 
 #### Edit a role {#edit-role}
 
@@ -258,9 +259,7 @@ From the role's sheet, "**Disable**" pauses the role without deleting it: no ses
 
 The Users tab lists the members attached to at least one protected role, with their grade, number of roles and manager status.
 
-:::info
-**Limits:** 20 users in the free version, 50 in the [premium](/en/premium) version.
-:::
+**Limits:** 20 users on the free version, 50 on a <PremiumTag /> server.
 
 #### Add a user {#add-user}
 
@@ -268,11 +267,7 @@ The Users tab lists the members attached to at least one protected role, with th
 2. Click "**Add**".
 3. Choose the **user** and the **Authentication role** to assign to them.
 
-The member receives a DM: they can use the role right away if their grade is sufficient, otherwise they are invited to set up a method of sufficient grade.
-
-:::info
-Invitations are limited to prevent spam. Blocked ones can be resent later from the member's sheet.
-:::
+The member receives a DM: they can use the role right away if their grade is high enough, otherwise they are invited to set up a method of sufficient grade. Invitations are limited to avoid spam: blocked ones can be sent again later from the member's sheet.
 
 #### User sheet and statuses {#member-status}
 
@@ -299,7 +294,7 @@ The Logs tab shows the Authentification Manager's log, paginated: sessions grant
 
 ### Sessions {#sessions-tab}
 
-There is no dedicated tab: the "**Last sessions**" block of the Roles tab shows the most recent session, and "**View all**" opens the list of all the server's sessions with their status (Active, Expired, Revoked). "**View**" shows a session's details and its latest actions.
+There is no dedicated tab. Below the panel's tabs, the "**Last sessions**" block shows the most recent session, and "**View all**" opens the list of all the server's sessions with their status (Active, Expired, Revoked). "**View**" shows a session's details and its latest actions.
 
 ### Onboarding Process protection {#onboarding-protection}
 
@@ -307,17 +302,33 @@ If a protected role is added to the questions of Discord's Onboarding Process, w
 
 ### End of Premium {#premium-end}
 
-When a [Premium](/en/premium) subscription ends, active roles beyond 3 are automatically disabled (the oldest are kept) and session durations over 8 hours are brought down to 8 hours.
+When a [Premium](/premium) subscription ends, active roles beyond 3 are automatically disabled (the oldest are kept) and session durations over 8 hours are brought down to 8 hours.
 
 ## Frequently asked questions {#faq}
+
+### How do I protect the administrator roles of a Discord server?
+
+Add them to the Authentication Manager: the role is no longer permanently assigned, and each administrator must authenticate to get it for the length of a session. To protect several at once, run the [security audit](./audit.md#fix) with `/audit` and click "**Integrate all**" (5 roles at most per batch).
+
+### How do I stop a hacked admin account from destroying the server?
+
+Do not leave sensitive permissions permanently assigned. With a protected role, an attacker who takes control of the Discord account still has to pass the member's passkey, 2FA code or PIN to get the role. After 5 failures, the profile is locked for 1 hour, and after 10 failures all its access is revoked.
+
+### Is the Authentication Manager free?
+
+Yes, for 3 protected roles and 20 users, with sessions of 8 hours at most. [Premium](/premium) servers can protect 10 roles for 50 users, with sessions of 24 hours at most.
+
+### Do I have to authenticate on every server?
+
+You only create your profile once: `/auth-profile` is shared by all servers. Sessions, however, are opened with `/auth` on the server where the role is.
 
 ### Which authentication methods are available?
 
 There are three methods: the PIN code (simple or reinforced), OTP (a 2FA code following the TOTP standard) and passkeys (WebAuthn). Passkeys offer the highest level of security (grade S).
 
-### Where do I configure the Authentification Manager?
+### Where do I set up the Authentication Manager?
 
-In `/settings`, Protection tab, by clicking "Configure" next to "Authentification Manager", or directly with the `/auth-settings` command.
+In `/settings`, Protection tab, by clicking "**Configure**" next to "**Authentification Manager**", or directly with the `/auth-settings` command.
 
 ### What happens when a session expires?
 
@@ -325,11 +336,11 @@ The protected role is automatically removed from the member. They must re-authen
 
 ### What if I forget my credentials?
 
-From your `/auth-profile`, the "I forgot my auths" button fully resets your account: all your methods are deleted and your access is revoked. This action is irreversible and requires a complete reconfiguration.
+From your `/auth-profile` profile, the "**I forgot my auths**" button resets your account entirely: all your methods are deleted and your access revoked. This action is irreversible and requires a full reconfiguration.
 
-### How many roles can I protect with the Authentification Manager?
+### How many roles can I protect with the Authentication Manager?
 
-You can protect 3 roles in the free version and 10 roles in the premium version, for 20 and 50 users respectively. Sessions last at most 8 hours in the free version and 24 hours in the premium version.
+You can protect 3 roles on the free version and 10 roles on a [Premium](/premium) server. A disabled role still counts toward this limit.
 
 ### Can a manager change everything?
 

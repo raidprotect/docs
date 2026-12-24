@@ -9,6 +9,7 @@ import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
 import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
 import type {Props} from '@theme/DocItem/Content';
+import DocSchema from '@site/src/components/DocSchema';
 import FeatureBadges, {type FeatureBadge} from '@site/src/components/FeatureBadges';
 
 function useSyntheticTitle() {
@@ -36,6 +37,7 @@ export default function DocItemContent({children}: Props): ReactNode {
 
   return (
     <div className={clsx(ThemeClassNames.docs.docMarkdown, 'markdown')}>
+      <DocSchema />
       {syntheticTitle && (
         <header>
           <Heading as="h1">

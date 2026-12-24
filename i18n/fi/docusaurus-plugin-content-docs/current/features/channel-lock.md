@@ -1,6 +1,7 @@
 ---
-title: Kanavien lukitus
-description: "RaidProtectin /lock-komento lukitsee kanavan hetkessä viestien lähettämisen estämiseksi, joko tilapäisesti tai kunnes lukitus puretaan."
+title: "Discord-kanavan lukitseminen: /lock ja /unlock"
+sidebar_label: Kanavien lukitus
+description: "Lukitse Discord-kanava tai koko kategoria komennolla /lock: kukaan ei voi kirjoittaa, valitsemasi ajan tai kunnes annat /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,68 +9,87 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : piilotettu toistaiseksi */}
 
-Joskus kanava täytyy lukita tilapäisesti, jotta käyttäjät eivät voi lähettää siihen viestejä. Lukituskomennolla se käy lasten leikkinä!
+Riita kärjistyy, spämmiä, ilmoitus, jonka haluat pitää näkyvissä? Komennolla `/lock` lukitset Discord-kanavan: jäsenet voivat yhä lukea sitä mutta eivät kirjoittaa. Se avautuu komennolla `/unlock` tai itsestään valitsemasi ajan jälkeen.
 
-## 🔒 Kanavan lukitseminen {#lock}
+<InBrief>
 
-Käytä komentoa: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**Mihin sitä käytetään:** estämään jäseniä kirjoittamasta kanavalle tai kategoriaan, kunnes tilanne rauhoittuu.
+- <BotIcon name="Time" />**Oletuksena:** kanava pysyy lukittuna komentoon `/unlock` asti, ellet anna kestoa.
+- <BotIcon name="SupportsCommand" />**Komennot:** `/lock` ja `/unlock`
 
-Komento poistaa **@everyone**-roolilta viestien lähettämisen ja viestien lähettämisen ketjuissa -oikeudet kohdekanavalla, jolloin kukaan käyttäjä ei voi kirjoittaa sinne.
+</InBrief>
 
-- Korvaa `[#channel]` lukittavan kanavan maininnalla tai [tunnuksella](../guides/id.mdx). Ilman kanavaa lukitsemme sen kanavan, jolla annat komennon. Tekstikanavat, ilmoituskanavat, äänikanavat, foorumit, mediakanavat, Stage-kanavat ja kategoriat kelpaavat. Ketjut eivät kelpaa.
-- Korvaa `[reason]` kertoaksesi, miksi kanava on lukittu (esim. *chatin siivous*, *tärkeä tiedote* jne.).
-- Lisää `--silent`, jos et halua ilmoittaa mitään kanavalla: vain sinä saat vahvistuksen.
+## <BotIcon name="Locking" />Kanavan lukitseminen {#lock}
 
-:::info
-Saman kanavan voi lukita vain kerran 10 minuutissa.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect poistaa `@everyone`-roolilta oikeuden lähettää viestejä kanavalla ja sen ketjuissa.
+
+- **`[#channel]`:** kanavan maininta tai [tunnus](../guides/id.mdx). Ilman kanavaa lukitsemme sen kanavan, jolla komennon annat.
+- **`[duration]`:** kanava [avautuu itsestään](#lock-duration) tämän ajan jälkeen.
+- **`[reason]`:** miksi kanava on lukittu (*chatin siivous*, *tärkeä ilmoitus*…).
+- **`--silent`:** kanavalla ei ilmoiteta mitään, vain sinä saat vahvistuksen.
+
+Komento hyväksyy tekstikanavat, ilmoituskanavat, äänikanavat, foorumit, mediakanavat, stage-kanavat ja kategoriat, mutta ei ketjuja. Saman kanavan voi lukita vain kerran 10 minuutissa.
+
+:::warning
+`/lock` vaikuttaa vain `@everyone`-rooliin. Jos roolilla, joka kaikilla on, on nimenomainen oikeus kirjoittaa tälle kanavalle, sen jäsenet voivat yhä keskustella: poista siltä tämä oikeus.
+
+Tiimisi rooleille tämä oikeus on päinvastoin hyödyllinen: tiimi säilyttää puheoikeuden `/lock`-komennon aikana. [Tarkistus](./audit.md) ei enää ilmoita sitä tarpeettomaksi.
 :::
-
-### Kategorian lukitseminen {#lock-category}
-
-Kategorian lukitseminen lukitsee kerralla myös kaikki sen näkyvät kanavat (ketjuja lukuun ottamatta), ja `/unlock` kategoriaan purkaa niiden lukituksen yhdessä. Kanava, johon kirjoittaminen on jo estetty (säännöt, ilmoitukset), jätetään ennalleen sekä lukittaessa että lukitusta purettaessa. Kun kategorian tilapäinen lukitus päättyy, yksi lokirivi nimeää kategorian ja kertoo, kuinka monen kanavan lukitus purettiin.
 
 ### Tilapäinen lukitus {#lock-duration}
 
-`[duration]`-parametrilla **kanavan lukitus puretaan automaattisesti** annetun ajan kuluttua (esim. `15m`, `1h`, `2d`). Hyödyllinen nopeaan rauhoittamiseen, kun ei tarvitse muistaa avata kanavaa käsin. Kesto rajataan rangaistuksen enimmäiskestoon.
+Lisää `[duration]`, esimerkiksi `15m`, `1h` tai `2d`, ja RaidProtect **avaa kanavan automaattisesti**. Sinun ei tarvitse ajatella sitä. Kesto ei voi ylittää rangaistuksen enimmäiskestoa.
 
-## 🔓 Kanavan lukituksen purkaminen {#unlock}
+### Kategorian lukitseminen {#lock-category}
 
-Käytä komentoa: ```/unlock [#channel] [reason] [--silent]```
+Anna kanavan sijaan kategoria: kaikki sen näkyvät kanavat (ketjuja lukuun ottamatta) lukitaan kerralla, ja `/unlock` kategorialle avaa ne yhdessä.
 
-Komento palauttaa **@everyone**-roolille viestien lähettämisen oikeudet sellaisina kuin ne olivat ennen lukitusta, jolloin käyttäjät voivat taas kirjoittaa kanavalle. Korvaa `[reason]` kertoaksesi, miksi lukitus puretaan (esim. *keskustelu avattu uudelleen*, *tiedote päättynyt* jne.). Valinnalla `--silent` kanavalla ei ilmoiteta mitään.
+Kanava, johon ei jo voi kirjoittaa (säännöt, ilmoitukset), jätetään ennalleen sekä lukittaessa että avattaessa. Kun kategorian tilapäinen lukitus päättyy, yksi lokirivi nimeää kategorian ja avattujen kanavien määrän.
 
-:::warning
-Jotta lukitus toimii oikein, millään kaikille avoimella roolilla ei saa olla nimenomaista oikeutta kirjoittaa tälle kanavalle. Muuten näiden roolien jäsenet voivat edelleen keskustella. Tiimisi rooleille asetetut sallinnat sen sijaan ovat hyödyllisiä: ne antavat tiimille puheoikeuden `/lock`-komennon aikana, eikä [auditointi](./audit.md) enää ilmoita niitä tarpeettomiksi.
-:::
-:::info
-`lock`- ja `unlock`-komentoja voi [käyttää etuliitteellä](../guides/prefix.md). Ne vaativat ”**Hallinnoi viestejä**” -oikeuden. RaidProtect tarvitsee ”**Hallinnoi kanavia**”- ja ”**Hallinnoi rooleja**” -oikeudet muokatakseen kanavan oikeuksia.
-:::
+## <BotIcon name="Key" />Kanavan avaaminen {#unlock}
 
-## ✏️ Riippulukon asetukset {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Voit valita, nimetäänkö lukitut kanavat uudelleen riippulukolla: `/lock` nimeää kanavan silloin `🔒-kanavan-nimi`, ja `/unlock` poistaa etuliitteen. Näin kanavan tila näkyy suoraan kanavaluettelossa. Tämä asetus on **oletuksena pois käytöstä**.
+RaidProtect palauttaa `@everyone`-roolille viestien lähettämisen oikeudet sellaisina kuin ne olivat ennen lukitusta. Voit antaa `[reason]`-syyn (*keskustelu avattu uudelleen*, *ilmoitus päättynyt*…). Valinnalla `--silent` kanavalla ei ilmoiteta mitään.
 
-Riippulukon käyttöönotto tai käytöstä poisto:
+`/lock` ja `/unlock` toimivat myös [etuliitteellä](../guides/prefix.md). Kanavan oikeuksien muuttamiseen RaidProtect tarvitsee oikeudet ”**Hallinnoi kanavia**” ja ”**Hallinnoi rooleja**”.
+
+## <BotIcon name="Settings" />Lukon näyttäminen kanavan nimessä {#config}
+
+Tällä asetuksella `/lock` nimeää kanavan uudelleen muotoon `🔒-kanavan-nimi` ja `/unlock` poistaa lukon. Jäsenesi näkevät kanavan tilan suoraan luettelosta. Se on **oletuksena pois käytöstä**.
+
 1. Suorita [`/settings`-komento](../setup.md#settings).
 2. Avaa ”**Työkalut**”-välilehti.
-3. Napsauta ”**Ota käyttöön**” (tai ”**Poista käytöstä**”) kohdan ”**Kanavan lukitus**” vieressä. Painike toimii kytkimenä, yksi napsautus riittää.
+3. Napsauta ”**Ota käyttöön**” (tai ”**Poista käytöstä**”) kohdan ”**Kanavan lukitus**” vieressä.
 
 <Settings start="home:utilities" />
 
-:::info
 Uudelleennimeäminen vaatii ”**Hallinnoi kanavia**” -oikeuden.
-:::
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten lukitsen kanavan Discordissa?
+
+Kirjoita `/lock` lukittavalla kanavalla tai `/lock #kanava` toiselta kanavalta. Jäsenet eivät voi enää kirjoittaa sinne, ennen kuin annat `/unlock`. Tarvitset oikeuden ”**Hallinnoi viestejä**”.
+
+### Miten lukitsen Discord-kanavan tilapäisesti?
+
+Lisää komentoon kesto, esimerkiksi `/lock #yleinen 1h`. RaidProtect avaa kanavan itse lopuksi.
 
 ### Voiko lukita muunkin kanavan kuin sen, jolla on?
 
 Kyllä, anna kanava ensimmäisenä argumenttina: `/lock #yleinen 30m Raidi käynnissä`.
 
-### Miksi jotkin jäsenet voivat yhä kirjoittaa lukittuun kanavaan?
+### Miten lukitsen useita kanavia kerralla?
 
-Lukitus poistaa puheoikeuden vain @everyone-roolilta. Rooli, jolla on nimenomainen oikeus kirjoittaa tälle kanavalle, säilyttää sen.
+Laita ne kategoriaan ja lukitse kategoria komennolla `/lock`: kaikki sen näkyvät kanavat lukitaan kerralla. Jos haluat hiljentää koko palvelimen hyökkäyksen aikana, nosta [DISCON](./discon.md) mieluummin tasolle 1.
 
-### Miten lukittujen kanavien nimeen lisätään riippulukko?
+### Miksi jotkut jäsenet voivat yhä kirjoittaa lukittuun kanavaan?
+
+Lukitus poistaa puheoikeuden vain `@everyone`-roolilta. Rooli, jolla on nimenomainen oikeus kirjoittaa tälle kanavalle, säilyttää sen.
+
+### Miten lisään lukon lukittujen kanavien nimiin?
 
 Ota `/settings`-komennon Työkalut-välilehdellä käyttöön ”Kanavan lukitus”. Asetus on oletuksena pois käytöstä.

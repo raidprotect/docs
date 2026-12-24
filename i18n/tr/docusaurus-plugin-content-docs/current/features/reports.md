@@ -1,92 +1,98 @@
 ---
-title: Bildirimler
-description: "RaidProtect'in bildirim sistemi, topluluğunuzun şüpheli içerikleri ve üyeleri bildirmesini sağlar; moderatörleriniz için net bir yönetim sunar."
+title: "Discord şikayet sistemi: üyeleriniz uyarsın"
+sidebar_label: Bildirimler
+description: "Üyeleriniz Discord sunucunuzda bir mesajı ya da profili bildirsin. Moderatörleriniz uyarı alır ve hepsini tek bir kanaldan işler."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Moderatörleriniz Discord sunucunuzun tüm kanallarını sürekli okuyamaz, ancak üyeleriniz sorunları görür. RaidProtect'in **bildirim** özelliğiyle şüpheli bir mesajı ya da üyeyi sağ tıklayarak, bir düğmeyle ya da `/report` komutuyla ekibinize bildirirler. Her uyarı, moderatörlerinizin işleyip yaptırım uygulayabileceği bir kanala düşer.
 
 <ReportsMockup />
 
-RaidProtect'in bildirim sistemi, topluluğunuzun herhangi bir şüpheli mesajı veya üyeyi sağ tıkla, özel bir düğmeyle ya da `/report` komutuyla birkaç tıkta moderatörlerinize iletmesini sağlar. Ekibinizin bildirimleri işlemesini en iyi hale getirmek için yapılandırılır.
+<InBrief>
 
-## ❓ Bildirimler nasıl çalışır? {#working}
-Üyeler bir içeriği 4 ana yöntemle bildirebilir.
+- <BotIcon name="Report" />**Ne işe yarar:** üyelerinizin şüpheli bulduğu her şeyi tek yerde toplamak.
+- <BotIcon name="ChannelText" />**Varsayılan:** uyarılar genel log kanalınıza düşer ve `@here` etiketler.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Moderasyon', 'Bildirimler']} />
 
-1. **Bir mesaja sağ tık**
-Bir üye, kuralları ihlal ettiğini düşündüğü bir mesaja sağ tıklayabilir, **`Uygulamalar`**'ı seçebilir, ardından **`Bu mesajı bildir`**'e tıklayabilir. Bildirimin sebebini belirttiği bir pencere açılır.
+</InBrief>
 
-2. **Bir profile sağ tık**
-Aynı şekilde bir üye, sorunlu bulduğu bir profile sağ tıklayabilir, **`Uygulamalar`**'ı seçebilir, ardından **`Kullanıcıyı bildir`**'e tıklayabilir. Ardından neyi bildirdiğini (profil fotoğrafı, kullanıcı adı, biyografi, sesli kanaldaki etkinlik, özel mesajlardaki etkinlik) ve sebebi belirtmesini sağlayan bir pencere açılır. Pencere ayrıca “**Sunucudaki mesajlar**” seçeneğini sunar: bildirimin thread'i o zaman kanalın son mesajlarını, **silinen mesajlar dahil** (silindi olarak işaretlenir, bildirilen üye kalın yazılır), [bellekteki mesajların](./logs.md#cache) penceresinde (30 dakika, Premium'da 24 saat) içerir.
+## <BotIcon name="Report" />Bir mesaj ya da üye nasıl bildirilir? {#working}
 
-3. **Bir bilgi panelindeki düğme**
-“**Şikayet**” özelliği bir [bilgi panelinde (`/display public`)](./display.mdx) etkinse, panelin hemen altında bir “**Üye şikayet et**” düğmesi bulunur; üyelerin bir kullanıcıyı hızlıca bildirmesini sağlar.
+Bildirimler [etkinleştirildiğinde](#config) üyelerinizin 4 yöntemi olur. Sağ tıklamadan ya da komuttan sonra, sebebi belirtmek için bir pencere açılır.
 
-4. **Slash komutu**
-Üyeler ayrıca sunucunun herhangi bir kanalında **`/report`** komutuyla da bir kullanıcıyı bildirebilir.
+1. **Bir mesaja sağ tıklama:** “**Uygulamalar**”ı, ardından “**Bu mesajı bildir**”i seçmek.
+2. **Bir profile sağ tıklama:** “**Uygulamalar**”ı, ardından “**Kullanıcıyı bildir**”i seçmek.
+3. **Bir bilgi panelinin düğmesi:** [`/display public` panelinde](./display.mdx) “Şikayet” özelliği etkinse panelin hemen altında bir “**Üye şikayet et**” düğmesi görünür.
+4. **`/report` komutu:** sunucunun herhangi bir kanalında kullanılır.
 
-Şu komutu kullanın: ```/report (üye)```
+<Command name="/report (üye)" />
 
-`(üye)` yerine istediğiniz kullanıcıyı yazın. Sebep, bir profile sağ tıklamada olduğu gibi ardından bir pencerede girilir.
+`(üye)` yerine istediğiniz kullanıcıyı yazın.
+
+### Üyenin bildirebilecekleri {#content}
+
+Bir üye profiline sağ tıklanarak ya da `/report` ile bildirildiğinde pencere, neyin sorun olduğunu da sorar: profil fotoğrafı, kullanıcı adı, biyografi, sesli kanaldaki etkinlik ya da özel mesajlardaki etkinlik.
+
+Ayrıca “**Sunucudaki mesajlar**” seçeneğini sunar. Bu durumda bildirim başlığı kanalın son mesajlarını, **silinmiş mesajlar dahil** içerir: silinmiş olarak işaretlenir ve bildirilen üye kalın yazılır. RaidProtect, [bellekteki mesajlar](./logs.md#cache) kadar geriye gider: 30 dakika ya da <PremiumTag /> bir sunucuda 24 saat.
 
 :::info
-Bildirimleri etkinleştirmek [mesaj önbelleğini](./moderation.mdx#snipe) de etkinleştirir: RaidProtect, bildirilen içeriği uyarıya ekleyebilmek için mesajları bellekte 30 dakika (Premium'da 24 saat) tutar.
+Bildirimleri etkinleştirmek [mesaj önbelleğini](./moderation.mdx#snipe) de etkinleştirir: bildirilen içeriği uyarıya eklemeyi sağlayan odur.
 :::
 
-## 🚩 Bildirimlerin yapılandırması {#config}
-
-Bildirimler bir **bildirim kanalına** gelir. Hiçbirini seçmezseniz genel log kanalınıza gönderilir. Tüm ayarlar tek bir ekranda bulunur:
+## <BotIcon name="Settings" />Bildirimlerin yapılandırılması {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
 3. “**Bildirimler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 4. Bildirim sistemini açmak için ekran başlığının sağındaki “**Etkinleştir**”e tıklayın.
 
+Aşağıdaki tüm ayarlar bu ekrandadır.
+
 <Settings start="reports" />
 
 ### Kanalı yapılandırma {#config-channel}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Bildirimler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Bildirimlerin alınması**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Pencerede istediğiniz kanalı seçin (_örn: #bildirimler veya #reports_) ya da RaidProtect'in `bildirimler` adlı özel bir kanal oluşturması için “**Benim için bir kanal oluştur**”u işaretleyin.
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Bildirimlerin alınması']} />
+
+“**Düzenle**”ye tıklayın, ardından istediğiniz kanalı seçin (_örn: #bildirimler veya #reports_). RaidProtect'in `bildirimler` adlı özel bir kanal oluşturması için “**Benim için bir kanal oluştur**”u da işaretleyebilirsiniz.
 
 Hiçbir kanal seçmezseniz veya log kanalını seçerseniz bildirimler genel log kanalınızı izler.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Bildirimlerin doğru yönetilmesi için kanal moderatörlere ve yöneticilere ayrılmalıdır.
+:::
+
 ### Bildirim rolünü yapılandırma {#config-role}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Bildirimler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Bildirim rolü**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Pencerede istediğiniz rolü seçin (_örn: @Moderatör veya @Notifs reports_) ya da bir “**Diğer bahsetme**”yi işaretleyin: `@everyone`, `@here` veya “**Benim için bir rol oluştur**” (RaidProtect `Yeni bildirim` rolünü oluşturur).
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Bildirim rolü']} />
+
+“**Düzenle**”ye tıklayın, ardından etiketlenecek rolü seçin (_örn: @Moderatör veya @Notifs reports_) ya da bir “**Diğer bahsetme**”yi işaretleyin: `@everyone`, `@here` veya “**Benim için bir rol oluştur**” (RaidProtect `Yeni bildirim` rolünü oluşturur).
 
 Hiçbir rol yapılandırılmazsa `@here` etiketlenir.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Bildirimlerin doğru yönetilmesi için kanal moderatörlere ve yöneticilere ayrılmalıdır.
-:::
-
 ### Bildirimlerin gruplanması {#group}
 
-“**Gruplama**” anahtarı, aynı üyeyi hedefleyen birden fazla bildirimin nasıl sunulacağını belirler:
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Gruplama']} />
 
-- **Etkin** *(varsayılan)*: aynı üyeyi hedefleyen bildirimler tek bir uyarıda gruplanır.
-- **Devre dışı**: her bildirim kendi ayrı uyarısını oluşturur.
+Aynı üyeyi birden fazla bildirim hedeflediğinde bunları birlikte ya da ayrı ayrı alabilirsiniz. “**Etkinleştir**” veya “**Devre dışı bırak**”a tıklayın:
 
-Bildirimler ekranında “**Gruplama**” yanındaki “**Etkinleştir**” veya “**Devre dışı bırak**”a tıklayın.
+- **Etkin** *(varsayılan)*: tek bir uyarıda gruplanırlar. Sonraki bildirimler ona eklenir, örneğin “**2 kullanıcı tarafından bildirilen 3 mesaj ve 1 profil**”.
+- **Devre dışı**: her bildirim kendi uyarısını oluşturur.
 
 <a id="config-notify"></a>
 
 ### Bildirenin bilgilendirilmesi {#notify}
 
-“**Bildirenin bilgilendirilmesi**” yanındaki “**Düzenle**” düğmesi, bildirimi yapan üyenin bildirimi işlendikten sonra DM ile ne alacağını seçtiğiniz bir pencere açar:
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Bildirenin bilgilendirilmesi']} />
+
+“**Düzenle**”ye tıklayarak, bildirimi işlendikten sonra bildirimi yapan üyenin DM olarak neyi alacağını seçin:
 
 | Seviye | Etki |
 |---|---|
@@ -103,72 +109,74 @@ Bildiren, başka bildirimlerle gruplanmış olsa bile bildirim başına yalnızc
 
 ### Güven rolü <span className="badge-premium">Premium</span> {#trusted-role}
 
-“**Güven rolü**”, en güvenilir üyelerinizin acil durumlarda hemen harekete geçmesini sağlar: bu role sahip bir üye bildirim yaptığında, bir moderatör bildirimi işleyene kadar bildirilen kullanıcıya **24 saatlik önleyici bir timeout** uygulamak için “**Önleyici işlem**” seçeneğini işaretleyebilir.
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Güven rolü']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Bildirimler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Güven rolü**” yanındaki “**Düzenle**” düğmesine tıklayın.
-5. Pencerede rolü seçin ya da “**Benim için bir rol oluştur**”u işaretleyin (RaidProtect `Güvenilir bildirici` rolünü oluşturur). Güven rolünü devre dışı bırakmak için alanı boş bırakın.
+<PremiumCard only compact>
+
+“**Güven rolü**”, en güvenilir üyelerinizin acil durumda hemen harekete geçmesini sağlar. Bu role sahip bir üye bildirim yaptığında “**Önleyici işlem**”i işaretleyebilir: bildirilen kullanıcı, bir moderatör bildirimi işleyene kadar **24 saatlik önleyici bir timeout** alır.
+
+“**Düzenle**”ye tıklayın, ardından rolü seçin ya da “**Benim için bir rol oluştur**”u işaretleyin (RaidProtect `Güvenilir bildirici` rolünü oluşturur). Güven rolünü devre dışı bırakmak için alanı boş bırakın.
 
 Önleyici timeout'un işleyişi:
 
-- Önleyici timeout **sessizdir**: bir moderatör yaptırımı onaylamadıkça bildirilen kullanıcı DM almaz.
+- **Sessizdir**: bir moderatör yaptırımı onaylayana kadar bildirilen kullanıcı DM almaz.
 - Sebebi, bildirimin sebebinin ardından gelen “**Önleyici yaptırım:**”dır.
 - Bildirim bir mesajla ilgiliyse o mesaj silinir.
 - Uyarı acil olarak işaretlenir: etiketin öncesinde “**🛑 Acil bildirim**” yer alır.
 - Yaptırım bildirime bağlıdır: onu işleyen moderatör onaylayabilir veya iptal edebilir.
 
-:::info
-Bu özellik yalnızca [**Premium**](/tr/premium) sunuculara ayrılmıştır.
-:::
+</PremiumCard>
 
 ### Bildirenlerin itibarı {#bad-reporters}
 
-“**Sahte bildiriciler**” yanındaki “**Düzenle**” düğmesi, bildirimleri düzenli olarak reddedilen üyeler üzerinde işlem yapılmasını sağlayan “**Bildiricilerin itibarı**” penceresini açar:
+<SettingsPath to={['Moderasyon', 'Bildirimler', 'Sahte bildiriciler']} />
 
-- **Eşik**: işlem öncesindeki reddedilen bildirim sayısı (3, 5, 6, 10 veya 15; varsayılan “**Devre dışı**”).
-- **Pencere**: hesaplama dönemi (7, 14, 30, 60 veya 90 gün; varsayılan 30 gün).
-- Eşiğe ulaşıldığında **eylem**:
-  - “**Moderatörleri bilgilendir**” *(varsayılan)*: “**Bildirimleri engelle**” düğmesi ve bir yaptırım düğmesiyle (örn.: “**Bildireni uyar**”) bir uyarı gönderilir.
-  - “**Otomatik engelle**”: üye artık bildirim gönderemez.
-  - “**Otomatik cezalandır**”: yapılandırılan yaptırım uygulanır.
-  - “**Engelle ve cezalandır**”: önceki iki eylemi birleştirir.
-- **Yaptırım**: sahte bildiriciye uygulanan yaptırım (varsayılan Uyarı, Timeout, Mute, Atma veya Yasaklama).
+Bazı üyeler tekrar tekrar haksız yere bildirim yapar. “**Düzenle**”ye tıklayarak “**Bildiricilerin itibarı**” penceresini açın ve bildirimlerinin çoğu reddedildiğinde ne yapılacağına karar verin:
+
+| Ayar | Rol | Değerler | Varsayılan |
+|---|---|---|---|
+| **Eşik** | Eylemden önce reddedilen bildirim sayısı | 3, 5, 6, 10 veya 15 | “**Devre dışı**” |
+| **Pencere** | Hesaplama dönemi | 7, 14, 30, 60 veya 90 gün | 30 gün |
+| **Eylem** | Eşiğe ulaşıldığında olanlar | Aşağıya bakın | “**Moderatörleri bilgilendir**” |
+| **Yaptırım** | Sahte bildirene uygulanan yaptırım | Uyarı, Timeout, At veya Yasakla | Uyarı |
+
+Olası eylemler:
+
+- “**Moderatörleri bilgilendir**”: “**Bildirimleri engelle**” düğmesi ve bir yaptırım düğmesiyle (örn. “**Bildireni uyar**”) bir uyarı gönderilir.
+- “**Otomatik engelle**”: üye artık bildirim gönderemez.
+- “**Otomatik cezalandır**”: yapılandırılan yaptırım uygulanır.
+- “**Engelle ve cezalandır**”: önceki iki eylemi birleştirir.
 
 <SettingsModal name="reportBad" />
 
+Bir üyeyi istediğiniz zaman [`/block` komutuyla](./utilities.mdx#block) kendiniz de bildirim göndermekten engelleyebilirsiniz.
+
 :::info
-[Mute rolü](./sanctions.mdx#mute) yapılandırılmamışsa Mute yaptırımı bir timeout'a döner.
+Sunucunuzda bir [Mute rolü](./sanctions.mdx#mute) varsa, [mute eşiğinizden](./sanctions.mdx#mute-threshold) uzun bir timeout bu rol üzerinden uygulanır.
 :::
 
-:::tip
-Bir üyeyi bildirimlerden istediğiniz zaman elle de [`/block` komutuyla](./utilities.mdx#block) engelleyebilirsiniz.
-:::
-
-## Bildirimleri yönetme {#manage}
+## <BotIcon name="Sanctions" />Bildirimleri yönetme {#manage}
 
 Her bildirim, yapılandırılan kanala birkaç eylemi olan bir uyarı olarak gelir:
 
-- **🙋 Üstlen:** Bu bildirimle ilgilendiğinizi diğer moderatörlere belirtmek için “**Üstlen**”e tıklayın. Düğme ardından “**Üstlenildi**” olur.
-
-- **✅ Çözüldü:** Bildirim geçerli ama hiçbir yaptırım gerekmiyorsa (durum başka şekilde çözüldü: uyarı, yazarı tarafından silinen mesaj…) “**Çözüldü**”ye tıklayın. Bildirim, bildirilen kullanıcıya yaptırım uygulanmadan kabul edilmiş olarak işaretlenir. Yaptırım uygulamak için bunun yerine aşağıdaki “**Bu üyeye yaptırım uygula…**” menüsünü kullanın.
-
-- **❌ Reddet:** Bildirim meşru değilse “**Reddet**”e tıklayın. Reddedilenler [bildirenlerin itibarı](#bad-reporters) için sayılır.
-
-- **⚖️ Yaptırım uygula:** Bildirim üstlenildikten sonra kullanılabilen “**Bu üyeye yaptırım uygula…**” menüsü, bildirim kanalından ayrılmadan bildirilen kullanıcıya doğrudan bir yaptırım uygulamanızı sağlar.
-
-[Gruplama](#group) etkin olduğunda, aynı üyeyi hedefleyen sonraki bildirimler yeni bir uyarı oluşturmak yerine mevcut uyarıya eklenir (örneğin “**2 kullanıcı tarafından bildirilen 3 mesaj ve 1 profil**”).
+- “**Üstlen**”, diğer moderatörlere bu bildirimle sizin ilgilendiğinizi gösterir. Düğme ardından “**Üstlenildi**” olur.
+- “**Bu üyeye yaptırım uygula…**”, bildirim üstlenildikten sonra kullanılabilen bir menüdür. Bildirimler kanalından çıkmadan bildirilen kullanıcıya doğrudan bir yaptırım uygular.
+- “**Çözüldü**”, bildirilen kullanıcıya yaptırım uygulamadan bildirimi kabul edilmiş olarak işaretler. Bildirim geçerliyse ama durum zaten çözülmüşse (uyarı yapıldı, mesaj yazarı tarafından silindi…) kullanın.
+- “**Reddet**”, meşru olmayan bir bildirimi eler. Reddedilenler [bildirenlerin itibarı](#bad-reporters) için sayılır.
 
 :::note
-Moderatörlerinizin bu özelliğin kullanımı konusunda iyi eğitildiğinden emin olun ve aktif üyelerinizi sorumlu biçimde kullanmaya teşvik edin!
+Moderatörlerinizin bu eylemleri kullanmayı bildiğinden emin olun ve aktif üyelerinizi sorumlu bildirimde bulunmaya teşvik edin.
 :::
 
 ## Sık sorulan sorular {#faq}
 
-### Bir üye veya mesaj nasıl bildirilir?
+### Bir üye ya da mesaj nasıl bildirilir?
 
-Bir üye bir mesaja veya profile sağ tıklayabilir, “**Uygulamalar**” menüsünü, ardından “**Bu mesajı bildir**” veya “**Kullanıcıyı bildir**” seçeneğini seçebilir. Ayrıca bir bilgi panelinin düğmesinden ya da herhangi bir kanalda `/report (üye)` komutuyla da yapabilir: sebep ardından bir pencerede girilir.
+Bir üye bir mesaja ya da profile sağ tıklayıp “**Uygulamalar**”ı, ardından “**Bu mesajı bildir**” ya da “**Kullanıcıyı bildir**”i seçebilir. Bir bilgi panelinin düğmesini ya da herhangi bir kanalda `/report (üye)` komutunu da kullanabilir: sebep ardından bir pencerede yazılır.
+
+### Discord sunucusuna bildirim düğmesi nasıl eklenir?
+
+`/display public` ile bir [bilgi paneli](./display.mdx) oluşturun ve “Şikayet” özelliğini etkinleştirin. Seçtiğiniz kanalda panelin altında bir “**Üye şikayet et**” düğmesi görünür.
 
 ### Bildirimler nereye gelir?
 
@@ -178,6 +186,18 @@ Yapılandırdığınız bildirim kanalına, yoksa genel log kanalınıza gönder
 
 Yapılandırdığınız bildirim rolü veya `@everyone`. Ayar yoksa RaidProtect `@here` etiketler.
 
+### Bildirimi yapan üye sonuçtan haberdar edilir mi?
+
+Evet, varsayılan olarak: bildirimi işlendiğinde bir özel mesaj alır. [Bildirenin bilgilendirilmesi](#notify) ayarıyla ona sonucu ve moderatörün adını da bildirebilir ya da hiçbir şey göndermeyebilirsiniz.
+
+### Bildirilen bir üyenin silinen mesajları görülebilir mi?
+
+Evet, bildirim “**Sunucudaki mesajlar**” ile ilgiliyse: başlık kanalın son mesajlarını, silinenler dahil, 30 dakika sınırı içinde (bir [Premium](/premium) sunucuda 24 saat) içerir.
+
 ### Sahte bildirimler nasıl sınırlanır?
 
-“**Sahte bildiriciler**” ayarı, bildirimleri düzenli olarak reddedilen üyeler üzerinde işlem yapar. Bir eşik ve bir hesaplama penceresi, ardından bir eylem belirlersiniz: moderatörleri bilgilendirmek, bildirimleri engellemek, cezalandırmak veya ikisi birden. Bir üyeyi ayrıca [`/block` komutuyla](./utilities.mdx#block) elle de engelleyebilirsiniz.
+“**Sahte bildiriciler**” ayarı, bildirimleri düzenli olarak reddedilen üyeler üzerinde işler. Bir eşik ve bir hesaplama penceresi, ardından bir eylem belirlersiniz: moderatörleri bilgilendirmek, bildirimleri engellemek, yaptırım uygulamak ya da ikisi birden. Bir üyeyi [`/block` komutuyla](./utilities.mdx#block) elle de engelleyebilirsiniz.
+
+### RaidProtect bildirimleri ücretsiz mi?
+
+Evet. Yalnızca [güven rolü](#trusted-role) ve 24 saate çıkarılan mesaj belleği [Premium](/premium) sunucularına ayrılmıştır.

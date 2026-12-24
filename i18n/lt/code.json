@@ -3461,7 +3461,7 @@
     "message": "Programėlės"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Atidaryti ModView"
+    "message": "Atidaryti Modview"
   },
   "mockup.raidmode.joined": {
     "message": "prisijungė prie serverio."
@@ -9220,7 +9220,7 @@
     "message": "Paminėtina rolė"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokuoja žinutes su nuoroda, išskyrus nuorodas į jūsų leidžiamus domenus. Parinkiklio GIF laikomas nuoroda: leiskite `tenor.com`, kad GIF būtų praleisti."
+    "message": "Blokuoja žinutes su nuoroda, išskyrus nuorodas į jūsų leidžiamus domenus ir pažymėtas GIF svetaines."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord atmeta bet kokią žinutę su nuoroda, išskyrus nuorodas į jūsų leidžiamus domenus. Tai žinučių taisyklė „Nuorodos“."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 sav."
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 sav."
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 sav."
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 mėn."
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 mėn."
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 mėn."
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 mėn."
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 m."
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 val."
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 d."
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 pakopos"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderavimo politika"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Ką RaidProtect daro, kai kaupiasi nario sankcijos."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Sankcijų eskalacija"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Skaičiuojamos komandos, RaidProtect ir AutoMod sankcijos. Pakopos taikomos sankcijos neskaičiuojamos."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Skaičiavimo laikotarpis"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Praėjus šiam laikui, sankcija nebeskaičiuojama. Panaikinta sankcija taip pat neskaičiuojama."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Pakopos"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Pakopa taikoma vieną kartą, kai narys pasiekia jai nustatytą sankcijų skaičių. Toliau veikia kita pakopa."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtect siūlomos pakopos: keiskite arba pašalinkite jas. Nieko netaikoma, kol eskalacija išjungta."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Pridėti pakopą"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Keisti ar pašalinti pakopą"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Kai narys skaičiavimo laikotarpiu pasiekia šį sankcijų skaičių, RaidProtect jam vieną kartą pritaiko šios pakopos sankciją. Jei vienu metu pasiekiamos kelios pakopos, taikoma tik sunkiausia."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Skaičiuojamos sankcijos tipas: skirta komandos, RaidProtect ar AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Kiek tokių sankcijų narys turi gauti, kad pasiektų pakopą."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Ką RaidProtect taiko pasiekus pakopą, o po to trukmė, jei ji yra."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Skaičiuojamos tik per šį laiką gautos sankcijos."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Serverio (1 mėn.)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Iki 1 valandos. Ilgesnis timeout skaičiuojamas kaip nutildymas."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Ir ilgesni nei 1 valanda timeout, taikomi per Mute rolę."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Išsaugoti"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Keisti pakopą"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Skaičiuojama sankcija"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Sankcijų skaičius"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Taikoma sankcija"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Sankcijos trukmė"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Pašalinti"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Virš 1 valandos taikomas per Mute rolę"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Leidžiamos GIF ir paveikslėlių svetainės"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discord pasirinktas GIF yra nuoroda į vieną iš šių svetainių: jei svetainė nepažymėta, GIF blokuojamas."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Nė viena: GIF blokuojami"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Sveiki, {user.mention}, **{server.name}** serveryje! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Kvietimai uždaryti, o bangos paskyros išmetamos. Norėdami jį išjungti, naudokite komandą "
+  },
+  "featureCard.experiment": {
+    "message": "Eksperimentas"
+  },
+  "featureCard.cta": {
+    "message": "Peržiūrėti funkciją"
+  },
+  "faq.expandAll": {
+    "message": "Išskleisti viską"
+  },
+  "command.permission": {
+    "message": "Reikalingas leidimas:"
+  },
+  "command.open": {
+    "message": "Spustelėkite, kad pamatytumėte išsamiau"
+  },
+  "sanctionColors.permanent": {
+    "message": "Nuolatinė"
+  },
+  "sanctionColors.temporary": {
+    "message": "Laikina"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Vienkartinė"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sankcija panaikinta"
+  },
+  "sanctionColors.mass": {
+    "message": "Masinis veiksmas"
+  },
+  "inBrief.title": {
+    "message": "Trumpai"
+  },
+  "mockup.v2.native.description": {
+    "message": "Trys filtrai, kuriuos Discord taiko pats, prieš išsiunčiant žinutę, nustatomi iš RaidProtect. Discord leidžia turėti tik po vieną kiekvieno serveryje."
   }
 }

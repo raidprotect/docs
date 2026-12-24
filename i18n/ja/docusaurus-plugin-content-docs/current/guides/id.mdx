@@ -1,99 +1,85 @@
 ---
-title: ID の使い方
-description: "開発者モードを使って Discord の ID（ユーザー、チャンネル、メッセージ）を取得し、RaidProtect のコマンドで使う方法を解説します。"
+title: "Discord の ID の調べ方（ユーザー・チャンネル）"
+sidebar_label: ID の使い方
+description: "開発者モードを使って、Discord のユーザー、チャンネル、サーバー、メッセージの ID を調べる方法。PC でもスマホでも使えます。"
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord の ID は、Discord 上のあらゆるユーザー、チャンネル、サーバー、メッセージを正確に特定できる固有の番号です。プラットフォーム上の要素を確実かつ恒久的に識別する手段になります。
+Discord の ID は、ユーザー、チャンネル、サーバー、メッセージのそれぞれに割り当てられる固有の番号です。ニックネームと違い、変わることはありません。コピーするには、先に Discord の開発者モードを有効にします。
 
-:::note モデレーションでの利点
-Discord の ID は、モデレーション操作で特に役立ちます。次のことができるようになります。
-- **不在のユーザーを処罰する**：サーバーを退出した人を BAN できます
-- **間違いを防ぐ**：似たニックネームでも、正しい相手を正確に特定できます
-- **記録を残す**：ニックネームと違い、ID は決して変わりません
-- **トラブルを解決する**：特殊文字が使われていても、明確に特定できます
-:::
+モデレーションでは、ID があると次のことができます。
+- **サーバーにいない人を処罰する**：すでにサーバーを退出した人を BAN できます。
+- **正しい相手を指定する**：似たニックネームや特殊文字だらけの名前のメンバーが複数いても、確実に指定できます。
+- **記録を残す**：ニックネームは変えられても、ID は変わりません。
 
-## 開発者モードを有効にする
+## <BotIcon name="Settings" />開発者モードを有効にする {#developer-mode}
 
-Discord の ID を使うには、開発者モードを有効にする必要があります。
+<Anchor id="activation-du-mode-développeur" />開発者モードがオフだと、Discord には ID をコピーする項目が表示されません。
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="Discord デスクトップ版/Web 版" default>
 
-    1. **ユーザー設定を開く**
-    - 画面左下の歯車アイコン ⚙️ をクリックします
-
-    2. **詳細設定を開く**
-    - サイドバーの**詳細設定**タブを開きます
-
-    3. **開発者モードを有効にする**
-    - 「**開発者モード**」のトグルをクリックしてオンにします
-    - 有効になると、ボタンが青色になります
+    1. **ユーザー設定を開く**：左下の歯車アイコンをクリックします。
+    2. サイドバーの「詳細設定」タブを**開きます**。
+    3. 「開発者モード」を**オンにします**。ボタンが青くなります。
 
   </TabItem>
   <TabItem value="mobile" label="Discord モバイル版">
 
-    1. **ユーザー設定を開く**
-    - 右下の自分のアバターをタップします
-    - 画面右上の歯車アイコン ⚙️ をタップします
-
-    2. **詳細設定を開く**
-    - スクロールして「**詳細設定**」をタップします
-
-    3. **開発者モードを有効にする**
-    - 「**開発者モード**」をオンにします
+    1. **ユーザー設定を開く**：右下の自分のアバターをタップし、右上の歯車アイコンをタップします。
+    2. 一覧をスクロールして、「詳細設定」を**開きます**。
+    3. 「開発者モード」を**オンにします**。
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## ID をコピーする
+## <BotIcon name="ID" />ID をコピーする {#copier-un-identifiant}
 
-開発者モードを有効にすると、あらゆる要素の ID をコピーできます。
+ID を知りたいものを選んでください。
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="ユーザー ID" default>
 
-    - アバターまたはユーザー名を**右クリック**します
-    - 「**ユーザー ID をコピー**」を選びます
+    1. アバターまたはユーザー名を**右クリック**します。
+    2. 「**ユーザー ID をコピー**」をクリックします。
 
   </TabItem>
   <TabItem value="channel" label="チャンネル ID">
 
-    - チャンネル一覧でチャンネル名を**右クリック**します
-    - 「**チャンネル ID をコピー**」を選びます
+    1. チャンネル一覧で、チャンネル名を**右クリック**します。
+    2. 「**チャンネル ID をコピー**」をクリックします。
 
   </TabItem>
   <TabItem value="server" label="サーバー ID">
 
-    - 左上のサーバー名を**右クリック**します
-    - 「**サーバー ID をコピー**」を選びます
+    1. 左上のサーバー名を**右クリック**します。
+    2. 「**サーバー ID をコピー**」をクリックします。
 
   </TabItem>
   <TabItem value="message" label="メッセージ ID">
 
-    - メッセージを**右クリック**します
-    - 「**メッセージ ID をコピー**」を選びます
+    1. メッセージを**右クリック**します。
+    2. 「**メッセージ ID をコピー**」をクリックします。
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## RaidProtect での使い方
+## <BotIcon name="SupportsCommand" />RaidProtect で ID を使う {#utilisation-avec-raidprotect}
 
-RaidProtect のコマンドでは、メンションの代わりに ID を使えます。
+RaidProtect のコマンドでは、メンションの代わりに ID を貼り付けます。
 
 - [`/ban user:123456789012345678 reason:サーバールール違反`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-ユーザーがオフラインでも、サーバーにいなくても、Discord の ID があれば BAN できます。
+:::tip
+オフラインのユーザーや、サーバーにいないユーザーでも、ID を使えば BAN できます。
 :::

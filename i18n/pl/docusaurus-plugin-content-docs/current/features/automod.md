@@ -1,44 +1,79 @@
 ---
-title: Automod
-description: "Automod RaidProtect ustawia AutoMod Discorda (spam wzmianek, spam, oznaczone słowa, Twoje własne słowa, regexy, gotowe reguły, nazwy członków), analizuje linki i automatycznie usuwa obrazy oszustw, pliki z zabronionymi rozszerzeniami i odwołania do innych serwerów Discord: zaproszenia, przekazane wiadomości, linki do kanałów lub wydarzeń oraz tagi serwerów."
+title: "AutoMod Discord: blokuj linki, słowa i obrazy"
+sidebar_label: Automod
+description: "Blokuj linki, zakazane słowa, zaproszenia i obrazy z oszustwami na swoim serwerze Discord dzięki AutoModowi ustawianemu z poziomu RaidProtect."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Automod** RaidProtect zbiera filtry, które automatycznie usuwają niechciane treści zaraz po opublikowaniu. Każdy filtr ma własną karę dla autora wiadomości.
+Link z oszustwem, wyzwisko albo zaproszenie na inny serwer może pojawić się o każdej porze, także wtedy, gdy nie ma żadnego moderatora. **Automod** RaidProtect sam usuwa takie treści własnymi filtrami i filtrami **AutoModa Discorda**, zebranymi na jednym ekranie. Każdy filtr ma własną karę dla autora wiadomości.
 
-Filtry wyświetlają się w kolejności Obrazy, Pliki, Linki, Wiadomości, Inne serwery, Profile członków, a potem Filtry Discorda.
+<InBrief>
 
-Aby go otworzyć:
+- <BotIcon name="Filter" />**Do czego służy:** blokuje linki, pliki, słowa, zaproszenia i pseudonimy, których nie chcesz.
+- <BotIcon name="ScamLens" />**Domyślnie:** filtr [Obrazy](#images) jest włączony. Pozostałe włączasz według potrzeb.
+- <BotIcon name="Settings" />**Gdzie go ustawić:** <SettingsPath to={['Ochrona', 'Automod']} />
+
+</InBrief>
+
+## <BotIcon name="Filter" />Jak działa Automod? {#working}
+
+Dwa narzędzia mają prawie taką samą nazwę:
+
+- **AutoMod Discorda** jest wbudowany w Discorda. Blokuje wiadomość **przed wysłaniem**, więc nikt jej nie widzi. RaidProtect tworzy i ustawia jego reguły za Ciebie.
+- **Automod RaidProtect** to ekran, który zbiera wszystkie filtry. Dla tych, których Discord nie oferuje, RaidProtect czyta wiadomość i usuwa ją **tuż po wysłaniu**.
+
+Oto filtry, w kolejności, w jakiej widać je na ekranie:
+
+| Filtr | Czego dotyczy | Kto go stosuje |
+| --- | --- | --- |
+| [Obrazy](#images) | Znane obrazy z oszustwami | RaidProtect |
+| [Pliki](#files) | Zabronione rozszerzenia, np. `.exe` | RaidProtect |
+| [Linki](#links) | Wszystkie linki albo tylko niebezpieczne | Discord blokuje, RaidProtect analizuje |
+| [Wiadomości](#rules) | Słowa, regexy i gotowe reguły | Discord, a RaidProtect z <PremiumTag /> |
+| [Inne serwery](#servers) | Zaproszenia, przekazane wiadomości i tagi serwerów | RaidProtect albo Discord, gdy wszystkie zaproszenia są odrzucane |
+| [Profile członków](#profile) | Problematyczne pseudonimy | Discord, a RaidProtect z <PremiumTag /> |
+| [Filtry Discorda](#discord) | Spam, spam wzmianek i oznaczone słowa | Discord |
+
+## <BotIcon name="Settings" />Konfiguracja Automoda {#config}
 
 1. Uruchom [komendę `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Ochrona**”.
 3. Kliknij „**Konfiguruj**” obok „**Automod**”.
+4. Kliknij „**Konfiguruj**” obok filtra, który chcesz ustawić.
 
 <Settings start="automod" />
 
-:::tip
-Dopóki filtr jest wyłączony, dół jego ekranu o tym przypomina: „**Filtr jest wyłączony**: powyższe reguły nie obowiązują”, z przyciskiem „**Włącz**”.
-:::
+Dopóki filtr jest wyłączony, przypomina o tym dół jego ekranu: „**Filtr jest wyłączony**: powyższe reguły nie obowiązują”, z przyciskiem „**Włącz**”. Jeśli wyjdziesz z ekranu filtra, który zmieniłeś, ale nie włączyłeś, RaidProtect zaproponuje włączenie go przed wyjściem („**Zostaw wyłączony**” jest zaznaczone domyślnie).
 
-## 🖼️ Obrazy oszustw {#images}
+## <BotIcon name="ScamLens" />Obrazy z oszustwami {#images}
 
-Filtr **Obrazy** usuwa znane obrazy oszustw (oszustwa kryptowalutowe, fałszywe giveaway, fałszywe promocje kasyn) i karze ich autora. Jest **domyślnie aktywny**, bez żadnej konfiguracji.
+Filtr **Obrazy** jest **domyślnie włączony**, bez żadnej konfiguracji.
 
-Wszystkie szczegóły, kara i katalog obrazów są na stronie [Obrazy oszustw](./scam-images.md).
+<FeatureCard icon="ScamLens" to="/docs/features/scam-images">
 
-## 📎 Rozszerzenia plików {#files}
+ScamLens usuwa znane obrazy z oszustwami (oszustwa kryptowalutowe, fałszywe giveaway'e, fałszywe promocje kasyn) i karze ich autora. Zobacz, jak działa, jak wybrać karę i jak wygląda katalog obrazów.
 
-Filtr **Rozszerzenia plików** usuwa pliki z zabronionym rozszerzeniem. Możesz zablokować niektóre rozszerzenia (czarna lista) albo dopuścić tylko wybrane (biała lista), na całym serwerze lub kanał po kanale. Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest brany na cel.
+</FeatureCard>
 
-Pliki z przekazanej wiadomości też się liczą, a wątek stosuje reguły swojego kanału.
+## <BotIcon name="Rules" />Rozszerzenia plików {#files}
+
+Filtr **Rozszerzenia plików** usuwa pliki z zabronionym rozszerzeniem. Możesz blokować wybrane rozszerzenia (czarna lista) albo dopuszczać tylko wybrane (biała lista), na całym serwerze lub kanał po kanale.
+
+- Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest sprawdzany.
+- Liczą się też pliki z przekazanej wiadomości.
+- Wątek stosuje reguły swojego kanału.
 
 ### Konfiguracja {#files-config}
 
-1. W Automod kliknij „**Konfiguruj**” obok „**Pliki**” (filtr Rozszerzenia plików).
-2. Włącz filtr przełącznikiem w prawym górnym rogu.
-3. W „**Cały serwer**” wybierz tryb: „**Wyłączone**”, „**Czarna lista**” lub „**Biała lista**”.
-4. Zaznacz **grupy** (Pliki wykonywalne, Obrazy, Wideo, Audio, Archiwa, Dokumenty) i/lub wpisz inne rozszerzenia oddzielone przecinkami, na przykład `exe, msi`. Kropka jest opcjonalna. Jedna reguła przyjmuje najwyżej 50 dowolnych rozszerzeń, oprócz grup.
+<SettingsPath to={['Ochrona', 'Automod', 'Pliki']} />
+
+1. Włącz filtr przełącznikiem w prawym górnym rogu.
+2. W „**Cały serwer**” wybierz tryb: „**Wyłączone**”, „**Czarna lista**” albo „**Biała lista**”.
+3. Zaznacz **grupy**: Pliki wykonywalne, Obrazy, Filmy, Audio, Archiwa, Dokumenty.
+4. W razie potrzeby wpisz inne rozszerzenia oddzielone przecinkami, na przykład `exe, msi`. Kropka jest opcjonalna.
+
+Jedna reguła przyjmuje najwyżej 50 własnych rozszerzeń, poza grupami.
 
 <Settings start="files" />
 
@@ -48,11 +83,15 @@ Biała lista bez rozszerzeń nie przyjmuje żadnego pliku: każdy wysłany plik 
 
 ### Reguły dla kanałów i kategorii {#files-channels}
 
-W selektorze „**Dodaj, zmień lub usuń kanał**” wybierz „**Dodaj kanał**”, aby nadać regułę kanałowi, wątkowi lub kategorii, albo wybierz kanał już ustawiony, aby zmienić jego regułę. Aby usunąć regułę, wybierz tryb „**Usuń**”. Reguła kategorii obowiązuje na wszystkich jej kanałach.
+Selektor „**Dodaj, zmień lub usuń kanał**” służy do wszystkiego:
 
-Reguły się sumują, z wyjątkiem rozszerzenia wymienionego przez kilka reguł: decyduje reguła **najbardziej szczegółowa** (kanał, potem kategoria, potem serwer). Na przykład `.exe` dozwolony na kanale przechodzi mimo czarnej listy serwera. Rozszerzenie, którego nie wymienia żadna reguła, przechodzi przez wszystkie reguły.
+- **Dodanie reguły**: wybierz „**Dodaj kanał**”, a potem kanał, wątek lub kategorię. Reguła kategorii obowiązuje we wszystkich jej kanałach.
+- **Zmiana reguły**: wybierz kanał, który ma już ustawienia.
+- **Usunięcie reguły**: wybierz tryb „**Usuń**”.
 
-| | Darmowe | <span className="badge-premium">Premium</span> |
+Reguły się sumują: rozszerzenie, którego żadna reguła nie wymienia, przechodzi przez wszystkie reguły. Jeśli kilka reguł wymienia to samo rozszerzenie, decyduje **ta najbardziej szczegółowa**: kanał, potem kategoria, potem serwer. Na przykład `.exe` dozwolony na kanale przechodzi mimo czarnej listy serwera.
+
+| | Darmowe | <PremiumTag /> |
 |---|---|---|
 | **Reguły dla kanałów** | 1 (pierwszy ustawiony kanał) | 20 kanałów lub kategorii |
 | **Reguła kategorii** | Nie | Tak |
@@ -61,138 +100,174 @@ Bez Premium nadmiarowe reguły są zachowane, ale nieaktywne.
 
 ### Uszkodzone pliki {#files-disguised}
 
-Plik, któremu zmieniono nazwę, aby udawał obraz lub film (`.exe` przemianowany na `.png`), jest rozpoznawany: Discord nie potrafi odczytać go jako prawdziwego obrazu. Biała lista zawsze go odrzuca. Opcja „**Zawsze odrzucaj uszkodzone pliki**” usuwa go też na wszystkich kanałach, nawet bez białej listy.
+Plik przemianowany tak, by udawał obraz lub film (`.exe` przemianowany na `.png`), jest rozpoznawany: Discord nie potrafi odczytać go jako prawdziwego obrazu.
+
+Biała lista zawsze go odrzuca. Opcja „**Zawsze odrzucaj uszkodzone pliki**” usuwa go też na wszystkich kanałach, nawet bez białej listy.
 
 ### Kara {#files-sanction}
 
 Każdy odrzucony plik jest usuwany razem z wiadomością. W „**Kara za usunięte wiadomości**” wybierz dodatkowo karę dla jej autora albo „**Tylko usunięcie wiadomości**”. Kara jest nakładana najwyżej raz na minutę dla członka.
 
-Każda usunięta wiadomość jest odnotowywana w Twoich [logach moderacji](./moderation.mdx#logs), z plikiem, kanałem i rozszerzeniem, którego dotyczy. Kary pojawiają się w [historii kar](./sanctions.mdx) z powodem „Plik z niedozwolonym rozszerzeniem”.
+Każda usunięta wiadomość jest zapisywana w [logach moderacji](./moderation.mdx#logs), razem z plikiem, kanałem i rozszerzeniem, którego dotyczy. Kary pojawiają się w [historii kar](./sanctions.mdx) z powodem „Plik z zabronionym rozszerzeniem”.
 
 ### Wyjątki {#files-ignored}
 
 Na dole ekranu kliknij „**Edytuj**” obok „**Wyjątki**”, aby wybrać role i członków, których pliki zawsze przechodzą, maksymalnie 25 dla każdego selektora. Dla kanału lepiej nadaj mu [własną regułę](#files-channels).
 
-## 🌐 Linki {#links}
+## <BotIcon name="Search" />Linki {#links}
 
-Ekran **Linki** zbiera wszystko, co dotyczy linków publikowanych w wiadomościach: ich blokowanie, analizę, sortowanie zaproszeń i jedną wspólną listę dozwolonych domen.
+Ekran **Linki** zbiera wszystko, co dotyczy linków wysyłanych w wiadomościach. Są dwa sposoby:
 
-Są dwa sposoby działania:
+- **[Blokowanie linków](#links-block)**: wszystkie linki są odrzucane, poza tymi, które dozwolisz.
+- **[Analiza linków](#links-scan)**: linki przechodzą, a RaidProtect usuwa tylko te problematyczne.
 
-- **[Blokowanie linków](#links-block)**: wszystkie linki są odrzucane, oprócz tych, na które zezwolisz.
-- **[Analiza linków](#links-scan)**: linki przechodzą, a RaidProtect usuwa tylko te, które stanowią problem.
+Możesz włączyć oba: analiza sprawdza wtedy to, co przepuszcza blokowanie (wyjęte spod reguł role i kanały, dozwolone domeny). Jedna lista [dozwolonych domen](#links-domains) obowiązuje dla obu.
 
-Możesz włączyć oba naraz: analiza sprawdza wtedy to, co przepuszcza blokowanie (wykluczone role i kanały, dozwolone domeny).
-
-Aby go otworzyć, kliknij „**Konfiguruj**” obok „**Linki**” w Automodzie.
+<SettingsPath to={['Ochrona', 'Automod', 'Linki']} />
 
 <Settings start="links" />
 
 ### Blokowanie linków {#links-block}
 
-Discord odrzuca przed wysłaniem każdą wiadomość zawierającą link, chyba że prowadzi on do jednej z Twoich [dozwolonych domen](#links-domains). To [gotowa reguła](#rules-catalog) „**Linki**” z sekcji Wiadomości: ma te same ustawienia (wyjątki, komunikat dla autora, kara) i trafia do Discorda, gdy klikniesz „**Zapisz**”.
+Discord odrzuca każdą wiadomość z linkiem jeszcze przed wysłaniem, poza linkami do Twoich [dozwolonych domen](#links-domains) i [stron z GIF-ami](#links-gifs).
 
-GIF z selektora Discorda liczy się jako link. Dodaj `tenor.com` do dozwolonych domen, aby przepuszczać GIF-y.
+To [gotowa reguła](#rules-catalog) „**Linki**” z ekranu Wiadomości: ma te same ustawienia (wyjątki, komunikat dla autora, kara) i trafia do Discorda po kliknięciu „**Zapisz**”.
+
+#### GIF-y {#links-gifs}
+
+GIF wybrany w Discordzie to tak naprawdę link. Dlatego reguła przepuszcza **Tenor**, **Klipy**, **Giphy** i **Imgur**. Aby zablokować którąś z tych stron, odznacz ją w „**Dozwolone strony z GIF-ami i obrazami**”, a potem zapisz.
 
 ### Analiza linków {#links-scan}
 
-RaidProtect podąża za każdym opublikowanym linkiem aż do celu, nawet jeśli jest skrócony lub zapisany bez `https://`, i porównuje go z listami złośliwych stron. Edytowane wiadomości też są sprawdzane. Analiza jest domyślnie wyłączona:
+RaidProtect podąża za każdym wysłanym linkiem aż do celu, nawet skróconym albo wpisanym bez `https://`, i porównuje go z listami złośliwych stron. Edytowane wiadomości też są sprawdzane. Analiza jest domyślnie wyłączona.
 
-1. Na ekranie Linki kliknij „**Konfiguruj**” obok „**Analiza linków**”.
-2. Włącz ją przełącznikiem w prawym górnym rogu.
-3. W „**Usuwane linki**” zaznacz, co RaidProtect ma usuwać.
-4. W „**Działanie**” wybierz, co ma się stać potem.
+<SettingsPath to={['Ochrona', 'Automod', 'Linki', 'Analiza linków']} />
+
+1. Włącz analizę przełącznikiem w prawym górnym rogu.
+2. W „**Usuwane linki**” zaznacz, co RaidProtect ma usuwać.
+3. W „**Działanie**” wybierz, co dzieje się dalej.
 
 <Settings start="linkScan" />
 
 | Typ linku | Co obejmuje | Na początku |
 | --- | --- | --- |
 | **Niebezpieczne linki** | Phishing, oszustwa, wirusy lub IP loggery, które zapisują adres IP członków. | Usuwane |
-| **Podejrzane linki** | Podszywają się pod znaną stronę lub przekierowują w nietypowy sposób. Bez dowodu: strona może być uczciwa. | Zgłaszane |
+| **Podejrzane linki** | Naśladują znaną stronę albo dziwnie przekierowują. Bez dowodu: strona może być uczciwa. | Zgłaszane |
 | **Strony dla dorosłych** | Pornografia i erotyka. | Przechodzą |
 | **Strony szokujące (gore)** | Prawdziwa przemoc, obrażenia. | Przechodzą |
-| **Gry hazardowe** <span className="badge-premium">Premium</span> | Kasyna i zakłady online. | Przechodzą |
-| **Strony randkowe** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic i inne strony randkowe. | Przechodzą |
-| **Piractwo** <span className="badge-premium">Premium</span> | Filmy, seriale, gry i programy udostępniane nielegalnie. | Przechodzą |
-| **Skrócone linki i przekierowania** <span className="badge-premium">Premium</span> | bit.ly i podobne albo link, który prowadzi do innej strony. | Przechodzą |
+| **Gry hazardowe** <PremiumTag /> | Kasyna i zakłady online. | Przechodzą |
+| **Strony randkowe** <PremiumTag /> | Tinder, Badoo, Meetic i inne serwisy randkowe. | Przechodzą |
+| **Piractwo** <PremiumTag /> | Filmy, seriale, gry i programy udostępniane nielegalnie. | Przechodzą |
+| **Skrócone linki i przekierowania** <PremiumTag /> | bit.ly i inne albo link, który prowadzi na inną stronę. | Przechodzą |
 
-Niebezpieczny lub podejrzany link, który odznaczysz, nadal jest zgłaszany Twojemu zespołowi. Strony dla dorosłych i strony szokujące pozostają dozwolone na kanałach 18+. Skrócony link jest zawsze sprawdzany aż do celu: jeśli prowadzi do niebezpiecznej strony, jest traktowany jak niebezpieczny link, bez Premium.
+- Niebezpieczny lub podejrzany link, który **odznaczysz**, nadal jest zgłaszany Twojemu zespołowi.
+- Strony dla dorosłych i szokujące są nadal dozwolone na **kanałach 18+**.
+- **Skrócony link** jest zawsze rozwijany: jeśli prowadzi na niebezpieczną stronę, jest traktowany jak niebezpieczny link, bez Premium.
 
 ### Działanie {#links-action}
 
 Działanie dotyczy wszystkich zaznaczonych linków:
 
 - „**Tylko usunięcie wiadomości**”: wiadomość znika, bez kary.
-- „**Usuń i wyślij alert**”: wiadomość znika, a Twój zespół wybiera karę z [alertu](#links-alerts).
-- **Kara**: wiadomość znika, a jej autor jest karany automatycznie, na wybrany przez Ciebie czas. Członek dostaje co najwyżej jedną karę na minutę.
+- „**Usuń i wyślij alert**”: wiadomość znika, a Twój zespół wybiera karę z poziomu [alertu](#links-alerts).
+- **Kara**: wiadomość znika, a jej autor dostaje karę automatycznie, na wybrany przez Ciebie czas. Członek dostaje najwyżej jedną karę na minutę.
 
 Autor usuniętej wiadomości dostaje o tym informację na kanale: krótką wiadomość, usuwaną po 8 sekundach. Możesz ją wyłączyć w „**Alerty**”.
 
 ### Alerty {#links-alerts}
 
-Każdy alert to [zgłoszenie](./reports.md): pokazuje link, adres, do którego prowadzi, i powód. Twój zespół podejmuje je, wybiera karę, usuwa wiadomość przyciskiem „**Usuń wiadomość**” albo przepuszcza tę stronę w przyszłości przyciskiem „**Zezwól na tę domenę**”.
+Każdy alert to [zgłoszenie](./reports.md): pokazuje link, adres, do którego prowadzi, i powód. Twój zespół je przejmuje, a potem może:
 
-Usunięcie wiadomości wymaga uprawnienia **Zarządzaj wiadomościami**, a zezwolenie na domenę uprawnienia **Zarządzaj serwerem**.
+- wybrać karę;
+- usunąć wiadomość przyciskiem „**Usuń wiadomość**” (uprawnienie **Zarządzaj wiadomościami**);
+- przepuszczać tę stronę w przyszłości przyciskiem „**Zezwól na tę domenę**” (uprawnienie **Zarządzaj serwerem**).
 
 Alerty trafiają na Twój [kanał zgłoszeń](./reports.md#config-channel), a jeśli go nie masz, do logów moderacji. Kliknij „**Edytuj**” obok „**Alerty**”, aby wybrać inny kanał, rolę do oznaczenia albo nie oznaczać nikogo. Wzmianka jest wysyłana co najwyżej raz na 5 minut.
 
 ### Dozwolone domeny {#links-domains}
 
-Jedna lista obowiązuje dla blokowania i dla analizy, łącznie z subdomenami. Wpisuj domeny w postaci `przyklad.pl`, po jednej w wierszu lub oddzielone przecinkami. Każda zmiana działa od razu.
+Ta sama lista obowiązuje dla blokowania i analizy, razem z poddomenami. Wpisuj domeny w postaci `przyklad.pl`, po jednej w wierszu lub oddzielone przecinkami. Każda zmiana działa od razu.
 
-Analiza nigdy nie usuwa dozwolonej domeny. Jeśli domena znajduje się na liście złośliwych stron, dostajesz alert. Jeśli przekierowuje na inną stronę, sprawdzany jest cel przekierowania.
+Analiza nigdy nie usuwa dozwolonej domeny, ale pozostaje czujna:
 
-**Limity:** 25 domen, 100 z [Premium](/pl/premium).
+- jeśli domena jest na liście złośliwych stron, dostajesz alert;
+- jeśli przekierowuje na inną stronę, sprawdzany jest cel.
+
+**Limity:** 25 domen, 100 z <PremiumTag />.
 
 ### Zaproszenia {#links-invites}
 
-Zaproszenia Discord ustawia się w [Inne serwery](#servers), a ekran Linki przypomina, co się z nimi dzieje. Gdy „**Blokuj linki**” jest włączone:
+Zaproszenia Discorda ustawia się w [Inne serwery](#servers), a ekran Linki przypomina, co się z nimi dzieje. Gdy „**Blokuj linki**” jest włączone:
 
-- jeśli Inne serwery sortują je za pomocą listy, blokowanie je przepuszcza i decydują Twoje listy;
+- jeśli Inne serwery sortuje je według listy, blokowanie je przepuszcza, a decydują Twoje listy;
 - w przeciwnym razie są blokowane jak pozostałe linki.
 
 Opcja „**Blokuj też zaproszenia**” w regule Linki odrzuca je wszystkie, nawet te, które Twoje listy akceptują.
 
 ### Przetestuj link {#links-test}
 
-Na dole ekranu analizy kliknij „**Przetestuj link**” i wklej adres: RaidProtect sprawdza, dokąd prowadzi, i mówi, co by z nim zrobił, niczego nie usuwając.
+Na dole ekranu analizy kliknij „**Przetestuj link**” i wklej adres: RaidProtect podąży za nim i powie, co by z nim zrobił, niczego nie usuwając.
 
 ### Wyjątki {#links-ignored}
 
-Domyślnie analiza nie sprawdza ani Twojego zespołu (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**), ani botów. W „**Wyjątki**” możesz ich uwzględnić, oprócz właściciela serwera, i wybrać kanały, role oraz członków, których linki zawsze przechodzą. Bot nigdy nie jest karany, usuwana jest tylko jego wiadomość.
+Domyślnie analiza nie sprawdza ani Twojego zespołu (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**), ani botów. W „**Wyjątki**” możesz:
+
+- włączyć ich do sprawdzania, z wyjątkiem właściciela serwera;
+- wybrać kanały, role i członków, których linki zawsze przechodzą.
+
+Bot nigdy nie dostaje kary, usuwana jest tylko jego wiadomość.
 
 ### Ustawienia zaawansowane <span className="badge-premium">Premium</span> {#links-advanced}
 
-Z [Premium](/pl/premium) każdy typ linku ma własne działanie: zgłoś, usuń, usuń i powiadom albo usuń i ukarz. Wybierasz też kategorie dozwolone na kanałach 18+.
+Z <PremiumTag /> każdy typ linku ma własne działanie: zgłoszenie, usunięcie, usunięcie z alertem albo usunięcie z karą. Wybierasz też tematy dozwolone na kanałach 18+.
 
-## ✉️ Wiadomości {#rules}
+## <BotIcon name="Custom" />Wiadomości {#rules}
 
-Reguły **Wiadomości** blokują w wiadomościach słowa, regexy lub [gotowe reguły](#rules-catalog) RaidProtect. Podobnie jak [Filtry Discorda](#discord), przechodzą przez AutoMod Discorda: wiadomość jest blokowana, zanim zostanie wysłana.
+Reguły **Wiadomości** blokują słowa, regexy (wzorce tekstu) albo [gotowe reguły](#rules-catalog) RaidProtect. Tak jak [Filtry Discorda](#discord), przechodzą przez AutoMod Discorda: wiadomość jest blokowana, zanim zostanie wysłana.
 
-Discord przyjmuje tylko 6 reguł słów na serwer. RaidProtect mieści w nich wszystkie Twoje reguły, do **25 reguł**: „**Miejsce w Discordzie**” pokazuje, ile z 6 jest zajętych, łącznie z regułami innych administratorów lub innych botów. Z [Premium](/pl/premium) RaidProtect [sam stosuje](#rules-raidprotect) reguły, które się tam nie mieszczą.
+Discord przyjmuje tylko **6 reguł słów na serwer**. RaidProtect mieści w nich wszystkie Twoje reguły, do **25 reguł**. „**Miejsce w Discordzie**” pokazuje, ile z tych 6 jest zajętych, także przez innych administratorów i inne boty. Z <PremiumTag /> RaidProtect [sam stosuje](#rules-raidprotect) reguły, które się tam nie mieszczą.
 
-Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Wiadomości**” w Automodzie.
+<SettingsPath to={['Ochrona', 'Automod', 'Wiadomości']} />
 
 <Settings start="contentRules" />
 
 ### Dodaj regułę {#rules-add}
 
-Wybierz typ reguły w menu „**Dodaj regułę…**”:
+Wybierz typ reguły w menu „**Dodaj regułę…**”:
 
 | Typ | Co blokuje reguła |
 | --- | --- |
-| **Lista słów** | Wiadomości, które zawierają jedno ze słów. Jedno słowo lub wyrażenie na linię, każde co najwyżej 60 znaków, i co najwyżej 1 000 słów. Dżokery Discorda są akceptowane: `słowo*` blokuje to, co zaczyna się od „słowo”, a `*słowo*` wszystko, co je zawiera. |
-| **Regex** | Wiadomości, w których jeden z regexów znajduje fragment. Jeden regex na linię, co najwyżej 10, każdy co najwyżej 260 znaków, w dialekcie Discorda (Rust): bez asercji w przód lub wstecz i bez odwołań wstecznych. Regex, którego Discord by nie przyjął, jest zgłaszany przed zapisaniem, z fragmentem, który sprawia problem. Dla wprawionych: źle napisany regex blokuje zwykłe wiadomości. Najpierw wypróbuj go na [regex101](https://regex101.com/?flavor=rust). |
-| **Wzmianki** | Wzmianki członków i ról wpisane w wiadomości: wszystkie oprócz wybranych albo tylko wybrane (co najwyżej 25 członków i 25 ról). Ping odpowiedzi zawsze przechodzi, a reguła nie dotyczy `@everyone` i `@here`. |
+| **Lista słów** | Wiadomości zawierające jedno ze słów lub wyrażeń, po jednym w wierszu. |
+| **Regex** | Wiadomości, w których któryś regex znajduje fragment, jeden regex w wierszu. Dla wprawionych: źle napisany regex blokuje zwykłe wiadomości. |
+| **Wzmianki** | Wzmianki członków i ról wpisane w wiadomości: wszystkie poza wybranymi albo tylko wybrane. |
 | **Gotowa reguła** | Zobacz [Gotowe reguły](#rules-catalog). |
 
-Reguła słów może też dostać regexy, i odwrotnie: jej ekran ma linię „**Zablokowane słowa**” i linię „**Regex**”, a reguła blokuje wiadomość, gdy tylko jedno z dwojga coś znajdzie. Zalecany jest **przykład** wiadomości do zablokowania: zobacz [Sprawdzanie](#rules-checks).
+- **Dżokery:** `słowo*` blokuje to, co zaczyna się od „słowo”, a `*słowo*` wszystko, co je zawiera.
+- **Słowa i regexy razem:** reguła słów może też przyjmować regexy, i odwrotnie. Jej ekran ma wiersz „**Zablokowane słowa**” i wiersz „**Regex**”, a wiadomość jest blokowana, gdy tylko jedno z nich coś znajdzie.
+- **Wzmianki:** ping odpowiedzi zawsze przechodzi, a `@everyone` i `@here` nie są objęte.
+- **Przykład:** zalecamy dodać wiadomość do zablokowania, na potrzeby [sprawdzeń](#rules-checks).
 
-Serwer ma co najwyżej 25 reguł dla wiadomości. Aby dodać kolejną, usuń inną.
+Po przekroczeniu 25 reguł wiadomości usuń jedną, aby dodać następną.
+
+<details>
+<summary>Limity reguł i składnia regexów</summary>
+
+| Element | Limit |
+| --- | --- |
+| **Zablokowane słowa** | 1000 na regułę, każde najwyżej 60 znaków |
+| **Regex** | 10 na regułę, każdy najwyżej 260 znaków |
+| **Członkowie i role reguły Wzmianki** | 25 członków i 25 ról |
+| **Dozwolone słowa** | 100 na regułę, każde najwyżej 60 znaków |
+| **Wyjątki** | 25 ról i 25 kanałów lub kategorii |
+| **Przykłady** | 10 wiadomości do zablokowania i 10 do przepuszczenia |
+
+Regexy pisze się w dialekcie Discorda (Rust): bez asercji wyprzedzających i wstecznych oraz bez odwołań wstecznych. Najpierw wypróbuj je na [regex101](https://regex101.com/?flavor=rust). Regex, który Discord by odrzucił, jest zgłaszany przed zapisem, razem z problematycznym fragmentem.
+
+</details>
 
 ### Gotowe reguły {#rules-catalog}
 
-RaidProtect pisze i utrzymuje te reguły za Ciebie:
+RaidProtect pisze i utrzymuje te reguły za Ciebie:
 
 | Reguła | Co blokuje |
 | --- | --- |
@@ -200,55 +275,75 @@ RaidProtect pisze i utrzymuje te reguły za Ciebie:
 | **Dozwolone alfabety** | Wiadomości napisane innym alfabetem niż wybrane (łaciński, cyrylica, grecki, hebrajski, arabski, koreański, japoński, chiński, tajski, indyjski). Cyfry, interpunkcja i emoji zawsze przechodzą. |
 | **Zalgo** | Tekst przeładowany nałożonymi na siebie znakami diakrytycznymi, który wchodzi na sąsiednie wiadomości. |
 | **Niewidoczne znaki** | Niewidoczne spacje, które służą do omijania filtrów lub wysyłania pustych wiadomości. |
-| **Linki** | Wiadomości, które zawierają link, w tym ukryte linki oraz linki bez `https://` do rozszerzeń domen najczęściej używanych w oszustwach (`.top`, `.cfd`, `.sbs`, `.xin`…). Włącza się ją także z ekranu [Linki](#links-block) i uwzględnia ona Twoje [dozwolone domeny](#links-domains). |
-| **Zaproszenia** | Wszystkie zaproszenia Discord, oprócz własnego adresu Twojego serwera. Włącza się ją także trybem „**Wszystkie odrzucone**” w [Innych serwerach](#servers-working). |
+| **Linki** | Wiadomości zawierające link, także ukryty, oraz linki wpisane bez `https://` do rozszerzeń domen najczęściej używanych w oszustwach (`.top`, `.cfd`, `.sbs`, `.xin`…). |
+| **Zaproszenia** | Wszystkie zaproszenia Discorda, poza własnym adresem Twojego serwera. |
 | **Formatowanie** | Wybrane formatowanie: duże nagłówki, mały tekst, cytaty, listy, bloki kodu, spoilery, ukryte linki. |
 
-Gdy reguła ma nową wersję, mówi o tym jej linia „**Wersja**”. Bez Premium kliknij „**Zaktualizuj**”. Z [Premium](/pl/premium) reguła sama przechodzi na najnowszą wersję.
+Dwie z tych reguł włącza się też w innych miejscach Automoda:
+
+- **Linki**, z ekranu [Linki](#links-block). Stosuje Twoje [dozwolone domeny](#links-domains) i przepuszcza [GIF-y](#links-gifs), chyba że odznaczysz ich stronę.
+- **Zaproszenia**, w trybie „**Wszystkie odrzucone**” z [Inne serwery](#servers-working).
+
+Gdy reguła ma nową wersję, mówi o tym jej wiersz „**Wersja**”. Bez Premium kliknij „**Zaktualizuj**”. Z <PremiumTag /> reguła sama przechodzi na najnowszą wersję.
 
 ### Ustawienia reguły {#rules-settings}
 
-Kliknij regułę w „**Edytuj regułę…**”, aby ustawić:
+Kliknij regułę w „**Edytuj regułę…**”, aby ustawić:
 
 | Ustawienie | Działanie |
 | --- | --- |
-| „**Dozwolone słowa i wyjątki**” | Dozwolone słowa nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo: co najwyżej 100, każde co najwyżej 60 znaków, dżokery `*` są akceptowane. Reguły Zalgo, Niewidoczne znaki i Formatowanie ich nie mają. Wyjątki to role oraz kanały lub kategorie (co najwyżej 25 każdego rodzaju), których wiadomości przechodzą. Kategoria obejmuje wszystkie swoje kanały. Discord przyjmuje 20 ról na regułę: powyżej tej liczby regułę musi [stosować RaidProtect](#rules-raidprotect). Pojedynczego członka nie można wykluczyć. |
-| „**Nazwa, komunikat i powód**” | Nazwa reguły, komunikat wyświetlany autorowi zablokowanej wiadomości zamiast komunikatu Discorda oraz powód dołączany do kar. Własny komunikat kosztuje regułę jedną z 6 reguł Discorda, dzieloną tylko z regułami o tym samym komunikacie. |
-| „**Kara**” | Kara RaidProtect nakładana, gdy reguła blokuje wiadomość. Nowa reguła zaczyna od timeoutu na 10 minut. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. Jeśli kilka reguł blokuje tę samą wiadomość, stosowana jest najcięższa kara. |
-| „**Przykłady**” | Wiadomości, które reguła musi blokować, oraz inne, podobne, które musi przepuszczać. Co najwyżej 10 na każdej liście. Gdy wiadomość do przepuszczenia zostaje zablokowana, ekran podaje słowo lub regex, które to spowodowały. |
+| „**Dozwolone słowa & Wyjątki**” | Słowa, role i kanały, które reguła przepuszcza. |
+| „**Nazwa, komunikat i powód**” | Nazwa reguły, komunikat wyświetlany autorowi zablokowanej wiadomości zamiast komunikatu Discorda oraz powód dołączany do kar. |
+| „**Kara**” | Kara RaidProtect nakładana, gdy reguła blokuje wiadomość. Nowa reguła zaczyna od 10-minutowego timeoutu. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
+| „**Przykłady**” | Wiadomości, które reguła ma blokować, i inne, podobne, które ma przepuszczać. Gdy wiadomość do przepuszczenia zostaje zablokowana, ekran wskazuje słowo lub regex, który za to odpowiada. |
 
-Pod opisem reguły osobna linia mówi, gdzie ona działa: „**Discord, reguła „Wiadomości”**”, „**RaidProtect**” z Premium albo „**Niestosowana**” z powodem (6 reguł Discorda jest zajętych, za dużo wyjątków, wzorzec, którego Discord nie potrafi odczytać).
+- **Dozwolone słowa:** nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo. Dżokery `*` są akceptowane. Reguły Zalgo, Niewidoczne znaki i Formatowanie ich nie mają.
+- **Wyjątki:** wybierz role oraz kanały lub kategorie, po najwyżej 25 każdego rodzaju. Kategoria obejmuje wszystkie swoje kanały. Pojedynczego członka nie można wyłączyć spod reguły. Discord przyjmuje 20 ról na regułę: powyżej tego reguła musi być [stosowana przez RaidProtect](#rules-raidprotect).
+- **Komunikat własny reguły:** kosztuje jedną z 6 reguł Discorda, dzieloną tylko z regułami, które mają ten sam komunikat.
+- **Kilka reguł na tę samą wiadomość:** obowiązuje najcięższa kara.
 
-Gdy 6 reguł Discorda jest zajętych, miejsca przypadają najstarszym regułom. Bez Premium lista to sygnalizuje: wyłącz regułę, która może poczekać, a jej miejsce wróci do następnej przy zapisie. Jeśli przejęta reguła nie znajdzie miejsca, ekran ostrzeże, że oryginał zostanie usunięty z Discorda bez zastąpienia: zrób dla niej miejsce albo usuń ją, aby zachować oryginał.
+### Gdzie reguła jest stosowana {#rules-placement}
+
+Pod opisem reguły mówi o tym jeden wiersz:
+
+- „**Discord, reguła „Wiadomości”**”: stosuje ją Discord.
+- „**RaidProtect**”: stosuje ją RaidProtect, z <PremiumTag />.
+- „**Niestosowana**”, z powodem: 6 reguł Discorda jest zajętych, jest za dużo wyjątków albo wzorzec jest dla Discorda nieczytelny.
+
+Gdy 6 reguł Discorda jest zajętych, miejsca dostają najstarsze reguły. Bez Premium lista o tym informuje: wyłącz regułę, która może poczekać, a jej miejsce przy zapisie przejdzie do następnej.
 
 ### Reguły stosowane przez RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
 
-Z [Premium](/pl/premium) regułę, która nie mieści się w Discordzie, stosuje RaidProtect, z tymi samymi słowami, tymi samymi wyjątkami i tą samą karą. Dzieje się tak, gdy:
+<PremiumCard only compact>
+
+Reguła, która nie mieści się w Discordzie, jest stosowana przez RaidProtect, z tymi samymi słowami, wyjątkami i karą. Tak jest, gdy:
 
 - 6 reguł słów Discorda jest zajętych;
-- reguła wyklucza więcej niż 20 ról;
+- reguła wyłącza spod działania ponad 20 ról;
 - Discord nie potrafi odczytać jej wzorca;
 - [reguła profilu](#profile-raidprotect) ma własne wyjątki albo reguła profilu serwera należy do administratora lub innego bota.
 
 Discord blokuje wiadomość, zanim zostanie wysłana. RaidProtect usuwa ją tuż po wysłaniu i sprawdza też edytowane wiadomości. Reguły nigdy nie dotyczą członków z uprawnieniem **Administrator** lub **Zarządzaj serwerem**, tak jak w Discordzie.
 
-„**Budżet wykonania**” u góry listy pokazuje, jaką jego część już wykorzystują te reguły. Reguła, która by go przekroczyła, jest odrzucana: uprość ją albo wyłącz inną. Jeśli sprawdzanie reguły stanie się zbyt obciążające, RaidProtect ją wyłącza, a jej ekran o tym informuje: zmień jej wzorzec, aby uruchomić ją ponownie.
+„**Budżet wykonania**”, na górze listy, pokazuje, jaką część zajmują już te reguły. Reguła, która by go przekroczyła, jest odrzucana: uprość ją albo wyłącz inną. Jeśli reguła staje się zbyt ciężka do sprawdzania, RaidProtect ją wyłącza, a jej ekran o tym informuje: zmień jej wzorzec, aby ją uruchomić ponownie.
 
 Jeśli serwer straci Premium, te reguły zostają zachowane, ale nie są już stosowane.
 
+</PremiumCard>
+
 ### Sprawdzanie przed zapisaniem {#rules-checks}
 
-Przed zapisaniem RaidProtect testuje każdą regułę:
+Przed zapisem RaidProtect testuje każdą regułę:
 
-- jej przykłady są sprawdzane przy każdej zmianie: musi blokować wiadomości do zablokowania i przepuszczać pozostałe;
-- jest wypróbowywana na zwykłych wiadomościach i pseudonimach, w kilku językach. Jeśli zablokowałaby zauważalną ich część, RaidProtect ostrzega Cię przykładami, a powyżej pewnego progu odmawia jej zapisania;
-- reguła, która blokowałaby wszystkie wiadomości albo już istnieje jako duplikat, jest odrzucana.
+- **Na Twoich przykładach**, przy każdej zmianie: reguła musi blokować wiadomości do zablokowania i przepuszczać pozostałe.
+- **Na zwykłych wiadomościach i pseudonimach**, w wielu językach. Jeśli reguła zablokowałaby ich zauważalną część, RaidProtect ostrzega przykładami, a powyżej pewnej granicy odmawia zapisu.
+- **W zestawieniu z innymi regułami**: reguła, która zablokowałaby wszystkie wiadomości albo już istnieje, jest odrzucana.
 
-Reguła do poprawienia blokuje zapisanie: ekran mówi, która i dlaczego.
+Reguła do poprawienia blokuje zapis: ekran mówi, która i dlaczego.
 
 ### Zapisz {#rules-save}
 
-Twoje zmiany czekają, dopóki nie klikniesz „**Zapisz**”: wtedy trafiają do Discorda za jednym razem. „**Odrzuć zmiany**” wraca do ostatniej zapisanej wersji. Ekran Automodu przypomina o niezapisanych zmianach i pokazuje, kto je wprowadził.
+Zmiany czekają, dopóki nie klikniesz „**Zapisz**”: wtedy trafiają do Discorda jednym ruchem. „**Odrzuć zmiany**” wraca do ostatniej zapisanej wersji. Ekran Automoda przypomina o niezapisanych zmianach i pokazuje, kto je wprowadził.
 
 :::warning
 RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć swoje reguły AutoMod, oraz **Moderuj członków**, aby nakładać timeouty.
@@ -258,39 +353,84 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć swoje r
 
 RaidProtect nie zmienia reguł słów utworzonych przez administratora lub innego bota. Są wymienione w „**Reguły innych administratorów**”.
 
-Wybierz jedną z nich w „**Przejmij regułę…**”, aby zarządzać nią z RaidProtect: staje się jedną regułą, ze swoimi słowami, regexami, wyjątkami i komunikatem, a oryginał jest usuwany po utworzeniu reguł RaidProtect.
+Wybierz jedną w „**Przejmij regułę…**”, aby zarządzać nią z poziomu RaidProtect: staje się jedną regułą, ze swoimi słowami, regexami, wyjątkami i komunikatem, a oryginał jest usuwany po utworzeniu reguł RaidProtect.
 
-## 🔗 Inne serwery {#servers}
+Jeśli przejęta reguła nie znajdzie miejsca w Discordzie, ekran ostrzega, że oryginał zostanie usunięty bez zastąpienia: zrób dla niej miejsce albo usuń ją z przejmowania, aby zachować oryginał.
+
+## <BotIcon name="Invite" />Inne serwery {#servers}
 
 Filtr **Inne serwery** kontroluje wszystko, co odsyła do innych serwerów Discord: **zaproszenia**, **przekazane wiadomości**, **linki do kanałów** i **linki do wydarzeń**, a także **tagi serwerów** wyświetlane przez Twoich członków. Blokuje dziką reklamę oraz serwery konkurencyjne lub złośliwe, nie ruszając Twoich partnerów.
 
 ### Jak to działa? {#servers-working}
 
-Trzy zachowania ustawia się osobno, każde w jednym z tych trybów:
-
-- „**Wyłączone**”: nic nie jest filtrowane.
-- „**Czarna lista**”: serwery z listy są odrzucane, pozostałe przechodzą.
-- „**Biała lista**”: przechodzą tylko serwery z listy, wszystkie inne są odrzucane.
-- „**Wszystkie odrzucone**”, tylko dla zaproszeń: Discord odrzuca każde zaproszenie przed wysłaniem, bez względu na Twoje listy. To [gotowa reguła](#rules-catalog) „**Zaproszenia**”.
+Trzy zachowania ustawia się osobno:
 
 | Zachowanie | Co się dzieje, gdy zostanie odrzucone |
 |---|---|
-| **Zaproszenie** | Wiadomość z zaproszeniem jest usuwana. Linki `ptb.` i `canary.` też się liczą, a zaproszenia ukryte w embedzie, komponencie lub przekazanej wiadomości są odczytywane, tak jak wiadomości edytowane po fakcie. |
+| **Zaproszenie** | Wiadomość z zaproszeniem jest usuwana. |
 | **Przekazana wiadomość lub link do kanału** | Wiadomość przekazana z tego serwera albo zawierająca link do jednego z jego kanałów lub wydarzeń jest usuwana. |
 | **Wyświetlany tag serwera** | Członek trafia do **kwarantanny** z [rolą jail](./sanctions.mdx#jail). Zostaje ona zdjęta, gdy tylko usunie tag. |
 
-Twój własny serwer przechodzi zawsze, przez dowolne ze swoich zaproszeń, a Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest brany na cel. Zaproszenia i tagi serwerów RaidProtect również zawsze przechodzą.
+Każde działa w jednym z tych trybów:
+
+| Tryb | Skutek |
+|---|---|
+| „**Wyłączone**” | Nic nie jest filtrowane. |
+| „**Czarna lista**” | Serwery z listy są odrzucane, pozostałe przechodzą. |
+| „**Biała lista**” | Przechodzą tylko serwery z listy, wszystkie inne są odrzucane. |
+| „**Wszystkie odrzucone**”, tylko dla zaproszeń | Discord odrzuca każde zaproszenie przed wysłaniem, bez względu na Twoje listy. To [gotowa reguła](#rules-catalog) „**Zaproszenia**”. |
+
+**Co jest czytane.** Linki zaproszeń `ptb.` i `canary.` też się liczą. Zaproszenia ukryte w embedzie, komponencie lub przekazanej wiadomości są czytane, podobnie jak wiadomości edytowane po fakcie.
+
+**Co zawsze przechodzi.** Twój własny serwer, przez dowolne z jego zaproszeń, oraz zaproszenia i tagi serwerów RaidProtect. Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest sprawdzany.
 
 ### Konfiguracja {#servers-config}
 
-1. W Automod kliknij „**Konfiguruj**” obok „**Inne serwery**”.
-2. Włącz filtr przełącznikiem w prawym górnym rogu, a potem wybierz tryb dla każdego zachowania.
+<SettingsPath to={['Ochrona', 'Automod', 'Inne serwery']} />
+
+Włącz filtr przełącznikiem w prawym górnym rogu, a potem wybierz tryb dla każdego zachowania.
 
 <Settings start="serverRefs" />
 
+:::tip
+Aby zezwolić tylko na zaproszenia swoich partnerów, ustaw „**Zaproszenie**” na „**Biała lista**” i dodaj partnerów do białej listy. Pusta biała lista odrzuca wszystkie zaproszenia do innych serwerów.
+:::
+
+### Listy serwerów {#servers-lists}
+
+<SettingsPath to={['Ochrona', 'Automod', 'Inne serwery', 'Listy']} />
+
+Ten ekran zbiera, od góry do dołu, czarną listę i jej dwa [przełączniki](#servers-switches), białą listę i jej dwa przełączniki, a potem [zaproszenia do znajomych i grup](#servers-private). Każda lista ma swój selektor, „**Czarna lista**” i „**Biała lista**”, z liczbą serwerów, które zawiera.
+
+1. W selektorze listy wybierz „**Dodaj serwery**”.
+2. Wklej jedno lub kilka jeszcze ważnych zaproszeń (np. `discord.gg/przyklad`), oddzielonych przecinkami, spacjami lub znakami nowego wiersza.
+
+RaidProtect odczytuje z nich nazwę i identyfikator każdego serwera. Samego identyfikatora nie przyjmuje. Nieprawidłowe lub wygasłe zaproszenie jest zgłaszane, bez blokowania pozostałych. Serwer, który jest już na drugiej liście, przechodzi na tę.
+
+Aby usunąć serwery, zaznacz je w selektorze ich listy.
+
+**Limity:** 25 serwerów na listę, 50 na listę z <PremiumTag />. Drugi selektor pokazuje dalszą część listy powyżej 25 serwerów. Bez Premium jest wyszarzony i zapowiada dodatkowe 25 miejsc. Serwer, który wraca na darmowy plan, zachowuje swoje wpisy.
+
+#### Przełączniki list {#servers-switches}
+
+Cztery przełączniki uzupełniają listy, nie zajmując na nich miejsca. Każdy czyta się jak wpis swojej listy: „**Uwzględnij**” go dodaje, „**Usuń**” go zdejmuje.
+
+| Przełącznik | Lista | Wpływ na zaproszenia |
+|---|---|---|
+| „**Serwery 18+**” | Czarna | Odrzuca zaproszenia na serwer, który Discord oznacza jako 18+. |
+| „**Serwery poniżej 1000 członków**” | Czarna | Odrzuca zaproszenia na małe serwery. |
+| „**Serwery zweryfikowane**” | Biała | Przyjmuje zaproszenia na serwer zweryfikowany przez Discorda (marki, wydawcy, twórcy) oraz oficjalne serwery Discorda, jak Discord Town Hall i Discord Developers. |
+| „**Serwery powyżej 10 000 członków**” | Biała | Przyjmuje zaproszenia na duże serwery. |
+
+Przełączniki czarnej listy działają tylko wtedy, gdy „**Zaproszenie**” jest na czarnej liście, a przełączniki białej listy tylko wtedy, gdy jest na białej. Przełącznik bez skutku sygnalizuje to pod swoją nazwą.
+
+Przekazane wiadomości, linki do kanałów i tagi zawierają tylko identyfikator serwera: progi liczby członków i 18+ ich nie dotyczą. Serwery zweryfikowane obowiązują za to także dla pozostałych zachowań ustawionych na białą listę.
+
+Z <PremiumTag /> oba progi liczby członków można zmienić: przycisk „**Konfiguruj**” zastępuje „**Uwzględnij**” i otwiera okno, w którym zaznaczasz przełącznik i wpisujesz liczbę członków (do 1 000 000). Puste pole przywraca wartość domyślną: 1000 dla małych serwerów i 10 000 dla dużych.
+
 #### Zaproszenia do znajomych i grup <span className="badge-premium">Premium</span> {#servers-private}
 
-Zaproszenie do znajomych lub do grupy prywatnej nie prowadzi do żadnego serwera. Na dole ekranu [list](#servers-lists) selektor „**Zaproszenia do znajomych i grup**” ustawia ich los osobno, gdy tylko tryb „**Zaproszenie**” nie jest ustawiony na „**Wyłączone**”:
+Zaproszenie do znajomych lub prywatnej grupy nie prowadzi na żaden serwer. Na dole ekranu list selektor „**Zaproszenia do znajomych i grup**” ustawia ich los osobno, o ile tryb „**Zaproszenie**” nie jest ustawiony na „**Wyłączone**”:
 
 - „**Zgodnie z listą**” *(domyślnie)*: przy czarnej liście przechodzą, przy białej są usuwane.
 - „**Zawsze dozwolone**”: akceptowane, niezależnie od listy.
@@ -298,13 +438,9 @@ Zaproszenie do znajomych lub do grupy prywatnej nie prowadzi do żadnego serwera
 
 Bez Premium zawsze działają zgodnie z listą.
 
-:::tip
-Jeśli opuścisz ekran filtra, który został zmieniony, ale nie włączony, RaidProtect zaproponuje jego włączenie przed wyjściem („**Zostaw wyłączony**” jest zaznaczone z góry).
-:::
-
 ### Kara {#servers-sanction}
 
-Każda odrzucona wiadomość jest usuwana. W „**Kara za usunięte wiadomości**” wybierz dodatkowo karę dla jej autora albo „**Tylko usunięcie wiadomości**”. Dla timeoutu, mute, jail lub bana wybierz też jej czas trwania.
+Każda odrzucona wiadomość jest usuwana. W „**Kara za usunięte wiadomości**” wybierz dodatkowo karę dla jej autora albo „**Tylko usunięcie wiadomości**”. Dla timeoutu, jail lub bana wybierz też jej czas trwania.
 
 Kara jest nakładana najwyżej raz na minutę dla członka: członek, który wkleja kilka zaproszeń pod rząd, dostaje karę tylko raz.
 
@@ -312,64 +448,40 @@ Jeśli [AutoMod Discorda](./anti-spam.mdx#automod) już zablokował wiadomość,
 
 ### Wyjątki {#servers-ignored}
 
-Ekran „**Wyjątki**” zbiera to, co filtr zawsze przepuszcza, maksymalnie 25 dla każdego selektora:
+Ekran „**Wyjątki**” zbiera to, co filtr zawsze przepuszcza, po najwyżej 25 dla każdego selektora. Dotyczące ich wiadomości nie są ani usuwane, ani karane:
 
-- „**Ignorowane kanały i kategorie**”: na przykład Twój kanał partnerstw. Żadna wiadomość z tych kanałów, ich wątków ani z kanałów tych kategorii nie jest usuwana ani karana. Można wybrać także kanały ogłoszeń i fora.
-- „**Ignorowane role**”: żadna wiadomość członka, który ma jedną z tych ról, nie jest usuwana ani karana.
-- „**Ignorowani członkowie**”: żadna wiadomość tych członków nie jest usuwana ani karana. Przydatne dla członka Twojego zespołu, który publikuje zaproszenia Twoich partnerów, nie mając uprawnienia Zarządzaj wiadomościami.
+- „**Ignorowane kanały i kategorie**”: wszystkie wiadomości z tych kanałów, ich wątków i kanałów z tych kategorii. Na przykład Twój kanał partnerstw. Można wybrać także kanały ogłoszeń i fora.
+- „**Ignorowane role**”: wszystkie wiadomości członka, który ma jedną z tych ról.
+- „**Ignorowani członkowie**”: wszystkie wiadomości tych członków. Przydatne dla członka zespołu, który wrzuca zaproszenia partnerów, nie mając uprawnienia Zarządzaj wiadomościami.
 
 Kontrola wyświetlanego **tagu serwera** pozostaje aktywna na ignorowanych kanałach: dotyczy członka, a nie kanału, na którym pisze.
 
-### Listy serwerów {#servers-lists}
-
-Listy mają własny ekran: na ekranie filtra kliknij „**Konfiguruj**” obok „**Listy**”. Zbiera on, od góry do dołu, czarną listę i jej dwa przełączniki, białą listę i jej dwa przełączniki, a potem [zaproszenia do znajomych i grup](#servers-private).
-
-Każda lista ma swój selektor, „**Czarna lista**” i „**Biała lista**”, z liczbą serwerów, które zawiera. Drugi selektor pokazuje dalszy ciąg listy po przekroczeniu 25 serwerów.
-
-1. W selektorze listy wybierz „**Dodaj serwery**”.
-2. Wklej jedno lub kilka nadal ważnych zaproszeń (np. `discord.gg/przyklad`), oddzielonych przecinkami, spacjami lub znakami nowej linii: z każdego zostaje odczytana nazwa i identyfikator serwera. Sam identyfikator nie jest akceptowany. Nieprawidłowe lub wygasłe zaproszenie jest zgłaszane i nie blokuje pozostałych.
-
-Serwer, który już jest na liście, po prostu zmienia listę. Aby usunąć serwery, zaznacz je w selektorze ich listy.
-
-**Limity:** 25 serwerów na listę, 50 na listę z [Premium](/pl/premium). Bez Premium drugi selektor jest wyszarzony i zapowiada 25 dodatkowych miejsc; serwer, który wraca do wersji darmowej, zachowuje swoje wpisy.
-
-#### Przełączniki list {#servers-switches}
-
-Cztery przełączniki uzupełniają listy, nie zajmując na nich miejsca. Każdy czyta się jak wpis na swojej liście: „**Uwzględnij**” go dodaje, „**Usuń**” go zdejmuje. Pod czarną listą:
-
-- „**Serwery 18+**”: odrzuca zaproszenia do serwera, który Discord oznacza jako 18+.
-- „**Serwery poniżej 1 000 członków**”: odrzuca zaproszenia do małych serwerów.
-
-Pod białą listą:
-
-- „**Serwery zweryfikowane**”: akceptuje zaproszenia do serwera zweryfikowanego przez Discord (marki, wydawcy, twórcy) oraz oficjalne serwery Discorda, takie jak Discord Town Hall i Discord Developers.
-- „**Serwery powyżej 10 000 członków**”: akceptuje zaproszenia do dużych serwerów.
-
-Przełączniki czarnej listy działają tylko wtedy, gdy „**Zaproszenie**” jest na czarnej liście, a przełączniki białej listy tylko wtedy, gdy jest na białej (serwery zweryfikowane dotyczą też innych zachowań ustawionych na białą listę). Przełącznik bez skutku sygnalizuje to pod swoją nazwą. Przekazane wiadomości, linki do kanałów i tagi zawierają tylko identyfikator serwera: progi liczby członków i 18+ ich nie dotyczą. Twój serwer i serwery RaidProtect przechodzą zawsze.
-
-Z [Premium](/pl/premium) oba progi liczby członków można dostosować: przycisk „**Konfiguruj**” zastępuje „**Uwzględnij**” i otwiera okno, w którym zaznaczasz przełącznik i wpisujesz liczbę członków (do 1 000 000). Jeśli zostawisz puste pole, próg wraca do wartości domyślnej: 1 000 dla małych serwerów i 10 000 dla dużych.
-
-:::tip
-Aby zezwolić tylko na zaproszenia swoich partnerów, ustaw „**Zaproszenie**” na „**Biała lista**” i dodaj partnerów do białej listy. Pusta biała lista odrzuca wszystkie zaproszenia do innych serwerów.
-:::
-
 ### Logi {#servers-logs}
 
-Każda kara i każda kwarantanna są odnotowywane w Twoich [logach moderacji](./moderation.mdx#logs), z danym serwerem i kanałem. Wiadomość usunięta bez kary („**Tylko usunięcie wiadomości**”) też jest odnotowywana. Kary pojawiają się w [historii kar](./sanctions.mdx), z powodami „Odrzucono zaproszenie na serwer”, „Odrzucono zaproszenie do znajomych lub grupy” (Premium), „Odrzucono przekazaną wiadomość, link do kanału lub wydarzenia serwera” albo „Odrzucono tag serwera”.
+Każda kara i każda kwarantanna są zapisywane w [logach moderacji](./moderation.mdx#logs), razem z serwerem i kanałem, których dotyczą. Wiadomość usunięta bez kary („**Tylko usunięcie wiadomości**”) też jest zapisywana.
 
-## 👤 Profile członków {#profile}
+Kary pojawiają się w [historii kar](./sanctions.mdx) z jednym z tych powodów:
 
-Reguły **Profile członków** wychwytują nazwy, które sprawiają problem: symbole pozwalające wskoczyć na górę listy członków, stylizowane litery, inne alfabety albo słowa i regexy według Twojego wyboru. Członek zostaje **objęty kwarantanną przez Discord**: dopóki jego nazwa pasuje, nie może pisać, reagować ani dołączać do kanału głosowego. Kwarantanna kończy się, gdy tylko zmieni nazwę.
+- „Zaproszenie na odrzucony serwer”;
+- „Odrzucone zaproszenie do znajomych lub grupy” <PremiumTag />;
+- „Przekazana wiadomość lub link do kanału z odrzuconego serwera”;
+- „Tag odrzuconego serwera”.
 
-Discord przyjmuje tylko **jedną regułę profilu na serwer**, z co najwyżej 10 regexami i 1 000 słów. RaidProtect mieści w niej wszystkie Twoje reguły profili, do **10 reguł**: „**Reguła profilu w Discordzie**” pokazuje zajęte miejsce. Z [Premium](/pl/premium) RaidProtect [sam stosuje](#profile-raidprotect) te, które się tam nie mieszczą.
+## <BotIcon name="User" />Profile członków {#profile}
 
-Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Profile członków**” w Automodzie.
+Reguły **Profile członków** wychwytują problematyczne nazwy: symbole, które wynoszą na górę listy członków, stylizowane litery, inne alfabety albo słowa i regexy według Twojego wyboru.
+
+Członek jest **objęty kwarantanną przez Discorda**: dopóki jego nazwa pasuje, nie może pisać, reagować ani dołączać do kanału głosowego. Kwarantanna jest zdejmowana, gdy tylko zmieni nazwę.
+
+Discord przyjmuje tylko **jedną regułę profilu na serwer**, z najwyżej 10 regexami i 1000 słów. RaidProtect mieści w niej wszystkie Twoje reguły profilu, do **10 reguł**: „**Reguła profilu Discorda**” pokazuje zajęte miejsce. Z <PremiumTag /> RaidProtect [sam stosuje](#profile-raidprotect) te, które się tam nie mieszczą.
+
+<SettingsPath to={['Ochrona', 'Automod', 'Profile członków']} />
 
 <Settings start="profileRules" />
 
 ### Dodaj regułę {#profile-add}
 
-Wybierz typ reguły w menu „**Dodaj regułę…**”:
+Wybierz typ reguły w menu „**Dodaj regułę…**”:
 
 | Typ | Co wychwytuje reguła |
 | --- | --- |
@@ -383,7 +495,7 @@ Ostatnie trzy to gotowe reguły, utrzymywane przez RaidProtect tak jak te dla [w
 
 ### Wykluczone role i rola do zmiany nazwy {#profile-common}
 
-Dwa ustawienia dotyczą wszystkich Twoich reguł profili. Wybierasz je u góry ekranu „**Profile członków**”:
+Dwa ustawienia obowiązują dla wszystkich Twoich reguł profilu. Wybiera się je na górze ekranu „**Profile członków**”:
 
 | Ustawienie | Działanie |
 | --- | --- |
@@ -396,13 +508,15 @@ Aby nadać rolę do zmiany nazwy, RaidProtect potrzebuje uprawnienia **Zarządza
 
 ### Ustawienia reguły {#profile-settings}
 
-Kliknij regułę w „**Edytuj regułę…**”, aby ustawić jej nazwę, powód, dozwolone słowa, a w przypadku reguły słów lub regexów także przykłady. Reguła słów lub regexów może też nałożyć „**Dodatkową karę**” oprócz kwarantanny, z powodem jako uzasadnieniem. „**Brak, tylko kwarantanna**” nie nakłada kary. Gotowe reguły nakładają kwarantannę, bez kary.
+Kliknij regułę w „**Edytuj regułę…**”, aby ustawić jej nazwę, powód, dozwolone słowa oraz, dla reguły słów lub regexów, jej przykłady.
+
+Reguła słów lub regexów może też nałożyć „**Dodatkowa kara**” poza kwarantanną, z powodem jako uzasadnieniem. „**Brak, tylko kwarantanna**” nie nakłada kary. Gotowe reguły dają kwarantannę, bez kary.
 
 Reguły profili przechodzą przez te same [sprawdzenia](#rules-checks) i ten sam [zapis](#rules-save) co reguły dla wiadomości.
 
 ### Automatyczna zmiana pseudonimu <span className="badge-premium">Premium</span> {#profile-rename}
 
-Z [Premium](/pl/premium) RaidProtect może sam poprawić pseudonim członka objętego kwarantanną, co kończy kwarantannę. Przełącznik „**Automatyczna zmiana pseudonimu**” znajduje się na ekranie każdej z trzech gotowych reguł:
+Z <PremiumTag /> RaidProtect może sam poprawić pseudonim członka objętego kwarantanną, co ją zdejmuje. Przełącznik „**Automatyczna zmiana pseudonimu**” znajduje się na ekranie każdej z trzech gotowych reguł:
 
 | Reguła | Co robi RaidProtect |
 | --- | --- |
@@ -418,15 +532,21 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj pseudonimami**, aby zmienić pse
 
 ### Reguły profilu stosowane przez RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Z [Premium](/pl/premium) reguła profilu może mieć własne wykluczone role, oprócz tych wspólnych dla wszystkich reguł: kliknij „**Edytuj**” obok „**Dozwolone słowa i wyjątki**” na ekranie reguły. Discord tego nie potrafi, więc RaidProtect stosuje tę regułę sam, tak jak te, które nie mieszczą się w regule profilu Discorda.
+Z <PremiumTag /> reguła profilu może mieć własne role wyłączone spod działania, oprócz tych wspólnych dla wszystkich reguł: kliknij „**Edytuj**” obok „**Dozwolone słowa & Wyjątki**” na ekranie reguły. Discord tego nie potrafi, więc RaidProtect stosuje tę regułę sam, tak jak te, które nie mieszczą się w regule profilu Discorda.
 
-Nazwy członków są sprawdzane przy dołączeniu i przy każdej zmianie. Niedozwolona nazwa obejmuje członka kwarantanną za pomocą [roli jail](./sanctions.mdx#jail), a kwarantanna kończy się, gdy tylko nazwa przestaje sprawiać problem. Bez skonfigurowanej roli jail te reguły nie obejmują nikogo kwarantanną: ekran to sygnalizuje.
+Nazwy członków są sprawdzane przy dołączeniu i przy każdej zmianie. Odrzucona nazwa obejmuje członka kwarantanną z [rolą Jail](./sanctions.mdx#jail), a ta jest zdejmowana, gdy tylko nazwa przestaje być problemem. Bez skonfigurowanej roli Jail te reguły nikogo nie obejmują kwarantanną: ekran o tym informuje.
 
 ### Reguła profilu administratora {#profile-adopt}
 
-Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmuje ona jedyne miejsce: Twoje reguły się nie zmieszczą, dopóki istnieje (z Premium [stosuje je RaidProtect](#profile-raidprotect)). Wybierz ją w „**Przejmij regułę…**”: jej słowa i regexy stają się Twoimi regułami, jej wykluczone role stają się wykluczone ze wszystkich Twoich reguł profili, a oryginał jest usuwany przy zapisie, tuż przed utworzeniem reguły RaidProtect.
+Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmuje ona jedyne miejsce: Twoje reguły się tam nie mieszczą, dopóki istnieje. Z <PremiumTag /> [RaidProtect i tak je stosuje](#profile-raidprotect).
 
-## 🛡️ Filtry Discorda {#discord}
+Aby ją przejąć, wybierz ją w „**Przejmij regułę…**”:
+
+- jej słowa i regexy stają się Twoimi regułami;
+- jej wyłączone role stają się rolami wszystkich Twoich reguł profilu;
+- oryginał jest usuwany przy zapisie, tuż przed utworzeniem reguły RaidProtect.
+
+## <BotIcon name="Discord" />Filtry Discorda {#discord}
 
 **Filtry Discorda** to trzy filtry AutoMod Discorda, ustawiane z poziomu RaidProtect. Discord stosuje je sam: wiadomość jest blokowana, zanim zostanie wysłana, i nikt jej nie widzi.
 
@@ -434,11 +554,9 @@ Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmu
 - **Spam**: blokuje wiadomości, które Discord rozpoznaje jako spam. Co jest spamem, decyduje wyłącznie Discord.
 - **Oznaczone słowa**: blokuje słowa z list, które Discord aktualizuje.
 
-Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Filtry Discorda**” w Automodzie, a potem wybierz filtr. Każdy filtr włączasz jego przełącznikiem. Filtr, który nigdy nie był ustawiany, startuje wyłączony.
+<SettingsPath to={['Ochrona', 'Automod', 'Filtry Discorda']} />
 
-:::warning
-RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmieniać reguły AutoMod Discorda.
-:::
+Wybierz filtr, a potem włącz go jego przełącznikiem. Filtr, który nigdy nie był ustawiany, startuje wyłączony. RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmieniać reguły AutoMod Discorda.
 
 ### Spam wzmianek {#discord-mentions}
 
@@ -449,8 +567,13 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmien
 
 - „**Listy Discorda**”: zaznacz listy do blokowania: „**Wulgaryzmy**”, „**Treści seksualne**” i „**Obelgi i wyzwiska**”. Dwie ostatnie są domyślnie zaznaczone.
 - „**Dozwolone słowa**”: słowa nigdy niezablokowane, nawet jeśli są na liście. Jedno słowo na linię lub po przecinku, co najwyżej 60 znaków na słowo i co najwyżej 1 000 słów. Dżokery `*` Discorda są akceptowane.
-- „**Słowa dozwolone przez RaidProtect**”: słowa, które listy Discorda błędnie blokują w języku serwera. W przypadku francuskiego jedna lista dozwala słowo „retard” („spóźnienie”) i wszystkie jego formy: Discord bierze je za obelgę. Zaznacz ją w oknie dozwolonych słów. RaidProtect dba o aktualność tych list: przechodzą na najnowszą wersję z [Premium](/pl/premium) albo gdy klikniesz „**Zaktualizuj reguły**” bez Premium.
-- „**Najczęściej blokowane słowa**” <span className="badge-premium">Premium</span>: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ciągu ostatnich 30 dni. Wybierz je w „**Dozwól**”, aby dodać je do dozwolonych słów. RaidProtect zachowuje tylko słowo, nigdy wiadomość.
+- „**Najczęściej blokowane słowa**” <PremiumTag />: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ostatnich 30 dniach. Wybierz je w „**Zezwól**”, aby dodać je do dozwolonych słów. RaidProtect zachowuje tylko słowo, nigdy wiadomość.
+
+#### Słowa dozwolone przez RaidProtect {#discord-allowed-words}
+
+Listy Discorda błędnie blokują niektóre słowa w języku serwera. Opcja „**Słowa dozwolone przez RaidProtect**” je przepuszcza: po francusku jedna z list zezwala na słowo „retard” i wszystkie jego formy. Zaznacz ją w oknie dozwolonych słów.
+
+RaidProtect aktualizuje te listy: z <PremiumTag /> przechodzą na najnowszą wersję same, a bez Premium po kliknięciu „**Zaktualizuj reguły**”.
 
 ### Ustawienia wspólne {#discord-common}
 
@@ -461,7 +584,7 @@ Każdy filtr ma własne ustawienia:
 | „**Wyjątki**” | Role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), które filtr przepuszcza. Kategoria obejmuje wszystkie swoje kanały. Discord nie pozwala wykluczyć pojedynczego członka. |
 | „**Komunikat dla autora**” | Komunikat, który Discord wyświetla autorowi zablokowanej wiadomości. Zostaw puste, aby nic nie wyświetlać. |
 | „**Kanał alertu**” | Kanał, w którym Discord publikuje alert z zablokowaną wiadomością. Bez kanału nie ma alertu. |
-| „**Kara**” | Kara RaidProtect nakładana, gdy Discord blokuje wiadomość: ostrzeżenie, timeout (domyślnie 10 minut), wyciszenie, jail, wyrzucenie, softban lub ban. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
+| „**Kara**” | Kara RaidProtect nakładana, gdy Discord blokuje wiadomość: ostrzeżenie, timeout (domyślnie 10 minut), jail, wyrzucenie, softban lub ban. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
 
 Zmiany trafiają do Discorda po zapisaniu.
 
@@ -475,11 +598,31 @@ Discord przyjmuje tylko jeden filtr każdego typu na serwer. Jeśli ustawiłeś 
 
 W `/settings` > Ochrona > Automod > Linki włącz „**Blokuj linki**”, dodaj swoje [dozwolone domeny](#links-domains) i zapisz. Aby przepuszczać linki i usuwać tylko niebezpieczne, włącz zamiast tego [analizę linków](#links-scan).
 
+### Jak zakazać słów na Discordzie?
+
+W `/settings` > Ochrona > Automod > Wiadomości dodaj regułę „**Lista słów**”, wpisz jedno słowo w wierszu i zapisz. Discord blokuje wtedy wiadomość przed wysłaniem. Dla wyzwisk i treści seksualnych możesz też włączyć gotowe listy Discorda w [Oznaczonych słowach](#discord-words).
+
+### Jak zablokować zaproszenia na inne serwery Discord?
+
+Włącz filtr [Inne serwery](#servers) i ustaw „**Zaproszenie**” na „**Wszystkie odrzucone**”: Discord odrzuca wtedy każde zaproszenie przed wysłaniem. Aby przepuścić wybrane serwery, wybierz „**Biała lista**” i dodaj je do listy.
+
+### Czym różni się AutoMod Discorda od Automoda RaidProtect?
+
+AutoMod Discorda jest wbudowany w Discorda i blokuje wiadomość przed wysłaniem. Automod RaidProtect ustawia te filtry za Ciebie i dodaje własne: obrazy z oszustwami, rozszerzenia plików, analizę linków i sortowanie zaproszeń. RaidProtect usuwa wtedy wiadomość tuż po wysłaniu.
+
+### Dlaczego AutoMod nie blokuje wiadomości?
+
+Discord nigdy nie sprawdza członków z uprawnieniem Administrator lub Zarządzaj serwerem: testuj na koncie bez tych uprawnień. Potem sprawdź, czy kliknąłeś „**Zapisz**”, czy rola lub kanał nie jest w wyjątkach i czy reguła nie jest oznaczona jako „[**Niestosowana**](#rules-placement)”.
+
+### Czy Automod RaidProtect jest darmowy?
+
+Tak, wszystkie filtry są darmowe. [Premium](/premium) dodaje głównie wyższe limity (domeny, serwery, reguły na kanał), kolejne typy linków do usuwania, automatyczną zmianę pseudonimu i reguły, które nie mieszczą się w Discordzie.
+
 ### Czy moi partnerzy nadal mogą udostępniać swoje zaproszenie?
 
 Tak. Dodaj ich do białej listy filtra Inne serwery albo zostaw ich poza czarną listą. Możesz też [zignorować kanał](#servers-ignored), na którym publikujesz partnerstwa.
 
-### Co się dzieje, gdy członek usunie odrzucony tag?
+### Co się stanie, gdy członek usunie odrzucony tag?
 
 Jego kwarantanna jest zdejmowana automatycznie.
 

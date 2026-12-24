@@ -1,54 +1,68 @@
 ---
-title: Dupli računi
-description: "RaidProtectovi dupli računi povezuju račune iste osobe na vašem Discord poslužitelju: ban jednog računa banira i ostale, bez zaobilaženja."
+title: "Dupli računi na Discordu: otkrivanje i sankcioniranje"
+sidebar_label: Dupli računi
+description: "Otkrijte dupli račune na svom Discord poslužitelju, povežite ih naredbom /alt i spriječite banirana člana da se vrati s drugim računom."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Dupli računi** omogućuju vašem timu da označi da nekoliko Discord računa pripada istoj osobi. [Sankcije](./sanctions.mdx) jednog računa tada se proširuju na ostale: banirani član se više ne vraća s drugim računom kako bi zaobišao svoju sankciju.
+Banirate člana sa svog Discord poslužitelja, a on se sutradan vrati s drugim računom. **Dupli računi** RaidProtecta omogućuju vašem timu da označi da više računa pripada istoj osobi. [Sankcije](./sanctions.mdx) jednog računa tada se prenose i na ostale.
 
 <ExperimentCard title="Identity Update">
 
-Dupli računi dio su **Identity Updatea**, u eksperimentu i već dostupni u beti.
+**Identity Update** je eksperiment samo za <PremiumTag /> servere.
 
 </ExperimentCard>
 
-## ❓ Kako to radi? {#working}
+<InBrief>
 
-- **Jedna skupina po osobi**: skupina okuplja račune koje vaš tim smatra istom osobom. Skupine su specifične za vaš poslužitelj: ništa se ne dijeli s drugim poslužiteljima.
-- **Zajedničke sankcije** ([Premium](/hr/premium)): ban, izbacivanje, mute, jail i privremeno isključivanje proširuju se na ostale račune skupine, prema [načinu](#modes) koji odaberete za svaku sankciju. Sankcija ostaje na imenu ciljanog računa, a ostali preuzimaju njezin status. Nikad se ne proširuje na račune koji moderiraju poslužitelj (administracija, upravljanje poslužiteljem, zabrana, izbacivanje ili privremeno isključivanje članova), na vlasnika ni na botove. Bez Premiuma se računi mogu povezivati i pregledavati, ali se nijedna sankcija ne proširuje: zapisnik sankcije tada navodi ostale račune člana.
-- **Zajedničko ukidanje**: ukidanje sankcije jednog računa, bilo kojeg, ukida je za sve, s Premiumom ili bez njega.
+- <BotIcon name="User" />**Čemu služi:** povezuje račune iste osobe kako ne bi zaobilazila svoje sankcije.
+- <BotIcon name="Alert" />**Prema zadanim postavkama:** kod captche vjerojatan dupli račun upozorava vaš tim; bot sam povezuje samo račune s pouzdanošću „**Jaka**“.
+- <BotIcon name="Settings" />**Gdje se postavlja:** <SettingsPath to={['Moderacija', 'Dupli računi']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Kako rade dupli računi? {#working}
+
+**Skupina** okuplja račune koje vaš tim smatra istom osobom. Skupine su specifične za vaš poslužitelj: ništa se ne dijeli s drugim poslužiteljima. Račun ulazi u skupinu na dva načina:
+
+- **Preko vašeg tima**, [naredbom `/alt`](#alt).
+- **Preko captche**: [Activity captche](./captcha.md#activity-alts) može sama povezati dva računa za koje je sigurna da su ista osoba ili [upozoriti vaš tim](#alerts) na vjerojatnu vezu. Oslanja se na uređaj, [nikad na IP adresu](#ip).
+
+Kad su računi povezani:
+
+- **Zajedničke sankcije** <PremiumTag />: ban, izbacivanje, mute, jail i privremeno isključivanje prenose se na ostale račune skupine, prema [načinu](#modes) koji odaberete za svaku sankciju. Sankcija ostaje na ime ciljanog računa, a ostali preuzimaju njezin status. Prenose se i privremena isključenja i muteovi koje postavi Discordov AutoMod.
+- **Zajedničko ukidanje**: ukidanje sankcije bilo kojeg računa ukida je za sve.
 - **Grupno pretraživanje**: [pretraživanje sankcija](./sanctions.mdx#search) jednog računa prikazuje i sankcije ostalih računa skupine.
-- **Discordov AutoMod**: privremena isključivanja i mutovi koje postavi Discordov AutoMod proširuju se i na povezane račune.
-- **Uočeni captchom**: [Activity captche](./captcha.md#activity-alts) može sam povezati dva računa za koje je siguran da su ista osoba ili [upozoriti vaš tim](#alerts) na vjerojatnu vezu. Oslanja se na uređaj, [nikad na IP adresu](#ip).
 - **Zapisnici**: povezivanja, uklanjanja i promjene glavnog računa bilježe se u [zapisnicima moderacije](./moderation.mdx#logs). Zapisnik sankcije navodi povezane račune s njihovim korisničkim imenom i, u obliku embeda, nosi gumb „**Povezani računi**“ koji otvara ploču `/alt` sankcioniranog člana.
 
-**Ograničenja:** nema ograničenja ni za broj računa u skupini ni za broj skupina. Sankcija se proširuje na **10 povezanih računa** odjednom: sljedeći se sankcioniraju pri svojoj sljedećoj poruci ili dolasku, a gumb ispod sankcije sankcionira ih odmah.
+Sankcija se **nikad** ne prenosi na račune koji moderiraju poslužitelj (administracija, upravljanje poslužiteljem, banovanje, izbacivanje ili isključivanje članova), na vlasnika ni na botove.
 
-## 🔗 Povezivanje računa pomoću /alt {#alt}
+**Ograničenja:** nema ograničenja broja računa po skupini ni broja skupina. Sankcija se odjednom prenosi na **10 povezanih računa**: ostali se sankcioniraju pri sljedećoj poruci ili dolasku, a gumb ispod sankcije sankcionira ih odmah.
 
-Koristite naredbu: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Povezivanje računa naredbom /alt {#alt}
 
-- Bez opcije: prikazuje popis skupina povezanih računa poslužitelja. Gumb „**Poveži račune**“ ondje povezuje dva člana poslužitelja ili dva računa koji nisu na njemu, pomoću njihovih ID-ova.
-- S `[user]`: prikazuje skupinu tog računa ili samo taj račun ako nije povezan ni s jednim drugim. Svaki se račun ondje pojavljuje sa svojim stanjem (baniran s poslužitelja, na poslužitelju, nije na poslužitelju, u karanteni), a glavni račun je na vrhu.
-- S `[user]` i `[other]`: izravno povezuje dva računa, označena kao ista osoba.
+<Command name="/alt [user] [other]" />
 
-Ako je jedan od računa skupine već baniran ([Premium](/hr/premium)), povezani računi dijele isti ban: RaidProtect vam predlaže da „**Baniraj i ostale**“ račune, da „**Ukini ban**“ baniranog računa za sve ili da odlučite „**Kasnije**“.
+- **Bez opcija** naredba prikazuje popis skupina povezanih računa poslužitelja. Gumb „**Poveži račune**“ u njemu povezuje dva člana poslužitelja ili dva računa koji nisu na poslužitelju, preko njihovih identifikatora.
+- **S `[user]`** prikazuje skupinu tog računa ili samo taj račun ako nije povezan ni s jednim drugim. Svaki se račun prikazuje sa svojim stanjem (baniran na poslužitelju, na poslužitelju, nije na poslužitelju, u karanteni), a glavni račun je na vrhu.
+- **S `[user]` i `[other]`** izravno povezuje ta dva računa, označena kao ista osoba.
 
-Zamijenite `[user]` i `[other]` spominjanjem ili [ID-om](../guides/id.mdx) željenih računa. Botovi se ne mogu povezati.
+Zamijenite `[user]` i `[other]` spominjanjem ili [identifikatorom](../guides/id.mdx) željenih računa. Botovi se ne mogu povezati. Gumbi `/alt` traže isto dopuštenje kao i naredba.
 
-Iz ploče skupine:
+Ako je neki račun skupine već baniran, povezani računi dijele isti ban <PremiumTag />. RaidProtect vam predlaže da „**Baniraj i ostale**“ račune, da „**Ukini ban**“ baniranog računa za sve ili da odlučite „**Kasnije**“.
 
-- „**Poveži člana**“ dodaje račun u skupinu: člana poslužitelja ili Discord ID računa koji nije na poslužitelju.
-- Svaki račun ima svoj izbornik „...“: „**Glavni račun**“ od njega čini račun koji ostaje kad je uključeno [Jedan račun po osobi](#single-account), „**Otvori njegov /alt**“ prikazuje njegovu ploču, a „**Ukloni iz skupine**“ prekida vezu. Uklonjeni račun više se ne tretira kao ista osoba, ali ako je baniran sa skupinom, ostaje baniran.
+### Upravljanje skupinom {#manage-group}
+
+Na ploči skupine „**Poveži člana**“ dodaje račun: člana poslužitelja ili Discord identifikator računa koji nije na poslužitelju. Svaki račun ima i svoj izbornik „...“:
+
+- „**Glavni račun**“ čini ga računom koji ostaje kad je uključeno [Jedan račun po osobi](#single-account).
+- „**Otvori njegov /alt**“ prikazuje njegovu ploču.
+- „**Ukloni iz skupine**“ prekida vezu. Uklonjeni se račun više ne tretira kao ista osoba, ali ako je baniran sa skupinom, ostaje baniran.
 
 Povezane račune člana pronaći ćete i u [moderacijskom prikazu `/modview`](./moderation.mdx#modview), s gumbom „**Upravljaj**“.
 
-:::info
-Naredba `/alt` i njezini gumbi traže dopuštenje **Zabrana članova**.
-:::
-
-## 🛠️ Podešavanje duplih računa {#config}
+## <BotIcon name="Settings" />Postavke duplih računa {#config}
 
 1. Pokrenite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Moderacija**“.
@@ -56,16 +70,17 @@ Naredba `/alt` i njezini gumbi traže dopuštenje **Zabrana članova**.
 
 <Settings start="alts" />
 
-Zaslon se otvara besplatnom postavkom [Jedan račun po osobi](#single-account), a zatim slijede sankcije povezanih računa, označene kao Premium tamo gdje jesu.
+Zaslon se otvara postavkom [Jedan račun po osobi](#single-account), a zatim slijede sankcije povezanih računa.
 
 ### Sankcije povezanih računa <span className="badge-premium">Premium</span> {#modes}
 
-Za svaku sankciju odaberite kako se proširuje na skupinu:
+<SettingsPath to={['Moderacija', 'Dupli računi', 'Sankcije povezanih računa']} />
 
-1. Na zaslonu Dupli računi kliknite „**Uredi**“ pokraj „**Sankcije povezanih računa**“.
-2. U prozoru odaberite način za svaku sankciju.
+<PremiumCard only compact>
 
-Birač „**Postavi sve na…**“ na zaslonu primjenjuje isti način na sve sankcije odjednom.
+Za svaku sankciju odaberite kako se prenosi na skupinu: kliknite „**Izmijeni**“, a zatim odaberite način za svaku. Birač „**Postavi sve na…**“ na zaslonu primjenjuje isti način na sve sankcije odjednom.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Birač „**Postavi sve na…**“ na zaslonu primjenjuje isti način na sve san
 
 ### Skupna sankcija {#group-sanction}
 
-Kad se sankcija proširuje na više računa, u povijesti ([`/sanctions`](./sanctions.mdx#search), `/modview`) pojavljuje se kao **jedna skupna sankcija** (na primjer „**Skupni ban**“) koja navodi dotične račune („**Računi**“) sa stanjem svakog. Svaki račun zadržava svoj redak, označen „Dio je skupne sankcije“. Poništavanje, brisanje ili izmjena (razlog, trajanje) skupne sankcije djeluje na sve račune odjednom. Račun u `/my-sanctions` vidi samo svoj redak.
+Kad se sankcija prenosi na više računa, povijest ([`/sanctions`](./sanctions.mdx#search), `/modview`) prikazuje **jednu skupnu sankciju**, na primjer „**Skupni ban**“. Navodi dotične račune („**Računi**“) sa stanjem svakog.
+
+- Poništavanje, brisanje ili izmjena (razlog, trajanje) skupne sankcije djeluje na sve račune odjednom.
+- Svaki račun zadržava svoj redak, označen „Dio je skupne sankcije“. To je jedini koji vidi u `/my-sanctions`.
 
 ### Sankcija za zaobilaženje {#evasion}
 
-Sankcija za zaobilaženje primjenjuje se na povezani račun uhvaćen u načinu „**Zamka**“: stiže na poslužitelj ili piše na njemu tijekom sankcije svoje skupine.
+<SettingsPath to={['Moderacija', 'Dupli računi', 'Sankcija za zaobilaženje']} />
 
-1. Na zaslonu Dupli računi kliknite „**Uredi**“ pokraj „**Sankcija za zaobilaženje**“.
-2. U prozoru odaberite „**Sankcija**“ i, po potrebi, njezino „**Trajanje**“.
-
-<SettingsModal name="altsEvasion" />
+Primjenjuje se na povezani račun u načinu „**Zamka**“: dolazi na poslužitelj ili piše na njemu tijekom sankcije svoje skupine. Kliknite „**Izmijeni**“, a zatim odaberite „**Sankcija**“ i, po potrebi, njezino „**Trajanje**“:
 
 - „**Ostatak sankcije**“ *(zadano)*: račun dijeli sankciju skupine do njezina kraja, bez sankcije na svoje ime.
 - **Sankcija** (Ban, Izbacivanje, Mute, Jail ili Privremeno isključivanje): postavlja se na njegovo ime, s vlastitim trajanjem, a zatim vrijedi za cijelu skupinu. Mute ili jail vraća se ako račun napusti poslužitelj pa mu se ponovno pridruži. Ostavite trajanje prazno za trajnu sankciju (npr. `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Privremeno isključivanje uvijek traži trajanje, najviše 28 dana. Mute i jail traže da je njihova [uloga](./sanctions.mdx#config) postavljena.
@@ -98,12 +115,9 @@ Privremeno isključivanje uvijek traži trajanje, najviše 28 dana. Mute i jail 
 
 ### Jedan račun po osobi {#single-account}
 
-Uz ovu postavku, besplatnu kao i otkrivanje captchom, po poslužitelju se kreće samo **glavni račun** svake skupine. Ostali računi stavljaju se u **karantenu** s [ulogom jaila](./sanctions.mdx#jail) (sankcija „**Karantena**“ u povijesti). Sami izlaze iz nje ako postanu glavni račun ili ako se uklone iz skupine.
+<SettingsPath to={['Moderacija', 'Dupli računi', 'Jedan račun po osobi']} />
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Moderacija**“.
-3. Kliknite „**Podesi**“ pokraj „**Dupli računi**“.
-4. Kliknite „**Uključi**“ pokraj „**Jedan račun po osobi**“.
+Kliknite „**Uključi**“ da samo **glavni račun** svake skupine koristi poslužitelj. Ostali se računi stavljaju u **karantenu** s [ulogom jaila](./sanctions.mdx#jail) (sankcija „**Karantena**“ u povijesti). Iz nje izlaze sami ako postanu glavni račun ili ako se uklone iz skupine.
 
 :::info
 Ova postavka traži [ulogu jaila](./sanctions.mdx#jail). Ako je nema, prozor vam nudi „**Uključi i postavi jail**“: postavka se uključuje, a sekundarni računi stavljaju se u karantenu čim uloga postoji.
@@ -115,12 +129,14 @@ RaidProtect pamti potječe li veza od vašeg tima ili od bota ([captcha](./captc
 
 ### Upozorenja o duplim računima {#alerts}
 
-Pri captchi, pridošlica vjerojatno povezana s članom vašeg poslužitelja upozorava vaš tim, koji je povezuje ili ne. Veza postavljena automatski ne upozorava. Član kojeg sankcionirate, a za kojeg RaidProtect zna vjerojatne duple račune, također vam se javlja, u potvrdi sankcije ili upozorenjem „**Vjerojatno dvostruki račun: … (sankcionirani član)**“.
+<SettingsPath to={['Moderacija', 'Dupli računi', 'Upozorenja o duplim računima']} />
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Moderacija**“.
-3. Kliknite „**Podesi**“ pokraj „**Dupli računi**“.
-4. U retku „**Upozorenja o duplim računima**“ kliknite „**Pragovi**“ ili „**Kanal i uloga**“. Sažetak retka opisuje svaki prag i imenuje kanal i ulogu.
+Vaš se tim upozorava u dva slučaja:
+
+- **Kod captche**, kad je pridošlica vjerojatno povezana s članom vašeg poslužitelja. Vaš tim odlučuje hoće li povezati. Veza postavljena automatski ne upozorava.
+- **Kod sankcije**, kad RaidProtect zna za vjerojatne dvostruke račune sankcioniranog člana. Prijavljuju se u potvrdi sankcije ili upozorenjem „**Vjerojatno dvostruki račun: … (sankcionirani član)**“.
+
+Kliknite „**Pragovi**“ ili „**Kanal i uloga**“ za postavljanje tih upozorenja. Sažetak u retku opisuje svaki prag i navodi kanal i ulogu.
 
 **Pragovi:**
 
@@ -131,11 +147,27 @@ Pri captchi, pridošlica vjerojatno povezana s članom vašeg poslužitelja upoz
 
 Prag upozorenja ostaje strogo ispod praga automatske veze.
 
-**Kanal i uloga:** odaberite „**Kanal upozorenja**“ (neobavezno: inače kanal [prijava](./reports.md), zatim zapisnici captche, bez spominjanja) i „**Spominjanje**“: ulogu, @everyone ili @here. Kvačice „**Stvori kanal**“ i „**Stvori ulogu**“ dopuštaju RaidProtectu da stvori kanal #upozorenja-dupli-racuni, zatvoren za @everyone, i ulogu „Upozorenja dupli računi“; označena kvačica ima prednost pred odabranim kanalom ili ulogom. Uloga se obavještava pri prvom sumnjivcu, zatim svakih 5 upozorenja ili svaki sat.
+**Kanal i uloga:**
 
-U upozorenju svaki vjerojatni račun ima svoj redak i svoj izbornik „...“: „**Poveži**“ ili „**Zadrži nepovezano**“ za sumnju, „**Odvoji**“ ili „**Zadrži povezano**“ za automatski postavljenu vezu. Jedan odabir zamjenjuje izbornik ishodom i imenom osobe koja je odlučila; upozorenje je riješeno kad su riješeni svi njegovi retci.
+- „**Kanal upozorenja**“: neobavezno. Bez odabranog kanala upozorenja idu u kanal [prijava](./reports.md), zatim u zapisnike captche, bez spominjanja.
+- „**Spominjanje**“: uloga, `@everyone` ili `@here`. Uloga se obavještava pri prvoj sumnji, a zatim svakih 5 upozorenja ili svaki sat.
+- „**Stvori kanal**“ i „**Stvori ulogu**“: RaidProtect izrađuje kanal #upozorenja-dupli-racuni, zatvoren za `@everyone`, i ulogu „Upozorenja duplih računa“. Označena kućica ima prednost pred odabranim kanalom ili ulogom.
+
+**Obrada upozorenja:** svaki vjerojatan račun ima svoj redak i izbornik „...“. Odaberite „**Poveži**“ ili „**Zadrži nepovezano**“ za sumnju, „**Odvoji**“ ili „**Zadrži povezano**“ za automatski postavljenu vezu. Odabir zamjenjuje izbornik ishodom i imenom osobe koja je odlučila; upozorenje je obrađeno kad su obrađeni svi njegovi retci.
 
 ## Često postavljana pitanja {#faq}
+
+### Kako saznati ima li član dupli račun na Discordu?
+
+Uz [captchu](./captcha.md#activity-alts) RaidProtecta vaš tim dobiva obavijest o pridošlici koja je vjerojatno ista osoba kao neki član vašeg poslužitelja. Za prikaz računa već povezanih s članom koristite `/alt` s njegovim spominjanjem ili [identifikatorom](../guides/id.mdx).
+
+### Kako spriječiti banirana člana da se vrati s drugim računom?
+
+Povežite njegove račune naredbom `/alt`. U načinu „**Odmah**“ banirati jedan račun znači banirati i sve ostale, čak i one koji nisu na poslužitelju. Prenošenje sankcija rezervirano je za [Premium](/premium) poslužitelje.
+
+### Kako zabraniti dupli račune na Discord poslužitelju?
+
+Uključite [Jedan račun po osobi](#single-account): samo glavni račun svake skupine zadržava pristup poslužitelju, a ostali se stavljaju u karantenu s ulogom Jail. Postavka djeluje na račune povezane od strane vašeg tima ili captche.
 
 ### Dijele li se dupli računi među poslužiteljima?
 
@@ -143,9 +175,9 @@ Ne. Skupine su specifične za vaš poslužitelj i ništa se ne dijeli s drugim p
 
 ### Koristi li RaidProtect IP adresu za otkrivanje duplih računa? {#ip}
 
-Ne. Nikad ne dohvaćamo IP adresu: bot je ne prima od Discorda, a [Activity captche](./captcha.md#privacy) prolazi kroz Discordov proxy, koji je ne prosljeđuje. Dupli računi povezuje vaš tim pomoću `/alt` ili ih otkriva provjera uređaja, provedena uz pristanak člana. Veza koja se temelji samo na uređaju nikad se ne primjenjuje automatski: predlaže se vašem timu. Više saznajte u našem članku o [captchi i provjeri na Discordu](/hr/learn/captcha-discord#alts).
+Ne. Nikad ne dohvaćamo IP adresu: bot je ne prima od Discorda, a [Activity captche](./captcha.md#privacy) prolazi kroz Discordov proxy, koji je ne prosljeđuje. Dupli računi povezuje vaš tim pomoću `/alt` ili ih otkriva provjera uređaja, provedena uz pristanak člana. Veza koja se temelji samo na uređaju nikad se ne primjenjuje automatski: predlaže se vašem timu. Više saznajte u našem članku o [captchi i provjeri na Discordu](/learn/captcha-discord#alts).
 
-### Što se događa kad ukinem ban jednog računa?
+### Što se događa kad ukinem ban jednom od računa?
 
 Ukidanje sankcije jednog računa ukida je za sve račune skupine.
 

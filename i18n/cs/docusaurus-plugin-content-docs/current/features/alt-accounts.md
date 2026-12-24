@@ -1,54 +1,68 @@
 ---
-title: Duplicitní účty
-description: "Duplicitní účty v RaidProtectu propojují účty jedné osoby na vašem serveru Discord: ban jednoho zabanuje i ostatní, bez možnosti obejít."
+title: "Duplicitní účty na Discordu: odhalení a sankce"
+sidebar_label: Duplicitní účty
+description: "Odhalte duplicitní účty na svém Discord serveru, propojte je příkazem /alt a zabraňte zabanovanému členovi vrátit se s druhým účtem."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Duplicitní účty** umožňují vašemu týmu prohlásit, že několik účtů Discord patří téže osobě. [Sankce](./sanctions.mdx) jednoho se pak rozšíří i na ostatní: zabanovaný člen se už nevrátí s druhým účtem, aby sankci obešel.
+Zabanujete člena svého Discord serveru a on se druhý den vrátí s druhým účtem. **Duplicitní účty** v RaidProtectu umožňují vašemu týmu prohlásit, že několik účtů patří téže osobě. [Sankce](./sanctions.mdx) jednoho se pak rozšíří i na ostatní.
 
 <ExperimentCard title="Identity Update">
 
-Duplicitní účty jsou součástí **Identity Update**, která je ve zkušebním provozu a už je dostupná v betě.
+**Identity Update** je experiment pouze pro servery <PremiumTag />.
 
 </ExperimentCard>
 
-## ❓ Jak to funguje? {#working}
+<InBrief>
 
-- **Jedna skupina na osobu**: skupina sdružuje účty, které váš tým považuje za tutéž osobu. Skupiny patří vašemu serveru: nic se nesdílí s jinými servery.
-- **Sdílené sankce** ([Premium](/cs/premium)): ban, vyhození, mute, jail a timeout se rozšíří na ostatní účty skupiny podle [režimu](#modes), který pro každou sankci zvolíte. Sankce zůstává na jméno zvoleného účtu, ostatní z ní přebírají stav. Nikdy se nerozšíří na účty, které server moderují (administrace, správa serveru, banování, vyhazování nebo časové omezování členů), na vlastníka ani na boty. Bez Premium se účty propojují a prohlížejí, ale žádná sankce se nerozšiřuje: log sankce pak uvede ostatní účty člena.
-- **Společné zrušení**: zrušení sankce u kteréhokoli z účtů ji zruší pro všechny, s Premium i bez něj.
+- <BotIcon name="User" />**K čemu to je:** propojit účty téže osoby, aby se nevyhnula svým sankcím.
+- <BotIcon name="Alert" />**Ve výchozím stavu:** u captchy pravděpodobný duplicitní účet upozorní váš tým; bot sám propojí jen účty s jistotou „**Silné**“.
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Moderace', 'Duplicitní účty']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Jak duplicitní účty fungují? {#working}
+
+**Skupina** sdružuje účty, které váš tým považuje za jednu osobu. Skupiny jsou jen pro váš server: nic se nesdílí s jinými servery. Účet se do skupiny dostane dvěma způsoby:
+
+- **Vaším týmem** příkazem [`/alt`](#alt).
+- **Captchou**: [Activity captchy](./captcha.md#activity-alts) může sama propojit dva účty, u nichž je si jistá, že jde o tutéž osobu, nebo [upozornit váš tým](#alerts) na pravděpodobné propojení. Opírá se o zařízení, [nikdy o IP adresu](#ip).
+
+Jakmile jsou účty propojeny:
+
+- **Sdílené sankce** <PremiumTag />: ban, vyhození, mute, jail a timeout se rozšíří na ostatní účty skupiny podle [režimu](#modes), který zvolíte pro každou sankci. Sankce zůstane na jméno cílového účtu, ostatní z ní převezmou stav. Rozšiřují se i timeouty a mute udělené AutoModem Discordu.
+- **Společné zrušení**: zrušení sankce kteréhokoli z účtů ji zruší pro všechny.
 - **Skupinové vyhledávání**: [vyhledání sankcí](./sanctions.mdx#search) účtu zobrazí i sankce ostatních účtů skupiny.
-- **AutoMod Discordu**: timeouty a mute uložené AutoModem Discordu se rozšíří i na propojené účty.
-- **Odhalení captchou**: [Activity captchy](./captcha.md#activity-alts) dokáže sama propojit dva účty, u kterých si je jistá, že jde o tutéž osobu, nebo [upozornit váš tým](#alerts) na pravděpodobné propojení. Opírá se o zařízení, [nikdy o IP adresu](#ip).
 - **Logy**: propojení, odebrání a změny hlavního účtu se zapisují do [moderátorských logů](./moderation.mdx#logs). Log sankce uvádí propojené účty s jejich uživatelským jménem a ve formátu embedu obsahuje tlačítko „**Propojené účty**“, které otevře panel `/alt` sankcionovaného člena.
 
-**Limity:** žádné pro počet účtů ve skupině ani pro počet skupin. Sankce se rozšíří najednou na **10 propojených účtů**: další jsou sankcionovány při své další zprávě nebo při příchodu a tlačítko pod sankcí je sankcionuje hned.
+Sankce se **nikdy** nerozšíří na účty, které server moderují (správa, správa serveru, banování, vyhazování nebo vyloučení členů), na vlastníka ani na boty.
 
-## 🔗 Propojení účtů pomocí /alt {#alt}
+**Limity:** počet účtů ve skupině ani počet skupin není omezen. Sankce se rozšíří na **10 propojených účtů** najednou: další jsou sankcionovány při své příští zprávě nebo příchodu a tlačítko pod sankcí je sankcionuje hned.
 
-Použijte příkaz: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Propojení účtů příkazem /alt {#alt}
 
-- Bez parametru: zobrazí seznam skupin propojených účtů serveru. Tlačítko „**Propojit účty**“ v něm propojí dva členy serveru, nebo dva chybějící účty podle jejich identifikátorů.
-- S `[user]`: zobrazí skupinu tohoto účtu, nebo samotný účet, pokud není propojen s žádným jiným. Každý účet je zde uveden se svým stavem (zabanován na serveru, na serveru, není na serveru, v karanténě), hlavní účet jako první.
-- S `[user]` a `[other]`: přímo propojí oba účty, prohlášené za tutéž osobu.
+<Command name="/alt [user] [other]" />
 
-Pokud je některý z účtů skupiny už zabanován ([Premium](/cs/premium)), propojené účty sdílejí jeden ban: RaidProtect vám nabídne „**Zabanovat také**“ ostatní účty, „**Zrušit ban**“ zabanovaného účtu pro všechny, nebo rozhodnout „**Později**“.
+- **Bez volby** příkaz zobrazí seznam skupin propojených účtů serveru. Tlačítko „**Propojit účty**“ tam propojí dva členy serveru, nebo dva účty, které na serveru nejsou, podle jejich identifikátorů.
+- **S `[user]`** zobrazí skupinu tohoto účtu, nebo tento účet samotný, pokud není s žádným jiným propojen. Každý účet je tam uveden se svým stavem (zabanovaný na serveru, na serveru, ne na serveru, v karanténě), hlavní účet jako první.
+- **S `[user]` a `[other]`** propojí oba účty přímo, prohlášené za tutéž osobu.
 
-Nahraďte `[user]` a `[other]` zmínkou nebo [identifikátorem](../guides/id.mdx) požadovaných účtů. Boty propojit nelze.
+Místo `[user]` a `[other]` zadejte zmínku nebo [identifikátor](../guides/id.mdx) požadovaných účtů. Boty propojit nelze. Tlačítka `/alt` vyžadují stejné oprávnění jako příkaz.
 
-Z panelu skupiny:
+Pokud je některý účet skupiny už zabanovaný, propojené účty sdílejí jeden ban <PremiumTag />. RaidProtect vám nabídne „**Zabanovat také**“ ostatní účty, „**Zrušit ban**“ zabanovaného účtu pro všechny, nebo rozhodnout „**Později**“.
 
-- „**Propojit člena**“ přidá do skupiny účet: člena serveru nebo identifikátor Discordu účtu, který na serveru není.
-- Každý účet má své menu „...“: „**Hlavní účet**“ z něj udělá účet, který zůstane, když je zapnuto [Jeden účet na osobu](#single-account), „**Otevřít jeho /alt**“ zobrazí jeho panel a „**Odebrat ze skupiny**“ zruší propojení. Odebraný účet se už nepovažuje za tutéž osobu, ale pokud byl zabanován spolu se skupinou, zůstává zabanovaný.
+### Správa skupiny {#manage-group}
+
+V panelu skupiny „**Propojit člena**“ přidá účet: člena serveru, nebo identifikátor Discordu účtu, který na serveru není. Každý účet má také menu „...“:
+
+- „**Hlavní účet**“ z něj udělá účet, který zůstane, když je zapnutý [Jeden účet na osobu](#single-account).
+- „**Otevřít jeho /alt**“ zobrazí jeho panel.
+- „**Odebrat ze skupiny**“ přeruší propojení. Odebraný účet se už nepovažuje za tutéž osobu, ale pokud byl zabanován se skupinou, zůstane zabanovaný.
 
 Propojené účty člena najdete také v [moderátorském náhledu `/modview`](./moderation.mdx#modview) s tlačítkem „**Spravovat**“.
 
-:::info
-Příkaz `/alt` a jeho tlačítka vyžadují oprávnění **Zabanovat členy**.
-:::
-
-## 🛠️ Nastavení duplicitních účtů {#config}
+## <BotIcon name="Settings" />Nastavení duplicitních účtů {#config}
 
 1. Spusťte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Moderace**“.
@@ -56,16 +70,17 @@ Příkaz `/alt` a jeho tlačítka vyžadují oprávnění **Zabanovat členy**.
 
 <Settings start="alts" />
 
-Obrazovka se otevře u bezplatného nastavení [Jeden účet na osobu](#single-account), poté následují sankce propojených účtů, označené Premium tam, kde jím jsou.
+Obrazovka se otevře nastavením [Jeden účet na osobu](#single-account), poté následují sankce propojených účtů.
 
 ### Sankce propojených účtů <span className="badge-premium">Premium</span> {#modes}
 
-U každé sankce zvolte, jak se rozšíří na skupinu:
+<SettingsPath to={['Moderace', 'Duplicitní účty', 'Sankce propojených účtů']} />
 
-1. Na obrazovce Duplicitní účty klikněte na „**Upravit**“ vedle položky „**Sankce propojených účtů**“.
-2. V okně vyberte režim pro každou sankci.
+<PremiumCard only compact>
 
-Výběr „**Nastavit vše na…**“ na obrazovce použije stejný režim pro všechny sankce najednou.
+U každé sankce zvolte, jak se rozšíří na skupinu: klikněte na „**Upravit**“ a zvolte režim pro každou z nich. Výběr „**Nastavit vše na…**“ na obrazovce použije stejný režim na všechny sankce najednou.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Výběr „**Nastavit vše na…**“ na obrazovce použije stejný režim pro v
 
 ### Skupinová sankce {#group-sanction}
 
-Když se sankce rozšíří na několik účtů, objeví se v historii ([`/sanctions`](./sanctions.mdx#search), `/modview`) jako **jediná skupinová sankce** (například „**Skupinový ban**“), která uvádí dotčené účty („**Účty**“) se stavem každého z nich. Každý účet si ponechává vlastní řádek, označený „Součást skupinové sankce“. Zrušení, smazání nebo úprava (důvod, délka) skupinové sankce působí na všechny účty najednou. Účet vidí v `/my-sanctions` jen svůj vlastní řádek.
+Když se sankce rozšíří na více účtů, historie ([`/sanctions`](./sanctions.mdx#search), `/modview`) zobrazí **jedinou skupinovou sankci**, například „**Skupinový ban**“. Uvádí dotčené účty („**Účty**“) se stavem každého z nich.
+
+- Zrušení, smazání nebo úprava (důvod, délka) skupinové sankce působí na všechny účty najednou.
+- Každý účet si ponechá svůj vlastní řádek, označený „Součást skupinové sankce“. Jen ten vidí v `/my-sanctions`.
 
 ### Sankce za obcházení {#evasion}
 
-Sankce za obcházení se uplatní na propojený účet zachycený v režimu „**Past**“: přijde na server nebo na něm napíše během sankce své skupiny.
+<SettingsPath to={['Moderace', 'Duplicitní účty', 'Sankce za obcházení']} />
 
-1. Na obrazovce Duplicitní účty klikněte na „**Upravit**“ vedle položky „**Sankce za obcházení**“.
-2. V okně vyberte „**Sankce**“ a podle potřeby její „**Doba**“.
-
-<SettingsModal name="altsEvasion" />
+Uplatní se na propojený účet v režimu „**Past**“: přijde na server nebo na něm píše během sankce své skupiny. Klikněte na „**Upravit**“, poté zvolte „**Sankce**“ a podle potřeby její „**Délku**“:
 
 - „**Zbytek sankce**“ *(výchozí)*: účet sdílí sankci skupiny až do jejího konce, bez sankce na své jméno.
 - **Sankce** (Ban, Vyhození, Mute, Jail nebo Timeout): uloží se na jeho jméno, s vlastní délkou, a poté platí pro celou skupinu. Mute nebo jail se vrátí, pokud účet server opustí a znovu se připojí. Nechte délku prázdnou pro trvalou sankci (např.: `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Timeout vždy vyžaduje délku, nejvýše 28 dní. Mute a jail vyžadují, aby byla nastavena jejich [role](./sanctions.mdx#config).
@@ -98,12 +115,9 @@ Timeout vždy vyžaduje délku, nejvýše 28 dní. Mute a jail vyžadují, aby
 
 ### Jeden účet na osobu {#single-account}
 
-S tímto nastavením, bezplatným stejně jako odhalování captchou, se po serveru pohybuje jen **hlavní účet** každé skupiny. Ostatní účty jsou dány do **karantény** s [rolí jailu](./sanctions.mdx#jail) (sankce „**Karanténa**“ v historii). Samy z ní vyjdou, pokud se stanou hlavním účtem nebo jsou odebrány ze skupiny.
+<SettingsPath to={['Moderace', 'Duplicitní účty', 'Jeden účet na osobu']} />
 
-1. Spusťte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle položky „**Duplicitní účty**“.
-4. Klikněte na „**Zapnout**“ vedle položky „**Jeden účet na osobu**“.
+Klikněte na „**Zapnout**“, aby se na serveru pohyboval jen **hlavní účet** každé skupiny. Ostatní účty se dají do **karantény** s [rolí jailu](./sanctions.mdx#jail) (sankce „**Karanténa**“ v historii). Vyjdou z ní samy, pokud se stanou hlavním účtem nebo budou ze skupiny odebrány.
 
 :::info
 Toto nastavení vyžaduje [roli Jail](./sanctions.mdx#jail). Pokud žádná není, okno vám nabídne „**Zapnout a nastavit jail**“: nastavení se zapne a vedlejší účty jsou dány do karantény, jakmile role existuje.
@@ -115,12 +129,14 @@ RaidProtect si pamatuje, zda propojení pochází od vašeho týmu, nebo od bota
 
 ### Upozornění na duplicitní účty {#alerts}
 
-U captchy příchozí, který je pravděpodobně propojen s členem vašeho serveru, upozorní váš tým, který propojí, nebo ne. Propojení vytvořené automaticky neupozorňuje. Také člen, kterého sankcionujete a u kterého RaidProtect zná pravděpodobné duplicitní účty, je vám oznámen, v potvrzení sankce nebo upozorněním „**Pravděpodobný dvojitý účet: … (sankcionovaný člen)**“.
+<SettingsPath to={['Moderace', 'Duplicitní účty', 'Upozornění na duplicitní účty']} />
 
-1. Spusťte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle položky „**Duplicitní účty**“.
-4. Na řádku „**Upozornění na duplicitní účty**“ klikněte na „**Prahy**“ nebo „**Kanál a role**“. Souhrn řádku popisuje každý práh a uvádí kanál a roli.
+Váš tým je upozorněn ve dvou případech:
+
+- **U captchy**, když je příchozí pravděpodobně spojen s členem vašeho serveru. Váš tým rozhodne, zda propojit. Propojení uplatněné automaticky neupozorní.
+- **U sankce**, když RaidProtect zná pravděpodobné duplicitní účty sankcionovaného člena. Upozorní vás na ně potvrzení sankce, nebo upozornění „**Pravděpodobný duplicitní účet: … (sankcionovaný člen)**“.
+
+Klikněte na „**Prahy**“ nebo „**Kanál a role**“ a tato upozornění nastavte. Souhrn řádku popisuje každý práh a uvádí kanál a roli.
 
 **Prahy:**
 
@@ -131,25 +147,41 @@ U captchy příchozí, který je pravděpodobně propojen s členem vašeho se
 
 Práh upozornění zůstává přísně pod prahem automatického propojení.
 
-**Kanál a role:** vyberte „**Kanál upozornění**“ (volitelné: jinak kanál [nahlášení](./reports.md), poté logy captchy, bez zmínky) a „**Zmínka**“: role, @everyone nebo @here. Zaškrtávací pole „**Vytvořit kanál**“ a „**Vytvořit roli**“ nechají RaidProtect vytvořit kanál #upozorneni-duplicitni-ucty, zavřený pro @everyone, a roli „Upozornění duplicitní účty“; zaškrtnuté pole má přednost před vybraným kanálem nebo rolí. Role je upozorněna při prvním podezření, poté každých 5 upozornění nebo každou hodinu.
+**Kanál a role:**
 
-V upozornění má každý pravděpodobný účet svůj řádek a své menu „...“: „**Propojit**“ nebo „**Ponechat nepropojené**“ pro pochybnost, „**Odpojit**“ nebo „**Ponechat propojené**“ pro propojení vytvořené automaticky. Volba nahradí menu výsledkem a jménem toho, kdo rozhodl; upozornění je vyřízeno, když jsou vyřízeny všechny jeho řádky.
+- „**Kanál pro upozornění**“: volitelný. Bez vybraného kanálu jdou upozornění do kanálu [nahlášení](./reports.md), poté do logů captchy, bez zmínky.
+- „**Zmínka**“: role, `@everyone` nebo `@here`. Role je upozorněna při prvním podezření, poté každých 5 upozornění nebo každou hodinu.
+- „**Vytvořit kanál**“ a „**Vytvořit roli**“: RaidProtect vytvoří kanál #upozorneni-duplicitni-ucty, zavřený pro `@everyone`, a roli „Upozornění duplicitní účty“. Zaškrtnuté pole má přednost před vybraným kanálem nebo rolí.
+
+**Vyřízení upozornění:** každý pravděpodobný účet má svůj řádek a menu „...“. U pochybnosti zvolte „**Propojit**“ nebo „**Ponechat nepropojené**“, u propojení uplatněného automaticky „**Odpojit**“ nebo „**Ponechat propojené**“. Volba nahradí menu výsledkem a jménem toho, kdo rozhodl; upozornění je vyřízeno, když jsou vyřízeny všechny jeho řádky.
 
 ## Časté dotazy {#faq}
+
+### Jak poznat, že má člen na Discordu duplicitní účet?
+
+U [captchy](./captcha.md#activity-alts) RaidProtectu je příchozí, který pravděpodobně patří téže osobě jako člen vašeho serveru, nahlášen vašemu týmu. Chcete-li vidět účty už propojené s členem, použijte `/alt` s jeho zmínkou nebo [identifikátorem](../guides/id.mdx).
+
+### Jak zabránit zabanovanému členovi, aby se vrátil s jiným účtem?
+
+Propojte jeho účty příkazem `/alt`. V režimu „**Okamžitě**“ zabanování jednoho zabanuje i všechny ostatní, i ty, které na serveru nejsou. Rozšiřování sankcí je vyhrazeno serverům [Premium](/premium).
+
+### Jak zakázat duplicitní účty na Discord serveru?
+
+Zapněte [Jeden účet na osobu](#single-account): přístup na server si ponechá jen hlavní účet každé skupiny, ostatní se dají do karantény s rolí Jail. Nastavení působí na účty propojené vaším týmem nebo captchou.
 
 ### Sdílejí se duplicitní účty mezi servery?
 
 Ne. Skupiny patří vašemu serveru a nic se nesdílí s jinými servery.
 
-### Používá RaidProtect k odhalování duplicitních účtů IP adresu? {#ip}
+### Používá RaidProtect k odhalení duplicitních účtů IP adresu? {#ip}
 
-Ne. IP adresu nikdy nezískáváme: bot ji od Discordu nedostává a [Activity captchy](./captcha.md#privacy) prochází přes proxy Discordu, která ji nepředává. Duplicitní účty propojuje váš tým pomocí `/alt` nebo je odhalí kontrola zařízení, provedená se souhlasem člena. Propojení, které se opírá jen o zařízení, se nikdy nepoužije automaticky: navrhne se vašemu týmu. Více se dozvíte v našem článku o [ověřování pomocí captchy na Discordu](/cs/learn/captcha-discord#alts).
+Ne. IP adresu nikdy nezískáváme: bot ji od Discordu nedostává a [Activity captchy](./captcha.md#privacy) prochází přes proxy Discordu, která ji nepředává. Duplicitní účty propojuje váš tým pomocí `/alt` nebo je odhalí kontrola zařízení, provedená se souhlasem člena. Propojení, které se opírá jen o zařízení, se nikdy nepoužije automaticky: navrhne se vašemu týmu. Více se dozvíte v našem článku o [ověřování pomocí captchy na Discordu](/learn/captcha-discord#alts).
 
-### Co se stane, když zruším ban jednoho z účtů?
+### Co se stane, když zruším sankci jednoho z účtů?
 
 Zrušení sankce jednoho z účtů ji zruší pro všechny účty skupiny.
 
-### Mohu propojit účet, který není na mém serveru?
+### Mohu propojit účet, který na mém serveru není?
 
 Ano. V panelu `/alt` klikněte na „**Propojit člena**“ a zadejte jeho identifikátor Discordu.
 

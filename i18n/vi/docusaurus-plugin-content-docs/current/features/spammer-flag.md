@@ -1,33 +1,44 @@
 ---
-title: Tài khoản bị Discord gắn cờ
-description: "RaidProtect xử phạt các tài khoản mà Discord gắn cờ là kẻ spam hoặc có hoạt động tin nhắn riêng bất thường: cách ly, đuổi hoặc cấm, ngay khi tài khoản vào máy chủ."
+title: "Tài khoản spam Discord: chặn ngay khi vào máy chủ"
+sidebar_label: Tài khoản bị Discord gắn cờ
+description: "Cách ly, đuổi hoặc cấm các tài khoản Discord gắn cờ là kẻ spam, ngay khi chúng vào máy chủ Discord của bạn."
 ---
 
-Discord gắn cờ một số tài khoản là kẻ spam, nhưng vẫn để chúng vào các máy chủ. Tính năng **Tài khoản bị Discord gắn cờ** của RaidProtect, dành riêng cho các máy chủ [Premium](/vi/premium), áp dụng một hình phạt cho các tài khoản này: khi chúng vào máy chủ, và ngay khi một thành viên đang có mặt bị gắn cờ.
+Discord gắn cờ một số tài khoản là kẻ spam, nhưng vẫn để chúng vào máy chủ. Với tính năng **Tài khoản bị Discord gắn cờ**, RaidProtect áp dụng hình phạt cho các tài khoản này: khi chúng vừa vào, và ngay khi một thành viên đang có mặt bị gắn cờ.
 
 <PremiumCard only />
 
-## ❓ Cách hoạt động {#working}
+<InBrief>
 
-RaidProtect đọc các cờ mà Discord để lộ, không cần thêm yêu cầu nào. Có hai loại cờ, mỗi loại có hình phạt riêng:
+- <BotIcon name="Warning" />**Công dụng:** loại bỏ các tài khoản spam mà Discord đã biết trước khi chúng làm phiền thành viên của bạn.
+- <BotIcon name="Sanctions" />**Mặc định:** khi tính năng được bật, tài khoản bị gắn cờ sẽ bị cách ly.
+- <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Thành viên mới', 'Tài khoản bị Discord gắn cờ']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />RaidProtect nhận biết tài khoản bị gắn cờ thế nào? {#working}
+
+Chính Discord đặt cờ lên các tài khoản này. RaidProtect đọc các cờ mà Discord để lộ ra, không cần yêu cầu thêm. Có hai loại cờ, và bạn chọn một hình phạt cho mỗi loại:
 
 | Cờ | Ý nghĩa | Thời lượng |
 |---|---|---|
 | “**Tài khoản bị gắn cờ là kẻ spam**” | Discord ẩn tin nhắn của tài khoản sau một cảnh báo. | Cờ tồn tại cho đến khi Discord gỡ nó. |
 | “**Hoạt động tin nhắn riêng bất thường**” | Tài khoản gửi tin nhắn riêng hàng loạt. | Discord tự gỡ, thường sau vài giờ. |
 
-:::info Chỉ có ở bản beta
-Cờ “**Hoạt động tin nhắn riêng bất thường**” chỉ có trên phiên bản beta của RaidProtect.
-:::
+<ExperimentCard title="Hoạt động tin nhắn riêng bất thường">
 
-## 🛠️ Cấu hình {#config}
+Cờ này là một tính năng thử nghiệm, chỉ có trên phiên bản beta của RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Cấu hình hình phạt {#config}
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Người mới vào**”.
+2. Mở thẻ “**Thành viên mới**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Tài khoản bị Discord gắn cờ**”.
 4. Bật tính năng, rồi chọn hình phạt cho từng cờ.
 
-Xử lý các tài khoản bị gắn cờ dành riêng cho máy chủ Premium: không có Premium, màn hình vẫn xem được nhưng không có hình phạt nào được áp dụng.
+Khi không có Premium, màn hình vẫn xem được nhưng không có hình phạt nào được áp dụng.
 
 ### Các hình phạt {#actions}
 
@@ -49,9 +60,29 @@ Các hình phạt xuất hiện trong [`/sanctions`](./sanctions.mdx#search) v�
 - các **bot**;
 - **đội ngũ**: các thành viên có quyền “**Quản lý máy chủ**” hoặc “**Quản lý tin nhắn**” (quản trị viên cũng được bao gồm).
 
-Vai trò của RaidProtect phải nằm **trên** vai trò cao nhất của thành viên, và RaidProtect phải có quyền tương ứng (“**Quản lý vai trò**”, “**Đuổi thành viên**” hoặc “**Cấm thành viên**”). Nếu không, hình phạt không được áp dụng.
+### Quyền cần thiết {#permissions}
+
+Vai trò của RaidProtect phải nằm **trên** vai trò cao nhất của thành viên, và RaidProtect phải có quyền tương ứng với hình phạt. Nếu không, hình phạt không được áp dụng.
+
+| Hình phạt | Quyền của RaidProtect |
+|---|---|
+| Cách ly | “**Quản lý vai trò**” |
+| Đuổi | “**Đuổi thành viên**” |
+| Cấm | “**Cấm thành viên**” |
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao để chặn tài khoản spam trên Discord?
+
+Với máy chủ [Premium](/premium), bật “**Tài khoản bị Discord gắn cờ**” trong thẻ “**Thành viên mới**” của `/settings`, rồi chọn cách ly, đuổi hoặc cấm. Hình phạt áp dụng ngay khi tài khoản vào. Với thành viên spam mà Discord không gắn cờ, hãy dùng [chống spam](./anti-spam.mdx).
+
+### Vì sao Discord gắn cờ một tài khoản là kẻ spam?
+
+Đó là quyết định của Discord, không phải của RaidProtect. Tin nhắn của tài khoản bị gắn cờ spam bị ẩn sau một cảnh báo. Cờ “**Hoạt động tin nhắn riêng bất thường**” nhắm vào các tài khoản gửi tin nhắn riêng hàng loạt.
+
+### RaidProtect có gỡ được cờ spam không?
+
+Không, chỉ Discord gỡ được. RaidProtect sẽ gỡ cách ly khi cờ biến mất.
 
 ### Vì sao một thành viên bị gắn cờ không bị xử phạt?
 

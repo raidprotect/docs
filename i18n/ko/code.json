@@ -9220,7 +9220,7 @@
     "message": "멘션할 역할"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "허용 도메인으로 가는 링크를 뺀, 링크가 든 메시지를 차단해요. 선택기의 GIF도 링크로 취급해요. GIF를 통과시키려면 `tenor.com`을 허용하세요."
+    "message": "허용 도메인과 체크한 GIF 사이트로 가는 링크를 뺀, 링크가 든 메시지를 차단해요."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "허용 도메인으로 가는 링크를 뺀, 링크가 든 모든 메시지를 Discord가 거부해요. 메시지의 「링크」 규칙이에요."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1주"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2주"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4주"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1개월"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2개월"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3개월"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6개월"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1년"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6시간"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3일"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "단계 3개"
+  },
+  "mockup.v2.policies.name": {
+    "message": "관리 정책"
+  },
+  "mockup.v2.policies.description": {
+    "message": "멤버의 제재가 쌓이면 RaidProtect가 취하는 조치예요."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "누적 제재"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "운영진, RaidProtect, AutoMod의 제재가 집계돼요. 단계가 적용한 제재는 집계되지 않아요."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "집계 기간"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "이 기간이 지난 제재는 집계되지 않아요. 해제된 제재도 마찬가지예요."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "단계"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "단계는 멤버가 해당 제재 횟수에 도달했을 때 한 번만 적용돼요. 그 이후는 다음 단계가 맡아요."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtect가 제안한 단계예요. 수정하거나 삭제할 수 있어요. 누적 제재가 꺼져 있는 동안은 적용되지 않아요."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "단계 추가"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "단계 수정 또는 삭제"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "집계 기간 동안 멤버의 제재 횟수가 이 수에 도달하면 RaidProtect가 이 단계의 제재를 한 번 적용해요. 여러 단계에 동시에 도달하면 가장 무거운 단계만 적용돼요."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "집계할 제재 유형이에요. 운영진, RaidProtect, AutoMod가 부과한 제재가 대상이에요."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "단계에 도달하려면 멤버가 이 제재를 몇 번 받아야 하는지예요."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "단계에 도달했을 때 RaidProtect가 적용하는 제재와, 기간이 있다면 그 기간이에요."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "이 기간 동안 받은 제재만 집계돼요."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "서버 설정 사용 (1개월)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "1시간까지예요. 더 길면 타임아웃도 음소거로 집계돼요."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "그리고 1시간을 넘는 타임아웃도 포함돼요. 음소거 역할로 처리돼요."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "저장"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "단계 수정"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "집계할 제재"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "제재 횟수"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "적용할 제재"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "제재 지속 시간"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "삭제"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "1시간을 넘으면 음소거 역할로 처리돼요"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "허용할 GIF·이미지 사이트"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discord에서 고른 GIF는 이 사이트 중 하나로 가는 링크예요. 체크를 해제하면 차단돼요."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "없음: GIF를 차단해요"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "초대 링크가 닫히고 같은 무리로 들어온 계정이 추방돼요. 비활성화하려면 다음 명령어를 사용하세요"
+  },
+  "featureCard.experiment": {
+    "message": "실험 중"
+  },
+  "featureCard.cta": {
+    "message": "기능 보기"
+  },
+  "faq.expandAll": {
+    "message": "모두 펼치기"
+  },
+  "command.permission": {
+    "message": "필요한 권한:"
+  },
+  "command.open": {
+    "message": "클릭해서 자세히 보기"
+  },
+  "sanctionColors.permanent": {
+    "message": "영구"
+  },
+  "sanctionColors.temporary": {
+    "message": "임시"
+  },
+  "sanctionColors.oneOff": {
+    "message": "일회성"
+  },
+  "sanctionColors.lifted": {
+    "message": "해제된 제재"
+  },
+  "sanctionColors.mass": {
+    "message": "대량 조치"
+  },
+  "inBrief.title": {
+    "message": "요약"
+  },
+  "mockup.v2.native.description": {
+    "message": "Discord가 메시지를 보내기 전에 직접 적용하는 필터 세 가지를 RaidProtect에서 설정해요. Discord는 서버마다 각각 하나씩만 유지해요."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "**{server.name}**에 오신 것을 환영해요, {user.mention}님! 🎉"
   }
 }

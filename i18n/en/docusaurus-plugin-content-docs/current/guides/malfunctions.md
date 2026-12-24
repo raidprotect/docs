@@ -1,72 +1,73 @@
 ---
-title: Malfunctions
-description: "Having an issue with RaidProtect? Find fixes for the most common malfunctions here to get your bot back on track."
+title: "RaidProtect is not working: what should I do?"
+sidebar_label: Troubleshooting
+description: "Command error, anti-spam not reacting, captcha bypassed: solutions to the most common RaidProtect problems on Discord."
 ---
 
-Having a problem with RaidProtect? The solution is probably here.
+RaidProtect shows an error, does not sanction a spammer or lets members in without a captcha? This page gathers the most common problems on a Discord server, and how to solve them.
 
-Sometimes, things don't work as expected. Here are the **most common issues** you may encounter, and how to resolve them.
+First check two things, useful in most of the cases below:
+- RaidProtect has the **Administrator** permission;
+- its role is placed at the level of the administrators' role. The [**"Hierarchy"**](../setup.md#hierarchy) screen of `/settings` lists the roles placed above it.
 
-If this page does not provide an answer to a problem you are experiencing, [**feel free to contact our support team**](https://raidprotect.bot/discord) who will be happy to help you!
+If your problem is not on this page, or if the solution is not enough, [contact our support](https://raidprotect.bot/discord).
 
 ## The bot displays an error when I run a command {#commands}
 
-If the command does not execute successfully, **RaidProtect may display an error** instead of the expected result. In most cases, an indication is given in the message, but it may be a more generic message. Here is how to resolve this issue in most cases.
+The error message often says what is wrong, but it can also be more general. Try in this order:
 
-- **Do what is indicated.** Some errors clearly explain the problem. If the bot asks you to do something, do it.
+1. **Follow what it says.** If the bot asks you to do something, do it.
+2. **Check the command's parameters.** Look at the [list of commands](../commands.mdx) to see how to write it. The square brackets (`[]`) are not to be typed.
+3. **Check the bot's permissions**: the **Administrator** permission, and a role at the level of the administrators' role.
+4. **Try the command again.** The problem may be temporary.
 
-- **Check the command parameters.** The command may simply be written incorrectly; check the help to see how to use it. Don't forget that brackets ([]) should not be included.
-
-- **Check the bot's permissions.** It must have the **Administrator** permission and be at the administrator level in the role hierarchy.
-
-- **Retry the command.** Sometimes, the problem resolves itself for no apparent reason.
-
-If you continue to get an error despite following these tips, [contact our support](https://raidprotect.bot/discord) so we can help you.
+The error persists? [Contact our support](https://raidprotect.bot/discord).
 
 ## The bot's logs channel was not created automatically {#logs}
 
-To notify you of the actions it takes, RaidProtect needs a logs channel. This channel is created automatically when the bot joins for the first time, but sometimes no channel is created. Here is how to fix this issue.
+RaidProtect tells you about its actions in a logs channel. It creates it when it joins your server for the first time. If the channel does not exist:
 
-- **Make sure the bot has Administrator permissions.** For the bot to work properly, you need to give it the Administrator permission. If this is not done, go to the role settings and grant this permission to the RaidProtect role. Then you just need to manually initialize the bot for everything to work (see below)!
+1. **Give the bot the Administrator permission.** Open your server's role settings and grant it to the RaidProtect role.
+2. **Run the installation again** with the [`/setup` command](../setup.md#install): the logs channel is created with it.
+3. **Choose a channel yourself** if nothing works: <SettingsPath to={['Utilities', 'RaidProtect logs']} />, "**Configure**" button.
 
-- **Check that the bot is properly initialized.** This is normally done automatically, but you can force this initialization with the [`/setup` command](../setup.md#install). The logs channel should be created automatically.
-
-- **Manually set a channel.** If nothing works, don't panic, you can manually choose the channel the bot will use for logs! Run the [`/settings` command](../setup.md#settings), open the "**Utilities**" tab then click "**Configure**" next to "**RaidProtect logs**". You can choose a general channel there, and if you wish a channel dedicated to moderation and another one to the captcha: left empty, these two fall back to the general channel.
+On this screen, you choose a general channel and, if you wish, a channel for moderation and another for the captcha. Left empty, those two use the general channel.
 
 ## A user spammed, but the bot did not sanction them {#anti-spam}
 
-The [anti-spam](../features/anti-spam.mdx) is one of RaidProtect's main features, and it can be frustrating if it doesn't work. But rest assured, most of the time, it's nothing serious.
+Start with a simulation. In the "**Messages**" screen of the [anti-spam](../features/anti-spam.mdx), click "**Simulate**". For a given member, channel and spam type, RaidProtect tells you whether the anti-spam would trigger, and if not why (module off, channel or role ignored, member above the bot...). The [`/feedback` command](../features/utilities.mdx#feedback) also offers this diagnosis when you report an anti-spam bug.
 
-- **If the anti-spam asks to stop spamming**, but does not sanction, this is likely due to a lack of permissions. Remember, the bot must have the Administrator permission and must be at the administrator level in the role hierarchy. The ["**Hierarchy**"](../setup.md#hierarchy) screen of `/settings` lists the roles placed above it.
+Here are the possible causes:
 
-- **Check the anti-spam configuration.** It sounds silly, but some people forget that they have ignored a channel. A channel whose name contains "spam" is also always ignored.
+- **The bot asks to stop the spam, but does not sanction.** It is probably missing a permission: it must be Administrator, with a role at the level of the administrators' role. The [**"Hierarchy"**](../setup.md#hierarchy) screen of `/settings` lists the roles placed above it.
+- **The channel is ignored.** Check the ignored channels in the anti-spam setup. A channel whose name contains "spam" is also ignored, as long as the "**Ignore 'spam' channels**" switch is [on](../features/anti-spam.mdx#ignore).
+- **The spammer is part of the staff.** Members who have Administrator, Manage Server or Manage Messages are ignored as long as you have not ignored any role or member yourself. If you test the anti-spam on your own server, it may therefore not detect you.
+- **The spam is too short.** The anti-spam reacts to a volume of messages, not to a single message.
+- **The sanction is disabled.** Check the one for the [trigger](../features/anti-spam.mdx#triggers) concerned.
 
-- **Run a simulation.** In the "**Messages**" screen of the anti-spam, the "**Simulate**" button tells you, for a given member, channel and spam type, whether the anti-spam would trigger and if not why (module off, channel or role ignored, member above the bot...). The [`/feedback` command](../features/utilities.mdx#feedback) also offers this diagnosis when you report an anti-spam bug.
-
-- **Check the spammer's permissions.** Staff members (Administrator, Manage Server, Manage Messages) are ignored as long as you have not ignored any role or member yourself. If you are testing the anti-spam on your own server, it may therefore not detect you.
-
-- **Is the spam long enough?** The anti-spam reacts to a volume of messages, not to a single message. Don't be too hasty, and check that the sanction of the [trigger](../features/anti-spam.mdx#triggers) concerned is not disabled.
-
-If despite all this, spam is still not detected, [contact us on our support server](https://raidprotect.bot/discord) with a **screenshot of the problem**.
+If a spam is still not detected, [contact us on our support server](https://raidprotect.bot/discord) with a **screenshot of the problem**.
 
 ## Users have access to the server without passing the captcha {#captcha}
 
-This problem is relatively common, but depends on **your server's configuration**. Let's see how to fix it.
+The cause is most often in **your server's setup**:
 
-- **Do you have an automatic role?** If you have configured a bot (other than RaidProtect) to assign a role to new arrivals on your server, this can interfere with the captcha. Replace it with [RaidProtect's auto roles](../features/onboarding.md#autorole), given once the captcha is passed.
+- **Is the captcha enabled?** It is an optional feature. Enable it in <SettingsPath to={['Arrivals', 'Captcha']} />, following the [captcha page](../features/captcha.md#config).
+- **What is its trigger?** On "**Automatic**", the captcha only applies during a raid or a high [DISCON](../features/discon.md) level: the rest of the time, newcomers enter directly. Choose "**Always**" so that every newcomer takes the captcha.
+- **Does another bot give a role on arrival?** That role may open your channels before the captcha. Replace it with [RaidProtect's automatic roles](../features/onboarding.md#autorole), given once the captcha is passed.
+- **Does a role or channel bypass it?** The captcha screen flags the channels still visible to the verification role and the roles that give access to the server without passing it, with a button to fix it.
 
-- **Have you enabled the captcha?** This is an optional feature: enable it in the "**Arrivals**" tab of [`/settings`](../setup.md#settings). Check the [documentation page dedicated to the captcha](../features/captcha.md#config) for more information.
-
-- **What is its trigger?** On "**Automatic**", the captcha only applies during a raid or a high [DISCON](../features/discon.md) level: the rest of the time, newcomers enter directly. Choose "**Always**" so that every newcomer passes the captcha.
-
-- **Does a role or a channel get around it?** The captcha screen flags the channels still visible to the verification role and the roles that give access to the server without passing it, with a button to fix them.
+The verification channel does not show up for new members? Follow the [Discord Onboarding and captcha](./onboarding.md) guide.
 
 ## The /snipe command finds no message {#snipe}
 
-The [`/snipe` command](../features/moderation.mdx#snipe) reads the messages that RaidProtect keeps in memory, for 30 minutes (24 hours with [Premium](/en/premium)). Without active anti-spam or reports, this caching is off by default: enable "**Message caching**" in the "**Utilities**" tab of [`/settings`](../setup.md#settings). Only messages deleted after it was enabled can be retrieved.
+The [`/snipe` command](../features/moderation.mdx#snipe) reads the messages RaidProtect keeps in memory, for 30 minutes (24 hours with [Premium](/premium)). Without an active anti-spam or reports, nothing is kept by default.
+
+Enable "**Message caching**" in <SettingsPath to={['Utilities', 'Message caching']} />. Only messages deleted after it is enabled can be found.
 
 ## Users can still talk when I lock a channel {#lock}
 
-The lock command seems magical, but it also has its weaknesses. As [noted in this documentation](../features/channel-lock.md#lock), the command **only acts on the @everyone role**. This means that if a role in the channel you want to lock explicitly has permission to speak, it will still be able to do so. As a picture is worth a thousand words, here is what it looks like in practice.
+The [`/lock` command](../features/channel-lock.md#lock) **only acts on the `@everyone` role**. If another role has the explicit permission to write in this channel, its members can still talk.
+
+In the channel's permissions, set "**Send Messages**" back to the slash (/) for this role, instead of the green check:
 
 ![Channel lock configuration screenshot](../assets/lock-channel-messages-raidprotect.png)

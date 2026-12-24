@@ -1,6 +1,7 @@
 ---
-title: 유틸리티
-description: "RaidProtect의 유틸리티 명령어로 Discord 서버를 매일 더 편하게 관리해 보세요."
+title: "Discord 유틸리티 명령어 모음"
+sidebar_label: 유틸리티
+description: "RaidProtect 유틸리티 명령어로 채널 복제, 비활동 멤버 추방, 멤버와 역할 정보 확인을 쉽게 해 보세요."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,42 +10,57 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-서버 관리를 더 쉽게 해 주는 추가 기능이에요. 🔧
+카테고리 복제, 비활동 멤버 추방, 채널을 볼 수 있는 사람 확인, 초대 링크 검사까지. RaidProtect의 이 명령어들이 Discord 서버에서 번거로운 수작업을 대신해 줘요.
 
-캡차, 스팸 방지, 레이드 방어 같은 주요 기능 외에도 RaidProtect는 서버 관리를 한층 더 매끄럽게 해 주는 보조 도구를 여러 가지 제공해요.
+| 하고 싶은 일 | 명령어 |
+|---|---|
+| 채널이나 카테고리 복사하기 | [`/channel duplicate`](#channel-duplicate) |
+| 채널의 모든 메시지 비우기 | [`/channel clear`](#channel-clear) |
+| 채널에 접근할 수 있는 사람 확인하기 | [`/channel info`](#channel-info) |
+| 사용자 정보 보기 | [`/userinfo`](#userinfo) |
+| 비활동 멤버 추방하기 | [`/prune`](#prune) |
+| 누군가가 RaidProtect를 쓰지 못하게 하기 | [`/block add`](#block) |
+| 계정에 Discord가 내린 제재 보기 | [`/discord-sanctions`](#discord-sanctions) |
+| 내 제재 확인하기 | [`/my-sanctions`](#my-sanctions) |
+| 역할의 위험한 권한 찾아내기 | [`/roleinfo`](#roleinfo) |
+| 이모지를 특정 역할에만 허용하기 | [`/emojis roles`](#emojis-roles) |
+| 서버 정보 보기 | [`/serverinfo`](#serverinfo) |
+| 클릭하기 전에 초대 링크 확인하기 | [`/inviteinfo`](#inviteinfo) |
+| 저장되는 데이터 알아보기 | [`/privacy`](#privacy) |
+| 의견 보내기 또는 버그 신고하기 | [`/feedback`](#feedback) |
 
-## 📋 채널 복제하기 {#channel-duplicate}
+이 페이지에서는 `/snipe`에 필요한 [메시지 캐시](#message-cache)와 [RaidProtect 홈의 미니게임](#activity-home)도 소개해요.
 
-`/channel duplicate` 명령어를 사용하면 채널의 설정, 권한, 구성까지 포함해 채널 전체를 복제할 수 있어요. Discord 기본 기능은 **카테고리**와 포럼 채널의 태그 같은 **일부 세부 설정**을 복제하지 못하지만, 이 명령어는 그런 한계를 넘어서요.
+## <BotIcon name="LogChannelTextCreated" />채널 복제하기 {#channel-duplicate}
 
-명령어를 사용하세요: ```/channel duplicate (#channel)```
+Discord는 **카테고리**를 복제할 수 없고, 포럼 채널의 태그 같은 **일부 설정**도 복사하지 못해요. 이 명령어는 채널을 통째로 복사해요.
+
+<Command name="/channel duplicate (#channel)" />
 
 `(#channel)`을 복제할 채널의 멘션이나 [ID](../guides/id.mdx)로 바꾸세요.
 
-### 🎯 기능 {#duplicate-features}
+### 복사되는 항목 {#duplicate-features}
 
-이 명령어는 다음 항목을 모두 복제해요.
+- 채널 **이름**
+- 역할과 사용자의 **권한**
+- 채널 **유형**(텍스트, 음성, 포럼 등)
+- 채널 유형별 **고유 설정**
+- 채널이 카테고리 안에 있다면 그 안에서의 **위치**
 
-- **채널 이름**
-- **권한** (역할과 사용자)
-- **채널 유형** (텍스트, 음성, 포럼 등)
-- 채널 유형에 따른 **세부 설정**
-- 카테고리 안에서의 **위치** (해당하는 경우)
+### RaidProtect가 이미 사용 중인 채널일 때 {#duplicate-config}
 
-### ⚙️ RaidProtect 설정 {#duplicate-config}
+채널이 RaidProtect 설정에 쓰이고 있으면, 봇이 다음 중에서 고르게 해 줘요.
 
-RaidProtect 내부 설정이 있는 채널을 복제하면 봇이 자동으로 다음 중 하나를 제안해요.
+- 기존 설정을 **교체**해서 새 채널을 쓰기
+- 설정을 **복제**해서 두 채널 모두 설정해 두기
 
-- 기존 설정을 **교체**해서 새 채널을 사용하기
-- 설정을 **복제**해서 두 채널 모두 설정된 상태로 유지하기
+예를 들어 로그 채널을 복제하면, 로그를 새 채널로 보낼지 두 채널 모두 유지할지 선택해요.
 
-**예시**: 로그 채널을 복제하면 RaidProtect가 새 채널을 로그 채널로 바꾸도록 설정을 업데이트할지, 아니면 원하는 대로 두 채널을 모두 설정된 상태로 유지할지 물어봐요.
+## <BotIcon name="Refresh" />채널 삭제 후 다시 만들기 {#channel-clear}
 
-## 🗑️ 채널 삭제 후 다시 만들기 {#channel-clear}
+이 명령어는 채널을 삭제한 뒤 설정, 권한, RaidProtect 구성까지 똑같이 다시 만들어요.
 
-`/channel clear` 명령어를 사용하면 채널을 삭제하고, 설정, 권한, RaidProtect 구성을 유지한 채 똑같이 다시 만들 수 있어요.
-
-명령어를 사용하세요: ```/channel clear (#channel)```
+<Command name="/channel clear (#channel)" />
 
 `(#channel)`을 다시 만들 채널의 멘션이나 [ID](../guides/id.mdx)로 바꾸세요.
 
@@ -52,180 +68,60 @@ RaidProtect 내부 설정이 있는 채널을 복제하면 봇이 자동으로 �
 채널의 메시지와 웹후크는 영구적으로 삭제돼요. 실행하기 전에 확인을 요청해요.
 :::
 
-## 🧹 멤버 정리하기 {#prune}
+## <BotIcon name="ChannelText" />채널 정보 {#channel-info}
 
-`/prune` 명령어를 사용하면 상호작용 메뉴를 통해 서버의 활동이 없는 멤버를 추방할 수 있어요.
+채널 카드에는 채널을 볼 수 있는 사람, 역할별 권한 덮어쓰기(그 채널에만 적용되는 권한), 채널을 사용하는 RaidProtect 모듈이 표시돼요.
 
-명령어를 사용하세요: ```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-`[duration]`을 원하는 비활동 일수(1~30일)로 바꾸세요. 봇이 상호작용 메뉴를 보여 주고, 여기서 다음을 할 수 있어요.
-- 비활동 기간 선택하기
-- 특정 역할 포함하거나 제외하기
-- 확인하기 전에 대상 멤버 수 보기
+채널을 지정하지 않으면 명령어를 실행한 채널의 카드가 나와요. 응답은 숨김 메시지라서 나만 볼 수 있어요. 이 명령어는 멤버당 분당 5회까지 쓸 수 있어요.
 
-확인 문구에는 실제로 누가 나가게 되는지 표시돼요.
+카드에는 다음이 표시돼요.
 
-| 모드 | 선택한 역할이 없을 때 | 역할을 선택했을 때 |
-|---|---|---|
-| **포함** | **역할이 전혀 없는** 비활동 멤버만 | 선택한 역할 **외에는 역할이 없는** 비활동 멤버 |
-| **제외** | **역할과 관계없이** 모든 비활동 멤버 | 선택한 역할을 **하나도 가지고 있지 않은** 비활동 멤버 |
+- **채널 정보**: 유형(텍스트, 음성, 공지, 포럼, 미디어, 스테이지, 카테고리 또는 스레드), 카테고리 또는 상위 채널, 생성일, 주제, 슬로우 모드, 그리고 유형에 따라 인원 제한, 비트레이트, 지역, 태그, 메시지 수 또는 스레드 보관 여부. 꺼져 있는 설정은 표시되지 않아요.
+- **보관됨**, **잠김**, **연령 제한**, **카테고리와 동기화됨**, 해당하는 경우에만.
+- **접근 권한**: 모든 멤버에게 보이는지 비공개인지, 그다음 역할별 권한 덮어쓰기(위험한 권한은 굵게)를 처음 3개까지 보여 주고, 나머지는 “**권한 덮어쓰기 N개 보기**” 버튼으로 확인해요. 멤버의 권한 덮어쓰기는 개수만 표시돼요.
+- **경고**: RaidProtect가 채널을 보거나 쓸 수 없는데 사용하고 있을 때의 **설정 오류**, 그리고 `@everyone`에게 채널에서 위험한 권한이 있을 때의 경고.
+- **RaidProtect가 사용 중**: 이 채널을 사용하는 설정(캡차, 로그, 환영, 신고, HoneyPot, DISCON 등)과 진행 중인 [`/lock`](./channel-lock.md#lock) 또는 [`/slowmode`](./moderation.mdx#slowmode).
 
-:::info
-`/prune` 명령어는 관리자 전용이에요. 가장 낮은 역할 100개만 선택지로 나오며, 그보다 높은 역할을 가진 멤버는 자동으로 제외돼요. Discord가 멤버 정리에 **관리자** 권한을 요구하는 서버(커뮤니티 기능)에서는 RaidProtect에도 이 권한이 있어야 해요.
-:::
-
-![prune 명령어 스크린샷](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
-
-## 🚫 사용자 차단하기 {#block}
-
-`/block` 명령어를 사용하면 특정 사용자가 서버에서 RaidProtect의 일부 기능을 쓰지 못하게 할 수 있어요(예: 신고 보내기, 태그 역할 받기).
-
-차단하거나 차단을 해제할 때 RaidProtect가 대상 기능을 고르도록 안내해요.
-
-| 유형 | 효과 |
-|---|---|
-| **모든 상호작용** | 봇과의 모든 상호작용을 차단해요 |
-| **신고** | 사용자가 더 이상 [신고](./reports.md)를 할 수 없어요 |
-| **태그 역할** | 사용자가 더 이상 [태그 역할](./tag-role.md)을 받을 수 없어요 |
-
-### 사용자 차단하기 {#block-add}
-
-명령어를 사용하세요: ```/block add [@user] [reason]```
-
-### 사용자 차단 해제하기 {#block-remove}
-
-명령어를 사용하세요: ```/block remove [@user] [reason]```
-
-### 차단된 사용자 목록 보기 {#block-list}
-
-명령어를 사용하세요: ```/block list```
-
-## 📢 안내 패널 {#display}
-
-`/display public`과 [`/display staff`](./display.mdx#staff) 명령어에 대해서는 [안내 패널 전용 페이지](./display.mdx)를 참고하세요.
-
-## 📜 내 제재 {#my-sanctions}
-
-`/my-sanctions` 명령어를 사용하면 멤버가 서버에서 자신이 받은 제재를 직접 확인할 수 있어요. 관리자가 설정한 [공개 수준](./sanctions.mdx#sanctions-privacy)에 따라 달라져요.
-
-명령어를 사용하세요: ```/my-sanctions```
+채널이나 스레드와 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**채널**” 버튼이 있어요. 멤버당 분당 10회까지 열 수 있어요.
 
 :::info
-이 기능이 켜져 있으면 [안내 패널](./display.mdx)의 **내 제재 보기** 버튼으로도 이 명령어를 사용할 수 있어요.
+내가 볼 수 없는 채널, 다른 서버의 채널, 삭제된 채널은 모두 같은 응답을 받아요. RaidProtect는 비공개 채널이 있다는 사실을 알려 주지 않아요. 비공개 스레드는 모더레이터만 볼 수 있어요.
 :::
 
-## 🏠 서버 정보 {#serverinfo}
+## <BotIcon name="LogUserInfo" />사용자 정보 {#userinfo}
 
-`/serverinfo` 명령어는 **현재 서버의 정보**를 보여 줘요. 이름, 소유자, 생성일, 멤버 수, 부스트 레벨, 활성화된 기능 등이 표시돼요.
+수상한 계정이 있나요? 사용자 카드에는 계정 생성일이 나오고, 내 서버에 있는 멤버라면 입장일과 역할도 함께 나와요.
 
-명령어를 사용하세요: ```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-`serverinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ginfo`). RaidProtect가 설치된 서버에서만 작동해요.
-:::
+`[user]`를 확인할 사용자의 멘션이나 [ID](../guides/id.mdx)로 바꾸세요. `userinfo` 명령어는 [접두사로도 사용할 수 있어요](../guides/prefix.md)(별칭 `ui`). RaidProtect를 내 Discord 계정에 추가하면 DM과 비공개 그룹에서도 쓸 수 있어요.
 
-## 🔗 초대 링크 정보 {#inviteinfo}
-
-`/inviteinfo` 명령어는 Discord 초대 링크를 클릭하기 전에 분석해 줘요. 파트너십, 광고, DM으로 받은 링크를 확인할 때 유용해요.
-
-명령어를 사용하세요: ```/inviteinfo (invite)```
-
-`(invite)`를 초대 코드나 링크로 바꾸세요(예: `discord.gg/raidprotect`).
-
-서버 초대 링크의 경우 다음 정보를 보여 드려요.
-
-- **서버**: 이름, 배지와 태그, ID, 멤버 수와 온라인 멤버 수, 인증 수준, 부스트 단계와 부스트 수.
-- **초대 링크**: 도착 채널(텍스트, 음성 또는 스테이지), 만든 사람, 사용 횟수, 만료일, 입장할 때 부여되는 역할.
-- 서버가 내세우는 **주제와 게임**(게임은 클릭할 수 있어요).
-- **활동 프로필**: 활동이 가장 많은 시간대와 적은 시간대, 꾸준함.
-- “**서버 참여**” 버튼.
-
-친구, 비공개 그룹, 액티비티, 라이브 초대 링크도 인식해요. 내 서버의 초대 링크는 [`/invites`](./invites.md)를 참고하세요.
-
-:::info
-서버에서는 응답이 숨김 메시지로 표시되고, 명령어는 기본적으로 “**메시지 관리하기**” 권한을 요구해요. RaidProtect를 내 Discord 계정에 추가하면 DM과 비공개 그룹에서도 `/inviteinfo`를 사용할 수 있어요. 이 경우 응답은 대화 안에서 보여요. `inviteinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ii`).
-:::
-
-## 🔐 이 서버에서 내 데이터 {#privacy}
-
-`/privacy` 명령어는 RaidProtect가 서버에 대해 보관하는 정보를 보여 줘요. 모든 멤버가 사용할 수 있고, 응답은 나에게만 보여요.
-
-명령어를 사용하세요: ```/privacy```
-
-- **항상**: `/settings`에서 선택한 설정(RaidProtect가 서버에 있는 동안 보관)과, 관리 기록을 위한 제재(멤버, 모더레이터, 사유, 날짜).
-- **설정에 따라**: 스팸 방지, 신고 또는 [메시지 캐시](#message-cache)가 켜져 있으면 메시지(30분, 프리미엄은 24시간, 메모리에만 있고 데이터베이스에는 절대 기록하지 않아요). 신고를 켰다면 신고(작성자, 사유, 신고된 메시지 사본).
-
-응답에는 보관 기간, 공유, 내 권리를 자세히 설명하는 개인정보 처리방침 링크가 포함돼요.
-
-## 🗂️ 메시지 캐시 {#message-cache}
-
-메시지 캐시는 **최근 메시지를 메모리에** 보관하며 데이터베이스에는 절대 기록하지 않아요. 무료 버전에서는 **30분**, [프리미엄](/ko/premium)에서는 **24시간** 동안 보관해요. 이 기능은 [`/snipe`](./moderation.mdx#snipe) 명령어와 `/modview`의 스나이프 부분에 쓰여요. 캐시가 없으면 이 명령어들은 삭제된 메시지를 찾지 못해요.
-
-1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
-2. “**유틸리티**” 탭을 여세요.
-3. “**메시지 캐시**” 옆의 “**활성화**”를 클릭하세요.
-
-<Settings start="home:utilities" />
-
-:::info
-메시지 캐시는 **기본적으로 꺼져 있어요**. [스팸 방지](./anti-spam.mdx)나 [신고](./reports.md)가 켜져 있으면 이 기능들이 메시지를 읽어야 하므로 자동으로 켜지고 끌 수 없어요. 이때 버튼은 회색으로 표시돼요.
-:::
-
-## 💬 의견 보내기 {#feedback}
-
-`/feedback` 명령어를 사용하면 지원 서버에 들어가지 않고도 Discord에서 바로 **의견, 제안 또는 버그 신고를 보낼 수 있어요**. 서버에서는 기본적으로 “**메시지 관리하기**” 권한을 요구하고, RaidProtect와의 DM에서도 사용할 수 있어요.
-
-명령어를 사용하세요: ```/feedback```
-
-의견 유형을 고른 뒤 열리는 창을 작성하세요.
-
-- **제안**: 제안 페이지로 안내해 드려요.
-- **버그 신고**: 카테고리(스팸 방지, 레이드 방어, 캡차, 제재, 인증 매니저, 설정, 명령어, 로그, 기타)를 고르세요. 신고는 저희 팀에 전달돼요.
-- **일반 의견**: 사용 경험을 1~5점으로 평가해 주세요.
-- **칭찬**.
-
-## 🎮 RaidProtect 홈 {#activity-home}
-
-RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect 홈**을 열어요. 서버에서, 봇과의 DM에서, 그리고 내 Discord 계정에 추가한 RaidProtect에서 작동해요. 채널에는 아무것도 게시되지 않아요.
-
-- **데모**: 축소판 Discord 채널에서 보호 기능이 작동하는 모습을 볼 수 있어요(스팸 방지, 레이드 방어, 캡차, [HoneyPot](./honeypot.md)의 함정 채널).
-- **미니게임**: 로봇 무리로부터 서버 아이콘을 지키는 Firewall, Snek, Ban Hammer, Quick sort.
-- **순위**: 게임마다 내 서버와 모든 서버의 상위 10명과 내 순위가 표시돼요.
-
-## 👤 사용자 정보 {#userinfo}
-
-`/userinfo` 명령어를 사용하면 사용자에 대한 자세한 정보를 얻을 수 있어요.
-
-명령어를 사용하세요: ```/userinfo [user]```
-
-`[user]`를 원하는 사용자의 멘션이나 ID로 바꾸세요.
-
-:::info
-`userinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ui`). RaidProtect를 내 Discord 계정에 추가하면 DM과 비공개 그룹에서도 사용할 수 있어요.
-:::
-
-### 📋 표시되는 정보 {#displayed-userinfo}
+### 모든 Discord 사용자에게 표시 {#displayed-userinfo}
 
 - Discord **계정 생성일**
-- 사용자의 **프로필 사진**
+- **프로필 사진**
 - **프로필 배너**
-- **프로필 배지**
-  - Nitro, 부스터, 퀘스트, 이전 이름 배지는 표시되지 않아요.
+- **프로필 배지**. 단, Nitro, 부스터, 퀘스트, 이전 사용자명 배지는 제외돼요
 
+### 서버 멤버에게 표시 {#displayed-memberinfo}
 
-### 🎭 서버 멤버 정보 {#displayed-memberinfo}
-
-대상이 서버 멤버라면 다음 정보가 추가로 표시돼요.
+멤버라면 카드에 다음 정보가 더 표시돼요.
 
 - **서버 입장일**
 - **서버 별명**
 - **역할 수**와 **처음 6개 역할 목록**
-- **권한 분류** (모더레이터에게만 표시):
+- **권한 분류**(모더레이터에게만 표시돼요)
+- **멤버 플래그**(모더레이터에게만 표시돼요)
+
+**권한 분류**는 멤버가 서버에서 할 수 있는 일을 요약해요.
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="진행자" default>
 
-    다음 권한 중 **하나 이상**을 가지고 있으면 **진행자** 분류가 표시돼요.
+    멤버에게 다음 권한 중 **하나 이상**이 있으면 **진행자** 분류로 표시돼요.
 
     - `MANAGE_EXPRESSIONS`
     - `CREATE_GUILD_EXPRESSIONS`
@@ -234,7 +130,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
   </TabItem>
   <TabItem value="moderator" label="모더레이터">
 
-    다음 권한 중 **하나 이상**을 가지고 있으면 **모더레이터** 분류가 표시돼요.
+    멤버에게 다음 권한 중 **하나 이상**이 있으면 **모더레이터** 분류로 표시돼요.
 
     - `KICK_MEMBERS`
     - `BAN_MEMBERS`
@@ -248,7 +144,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
   </TabItem>
   <TabItem value="manager" label="책임자">
 
-    다음 권한 중 **하나 이상**을 가지고 있으면 **책임자** 분류가 표시돼요.
+    멤버에게 다음 권한 중 **하나 이상**이 있으면 **책임자** 분류로 표시돼요.
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -260,7 +156,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
   </TabItem>
   <TabItem value="supervisor" label="감독자">
 
-    `ADMINISTRATOR` 없이 다음 **세 권한을 모두 동시에** 가지고 있으면 **감독자** 분류가 표시돼요.
+    `ADMINISTRATOR` 없이 다음 세 권한을 **모두** 가지고 있으면 **감독자** 분류로 표시돼요.
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -269,7 +165,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
   </TabItem>
   <TabItem value="admin" label="관리자">
 
-    다음 권한을 가지고 있으면 **관리자** 분류가 표시돼요.
+    다음 권한이 있으면 **관리자** 분류로 표시돼요.
 
     - `ADMINISTRATOR`
 
@@ -282,7 +178,10 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 </Tabs>
 </SeparatedBox>
 
-- **멤버 플래그** (모더레이터에게만 표시):
+**멤버 플래그**는 Discord가 제공하는 표시로, 아이콘으로 보여 줘요.
+
+<details>
+<summary>멤버 플래그별 의미 보기</summary>
 
 | **플래그**                                | **이모지**                                                                                                             | **의미**                                                |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,101 +196,91 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | 사용자가 서버의 인증을 건너뛸 수 있어요.       |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 스패머로 표시된 계정이거나 비정상적인 활동이 감지됐어요. [Discord가 신고한 계정](./spammer-flag.md)을 참고하세요. |
 
-## 🎨 역할 정보 {#roleinfo}
+</details>
 
-`/roleinfo` 명령어는 서버 역할의 정보 카드를 보여 줘요. 채널 권한 덮어쓰기에서 역할이 받는 위험한 권한도 포함돼요. Discord의 역할 목록에서는 절대 볼 수 없는 정보예요.
+## <BotIcon name="Filter" />비활동 멤버 추방하기 {#prune}
 
-명령어를 사용하세요: ```/roleinfo [role]```
+이 명령어는 일정 기간 접속하지 않은 멤버를 한 번에 추방해요. Discord에서는 이를 멤버 “정리”라고 불러요.
 
-응답은 숨김 메시지라서 나만 볼 수 있어요. 누구나 명령어를 사용할 수 있고(멤버당 분당 카드 5개까지), 카드의 일부는 모더레이터(소유자, 또는 **관리자** 권한, 관리 권한, 모더레이션 권한이 있는 멤버)만 볼 수 있어요.
+<Command name="/prune [duration]" />
 
-**모든 사용자에게 표시:**
+`[duration]`을 비활동 기간(1~30일)으로 바꾸세요. 봇이 메뉴를 보여 주고, 여기에서 다음을 할 수 있어요.
 
-- **이름**, 멘션, ID, **아이콘** 또는 이모지
-- **생성일**과 **멤버 수**(멤버 목록은 절대 표시하지 않아요)
-- **색상** 또는 그라데이션
-- 역할 목록에서의 **위치**, “RaidProtect보다 위” 또는 “RaidProtect보다 아래”와 함께
-- **출처**: 봇 역할, 연동 역할, 부스트 역할, 구독 역할 또는 연결된 역할
-- **따로 표시**와 **멘션 가능**, 해당하는 경우에만
-- **위험한 권한**: 개수와 역할에 권한 덮어쓰기가 있는 채널 수
+- 비활동 기간 선택하기
+- 역할 포함하기 또는 제외하기
+- 확인하기 전에 대상 멤버 수 보기
 
-**모더레이터에게 추가로 표시:**
+![RaidProtect의 /prune 명령어로 비활동 멤버를 정리하는 메뉴](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
 
-- 카드 상단의 **경고**: **설정 오류**(역할이 RaidProtect 모듈에 쓰이는데 RaidProtect의 역할보다 위에 있어서 RaidProtect가 부여하거나 제거할 수 없음), **RaidProtect보다 위**에 있는 역할(RaidProtect가 이 역할을 가진 멤버를 제재할 수 없음), **모두가 멘션할 수 있는** 역할.
-- **위험한 권한**과 **기타 권한**의 상세 내용.
-- **채널 권한 덮어쓰기**: 처음 3개(위험한 권한을 부여하는 것이 맨 앞), 그다음 전체 목록을 보내 주는 “**권한 덮어쓰기 N개 보기**” 버튼.
-- **RaidProtect가 사용 중**: 이 역할을 사용하는 설정(캡차, 자동 역할, 봇 역할, Jail, 음소거, 태그 역할, 근무 역할, 신고 신뢰 역할, 무시하는 역할 등)을 각각의 링크와 함께 최대 10줄까지 표시해요.
+확인 문구에는 실제로 누가 나가게 되는지 표시돼요.
 
-:::info
-`roleinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ri`). 서버에서만 가능해요. 역할과 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**역할**” 버튼이 있어요(멤버당 분당 10번까지).
-:::
+| 모드 | 선택한 역할이 없을 때 | 역할을 선택했을 때 |
+|---|---|---|
+| **포함** | **역할이 전혀 없는** 비활동 멤버만 | 선택한 역할 **외에는 역할이 없는** 비활동 멤버 |
+| **제외** | **역할과 관계없이** 모든 비활동 멤버 | 선택한 역할을 **하나도 가지고 있지 않은** 비활동 멤버 |
 
-## 📺 채널 정보 {#channel-info}
-
-`/channel info` 명령어는 채널의 정보 카드를 보여 줘요. 누가 채널을 볼 수 있는지, 역할별 권한 덮어쓰기, 이 채널을 사용하는 RaidProtect 모듈이 표시돼요.
-
-명령어를 사용하세요: ```/channel info [#channel]```
-
-채널을 지정하지 않으면 명령어를 실행한 채널의 카드가 표시돼요. 응답은 숨김 메시지예요. 다른 `/channel` 명령어처럼 기본적으로 **채널 관리하기** 권한을 요구하고, 멤버당 분당 5장으로 제한돼요.
-
-카드에는 다음이 표시돼요.
-
-- **채널 정보**: 유형(텍스트, 음성, 공지, 포럼, 미디어, 스테이지, 카테고리 또는 스레드), 카테고리 또는 상위 채널, 생성일, 주제, 슬로우 모드, 그리고 유형에 따라 인원 제한, 비트레이트, 지역, 태그, 메시지 수 또는 스레드 보관 여부. 꺼져 있는 설정은 표시되지 않아요.
-- **보관됨**, **잠김**, **연령 제한**, **카테고리와 동기화됨**, 해당하는 경우에만.
-- **접근**: 모든 멤버에게 보이는지 비공개인지, 그다음 역할별 권한 덮어쓰기(위험한 권한은 굵게), 처음 3개와 나머지를 보여 주는 “**권한 덮어쓰기 N개 보기**” 버튼. 멤버별 권한 덮어쓰기는 개수만 표시돼요.
-- **경고**: RaidProtect가 채널을 보거나 쓸 수 없는데 사용하고 있을 때의 **설정 오류**, 그리고 **@everyone**에게 채널에서 위험한 권한이 있을 때의 경고.
-- **RaidProtect가 사용 중**: 이 채널을 사용하는 설정(캡차, 로그, 환영, 신고, HoneyPot, DISCON 등)과 진행 중인 [`/lock`](./channel-lock.md#lock) 또는 [`/slowmode`](./moderation.mdx#slowmode).
+가장 낮은 역할 100개만 선택할 수 있어요. 그보다 높은 역할을 가진 멤버는 자동으로 제외돼요.
 
 :::info
-내가 볼 수 없는 채널, 다른 서버의 채널, 삭제된 채널에는 똑같은 응답이 나와요. RaidProtect는 비공개 채널이 존재한다는 사실을 알려 주지 않아요. 비공개 스레드는 모더레이터만 볼 수 있어요. 채널이나 스레드와 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**채널**” 버튼이 있어요(멤버당 분당 10번까지).
+`/prune` 명령어는 관리자만 쓸 수 있어요. 멤버를 정리할 때 Discord가 **관리자** 권한을 요구하는 서버(커뮤니티 기능)에서는 RaidProtect에도 이 권한이 있어야 해요.
 :::
 
-## 😀 서버 이모지 {#emojis}
+## <BotIcon name="Block" />사용자 차단하기 {#block}
 
-`/emojis` 명령어는 이모지의 정보 카드를 보여 주고, 어떤 역할이 이모지를 사용할 수 있는지 설정해요. Discord의 기본 권한인 **이모티콘 관리하기**를 따르며, 서버의 연동에서 조정할 수 있어요. 응답은 숨김 메시지예요.
+한 사용자가 신고나 다른 RaidProtect 기능을 악용하나요? 내 서버에서 그 기능을 쓰지 못하게 막을 수 있어요. 차단하거나 해제할 때 대상 기능을 고르세요.
 
-### 이모지 정보 {#emojis-info}
+| 유형 | 효과 |
+|---|---|
+| **모든 상호작용** | 봇과의 모든 상호작용을 차단해요 |
+| **신고** | 사용자가 더 이상 [신고](./reports.md)를 할 수 없어요 |
+| **태그 역할** | 사용자가 더 이상 [태그 역할](./tag-role.md)을 받을 수 없어요 |
 
-명령어를 사용하세요: ```/emojis info (emoji)```
+### 사용자 차단하기 {#block-add}
 
-`(emoji)`를 서버의 이모지(입력하는 동안 제안돼요), 이름, ID로 바꾸거나 이모지를 바로 붙여넣으세요. 카드에는 다음이 표시돼요.
+<Command name="/block add [@user] [reason]" />
 
-- 큰 **이모지**, 생성일, **추가한 사람**(이를 알려면 RaidProtect에 **이모티콘 관리하기** 권한이 필요해요).
-- **움직이는 이모지**와 **연동으로 관리됨**, 해당하는 경우에만.
-- **다음 역할 전용**: 이모지를 사용할 수 있는 역할, 최대 10개까지 표시돼요.
-- **서버 슬롯**: 사용 중인 고정 이모지와 움직이는 이모지, 사용 중인 개수, 남은 슬롯. 부스트 레벨에 따라 달라져요.
-- 서버가 슬롯을 제공하던 부스트 레벨을 잃어서 이모지를 **사용할 수 없을 때**의 경고.
-- “**이미지 열기**”와 “**접근 관리**” 버튼. “**접근 관리**”는 `/emojis roles`를 열어요.
+### 사용자 차단 해제하기 {#block-remove}
 
-다른 서버에서 붙여넣은 이모지는 간략한 카드가 표시되고, Discord 기본 이모지는 그 이모지 전용 카드가 표시돼요. 명령어는 멤버당 분당 5번, 로그의 “**이모지**” 버튼은 분당 10번까지 쓸 수 있어요.
+<Command name="/block remove [@user] [reason]" />
 
-### 이모지 역할 {#emojis-roles}
+### 차단된 사용자 목록 보기 {#block-list}
 
-명령어를 사용하세요: ```/emojis roles (emoji)```
+<Command name="/block list" />
 
-Discord에서는 커스텀 이모지를 특정 역할 전용으로 만들 수 있지만, 이를 설정하는 화면이 없어요. `/emojis roles`를 사용하면 이렇게 해요.
+## <BotIcon name="Discord" />Discord가 내린 제재 {#discord-sanctions}
 
-1. “**사용할 수 있는 대상**”에서 “**선택한 역할만**” 또는 “**선택한 역할을 제외한 모두**”를 고르세요.
-2. 역할을 선택하세요.
-3. “**저장**”을 클릭하세요. 선택이 바뀌면 바로 활성화돼요.
+Discord도 계정에 직접 제재를 내릴 수 있고, [유럽 규정](https://transparency.dsa.ec.europa.eu/)에 따라 그 제재를 공개해요. 이 명령어는 사용자의 제재를 보여 줘요.
 
-“**선택한 역할을 제외한 모두**”를 선택하면 RaidProtect가 서버의 나머지 모든 역할에 접근 권한을 줘요. 다른 역할도 가진 멤버는 접근 권한을 유지하고, 역할이 하나도 없는 멤버는 접근 권한을 잃어요. 선택한 역할이 없으면 모두가 이모지를 사용할 수 있어요. 명령어는 멤버당 분당 5번, 저장은 분당 3번까지 가능해요.
+<Command name="/discord-sanctions [@user]" />
 
-:::info
-나에게도, RaidProtect에도 **이모티콘 관리하기** 권한이 필요해요. 연동으로 관리되는 이모지(예: Twitch)는 Discord에서 허용하지 않아 특정 역할 전용으로 만들 수 없어요. 이모지와 관련된 [로그](./logs.md#families)에는 이모지 정보 카드를 여는 “**이모지**” 버튼이 있어요.
+`[@user]`를 확인할 사용자의 멘션이나 ID로 바꾸세요. 프로필을 오른쪽 클릭하고 **`앱`**, **`Discord Sanctions`** 순서로 선택해도 쓸 수 있어요.
+
+사용자를 지정하지 않으면 최근 7일간 Discord의 전체 안전 통계를 보여 줘요(“**카테고리**”, “**탐지**”, “**조치**” 탭).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="보고서를 찾은 경우" default>
+
+![RaidProtect의 /discord-sanctions 명령어가 찾은 보고서](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="보고서를 찾지 못한 경우">
+
+![보고서가 없을 때 /discord-sanctions의 응답](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+이 명령어로 2024년 8월 22일부터 2025년 8월 14일 사이에 발행된 보고서를 볼 수 있어요. 이 정보는 Discord가 직접 제공하며 RaidProtect가 **수정할 수 없어요**.
 :::
 
-## ⚖️ Discord 제재 {#discord-sanctions}
+### 표시되는 정보 {#displayed-sanctions}
 
-`/discord-sanctions` 명령어를 사용하면 [유럽 규정](https://transparency.dsa.ec.europa.eu/)에 따라 사용자에게 **Discord가 내린 제재**를 확인할 수 있어요.
+각 보고서에는 **발행일**, **콘텐츠 유형**, **제재 유형**, **플래그**가 표시돼요.
 
-명령어를 사용하세요: ```/discord-sanctions [@user]```
-
-`[@user]`를 원하는 사용자의 멘션이나 ID로 바꾸세요. 프로필을 마우스 오른쪽 클릭한 뒤 **`앱`**, <strong>`Discord Sanctions`</strong>를 차례로 선택해도 이 명령어를 사용할 수 있어요. 사용자를 지정하지 않으면 최근 7일간 Discord의 전체 안전 통계가 표시돼요(“**카테고리**”, “**탐지**”, “**조치**” 탭).
-
-### 📋 표시되는 정보 {#displayed-sanctions}
-
-- **제재 유형**:
+**제재 유형:**
 
 | **제재**                            | **이모지**                                                                                                             | **의미**                                                |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -400,48 +289,202 @@ Discord에서는 커스텀 이모지를 특정 역할 전용으로 만들 수 �
 | `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | 사용자 계정이 정지됐어요.                             |
 | `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | 사용자 계정이 삭제됐어요.                             |
 
-- **제재일**
-- **콘텐츠 유형**
-- **제재 플래그**:
+**제재 플래그:**
 
 | **플래그**                                | **이모지**                                                                                                             | **의미**                                                |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | 불법 콘텐츠 때문에 적용된 제재예요.                        |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | 불법 콘텐츠로 적용된 제재예요.                        |
 | `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | 자동 탐지로 적용된 제재예요.                |
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="보고서를 찾은 경우" default>
+## <BotIcon name="Sanctions" />내 제재 확인하기 {#my-sanctions}
 
-![Discord 제재 스크린샷](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+관리자가 설정한 [개인정보 보호 수준](./sanctions.mdx#sanctions-privacy)에 따라, 모든 멤버가 서버에서 자신의 제재를 확인할 수 있어요.
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="보고서를 찾지 못한 경우">
+<Command name="/my-sanctions" />
 
-![보고서를 찾지 못한 Discord 제재 스크린샷](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+이 기능이 켜져 있으면, [안내 패널](./display.mdx)의 “**내 제재 보기**” 버튼도 같은 목록을 열어요.
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+## <BotIcon name="Role" />역할 정보 {#roleinfo}
 
-:::note
-이 명령어로는 2024년 8월 22일부터 2025년 8월 14일 사이에 발행된 보고서를 확인할 수 있어요. 이 정보는 Discord가 직접 제공하며 RaidProtect가 **수정할 수 없어요**.
+역할은 권한 덮어쓰기로 한 채널에서만 위험한 권한을 받을 수 있어요. Discord의 역할 목록에는 이런 정보가 보이지 않지만, RaidProtect의 카드에는 보여요.
+
+<Command name="/roleinfo (@&role)" />
+
+응답은 숨김 메시지라서 나만 볼 수 있어요. 누구나 이 명령어를 쓸 수 있고 멤버당 분당 5회까지 가능하지만, 카드의 일부는 모더레이터(소유자, 또는 **관리자** 권한, 관리 권한, 모더레이션 권한이 있는 멤버)에게만 표시돼요.
+
+**모든 사용자에게 표시:**
+
+- **이름**, 멘션, ID, **아이콘** 또는 이모지
+- **생성일**과 **멤버 수**(멤버 목록은 절대 표시하지 않아요)
+- **색상** 또는 그라데이션
+- 역할 목록에서의 **위치**와 “RaidProtect보다 위” 또는 “RaidProtect보다 아래” 표시
+- **출처**: 봇 역할, 연동 역할, 부스트 역할, 구독 역할 또는 연결된 역할
+- **따로 표시**와 **멘션 가능**, 해당하는 경우에만
+- **위험한 권한**: 개수와 역할에 권한 덮어쓰기가 있는 채널 수
+
+**모더레이터에게 추가로 표시:**
+
+- 카드 맨 위의 **알림**:
+  - **설정 오류**: 역할이 RaidProtect 모듈에 쓰이는데 RaidProtect의 역할보다 위에 있어서, RaidProtect가 그 역할을 줄 수도 뺏을 수도 없어요.
+  - **RaidProtect보다 위**에 있는 역할: 이 역할을 가진 멤버는 RaidProtect가 제재할 수 없어요.
+  - **모든 사람이 멘션할 수 있는** 역할.
+- **위험한 권한**과 **기타 권한**의 상세 내용.
+- **채널 권한 덮어쓰기**: 위험한 권한을 주는 항목을 먼저 3개 보여 주고, “**권한 덮어쓰기 N개 보기**” 버튼으로 전체 목록을 보내 줘요.
+- **RaidProtect가 사용 중**: 이 역할을 사용하는 설정(캡차, 자동 역할, 봇 역할, Jail, 음소거, 태그 역할, 근무 역할, 신고 신뢰 역할, 무시하는 역할 등)을 각각의 링크와 함께 최대 10줄까지 표시해요.
+
+`roleinfo` 명령어는 서버에서만 [접두사로도 사용할 수 있어요](../guides/prefix.md)(별칭 `ri`). 역할과 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**역할**” 버튼이 있어요. 멤버당 분당 10회까지 열 수 있어요.
+
+## <BotIcon name="Emoji" />서버 이모지 {#emojis}
+
+`/emojis` 명령어는 이모지의 정보 카드를 보여 주고, 어떤 역할이 이모지를 사용할 수 있는지 설정해요. Discord의 기본 권한인 **이모티콘 관리하기**를 따르며, 서버의 연동에서 조정할 수 있어요. 응답은 숨김 메시지예요.
+
+### 이모지 정보 {#emojis-info}
+
+<Command name="/emojis info (emoji)" />
+
+`(emoji)`를 서버의 이모지(입력하는 동안 제안돼요), 이름, ID로 바꾸거나 이모지를 바로 붙여넣으세요. 카드에는 다음이 표시돼요.
+
+- 큰 **이모지**, 생성일, **추가한 사람**(이를 알려면 RaidProtect에 **이모티콘 관리하기** 권한이 필요해요).
+- **움직이는 이모지**와 **연동으로 관리됨**, 해당하는 경우에만.
+- **다음 역할 전용**: 이모지를 사용할 수 있는 역할, 최대 10개까지 표시돼요.
+- **서버 슬롯**: 사용 중인 고정 이모지와 움직이는 이모지, 사용 중인 개수, 남은 슬롯. 부스트 레벨에 따라 달라져요.
+- 서버가 슬롯을 제공하던 부스트 레벨을 잃어서 이모지를 **사용할 수 없을 때**의 경고.
+- “**이미지 열기**”와 “**접근 관리**” 버튼. “접근 관리”는 `/emojis roles`를 열어요.
+
+다른 서버에서 붙여넣은 이모지는 간략한 카드가, Discord 기본 이모지는 전용 카드가 표시돼요. 이 명령어는 멤버당 분당 5회까지 쓸 수 있어요.
+
+이모지와 관련된 [로그](./logs.md#families)에는 카드를 여는 “**이모지**” 버튼이 있어요. 멤버당 분당 10회까지 열 수 있어요.
+
+### 특정 역할에만 이모지 허용하기 {#emojis-roles}
+
+Discord에서는 커스텀 이모지를 특정 역할에만 허용할 수 있지만, 이를 설정하는 화면이 없어요. 이 명령어가 그 화면을 열어 줘요.
+
+<Command name="/emojis roles (emoji)" />
+
+1. “**사용할 수 있는 대상**”에서 “**선택한 역할만**” 또는 “**선택한 역할을 제외한 모두**”를 고르세요.
+2. 역할을 선택하세요.
+3. “**저장**”을 클릭하세요. 선택이 바뀌면 바로 활성화돼요.
+
+“**선택한 역할을 제외한 모두**”를 고르면 RaidProtect가 서버의 나머지 모든 역할에 접근을 줘요. 다른 역할도 가진 멤버는 계속 쓸 수 있고, 역할이 하나도 없는 멤버는 쓸 수 없어요. 역할을 고르지 않으면 모두가 이모지를 쓸 수 있어요.
+
+이 명령어는 멤버당 분당 5회, 저장은 분당 3회까지 쓸 수 있어요.
+
+:::info
+**이모티콘 관리하기** 권한이 나와 RaidProtect 모두에게 필요해요. 연동(예: Twitch)이 관리하는 이모지는 Discord가 허용하지 않아 제한할 수 없어요.
 :::
+
+## <BotIcon name="Info" />서버 정보 {#serverinfo}
+
+지금 있는 서버의 카드예요. 이름, 소유자, 생성일, 멤버 수, 부스트 레벨, 켜져 있는 기능 등이 나와요.
+
+<Command name="/serverinfo" />
+
+`serverinfo` 명령어는 [접두사로도 사용할 수 있어요](../guides/prefix.md)(별칭 `ginfo`). RaidProtect가 설치된 서버에서만 작동해요.
+
+## <BotIcon name="Invite" />초대 링크 정보 {#inviteinfo}
+
+파트너십, 광고, DM으로 받은 링크가 의심스러운가요? 클릭하기 전에 초대 링크를 확인하세요.
+
+<Command name="/inviteinfo (invite)" />
+
+`(invite)`를 초대 코드나 링크로 바꾸세요(예: `discord.gg/raidprotect`).
+
+서버 초대 링크의 경우 다음 정보를 보여 드려요.
+
+- **서버**: 이름, 배지와 태그, ID, 멤버 수와 온라인 멤버 수, 인증 수준, 부스트 단계와 부스트 수.
+- **초대 링크**: 도착 채널(텍스트, 음성 또는 스테이지), 만든 사람, 사용 횟수, 만료일, 입장할 때 부여되는 역할.
+- 서버가 내세우는 **주제와 게임**(게임은 클릭할 수 있어요).
+- **활동 프로필**: 활동이 가장 많은 시간대와 적은 시간대, 꾸준함.
+- “**서버 참여**” 버튼.
+
+친구, 비공개 그룹, 액티비티, 라이브 초대 링크도 인식해요. 내 서버의 초대 링크는 [`/invites`](./invites.md)를 참고하세요.
+
+서버에서는 응답이 숨김 메시지로 나와요. RaidProtect를 내 Discord 계정에 추가하면 DM과 비공개 그룹에서도 `/inviteinfo`를 쓸 수 있고, 이때는 응답이 대화에 보여요. `inviteinfo` 명령어는 [접두사로도 사용할 수 있어요](../guides/prefix.md)(별칭 `ii`).
+
+## <BotIcon name="Time" />메시지 캐시 {#message-cache}
+
+삭제된 메시지를 찾으려면 RaidProtect가 삭제되기 전에 그 메시지를 보관해야 해요. 그래서 메시지 캐시는 **최근 메시지를 메모리에만** 보관하고 데이터베이스에는 기록하지 않아요. 보관 시간은 무료 버전에서 **30분**, <PremiumTag />에서는 **24시간**이에요. 캐시가 없으면 [`/snipe`](./moderation.mdx#snipe) 명령어와 `/modview`의 snipe 기능이 메시지를 찾지 못해요.
+
+1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
+2. “**유틸리티**” 탭을 여세요.
+3. “**메시지 캐시**” 옆의 “**활성화**”를 클릭하세요.
+
+<Settings start="home:utilities" />
+
+메시지 캐시는 **기본적으로 꺼져 있어요**. [스팸 방지](./anti-spam.mdx)나 [신고](./reports.md)가 켜져 있으면 이 기능들이 메시지를 읽어야 하므로 자동으로 켜지고 끌 수 없어요. 이때 버튼은 회색으로 표시돼요.
+
+## <BotIcon name="Display" />안내 패널 {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+채널에 버튼이 달린 패널을 게시하세요. 멤버용은 `/display public`, 운영진용은 `/display staff`예요.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />이 서버의 내 데이터 {#privacy}
+
+모든 멤버는 RaidProtect가 서버에 대해 보관하는 정보를 볼 수 있어요. 응답은 나만 볼 수 있어요.
+
+<Command name="/privacy" />
+
+- **항상**: `/settings`에서 선택한 설정(RaidProtect가 서버에 있는 동안 보관)과, 관리 기록을 위한 제재(멤버, 모더레이터, 사유, 날짜).
+- **설정에 따라**:
+  - 스팸 방지, 신고, [메시지 캐시](#message-cache)가 켜져 있으면 메시지: 30분(Premium은 24시간), 메모리에만 보관하고 데이터베이스에는 기록하지 않아요.
+  - 신고가 켜져 있으면 신고(작성자, 사유, 신고된 메시지 사본).
+
+응답에는 보관 기간, 공유, 내 권리를 자세히 설명하는 개인정보 처리방침 링크가 포함돼요.
+
+## <BotIcon name="Support" />의견 보내기 {#feedback}
+
+Discord에서 바로 의견, 제안, 버그를 보내세요. 지원 서버에 들어갈 필요가 없어요.
+
+<Command name="/feedback" />
+
+이 명령어는 RaidProtect와의 DM에서도 쓸 수 있어요. 피드백 유형을 고른 뒤 열리는 창을 작성하세요.
+
+- **제안**: 제안 페이지로 안내해 드려요.
+- **버그 신고**: 카테고리(스팸 방지, 레이드 방지, 캡차, 제재, Authentication Manager, 설정, 명령어, 로그, 기타)를 고르세요. 신고는 우리 팀에 전달돼요.
+- **일반 의견**: 사용 경험을 1점에서 5점으로 평가하세요.
+- **칭찬**.
+
+## <BotIcon name="Activity" />RaidProtect 홈 {#activity-home}
+
+RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect 홈**을 열어요. 서버에서, 봇과의 DM에서, 그리고 내 Discord 계정에 추가한 RaidProtect에서 작동해요. 채널에는 아무것도 게시되지 않아요.
+
+- **데모**: Discord 채널을 본뜬 미니 화면에서 보는 우리의 보호 기능(스팸 방지, 레이드 방지, 캡차, [HoneyPot](./honeypot.md)의 함정 채널).
+- **미니게임**: 로봇 무리로부터 서버 아이콘을 지키는 방화벽, Snek, Ban Hammer, 빠른 정렬.
+- **순위표**: 게임마다 내 서버와 전체 서버의 상위 10명, 그리고 내 순위.
 
 ## 자주 묻는 질문 {#faq}
 
-### `/snipe`가 메시지를 하나도 찾지 못하는 이유가 뭔가요?
+### Discord 서버에서 비활동 멤버를 추방하려면 어떻게 하나요?
 
-`/snipe`는 메모리에 30분 동안([프리미엄](/ko/premium)에서는 24시간) 보관된 메시지를 읽어요. `/settings`의 유틸리티 탭에서 [메시지 캐시](#message-cache)를 켜거나, 자동으로 켜지는 스팸 방지 또는 신고를 활성화하세요.
+`/prune`을 실행하고 1~30일의 비활동 기간을 고른 다음, 포함하거나 제외할 역할을 선택하세요. RaidProtect가 확인을 요청하기 전에 대상 멤버 수를 보여 줘요.
 
-### Discord 서버에 들어가기 전에 초대 링크를 어떻게 확인하나요?
+### `/prune`은 누가 쓸 수 있나요?
+
+기본적으로 관리자만 사용할 수 있어요. 멤버를 추방하기 전에 미리보기로 대상 멤버 수를 알려 드려요.
+
+### Discord에서 카테고리를 복제하려면 어떻게 하나요?
+
+Discord는 지원하지 않지만 RaidProtect는 가능해요. 카테고리의 멘션이나 [ID](../guides/id.mdx)와 함께 `/channel duplicate`를 실행하세요. 이름, 권한, 설정이 복사돼요.
+
+### Discord 채널의 모든 메시지를 삭제하려면 어떻게 하나요?
+
+`/channel clear`를 실행하면 채널이 삭제된 뒤 메시지 없이 똑같이 다시 만들어져요. 되돌릴 수 없고 채널의 웹후크도 사라져요. 메시지 일부만 지우려면 [`/clear`](./moderation.mdx#clear)를 쓰세요.
+
+### Discord 계정의 생성일은 어떻게 확인하나요?
+
+계정의 멘션이나 [ID](../guides/id.mdx)와 함께 `/userinfo`를 실행하세요. 카드에 생성일이 나오고, 내 서버 멤버라면 입장일도 나와요.
+
+### `/snipe`가 메시지를 찾지 못하는 이유는 무엇인가요?
+
+`/snipe`는 메모리에 30분(24시간은 [Premium](/premium)) 동안 보관된 메시지를 읽어요. `/settings`의 유틸리티 탭에서 [메시지 캐시](#message-cache)를 켜세요. 스팸 방지나 신고를 켜면 자동으로 켜져요.
+
+### 서버에 들어가기 전에 Discord 초대 링크를 확인하려면 어떻게 하나요?
 
 초대 코드나 링크와 함께 `/inviteinfo`를 사용하세요. 서버, 만든 사람, 활동, 입장할 때 부여되는 역할을 보여 드려요.
 
-### RaidProtect는 내 서버에 대해 무엇을 보관하나요?
+### RaidProtect는 내 서버의 어떤 정보를 보관하나요?
 
-`/privacy` 명령어에서 자세히 확인할 수 있어요. 설정과 제재는 계속 보관하고, 설정에 따라 메모리의 메시지(30분, 프리미엄은 24시간)와 신고를 보관해요.
-
-### `/prune`은 누가 사용할 수 있나요?
-
-기본적으로 관리자만 사용할 수 있어요. 멤버를 추방하기 전에 미리보기로 대상 멤버 수를 알려 드려요.
+`/privacy`에서 자세히 볼 수 있어요. 설정과 제재는 계속 보관하고, 설정에 따라 메모리의 메시지(30분, Premium은 24시간)와 신고도 보관해요.

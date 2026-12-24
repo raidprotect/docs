@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.18.0 Eskalace sankcí (24. 12. 2026) {#3-18-0}
+
+Ve 24. dni adventního kalendáře RaidProtect uplatní další sankci, když se členovi sankce nahromadí.
+
+- [Eskalace sankcí](./features/sanctions.mdx#escalation): při 3. varování timeout na hodinu a při 5. timeout na den. Navržené stupně už najdete v `/settings` > Moderace > Zásady moderace. Ve výchozím stavu vypnutá.
+- [U každého stupně](./features/sanctions.mdx#escalation-steps) zvolíte sankci, která se počítá (varování, timeout, mute nebo jail), počet, kterého je třeba dosáhnout, a sankci, která se uplatní. Až 3 stupně.
+- [Počítané sankce](./features/sanctions.mdx#escalation-counted): od vašeho týmu, od RaidProtectu i od AutoModu, ve výchozím stavu za posledních 30 dní (od 7 dnů do 1 roku). Zrušená sankce se nepočítá.
+- Log uvádí dosažený stupeň a sankce, které k němu vedly.
+- [10 stupňů](./features/sanctions.mdx#escalation-limits), každý s vlastním započítávaným obdobím, od 1 dne do 2 let <span className="badge-premium">Premium</span>
+- [Blokování odkazů](./features/automod.md#links-gifs): pravidlo propouští GIFy z Tenoru, Klipy, Giphy a Imguru. Odškrtnutím web zablokujete.
+- [Mute](./features/sanctions.mdx#mute-threshold): pokud má váš server roli Mute, jdou přes ni i dlouhé timeouty od automatických ochran, stejně jako ty od vašich moderátorů (ve výchozím stavu nad 1 hodinu).
+- Opravy sankcí, záloh a logů.
+
 ## 3.17.0 Backup Update (23. 12. 2026) {#3-17-0}
 
 Ve 23. dni adventního kalendáře RaidProtect uchovává automatickou zálohu vašeho serveru a umí vrátit konkrétní změny.
@@ -217,7 +230,7 @@ Od 1. prosince vydáváme jednu novinku denně: to je adventní kalendář Raid
   - Oprava: [anti-spam](./features/anti-spam.mdx) počítá nejvýše 2 odkazy na zprávu a zpráva s více odkazy už sama nespustí práh odkazů.
 - **Den 6 (6. 12.), informační karty**:
   - Nový příkaz [`/roleinfo`](./features/utilities.mdx#roleinfo): vše o roli, včetně nebezpečných oprávnění, která dostává v přepsáních kanálů. Moderátoři vidí také nastavení RaidProtectu, která ji používají, a upozornění, je-li nad RaidProtectem nebo ji mohou zmiňovat všichni. <SuggestionLink id="224" />
-  - Nový příkaz [`/channel info`](./features/utilities.mdx#channel-info): kdo kanál vidí, přepsání každé role (nebezpečná oprávnění tučně), upozornění, má-li tam @everyone nebezpečné oprávnění, a moduly RaidProtectu, které kanál používají.
+  - Nový příkaz [`/channel info`](./features/utilities.mdx#channel-info): kdo kanál vidí, přepsání každé role (nebezpečná oprávnění tučně), upozornění, má-li tam `@everyone` nebezpečné oprávnění, a moduly RaidProtectu, které kanál používají.
   - Nový příkaz [`/emojis info`](./features/utilities.mdx#emojis-info): emoji ze serveru, z jiného serveru nebo výchozí, s tím, kdo ho přidal, rolemi, kterým je vyhrazeno, a zbývajícími místy serveru.
   - Nový příkaz [`/emojis roles`](./features/utilities.mdx#emojis-roles): zvolte role, které mohou emoji používat, nebo všechny role kromě několika.
 - **Den 5 (5. 12.), captcha**:
@@ -225,7 +238,7 @@ Od 1. prosince vydáváme jednu novinku denně: to je adventní kalendář Raid
   - Nová úloha v [Activity](./features/captcha.md#activity): spojit body ve správném pořadí, bez zvednutí prstu.
   - Captcha lépe odolává útokům a log úspěšného ověření uvádí absolvovanou úlohu a spotřebovaný čas.
   - Zpráva captchy se automaticky odešle znovu, pokud byla smazána.
-  - Oprava: @everyone se už nepřiděluje jako [automatická role](./features/onboarding.md#autorole), ani příchozím, ani botům (Discord to při každém příchodu odmítal s chybou).
+  - Oprava: `@everyone` se už nepřiděluje jako [automatická role](./features/onboarding.md#autorole), ani příchozím, ani botům (Discord to při každém příchodu odmítal s chybou).
 - **Den 4 (4. 12.), přepracování uvítací zprávy**:
   - Nové okno [Vzhled](./features/onboarding.md#welcome-look): zpráva jako embed nebo v novém rozvržení Discordu a pozadí uvítací karty (přechod RaidProtectu, jednobarevné světlé či tmavé, nebo barva podle vašeho výběru s **Premium**).
   - [Více uvítacích textů](./features/onboarding.md#welcome-text), vybíraných náhodně při každém příchodu: 2, nebo 4 s **Premium**.
@@ -262,7 +275,7 @@ Od 1. prosince vydáváme jednu novinku denně: to je adventní kalendář Raid
 
 <ExperimentCard title="Identity Update">
 
-Identity Update je v experimentu a už je dostupný v betě. Jeho obsah se může ještě změnit.
+**Identity Update** je experiment pouze pro servery <PremiumTag />. Jeho obsah se může ještě změnit.
 
 </ExperimentCard>
 

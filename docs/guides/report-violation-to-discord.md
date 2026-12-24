@@ -1,35 +1,41 @@
 ---
-title: Signaler une infraction à Discord
-description: "Vous avez croisé un utilisateur malintentionné sur Discord ? Apprenez à le signaler à Discord pour qu'il soit sanctionné à la source."
+title: "Signaler un message ou un compte à Discord"
+sidebar_label: Signaler une infraction à Discord
+description: "Signalez un message ou un compte à Discord : quelles infractions signaler, quelles preuves réunir, comment remplir le formulaire et quelle réponse attendre."
 ---
-Vous avez rencontré un utilisateur malintentionné sur Discord ? Signalez-le afin que ce dernier soit sanctionné.
 
-Sur Discord, certains utilisateurs n'ont pas forcément de bonnes intentions. Si ces derniers ont un comportement particulièrement néfaste pour la communauté, il est recommandé de **le signaler à l'équipe Confiance & Sécurité de Discord**. Si l'infraction s'avère véridique, l'utilisateur risque des sanctions allant de l'avertissement à la suppression de compte. 😖 
+Un utilisateur harcèle vos membres, diffuse du contenu illégal ou publie des informations privées ? Le bannir protège votre serveur, mais son compte reste actif ailleurs. Signalez-le à l'équipe **Confiance & Sécurité** de Discord : si l'infraction est avérée, il risque un avertissement, et jusqu'à la suppression de son compte.
 
-## 🧐 Quels types d'infractions signaler ? {#types-of-violations}
+## <BotIcon name="Warning" />Quelles infractions signaler ? {#types-of-violations}
 
-Bien évidemment, tous les types d'infractions ne sont pas passibles d'une suppression de compte. Les comportements punissables sont décrits dans **la [Charte Communautaire](https://discord.com/guidelines) de Discord** (ainsi que dans les [Conditions d'Utilisation](https://discord.com/terms), mais il s'agit plus d'un charabia juridique de de véritables consignes claires). La liste des types de rapports de la page de signalements est un très bon résumé pour ceux réticents à la lecture.
+- **À signaler à Discord :** les comportements **nocifs pour la communauté** (spam, promotion de contenu illégal…) et les **atteintes graves à une personne** (doxxing, harcèlement).
+- **À régler sans Discord :** pour les comportements moins graves, **bannissez** l'utilisateur de votre serveur, ou [bloquez-le](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) sur tout Discord.
+- **Si vous n'êtes pas modérateur du serveur :** prévenez aussi son équipe de modération, qui se doit d'agir.
 
-En règle générale, les comportements **nocifs pour la communauté** (spam, promotion de contenu illégal, etc.) ou d'**atteinte grave à un utilisateur** (doxxing, harcèlement) sont à signaler.
+Les règles de Discord sont décrites dans sa [Charte Communautaire](https://discord.com/guidelines). Ses [Conditions d'Utilisation](https://discord.com/terms) sont plus juridiques et moins faciles à lire. Pour aller vite, la liste des types de rapports, dans le formulaire de signalement, en est un bon résumé.
 
-Pour les comportements moins extrêmes, **privilégiez le bannissement** (sur un serveur) ou le [blocage](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (sur tout Discord). Si vous n'êtes pas modérateur sur le serveur où se déroulent les actes, n'hésitez pas à le signaler à l'équipe de modération de ce dernier, qui se doit d'agir.
+## <BotIcon name="Search" />Réunir les preuves {#recover-evidences}
 
-## 🕵️ Récupérer les preuves {#recover-evidences}
+Il vous faut au moins un **lien de message**, et plusieurs si possible. Les **captures d'écran ne servent à rien** : elles sont trop faciles à falsifier.
 
-Pour effectuer un signalement, il vous faut des preuves à fournir. Tout d'abord, notez bien que les **captures d'écran ne servent à rien**, elles sont très facilement falsifiables. Il vous faudra obligatoirement un (ou plusieurs, c'est encore mieux) liens de messages.
+Sur le message que vous voulez signaler :
 
-**Ces fameux liens sont très faciles à obtenir**. Sur un message correspondant à l'infraction que vous souhaitez signaler, faites Clic droit > Copier le lien du message (sur ordinateur) ou Appui long > Partager > Copier dans le presse-papier (sur mobile). 
+- **Sur ordinateur :** clic droit > “**Copier le lien du message**”.
+- **Sur mobile :** appui long > “**Partager**” > “**Copier dans le presse-papier**”.
 
-## 📪 Signaler l'infraction à l'équipe _Confiance & Sécurité_ {#report-to-tns}
+## <BotIcon name="Report" />Envoyer le signalement {#report-to-tns}
 
-Un signalement est très facile à effectuer et prend seulement quelques minutes. Tout d'abord, rendez-vous sur le **formulaire dédié** en suivant le lien **https://dis.gd/report**.
+Le signalement prend quelques minutes :
+
+1. Ouvrez le formulaire de Discord : **https://dis.gd/report**.
+2. Choisissez le type de rapport. **Les informations demandées changent** selon votre choix.
+3. Collez le lien du message à l'endroit prévu. Si vous en avez d'autres, ajoutez-les dans la description.
+4. Décrivez les faits, le plus complètement possible et en restant poli, puis envoyez.
 
 ![Capture d'écran report Discord](../assets/discord-report.png)
 
-En fonction du type de rapport choisi, **différentes informations seront demandées**. Renseignez le lien du message récupéré à l'étape précédente au bon endroit (et éventuellement les autres dans la description). N'hésitez pas à être **le plus exhaustif possible** et n'oubliez pas les règles élémentaires de politesse. 😇 
+### La réponse de Discord {#discord-response}
 
-### 📨 La réponse de Discord {#discord-response}
-
-Quelques jours après votre signalement - en général en moins d'une semaine - vous devrez recevoir **une réponse par e-mail** de la part de Discord. Notez bien que vous ne serez pas en mesure de connaitre les sanctions prises (ou non) contre l'utilisateur signalé. 😒
+Discord vous **répond par e-mail** quelques jours plus tard, en général en moins d'une semaine. Il ne vous dira pas si l'utilisateur a été sanctionné, ni comment.
 
 ![Capture d'écran réponse Discord](../assets/discord-reply.png)

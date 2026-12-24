@@ -3290,7 +3290,7 @@
     "message": "Артур беше потвърден и се присъедини към сървъра!"
   },
   "mockup.captcha.inputPlaceholder": {
-    "message": "Съобщение до #проверка"
+    "message": "Съобщение до #потвърждение"
   },
   "mockup.lock.title": {
     "message": "Каналът е заключен."
@@ -9220,7 +9220,7 @@
     "message": "Роля за споменаване"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Блокира съобщенията, които съдържат връзка, освен към разрешените ти домейни. GIF от селектора се брои за връзка: разреши `tenor.com`, за да минават GIF-овете."
+    "message": "Блокира съобщенията, които съдържат връзка, освен към разрешените ти домейни и отметнатите сайтове за GIF."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord отказва всяко съобщение с връзка, освен към разрешените ти домейни. Това е правилото „Връзки“ за съобщенията."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "yesterday 6pm"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 седмица"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 седмици"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 седмици"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 месец"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 месеца"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 месеца"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 месеца"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 година"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 часа"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 дни"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 прага"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Политики за модерация"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Какво прави RaidProtect, когато санкциите на член се натрупат."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Ескалация на санкциите"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Броят се санкциите от екипа, от RaidProtect и от AutoMod. Тези, които налага праг, не се броят."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Период на отчитане"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "След този срок санкцията вече не се брои. Отменена санкция също не се брои."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Прагове"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Прагът се прилага веднъж, когато членът достигне зададения за него брой санкции. След това се минава към следващия праг."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Прагове, предложени от RaidProtect: промени ги или ги премахни. Нищо не се прилага, докато ескалацията е изключена."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Добави праг"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Промяна или премахване на праг"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Когато член достигне този брой санкции през периода на отчитане, RaidProtect му налага санкцията на прага, само веднъж. Ако са достигнати няколко прага едновременно, се прилага само най-тежкият."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Видът санкция, която се брои: от екипа, от RaidProtect или от AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Колко такива санкции трябва да получи членът, за да достигне прага."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Какво налага RaidProtect при достигнат праг, после срокът, ако санкцията има такъв."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Броят се само санкциите, получени през този период."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Този на сървъра (1 месец)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "До 1 час. По-дълъг timeout се брои като мют."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "И timeout над 1 час, които минават през ролята Mute."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Запази"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Промяна на прага"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Отчитана санкция"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Брой санкции"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Налагана санкция"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Продължителност на санкцията"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Премахване"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Над 1 час минава през ролята Mute"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Разрешени сайтове за GIF и изображения"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF, избран в Discord, е връзка към един от тези сайтове: ако е отметнат, минава, иначе се блокира."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Никой: GIF-овете се блокират"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Добре дошъл {user.mention} в **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Поканите са затворени, а акаунтите от вълната се изгонват. За да го изключиш, използвай командата"
+  },
+  "featureCard.experiment": {
+    "message": "Експеримент"
+  },
+  "featureCard.cta": {
+    "message": "Виж функцията"
+  },
+  "faq.expandAll": {
+    "message": "Разгъни всички"
+  },
+  "command.permission": {
+    "message": "Необходимо разрешение:"
+  },
+  "command.open": {
+    "message": "Натисни за подробности"
+  },
+  "sanctionColors.permanent": {
+    "message": "Постоянно"
+  },
+  "sanctionColors.temporary": {
+    "message": "Временно"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Еднократно"
+  },
+  "sanctionColors.lifted": {
+    "message": "Отменено наказание"
+  },
+  "sanctionColors.mass": {
+    "message": "Масово действие"
+  },
+  "inBrief.title": {
+    "message": "Накратко"
+  },
+  "mockup.v2.native.description": {
+    "message": "Три филтъра, които Discord прилага сам преди изпращането на съобщението и които се настройват от RaidProtect. Discord пази само по един от всеки вид на сървър."
   }
 }

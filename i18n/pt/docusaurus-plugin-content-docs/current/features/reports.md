@@ -1,92 +1,98 @@
 ---
-title: Denúncias
-description: "O sistema de denúncias do RaidProtect permite que a sua comunidade sinalize conteúdos e membros suspeitos, com uma gestão clara para os moderadores."
+title: "Denúncia no Discord: deixe seus membros alertarem"
+sidebar_label: Denúncias
+description: "Deixe seus membros denunciarem uma mensagem ou um perfil no seu servidor Discord. Seus moderadores recebem um alerta e tratam tudo a partir de um único canal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Seus moderadores não conseguem ler todos os canais do seu servidor Discord o tempo todo, mas seus membros veem os problemas passar. Com a **denúncia** do RaidProtect, eles alertam a sua equipe sobre uma mensagem ou um membro suspeito, com um clique direito, um botão ou o comando `/report`. Cada alerta chega a um canal em que seus moderadores podem tratá-lo e sancionar.
 
 <ReportsMockup />
 
-O sistema de denúncias do RaidProtect permite que a sua comunidade encaminhe em poucos cliques qualquer mensagem ou membro suspeito aos seus moderadores, por meio de um clique com o botão direito, de um botão dedicado ou do comando `/report`. Ele se configura para otimizar o tratamento das denúncias pela sua equipe.
+<InBrief>
 
-## ❓ Como funcionam as denúncias? {#working}
-Os membros podem denunciar um conteúdo por meio de 4 métodos principais.
+- <BotIcon name="Report" />**Para que serve:** receber no mesmo lugar tudo o que seus membros julgam suspeito.
+- <BotIcon name="ChannelText" />**Por padrão:** os alertas chegam ao seu canal de logs geral e mencionam `@here`.
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Moderação', 'Denúncias']} />
 
-1. **Clique com o botão direito em uma mensagem**
-Um membro pode clicar com o botão direito em uma mensagem que considere violar as regras, selecionar **`Aplicativos`** e, em seguida, clicar em **`Denunciar Mensagem`**. Uma janela será aberta, na qual ele especifica o motivo da denúncia.
+</InBrief>
 
-2. **Clique com o botão direito em um perfil**
-Da mesma forma, um membro pode clicar com o botão direito em um perfil que considere problemático, escolher **`Aplicativos`** e, em seguida, clicar em **`Denunciar Usuário`**. Uma janela será então aberta para permitir que ele especifique o que está denunciando (foto de perfil, nome de usuário, bio, atividade em voz, atividade em mensagens privadas) e o motivo. A janela também oferece “**Mensagens no servidor**”: o tópico da denúncia reproduz então as últimas mensagens do canal, **mensagens excluídas incluídas** (marcadas como excluídas, o membro denunciado em negrito), dentro da janela das [mensagens na memória](./logs.md#cache) (30 minutos, 24 horas no Premium).
+## <BotIcon name="Report" />Como denunciar uma mensagem ou um membro? {#working}
 
-3. **Botão em um painel de informação**
-Se a funcionalidade “Denúncia” estiver ativada em um [painel de informação (`/display public`)](./display.mdx), um botão “**Denunciar um membro**” fica disponível diretamente abaixo do painel, permitindo que os membros denunciem rapidamente um usuário.
+Depois que as denúncias estão [ativadas](#config), seus membros têm 4 métodos. Após um clique direito ou o comando, uma janela se abre para informar o motivo.
 
-4. **Comando slash**
-Os membros também podem denunciar um usuário por meio do comando **`/report`** em qualquer canal do servidor.
+1. **Clique direito em uma mensagem:** escolher “**Aplicativos**” e depois “**Denunciar Mensagem**”.
+2. **Clique direito em um perfil:** escolher “**Aplicativos**” e depois “**Denunciar Usuário**”.
+3. **Botão de um painel de informação:** se a funcionalidade “Denúncia” estiver ativada em um [painel `/display public`](./display.mdx), um botão “**Denunciar um membro**” aparece diretamente sob o painel.
+4. **Comando `/report`:** ele pode ser usado em qualquer canal do servidor.
 
-Use o comando: ```/report (member)```
+<Command name="/report (member)" />
 
-Substitua `(member)` pelo usuário desejado. O motivo é então informado em uma janela, como no clique com o botão direito em um perfil.
+Troque `(member)` pelo usuário desejado.
+
+### O que o membro pode denunciar {#content}
+
+Para um membro, denunciado por um clique direito no perfil ou com `/report`, a janela também pergunta o que está errado: foto de perfil, nome de usuário, bio, atividade em voz ou atividade em mensagens privadas.
+
+Ela também oferece “**Mensagens no servidor**”. O tópico da denúncia reúne então as últimas mensagens do canal, **incluindo as apagadas**: elas aparecem marcadas como apagadas, e o membro denunciado aparece em negrito. O RaidProtect volta tão longe quanto as [mensagens em memória](./logs.md#cache): 30 minutos, ou 24 horas em um servidor <PremiumTag />.
 
 :::info
-Ativar as denúncias também ativa o [cache de mensagens](./moderation.mdx#snipe): o RaidProtect guarda as mensagens em memória por 30 minutos (24 horas no [Premium](/pt/premium)) para anexar o conteúdo denunciado ao alerta.
+Ativar as denúncias também ativa o [cache de mensagens](./moderation.mdx#snipe): é ele que permite anexar o conteúdo denunciado ao alerta.
 :::
 
-## 🚩 Configuração das denúncias {#config}
-
-As denúncias chegam a um **canal de denúncias**. Se você não escolher nenhum, elas são enviadas ao seu canal de logs geral. Todas as configurações ficam em uma mesma tela:
+## <BotIcon name="Settings" />Configuração das denúncias {#config}
 
 1. Execute o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
 3. Clique em “**Configurar**” ao lado de “**Denúncias**”.
 4. Clique em “**Ativar**” à direita do título da tela para ligar o sistema de denúncias.
 
+Todas as configurações abaixo ficam nesta tela.
+
 <Settings start="reports" />
 
 ### Configurar o canal {#config-channel}
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Moderação**”.
-3. Clique em “**Configurar**” ao lado de “**Denúncias**”.
-4. Clique em “**Editar**” ao lado de “**Recebimento de denúncias**”.
-5. Na janela, selecione o canal desejado (_ex.: #denúncias ou #reports_), ou marque “**Criar um canal para mim**” para que o RaidProtect crie um canal privado `denúncias`.
+<SettingsPath to={['Moderação', 'Denúncias', 'Recebimento de denúncias']} />
+
+Clique em “**Editar**” e depois selecione o canal desejado (_ex.: #denuncias ou #reports_). Você também pode marcar “**Criar um canal para mim**” para que o RaidProtect crie um canal privado `denúncias`.
 
 Se você não selecionar nenhum canal, ou selecionar o canal de logs, as denúncias seguem o seu canal de logs geral.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+O canal deve ser reservado a moderadores e administradores, a fim de garantir uma gestão correta das denúncias.
+:::
+
 ### Configurar o cargo de notificação {#config-role}
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Moderação**”.
-3. Clique em “**Configurar**” ao lado de “**Denúncias**”.
-4. Clique em “**Editar**” ao lado de “**Cargo de notificação**”.
-5. Na janela, selecione o cargo desejado (_ex.: @Moderador ou @Notif de denúncias_), ou marque uma “**Outra menção**”: `@everyone`, `@here` ou “**Criar um cargo para mim**” (o RaidProtect cria o cargo `Nova denúncia`).
+<SettingsPath to={['Moderação', 'Denúncias', 'Cargo de notificação']} />
+
+Clique em “**Editar**” e depois selecione o cargo a mencionar (_ex.: @Moderador ou @Notifs reports_), ou marque uma “**Outra menção**”: `@everyone`, `@here` ou “**Criar um cargo para mim**” (o RaidProtect cria o cargo `Nova denúncia`).
 
 Sem cargo configurado, é `@here` que é mencionado.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-O canal deve ser reservado a moderadores e administradores, a fim de garantir uma gestão correta das denúncias.
-:::
-
 ### Agrupamento das denúncias {#group}
 
-A alternância “**Agrupamento**” determina como várias denúncias que visam o mesmo membro são apresentadas:
+<SettingsPath to={['Moderação', 'Denúncias', 'Agrupamento']} />
 
-- **Ativado** *(padrão)*: as denúncias que visam o mesmo membro são reunidas em um único alerta.
-- **Desativado**: cada denúncia cria seu próprio alerta separado.
+Quando várias denúncias visam o mesmo membro, você pode recebê-las juntas ou separadas. Clique em “**Ativar**” ou “**Desativar**”:
 
-Clique em “**Ativar**” ou “**Desativar**” ao lado de “**Agrupamento**” na tela Denúncias.
+- **Ativado** *(padrão)*: elas são agrupadas em um único alerta. As denúncias seguintes se somam a ele, por exemplo “**3 mensagens & 1 perfil denunciado por 2 usuários**”.
+- **Desativado**: cada denúncia cria o próprio alerta.
 
 <a id="config-notify"></a>
 
 ### Notificação do denunciante {#notify}
 
-O botão “**Editar**” ao lado de “**Notificação do denunciante**” abre uma janela na qual você escolhe o que o membro que originou a denúncia recebe por DM depois que a denúncia é tratada:
+<SettingsPath to={['Moderação', 'Denúncias', 'Notificação do denunciante']} />
+
+Clique em “**Editar**” para escolher o que o membro que fez a denúncia recebe em DM depois que a denúncia é tratada:
 
 | Nível | Efeito |
 |---|---|
@@ -103,74 +109,76 @@ O denunciante recebe apenas uma mensagem por denúncia, mesmo que ela tenha sido
 
 ### Cargo de confiança <span className="badge-premium">Premium</span> {#trusted-role}
 
-O “**Cargo de confiança**” permite que os seus membros mais confiáveis ajam imediatamente em caso de emergência: quando um membro que possui esse cargo faz uma denúncia, ele pode marcar a opção “**Ação preventiva**” para aplicar um **timeout preventivo de 24 horas** ao usuário denunciado, enquanto aguarda que um moderador processe a denúncia.
+<SettingsPath to={['Moderação', 'Denúncias', 'Cargo de confiança']} />
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Moderação**”.
-3. Clique em “**Configurar**” ao lado de “**Denúncias**”.
-4. Clique em “**Editar**” ao lado de “**Cargo de confiança**”.
-5. Na janela, selecione o cargo, ou marque “**Criar um cargo para mim**” (o RaidProtect cria o cargo `Denunciante de confiança`). Deixe o campo vazio para desativar o cargo de confiança.
+<PremiumCard only compact>
+
+O “**Cargo de confiança**” permite que seus membros mais confiáveis ajam imediatamente em caso de urgência. Quando um membro com esse cargo faz uma denúncia, ele pode marcar “**Ação preventiva**”: o usuário denunciado recebe um **timeout preventivo de 24 horas**, enquanto um moderador não trata a denúncia.
+
+Clique em “**Editar**” e depois selecione o cargo, ou marque “**Criar um cargo para mim**” (o RaidProtect cria o cargo `Denunciante de confiança`). Deixe o campo vazio para desativar o cargo de confiança.
 
 Funcionamento do timeout preventivo:
 
-- O timeout preventivo é **silencioso**: o usuário denunciado não recebe DM enquanto um moderador não confirmar a sanção.
+- Ele é **silencioso**: o usuário denunciado não recebe DM enquanto um moderador não confirmar a sanção.
 - O motivo dele é “**Sanção preventiva:**” seguido do motivo da denúncia.
 - Se a denúncia for sobre uma mensagem, essa mensagem é excluída.
 - O alerta é marcado como urgente: a menção é precedida de “**🛑 Denúncia urgente**”.
 - A sanção fica vinculada à denúncia: o moderador que a processa pode confirmá-la ou cancelá-la.
 
-:::info
-Esta funcionalidade é reservada aos servidores [**Premium**](/pt/premium).
-:::
+</PremiumCard>
 
 ### Reputação dos denunciantes {#bad-reporters}
 
-O botão “**Editar**” ao lado de “**Falsos denunciantes**” abre a janela “**Reputação dos denunciantes**”, que permite agir sobre os membros cujas denúncias são recusadas com frequência:
+<SettingsPath to={['Moderação', 'Denúncias', 'Falsos denunciantes']} />
 
-- **Limite**: número de denúncias recusadas antes da ação (3, 5, 6, 10 ou 15; “**Desativado**” por padrão).
-- **Janela**: período de cálculo (7, 14, 30, 60 ou 90 dias; 30 dias por padrão).
-- **Ação** quando o limite é atingido:
-  - “**Notificar os moderadores**” *(padrão)*: um alerta é enviado com o botão “**Bloquear as denúncias**” e um botão de sanção (ex.: “**Avisar o denunciante**”).
-  - “**Bloquear automaticamente**”: o membro não pode mais enviar denúncias.
-  - “**Punir automaticamente**”: a sanção configurada é aplicada.
-  - “**Bloquear e punir**”: combina as duas ações anteriores.
-- **Sanção**: a sanção aplicada ao falso denunciante (Aviso por padrão, Timeout, Mute, Expulsão ou Banimento).
+Alguns membros denunciam errado, vez após vez. Clique em “**Editar**” para abrir a janela “**Reputação dos denunciantes**” e decidir o que fazer quando muitas denúncias deles são recusadas:
+
+| Configuração | Função | Valores | Padrão |
+|---|---|---|---|
+| **Limite** | Número de denúncias recusadas antes da ação | 3, 5, 6, 10 ou 15 | “**Desativado**” |
+| **Janela** | Período de cálculo | 7, 14, 30, 60 ou 90 dias | 30 dias |
+| **Ação** | O que acontece quando o limite é atingido | Veja abaixo | “**Notificar os moderadores**” |
+| **Sanção** | A sanção aplicada ao falso denunciante | Aviso, Timeout, Expulsão ou Banimento | Aviso |
+
+As ações possíveis:
+
+- “**Notificar os moderadores**”: um alerta é enviado com o botão “**Bloquear as denúncias**” e um botão de sanção (ex.: “**Avisar o denunciante**”).
+- “**Bloquear automaticamente**”: o membro não pode mais enviar denúncias.
+- “**Punir automaticamente**”: a sanção configurada é aplicada.
+- “**Bloquear e punir**”: combina as duas ações anteriores.
 
 <SettingsModal name="reportBad" />
 
+Você também pode bloquear um membro das denúncias por conta própria a qualquer momento com o [comando `/block`](./utilities.mdx#block).
+
 :::info
-Sem [cargo Mute](./sanctions.mdx#mute) configurado, a sanção Mute recai sobre um timeout.
+Se o seu servidor tiver um [cargo Mute](./sanctions.mdx#mute), um timeout mais longo que o seu [limite de Mute](./sanctions.mdx#mute-threshold) passa por esse cargo.
 :::
 
-:::tip
-Você também pode bloquear manualmente um membro das denúncias a qualquer momento com o [comando `/block`](./utilities.mdx#block).
-:::
-
-## Gerenciar as denúncias {#manage}
+## <BotIcon name="Sanctions" />Gerenciar as denúncias {#manage}
 
 Cada denúncia chega ao canal configurado na forma de um alerta com várias ações:
 
-- **🙋 Assumir:** Clique em “**Assumir**” para indicar aos outros moderadores que você está cuidando desta denúncia. O botão passa então a ser “**Assumido**”.
-
-- **✅ Resolvido:** Se a denúncia for válida, mas nenhuma sanção for necessária (situação resolvida de outra forma: chamada de atenção, mensagem excluída pelo próprio autor...), clique em “**Resolvido**”. A denúncia é marcada como aceita, sem sancionar o usuário denunciado. Para sancionar, use de preferência o menu “**Sancionar este membro…**” abaixo.
-
-- **❌ Recusar:** Se a denúncia não for legítima, clique em “**Recusar**”. As recusas são contabilizadas para a [reputação dos denunciantes](#bad-reporters).
-
-- **⚖️ Sancionar:** O menu “**Sancionar este membro…**”, disponível depois que a denúncia é assumida, permite aplicar diretamente uma sanção ao usuário denunciado, sem sair do canal de denúncias.
-
-Quando o [agrupamento](#group) está ativado, as denúncias seguintes que visam o mesmo membro se somam ao alerta existente (por exemplo “**3 mensagens e 1 perfil denunciados por 2 usuários**”) em vez de criar um novo.
+- “**Assumir**” avisa os outros moderadores de que você está cuidando dessa denúncia. O botão passa então a “**Assumido**”.
+- “**Sancionar este membro…**” é um menu, disponível depois que a denúncia é assumida. Ele aplica diretamente uma sanção ao usuário denunciado, sem sair do canal de denúncias.
+- “**Resolvido**” marca a denúncia como aceita, sem sancionar o usuário denunciado. Use-o se a denúncia é válida mas a situação já foi resolvida: advertência, mensagem apagada pelo autor…
+- “**Recusar**” descarta uma denúncia que não é legítima. As recusas contam para a [reputação dos denunciantes](#bad-reporters).
 
 :::note
-Certifique-se de que os seus moderadores estão bem preparados para o uso desta funcionalidade e incentive os seus membros ativos a utilizá-la de forma responsável!
+Garanta que seus moderadores saibam usar essas ações, e incentive seus membros ativos a denunciar de forma responsável.
 :::
 
 ## Perguntas frequentes {#faq}
 
 ### Como denunciar um membro ou uma mensagem?
 
-Um membro pode clicar com o botão direito em uma mensagem ou em um perfil, escolher “**Aplicativos**” e depois “**Denunciar Mensagem**” ou “**Denunciar Usuário**”. Ele também pode usar o botão de um painel de informação, ou o comando `/report (member)` em qualquer canal: o motivo é então informado em uma janela.
+Um membro pode clicar com o botão direito em uma mensagem ou em um perfil, escolher “**Aplicativos**” e depois “**Denunciar Mensagem**” ou “**Denunciar Usuário**”. Ele também pode usar o botão de um painel de informação, ou o comando `/report (membro)` em qualquer canal: o motivo é então digitado em uma janela.
 
-### Onde chegam as denúncias?
+### Como adicionar um botão de denúncia em um servidor Discord?
+
+Crie um [painel de informação](./display.mdx) com `/display public` e ative a funcionalidade “Denúncia”. Um botão “**Denunciar um membro**” aparece sob o painel, no canal que você escolher.
+
+### Para onde vão as denúncias?
 
 Elas são enviadas ao canal de denúncias que você configura ou, na falta dele, ao seu canal de logs geral. Esse canal deve ser reservado aos moderadores e administradores para garantir um tratamento correto das denúncias.
 
@@ -178,6 +186,18 @@ Elas são enviadas ao canal de denúncias que você configura ou, na falta dele,
 
 O cargo de notificação que você configura, ou `@everyone`. Sem configuração, o RaidProtect menciona `@here`.
 
+### O membro que denuncia é avisado do desfecho?
+
+Sim, por padrão: ele recebe uma mensagem privada quando a denúncia foi tratada. Você também pode informar a ele o desfecho e o nome do moderador, ou não enviar nada, com a configuração [Notificação do denunciante](#notify).
+
+### Dá para ver as mensagens apagadas de um membro denunciado?
+
+Sim, se a denúncia envolver as “**Mensagens no servidor**”: o tópico reúne as últimas mensagens do canal, inclusive as que foram apagadas, no limite de 30 minutos (24 horas em um servidor [Premium](/premium)).
+
 ### Como limitar as denúncias falsas?
 
-A configuração “**Falsos denunciantes**” atua sobre os membros cujas denúncias são regularmente recusadas. Você define um limite e uma janela de cálculo, e depois uma ação: notificar os moderadores, bloquear as denúncias, sancionar, ou ambos. Você também pode bloquear um membro manualmente com o [comando `/block`](./utilities.mdx#block).
+A configuração “**Falsos denunciantes**” age sobre os membros cujas denúncias são recusadas com frequência. Você define um limite e uma janela de cálculo, e depois uma ação: notificar os moderadores, bloquear as denúncias, sancionar, ou os dois. Você também pode bloquear um membro manualmente com o [comando `/block`](./utilities.mdx#block).
+
+### As denúncias do RaidProtect são gratuitas?
+
+Sim. Só o [cargo de confiança](#trusted-role) e a memória das mensagens estendida a 24 horas são reservados aos servidores [Premium](/premium).

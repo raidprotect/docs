@@ -1,19 +1,31 @@
 ---
-title: Arrivées et accueil
-description: "L'accueil de RaidProtect souhaite la bienvenue aux nouveaux membres de votre serveur Discord, leur donne leurs rôles et filtre les comptes trop récents."
+title: "Message de bienvenue Discord et rôles automatiques"
+sidebar_label: Arrivées et accueil
+description: "Accueillez les nouveaux membres de votre serveur Discord avec un message et une carte, donnez-leur un rôle automatique et filtrez les comptes récents."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-L'**accueil** de RaidProtect s'occupe des nouveaux membres de votre serveur Discord dès leur arrivée : un **message de bienvenue** avec une carte à leur nom, des **rôles automatiques**, et un **âge minimum du compte** qui tient à distance les comptes créés pour l'occasion, souvent utilisés lors des [raids](/learn/discord-raid). Ces trois réglages se trouvent dans l'onglet “**Arrivées**” de `/settings`, à côté du [captcha](./captcha.md) et de l'[Auto RaidMode](./raid-mode.md).
+Un nouveau membre qui arrive sur votre serveur Discord doit se sentir attendu et recevoir le bon rôle, sans que personne de l'équipe ait à s'en occuper. RaidProtect lui envoie un **message de bienvenue** avec une carte à son nom et lui donne ses **rôles automatiques**. Il contrôle aussi les **bots** ajoutés et tient à distance les **comptes créés pour l'occasion**, souvent utilisés lors des [raids](/learn/discord-raid).
 
-## ❓ Comment ça marche ? {#working}
+<InBrief>
 
-Quand un utilisateur rejoint votre serveur, le [mode raid](./raid-mode.md#action), l'[âge minimum du compte](#minage) puis le [captcha](./captcha.md) s'appliquent avant son admission. Une fois admis, il reçoit ses [rôles automatiques](#autorole) et son [message de bienvenue](#welcome-message).
+- <BotIcon name="User" />**À quoi ça sert :** accueillir chaque nouveau membre, lui donner ses rôles et refuser les comptes trop récents.
+- <BotIcon name="Time" />**Par défaut :** aucun message de bienvenue tant que vous n'avez pas choisi de salon.
+- <BotIcon name="Settings" />**Où le régler :** <SettingsPath to={['Arrivées']} />, à côté du [captcha](./captcha.md) et de l'[Auto RaidMode](./raid-mode.md).
 
-## 👋 Message de bienvenue {#welcome-message}
+</InBrief>
 
-Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient une **carte de bienvenue** générée pour chaque membre (son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre, sans compter les bots), précédée de votre texte si vous en avez écrit un. Pour repérer les bots, RaidProtect a besoin de la permission **Gérer le serveur** : sans elle, l'écran du message de bienvenue vous prévient, et le numéro de la carte comme `{server.human_count}` comptent aussi les bots.
+## <BotIcon name="User" />Que se passe-t-il quand un membre arrive ? {#working}
+
+RaidProtect vérifie d'abord le compte, puis l'accueille. Un compte refusé ne reçoit donc ni rôle automatique ni message de bienvenue.
+
+1. **Il contrôle l'arrivée.** Le [mode raid](./raid-mode.md#action), l'[âge minimum du compte](#minage) puis le [captcha](./captcha.md) s'appliquent, s'ils sont actifs.
+2. **Il accueille le membre.** Une fois admis, le membre reçoit ses [rôles automatiques](#autorole) et son [message de bienvenue](#welcome-message).
+
+## <BotIcon name="ChannelText" />Message de bienvenue {#welcome-message}
+
+Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient votre texte, si vous en avez écrit un, et une **carte de bienvenue** générée pour chaque membre : son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre, sans compter les bots.
 
 <Settings start="welcome" />
 
@@ -24,21 +36,21 @@ Le message de bienvenue est envoyé dans le salon de votre choix quand un membre
 3. Cliquez sur “**Configurer**” à côté de “**Message de bienvenue**”.
 4. Dans “**Salon de bienvenue**”, choisissez le salon textuel où le message sera envoyé. Choisir un salon active le message.
 
-Le bouton “**Retirer le salon**”, affiché sous le sélecteur quand un salon est choisi, le retire : le message n'est alors plus posté en public, seule la carte de bienvenue de l'[Activity du captcha](./captcha.md#activity) reste active.
+Le salon de bienvenue ne peut pas être celui du captcha, du jail, du HoneyPot ou du DISCON. Si le salon est supprimé, le réglage est vidé.
 
 L'interrupteur en haut à droite de l'écran active ou désactive le message de bienvenue. Un aperçu du message s'affiche sous l'écran et se met à jour à chaque modification.
 
+Le bouton “**Retirer le salon**”, affiché sous le sélecteur quand un salon est choisi, le retire : le message n'est alors plus posté en public, seule la carte de bienvenue de l'[Activity du captcha](./captcha.md#activity) reste active.
+
 :::info
-Le salon de bienvenue ne peut pas être celui du captcha, du jail, du HoneyPot ou du DISCON. Si le salon est supprimé, le réglage est vidé.
+Pour repérer les bots, RaidProtect a besoin de la permission **Gérer le serveur**. Sans elle, l'écran du message de bienvenue vous prévient, et le numéro de la carte comme `{server.human_count}` comptent aussi les bots.
 :::
 
 ### Texte et variables {#welcome-text}
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Message de bienvenue**”.
-4. Dans “**Contenu du message**”, cliquez sur “**Texte**”.
-5. Écrivez votre message dans “**Message 1**” (400 caractères au plus par message), puis validez. Laissez tous les champs vides pour n'envoyer que la carte : le message part alors sans texte, et la carte et les [boutons](#welcome-buttons) s'affichent seuls, sans la barre de couleur.
+<SettingsPath to={['Arrivées', 'Message de bienvenue', 'Contenu du message', 'Texte']} />
+
+Écrivez votre message dans “**Message 1**” (400 caractères au plus par message), puis validez. Laissez tous les champs vides pour n'envoyer que la carte : le message part alors sans texte, et la carte et les [boutons](#welcome-buttons) s'affichent seuls, sans la barre de couleur.
 
 <SettingsModal name="welcomeText" />
 
@@ -64,35 +76,37 @@ Tant que vous n'avez jamais réglé de texte, le message utilise celui par défa
 
 ### Apparence {#welcome-look}
 
-Le bouton “**Apparence**”, dans “**Contenu du message**”, ouvre une fenêtre avec deux réglages :
+<SettingsPath to={['Arrivées', 'Message de bienvenue', 'Contenu du message', 'Apparence']} />
+
+Le bouton “**Apparence**” ouvre une fenêtre avec deux réglages :
 
 <SettingsModal name="welcomeLook" />
 
 | Réglage | Choix |
 |---|---|
 | “**Format du message**” | “**Embed**” *(par défaut)* : le format classique, le texte et la carte dans un embed. “**Composants V2**” : le texte, la carte et les boutons dans un seul bloc, avec la nouvelle mise en page de Discord. |
-| “**Fond de la carte**” | “**RaidProtect**” *(par défaut)* : le dégradé RaidProtect. “**Uni clair**” ou “**Uni sombre**” : un fond uni, sans dégradé. “**Couleur personnalisée**” (**Premium**) : la couleur de votre choix, avec le sélecteur de couleurs “**Couleur du fond (premium)**”. |
+| “**Fond de la carte**” | “**RaidProtect**” *(par défaut)* : le dégradé RaidProtect. “**Uni clair**” ou “**Uni sombre**” : un fond uni, sans dégradé. “**Couleur personnalisée**” (<PremiumTag />) : la couleur de votre choix, avec le sélecteur de couleurs “**Couleur du fond (premium)**”. |
 
 Sans Premium, une couleur personnalisée n'est pas enregistrée, mais vos autres choix le sont.
 
 ### Options {#welcome-mention}
 
+<SettingsPath to={['Arrivées', 'Message de bienvenue', 'Options']} />
+
 La ligne “**Options**” résume les options du message. Cliquez sur “**Régler**” pour les changer dans une fenêtre :
 
 <SettingsModal name="welcomeOptions" />
 
-- “**Mentionner le membre**”, cochée par défaut : sa mention le notifie quand son message de bienvenue est posté. Elle ne mentionne que les arrivants, jamais @everyone ni les rôles.
+- “**Mentionner le membre**”, cochée par défaut : sa mention le notifie quand son message de bienvenue est posté. Elle ne mentionne que les arrivants, jamais `@everyone` ni les rôles.
 - “**Supprimer la bienvenue si le membre repart vite**”, décochée par défaut : si le membre quitte le serveur dans les 30 minutes (24 heures avec le [Premium](/premium)), son message de bienvenue est supprimé. Les départs groupés, par exemple après un raid, sont traités ensemble.
 
 ### Boutons {#welcome-buttons}
 
-Vous pouvez ajouter sous le message des boutons qui mènent vers un salon du serveur, par exemple “Lire le règlement”.
+<SettingsPath to={['Arrivées', 'Message de bienvenue', 'Gérer les boutons']} />
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Message de bienvenue**”.
-4. Dans “**Gérer les boutons**”, choisissez “**Ajouter un bouton**”.
-5. Donnez un nom au bouton, choisissez le salon à lier et, si vous le souhaitez, un **emoji** : un emoji standard, ou un emoji de ce serveur (`<:nom:id>`, `:nom:` ou son identifiant). Un emoji invalide n'empêche pas l'enregistrement : le bouton est créé sans emoji.
+Vous pouvez ajouter sous le message des boutons qui mènent vers un salon du serveur, par exemple “Lire le règlement”. Choisissez “**Ajouter un bouton**”, donnez-lui un nom et choisissez le salon à lier.
+
+Vous pouvez aussi lui donner un **emoji** : un emoji standard, ou un emoji de ce serveur (`<:nom:id>`, `:nom:` ou son identifiant). Un emoji invalide n'empêche pas l'enregistrement : le bouton est créé sans emoji.
 
 Pour modifier ou supprimer un bouton, sélectionnez-le dans la même liste.
 
@@ -102,68 +116,84 @@ Si votre serveur a un guide du serveur (Server Guide) avec des actions, “**Gé
 
 ### Couleur <span className="badge-premium">Premium</span> {#welcome-color}
 
-Avec le [Premium](/premium), cliquez sur “**Couleur**” dans “**Contenu du message**” pour choisir la couleur de la barre à gauche du message : une couleur RaidProtect de la liste, ou n'importe quelle couleur avec le sélecteur de couleurs “**Couleur personnalisée**”. Si vous la changez, elle remplace la couleur de la liste. Sans choix, le message reprend la couleur du pseudo du bot si vous l'avez [personnalisé](/premium), sinon la couleur par défaut. La carte de bienvenue est teintée de la même couleur.
+<PremiumCard only compact>
+
+Mettez le message de bienvenue à vos couleurs : la barre à gauche et la carte prennent la même teinte.
+
+Dans “**Contenu du message**”, cliquez sur “**Couleur**”, puis prenez une couleur de la liste ou choisissez la vôtre avec “**Couleur personnalisée**”.
+
+Sans choix, le message prend la couleur de votre [bot personnalisé](/premium), sinon la couleur par défaut.
+
+</PremiumCard>
 
 ### Afflux et raids {#welcome-raid}
 
 - **Regroupement :** quand beaucoup de membres arrivent en même temps, les arrivées sont regroupées pour ne pas inonder le salon.
 - **Pause pendant un raid :** tant que le [mode raid](./raid-mode.md) de RaidProtect ou la [Fermeture des Jointures](./join-lock.mdx) est actif, aucun message de bienvenue n'est envoyé.
 
-## 🏷️ Rôles automatiques {#autorole}
+## <BotIcon name="Role" />Rôles automatiques {#autorole}
 
 Les rôles automatiques sont donnés à chaque nouveau membre dès son arrivée, ou après la réussite du [captcha](./captcha.md) s'il est actif. Ils remplacent l'ancien rôle automatique du captcha, dont le réglage a été repris automatiquement.
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Rôles automatiques**”.
-4. Sélectionnez un ou plusieurs rôles.
+<SettingsPath to={['Arrivées', 'Rôles automatiques']} />
 
-Pour retirer tous les rôles automatiques, cliquez sur “**Réinitialiser**”.
+Sélectionnez un ou plusieurs rôles. Pour retirer tous les rôles automatiques, cliquez sur “**Réinitialiser**”.
 
 <Settings start="autorole" />
 
 **Limites :** 3 rôles en version gratuite, 10 rôles en version [premium](/premium).
 
+**Choisissez des rôles sans permission :** un rôle donné à l'arrivée ne devrait accorder aucun pouvoir. RaidProtect refuse :
+
+- les rôles gérés par une intégration ;
+- les rôles placés au-dessus du sien ou du vôtre ;
+- les rôles qui donnent une permission de modération ;
+- le rôle non vérifié du captcha.
+
+Il vous prévient si un rôle choisi gagne des permissions plus tard. Quand un rôle choisi porte des permissions refusées, l'encart d'erreur propose un bouton “**Retirer ces permissions**” (“**Corriger @rôle**” s'il y a plusieurs rôles) qui les retire à votre place. Les conditions sont les mêmes que pour le [Rôle de Tag](./tag-role.md) : permission **Gérer les rôles**, rôle placé plus haut, et pas de permission que vous n'avez pas vous-même.
+
 :::warning
-Choisissez des rôles sans permission : un rôle donné à l'arrivée ne devrait accorder aucun pouvoir. RaidProtect refuse les rôles gérés par une intégration, ceux placés au-dessus du sien ou du vôtre, ceux qui donnent une permission de modération et le rôle non vérifié du captcha. Il vous prévient si un rôle choisi gagne des permissions plus tard. Quand un rôle choisi porte des permissions refusées, l'encart d'erreur propose un bouton “**Retirer ces permissions**” (“**Corriger @rôle**” s'il y a plusieurs rôles) qui les retire à votre place, avec les mêmes conditions que pour le [Rôle de Tag](./tag-role.md) : permission **Gérer les rôles**, rôle placé plus haut, et pas de permission que vous n'avez pas vous-même.
-:::
-:::info
 Si votre serveur utilise un autre bot pour son rôle automatique, il risque de donner le rôle avant le captcha. Remplacez-le par les rôles automatiques de RaidProtect.
 :::
 
-## 🤖 Arrivée des bots {#bots}
+## <BotIcon name="Bots" />Arrivée des bots {#bots}
 
-C'est l'**antibot** de RaidProtect : il contrôle les bots qui rejoignent votre serveur.
+L'**antibot** de RaidProtect contrôle les bots qui rejoignent votre serveur.
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Bots**”.
+<SettingsPath to={['Arrivées', 'Bots']} />
 
-- **Rôles des bots** : donnés à chaque bot dès son arrivée, **à la place** des [rôles automatiques](#autorole). Sans rôle choisi, les bots reçoivent les rôles automatiques. **Limites :** 1 rôle en version gratuite, 15 avec le [Premium](/premium).
-- **Expulser les bots non autorisés** : tout bot ajouté est expulsé, sauf s'il a été [autorisé](#bypass-bot) avant. Désactivé par défaut.
-- **Gestion de l'arrivée des bots** : qui peut activer ou désactiver l'expulsion et autoriser un bot avec `/bypass bot` : “**Propriétaire seul**”, “**Administrateurs authentifiés**” (permission Administrateur et une session [Authentication Manager](./authentication-manager.mdx) ouverte sur le serveur) ou “**Administrateurs**” (la permission Administrateur suffit). Le propriétaire du serveur le peut toujours, et lui seul change ce réglage. Par défaut : propriétaire seul sur les serveurs qui avaient déjà RaidProtect, administrateurs authentifiés sur les nouveaux.
+- **Rôles des bots :** donnés à chaque bot dès son arrivée, **à la place** des [rôles automatiques](#autorole). Sans rôle choisi, les bots reçoivent les rôles automatiques. **Limites :** 1 rôle en version gratuite, 15 avec le [Premium](/premium).
+- **Expulser les bots non autorisés :** tout bot ajouté est expulsé, sauf s'il a été [autorisé](#bypass-bot) avant. Désactivé par défaut.
+- **Gestion de l'arrivée des bots :** qui peut activer ou désactiver l'expulsion, et autoriser un bot avec `/bypass bot`.
 
-RaidProtect refuse les rôles gérés par une intégration, ceux placés au-dessus du sien ou du vôtre et ceux qui donnent la permission **Administrateur**. Un rôle avec une permission de modération est accepté, avec un avertissement : réservez-le aux bots de confiance.
+| Gestion de l'arrivée des bots | Qui peut le faire |
+|---|---|
+| “**Propriétaire seul**” | Le propriétaire du serveur. |
+| “**Administrateurs authentifiés**” | Les membres avec la permission Administrateur et une session [Authentication Manager](./authentication-manager.mdx) ouverte sur le serveur. |
+| “**Administrateurs**” | Les membres avec la permission Administrateur, sans session. |
+
+Par défaut, c'est le propriétaire seul sur les serveurs qui avaient déjà RaidProtect, et les administrateurs authentifiés sur les nouveaux. Le propriétaire du serveur le peut toujours, et lui seul change ce réglage.
+
+Pour les rôles des bots, RaidProtect refuse les rôles gérés par une intégration, ceux placés au-dessus du sien ou du vôtre et ceux qui donnent la permission **Administrateur**. Un rôle avec une permission de modération est accepté, avec un avertissement : réservez-le aux bots de confiance.
 
 ### Autoriser un bot {#bypass-bot}
 
-Utilisez la commande : ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-Remplacez `[bot]` par le bot à autoriser : il pourra rejoindre le serveur **une fois**, dans les 10 minutes qui suivent, sans être expulsé. Sans bot, la commande liste les bots actuellement autorisés. Chaque autorisation est notée dans vos logs.
+Cette commande suit la [gestion de l'arrivée des bots](#bots) : par défaut, il faut être le propriétaire du serveur ou un administrateur authentifié. Remplacez `[bot]` par le bot à autoriser : il pourra rejoindre le serveur **une fois**, dans les 10 minutes qui suivent, sans être expulsé. Sans bot, la commande liste les bots actuellement autorisés. Chaque autorisation est notée dans vos logs.
 
 :::info
 RaidProtect a besoin de la permission “**Expulser des membres**” et d'un rôle au-dessus de celui du bot pour l'expulser. Sinon, le log l'indique et le bot reste.
 :::
 
-## 🎂 Âge minimum du compte {#minage}
+## <BotIcon name="Calendar" />Âge minimum du compte {#minage}
 
-Pour renforcer la sécurité, vous pouvez exiger un âge minimum pour les comptes Discord des nouveaux membres. Les comptes créés juste avant un raid ne passent pas la porte. Le filtre s'applique à chaque arrivée.
+Les raids utilisent souvent des comptes créés juste avant. Exigez un âge minimum pour les comptes Discord des nouveaux membres : les comptes trop récents sont expulsés ou mis en attente. Le filtre s'applique à chaque arrivée, pas seulement pendant un raid.
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Âge minimum du compte**”.
-4. Dans “**Âge minimum du compte**”, choisissez 2 heures, 12 heures, 1 jour ou 2 jours, ou une “**Valeur personnalisée**” (par exemple `0a 3j 1h`, 10 ans maximum).
-5. Dans “**Action**”, choisissez ce qui arrive aux comptes trop récents.
+<SettingsPath to={['Arrivées', 'Âge minimum du compte']} />
+
+1. Dans “**Âge minimum du compte**”, choisissez 2 heures, 12 heures, 1 jour ou 2 jours, ou une “**Valeur personnalisée**” (par exemple `0a 3j 1h`, 10 ans maximum).
+2. Dans “**Action**”, choisissez ce qui arrive aux comptes trop récents.
 
 Pour désactiver le filtre, cliquez sur “**Réinitialiser**”. RaidProtect a besoin de la permission `KICK_MEMBERS`.
 
@@ -179,18 +209,40 @@ Pour désactiver le filtre, cliquez sur “**Réinitialiser**”. RaidProtect a 
 
 Le compte reçoit un message privé avec la date à laquelle il aura accès au serveur. Les expulsions, quarantaines et bannissements sont notés dans le salon de logs.
 
-:::info
-- “**Quarantaine jusqu'à l'âge requis**” demande un Rôle de Jail, configuré dans l'onglet “**Modération**” > “**Sanctions**”. Sans lui, RaidProtect vous propose de le configurer ou de vous replier sur “**Bannir jusqu'à l'âge requis**” : le compte sort du serveur et son bannissement est levé automatiquement à la bonne date.
+Deux actions demandent un autre réglage :
+
+- “**Quarantaine jusqu'à l'âge requis**” demande un Rôle de Jail, configuré dans l'onglet “**Modération**” > “**Sanctions**”. Sans lui, RaidProtect vous propose de le configurer ou de choisir à la place “**Bannir jusqu'à l'âge requis**” : le compte sort du serveur et son bannissement est levé automatiquement à la bonne date.
 - “**Retenir à l'entrée**” demande un [captcha](./captcha.md) actif.
-:::
 
-### 🎫 Bypass de l'âge minimum {#bypass-minage}
+### Autoriser un compte trop récent {#bypass-minage}
 
-Utilisez la commande : ```/bypass minage [utilisateur]```
+<Command name="/bypass minage [utilisateur]" />
 
-Remplacez `[utilisateur]` par l'[identifiant](../guides/id.mdx) souhaité, ce dernier disposera de 10 minutes pour rejoindre le serveur sans être bloqué par l'âge requis. Vous pouvez aussi utiliser la commande sans spécifier d'utilisateur pour connaître la liste actuelle des utilisateurs bypass. Elle lève aussi la quarantaine d'un compte trop récent. `/unjail` ne la lève pas : il indique la commande à utiliser.
+Remplacez `[utilisateur]` par l'[identifiant](../guides/id.mdx) du membre : il a 10 minutes pour rejoindre le serveur sans être bloqué par l'âge requis. Sans utilisateur, la commande affiche la liste des utilisateurs autorisés en ce moment.
+
+La commande lève aussi la quarantaine d'un compte trop récent. `/unjail` ne la lève pas : il indique la commande à utiliser.
 
 ## Questions fréquentes {#faq}
+
+### Comment mettre un message de bienvenue sur Discord ?
+
+Avec RaidProtect, faites `/settings`, ouvrez l'onglet “**Arrivées**” et cliquez sur “**Configurer**” à côté de “**Message de bienvenue**”. Choisissez un salon : le message est activé, avec un texte par défaut et une carte au nom du membre. Vous pouvez ensuite changer le [texte](#welcome-text), l'[apparence](#welcome-look) et les [boutons](#welcome-buttons).
+
+### Comment donner un rôle automatiquement aux nouveaux membres sur Discord ?
+
+Dans `/settings`, ouvrez l'onglet “**Arrivées**”, cliquez sur “**Configurer**” à côté de “**Rôles automatiques**” et sélectionnez les rôles. Chaque nouveau membre les reçoit dès son arrivée, ou après la réussite du [captcha](./captcha.md) s'il est actif.
+
+### Pourquoi le message de bienvenue ne s'envoie-t-il pas ?
+
+Vérifiez que l'interrupteur est activé et qu'un salon est choisi : si le salon a été supprimé, le réglage est vidé. Avec un captcha, le message ne part qu'une fois le captcha réussi. Il est aussi mis en pause pendant un raid ou une [Fermeture des Jointures](./join-lock.mdx).
+
+### Comment empêcher l'ajout de bots sur un serveur Discord ?
+
+Activez “**Expulser les bots non autorisés**” dans les réglages de l'[arrivée des bots](#bots) : tout bot ajouté est expulsé, sauf si vous l'avez autorisé avant avec `/bypass bot [bot]`.
+
+### Le message de bienvenue est-il gratuit ?
+
+Oui, avec la carte, 2 messages tirés au hasard et 2 boutons. Le [Premium](/premium) passe à 4 messages et 4 boutons, et ajoute la couleur du message et une couleur personnalisée pour le fond de la carte.
 
 ### Quand le message de bienvenue est-il envoyé ?
 

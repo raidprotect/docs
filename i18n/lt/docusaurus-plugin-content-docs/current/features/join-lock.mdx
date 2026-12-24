@@ -1,62 +1,79 @@
 ---
-title: Join Lock
-description: "RaidProtect Join Lock ilgalaikiai blokuoja naujus prisijungimus prie jūsų Discord serverio, viršydamas Discord 24 valandų limitą."
+title: "Discord serverio uždarymas naujiems nariams"
+sidebar_label: Join Lock
+description: "Uždarykite Discord serverį naujiems nariams tiek, kiek norite, su /joinlock, be Discord 24 valandų apribojimo."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : kol kas paslėpta */}
 
-RaidProtect funkcija **Join Lock** uždaro prieigą naujokams, kol jos neišjungsite. Taip apeinamas Discord apribojimas, leidžiantis šį blokavimą įjungti tik 24 valandoms per saugumo veiksmą „Pristabdyti prisijungimus“.
+Discord leidžia pristabdyti atvykimus, bet tik 24 valandoms: paskui reikia viską kartoti rankiniu būdu. RaidProtect **Join Lock** uždaro Jūsų Discord serverį naujiems nariams, kol jo neišjungsite.
 
-## 🚦 Naudojimo atvejai ir rekomendacijos {#recommendations}
+<InBrief>
 
-- **Privatūs ir uždari serveriai:** Join Lock ypač rekomenduojamas serveriams, kurie turi likti privatūs ir nenori jokių naujokų (įmonių serveriai, maži kolektyvai, privačios grupės).
-- **Komandos serveriai:** serveriams, skirtiems moderavimo ar administravimo komandai, kuriuose prieigą turėti turi tik įgalioti nariai.
-- **Įmonių ar profesionalūs serveriai:** organizacijoms, kurios naudoja Discord viduje ir nori užtikrinti, kad prie serverio prieigą turėtų tik dabartiniai darbuotojai.
-- **Riboto dydžio bendruomenės:** serveriams, pasiekusiems norimą didžiausią dydį ir nebenorintiems nuolat priimti naujų narių.
+- <BotIcon name="Block" />**Kam skirta:** niekam neleisti įeiti neribotą laiką.
+- <BotIcon name="Time" />**Pagal numatymą:** išjungta, įjungiama tik rankiniu būdu.
+- <BotIcon name="SupportsCommand" />**Komanda:** `/joinlock`
 
-## ❓ Kaip veikia Join Lock {#working}
+</InBrief>
 
-Kol Join Lock aktyvus, RaidProtect naujokams taiko [veiksmą reido metu](./raid-mode.md#action), kurį pasirinkote Auto RaidMode. Skirtingai nuo Discord funkcijos, kurią reikia rankiniu būdu atnaujinti kas 24 valandas, blokavimas trunka be jokio įsikišimo, kol jį išjungsite.
+## <BotIcon name="User" />Kada uždaryti serverį? {#recommendations}
 
-| Veiksmas reido metu | Join Lock poveikis |
-|---|---|
-| „**Blokuoti kvietimus**“ (numatytasis) | Serverio kvietimai išjungiami: niekas naujas neįeina. |
-| „**Šalinti atvykstančius**“ ([Premium](/lt/premium)) | Kiekvienas naujokas pašalinamas ir gauna privačią žinutę, kad prisijungimai uždaryti. |
-| „**Siųsti į captcha**“ | Naujokai **gali įeiti išsprendę [captcha](./captcha.md)**, todėl serveris neuždarytas. |
-| „**Captcha užšaldyta reido metu**“ | Naujokai laukia už captcha, kol Join Lock aktyvus. |
+- **Privatus serveris:** privati grupė ar maža komanda, kuri nelaukia naujų narių.
+- **Darbuotojų serveris:** prieigą turėti turi tik jau patvirtinti moderavimo ar administravimo komandos nariai.
+- **Įmonės serveris:** Discord naudojate viduje, ir prie serverio turi prieiti tik dabartiniai darbuotojai.
+- **Ribotos apimties bendruomenė:** serveris pasiekė norimą dydį.
+
+Norėdami sustabdyti paskyrų bangą kelioms minutėms ar valandoms, verčiau naudokite [reido režimą](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Kaip tai veikia? {#working}
+
+Join Lock taiko atvykstantiesiems [veiksmą reido metu](./raid-mode.md#action), kurį pasirinkote Auto RaidMode. Todėl būtent šis veiksmas nusprendžia, ar serveris tikrai uždarytas:
+
+| Veiksmas reido metu | Kas nutinka naujiems nariams | Serveris uždarytas? |
+|---|---|---|
+| „**Blokuoti kvietimus**“ (pagal numatymą) | Serverio kvietimai išjungiami, niekas neįeina. | Taip |
+| „**Šalinti atvykstančius**“ <PremiumTag /> | Kiekvienas atvykstantysis pašalinamas ir gauna privačią žinutę, kad atvykimai uždaryti. | Taip |
+| „**Captcha užšaldyta reido metu**“ | Atvykstantieji laukia už captcha, kol Join Lock aktyvus. | Taip |
+| „**Siųsti į captcha**“ | Atvykstantieji **įeina išsprendę [captcha](./captcha.md)**. | Ne |
+
+Jau esantys nariai skirtumo nemato. [Sveikinimo žinutė](./onboarding.md#welcome-message) pristabdoma, kol Join Lock aktyvus.
 
 :::warning
-Serveriui, kuris turi likti iš tiesų uždarytas, pasirinkite „**Blokuoti kvietimus**“, „**Šalinti atvykstančius**“ arba „**Captcha užšaldyta reido metu**“. Su „**Siųsti į captcha**“ Join Lock tik primeta naujokams captcha.
-:::
-:::info
-Nariai, jau esantys serveryje, lieka aktyvūs ir gali toliau įprastai juo naudotis. [Sveikinimo žinutė](./onboarding.md#welcome-message) nesiunčiama, kol Join Lock aktyvus.
-:::
-:::warning
-Su veiksmu „**Blokuoti kvietimus**“ Discord bendruomenės funkcijos būtinos Join Lock veikimui. [Vadovaukitės mūsų gidu, kad patikrintumėte, ar jūsų serveryje įjungta bendruomenė.](../guides/community.md) Kiti veiksmai veikia ir be bendruomenės.
+„**Blokuoti kvietimus**“ reikalauja Discord bendruomenės funkcijų. [Patikrinkite, ar Jūsų serveryje įjungta bendruomenė.](../guides/community.md) Kiti veiksmai veikia be jos.
 :::
 
-## 🚩 Join Lock konfigūravimas {#config}
+## <BotIcon name="Settings" />Join Lock įjungimas ar išjungimas {#config}
 
-Naudokite komandą: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Be parinkties komanda parodo Join Lock būseną su mygtuku „**Įjungti**“ arba „**Išjungti**“.
-- Pakeiskite `[status]` į **True**, kad jį įjungtumėte, arba **False**, kad iškart išjungtumėte.
+- **Be parinkčių** komanda parodo Join Lock būseną su mygtuku „**Įjungti**“ arba „**Išjungti**“.
+- **`[status]`**: `True` įjungia, `False` iškart išjungia.
 
 ![Komandos /joinlock ekrano kopija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Komandai reikalingas leidimas **Tvarkyti serverį**, o kiekvieną kartą pasikeitus būsenai žurnalų kanale paskelbiama žinutė.
+Kiekvieną kartą pasikeitus būsenai, žurnalų kanale paskelbiama žinutė. Komandą taip pat galima [naudoti su prefiksu](../guides/prefix.md).
+
+Norėdami pakeisti, kas nutinka naujiems nariams: <SettingsPath to={['Atvykimai', 'Auto RaidMode', 'Veiksmas reido metu']} />
 
 :::info
-Komanda `joinlock` [naudojama ir su prefiksu](../guides/prefix.md). Kol Join Lock aktyvus, [komanda `/raidmode`](./raid-mode.md#enable) nepasiekiama: pirmiausia išjunkite Join Lock.
+Kol Join Lock aktyvus, [komanda `/raidmode`](./raid-mode.md#enable) nepasiekiama: pirmiausia išjunkite Join Lock.
 :::
 
 ## Dažniausiai užduodami klausimai {#faq}
 
-### Kuo tai skiriasi nuo RaidMode?
+### Kaip neleisti naujiems nariams prisijungti prie Discord serverio?
 
-[RaidMode](./raid-mode.md) yra laikinas (daugiausia 24 valandos) ir gali įsijungti pats per naujokų bangą. Join Lock įjungiamas rankiniu būdu ir lieka, kol jį išjungsite.
+Paleiskite `/joinlock` ir spustelėkite „**Įjungti**“. Pagal numatymą serverio kvietimai išjungiami ir niekas nebegali įeiti. Reikia leidimo „**Valdyti serverį**“.
+
+### Kiek laiko galima uždaryti Discord serverį?
+
+Tiek, kiek norite. Discord saugumo veiksmas nustoja veikti po 24 valandų; Join Lock lieka aktyvus, kol jį išjungsite, be jokio pratęsimo.
+
+### Kuo skiriasi nuo reido režimo?
+
+[Reido režimas](./raid-mode.md) yra laikinas (daugiausia 24 valandos) ir gali įsijungti pats per bangą. Join Lock įjungiamas rankiniu būdu ir lieka, kol jį išjungsite.
 
 ### Ar reikia įjungti Discord bendruomenę?
 

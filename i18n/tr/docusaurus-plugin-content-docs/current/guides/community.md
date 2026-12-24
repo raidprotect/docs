@@ -1,45 +1,52 @@
 ---
-title: Topluluğu etkinleştirme
-description: "RaidProtect'in ihtiyaç duyduğu güvenlik ayarlarının kilidini açmak için sunucunuzun Discord topluluğunu etkinleştirin: DM Kapatma, baskın modu ve daha fazlası."
+title: "Discord sunucusunda topluluğu etkinleştirme"
+sidebar_label: Topluluğu etkinleştirme
+description: "Discord sunucunuzda topluluğu dört adımda etkinleştirin ve RaidProtect'in DM kapatma ile davet kilidi özelliklerini açın."
 ---
 
-Topluluğu etkinleştirmek, RaidProtect'in bazı özelliklerinin ihtiyaç duyduğu çeşitli gelişmiş Discord güvenlik ayarlarını kullanılabilir hale getirir:
-- [DM Kapatma](../features/dm-lock.mdx) (**DM Lock**);
+Topluluk, sunucunuzda ek güvenlik ayarlarını açan bir Discord modudur. RaidProtect'in bazı korumaları buna dayanır. Bu rehber nasıl etkinleştireceğinizi gösterir.
+
+Topluluk şunlar için gereklidir:
+- [DM Kapatma](../features/dm-lock.mdx);
 - [baskın modu](../features/raid-mode.md) ve [Join lock](../features/join-lock.mdx), **yalnızca** baskın sırasındaki eylem “**Davetleri kilitle**” ise (varsayılan ayar).
 
 [Captcha](../features/captcha.md) ve baskın modunun diğer eylemleri (“**Gelenleri at**”, “**Captcha'ya gönder**”, “**Baskın boyunca captcha dondurulur**”) topluluk olmadan çalışır.
 
-## 🚦 Ön koşullar {#requirement}
+## <BotIcon name="ServerOwner" />Başlamadan önce {#requirement}
 
-- Discord sunucusunun yöneticisi olmak.
+Discord sunucusunda yönetici olmanız gerekir.
 
-## 🚩 Topluluk özelliklerini etkinleştirme {#steps}
+## <BotIcon name="Succeed" />Topluluğu etkinleştirme {#steps}
 
-1. **Sunucunuzun ayarlarını açın**
-   - Sol üstteki sunucu adına tıklayın > “**Sunucu Ayarları**”.
+1. **Sunucu ayarlarınızı açın.** Sol üstteki sunucu adına, ardından “**Sunucu Ayarları**”na tıklayın.
 
-2. **“Topluluk” bölümüne gidin**
-   - Kenar çubuğunda **Topluluğu Etkinleştir** sekmesine gidin, ardından **Başla**'ya tıklayın.
+2. Kenar çubuğunda **“Topluluğu Etkinleştir” sekmesini açın**, ardından “**Başlayın**”a tıklayın. Sekmenin adı “**Topluluğa Genel Bakış**” ise topluluk zaten etkindir: yapmanız gereken bir şey yok.
 
-:::note
-Topluluk sunucunuzda zaten etkinse bölümün adı **Topluluk Genel Bakışı** olacaktır.
-:::
+   ![Discord topluluğunu etkinleştirme ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Etkinleştirme sihirbazını izleyin**
-   - Tüm üyeler için e-posta doğrulamasını etkinleştirin.
-   - Müstehcen içerik filtresini etkinleştirin.
-   - Bir kurallar kanalı ve bir duyurular kanalı yapılandırın.
-   - Topluluk sunucuları kullanım şartlarını kabul edin.
+3. **Discord'un sihirbazını izleyin**:
+   - tüm üyeler için e-posta doğrulamasını etkinleştirin;
+   - müstehcen içerik filtresini etkinleştirin;
+   - bir kurallar kanalı ve bir duyurular kanalı seçin;
+   - topluluk sunucuları kullanım kurallarını kabul edin.
 
-4. **Yapılandırmayı tamamlayın**
-   - “**Kurulumu tamamla**” düğmesine tıklayın. Etkinleştirme tamamlandığında “**Topluluk**” rozeti sunucunuzda görünür.
+4. **“Kurulumu Tamamla”ya tıklayın.** “Topluluk” rozeti sunucunuzda görünür.
 
-![Discord topluluğunu etkinleştirme ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />RaidProtect korumalarını etkinleştirme {#use}
 
-## 💡 Etkinleştirmeden sonra DM Lock ve Baskın modu modüllerini kullanma {#use}
+Topluluk etkin mi? Şimdi buna ihtiyaç duyan korumaları [`/settings` komutuyla](../setup.md#settings) ayarlayın:
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. [DM Kapatma](../features/dm-lock.mdx) için “**Koruma**” sekmesini açın ve “**DM Kapatma**” yanındaki “**Düzenle**” düğmesine tıklayın.
-3. [Baskın modu](../features/raid-mode.md#config) için “**Katılımlar**” sekmesini açın ve “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+- **[DM Kapatma](../features/dm-lock.mdx)**: <SettingsPath to={['Koruma', 'DM Kapatma']} />, “**Düzenle**” düğmesi.
+- **[Baskın modu](../features/raid-mode.md#config)**: <SettingsPath to={['Katılımlar', 'Otomatik RaidMode']} />, “**Yapılandır**” düğmesi.
 
 Bir bilgi kutusu sizden topluluğu etkinleştirmenizi istiyorsa “**Yenile**”ye tıklayın: topluluk etkinleştirildiğinde kutu kaybolur.
+
+## Sık sorulan sorular {#faq}
+
+### Topluluğu etkinleştirmek Discord sunucusunu herkese açık yapar mı?
+
+Hayır. Discord bunu etkinleştirme sayfasında belirtir: topluluk, sunucunuzu Sunucu Keşfi aramalarında görünür kılmaz.
+
+### Topluluğu etkinleştirmeden RaidProtect kullanılabilir mi?
+
+Evet. [Captcha](../features/captcha.md) onsuz çalışır, [baskın modu](../features/raid-mode.md#action) da “**Davetleri kilitle**” dışında bir eylem seçerseniz çalışır. [DM Kapatma](../features/dm-lock.mdx) ise her zaman topluluk gerektirir.

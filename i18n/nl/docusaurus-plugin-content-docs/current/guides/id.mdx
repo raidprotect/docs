@@ -1,99 +1,85 @@
 ---
-title: ID's gebruiken
-description: "Leer hoe je een Discord-ID (gebruiker, kanaal, bericht) ophaalt met Developer Mode, om te gebruiken in de commando's van RaidProtect."
+title: "Een Discord-ID vinden"
+sidebar_label: ID's gebruiken
+description: "Vind het ID van een gebruiker, kanaal, server of bericht op Discord met de Developer Mode, op computer en mobiel."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord-ID's zijn unieke nummers waarmee je elke gebruiker, elk kanaal, elke server of elk bericht op Discord nauwkeurig kunt identificeren. Ze zijn een betrouwbare en blijvende manier om items op het platform aan te wijzen.
+Een Discord-ID is een uniek nummer dat elke gebruiker, elk kanaal, elke server en elk bericht krijgt. Het verandert nooit, in tegenstelling tot een gebruikersnaam. Om het te kopiëren moet je eerst de Developer Mode van Discord inschakelen.
 
-:::note Nut voor moderatie
-Het gebruik van Discord-ID's is vooral handig voor moderatieacties, omdat je zo:
-- **Een afwezige gebruiker kunt sanctioneren**: iemand bannen die de server heeft verlaten
-- **Fouten voorkomt**: precies de juiste persoon aanwijzen, ook bij gelijkaardige namen
-- **Een spoor kunt bewaren**: ID's veranderen nooit, in tegenstelling tot gebruikersnamen
-- **Conflicten oplost**: duidelijke identificatie bij speciale tekens
-:::
+Bij moderatie kun je met het ID:
+- **een afwezige sanctioneren**: iemand bannen die de server al heeft verlaten;
+- **de juiste persoon aanwijzen**, ook als meerdere leden een gelijkaardige naam of veel speciale tekens hebben;
+- **een spoor bewaren**: het lid kan van naam veranderen, niet van ID.
 
-## Developer Mode inschakelen
+## <BotIcon name="Settings" />De Developer Mode inschakelen {#developer-mode}
 
-Je moet Developer Mode inschakelen om Discord-ID's te kunnen gebruiken.
+<Anchor id="activation-du-mode-développeur" />Zonder deze modus toont Discord de optie om een ID te kopiëren niet.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="Op Discord Desktop/Web" default>
 
-    1. **Open de gebruikersinstellingen**
-    - Klik op het tandwielpictogram ⚙️ linksonder in de interface
-
-    2. **Ga naar de geavanceerde instellingen**
-    - Ga in de zijbalk naar het tabblad **Geavanceerd**
-
-    3. **Schakel Developer Mode in**
-    - Schakel de optie **"Developer Mode"** in met de schakelaar
-    - De schakelaar wordt blauw zodra hij is ingeschakeld
+    1. **Open de gebruikersinstellingen**: klik linksonder op het tandwielpictogram.
+    2. **Open het tabblad “Geavanceerd”** in de zijbalk.
+    3. **Schakel de optie “Developer Mode” in.** De schakelaar wordt blauw.
 
   </TabItem>
   <TabItem value="mobile" label="Op Discord Mobile">
 
-    1. **Open de gebruikersinstellingen**
-    - Tik op je avatar rechtsonder
-    - Tik op het tandwielpictogram ⚙️ rechtsboven in de interface
-
-    2. **Ga naar de geavanceerde instellingen**
-    - Scrol omlaag en tik op **"Geavanceerd"**
-
-    3. **Schakel Developer Mode in**
-    - Schakel de optie **"Developer Mode"** in
+    1. **Open de gebruikersinstellingen**: tik rechtsonder op je avatar en dan rechtsboven op het tandwielpictogram.
+    2. **Open “Geavanceerd”** door door de lijst te scrollen.
+    3. **Schakel de optie “Developer Mode” in.**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Een ID kopiëren
+## <BotIcon name="ID" />Een ID kopiëren {#copier-un-identifiant}
 
-Zodra Developer Mode is ingeschakeld, kun je het ID van elk item kopiëren:
+Kies van welk item je het ID wilt:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="Gebruikers-ID" default>
 
-    - **Rechtsklik** op de avatar of de gebruikersnaam
-    - Kies **"Gebruiker-ID kopiëren"**
+    1. **Rechtsklik** op de avatar of de gebruikersnaam.
+    2. Klik op “**Gebruikers-ID kopiëren**”.
 
   </TabItem>
   <TabItem value="channel" label="Kanaal-ID">
 
-    - **Rechtsklik** op de naam van het kanaal in de kanalenlijst
-    - Kies **"Kanaal-ID kopiëren"**
+    1. **Rechtsklik** op de naam van het kanaal, in de kanalenlijst.
+    2. Klik op “**Kanaal-ID kopiëren**”.
 
   </TabItem>
   <TabItem value="server" label="Server-ID">
 
-    - **Rechtsklik** op de naam van de server linksboven
-    - Kies **"Server-ID kopiëren"**
+    1. **Rechtsklik** op de naam van de server, linksboven.
+    2. Klik op “**Server-ID kopiëren**”.
 
   </TabItem>
   <TabItem value="message" label="Bericht-ID">
 
-    - **Rechtsklik** op een bericht
-    - Kies **"Bericht-ID kopiëren"**
+    1. **Rechtsklik** op het bericht.
+    2. Klik op “**Bericht-ID kopiëren**”.
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Gebruik met RaidProtect
+## <BotIcon name="SupportsCommand" />Een ID gebruiken met RaidProtect {#utilisation-avec-raidprotect}
 
-ID's kunnen in de commando's van RaidProtect worden gebruikt in plaats van vermeldingen:
+Plak in de commando's van RaidProtect het ID in plaats van de vermelding:
 
 - [`/ban user:123456789012345678 reason:Schending van de serverregels`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Je kunt een gebruiker bannen met zijn Discord-ID, ook als hij niet online is of niet op je server aanwezig is.
+:::tip
+Je kunt een gebruiker met zijn ID bannen, ook als hij niet online is of niet op je server zit.
 :::

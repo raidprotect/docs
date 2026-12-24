@@ -1,92 +1,98 @@
 ---
-title: Anmeldelser
-description: "RaidProtects anmeldelsessystem lader dit fællesskab melde mistænkeligt indhold og mistænkelige medlemmer, med en klar håndtering for dine moderatorer."
+title: "Anmeld på Discord: lad dine medlemmer give alarm"
+sidebar_label: Anmeldelser
+description: "Lad dine medlemmer anmelde en besked eller en profil på din Discord-server. Dine moderatorer får en alarm og behandler den fra én kanal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Dine moderatorer kan ikke læse alle kanaler på din Discord-server hele tiden, men dine medlemmer ser problemerne, når de opstår. Med RaidProtects **anmeldelser** giver de dit team besked om en mistænkelig besked eller et mistænkeligt medlem med et højreklik, en knap eller kommandoen `/report`. Hver alarm havner i en kanal, hvor dine moderatorer kan behandle den og sanktionere.
 
 <ReportsMockup />
 
-RaidProtects anmeldelsessystem lader dit fællesskab melde enhver mistænkelig besked eller ethvert mistænkeligt medlem til dine moderatorer med få klik, via et højreklik, en dedikeret knap eller kommandoen `/report`. Det kan indstilles, så dit team behandler anmeldelserne bedst muligt.
+<InBrief>
 
-## ❓ Hvordan fungerer anmeldelser? {#working}
-Medlemmer kan anmelde indhold på 4 hovedmåder.
+- <BotIcon name="Report" />**Hvad den bruges til:** at modtage alt, hvad dine medlemmer finder mistænkeligt, på ét sted.
+- <BotIcon name="ChannelText" />**Som standard:** alarmerne havner i din generelle logkanal og omtaler `@here`.
+- <BotIcon name="Settings" />**Hvor du indstiller den:** <SettingsPath to={['Moderering', 'Anmeldelser']} />
 
-1. **Højreklik på en besked**
-Et medlem kan højreklikke på en besked, som vedkommende mener bryder reglerne, vælge **`Apps`** og derefter klikke på **`Anmeld besked`**. Et vindue åbnes, hvor medlemmet angiver årsagen til anmeldelsen.
+</InBrief>
 
-2. **Højreklik på en profil**
-På samme måde kan et medlem højreklikke på en profil, som vedkommende finder problematisk, vælge **`Apps`** og derefter klikke på **`Anmeld bruger`**. Et vindue åbnes så, hvor medlemmet kan angive, hvad der anmeldes (profilbillede, brugernavn, bio, aktivitet i tale, aktivitet i private beskeder), og årsagen. Vinduet tilbyder også »**Beskeder på serveren**«: anmeldelsens tråd medtager så kanalens seneste beskeder, **slettede beskeder inklusive** (markeret som slettede, det anmeldte medlem med fed), inden for vinduet for [beskeder i hukommelsen](./logs.md#cache) (30 minutter, 24 timer med Premium).
+## <BotIcon name="Report" />Hvordan anmelder man en besked eller et medlem? {#working}
 
-3. **Knap på et informationspanel**
-Hvis funktionen »Anmeldelser« er aktiveret på et [informationspanel (`/display public`)](./display.mdx), er en knap »**Anmeld et medlem**« tilgængelig direkte under panelet, så medlemmer hurtigt kan anmelde en bruger.
+Når anmeldelser er [aktiveret](#config), har dine medlemmer 4 metoder. Efter et højreklik eller kommandoen åbnes et vindue, hvor årsagen angives.
 
-4. **Slash-kommando**
-Medlemmer kan også anmelde en bruger med kommandoen **`/report`** i en hvilken som helst kanal på serveren.
+1. **Højreklik på en besked:** vælg »**Apps**« og derefter »**Anmeld besked**«.
+2. **Højreklik på en profil:** vælg »**Apps**« og derefter »**Anmeld bruger**«.
+3. **Knap på et informationspanel:** hvis funktionen »Anmeldelse« er aktiveret på et [`/display public`-panel](./display.mdx), vises en knap »**Anmeld et medlem**« direkte under panelet.
+4. **Kommandoen `/report`:** den kan bruges i enhver kanal på serveren.
 
-Brug kommandoen: ```/report (member)```
+<Command name="/report (member)" />
 
-Erstat `(member)` med den ønskede bruger. Årsagen skrives derefter i et vindue, som ved højreklik på en profil.
+Erstat `(member)` med den ønskede bruger.
+
+### Hvad medlemmet kan anmelde {#content}
+
+Når et medlem anmeldes med et højreklik på profilen eller med `/report`, spørger vinduet også, hvad der er problemet: profilbillede, brugernavn, bio, aktivitet i stemmekanaler eller aktivitet i private beskeder.
+
+Det tilbyder også »**Beskeder på serveren**«. Anmeldelsens tråd viser så kanalens seneste beskeder, **også slettede beskeder**: de er markeret som slettede, og det anmeldte medlem står med fed skrift. RaidProtect går lige så langt tilbage som de [beskeder, der er gemt i hukommelsen](./logs.md#cache): 30 minutter, eller 24 timer på en <PremiumTag />-server.
 
 :::info
-At aktivere anmeldelser aktiverer også [cachelagringen af beskeder](./moderation.mdx#snipe): RaidProtect gemmer beskederne i hukommelsen i 30 minutter (24 timer med [Premium](/da/premium)) for at vedhæfte det anmeldte indhold til advarslen.
+Når du aktiverer anmeldelser, aktiveres også [cachelagring af beskeder](./moderation.mdx#snipe): det er den, der gør det muligt at vedhæfte det anmeldte indhold til alarmen.
 :::
 
-## 🚩 Indstilling af anmeldelser {#config}
-
-Anmeldelserne kommer ind i en **anmeldelseskanal**. Hvis du ikke vælger nogen, sendes de til din generelle logkanal. Alle indstillinger findes på samme skærm:
+## <BotIcon name="Settings" />Indstil anmeldelser {#config}
 
 1. Kør [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Moderering**«.
 3. Klik på »**Indstil**« ud for »**Anmeldelser**«.
 4. Klik på »**Aktivér**« til højre for skærmens titel for at tænde anmeldelsessystemet.
 
+Alle indstillingerne nedenfor findes på denne skærm.
+
 <Settings start="reports" />
 
 ### Indstil kanalen {#config-channel}
 
-1. Kør [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Moderering**«.
-3. Klik på »**Indstil**« ud for »**Anmeldelser**«.
-4. Klik på »**Rediger**« ud for »**Modtagelse af anmeldelser**«.
-5. Vælg den ønskede kanal i vinduet (_fx #anmeldelser eller #reports_), eller afkryds »**Opret en kanal til mig**«, så RaidProtect opretter en privat kanal `anmeldelser`.
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Modtagelse af anmeldelser']} />
+
+Klik på »**Rediger**«, og vælg derefter den ønskede kanal (_fx #anmeldelser eller #reports_). Du kan også markere »**Opret en kanal til mig**«, så RaidProtect opretter en privat kanal `anmeldelser`.
 
 Hvis du ikke vælger nogen kanal, eller hvis du vælger logkanalen, følger anmeldelserne din generelle logkanal.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Kanalen skal være forbeholdt moderatorer og administratorer, så anmeldelserne håndteres korrekt.
+:::
+
 ### Indstil notifikationsrollen {#config-role}
 
-1. Kør [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Moderering**«.
-3. Klik på »**Indstil**« ud for »**Anmeldelser**«.
-4. Klik på »**Rediger**« ud for »**Notifikationsrolle**«.
-5. Vælg den ønskede rolle i vinduet (_fx @Moderator eller @Anmeldelsesping_), eller afkryds en »**Anden omtale**«: `@everyone`, `@here` eller »**Opret en rolle til mig**« (RaidProtect opretter rollen `Ny anmeldelse`).
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Notifikationsrolle']} />
+
+Klik på »**Rediger**«, og vælg derefter den rolle, der skal omtales (_fx @Moderator eller @Notifs reports_), eller markér en »**Anden omtale**«: `@everyone`, `@here` eller »**Opret en rolle til mig**« (RaidProtect opretter rollen `Ny anmeldelse`).
 
 Uden en indstillet rolle omtales `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Kanalen skal være forbeholdt moderatorer og administratorer, så anmeldelserne håndteres korrekt.
-:::
-
 ### Gruppering af anmeldelser {#group}
 
-Kontakten »**Gruppering**« afgør, hvordan flere anmeldelser mod det samme medlem præsenteres:
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Gruppering']} />
 
-- **Aktiveret** *(standard)*: anmeldelser mod det samme medlem samles i én enkelt advarsel.
-- **Deaktiveret**: hver anmeldelse opretter sin egen separate advarsel.
+Når flere anmeldelser gælder det samme medlem, kan du modtage dem samlet eller hver for sig. Klik på »**Aktivér**« eller »**Deaktivér**«:
 
-Klik på »**Aktivér**« eller »**Deaktivér**« ud for »**Gruppering**« på skærmen Anmeldelser.
+- **Aktiveret** *(standard)*: de samles i én alarm. De følgende anmeldelser føjes til den, for eksempel »**3 beskeder & 1 profil anmeldt af 2 brugere**«.
+- **Deaktiveret**: hver anmeldelse opretter sin egen alarm.
 
 <a id="config-notify"></a>
 
 ### Notifikation til anmelderen {#notify}
 
-Knappen »**Rediger**« ud for »**Notifikation til anmelderen**« åbner et vindue, hvor du vælger, hvad medlemmet, der står bag anmeldelsen, modtager i en DM, når anmeldelsen er behandlet:
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Notifikation til anmelderen']} />
+
+Klik på »**Rediger**« for at vælge, hvad medlemmet, der har anmeldt, modtager i en privat besked, når anmeldelsen er behandlet:
 
 | Niveau | Virkning |
 |---|---|
@@ -103,81 +109,95 @@ Anmelderen modtager kun én besked pr. anmeldelse, selv om den blev grupperet me
 
 ### Tillidsrolle <span className="badge-premium">Premium</span> {#trusted-role}
 
-»**Tillidsrollen**« lader dine mest pålidelige medlemmer handle med det samme i en nødsituation: når et medlem med denne rolle foretager en anmeldelse, kan vedkommende afkrydse valgmuligheden »**Forebyggende handling**« for at give den anmeldte bruger en **forebyggende timeout på 24 timer**, indtil en moderator behandler anmeldelsen.
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Tillidsrolle']} />
 
-1. Kør [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Moderering**«.
-3. Klik på »**Indstil**« ud for »**Anmeldelser**«.
-4. Klik på »**Rediger**« ud for »**Tillidsrolle**«.
-5. Vælg rollen i vinduet, eller afkryds »**Opret en rolle til mig**« (RaidProtect opretter rollen `Betroet anmelder`). Lad feltet stå tomt for at deaktivere tillidsrollen.
+<PremiumCard only compact>
+
+»**Tillidsrolle**« giver dine mest pålidelige medlemmer mulighed for at handle med det samme i en nødsituation. Når et medlem med denne rolle foretager en anmeldelse, kan vedkommende markere »**Forebyggende handling**«: den anmeldte bruger får en **forebyggende timeout på 24 timer**, indtil en moderator behandler anmeldelsen.
+
+Klik på »**Rediger**«, og vælg derefter rollen, eller markér »**Opret en rolle til mig**« (RaidProtect opretter rollen `Betroet anmelder`). Lad feltet være tomt for at deaktivere tillidsrollen.
 
 Sådan fungerer den forebyggende timeout:
 
-- Den forebyggende timeout er **lydløs**: den anmeldte bruger får ingen DM, før en moderator har bekræftet sanktionen.
+- Den er **lydløs**: den anmeldte bruger får ikke en privat besked, før en moderator har bekræftet sanktionen.
 - Dens årsag er »**Forebyggende sanktion:**« efterfulgt af anmeldelsens årsag.
 - Hvis anmeldelsen gælder en besked, slettes den.
 - Advarslen markeres som hastende: omtalen indledes med »**🛑 Hastende anmeldelse**«.
 - Sanktionen er knyttet til anmeldelsen: moderatoren, der behandler den, kan bekræfte eller annullere den.
 
-:::info
-Denne funktion er forbeholdt [**Premium**](/da/premium)-servere.
-:::
+</PremiumCard>
 
 ### Anmeldernes omdømme {#bad-reporters}
 
-Knappen »**Rediger**« ud for »**Falske anmeldere**« åbner vinduet »**Anmeldernes omdømme**«, hvor du kan handle over for medlemmer, hvis anmeldelser jævnligt afvises:
+<SettingsPath to={['Moderering', 'Anmeldelser', 'Falske anmeldere']} />
 
-- **Grænse**: antal afviste anmeldelser før handling (3, 5, 6, 10 eller 15; »**Deaktiveret**« som standard).
-- **Periode**: beregningsperiode (7, 14, 30, 60 eller 90 dage; 30 dage som standard).
-- **Handling**, når grænsen er nået:
-  - »**Underret moderatorerne**« *(standard)*: der sendes en advarsel med knappen »**Bloker anmeldelser**« og en sanktionsknap (fx »**Advar anmelderen**«).
-  - »**Bloker automatisk**«: medlemmet kan ikke længere sende anmeldelser.
-  - »**Sanktionér automatisk**«: den indstillede sanktion anvendes.
-  - »**Bloker og sanktionér**«: kombinerer de to foregående handlinger.
-- **Sanktion**: den sanktion, som den falske anmelder får (Advarsel som standard, Timeout, Mute, Udsmid eller Bandlysning).
+Nogle medlemmer anmelder forkert igen og igen. Klik på »**Rediger**« for at åbne vinduet »**Anmeldernes omdømme**« og beslutte, hvad der skal ske, når for mange af deres anmeldelser afvises:
+
+| Indstilling | Rolle | Værdier | Standard |
+|---|---|---|---|
+| **Grænse** | Antal afviste anmeldelser før handling | 3, 5, 6, 10 eller 15 | »**Deaktiveret**« |
+| **Periode** | Beregningsperiode | 7, 14, 30, 60 eller 90 dage | 30 dage |
+| **Handling** | Hvad der sker, når grænsen er nået | Se nedenfor | »**Underret moderatorerne**« |
+| **Sanktion** | Den sanktion, der gives til den falske anmelder | Advarsel, Timeout, Udsmidning eller Bandlysning | Advarsel |
+
+De mulige handlinger:
+
+- »**Underret moderatorerne**«: der sendes en alarm med knappen »**Bloker anmeldelser**« og en sanktionsknap (fx »**Advar anmelderen**«).
+- »**Bloker automatisk**«: medlemmet kan ikke længere sende anmeldelser.
+- »**Sanktionér automatisk**«: den indstillede sanktion gives.
+- »**Bloker og sanktionér**«: kombinerer de to foregående handlinger.
 
 <SettingsModal name="reportBad" />
 
+Du kan også selv blokere et medlem fra anmeldelser når som helst med [kommandoen `/block`](./utilities.mdx#block).
+
 :::info
-Uden en indstillet [Mute-rolle](./sanctions.mdx#mute) falder sanktionen Mute tilbage på en timeout.
+Hvis din server har en [Mute-rolle](./sanctions.mdx#mute), går en timeout, der er længere end din [mute-grænse](./sanctions.mdx#mute-threshold), via den rolle.
 :::
 
-:::tip
-Du kan også blokere et medlem manuelt fra anmeldelser når som helst med [kommandoen `/block`](./utilities.mdx#block).
-:::
-
-## Håndter anmeldelserne {#manage}
+## <BotIcon name="Sanctions" />Håndter anmeldelser {#manage}
 
 Hver anmeldelse kommer ind i den indstillede kanal som en advarsel med flere handlinger:
 
-- **🙋 Overtag:** Klik på »**Overtag**« for at vise de andre moderatorer, at du tager dig af denne anmeldelse. Knappen bliver så til »**Overtaget**«.
-
-- **✅ Løst:** Hvis anmeldelsen er berettiget, men ingen sanktion er nødvendig (situationen er klaret på anden måde: påtale, besked slettet af afsenderen...), skal du klikke på »**Løst**«. Anmeldelsen markeres som godkendt uden at sanktionere den anmeldte bruger. For at sanktionere skal du i stedet bruge menuen »**Giv dette medlem en sanktion…**« nedenfor.
-
-- **❌ Afvis:** Hvis anmeldelsen ikke er berettiget, skal du klikke på »**Afvis**«. Afvisninger tælles med i [anmeldernes omdømme](#bad-reporters).
-
-- **⚖️ Sanktionér:** Menuen »**Giv dette medlem en sanktion…**«, som er tilgængelig, når anmeldelsen er overtaget, lader dig give den anmeldte bruger en sanktion direkte uden at forlade anmeldelseskanalen.
-
-Når [grupperingen](#group) er aktiveret, føjes de følgende anmeldelser mod det samme medlem til den eksisterende advarsel (for eksempel »**3 beskeder og 1 profil anmeldt af 2 brugere**«) i stedet for at oprette en ny.
+- »**Overtag**« fortæller de andre moderatorer, at du tager dig af denne anmeldelse. Knappen bliver derefter til »**Overtaget**«.
+- »**Giv dette medlem en sanktion…**« er en menu, der er tilgængelig, når anmeldelsen er overtaget. Den giver direkte den anmeldte bruger en sanktion, uden at du forlader anmeldelseskanalen.
+- »**Løst**« markerer anmeldelsen som accepteret uden at sanktionere den anmeldte bruger. Brug den, hvis anmeldelsen er gyldig, men situationen allerede er løst: en påmindelse, en besked slettet af forfatteren osv.
+- »**Afvis**« afviser en anmeldelse, der ikke er berettiget. Afvisninger tæller med i [anmeldernes omdømme](#bad-reporters).
 
 :::note
-Sørg for, at dine moderatorer er veluddannede i at bruge denne funktion, og opfordr dine aktive medlemmer til at bruge den ansvarligt!
+Sørg for, at dine moderatorer ved, hvordan de bruger disse handlinger, og opmuntr dine aktive medlemmer til at anmelde på en ansvarlig måde.
 :::
 
 ## Ofte stillede spørgsmål {#faq}
 
-### Hvordan anmelder jeg et medlem eller en besked?
+### Hvordan anmelder man et medlem eller en besked?
 
-Et medlem kan højreklikke på en besked eller en profil, vælge »Apps« og derefter »Anmeld besked« eller »Anmeld bruger«. Vedkommende kan også bruge knappen på et informationspanel eller kommandoen `/report (member)` i en hvilken som helst kanal: årsagen skrives derefter i et vindue.
+Et medlem kan højreklikke på en besked eller en profil, vælge »**Apps**« og derefter »**Anmeld besked**« eller »**Anmeld bruger**«. Medlemmet kan også bruge knappen på et informationspanel eller kommandoen `/report (medlem)` i en vilkårlig kanal: årsagen skrives bagefter i et vindue.
 
-### Hvor kommer anmeldelserne ind?
+### Hvordan tilføjer jeg en anmeldelsesknap på en Discord-server?
+
+Opret et [informationspanel](./display.mdx) med `/display public`, og aktivér funktionen »Anmeldelse«. En knap »**Anmeld et medlem**« vises under panelet i den kanal, du vælger.
+
+### Hvor havner anmeldelserne?
 
 De sendes til den anmeldelseskanal, du indstiller, eller ellers til din generelle logkanal. Denne kanal skal være forbeholdt moderatorer og administratorer, så anmeldelserne behandles korrekt.
 
-### Hvilken rolle omtales ved hver anmeldelse?
+### Hvilken rolle bliver omtalt ved hver anmeldelse?
 
 Den notifikationsrolle, du indstiller, eller `@everyone`. Uden indstilling omtaler RaidProtect `@here`.
 
+### Får det medlem, der anmelder, besked om det videre forløb?
+
+Ja, som standard: medlemmet får en privat besked, når anmeldelsen er behandlet. Du kan også lade medlemmet få udfaldet og moderatorens navn at vide eller slet ikke sende noget med indstillingen [Notifikation til anmelderen](#notify).
+
+### Kan man se et anmeldt medlems slettede beskeder?
+
+Ja, hvis anmeldelsen gælder »**Beskeder på serveren**«: tråden viser kanalens seneste beskeder, også de slettede, inden for en grænse på 30 minutter (24 timer på en [Premium](/premium)-server).
+
 ### Hvordan begrænser jeg falske anmeldelser?
 
-Indstillingen »Falske anmeldere« virker på medlemmer, hvis anmeldelser jævnligt afvises. Du fastsætter en grænse og en beregningsperiode og derefter en handling: underret moderatorerne, bloker anmeldelserne, sanktionér eller begge dele. Du kan også blokere et medlem manuelt med [kommandoen `/block`](./utilities.mdx#block).
+Indstillingen »**Falske anmeldere**« virker på de medlemmer, hvis anmeldelser jævnligt bliver afvist. Du fastsætter en grænse og en beregningsperiode og derefter en handling: underret moderatorerne, bloker anmeldelserne, sanktionér eller begge dele. Du kan også blokere et medlem manuelt med [kommandoen `/block`](./utilities.mdx#block).
+
+### Er RaidProtects anmeldelser gratis?
+
+Ja. Kun [tillidsrollen](#trusted-role) og beskedhukommelsen udvidet til 24 timer er forbeholdt [Premium](/premium)-servere.

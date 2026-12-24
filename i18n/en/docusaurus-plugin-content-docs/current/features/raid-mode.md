@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidProtect's raid mode instantly blocks mass joins on your Discord server, triggered automatically as soon as a suspicious wave is detected."
+title: "Discord anti-raid bot: protect your server"
+sidebar_label: Anti-raid
+description: "RaidProtect's anti-raid detects waves of accounts joining your Discord server and blocks them automatically. Settings, commands and FAQ."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : obsolete in 3.5.0 (shows kicking as the only raid mode action) */}
+A [Discord raid](/learn/discord-raid) is a wave of accounts joining your server within seconds to spam it or harass your members. RaidProtect's **anti-raid** spots this wave and stops it on its own, even when no moderator is online. You choose what the bot does with newcomers: block invites, kick them or send them to the [captcha](./captcha.md).
 
-## Raid mode {#raid-mode}
+<RaidModeMockup />
 
-RaidProtect's **raid mode** is an emergency feature that handles new users attempting to join your server during a [suspicious wave of joins](/en/learn/discord-raid), for a maximum duration of 24 hours. Our protection bot turns it on by itself as soon as it detects a wave, and you can also trigger it manually. You choose what we do with newcomers: block invites, kick them or send them to the [captcha](./captcha.md). To durably close the server to new members, use the [`/joinlock` command](./join-lock.mdx).
+<InBrief>
 
-### ❓ How does raid mode work? {#working}
+- <BotIcon name="AntiraidWhite" />**What it's for:** stopping a mass arrival of accounts, then reopening the server once the wave has passed.
+- <BotIcon name="Time" />**By default:** it triggers at 10 joins in 10 seconds and lasts 5 minutes.
+- <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Arrivals', 'Auto RaidMode']} />
 
-- **Detection:** **Auto RaidMode** activates raid mode when too many users join your server at the same time. By default, it triggers at 10 joins in 10 seconds.
-- **Reaction:** during raid mode, newcomers are handled according to the [action during the raid](#action) you chose. The accounts of the wave that triggered the mode are handled too: kicked, or sent back behind the captcha with the captcha actions.
-- **End:** raid mode turns itself off after the [configured duration](#duration), 5 minutes by default.
-- **Logs:** a message is posted in the logs channel on every activation and deactivation.
-- **Welcome:** the [welcome message](./onboarding.md#welcome-message) stays silent during the wave, so as not to flood the welcome channel.
+</InBrief>
 
-:::warning
-With the "**Lock invites**" action (default), Discord's community features are essential for raid mode. [Follow our guide to verify that community is enabled on your server.](../guides/community.md) The other actions work without the community.
-:::
+## <BotIcon name="AntiraidWhite" />How does the anti-raid work? {#raid-mode}
 
-#### Activation {#enable}
+<Anchor id="working" />During a raid, accounts arrive faster than your moderators can ban them. RaidProtect therefore does not handle them one by one: it puts the server in **raid mode**, which acts on all joins at once.
 
-A user with kick permission can activate raid mode by hand.
+1. **It detects the wave.** **Auto RaidMode** counts joins over 10 seconds. Above your threshold, it turns on raid mode.
+2. **It blocks newcomers.** By default, Discord closes the invites. You can choose [another action](#action).
+3. **It handles the wave.** Accounts that already got in are kicked, or sent back behind the captcha if you chose a captcha action.
+4. **It reopens the server.** Raid mode turns off after the [chosen duration](#duration), 24 hours at most.
 
-Use the command: ```/raidmode [status] [duration]```
+A message in your logs channel announces every activation and deactivation. The [welcome message](./onboarding.md#welcome-message) is paused during this time, so the welcome channel does not fill up.
 
-- Without options, the command displays raid mode's status with a button to enable or disable it.
-- Replace `[status]` with **True** to enable it, **False** to disable it.
-- Replace `[duration]` with the desired duration (for example `30m` or `2h`, 24 hours maximum). Without a duration, we use the Auto RaidMode one.
-
-A message is automatically posted in the logs channel to signal the activation. Manual raid mode applies the same [action](#action) as Auto RaidMode.
-
-#### Deactivation {#disable}
-
-Raid mode turns itself off at the end of its duration. You can also stop it earlier with the `/raidmode` command, once the threat has passed. 😇
-
-:::info
-The `raidmode` command is [usable via prefix](../guides/prefix.md).
-:::
-
-### 🚨 Auto RaidMode configuration {#config}
-
-If your server often welcomes many new members at the same time, it is wise to change the threshold to avoid false positives. All settings are on the same screen.
+## <BotIcon name="Settings" />Set up the automatic anti-raid {#config}
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Arrivals**" tab.
 3. Click "**Configure**" next to "**Auto RaidMode**".
+4. Turn it on with the switch at the top right.
 
-The switch at the top right of the screen enables or disables Auto RaidMode. RaidProtect needs the `MANAGE_GUILD` permission.
+All the settings below are on this screen. RaidProtect needs the **Manage Server** permission.
 
 <Settings start="antiraid" />
 
-#### Member threshold {#threshold}
+### Number of joins {#threshold}
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Arrivals**" tab.
-3. Click "**Configure**" next to "**Auto RaidMode**".
-4. In "**Number of members / 10 seconds**", choose 10, 15, 20 or 30 members, or a "**Custom value**".
+<SettingsPath to={['Arrivals', 'Auto RaidMode', 'Number of members / 10 seconds']} />
 
-The threshold is counted over a 10-second window. The default value is 10 members.
+Choose 10, 15, 20 or 30 members in 10 seconds, or a "**Custom value**". Between 10 and 20 suits most servers. If lots of members often arrive at the same time on your server, raise this number: otherwise, a simple announcement or a partnership can trigger raid mode without any raid (a false positive).
 
-:::note
-We recommend a value between 10 and 20 members in 10 seconds for good system efficiency.
-:::
+### Duration {#duration}
 
-#### Raid mode duration {#duration}
+<SettingsPath to={['Arrivals', 'Auto RaidMode', 'Duration']} />
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Arrivals**" tab.
-3. Click "**Configure**" next to "**Auto RaidMode**".
-4. In "**Duration**", choose 1, 2, 5 or 10 minutes, or a "**Custom value**" from 10 seconds to 24 hours (for example `5m 30s`).
+Choose 1, 2, 5 or 10 minutes, or a "**Custom value**" from 10 seconds to 24 hours (for example `5m 30s`). By default, raid mode lasts 5 minutes.
 
-The default duration is 5 minutes.
+### Action during the raid {#action}
 
-#### Action during the raid {#action}
+<SettingsPath to={['Arrivals', 'Auto RaidMode', 'Action during the raid']} />
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Arrivals**" tab.
-3. Click "**Configure**" next to "**Auto RaidMode**".
-4. In "**Action during the raid**", choose the action to apply to newcomers.
-
-| Action | Effect on newcomers | Availability |
+| Action | What happens to new accounts | Availability |
 |---|---|---|
-| "**Lock invites**" (default) | Discord closes the server's invites, no one new gets in. | Free, community required |
-| "**Kick everyone arriving**" | Each newcomer is kicked and receives a private message inviting them to come back once raid mode is disabled. | [Premium](/en/premium) |
-| "**Send to the captcha**" | Newcomers pass the captcha instead of being kicked. | Free, active captcha required |
-| "**Captcha frozen during the raid**" | Newcomers wait behind the captcha and pass it after the wave. | Free, active captcha required |
-
-:::tip
-With the captcha actions, set the [captcha trigger](./captcha.md#trigger) to **Automatic**: the captcha then only applies during raids, and your newcomers enter directly the rest of the time.
-:::
-
-#### Kick mode <span className="badge-premium">Premium</span> {#kick-mode}
-
-The former "**Kick mode**" switch has become the "**Kick everyone arriving**" action of the [action during the raid](#action). It remains reserved for [**Premium**](/en/premium) servers and works without Discord's community. If Premium expires, the action goes back to "**Lock invites**". Likewise, a captcha action whose captcha is not usable falls back to normal mode (wave kicked, then invites locked), never to kicking.
-
-#### Close DMs automatically {#close-dm}
-
-You can configure **Auto RaidMode** to **automatically close the server's DMs** as soon as it activates. This adds a layer of protection during a raid: new accounts can no longer contact your members privately to [phish](/en/learn/token-grabber) or scam them.
-
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Arrivals**" tab.
-3. Click "**Configure**" next to "**Auto RaidMode**".
-4. Click "**Enable**" next to "**Close DMs**".
-
-When raid mode ends, DMs go back to their previous configuration.
-
-:::info
-This option only applies with the "**Lock invites**" action, which goes through Discord's security actions. It complements the [permanent DM Lock](./dm-lock.mdx): without the permanent lock, DMs are only closed during an active raid.
-:::
-
-### 🎫 Raid mode bypass {#bypass-raid}
-
-Expecting a legitimate member while a raid is in progress? Allow them to join despite raid mode:
-
-Use the command: ```/bypass raid [user]```
-
-Replace `[user]` with the desired [identifier](../guides/id.mdx); they will have 10 minutes to join the server without being kicked by raid mode. You can also use the command without specifying a user to see the current list of bypassed users (7 users maximum at the same time).
+| "**Lock invites**" (default) | Discord closes the server's invites, nobody gets in. | Free, community required |
+| "**Kick everyone arriving**" | Each newcomer is kicked, with a direct message inviting them to come back after the raid. | <PremiumTag /> |
+| "**Send to the captcha**" | Newcomers must pass the captcha to get in. | Free, active captcha required |
+| "**Captcha frozen during the raid**" | Newcomers wait for the end of the wave before taking the captcha. | Free, active captcha required |
 
 :::warning
-The raid mode bypass only applies with the "**Kick everyone arriving**" action: a user blocked at the invite level cannot be bypassed. With the captcha actions, use the [captcha bypass](./captcha.md#bypass) instead.
+"**Lock invites**" requires Discord's community features. [Check that community is enabled on your server.](../guides/community.md) The other actions work without it.
+
+If you choose a captcha action while the captcha cannot be used, RaidProtect kicks the wave then locks the invites.
 :::
 
-## Minimum age {#minage}
+:::tip
+With a captcha action, set the [captcha trigger](./captcha.md#trigger) to **Automatic**: your new members then only take it during a raid.
+:::
 
-The minimum account age has its own section in the [Arrivals and Welcome](./onboarding.md#minage) page: age setting, choice of action (kick, jail until the required age, hold at entry) and bypass.
+#### Kick everyone arriving <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Minimum account age bypass {#bypass-minage}
+<PremiumCard only compact>
 
-Use the command ```/bypass minage [user]```, detailed in the [minimum age bypass](./onboarding.md#bypass-minage).
+The "**Kick everyone arriving**" action works without Discord's community. It replaces the former "**Kick mode**" switch. If Premium expires, the action goes back to "**Lock invites**".
+
+</PremiumCard>
+
+### Close DMs during a raid {#close-dm}
+
+<SettingsPath to={['Arrivals', 'Auto RaidMode', 'Close DMs']} />
+
+Raiders often use their visit to send [scams](/learn/token-grabber) and phishing to your members in direct messages. With this option, DMs between server members close as soon as Auto RaidMode turns on, and go back to their previous setting at the end.
+
+It only applies with the "**Lock invites**" action. To close DMs permanently, use [DM Lock](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Turn raid mode on or off by hand {#enable}
+
+You see a raid starting below the threshold, or you expect an attack? Do not wait for detection.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Without options**, the command shows raid mode's status, with a button to turn it on or off.
+- <Anchor id="disable" />**`[status]`**: `True` to turn it on, `False` to turn it off.
+- **`[duration]`**: for example `30m` or `2h`, 24 hours at most. Without a duration, Auto RaidMode's applies.
+
+Manual raid mode applies the same [action](#action) as Auto RaidMode. The command can also be [used with a prefix](../guides/prefix.md).
+
+To close the server to new members for more than 24 hours, use [Join Lock](./join-lock.mdx) with `/joinlock` instead.
+
+## <BotIcon name="User" />Let a member in during a raid {#bypass-raid}
+
+You expect someone you trust? Give them 10 minutes to join the server without being kicked.
+
+<Command name="/bypass raid [user]" />
+
+Replace `[user]` with their [ID](../guides/id.mdx). Without a user, the command shows the list of allowed members, 7 at most at the same time.
+
+:::warning
+This command only works with the "**Kick everyone arriving**" action. If invites are locked, Discord lets nobody in. With a captcha action, use the [captcha bypass](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Refuse accounts that are too new {#minage}
+
+Raids often use accounts created the same day. You can refuse them all year round, not only during a wave.
+
+<FeatureCard icon="Calendar" title="Minimum account age" to="/docs/features/onboarding#minage">
+
+Choose the required age and what happens to accounts that are too young: kick, quarantine until the required age, or waiting behind the captcha.
+
+</FeatureCard>
+
+### Allow a recent account {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Everything is explained in the [minimum age bypass](./onboarding.md#bypass-minage).
 
 ## Frequently asked questions {#faq}
 
+### My Discord server is being raided, what should I do?
+
+Turn on raid mode right away with `/raidmode` to stop the joins. If the raiders who already got in are spamming, lock the targeted channels with [`/lock`](./channel-lock.md), or set [DISCON](./discon.md) to level 1 to remove `@everyone`'s right to write. Once things are calm again, ban the remaining accounts and repair the affected channels or roles with [backups](./backup.md).
+
+### How do I protect my Discord server from raids?
+
+Turn on Auto RaidMode, require a [minimum account age](./onboarding.md#minage) and add a [captcha](./captcha.md) at the entrance. The [anti-spam](./anti-spam.mdx) deals with the messages of those who get through anyway.
+
+### Is RaidProtect's anti-raid free?
+
+Yes. Automatic detection, the `/raidmode` command, invite locking and the two captcha actions are free. Only the "**Kick everyone arriving**" action is reserved for [Premium](/premium) servers.
+
+### Raid mode turned on without a raid, how do I avoid it?
+
+Lots of members arrived at the same time, for example after an announcement. Stop it with `/raidmode`, then increase the [number of joins](#threshold) in Auto RaidMode's settings.
+
+### What is the difference between the anti-raid and the anti-spam?
+
+The anti-raid watches **joins**: it stops a wave of accounts joining the server. The [anti-spam](./anti-spam.mdx) watches **messages**: it sanctions a member who sends too many.
+
 ### Does raid mode activate automatically?
 
-Yes. By default, we activate raid mode as soon as 10 users join your server in 10 seconds. This threshold is configurable in the Auto RaidMode settings.
+Yes. By default, we turn on raid mode as soon as 10 users join your server in 10 seconds. This threshold can be set in Auto RaidMode's settings.
 
 ### What does raid mode do to newcomers?
 
-It depends on the chosen action: block invites (default), kick newcomers ([Premium](/en/premium)), send them to the captcha, or make them wait behind a frozen captcha until the end of the wave.
+It depends on the chosen action: block invites (default), kick newcomers ([Premium](/premium)), send them to the captcha, or make them wait behind a frozen captcha until the end of the wave.
 
 ### How do I activate raid mode manually?
 
@@ -152,7 +168,7 @@ A user with kick permission runs the `/raidmode` command. A message is then post
 
 ### Does raid mode turn off on its own?
 
-Yes. It turns off after the duration chosen in `/raidmode`, or failing that after the Auto RaidMode duration (5 minutes by default, 24 hours maximum). You can stop it earlier with the same command.
+Yes. It turns off after the duration chosen in `/raidmode`, or otherwise after Auto RaidMode's duration (5 minutes by default, 24 hours at most). You can stop it earlier with the same command.
 
 ### Does Discord Community need to be enabled?
 
@@ -160,4 +176,4 @@ Only for the "**Lock invites**" action, which uses Discord's invite closing. The
 
 ### Can I let a legitimate member join during a raid?
 
-Yes, with the `/bypass raid [user]` command when the action is "**Kick everyone arriving**": the member then has 10 minutes to join without being kicked (7 bypassed users maximum at the same time). With the captcha actions, use `/bypass captcha [user]`.
+Yes, with the `/bypass raid [user]` command when the action is "**Kick everyone arriving**": the member then has 10 minutes to join without being kicked (7 bypassed users at most at the same time). With captcha actions, use `/bypass captcha [user]`.

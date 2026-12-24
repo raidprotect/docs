@@ -39,8 +39,9 @@ function useRegistry(): Part {
 
 export function Settings({ start = "home:general" }: { start?: string }) {
   const { screens, modals, actions } = useRegistry();
-  // Les écrans de /backup s'ouvrent les uns les autres : chaque mockup donne accès à tous.
-  const open = start.startsWith("backup") ? Object.keys(screens).filter((id) => id.startsWith("backup")) : undefined;
+  // Les écrans de /backup et ceux de l'escalade s'ouvrent les uns les autres : chaque mockup donne accès à tous.
+  const group = ["backup", "policies"].find((name) => start.startsWith(name));
+  const open = group ? Object.keys(screens).filter((id) => id.startsWith(group)) : undefined;
   return <SettingsFlow start={start} screens={screens} modals={modals} actions={actions} open={open} />;
 }
 

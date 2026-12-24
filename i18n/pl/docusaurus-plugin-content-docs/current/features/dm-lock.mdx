@@ -1,42 +1,47 @@
 ---
-title: Blokada wiadomości prywatnych
-description: "Blokada wiadomości prywatnych w RaidProtect na stałe blokuje wiadomości prywatne wysyłane z Twojego serwera Discord, chroniąc przed spamem i oszustwami."
+title: "Zablokuj wiadomości prywatne między członkami serwera Discord"
+sidebar_label: Blokada wiadomości prywatnych
+description: "Zablokuj wiadomości prywatne między członkami serwera Discord, by powstrzymać spam i oszustwa, bez odnawiania blokady co 24 godziny."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Funkcja **Blokada wiadomości prywatnych** w RaidProtect pozwala na stałe zamknąć dostęp do wiadomości prywatnych wysyłanych z serwera. Wychodzi w ten sposób poza natywne ograniczenie Discorda, który pozwala na taką blokadę tylko na 24 godziny, za pomocą akcji bezpieczeństwa „Wstrzymaj wiadomości prywatne”.
+Złośliwe konto, które dołącza do Twojego serwera Discord, może pisać wiadomości prywatne do wszystkich członków, poza zasięgiem Twoich moderatorów. **Blokada wiadomości prywatnych** RaidProtect zatrzymuje te wiadomości. Discord oferuje tę blokadę na najwyżej 24 godziny; odnawiamy ją, dopóki ją utrzymujesz.
 
-## 🚦 Przypadki użycia i zalecenia {#recommendations}
+<DmLockMockup />
 
-- **Serwery narażone na spam lub nękanie:** Blokada wiadomości prywatnych jest szczególnie zalecana dla społeczności publicznych lub z dużą liczbą odbiorców, gdzie ryzyko nadużyć w wiadomościach prywatnych jest większe.
-- **Wydarzenia tymczasowe lub wrażliwe okresy:** Podczas premier, ważnych ogłoszeń lub dużego ruchu (np. konkursy, promocje) włączenie Blokady wiadomości prywatnych pozwala zapobiec próbom [phishingu](/pl/learn/token-grabber) i oszustw.
-- **Społeczności z młodą publicznością:** Na serwerach z dużą liczbą niepełnoletnich ograniczenie wiadomości prywatnych może zwiększyć bezpieczeństwo i zapobiec niewłaściwym zachowaniom.
-- **Ciągła ochrona:** Dzięki automatyzacji nie ma okna podatności wynikającego z zapomnienia o ręcznym odnowieniu blokady.
+<InBrief>
 
-## ❓ Jak działa Blokada wiadomości prywatnych {#working}
+- <BotIcon name="DmlockWhite" />**Do czego służy:** uniemożliwia spamerom i oszustom pisanie wiadomości prywatnych do Twoich członków.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Ochrona', 'Blokada wiadomości prywatnych']} /> lub komenda `/dmlock`
 
-RaidProtect automatycznie odnawia blokadę wiadomości prywatnych przed jej wygaśnięciem, bez okresu bez ochrony.
+</InBrief>
 
-:::info
-Nadal można wysyłać i odbierać wiadomości od:
-- swoich znajomych
-- botów
-- staffu
-:::
+## <BotIcon name="Alert" />Kiedy blokować wiadomości prywatne? {#recommendations}
+
+- **Serwer publiczny lub bardzo zatłoczony:** im więcej członków, tym większe ryzyko spamu i nękania w wiadomościach prywatnych.
+- **Wrażliwy okres:** start, ważne ogłoszenie, konkurs lub promocja przyciągają próby [phishingu](/learn/token-grabber) i oszustw.
+- **Młoda społeczność:** na serwerze z wieloma niepełnoletnimi ograniczenie wiadomości prywatnych pomaga zapobiegać niewłaściwym zachowaniom.
+
+## <BotIcon name="DmlockWhite" />Jak to działa? {#working}
+
+RaidProtect używa akcji bezpieczeństwa Discorda „Wstrzymaj wiadomości prywatne”, ograniczonej do 24 godzin. Odnawia ją, zanim wygaśnie: wiadomości prywatne nigdy nie otwierają się w międzyczasie, nawet jeśli nikt o tym nie pomyśli.
+
+Twoi członkowie nadal mogą wymieniać wiadomości prywatne z:
+- swoimi znajomymi;
+- osobami, z którymi już pisali;
+- botami;
+- zespołem.
+
 :::warning
-Funkcje społecznościowe Discorda są niezbędne do prawidłowego działania Blokady wiadomości prywatnych. [Skorzystaj z naszego poradnika, aby sprawdzić, czy Społeczność jest włączona na Twoim serwerze.](../guides/community.md)
+Blokada wiadomości prywatnych wymaga funkcji społeczności Discorda. [Sprawdź, czy społeczność jest włączona na Twoim serwerze.](../guides/community.md)
 :::
 
-## 🚩 Konfiguracja Blokady wiadomości prywatnych {#config}
+## <BotIcon name="Settings" />Zablokuj wiadomości prywatne {#config}
 
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Ochrona**”.
@@ -47,22 +52,18 @@ Funkcje społecznościowe Discorda są niezbędne do prawidłowego działania Bl
 
 ### Komenda /dmlock {#dmlock}
 
-Możesz też użyć komendy: ```/dmlock```
+<Command name="/dmlock" />
 
-Otwiera ona ekran „**Konfiguracja zablokowanych wiadomości prywatnych**” z przełącznikiem, który włącza lub wyłącza ochronę. Jeśli brakuje wymaganego warunku (tryb Społeczność lub uprawnienie „**Zarządzaj serwerem**”), ramka Cię o tym poinformuje, a przycisk „**Odśwież**” pozwoli sprawdzić ponownie po poprawieniu. Komenda jest zarezerwowana dla członków z uprawnieniem „**Zarządzaj serwerem**”.
+Komenda otwiera ekran „**Konfiguracja zablokowanych wiadomości prywatnych**” z przełącznikiem włączającym lub wyłączającym ochronę. Jeśli brakuje wymogu (społeczności albo uprawnienia „**Zarządzaj serwerem**”), informuje o tym ramka. Napraw to, a potem kliknij „**Odśwież**”, aby sprawdzić ponownie.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Komenda /dmlock-info {#info}
+## <BotIcon name="Info" />Uprzedź członków przez /dmlock-info {#info}
 
-Komenda `/dmlock-info` pozwala poinformować członków o aktualnym stanie **Blokady wiadomości prywatnych** na serwerze. Wyświetla jasną wiadomość, która mówi, czy ograniczenie jest **włączone**, czy **wyłączone**, wraz z przystępnym wyjaśnieniem, do czego służy.
+<Command name="/dmlock-info" />
 
-**Cel:**
-- Wyjaśnić, dlaczego wiadomości prywatne są ograniczone (walka ze spamem, oszustwami i phishingiem).
-- Zmniejszyć zamieszanie i powtarzające się pytania nowych członków.
-- Przypomnieć warunki, by nadal pisać w wiadomościach prywatnych (znajomi, staff, boty, dawne kontakty).
+Nowy członek, który nie może wysłać wiadomości prywatnej, może zapytać o to Twój zespół. Ta komenda mu odpowiada: pokazuje, czy wiadomości prywatne są zablokowane, czy otwarte na serwerze, dlaczego (spam, oszustwa, phishing) i z kim nadal może pisać (znajomi, zespół, boty, dawne kontakty).
 
-**Przykład wyświetlania**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Włączona" default>
@@ -78,30 +79,38 @@ Komenda `/dmlock-info` pozwala poinformować członków o aktualnym stanie **Bl
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Dobre praktyki
+### Dobre praktyki {#bonnes-pratiques}
 
-- Poproś aktywnych członków, by używali `/dmlock-info`, odpowiadając na pytania nowych członków.
-- Wyświetlaj ją regularnie albo przypnij na kanałach powitalnych.
-- Połącz ją z regulaminem lub ogłoszeniami, aby przypomnieć o polityce serwera wobec spamu.
+- Zachęć aktywnych członków, by używali `/dmlock-info` do odpowiadania na pytania nowych.
+- Wyświetlaj wiadomość regularnie albo przypnij ją na kanałach powitalnych.
+- Dołącz ją do regulaminu lub ogłoszeń, aby przypomnieć politykę antyspamową serwera.
 
 ## Najczęstsze pytania {#faq}
 
-### Gdzie włączyć Blokadę wiadomości prywatnych?
+### Jak uniemożliwić członkom serwera Discord pisanie do siebie wiadomości prywatnych?
+
+Włącz blokadę wiadomości prywatnych przez `/dmlock`. Wiadomości prywatne między członkami, którzy się nie znają, są blokowane; znajomi, dawne kontakty, boty i zespół nadal mogą pisać.
+
+### Gdzie włączyć blokadę wiadomości prywatnych?
 
 W `/settings`, w zakładce Ochrona, klikając „Edytuj” obok „Blokada wiadomości prywatnych”, a potem zaznaczając „Zablokuj wiadomości prywatne serwera”. Komenda `/dmlock` otwiera też osobny ekran.
 
-### Dlaczego nie mogę włączyć Blokady wiadomości prywatnych?
+### Dlaczego nie mogę włączyć blokady wiadomości prywatnych?
 
 Brakuje wymaganego warunku: na Twoim serwerze musi być włączony tryb Społeczność Discorda, a RaidProtect musi mieć uprawnienie „Zarządzaj serwerem”.
 
 ### Jak długo wiadomości prywatne pozostają zablokowane?
 
-Tak długo, jak ochrona jest aktywna. Discord ogranicza swoją akcję bezpieczeństwa do 24 godzin, a my odnawiamy ją automatycznie, dopóki nie wyłączysz Blokady wiadomości prywatnych.
+Dopóki ochrona jest włączona. Discord ogranicza swoją akcję bezpieczeństwa do 24 godzin, a my odnawiamy ją automatycznie, aż wyłączysz blokadę wiadomości prywatnych.
 
-### Czy członkowie nadal mogą pisać do siebie w wiadomościach prywatnych?
+### Czy członkowie nadal mogą pisać do siebie w wiadomościach prywatnych?
 
 Tak, jeśli są znajomymi albo już ze sobą pisali. Boty i staff również zawsze mogą wysyłać wiadomości prywatne.
 
-### Czy DISCON włącza Blokadę wiadomości prywatnych?
+### Czy można zamknąć wiadomości prywatne tylko podczas rajdu?
+
+Tak, dzięki opcji [Zamknij wiadomości prywatne](./raid-mode.md#close-dm) Auto RaidMode. Wiadomości prywatne zamykają się, gdy włącza się tryb rajdu, a na końcu wracają do poprzedniego ustawienia. Działa tylko z akcją „**Zablokuj zaproszenia**”.
+
+### Czy DISCON włącza blokadę wiadomości prywatnych?
 
 Tak, od poziomu 3 [DISCON](./discon.md). Przy obniżaniu poziomu wyłączamy ją tylko wtedy, gdy to DISCON ją włączył.

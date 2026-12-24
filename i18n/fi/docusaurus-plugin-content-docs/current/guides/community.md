@@ -1,45 +1,52 @@
 ---
-title: Yhteisön käyttöönotto
-description: "Ota Discord-yhteisö käyttöön palvelimellasi avataksesi RaidProtectin tarvitsemat turvallisuusasetukset: yksityisviestien lukitus, RaidMode ja muut."
+title: "Yhteisö käyttöön Discord-palvelimella: ohje"
+sidebar_label: Ota yhteisö käyttöön
+description: "Ota yhteisö käyttöön Discord-palvelimellasi neljässä vaiheessa ja avaa RaidProtectin yksityisviestien lukitus ja kutsujen esto."
 ---
 
-Yhteisön käyttöönotto tuo saataville useita Discordin edistyneitä turvallisuusasetuksia, joita jotkin RaidProtectin toiminnot tarvitsevat:
-- [Yksityisviestien lukitus](../features/dm-lock.mdx) (**DM Lock**);
+Yhteisö on Discordin tila, joka avaa palvelimellesi lisää turva-asetuksia. Osa RaidProtectin suojauksista tarvitsee sen. Tämä ohje näyttää, miten sen saa käyttöön.
+
+Yhteisö tarvitaan näihin:
+- [Yksityisviestien lukitus](../features/dm-lock.mdx);
 - [RaidMode](../features/raid-mode.md) ja [Join lock](../features/join-lock.mdx), **vain** kun toiminto raidin aikana on ”**Estä kutsut**” (oletusasetus).
 
 [Captcha](../features/captcha.md) ja RaidModen muut toiminnot (”**Poista saapuvat**”, ”**Ohjaa captchaan**”, ”**Captcha jäädytetty raidin ajaksi**”) toimivat ilman yhteisöä.
 
-## 🚦 Edellytykset {#requirement}
+## <BotIcon name="ServerOwner" />Ennen kuin aloitat {#requirement}
 
-- Olla Discord-palvelimen ylläpitäjä.
+Sinun täytyy olla Discord-palvelimen ylläpitäjä.
 
-## 🚩 Yhteisötoimintojen käyttöönotto {#steps}
+## <BotIcon name="Succeed" />Ota yhteisö käyttöön {#steps}
 
-1. **Avaa palvelimesi asetukset**
-   - Napsauta palvelimen nimeä vasemmassa yläkulmassa > ”Palvelimen asetukset”.
+1. **Avaa palvelimesi asetukset.** Napsauta palvelimen nimeä vasemmassa yläkulmassa ja valitse sitten ”**Palvelimen asetukset**”.
 
-2. **Siirry ”Yhteisö”-osioon**
-   - Siirry sivupalkissa **Ota yhteisö käyttöön** -välilehdelle ja napsauta **Aloita**.
+2. **Avaa sivupalkista välilehti ”Ota yhteisö käyttöön”** ja napsauta ”**Aloita**”. Jos välilehden nimi on ”**Yhteisön yleiskatsaus**”, yhteisö on jo käytössä, eikä sinun tarvitse tehdä mitään.
 
-:::note
-Jos yhteisö on jo käytössä palvelimellasi, osion nimi on **Yhteisön yleiskatsaus**.
-:::
+   ![Kuvakaappaus Discord-yhteisön käyttöönotosta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Seuraa käyttöönottoavustajaa**
-   - Ota sähköpostivahvistus käyttöön kaikille jäsenille.
-   - Ota käyttöön selkeän sisällön suodatin.
-   - Määritä sääntökanava ja ilmoituskanava.
-   - Hyväksy yhteisöpalvelimien käyttösäännöt.
+3. **Seuraa Discordin ohjattua toimintoa**:
+   - ota käyttöön sähköpostivahvistus kaikille jäsenille;
+   - ota käyttöön selkeän sisällön suodatin;
+   - valitse sääntökanava ja ilmoituskanava;
+   - hyväksy yhteisöpalvelimien käyttösäännöt.
 
-4. **Viimeistele asetukset**
-   - Napsauta ”Viimeistele asetukset”. ”Yhteisö”-merkki näkyy palvelimellasi, kun käyttöönotto on valmis.
+4. **Napsauta ”Viimeistele asetukset”.** ”Yhteisö”-merkki näkyy sen jälkeen palvelimellasi.
 
-![Kuvakaappaus Discord-yhteisön käyttöönotosta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Ota RaidProtectin suojaukset käyttöön {#use}
 
-## 💡 DM Lock- ja RaidMode-moduulien käyttö käyttöönoton jälkeen {#use}
+Yhteisö on käytössä? Määritä nyt suojaukset, jotka sitä tarvitsivat, [`/settings`-komennolla](../setup.md#settings):
 
-1. Suorita [`/settings`-komento](../setup.md#settings).
-2. [Yksityisviestien lukitusta](../features/dm-lock.mdx) varten avaa ”**Suojaus**”-välilehti ja napsauta ”**Muokkaa**” kohdan ”**Yksityisviestien lukitus**” vieressä.
-3. [RaidModea](../features/raid-mode.md#config) varten avaa ”**Saapuvat**”-välilehti ja napsauta ”**Määritä**” kohdan ”**Auto RaidMode**” vieressä.
+- **[Yksityisviestien lukitus](../features/dm-lock.mdx)**: <SettingsPath to={['Suojaus', 'Yksityisviestien lukitus']} />, ”**Muokkaa**”-painike.
+- **[RaidMode](../features/raid-mode.md#config)**: <SettingsPath to={['Saapuvat', 'Auto RaidMode']} />, ”**Määritä**”-painike.
 
 Jos kehys pyysi ottamaan yhteisön käyttöön, napsauta ”**Päivitä**”: se katoaa, kun yhteisö on otettu käyttöön.
+
+## Usein kysytyt kysymykset {#faq}
+
+### Muuttaako yhteisön käyttöönotto Discord-palvelimen julkiseksi?
+
+Ei. Discord kertoo tämän käyttöönottosivulla: yhteisö ei tee palvelimestasi näkyvää palvelinten Löydä-haussa.
+
+### Voiko RaidProtectia käyttää ilman yhteisöä?
+
+Kyllä. [Captcha](../features/captcha.md) toimii ilman sitä, samoin [RaidMode](../features/raid-mode.md#action), jos valitset muun toiminnon kuin ”**Estä kutsut**”. [Yksityisviestien lukitus](../features/dm-lock.mdx) sen sijaan vaatii aina yhteisön.

@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidProtects raidmodus stanser massetilstrømming til Discord-serveren din umiddelbart, automatisk så snart en mistenkelig bølge oppdages."
+title: "Anti-raid for Discord: beskytt serveren din"
+sidebar_label: Anti-raid
+description: "Anti-raid i RaidProtect oppdager bølger av kontoer på Discord-serveren din og blokkerer dem automatisk. Innstillinger, kommandoer og vanlige spørsmål."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : foreldet i 3.5.0 (viser utkastelse som eneste handling i raidmodus) */}
+Et [Discord-raid](/learn/discord-raid) er en bølge av kontoer som blir med på serveren din i løpet av noen sekunder for å spamme den eller trakassere medlemmene dine. **Anti-raid** i RaidProtect oppdager bølgen og stanser den av seg selv, selv når ingen moderator er pålogget. Du velger hva boten gjør med de nyankomne: blokkere invitasjoner, kaste dem ut eller sende dem til [captchaen](./captcha.md).
 
-## Raidmodus {#raid-mode}
+<RaidModeMockup />
 
-**Raidmodus** i RaidProtect er en nødfunksjon som behandler nye brukere som prøver å bli med på serveren din under en [mistenkelig bølge av ankomster](/no/learn/discord-raid), i inntil 24 timer. Beskyttelsesboten vår slår den på av seg selv så snart den oppdager en bølge, og du kan også utløse den manuelt. Du velger hva vi gjør med de nyankomne: blokkere invitasjoner, kaste dem ut eller sende dem til [captchaen](./captcha.md). For å stenge serveren varig for nye medlemmer bruker du [kommandoen `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Hvordan fungerer raidmodus? {#working}
+- <BotIcon name="AntiraidWhite" />**Hva den brukes til:** stanse en massiv tilstrømning av kontoer, og åpne serveren igjen når bølgen er over.
+- <BotIcon name="Time" />**Som standard:** den utløses ved 10 ankomster på 10 sekunder og varer i 5 minutter.
+- <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Ankomster', 'Auto RaidMode']} />
 
-- **Oppdagelse:** **Auto RaidMode** slår på raidmodus når for mange brukere blir med på serveren din samtidig. Som standard utløses den ved 10 ankomster på 10 sekunder.
-- **Reaksjon:** under raidmodus behandles de nyankomne etter [handlingen under raidet](#action) du har valgt. Kontoene fra bølgen som utløste modusen behandles også: de kastes ut, eller sendes tilbake bak captchaen med captcha-handlingene.
-- **Slutt:** raidmodus slår seg av av seg selv etter den [innstilte varigheten](#duration), 5 minutter som standard.
-- **Logger:** en melding postes i loggkanalen hver gang modusen slås på og av.
-- **Velkomst:** [velkomstmeldingen](./onboarding.md#welcome-message) tier under bølgen, for ikke å oversvømme velkomstkanalen.
+</InBrief>
 
-:::warning
-Med handlingen «**Blokker invitasjoner**» (standard) er Discords fellesskapsfunksjoner nødvendige for raidmodus. [Følg guiden vår for å sjekke at fellesskap er slått på på serveren din.](../guides/community.md) De andre handlingene fungerer uten fellesskap.
-:::
+## <BotIcon name="AntiraidWhite" />Hvordan fungerer anti-raid? {#raid-mode}
 
-#### Aktivering {#enable}
+<Anchor id="working" />Under et raid kommer kontoene raskere enn moderatorene dine rekker å utestenge dem. RaidProtect behandler dem derfor ikke én og én: den setter serveren i **raidmodus**, som virker på alle ankomstene samtidig.
 
-En bruker med tillatelsen til å kaste ut medlemmer kan slå på raidmodus manuelt.
+1. **Den oppdager bølgen.** **Auto RaidMode** teller ankomstene over 10 sekunder. Over terskelen din slår den på raidmodus.
+2. **Den blokkerer de nyankomne.** Som standard stenger Discord invitasjonene. Du kan velge [en annen handling](#action).
+3. **Den tar seg av bølgen.** Kontoene som allerede er kommet inn, kastes ut, eller sendes tilbake bak captchaen hvis du har valgt en captcha-handling.
+4. **Den åpner serveren igjen.** Raidmodus slås av etter [varigheten du har valgt](#duration), maks 24 timer.
 
-Bruk kommandoen: ```/raidmode [status] [duration]```
+En melding i loggkanalen din varsler om hver aktivering og hver deaktivering. [Velkomstmeldingen](./onboarding.md#welcome-message) settes på pause i mellomtiden, for ikke å fylle velkomstkanalen.
 
-- Uten alternativer viser kommandoen tilstanden til raidmodus, med en knapp for å slå den på eller av.
-- Bytt ut `[status]` med **True** for å slå den på, **False** for å slå den av.
-- Bytt ut `[duration]` med ønsket varighet (for eksempel `30m` eller `2h`, maks 24 timer). Uten varighet bruker vi den fra Auto RaidMode.
-
-En melding postes automatisk i loggkanalen for å melde fra om aktiveringen. Manuell raidmodus bruker den samme [handlingen](#action) som Auto RaidMode.
-
-#### Deaktivering {#disable}
-
-Raidmodus slår seg av av seg selv når varigheten er over. Du kan også stoppe den tidligere med kommandoen `/raidmode`, når trusselen er over. 😇
-
-:::info
-Kommandoen `raidmode` kan [brukes med prefiks](../guides/prefix.md).
-:::
-
-### 🚨 Oppsett av automatisk raidmodus {#config}
-
-Hvis serveren din ofte får mange nye medlemmer samtidig, bør du endre terskelen for å unngå falske positiver. Alle innstillingene finnes på samme skjerm.
+## <BotIcon name="Settings" />Sett opp automatisk anti-raid {#config}
 
 1. Bruk [kommandoen `/settings`](../setup.md#settings).
 2. Åpne fanen «**Ankomster**».
 3. Klikk på «**Konfigurer**» ved siden av «**Auto RaidMode**».
+4. Slå den på med bryteren øverst til høyre.
 
-Bryteren øverst til høyre på skjermen slår Auto RaidMode på eller av. RaidProtect trenger tillatelsen `MANAGE_GUILD`.
+Alle innstillingene nedenfor står på denne skjermen. RaidProtect trenger tillatelsen **Administrer server**.
 
 <Settings start="antiraid" />
 
-#### Medlemsterskel {#threshold}
+### Antall ankomster {#threshold}
 
-1. Bruk [kommandoen `/settings`](../setup.md#settings).
-2. Åpne fanen «**Ankomster**».
-3. Klikk på «**Konfigurer**» ved siden av «**Auto RaidMode**».
-4. Under «**Antall medlemmer / 10 sekunder**» velger du 10, 15, 20 eller 30 medlemmer, eller en «**Egendefinert verdi**».
+<SettingsPath to={['Ankomster', 'Auto RaidMode', 'Antall medlemmer / 10 sekunder']} />
 
-Terskelen telles i et vindu på 10 sekunder. Standardverdien er 10 medlemmer.
+Velg 10, 15, 20 eller 30 medlemmer på 10 sekunder, eller en «**Egendefinert verdi**». Mellom 10 og 20 passer for de fleste servere. Hvis mange medlemmer ofte kommer samtidig hos deg, bør du øke tallet: ellers kan en enkel kunngjøring eller et partnerskap utløse raidmodus uten at det er noe raid (en falsk positiv).
 
-:::note
-Vi anbefaler en verdi mellom 10 og 20 medlemmer på 10 sekunder for at systemet skal fungere godt.
-:::
+### Varighet {#duration}
 
-#### Varighet for raidmodus {#duration}
+<SettingsPath to={['Ankomster', 'Auto RaidMode', 'Varighet før deaktivering']} />
 
-1. Bruk [kommandoen `/settings`](../setup.md#settings).
-2. Åpne fanen «**Ankomster**».
-3. Klikk på «**Konfigurer**» ved siden av «**Auto RaidMode**».
-4. Under «**Varighet før deaktivering**» velger du 1, 2, 5 eller 10 minutter, eller en «**Egendefinert verdi**» fra 10 sekunder til 24 timer (for eksempel `5m 30s`).
+Velg 1, 2, 5 eller 10 minutter, eller en «**Egendefinert verdi**» fra 10 sekunder til 24 timer (for eksempel `5m 30s`). Som standard varer raidmodus i 5 minutter.
 
-Standardvarigheten er 5 minutter.
+### Handling under raidet {#action}
 
-#### Handling under raidet {#action}
+<SettingsPath to={['Ankomster', 'Auto RaidMode', 'Handling under raidet']} />
 
-1. Bruk [kommandoen `/settings`](../setup.md#settings).
-2. Åpne fanen «**Ankomster**».
-3. Klikk på «**Konfigurer**» ved siden av «**Auto RaidMode**».
-4. Under «**Handling under raidet**» velger du handlingen som skal brukes på de nyankomne.
-
-| Handling | Effekt på de nyankomne | Tilgjengelighet |
+| Handling | Hva som skjer med de nye kontoene | Tilgjengelighet |
 |---|---|---|
-| «**Blokker invitasjoner**» (standard) | Discord pauser serverens invitasjoner, ingen nye kommer inn. | Gratis, fellesskap kreves |
-| «**Kast ut nyankomne**» | Hver nyankommen kastes ut og får en direktemelding som ber vedkommende komme tilbake når raidmodus er slått av. | [Premium](/no/premium) |
-| «**Send til captcha**» | De nyankomne tar captchaen i stedet for å bli kastet ut. | Gratis, aktiv captcha kreves |
-| «**Captcha på vent under raidet**» | De nyankomne venter bak captchaen og tar den etter bølgen. | Gratis, aktiv captcha kreves |
-
-:::tip
-Med captcha-handlingene bør du stille inn [utløsingen av captchaen](./captcha.md#trigger) på **Automatisk**: da kreves captchaen bare under raid, og de nyankomne kommer rett inn resten av tiden.
-:::
-
-#### Utkastelsesmodus <span className="badge-premium">Premium</span> {#kick-mode}
-
-Den gamle bryteren «**Utkastelsesmodus**» er blitt til handlingen «**Kast ut nyankomne**» under [handling under raidet](#action). Den er fortsatt forbeholdt [**Premium**](/no/premium)-servere og fungerer uten Discord-fellesskap. Hvis Premium utløper, går handlingen tilbake til «**Blokker invitasjoner**». På samme måte faller en captcha-handling der captchaen ikke kan brukes, tilbake til vanlig modus (bølgen kastes ut, deretter blokkeres invitasjonene), aldri til utkastelse.
-
-#### Stenge DM-er automatisk {#close-dm}
-
-Du kan sette opp **Auto RaidMode** til å **stenge serverens DM-er automatisk** så snart den slås på. Det gir et ekstra lag med beskyttelse under et raid: nye kontoer kan ikke lenger kontakte medlemmene dine privat for å [phishe](/no/learn/token-grabber) eller svindle dem.
-
-1. Bruk [kommandoen `/settings`](../setup.md#settings).
-2. Åpne fanen «**Ankomster**».
-3. Klikk på «**Konfigurer**» ved siden av «**Auto RaidMode**».
-4. Klikk på «**Aktiver**» ved siden av «**Lukk DM-er**».
-
-Når raidmodus er over, går DM-ene tilbake til det de var satt til tidligere.
-
-:::info
-Dette alternativet gjelder bare med handlingen «**Blokker invitasjoner**», som går via Discords sikkerhetshandlinger. Det kommer i tillegg til [permanent stenging av DM-er](./dm-lock.mdx): uten permanent stenging er DM-ene bare stengt under et aktivt raid.
-:::
-
-### 🎫 Bypass av raidmodus {#bypass-raid}
-
-Venter du på et legitimt medlem mens et raid pågår? Gi vedkommende lov til å bli med til tross for raidmodus:
-
-Bruk kommandoen: ```/bypass raid [user]```
-
-Bytt ut `[user]` med ønsket [ID](../guides/id.mdx). Brukeren får 10 minutter på seg til å bli med på serveren uten å bli kastet ut av raidmodus. Du kan også bruke kommandoen uten å oppgi en bruker for å se den gjeldende listen over brukere med bypass (maks 7 brukere samtidig).
+| «**Blokker invitasjoner**» (standard) | Discord stenger invitasjonene til serveren, ingen kommer inn. | Gratis, krever fellesskap |
+| «**Kast ut nyankomne**» | Hver nyankommen kastes ut, med en privat melding som ber vedkommende komme tilbake etter raidet. | <PremiumTag /> |
+| «**Send til captcha**» | De nyankomne må bestå captchaen for å komme inn. | Gratis, krever aktiv captcha |
+| «**Captcha på vent under raidet**» | De nyankomne venter til bølgen er over før de tar captchaen. | Gratis, krever aktiv captcha |
 
 :::warning
-Bypass av raidmodus gjelder bare med handlingen «**Kast ut nyankomne**»: en bruker som er blokkert på invitasjonsnivå, kan ikke få bypass. Med captcha-handlingene bruker du heller [bypass av captchaen](./captcha.md#bypass).
+«**Blokker invitasjoner**» krever Discords fellesskapsfunksjoner. [Sjekk at fellesskap er slått på på serveren din.](../guides/community.md) De andre handlingene fungerer uten.
+
+Hvis du velger en captcha-handling mens captchaen ikke kan brukes, kaster RaidProtect ut bølgen og blokkerer deretter invitasjonene.
 :::
 
-## Minimumsalder {#minage}
+:::tip
+Med en captcha-handling setter du [utløsingen av captchaen](./captcha.md#trigger) på **Automatisk**: de nye medlemmene tar den da bare under et raid.
+:::
 
-Minimumsalderen på kontoen har sin egen del på siden [Ankomster og velkomst](./onboarding.md#minage): innstilling av kontoalderen, valg av handling (utkastelse, jail til kontoen har påkrevd alder, eller venting ved inngangen) og bypass.
+#### Kast ut nyankomne <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass av minimumsalder for kontoen {#bypass-minage}
+<PremiumCard only compact>
 
-Bruk kommandoen ```/bypass minage [user]```, beskrevet under [bypass av minimumsalder](./onboarding.md#bypass-minage).
+Handlingen «**Kast ut nyankomne**» fungerer uten Discord-fellesskap. Den erstatter den gamle bryteren «**Utkastelsesmodus**». Hvis Premium utløper, går handlingen tilbake til «**Blokker invitasjoner**».
+
+</PremiumCard>
+
+### Lukk DM-er under et raid {#close-dm}
+
+<SettingsPath to={['Ankomster', 'Auto RaidMode', 'Lukk DM-er']} />
+
+Raiderne bruker ofte anledningen til å sende [svindel](/learn/token-grabber) og phishing til medlemmene dine i private meldinger. Med dette alternativet stenges DM-ene mellom serverens medlemmer så snart Auto RaidMode slås på, og går tilbake til den forrige innstillingen når den slås av.
+
+Det gjelder bare med handlingen «**Blokker invitasjoner**». For å stenge DM-er permanent bruker du [stenging av DM-er](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Slå raidmodus på eller av manuelt {#enable}
+
+Ser du et raid begynne under terskelen, eller venter du et angrep? Ikke vent på oppdagelsen.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Uten alternativ** viser kommandoen tilstanden til raidmodus, med en knapp for å slå den på eller av.
+- <Anchor id="disable" />**`[status]`**: `True` for å slå den på, `False` for å slå den av.
+- **`[duration]`**: for eksempel `30m` eller `2h`, maks 24 timer. Uten varighet gjelder den til Auto RaidMode.
+
+Manuell raidmodus bruker den samme [handlingen](#action) som Auto RaidMode. Kommandoen kan også [brukes med prefiks](../guides/prefix.md).
+
+For å stenge serveren for nye medlemmer i mer enn 24 timer bruker du heller [Join lock](./join-lock.mdx) med `/joinlock`.
+
+## <BotIcon name="User" />La et medlem komme inn under et raid {#bypass-raid}
+
+Venter du noen du stoler på? Gi dem 10 minutter til å bli med på serveren uten å bli kastet ut.
+
+<Command name="/bypass raid [user]" />
+
+Erstatt `[user]` med brukerens [ID](../guides/id.mdx). Uten bruker viser kommandoen listen over godkjente medlemmer, maks 7 samtidig.
+
+:::warning
+Denne kommandoen er bare nyttig med handlingen «**Kast ut nyankomne**». Hvis invitasjonene er blokkert, slipper Discord ingen inn. Med en captcha-handling bruker du [bypass av captchaen](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Avvis kontoer som er for nye {#minage}
+
+Raid bruker ofte kontoer som ble opprettet samme dag. Du kan avvise dem hele året, ikke bare under en bølge.
+
+<FeatureCard icon="Calendar" title="Minimumsalder på kontoen" to="/docs/features/onboarding#minage">
+
+Velg alderen som kreves og hva som skjer med kontoer som er for unge: utkastelse, karantene til den påkrevde alderen, eller venting bak captchaen.
+
+</FeatureCard>
+
+### Godkjenn en ny konto {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Alt er forklart i [bypass av minimumsalderen](./onboarding.md#bypass-minage).
 
 ## Ofte stilte spørsmål {#faq}
 
+### Discord-serveren min blir raidet, hva gjør jeg?
+
+Slå på raidmodus med en gang med `/raidmode` for å stanse ankomstene. Hvis raiderne som allerede er inne, spammer, kan du låse de berørte kanalene med [`/lock`](./channel-lock.md), eller sette [DISCON](./discon.md) på nivå 1 for å fjerne retten til å skrive fra `@everyone`. Når det har roet seg, utestenger du de gjenværende kontoene og reparerer berørte kanaler eller roller med [sikkerhetskopiene](./backup.md).
+
+### Hvordan beskytter jeg Discord-serveren min mot raid?
+
+Slå på Auto RaidMode, krev en [minimumsalder på kontoen](./onboarding.md#minage) og legg til en [captcha](./captcha.md) ved inngangen. [Anti-spam](./anti-spam.mdx) tar seg av meldingene til de som slipper gjennom likevel.
+
+### Er anti-raid i RaidProtect gratis?
+
+Ja. Den automatiske oppdagelsen, kommandoen `/raidmode`, blokkeringen av invitasjoner og de to captcha-handlingene er gratis. Bare handlingen «**Kast ut nyankomne**» er forbeholdt [Premium](/premium)-servere.
+
+### Raidmodus slo seg på uten raid, hvordan unngår jeg det?
+
+Mange medlemmer kom samtidig, for eksempel etter en kunngjøring. Slå den av med `/raidmode`, og øk deretter [antall ankomster](#threshold) i innstillingene til Auto RaidMode.
+
+### Hva er forskjellen mellom anti-raid og anti-spam?
+
+Anti-raid overvåker **ankomstene**: den stanser en bølge av kontoer som blir med på serveren. [Anti-spam](./anti-spam.mdx) overvåker **meldingene**: den sanksjonerer et medlem som sender for mange.
+
 ### Slår raidmodus seg på automatisk?
 
-Ja. Som standard slår vi på raidmodus så snart 10 brukere blir med på serveren din på 10 sekunder. Terskelen kan stilles inn i innstillingene for Auto RaidMode.
+Ja. Som standard slår vi på raidmodus så snart 10 brukere blir med på serveren din i løpet av 10 sekunder. Denne terskelen kan justeres i innstillingene til Auto RaidMode.
 
 ### Hva gjør raidmodus med nye ankomster?
 
-Det kommer an på handlingen du har valgt: blokkere invitasjoner (standard), kaste ut de nyankomne ([Premium](/no/premium)), sende dem til captchaen, eller la dem vente bak en captcha på vent til bølgen er over.
+Det kommer an på handlingen du har valgt: blokkere invitasjoner (standard), kaste ut de nyankomne ([Premium](/premium)), sende dem til captchaen, eller la dem vente bak en captcha på vent til bølgen er over.
 
 ### Hvordan slår jeg på raidmodus manuelt?
 
@@ -152,7 +168,7 @@ En bruker med tillatelsen til å kaste ut medlemmer kjører kommandoen `/raidmod
 
 ### Slår raidmodus seg av av seg selv?
 
-Ja. Den slår seg av etter varigheten som er valgt i `/raidmode`, eller ellers etter varigheten til Auto RaidMode (5 minutter som standard, maks 24 timer). Du kan stoppe den tidligere med den samme kommandoen.
+Ja. Den slås av etter varigheten du valgte i `/raidmode`, eller ellers etter varigheten til Auto RaidMode (5 minutter som standard, maks 24 timer). Du kan stanse den tidligere med den samme kommandoen.
 
 ### Må jeg slå på Discord-fellesskap?
 

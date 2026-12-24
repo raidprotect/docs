@@ -1,54 +1,68 @@
 ---
-title: Çift hesaplar
-description: "RaidProtect'in çift hesapları, Discord sunucunuzda aynı kişiye ait hesapları bağlar: birini yasaklamak diğerlerini de yasaklar, atlatma olmaz."
+title: "Discord çift hesap tespiti ve yaptırımı"
+sidebar_label: Çift hesaplar
+description: "Discord sunucunuzdaki çift hesapları /alt ile bağlayın ve yasaklı bir üyenin ikinci hesapla geri dönmesini engelleyin."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Çift hesaplar**, ekibinizin birden fazla Discord hesabının aynı kişiye ait olduğunu bildirmesini sağlar. Birinin [yaptırımları](./sanctions.mdx) böylece diğerlerine de yayılır: yasaklanan bir üye, yaptırımını atlatmak için ikinci bir hesapla geri dönemez.
+Bir üyeyi sunucunuzdan yasaklıyorsunuz, ertesi gün ikinci bir hesapla geri geliyor. RaidProtect'in **çift hesap** özelliği, ekibinizin birkaç hesabın aynı kişiye ait olduğunu bildirmesini sağlar. Bir hesabın [yaptırımları](./sanctions.mdx) diğerlerine de yayılır.
 
 <ExperimentCard title="Identity Update">
 
-Çift hesaplar, deneme aşamasında olan ve şimdiden beta olarak kullanılabilen **Identity Update**'in parçasıdır.
+**Identity Update**, <PremiumTag /> sunuculara özel bir denemedir.
 
 </ExperimentCard>
 
-## ❓ Nasıl çalışır? {#working}
+<InBrief>
 
-- **Kişi başına bir grup**: bir grup, ekibinizin aynı kişi olarak kabul ettiği hesapları bir araya getirir. Gruplar sunucunuza özeldir: diğer sunucularla hiçbir şey paylaşılmaz.
-- **Paylaşılan yaptırımlar** ([Premium](/tr/premium)): yasaklama, atma, mute, jail ve timeout, her yaptırım için seçtiğiniz [moda](#modes) göre grubun diğer hesaplarına yayılır. Yaptırım hedeflenen hesabın adına kalır, diğerleri onun durumunu alır. Yaptırım, sunucuyu yöneten hesaplara (Yönetici, Sunucuyu Yönet, Üyeleri Yasakla, Üyeleri At veya Üyelere Zaman Aşımı Uygula izinleri), sunucu sahibine ve botlara asla yayılmaz. Premium olmadan hesaplar bağlanır ve görüntülenir ama hiçbir yaptırım yayılmaz: yaptırımın logu bu durumda üyenin diğer hesaplarını belirtir.
-- **Ortak kaldırma**: hesaplardan herhangi birinin yaptırımını kaldırmak, Premium'lu veya Premium'suz, yaptırımı hepsi için kaldırır.
+- <BotIcon name="User" />**Ne işe yarar:** aynı kişinin hesaplarını bağlar, böylece kişi yaptırımlarını atlatamaz.
+- <BotIcon name="Alert" />**Varsayılan:** captcha sırasında olası bir çift hesap ekibinizi uyarır; bot yalnızca güveni “**Yüksek**” olan hesapları kendiliğinden bağlar.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Moderasyon', 'Çift hesaplar']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Çift hesaplar nasıl çalışır? {#working}
+
+Bir **grup**, ekibinizin aynı kişi saydığı hesapları bir araya getirir. Gruplar sunucunuza özeldir: diğer sunucularla hiçbir şey paylaşılmaz. Bir hesap gruba iki yoldan katılır:
+
+- **Ekibiniz tarafından**, [`/alt` komutuyla](#alt).
+- **Captcha ile**: [captcha Activity'si](./captcha.md#activity-alts), aynı kişi olduklarından emin olduğu iki hesabı kendiliğinden bağlayabilir ya da olası bir bağlantı için [ekibinizi uyarabilir](#alerts). Cihaza dayanır, [asla IP adresine değil](#ip).
+
+Hesaplar bağlandıktan sonra:
+
+- **Paylaşılan yaptırımlar** <PremiumTag />: yasaklama, atma, mute, jail ve timeout, her yaptırım için seçtiğiniz [moda](#modes) göre grubun diğer hesaplarına yayılır. Yaptırım hedeflenen hesabın adına kalır, diğerleri yalnızca durumunu alır. Discord AutoMod'un uyguladığı timeout ve mute'lar da yayılır.
+- **Ortak kaldırma**: hesaplardan herhangi birinin yaptırımını kaldırmak, onu herkes için kaldırır.
 - **Gruplu arama**: bir hesabın [yaptırımlarını aramak](./sanctions.mdx#search), grubun diğer hesaplarının yaptırımlarını da gösterir.
-- **Discord'un AutoMod'u**: Discord'un AutoMod'unun uyguladığı timeout ve mute'lar da bağlı hesaplara yayılır.
-- **Captcha tarafından tespit edilenler**: [captcha Activity'si](./captcha.md#activity-alts), aynı kişi olduğundan emin olduğu iki hesabı kendiliğinden bağlayabilir ya da olası bir bağlantı için [ekibinizi uyarabilir](#alerts). Cihaza dayanır, [IP adresine asla](#ip).
 - **Loglar**: bağlantılar, çıkarmalar ve ana hesap değişiklikleri [moderasyon loglarına](./moderation.mdx#logs) kaydedilir. Bir yaptırımın logu bağlı hesapları kullanıcı adlarıyla belirtir ve embed biçiminde, yaptırım alan üyenin `/alt` panelini açan bir “**Bağlı hesaplar**” düğmesi taşır.
 
-**Sınırlar:** ne grup başına hesap sayısında ne de grup sayısında sınır yok. Bir yaptırım tek seferde **10 bağlı hesaba** yayılır: sonrakiler bir sonraki mesajlarında veya geldiklerinde yaptırım alır, yaptırımın altındaki düğme ise onlara hemen yaptırım uygular.
+Bir yaptırım, sunucuyu yöneten hesaplara (yönetici, sunucuyu yönetme, üyeleri yasaklama, atma veya susturma yetkisi olanlar), sunucu sahibine ve botlara **asla** yayılmaz.
 
-## 🔗 /alt ile hesapları bağlama {#alt}
+**Sınırlar:** grup başına hesap sayısında ve grup sayısında sınır yoktur. Bir yaptırım bir seferde **10 bağlı hesaba** yayılır: sonrakilere bir sonraki mesajlarında ya da katıldıklarında yaptırım uygulanır, yaptırımın altındaki düğme ise hemen uygular.
 
-Şu komutu kullanın: ```/alt [user] [other]```
+## <BotIcon name="Invite" />/alt ile hesap bağlama {#alt}
 
-- Seçenek olmadan: sunucunun bağlı hesap gruplarının listesini gösterir. “**Hesap bağla**” düğmesi buradan sunucunun iki üyesini ya da sunucuda olmayan iki hesabı kimlikleriyle bağlar.
-- `[user]` ile: bu hesabın grubunu veya başka hiçbir hesaba bağlı değilse yalnızca bu hesabı gösterir. Her hesap durumuyla birlikte görünür (sunucudan yasaklı, sunucuda, sunucuda değil, karantinada), ana hesap en başta.
-- `[user]` ve `[other]` ile: aynı kişi olarak bildirilen iki hesabı doğrudan bağlar.
+<Command name="/alt [user] [other]" />
 
-Grubun hesaplarından biri zaten yasaklıysa ([Premium](/tr/premium)), bağlı hesaplar aynı yasağı paylaşır: RaidProtect size diğer hesapları da yasaklamak için “**Onları da yasakla**”, yasaklı hesabın yasağını herkes için kaldırmak için “**Yasağı kaldır**” ya da kararı ertelemek için “**Daha sonra**” seçeneklerini sunar.
+- **Seçenek olmadan**, komut sunucudaki bağlı hesap gruplarının listesini gösterir. Oradaki “**Hesap bağla**” düğmesi, sunucudaki iki üyeyi ya da sunucuda olmayan iki hesabı kimlikleriyle bağlar.
+- **`[user]` ile**, o hesabın grubunu gösterir; hiçbir hesaba bağlı değilse yalnızca o hesabı gösterir. Her hesap durumuyla görünür (sunucudan yasaklı, sunucuda, sunucuda değil, karantinada); ana hesap en üsttedir.
+- **`[user]` ve `[other]` ile**, iki hesabı doğrudan bağlar ve aynı kişi olarak bildirir.
 
-`[user]` ve `[other]` yerine istediğiniz hesapların etiketini veya [kimliğini](../guides/id.mdx) yazın. Botlar bağlanamaz.
+`[user]` ve `[other]` yerine istediğiniz hesapların etiketini ya da [kimliğini](../guides/id.mdx) yazın. Botlar bağlanamaz. `/alt` düğmeleri komutla aynı izni ister.
 
-Bir grubun panelinden:
+Grubun hesaplarından biri zaten yasaklıysa, bağlı hesaplar ortak bir yasağı paylaşır <PremiumTag />. RaidProtect size diğer hesapları “**Onları da yasakla**”, yasaklı hesabın yasağını herkes için “**Yasağı kaldır**” ya da kararı “**Daha sonra**” vermeyi önerir.
 
-- “**Üye bağla**” gruba bir hesap ekler: sunucunun bir üyesi ya da sunucuda olmayan bir hesabın Discord kimliği.
-- Her hesabın kendi “...” menüsü vardır: “**Ana hesap**”, [Kişi başına tek hesap](#single-account) etkinken kalan hesabı belirler, “**Hesabının /alt ekranını aç**” panelini gösterir ve “**Gruptan çıkar**” bağlantıyı koparır. Çıkarılan bir hesap artık aynı kişi olarak değerlendirilmez, ancak grupla birlikte yasaklandıysa yasaklı kalır.
+### Bir grubu yönetme {#manage-group}
+
+Bir grubun panelinde “**Üye bağla**” bir hesap ekler: sunucudaki bir üyeyi ya da sunucuda olmayan bir hesabın Discord kimliğini. Her hesabın ayrıca bir « ... » menüsü vardır:
+
+- “**Ana hesap**”, [Kişi başına tek hesap](#single-account) etkinken sunucuda kalacak hesabı belirler.
+- “**Hesabının /alt ekranını aç**” hesabın panelini gösterir.
+- “**Gruptan çıkar**” bağlantıyı koparır. Çıkarılan hesap artık aynı kişi sayılmaz, ancak grupla birlikte yasaklandıysa yasaklı kalır.
 
 Bir üyenin bağlı hesaplarını ayrıca [`/modview` moderasyon görünümünde](./moderation.mdx#modview), “**Yönet**” düğmesiyle de bulursunuz.
 
-:::info
-`/alt` komutu ve düğmeleri **Üyeleri Yasakla** iznini gerektirir.
-:::
-
-## 🛠️ Çift hesapların yapılandırması {#config}
+## <BotIcon name="Settings" />Çift hesap ayarları {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
@@ -56,16 +70,17 @@ Bir üyenin bağlı hesaplarını ayrıca [`/modview` moderasyon görünümünde
 
 <Settings start="alts" />
 
-Ekran, ücretsiz [Kişi başına tek hesap](#single-account) ayarıyla açılır; ardından bağlı hesapların yaptırımları gelir, Premium olanlar işaretlidir.
+Ekran önce [Kişi başına tek hesap](#single-account) ayarıyla açılır, ardından bağlı hesapların yaptırımları gelir.
 
 ### Bağlı hesapların yaptırımları <span className="badge-premium">Premium</span> {#modes}
 
-Her yaptırım için, gruba nasıl yayılacağını seçin:
+<SettingsPath to={['Moderasyon', 'Çift hesaplar', 'Bağlı hesapların yaptırımları']} />
 
-1. Çift hesaplar ekranında “**Bağlı hesapların yaptırımları**” yanındaki “**Düzenle**”ye tıklayın.
-2. Pencerede her yaptırım için bir mod seçin.
+<PremiumCard only compact>
 
-Ekrandaki “**Hepsini şuna ayarla…**” seçicisi, aynı modu tüm yaptırımlara birden uygular.
+Her yaptırım için grubun geri kalanına nasıl yayılacağını seçin: “**Düzenle**”ye tıklayın, ardından her biri için bir mod seçin. Ekrandaki “**Hepsini şuna ayarla…**” seçicisi aynı modu tüm yaptırımlara birden uygular.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Ekrandaki “**Hepsini şuna ayarla…**” seçicisi, aynı modu tüm yaptırı
 
 ### Grup yaptırımı {#group-sanction}
 
-Bir yaptırım birkaç hesaba yayıldığında, geçmişte ([`/sanctions`](./sanctions.mdx#search), `/modview`) **tek bir grup yaptırımı** olarak görünür (örneğin “**Grup yasaklaması**”); ilgili hesaplar (“**Hesaplar**”) her birinin durumuyla birlikte listelenir. Her hesap, “`id` grup yaptırımının parçası” ibaresiyle işaretlenmiş kendi satırını korur. Grup yaptırımını iptal etmek, silmek veya düzenlemek (sebep, süre) tüm hesapları aynı anda etkiler. Bir hesap `/yaptirimlarim` içinde yalnızca kendi satırını görür.
+Bir yaptırım birden fazla hesaba yayıldığında, geçmiş ([`/sanctions`](./sanctions.mdx#search), `/modview`) **tek bir grup yaptırımı** gösterir, örneğin “**Grup yasaklaması**”. İlgili hesapları (“**Hesaplar**”) her birinin durumuyla listeler.
+
+- Grup yaptırımını iptal etmek, silmek ya da değiştirmek (sebep, süre) tüm hesapları aynı anda etkiler.
+- Her hesabın kendi satırı vardır ve “Grup yaptırımının parçası” diye işaretlenir. `/yaptırımlarım` komutunda görünen tek satır budur.
 
 ### Atlatma yaptırımı {#evasion}
 
-Atlatma yaptırımı, “**Tuzak**” modunda yakalanan bir bağlı hesaba uygulanır: grubunun yaptırımı sürerken sunucuya gelir veya yazar.
+<SettingsPath to={['Moderasyon', 'Çift hesaplar', 'Atlatma yaptırımı']} />
 
-1. Çift hesaplar ekranında “**Atlatma yaptırımı**” yanındaki “**Düzenle**”ye tıklayın.
-2. Pencerede “**Yaptırım**”ı ve gerekirse “**Süre**”yi seçin.
-
-<SettingsModal name="altsEvasion" />
+Bu yaptırım, “**Tuzak**” modunda ele alınan bağlı bir hesaba uygulanır: grubun yaptırımı sürerken sunucuya gelir ya da yazar. “**Düzenle**”ye tıklayın, ardından “**Yaptırım**”ı ve gerekirse “**Süre**”yi seçin:
 
 - “**Yaptırımın kalanı**” *(varsayılan)*: hesap, kendi adına bir yaptırım uygulanmadan, grubun yaptırımını bitimine kadar paylaşır.
 - **Bir yaptırım** (Yasaklama, Atma, Susturma, Hapsetme veya Timeout): hesabın adına, kendi süresiyle uygulanır ve ardından tüm grup için geçerli olur. Hesap sunucudan ayrılıp yeniden katılırsa mute veya jail geri gelir. Kalıcı bir yaptırım için süreyi boş bırakın (örn.: `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Timeout her zaman bir süre gerektirir, en fazla 28 gün. Mute ve jail, [rollerinin](./sanctions.mdx#config) yapılandırılmış olmasını gerektirir.
@@ -98,12 +115,9 @@ Timeout her zaman bir süre gerektirir, en fazla 28 gün. Mute ve jail, [rolleri
 
 ### Kişi başına tek hesap {#single-account}
 
-Captcha ile tespit gibi ücretsiz olan bu ayarla sunucuda yalnızca her grubun **ana hesabı** dolaşır. Diğer hesaplar [jail rolüyle](./sanctions.mdx#jail) **karantinaya** alınır (geçmişte “**Karantina**” yaptırımı). Ana hesap olurlarsa veya gruptan çıkarılırlarsa karantinadan kendiliğinden çıkarlar.
+<SettingsPath to={['Moderasyon', 'Çift hesaplar', 'Kişi başına tek hesap']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Çift hesaplar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Kişi başına tek hesap**” yanındaki “**Etkinleştir**”e tıklayın.
+“**Etkinleştir**”e tıklayın: her grubun yalnızca **ana hesabı** sunucuda dolaşır. Diğer hesaplar [jail rolüyle](./sanctions.mdx#jail) **karantinaya** alınır (geçmişte “**Karantina**” yaptırımı). Ana hesap olurlarsa ya da gruptan çıkarılırlarsa kendiliğinden çıkarlar.
 
 :::info
 Bu ayar bir [Jail rolü](./sanctions.mdx#jail) gerektirir. Rol yoksa bir pencere size “**Etkinleştir ve jail'i ayarla**” seçeneğini sunar: ayar etkinleştirilir ve rol oluşturulur oluşturulmaz ikincil hesaplar karantinaya alınır.
@@ -115,37 +129,55 @@ RaidProtect, bir bağlantının ekibinizden mi yoksa bottan mı (bkz. [captcha](
 
 ### Çift hesap uyarıları {#alerts}
 
-Captcha sırasında, sunucunuzdaki bir üyeyle büyük olasılıkla bağlantılı olan bir yeni gelen ekibinizi uyarır; ekip bağlar ya da bağlamaz. Kendiliğinden kurulan bir bağlantı uyarı oluşturmaz. Yaptırım uyguladığınız ve RaidProtect'in olası çift hesaplarını bildiği bir üye de size bildirilir: yaptırım onayında ya da “**Olası çift hesap: … (yaptırım uygulanan üye)**” uyarısıyla.
+<SettingsPath to={['Moderasyon', 'Çift hesaplar', 'Çift hesap uyarıları']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Çift hesaplar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Çift hesap uyarıları**” satırında “**Eşikler**”e ya da “**Kanal ve rol**”e tıklayın. Satırın özeti her eşiği açıklar, kanalı ve rolü belirtir.
+Ekibiniz iki durumda uyarılır:
+
+- **Captcha sırasında**, yeni gelen biri sunucunuzdaki bir üyeyle büyük olasılıkla bağlantılıysa. Ekibiniz bağlayıp bağlamamaya karar verir. Kendiliğinden kurulan bir bağlantı uyarı oluşturmaz.
+- **Bir yaptırım sırasında**, RaidProtect yaptırım uygulanan üyenin olası çift hesaplarını biliyorsa. Bunlar yaptırım onayında ya da “**Olası çift hesap: … (yaptırım uygulanan üye)**” uyarısıyla size bildirilir.
+
+Bu uyarıları ayarlamak için “**Eşikler**” veya “**Kanal ve rol**”e tıklayın. Satırın özeti her eşiği anlatır, kanalı ve rolü belirtir.
 
 **Eşikler:**
 
 | Ayar | Değerler | Varsayılan |
 |---|---|---|
-| “**Uyarı eşiği**” | “**Asla**” (şüpheler captcha loglarında kalır), “**Düşük**”, “**Olası**” veya “**Güçlü**”: ekibin uyarılacağı güven düzeyi | Olası |
-| “**Otomatik bağlantı eşiği**” | “**Olası**”, “**Güçlü**” veya “**Kendiliğinden asla**”: captcha'nın tek başına bağlayacağı güven düzeyi. Ekip ve önceden oluşmuş gruplar asla kendiliğinden bağlanmaz | Güçlü |
+| “**Uyarı eşiği**” | “**Asla**” (şüpheler captcha loglarında kalır), “**Düşük**”, “**Olası**” veya “**Yüksek**”: ekibin uyarılacağı güven düzeyi | Olası |
+| “**Otomatik bağlantı eşiği**” | “**Olası**”, “**Yüksek**” veya “**Kendiliğinden asla**”: captcha'nın tek başına bağlayacağı güven düzeyi. Ekip ve önceden oluşmuş gruplar asla kendiliğinden bağlanmaz | Yüksek |
 
 Uyarı eşiği, otomatik bağlantı eşiğinin kesinlikle altında kalır.
 
-**Kanal ve rol:** “**Uyarı kanalı**”nı seçin (isteğe bağlı: aksi halde [bildirimlerin](./reports.md) kanalı, ardından captcha logları kullanılır, etiketsiz) ve “**Etiket**”i seçin: bir rol, @everyone veya @here. “**Kanalı oluştur**” ve “**Rolü oluştur**” kutuları RaidProtect'in @everyone'a kapalı bir #cift-hesap-uyarilari kanalı ve “Çift hesap uyarıları” adlı bir rol oluşturmasını sağlar; işaretli bir kutu, seçili kanal veya rolden önceliklidir. Rol ilk şüphede, ardından her 5 uyarıda bir ya da saatte bir etiketlenir.
+**Kanal ve rol:**
 
-Bir uyarıda her olası hesabın kendi satırı ve “...” menüsü vardır: şüphe için “**Bağla**” veya “**Bağlanmadan bırakıldı**”, kendiliğinden kurulan bağlantı için “**Bağlantıyı kaldır**” veya “**Bağlı bırakıldı**”. Bir seçim menüyü sonuçla ve karar verenin adıyla değiştirir; tüm satırlar karara bağlandığında uyarı işlenmiş olur.
+- “**Uyarı kanalı**”: isteğe bağlı. Kanal seçilmezse uyarılar [bildirimlerin](./reports.md) kanalına, ardından etiketsiz olarak captcha loglarına gider.
+- “**Etiket**”: bir rol, `@everyone` ya da `@here`. Rol ilk şüphede, sonra her 5 uyarıda bir ya da saatte bir uyarılır.
+- “**Kanalı oluştur**” ve “**Rolü oluştur**”: RaidProtect `@everyone`'a kapalı bir #çift-hesap-uyarıları kanalı ve “Çift hesap uyarıları” rolü oluşturur. İşaretli bir kutu, seçilen kanalın ya da rolün önüne geçer.
+
+**Bir uyarıyı işleme:** her olası hesabın kendi satırı ve « ... » menüsü vardır. Şüpheli durumlarda “**Bağla**” veya “**Bağlantısız bırak**”, kendiliğinden kurulmuş bir bağlantı için “**Bağlantıyı kaldır**” veya “**Bağlı bırak**” seçin. Seçim, menünün yerine sonucu ve kararı verenin adını koyar; tüm satırlar işlendiğinde uyarı da işlenmiş olur.
 
 ## Sık sorulan sorular {#faq}
+
+### Discord'da bir üyenin çift hesabı olduğunu nasıl anlarım?
+
+RaidProtect'in [captcha](./captcha.md#activity-alts) özelliğiyle, sunucunuzdaki bir üyeyle büyük olasılıkla aynı kişi tarafından kullanılan yeni gelen biri ekibinize bildirilir. Bir üyeye zaten bağlı hesapları görmek için `/alt` komutunu üyenin etiketi ya da [kimliğiyle](../guides/id.mdx) kullanın.
+
+### Yasaklı bir üyenin başka bir hesapla geri dönmesini nasıl engellerim?
+
+Hesaplarını `/alt` ile bağlayın. “**Hemen**” modunda birini yasaklamak, sunucuda olmayanlar dahil diğerlerini de yasaklar. Yaptırımların yayılması yalnızca [Premium](/premium) sunuculara özeldir.
+
+### Discord sunucusunda çift hesabı nasıl yasaklarım?
+
+[Kişi başına tek hesap](#single-account) ayarını etkinleştirin: her grubun yalnızca ana hesabı sunucuya erişmeye devam eder, diğerleri Jail rolüyle karantinaya alınır. Ayar, ekibinizin ya da captcha'nın bağladığı hesaplar üzerinde çalışır.
 
 ### Çift hesaplar sunucular arasında paylaşılır mı?
 
 Hayır. Gruplar sunucunuza özeldir ve diğer sunucularla hiçbir şey paylaşılmaz.
 
-### RaidProtect çift hesapları tespit etmek için IP adresini kullanıyor mu? {#ip}
+### RaidProtect çift hesapları bulmak için IP adresini kullanır mı? {#ip}
 
-Hayır. IP adresini hiçbir zaman almayız: bot onu Discord'dan almaz ve [captcha Activity'si](./captcha.md#privacy), onu iletmeyen Discord proxy'si üzerinden geçer. Çift hesaplar ekibiniz tarafından `/alt` ile bağlanır ya da üyenin onayıyla yapılan cihaz doğrulamasıyla tespit edilir. Yalnızca cihaza dayanan bir bağlantı asla kendiliğinden uygulanmaz: ekibinize önerilir. Daha fazla bilgi için [Discord'da captcha ve doğrulama](/tr/learn/captcha-discord#alts) hakkındaki makalemizi okuyun.
+Hayır. IP adresini hiçbir zaman almayız: bot onu Discord'dan almaz ve [captcha Activity'si](./captcha.md#privacy), onu iletmeyen Discord proxy'si üzerinden geçer. Çift hesaplar ekibiniz tarafından `/alt` ile bağlanır ya da üyenin onayıyla yapılan cihaz doğrulamasıyla tespit edilir. Yalnızca cihaza dayanan bir bağlantı asla kendiliğinden uygulanmaz: ekibinize önerilir. Daha fazla bilgi için [Discord'da captcha ve doğrulama](/learn/captcha-discord#alts) hakkındaki makalemizi okuyun.
 
-### Hesaplardan birinin yasağını kaldırdığımda ne olur?
+### Hesaplardan birinin yasağını kaldırırsam ne olur?
 
 Hesaplardan birinin yaptırımını kaldırmak, onu grubun tüm hesapları için kaldırır.
 

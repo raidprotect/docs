@@ -1,77 +1,71 @@
 ---
-title: Karşılama Süreci ve Captcha
-description: "RaidProtect'in captcha'sının çalışması için Discord Karşılama Sürecini yapılandırın: doğrulama kanalını yeni üyelere görünür hale getirin."
+title: "Discord karşılama süreci ve captcha birlikte çalışsın"
+sidebar_label: Karşılama süreci ve Captcha
+description: "Doğrulama kanalı yeni üyelerinize görünmüyor mu? Discord karşılama sürecini ayarlayın, captcha'yı geçebilsinler."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-`#doğrulama` kanalı yeni üyeler için varsayılan olarak görünür değilse [captcha](../features/captcha.md)'yı geçemezler ve takılı kalırlar. Bu rehber, **Discord'un Karşılama Süreci** ile ilgilidir (Sunucu Ayarları > Karşılama Süreci). RaidProtect'in karşılama mesajı ve otomatik rolleri için [Katılımlar ve karşılama](../features/onboarding.md) sayfasına bakın.
+Discord'un **Karşılama Süreci**, yeni üyelerinizin hangi kanalları göreceğini belirler. `#doğrulama` bunların arasında değilse [captcha](../features/captcha.md)'yı bulamaz ve girişte takılı kalırlar. Çoğu durumda RaidProtect sorunu sizin yerinize düzeltir: 1. adımla başlayın.
 
-Çoğu durumda RaidProtect sorunu sizin yerinize düzeltir: 1. adımla başlayın.
+Karşılama Süreci **Sunucu Ayarları** > **Karşılama Süreci** altındadır. RaidProtect'in karşılama mesajı ve otomatik rolleri için [Katılımlar ve karşılama](../features/onboarding.md) sayfasına bakın.
 
-## 1️⃣ RaidProtect'in düzeltmesine izin verin {#auto-fix}
+## <BotIcon name="Settings" />1. adım: RaidProtect'in düzeltmesine izin verin {#auto-fix}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Katılımlar**” sekmesini açın.
 3. “**Captcha**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 4. Bir kutu doğrulama kanalının **varsayılan olarak görünür olmadığını** bildiriyorsa şuna tıklayın:
-   - Kanalı yeni üyelerin zaten görebildiği bir kategoriye yerleştirmek için “**Şuraya taşı:** _kategori_”;
+   - kanalı yeni üyelerin zaten görebildiği bir kategoriye taşımak için “**Şuraya taşı:** _kategori_”;
    - ya da varsayılan kanallara eklenen bir “Hoş geldiniz” kategorisini bizim oluşturmamız için “**Yeni kategori oluştur**”.
 
-Kanalın izinleri taşıma sırasında korunur.
+Kanal taşındığında izinlerini korur.
 
 <Settings start="captcha" />
 
-:::tip
-Aynı ekran, `@Doğrulanmamış` rolünün **sızıntılarını** da bildirir: Discord Karşılama Süreci tarafından verilen ve doğrulamayı atlatan roller, doğrulamadaki üyelere hâlâ görünen kanallar. “**Düzelt**” düğmesi ilgili kanalları kapatır. [Captcha ekranının uyarılarına](../features/captcha.md#alerts) bakın.
-:::
+Aynı ekran, `@Doğrulanmamış` rolünün **sızıntılarını** da bildirir: Karşılama Süreci'nin verdiği ve doğrulamayı atlatan bir rol ya da doğrulama aşamasındaki üyelerin hâlâ görebildiği bir kanal. “**Düzelt**” düğmesi ilgili kanalları kapatır. [Captcha ekranının uyarılarına](../features/captcha.md#alerts) bakın.
 
-## 2️⃣ Kanalın izinlerini kontrol edin {#permissions}
+## <BotIcon name="Key" />2. adım: kanal izinlerini kontrol edin {#permissions}
 
 RaidProtect, `#doğrulama` kanalının ve `@Doğrulanmamış` rolünün izinlerini kendisi ayarlar. Bunları değiştirdiyseniz kontrol edin:
 
-1. `#doğrulama` kanalının ayarlarını açın (sağ tık > **Kanalı düzenle**).
-2. **İzinler** sekmesinde:
-   - `@everyone` rolünün kanalı görme iznine **sahip olmadığından** emin olun.
-   - `@Doğrulanmamış` rolünün **kanalı görme** ve **eski mesajları görme** iznine **sahip olduğunu** doğrulayın.
-   - `@Doğrulanmamış` rolü mesaj **gönderememelidir**: doğrulama “**Doğrula**” düğmesiyle yapılır.
+1. `#doğrulama` kanalına sağ tıklayın, ardından “**Kanalı Düzenle**”ye tıklayın.
+2. “**İzinler**” sekmesini açın ve şunları kontrol edin:
+   - `@everyone` kanalı görme iznine **sahip değil**;
+   - `@Doğrulanmamış` **kanalı görüntüle** ve **mesaj geçmişini oku** izinlerine **sahip**;
+   - `@Doğrulanmamış` mesaj **gönderemez**. Bu normaldir: doğrulama “**Doğrula**” düğmesiyle yapılır.
 
-## 3️⃣ Karşılama kategorisini kontrol edin {#default-category}
+## <BotIcon name="ChannelText" />3. adım: varsayılan kanalları kontrol edin {#default-category}
 
-Elle düzeltmeyi tercih ediyorsanız:
+1. adım olmadan elle düzeltmeyi tercih ediyorsanız:
 
-1. **Sunucu Ayarları** > **Karşılama Süreci** bölümüne gidin.
-2. **Varsayılan Kanallar** bölümünde, `#doğrulama` kanalını içeren kategorinin yeni üyelere görünür olarak işaretlendiğinden emin olun.
-3. Gerekirse `#doğrulama` kanalını işaretli bir kategoriye taşıyın.
+1. **Sunucu Ayarları** > **Karşılama Süreci**'ni açın.
+2. **Varsayılan Kanallar** bölümünde `#doğrulama` kanalını içeren kategorinin işaretli olduğunu kontrol edin.
+3. İşaretli değilse işaretleyin ya da `#doğrulama` kanalını işaretli bir kategoriye taşıyın.
 4. Değişiklikleri kaydedin.
 
 ![Karşılama kategorisi doğrulaması ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Yapılandırmayı RaidProtect'te yenileyin {#refresh-config}
+## <BotIcon name="Refresh" />4. adım: RaidProtect'te doğrulamayı yeniden başlatın {#refresh-config}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Captcha**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. Bir kutu hâlâ görüntüleniyorsa kontrolü yeniden başlatmak için “**Yenile**”ye tıklayın. Kutu kaybolduğunda captcha düzgün çalışıyordur.
+<SettingsPath to={['Katılımlar', 'Captcha']} />
 
-## 5️⃣ Bir test hesabıyla deneyin {#test-account}
+Bir bilgi kutusu hâlâ görünüyorsa “**Yenile**”ye tıklayın. Kutu kaybolduğunda captcha doğru çalışıyordur.
 
-Her şeyin doğru yapılandırıldığını doğrulamak için:
+## <BotIcon name="User" />5. adım: başka bir hesapla test edin {#test-account}
 
 1. Başka bir Discord hesabıyla sunucuya katılın.
-2. `#doğrulama` kanalının katılımda görünür olduğunu kontrol edin.
-3. “**Doğrula**”ya tıklayın ve ardından bulmacayı çözün.
-4. Doğrulandıktan sonra hesabın diğer kanallara erişimi olmalıdır.
+2. `#doğrulama` kanalının katılırken görünür olduğunu kontrol edin.
+3. “**Doğrula**”ya tıklayın, ardından bulmacayı çözün.
+4. Hesabın artık diğer kanallara erişimi olduğunu kontrol edin.
 
-## 🛠️ Sık karşılaşılan sorunlar ve çözümleri {#common-issues}
+## <BotIcon name="Warning" />Sık karşılaşılan sorunlar ve çözümler {#common-issues}
 
 | Sorun | Çözüm |
 |---------|----------|
-| 🔴 `#doğrulama` kanalı görünmez kalıyor | Captcha ekranında “**Şuraya taşı:** _kategori_”ye tıklayın veya kanalı Discord karşılama sürecinde **işaretli bir kategoriye** koyun. |
-| 🚫 `@Doğrulanmamış` rolü yazamıyor | Normaldir: üye “**Doğrula**”ya tıklar. |
-| 🔓 Doğrulanmamış bir üye başka kanalları görüyor | Captcha ekranındaki sızıntı kutusunda “**Düzelt**”e tıklayın ve Discord Karşılama Sürecinin katılımda verdiği rolleri kaldırın. |
-| ❌ Captcha değişiklikten sonra çalışmıyor | Captcha ekranında “**Yenile**”ye tıklayın (`/settings` komutunun “**Katılımlar**” sekmesi). |
+| `#doğrulama` kanalı görünmez kalıyor | Captcha ekranında “**Şuraya taşı:** _kategori_”ye tıklayın ya da kanalı Karşılama Süreci'nde **işaretli bir kategoriye** koyun. |
+| `@Doğrulanmamış` rolü yazamıyor | Bu normaldir: üye “**Doğrula**”ya tıklar. |
+| Doğrulanmamış bir üye başka kanalları görüyor | Captcha ekranındaki sızıntı kutusunda “**Düzelt**”e tıklayın ve Karşılama Süreci'nin katılırken verdiği rolleri kaldırın. |
+| Captcha bir değişiklikten sonra çalışmıyor | Captcha ekranında “**Yenile**”ye tıklayın. |
 
----
-
-✅ Bu adımları izleyerek doğrulama sisteminiz, üyeleri güvenle karşılamak ve botları ya da baskınları etkili biçimde engellemek için tamamen çalışır durumda olacaktır.
+Diğer captcha sorunları için [aksaklıklara](./malfunctions.md#captcha) bakın.

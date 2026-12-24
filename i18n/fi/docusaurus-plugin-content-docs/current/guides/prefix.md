@@ -1,53 +1,67 @@
 ---
-title: Viestikomennot
-description: "Ota RaidProtectin viestikomennot käyttöön slash-komentojen rinnalla, valitse etuliite ja sovella niihin Discordin oikeuksia."
+title: "Etuliitekomennot Discordissa"
+sidebar_label: Viestikomennot
+description: "Kirjoita ?ban tai ?mute Discord-kanavalle: ota RaidProtectin etuliitekomennot käyttöön, valitse etuliite ja määritä oikeudet."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-## Etuliite pois käytöstä (oletus) {#disabled}
+Kirjoitatko mieluummin `?ban` kanavalle kuin täytät vinoviivakomennon? RaidProtect hyväksyy Discordissa myös etuliitekomennot, joita sen asetuksissa kutsutaan **viestikomennoiksi**.
 
-Oletuksena RaidProtect käyttää vain vinoviivakomentoja (`/`). Näin käyttö on luontevaa ja Discordin standardien mukaista.
+<Anchor id="disabled" />Oletuksena ne ovat pois käytöstä ja toimivat vain vinoviivakomennot (`/`). Ne ovat käytettävissä myös etuliitteen kanssa.
 
-## Viestikomennot (valinnainen) {#activated}
-
-Jos haluat mieluummin kirjoittaa tiettyjä komentoja viestiin, valitse etuliite, esimerkiksi `?`. Nämä komennot ovat silloin käytettävissä sen kanssa:
-
-- [`?raidmode`](../features/raid-mode.md) ja [`?joinlock`](../features/join-lock.mdx)
-- [`?ban`](../features/moderation.mdx#ban), [`?tempban`](../features/moderation.mdx#tempban), [`?softban`](../features/moderation.mdx#softban) ja [`?unban`](../features/moderation.mdx#unban)
-- [`?kick`](../features/moderation.mdx#kick)
-- [`?mute` | `?timeout` | `?tempmute`](../features/moderation.mdx#timeout) ja [`?unmute` | `?untimeout` | `?untempmute`](../features/moderation.mdx#untimeout)
-- [`?jail`](../features/moderation.mdx#jail), [`?tempjail`](../features/moderation.mdx#tempjail) ja [`?unjail`](../features/moderation.mdx#unjail)
-- [`?warn`](../features/moderation.mdx#warn)
-- [`?slowmode` | `?slow`](../features/moderation.mdx#slowmode)
-- [`?lock`](../features/channel-lock.md#lock) ja [`?unlock`](../features/channel-lock.md#unlock)
-- [`?clear` | `?clean`](../features/moderation.mdx#clear)
-- [`?nick` | `?nickname` | `?rename` | `?setnick`](../features/moderation.mdx#nick)
-- [`?userinfo` | `?ui`](../features/utilities.mdx#userinfo), [`?serverinfo` | `?ginfo`](../features/utilities.mdx#serverinfo) ja [`?inviteinfo` | `?ii`](../features/utilities.mdx#inviteinfo)
-
-## 💬 Etuliitteen valinta {#config}
+## <BotIcon name="Settings" />Valitse etuliite {#config}
 
 1. Suorita [`/settings`-komento](../setup.md#settings).
 2. Napsauta ”**Yleiset**”-välilehdellä ”**Muokkaa**” kohdan ”**Viestikomennot**” vieressä.
-3. Valitse etuliite luettelosta (`?`, `!`, `>` tai `$`) tai kirjoita oma kohtaan ”**Oma etuliite**” (enintään kolme merkkiä, ensisijainen luetteloon nähden). Valitse ”**Pois käytöstä**” poistaaksesi viestikomennot käytöstä.
+3. Valitse etuliite luettelosta (`?`, `!`, `>` tai `$`) tai kirjoita oma kenttään ”**Oma etuliite**” (enintään kolme merkkiä, ohittaa luettelon valinnan).
 4. Valitse ”**Poisto kutsuttaessa**”, jos haluat RaidProtectin poistavan komennon sisältävän viestin heti luettuaan sen.
+
+Voit poistaa viestikomennot käytöstä valitsemalla samasta luettelosta ”**Pois käytöstä**”.
 
 <SettingsModal name="prefix" />
 
-:::note
-Vinoviivakomennot (`/`) ovat edelleen käytettävissä etuliitteen kanssa.
-Vältä etuliitteitä, joita muut botit jo käyttävät, jotta komennot eivät mene ristiin.
+:::tip
+Vältä etuliitettä, jota jokin toinen palvelimesi botti jo käyttää: niiden komennot menisivät ristiin.
 :::
 
-## 🔒 Komentojen oikeuksien soveltaminen {#permissions}
+## <BotIcon name="SupportsCommand" />Etuliitteellä käytettävät komennot {#activated}
 
-RaidProtectin komentojen oikeudet asetetaan Discordissa: **Palvelimen asetukset → Integraatiot → RaidProtect**. Voit sallia tai estää jokaisen komennon roolin, jäsenen tai kanavan mukaan. Discord soveltaa niitä vain vinoviivakomentoihin.
+Taulukossa käytetään etuliitettä `?`: korvaa se omallasi. [Kirjoitussäännöt](../commands.mdx#prefix) (asetusten järjestys, kesto, syy) löytyvät komentoluettelosta.
 
-Jotta ne koskisivat myös viestikomentoja ja ”**Rankaise**”-valikon tarjoamia rangaistuksia (jäsenen napsautus hiiren kakkospainikkeella):
+| Komento | Muut nimet |
+|---|---|
+| [`?raidmode`](../features/raid-mode.md) | |
+| [`?joinlock`](../features/join-lock.mdx) | |
+| [`?ban`](../features/moderation.mdx#ban) | |
+| [`?tempban`](../features/moderation.mdx#tempban) | |
+| [`?softban`](../features/moderation.mdx#softban) | |
+| [`?unban`](../features/moderation.mdx#unban) | |
+| [`?kick`](../features/moderation.mdx#kick) | |
+| [`?mute`](../features/moderation.mdx#timeout) | `?timeout`, `?tempmute` |
+| [`?unmute`](../features/moderation.mdx#untimeout) | `?untimeout`, `?untempmute` |
+| [`?jail`](../features/moderation.mdx#jail) | |
+| [`?tempjail`](../features/moderation.mdx#tempjail) | |
+| [`?unjail`](../features/moderation.mdx#unjail) | |
+| [`?warn`](../features/moderation.mdx#warn) | |
+| [`?slowmode`](../features/moderation.mdx#slowmode) | `?slow` |
+| [`?lock`](../features/channel-lock.md#lock) | |
+| [`?unlock`](../features/channel-lock.md#unlock) | |
+| [`?clear`](../features/moderation.mdx#clear) | `?clean` |
+| [`?nick`](../features/moderation.mdx#nick) | `?nickname`, `?rename`, `?setnick` |
+| [`?userinfo`](../features/utilities.mdx#userinfo) | `?ui` |
+| [`?serverinfo`](../features/utilities.mdx#serverinfo) | `?ginfo` |
+| [`?inviteinfo`](../features/utilities.mdx#inviteinfo) | `?ii` |
 
-1. Suorita [`/settings`-komento](../setup.md#settings).
-2. Napsauta ”**Yleiset**”-välilehdellä ”**Muokkaa**” kohdan ”**Oikeudet**” vieressä.
-3. Valitse ”**Käytä integraatioiden oikeuksia**”.
+## <BotIcon name="Key" />Komentojen oikeuksien soveltaminen {#permissions}
+
+Discordissa **Palvelimen asetukset → Integraatiot → RaidProtect** antaa sinun sallia tai estää jokaisen komennon roolin, jäsenen tai kanavan mukaan. Discord soveltaa näitä oikeuksia kuitenkin vain vinoviivakomentoihin.
+
+RaidProtectin asetus laajentaa ne viestikomentoihin ja ”**Rankaise**”-valikon rangaistuksiin (hiiren kakkospainike jäsenen päällä):
+
+<SettingsPath to={['Yleiset', 'Oikeudet']} />
+
+Napsauta ”**Muokkaa**” ja valitse sitten ”**Käytä integraatioiden oikeuksia**”.
 
 <SettingsModal name="permissions" />
 
@@ -56,3 +70,17 @@ Jäsen, jolla on lupa käyttää `/ban`-komentoa, voi silloin antaa porttikiello
 :::warning
 Discordin **Integraatiot**-valikko on käytettävissä vain tietokone- ja verkkosovelluksessa, ei mobiilissa.
 :::
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miten kirjoitan komennon etuliitteellä Discordissa?
+
+Kirjoita etuliite, komennon nimi ja sen jälkeen asetukset järjestyksessä ilman niiden nimiä. Esimerkiksi `?warn @jäsen rikoit taas palvelimen sääntöä 3`: kaikki jäsenen jälkeen tuleva on syy.
+
+### Mitä eroa on vinoviivakomennolla ja etuliitekomennolla?
+
+Vinoviivakomennossa Discord tarjoaa jokaisen asetuksen käyttöliittymässä, joten mitään ei tarvitse muistaa. Etuliitekomento kirjoitetaan tavallisena viestinä: syntaksi pitää tietää, mutta se on näppäimistöllä nopeampi.
+
+### Toimivatko kaikki RaidProtectin komennot etuliitteellä?
+
+Eivät, vain [yllä olevan taulukon](#activated) komennot. Muut, kuten `/sanctions`, `/modview`, `/snipe` tai `/audit`, toimivat vain vinoviivakomentoina.

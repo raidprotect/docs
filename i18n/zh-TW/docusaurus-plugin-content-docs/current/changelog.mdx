@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.18.0 處罰升級 (24/12/2026) {#3-18-0}
+
+在降臨曆的第 24 天，當成員的處罰累積時，RaidProtect 會套用下一個處罰。
+
+- [處罰升級](./features/sanctions.mdx#escalation)：第 3 次警告時超時 1 小時，第 5 次時超時 1 天。`/settings` > 管理 > 管理政策中已提供建議的階段。預設為停用。
+- [每個階段](./features/sanctions.mdx#escalation-steps)可選擇要計次的處罰（警告、超時、禁言或監禁）、需達到的次數和要套用的處罰。最多 3 個階段。
+- [計次的處罰](./features/sanctions.mdx#escalation-counted)：您的團隊、RaidProtect 和 AutoMod 施加的處罰，預設計算最近 30 天（可設為 7 天到 1 年）。已解除的處罰不計入。
+- 紀錄會註明達到的階段，以及導致達到該階段的處罰。
+- [10 個階段](./features/sanctions.mdx#escalation-limits)，每個都有自己的計算期限，從 1 天到 2 年 <span className="badge-premium">Premium</span>
+- [封鎖連結](./features/automod.md#links-gifs)：這條規則會放行 Tenor、Klipy、Giphy 和 Imgur 的 GIF。取消勾選某個網站即可封鎖它。
+- [禁言](./features/sanctions.mdx#mute-threshold)：如果您的伺服器有禁言角色，自動防護的長時間超時也會像管理員的超時一樣改由該角色處理（預設超過 1 小時）。
+- 修正了處罰、備份與紀錄方面的問題。
+
 ## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
 
 在降臨曆的第 23 天，RaidProtect 會保留您伺服器的自動備份，並且能復原特定的變更。
@@ -217,7 +230,7 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
   - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
 - **第 6 天（12/06），資訊卡**：
   - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。 <SuggestionLink id="224" />
-  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 `@everyone` 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
   - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
   - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
 - **第 5 天（12/05），驗證碼**：
@@ -225,7 +238,7 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
   - [Activity](./features/captcha.md#activity) 中的新挑戰：依序連接各點，過程中手指不離開螢幕。
   - 驗證碼更能抵禦攻擊，且成功的紀錄會註明通過的挑戰與所花的時間。
   - 驗證碼的訊息若被刪除，會自動重新發布。
-  - 修正：@everyone 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
+  - 修正：`@everyone` 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
 - **第 4 天（12/04），歡迎訊息改版**：
   - 新的[外觀](./features/onboarding.md#welcome-look)視窗：以嵌入框或 Discord 的新版面配置呈現訊息，並可設定歡迎卡片的背景（RaidProtect 漸層、純淺色或純深色，或搭配 **Premium** 使用您選擇的顏色）。
   - [多則歡迎文字](./features/onboarding.md#welcome-text)，每次有人加入時隨機抽選：2 則，搭配 **Premium** 則為 4 則。
@@ -262,7 +275,7 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
 
 <ExperimentCard title="Identity Update">
 
-Identity Update 處於實驗階段，目前已可在測試版中使用。其內容仍可能變動。
+**Identity Update** 是 <PremiumTag /> 伺服器專屬的實驗功能。其內容仍可能變動。
 
 </ExperimentCard>
 

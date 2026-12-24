@@ -1,36 +1,55 @@
 ---
-title: Obrazy z oszustwami
-description: "ScamLens, system antyoszukańczy RaidProtect, automatycznie wykrywa i usuwa obrazy z oszustwami na Twoim serwerze Discord. Włączony domyślnie, bez konfiguracji."
+title: "Anti-scam Discord: blokowanie obrazów z oszustwami"
+sidebar_label: Obrazy z oszustwami
+description: "ScamLens, anti-scam RaidProtect, usuwa obrazy z oszustwami z Twojego serwera Discord i karze przejęte konta. Włączony domyślnie."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect automatycznie chroni Twój serwer przed **obrazami z oszustwami** (oszustwa krypto, fałszywe giveaway'e, fałszywe promocje kasyn). Ta ochrona nazywa się **ScamLens**: analizuje publikowane obrazy, usuwa te, które są znanymi oszustwami, i karze konto, z którego pochodzi wiadomość (często [przejęte konto](/pl/learn/token-grabber)).
+Członek Twojego serwera Discord nagle wrzuca fałszywy giveaway albo promocję kasyna: to często [przejęte konto](/learn/token-grabber), które rozsyła oszustwo. **ScamLens**, anti-scam RaidProtect, analizuje wysyłane obrazy, usuwa znane **obrazy z oszustwami** i karze konto, które je wysłało.
 
 <AntiScamMockup />
 
-:::tip Konfiguracja nie jest potrzebna
-ScamLens jest **włączony domyślnie od chwili, gdy RaidProtect pojawia się na Twoim serwerze**. Jesteś chroniony od razu, bez żadnej konfiguracji.
-:::
+<InBrief>
 
-## ❓ Jak to działa? {#working}
+- <BotIcon name="ScamLens" />**Do czego służy:** usuwa obrazy z oszustwami (krypto, fałszywe giveaway'e, fałszywe promocje kasyn), zanim ktoś da się nabrać.
+- <BotIcon name="Time" />**Domyślnie:** włączony od chwili, gdy RaidProtect pojawia się na serwerze, bez żadnej konfiguracji.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Ochrona', 'Automod', 'Obrazy']} />
 
-ScamLens porównuje każdy opublikowany obraz ze znanymi oszustwami, także obrazy dodane do wiadomości przez jej edycję: są analizowane tak samo jak obrazy z nowej wiadomości. Tekst wiadomości nie służy do rozpoznawania oszustwa. Służy tylko do znajdowania kopii zmodyfikowanej wiadomości z oszustwem: ten sam tekst opublikowany przez tego samego autora na innych kanałach jest usuwany razem z nią.
+</InBrief>
 
-W zależności od znalezionego dopasowania:
+## <BotIcon name="ScamLens" />Jak to działa? {#working}
 
-- **Pewne dopasowanie**: wiadomość zostaje natychmiast **usunięta**, a jej autor **ukarany**. Log kary podaje kanał, którego dotyczyła.
-- **Niepewne dopasowanie**: wiadomość zostaje usunięta **zapobiegawczo**, bez kary. Tak usunięte wiadomości tego samego członka tworzą **incydent**, opisany w jednym logu moderacji: trafia on na kanał minutę po pierwszej wiadomości, chyba że członek został w międzyczasie ukarany, a potem uzupełnia się przy każdej nowej wiadomości (dotknięte kanały, obrazy ukryte jako spoiler). Jego przyciski „**Ukarz**” i „**Zignoruj**” pozwalają Twojemu zespołowi zdecydować, z uprawnieniem `Moderuj członków`. Jeśli ScamLens potwierdzi oszustwo w ciągu 15 minut od ostatniej wiadomości, kara jest nakładana automatycznie i odnotowana w logu.
-- **Oszustwo potwierdzone później**: RaidProtect usuwa wiadomość, ale sam nie karze. Karta w Twoich logach moderacji wskazuje planowaną karę, z przyciskami „**Ukarz**” i „**Zignoruj**”. Do rozstrzygnięcia potrzebne jest uprawnienie `Moderuj członków`. Po upływie 24 godzin od wysłania karta nie jest wysyłana.
+ScamLens porównuje każdy wysłany obraz ze znanymi oszustwami. Obrazy dodane do wiadomości przez jej edycję są analizowane tak jak te z nowej wiadomości.
 
-Powód kary to „Wykryto oszustwo (obrazy kryptowalutowe)”. Na serwerze [Premium](/pl/premium) ukarany członek dostaje też wiadomość prywatną.
+Dalsze kroki zależą od wyniku:
+
+| Wynik | Wiadomość | Autor |
+|---|---|---|
+| **Pewne dopasowanie** | Usuwana natychmiast | Ukarany. Log kary podaje kanał, którego dotyczy. |
+| **Niepewne dopasowanie** | Usuwana na wszelki wypadek | Brak natychmiastowej kary: [decyduje Twój zespół](#incident). |
+| **Oszustwo potwierdzone później** | Usuwana w tej chwili | Brak automatycznej kary: [decyduje Twój zespół](#confirmed-later). |
+
+Powód kary to „Wykryto oszustwo (obrazy krypto)”. Na serwerze <PremiumTag /> ukarany członek dostaje też wiadomość prywatną.
+
+Tekst wiadomości nie służy do rozpoznawania oszustwa. Służy tylko do znajdowania kopii zmienionej wiadomości z oszustwem: ten sam tekst wysłany przez tego samego autora na innych kanałach jest usuwany razem z nią.
 
 ScamLens zajmuje się tylko **obrazami**. Inne rodzaje spamu obsługują [Anti-spam](./anti-spam.mdx) i [HoneyPot](./honeypot.md).
 
-## 🔧 Konfiguracja ScamLens {#config}
+### Niepewne dopasowanie {#incident}
 
-ScamLens ustawia się w module **Automod** w zakładce „**Ochrona**”, na ekranie „**Filtr obrazów**”.
+Wiadomości tego samego członka usunięte na wszelki wypadek tworzą **incydent**, opisany w jednym logu moderacji. Wychodzi minutę po pierwszej wiadomości, chyba że członek został w międzyczasie ukarany. Potem jest uzupełniany przy każdej nowej wiadomości: kanały, których dotyczy, i obrazy ukryte jako spoiler.
+
+Przyciski „**Ukarz**” i „**Zignoruj**” w logu pozwalają Twojemu zespołowi zdecydować, z uprawnieniem `Wyciszaj członków`. Jeśli ScamLens potwierdzi oszustwo w ciągu 15 minut od ostatniej wiadomości, kara jest nakładana sama i zapisywana w logu.
+
+### Oszustwo potwierdzone później {#confirmed-later}
+
+RaidProtect usuwa wiadomość, ale sam nie karze. Karta w logach moderacji pokazuje przewidzianą karę, z przyciskami „**Ukarz**” i „**Zignoruj**”. Aby zdecydować, trzeba uprawnienia `Wyciszaj członków`. Po 24 godzinach od wysłania karta nie jest już wysyłana.
+
+## <BotIcon name="Settings" />Konfiguracja ScamLens {#config}
+
+ScamLens to jeden z filtrów [Automoda](./automod.md). Ustawia się go na ekranie „**Filtr obrazów**”.
 
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Ochrona**”.
@@ -45,34 +64,38 @@ Na ekranie „**Filtr obrazów**” kliknij „**Wyłącz**” (lub „**Włącz
 
 ### Wybór kary i jej czasu trwania {#sanction}
 
-W selektorze „**Stosowana kara**” wybierz:
-- „**Domyślna**”: kara z Twojego [HoneyPot](./honeypot.md#sanction), jeśli jest aktywny, w przeciwnym razie timeout;
-- albo konkretną karę: Ban, Softban, Jail, Wyrzucenie, Wyciszenie, Timeout lub Ostrzeżenie.
+| Selektor | Możliwe wybory | „**Domyślna**” |
+|---|---|---|
+| „**Stosowana kara**” | Ban, Softban, Jail, Wyrzucenie, Timeout lub Ostrzeżenie | Kara Twojego [HoneyPot](./honeypot.md#sanction), jeśli jest włączony, w przeciwnym razie timeout |
+| „**Czas trwania kary**” | 5 minut, 1 godzina, 1 dzień lub „**Wartość niestandardowa**” (na przykład `30m`, `2h`, `7d`) | Czas Twojego HoneyPot, jeśli jest włączony, w przeciwnym razie **1 dzień** |
 
-W selektorze „**Czas trwania kary**” wybierz 5 minut, 1 godzinę, 1 dzień albo „**Wartość własna**” (na przykład `30m`, `2h`, `7d`). Opcja „**Domyślny**” podąża za czasem Twojego HoneyPot, jeśli jest aktywny, w przeciwnym razie to **1 dzień**. Czas wybrany tutaj należy tylko do ScamLens i jest niezależny od Anti-spam i HoneyPot. Dotyczy też kar nałożonych później.
+Czas wybrany tutaj należy tylko do ScamLens, niezależnie od Anti-spamu i HoneyPot. Dotyczy też kar nakładanych później.
 
-:::info
-- **Jail** lub **Wyciszenie** bez skonfigurowanej roli zamienia się w **Timeout**.
-- Publiczna wiadomość ogłaszająca karę zależy od ustawienia „**Publiczna wiadomość o karze**” w [Anti-spam](./anti-spam.mdx#public-message), które w Premium można wyłączyć.
-:::
+- **Jail** bez skonfigurowanej roli zamienia się w **Timeout**.
+- Jeśli Twój serwer ma [rolę Mute](./sanctions.mdx#mute), timeout dłuższy niż Twój [próg mute](./sanctions.mdx#mute-threshold) przechodzi przez tę rolę.
+- Publiczna wiadomość ogłaszająca karę podlega ustawieniu „**Publiczna wiadomość o karze**” w [Anti-spamie](./anti-spam.mdx#public-message), które można wyłączyć z <PremiumTag />.
 
-## 🗂️ Katalog obrazów <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Katalog obrazów <span className="badge-premium">Premium</span> {#catalog}
 
-Oprócz globalnego katalogu „Crypto Scam”, który prowadzimy sami i który obowiązuje na wszystkich serwerach, serwery [Premium](/pl/premium) mogą blokować **własne obrazy**, niezależnie od ich treści: zrzuty ekranu fałszywego Nitro, grafiki oszustwa wymierzonego w Twoją społeczność, obrazy zabronione na Twoim serwerze…
+Globalny katalog „Crypto Scam”, prowadzony przez nas, obowiązuje na wszystkich serwerach.
+
+<PremiumCard only compact>
+
+Poza tym katalogiem możesz blokować **własne obrazy**, niezależnie od ich treści: zrzuty fałszywego Nitro, grafiki oszustwa wymierzonego w Twoją społeczność, obrazy zakazane na Twoim serwerze…
 
 **Limity:** 2 listy na serwer, 10 obrazów na jedno wysłanie.
 
+</PremiumCard>
+
 ### Tworzenie listy {#lists}
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Automod**”.
-4. Kliknij „**Konfiguruj**” obok „**Obrazy**”.
-5. W „**Katalog obrazów**” kliknij „**Utwórz listę**” i nadaj jej nazwę.
-6. Wybierz „**Kanał weryfikacji**” listy.
-7. Kliknij „**Dodaj obrazy**” i wyślij do 10 obrazów. Wynik wskazuje dodane obrazy, przypisane warianty, pominięte duplikaty i odrzucone obrazy.
+<SettingsPath to={['Ochrona', 'Automod', 'Obrazy', 'Katalog obrazów']} />
 
-Obrazy z listy są usuwane, gdy tylko pojawią się ponownie na Twoim serwerze, a ich autor dostaje karę wybraną wyżej albo karę listy, jeśli jakąś jej nadałeś (patrz niżej). Powód kary podaje nazwę listy („Obraz z listy »_nazwa_«”). Bez kary usunięcie jest odnotowane w Twoich logach moderacji, z kanałem i listą.
+1. Kliknij „**Utwórz listę**” i nadaj jej nazwę.
+2. Wybierz „**Kanał weryfikacji**” listy.
+3. Kliknij „**Dodaj obrazy**” i wyślij do 10 obrazów. Wynik podaje dodane obrazy, powiązane warianty, pominięte duplikaty i odrzucone obrazy.
+
+Obrazy z listy są usuwane, gdy tylko pojawią się znów na Twoim serwerze, a ich autor dostaje [karę filtra](#sanction) albo [karę listy](#list-sanction), jeśli ją jej nadałeś. Powód kary podaje nazwę listy („Obraz z listy „_nazwa_””). Bez kary usunięcie jest zapisywane w logach moderacji, z kanałem i listą.
 
 ### Kara listy {#list-sanction}
 
@@ -80,27 +103,28 @@ Każda lista ma własny ekran. Kliknij „**Ustaw**” obok listy, a potem wybi
 
 ### Usuwanie listy {#delete-list}
 
-Na ekranie listy „**Usuń listę**” kasuje ją po potwierdzeniu: jej obrazy wzorcowe nie są już wykrywane, a jej własna kara znika. Kary już nałożone zostają. Tego nie można cofnąć. Listę utworzoną w Premium można usunąć nawet po zakończeniu subskrypcji.
+Na ekranie listy „**Usuń listę**” kasuje ją po potwierdzeniu. To nieodwracalne: jej obrazy wzorcowe nie są już wykrywane, a jej własna kara znika. Kary już nałożone zostają. Listę utworzoną w Premium można usunąć nawet po zakończeniu subskrypcji.
 
 ### Kanał weryfikacji {#review}
 
 Gdy obraz przypomina obraz z Twojej listy, ale bez pewnego dopasowania, zgłaszamy go na **kanale weryfikacji** listy („Wymagana weryfikacja: lista …”), z dwoma przyciskami:
-- „**Potwierdź, to zabronione**”: obraz trafia do katalogu, wiadomość zostaje usunięta, a jej autor ukarany;
+
+- „**Potwierdź, to zabronione**”: obraz trafia do katalogu, wiadomość jest usuwana, a jej autor karany.
 - „**Odrzuć, to w porządku**”: ten obraz nie będzie już wywoływał weryfikacji.
 
-Aby rozstrzygnąć, potrzebne jest uprawnienie `Zarządzaj serwerem`. Bez kanału weryfikacji niepewne dopasowania pozostają bez powiadomienia.
+Aby zdecydować, trzeba uprawnienia `Zarządzaj serwerem`. Bez kanału weryfikacji nie dostajesz powiadomień o niepewnych dopasowaniach.
 
-## 📊 Przejrzystość {#reports}
+## <BotIcon name="Activity" />Przejrzystość {#reports}
 
 Każde oszustwo zablokowane przez ScamLens:
 
-- pojawia się w [podsumowaniach Przejrzystości](./transparency.md#recaps) Twojego serwera („X oszustw zablokowanych przez ScamLens”);
-- jest wliczane do licznika oznaczonych kont w [HoneyPot](./honeypot.md);
-- wzmacnia ochronę **wszystkich serwerów** korzystających z RaidProtect.
+- pojawia się w [podsumowaniach Przejrzystości](./transparency.md#recaps) Twojego serwera („X oszustw zablokowanych przez ScamLens”);
+- jest wliczane do licznika zgłoszonych kont w [HoneyPot](./honeypot.md);
+- wzmacnia ochronę **wszystkich serwerów**, które używają RaidProtect.
 
 ### Nasze raporty miesięczne {#recaps}
 
-Co miesiąc publikujemy **[Prognozę zagrożeń](/blog/tags/threats)**, publiczne podsumowanie aktywności ScamLens. Dane skumulowane od [startu 14 lutego 2026](/blog/scamlens-early-activation), dla wszystkich serwerów chronionych przez RaidProtect:
+Co miesiąc publikujemy **[Pogodę zagrożeń](/blog/tags/threats)**, publiczne podsumowanie działania ScamLens. Liczby łączne od [startu 14 lutego 2026](/blog/scamlens-early-activation), na wszystkich serwerach chronionych przez RaidProtect:
 
 | Raport | Usunięte obrazy z oszustwami | Zidentyfikowane przejęte konta |
 |---|---|---|
@@ -111,6 +135,22 @@ Co miesiąc publikujemy **[Prognozę zagrożeń](/blog/tags/threats)**, publiczn
 
 ## Najczęstsze pytania {#faq}
 
+### Jak zablokować obrazy z oszustwami na Discordzie?
+
+Dodaj RaidProtect do swojego serwera: ScamLens jest włączony od chwili jego przybycia. Usuwa znane obrazy z oszustwami i karze konto, które je wrzuca, bez żadnej konfiguracji.
+
+### Dlaczego członek mojego serwera wrzuca obrazy kasyn lub krypto?
+
+Jego konto jest często [przejęte](/learn/token-grabber): ktoś inny używa go do rozsyłania oszustwa. ScamLens usuwa te obrazy i [karze konto](#sanction).
+
+### Czy ScamLens jest darmowy?
+
+Tak. Wykrywanie znanych obrazów z oszustwami, usuwanie i karanie są darmowe i domyślnie włączone. Tylko [katalog obrazów](#catalog), do blokowania własnych obrazów, jest zarezerwowany dla serwerów [Premium](/premium).
+
+### Jak zablokować konkretny obraz na moim serwerze Discord?
+
+Z [Premium](/premium) utwórz [listę obrazów](#lists) i dodaj do niej obraz. Jest usuwany, gdy tylko pojawi się znów na Twoim serwerze, a jego autor dostaje wybraną przez Ciebie karę.
+
 ### Czy trzeba konfigurować ScamLens?
 
 Nie. ScamLens jest włączony domyślnie od chwili, gdy RaidProtect pojawia się na Twoim serwerze. Jesteś chroniony od razu, bez żadnej konfiguracji.
@@ -119,10 +159,10 @@ Nie. ScamLens jest włączony domyślnie od chwili, gdy RaidProtect pojawia się
 
 Nie, ScamLens zajmuje się tylko obrazami. Domyślnie blokuje znane obrazy z oszustwami. Serwery Premium mogą też dodać do niego własne obrazy dzięki katalogowi obrazów. Inne rodzaje spamu obsługują [Anti-spam](./anti-spam.mdx) i [HoneyPot](./honeypot.md).
 
-### Jaka kara jest nakładana za obraz z oszustwem?
+### Jaka kara jest nakładana za obraz z oszustwem?
 
-Domyślnie ScamLens stosuje karę i czas trwania z Twojego [HoneyPot](./honeypot.md#sanction) albo jednodniowy timeout, jeśli HoneyPot nie jest włączony. Możesz wybrać inną karę i inny czas trwania w /settings, zakładka Ochrona, moduł Automod, ekran Filtr obrazów.
+Domyślnie ScamLens stosuje karę i czas Twojego [HoneyPot](./honeypot.md#sanction) albo jednodniowy timeout, jeśli HoneyPot nie jest włączony. Możesz wybrać inną karę i inny czas w `/settings`, zakładka Ochrona, moduł Automod, ekran Filtr obrazów.
 
 ### Jak wyłączyć ScamLens?
 
-W /settings, w zakładce Ochrona, kliknij „Konfiguruj” obok Automod, potem obok Obrazy i użyj przełącznika w prawym górnym rogu ekranu Filtr obrazów.
+W `/settings`, zakładka Ochrona, kliknij „**Konfiguruj**” obok Automoda, a potem obok Obrazów i użyj przełącznika w prawym górnym rogu ekranu Filtr obrazów.

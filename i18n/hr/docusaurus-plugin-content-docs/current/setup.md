@@ -1,113 +1,124 @@
 ---
-title: Instalacija
-description: "Instalirajte i podesite RaidProtect na svom Discord poslužitelju za nekoliko minuta, pomoću čarobnjaka /setup i zatim nadzorne ploče /settings."
+title: "Instalacija RaidProtecta: bot za zaštitu Discord poslužitelja"
+sidebar_label: Instalacija
+description: "Instalirajte RaidProtect na svoj Discord poslužitelj za nekoliko minuta: čarobnjak /setup uključuje preporučene zaštite, a /settings podešava ostalo."
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Podešavanje RaidProtecta na Discord poslužitelju","description":"Instalirajte i podesite zaštitnog bota RaidProtect pomoću naredbi /setup i /settings.","step":[{"@type":"HowToStep","position":1,"name":"Pokrenite /setup","text":"Upišite /setup u kanalu u kojem je bot aktivan kako biste otvorili čarobnjak za instalaciju."},{"@type":"HowToStep","position":2,"name":"Odaberite module","text":"Odaberite funkcije koje želite instalirati u izborniku „Odaberite module za instalaciju“, a zatim kliknite „Uključi“."},{"@type":"HowToStep","position":3,"name":"Potvrdite sažetak","text":"Bot prikazuje sažetak onoga što će stvoriti i uključiti. Ponovno kliknite „Uključi“ za primjenu."},{"@type":"HowToStep","position":4,"name":"Prilagodite pomoću /settings","text":"Koristite /settings u bilo kojem trenutku: nadzorna ploča grupira postavke u pet kartica, Općenito, Dolasci, Zaštita, Moderacija i Alati."}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalacija RaidProtecta na Discord poslužitelj","description":"Instalacija i podešavanje zaštitnog bota RaidProtect naredbama /setup i /settings.","step":[{"@type":"HowToStep","position":1,"name":"Pokrenite /setup","text":"Upišite /setup u kanal u kojem je bot aktivan da otvorite čarobnjak za instalaciju."},{"@type":"HowToStep","position":2,"name":"Odaberite zaštite","text":"Prođite odjeljke Općenito, Dolasci, Zaštita i Moderacija. Zaštite preporučene za vaš poslužitelj već su označene: prilagodite ih."},{"@type":"HowToStep","position":3,"name":"Potvrdite sažetak","text":"Bot prikazuje sažetak onoga što će izraditi, izmijeniti i podesiti. Kliknite „Instaliraj“ da ga primijenite."},{"@type":"HowToStep","position":4,"name":"Prilagodite pomoću /settings","text":"Upotrijebite /settings kad god želite: nadzorna ploča grupira postavke u pet kartica: Općenito, Dolasci, Zaštita, Moderacija i Alati."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect se podešava pomoću dvije naredbe: [`/setup`](#install), čarobnjaka koji odjednom instalira osnovne zaštite, i [`/settings`](#settings), nadzorne ploče na kojoj u bilo kojem trenutku podešavate sve ostalo. Ovaj vodič objašnjava kako ih koristiti.
+Upravo ste dodali RaidProtect na svoj Discord poslužitelj? Za podešavanje su dovoljne dvije naredbe: [`/setup`](#install) odjednom instalira preporučene zaštite, a [`/settings`](#settings) omogućuje da potom sve podesite kad god želite. Bot još nije na vašem poslužitelju? Najprije ga [pozovite](https://raidprotect.bot/invite).
 
-## Odakle krenuti {#etapes}
+## <BotIcon name="Info" />Odakle krenuti {#etapes}
 
-Za poslužitelj koji kreće od nule, preporučeni redoslijed je ovaj:
+Za poslužitelj koji kreće od nule slijedite ovaj redoslijed:
 
-1. **Pokrenite [`/setup`](#install)** i odaberite module za instalaciju. RaidProtect stvara kanal zapisnika te potrebne kanale i uloge, a zatim nakon sažetka primjenjuje promjene.
-2. **Otvorite karticu „Dolasci“ naredbe [`/settings`](#settings)**: podesite [captchu](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) i [doček novih članova](./features/onboarding.md).
-3. **Otvorite karticu „Moderacija“**: provjerite kanal zapisnika i [sankcije](./features/sanctions.mdx) (uloge za jail i mute).
-4. **Podesite [anti-spam](./features/anti-spam.mdx)** na kartici „Zaštita“: za početak je dovoljna jedna predloška.
+1. **Provjerite položaj bota.** RaidProtect treba dopuštenje **Administrator** i ulogu na razini administratora: ne može sankcionirati članove [koji su iznad njega](#hierarchy).
+2. **Pokrenite [`/setup`](#install)** i odaberite zaštite za instalaciju. RaidProtect izrađuje kanal zapisnika te potrebne kanale i uloge, nakon što vam pokaže sažetak.
+3. **Podesite dolaske** na kartici „**Dolasci**“ u [`/settings`](#settings): [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) i [dobrodošlica novim članovima](./features/onboarding.md).
+4. **Podesite sankcije** na kartici „**Moderacija**“: [uloge jaila i mutea](./features/sanctions.mdx). [Kanal zapisnika](./features/moderation.mdx#logs) RaidProtecta provjerite na kartici „**Alati**“.
+5. **Podesite [anti-spam](./features/anti-spam.mdx)** na kartici „**Zaštita**“: za početak je dovoljna jedna gotova postavka.
 
 :::info Discord zajednica
-[Način rada zajednice](./guides/community.md) na Discordu traži samo nekoliko postavki, poput blokiranja pozivnica u Auto RaidModeu i [zatvaranja privatnih poruka](./features/dm-lock.mdx). Captcha radi i bez njega.
+Samo nekoliko postavki traži Discordov [način rada Zajednica](./guides/community.md), poput blokiranja pozivnica u Auto RaidModeu i [zaključavanja privatnih poruka](./features/dm-lock.mdx). Captcha radi i bez njega.
 :::
 
-## Vođena instalacija {#install}
+## <BotIcon name="Succeed" />Instalacija zaštita naredbom /setup {#install}
 
-Naredba `/setup` rezervirana je za administratore. Odjednom instalira module koje odaberete, s provjerenim zadanim vrijednostima koje ćete zatim prilagoditi u `/settings`.
+<Command name="/setup" />
 
-### 🔧 Odabir modula {#recommended}
+Čarobnjak vas vodi odjeljak po odjeljak. Ništa se ne izrađuje niti mijenja prije završnog sažetka, osim jezika, koji se primjenjuje čim ga odaberete.
 
-1. Pokrenite naredbu `/setup`.
-2. U izborniku „**Odaberite module za instalaciju**“ odaberite željene funkcije: naredbe preko poruka, Auto RaidMode, captcha, minimalna starost računa, anti-spam, prijave, uloga za tag, zatvaranje privatnih poruka i HoneyPot. Već aktivni moduli unaprijed su označeni.
-3. Kliknite „**Uključi**“.
-4. Bot sažima što će stvoriti ili ponovno upotrijebiti. Ponovno kliknite „**Uključi**“ za primjenu ili „**Natrag**“ za izmjenu odabira.
+### Praćenje čarobnjaka {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
 
-Nakon potvrde RaidProtect:
+1. <Anchor id="wizard" />Pokrenite naredbu `/setup`. Ako RaidProtectu nedostaju dopuštenja ili su uloge iznad njegove, čarobnjak vas upozorava. Kad se prikaže gumb „**Provjeri ponovno**“, ispravite problem pa kliknite na njega.
+2. Prođite odjeljke **Općenito**, **Dolasci**, **Zaštita** i **Moderacija** gumbom „**Dalje**“. U svakom označite željene zaštite. Za prikaz svega na jednom zaslonu kliknite „**Sažeti prikaz**“.
+3. Kliknite „**Nastavi**“ da se prikaže sažetak onoga što će biti izrađeno, izmijenjeno ili podešeno.
+4. Kliknite „**Instaliraj**“ da ga primijenite.
 
-- stvara kanal `#raidprotect-logs` ako ne postoji, vidljiv administratorima i osobi koja je dodala bota;
-- ulozi `@everyone` uklanja opasna dopuštenja (Administrator, Zabrana članova, Izbacivanje članova, Upravljanje poslužiteljem, kanalima, ulogama, porukama, webhookovima i nitima, Spominjanje @everyone, @here i svih uloga, Privremeno isključivanje članova);
-- uključuje svaki odabrani modul sa zadanim vrijednostima: prefiks `?`, Auto RaidMode na 10 članova u 10 sekundi, captcha s kanalom `#provjera` i ulogom `@Neprovjereni`, minimalna starost računa od 6 sati, uključen anti-spam i prijave, uloga `@Tag`, zatvaranje privatnih poruka, kanal-zamka [HoneyPota](./features/honeypot.md).
+Čarobnjak već označava preporučene zaštite za vaš poslužitelj, prema njegovoj veličini te je li javan, zajednički ili ima tag, i kaže vam zašto. Evo što svaki odjeljak nudi i s kojom početnom postavkom:
 
-:::tip Isključivanje modula
-Poništavanje oznake modula u `/setup` ne isključuje ga. Za gašenje funkcije koristite [`/settings`](#settings).
+| Odjeljak | Zaštita | Početna postavka |
+|---|---|---|
+| **Općenito** | [Jezik](./language.md) poslužitelja | Jezik vašeg Discord poslužitelja |
+| | [Naredbe porukama](./guides/prefix.md) | Prefiks `?` |
+| **Dolasci** | [Auto RaidMode](./features/raid-mode.md) | 10 članova u 10 sekundi |
+| | [Captcha](./features/captcha.md) | Kanal `#provjera` i uloga `@Neprovjereni` |
+| | [Minimalna starost računa](./features/onboarding.md#minage) | 6 sati |
+| | [Poruka dobrodošlice](./features/onboarding.md#welcome-message) | U kanalu po vašem izboru |
+| **Zaštita** | [Anti-spam](./features/anti-spam.mdx) | Uključen |
+| | [Ostali poslužitelji](./features/automod.md#servers) | Briše pozivnice za druge poslužitelje |
+| | [HoneyPot](./features/honeypot.md) | Jedan kanal-zamka |
+| | [Preventivni slowmode](./features/slowmode.md) <PremiumTag /> | U kanalu po vašem izboru |
+| | [Zaključavanje privatnih poruka](./features/dm-lock.mdx) | Uključeno |
+| **Moderacija** | [Prijave](./features/reports.md) | Uključene |
+| | [Uloga Tag](./features/tag-role.md) | Uloga `@Tag` |
+
+[DISCON](./features/discon.md) također je objašnjen u čarobnjaku: uvijek je aktivan i nema ništa za instalirati. [Automatskih uloga](./features/onboarding.md#autorole) tamo nema: podesite ih na kartici „**Dolasci**“ u `/settings`.
+
+### Što RaidProtect mijenja na vašem poslužitelju {#changes}
+
+Uz odabrane zaštite, instalacija:
+
+- **izrađuje kanal `#raidprotect-logs`** ako ne postoji, vidljiv administratorima i osobi koja je dodala bota;
+- **uklanja `@everyone` opasna dopuštenja**: Administrator, Zabrana članova, Izbacivanje članova, Upravljanje poslužiteljem, kanalima, ulogama, porukama, webhookovima i nitima, Spominjanje `@everyone`, Privremeno isključivanje.
+
+Na kraju pregled [sigurnosne revizije](./features/audit.md) pokazuje što se još može poboljšati. Prečaci omogućuju testiranje captche, prilagodbu poruke dobrodošlice ili otvaranje svih postavki.
+
+### Ponovno pokretanje /setup kasnije {#rerun}
+
+`/setup` možete ponovno pokrenuti na već podešenom poslužitelju ili da nastavite korak koji nije uspio. Aktivne zaštite već su označene i ne rade se ponovno: postojeća ploča captche i već aktivno zaključavanje privatnih poruka se zadržavaju.
+
+:::warning Isključivanje zaštite
+Skidanje oznake sa zaštite u `/setup` ne isključuje je. Da je isključite, idite u [`/settings`](#settings).
 :::
 
-[Automatske uloge i poruka dobrodošlice](./features/onboarding.md) nisu dio čarobnjaka: podesite ih na kartici „**Dolasci**“ naredbe `/settings`.
+## <BotIcon name="Settings" />Izmjena konfiguracije naredbom /settings {#settings}
 
-### 🧭 Novi čarobnjak za instalaciju {#wizard}
+<Command name="/settings" />
 
-Novi čarobnjak `/setup` zamjenjuje popis modula vođenim tijekom:
+Ova naredba otvara RaidProtectovu nadzornu ploču, u privremenoj poruci koju vidite samo vi.
 
-- **Odjeljak po odjeljak**: Općenito (s jezikom poslužitelja), Dolasci, Zaštita i Moderacija, jedan korak po jedan. **Sažeti prikaz** okuplja sve na jednom zaslonu, jednim klikom.
-- **Prilagođeni prijedlozi**: ovisno o veličini poslužitelja, o tome je li javni, je li poslužitelj zajednice ili ima li tag, čarobnjak unaprijed označava preporučene zaštite i objašnjava zašto.
-- **Više modula**: [poruka dobrodošlice](./features/onboarding.md#welcome-message) (s njezinim kanalom), filtar [Ostali poslužitelji](./features/automod.md#servers), koji briše pozivnice za druge poslužitelje, i [preventivni slowmode](./features/slowmode.md) ([Premium](/hr/premium)) na kanalu po vašem izboru. [DISCON](./features/discon.md) je ondje objašnjen: uvijek je aktivan, bez ikakve instalacije.
-- **Provjera prije početka**: javlja koja dopuštenja RaidProtectu nedostaju i koje su uloge iznad njegove, s gumbom „**Provjeri ponovno**“.
-- **Sažetak** onoga što će biti stvoreno, izmijenjeno ili postavljeno. Ništa se ne primjenjuje prije „**Instaliraj**“.
-- **Već podešen poslužitelj se provjerava, ne radi se ponovno**: postojeća ploča captche i već uključeno zatvaranje privatnih poruka ostaju sačuvani.
-- **I nakon toga**: pregled [sigurnosne revizije](./features/audit.md) zaključuje instalaciju, s prečacima za isprobavanje captche, prilagodbu poruke dobrodošlice ili otvaranje svih postavki. Korak koji nije uspio nastavlja se ponovnim pokretanjem `/setup`.
+### Nadzorna ploča {#menu}
 
-## Izmjena konfiguracije {#settings}
-
-Naredba `/settings` otvara RaidProtectovu nadzornu ploču. Rezervirana je za administratore i prikazuje se kao privremena privatna poruka, vidljiva samo vama.
-
-### 🔍 Nadzorna ploča {#menu}
-
-Postavke su raspoređene u pet kartica:
-
-- **Općenito**: [jezik](./language.md), [naredbe preko poruka](./guides/prefix.md), [dopuštenja](./guides/prefix.md#permissions), vremenska zona poslužitelja i [hijerarhija uloga](#hierarchy).
-- **Dolasci**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimalna starost računa](./features/onboarding.md#minage), [automatske uloge](./features/onboarding.md#autorole) i [poruka dobrodošlice](./features/onboarding.md#welcome-message).
-- **Zaštita**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([filtar slika](./features/scam-images.md), [poveznice](./features/automod.md#links), [ostali poslužitelji](./features/automod.md#servers) i [ekstenzije datoteka](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [preventivni slowmode](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) i [zatvaranje privatnih poruka](./features/dm-lock.mdx).
-- **Moderacija**: [sankcije](./features/sanctions.mdx), [dvostruki računi](./features/alt-accounts.md)\*, zapisnici, [prijave](./features/reports.md) i [transparentnost](./features/transparency.md).
-- **Alati**: [uloga za tag](./features/tag-role.md), [zaključavanje kanala](./features/channel-lock.md), [uloga dežurstva](./features/moderation.mdx#onduty) i predmemoriranje poruka.
-
-\* Dio Identity Updatea, u eksperimentu i već dostupan u beti.
-
-Svaki redak prikazuje trenutačnu vrijednost postavke i gumb: „**Podesi**“ otvara zaseban zaslon, „**Uredi**“ otvara prozor za unos. Svaka se promjena primjenjuje odmah.
-
-`/settings` se otvara čak i ako RaidProtect nema dopuštenja **Upravljanje kanalima** ili **Upravljanje ulogama**. Svaka radnja kojoj su potrebna („**Stvori jedan za mene**“, uključivanje captche ili odabir njezina kanala, kanala HoneyPota, jaila, prijava) tada odbija i imenuje dopuštenja koja nedostaju. Na zaslonu captche birač kanala te gumbi „**Stvori**“ i „**Uključi**“ ostaju zasivljeni dok RaidProtect nema **Izbacivanje članova** i **Upravljanje ulogama**.
-
-Nakon ažuriranja, oznaka **Novo** dva tjedna upozorava na tek pristigle postavke, a njihova kartica nosi je sve dok je ne otvorite.
-
-Istražite nadzornu ploču u nastavku, gumbi se mogu kliknuti:
+Istražite je u nastavku, gumbi se mogu kliknuti:
 
 <Settings start="home:arrivals" />
 
-:::info Premium funkcije
-Zasloni rezervirani za [Premium](/hr/premium) i dalje se mogu pregledavati.
-:::
+Svaki redak prikazuje trenutačnu vrijednost postavke i gumb: „**Podesi**“ otvara zaseban zaslon, „**Uredi**“ otvara prozor za unos. Svaka se promjena primjenjuje odmah.
 
-### 🕒 Vremenska zona {#timezone}
+| Kartica | Što tamo podešavate |
+|---|---|
+| **Općenito** | [Jezik](./language.md), [naredbe porukama](./guides/prefix.md), [dopuštenja](./guides/prefix.md#permissions), [vremenska zona](#timezone) poslužitelja i [hijerarhija uloga](#hierarchy) |
+| **Dolasci** | [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimalna starost računa](./features/onboarding.md#minage), [automatske uloge](./features/onboarding.md#autorole) i [poruka dobrodošlice](./features/onboarding.md#welcome-message) |
+| **Zaštita** | [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [AutoMod](./features/automod.md) ([filtar slika](./features/scam-images.md), [poveznice](./features/automod.md#links), [ostali poslužitelji](./features/automod.md#servers) i [ekstenzije datoteka](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [preventivni slowmode](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx) i [zaključavanje privatnih poruka](./features/dm-lock.mdx) |
+| **Moderacija** | [Sankcije](./features/sanctions.mdx), [politike moderacije](./features/sanctions.mdx#escalation), [dvostruki računi](./features/alt-accounts.md) (Identity Update, eksperimentalna funkcija rezervirana za Premium poslužitelje), [zapisnici poslužitelja](./features/logs.md), [prijave](./features/reports.md) i [transparentnost](./features/transparency.md) |
+| **Alati** | [Sigurnosne kopije](./features/backup.md), [uloga Tag](./features/tag-role.md), [zaključavanje kanala](./features/channel-lock.md), [uloga dežurstva](./features/moderation.mdx#onduty), [zapisnici RaidProtecta](./features/moderation.mdx#logs) i predmemorija poruka |
 
-Vremenska zona koristi se za sve što RaidProtect objavljuje u točno određeno vrijeme, poput [sažetaka transparentnosti](./features/transparency.md#recaps).
+Zasloni rezervirani za [Premium](/premium) mogu se pregledavati. Nakon ažuriranja oznaka **Novo** dva tjedna označava postavke koje su upravo stigle, kao i njihovu karticu dok je ne otvorite.
 
-1. Pokrenite naredbu `/settings`.
-2. Na kartici „**Općenito**“ kliknite „**Uredi**“ pokraj „**Vremenska zona**“.
-3. Odaberite svoj UTC pomak ili unesite oznaku vremenske zone poput `Europe/Paris` kako bi se ljetno računanje vremena primjenjivalo automatski.
+<details>
+<summary>Gumb je zasivljen ili je radnja odbijena</summary>
 
-Bez postavke poslužitelj je u UTC-u.
+`/settings` se otvara i ako RaidProtect nema dopuštenja **Upravljanje kanalima** ili **Upravljanje ulogama**. Svaka radnja kojoj su potrebna („**Stvori jedan za mene**“, uključivanje captche ili odabir njezina kanala, kanal HoneyPota, jaila, prijava) tada odbija i navodi dopuštenja koja nedostaju.
 
-### 🪜 Hijerarhija uloga {#hierarchy}
+Na zaslonu captche odabir kanala te gumbi „**Izradi**“ i „**Uključi**“ zasivljeni su dok RaidProtect nema **Izbacivanje članova** i **Upravljanje ulogama**.
 
-Discord dopušta botu upravljanje samo ulogama ispod njegove najviše uloge. Ulogu iznad RaidProtecta on ne može ni dodijeliti, ni ukloniti, niti sankcionirati člana koji je nosi. Zaslon „**Hijerarhija**“ daje pregled stanja:
+</details>
 
-1. Pokrenite naredbu `/settings`.
-2. Na kartici „**Općenito**“ kliknite „**Provjeri**“ pokraj „**Hijerarhija**“.
+### Hijerarhija uloga {#hierarchy}
+
+Discord botu dopušta upravljanje samo ulogama ispod njegove najviše uloge. Ako je neka uloga iznad RaidProtecta, bot je ne može ni dodijeliti, ni ukloniti, ni sankcionirati člana koji je ima. Zaslon „**Hijerarhija**“ pokazuje o kojim je ulogama riječ:
+
+<SettingsPath to={['Općenito', 'Hijerarhija']} />
+
+Kliknite „**Provjeri**“.
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Zaslon prikazuje položaj RaidProtectove najviše uloge, a zatim:
 
 - **Postavke koje ne mogu raditi**: uloge iznad RaidProtecta koje on ipak mora dodjeljivati ili uklanjati, poput uloge jaila ili automatske uloge, uz postavku koja ih koristi.
 - **Uloge iznad RaidProtecta**: svaka s brojem članova. RaidProtect ne može sankcionirati te članove.
-- **Uloge kojima upravlja integracija**: one nekog bota, boostova ili pretplate. Nitko ih ne dodjeljuje ručno; kad su iznad RaidProtecta, samo ga sprječavaju da sankcionira članove koji ih nose.
+- **Uloge kojima upravlja integracija**: one bota, boostova ili pretplate. Nitko ih ne dodjeljuje ručno; iznad RaidProtecta samo ga sprječavaju da sankcionira članove koji ih imaju.
 
-Za ispravak otvorite Postavke poslužitelja > Uloge, povucite RaidProtectovu ulogu iznad uloga kojima mora upravljati, a zatim kliknite „**Provjeri ponovno**“. „**Kako podići RaidProtect**“ podsjeća na te korake.
+**Za ispravak** otvorite Postavke poslužitelja > Uloge i povucite RaidProtectovu ulogu iznad uloga kojima mora upravljati. Zatim kliknite „**Provjeri ponovno**“. „**Kako podići RaidProtect**“ podsjeća na ove korake.
 
 :::info
 Ulogu možete premjestiti samo ispod vlastite najviše uloge, osim ako ste vlasnik poslužitelja.
 :::
 
-### 🔄 Vraćanje postavke na zadano {#reset}
+### Vremenska zona {#timezone}
 
-1. Dođite do željene postavke.
-2. Kliknite „**Vrati na zadano**“.
+<SettingsPath to={['Općenito', 'Vremenska zona']} />
 
-Vraćanje se primjenjuje odmah, bez potvrde. Potvrdu traže samo destruktivne radnje, poput brisanja captche.
+Koristi se za sve što RaidProtect objavljuje u određeno vrijeme, poput [sažetaka transparentnosti](./features/transparency.md#recaps). Kliknite „**Uredi**“, zatim odaberite svoj UTC pomak ili upišite identifikator zone poput `Europe/Zagreb` da se ljetno računanje vremena rješava automatski. Bez postavke poslužitelj je u UTC-u.
 
-### 🎨 Prilagodba bota <span className="badge-premium">Premium</span> {#customize}
+### Vraćanje postavke na zadano {#reset}
+
+Otvorite postavku u `/settings`, zatim kliknite „**Vrati na zadano**“. Postavka se odmah vraća na zadano, bez potvrde. Potvrdu traže samo destruktivne radnje, poput brisanja captche.
+
+### Prilagodba bota <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 Gumb „**Prilagodi**“, pri dnu nadzorne ploče, mijenja izgled RaidProtecta na vašem poslužitelju: nadimak, avatar, baner, font, efekt i boje nadimka.
 
-<Settings start="customize" />
-
 Prihvaćene slike su u formatu PNG, JPEG, GIF ili WebP, do 10 MB. Ako Premium istekne, avatar, baner i stil nadimka vraćaju se na one RaidProtecta; nadimak se zadržava.
 
-## Koja konfiguracija za vaš poslužitelj? {#quelle-config}
+</PremiumCard>
 
-Čarobnjak `/setup` već pokriva bitno. Ako krećete od nule ili pripremate instalaciju pomoću umjetne inteligencije, prepoznajte što odgovara vašem poslužitelju: svaka potreba vodi do funkcije koja je rješava.
+<Settings start="customize" />
 
-- **[Raidovi](/hr/learn/discord-raid), valovi računa koji odjednom upadaju**: [Auto RaidMode](./features/raid-mode.md) blokira ili filtrira dolaske tijekom napada, a [DISCON](./features/discon.md) omogućuje da jednim klikom pojačate cijeli poslužitelj.
-- **[Spam](/hr/learn/spam-discord), reklame, prijevarne poveznice**: [anti-spam](./features/anti-spam.mdx) sankcionira automatski, a [HoneyPot](./features/honeypot.md) hvata spam račune u zamku.
-- **[Botovi](/hr/learn/self-bot) koji masovno ulaze**: [captcha](./features/captcha.md) tjera svaku pridošlicu da dokaže da je čovjek, a [minimalna starost računa](./features/onboarding.md#minage) odbacuje račune stvorene jučer.
-- **Prijevare putem slika** (lažne nagradne igre, phishing): [filtar slika](./features/scam-images.md) ih otkriva i briše.
-- **Rizik od [nukea](/hr/learn/discord-nuke) ili hakirani računi osoblja**: primijenite [načelo najmanjih ovlasti](/hr/learn/least-privilege) i [Authentification Manager](./features/authentication-manager.mdx).
-- **Zajednica koja vam može pomoći u moderiranju**: uključite [prijave](./features/reports.md).
+## <BotIcon name="Search" />Koja konfiguracija za vaš poslužitelj? {#quelle-config}
+
+Čarobnjak `/setup` već pokriva bitno. Za dalje, ili da pripremite instalaciju uz AI, krenite od onoga što vas brine:
+
+| Vaš problem | Što podesiti |
+|---|---|
+| [Raidovi](/learn/discord-raid): valovi računa koji odjednom upadnu | [Auto RaidMode](./features/raid-mode.md) blokira ili filtrira dolaske za vrijeme napada. [DISCON](./features/discon.md) omogućuje da jednim klikom pojačate zaštitu cijelog poslužitelja. |
+| [Spam](/learn/spam-discord), reklame, poveznice za prijevaru | [Anti-spam](./features/anti-spam.mdx) automatski sankcionira. [HoneyPot](./features/honeypot.md) hvata spam račune u zamku. |
+| [Botovi](/learn/self-bot) koji masovno ulaze | [Captcha](./features/captcha.md) traži od svakog pridošlice da dokaže da je čovjek. [Minimalna starost računa](./features/onboarding.md#minage) odbija račune stvorene jučer. |
+| Prijevare u obliku slika (lažne nagradne igre, phishing) | [Filtar slika](./features/scam-images.md) ih otkriva i briše. |
+| Rizik od [nukea](/learn/discord-nuke) ili hakirani računi osoblja | Primijenite [načelo najmanjih ovlasti](/learn/least-privilege) i upotrijebite [Authentication Manager](./features/authentication-manager.mdx). |
+| Zajednica koja vam može pomoći u moderaciji | Uključite [prijave](./features/reports.md). |
 
 Zatim prilagodite [sankcije](./features/sanctions.mdx) (izbacivanje, isključivanje, banovanje, jail) svom poslužitelju.
 
-:::info Problem s konfiguracijom?
-Ako naiđete na problem, pogledajte odjeljak [Neispravnosti](./guides/malfunctions.md) ili se pridružite našem [poslužitelju za podršku](https://raidprotect.bot/discord) kako biste dobili pomoć.
-:::
+Problem s konfiguracijom? Pogledajte [neispravnosti](./guides/malfunctions.md) ili se pridružite našem [poslužitelju podrške](https://raidprotect.bot/discord).
+
+## Često postavljana pitanja {#faq}
+
+### Kako dodati RaidProtect na Discord poslužitelj?
+
+[Pozovite RaidProtect](https://raidprotect.bot/invite) s naše službene stranice, dodijelite mu dopuštenje Administrator, zatim pokrenite `/setup`. Kopije bota kruže pod istim imenom: ne koristite nijednu drugu poveznicu.
+
+### Tko može koristiti /setup i /settings?
+
+Obje su naredbe rezervirane za administratore poslužitelja.
+
+### Zašto RaidProtectu treba dopuštenje Administrator?
+
+Ono mu omogućuje automatsku moderaciju svih vaših kanala. Njegovu ulogu postavite i na razinu administratorskih: Discord mu ne dopušta sankcioniranje člana čija je uloga iznad njegove.
+
+### Kako isključiti funkciju RaidProtecta?
+
+Otvorite `/settings`, idite na karticu funkcije i isključite je. Ponovno pokretanje `/setup` i skidanje oznake sa zaštite nije dovoljno.

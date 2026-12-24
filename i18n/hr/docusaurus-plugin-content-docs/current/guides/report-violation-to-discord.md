@@ -1,35 +1,41 @@
 ---
-title: Prijava kršenja pravila Discordu
-description: "Naišli ste na zlonamjernog korisnika na Discordu? Saznajte kako ga prijaviti Discordu da bude sankcioniran na izvoru."
+title: "Prijava poruke ili računa Discordu"
+sidebar_label: Prijava kršenja pravila Discordu
+description: "Prijavite poruku ili račun Discordu: koja kršenja prijaviti, koje dokaze prikupiti, kako ispuniti obrazac i kakav odgovor očekivati."
 ---
-Naišli ste na zlonamjernog korisnika na Discordu? Prijavite ga kako bi bio sankcioniran.
 
-Na Discordu neki korisnici nemaju uvijek dobre namjere. Ako se ponašaju osobito štetno za zajednicu, preporučuje se **prijaviti ih Discordovu timu Trust & Safety**. Ako se kršenje pravila potvrdi, korisniku prijete sankcije od upozorenja do brisanja računa. 😖 
+Korisnik uznemirava vaše članove, širi nezakonit sadržaj ili objavljuje privatne podatke? Banom štitite svoj poslužitelj, ali njegov račun ostaje aktivan drugdje. Prijavite ga Discordovu timu **Trust & Safety**: ako se kršenje potvrdi, prijete mu upozorenje, pa i brisanje računa.
 
-## 🧐 Koje vrste kršenja treba prijaviti? {#types-of-violations}
+## <BotIcon name="Warning" />Koja kršenja prijaviti? {#types-of-violations}
 
-Naravno, nisu sve vrste kršenja razlog za brisanje računa. Kažnjiva ponašanja opisana su u **Discordovim [Smjernicama zajednice](https://discord.com/guidelines)** (kao i u [Uvjetima korištenja](https://discord.com/terms), ali oni su više pravni žargon nego prave jasne upute). Popis vrsta prijava na stranici za prijave vrlo je dobar sažetak za one koji se nerado upuštaju u čitanje.
+- **Prijavite Discordu:** ponašanja **štetna za zajednicu** (spam, promicanje nezakonitog sadržaja...) i **teška kršenja prema osobi** (doxxing, uznemiravanje).
+- **Riješite bez Discorda:** za manje teška ponašanja **banirajte** korisnika sa svog poslužitelja ili ga [blokirajte](https://support.discordapp.com/hc/hr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) na cijelom Discordu.
+- **Ako niste moderator poslužitelja:** obavijestite i njegov moderatorski tim, koji je dužan djelovati.
 
-Općenito, treba prijaviti ponašanja koja su **štetna za zajednicu** (spam, promicanje nezakonitog sadržaja itd.) ili **teško štete korisniku** (doxxing, uznemiravanje).
+Discordova pravila opisana su u njegovim [Smjernicama zajednice](https://discord.com/guidelines). [Uvjeti korištenja](https://discord.com/terms) pravniji su i teži za čitanje. Za brzi pregled dobar je sažetak popis vrsta prijava u obrascu za prijavu.
 
-Za manje ekstremna ponašanja **dajte prednost banu** (na poslužitelju) ili [blokiranju](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (na cijelom Discordu). Ako niste moderator na poslužitelju na kojem se djela događaju, slobodno ih prijavite moderatorskom timu tog poslužitelja, koji je dužan djelovati.
+## <BotIcon name="Search" />Prikupljanje dokaza {#recover-evidences}
 
-## 🕵️ Prikupljanje dokaza {#recover-evidences}
+Trebate barem jednu **poveznicu poruke**, a po mogućnosti više njih. **Snimke zaslona ne vrijede ništa**: previše ih je lako krivotvoriti.
 
-Za prijavu su Vam potrebni dokazi. Prije svega, imajte na umu da **snimke zaslona ne vrijede ništa**, jer ih je vrlo lako krivotvoriti. Potrebna Vam je obavezno jedna (ili više, još je bolje) poveznica na poruku.
+Na poruci koju želite prijaviti:
 
-**Te je poveznice vrlo lako dobiti**. Na poruci koja odgovara kršenju koje želite prijaviti odaberite desni klik > Kopiraj poveznicu poruke (na računalu) ili dugi dodir > Podijeli > Kopiraj u međuspremnik (na mobitelu). 
+- **Na računalu:** desni klik > „**Kopiraj poveznicu poruke**”.
+- **Na mobitelu:** dugi dodir > „**Podijeli**” > „**Kopiraj u međuspremnik**”.
 
-## 📪 Prijava kršenja timu _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Slanje prijave {#report-to-tns}
 
-Prijava je vrlo jednostavna i traje samo nekoliko minuta. Prije svega otvorite **namjenski obrazac** putem poveznice **https://dis.gd/report**.
+Prijava traje nekoliko minuta:
+
+1. Otvorite Discordov obrazac: **https://dis.gd/report**.
+2. Odaberite vrstu prijave. **Tražene informacije ovise** o vašem izboru.
+3. Zalijepite poveznicu poruke na predviđeno mjesto. Ako imate još poveznica, dodajte ih u opis.
+4. Opišite činjenice što potpunije i pristojno, zatim pošaljite.
 
 ![Snimka zaslona Discordove prijave](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Ovisno o odabranoj vrsti prijave, **tražit će se različite informacije**. Poveznicu poruke prikupljenu u prethodnom koraku unesite na pravo mjesto (a ostale po potrebi u opis). Budite **što iscrpniji** i ne zaboravite osnovna pravila pristojnosti. 😇 
+### Discordov odgovor {#discord-response}
 
-### 📨 Discordov odgovor {#discord-response}
-
-Nekoliko dana nakon prijave, u pravilu za manje od tjedan dana, trebali biste primiti **odgovor e-poštom** od Discorda. Imajte na umu da nećete moći saznati koje su sankcije (ili jesu li uopće) poduzete protiv prijavljenog korisnika. 😒
+Discord vam **odgovara e-poštom** nekoliko dana poslije, u pravilu za manje od tjedan dana. Neće vam reći je li korisnik sankcioniran niti kako.
 
 ![Snimka zaslona Discordova odgovora](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

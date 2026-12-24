@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Ayrıca [döneme ya da türe göre](/docs/features/backup#undo-filters) filtreleyin, örneğin “14/12 18:00” ya da yalnızca roller.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Bir üst kademeye çıkan yaptırımlar",
+      items: [
+        "[Kademeli yaptırım](/docs/features/sanctions#escalation) bir sonraki yaptırımı sizin yerinize uygular. Örnek: 3 uyarıda bir saatlik timeout, 5 uyarıda bir günlük timeout.",
+        "[Her kademeyi](/docs/features/sanctions#escalation-steps) ayarlayın: sayılacak yaptırım, ulaşılacak sayı ve sonrasında ne olacağı. 3 kademe, Premium ile 10.",
+        "Log, ulaşılan kademeyi ve buna yol açan yaptırımları gösterir.",
+        "Bağlantıları engelleyen kural [artık Tenor, Klipy, Giphy ve Imgur GIF'lerine izin veriyor](/docs/features/automod#links-gifs).",
+      ],
+    },
   },
 };
 

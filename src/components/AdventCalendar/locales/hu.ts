@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Szűrhetsz [időszak vagy típus szerint](/docs/features/backup#undo-filters) is, például „2026-12-14 18:00” vagy csak a szerepkörök.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Egyre szigorodó szankciók",
+      items: [
+        "A [szankciók eszkalációja](/docs/features/sanctions#escalation) helyetted alkalmazza a következőt. Példa: 3 figyelmeztetés, egyórás időkorlát, majd 5 figyelmeztetés, egynapos időkorlát.",
+        "Állítsd be [mindegyik fokozatot](/docs/features/sanctions#escalation-steps): a számolt szankciót, az elérendő darabszámot és azt, ami utána történik. 3 fokozat, Prémiummal 10.",
+        "A napló jelzi az elért fokozatot és az odáig vezető szankciókat.",
+        "A hivatkozásokat blokkoló szabály [mostantól átengedi a GIF-eket](/docs/features/automod#links-gifs) a Tenor, Klipy, Giphy és Imgur oldalról.",
+      ],
+    },
   },
 };
 

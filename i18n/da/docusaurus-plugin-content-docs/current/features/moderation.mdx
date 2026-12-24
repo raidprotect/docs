@@ -1,250 +1,268 @@
 ---
-title: Moderering
-description: "RaidProtects modereringskommandoer (ban, kick, mute, jail, warn) og den samlede ModView hjælper dine moderatorer med at styre din Discord-server."
+title: "Moderationskommandoer til Discord: ban, kick, mute"
+sidebar_label: Moderation
+description: "Alle RaidProtects moderationskommandoer til Discord: ban, kick, mute, jail, warn, sletning af beskeder, noter og et fuldt overblik over et medlem."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
 
-{/* <ModerationMockup /> : forældet i 3.5.0 (etiketterne i sanktionsvælgeren og i menuen »Åbn Modview«) */}
-
 import Icon from "@site/src/components/Icon";
 
-For at gøre dine moderatorers arbejde lettere har RaidProtect nogle meget praktiske modereringskommandoer, der lader dig bruge Discords indbyggede funktioner direkte, som **[bandlysning](/da/learn/discord-sanctions)** og **udsmidning** af brugere.
+Et medlem fornærmer, spammer eller omgår jeres regler: moderatorerne skal reagere hurtigt, og hele teamet skal vide, hvad der er gjort. RaidProtects **moderationskommandoer** lader jer advare, gøre tavse, smide ud eller [bandlyse](/learn/discord-sanctions) et medlem på jeres Discord-server. Medlemmet får begrundelsen i en privat besked, og sanktionen gemmes i [sanktionshistorikken](./sanctions.mdx) og i logs.
 
-Ud over disse handlinger sender RaidProtect en privat besked til den sanktionerede bruger for at forklare begrundelsen for sanktionen, og det registreres også i [sanktionshistorikken](./sanctions.mdx) og i serverens logs, så du kan følge op.
+<InBrief>
 
-:::info
-Sanktionskommandoerne (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…) samt `/nick`, `/clear` og `/slowmode` kan [bruges med præfiks](../guides/prefix). `/modview`, `/note`, `/snipe` og `/onduty` kan ikke.
-:::
+- <BotIcon name="Sanctions" />**Hvad den bruges til:** at sanktionere et medlem, se medlemmets profil og rydde en kanal.
+- <BotIcon name="Support" />**Som standard:** den sanktionerede får besked i en privat besked, undtagen med indstillingen `--silent`.
+- <BotIcon name="ModView" />**Start her:** `/modview` åbner et medlems profil med en menu til at sanktionere medlemmet.
 
-:::info
-Alle sanktionskommandoer accepterer indstillingen `[--silent]`, så målet ikke får besked i DM. DM-beskederne (kick, softban, midlertidig ban) indeholder en knap med en invitation til serveren.
+</InBrief>
 
-`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` og `/tempjail` accepterer også `[--delete-invites]`: når sanktionen er anvendt, [sletter RaidProtect de invitationer, som medlemmet har oprettet](./sanctions.mdx#delete-invites). Uden indstillingen afgør serverens indstilling.
-:::
+| I vil… | Kommando |
+|---|---|
+| Se alt, hvad teamet ved om et medlem | `/modview` |
+| Bandlyse, for altid eller for en periode | `/ban` |
+| Slette beskederne fra en hacket konto uden at udelukke den | `/softban` |
+| Smide et medlem ud, som kan komme tilbage | `/kick` |
+| Forhindre et medlem i at skrive | `/mute` |
+| Isolere et medlem i en kanal | `/jail` |
+| Advare et medlem | `/warn` |
+| Efterlade en note til teamet | `/note` |
+| Ændre et kaldenavn | `/nick` |
+| Slette flere beskeder | `/clear` |
+| Sænke tempoet i en kanal | `/slowmode` |
+| Finde en slettet besked igen | `/snipe` |
+| Melde sig tilgængelig | `/onduty` |
 
-## 🔍 Modereringsvisning af et medlem {#modview}
+## <BotIcon name="SupportsCommand" />Fælles indstillinger for kommandoerne {#options}
 
-Kommandoen `/modview` åbner en **samlet modereringsvisning** af et medlem, samlet i ét svar:
+I kommandoerne på denne side er det, der står i parenteser `( )`, obligatorisk, og det, der står i kantede parenteser `[ ]`, er valgfrit.
+
+| Indstilling | Hvad den gør | Kommandoer |
+|---|---|---|
+| `(user)` eller `(member)` | Den berørte person: en omtale eller et [id](../guides/id). | Alle, der retter sig mod en person |
+| `[reason]` | Begrundelsen for sanktionen. | Alle sanktioner |
+| `[--silent]` | Sender ingen privat besked til den berørte person. | Alle sanktioner |
+| `[--delete-invites]` | [Sletter de invitationer, medlemmet har oprettet](./sanctions.mdx#delete-invites), når sanktionen er givet. Uden indstillingen afgør serverens indstilling. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` og `/tempjail` |
+
+Efter en udsmidning, et softban eller en midlertidig bandlysning indeholder den private besked en knap med en invitation til at komme tilbage til serveren.
+
+Sanktionskommandoerne (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…) samt `/nick`, `/clear` og `/slowmode` kan også [bruges med præfiks](../guides/prefix). Det kan `/modview`, `/note`, `/snipe` og `/onduty` ikke.
+
+## <BotIcon name="ModView" />Se et medlems profil med ModView {#modview}
+
+Før du sanktionerer, så se, hvad teamet allerede ved om medlemmet. `/modview` samler det hele i ét svar.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Her finder du:
 
 - medlemmets **seneste sanktioner** med knappen »**Se alle sanktioner**«;
-- medlemmets interne **modereringsnote**, som kan redigeres med »**Rediger**« (se [`/note`](#note));
-- medlemmets **seneste slettede besked** med linket »**Se alle slettede beskeder (1 t)**« (se [`/snipe`](#snipe));
-- medlemmets **tilknyttede konti**, hvis din server har adgang til [alternative konti](./alt-accounts.md), med knappen »**Administrer**« til de moderatorer, der kan bandlyse;
+- den interne **moderationsnote**, som kan redigeres med »**Rediger**« (se [`/note`](#note));
+- den **seneste slettede besked** med linket »**Se alle slettede beskeder (1 t)**« (se [`/snipe`](#snipe));
+- de **tilknyttede konti**, hvis jeres server har adgang til [dobbeltkonti](./alt-accounts.md), med knappen »**Administrer**« til moderatorer, der kan bandlyse;
 - vælgeren »**Sanktioner brugeren**«, så du kan handle med det samme.
 
-Brug kommandoen: ```/modview (user) [public]```
+Profilen kan også åbnes med et højreklik på en profil: **Apps** → **Åbn Modview**.
 
-Erstat `(user)` med den ønskede omtale eller det ønskede id.
+### Del profilen med teamet {#modview-public}
 
-Med indstillingen `[public]` eller knappen »**Gør offentlig**« under kortet [udgiver du kortet i kanalen](./sanctions.mdx#public), så hele teamet kan se det. Det udgives i sin helhed: intern note, tilknyttede konti og seneste slettede besked inkluderet. Knappen åbner først et bekræftelsesvindue og sletter derefter din private kopi.
+Med indstillingen `[public]` eller knappen »**Gør offentlig**« under profilen [deler I profilen i kanalen](./sanctions.mdx#public), så hele teamet kan se den. Knappen åbner først et bekræftelsesvindue og sletter derefter din private kopi.
 
-På det udgivne kort kan knapperne »**Se alle sanktioner**« og »**Note**« også bruges af medlemmer, der kan køre `/sanctions` eller `/note`.
+Profilen deles komplet: intern note, tilknyttede konti og seneste slettede besked er med. Knapperne »**Se alle sanktioner**« og »**Note**« kan også åbnes af medlemmer, der må bruge `/sanctions` eller `/note`.
 
-:::tip
-Kommandoen kan også nås via kontekstmenuen: højreklik på en profil → **Apps** → **Åbn Modview**.
-:::
+## <BotIcon name="Sanctions" />Sanktionér med et højreklik {#context-menu}
 
-## 🖱️ Giv en sanktion via kontekstmenuen {#context-menu}
+Du kan sanktionere et medlem uden at skrive en kommando: højreklik på profilen, og vælg **Apps** → **Giv sanktion**. Et vindue åbnes:
 
-Ud over slash-kommandoerne kan du give et medlem en sanktion direkte fra medlemmets profil med et højreklik: **Apps** → **Giv sanktion**.
-
-Der åbner så et vindue, hvor du kan angive:
-- **Sanktionstype**: den type sanktion, der skal anvendes (obligatorisk).
-- **Varighed**: en varighed for en bandlysning, en timeout eller et jail (valgfri, f.eks. `1d 2h 30m`).
+- **Sanktionstype**: den sanktion, der skal gives (obligatorisk).
+- **Varighed**: for en bandlysning, en timeout eller et jail (valgfrit, for eksempel `1d 2h 30m`).
 - **Begrundelse**: sanktionens årsag.
-- **Indstillinger**: »**Gør sanktionen lydløs**« sender ikke en privat besked til den sanktionerede. »**Slet vedkommendes invitationer**« sletter de invitationer, som medlemmet har oprettet, ved en bandlysning, en softban, en udsmidning eller et jail; hvis feltet er tomt, afgør [serverens indstilling](./sanctions.mdx#delete-invites).
+- **Indstillinger**:
+  - »**Gør sanktionen lydløs**« sender ingen privat besked til den sanktionerede.
+  - »**Slet vedkommendes invitationer**« sletter de invitationer, medlemmet har oprettet, ved en bandlysning, et softban, en udsmidning eller et jail. Er feltet tomt, afgør [serverens indstilling](./sanctions.mdx#delete-invites).
 
 De tilbudte typer afhænger af dine tilladelser til hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inklusive indstillingerne under Discords Integrationer. Jail vises kun, hvis en [Jail-rolle](./sanctions.mdx#jail) er indstillet. På en bot tilbydes kun bandlysning, softban, udsmidning og timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Bandlys en bruger {#ban}
 
-Kommandoen `/ban` lader dig nægte en bruger adgang til din server, permanent eller i en bestemt periode.
+`/ban` forbyder en bruger adgang til jeres server, for altid eller for en bestemt periode.
 
-Brug kommandoen: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Erstat `(user)` med den ønskede omtale eller det ønskede id og `[reason]` med sanktionens begrundelse.
-
-- `[duration]`: hvis den angives, bliver bandlysningen midlertidig (som med [`/tempban`](#tempban)).
-- `[--delete-messages]`: hvor lang en del af beskedhistorikken der skal slettes (for eksempel `1h`, `1d`, `7d`). Discord begrænser sletningen til højst 7 dage. Uden denne indstilling gælder værdien for [sletning af beskeder ved bandlysning](./sanctions.mdx#ban-delete).
-- `[--delete-invites]`: slet de invitationer, som medlemmet har oprettet, når sanktionen er anvendt (se [Det sanktionerede medlems invitationer](./sanctions.mdx#delete-invites)).
-- `[--silent]`: send ikke en DM til målet.
+- `[duration]`: hvis du angiver den, bliver bandlysningen midlertidig, som med [`/tempban`](#tempban).
+- `[--delete-messages]`: sletter medlemmets seneste beskeder over den valgte periode (for eksempel `1h`, `1d`, `7d`). Discord begrænser sletningen til 7 dage. Uden indstillingen gælder indstillingen [Beskeder slettet ved bandlysning](./sanctions.mdx#ban-delete).
 
 :::tip
-Du kan bandlyse en bruger ud fra vedkommendes [Discord-id](../guides/id), selv om brugeren ikke er online eller ikke er på din server.
+Du kan bandlyse en bruger ud fra vedkommendes [Discord-id](../guides/id), også selvom brugeren ikke er online eller på jeres server.
 :::
 
-### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Bandlys en bruger midlertidigt {#tempban}
+### Bandlys en bruger midlertidigt {#tempban}
 
-Kommandoen `/tempban` lader dig midlertidigt nægte en bruger adgang til din server.
+`/tempban` forbyder en bruger adgang til jeres server i den angivne `(duration)`.
 
-Brug kommandoen: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Erstat `(user)` med den ønskede omtale eller det ønskede id, `(duration)` med bandlysningens varighed og `[reason]` med sanktionens begrundelse. Parameteren `[--delete-messages]` lader dig slette medlemmets beskedhistorik (op til 7 dage).
+`[--delete-messages]` sletter også medlemmets seneste beskeder, op til 7 dage.
 
-### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Softban en bruger {#softban}
+### Softban en bruger {#softban}
 
-Kommandoen `/softban` bandlyser og ophæver straks bandlysningen af et medlem. Det gør det muligt at **slette medlemmets beskedhistorik** uden at udelukke medlemmet permanent fra serveren: medlemmet kan komme tilbage med en ny invitation.
+`/softban` bandlyser og ophæver straks bandlysningen af et medlem. Det **sletter medlemmets beskedhistorik** uden at udelukke vedkommende for altid: medlemmet kan komme tilbage med en ny invitation.
 
-Brug kommandoen: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med sanktionens begrundelse. Parameteren `[--delete-messages]` lader dig vælge, hvor mange beskeder der skal slettes.
+`[--delete-messages]` vælger, hvor lang en periode af beskeder der slettes.
 
 :::tip
-Softban er særligt velegnet til **hackede konti**: man rydder op i spammen og frigiver kontoen uden at udelukke medlemmet permanent, når medlemmet har fået sikret sin konto.
+Softban passer godt til **hackede konti**: det sletter den spam, kontoen har sendt, og medlemmet kan komme tilbage, når kontoen er sikret igen.
 :::
 
-### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Ophæv bandlysningen af en bruger {#unban}
+### Ophæv en bandlysning {#unban}
 
-Kommandoen `/unban` lader dig fjerne bandlysningen af en bruger, der tidligere er blevet bandlyst, så brugeren igen kan komme ind på din server.
+`/unban` fjerner en brugers bandlysning, så brugeren kan deltage på jeres server igen.
 
-Brug kommandoen: ```/unban (user) [--silent] [reason]```
+<Command name="/unban (user) [--silent] [reason]" />
 
-Erstat `(user)` med det ønskede id og `[reason]` med begrundelsen for ophævelsen af bandlysningen.
+Erstat `(user)` med brugerens [id](../guides/id).
 
 ## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Smid en bruger ud {#kick}
 
-Kommandoen `/kick` lader dig smide et medlem ud af din server uden at bandlyse medlemmet. Brugeren kan komme ind på serveren igen, hvis brugeren har en gyldig invitation.
+`/kick` smider et medlem ud af jeres server uden at bandlyse. Medlemmet kan komme tilbage med en gyldig invitation.
 
-Brug kommandoen: ```/kick (member) [--delete-invites] [--silent] [reason]```
-
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med sanktionens begrundelse.
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Giv en bruger timeout (eller mute) {#timeout}
 
-Kommandoen `/mute` lader dig midlertidigt begrænse et medlems mulighed for at interagere på serveren. I denne periode kan medlemmet ikke sende beskeder, reagere, deltage i talekanaler eller sende private beskeder til andre medlemmer.
+`/mute` forhindrer et medlem i at interagere på serveren i en periode. Medlemmet kan ikke sende beskeder, reagere, deltage i en talekanal eller sende private beskeder til andre medlemmer.
 
-Brug kommandoen: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
 
-Erstat `(member)` med den ønskede omtale eller det ønskede id, `(duration)` med mutens varighed (f.eks. `10m`, `1h`, `1d`) og `[reason]` med sanktionens begrundelse.
+Erstat `(duration)` med mutens varighed, for eksempel `10m`, `1h` eller `1d`.
 
-:::tip
-Indstillingen `[--force-timeout]` (alias `ft` med præfiks) lader dig tilsidesætte tærskelreglen og gennemtvinge brugen af Discords timeout, selv om en Mute-rolle er indstillet. Varigheden må så ikke overstige 28 dage.
+### Discord-timeout eller Mute-rolle? {#mute-type}
 
-Du kan indstille en [Mute-rolle](./sanctions.mdx#mute) og en [mute-tærskel](./sanctions.mdx#mute-threshold) i `/settings`, under fanen »**Moderering**«, »**Sanktioner**«, linjen »**Mute**«. Over den fastsatte tærskel anvender botten automatisk Mute-rollen i stedet for Discords timeout, så varigheder på over 28 dage er mulige.
-:::
+Discords timeout kan ikke vare mere end 28 dage. For at gå længere skal du indstille en [Mute-rolle](./sanctions.mdx#mute) og en [mutegrænse](./sanctions.mdx#mute-threshold):
 
-### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Ophæv en brugers timeout {#untimeout}
+<SettingsPath to={['Moderering', 'Sanktioner', 'Mute']} />
 
-Kommandoen `/unmute` lader dig straks fjerne begrænsningerne for et medlem i timeout, så medlemmet igen kan interagere fuldt ud på serveren.
+Over grænsen giver botten automatisk Mute-rollen i stedet for Discords timeout.
 
-Brug kommandoen: ```/unmute (member) [--silent] [reason]```
+Indstillingen `[--force-timeout]` (alias `ft` med præfiks) ignorerer grænsen og gennemtvinger Discords timeout, også selvom en Mute-rolle er indstillet. Varigheden kan så ikke overstige 28 dage.
 
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med begrundelsen for fjernelsen af timeout.
+### Ophæv en brugers udelukkelse {#untimeout}
+
+`/unmute` fjerner straks begrænsningerne for et medlem i timeout eller mute. Medlemmet får igen alle sine muligheder for at interagere på serveren.
+
+<Command name="/unmute (member) [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Sæt en bruger i jail {#jail}
 
-Kommandoen `/jail` lader dig isolere et medlem ved at give medlemmet en begrænsende rolle. Formålet med Jail er at tilbyde et alternativ til ban: medlemmet beholder en meget begrænset adgang til serveren i stedet for at være helt udelukket.
+`/jail` isolerer et medlem ved at give vedkommende en begrænsende rolle. Det er et alternativ til bandlysning: medlemmet beholder en meget begrænset adgang til serveren i stedet for at blive udelukket helt. Medlemmet afbrydes også fra sin talekanal.
 
-Brug kommandoen: ```/jail (member) [--delete-invites] [--silent] [reason]```
-
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med sanktionens begrundelse.
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
 
 :::warning
-[Jail-rollen](./sanctions.mdx#jail) skal indstilles via `/settings`, før du kan bruge denne kommando. De automatiske moduler falder derimod tilbage på en timeout, når ingen Jail-rolle er indstillet. Et medlem i jail afbrydes også fra sin talekanal.
+Indstil [Jail-rollen](./sanctions.mdx#jail) i `/settings`, før du bruger kommandoen. De automatiske moduler giver derimod en timeout, når ingen Jail-rolle er indstillet.
 :::
 
-### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Sæt en bruger i jail midlertidigt {#tempjail}
+### Sæt en bruger midlertidigt i jail {#tempjail}
 
-Kommandoen `/tempjail` lader dig sætte et medlem i jail midlertidigt i en fastsat periode.
+`/tempjail` sætter et medlem i jail i den angivne `(duration)`.
 
-Brug kommandoen: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
 
-Erstat `(member)` med den ønskede omtale eller det ønskede id, `(duration)` med jailopholdets varighed og `[reason]` med sanktionens begrundelse.
+### Løslad en bruger {#unjail}
 
-### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Løslad en bruger {#unjail}
+`/unjail` fjerner Jail-rollen fra et medlem, som igen får normal adgang til serveren.
 
-Kommandoen `/unjail` lader dig fjerne Jail-rollen fra et medlem, så medlemmet får sin normale adgang til serveren igen.
+<Command name="/unjail (member) [--silent] [reason]" />
 
-Brug kommandoen: ```/unjail (member) [--silent] [reason]```
-
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med begrundelsen for løsladelsen.
-
-Et medlem i karantæne (minimumsalder for konto, Discord-karantæne) er ikke i jail: `/unjail` afviser det og viser, hvordan karantænen ophæves.
+Et medlem i karantæne (kontoens minimumsalder, Discords karantæne) er ikke i jail: `/unjail` afviser det og forklarer, hvordan karantænen ophæves.
 
 ## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Advar en bruger {#warn}
 
-Kommandoen `/warn` lader dig give et medlem en formel advarsel via en privat besked sendt gennem botten.
+`/warn` advarer formelt et medlem med en privat besked sendt af botten.
 
-Brug kommandoen: ```/warn (member) [--silent] [reason]```
+<Command name="/warn (member) [--silent] [reason]" />
 
-Erstat `(member)` med den ønskede omtale eller det ønskede id og `[reason]` med begrundelsen for advarslen.
+Hvis en tungere sanktion automatisk skal gives efter flere advarsler, så aktivér [eskalering af sanktioner](./sanctions.mdx#escalation).
 
-## 📝 Modereringsnote {#note}
+## <BotIcon name="Custom" />Moderationsnote {#note}
 
-Kommandoen `/note` lader dig tilføje eller redigere et medlems **interne modereringsnote** uden at skulle gå via [`/modview`](#modview). Noten er kun synlig for moderatorer.
+`/note` tilføjer eller ændrer et medlems **interne moderationsnote** uden at gå via [`/modview`](#modview). Kun moderatorer kan se den.
 
-Brug kommandoen: ```/note (user)```
+<Command name="/note (user)" />
 
-Erstat `(user)` med den ønskede omtale eller det ønskede id. Der åbner et vindue, hvor du kan skrive eller redigere noten, på op til 300 tegn. Tilføjelse, redigering og sletning af en note registreres i [modereringslogs](#logs).
+Et vindue åbnes, hvor du skriver noten på op til 300 tegn. Tilføjelse, ændring og sletning af en note gemmes i [moderationslogs](#logs).
 
-## 🏷️ Skift et medlems kaldenavn {#nick}
+## <BotIcon name="ID" />Ændre et medlems kaldenavn {#nick}
 
-Kommandoen `/nick` lader dig ændre et medlems kaldenavn på serveren eller nulstille det.
+`/nick` ændrer et medlems kaldenavn på serveren eller nulstiller det.
 
-Brug kommandoen: ```/nick (user) [pseudo]```
+<Command name="/nick (user) [pseudo]" />
 
-Erstat `(user)` med den ønskede omtale eller det ønskede id. Parameteren `[pseudo]` er det nye kaldenavn, der skal anvendes (højst 32 tegn). Hvis den udelades, nulstilles medlemmets kaldenavn.
+`[pseudo]` er det nye kaldenavn på højst 32 tegn. Uden det nulstilles medlemmets kaldenavn.
 
-:::info
-Kommandoen kræver Discord-tilladelsen **Administrer kaldenavne** og kan også nås via aliasserne `nickname`, `rename` og `setnick` som [præfikskommando](../guides/prefix). Ændringerne registreres i serverens logs.
-:::
+Ændringerne gemmes i serverens logs. Som [kommando med præfiks](../guides/prefix) virker aliasserne `nickname`, `rename` og `setnick` også.
 
-## 🧹 Slet en gruppe beskeder {#clear}
+## <BotIcon name="Trash" />Slet en gruppe beskeder {#clear}
 
-Kommandoen `/clear` lader dig hurtigt slette et bestemt antal beskeder i en tekstkanal. Du kan angive en bruger for kun at slette vedkommendes beskeder.
+`/clear` sletter flere beskeder i en tekstkanal på én gang.
 
-Brug kommandoen: ```/clear (amount) [user]```
+<Command name="/clear (amount) [user]" />
 
-Erstat `(amount)` med det antal beskeder, du vil slette (fra 2 til 100). Tilføj `[user]` med omtalen eller id'et for kun at ramme vedkommendes beskeder i kanalen. Med præfiks svarer kommandoen også på aliasset `clean`.
+- `(amount)`: antallet af beskeder, der skal slettes, fra 2 til 100.
+- `[user]`: for kun at slette den persons beskeder i kanalen.
 
-## 🕒 Aktivér langsom tilstand i en kanal {#slowmode}
+Med præfiks svarer kommandoen også til aliasset `clean`.
 
-Kommandoen `/slowmode` lader dig aktivere eller ændre en kanals langsomme tilstand for at begrænse, hvor ofte brugerne kan sende beskeder.
+## <BotIcon name="Time" />Aktivér slowmode i en kanal {#slowmode}
 
-Brug kommandoen: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+`/slowmode` aktiverer eller ændrer en kanals langsomme tilstand: hvert medlem skal vente et stykke tid mellem to beskeder.
 
-- Erstat `(delay)` med den ønskede tid mellem hver besked (f.eks. `5s`, `1m`, `10m`, `1h`, op til 6 timer; `0` for at deaktivere).
-- Tilføj `[duration]` for automatisk at deaktivere den langsomme tilstand efter denne varighed (f.eks. `30m`, `2h`).
-- Tilføj `[channel]`, hvis du vil anvende den langsomme tilstand på en anden kanal end den, hvor du skriver kommandoen.
-- Tilføj `--silent` for ikke at annoncere noget i kanalen.
-- Tilføj `[reason]` for at angive begrundelsen, som registreres i serverens logs.
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
 
-## 🕵️ Hent en slettet besked {#snipe}
+- `(delay)`: ventetiden mellem to beskeder, for eksempel `5s`, `1m`, `10m` eller `1h`, op til 6 timer. `0` deaktiverer slowmode.
+- `[duration]`: deaktiverer automatisk slowmode efter denne periode, for eksempel `30m` eller `2h`.
+- `[channel]`: anvender slowmode på en anden kanal end den, hvor du skriver kommandoen.
+- `[reason]`: begrundelsen, som gemmes i serverens logs.
+- `[--silent]`: annoncerer intet i kanalen.
 
-Kommandoen `/snipe` viser en kanals **slettede beskeder**, side for side, fra den nyeste til den ældste. Den går så langt tilbage som [beskederne i hukommelsen](./logs.md#cache): **30 minutter** i den gratis version, **24 timer** med [Premium](/da/premium). Snipe-delen af `/modview` følger samme tidsrum.
+## <BotIcon name="Search" />Find en slettet besked igen {#snipe}
 
-Brug kommandoen: ```/snipe [user] [--channel=#channel]```
+`/snipe` viser en kanals **slettede beskeder** side for side, fra den nyeste til den ældste.
 
-- Uden argument: viser den aktuelle kanals slettede beskeder.
-- Med `[user]`: viser kun den pågældende brugers slettede beskeder.
-- Med `[--channel]`: søger i en anden kanal end den, hvor du skriver kommandoen.
+<Command name="/snipe [user] [--channel=#channel]" />
 
-Fra svaret kan du **sanktionere afsenderen** af en besked. Svaret er kun synligt for dig.
+- **Uden indstilling**: de slettede beskeder i den kanal, du er i.
+- **`[user]`**: kun den persons slettede beskeder.
+- **`[--channel]`**: søger i en anden kanal end den, hvor du skriver kommandoen.
 
-:::warning
-`/snipe` kan kun se de beskeder, som RaidProtect har i hukommelsen, i 30 minutter (24 timer med [Premium](/da/premium)). De gemmes kun, hvis »**Caching af beskeder**« er aktiveret (`/settings`, fanen »**Værktøjer**«, deaktiveret som standard), eller hvis [anti-spam](./anti-spam.mdx) eller [anmeldelser](./reports.md) er aktive, hvilket aktiverer den automatisk: hvis du bruger `/snipe` på det tidspunkt, gemmes indstillingen, og den forbliver aktiv, selv om anti-spam og anmeldelser slås fra senere. Ellers oplyser kommandoen, at beskedcachen er deaktiveret, og foreslår en administrator at aktivere den (eller et medlem, der har lov til at bruge `/settings`, når Integrationernes tilladelser er anvendt).
-:::
+Fra svaret, som kun du kan se, kan du **sanktionere forfatteren** af en besked.
 
-Sådan aktiverer du caching af beskeder:
+### Aktivér caching af beskeder {#snipe-cache}
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Værktøjer**«.
-3. Klik på »**Aktivér**« ud for »**Caching af beskeder**«.
+`/snipe` kan kun se de [beskeder, RaidProtect har i hukommelsen](./logs.md#cache): i **30 minutter** eller **24 timer** <PremiumTag />. Snipe-delen af `/modview` følger samme varighed. Beskederne gemmes aldrig i databasen, og kommandoen `/privacy` viser, hvad RaidProtect gemmer om jeres server.
 
-:::info
-Disse beskeder bliver i hukommelsen i 30 minutter (24 timer med [Premium](/da/premium)) og skrives aldrig i databasen. Kommandoen `/privacy` viser, hvad RaidProtect gemmer om din server.
-:::
+For at beholde dem skal du aktivere caching, som er slået fra som standard:
 
-## 🟢 Rolle for tjeneste {#onduty}
+<SettingsPath to={['Værktøjer', 'Caching af beskeder']} />
 
-**Rollen for tjeneste** lader dine moderatorer vise, at de er tilgængelige: med kommandoen `/onduty` melder hver især sig på eller af vagt, og vi tilføjer eller fjerner den indstillede rolle.
+Klik på »**Aktivér**« ved siden af indstillingen. Hvis [anti-spam](./anti-spam.mdx) eller [anmeldelser](./reports.md) er aktive, virker den allerede af sig selv: bruger du `/snipe` på det tidspunkt, gemmes indstillingen, og den forbliver aktiv, selv hvis anti-spam og anmeldelser slås fra senere.
 
-Brug kommandoen: ```/onduty```
+Når cachen er deaktiveret, siger `/snipe` det og foreslår at aktivere den for en administrator eller et medlem, der må bruge `/settings`, når Integrationernes tilladelser er anvendt.
 
-Svaret er kun synligt for dig. Den samme virkning findes med knappen »**På vagt**« i et [staffpanel (`/display staff`)](./display.mdx#staff).
+## <BotIcon name="Success" />Rolle for tjeneste {#onduty}
+
+**Rollen for tjeneste** lader jeres moderatorer melde, at de er tilgængelige. Med `/onduty` går hver enkelt i eller ud af tjeneste, og vi tilføjer eller fjerner den indstillede rolle.
+
+<Command name="/onduty" />
+
+Svaret er kun synligt for dig. Knappen »**I tjeneste**« i et [staff-panel (`/display staff`)](./display.mdx#staff) gør det samme.
 
 ### Indstil rollen for tjeneste {#onduty-config}
 
@@ -255,35 +273,64 @@ Svaret er kun synligt for dig. Den samme virkning findes med knappen »**På vag
 
 <Settings start="onduty" />
 
+RaidProtect skal have tilladelsen **Administrer roller** med en rolle placeret over rollen for tjeneste og kunne ændre denne rolle.
+
 :::warning
-Rollen for tjeneste tager dine moderatorer selv: den må ikke have nogen følsomme tilladelser. Vi afviser en rolle, der har Administrator, Administrer server, Administrer roller, Administrer kanaler, Administrer webhooks, Administrer beskeder, Administrer tråde, Administrer udtryk, Administrer begivenheder, Smid medlemmer ud eller Bandlys medlemmer. RaidProtect skal også have tilladelsen **Administrer roller** med en rolle, der er placeret over rollen for tjeneste. Under fejlen fjerner knappen »**Fjern disse tilladelser**« dem fra rollen i dit sted: det kræver tilladelsen **Administrer roller** og en rolle, der er højere end denne, og du kan ikke fjerne en tilladelse, som du ikke selv har. RaidProtect skal også kunne ændre denne rolle.
+Jeres moderatorer tager denne rolle selv: den må ikke have nogen følsomme tilladelser. Vi afviser en rolle, der har Administrator, Administrer server, Administrer roller, Administrer kanaler, Administrer webhooks, Administrer beskeder, Administrer tråde, Administrer udtryk, Administrer begivenheder, Smid medlemmer ud eller Bandlys medlemmer.
+
+Under fejlen fjerner knappen »**Fjern disse tilladelser**« dem fra rollen for dig. Det kræver tilladelsen **Administrer roller** og en rolle, der er højere end denne, og du kan ikke fjerne en tilladelse, du ikke selv har.
 :::
 
-## 📋 Modereringslogs {#logs}
+## <BotIcon name="Logs" />Moderationslogs {#logs}
 
-Som standard sendes modereringslogs til RaidProtects generelle logkanal. Du kan indstille en dedikeret logkanal for at holde modereringshandlingerne adskilt fra de øvrige logs.
+Som standard går moderationslogs til RaidProtects generelle logkanal. I kan give dem en egen kanal for at adskille dem fra de andre logs.
 
-1. Brug [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Værktøjer**«.
-3. Klik på »**Indstil**« ud for »**RaidProtect-logs**«.
-4. I vælgeren »**Moderering**« vælger du den kanal, hvor modereringslogs skal sendes, eller bruger knappen »**Opret en til mig**«.
+<SettingsPath to={['Værktøjer', 'RaidProtect-logs', 'Moderering']} />
+
+Vælg kanalen i vælgeren »**Moderering**«, eller brug knappen »**Opret en til mig**«.
 
 <Settings start="logs" />
 
-Skærmen »**RaidProtect-logs**« samler tre kanaler: »**Generelt**«, »**Moderering**« og »**Captcha**«. En kanal »**Moderering**« eller »**Captcha**«, der er tom, sender sine logs til den generelle kanal. Kontakten »**Passive moderationslogs**« vælger, om RaidProtect også logger handlinger, der udføres uden om botten. Kanaler, roller, medlemmer, beskeder og tale har deres egne [serverlogs](./logs.md), der indstilles under fanen »**Moderering**«.
+Skærmen »**RaidProtect-logs**« samler tre kanaler: »**Generelt**«, »**Moderering**« og »**Captcha**«. Er kanalen »**Moderering**« eller »**Captcha**« tom, sendes logs til den generelle kanal. Kontakten »**Passive moderationslogs**« vælger, om RaidProtect også logger handlinger, der er udført uden om botten.
 
-Hver indstilling, der ændres fra `/settings`, efterlader også et spor i logkanalen »**Generelt**«: »@mod ændrede **Modul › Indstilling**: før → efter.« Det dækker blandt andet captcha, anti-spam, anti-raid, ScamLens og billedlisterne, Andre servere, HoneyPot, forebyggende langsom tilstand, minimumsalder, sanktioner, alternative konti, gennemsigtighedsresuméer, tidszone og caching af beskeder. En indstilling, som RaidProtect slår fra automatisk, noteres som »automatisk«. Der skrives intet, hvis værdien ikke ændres.
+Kanaler, roller, medlemmer, beskeder og tale har deres egne [serverlogs](./logs.md), som indstilles under fanen »**Moderering**«.
+
+### Følg ændringer af indstillinger {#settings-logs}
+
+Hver indstilling, der ændres fra `/settings`, efterlader også et spor i logkanalen »**Generelt**«: « @modo har ændret **Modul › Indstilling**: før → efter. » En indstilling, som RaidProtect selv har slået fra, er noteret som « automatisk ». Der skrives ikke noget, hvis værdien ikke ændres.
+
+Det dækker blandt andet captcha, anti-spam, anti-raid, ScamLens og billedlisterne, Andre servere, HoneyPot, forebyggende slowmode, minimumsalder, sanktioner, dobbeltkonti, transparensoversigter, tidszone og caching af beskeder.
 
 ## Ofte stillede spørgsmål {#faq}
 
-### Hvorfor finder /snipe ingen besked?
+### Hvad er forskellen på et ban, et kick og et mute på Discord?
 
-RaidProtect gemmer kun beskeder i hukommelsen, hvis caching af beskeder er aktiveret under fanen »**Værktøjer**« i `/settings`, eller hvis anti-spam eller anmeldelser er aktive. Kun beskeder fra de seneste 30 minutter er tilgængelige, 24 timer med [Premium](/da/premium).
+Et **ban** forbyder adgang til serveren, for altid eller for en bestemt periode. Et **kick** smider medlemmet ud, og medlemmet kan komme tilbage med en gyldig invitation. Et **mute** lader medlemmet blive på serveren, men forhindrer vedkommende i at skrive, reagere og deltage i talekanaler i en periode.
+
+### Hvordan bandlyser man nogen midlertidigt på Discord?
+
+Brug `/tempban` med personen og varigheden, for eksempel `1d` for en dag, eller tilføj en varighed til `/ban`. Den private besked til medlemmet indeholder en knap med en invitation til at komme tilbage.
+
+### Hvordan sletter man flere beskeder på én gang på Discord?
+
+Med `/clear` efterfulgt af antallet af beskeder, der skal slettes, fra 2 til 100. Tilføj en bruger for kun at slette vedkommendes beskeder i kanalen.
+
+### Hvordan ser man en slettet besked på Discord?
+
+Kør [`/snipe`](#snipe) i den pågældende kanal. Beskeden skal være gemt i hukommelsen af RaidProtect, før den blev slettet: aktivér derfor [caching af beskeder](#snipe-cache).
+
+### Er RaidProtects moderationskommandoer gratis?
+
+Ja. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` og de andre kommandoer på denne side er gratis. Med [Premium](/premium) rækker `/snipe` op til 24 timer tilbage i stedet for 30 minutter, og et sanktioneret medlems invitationer kan slettes automatisk.
+
+### Hvorfor finder /snipe ingen beskeder?
+
+RaidProtect gemmer kun beskeder i hukommelsen, hvis caching af beskeder er aktiveret under fanen »**Værktøjer**« i `/settings`, eller hvis anti-spam eller anmeldelser er aktive. Kun beskeder fra de seneste 30 minutter er tilgængelige, 24 timer med [Premium](/premium).
 
 ### Hvilken tilladelse skal man have for at bruge /onduty?
 
 Som standard tilladelsen **Administrer beskeder**. Du kan justere den i Discords Integrationer. En administrator skal først indstille rollen for tjeneste under fanen »**Værktøjer**« i `/settings`.
 
-### Kan jeg bandlyse en bruger, der ikke er på min server?
+### Kan jeg bandlyse en bruger, som ikke er på min server?
 
 Ja, med `/ban` og brugerens [Discord-id](../guides/id).

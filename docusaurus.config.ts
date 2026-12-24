@@ -1,6 +1,9 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import remarkCommands from './plugins/remark-commands/index.js';
+import remarkFaqSchema from './plugins/remark-faq-schema/index.js';
+import remarkTocIcons from './plugins/remark-toc-icons/index.js';
 import type {PluginOptions as SearchOptions} from 'docusaurus-plugin-enhanced-local-search';
 
 const defaultLocale = 'fr'
@@ -690,6 +693,7 @@ export default async function createConfigAsync() {
                     docs: {
                         routeBasePath: '/docs',
                         sidebarPath: './sidebars.ts',
+                        remarkPlugins: [remarkTocIcons, remarkFaqSchema, remarkCommands],
                         editUrl: 'https://github.com/raidprotect/docs/tree/master/',
                         admonitions: {
                             keywords: ['note', 'tip', 'info', 'warning', 'danger'],

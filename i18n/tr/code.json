@@ -9220,7 +9220,7 @@
     "message": "Bahsedilecek rol"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "İzin verilen alan adlarınız dışında bağlantı içeren mesajları engeller. Seçicideki bir GIF de bağlantı sayılır: GIF'lerin geçmesi için `tenor.com` alan adına izin verin."
+    "message": "İzin verilen alan adlarınız ve işaretli GIF siteleri dışında bağlantı içeren mesajları engeller."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord, izin verilen alan adlarınız dışında bağlantı içeren her mesajı reddeder. Bu, mesajların “Bağlantılar” kuralıdır."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 hafta"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 hafta"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 hafta"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 ay"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 ay"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 ay"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 ay"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 yıl"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 saat"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 gün"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 kademe"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderasyon politikaları"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Bir üyenin yaptırımları biriktiğinde RaidProtect ne yapar."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Kademeli yaptırım"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Ekibin, RaidProtect'in ve AutoMod'un yaptırımları sayılır. Bir kademenin uyguladıkları sayılmaz."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Sayım süresi"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Bu süre geçince yaptırım artık sayılmaz. Kaldırılan yaptırımlar da sayılmaz."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Kademeler"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Bir kademe yalnızca bir kez uygulanır: üye o kademenin ayarlı yaptırım sayısına ulaştığında. Sonrasında sıra bir sonraki kademededir."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtect'in önerdiği kademeler: düzenleyin veya kaldırın. Kademeli yaptırım kapalıyken hiçbiri uygulanmaz."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Kademe ekle"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Bir kademeyi düzenle veya kaldır"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Bir üye sayım süresi içinde bu sayıda yaptırıma ulaştığında RaidProtect ona bu kademenin yaptırımını yalnızca bir kez uygular. Birden fazla kademeye aynı anda ulaşılırsa yalnızca en ağır olan uygulanır."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Sayılacak yaptırım türü: ekibin, RaidProtect'in veya AutoMod'un verdiği."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Kademeye ulaşmak için üyenin alması gereken yaptırım sayısı."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Kademeye ulaşıldığında RaidProtect'in uyguladığı yaptırım ve varsa süresi."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Yalnızca bu süre içinde alınan yaptırımlar sayılır."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Sunucununki (1 ay)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "1 saat süreye kadar. Daha uzun bir timeout, mute sayılır."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Ve 1 saat üzerindeki, Mute rolüyle verilen timeout'lar."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Kaydet"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Kademeyi düzenle"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sayılan yaptırım"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Yaptırım sayısı"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Uygulanan yaptırım"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Yaptırım süresi"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Kaldır"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "1 saat üzerinde Mute rolüyle verilir"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "İzin verilen GIF ve görsel siteleri"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discord'da seçilen bir GIF, bu sitelerden birine giden bir bağlantıdır: işareti kaldırılırsa engellenir."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Hiçbiri: GIF'ler engellenir"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Davetler kapatıldı ve dalgadaki hesaplar atılıyor. Devre dışı bırakmak için şu komutu kullanın:"
+  },
+  "featureCard.experiment": {
+    "message": "Deneysel"
+  },
+  "featureCard.cta": {
+    "message": "Özelliği gör"
+  },
+  "faq.expandAll": {
+    "message": "Tümünü aç"
+  },
+  "command.permission": {
+    "message": "Gereken izin:"
+  },
+  "command.open": {
+    "message": "Ayrıntıları görmek için tıklayın"
+  },
+  "sanctionColors.permanent": {
+    "message": "Kalıcı"
+  },
+  "sanctionColors.temporary": {
+    "message": "Geçici"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Tek seferlik"
+  },
+  "sanctionColors.lifted": {
+    "message": "Kaldırılan yaptırım"
+  },
+  "sanctionColors.mass": {
+    "message": "Toplu işlem"
+  },
+  "inBrief.title": {
+    "message": "Kısaca"
+  },
+  "mockup.v2.native.description": {
+    "message": "Mesaj gönderilmeden önce Discord'un kendisinin uyguladığı, RaidProtect üzerinden ayarladığınız üç filtre. Discord sunucu başına her türden yalnızca birini tutar."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "**{server.name}** sunucusuna hoş geldin {user.mention}! 🎉"
   }
 }

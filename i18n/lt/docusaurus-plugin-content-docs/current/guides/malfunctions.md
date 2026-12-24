@@ -1,72 +1,73 @@
 ---
-title: Trikdžiai
-description: "Kilo problema su RaidProtect? Čia rasite dažniausių trikdžių sprendimus, kad jūsų botas vėl veiktų kaip reikia."
+title: "RaidProtect neveikia: ką daryti?"
+sidebar_label: Trikdžiai
+description: "Komandos klaida, nereaguojantis antispam, apeitas captcha: dažniausių RaidProtect problemų Discord serveryje sprendimai."
 ---
 
-Kilo problema su RaidProtect? Sprendimas tikriausiai yra čia.
+RaidProtect rodo klaidą, nebaudžia spamerio arba įleidžia narius be captcha? Šiame puslapyje surinktos dažniausios Discord serverio problemos ir jų sprendimai.
 
-Kartais viskas neveikia taip, kaip numatyta. Štai **dažniausios problemos**, su kuriomis galite susidurti, ir kaip jas išspręsti. 🤗 
+Pirmiausia patikrinkite du dalykus, kurie tinka daugeliu toliau aprašytų atvejų:
+- RaidProtect turi leidimą **Administratorius**;
+- jo rolė yra administratorių rolių lygyje. Komandos `/settings` ekranas [„**Hierarchija**“](../setup.md#hierarchy) parodo roles, esančias aukščiau už jį.
 
-Jei šiame puslapyje neradote atsakymo į jums kilusią problemą, [**drąsiai kreipkitės į mūsų pagalbą**](https://raidprotect.bot/discord), mielai jums padės!
+Jei Jūsų problemos šiame puslapyje nėra arba sprendimas nepadeda, [kreipkitės į mūsų pagalbą](https://raidprotect.bot/discord).
 
 ## Botas rodo klaidą, kai naudoju komandą {#commands}
 
-Jei komanda nepavyksta, **RaidProtect gali parodyti klaidą** vietoj laukto rezultato. Dažniausiai žinutėje pateikiama užuomina, bet kartais žinutė gali būti bendresnė. Štai kaip daugeliu atvejų išspręsti šią problemą. 🧐 
+Klaidos žinutė dažnai nurodo, kas negerai, bet gali būti ir bendresnė. Išbandykite šia tvarka:
 
-- **Padarykite tai, kas nurodyta.** Kai kurios klaidos aiškiai paaiškina problemą. Jei botas prašo ką nors padaryti, tai padarykite.
+1. **Padarykite tai, kas nurodyta.** Jei botas prašo ką nors padaryti, tai padarykite.
+2. **Patikrinkite komandos parametrus.** [Komandų sąraše](../commands.mdx) pažiūrėkite, kaip ją rašyti. Laužtinių skliaustų (`[]`) rašyti nereikia.
+3. **Patikrinkite boto leidimus**: leidimą **Administratorius** ir rolę administratorių lygyje.
+4. **Pakartokite komandą.** Problema gali būti laikina.
 
-- **Patikrinkite komandos parametrus.** Gali būti, kad komanda tiesiog parašyta neteisingai, pažiūrėkite pagalboje, kaip ją naudoti. Nepamirškite, kad laužtinių skliaustų ([]) rašyti nereikia.
-
-- **Patikrinkite boto leidimus.** Jis turi turėti leidimą **Administratorius** ir būti administratorių lygyje rolių eilėje.
-
-- **Pabandykite komandą dar kartą.** Kartais problema išsisprendžia nežinia kodėl.
-
-Jei laikydamiesi šių patarimų vis tiek gaunate klaidą, [susisiekite su mūsų pagalba](https://raidprotect.bot/discord), kad galėtume jums padėti. 🤝 
+Klaida išlieka? [Kreipkitės į mūsų pagalbą](https://raidprotect.bot/discord).
 
 ## Boto žurnalų kanalas nesusikūrė pats {#logs}
 
-Kad praneštų apie savo veiksmus, RaidProtect reikia žurnalų kanalo. Šis kanalas sukuriamas automatiškai, kai botas prisijungia pirmą kartą, bet kartais joks kanalas nesusikuria. Štai kaip tai ištaisyti. ⚙️ 
+RaidProtect apie savo veiksmus praneša žurnalų kanale. Jį sukuria pirmą kartą prisijungęs prie Jūsų serverio. Jei kanalo nėra:
 
-- **Įsitikinkite, kad botas yra Administratorius.** Kad botas veiktų tinkamai, jam reikia suteikti leidimą Administratorius. Jei to nepadaryta, eikite į rolių nustatymus ir suteikite šį leidimą RaidProtect rolei. Tada belieka rankiniu būdu inicializuoti botą, kad viskas veiktų (žr. iškart žemiau)!
+1. **Suteikite botui leidimą Administratorius.** Atidarykite serverio rolių nustatymus ir suteikite jį RaidProtect rolei.
+2. **Iš naujo paleiskite diegimą** [komanda `/setup`](../setup.md#install): kartu bus sukurtas ir žurnalų kanalas.
+3. **Patys pasirinkite kanalą**, jei niekas nepadeda: <SettingsPath to={['Įrankiai', 'RaidProtect žurnalai']} />, mygtukas „**Nustatyti**“.
 
-- **Patikrinkite, ar botas tinkamai inicializuotas.** Paprastai tai atliekama automatiškai, bet šį inicializavimą galite priversti [komanda `/setup`](../setup.md#install). Žurnalų kanalas turėtų susikurti automatiškai.
-
-- **Nustatykite kanalą rankiniu būdu.** Jei niekas neveikia, nesijaudinkite, žurnalų kanalą galite pasirinkti patys! Paleiskite [komandą `/settings`](../setup.md#settings), atidarykite skirtuką „**Įrankiai**“, tada spustelėkite „**Konfigūruoti**“ šalia „**RaidProtect žurnalai**“. Ten galite pasirinkti bendrą kanalą ir, jei norite, atskirą moderavimo kanalą bei atskirą captcha kanalą: palikti tušti, šie du naudoja bendrą kanalą.
+Šiame ekrane pasirenkate bendrą kanalą ir, jei norite, atskirą moderavimo kanalą bei captcha kanalą. Palikti tušti, jie naudoja bendrą kanalą.
 
 ## Naudotojas siuntė šlamštą, bet botas jo nenubaudė {#anti-spam}
 
-[Anti-spam](../features/anti-spam.mdx) yra viena pagrindinių RaidProtect funkcijų, ir erzina, kai ji neveikia. Bet nesijaudinkite, dažniausiai tai nieko rimto. 😇 
+Pradėkite nuo imitacijos. Antispam ekrane „**Žinutės**“ ([antispam](../features/anti-spam.mdx)) paspauskite „**Imituoti**“. Pasirinkus narį, kanalą ir spam tipą, RaidProtect pasako, ar antispam suveiktų, o jei ne, tai kodėl (modulis išjungtas, kanalas ar rolė ignoruojami, narys aukščiau už botą...). [Komanda `/feedback`](../features/utilities.mdx#feedback) taip pat pasiūlo šią diagnostiką, kai pranešate apie antispam klaidą.
 
-- **Jei anti-spam prašo nustoti siųsti šlamštą**, bet nebaudžia, tai tikriausiai dėl leidimų trūkumo. Atminkite, kad botas turi turėti leidimą Administratorius ir būti administratorių lygyje rolių eilėje. Ekrane [„**Hierarchija**“](../setup.md#hierarchy) `/settings` išvardytos virš jo esančios rolės.
+Galimos priežastys:
 
-- **Patikrinkite anti-spam konfigūraciją.** Atrodo paprasta, bet kai kurie pamiršta, kad ignoravo kanalą. Kanalas, kurio pavadinime yra „spam“, taip pat visada ignoruojamas.
+- **Botas prašo nustoti siųsti spam, bet nebaudžia.** Greičiausiai trūksta leidimo: jis turi būti Administratorius, o jo rolė turi būti administratorių lygyje. Komandos `/settings` ekranas [„**Hierarchija**“](../setup.md#hierarchy) parodo roles, esančias aukščiau už jį.
+- **Kanalas ignoruojamas.** Patikrinkite antispam nustatymuose ignoruojamus kanalus. Kanalas, kurio pavadinime yra „spam“, taip pat ignoruojamas, kol jungiklis „**Ignoruoti „spam“ kanalus**“ yra [įjungtas](../features/anti-spam.mdx#ignore).
+- **Spameris yra komandos narys.** Nariai, turintys leidimą Administratorius, Valdyti serverį arba Valdyti žinutes, ignoruojami, kol patys neįtraukėte jokios rolės ar nario į ignoruojamus. Todėl bandydami antispam savo serveryje galite likti neaptikti.
+- **Spam per trumpas.** Antispam reaguoja į žinučių kiekį, o ne į pavienę žinutę.
+- **Sankcija išjungta.** Patikrinkite atitinkamo [aktyvatoriaus](../features/anti-spam.mdx#triggers) sankciją.
 
-- **Paleiskite imitaciją.** Anti-spam ekrane „**Žinutės**“ mygtukas „**Imituoti**“ pasako, ar nurodytam nariui, kanalui ir šlamšto tipui anti-spam suveiktų, o jei ne, tai kodėl (modulis išjungtas, kanalas ar rolė ignoruojami, narys aukščiau už botą…). [Komanda `/feedback`](../features/utilities.mdx#feedback) šią diagnostiką siūlo ir tada, kai pranešate apie anti-spam klaidą.
-
-- **Patikrinkite šlamštininko leidimus.** Komandos nariai (Administratorius, Tvarkyti serverį, Tvarkyti žinutes) ignoruojami, kol patys neignoravote nė vienos rolės ar nario. Jei anti-spam išbandote savo serveryje, jis gali jūsų neaptikti.
-
-- **Ar šlamštas pakankamai ilgas?** Anti-spam reaguoja į žinučių kiekį, o ne į pavienę žinutę. Neskubėkite ir patikrinkite, ar atitinkamo [aktyvatoriaus](../features/anti-spam.mdx#triggers) sankcija neišjungta.
-
-Jei nepaisant to šlamštas vis tiek neaptinkamas, [susisiekite su mumis mūsų pagalbos serveryje](https://raidprotect.bot/discord), pridėdami **problemos ekrano nuotrauką**.
+Jei spam vis tiek neaptinkamas, [parašykite mums pagalbos serveryje](https://raidprotect.bot/discord) ir pridėkite **problemos ekrano kopiją**.
 
 ## Naudotojai patenka į serverį neišlaikę captcha {#captcha}
 
-Ši problema gana dažna, bet priklauso nuo **jūsų serverio konfigūracijos**. Pažiūrėkime, kaip ją ištaisyti. 🏥 
+Dažniausiai priežastis yra **Jūsų serverio konfigūracija**:
 
-- **Ar turite automatinę rolę?** Jei sukonfigūravote botą (ne RaidProtect), kuris naujai atvykusiems suteikia rolę, tai gali trukdyti captcha. Pakeiskite jį [RaidProtect automatinėmis rolėmis](../features/onboarding.md#autorole), kurios suteikiamos išlaikius captcha.
+- **Ar captcha įjungtas?** Tai neprivaloma funkcija. Įjunkite ją <SettingsPath to={['Atvykimai', 'Captcha']} />, vadovaudamiesi [captcha puslapiu](../features/captcha.md#config).
+- **Koks jo aktyvavimo režimas?** Pasirinkus „**Automatinis**“, captcha taikomas tik per reidą arba esant aukštam [DISCON](../features/discon.md) lygiui: kitu metu atvykėliai įeina tiesiai. Pasirinkite „**Visada**“, kad kiekvienas atvykėlis spręstų captcha.
+- **Ar kitas botas suteikia rolę atvykus?** Ši rolė gali atverti Jūsų kanalus prieš captcha. Pakeiskite ją [RaidProtect automatinėmis rolėmis](../features/onboarding.md#autorole), suteikiamomis sėkmingai išsprendus captcha.
+- **Ar rolė ar kanalas jį apeina?** Captcha ekrane nurodomi kanalai, kuriuos vis dar mato patikros rolė, ir rolės, suteikiančios prieigą prie serverio jo neišsprendus, o mygtukas leidžia tai ištaisyti.
 
-- **Ar įjungėte captcha?** Tai neprivaloma funkcija: įjunkite ją [`/settings`](../setup.md#settings) skirtuke „**Atvykimai**“. Daugiau sužinosite [captcha puslapyje](../features/captcha.md#config).
-
-- **Koks jos suveikimas?** Esant „**Automatinis**“, captcha taikoma tik reido metu arba esant aukštam [DISCON](../features/discon.md) lygiui: likusį laiką atvykstantieji įeina tiesiogiai. Pasirinkite „**Visada**“, kad kiekvienas atvykstantysis išlaikytų captcha.
-
-- **Ar jos neapeina rolė ar kanalas?** Captcha ekrane nurodomi kanalai, vis dar matomi patikros rolei, ir rolės, kurios suteikia prieigą prie serverio jos neišlaikius, su mygtuku tai ištaisyti.
+Patikros kanalas naujiems nariams nerodomas? Vadovaukitės gidu [Discord onboarding ir captcha](./onboarding.md).
 
 ## Komanda /snipe neranda jokios žinutės {#snipe}
 
-[Komanda `/snipe`](../features/moderation.mdx#snipe) skaito žinutes, kurias RaidProtect laiko atmintyje 30 minučių (24 valandas su [Premium](/lt/premium)). Be aktyvaus anti-spam ar pranešimų šis kaupimas pagal numatytuosius nustatymus išjungtas: įjunkite „**Žinučių kaupimas talpykloje**“ [`/settings`](../setup.md#settings) skirtuke „**Įrankiai**“. Galima surasti tik žinutes, ištrintas jį įjungus.
+[Komanda `/snipe`](../features/moderation.mdx#snipe) nuskaito žinutes, kurias RaidProtect laiko atmintyje 30 minučių (24 valandas [Premium](/premium) serveriuose). Be aktyvaus antispam ar pranešimų pagal numatytuosius nustatymus niekas nesaugoma.
+
+Įjunkite „**Žinučių kaupimas talpykloje**“ <SettingsPath to={['Įrankiai', 'Žinučių kaupimas talpykloje']} />. Galima atkurti tik žinutes, ištrintas po jo įjungimo.
 
 ## Naudotojai vis dar gali kalbėti, kai užrakinu kanalą {#lock}
 
-Užrakinimo komanda atrodo stebuklinga, bet turi ir silpnybių. Kaip [pažymėta šioje dokumentacijoje](../features/channel-lock.md#lock), komanda **veikia tik @everyone rolę**. Tai reiškia, kad jei kanale, kurį norite užrakinti, kuri nors rolė aiškiai turi leidimą kalbėti, ji vis tiek galės tai daryti. Vienas vaizdas pasako daugiau nei tūkstantis žodžių, štai kaip tai atrodo praktiškai. 🔍 
+[Komanda `/lock`](../features/channel-lock.md#lock) **veikia tik rolę `@everyone`**. Jei kita rolė turi aiškų leidimą rašyti šiame kanale, jos nariai vis dar gali kalbėti.
+
+Kanalo leidimuose šiai rolei vietoj žalios varnelės grąžinkite „**Siųsti žinutes**“ į pasvirąjį brūkšnį (/):
 
 ![Kanalo užrakinimo konfigūracijos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)
