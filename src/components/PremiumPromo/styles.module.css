@@ -124,12 +124,63 @@ a.cta:hover {
   font-size: 1.15rem;
 }
 
+.compact {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border-color: rgba(255, 170, 34, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 170, 34, 0.04);
+}
+
+.compact .watermark {
+  top: -6rem;
+  right: -6rem;
+  width: 12rem;
+  height: 12rem;
+  opacity: 0.06;
+}
+
+.compact .title {
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.compact .body {
+  margin-top: 0.5rem;
+}
+
+.compact .foot {
+  gap: 0.5rem 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.compact a.cta {
+  width: auto;
+  padding: 0.3rem 0.8rem;
+  background: rgba(255, 170, 34, 0.14);
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.compact a.cta:hover {
+  background: rgba(255, 170, 34, 0.24);
+  color: var(--gold);
+}
+
+.compact .price,
+.compact .price strong {
+  font-size: 0.85rem;
+}
+
 @media (max-width: 500px) {
   .card {
     padding: 1.25rem;
   }
 
-  a.cta {
+  .card:not(.compact) a.cta {
     width: 100%;
     text-align: center;
   }

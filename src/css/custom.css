@@ -685,6 +685,75 @@ body:not(.editor-page) [class*="expandButton"] {
   margin-bottom: 16px;
 }
 
+/* Notes (:::info, :::tip, :::warning…) : même carte que « En bref », la couleur ne sert qu'au titre et au cadre. */
+.markdown .theme-admonition {
+  --note: #9aa0ad;
+  margin: 0 0 var(--ifm-leading);
+  padding: 14px 18px;
+  color: inherit;
+  background-color: var(--ifm-color-emphasis-100);
+  background-image: linear-gradient(color-mix(in srgb, var(--note) 7%, transparent) 0 0);
+  border: 1px solid color-mix(in srgb, var(--note) 30%, transparent);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.markdown .theme-admonition-info {
+  --note: #7c93f5;
+}
+
+.markdown .theme-admonition-tip {
+  --note: #4cc38a;
+}
+
+.markdown .theme-admonition-warning {
+  --note: #f0b132;
+}
+
+.markdown .theme-admonition-danger {
+  --note: #f0605d;
+}
+
+.markdown .theme-admonition > [class*='admonitionHeading'] {
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 1.6rem;
+  color: var(--note);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Les titres par défaut du thème sont en minuscules. */
+.markdown .theme-admonition > [class*='admonitionHeading']::first-letter {
+  text-transform: uppercase;
+}
+
+.markdown .theme-admonition [class*='admonitionIcon'] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.markdown .theme-admonition [class*='admonitionIcon'] svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.markdown .theme-admonition > [class*='admonitionContent'] a:not([class*='mention'], [class*='tag']) {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.markdown .theme-admonition > [class*='admonitionContent'] a:not([class*='mention'], [class*='tag']):hover {
+  text-decoration: underline;
+}
+
 /* Tableaux des pages de doc et des articles : le cadre défile, le tableau remplit la largeur */
 .markdown .table-wrap {
   --table-border: var(--ifm-color-emphasis-200);
@@ -870,4 +939,19 @@ a[rel='tag'] span {
   .pagination-nav__link--next {
     grid-column: auto;
   }
+}
+
+/* Sommaire : l'icône de chaque titre, posée par plugins/remark-toc-icons. */
+.table-of-contents .toc-icon,
+.theme-doc-toc-mobile .toc-icon {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+}
+
+/* Docs : plus d'air entre les sections. */
+.theme-doc-markdown {
+  --ifm-h2-vertical-rhythm-top: 2.9;
+  --ifm-h3-vertical-rhythm-top: 2.1;
 }

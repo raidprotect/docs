@@ -50,6 +50,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
     case "moderation":
       return [
         line("iconSanctions", "Sanctions", s.sanctions ? enabled : disabled, configure("sanctions")),
+        line("iconTrendingUp", t("policies.name", "Politiques de modération"), s.policies ? t("policies.summary", "3 paliers") : disabled, configure("policies")),
         line("iconLogs", t("logs.server", "Logs du serveur"), t("logs.serverValue", "0/5 familles reliées à un salon"), configure(), t("logs.serverHint", "Salons, rôles, serveur, invitations, membres, messages et vocal.")),
         line("iconReport", t("reports.name", "Signalements"), s.reports ? `${CH("signalements")} · ${RO("Modérateurs")}` : disabled, configure("reports")),
         line("iconSearch", t("transparency.name", "Transparence"), s.transparency ? enabled : disabled, configure("transparency"), t("transparency.hint", "Récapitulatifs périodiques et modlog public.")),

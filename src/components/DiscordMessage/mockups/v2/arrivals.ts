@@ -266,7 +266,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
             "Variables disponibles : `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (création du compte, ex. « il y a 3 ans ») · `{server.name}` · `{server.member_count}` · `{server.id}`\nLaissez le champ vide pour revenir au message par défaut."
           ) + `\n-# ${t("welcome.textRandom", "Chaque arrivée reçoit un des messages remplis, tiré au hasard.")}`
         ),
-        textField(t("welcome.textN1", "Message 1"), "Bienvenue {user.mention} sur **{server.name}** ! 🎉", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN1", "Message 1"), t("welcome.textExample", "Bienvenue {user.mention} sur **{server.name}** ! 🎉"), undefined, t("welcome.textLimit", "400 caractères au plus."), true),
         textField(t("welcome.textN2", "Message 2"), "{user.mention} vient d'arriver, son compte a été créé {user.created}.", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
         textField(t("welcome.textN3", "Message 3 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),
         textField(t("welcome.textN4", "Message 4 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),

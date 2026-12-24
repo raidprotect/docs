@@ -2,7 +2,7 @@ import type { Component } from "../../types";
 import type { ModalData } from "../../Modal";
 import {
   t, i, btn, text, sep, row, section, setting, heading, select, channelSelect, roleSelect,
-  toggle, reset, edit, configure, createOne, custom, screen, type IconName,
+  toggle, reset, edit, configure, createOne, custom, screen, timeoutMutes, type IconName, type Opt,
 } from "./kit";
 import { docBlock, selectField, textField, checkField } from "./general";
 import { CH, RO, type Ctx, type Part } from "./state";
@@ -74,6 +74,99 @@ export function moderationPart({ s, flip }: Ctx): Part {
           btn({ label: t("export", "Exporter"), emoji: "iconExportWhite" }),
           btn({ label: t("import", "Importer"), emoji: "iconImportWhite" }),
           btn({ label: t("sanctions.names", "Noms des sanctions"), style: 1, emoji: "iconPremium", id: "sanctionNames" })
+        ),
+      ],
+    });
+
+  /* Politiques de modération : l'escalade, avec les paliers proposés par RaidProtect. */
+  const sanctionName = (fr: string) => t(`sanction.${fr}`, fr);
+  const week = t("policies.week", "1 semaine");
+  const steps: Array<[number, string]> = [[3, t("oneHour", "1 heure")], [5, t("oneDay", "1 jour")], [7, week]];
+  const stepLabel = ([count, duration]: [number, string], separator = "›") =>
+    `${count} × ${sanctionName("Avertissement")} ${separator} ${sanctionName("Timeout")} (${duration})`;
+  const windows = (selected?: string): Opt[] =>
+    [week, t("policies.weeks2", "2 semaines"), t("policies.month1", "1 mois"), t("policies.months2", "2 mois"), t("policies.months3", "3 mois"), t("policies.months6", "6 mois"), t("policies.year1", "1 an")]
+      .map((label) => ({ label, emoji: "iconTime", default: label === selected }));
+
+  const policies = (): Component[] =>
+    screen({
+      tab: "moderation",
+      icon: "iconTrendingUp",
+      title: t("policies.name", "Politiques de modération"),
+      desc: t("policies.description", "Ce que RaidProtect fait quand les sanctions d'un membre s'accumulent."),
+      crumbs: [{ label: t("policies.name", "Politiques de modération") }],
+      docs: "features/sanctions#escalation",
+      body: [
+        setting(
+          "iconTrendingUp",
+          t("policies.escalation.field", "Escalade des sanctions"),
+          s.policies ? t("enabledF", "Activée") : t("disabledF", "Désactivée"),
+          toggle(s.policies, "toggle:policies"),
+          t("policies.escalation.hint", "Les sanctions de l'équipe, de RaidProtect et de l'AutoMod comptent. Celles qu'un palier applique ne comptent pas.")
+        ),
+        heading("iconTime", t("policies.window.field", "Durée de prise en compte"), t("policies.window.hint", "Passé ce délai, une sanction ne compte plus. Une sanction levée ne compte pas non plus.")),
+        select(t("policies.window.field", "Durée de prise en compte"), [...windows(t("policies.month1", "1 mois")), { ...custom(), emoji: "iconPremium" }]),
+        section(
+          [
+            `### ${i("iconPremium")} ${t("policies.steps.field", "Paliers")} · \`3/3\``,
+            ...steps.map((step) => `> ${i("iconSanctionsTIMEOUT")} ${stepLabel(step, i("iconChevronRight"))}`),
+            `-# ${s.policies ? t("policies.steps.hint", "Un palier s'applique une fois, quand le membre atteint son nombre de sanctions. Au-delà, c'est au palier suivant.") : t("policies.steps.suggested", "Des paliers proposés par RaidProtect : modifiez-les ou retirez-les. Rien ne s'applique tant que l'escalade est désactivée.")}`,
+          ].join("\n"),
+          btn({ label: t("policies.steps.add", "Ajouter un palier"), style: 1, emoji: "iconPlusWhite" })
+        ),
+        select(t("policies.steps.editPlaceholder", "Modifier ou retirer un palier"), steps.map((step) => ({ label: stepLabel(step), emoji: "iconSanctionsTIMEOUT" })), false, undefined, "policiesStep"),
+      ],
+    });
+
+  const policiesStep = (): Component[] =>
+    screen({
+      tab: "moderation",
+      icon: "iconSanctions",
+      title: t("policies.modal.editTitle", "Modifier le palier"),
+      desc: t("policies.step.description", "Quand un membre atteint ce nombre de sanctions pendant la durée de prise en compte, RaidProtect lui applique la sanction de ce palier, une seule fois. Si plusieurs paliers sont atteints en même temps, seul le plus lourd s'applique."),
+      crumbs: [{ label: t("policies.name", "Politiques de modération") }],
+      back: "policies",
+      docs: "features/sanctions#escalation-steps",
+      body: [
+        text(`> ${i("iconSanctionsTIMEOUT")} ${stepLabel(steps[0], i("iconChevronRight"))}`),
+        heading("iconSearch", t("policies.modal.on", "Sanction comptée"), t("policies.step.onHint", "Le type de sanction à compter, donnée par l'équipe, par RaidProtect ou par l'AutoMod.")),
+        select(t("policies.modal.on", "Sanction comptée"), [
+          { label: sanctionName("Avertissement"), emoji: "iconSanctionsWARN", default: true },
+          { label: sanctionName("Timeout"), description: t("policies.step.countedTimeout", "Jusqu'à 1 heure. Plus long, un timeout compte comme un mute."), emoji: "iconSanctionsTIMEOUT" },
+          { label: sanctionName("Mute"), description: t("policies.step.countedMute", "Et les timeouts de plus de 1 heure, qui passent par le rôle Mute."), emoji: "iconSanctionsMUTE" },
+          { label: sanctionName("Emprisonnement"), emoji: "iconSanctionsJAIL" },
+        ]),
+        heading("iconTrendingUp", t("policies.modal.count", "Nombre de sanctions"), t("policies.step.countHint", "Combien de ces sanctions le membre doit recevoir pour atteindre le palier.")),
+        select(t("policies.modal.count", "Nombre de sanctions"), [...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20].map((n) => ({ label: String(n), default: n === 3 })), custom()]),
+        heading("iconSanctions", t("policies.modal.sanction", "Sanction appliquée"), t("policies.step.sanctionHint", "Ce que RaidProtect applique quand le palier est atteint, puis sa durée si elle en a une.")),
+        select(t("policies.modal.sanction", "Sanction appliquée"), [
+          { label: sanctionName("Avertissement"), emoji: "iconSanctionsWARN" },
+          { label: sanctionName("Timeout"), description: timeoutMutes(), emoji: "iconSanctionsTIMEOUT", default: true },
+          { label: sanctionName("Emprisonnement"), emoji: "iconSanctionsJAIL" },
+          { label: sanctionName("Expulsion"), emoji: "iconSanctionsKICK" },
+          { label: sanctionName("Softban"), emoji: "iconSanctionsSOFTBAN" },
+          { label: sanctionName("Bannissement"), emoji: "iconSanctionsBAN" },
+        ]),
+        select(t("policies.modal.duration", "Durée de la sanction"), [
+          { label: "10 minutes", emoji: "iconTime" },
+          { label: t("oneHour", "1 heure"), emoji: "iconTime", default: true },
+          { label: t("policies.hours6", "6 heures"), emoji: "iconTime" },
+          { label: t("oneDay", "1 jour"), emoji: "iconTime" },
+          { label: t("policies.days3", "3 jours"), emoji: "iconTime" },
+          { label: week, emoji: "iconTime" },
+          { label: t("policies.weeks4", "4 semaines"), emoji: "iconTime" },
+          custom(),
+        ]),
+        heading("iconPremium", t("policies.window.field", "Durée de prise en compte"), t("policies.step.windowHint", "Seules les sanctions reçues pendant cette durée comptent.")),
+        select(t("policies.window.field", "Durée de prise en compte"), [
+          { label: t("policies.step.serverWindow", "Celle du serveur (1 mois)"), emoji: "iconReset", default: true },
+          ...[...windows(), custom()].map((option) => ({ ...option, emoji: "iconPremium" as IconName })),
+        ]),
+      ],
+      rows: [
+        row(
+          btn({ label: t("policies.step.save", "Enregistrer"), style: 3, emoji: "iconSuccess", id: "policies", disabled: true }),
+          btn({ label: t("policies.modal.remove", "Retirer"), style: 4, emoji: "iconTrashWhite" })
         ),
       ],
     });
@@ -543,8 +636,7 @@ export function moderationPart({ s, flip }: Ctx): Part {
           "Sanction",
           [
             { label: "Avertissement", emoji: "iconSanctionsWARN", default: true },
-            { label: "Timeout", emoji: "iconSanctionsTIMEOUT" },
-            { label: "Mute", emoji: "iconSanctionsMUTE" },
+            { label: "Timeout", description: timeoutMutes(), emoji: "iconSanctionsTIMEOUT" },
             { label: "Expulsion", emoji: "iconSanctionsKICK" },
             { label: "Bannissement", emoji: "iconSanctionsBAN" },
           ],
@@ -612,10 +704,11 @@ export function moderationPart({ s, flip }: Ctx): Part {
   };
 
   return {
-    screens: { sanctions, jail, mute, sanctionNames, alts, logs, logsMod, reports, transparency, modlog, recaps, recap },
+    screens: { sanctions, policies, policiesStep, jail, mute, sanctionNames, alts, logs, logsMod, reports, transparency, modlog, recaps, recap },
     modals,
     actions: {
       "toggle:sanctions": flip("sanctions"),
+      "toggle:policies": flip("policies"),
       "toggle:quarantineSync": flip("quarantineSync"),
       "toggle:jailNicknameLock": flip("jailNicknameLock"),
       "toggle:passiveModlog": flip("passiveModlog"),

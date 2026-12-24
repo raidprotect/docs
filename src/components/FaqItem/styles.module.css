@@ -1,0 +1,9 @@
+details.item {
+  margin-bottom: 0.6rem;
+}
+
+.item summary h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}

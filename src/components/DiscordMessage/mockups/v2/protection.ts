@@ -2,7 +2,7 @@ import type { Component } from "../../types";
 import type { ModalData, ModalItem } from "../../Modal";
 import {
   t, i, btn, text, sep, row, container, section, setting, heading, select, channelSelect, roleSelect, userSelect,
-  toggle, reset, edit, configure, createOne, custom, screen, premiumNotice, COLORS, type IconName, type Opt,
+  toggle, reset, edit, configure, createOne, custom, screen, premiumNotice, COLORS, type IconName, type Opt, timeoutMutes,
 } from "./kit";
 import { docBlock, selectField, textField, checkField } from "./general";
 import { CH, RO, type Ctx, type Part } from "./state";
@@ -15,7 +15,6 @@ const SANCTIONS: Array<[string, IconName]> = [
   ["Softban", "iconSanctionsSOFTBAN"],
   ["Emprisonnement", "iconSanctionsJAIL"],
   ["Expulsion", "iconSanctionsKICK"],
-  ["Mute", "iconSanctionsMUTE"],
   ["Timeout", "iconSanctionsTIMEOUT"],
   ["Avertissement", "iconSanctionsWARN"],
 ];
@@ -525,7 +524,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
         heading("iconSanctions", t("native.sanction.field", "Sanction"), t("native.sanction.hint", "Posée quand Discord bloque un message de ce filtre.")),
         select(t("native.sanction.placeholder", "Choisir une sanction"), [
           { label: t("native.sanction.none", "Aucune, message bloqué seulement"), emoji: "iconFail" },
-          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, default: label === "Timeout" })),
+          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, ...(label === "Timeout" ? { description: timeoutMutes() } : {}), default: label === "Timeout" })),
         ]),
         select(t("native.duration.placeholder", "Choisir une durée"), [
           { label: "10 minutes", emoji: "iconTime", default: true },
@@ -559,9 +558,10 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
   const plain = (icon: IconName, name: string, value: string, accessory: Component, hint: string) =>
     section(`### ${i(icon)} ${name}\n${value}\n-# ${hint}`, accessory);
   const automodSanctions = (selected?: string): Opt[] =>
-    ["Avertissement", "Timeout", "Mute", "Emprisonnement", "Expulsion", "Softban", "Bannissement"].map((label) => ({
+    ["Avertissement", "Timeout", "Emprisonnement", "Expulsion", "Softban", "Bannissement"].map((label) => ({
       label: sanctionLabel(label),
       emoji: SANCTIONS.find(([name]) => name === label)![1],
+      ...(label === "Timeout" ? { description: timeoutMutes() } : {}),
       default: label === selected,
     }));
   const automodDurations = (): Opt[] => [
@@ -580,7 +580,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
   const inviteHint = () =>
     !s.linkBlock ? t("automod.links.invites.hint", "Elles se règlent dans « Autres serveurs » : liste noire, liste blanche ou toutes refusées.") : s.serverRefs ? t("automod.links.invites.hints.sorted", "« Bloquer les liens » les laisse passer : « Autres serveurs » les trie avec vos listes.") : t("automod.links.invites.hints.blocked", "« Bloquer les liens » les arrête. Pour en accepter certaines, activez « Autres serveurs » avec une liste.");
   const domainsSetting = () =>
-    setting("iconSuccess", fill(t("automod.links.domains.name", "Domaines autorisés ({count})"), { count: "2/25" }), "`tenor.com`, `raidprotect.bot`", edit("modal:linkDomains"), t("automod.links.domains.hint", "Valables pour le blocage et pour l'analyse, sous-domaines compris. Chaque modification s'applique tout de suite."));
+    setting("iconSuccess", fill(t("automod.links.domains.name", "Domaines autorisés ({count})"), { count: "2/25" }), "`youtube.com`, `raidprotect.bot`", edit("modal:linkDomains"), t("automod.links.domains.hint", "Valables pour le blocage et pour l'analyse, sous-domaines compris. Chaque modification s'applique tout de suite."));
 
   const links = (): Component[] =>
     screen({
@@ -612,7 +612,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       tab: "protection",
       icon: "iconLinks",
       title: t("automod.links.block.name", "Bloquer les liens"),
-      desc: `${t("automod.links.block.description", "Bloque les messages qui contiennent un lien, sauf vers vos domaines autorisés. Un GIF du sélecteur compte comme un lien : autorisez `tenor.com` pour laisser passer les GIF.")}\n${
+      desc: `${t("automod.links.block.description", "Bloque les messages qui contiennent un lien, sauf vers vos domaines autorisés et les sites de GIF cochés.")}\n${
         s.linkBlock
           ? `${i("iconAMManager")} **${fill(t("automod.rules.placement.discord", "Discord, règle « {rule} »"), { rule: t("automod.rules.name", "Messages") })}**\n-# ${t("automod.rules.placement.hint.discord", "Discord bloque le message avant son envoi.")}`
           : `${i("iconToggleDisable")} **${t("automod.rules.placement.off", "Désactivée")}**\n-# ${t("automod.rules.placement.hint.off", "Activez-la pour qu'elle parte vers Discord à l'enregistrement.")}`
@@ -625,6 +625,8 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       extraNav: [btn({ label: t("automod.rules.delete", "Supprimer la règle"), style: 4, emoji: "iconTrashWhite" })],
       body: [
         domainsSetting(),
+        heading("iconSticker", t("automod.links.block.gifs.name", "Sites de GIF et d'images autorisés"), t("automod.links.block.gifs.hint", "Un GIF choisi dans Discord est un lien vers l'un de ces sites : décoché, il est bloqué.")),
+        select(t("automod.links.block.gifs.none", "Aucun : les GIF sont bloqués"), ["Tenor", "Klipy", "Giphy", "Imgur"].map((label) => ({ label, description: `${label.toLowerCase()}.com`, default: true })), false, 4),
         s.serverRefs
           ? setting(
               "iconInvite",
@@ -887,7 +889,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
         ),
         select(t("files.sanction.placeholder", "Choisir une sanction"), [
           { label: t("files.sanction.none", "Message supprimé seulement"), emoji: "iconTrash", default: true },
-          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji })),
+          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, ...(label === "Timeout" ? { description: timeoutMutes() } : {}) })),
         ]),
         sep(),
         setting(
@@ -919,7 +921,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("sanctionPh", "Sélectionner une sanction"),
           [
             { label: t("automod.default", "Par défaut"), description: "Softban", emoji: "iconReset", default: true },
-            ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji })),
+            ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, ...(label === "Timeout" ? { description: timeoutMutes() } : {}) })),
           ],
           !s.imageFilter
         ),
@@ -970,8 +972,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           { label: "Softban", emoji: "iconSanctionsSOFTBAN", default: true },
           { label: `${sanctionLabel("Emprisonnement")} (Premium)`, emoji: "iconPremium" },
           { label: `${sanctionLabel("Expulsion")} (Premium)`, emoji: "iconPremium" },
-          { label: "Mute (Premium)", emoji: "iconPremium" },
-          { label: "Timeout (Premium)", emoji: "iconPremium" },
+          { label: "Timeout (Premium)", description: timeoutMutes(), emoji: "iconPremium" },
         ]),
         heading("iconTime", t("honeypot.duration", "Durée")),
         select(
@@ -1132,7 +1133,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
         selectField(
           "Sanction",
           [
-            ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, default: label === "Timeout" })),
+            ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, ...(label === "Timeout" ? { description: timeoutMutes() } : {}), default: label === "Timeout" })),
             { label: t("disable", "Désactiver"), emoji: "iconDisable" },
           ],
           t("antispam.keepSanction", "Laisser vide pour garder la sanction actuelle.")
