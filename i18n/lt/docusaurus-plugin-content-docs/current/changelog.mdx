@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.18.0 Sankcijų eskalacija (2026-12-24) {#3-18-0}
+
+Advento kalendoriaus 24 dieną RaidProtect pritaiko kitą sankciją, kai nario sankcijos kaupiasi.
+
+- [Sankcijų eskalacija](./features/sanctions.mdx#escalation): po 3-io įspėjimo valandos timeout, o po 5-to paros timeout. Siūlomos pakopos jau paruoštos: `/settings` > Moderavimas > Moderavimo politika. Numatytai išjungta.
+- [Kiekvienai pakopai](./features/sanctions.mdx#escalation-steps) pasirinkite skaičiuojamą sankciją (įspėjimą, timeout, mute ar jail), kiekį, kurį reikia pasiekti, ir taikomą sankciją. Iki 3 pakopų.
+- [Skaičiuojamos sankcijos](./features/sanctions.mdx#escalation-counted): jūsų komandos, RaidProtect ir AutoMod, numatytai per pastarąsias 30 dienų (nuo 7 dienų iki 1 metų). Panaikinta sankcija neskaičiuojama.
+- Žurnale nurodoma pasiekta pakopa ir sankcijos, kurios iki jos atvedė.
+- [10 pakopų](./features/sanctions.mdx#escalation-limits), kiekviena su savo skaičiavimo laikotarpiu, nuo 1 dienos iki 2 metų <span className="badge-premium">Premium</span>
+- [Nuorodų blokavimas](./features/automod.md#links-gifs): taisyklė praleidžia Tenor, Klipy, Giphy ir Imgur GIF. Atžymėkite svetainę, kad ją užblokuotumėte.
+- [Mute](./features/sanctions.mdx#mute-threshold): jei jūsų serveryje yra Mute rolė, ilgi automatinių apsaugų timeout taip pat vyksta per šią rolę, kaip ir jūsų moderatorių (numatytai ilgesni nei 1 valanda).
+- Sankcijų, atsarginių kopijų ir žurnalų pataisymai.
+
 ## 3.17.0 Backup Update (2026-12-23) {#3-17-0}
 
 Advento kalendoriaus 23 dieną RaidProtect saugo automatinę jūsų serverio atsarginę kopiją ir moka atšaukti konkrečius pakeitimus.
@@ -217,7 +230,7 @@ Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento ka
   - Pataisymas: [anti-spam](./features/anti-spam.mdx) skaičiuoja daugiausia 2 nuorodas žinutėje, o žinutė su keliomis nuorodomis viena nebeužveikia nuorodų ribos.
 - **6 diena (gruodžio 6 d.), informacijos kortelės**:
   - Nauja komanda [`/roleinfo`](./features/utilities.mdx#roleinfo): viskas apie rolę, įskaitant pavojingus leidimus, kuriuos ji gauna kanalų perrašymuose. Moderatoriai taip pat mato RaidProtect nustatymus, kurie ją naudoja, ir įspėjimą, jei ji yra aukščiau už RaidProtect arba ją gali paminėti visi. <SuggestionLink id="224" />
-  - Nauja komanda [`/channel info`](./features/utilities.mdx#channel-info): kas mato kanalą, kiekvienos rolės perrašymai (pavojingi leidimai paryškinti), įspėjimas, jei @everyone turi pavojingą leidimą, ir RaidProtect moduliai, kurie jį naudoja.
+  - Nauja komanda [`/channel info`](./features/utilities.mdx#channel-info): kas mato kanalą, kiekvienos rolės perrašymai (pavojingi leidimai paryškinti), įspėjimas, jei `@everyone` turi pavojingą leidimą, ir RaidProtect moduliai, kurie jį naudoja.
   - Nauja komanda [`/emojis info`](./features/utilities.mdx#emojis-info): serverio, kito serverio arba numatytasis emoji, nurodant, kas jį pridėjo, kurioms rolėms jis rezervuotas ir kiek vietų serveryje liko.
   - Nauja komanda [`/emojis roles`](./features/utilities.mdx#emojis-roles): pasirinkite roles, kurios gali naudoti emoji, arba visas roles, išskyrus kelias.
 - **5 diena (gruodžio 5 d.), captcha**:
@@ -225,7 +238,7 @@ Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento ka
   - Naujas uždavinys [Activity](./features/captcha.md#activity): sujunkite taškus iš eilės, nepakeldami piršto.
   - Captcha geriau atsparus atakoms, o sėkmės žurnalas nurodo išspręstą uždavinį ir sugaištą laiką.
   - Captcha žinutė automatiškai paskelbiama iš naujo, jei ji buvo ištrinta.
-  - Pataisymas: @everyone nebesuteikiamas kaip [automatinė rolė](./features/onboarding.md#autorole), nei atvykusiems nariams, nei botams (Discord tai atmesdavo su klaida kiekvieną kartą atvykus).
+  - Pataisymas: `@everyone` nebesuteikiamas kaip [automatinė rolė](./features/onboarding.md#autorole), nei atvykusiems nariams, nei botams (Discord tai atmesdavo su klaida kiekvieną kartą atvykus).
 - **4 diena (gruodžio 4 d.), sveikinimo žinutės pertvarka**:
   - Naujas langas [Išvaizda](./features/onboarding.md#welcome-look): žinutė kaip embed arba naujame Discord išdėstyme ir sveikinimo kortelės fonas (RaidProtect gradientas, vienspalvis šviesus ar tamsus arba Jūsų pasirinkta spalva su **Premium**).
   - [Keli sveikinimo tekstai](./features/onboarding.md#welcome-text), atsitiktinai parenkami kiekvieną kartą atvykus: 2 arba 4 su **Premium**.
@@ -262,7 +275,7 @@ Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento ka
 
 <ExperimentCard title="Identity Update">
 
-Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys dar gali keistis.
+**Identity Update** yra eksperimentas, skirtas tik <PremiumTag /> serveriams. Jo turinys dar gali keistis.
 
 </ExperimentCard>
 

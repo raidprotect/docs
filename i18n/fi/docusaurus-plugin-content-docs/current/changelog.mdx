@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.18.0 Rangaistusten eskalaatio (24.12.2026) {#3-18-0}
+
+Adventtikalenterin päivänä 24 RaidProtect antaa seuraavan rangaistuksen, kun jäsenen rangaistuksia kertyy.
+
+- [Rangaistusten eskalaatio](./features/sanctions.mdx#escalation): 3. varoituksesta tunnin aikakatkaisu ja 5. varoituksesta päivän aikakatkaisu. Valmiit porrasehdotukset löytyvät kohdasta `/settings` > Moderointi > Moderointikäytännöt. Oletuksena pois käytöstä.
+- [Jokaiselle portaalle](./features/sanctions.mdx#escalation-steps) valitset laskettavan rangaistuksen (varoitus, aikakatkaisu, mykistys tai jail), tarvittavan määrän ja annettavan rangaistuksen. Enintään 3 porrasta.
+- [Laskettavat rangaistukset](./features/sanctions.mdx#escalation-counted): tiimisi, RaidProtectin ja AutoModin antamat, oletuksena viimeisten 30 päivän ajalta (7 päivästä 1 vuoteen). Peruttua rangaistusta ei lasketa.
+- Lokissa näkyvät saavutettu porras ja siihen johtaneet rangaistukset.
+- [10 porrasta](./features/sanctions.mdx#escalation-limits), jokaisella oma huomioimisaikansa, 1 päivästä 2 vuoteen <span className="badge-premium">Premium</span>
+- [Estä linkit](./features/automod.md#links-gifs): sääntö päästää läpi Tenorin, Klipyn, Giphyn ja Imgurin GIFit. Poista sivuston valinta, jos haluat estää sen.
+- [Mykistys](./features/sanctions.mdx#mute-threshold): jos palvelimellasi on Mute-rooli, myös automaattisten suojausten pitkät aikakatkaisut toteutetaan sillä, kuten moderaattoriesi antamat (oletuksena yli 1 tunnin kestävät).
+- Korjauksia rangaistuksiin, varmuuskopioihin ja lokeihin.
+
 ## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
 
 Adventtikalenterin päivänä 23 RaidProtect säilyttää palvelimestasi automaattisen varmuuskopion ja osaa perua tiettyjä muutoksia.
@@ -217,7 +230,7 @@ Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä
   - Korjaus: [anti-spam](./features/anti-spam.mdx) laskee enintään 2 linkkiä viestiä kohti, eikä pelkkä viesti, jossa on useita linkkejä, enää laukaise linkkirajaa yksin.
 - **Päivä 6 (6.12.), tietokortit**:
   - Uusi komento [`/roleinfo`](./features/utilities.mdx#roleinfo): kaikki roolista, myös vaaralliset oikeudet, jotka se saa kanavien kanavakohtaisista oikeusasetuksista. Moderaattorit näkevät myös ne RaidProtectin asetukset, jotka käyttävät roolia, sekä hälytyksen, jos rooli on RaidProtectin yläpuolella tai kaikkien mainittavissa. <SuggestionLink id="224" />
-  - Uusi komento [`/channel info`](./features/utilities.mdx#channel-info): kuka kanavan näkee, jokaisen roolin kanavakohtaiset oikeusasetukset (vaaralliset oikeudet lihavoituina), hälytys, jos @everyone-roolilla on siellä vaarallinen oikeus, sekä kanavaa käyttävät RaidProtectin moduulit.
+  - Uusi komento [`/channel info`](./features/utilities.mdx#channel-info): kuka kanavan näkee, jokaisen roolin kanavakohtaiset oikeusasetukset (vaaralliset oikeudet lihavoituina), hälytys, jos `@everyone`-roolilla on siellä vaarallinen oikeus, sekä kanavaa käyttävät RaidProtectin moduulit.
   - Uusi komento [`/emojis info`](./features/utilities.mdx#emojis-info): palvelimen, toisen palvelimen tai oletusemoji, tiedot siitä, kuka sen lisäsi, mille rooleille se on varattu ja kuinka monta paikkaa palvelimella on jäljellä.
   - Uusi komento [`/emojis roles`](./features/utilities.mdx#emojis-roles): valitse roolit, jotka voivat käyttää emojia, tai kaikki roolit muutamaa lukuun ottamatta.
 - **Päivä 5 (5.12.), captcha**:
@@ -225,7 +238,7 @@ Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä
   - Uusi tehtävä [Activityssä](./features/captcha.md#activity): yhdistä pisteet järjestyksessä nostamatta sormea.
   - Captcha kestää hyökkäyksiä paremmin, ja onnistumisen loki kertoo suoritetun tehtävän ja käytetyn ajan.
   - Captchan viesti lähetetään automaattisesti uudelleen, jos se on poistettu.
-  - Korjaus: @everyone ei enää anneta [automaattisena roolina](./features/onboarding.md#autorole), ei saapuville eikä boteille (Discord hylkäsi sen virheellä jokaisen saapumisen yhteydessä).
+  - Korjaus: `@everyone` ei enää anneta [automaattisena roolina](./features/onboarding.md#autorole), ei saapuville eikä boteille (Discord hylkäsi sen virheellä jokaisen saapumisen yhteydessä).
 - **Päivä 4 (4.12.), tervetuloviestin uudistus**:
   - Uusi [Ulkoasu](./features/onboarding.md#welcome-look)-ikkuna: viesti embedinä tai Discordin uudessa asettelussa sekä tervetulokortin tausta (RaidProtectin liukuväri, tasainen vaalea tai tumma tai itse valitsemasi väri **Premiumilla**).
   - [Useita tervetuloviestin tekstejä](./features/onboarding.md#welcome-text), jotka arvotaan satunnaisesti jokaisen saapumisen yhteydessä: 2 tai **Premiumilla** 4.
@@ -262,7 +275,7 @@ Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä
 
 <ExperimentCard title="Identity Update">
 
-Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi vielä muuttua.
+**Identity Update** on kokeilu, joka on tarkoitettu vain <PremiumTag />-palvelimille. Sen sisältö voi vielä muuttua.
 
 </ExperimentCard>
 

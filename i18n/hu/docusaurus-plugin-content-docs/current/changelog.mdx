@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.18.0 Szankciók eszkalációja (2026. 12. 24.) {#3-18-0}
+
+Az adventi naptár 24. napján a RaidProtect alkalmazza a következő szankciót, amikor egy tag szankciói felgyűlnek.
+
+- [Szankciók eszkalációja](./features/sanctions.mdx#escalation): a 3. figyelmeztetésnél egyórás időkorlát, az 5.-nél egynapos időkorlát. A javasolt fokozatok már készen várnak itt: `/settings` > Moderáció > Moderálási irányelvek. Alapból kikapcsolva.
+- [Minden fokozatnál](./features/sanctions.mdx#escalation-steps) te választod ki a számolt szankciót (figyelmeztetés, időkorlát, némítás vagy jail), az elérendő darabszámot és az alkalmazandó szankciót. Legfeljebb 3 fokozat.
+- [Számolt szankciók](./features/sanctions.mdx#escalation-counted): a csapatod, a RaidProtect és az AutoMod szankciói, alapból az utolsó 30 napból (7 naptól 1 évig). A feloldott szankció nem számít.
+- A napló jelzi az elért fokozatot és az odáig vezető szankciókat.
+- [10 fokozat](./features/sanctions.mdx#escalation-limits), mindegyik saját beszámítási időszakkal, 1 naptól 2 évig <span className="badge-premium">Prémium</span>
+- [Hivatkozások blokkolása](./features/automod.md#links-gifs): a szabály átengedi a Tenor, Klipy, Giphy és Imgur GIF-jeit. Ha egy oldalt blokkolni szeretnél, vedd ki a jelölését.
+- [Némítás](./features/sanctions.mdx#mute-threshold): ha a szervereden van Mute szerepkör, az automatikus védelmek hosszú időkorlátai is ezen a szerepkörön át mennek, ugyanúgy, mint a moderátoraidé (alapból 1 óra fölött).
+- Javítások a szankcióknál, a mentéseknél és a naplóknál.
+
 ## 3.17.0 Backup Update (2026. 12. 23.) {#3-17-0}
 
 Az adventi naptár 23. napján a RaidProtect automatikus mentést őriz a szerveredről, és konkrét módosításokat is vissza tud vonni.
@@ -217,7 +230,7 @@ December 1. óta naponta egy újdonságot adunk ki: ez a RaidProtect adventi nap
   - Javítás: az [anti-spam](./features/anti-spam.mdx) üzenetenként legfeljebb 2 linket számol, és a több linket tartalmazó üzenet már önmagában nem váltja ki a linkküszöböt.
 - **6. nap (12. 06.), információs adatlapok**:
   - Új [`/roleinfo`](./features/utilities.mdx#roleinfo) parancs: minden egy szerepkörről, a csatornák felülbírálásaiban kapott veszélyes jogosultságokat is beleértve. A moderátorok azokat a RaidProtect-beállításokat is látják, amelyek használják, valamint egy riasztást, ha a RaidProtect felett van, vagy mindenki megemlítheti. <SuggestionLink id="224" />
-  - Új [`/channel info`](./features/utilities.mdx#channel-info) parancs: ki látja a csatornát, az egyes szerepkörök felülbírálásai (a veszélyes jogosultságok félkövérrel), egy riasztás, ha az @everyone veszélyes jogosultságot kapott benne, és a RaidProtect modulok, amelyek használják.
+  - Új [`/channel info`](./features/utilities.mdx#channel-info) parancs: ki látja a csatornát, az egyes szerepkörök felülbírálásai (a veszélyes jogosultságok félkövérrel), egy riasztás, ha az `@everyone` veszélyes jogosultságot kapott benne, és a RaidProtect modulok, amelyek használják.
   - Új [`/emojis info`](./features/utilities.mdx#emojis-info) parancs: egy emoji a szerverről, egy másik szerverről vagy alapértelmezett, azzal, hogy ki adta hozzá, mely szerepkörök számára van fenntartva, és hány hely maradt a szerveren.
   - Új [`/emojis roles`](./features/utilities.mdx#emojis-roles) parancs: válaszd ki, mely szerepkörök használhatnak egy emojit, vagy az összes szerepkört néhány kivételével.
 - **5. nap (12. 05.), captcha**:
@@ -225,7 +238,7 @@ December 1. óta naponta egy újdonságot adunk ki: ez a RaidProtect adventi nap
   - Új feladat az [Activityben](./features/captcha.md#activity): a pontok sorrendben való összekötése, az ujj felemelése nélkül.
   - A captcha jobban ellenáll a támadásoknak, és a sikeres ellenőrzés naplója megadja az elvégzett feladatot és a ráfordított időt.
   - A captcha üzenete automatikusan újra elküldésre kerül, ha törölték.
-  - Javítás: az @everyone többé nem adható [automatikus szerepkörként](./features/onboarding.md#autorole), sem az érkezőknek, sem a botoknak (a Discord minden érkezéskor hibával elutasította).
+  - Javítás: az `@everyone` többé nem adható [automatikus szerepkörként](./features/onboarding.md#autorole), sem az érkezőknek, sem a botoknak (a Discord minden érkezéskor hibával elutasította).
 - **4. nap (12. 04.), az üdvözlő üzenet átdolgozása**:
   - Új [Megjelenés](./features/onboarding.md#welcome-look) ablak: az üzenet beágyazásként vagy a Discord új elrendezésében, és az üdvözlőkártya háttere (RaidProtect-színátmenet, világos vagy sötét egyszínű, vagy tetszőleges szín a **Prémiummal**).
   - [Több üdvözlőszöveg](./features/onboarding.md#welcome-text), amelyek közül minden érkezéskor véletlenszerűen húz a rendszer: 2, vagy a **Prémiummal** 4.
@@ -262,7 +275,7 @@ December 1. óta naponta egy újdonságot adunk ki: ez a RaidProtect adventi nap
 
 <ExperimentCard title="Identity Update">
 
-Az Identity Update kísérleti fázisban van, és már elérhető a bétában. A tartalma még változhat.
+Az **Identity Update** kísérleti funkció, amely csak <PremiumTag /> szervereknek érhető el. A tartalma még változhat.
 
 </ExperimentCard>
 

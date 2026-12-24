@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.18.0 Eskalacija sankcija (24. 12. 2026.) {#3-18-0}
+
+Na 24. dan adventskog kalendara RaidProtect primjenjuje sljedeću sankciju kad se članu nakupe sankcije.
+
+- [Eskalacija sankcija](./features/sanctions.mdx#escalation): kod 3. upozorenja privremeno isključivanje na sat vremena, a kod 5. na jedan dan. Predloženi stupnjevi već vas čekaju u `/settings` > Moderacija > Politike moderacije. Prema zadanim postavkama isključena.
+- [Za svaki stupanj](./features/sanctions.mdx#escalation-steps) odaberite sankciju koja se broji (upozorenje, privremeno isključivanje, mute ili jail), broj koji treba dosegnuti i sankciju koja se primjenjuje. Do 3 stupnja.
+- [Sankcije koje se broje](./features/sanctions.mdx#escalation-counted): one vašeg tima, RaidProtecta i AutoModa, prema zadanim postavkama u posljednjih 30 dana (od 7 dana do 1 godine). Ukinuta sankcija se ne računa.
+- Zapisnik navodi dosegnuti stupanj i sankcije koje su do njega dovele.
+- [10 stupnjeva](./features/sanctions.mdx#escalation-limits), svaki s vlastitim razdobljem brojanja, od 1 dana do 2 godine <span className="badge-premium">Premium</span>
+- [Blokiranje poveznica](./features/automod.md#links-gifs): pravilo propušta GIF-ove s Tenora, Klipyja, Giphyja i Imgura. Isključite stranicu da biste je blokirali.
+- [Mute](./features/sanctions.mdx#mute-threshold): ako vaš poslužitelj ima ulogu Mute, duga privremena isključivanja automatskih zaštita također idu preko te uloge, kao i ona vaših moderatora (prema zadanim postavkama dulja od 1 sata).
+- Ispravci u sankcijama, sigurnosnim kopijama i zapisnicima.
+
 ## 3.17.0 Backup Update (23. 12. 2026.) {#3-17-0}
 
 Na 23. dan adventskog kalendara RaidProtect čuva automatsku sigurnosnu kopiju vašeg poslužitelja i zna poništiti točno određene promjene.
@@ -217,7 +230,7 @@ Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventsk
   - Ispravak: [anti-spam](./features/anti-spam.mdx) broji najviše 2 poveznice po poruci, a poruka s više poveznica više sama ne aktivira prag poveznica.
 - **Dan 6. (06. 12.), informativne kartice**:
   - Nova naredba [`/roleinfo`](./features/utilities.mdx#roleinfo): sve o ulozi, uključujući opasna dopuštenja koja dobiva u izmjenama dopuštenja (overrides) kanala. Moderatori vide i postavke RaidProtecta koje je koriste te upozorenje ako je iznad RaidProtecta ili je svi mogu spominjati. <SuggestionLink id="224" />
-  - Nova naredba [`/channel info`](./features/utilities.mdx#channel-info): tko vidi kanal, izmjene dopuštenja (overrides) svake uloge (opasna dopuštenja podebljana), upozorenje ako @everyone u njemu ima opasno dopuštenje i moduli RaidProtecta koji ga koriste.
+  - Nova naredba [`/channel info`](./features/utilities.mdx#channel-info): tko vidi kanal, izmjene dopuštenja (overrides) svake uloge (opasna dopuštenja podebljana), upozorenje ako `@everyone` u njemu ima opasno dopuštenje i moduli RaidProtecta koji ga koriste.
   - Nova naredba [`/emojis info`](./features/utilities.mdx#emojis-info): emoji s poslužitelja, s drugog poslužitelja ili zadani, s podatkom tko ga je dodao, kojim je ulogama rezerviran i koliko je mjesta ostalo na poslužitelju.
   - Nova naredba [`/emojis roles`](./features/utilities.mdx#emojis-roles): odaberite uloge koje mogu koristiti emoji ili sve uloge osim nekoliko njih.
 - **Dan 5. (05. 12.), captcha**:
@@ -225,7 +238,7 @@ Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventsk
   - Novi zadatak u [Activityju](./features/captcha.md#activity): spojite točkice redom, bez podizanja prsta.
   - Captcha se bolje odupire napadima, a zapis uspjeha navodi položeni zadatak i utrošeno vrijeme.
   - Poruka captche automatski se ponovno objavljuje ako je izbrisana.
-  - Ispravak: @everyone se više ne dodjeljuje kao [automatska uloga](./features/onboarding.md#autorole), ni pri dolasku ni botovima (Discord ga je odbijao uz pogrešku pri svakom dolasku).
+  - Ispravak: `@everyone` se više ne dodjeljuje kao [automatska uloga](./features/onboarding.md#autorole), ni pri dolasku ni botovima (Discord ga je odbijao uz pogrešku pri svakom dolasku).
 - **Dan 4. (04. 12.), preuređenje poruke dobrodošlice**:
   - Novi prozor [Izgled](./features/onboarding.md#welcome-look): poruka kao embed ili u novom Discordovu rasporedu te pozadina kartice dobrodošlice (RaidProtectov gradijent, jednobojna svijetla ili tamna ili boja po vašem izboru uz **Premium**).
   - [Više tekstova dobrodošlice](./features/onboarding.md#welcome-text), nasumično odabranih pri svakom dolasku: 2 ili 4 uz **Premium**.
@@ -262,7 +275,7 @@ Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventsk
 
 <ExperimentCard title="Identity Update">
 
-Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se još može mijenjati.
+**Identity Update** je eksperiment samo za <PremiumTag /> servere. Njegov sadržaj se još može mijenjati.
 
 </ExperimentCard>
 

@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "還可以[依時間範圍或類型](/docs/features/backup#undo-filters)篩選，例如「昨天 18 點」，或只看身分組。",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "處罰逐級加重",
+      items: [
+        "[處罰升級](/docs/features/sanctions#escalation)替您套用下一個處罰。例如：3 次警告超時 1 小時，5 次警告超時 1 天。",
+        "設定[每個階段](/docs/features/sanctions#escalation-steps)：要計次的處罰、需達到的次數以及接下來的處置。3 個階段，Premium 版 10 個。",
+        "紀錄會註明達到的階段，以及導致達到該階段的處罰。",
+        "封鎖連結的規則現在會[放行 Tenor、Klipy、Giphy 和 Imgur 的 GIF](/docs/features/automod#links-gifs)。",
+      ],
+    },
   },
 };
 

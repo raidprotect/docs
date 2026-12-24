@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.18.0 Escaladarea sancțiunilor (24.12.2026) {#3-18-0}
+
+În ziua 24 a calendarului de Advent, RaidProtect aplică sancțiunea următoare când cele ale unui membru se adună.
+
+- [Escaladarea sancțiunilor](./features/sanctions.mdx#escalation): la al 3-lea avertisment, un timeout de o oră, iar la al 5-lea, un timeout de o zi. Câteva trepte sunt deja propuse, în `/settings` > Moderare > Politici de moderare. Dezactivată implicit.
+- [Pentru fiecare treaptă](./features/sanctions.mdx#escalation-steps), alege sancțiunea de numărat (avertisment, timeout, mute sau jail), numărul de atins și sancțiunea de aplicat. Până la 3 trepte.
+- [Sancțiunile numărate](./features/sanctions.mdx#escalation-counted): cele ale echipei tale, ale RaidProtect și ale AutoMod, din ultimele 30 de zile implicit (de la 7 zile la 1 an). O sancțiune ridicată nu contează.
+- Logul indică treapta atinsă și sancțiunile care au dus la ea.
+- [10 trepte](./features/sanctions.mdx#escalation-limits), fiecare cu propria perioadă luată în calcul, de la 1 zi la 2 ani <span className="badge-premium">Premium</span>
+- [Blocarea linkurilor](./features/automod.md#links-gifs): regula lasă să treacă GIF-urile de pe Tenor, Klipy, Giphy și Imgur. Debifează un site ca să îl blochezi.
+- [Mute](./features/sanctions.mdx#mute-threshold): dacă serverul tău are un rol Mute, timeout-urile lungi ale protecțiilor automate trec și ele prin acest rol, ca cele ale moderatorilor tăi (peste 1 oră implicit).
+- Corecturi la sancțiuni, copii de rezervă și loguri.
+
 ## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
 
 În ziua 23 a calendarului de Advent, RaidProtect păstrează o copie de rezervă automată a serverului tău și știe să anuleze modificări precise.
@@ -217,7 +230,7 @@ Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidPr
   - Remediere: [anti-spam](./features/anti-spam.mdx) numără cel mult 2 linkuri pe mesaj, iar un mesaj cu mai multe linkuri nu mai declanșează singur pragul de linkuri.
 - **Ziua 6 (06.12), fișe de informații**:
   - Comandă nouă [`/roleinfo`](./features/utilities.mdx#roleinfo): tot despre un rol, inclusiv permisiunile periculoase pe care le primește în suprascrierile canalelor. Moderatorii văd și setările RaidProtect care îl folosesc, plus o alertă dacă este deasupra lui RaidProtect sau poate fi menționat de oricine. <SuggestionLink id="224" />
-  - Comandă nouă [`/channel info`](./features/utilities.mdx#channel-info): cine vede un canal, suprascrierile fiecărui rol (permisiunile periculoase cu aldine), o alertă dacă @everyone are acolo o permisiune periculoasă și modulele RaidProtect care îl folosesc.
+  - Comandă nouă [`/channel info`](./features/utilities.mdx#channel-info): cine vede un canal, suprascrierile fiecărui rol (permisiunile periculoase cu aldine), o alertă dacă `@everyone` are acolo o permisiune periculoasă și modulele RaidProtect care îl folosesc.
   - Comandă nouă [`/emojis info`](./features/utilities.mdx#emojis-info): un emoji de pe server, de pe alt server sau implicit, cu cine l-a adăugat, rolurile pentru care este rezervat și locurile rămase pe server.
   - Comandă nouă [`/emojis roles`](./features/utilities.mdx#emojis-roles): alege rolurile care pot folosi un emoji sau toate rolurile cu excepția câtorva.
 - **Ziua 5 (05.12), captcha**:
@@ -225,7 +238,7 @@ Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidPr
   - Probă nouă în [Activity](./features/captcha.md#activity): unește punctele în ordine, fără să ridici degetul.
   - Captcha rezistă mai bine la atacuri, iar logul unei reușite indică proba trecută și timpul folosit.
   - Mesajul captcha este repostat automat dacă a fost șters.
-  - Remediere: @everyone nu mai este dat ca [rol automat](./features/onboarding.md#autorole), nici la sosire, nici pentru boți (Discord îl refuza cu o eroare la fiecare sosire).
+  - Remediere: `@everyone` nu mai este dat ca [rol automat](./features/onboarding.md#autorole), nici la sosire, nici pentru boți (Discord îl refuza cu o eroare la fiecare sosire).
 - **Ziua 4 (04.12), refacerea mesajului de bun venit**:
   - Fereastră nouă [Aspect](./features/onboarding.md#welcome-look): mesajul ca embed sau în noua machetă de la Discord, și fundalul cardului de bun venit (degrade RaidProtect, uni deschis sau închis, sau o culoare la alegerea ta cu **Premium**).
   - [Mai multe texte de bun venit](./features/onboarding.md#welcome-text), alese la întâmplare la fiecare sosire: 2, sau 4 cu **Premium**.
@@ -262,7 +275,7 @@ Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidPr
 
 <ExperimentCard title="Identity Update">
 
-Identity Update este în experimentare și este deja disponibilă în beta. Conținutul ei se poate încă schimba.
+**Identity Update** este un experiment rezervat serverelor <PremiumTag />. Conținutul lui se poate încă schimba.
 
 </ExperimentCard>
 

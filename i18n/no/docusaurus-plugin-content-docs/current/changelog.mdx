@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finner du den detaljerte listen over endringene som er gjort i RaidProtect.
 
+## 3.18.0 Eskalering av sanksjoner (24.12.2026) {#3-18-0}
+
+På dag 24 i adventskalenderen gir RaidProtect neste sanksjon når sanksjonene til et medlem hoper seg opp.
+
+- [Eskalering av sanksjoner](./features/sanctions.mdx#escalation): ved 3. advarsel en timeout på én time, og ved 5. en timeout på én dag. Noen trinn er allerede foreslått, under `/settings` > Moderering > Modereringsregler. Slått av som standard.
+- [For hvert trinn](./features/sanctions.mdx#escalation-steps) velger du sanksjonen som telles (advarsel, timeout, mute eller jail), antallet som må nås og sanksjonen som gis. Opptil 3 trinn.
+- [Sanksjoner som telles](./features/sanctions.mdx#escalation-counted): de fra teamet ditt, fra RaidProtect og fra Automod, de siste 30 dagene som standard (fra 7 dager til 1 år). En opphevet sanksjon teller ikke.
+- Loggen viser hvilket trinn som er nådd, og sanksjonene som førte dit.
+- [10 trinn](./features/sanctions.mdx#escalation-limits), hvert med sitt eget tidsrom som telles, fra 1 dag til 2 år <span className="badge-premium">Premium</span>
+- [Bloker lenker](./features/automod.md#links-gifs): regelen slipper gjennom GIF-er fra Tenor, Klipy, Giphy og Imgur. Fjern haken for en side for å blokkere den.
+- [Mute](./features/sanctions.mdx#mute-threshold): hvis serveren din har en Mute-rolle, går også de lange timeoutene fra de automatiske beskyttelsene via denne rollen, slik som moderatorenes (over 1 time som standard).
+- Rettelser for sanksjoner, sikkerhetskopier og logger.
+
 ## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
 
 På dag 23 i adventskalenderen beholder RaidProtect en automatisk sikkerhetskopi av serveren din og kan angre bestemte endringer.
@@ -217,7 +230,7 @@ Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventsk
   - Rettelse: [anti-spam](./features/anti-spam.mdx) teller maks. 2 lenker per melding, og en melding med flere lenker utløser ikke lenger alene lenketerskelen.
 - **Dag 6 (06.12), informasjonskort**:
   - Ny kommando [`/roleinfo`](./features/utilities.mdx#roleinfo): alt om en rolle, også de farlige tillatelsene den får i kanalenes overstyringer. Moderatorer ser også RaidProtect-innstillingene som bruker den, og en advarsel hvis den ligger over RaidProtect eller kan nevnes av alle. <SuggestionLink id="224" />
-  - Ny kommando [`/channel info`](./features/utilities.mdx#channel-info): hvem som ser en kanal, overstyringene for hver rolle (farlige tillatelser i fet skrift), en advarsel hvis @everyone har en farlig tillatelse der, og RaidProtect-modulene som bruker den.
+  - Ny kommando [`/channel info`](./features/utilities.mdx#channel-info): hvem som ser en kanal, overstyringene for hver rolle (farlige tillatelser i fet skrift), en advarsel hvis `@everyone` har en farlig tillatelse der, og RaidProtect-modulene som bruker den.
   - Ny kommando [`/emojis info`](./features/utilities.mdx#emojis-info): en emoji fra serveren, fra en annen server eller en standard emoji, med hvem som la den til, rollene den er forbeholdt og de gjenværende plassene på serveren.
   - Ny kommando [`/emojis roles`](./features/utilities.mdx#emojis-roles): velg rollene som kan bruke en emoji, eller alle roller unntatt noen få.
 - **Dag 5 (05.12), captcha**:
@@ -225,7 +238,7 @@ Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventsk
   - Ny oppgave i [Activity](./features/captcha.md#activity): koble prikkene i rekkefølge, uten å løfte fingeren.
   - Captchaen tåler angrep bedre, og loggen for en bestått verifisering oppgir oppgaven som ble løst og tiden som gikk.
   - Captcha-meldingen postes automatisk på nytt hvis den er slettet.
-  - Rettelse: @everyone gis ikke lenger som [automatisk rolle](./features/onboarding.md#autorole), verken ved ankomst eller til boter (Discord avviste det med en feil ved hver ankomst).
+  - Rettelse: `@everyone` gis ikke lenger som [automatisk rolle](./features/onboarding.md#autorole), verken ved ankomst eller til boter (Discord avviste det med en feil ved hver ankomst).
 - **Dag 4 (04.12), ny velkomstmelding**:
   - Nytt vindu [Utseende](./features/onboarding.md#welcome-look): meldingen som embed eller i Discords nye oppsett, og bakgrunnen til velkomstkortet (RaidProtect-gradient, ensfarget lys eller mørk, eller en farge du velger med **Premium**).
   - [Flere velkomsttekster](./features/onboarding.md#welcome-text), som trekkes tilfeldig ved hver ankomst: 2, eller 4 med **Premium**.
@@ -262,7 +275,7 @@ Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventsk
 
 <ExperimentCard title="Identity Update">
 
-Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet kan fortsatt endre seg.
+**Identity Update** er et eksperiment kun for <PremiumTag />-servere. Innholdet kan fortsatt endre seg.
 
 </ExperimentCard>
 

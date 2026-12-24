@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.18.0 处罚升级（2026/12/24） {#3-18-0}
+
+在降临节日历的第 24 天，当成员的处罚累积时，RaidProtect 会执行下一个处罚。
+
+- [处罚升级](./features/sanctions.mdx#escalation)：第 3 次警告时超时 1 小时，第 5 次时超时 1 天。`/settings` > 管理 > 管理策略中已经给出了建议的档位。默认停用。
+- [每个档位](./features/sanctions.mdx#escalation-steps)可选择要计数的处罚（警告、超时、禁言或监禁）、需达到的次数和要执行的处罚。最多 3 个档位。
+- [计数的处罚](./features/sanctions.mdx#escalation-counted)：您的团队、RaidProtect 和 AutoMod 施加的处罚，默认统计最近 30 天（可设为 7 天到 1 年）。已解除的处罚不计数。
+- 日志会注明达到的档位以及导致达到该档位的处罚。
+- [10 个档位](./features/sanctions.mdx#escalation-limits)，每个都有自己的计数时限，从 1 天到 2 年 <span className="badge-premium">Premium</span>
+- [拦截链接](./features/automod.md#links-gifs)：该规则会放行 Tenor、Klipy、Giphy 和 Imgur 的 GIF。取消勾选某个网站即可拦截它。
+- [禁言](./features/sanctions.mdx#mute-threshold)：如果您的服务器有禁言角色，自动防护的长时间超时也会像管理员的超时一样改由该角色执行（默认超过 1 小时）。
+- 修复了处罚、备份和日志方面的问题。
+
 ## 3.17.0 Backup Update（2026/12/23） {#3-17-0}
 
 在降临节日历的第 23 天，RaidProtect 会保留您服务器的自动备份，并且能撤销特定的更改。
@@ -217,7 +230,7 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
   - 修复：[Antispam](./features/anti-spam.mdx) 每条消息最多计算 2 个链接，包含多个链接的单条消息不会再独自触发链接阈值。
 - **第 6 天（12 月 6 日），信息卡**：
   - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 命令：显示角色的全部信息，包括它在频道权限覆盖中获得的危险权限。管理人员还能看到使用该角色的 RaidProtect 设置，以及当它高于 RaidProtect 或所有人可提及时的警报。 <SuggestionLink id="224" />
-  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 命令：谁能看到某个频道、每个角色的权限覆盖（危险权限以粗体显示）、当 @everyone 在其中拥有危险权限时的警报，以及使用该频道的 RaidProtect 模块。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 命令：谁能看到某个频道、每个角色的权限覆盖（危险权限以粗体显示）、当 `@everyone` 在其中拥有危险权限时的警报，以及使用该频道的 RaidProtect 模块。
   - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 命令：本服务器、其他服务器或 Discord 默认的表情，附带添加者、限定使用的角色以及服务器剩余的表情位。
   - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 命令：选择可以使用某个表情的角色，或除少数角色外的所有角色。
 - **第 5 天（12 月 5 日），验证码**：
@@ -225,7 +238,7 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
   - [Activity](./features/captcha.md#activity) 中新增挑战：按顺序连接各点，全程不抬起手指。
   - 验证码更能抵御攻击，成功验证的日志会注明所通过的挑战和所用时间。
   - 验证码消息被删除后会自动重新发布。
-  - 修复：@everyone 不会再被作为[自动角色](./features/onboarding.md#autorole)授予，无论是对新成员还是对机器人（Discord 每次有人加入时都会报错拒绝）。
+  - 修复：`@everyone` 不会再被作为[自动角色](./features/onboarding.md#autorole)授予，无论是对新成员还是对机器人（Discord 每次有人加入时都会报错拒绝）。
 - **第 4 天（12 月 4 日），欢迎消息改版**：
   - 新增[外观](./features/onboarding.md#welcome-look)窗口：消息可采用嵌入框或 Discord 的新版布局，并可设置欢迎卡片的背景（RaidProtect 渐变色、纯浅色或纯深色，或使用 **Premium** 时自选的颜色）。
   - [多条欢迎文字](./features/onboarding.md#welcome-text)，每位新成员加入时随机抽取：2 条，使用 **Premium** 时为 4 条。
@@ -262,7 +275,7 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
 
 <ExperimentCard title="Identity Update">
 
-Identity Update 处于试验阶段，目前已可在测试版中使用。其内容仍可能变动。
+**Identity Update** 是 <PremiumTag /> 服务器专属的实验功能。其内容仍可能变动。
 
 </ExperimentCard>
 

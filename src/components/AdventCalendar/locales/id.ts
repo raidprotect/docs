@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filter juga [menurut periode atau jenis](/docs/features/backup#undo-filters), seperti 14/12 18:00 atau hanya peran.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanksi yang naik satu tingkat",
+      items: [
+        "[Eskalasi sanksi](/docs/features/sanctions#escalation) menerapkan sanksi berikutnya menggantikanmu. Contoh: 3 peringatan, timeout satu jam, lalu 5 peringatan, timeout satu hari.",
+        "Atur [setiap tingkat](/docs/features/sanctions#escalation-steps): sanksi yang dihitung, jumlah yang harus dicapai, dan apa yang terjadi setelahnya. 3 tingkat, atau 10 dengan Premium.",
+        "Log menunjukkan tingkat yang tercapai dan sanksi yang menyebabkannya.",
+        "Aturan yang memblokir tautan [sekarang meloloskan GIF](/docs/features/automod#links-gifs) dari Tenor, Klipy, Giphy, dan Imgur.",
+      ],
+    },
   },
 };
 

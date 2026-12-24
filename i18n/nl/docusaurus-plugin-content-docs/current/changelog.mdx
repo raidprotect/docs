@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.18.0 Escalatie van sancties (24-12-2026) {#3-18-0}
+
+Op dag 24 van de adventskalender past RaidProtect de volgende sanctie toe wanneer de sancties van een lid zich opstapelen.
+
+- [Escalatie van sancties](./features/sanctions.mdx#escalation): bij de 3e waarschuwing een time-out van een uur, en bij de 5e een time-out van een dag. Er worden al stappen voorgesteld, in `/settings` > Moderatie > Moderatiebeleid. Standaard uitgeschakeld.
+- [Voor elke stap](./features/sanctions.mdx#escalation-steps) kies je de sanctie die wordt geteld (waarschuwing, time-out, mute of jail), het te bereiken aantal en de sanctie die wordt toegepast. Tot 3 stappen.
+- [Getelde sancties](./features/sanctions.mdx#escalation-counted): die van je team, van RaidProtect en van de AutoMod, standaard van de laatste 30 dagen (van 7 dagen tot 1 jaar). Een opgeheven sanctie telt niet mee.
+- De log toont de bereikte stap en de sancties die ertoe hebben geleid.
+- [10 stappen](./features/sanctions.mdx#escalation-limits), elk met een eigen telperiode, van 1 dag tot 2 jaar <span className="badge-premium">Premium</span>
+- [Links blokkeren](./features/automod.md#links-gifs): de regel laat GIF's van Tenor, Klipy, Giphy en Imgur door. Vink een site uit om die te blokkeren.
+- [Mute](./features/sanctions.mdx#mute-threshold): als je server een Mute-rol heeft, lopen lange time-outs van de automatische beveiligingen nu ook via die rol, net als die van je moderators (standaard boven 1 uur).
+- Verbeteringen aan sancties, back-ups en logs.
+
 ## 3.17.0 Backup Update (23-12-2026) {#3-17-0}
 
 Op dag 23 van de adventskalender houdt RaidProtect een automatische back-up van je server bij en kan het bepaalde wijzigingen ongedaan maken.
@@ -217,7 +230,7 @@ Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender 
   - Opgelost: de [antispam](./features/anti-spam.mdx) telt maximaal 2 links per bericht, en een bericht met meerdere links activeert niet meer alleen de linkdrempel.
 - **Dag 6 (06-12), infokaarten**:
   - Nieuw commando [`/roleinfo`](./features/utilities.mdx#roleinfo): alles over een rol, inclusief de gevaarlijke machtigingen die de rol krijgt via de overschrijvingen van kanalen. Moderators zien ook de instellingen van RaidProtect die de rol gebruiken, en een waarschuwing als de rol boven RaidProtect staat of door iedereen kan worden vermeld. <SuggestionLink id="224" />
-  - Nieuw commando [`/channel info`](./features/utilities.mdx#channel-info): wie een kanaal ziet, de overschrijvingen van elke rol (gevaarlijke machtigingen vetgedrukt), een waarschuwing als @everyone er een gevaarlijke machtiging heeft, en de modules van RaidProtect die het kanaal gebruiken.
+  - Nieuw commando [`/channel info`](./features/utilities.mdx#channel-info): wie een kanaal ziet, de overschrijvingen van elke rol (gevaarlijke machtigingen vetgedrukt), een waarschuwing als `@everyone` er een gevaarlijke machtiging heeft, en de modules van RaidProtect die het kanaal gebruiken.
   - Nieuw commando [`/emojis info`](./features/utilities.mdx#emojis-info): een emoji van de server, van een andere server of een standaardemoji, met wie hem heeft toegevoegd, de rollen waaraan hij is voorbehouden en de resterende plekken van de server.
   - Nieuw commando [`/emojis roles`](./features/utilities.mdx#emojis-roles): kies de rollen die een emoji mogen gebruiken, of alle rollen behalve enkele.
 - **Dag 5 (05-12), captcha**:
@@ -225,7 +238,7 @@ Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender 
   - Nieuwe opdracht in de [Activity](./features/captcha.md#activity): verbind de punten op volgorde, zonder je vinger op te tillen.
   - De captcha is beter bestand tegen aanvallen, en de log van een geslaagde poging vermeldt de gedane opdracht en de benodigde tijd.
   - Het captchabericht wordt automatisch opnieuw geplaatst als het is gewist.
-  - Opgelost: @everyone wordt niet meer gegeven als [automatische rol](./features/onboarding.md#autorole), noch bij aankomst, noch aan bots (Discord weigerde dit met een fout bij elke aankomst).
+  - Opgelost: `@everyone` wordt niet meer gegeven als [automatische rol](./features/onboarding.md#autorole), noch bij aankomst, noch aan bots (Discord weigerde dit met een fout bij elke aankomst).
 - **Dag 4 (04-12), vernieuwing van het welkomstbericht**:
   - Nieuw venster [Uiterlijk](./features/onboarding.md#welcome-look): het bericht als embed of in de nieuwe opmaak van Discord, en de achtergrond van de welkomstkaart (RaidProtect-kleurverloop, effen licht of donker, of een kleur naar keuze met **Premium**).
   - [Meerdere welkomstteksten](./features/onboarding.md#welcome-text), bij elke aankomst willekeurig gekozen: 2, of 4 met **Premium**.
@@ -262,7 +275,7 @@ Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender 
 
 <ExperimentCard title="Identity Update">
 
-De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud kan nog veranderen.
+De **Identity Update** is een experiment, alleen voor <PremiumTag />-servers. De inhoud kan nog veranderen.
 
 </ExperimentCard>
 

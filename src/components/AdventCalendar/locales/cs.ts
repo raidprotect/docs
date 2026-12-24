@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtrujte také [podle období nebo typu](/docs/features/backup#undo-filters), například `14/12 18:00` nebo jen role.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sankce o stupeň výš",
+      items: [
+        "[Eskalace sankcí](/docs/features/sanctions#escalation) uplatní tu další za vás. Příklad: 3 varování znamenají timeout na hodinu a 5 varování timeout na den.",
+        "Nastavte [každý stupeň](/docs/features/sanctions#escalation-steps): sankci, která se počítá, počet a co se stane potom. 3 stupně, s Premiem 10.",
+        "Log uvádí dosažený stupeň a sankce, které k němu vedly.",
+        "Pravidlo, které blokuje odkazy, [teď propouští GIFy](/docs/features/automod#links-gifs) z Tenoru, Klipy, Giphy a Imguru.",
+      ],
+    },
   },
 };
 

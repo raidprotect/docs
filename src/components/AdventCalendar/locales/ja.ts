@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "[期間や種類](/docs/features/backup#undo-filters)でも絞り込めます。「昨日 18:00」のような指定や、ロールだけの指定もできます。",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "処罰が一段ずつ重くなる",
+      items: [
+        "[処罰のエスカレーション](/docs/features/sanctions#escalation)が次の処罰を代わりに適用します。例：警告 3 回で 1 時間のタイムアウト、5 回で 1 日のタイムアウト。",
+        "[段階ごと](/docs/features/sanctions#escalation-steps)に、数える処罰、達する回数、その後の処罰を設定できます。3 段階まで、Premium なら 10 段階です。",
+        "ログには、達した段階と、そこに至った処罰が表示されます。",
+        "リンクをブロックするルールが、Tenor、Klipy、Giphy、Imgur の [GIF を通すようになりました](/docs/features/automod#links-gifs)。",
+      ],
+    },
   },
 };
 

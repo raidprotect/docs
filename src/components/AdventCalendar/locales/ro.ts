@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtrează și [după perioadă sau după tip](/docs/features/backup#undo-filters), de exemplu „14/12 18:00” sau doar rolurile.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sancțiuni care urcă o treaptă",
+      items: [
+        "[Escaladarea sancțiunilor](/docs/features/sanctions#escalation) o aplică pe următoarea în locul tău. Exemplu: 3 avertismente, timeout de o oră, apoi 5 avertismente, timeout de o zi.",
+        "Configurează [fiecare treaptă](/docs/features/sanctions#escalation-steps): sancțiunea de numărat, numărul de atins și ce se întâmplă apoi. 3 trepte sau 10 cu Premium.",
+        "Logul indică treapta atinsă și sancțiunile care au dus la ea.",
+        "Regula care blochează linkurile [lasă acum să treacă GIF-urile](/docs/features/automod#links-gifs) de pe Tenor, Klipy, Giphy și Imgur.",
+      ],
+    },
   },
 };
 

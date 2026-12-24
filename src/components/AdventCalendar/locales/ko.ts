@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "[기간이나 유형](/docs/features/backup#undo-filters)으로도 거를 수 있어요. “14/12 18:00”처럼 쓰거나 역할만 고를 수도 있어요.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "제재가 한 단계씩 올라가요",
+      items: [
+        "[누적 제재](/docs/features/sanctions#escalation)가 다음 제재를 대신 적용해요. 예: 경고 3회면 1시간 타임아웃, 5회면 1일 타임아웃.",
+        "[단계마다](/docs/features/sanctions#escalation-steps) 집계할 제재, 도달할 횟수, 그다음에 할 일을 정하세요. 단계는 3개, 프리미엄은 10개까지예요.",
+        "로그에는 도달한 단계와 거기까지 이어진 제재가 표시돼요.",
+        "링크를 차단하는 규칙이 이제 Tenor, Klipy, Giphy, Imgur의 [GIF를 통과시켜요](/docs/features/automod#links-gifs).",
+      ],
+    },
   },
 };
 

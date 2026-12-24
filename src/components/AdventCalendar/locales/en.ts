@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Also filter [by period or by type](/docs/features/backup#undo-filters), like “yesterday 6pm” or only roles.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanctions that step up",
+      items: [
+        "[Sanction escalation](/docs/features/sanctions#escalation) applies the next one for you. Example: 3 warnings, one-hour timeout, then 5 warnings, one-day timeout.",
+        "Set up [each step](/docs/features/sanctions#escalation-steps): the sanction to count, the number to reach and what happens next. 3 steps, or 10 with Premium.",
+        "The log shows the step reached and the sanctions that led to it.",
+        "The rule that blocks links [now lets GIFs through](/docs/features/automod#links-gifs) from Tenor, Klipy, Giphy and Imgur.",
+      ],
+    },
   },
 };
 

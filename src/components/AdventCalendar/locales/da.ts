@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Filtrer også [efter periode eller type](/docs/features/backup#undo-filters), som »14/12 18:00« eller kun roller.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Sanktioner, der går et trin op",
+      items: [
+        "[Eskalering af sanktioner](/docs/features/sanctions#escalation) giver den næste for dig. Eksempel: 3 advarsler, timeout på en time, derefter 5 advarsler, timeout på en dag.",
+        "Indstil [hvert trin](/docs/features/sanctions#escalation-steps): den sanktion, der skal tælles, antallet, der skal nås, og hvad der så sker. 3 trin, eller 10 med Premium.",
+        "Loggen viser det nåede trin og de sanktioner, der førte til det.",
+        "Reglen, der blokerer links, [lader nu GIF'er slippe igennem](/docs/features/automod#links-gifs) fra Tenor, Klipy, Giphy og Imgur.",
+      ],
+    },
   },
 };
 

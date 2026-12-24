@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.18.0 Eskalasi sanksi (24/12/2026) {#3-18-0}
+
+Di hari ke-24 kalender Adven, RaidProtect menerapkan sanksi berikutnya saat sanksi seorang anggota menumpuk.
+
+- [Eskalasi sanksi](./features/sanctions.mdx#escalation): pada peringatan ke-3, timeout satu jam, dan pada peringatan ke-5, timeout satu hari. Beberapa tingkat sudah disarankan, di `/settings` > Moderasi > Kebijakan moderasi. Dinonaktifkan secara default.
+- [Untuk setiap tingkat](./features/sanctions.mdx#escalation-steps), pilih sanksi yang dihitung (peringatan, timeout, mute, atau jail), jumlah yang harus dicapai, dan sanksi yang diterapkan. Hingga 3 tingkat.
+- [Sanksi yang dihitung](./features/sanctions.mdx#escalation-counted): sanksi dari timmu, RaidProtect, dan AutoMod, dalam 30 hari terakhir secara default (dari 7 hari hingga 1 tahun). Sanksi yang dicabut tidak dihitung.
+- Log menunjukkan tingkat yang tercapai dan sanksi yang menyebabkannya.
+- [10 tingkat](./features/sanctions.mdx#escalation-limits), masing-masing dengan masa perhitungan sendiri, dari 1 hari hingga 2 tahun <span className="badge-premium">Premium</span>
+- [Memblokir tautan](./features/automod.md#links-gifs): aturan ini meloloskan GIF dari Tenor, Klipy, Giphy, dan Imgur. Hapus centang sebuah situs untuk memblokirnya.
+- [Mute](./features/sanctions.mdx#mute-threshold): jika servermu punya peran Mute, timeout panjang dari perlindungan otomatis juga dijalankan lewat peran itu, seperti timeout dari moderatormu (di atas 1 jam secara default).
+- Perbaikan pada sanksi, cadangan, dan log.
+
 ## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
 
 Di hari ke-23 kalender Adven, RaidProtect menyimpan cadangan otomatis servermu dan bisa mengurungkan perubahan tertentu.
@@ -217,7 +230,7 @@ Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven 
   - Perbaikan: [anti-spam](./features/anti-spam.mdx) menghitung paling banyak 2 tautan per pesan, dan satu pesan dengan beberapa tautan tidak lagi memicu ambang tautan sendirian.
 - **Hari ke-6 (06/12), kartu informasi**:
   - Perintah baru [`/roleinfo`](./features/utilities.mdx#roleinfo): semua tentang sebuah peran, termasuk izin berbahaya yang diterimanya lewat override kanal. Moderator juga melihat pengaturan RaidProtect yang memakainya, serta peringatan jika peran itu berada di atas RaidProtect atau bisa di-mention oleh semua orang. <SuggestionLink id="224" />
-  - Perintah baru [`/channel info`](./features/utilities.mdx#channel-info): siapa yang melihat sebuah kanal, override setiap peran (izin berbahaya dicetak tebal), peringatan jika @everyone memiliki izin berbahaya di sana, dan modul RaidProtect yang memakainya.
+  - Perintah baru [`/channel info`](./features/utilities.mdx#channel-info): siapa yang melihat sebuah kanal, override setiap peran (izin berbahaya dicetak tebal), peringatan jika `@everyone` memiliki izin berbahaya di sana, dan modul RaidProtect yang memakainya.
   - Perintah baru [`/emojis info`](./features/utilities.mdx#emojis-info): sebuah emoji dari server ini, dari server lain, atau bawaan, dengan siapa yang menambahkannya, peran yang boleh memakainya, dan slot server yang tersisa.
   - Perintah baru [`/emojis roles`](./features/utilities.mdx#emojis-roles): pilih peran yang boleh memakai sebuah emoji, atau semua peran kecuali beberapa.
 - **Hari ke-5 (05/12), captcha**:
@@ -225,7 +238,7 @@ Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven 
   - Tantangan baru di [Activity](./features/captcha.md#activity): menghubungkan titik secara berurutan, tanpa mengangkat jari.
   - Captcha lebih tahan terhadap serangan, dan log keberhasilan menunjukkan tantangan yang dilalui serta waktu yang dipakai.
   - Pesan captcha diposting ulang secara otomatis jika dihapus.
-  - Perbaikan: @everyone tidak lagi diberikan sebagai [peran otomatis](./features/onboarding.md#autorole), baik saat bergabung maupun untuk bot (Discord menolaknya dengan error setiap kali ada yang bergabung).
+  - Perbaikan: `@everyone` tidak lagi diberikan sebagai [peran otomatis](./features/onboarding.md#autorole), baik saat bergabung maupun untuk bot (Discord menolaknya dengan error setiap kali ada yang bergabung).
 - **Hari ke-4 (04/12), perombakan pesan selamat datang**:
   - Jendela [Tampilan](./features/onboarding.md#welcome-look) baru: pesan dalam embed atau dalam tata letak baru Discord, dan latar kartu selamat datang (gradasi RaidProtect, polos terang atau gelap, atau warna pilihanmu dengan **Premium**).
   - [Beberapa teks selamat datang](./features/onboarding.md#welcome-text), dipilih secara acak setiap ada yang bergabung: 2, atau 4 dengan **Premium**.
@@ -262,7 +275,7 @@ Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven 
 
 <ExperimentCard title="Identity Update">
 
-Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya masih bisa berubah.
+**Identity Update** adalah eksperimen khusus server <PremiumTag />. Isinya masih bisa berubah.
 
 </ExperimentCard>
 

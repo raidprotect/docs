@@ -6,6 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
+## 3.18.0 Escalation delle sanzioni (24/12/2026) {#3-18-0}
+
+Al giorno 24 del calendario dell'Avvento, RaidProtect applica la sanzione successiva quando quelle di un membro si accumulano.
+
+- [Escalation delle sanzioni](./features/sanctions.mdx#escalation): al 3° avvertimento, un timeout di un'ora, e al 5°, un timeout di un giorno. Alcune soglie sono già proposte, in `/settings` > Moderazione > Politiche di moderazione. Disattivata per impostazione predefinita.
+- [Per ogni soglia](./features/sanctions.mdx#escalation-steps), scegli la sanzione da contare (avvertimento, timeout, mute o jail), il numero da raggiungere e la sanzione da applicare. Fino a 3 soglie.
+- [Sanzioni conteggiate](./features/sanctions.mdx#escalation-counted): quelle del tuo team, di RaidProtect e dell'AutoMod, degli ultimi 30 giorni per impostazione predefinita (da 7 giorni a 1 anno). Una sanzione revocata non conta.
+- Il log indica la soglia raggiunta e le sanzioni che vi hanno portato.
+- [10 soglie](./features/sanctions.mdx#escalation-limits), ognuna con il proprio periodo di conteggio, da 1 giorno a 2 anni <span className="badge-premium">Premium</span>
+- [Bloccare i link](./features/automod.md#links-gifs): la regola lascia passare le GIF di Tenor, Klipy, Giphy e Imgur. Deseleziona un sito per bloccarlo.
+- [Mute](./features/sanctions.mdx#mute-threshold): se il tuo server ha un ruolo Mute, anche i timeout lunghi delle protezioni automatiche passano da quel ruolo, come quelli dei tuoi moderatori (oltre 1 ora per impostazione predefinita).
+- Correzioni su sanzioni, backup e log.
+
 ## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
 
 Al giorno 23 del calendario dell'Avvento, RaidProtect conserva un backup automatico del tuo server e sa annullare modifiche precise.
@@ -217,7 +230,7 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
   - Correzione: l'[anti-spam](./features/anti-spam.mdx) conta al massimo 2 link per messaggio, e un messaggio con più link non fa più scattare da solo la soglia dei link.
 - **Giorno 6 (06/12), schede informative**:
   - Nuovo comando [`/roleinfo`](./features/utilities.mdx#roleinfo): tutto su un ruolo, compresi i permessi pericolosi che riceve negli override dei canali. I moderatori vedono anche le impostazioni di RaidProtect che lo usano, e un avviso se è sopra RaidProtect o menzionabile da tutti. <SuggestionLink id="224" />
-  - Nuovo comando [`/channel info`](./features/utilities.mdx#channel-info): chi vede un canale, gli override di ogni ruolo (permessi pericolosi in grassetto), un avviso se @everyone vi ha un permesso pericoloso, e i moduli di RaidProtect che lo usano.
+  - Nuovo comando [`/channel info`](./features/utilities.mdx#channel-info): chi vede un canale, gli override di ogni ruolo (permessi pericolosi in grassetto), un avviso se `@everyone` vi ha un permesso pericoloso, e i moduli di RaidProtect che lo usano.
   - Nuovo comando [`/emojis info`](./features/utilities.mdx#emojis-info): un'emoji del server, di un altro server o predefinita, con chi l'ha aggiunta, i ruoli a cui è riservata e gli slot rimanenti del server.
   - Nuovo comando [`/emojis roles`](./features/utilities.mdx#emojis-roles): scegli i ruoli che possono usare un'emoji, o tutti i ruoli tranne alcuni.
 - **Giorno 5 (05/12), captcha**:
@@ -225,7 +238,7 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
   - Nuova prova nell'[Activity](./features/captcha.md#activity): collegare i punti in ordine, senza sollevare il dito.
   - Il captcha resiste meglio agli attacchi, e il log di un successo indica la prova superata e il tempo impiegato.
   - Il messaggio del captcha viene ripubblicato automaticamente se è stato eliminato.
-  - Correzione: @everyone non viene più assegnato come [ruolo automatico](./features/onboarding.md#autorole), né all'arrivo né ai bot (Discord lo rifiutava con un errore a ogni arrivo).
+  - Correzione: `@everyone` non viene più assegnato come [ruolo automatico](./features/onboarding.md#autorole), né all'arrivo né ai bot (Discord lo rifiutava con un errore a ogni arrivo).
 - **Giorno 4 (04/12), rinnovo del messaggio di benvenuto**:
   - Nuova finestra [Aspetto](./features/onboarding.md#welcome-look): il messaggio in embed o nel nuovo layout di Discord, e lo sfondo della scheda di benvenuto (gradiente RaidProtect, tinta unita chiara o scura, o un colore a tua scelta con il **Premium**).
   - [Più testi di benvenuto](./features/onboarding.md#welcome-text), estratti a caso a ogni arrivo: 2, o 4 con il **Premium**.
@@ -262,7 +275,7 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
 
 <ExperimentCard title="Identity Update">
 
-L'Identity Update è in fase di sperimentazione ed è già disponibile in beta. Il suo contenuto può ancora cambiare.
+L'**Identity Update** è un esperimento riservato ai server <PremiumTag />. Il suo contenuto può ancora cambiare.
 
 </ExperimentCard>
 

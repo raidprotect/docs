@@ -239,6 +239,16 @@ const locale: AdventLocale = {
         "Suodata myös [ajanjakson tai tyypin mukaan](/docs/features/backup#undo-filters), kuten ”eilen 18:00” tai vain roolit.",
       ],
     },
+    24: {
+      emoji: '1398382679694770237',
+      title: "Rangaistukset, jotka kovenevat",
+      items: [
+        "[Rangaistusten eskalaatio](/docs/features/sanctions#escalation) antaa seuraavan rangaistuksen puolestasi. Esimerkki: 3 varoitusta, tunnin aikakatkaisu, ja sitten 5 varoitusta, päivän aikakatkaisu.",
+        "Määritä [jokainen porras](/docs/features/sanctions#escalation-steps): laskettava rangaistus, tarvittava määrä ja mitä sen jälkeen tapahtuu. 3 porrasta, tai 10 Premiumilla.",
+        "Lokissa näkyvät saavutettu porras ja siihen johtaneet rangaistukset.",
+        "Linkit estävä sääntö [päästää nyt läpi GIFit](/docs/features/automod#links-gifs) Tenorista, Klipystä, Giphystä ja Imgurista.",
+      ],
+    },
   },
 };
 
