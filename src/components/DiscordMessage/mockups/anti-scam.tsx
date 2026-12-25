@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
+import { usePace } from "./pace";
 import concept from "./concept.module.css";
 
 /* Mockup animée de ScamLens (anti-scam d'images) : un compte piraté poste une
@@ -15,6 +16,7 @@ const STEP_DURATIONS = [900, 700, 520, 750, 3400];
 
 export default function AntiScamMockup() {
   const [step, setStep] = useState(0);
+  const pace = usePace();
   const animated = useRef(true);
 
   useEffect(() => {
@@ -23,9 +25,9 @@ export default function AntiScamMockup() {
       setStep(4);
       return;
     }
-    const t = setTimeout(() => setStep(step >= 4 ? 0 : step + 1), STEP_DURATIONS[step]);
+    const t = setTimeout(() => setStep(step >= 4 ? 0 : step + 1), STEP_DURATIONS[step] / pace);
     return () => clearTimeout(t);
-  }, [step]);
+  }, [step, pace]);
 
   const posted = step >= 1;
   const scanning = step === 2;

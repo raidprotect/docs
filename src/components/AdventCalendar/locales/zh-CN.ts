@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "服务器的所有日志",
       items: [
         "全新的[服务器日志](/docs/features/logs)面向所有服务器开放：五大类别，各自发送到独立频道。",
         "每条日志都会显示[操作者](/docs/features/logs#families)，并展示修改前后的内容。",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[链接分析](/docs/features/automod#links-scan)会追踪每个链接直至其最终目的地，并将其与恶意网站列表进行比对。",
         "危险链接、可疑链接、成人网站或猎奇血腥网站：[删除、向您的团队发送警报或施加处罚](/docs/features/automod#links-action)。",
         "拿不准？在[测试链接](/docs/features/automod#links-test)中粘贴一个链接，即可了解 RaidProtect 会如何处理它。",
+        "[诈骗图片](/docs/features/scam-images)也会以 WebP 格式检查，动图同样如此。",
         "[`/display`](/docs/features/display#plain) 面板可以不使用容器显示，融入您的频道。",
       ],
     },

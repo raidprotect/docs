@@ -1,0 +1,2192 @@
+{
+  "fr": {
+    "label": "Récap du calendrier de l'Avent",
+    "introTitle": "Un mois de nouveautés, case par case",
+    "introText": "RaidProtect a changé chaque jour jusqu'à Noël. Rouvrez les 24 cases du calendrier en 30 secondes.",
+    "introAgain": "RaidProtect a changé chaque jour jusqu'à Noël.",
+    "statDays": "jours de suite",
+    "statFeatures": "nouveautés",
+    "statIdeas": "de vos suggestions réalisées",
+    "start": "C'est parti",
+    "skip": "Passer",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pause": "Mettre en pause",
+    "play": "Reprendre",
+    "speed": "Vitesse",
+    "musicOn": "Activer la musique",
+    "musicOff": "Couper la musique",
+    "day": "{n} décembre",
+    "progress": "Avancement du récap",
+    "back": "Retour",
+    "sanctionsAlt": "La liste des sanctions du serveur sur le dashboard, avec leur raison et leur statut",
+    "overviewAlt": "Le tableau de bord d'un serveur, avec son état, ses dernières actions et ses modules",
+    "statsAlt": "Le graphique des sanctions des 30 derniers jours sur le dashboard",
+    "finalTitle": "Le dashboard arrive en bêta publique",
+    "finalText": "Réglez RaidProtect depuis votre navigateur, et essayez-le avant tout le monde.",
+    "finalJoin": "Rejoindre la bêta",
+    "finalRead": "Lire l'article",
+    "replay": "Revoir",
+    "chapters": {
+      "captcha": {
+        "title": "Le captcha devient interactif",
+        "text": "Vos membres se vérifient sans quitter Discord, et vous pouvez renvoyer n'importe qui au captcha."
+      },
+      "welcome": {
+        "title": "Un accueil à votre image",
+        "text": "Choisissez le texte, la carte et les boutons, puis récompensez les membres qui portent votre tag."
+      },
+      "invites": {
+        "title": "Vos invitations sous contrôle",
+        "text": "Qui invite, combien, et avec quels rôles à l'arrivée. RaidProtect arrête aussi ceux qui en créent trop.",
+        "stat": "invitations par serveur, la limite de Discord que /invites surveille"
+      },
+      "sanctions": {
+        "title": "Une modération plus simple en équipe",
+        "text": "Récidives, statistiques, ménage après un ban : vos sanctions demandent moins de travail, et toute votre équipe les suit."
+      },
+      "logs": {
+        "title": "Vous savez qui a fait quoi",
+        "text": "Chaque log dit qui a agi, avec l'avant et l'après. Et une commande dit tout d'un rôle ou d'un salon.",
+        "stat": "familles de logs, chacune dans son salon"
+      },
+      "languages": {
+        "title": "RaidProtect parle 30 langues",
+        "text": "Toutes celles de Discord : chacun lit le bot dans sa langue.",
+        "stat": "langues, contre 11 avant décembre"
+      },
+      "automod": {
+        "title": "L'AutoMod se règle dans RaidProtect",
+        "text": "Messages, pseudos, autres serveurs : vos règles bloquent un message avant même qu'il soit envoyé.",
+        "stat": "règles à écrire vous-même, sur chaque serveur"
+      },
+      "scams": {
+        "title": "Les arnaques tombent plus vite",
+        "text": "Les images d'arnaque sont supprimées aussitôt, même animées, et chaque lien est suivi jusqu'à sa destination."
+      },
+      "backup": {
+        "title": "Backup : sauvegardez votre serveur",
+        "text": "Un compte piraté a tout cassé ? /backup recrée ce qui manque ou défait seulement ce que vous cochez.",
+        "stat": "changements défaits en une fois"
+      }
+    }
+  },
+  "en": {
+    "label": "Advent calendar recap",
+    "introTitle": "A month of new features, door by door",
+    "introText": "RaidProtect got something new every day until Christmas. Reopen the 24 doors of the calendar in 30 seconds.",
+    "introAgain": "RaidProtect got something new every day until Christmas.",
+    "statDays": "days in a row",
+    "statFeatures": "new features",
+    "statIdeas": "of your suggestions built",
+    "start": "Let's go",
+    "skip": "Skip",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "pause": "Pause",
+    "play": "Resume",
+    "speed": "Speed",
+    "musicOn": "Turn music on",
+    "musicOff": "Turn music off",
+    "day": "December {n}",
+    "progress": "Recap progress",
+    "back": "Back",
+    "sanctionsAlt": "The server's sanctions list on the dashboard, with reasons and statuses",
+    "overviewAlt": "A server's overview, with its status, latest actions and modules",
+    "statsAlt": "The sanctions chart for the last 30 days on the dashboard",
+    "finalTitle": "The dashboard is now in public beta",
+    "finalText": "Set up RaidProtect from your browser, and try it before everyone else.",
+    "finalJoin": "Join the beta",
+    "finalRead": "Read the article",
+    "replay": "Replay",
+    "chapters": {
+      "captcha": {
+        "title": "The captcha goes interactive",
+        "text": "Your members verify without leaving Discord, and you can send anyone back to the captcha."
+      },
+      "welcome": {
+        "title": "A welcome that fits you",
+        "text": "Choose the text, the card and the buttons, then reward the members who wear your tag."
+      },
+      "invites": {
+        "title": "Your invites under control",
+        "text": "Who invites, how many, and with which roles on arrival. RaidProtect also stops those who create too many.",
+        "stat": "invites per server, the Discord limit that /invites keeps an eye on"
+      },
+      "sanctions": {
+        "title": "Easier moderation as a team",
+        "text": "Repeat offenders, stats, cleanup after a ban: your sanctions take less work, and your whole team can follow them."
+      },
+      "logs": {
+        "title": "You know who did what",
+        "text": "Every log says who acted, with the before and after. And one command tells you everything about a role or a channel.",
+        "stat": "families of logs, each in its own channel"
+      },
+      "languages": {
+        "title": "RaidProtect speaks 30 languages",
+        "text": "All of Discord's: everyone reads the bot in their own language.",
+        "stat": "languages, up from 11 before December"
+      },
+      "automod": {
+        "title": "AutoMod, set up in RaidProtect",
+        "text": "Messages, nicknames, other servers: your rules block a message before it is even sent.",
+        "stat": "rules to write yourself, on each server"
+      },
+      "scams": {
+        "title": "Scams get removed faster",
+        "text": "Scam images are deleted right away, even animated ones, and every link is followed to its destination."
+      },
+      "backup": {
+        "title": "Backup: save your server",
+        "text": "A hacked account wrecked everything? /backup recreates what is missing or undoes only what you tick.",
+        "stat": "changes undone at once"
+      }
+    }
+  },
+  "de": {
+    "label": "Rückblick auf den Adventskalender",
+    "introTitle": "Ein Monat voller Neuerungen, Türchen für Türchen",
+    "introText": "RaidProtect hat sich jeden Tag bis Weihnachten verändert. Öffnen Sie die 24 Türchen des Kalenders in 30 Sekunden noch einmal.",
+    "introAgain": "RaidProtect hat sich jeden Tag bis Weihnachten verändert.",
+    "statDays": "Tage in Folge",
+    "statFeatures": "Neuerungen",
+    "statIdeas": "Ihrer Vorschläge umgesetzt",
+    "start": "Los geht's",
+    "skip": "Ans Ende",
+    "close": "Schließen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pause": "Pausieren",
+    "play": "Fortsetzen",
+    "speed": "Tempo",
+    "musicOn": "Musik einschalten",
+    "musicOff": "Musik ausschalten",
+    "day": "{n}. Dezember",
+    "progress": "Fortschritt des Rückblicks",
+    "back": "Zurück",
+    "sanctionsAlt": "Die Liste der Sanktionen des Servers im Dashboard, mit Grund und Status",
+    "overviewAlt": "Die Übersicht eines Servers, mit Zustand, letzten Aktionen und Modulen",
+    "statsAlt": "Das Diagramm der Sanktionen der letzten 30 Tage im Dashboard",
+    "finalTitle": "Das Dashboard startet als öffentliche Beta",
+    "finalText": "Stellen Sie RaidProtect im Browser ein, und probieren Sie es vor allen anderen aus.",
+    "finalJoin": "Beta beitreten",
+    "finalRead": "Artikel lesen",
+    "replay": "Nochmal",
+    "chapters": {
+      "captcha": {
+        "title": "Das Captcha wird interaktiv",
+        "text": "Ihre Mitglieder verifizieren sich, ohne Discord zu verlassen, und Sie können jeden zum Captcha zurückschicken."
+      },
+      "welcome": {
+        "title": "Ein Empfang nach Ihrem Geschmack",
+        "text": "Wählen Sie Text, Karte und Schaltflächen, und belohnen Sie dann die Mitglieder, die Ihren Tag tragen."
+      },
+      "invites": {
+        "title": "Ihre Einladungen unter Kontrolle",
+        "text": "Wer einlädt, wie viele, und mit welchen Rollen beim Beitritt. RaidProtect stoppt auch alle, die zu viele erstellen.",
+        "stat": "Einladungen pro Server, das Limit von Discord, das /invites im Blick behält"
+      },
+      "sanctions": {
+        "title": "Einfachere Moderation im Team",
+        "text": "Wiederholungstäter, Statistiken, Aufräumen nach einem Bann: Ihre Sanktionen machen weniger Arbeit, und Ihr ganzes Team verfolgt sie."
+      },
+      "logs": {
+        "title": "Sie wissen, wer was getan hat",
+        "text": "Jedes Log nennt, wer gehandelt hat, mit dem Vorher und Nachher. Und ein Befehl verrät alles über eine Rolle oder einen Kanal.",
+        "stat": "Log-Familien, jede in ihrem eigenen Kanal"
+      },
+      "languages": {
+        "title": "RaidProtect spricht 30 Sprachen",
+        "text": "Alle von Discord: Jeder liest den Bot in seiner Sprache.",
+        "stat": "Sprachen, vor Dezember waren es 11"
+      },
+      "automod": {
+        "title": "AutoMod, eingestellt in RaidProtect",
+        "text": "Nachrichten, Nicknamen, andere Server: Ihre Regeln blockieren eine Nachricht, noch bevor sie gesendet wird.",
+        "stat": "Regeln zum Selberschreiben, auf jedem Server"
+      },
+      "scams": {
+        "title": "Betrug verschwindet schneller",
+        "text": "Betrugsbilder werden sofort gelöscht, selbst animiert, und jeder Link wird bis zu seinem Ziel verfolgt."
+      },
+      "backup": {
+        "title": "Backup: Sichern Sie Ihren Server",
+        "text": "Ein gehacktes Konto hat alles zerstört? /backup erstellt Fehlendes neu oder macht nur das rückgängig, was Sie anhaken.",
+        "stat": "Änderungen auf einmal rückgängig gemacht"
+      }
+    }
+  },
+  "es": {
+    "label": "Resumen del calendario de Adviento",
+    "introTitle": "Un mes de novedades, casilla a casilla",
+    "introText": "RaidProtect cambió cada día hasta Navidad. Vuelve a abrir las 24 casillas del calendario en 30 segundos.",
+    "introAgain": "RaidProtect cambió cada día hasta Navidad.",
+    "statDays": "días seguidos",
+    "statFeatures": "novedades",
+    "statIdeas": "de tus sugerencias hechas realidad",
+    "start": "Vamos",
+    "skip": "Saltar",
+    "close": "Cerrar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pause": "Pausar",
+    "play": "Reanudar",
+    "speed": "Velocidad",
+    "musicOn": "Activar la música",
+    "musicOff": "Quitar la música",
+    "day": "{n} de diciembre",
+    "progress": "Avance del resumen",
+    "back": "Volver",
+    "sanctionsAlt": "La lista de sanciones del servidor en el dashboard, con su motivo y su estado",
+    "overviewAlt": "El panel de un servidor, con su estado, sus últimas acciones y sus módulos",
+    "statsAlt": "El gráfico de sanciones de los últimos 30 días en el dashboard",
+    "finalTitle": "El dashboard llega en beta pública",
+    "finalText": "Ajusta RaidProtect desde tu navegador, y pruébalo antes que nadie.",
+    "finalJoin": "Unirme a la beta",
+    "finalRead": "Leer el artículo",
+    "replay": "Repetir",
+    "chapters": {
+      "captcha": {
+        "title": "El captcha pasa a ser interactivo",
+        "text": "Tus miembros se verifican sin salir de Discord, y puedes devolver a cualquiera al captcha."
+      },
+      "welcome": {
+        "title": "Una bienvenida a tu medida",
+        "text": "Elige el texto, la tarjeta y los botones, y recompensa después a los miembros que llevan tu etiqueta."
+      },
+      "invites": {
+        "title": "Tus invitaciones bajo control",
+        "text": "Quién invita, cuántas, y con qué roles al llegar. RaidProtect también frena a quienes crean demasiadas.",
+        "stat": "invitaciones por servidor, el límite de Discord que vigila /invites"
+      },
+      "sanctions": {
+        "title": "Una moderación más sencilla en equipo",
+        "text": "Reincidencias, estadísticas, limpieza tras un ban: tus sanciones dan menos trabajo, y todo tu equipo las sigue."
+      },
+      "logs": {
+        "title": "Sabes quién hizo qué",
+        "text": "Cada log dice quién actuó, con el antes y el después. Y un comando lo cuenta todo de un rol o de un canal.",
+        "stat": "familias de logs, cada una en su canal"
+      },
+      "languages": {
+        "title": "RaidProtect habla 30 idiomas",
+        "text": "Todos los de Discord: cada uno lee el bot en su idioma.",
+        "stat": "idiomas, frente a 11 antes de diciembre"
+      },
+      "automod": {
+        "title": "El AutoMod se ajusta en RaidProtect",
+        "text": "Mensajes, apodos, otros servidores: tus reglas bloquean un mensaje antes incluso de que se envíe.",
+        "stat": "reglas que escribes tú, en cada servidor"
+      },
+      "scams": {
+        "title": "Las estafas desaparecen antes",
+        "text": "Las imágenes de estafa se eliminan al instante, incluso animadas, y cada enlace se sigue hasta su destino."
+      },
+      "backup": {
+        "title": "Backup: guarda tu servidor",
+        "text": "¿Una cuenta hackeada lo ha roto todo? /backup recrea lo que falta o deshace solo lo que marques.",
+        "stat": "cambios deshechos de una vez"
+      }
+    }
+  },
+  "pt": {
+    "label": "Resumo do calendário do Advento",
+    "introTitle": "Um mês de novidades, casa por casa",
+    "introText": "O RaidProtect mudou todos os dias até o Natal. Reabra as 24 casas do calendário em 30 segundos.",
+    "introAgain": "O RaidProtect mudou todos os dias até o Natal.",
+    "statDays": "dias seguidos",
+    "statFeatures": "novidades",
+    "statIdeas": "das suas sugestões realizadas",
+    "start": "Vamos lá",
+    "skip": "Pular",
+    "close": "Fechar",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "pause": "Pausar",
+    "play": "Retomar",
+    "speed": "Velocidade",
+    "musicOn": "Ligar a música",
+    "musicOff": "Desligar a música",
+    "day": "{n} de dezembro",
+    "progress": "Andamento do resumo",
+    "back": "Voltar",
+    "sanctionsAlt": "A lista de sanções do servidor no dashboard, com o motivo e o status de cada uma",
+    "overviewAlt": "O painel de um servidor, com seu estado, suas últimas ações e seus módulos",
+    "statsAlt": "O gráfico das sanções dos últimos 30 dias no dashboard",
+    "finalTitle": "O dashboard chega em beta pública",
+    "finalText": "Configure o RaidProtect pelo navegador, e experimente antes de todo mundo.",
+    "finalJoin": "Entrar na beta",
+    "finalRead": "Ler o artigo",
+    "replay": "Rever",
+    "chapters": {
+      "captcha": {
+        "title": "O captcha fica interativo",
+        "text": "Seus membros se verificam sem sair do Discord, e você pode mandar qualquer um de volta ao captcha."
+      },
+      "welcome": {
+        "title": "Uma recepção a seu gosto",
+        "text": "Escolha o texto, o cartão e os botões, e depois recompense os membros que usam a sua tag."
+      },
+      "invites": {
+        "title": "Seus convites sob controle",
+        "text": "Quem convida, quantos, e com quais cargos na chegada. O RaidProtect também barra quem cria convites demais.",
+        "stat": "convites por servidor, o limite do Discord que o /invites vigia"
+      },
+      "sanctions": {
+        "title": "Uma moderação mais simples em equipe",
+        "text": "Reincidências, estatísticas, limpeza depois de um ban: suas sanções dão menos trabalho, e toda a sua equipe as acompanha."
+      },
+      "logs": {
+        "title": "Você sabe quem fez o quê",
+        "text": "Cada log diz quem agiu, com o antes e o depois. E um comando conta tudo sobre um cargo ou um canal.",
+        "stat": "famílias de logs, cada uma no seu canal"
+      },
+      "languages": {
+        "title": "O RaidProtect fala 30 idiomas",
+        "text": "Todos os do Discord: cada um lê o bot no seu idioma.",
+        "stat": "idiomas, contra 11 antes de dezembro"
+      },
+      "automod": {
+        "title": "O AutoMod se configura no RaidProtect",
+        "text": "Mensagens, apelidos, outros servidores: suas regras bloqueiam uma mensagem antes mesmo de ela ser enviada.",
+        "stat": "regras para você escrever, em cada servidor"
+      },
+      "scams": {
+        "title": "Os golpes somem mais rápido",
+        "text": "As imagens de golpe são apagadas na hora, mesmo animadas, e cada link é seguido até o seu destino."
+      },
+      "backup": {
+        "title": "Backup: salve seu servidor",
+        "text": "Uma conta hackeada quebrou tudo? O /backup recria o que falta ou desfaz só o que você marcar.",
+        "stat": "alterações desfeitas de uma só vez"
+      }
+    }
+  },
+  "it": {
+    "label": "Riepilogo del calendario dell'Avvento",
+    "introTitle": "Un mese di novità, casella per casella",
+    "introText": "RaidProtect è cambiato ogni giorno fino a Natale. Riapri le 24 caselle del calendario in 30 secondi.",
+    "introAgain": "RaidProtect è cambiato ogni giorno fino a Natale.",
+    "statDays": "giorni di fila",
+    "statFeatures": "novità",
+    "statIdeas": "dei tuoi suggerimenti realizzati",
+    "start": "Si parte",
+    "skip": "Salta",
+    "close": "Chiudi",
+    "previous": "Precedente",
+    "next": "Avanti",
+    "pause": "Metti in pausa",
+    "play": "Riprendi",
+    "speed": "Velocità",
+    "musicOn": "Attiva la musica",
+    "musicOff": "Disattiva la musica",
+    "day": "{n} dicembre",
+    "progress": "Avanzamento del riepilogo",
+    "back": "Indietro",
+    "sanctionsAlt": "L'elenco delle sanzioni del server sulla dashboard, con motivo e stato",
+    "overviewAlt": "Il pannello di un server, con il suo stato, le ultime azioni e i moduli",
+    "statsAlt": "Il grafico delle sanzioni degli ultimi 30 giorni sulla dashboard",
+    "finalTitle": "La dashboard arriva in beta pubblica",
+    "finalText": "Imposta RaidProtect dal browser, e provala prima di tutti.",
+    "finalJoin": "Entra nella beta",
+    "finalRead": "Leggi l'articolo",
+    "replay": "Rivedi",
+    "chapters": {
+      "captcha": {
+        "title": "Il captcha diventa interattivo",
+        "text": "I tuoi membri si verificano senza uscire da Discord, e puoi rimandare chiunque al captcha."
+      },
+      "welcome": {
+        "title": "Un benvenuto a tua immagine",
+        "text": "Scegli il testo, la scheda e i pulsanti, poi premia i membri che portano il tuo tag."
+      },
+      "invites": {
+        "title": "I tuoi inviti sotto controllo",
+        "text": "Chi invita, quanti, e con quali ruoli all'arrivo. RaidProtect ferma anche chi ne crea troppi.",
+        "stat": "inviti per server, il limite di Discord che /invites tiene d'occhio"
+      },
+      "sanctions": {
+        "title": "Una moderazione più semplice in team",
+        "text": "Recidive, statistiche, pulizie dopo un ban: le tue sanzioni richiedono meno lavoro, e tutto il team le segue."
+      },
+      "logs": {
+        "title": "Sai chi ha fatto cosa",
+        "text": "Ogni log dice chi ha agito, con il prima e il dopo. E un comando dice tutto di un ruolo o di un canale.",
+        "stat": "famiglie di log, ognuna nel suo canale"
+      },
+      "languages": {
+        "title": "RaidProtect parla 30 lingue",
+        "text": "Tutte quelle di Discord: ognuno legge il bot nella sua lingua.",
+        "stat": "lingue, contro le 11 di prima di dicembre"
+      },
+      "automod": {
+        "title": "L'AutoMod si imposta in RaidProtect",
+        "text": "Messaggi, nickname, altri server: le tue regole bloccano un messaggio ancora prima che venga inviato.",
+        "stat": "regole che scrivi tu, su ogni server"
+      },
+      "scams": {
+        "title": "Le truffe spariscono prima",
+        "text": "Le immagini truffa vengono eliminate subito, pure animate, e ogni link viene seguito fino alla sua destinazione."
+      },
+      "backup": {
+        "title": "Backup: salva il tuo server",
+        "text": "Un account hackerato ha rotto tutto? /backup ricrea ciò che manca o annulla solo ciò che selezioni.",
+        "stat": "modifiche annullate in una volta"
+      }
+    }
+  },
+  "tr": {
+    "label": "Advent Takvimi özeti",
+    "introTitle": "Bir ay boyunca yenilikler, kutu kutu",
+    "introText": "RaidProtect, Noel'e kadar her gün değişti. Takvimin 24 kutusunu 30 saniyede yeniden açın.",
+    "introAgain": "RaidProtect, Noel'e kadar her gün değişti.",
+    "statDays": "gün üst üste",
+    "statFeatures": "yenilik",
+    "statIdeas": "önerilerinizden hayata geçti",
+    "start": "Başlayalım",
+    "skip": "Geç",
+    "close": "Kapat",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pause": "Duraklat",
+    "play": "Devam et",
+    "speed": "Hız",
+    "musicOn": "Müziği aç",
+    "musicOff": "Müziği kapat",
+    "day": "{n} Aralık",
+    "progress": "Özetin ilerleyişi",
+    "back": "Geri",
+    "sanctionsAlt": "Dashboard'da sunucunun yaptırım listesi, nedenleri ve durumlarıyla birlikte",
+    "overviewAlt": "Bir sunucunun kontrol paneli: durumu, son işlemleri ve modülleri",
+    "statsAlt": "Dashboard'da son 30 günün yaptırım grafiği",
+    "finalTitle": "Dashboard herkese açık betada",
+    "finalText": "RaidProtect'i tarayıcınızdan ayarlayın ve herkesten önce deneyin.",
+    "finalJoin": "Betaya katıl",
+    "finalRead": "Yazıyı oku",
+    "replay": "Tekrar izle",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha etkileşimli oluyor",
+        "text": "Üyeleriniz Discord'dan çıkmadan doğrulanır, istediğiniz kişiyi de yeniden captcha'ya gönderebilirsiniz."
+      },
+      "welcome": {
+        "title": "Size yakışan bir karşılama",
+        "text": "Metni, kartı ve düğmeleri seçin, sonra etiketinizi taşıyan üyeleri ödüllendirin."
+      },
+      "invites": {
+        "title": "Davetleriniz kontrol altında",
+        "text": "Kim davet ediyor, kaç kişi, geldiklerinde hangi rollerle. RaidProtect, çok fazla davet oluşturanları da durdurur.",
+        "stat": "sunucu başına davet, /invites'ın izlediği Discord sınırı"
+      },
+      "sanctions": {
+        "title": "Ekip hâlinde daha kolay moderasyon",
+        "text": "Tekrarlayan ihlaller, istatistikler, ban sonrası temizlik: yaptırımlar daha az iş çıkarıyor ve tüm ekibiniz onları takip ediyor."
+      },
+      "logs": {
+        "title": "Kimin ne yaptığını bilirsiniz",
+        "text": "Her log, işlemi kimin yaptığını önceki ve sonraki hâliyle gösterir. Tek bir komut da bir rol veya kanal hakkında her şeyi söyler.",
+        "stat": "log ailesi, her biri kendi kanalında"
+      },
+      "languages": {
+        "title": "RaidProtect 30 dil konuşuyor",
+        "text": "Discord'un tüm dilleri: herkes botu kendi dilinde okur.",
+        "stat": "dil, aralıktan önce 11'di"
+      },
+      "automod": {
+        "title": "AutoMod, RaidProtect'ten ayarlanıyor",
+        "text": "Mesajlar, takma adlar, diğer sunucular: kurallarınız bir mesajı gönderilmeden önce engeller.",
+        "stat": "kuralı kendiniz yazabilirsiniz, her sunucuda"
+      },
+      "scams": {
+        "title": "Dolandırıcılık daha çabuk engelleniyor",
+        "text": "Dolandırıcılık görselleri, animasyonlu olsalar bile hemen silinir ve her bağlantı gideceği yere kadar izlenir."
+      },
+      "backup": {
+        "title": "Backup: sunucunuzu yedekleyin",
+        "text": "Ele geçirilen bir hesap her şeyi mi bozdu? /backup eksik olanı yeniden oluşturur ya da yalnızca işaretlediğinizi geri alır.",
+        "stat": "değişiklik tek seferde geri alınır"
+      }
+    }
+  },
+  "vi": {
+    "label": "Tổng kết Lịch Mùa Vọng",
+    "introTitle": "Một tháng tính năng mới, từng ô một",
+    "introText": "RaidProtect thay đổi mỗi ngày cho đến Giáng sinh. Mở lại 24 ô của lịch chỉ trong 30 giây.",
+    "introAgain": "RaidProtect thay đổi mỗi ngày cho đến Giáng sinh.",
+    "statDays": "ngày liên tiếp",
+    "statFeatures": "tính năng mới",
+    "statIdeas": "đề xuất của bạn đã được thực hiện",
+    "start": "Bắt đầu",
+    "skip": "Bỏ qua",
+    "close": "Đóng",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "pause": "Tạm dừng",
+    "play": "Phát tiếp",
+    "speed": "Tốc độ",
+    "musicOn": "Bật nhạc",
+    "musicOff": "Tắt nhạc",
+    "day": "{n} tháng 12",
+    "progress": "Tiến độ của phần tổng kết",
+    "back": "Quay lại",
+    "sanctionsAlt": "Danh sách hình phạt của máy chủ trên dashboard, kèm lý do và trạng thái",
+    "overviewAlt": "Bảng điều khiển của một máy chủ, với tình trạng, các hành động gần đây và các module",
+    "statsAlt": "Biểu đồ hình phạt trong 30 ngày qua trên dashboard",
+    "finalTitle": "Dashboard ra mắt bản beta công khai",
+    "finalText": "Chỉnh RaidProtect ngay trên trình duyệt và dùng thử trước mọi người.",
+    "finalJoin": "Tham gia beta",
+    "finalRead": "Đọc bài viết",
+    "replay": "Xem lại",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha chuyển sang dạng tương tác",
+        "text": "Thành viên xác minh ngay trong Discord, và bạn có thể đưa bất kỳ ai quay lại captcha."
+      },
+      "welcome": {
+        "title": "Lời chào mang dấu ấn của bạn",
+        "text": "Chọn nội dung, thẻ và nút, rồi thưởng cho những thành viên mang tag của bạn."
+      },
+      "invites": {
+        "title": "Kiểm soát lời mời của bạn",
+        "text": "Ai mời, mời bao nhiêu người, và họ vào với vai trò nào. RaidProtect cũng chặn những ai tạo quá nhiều lời mời.",
+        "stat": "lời mời mỗi máy chủ, giới hạn của Discord mà /invites theo dõi"
+      },
+      "sanctions": {
+        "title": "Kiểm duyệt theo đội ngũ, dễ hơn",
+        "text": "Tái phạm, thống kê, dọn dẹp sau khi ban: hình phạt đỡ tốn công hơn và cả đội ngũ theo dõi được."
+      },
+      "logs": {
+        "title": "Bạn biết ai đã làm gì",
+        "text": "Mỗi log cho biết ai đã thực hiện, kèm trước và sau thay đổi. Và một lệnh cho bạn biết mọi thứ về một vai trò hay một kênh.",
+        "stat": "nhóm log, mỗi nhóm có kênh riêng"
+      },
+      "languages": {
+        "title": "RaidProtect nói 30 ngôn ngữ",
+        "text": "Tất cả ngôn ngữ của Discord: ai cũng đọc được bot bằng ngôn ngữ của mình.",
+        "stat": "ngôn ngữ, so với 11 trước tháng 12"
+      },
+      "automod": {
+        "title": "AutoMod được chỉnh ngay trong RaidProtect",
+        "text": "Tin nhắn, biệt danh, máy chủ khác: quy tắc của bạn chặn tin nhắn ngay trước khi nó được gửi.",
+        "stat": "quy tắc do bạn tự viết, trên mỗi máy chủ"
+      },
+      "scams": {
+        "title": "Lừa đảo bị gỡ nhanh hơn",
+        "text": "Hình ảnh lừa đảo bị xóa ngay, kể cả ảnh động, và mỗi liên kết được theo dõi đến tận đích."
+      },
+      "backup": {
+        "title": "Backup: sao lưu máy chủ của bạn",
+        "text": "Tài khoản bị chiếm đã phá hỏng mọi thứ? /backup tạo lại phần còn thiếu hoặc chỉ hoàn tác những gì bạn chọn.",
+        "stat": "thay đổi được hoàn tác cùng lúc"
+      }
+    }
+  },
+  "ja": {
+    "label": "アドベントカレンダーのまとめ",
+    "introTitle": "1 か月分の新機能を、扉ごとに",
+    "introText": "RaidProtect はクリスマスまで毎日変わりました。24 の扉を 30 秒で振り返りましょう。",
+    "introAgain": "RaidProtect はクリスマスまで毎日変わりました。",
+    "statDays": "日連続",
+    "statFeatures": "件の新機能",
+    "statIdeas": "件のご提案を実現",
+    "start": "はじめる",
+    "skip": "スキップ",
+    "close": "閉じる",
+    "previous": "前へ",
+    "next": "次へ",
+    "pause": "一時停止",
+    "play": "再生",
+    "speed": "速度",
+    "musicOn": "音楽をオンにする",
+    "musicOff": "音楽をオフにする",
+    "day": "12 月 {n} 日",
+    "progress": "まとめの進行状況",
+    "back": "戻る",
+    "sanctionsAlt": "ダッシュボードに表示されたサーバーの処罰一覧。理由と状態つき",
+    "overviewAlt": "サーバーの概要画面。状態、最近の操作、モジュールを表示",
+    "statsAlt": "ダッシュボードの、直近 30 日の処罰グラフ",
+    "finalTitle": "ダッシュボードが公開ベータで登場",
+    "finalText": "ブラウザから RaidProtect を設定できます。どこよりも先に試しましょう。",
+    "finalJoin": "ベータに参加",
+    "finalRead": "記事を読む",
+    "replay": "もう一度",
+    "chapters": {
+      "captcha": {
+        "title": "キャプチャがインタラクティブに",
+        "text": "メンバーは Discord を離れずに認証でき、誰でもキャプチャに戻せます。"
+      },
+      "welcome": {
+        "title": "あなたらしい歓迎",
+        "text": "テキスト、カード、ボタンを選び、タグをつけたメンバーに報酬を渡せます。"
+      },
+      "invites": {
+        "title": "招待をしっかり管理",
+        "text": "誰が、何人招待し、参加時にどのロールが付くのか。作りすぎる人は RaidProtect が止めます。",
+        "stat": "サーバーあたりの招待数。/invites が見守る Discord の上限です"
+      },
+      "sanctions": {
+        "title": "チームでのモデレーションがもっと簡単に",
+        "text": "再犯、統計、BAN 後の後始末。処罰の手間が減り、チーム全員で追えます。"
+      },
+      "logs": {
+        "title": "誰が何をしたかがわかる",
+        "text": "どのログも、実行者と変更の前後を記録します。ロールやチャンネルの情報もコマンド 1 つで確認できます。",
+        "stat": "種類のログ。それぞれ専用のチャンネルに送られます"
+      },
+      "languages": {
+        "title": "RaidProtect が 30 言語に対応",
+        "text": "Discord のすべての言語です。それぞれの言語でボットを読めます。",
+        "stat": "言語。12 月より前は 11 言語でした"
+      },
+      "automod": {
+        "title": "AutoMod を RaidProtect で設定",
+        "text": "メッセージ、名前、他のサーバー。ルールが、送信される前のメッセージをブロックします。",
+        "stat": "件のルールを、サーバーごとに自分で作れます"
+      },
+      "scams": {
+        "title": "詐欺をより早く排除",
+        "text": "詐欺画像はアニメーション付きでもすぐに削除され、リンクは行き先まで追跡されます。"
+      },
+      "backup": {
+        "title": "Backup でサーバーを保存",
+        "text": "アカウントが乗っ取られて壊されても、/backup が足りないものを作り直し、選んだ変更だけを元に戻します。",
+        "stat": "件の変更を一度に元に戻せます"
+      }
+    }
+  },
+  "zh-CN": {
+    "label": "圣诞倒数日历回顾",
+    "introTitle": "一个月的新功能，一格一格看",
+    "introText": "RaidProtect 在圣诞节前每天都有变化。用 30 秒重新打开 24 个格子。",
+    "introAgain": "RaidProtect 在圣诞节前每天都有变化。",
+    "statDays": "天连续更新",
+    "statFeatures": "项新功能",
+    "statIdeas": "项您的建议已实现",
+    "start": "开始",
+    "skip": "跳过",
+    "close": "关闭",
+    "previous": "上一个",
+    "next": "下一个",
+    "pause": "暂停",
+    "play": "继续",
+    "speed": "速度",
+    "musicOn": "开启音乐",
+    "musicOff": "关闭音乐",
+    "day": "12 月 {n} 日",
+    "progress": "回顾进度",
+    "back": "返回",
+    "sanctionsAlt": "控制面板中的服务器处罚列表，含原因和状态",
+    "overviewAlt": "服务器的概览页，显示状态、最近操作和模块",
+    "statsAlt": "控制面板中近 30 天的处罚图表",
+    "finalTitle": "控制面板开启公开测试",
+    "finalText": "在浏览器中设置 RaidProtect，抢先体验。",
+    "finalJoin": "加入测试",
+    "finalRead": "阅读文章",
+    "replay": "重看",
+    "chapters": {
+      "captcha": {
+        "title": "验证码改为交互式",
+        "text": "成员无需离开 Discord 即可验证，您也可以让任何人重新验证。"
+      },
+      "welcome": {
+        "title": "专属于您的欢迎方式",
+        "text": "自选文字、卡片和按钮，还能奖励佩戴您标签的成员。"
+      },
+      "invites": {
+        "title": "掌控您的邀请",
+        "text": "谁在邀请、邀请了多少人、入服时获得哪些角色。创建过多邀请的人，RaidProtect 也会拦下。",
+        "stat": "每个服务器的邀请数量，即 /invites 监控的 Discord 上限"
+      },
+      "sanctions": {
+        "title": "团队管理更轻松",
+        "text": "屡犯、统计、封禁后的清理：处罚的工作量更少，整个团队都能跟进。"
+      },
+      "logs": {
+        "title": "谁做了什么，一目了然",
+        "text": "每条日志都会说明操作者，以及更改前后的内容。一条命令就能查看某个角色或频道的全部信息。",
+        "stat": "类日志，各自发送到自己的频道"
+      },
+      "languages": {
+        "title": "RaidProtect 支持 30 种语言",
+        "text": "涵盖 Discord 的所有语言：每个人都能用自己的语言阅读机器人。",
+        "stat": "种语言，12 月之前只有 11 种"
+      },
+      "automod": {
+        "title": "在 RaidProtect 中设置 AutoMod",
+        "text": "消息、昵称、其他服务器：您的规则会在消息发出之前就将其拦截。",
+        "stat": "条规则，可在每个服务器自行编写"
+      },
+      "scams": {
+        "title": "更快清除诈骗",
+        "text": "诈骗图片会立即删除，动图也不例外，每个链接都会追踪到最终目的地。"
+      },
+      "backup": {
+        "title": "Backup：备份您的服务器",
+        "text": "账号被盗后一团糟？/backup 会重建缺失的内容，或只撤销您勾选的更改。",
+        "stat": "项更改可一次撤销"
+      }
+    }
+  },
+  "zh-TW": {
+    "label": "聖誕倒數月曆回顧",
+    "introTitle": "一個月的新功能，一格一格看",
+    "introText": "RaidProtect 在聖誕節前每天都有變化。用 30 秒重新打開 24 個格子。",
+    "introAgain": "RaidProtect 在聖誕節前每天都有變化。",
+    "statDays": "天連續更新",
+    "statFeatures": "項新功能",
+    "statIdeas": "項您的建議已實現",
+    "start": "開始",
+    "skip": "跳過",
+    "close": "關閉",
+    "previous": "上一個",
+    "next": "下一個",
+    "pause": "暫停",
+    "play": "繼續",
+    "speed": "速度",
+    "musicOn": "開啟音樂",
+    "musicOff": "關閉音樂",
+    "day": "12 月 {n} 日",
+    "progress": "回顧進度",
+    "back": "返回",
+    "sanctionsAlt": "控制面板中的伺服器處罰列表，含原因和狀態",
+    "overviewAlt": "伺服器的概覽頁，顯示狀態、最近操作和模組",
+    "statsAlt": "控制面板中近 30 天的處罰圖表",
+    "finalTitle": "控制面板開啟公開測試",
+    "finalText": "在瀏覽器中設定 RaidProtect，搶先體驗。",
+    "finalJoin": "加入測試",
+    "finalRead": "閱讀文章",
+    "replay": "重看",
+    "chapters": {
+      "captcha": {
+        "title": "驗證碼改為互動式",
+        "text": "成員無需離開 Discord 即可驗證，您也可以讓任何人重新驗證。"
+      },
+      "welcome": {
+        "title": "專屬於您的歡迎方式",
+        "text": "自選文字、卡片和按鈕，還能獎勵佩戴您標籤的成員。"
+      },
+      "invites": {
+        "title": "掌握您的邀請",
+        "text": "誰在邀請、邀請了多少人、入伺服器時獲得哪些身分組。建立過多邀請的人，RaidProtect 也會攔下。",
+        "stat": "每個伺服器的邀請數量，即 /invites 監控的 Discord 上限"
+      },
+      "sanctions": {
+        "title": "團隊管理更輕鬆",
+        "text": "累犯、統計、封鎖後的清理：處罰的工作量更少，整個團隊都能跟進。"
+      },
+      "logs": {
+        "title": "誰做了什麼，一目了然",
+        "text": "每則日誌都會說明操作者，以及變更前後的內容。一個指令就能查看某個身分組或頻道的全部資訊。",
+        "stat": "類日誌，各自傳送到自己的頻道"
+      },
+      "languages": {
+        "title": "RaidProtect 支援 30 種語言",
+        "text": "涵蓋 Discord 的所有語言：每個人都能用自己的語言閱讀機器人。",
+        "stat": "種語言，12 月之前只有 11 種"
+      },
+      "automod": {
+        "title": "在 RaidProtect 中設定 AutoMod",
+        "text": "訊息、暱稱、其他伺服器：您的規則會在訊息送出之前就將其攔截。",
+        "stat": "條規則，可在每個伺服器自行撰寫"
+      },
+      "scams": {
+        "title": "更快清除詐騙",
+        "text": "詐騙圖片會立即刪除，動圖也不例外，每個連結都會追蹤到最終目的地。"
+      },
+      "backup": {
+        "title": "Backup：備份您的伺服器",
+        "text": "帳號被盜後一團亂？/backup 會重建缺少的內容，或只復原您勾選的變更。",
+        "stat": "項變更可一次復原"
+      }
+    }
+  },
+  "bg": {
+    "label": "Обобщение на адвент календара",
+    "introTitle": "Един месец новости, прозорче по прозорче",
+    "introText": "RaidProtect се променяше всеки ден до Коледа. Отвори отново и 24-те прозорчета на календара за 30 секунди.",
+    "introAgain": "RaidProtect се променяше всеки ден до Коледа.",
+    "statDays": "поредни дни",
+    "statFeatures": "новости",
+    "statIdeas": "от твоите предложения са реализирани",
+    "start": "Да започваме",
+    "skip": "Пропусни",
+    "close": "Затвори",
+    "previous": "Назад",
+    "next": "Напред",
+    "pause": "Пауза",
+    "play": "Продължи",
+    "speed": "Скорост",
+    "musicOn": "Включи музиката",
+    "musicOff": "Изключи музиката",
+    "day": "{n} декември",
+    "progress": "Напредък на обобщението",
+    "back": "Назад",
+    "sanctionsAlt": "Списъкът със санкциите на сървъра в дашборда, с причината и статуса на всяка",
+    "overviewAlt": "Прегледът на един сървър, със състоянието, последните действия и модулите му",
+    "statsAlt": "Графиката със санкциите за последните 30 дни в дашборда",
+    "finalTitle": "Дашбордът идва в публична бета",
+    "finalText": "Настройвай RaidProtect от браузъра и го пробвай преди всички.",
+    "finalJoin": "Влез в бетата",
+    "finalRead": "Прочети статията",
+    "replay": "Отново",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha става интерактивна",
+        "text": "Членовете се проверяват, без да напускат Discord, а можеш да върнеш когото и да е към captcha."
+      },
+      "welcome": {
+        "title": "Посрещане по твой вкус",
+        "text": "Избери текста, картата и бутоните, после възнагради членовете, които носят твоя таг."
+      },
+      "invites": {
+        "title": "Поканите ти под контрол",
+        "text": "Кой кани, колко и с какви роли при влизане. RaidProtect спира и тези, които създават твърде много.",
+        "stat": "покани на сървър: ограничението на Discord, което /invites следи"
+      },
+      "sanctions": {
+        "title": "По-лесна модерация в екип",
+        "text": "Повторни нарушения, статистики, почистване след бан: санкциите искат по-малко работа и целият ти екип ги следи."
+      },
+      "logs": {
+        "title": "Знаеш кой какво е направил",
+        "text": "Всеки лог казва кой е действал, със състоянието преди и след. А една команда разказва всичко за роля или канал.",
+        "stat": "семейства логове, всяко в собствен канал"
+      },
+      "languages": {
+        "title": "RaidProtect говори 30 езика",
+        "text": "Всички езици на Discord: всеки чете бота на своя език.",
+        "stat": "езика, срещу 11 преди декември"
+      },
+      "automod": {
+        "title": "AutoMod се настройва в RaidProtect",
+        "text": "Съобщения, псевдоними, други сървъри: твоите правила спират съобщението още преди да бъде изпратено.",
+        "stat": "правила, които пишеш сам, на всеки сървър"
+      },
+      "scams": {
+        "title": "Измамите изчезват по-бързо",
+        "text": "Измамните изображения се изтриват веднага, дори анимираните, а всяка връзка се следва до крайния адрес."
+      },
+      "backup": {
+        "title": "Backup: запази своя сървър",
+        "text": "Пробит акаунт е развалил всичко? /backup възстановява липсващото или отменя само това, което отбележиш.",
+        "stat": "промени се отменят наведнъж"
+      }
+    }
+  },
+  "cs": {
+    "label": "Shrnutí adventního kalendáře",
+    "introTitle": "Měsíc novinek, okénko po okénku",
+    "introText": "RaidProtect se měnil každý den až do Vánoc. Znovu otevřete všech 24 okének kalendáře za 30 sekund.",
+    "introAgain": "RaidProtect se měnil každý den až do Vánoc.",
+    "statDays": "dní v kuse",
+    "statFeatures": "novinek",
+    "statIdeas": "vašich nápadů zrealizováno",
+    "start": "Jdeme na to",
+    "skip": "Přeskočit",
+    "close": "Zavřít",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pause": "Pozastavit",
+    "play": "Pokračovat",
+    "speed": "Rychlost",
+    "musicOn": "Zapnout hudbu",
+    "musicOff": "Vypnout hudbu",
+    "day": "{n}. prosince",
+    "progress": "Průběh shrnutí",
+    "back": "Zpět",
+    "sanctionsAlt": "Seznam sankcí serveru v dashboardu, s důvodem a stavem každé z nich",
+    "overviewAlt": "Přehled serveru se stavem, posledními akcemi a moduly",
+    "statsAlt": "Graf sankcí za posledních 30 dní v dashboardu",
+    "finalTitle": "Dashboard přichází do veřejné bety",
+    "finalText": "Nastavujte RaidProtect z prohlížeče a vyzkoušejte ho dřív než všichni ostatní.",
+    "finalJoin": "Připojit se k betě",
+    "finalRead": "Přečíst článek",
+    "replay": "Přehrát znovu",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha je nově interaktivní",
+        "text": "Vaši členové se ověří, aniž by opustili Discord, a kohokoli můžete poslat zpět k captche."
+      },
+      "welcome": {
+        "title": "Uvítání podle vás",
+        "text": "Vyberte text, kartu a tlačítka a odměňte členy, kteří nosí váš tag."
+      },
+      "invites": {
+        "title": "Vaše pozvánky pod kontrolou",
+        "text": "Kdo zve, kolik lidí a s jakými rolemi při příchodu. RaidProtect také zastaví ty, kdo jich vytvářejí příliš mnoho.",
+        "stat": "pozvánek na server, limit Discordu, který hlídá /invites"
+      },
+      "sanctions": {
+        "title": "Jednodušší moderace v týmu",
+        "text": "Recidivy, statistiky, úklid po banu: vaše sankce dávají méně práce a celý tým je sleduje."
+      },
+      "logs": {
+        "title": "Víte, kdo co udělal",
+        "text": "Každý log říká, kdo jednal, s hodnotou před změnou i po ní. A jeden příkaz řekne všechno o roli nebo kanálu.",
+        "stat": "typů logů, každý ve vlastním kanálu"
+      },
+      "languages": {
+        "title": "RaidProtect mluví 30 jazyky",
+        "text": "Všemi jazyky Discordu: každý čte bota ve svém jazyce.",
+        "stat": "jazyků, před prosincem jich bylo 11"
+      },
+      "automod": {
+        "title": "AutoMod se nastavuje v RaidProtectu",
+        "text": "Zprávy, jména, jiné servery: vaše pravidla zablokují zprávu ještě před odesláním.",
+        "stat": "pravidel, která si napíšete sami, na každém serveru"
+      },
+      "scams": {
+        "title": "Podvody mizí rychleji",
+        "text": "Podvodné obrázky se mažou okamžitě, i animované, a každý odkaz se sleduje až do cíle."
+      },
+      "backup": {
+        "title": "Backup: zálohujte svůj server",
+        "text": "Napadený účet všechno rozbil? /backup vytvoří znovu, co chybí, nebo vrátí jen to, co zaškrtnete.",
+        "stat": "změn vrácených najednou"
+      }
+    }
+  },
+  "da": {
+    "label": "Oversigt over julekalenderen",
+    "introTitle": "En måned med nyheder, låge for låge",
+    "introText": "RaidProtect ændrede sig hver dag frem til jul. Åbn kalenderens 24 låger igen på 30 sekunder.",
+    "introAgain": "RaidProtect ændrede sig hver dag frem til jul.",
+    "statDays": "dage i træk",
+    "statFeatures": "nyheder",
+    "statIdeas": "af jeres forslag er gennemført",
+    "start": "Kom i gang",
+    "skip": "Spring over",
+    "close": "Luk",
+    "previous": "Forrige",
+    "next": "Næste",
+    "pause": "Sæt på pause",
+    "play": "Fortsæt",
+    "speed": "Hastighed",
+    "musicOn": "Slå musik til",
+    "musicOff": "Slå musik fra",
+    "day": "{n}. december",
+    "progress": "Oversigtens fremdrift",
+    "back": "Tilbage",
+    "sanctionsAlt": "Listen over serverens sanktioner på dashboardet, med årsag og status",
+    "overviewAlt": "Oversigten for en server, med status, de seneste handlinger og moduler",
+    "statsAlt": "Grafen over sanktionerne de seneste 30 dage på dashboardet",
+    "finalTitle": "Dashboardet kommer i offentlig beta",
+    "finalText": "Indstil RaidProtect fra din browser, og prøv det før alle andre.",
+    "finalJoin": "Deltag i betaen",
+    "finalRead": "Læs artiklen",
+    "replay": "Se igen",
+    "chapters": {
+      "captcha": {
+        "title": "Captchaen bliver interaktiv",
+        "text": "Dine medlemmer bekræfter sig uden at forlade Discord, og du kan sende hvem som helst tilbage til captchaen."
+      },
+      "welcome": {
+        "title": "En velkomst i din stil",
+        "text": "Vælg teksten, kortet og knapperne, og beløn de medlemmer, der bærer dit tag."
+      },
+      "invites": {
+        "title": "Dine invitationer under kontrol",
+        "text": "Hvem der inviterer, hvor mange, og med hvilke roller ved ankomsten. RaidProtect stopper også dem, der opretter for mange.",
+        "stat": "invitationer pr. server, Discords grænse, som /invites holder øje med"
+      },
+      "sanctions": {
+        "title": "Nemmere moderering som team",
+        "text": "Gentagelser, statistik, oprydning efter et ban: dine sanktioner kræver mindre arbejde, og hele dit team følger dem."
+      },
+      "logs": {
+        "title": "Du ved, hvem der har gjort hvad",
+        "text": "Hver log fortæller, hvem der handlede, med før og efter. Og én kommando fortæller alt om en rolle eller en kanal.",
+        "stat": "typer logs, hver i sin egen kanal"
+      },
+      "languages": {
+        "title": "RaidProtect taler 30 sprog",
+        "text": "Alle Discords sprog: alle læser botten på deres eget sprog.",
+        "stat": "sprog, mod 11 før december"
+      },
+      "automod": {
+        "title": "AutoMod indstilles i RaidProtect",
+        "text": "Beskeder, navne, andre servere: dine regler blokerer en besked, før den overhovedet er sendt.",
+        "stat": "regler, du selv kan skrive, på hver server"
+      },
+      "scams": {
+        "title": "Svindel forsvinder hurtigere",
+        "text": "Svindelbilleder fjernes med det samme, selv animerede, og hvert link følges helt til destinationen."
+      },
+      "backup": {
+        "title": "Backup: tag sikkerhedskopi af din server",
+        "text": "Har en kapret konto ødelagt alt? /backup genskaber det, der mangler, eller fortryder kun det, du markerer.",
+        "stat": "ændringer fortrudt på én gang"
+      }
+    }
+  },
+  "el": {
+    "label": "Ανασκόπηση του ημερολογίου του Advent",
+    "introTitle": "Ένας μήνας καινοτομιών, παράθυρο το παράθυρο",
+    "introText": "Το RaidProtect άλλαζε κάθε μέρα μέχρι τα Χριστούγεννα. Ανοίξτε ξανά τα 24 παράθυρα του ημερολογίου σε 30 δευτερόλεπτα.",
+    "introAgain": "Το RaidProtect άλλαζε κάθε μέρα μέχρι τα Χριστούγεννα.",
+    "statDays": "συνεχόμενες ημέρες",
+    "statFeatures": "καινοτομίες",
+    "statIdeas": "από τις προτάσεις σας υλοποιήθηκαν",
+    "start": "Πάμε",
+    "skip": "Παράλειψη",
+    "close": "Κλείσιμο",
+    "previous": "Προηγούμενο",
+    "next": "Επόμενο",
+    "pause": "Παύση",
+    "play": "Συνέχεια",
+    "speed": "Ταχύτητα",
+    "musicOn": "Ενεργοποίηση μουσικής",
+    "musicOff": "Απενεργοποίηση μουσικής",
+    "day": "{n} Δεκεμβρίου",
+    "progress": "Πρόοδος της ανασκόπησης",
+    "back": "Πίσω",
+    "sanctionsAlt": "Η λίστα των κυρώσεων του διακομιστή στο dashboard, με τον λόγο και την κατάσταση της καθεμιάς",
+    "overviewAlt": "Η αρχική σελίδα ενός διακομιστή, με την κατάστασή του, τις τελευταίες ενέργειες και τις μονάδες του",
+    "statsAlt": "Το γράφημα των κυρώσεων των τελευταίων 30 ημερών στο dashboard",
+    "finalTitle": "Το dashboard έρχεται σε δημόσιο beta",
+    "finalText": "Ρυθμίστε το RaidProtect από τον browser σας και δοκιμάστε το πριν από όλους.",
+    "finalJoin": "Μπείτε στο beta",
+    "finalRead": "Διαβάστε το άρθρο",
+    "replay": "Ξανά",
+    "chapters": {
+      "captcha": {
+        "title": "Το captcha γίνεται διαδραστικό",
+        "text": "Τα μέλη σας επαληθεύονται χωρίς να φύγουν από το Discord, και μπορείτε να στείλετε οποιονδήποτε ξανά στο captcha."
+      },
+      "welcome": {
+        "title": "Μια υποδοχή στα μέτρα σας",
+        "text": "Επιλέξτε το κείμενο, την κάρτα και τα κουμπιά, και ανταμείψτε τα μέλη που φέρουν το tag σας."
+      },
+      "invites": {
+        "title": "Οι προσκλήσεις σας υπό έλεγχο",
+        "text": "Ποιος προσκαλεί, πόσους και με ποιους ρόλους κατά την άφιξη. Το RaidProtect σταματά επίσης όσους δημιουργούν πάρα πολλές.",
+        "stat": "προσκλήσεις ανά διακομιστή, το όριο του Discord που παρακολουθεί το /invites"
+      },
+      "sanctions": {
+        "title": "Πιο απλή διαχείριση σε ομάδα",
+        "text": "Υποτροπές, στατιστικά, καθαρισμός μετά από ban: οι κυρώσεις σας απαιτούν λιγότερη δουλειά και όλη η ομάδα σας τις παρακολουθεί."
+      },
+      "logs": {
+        "title": "Ξέρετε ποιος έκανε τι",
+        "text": "Κάθε καταγραφή λέει ποιος ενήργησε, με το πριν και το μετά. Και μία εντολή λέει τα πάντα για έναν ρόλο ή ένα κανάλι.",
+        "stat": "οικογένειες καταγραφών, η καθεμιά στο δικό της κανάλι"
+      },
+      "languages": {
+        "title": "Το RaidProtect μιλά 30 γλώσσες",
+        "text": "Όλες τις γλώσσες του Discord: ο καθένας διαβάζει το bot στη γλώσσα του.",
+        "stat": "γλώσσες, αντί για 11 πριν από τον Δεκέμβριο"
+      },
+      "automod": {
+        "title": "Το AutoMod ρυθμίζεται μέσα στο RaidProtect",
+        "text": "Μηνύματα, ψευδώνυμα, άλλοι διακομιστές: οι κανόνες σας μπλοκάρουν ένα μήνυμα πριν καν σταλεί.",
+        "stat": "κανόνες που γράφετε μόνοι σας, σε κάθε διακομιστή"
+      },
+      "scams": {
+        "title": "Οι απάτες εξαφανίζονται πιο γρήγορα",
+        "text": "Οι εικόνες απάτης διαγράφονται αμέσως, ακόμη και οι κινούμενες, και κάθε σύνδεσμος ακολουθείται μέχρι τον προορισμό του."
+      },
+      "backup": {
+        "title": "Backup: αποθηκεύστε τον διακομιστή σας",
+        "text": "Ένας παραβιασμένος λογαριασμός τα χάλασε όλα; Το /backup ξαναφτιάχνει ό,τι λείπει ή αναιρεί μόνο ό,τι επιλέξετε.",
+        "stat": "αλλαγές αναιρούνται με μία κίνηση"
+      }
+    }
+  },
+  "fi": {
+    "label": "Adventtikalenterin yhteenveto",
+    "introTitle": "Kuukausi uutuuksia, luukku luukulta",
+    "introText": "RaidProtect muuttui joka päivä jouluun asti. Avaa kalenterin 24 luukkua uudelleen 30 sekunnissa.",
+    "introAgain": "RaidProtect muuttui joka päivä jouluun asti.",
+    "statDays": "päivää peräkkäin",
+    "statFeatures": "uutuutta",
+    "statIdeas": "ehdotuksistanne toteutettu",
+    "start": "Aloitetaan",
+    "skip": "Ohita",
+    "close": "Sulje",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "pause": "Keskeytä",
+    "play": "Jatka",
+    "speed": "Nopeus",
+    "musicOn": "Laita musiikki päälle",
+    "musicOff": "Sammuta musiikki",
+    "day": "{n}. joulukuuta",
+    "progress": "Yhteenvedon eteneminen",
+    "back": "Takaisin",
+    "sanctionsAlt": "Palvelimen rangaistusten lista hallintapaneelissa, syyn ja tilan kera",
+    "overviewAlt": "Palvelimen yleisnäkymä, jossa tila, viimeisimmät toimet ja moduulit",
+    "statsAlt": "Viimeisten 30 päivän rangaistusten kaavio hallintapaneelissa",
+    "finalTitle": "Hallintapaneeli tulee julkiseen betaan",
+    "finalText": "Säädä RaidProtectia selaimestasi ja kokeile sitä ennen muita.",
+    "finalJoin": "Liity betaan",
+    "finalRead": "Lue artikkeli",
+    "replay": "Katso uudelleen",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha muuttuu interaktiiviseksi",
+        "text": "Jäsenesi vahvistavat itsensä poistumatta Discordista, ja voit palauttaa kenet tahansa captchaan."
+      },
+      "welcome": {
+        "title": "Tervetuloviesti omaan tyyliisi",
+        "text": "Valitse teksti, kortti ja painikkeet, ja palkitse jäsenet, jotka käyttävät tagiasi."
+      },
+      "invites": {
+        "title": "Kutsusi hallinnassa",
+        "text": "Kuka kutsuu, kuinka monta, ja millä rooleilla saapuessa. RaidProtect pysäyttää myös ne, jotka luovat liikaa kutsuja.",
+        "stat": "kutsua palvelinta kohden, Discordin raja, jota /invites valvoo"
+      },
+      "sanctions": {
+        "title": "Moderointi tiimityönä helpommin",
+        "text": "Uusijat, tilastot, siivous bannin jälkeen: rangaistukset vaativat vähemmän työtä, ja koko tiimisi seuraa niitä."
+      },
+      "logs": {
+        "title": "Tiedät, kuka teki mitä",
+        "text": "Jokainen loki kertoo, kuka toimi, ja näyttää tilanteen ennen ja jälkeen. Ja yksi komento kertoo kaiken roolista tai kanavasta.",
+        "stat": "lokityyppiä, kukin omalla kanavallaan"
+      },
+      "languages": {
+        "title": "RaidProtect puhuu 30 kieltä",
+        "text": "Kaikki Discordin kielet: jokainen lukee bottia omalla kielellään.",
+        "stat": "kieltä, kun ennen joulukuuta niitä oli 11"
+      },
+      "automod": {
+        "title": "AutoMod säädetään RaidProtectissa",
+        "text": "Viestit, nimet, muut palvelimet: sääntösi estävät viestin jo ennen kuin se lähetetään.",
+        "stat": "itse kirjoitettavaa sääntöä jokaisella palvelimella"
+      },
+      "scams": {
+        "title": "Huijaukset katoavat nopeammin",
+        "text": "Huijauskuvat poistetaan heti, animoidutkin, ja jokainen linkki seurataan perille asti."
+      },
+      "backup": {
+        "title": "Backup: varmuuskopioi palvelimesi",
+        "text": "Kaapattu tili rikkoi kaiken? /backup luo puuttuvan uudelleen tai peruu vain sen, minkä valitset.",
+        "stat": "muutosta peruttu kerralla"
+      }
+    }
+  },
+  "hi": {
+    "label": "एडवेंट कैलेंडर का रीकैप",
+    "introTitle": "एक महीने की नई चीज़ें, खाना-दर-खाना",
+    "introText": "RaidProtect क्रिसमस तक हर दिन बदलता रहा। कैलेंडर के 24 खाने 30 सेकंड में फिर से खोलें।",
+    "introAgain": "RaidProtect क्रिसमस तक हर दिन बदलता रहा।",
+    "statDays": "दिन लगातार",
+    "statFeatures": "नए फ़ीचर",
+    "statIdeas": "आपके सुझावों में से पूरे हुए",
+    "start": "शुरू करें",
+    "skip": "छोड़ें",
+    "close": "बंद करें",
+    "previous": "पिछला",
+    "next": "अगला",
+    "pause": "रोकें",
+    "play": "फिर चलाएँ",
+    "speed": "गति",
+    "musicOn": "संगीत चालू करें",
+    "musicOff": "संगीत बंद करें",
+    "day": "{n} दिसंबर",
+    "progress": "रीकैप की प्रगति",
+    "back": "वापस",
+    "sanctionsAlt": "डैशबोर्ड पर सर्वर की सज़ाओं की सूची, कारण और स्टेटस के साथ",
+    "overviewAlt": "एक सर्वर का डैशबोर्ड, उसकी स्थिति, हाल की कार्रवाइयों और मॉड्यूल के साथ",
+    "statsAlt": "डैशबोर्ड पर पिछले 30 दिनों की सज़ाओं का ग्राफ़",
+    "finalTitle": "डैशबोर्ड पब्लिक बीटा में आ रहा है",
+    "finalText": "RaidProtect को ब्राउज़र से सेट करें, और सबसे पहले आज़माएँ।",
+    "finalJoin": "बीटा से जुड़ें",
+    "finalRead": "लेख पढ़ें",
+    "replay": "फिर देखें",
+    "chapters": {
+      "captcha": {
+        "title": "कैप्चा अब इंटरैक्टिव हुआ",
+        "text": "आपके मेंबर Discord छोड़े बिना खुद को वेरिफ़ाई करते हैं, और आप किसी को भी वापस कैप्चा पर भेज सकते हैं।"
+      },
+      "welcome": {
+        "title": "आपके अंदाज़ का वेलकम",
+        "text": "टेक्स्ट, कार्ड और बटन चुनें, फिर आपका टैग लगाने वाले मेंबर को इनाम दें।"
+      },
+      "invites": {
+        "title": "आपके इनवाइट आपके काबू में",
+        "text": "कौन बुला रहा है, कितने लोगों को, और आने पर किन रोल के साथ। RaidProtect बहुत ज़्यादा इनवाइट बनाने वालों को रोक भी देता है।",
+        "stat": "इनवाइट प्रति सर्वर, Discord की वह सीमा जिस पर /invites नज़र रखता है"
+      },
+      "sanctions": {
+        "title": "टीम के लिए आसान मॉडरेशन",
+        "text": "बार-बार नियम तोड़ना, आँकड़े, बैन के बाद सफ़ाई: सज़ाओं में कम मेहनत लगती है, और आपकी पूरी टीम उन्हें देख सकती है।"
+      },
+      "logs": {
+        "title": "आप जानते हैं किसने क्या किया",
+        "text": "हर लॉग बताता है कि किसने कार्रवाई की, पहले और बाद की स्थिति के साथ। और एक कमांड किसी रोल या चैनल के बारे में सब बता देती है।",
+        "stat": "लॉग के प्रकार, हर एक अपने चैनल में"
+      },
+      "languages": {
+        "title": "RaidProtect अब 30 भाषाएँ बोलता है",
+        "text": "Discord की सभी भाषाएँ: हर कोई बॉट को अपनी भाषा में पढ़ता है।",
+        "stat": "भाषाएँ, दिसंबर से पहले 11 थीं"
+      },
+      "automod": {
+        "title": "AutoMod अब RaidProtect में सेट होता है",
+        "text": "मैसेज, उपनाम, दूसरे सर्वर: आपके नियम मैसेज को भेजे जाने से पहले ही रोक देते हैं।",
+        "stat": "नियम जो आप खुद लिख सकते हैं, हर सर्वर पर"
+      },
+      "scams": {
+        "title": "स्कैम अब और जल्दी हटते हैं",
+        "text": "स्कैम इमेज तुरंत हटा दी जाती हैं, एनिमेटेड हों तब भी, और हर लिंक को उसकी मंज़िल तक फ़ॉलो किया जाता है।"
+      },
+      "backup": {
+        "title": "Backup: अपने सर्वर का बैकअप लें",
+        "text": "हैक हुए अकाउंट ने सब बिगाड़ दिया? /backup जो गायब है उसे दोबारा बनाता है, या सिर्फ़ वही वापस करता है जो आप चुनें।",
+        "stat": "बदलाव एक साथ वापस किए गए"
+      }
+    }
+  },
+  "hr": {
+    "label": "Sažetak adventskog kalendara",
+    "introTitle": "Mjesec novosti, prozorčić po prozorčić",
+    "introText": "RaidProtect se mijenjao svaki dan do Božića. Ponovno otvorite svih 24 prozorčića kalendara u 30 sekundi.",
+    "introAgain": "RaidProtect se mijenjao svaki dan do Božića.",
+    "statDays": "dana zaredom",
+    "statFeatures": "novosti",
+    "statIdeas": "vaših prijedloga ostvareno",
+    "start": "Krenimo",
+    "skip": "Preskoči",
+    "close": "Zatvori",
+    "previous": "Prethodno",
+    "next": "Sljedeće",
+    "pause": "Pauziraj",
+    "play": "Nastavi",
+    "speed": "Brzina",
+    "musicOn": "Uključi glazbu",
+    "musicOff": "Isključi glazbu",
+    "day": "{n}. prosinca",
+    "progress": "Napredak sažetka",
+    "back": "Natrag",
+    "sanctionsAlt": "Popis sankcija poslužitelja na dashboardu, s razlogom i statusom svake od njih",
+    "overviewAlt": "Nadzorna ploča poslužitelja sa stanjem, posljednjim radnjama i modulima",
+    "statsAlt": "Grafikon sankcija u posljednjih 30 dana na dashboardu",
+    "finalTitle": "Dashboard stiže u javnu betu",
+    "finalText": "Postavljajte RaidProtect iz preglednika i isprobajte ga prije svih.",
+    "finalJoin": "Pridruži se beti",
+    "finalRead": "Pročitaj članak",
+    "replay": "Ponovi",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha postaje interaktivna",
+        "text": "Vaši se članovi provjeravaju bez napuštanja Discorda, a bilo koga možete vratiti na captchu."
+      },
+      "welcome": {
+        "title": "Dobrodošlica po vašoj mjeri",
+        "text": "Odaberite tekst, karticu i gumbe, a zatim nagradite članove koji nose vaš tag."
+      },
+      "invites": {
+        "title": "Vaše pozivnice pod kontrolom",
+        "text": "Tko poziva, koliko ljudi i s kojim ulogama pri dolasku. RaidProtect zaustavlja i one koji ih stvaraju previše.",
+        "stat": "pozivnica po poslužitelju, Discordovo ograničenje koje nadzire /invites"
+      },
+      "sanctions": {
+        "title": "Jednostavnija moderacija u timu",
+        "text": "Recidivi, statistike, čišćenje nakon bana: vaše sankcije traže manje posla, a cijeli ih tim prati."
+      },
+      "logs": {
+        "title": "Znate tko je što napravio",
+        "text": "Svaki zapisnik kaže tko je djelovao, sa stanjem prije i poslije. A jedna naredba kaže sve o ulozi ili kanalu.",
+        "stat": "vrsta zapisnika, svaka u svom kanalu"
+      },
+      "languages": {
+        "title": "RaidProtect govori 30 jezika",
+        "text": "Sve Discordove jezike: svatko čita bota na svom jeziku.",
+        "stat": "jezika, a prije prosinca bilo ih je 11"
+      },
+      "automod": {
+        "title": "AutoMod se postavlja u RaidProtectu",
+        "text": "Poruke, imena, drugi poslužitelji: vaša pravila blokiraju poruku prije nego što se uopće pošalje.",
+        "stat": "pravila koja pišete sami, na svakom poslužitelju"
+      },
+      "scams": {
+        "title": "Prijevare nestaju brže",
+        "text": "Slike prijevara brišu se odmah, čak i animirane, a svaka se poveznica prati do odredišta."
+      },
+      "backup": {
+        "title": "Backup: sigurnosna kopija poslužitelja",
+        "text": "Preuzeti račun sve je uništio? /backup ponovno stvara što nedostaje ili poništava samo ono što označite.",
+        "stat": "promjena poništenih odjednom"
+      }
+    }
+  },
+  "hu": {
+    "label": "Az adventi naptár összefoglalója",
+    "introTitle": "Egy hónapnyi újdonság, ablakról ablakra",
+    "introText": "A RaidProtect karácsonyig minden nap változott. Nyisd ki újra a naptár mind a 24 ablakát 30 másodperc alatt.",
+    "introAgain": "A RaidProtect karácsonyig minden nap változott.",
+    "statDays": "nap egymás után",
+    "statFeatures": "újdonság",
+    "statIdeas": "javaslatodból valósult meg",
+    "start": "Kezdjük",
+    "skip": "Kihagyás",
+    "close": "Bezárás",
+    "previous": "Előző",
+    "next": "Következő",
+    "pause": "Szünet",
+    "play": "Folytatás",
+    "speed": "Sebesség",
+    "musicOn": "Zene bekapcsolása",
+    "musicOff": "Zene kikapcsolása",
+    "day": "december {n}.",
+    "progress": "Az összefoglaló haladása",
+    "back": "Vissza",
+    "sanctionsAlt": "A szerver szankcióinak listája a dashboardon, mindegyik indokával és állapotával",
+    "overviewAlt": "Egy szerver irányítópultja az állapotával, legutóbbi műveleteivel és moduljaival",
+    "statsAlt": "Az elmúlt 30 nap szankcióinak grafikonja a dashboardon",
+    "finalTitle": "A dashboard nyilvános bétába érkezik",
+    "finalText": "Állítsd be a RaidProtectet a böngészőből, és próbáld ki mindenki más előtt.",
+    "finalJoin": "Csatlakozom",
+    "finalRead": "Cikk elolvasása",
+    "replay": "Újranézés",
+    "chapters": {
+      "captcha": {
+        "title": "A captcha interaktívvá válik",
+        "text": "A tagjaid a Discord elhagyása nélkül hitelesítik magukat, és bárkit visszaküldhetsz a captchához."
+      },
+      "welcome": {
+        "title": "Rád szabott üdvözlés",
+        "text": "Válaszd ki a szöveget, a kártyát és a gombokat, majd jutalmazd azokat a tagokat, akik viselik a címkédet."
+      },
+      "invites": {
+        "title": "A meghívóid kézben tartva",
+        "text": "Ki hív meg, hányan, és milyen szerepkörökkel érkeznek. A RaidProtect azokat is megállítja, akik túl sokat hoznak létre.",
+        "stat": "meghívó szerverenként, a Discord korlátja, amelyet az /invites figyel"
+      },
+      "sanctions": {
+        "title": "Egyszerűbb moderálás csapatban",
+        "text": "Visszaesők, statisztikák, takarítás egy ban után: a szankciók kevesebb munkát adnak, és az egész csapatod követi őket."
+      },
+      "logs": {
+        "title": "Tudod, ki mit csinált",
+        "text": "Minden napló megmondja, ki lépett, a változás előtti és utáni állapottal. Egy parancs pedig mindent elmond egy szerepkörről vagy csatornáról.",
+        "stat": "naplótípus, mindegyik a saját csatornájában"
+      },
+      "languages": {
+        "title": "A RaidProtect 30 nyelven beszél",
+        "text": "A Discord összes nyelvén: mindenki a saját nyelvén olvashatja a botot.",
+        "stat": "nyelv, szemben a decembert megelőző 11-gyel"
+      },
+      "automod": {
+        "title": "Az AutoMod a RaidProtectben állítható",
+        "text": "Üzenetek, nevek, más szerverek: a szabályaid még a küldés előtt blokkolják az üzenetet.",
+        "stat": "saját kezűleg írható szabály, minden szerveren"
+      },
+      "scams": {
+        "title": "A csalások gyorsabban eltűnnek",
+        "text": "A csalós képek azonnal törlődnek, még animáltan is, és minden hivatkozást a céljáig követünk."
+      },
+      "backup": {
+        "title": "Backup: mentsd le a szervered",
+        "text": "Egy meghackelt fiók mindent tönkretett? A /backup újra létrehozza, ami hiányzik, vagy csak azt vonja vissza, amit bejelölsz.",
+        "stat": "módosítás visszavonva egyszerre"
+      }
+    }
+  },
+  "id": {
+    "label": "Rangkuman Kalender Advent",
+    "introTitle": "Sebulan fitur baru, kotak demi kotak",
+    "introText": "RaidProtect berubah setiap hari sampai Natal. Buka kembali 24 kotak kalender dalam 30 detik.",
+    "introAgain": "RaidProtect berubah setiap hari sampai Natal.",
+    "statDays": "hari berturut-turut",
+    "statFeatures": "fitur baru",
+    "statIdeas": "dari saran kamu yang terwujud",
+    "start": "Mulai",
+    "skip": "Lewati",
+    "close": "Tutup",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "pause": "Jeda",
+    "play": "Lanjutkan",
+    "speed": "Kecepatan",
+    "musicOn": "Nyalakan musik",
+    "musicOff": "Matikan musik",
+    "day": "{n} Desember",
+    "progress": "Kemajuan rangkuman",
+    "back": "Kembali",
+    "sanctionsAlt": "Daftar sanksi server di dashboard, lengkap dengan alasan dan statusnya",
+    "overviewAlt": "Dasbor sebuah server, dengan kondisi, aksi terbaru, dan modulnya",
+    "statsAlt": "Grafik sanksi 30 hari terakhir di dashboard",
+    "finalTitle": "Dashboard hadir dalam beta publik",
+    "finalText": "Atur RaidProtect dari browser, dan coba lebih dulu sebelum yang lain.",
+    "finalJoin": "Gabung beta",
+    "finalRead": "Baca artikel",
+    "replay": "Putar ulang",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha menjadi interaktif",
+        "text": "Anggota memverifikasi diri tanpa keluar dari Discord, dan kamu bisa mengirim siapa pun kembali ke captcha."
+      },
+      "welcome": {
+        "title": "Sambutan sesuai gayamu",
+        "text": "Pilih teks, kartu, dan tombolnya, lalu beri hadiah untuk anggota yang memakai tag kamu."
+      },
+      "invites": {
+        "title": "Undangan kamu, terkendali",
+        "text": "Siapa yang mengundang, berapa banyak, dan dengan peran apa saat tiba. RaidProtect juga menghentikan mereka yang membuat terlalu banyak undangan.",
+        "stat": "undangan per server, batas Discord yang dipantau /invites"
+      },
+      "sanctions": {
+        "title": "Moderasi tim yang lebih mudah",
+        "text": "Pelanggar berulang, statistik, bersih-bersih setelah ban: sanksi jadi lebih ringan dikerjakan, dan seluruh timmu bisa memantaunya."
+      },
+      "logs": {
+        "title": "Kamu tahu siapa melakukan apa",
+        "text": "Setiap log menunjukkan siapa yang bertindak, lengkap dengan kondisi sebelum dan sesudahnya. Dan satu perintah menjelaskan semua tentang sebuah peran atau kanal.",
+        "stat": "jenis log, masing-masing di kanalnya sendiri"
+      },
+      "languages": {
+        "title": "RaidProtect berbicara 30 bahasa",
+        "text": "Semua bahasa Discord: setiap orang membaca bot dalam bahasanya sendiri.",
+        "stat": "bahasa, dibanding 11 sebelum Desember"
+      },
+      "automod": {
+        "title": "AutoMod diatur di RaidProtect",
+        "text": "Pesan, nama panggilan, server lain: aturanmu memblokir pesan bahkan sebelum terkirim.",
+        "stat": "aturan yang bisa kamu tulis sendiri, di setiap server"
+      },
+      "scams": {
+        "title": "Penipuan lebih cepat tertangani",
+        "text": "Gambar penipuan langsung dihapus, termasuk yang beranimasi, dan setiap tautan diikuti sampai tujuan akhirnya."
+      },
+      "backup": {
+        "title": "Backup: cadangkan servermu",
+        "text": "Akun yang diretas merusak semuanya? /backup membuat ulang yang hilang atau hanya membatalkan apa yang kamu centang.",
+        "stat": "perubahan dibatalkan sekaligus"
+      }
+    }
+  },
+  "ko": {
+    "label": "어드벤트 캘린더 요약",
+    "introTitle": "한 달간의 새 기능, 칸마다 하나씩",
+    "introText": "RaidProtect는 크리스마스까지 매일 달라졌어요. 24개의 칸을 30초 만에 다시 열어 보세요.",
+    "introAgain": "RaidProtect는 크리스마스까지 매일 달라졌어요.",
+    "statDays": "일 연속",
+    "statFeatures": "개의 새 기능",
+    "statIdeas": "개의 제안을 실현",
+    "start": "시작하기",
+    "skip": "건너뛰기",
+    "close": "닫기",
+    "previous": "이전",
+    "next": "다음",
+    "pause": "일시정지",
+    "play": "재생",
+    "speed": "속도",
+    "musicOn": "음악 켜기",
+    "musicOff": "음악 끄기",
+    "day": "12월 {n}일",
+    "progress": "요약 진행률",
+    "back": "뒤로",
+    "sanctionsAlt": "대시보드의 서버 제재 목록. 사유와 상태가 함께 표시돼요",
+    "overviewAlt": "서버 개요 화면. 상태, 최근 작업, 모듈이 보여요",
+    "statsAlt": "대시보드의 최근 30일 제재 그래프",
+    "finalTitle": "대시보드가 공개 베타로 찾아와요",
+    "finalText": "브라우저에서 RaidProtect를 설정하고, 누구보다 먼저 써 보세요.",
+    "finalJoin": "베타 참여",
+    "finalRead": "글 읽기",
+    "replay": "다시 보기",
+    "chapters": {
+      "captcha": {
+        "title": "인터랙티브 캡차",
+        "text": "멤버는 Discord를 벗어나지 않고 인증하고, 누구든 다시 캡차로 보낼 수 있어요."
+      },
+      "welcome": {
+        "title": "나만의 환영 방식",
+        "text": "문구, 카드, 버튼을 고르고, 태그를 단 멤버에게 보상을 줄 수 있어요."
+      },
+      "invites": {
+        "title": "초대를 한눈에 관리",
+        "text": "누가 몇 명을 초대하는지, 입장하면 어떤 역할을 받는지 확인해요. 너무 많이 만드는 사람은 RaidProtect가 막아요.",
+        "stat": "서버당 초대 링크 수, /invites가 지켜보는 Discord의 한도예요"
+      },
+      "sanctions": {
+        "title": "팀으로 더 쉬운 관리",
+        "text": "재범, 통계, 밴 후 정리까지. 제재 관리가 간단해지고, 팀 전체가 함께 볼 수 있어요."
+      },
+      "logs": {
+        "title": "누가 무엇을 했는지 알 수 있어요",
+        "text": "모든 로그에 실행한 사람과 변경 전후가 남아요. 명령어 하나로 역할이나 채널의 모든 것을 볼 수 있어요.",
+        "stat": "가지 로그, 각각 자기 채널로 보내져요"
+      },
+      "languages": {
+        "title": "RaidProtect가 30개 언어를 써요",
+        "text": "Discord의 모든 언어예요. 누구나 자기 언어로 봇을 볼 수 있어요.",
+        "stat": "개 언어, 12월 전에는 11개였어요"
+      },
+      "automod": {
+        "title": "RaidProtect에서 AutoMod 설정",
+        "text": "메시지, 닉네임, 다른 서버까지. 규칙이 메시지가 전송되기 전에 막아요.",
+        "stat": "개의 규칙을 서버마다 직접 만들 수 있어요"
+      },
+      "scams": {
+        "title": "사기를 더 빨리 차단",
+        "text": "사기 이미지는 움직이는 이미지도 바로 삭제되고, 모든 링크는 도착지까지 추적돼요."
+      },
+      "backup": {
+        "title": "Backup으로 서버 보관",
+        "text": "해킹된 계정이 서버를 망가뜨렸나요? /backup이 빠진 것을 다시 만들거나, 고른 변경만 되돌려요.",
+        "stat": "개의 변경을 한 번에 되돌려요"
+      }
+    }
+  },
+  "lt": {
+    "label": "Advento kalendoriaus apžvalga",
+    "introTitle": "Mėnuo naujovių, langelis po langelio",
+    "introText": "RaidProtect keitėsi kiekvieną dieną iki pat Kalėdų. Atidarykite visus 24 kalendoriaus langelius iš naujo per 30 sekundžių.",
+    "introAgain": "RaidProtect keitėsi kiekvieną dieną iki pat Kalėdų.",
+    "statDays": "dienos iš eilės",
+    "statFeatures": "naujovių",
+    "statIdeas": "jūsų pasiūlymų įgyvendinta",
+    "start": "Pradėkime",
+    "skip": "Praleisti",
+    "close": "Uždaryti",
+    "previous": "Atgal",
+    "next": "Toliau",
+    "pause": "Pristabdyti",
+    "play": "Tęsti",
+    "speed": "Greitis",
+    "musicOn": "Įjungti muziką",
+    "musicOff": "Išjungti muziką",
+    "day": "Gruodžio {n} d.",
+    "progress": "Apžvalgos eiga",
+    "back": "Atgal",
+    "sanctionsAlt": "Serverio sankcijų sąrašas valdymo skydelyje su kiekvienos priežastimi ir būsena",
+    "overviewAlt": "Serverio apžvalga su jo būsena, paskutiniais veiksmais ir moduliais",
+    "statsAlt": "Sankcijų grafikas per paskutines 30 dienų valdymo skydelyje",
+    "finalTitle": "Valdymo skydelis pasirodo viešoje beta versijoje",
+    "finalText": "Tvarkykite RaidProtect naršyklėje ir išbandykite jį pirmi.",
+    "finalJoin": "Prisijungti",
+    "finalRead": "Skaityti",
+    "replay": "Dar kartą",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha tampa interaktyvi",
+        "text": "Nariai patikrinami neišėję iš Discord, o bet ką galite vėl nusiųsti į captcha."
+      },
+      "welcome": {
+        "title": "Sveikinimas pagal jus",
+        "text": "Pasirinkite tekstą, kortelę ir mygtukus, o paskui apdovanokite narius, nešiojančius jūsų žymą."
+      },
+      "invites": {
+        "title": "Kvietimai jūsų kontrolėje",
+        "text": "Kas kviečia, kiek ir su kokiomis rolėmis atėjus. RaidProtect taip pat sustabdo tuos, kurie jų sukuria per daug.",
+        "stat": "kvietimų serveriui: Discord riba, kurią stebi /invites"
+      },
+      "sanctions": {
+        "title": "Paprastesnis moderavimas komandoje",
+        "text": "Pasikartojantys pažeidimai, statistika, tvarkymas po ban: sankcijos reikalauja mažiau darbo, o visa komanda jas mato."
+      },
+      "logs": {
+        "title": "Žinote, kas ką padarė",
+        "text": "Kiekvienas žurnalas nurodo, kas veikė, su būsena prieš ir po. O viena komanda papasakoja viską apie rolę ar kanalą.",
+        "stat": "žurnalų šeimų, kiekviena savo kanale"
+      },
+      "languages": {
+        "title": "RaidProtect kalba 30 kalbų",
+        "text": "Visomis Discord kalbomis: kiekvienas skaito botą sava kalba.",
+        "stat": "kalbų, o iki gruodžio buvo 11"
+      },
+      "automod": {
+        "title": "AutoMod nustatomas RaidProtect",
+        "text": "Žinutės, slapyvardžiai, kiti serveriai: jūsų taisyklės užblokuoja žinutę dar prieš ją išsiunčiant.",
+        "stat": "taisyklių, kurias rašote patys, kiekviename serveryje"
+      },
+      "scams": {
+        "title": "Sukčiavimas sustabdomas greičiau",
+        "text": "Sukčiavimo vaizdai ištrinami iš karto, net animuoti, o kiekviena nuoroda sekama iki pat paskirties."
+      },
+      "backup": {
+        "title": "Backup: išsaugokite savo serverį",
+        "text": "Nulaužta paskyra viską sugadino? /backup atkuria tai, ko trūksta, arba atšaukia tik tai, ką pažymėsite.",
+        "stat": "pakeitimų atšaukiama vienu metu"
+      }
+    }
+  },
+  "nl": {
+    "label": "Overzicht van de adventskalender",
+    "introTitle": "Een maand vol nieuwigheden, vakje voor vakje",
+    "introText": "RaidProtect veranderde elke dag tot kerst. Open de 24 vakjes van de kalender nog eens in 30 seconden.",
+    "introAgain": "RaidProtect veranderde elke dag tot kerst.",
+    "statDays": "dagen op rij",
+    "statFeatures": "nieuwigheden",
+    "statIdeas": "van jullie suggesties gerealiseerd",
+    "start": "Starten",
+    "skip": "Overslaan",
+    "close": "Sluiten",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "pause": "Pauzeren",
+    "play": "Hervatten",
+    "speed": "Snelheid",
+    "musicOn": "Muziek aanzetten",
+    "musicOff": "Muziek uitzetten",
+    "day": "{n} december",
+    "progress": "Voortgang van het overzicht",
+    "back": "Terug",
+    "sanctionsAlt": "De lijst met sancties van de server op het dashboard, met reden en status",
+    "overviewAlt": "Het overzicht van een server, met de status, de laatste acties en de modules",
+    "statsAlt": "De grafiek van de sancties van de afgelopen 30 dagen op het dashboard",
+    "finalTitle": "Het dashboard komt in publieke bèta",
+    "finalText": "Stel RaidProtect in vanuit je browser en probeer het uit vóór iedereen.",
+    "finalJoin": "Doe mee",
+    "finalRead": "Lees het artikel",
+    "replay": "Opnieuw",
+    "chapters": {
+      "captcha": {
+        "title": "De captcha wordt interactief",
+        "text": "Je leden verifiëren zich zonder Discord te verlaten, en je kunt iedereen terugsturen naar de captcha."
+      },
+      "welcome": {
+        "title": "Een welkom in jouw stijl",
+        "text": "Kies de tekst, de kaart en de knoppen, en beloon leden die jouw tag dragen."
+      },
+      "invites": {
+        "title": "Je uitnodigingen onder controle",
+        "text": "Wie uitnodigt, hoeveel, en met welke rollen bij aankomst. RaidProtect stopt ook wie er te veel maakt.",
+        "stat": "uitnodigingen per server, de limiet van Discord die /invites in de gaten houdt"
+      },
+      "sanctions": {
+        "title": "Eenvoudiger modereren als team",
+        "text": "Recidive, statistieken, opruimen na een ban: je sancties vragen minder werk, en je hele team volgt ze."
+      },
+      "logs": {
+        "title": "Je weet wie wat heeft gedaan",
+        "text": "Elke log zegt wie heeft gehandeld, met de situatie ervoor en erna. En één commando vertelt alles over een rol of kanaal.",
+        "stat": "soorten logs, elk in een eigen kanaal"
+      },
+      "languages": {
+        "title": "RaidProtect spreekt 30 talen",
+        "text": "Alle talen van Discord: iedereen leest de bot in zijn eigen taal.",
+        "stat": "talen, tegen 11 vóór december"
+      },
+      "automod": {
+        "title": "De AutoMod stel je in via RaidProtect",
+        "text": "Berichten, namen, andere servers: je regels blokkeren een bericht nog voordat het is verstuurd.",
+        "stat": "regels om zelf te schrijven, op elke server"
+      },
+      "scams": {
+        "title": "Oplichting verdwijnt sneller",
+        "text": "Oplichtersafbeeldingen worden meteen verwijderd, zelfs geanimeerd, en elke link wordt gevolgd tot de bestemming."
+      },
+      "backup": {
+        "title": "Backup: maak een back-up van je server",
+        "text": "Een gekaapt account heeft alles gesloopt? /backup maakt aan wat ontbreekt of draait alleen terug wat je aanvinkt.",
+        "stat": "wijzigingen tegelijk ongedaan gemaakt"
+      }
+    }
+  },
+  "no": {
+    "label": "Oppsummering av julekalenderen",
+    "introTitle": "En måned med nyheter, luke for luke",
+    "introText": "RaidProtect endret seg hver dag fram til jul. Åpne kalenderens 24 luker igjen på 30 sekunder.",
+    "introAgain": "RaidProtect endret seg hver dag fram til jul.",
+    "statDays": "dager på rad",
+    "statFeatures": "nyheter",
+    "statIdeas": "av forslagene deres er gjennomført",
+    "start": "Sett i gang",
+    "skip": "Hopp over",
+    "close": "Lukk",
+    "previous": "Forrige",
+    "next": "Neste",
+    "pause": "Pause",
+    "play": "Fortsett",
+    "speed": "Hastighet",
+    "musicOn": "Slå på musikk",
+    "musicOff": "Slå av musikk",
+    "day": "{n}. desember",
+    "progress": "Fremdrift i oppsummeringen",
+    "back": "Tilbake",
+    "sanctionsAlt": "Listen over serverens sanksjoner på dashbordet, med årsak og status",
+    "overviewAlt": "Oversikten over en server, med status, siste handlinger og moduler",
+    "statsAlt": "Grafen over sanksjonene de siste 30 dagene på dashbordet",
+    "finalTitle": "Dashbordet kommer i åpen beta",
+    "finalText": "Styr RaidProtect fra nettleseren, og prøv det før alle andre.",
+    "finalJoin": "Bli med i betaen",
+    "finalRead": "Les artikkelen",
+    "replay": "Se igjen",
+    "chapters": {
+      "captcha": {
+        "title": "Captchaen blir interaktiv",
+        "text": "Medlemmene dine bekrefter seg uten å forlate Discord, og du kan sende hvem som helst tilbake til captchaen."
+      },
+      "welcome": {
+        "title": "En velkomst i din stil",
+        "text": "Velg teksten, kortet og knappene, og belønn medlemmene som bærer taggen din."
+      },
+      "invites": {
+        "title": "Invitasjonene dine under kontroll",
+        "text": "Hvem som inviterer, hvor mange, og med hvilke roller ved ankomst. RaidProtect stopper også de som lager for mange.",
+        "stat": "invitasjoner per server, Discords grense som /invites overvåker"
+      },
+      "sanctions": {
+        "title": "Enklere moderering i team",
+        "text": "Gjentakelser, statistikk, opprydding etter en ban: sanksjonene dine krever mindre arbeid, og hele teamet følger dem."
+      },
+      "logs": {
+        "title": "Du vet hvem som har gjort hva",
+        "text": "Hver logg viser hvem som handlet, med før og etter. Og én kommando forteller alt om en rolle eller en kanal.",
+        "stat": "typer logger, hver i sin kanal"
+      },
+      "languages": {
+        "title": "RaidProtect snakker 30 språk",
+        "text": "Alle Discords språk: alle leser boten på sitt eget språk.",
+        "stat": "språk, mot 11 før desember"
+      },
+      "automod": {
+        "title": "AutoMod styres i RaidProtect",
+        "text": "Meldinger, navn, andre servere: reglene dine blokkerer en melding før den i det hele tatt er sendt.",
+        "stat": "regler du kan skrive selv, på hver server"
+      },
+      "scams": {
+        "title": "Svindel forsvinner raskere",
+        "text": "Svindelbilder fjernes med en gang, selv animerte, og hver lenke følges helt til målet."
+      },
+      "backup": {
+        "title": "Backup: sikkerhetskopier serveren din",
+        "text": "Har en kapret konto ødelagt alt? /backup gjenskaper det som mangler, eller angrer bare det du merker av.",
+        "stat": "endringer angret på én gang"
+      }
+    }
+  },
+  "pl": {
+    "label": "Podsumowanie kalendarza adwentowego",
+    "introTitle": "Miesiąc nowości, okienko po okienku",
+    "introText": "RaidProtect zmieniał się każdego dnia aż do Świąt. Otwórz ponownie wszystkie 24 okienka kalendarza w 30 sekund.",
+    "introAgain": "RaidProtect zmieniał się każdego dnia aż do Świąt.",
+    "statDays": "dni z rzędu",
+    "statFeatures": "nowości",
+    "statIdeas": "Waszych sugestii wdrożonych",
+    "start": "Zaczynamy",
+    "skip": "Pomiń",
+    "close": "Zamknij",
+    "previous": "Wstecz",
+    "next": "Dalej",
+    "pause": "Wstrzymaj",
+    "play": "Wznów",
+    "speed": "Prędkość",
+    "musicOn": "Włącz muzykę",
+    "musicOff": "Wyłącz muzykę",
+    "day": "{n} grudnia",
+    "progress": "Postęp podsumowania",
+    "back": "Wróć",
+    "sanctionsAlt": "Lista kar serwera w dashboardzie, z powodem i statusem każdej z nich",
+    "overviewAlt": "Pulpit serwera ze stanem, ostatnimi działaniami i modułami",
+    "statsAlt": "Wykres kar z ostatnich 30 dni w dashboardzie",
+    "finalTitle": "Dashboard trafia do publicznej bety",
+    "finalText": "Ustawiaj RaidProtect z przeglądarki i wypróbuj go przed wszystkimi.",
+    "finalJoin": "Dołącz do bety",
+    "finalRead": "Czytaj artykuł",
+    "replay": "Obejrzyj ponownie",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha staje się interaktywna",
+        "text": "Członkowie weryfikują się bez wychodzenia z Discorda, a Ty możesz odesłać do captcha każdego."
+      },
+      "welcome": {
+        "title": "Powitanie w Twoim stylu",
+        "text": "Wybierz tekst, kartę i przyciski, a potem nagradzaj członków, którzy noszą Twój tag."
+      },
+      "invites": {
+        "title": "Zaproszenia pod kontrolą",
+        "text": "Kto zaprasza, ilu członków i z jakimi rolami na wejściu. RaidProtect zatrzymuje też tych, którzy tworzą ich za dużo.",
+        "stat": "zaproszeń na serwer, limit Discorda, którego pilnuje /invites"
+      },
+      "sanctions": {
+        "title": "Prostsza moderacja w zespole",
+        "text": "Recydywa, statystyki, sprzątanie po banie: kary wymagają mniej pracy, a cały zespół je śledzi."
+      },
+      "logs": {
+        "title": "Wiesz, kto co zrobił",
+        "text": "Każdy log mówi, kto działał, z danymi sprzed i po zmianie. A jedna komenda mówi wszystko o roli lub kanale.",
+        "stat": "typów logów, każdy na własnym kanale"
+      },
+      "languages": {
+        "title": "RaidProtect mówi w 30 językach",
+        "text": "We wszystkich językach Discorda: każdy czyta bota w swoim języku.",
+        "stat": "języków, a przed grudniem było 11"
+      },
+      "automod": {
+        "title": "AutoMod ustawiasz w RaidProtect",
+        "text": "Wiadomości, nazwy, inne serwery: Twoje reguły blokują wiadomość, zanim zostanie wysłana.",
+        "stat": "reguł do napisania samodzielnie, na każdym serwerze"
+      },
+      "scams": {
+        "title": "Oszustwa znikają szybciej",
+        "text": "Obrazy z oszustwami są usuwane od razu, nawet animowane, a każdy link jest śledzony aż do celu."
+      },
+      "backup": {
+        "title": "Backup: kopie zapasowe serwera",
+        "text": "Przejęte konto wszystko zepsuło? /backup odtwarza to, czego brakuje, albo cofa tylko to, co zaznaczysz.",
+        "stat": "zmian cofanych za jednym razem"
+      }
+    }
+  },
+  "ro": {
+    "label": "Rezumatul calendarului Adventului",
+    "introTitle": "O lună de noutăți, căsuță cu căsuță",
+    "introText": "RaidProtect s-a schimbat în fiecare zi până la Crăciun. Redeschide cele 24 de căsuțe ale calendarului în 30 de secunde.",
+    "introAgain": "RaidProtect s-a schimbat în fiecare zi până la Crăciun.",
+    "statDays": "zile la rând",
+    "statFeatures": "noutăți",
+    "statIdeas": "dintre sugestiile voastre realizate",
+    "start": "Începem",
+    "skip": "Sari peste",
+    "close": "Închide",
+    "previous": "Înapoi",
+    "next": "Înainte",
+    "pause": "Pauză",
+    "play": "Reia",
+    "speed": "Viteză",
+    "musicOn": "Pornește muzica",
+    "musicOff": "Oprește muzica",
+    "day": "{n} decembrie",
+    "progress": "Progresul rezumatului",
+    "back": "Înapoi",
+    "sanctionsAlt": "Lista sancțiunilor serverului în dashboard, cu motivul și starea fiecăreia",
+    "overviewAlt": "Panoul unui server, cu starea, ultimele acțiuni și modulele lui",
+    "statsAlt": "Graficul sancțiunilor din ultimele 30 de zile în dashboard",
+    "finalTitle": "Dashboardul ajunge în beta publică",
+    "finalText": "Setează RaidProtect din browser și încearcă-l înaintea tuturor.",
+    "finalJoin": "Intră în beta",
+    "finalRead": "Citește articolul",
+    "replay": "Revezi",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha devine interactiv",
+        "text": "Membrii tăi se verifică fără să părăsească Discord, iar pe oricine îl poți trimite înapoi la captcha."
+      },
+      "welcome": {
+        "title": "O primire pe gustul tău",
+        "text": "Alege textul, cardul și butoanele, apoi răsplătește membrii care poartă tagul tău."
+      },
+      "invites": {
+        "title": "Invitațiile tale sub control",
+        "text": "Cine invită, câți și cu ce roluri la sosire. RaidProtect îi oprește și pe cei care creează prea multe.",
+        "stat": "invitații pe server, limita Discord pe care o urmărește /invites"
+      },
+      "sanctions": {
+        "title": "Moderare mai simplă în echipă",
+        "text": "Recidive, statistici, curățenie după un ban: sancțiunile tale cer mai puțină muncă, iar toată echipa le urmărește."
+      },
+      "logs": {
+        "title": "Știi cine a făcut ce",
+        "text": "Fiecare log spune cine a acționat, cu starea de dinainte și de după. Iar o comandă spune tot despre un rol sau un canal.",
+        "stat": "tipuri de loguri, fiecare în canalul ei"
+      },
+      "languages": {
+        "title": "RaidProtect vorbește 30 de limbi",
+        "text": "Toate limbile Discord: fiecare citește botul în limba lui.",
+        "stat": "limbi, față de 11 înainte de decembrie"
+      },
+      "automod": {
+        "title": "AutoMod se setează în RaidProtect",
+        "text": "Mesaje, nume, alte servere: regulile tale blochează un mesaj chiar înainte să fie trimis.",
+        "stat": "reguli de scris singur, pe fiecare server"
+      },
+      "scams": {
+        "title": "Înșelătoriile dispar mai repede",
+        "text": "Imaginile de înșelătorie sunt șterse imediat, chiar și animate, iar fiecare link este urmărit până la destinație."
+      },
+      "backup": {
+        "title": "Backup: salvează-ți serverul",
+        "text": "Un cont compromis a stricat totul? /backup recreează ce lipsește sau anulează doar ce bifezi.",
+        "stat": "modificări anulate dintr-o dată"
+      }
+    }
+  },
+  "ru": {
+    "label": "Итоги адвент-календаря",
+    "introTitle": "Месяц новинок, окошко за окошком",
+    "introText": "RaidProtect менялся каждый день до самого Рождества. Откройте все 24 окошка календаря заново за 30 секунд.",
+    "introAgain": "RaidProtect менялся каждый день до самого Рождества.",
+    "statDays": "дня подряд",
+    "statFeatures": "новинок",
+    "statIdeas": "ваших идей воплощено",
+    "start": "Поехали",
+    "skip": "Пропустить",
+    "close": "Закрыть",
+    "previous": "Назад",
+    "next": "Далее",
+    "pause": "Пауза",
+    "play": "Продолжить",
+    "speed": "Скорость",
+    "musicOn": "Включить музыку",
+    "musicOff": "Выключить музыку",
+    "day": "{n} декабря",
+    "progress": "Прогресс итогов",
+    "back": "Назад",
+    "sanctionsAlt": "Список санкций сервера в дашборде с причиной и статусом каждой",
+    "overviewAlt": "Обзорная страница сервера с его состоянием, последними действиями и модулями",
+    "statsAlt": "График санкций за последние 30 дней в дашборде",
+    "finalTitle": "Дашборд выходит в публичную бету",
+    "finalText": "Настраивайте RaidProtect в браузере и попробуйте его раньше всех.",
+    "finalJoin": "Вступить в бету",
+    "finalRead": "Читать статью",
+    "replay": "Ещё раз",
+    "chapters": {
+      "captcha": {
+        "title": "Капча становится интерактивной",
+        "text": "Участники проходят проверку, не выходя из Discord, а любого можно отправить на капчу снова."
+      },
+      "welcome": {
+        "title": "Приветствие в вашем стиле",
+        "text": "Выберите текст, карточку и кнопки, а затем наградите участников, которые носят ваш тег."
+      },
+      "invites": {
+        "title": "Приглашения под контролем",
+        "text": "Кто приглашает, сколько и с какими ролями при входе. RaidProtect также останавливает тех, кто создаёт их слишком много.",
+        "stat": "приглашений на сервер: лимит Discord, за которым следит /invites"
+      },
+      "sanctions": {
+        "title": "Модерация в команде стала проще",
+        "text": "Повторные нарушения, статистика, уборка после бана: санкции требуют меньше работы, а вся команда следит за ними."
+      },
+      "logs": {
+        "title": "Вы знаете, кто что сделал",
+        "text": "Каждый лог показывает, кто действовал, а также состояние до и после. А одна команда расскажет всё о роли или канале.",
+        "stat": "групп логов, каждая в своём канале"
+      },
+      "languages": {
+        "title": "RaidProtect говорит на 30 языках",
+        "text": "На всех языках Discord: каждый читает бота на своём языке.",
+        "stat": "языков, а до декабря было 11"
+      },
+      "automod": {
+        "title": "AutoMod настраивается в RaidProtect",
+        "text": "Сообщения, никнеймы, другие серверы: ваши правила блокируют сообщение ещё до отправки.",
+        "stat": "правил, которые вы пишете сами, на каждом сервере"
+      },
+      "scams": {
+        "title": "Мошенников останавливаем быстрее",
+        "text": "Мошеннические изображения удаляются сразу, даже анимированные, а каждая ссылка проверяется до конечного адреса."
+      },
+      "backup": {
+        "title": "Backup: сохраните свой сервер",
+        "text": "Взломанный аккаунт всё сломал? /backup воссоздаёт недостающее или отменяет только то, что вы отметите.",
+        "stat": "изменений отменяются за один раз"
+      }
+    }
+  },
+  "sv": {
+    "label": "Sammanfattning av adventskalendern",
+    "introTitle": "En månad med nyheter, lucka för lucka",
+    "introText": "RaidProtect förändrades varje dag fram till jul. Öppna kalenderns 24 luckor igen på 30 sekunder.",
+    "introAgain": "RaidProtect förändrades varje dag fram till jul.",
+    "statDays": "dagar i rad",
+    "statFeatures": "nyheter",
+    "statIdeas": "av era förslag genomförda",
+    "start": "Nu kör vi",
+    "skip": "Hoppa över",
+    "close": "Stäng",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "pause": "Pausa",
+    "play": "Fortsätt",
+    "speed": "Hastighet",
+    "musicOn": "Slå på musik",
+    "musicOff": "Stäng av musik",
+    "day": "{n} december",
+    "progress": "Sammanfattningens förlopp",
+    "back": "Tillbaka",
+    "sanctionsAlt": "Listan över serverns sanktioner på dashboarden, med orsak och status",
+    "overviewAlt": "Översikten för en server, med status, senaste åtgärder och moduler",
+    "statsAlt": "Diagrammet över sanktionerna de senaste 30 dagarna på dashboarden",
+    "finalTitle": "Dashboarden kommer i öppen beta",
+    "finalText": "Ställ in RaidProtect från webbläsaren, och prova den före alla andra.",
+    "finalJoin": "Gå med i betan",
+    "finalRead": "Läs artikeln",
+    "replay": "Se igen",
+    "chapters": {
+      "captcha": {
+        "title": "Captchan blir interaktiv",
+        "text": "Dina medlemmar verifierar sig utan att lämna Discord, och du kan skicka tillbaka vem som helst till captchan."
+      },
+      "welcome": {
+        "title": "Ett välkomnande i din stil",
+        "text": "Välj text, kort och knappar, och belöna medlemmarna som bär din tagg."
+      },
+      "invites": {
+        "title": "Dina inbjudningar under kontroll",
+        "text": "Vem som bjuder in, hur många, och med vilka roller vid ankomsten. RaidProtect stoppar också dem som skapar för många.",
+        "stat": "inbjudningar per server, Discords gräns som /invites bevakar"
+      },
+      "sanctions": {
+        "title": "Enklare moderering i team",
+        "text": "Återfall, statistik, städning efter en ban: dina sanktioner kräver mindre arbete, och hela teamet följer dem."
+      },
+      "logs": {
+        "title": "Du vet vem som har gjort vad",
+        "text": "Varje logg visar vem som agerade, med före och efter. Och ett kommando berättar allt om en roll eller en kanal.",
+        "stat": "typer av loggar, var och en i sin kanal"
+      },
+      "languages": {
+        "title": "RaidProtect talar 30 språk",
+        "text": "Alla Discords språk: alla läser boten på sitt eget språk.",
+        "stat": "språk, mot 11 före december"
+      },
+      "automod": {
+        "title": "AutoMod ställs in i RaidProtect",
+        "text": "Meddelanden, namn, andra servrar: dina regler blockerar ett meddelande innan det ens har skickats.",
+        "stat": "regler att skriva själv, på varje server"
+      },
+      "scams": {
+        "title": "Bluffarna försvinner snabbare",
+        "text": "Bluffbilder tas bort direkt, även animerade, och varje länk följs ända till målet."
+      },
+      "backup": {
+        "title": "Backup: säkerhetskopiera din server",
+        "text": "Har ett kapat konto förstört allt? /backup återskapar det som saknas eller ångrar bara det du markerar.",
+        "stat": "ändringar ångrade på en gång"
+      }
+    }
+  },
+  "th": {
+    "label": "สรุปปฏิทินเทศกาลอดเวนต์",
+    "introTitle": "ฟีเจอร์ใหม่หนึ่งเดือน ทีละช่อง",
+    "introText": "RaidProtect เปลี่ยนไปทุกวันจนถึงคริสต์มาส เปิดทั้ง 24 ช่องของปฏิทินอีกครั้งใน 30 วินาที",
+    "introAgain": "RaidProtect เปลี่ยนไปทุกวันจนถึงคริสต์มาส",
+    "statDays": "วันติดต่อกัน",
+    "statFeatures": "ฟีเจอร์ใหม่",
+    "statIdeas": "จากข้อเสนอของคุณที่ทำสำเร็จ",
+    "start": "เริ่มเลย",
+    "skip": "ข้าม",
+    "close": "ปิด",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "pause": "หยุดชั่วคราว",
+    "play": "เล่นต่อ",
+    "speed": "ความเร็ว",
+    "musicOn": "เปิดเพลง",
+    "musicOff": "ปิดเพลง",
+    "day": "{n} ธันวาคม",
+    "progress": "ความคืบหน้าของสรุป",
+    "back": "กลับ",
+    "sanctionsAlt": "รายการบทลงโทษของเซิร์ฟเวอร์บนแดชบอร์ด พร้อมเหตุผลและสถานะ",
+    "overviewAlt": "แดชบอร์ดของเซิร์ฟเวอร์ พร้อมสถานะ การกระทำล่าสุด และโมดูล",
+    "statsAlt": "กราฟบทลงโทษ 30 วันล่าสุดบนแดชบอร์ด",
+    "finalTitle": "แดชบอร์ดมาแล้วในเบต้าสาธารณะ",
+    "finalText": "ตั้งค่า RaidProtect จากเบราว์เซอร์ และลองใช้ก่อนใคร",
+    "finalJoin": "เข้าร่วมเบต้า",
+    "finalRead": "อ่านบทความ",
+    "replay": "ดูอีกครั้ง",
+    "chapters": {
+      "captcha": {
+        "title": "Captcha เปลี่ยนเป็นแบบโต้ตอบ",
+        "text": "สมาชิกยืนยันตัวตนได้โดยไม่ต้องออกจาก Discord และคุณส่งใครกลับไปทำ Captcha ใหม่ก็ได้"
+      },
+      "welcome": {
+        "title": "การต้อนรับที่เป็นสไตล์คุณ",
+        "text": "เลือกข้อความ การ์ด และปุ่ม แล้วมอบรางวัลให้สมาชิกที่ใช้แท็กของคุณ"
+      },
+      "invites": {
+        "title": "คำเชิญของคุณอยู่ในการควบคุม",
+        "text": "ใครเชิญ เชิญกี่คน และได้รับบทบาทอะไรตอนเข้ามา RaidProtect ยังหยุดคนที่สร้างคำเชิญมากเกินไปด้วย",
+        "stat": "คำเชิญต่อเซิร์ฟเวอร์ ขีดจำกัดของ Discord ที่ /invites คอยดูแล"
+      },
+      "sanctions": {
+        "title": "ดูแลเซิร์ฟเวอร์เป็นทีมง่ายขึ้น",
+        "text": "ผู้ทำผิดซ้ำ สถิติ การเก็บกวาดหลังแบน: บทลงโทษใช้แรงน้อยลง และทั้งทีมของคุณติดตามได้"
+      },
+      "logs": {
+        "title": "คุณรู้ว่าใครทำอะไร",
+        "text": "Log ทุกรายการบอกว่าใครเป็นผู้ทำ พร้อมสถานะก่อนและหลัง และมีคำสั่งเดียวที่บอกทุกอย่างเกี่ยวกับบทบาทหรือช่อง",
+        "stat": "กลุ่ม Log แต่ละกลุ่มมีช่องของตัวเอง"
+      },
+      "languages": {
+        "title": "RaidProtect พูดได้ 30 ภาษา",
+        "text": "ครบทุกภาษาของ Discord: ทุกคนอ่านบอทเป็นภาษาของตัวเอง",
+        "stat": "ภาษา จากเดิม 11 ภาษาก่อนเดือนธันวาคม"
+      },
+      "automod": {
+        "title": "ตั้งค่า AutoMod ได้ใน RaidProtect",
+        "text": "ข้อความ ชื่อเล่น เซิร์ฟเวอร์อื่น: กฎของคุณบล็อกข้อความได้ก่อนที่จะถูกส่งด้วยซ้ำ",
+        "stat": "กฎที่เขียนเองได้ ในทุกเซิร์ฟเวอร์"
+      },
+      "scams": {
+        "title": "การหลอกลวงถูกจัดการเร็วขึ้น",
+        "text": "รูปภาพหลอกลวงถูกลบทันที แม้จะเป็นภาพเคลื่อนไหว และทุกลิงก์ถูกตามไปจนถึงปลายทาง"
+      },
+      "backup": {
+        "title": "Backup: สำรองเซิร์ฟเวอร์ของคุณ",
+        "text": "บัญชีที่ถูกแฮ็กทำทุกอย่างพังหรือเปล่า /backup สร้างส่วนที่หายไปใหม่ หรือย้อนเฉพาะสิ่งที่คุณเลือก",
+        "stat": "การเปลี่ยนแปลงที่ย้อนได้ในครั้งเดียว"
+      }
+    }
+  },
+  "uk": {
+    "label": "Підсумки адвент-календаря",
+    "introTitle": "Місяць новинок, віконце за віконцем",
+    "introText": "RaidProtect змінювався щодня аж до Різдва. Відкрийте всі 24 віконця календаря знову за 30 секунд.",
+    "introAgain": "RaidProtect змінювався щодня аж до Різдва.",
+    "statDays": "дні поспіль",
+    "statFeatures": "новинок",
+    "statIdeas": "ваших ідей втілено",
+    "start": "Поїхали",
+    "skip": "Пропустити",
+    "close": "Закрити",
+    "previous": "Назад",
+    "next": "Далі",
+    "pause": "Пауза",
+    "play": "Продовжити",
+    "speed": "Швидкість",
+    "musicOn": "Увімкнути музику",
+    "musicOff": "Вимкнути музику",
+    "day": "{n} грудня",
+    "progress": "Перебіг підсумків",
+    "back": "Назад",
+    "sanctionsAlt": "Список санкцій сервера в дашборді з причиною та статусом кожної",
+    "overviewAlt": "Огляд сервера зі станом, останніми діями та модулями",
+    "statsAlt": "Графік санкцій за останні 30 днів у дашборді",
+    "finalTitle": "Дашборд виходить у публічну бету",
+    "finalText": "Налаштовуйте RaidProtect у браузері та спробуйте його першими.",
+    "finalJoin": "Долучитися",
+    "finalRead": "Читати статтю",
+    "replay": "Ще раз",
+    "chapters": {
+      "captcha": {
+        "title": "Капча стає інтерактивною",
+        "text": "Учасники проходять перевірку, не виходячи з Discord, а будь-кого можна знову відправити на капчу."
+      },
+      "welcome": {
+        "title": "Привітання у вашому стилі",
+        "text": "Оберіть текст, картку та кнопки, а потім винагородьте учасників, які носять ваш тег."
+      },
+      "invites": {
+        "title": "Запрошення під контролем",
+        "text": "Хто запрошує, скільки і з якими ролями при вході. RaidProtect також зупиняє тих, хто створює їх надто багато.",
+        "stat": "запрошень на сервер: ліміт Discord, за яким стежить /invites"
+      },
+      "sanctions": {
+        "title": "Модерація в команді стала простішою",
+        "text": "Рецидиви, статистика, прибирання після бану: санкції вимагають менше роботи, а вся команда їх бачить."
+      },
+      "logs": {
+        "title": "Ви знаєте, хто що зробив",
+        "text": "Кожен лог показує, хто діяв, а також стан до й після. А одна команда розповість усе про роль чи канал.",
+        "stat": "груп логів, кожна у своєму каналі"
+      },
+      "languages": {
+        "title": "RaidProtect говорить 30 мовами",
+        "text": "Усіма мовами Discord: кожен читає бота своєю мовою.",
+        "stat": "мов, а до грудня було 11"
+      },
+      "automod": {
+        "title": "AutoMod налаштовується в RaidProtect",
+        "text": "Повідомлення, псевдоніми, інші сервери: ваші правила блокують повідомлення ще до його надсилання.",
+        "stat": "правил, які ви пишете самі, на кожному сервері"
+      },
+      "scams": {
+        "title": "Шахраїв зупиняємо швидше",
+        "text": "Шахрайські зображення видаляються одразу, навіть анімовані, а кожне посилання перевіряється до кінцевої адреси."
+      },
+      "backup": {
+        "title": "Backup: збережіть свій сервер",
+        "text": "Зламаний акаунт усе зіпсував? /backup відтворює те, чого бракує, або скасовує лише те, що ви позначите.",
+        "stat": "змін скасовуються за один раз"
+      }
+    }
+  }
+}

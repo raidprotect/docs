@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "All your server logs",
       items: [
         "The new [server logs](/docs/features/logs) arrive on every server: five families, each in its own channel.",
         "Every log says [who did it](/docs/features/logs#families) and shows the before and after of a change.",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Link scanning](/docs/features/automod#links-scan) follows every link to its destination and compares it with lists of malicious sites.",
         "Dangerous, suspicious, adult or shocking links: [delete them, alert your team or sanction](/docs/features/automod#links-action).",
         "Not sure about a link? Paste it into [Test a link](/docs/features/automod#links-test) to find out what RaidProtect would do with it.",
+        "[Scam images](/docs/features/scam-images) are now caught in WebP too, even animated ones.",
         "A [`/display`](/docs/features/display#plain) panel can be shown without a container, to blend into your channel.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sanctions that step up",
+      title: "Sanction escalation",
       items: [
         "[Sanction escalation](/docs/features/sanctions#escalation) applies the next one for you. Example: 3 warnings, one-hour timeout, then 5 warnings, one-day timeout.",
         "Set up [each step](/docs/features/sanctions#escalation-steps): the sanction to count, the number to reach and what happens next. 3 steps, or 10 with Premium.",

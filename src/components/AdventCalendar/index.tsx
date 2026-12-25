@@ -1,5 +1,7 @@
 import React, {
+  Suspense,
   createContext,
+  lazy,
   useCallback,
   useContext,
   useEffect,
@@ -10,12 +12,21 @@ import React, {
 } from 'react';
 import {createPortal} from 'react-dom';
 import Link from '@docusaurus/Link';
+import {useHistory, useLocation} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {SUPPORT_INVITE_URL} from '@site/src/components/docs/SupportCta/supportServer';
 import {ADVENT_YEAR, CHANGELOG_URL, EMOJI, emojiUrl, getLocale, type UiKey} from './days';
+import Rich from './Rich';
+import {getTeaser} from './recap/teaser';
+import {useDialog} from './useDialog';
 import styles from './styles.module.css';
 
+const Recap = lazy(() => import('./recap'));
+
 const STORAGE_KEY = `rp-advent-${ADVENT_YEAR}`;
+const RECAP_KEY = `rp-recap-${ADVENT_YEAR}`;
+/* Pages où le récap ne s'ouvre jamais de lui-même. */
+const QUIET_PAGES = /\/(thank-you|legal|premium|business)(\/|$)/;
 
 /* Jour courant à l'heure de Paris : 0 avant décembre, 25+ après Noël,
  * null hors de la période d'affichage (jusqu'au 6 janvier). */
@@ -29,6 +40,26 @@ function currentAdventDay(): number | null {
   return null;
 }
 
+function recapSeen(): boolean {
+  try {
+    return localStorage.getItem(RECAP_KEY) !== null;
+  } catch {
+    // Sans stockage, on ne pourrait pas retenir la fermeture : on ne l'ouvre pas.
+    return true;
+  }
+}
+
+function rememberRecap() {
+  try {
+    localStorage.setItem(RECAP_KEY, 'seen');
+  } catch {}
+}
+
+function useTeaser() {
+  const {i18n} = useDocusaurusContext();
+  return getTeaser(i18n.currentLocale);
+}
+
 function useUi() {
   const {i18n} = useDocusaurusContext();
   const locale = getLocale(i18n.currentLocale);
@@ -40,25 +71,11 @@ function Emoji({id, className}: {id: string; className?: string}) {
   return <img src={emojiUrl(id)} alt="" className={className ?? styles.emoji} loading="lazy" draggable={false} />;
 }
 
-function Rich({text}: {text: string}) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
-  return (
-    <>
-      {parts.map((p, i) => {
-        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (link) return <Link key={i} to={link[2]}><Rich text={link[1]} /></Link>;
-        if (p.startsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
-        if (p.startsWith('`')) return <code key={i}>{p.slice(1, -1)}</code>;
-        return <React.Fragment key={i}>{p}</React.Fragment>;
-      })}
-    </>
-  );
-}
-
 interface AdventState {
   today: number | null;
   opened: number[];
   openModal: () => void;
+  openRecap: () => void;
 }
 
 const AdventContext = createContext<AdventState | null>(null);
@@ -71,6 +88,9 @@ export function AdventProvider({children}: {children: ReactNode}) {
   const [today, setToday] = useState<number | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
+  const [recap, setRecap] = useState<'closed' | 'teaser' | 'open'>('closed');
+  const {pathname, search, hash} = useLocation();
+  const history = useHistory();
 
   useEffect(() => {
     setToday(currentAdventDay());
@@ -97,20 +117,69 @@ export function AdventProvider({children}: {children: ReactNode}) {
     document.body.classList.toggle('has-advent-launcher', showLauncher);
   }, [showLauncher]);
 
-  const value = useMemo(() => ({today, opened, openModal: () => setModalOpen(true)}), [today, opened]);
+  const openRecap = useCallback(() => {
+    rememberRecap();
+    setModalOpen(false);
+    setRecap('open');
+  }, []);
+  const closeRecap = useCallback(() => {
+    rememberRecap();
+    setRecap('closed');
+    /* Sans ça, un nouveau lien vers #recap ne le rouvrirait pas. */
+    if (hash === '#recap') history.replace(pathname + search);
+  }, [history, pathname, search, hash]);
+  const closeModal = useCallback(() => setModalOpen(false), []);
+
+  // Une seule fois par visiteur, dès le 25. Sur téléphone, une petite carte à la place du plein écran.
+  useEffect(() => {
+    if (hash === '#recap') {
+      openRecap();
+      return undefined;
+    }
+    if (today === null || today < 25 || recapSeen() || QUIET_PAGES.test(pathname)) return undefined;
+    const timer = window.setTimeout(() => {
+      if (window.matchMedia('(max-width: 800px)').matches) setRecap('teaser');
+      else openRecap();
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [today, pathname, hash, openRecap]);
+
+  const value = useMemo(
+    () => ({today, opened, openModal: () => setModalOpen(true), openRecap}),
+    [today, opened, openRecap],
+  );
 
   return (
     <AdventContext.Provider value={value}>
       {children}
       {today !== null && (
         <>
-          <Launcher today={today} opened={opened} onClick={() => setModalOpen(true)} hidden={modalOpen} />
+          <Launcher today={today} opened={opened} onClick={() => setModalOpen(true)} hidden={modalOpen || recap === 'teaser'} />
           {modalOpen && (
-            <CalendarModal today={today} opened={opened} onOpenDay={openDay} onClose={() => setModalOpen(false)} />
+            <CalendarModal today={today} opened={opened} onOpenDay={openDay} onRecap={openRecap} onClose={closeModal} />
           )}
         </>
       )}
+      {recap === 'teaser' && <RecapTeaser onOpen={openRecap} onClose={closeRecap} />}
+      {recap === 'open' && (
+        <Suspense fallback={null}>
+          <Recap onClose={closeRecap} />
+        </Suspense>
+      )}
     </AdventContext.Provider>
+  );
+}
+
+function RecapTeaser({onOpen, onClose}: {onOpen: () => void; onClose: () => void}) {
+  const teaser = useTeaser();
+  return (
+    <div className={styles.teaser} role="region" aria-label={teaser.title}>
+      <p className={styles.teaserTitle}><Emoji id={EMOJI.calendar} className={styles.titleEmoji} />{teaser.title}</p>
+      <div className={styles.teaserActions}>
+        <button type="button" className={styles.primary} onClick={onOpen}>{teaser.cta}</button>
+        <button type="button" className={styles.secondary} onClick={onClose}>{teaser.later}</button>
+      </div>
+    </div>
   );
 }
 
@@ -134,14 +203,17 @@ function CalendarModal({
   today,
   opened,
   onOpenDay,
+  onRecap,
   onClose,
 }: {
   today: number;
   opened: number[];
   onOpenDay: (n: number) => void;
+  onRecap: () => void;
   onClose: () => void;
 }) {
   const {days: dayContent, t} = useUi();
+  const teaser = useTeaser();
   const dialogRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   // Case sans contenu (pas encore remplie) : elle tremble mais ne s'ouvre pas.
@@ -156,32 +228,7 @@ function CalendarModal({
 
   useEffect(() => () => window.clearTimeout(shakeTimer.current), []);
 
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return onClose();
-      if (e.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
-        e.preventDefault();
-        last?.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first?.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-      previous?.focus();
-    };
-  }, [onClose]);
+  useDialog(dialogRef, onClose);
 
   const reveal = (n: number) => {
     setSelected(n);
@@ -277,7 +324,10 @@ function CalendarModal({
             {selected === 25 && (
               <>
                 <p className={styles.panelDay}>{t('day', 25)}</p>
-                <h3 className={styles.panelTitle}><Emoji id={EMOJI.heart} className={styles.titleEmoji} />{t('christmas')}</h3>
+                <h3 className={styles.panelTitle}><Emoji id={EMOJI.heart} className={styles.titleEmoji} />{teaser.dayTitle}</h3>
+                <ul className={styles.list}>
+                  {teaser.dayItems.map((item) => <li key={item}><Rich text={item} /></li>)}
+                </ul>
               </>
             )}
             {selected !== null && selected !== 25 && (
@@ -302,8 +352,9 @@ function CalendarModal({
             )}
             </div>
             <div className={styles.actions}>
-              <Link className={styles.primary} to={CHANGELOG_URL} onClick={onClose}>{t('changelog')}</Link>
-              <a className={styles.secondary} href={SUPPORT_INVITE_URL} target="_blank" rel="noopener noreferrer">{t('notify')}</a>
+              {today >= 25 && <button type="button" className={styles.primary} onClick={onRecap}>{teaser.cta}</button>}
+              <Link className={today >= 25 ? styles.secondary : styles.primary} to={CHANGELOG_URL} onClick={onClose}>{t('changelog')}</Link>
+              {today < 25 && <a className={styles.secondary} href={SUPPORT_INVITE_URL} target="_blank" rel="noopener noreferrer">{t('notify')}</a>}
             </div>
             {today < 25 && <p className={styles.footnote}>{t('christmasLocked')}</p>}
           </aside>
@@ -337,6 +388,29 @@ export function AdventCalendarEmbed() {
       <button type="button" className={styles.primary} onClick={() => ctx?.openModal()} disabled={!ctx || ctx.today === null}>
         {t('embedCta')}
       </button>
+    </div>
+  );
+}
+
+/* Encart de l'article 4.0.0 : le récap s'ouvre même une fois le calendrier retiré du site. */
+export function AdventRecapEmbed() {
+  const teaser = useTeaser();
+  const ctx = useAdventCalendar();
+  return (
+    <div className={styles.embed}>
+      <div className={styles.embedStrip} aria-hidden>
+        {Array.from({length: STRIP}, (_, i) => 25 - STRIP + 1 + i).map((n) => (
+          <span key={n} className={[styles.embedTileOn, n === 25 && styles.embedTileLast].filter(Boolean).join(' ')}>{n}</span>
+        ))}
+      </div>
+      <div className={styles.embedBody}>
+        <p className={styles.embedTitle}><Emoji id={EMOJI.calendar} className={styles.titleEmoji} />{teaser.title}</p>
+        <p className={styles.embedText}>{teaser.embedText}</p>
+      </div>
+      <button type="button" className={styles.primary} onClick={() => ctx?.openRecap()}>{teaser.cta}</button>
+      {ctx?.today != null && (
+        <button type="button" className={styles.secondary} onClick={() => ctx.openModal()}>{teaser.calendar}</button>
+      )}
     </div>
   );
 }

@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Semua log server kamu",
       items: [
         '[Log server](/docs/features/logs) yang baru hadir di semua server: lima kelompok, masing-masing di kanalnya sendiri.',
         'Setiap log menyebutkan [siapa yang bertindak](/docs/features/logs#families) dan menampilkan kondisi sebelum dan sesudah sebuah perubahan.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Pemindaian tautan](/docs/features/automod#links-scan) mengikuti setiap tautan sampai ke tujuannya dan mencocokkannya dengan daftar situs berbahaya.",
         "Tautan berbahaya, mencurigakan, dewasa, atau mengerikan: [hapus, beri tahu timmu, atau beri sanksi](/docs/features/automod#links-action).",
         "Ragu? Tempel tautan di [Uji tautan](/docs/features/automod#links-test) untuk mengetahui apa yang akan dilakukan RaidProtect terhadapnya.",
+        "[Gambar penipuan](/docs/features/scam-images) kini juga diperiksa dalam format WebP, termasuk yang beranimasi.",
         "Panel [`/display`](/docs/features/display#plain) bisa ditampilkan tanpa kontainer, agar menyatu dengan kanalmu.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sanksi yang naik satu tingkat",
+      title: "Eskalasi sanksi",
       items: [
         "[Eskalasi sanksi](/docs/features/sanctions#escalation) menerapkan sanksi berikutnya menggantikanmu. Contoh: 3 peringatan, timeout satu jam, lalu 5 peringatan, timeout satu hari.",
         "Atur [setiap tingkat](/docs/features/sanctions#escalation-steps): sanksi yang dihitung, jumlah yang harus dicapai, dan apa yang terjadi setelahnya. 3 tingkat, atau 10 dengan Premium.",

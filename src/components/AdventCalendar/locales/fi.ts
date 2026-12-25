@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Kaikki palvelimesi lokit",
       items: [
         'Uudet [palvelinlokit](/docs/features/logs) tulevat kaikille palvelimille: viisi ryhmää, kukin omalla kanavallaan.',
         'Jokainen loki kertoo, [kuka toimi](/docs/features/logs#families), ja näyttää muutoksen ennen ja jälkeen.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Linkkien analyysi](/docs/features/automod#links-scan) seuraa jokaisen linkin perille asti ja vertaa sitä haitallisten sivustojen listoihin.",
         "Vaaralliset, epäilyttävät ja järkyttävät linkit sekä aikuissivustot: [poista, hälytä tiimisi tai rankaise](/docs/features/automod#links-action).",
         "Epäilyttääkö? Liitä linkki kohtaan [Testaa linkkiä](/docs/features/automod#links-test), niin näet, mitä RaidProtect tekisi sille.",
+        "[Huijauskuvat](/docs/features/scam-images) tarkistetaan myös WebP-muodossa, animoidutkin.",
         "[`/display`](/docs/features/display#plain)-paneelin voi näyttää ilman säiliötä, jolloin se sulautuu kanavaan.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Rangaistukset, jotka kovenevat",
+      title: "Rangaistusten eskalaatio",
       items: [
         "[Rangaistusten eskalaatio](/docs/features/sanctions#escalation) antaa seuraavan rangaistuksen puolestasi. Esimerkki: 3 varoitusta, tunnin aikakatkaisu, ja sitten 5 varoitusta, päivän aikakatkaisu.",
         "Määritä [jokainen porras](/docs/features/sanctions#escalation-steps): laskettava rangaistus, tarvittava määrä ja mitä sen jälkeen tapahtuu. 3 porrasta, tai 10 Premiumilla.",

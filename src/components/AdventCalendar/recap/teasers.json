@@ -1,0 +1,392 @@
+{
+  "fr": {
+    "title": "Le calendrier de l'Avent en 30 secondes",
+    "cta": "Voir le récap",
+    "later": "Plus tard",
+    "embedText": "24 jours de nouveautés, avec les écrans du bot.",
+    "calendar": "Ouvrir le calendrier",
+    "dayTitle": "Le dashboard arrive en bêta publique",
+    "dayItems": [
+      "RaidProtect a maintenant un [dashboard](/blog/4.0.0-dashboard-update), pour régler votre serveur depuis le navigateur.",
+      "Il est encore en test : [rejoignez la bêta](/blog/4.0.0-dashboard-update#join) sur Discord pour l'essayer en avant-première.",
+      "Joyeux Noël, et merci de nous avoir suivis tout le mois !"
+    ]
+  },
+  "en": {
+    "title": "The Advent calendar in 30 seconds",
+    "cta": "See the recap",
+    "later": "Later",
+    "embedText": "24 days of new features, with the bot's real screens.",
+    "calendar": "Open the calendar",
+    "dayTitle": "The dashboard is now in public beta",
+    "dayItems": [
+      "RaidProtect now has a [dashboard](/blog/4.0.0-dashboard-update), to set up your server from your browser.",
+      "It is still in testing: [join the beta](/blog/4.0.0-dashboard-update#join) on Discord to try it first.",
+      "Merry Christmas, and thank you for following along all month!"
+    ]
+  },
+  "de": {
+    "title": "Der Adventskalender in 30 Sekunden",
+    "cta": "Rückblick ansehen",
+    "later": "Später",
+    "embedText": "24 Tage voller Neuerungen, mit Bildschirmen des Bots.",
+    "calendar": "Kalender öffnen",
+    "dayTitle": "Das Dashboard startet als öffentliche Beta",
+    "dayItems": [
+      "RaidProtect hat jetzt ein [Dashboard](/blog/4.0.0-dashboard-update), um Ihren Server im Browser einzustellen.",
+      "Es ist noch in der Testphase: [Treten Sie der Beta bei](/blog/4.0.0-dashboard-update#join) auf Discord, um es vorab auszuprobieren.",
+      "Frohe Weihnachten, und danke, dass Sie uns den ganzen Monat begleitet haben!"
+    ]
+  },
+  "es": {
+    "title": "El calendario de Adviento en 30 segundos",
+    "cta": "Ver el resumen",
+    "later": "Más tarde",
+    "embedText": "24 días de novedades, con las pantallas del bot.",
+    "calendar": "Abrir el calendario",
+    "dayTitle": "El dashboard llega en beta pública",
+    "dayItems": [
+      "RaidProtect ya tiene un [dashboard](/blog/4.0.0-dashboard-update), para ajustar tu servidor desde el navegador.",
+      "Todavía está en pruebas: [únete a la beta](/blog/4.0.0-dashboard-update#join) en Discord para probarlo antes que nadie.",
+      "¡Feliz Navidad, y gracias por seguirnos todo el mes!"
+    ]
+  },
+  "pt": {
+    "title": "O calendário do Advento em 30 segundos",
+    "cta": "Ver o resumo",
+    "later": "Mais tarde",
+    "embedText": "24 dias de novidades, com as telas do bot.",
+    "calendar": "Abrir o calendário",
+    "dayTitle": "O dashboard chega em beta pública",
+    "dayItems": [
+      "O RaidProtect agora tem um [dashboard](/blog/4.0.0-dashboard-update), para configurar seu servidor pelo navegador.",
+      "Ele ainda está em teste: [entre na beta](/blog/4.0.0-dashboard-update#join) no Discord para experimentá-lo em primeira mão.",
+      "Feliz Natal, e obrigado por nos acompanhar o mês inteiro!"
+    ]
+  },
+  "it": {
+    "title": "Il calendario dell'Avvento in 30 secondi",
+    "cta": "Vedi il riepilogo",
+    "later": "Più tardi",
+    "embedText": "24 giorni di novità, con le schermate del bot.",
+    "calendar": "Apri il calendario",
+    "dayTitle": "La dashboard arriva in beta pubblica",
+    "dayItems": [
+      "RaidProtect ha ora una [dashboard](/blog/4.0.0-dashboard-update), per impostare il tuo server dal browser.",
+      "È ancora in test: [unisciti alla beta](/blog/4.0.0-dashboard-update#join) su Discord per provarla in anteprima.",
+      "Buon Natale, e grazie per averci seguito per tutto il mese!"
+    ]
+  },
+  "tr": {
+    "title": "30 saniyede Advent Takvimi",
+    "cta": "Özeti gör",
+    "later": "Sonra",
+    "embedText": "24 günlük yenilik, botun ekranlarıyla.",
+    "calendar": "Takvimi aç",
+    "dayTitle": "Dashboard herkese açık betada",
+    "dayItems": [
+      "RaidProtect'in artık bir [dashboard](/blog/4.0.0-dashboard-update)'u var: sunucunuzu tarayıcıdan ayarlayabilirsiniz.",
+      "Hâlâ test aşamasında: denemek için Discord'dan [betaya katılın](/blog/4.0.0-dashboard-update#join).",
+      "Mutlu Noeller, ay boyunca bizi takip ettiğiniz için teşekkürler!"
+    ]
+  },
+  "vi": {
+    "title": "Lịch Mùa Vọng trong 30 giây",
+    "cta": "Xem tổng kết",
+    "later": "Để sau",
+    "embedText": "24 ngày tính năng mới, kèm màn hình của bot.",
+    "calendar": "Mở lịch",
+    "dayTitle": "Dashboard ra mắt bản beta công khai",
+    "dayItems": [
+      "RaidProtect nay có [dashboard](/blog/4.0.0-dashboard-update) để chỉnh máy chủ của bạn ngay trên trình duyệt.",
+      "Dashboard vẫn đang thử nghiệm: [tham gia beta](/blog/4.0.0-dashboard-update#join) trên Discord để dùng thử trước mọi người.",
+      "Giáng sinh vui vẻ, cảm ơn bạn đã đồng hành cùng chúng tôi suốt tháng này!"
+    ]
+  },
+  "ja": {
+    "title": "30 秒で見るアドベントカレンダー",
+    "cta": "まとめを見る",
+    "later": "あとで",
+    "embedText": "24 日分の新機能を、ボットの画面つきで。",
+    "calendar": "カレンダーを開く",
+    "dayTitle": "ダッシュボードが公開ベータで登場",
+    "dayItems": [
+      "RaidProtect に[ダッシュボード](/blog/4.0.0-dashboard-update)が加わり、ブラウザからサーバーを設定できるようになりました。",
+      "まだテスト中です。先に試すには、Discord で[ベータに参加](/blog/4.0.0-dashboard-update#join)してください。",
+      "メリークリスマス！1 か月間お付き合いいただき、ありがとうございました。"
+    ]
+  },
+  "zh-CN": {
+    "title": "30 秒看完圣诞倒数日历",
+    "cta": "查看回顾",
+    "later": "稍后",
+    "embedText": "24 天的新功能，附机器人的实际界面。",
+    "calendar": "打开日历",
+    "dayTitle": "控制面板开启公开测试",
+    "dayItems": [
+      "RaidProtect 现在有了[控制面板](/blog/4.0.0-dashboard-update)，可以在浏览器中设置您的服务器。",
+      "它还在测试中：在 Discord 上[加入测试](/blog/4.0.0-dashboard-update#join)，抢先体验。",
+      "圣诞快乐，感谢您整个月的关注！"
+    ]
+  },
+  "zh-TW": {
+    "title": "30 秒看完聖誕倒數月曆",
+    "cta": "查看回顧",
+    "later": "稍後",
+    "embedText": "24 天的新功能，附機器人的實際畫面。",
+    "calendar": "開啟月曆",
+    "dayTitle": "控制面板開啟公開測試",
+    "dayItems": [
+      "RaidProtect 現在有了[控制面板](/blog/4.0.0-dashboard-update)，可以在瀏覽器中設定您的伺服器。",
+      "它還在測試中：在 Discord 上[加入測試](/blog/4.0.0-dashboard-update#join)，搶先體驗。",
+      "聖誕快樂，感謝您整個月的關注！"
+    ]
+  },
+  "bg": {
+    "title": "Адвент календарът за 30 секунди",
+    "cta": "Виж обобщението",
+    "later": "По-късно",
+    "embedText": "24 дни новости, с екраните на бота.",
+    "calendar": "Отвори календара",
+    "dayTitle": "Дашбордът идва в публична бета",
+    "dayItems": [
+      "RaidProtect вече има [дашборд](/blog/4.0.0-dashboard-update), с който настройваш сървъра си от браузъра.",
+      "Още се тества: [влез в бетата](/blog/4.0.0-dashboard-update#join) в Discord и го пробвай преди всички.",
+      "Весела Коледа и благодарим, че беше с нас през целия месец!"
+    ]
+  },
+  "cs": {
+    "title": "Adventní kalendář za 30 sekund",
+    "cta": "Zobrazit shrnutí",
+    "later": "Později",
+    "embedText": "24 dní novinek s obrazovkami bota.",
+    "calendar": "Otevřít kalendář",
+    "dayTitle": "Dashboard přichází do veřejné bety",
+    "dayItems": [
+      "RaidProtect má nově [dashboard](/blog/4.0.0-dashboard-update), ve kterém nastavíte server z prohlížeče.",
+      "Zatím se testuje: [připojte se k betě](/blog/4.0.0-dashboard-update#join) na Discordu a vyzkoušejte ho jako první.",
+      "Veselé Vánoce a děkujeme, že jste nás sledovali celý měsíc!"
+    ]
+  },
+  "da": {
+    "title": "Julekalenderen på 30 sekunder",
+    "cta": "Se oversigten",
+    "later": "Senere",
+    "embedText": "24 dage med nyheder, med skærmbilleder fra botten.",
+    "calendar": "Åbn kalenderen",
+    "dayTitle": "Dashboardet kommer i offentlig beta",
+    "dayItems": [
+      "RaidProtect har nu et [dashboard](/blog/4.0.0-dashboard-update), hvor du kan indstille din server fra browseren.",
+      "Det er stadig under test: [bliv med i betaen](/blog/4.0.0-dashboard-update#join) på Discord for at prøve det først.",
+      "Glædelig jul, og tak fordi du har fulgt os hele måneden!"
+    ]
+  },
+  "el": {
+    "title": "Το ημερολόγιο του Advent σε 30 δευτερόλεπτα",
+    "cta": "Δείτε την ανασκόπηση",
+    "later": "Αργότερα",
+    "embedText": "24 ημέρες καινοτομιών, με τις οθόνες του bot.",
+    "calendar": "Άνοιγμα του ημερολογίου",
+    "dayTitle": "Το dashboard έρχεται σε δημόσιο beta",
+    "dayItems": [
+      "Το RaidProtect έχει πλέον [dashboard](/blog/4.0.0-dashboard-update), για να ρυθμίζετε τον διακομιστή σας από τον browser.",
+      "Είναι ακόμη υπό δοκιμή: [μπείτε στο beta](/blog/4.0.0-dashboard-update#join) στο Discord για να το δοκιμάσετε πρώτοι.",
+      "Καλά Χριστούγεννα, και σας ευχαριστούμε που μας ακολουθήσατε όλον τον μήνα!"
+    ]
+  },
+  "fi": {
+    "title": "Adventtikalenteri 30 sekunnissa",
+    "cta": "Katso yhteenveto",
+    "later": "Myöhemmin",
+    "embedText": "24 päivää uutuuksia, botin näkymien kera.",
+    "calendar": "Avaa kalenteri",
+    "dayTitle": "Hallintapaneeli tulee julkiseen betaan",
+    "dayItems": [
+      "RaidProtectilla on nyt [hallintapaneeli](/blog/4.0.0-dashboard-update), jolla säädät palvelintasi selaimesta.",
+      "Se on vielä testissä: [liity betaan](/blog/4.0.0-dashboard-update#join) Discordissa ja kokeile sitä ensimmäisenä.",
+      "Hyvää joulua, ja kiitos, että seurasit meitä koko kuukauden!"
+    ]
+  },
+  "hi": {
+    "title": "एडवेंट कैलेंडर 30 सेकंड में",
+    "cta": "रीकैप देखें",
+    "later": "बाद में",
+    "embedText": "24 दिनों के नए फ़ीचर, बॉट की स्क्रीन के साथ।",
+    "calendar": "कैलेंडर खोलें",
+    "dayTitle": "डैशबोर्ड पब्लिक बीटा में आ रहा है",
+    "dayItems": [
+      "RaidProtect में अब एक [डैशबोर्ड](/blog/4.0.0-dashboard-update) है, जिससे आप ब्राउज़र से अपना सर्वर सेट कर सकते हैं।",
+      "यह अभी टेस्टिंग में है: सबसे पहले आज़माने के लिए Discord पर [बीटा से जुड़ें](/blog/4.0.0-dashboard-update#join)।",
+      "मेरी क्रिसमस, और पूरे महीने हमारे साथ बने रहने के लिए धन्यवाद!"
+    ]
+  },
+  "hr": {
+    "title": "Adventski kalendar u 30 sekundi",
+    "cta": "Pogledaj sažetak",
+    "later": "Kasnije",
+    "embedText": "24 dana novosti, sa zaslonima bota.",
+    "calendar": "Otvori kalendar",
+    "dayTitle": "Dashboard stiže u javnu betu",
+    "dayItems": [
+      "RaidProtect sada ima [dashboard](/blog/4.0.0-dashboard-update) u kojem poslužitelj postavljate iz preglednika.",
+      "Još je u testiranju: [pridružite se beti](/blog/4.0.0-dashboard-update#join) na Discordu da ga isprobate prvi.",
+      "Sretan Božić i hvala što ste nas pratili cijeli mjesec!"
+    ]
+  },
+  "hu": {
+    "title": "Az adventi naptár 30 másodpercben",
+    "cta": "Összefoglaló megtekintése",
+    "later": "Később",
+    "embedText": "24 nap újdonságai, a bot képernyőivel.",
+    "calendar": "Naptár megnyitása",
+    "dayTitle": "A dashboard nyilvános bétába érkezik",
+    "dayItems": [
+      "A RaidProtectnek mostantól van [dashboardja](/blog/4.0.0-dashboard-update), amellyel a böngészőből állíthatod be a szervered.",
+      "Még tesztelés alatt áll: [csatlakozz a bétához](/blog/4.0.0-dashboard-update#join) a Discordon, és próbáld ki elsőként.",
+      "Boldog karácsonyt, és köszönjük, hogy végigkísértél minket az egész hónapban!"
+    ]
+  },
+  "id": {
+    "title": "Kalender Advent dalam 30 detik",
+    "cta": "Lihat rangkuman",
+    "later": "Nanti saja",
+    "embedText": "24 hari fitur baru, lengkap dengan layar bot.",
+    "calendar": "Buka kalender",
+    "dayTitle": "Dashboard hadir dalam beta publik",
+    "dayItems": [
+      "RaidProtect kini punya [dashboard](/blog/4.0.0-dashboard-update) untuk mengatur servermu dari browser.",
+      "Dashboard masih dalam pengujian: [gabung beta](/blog/4.0.0-dashboard-update#join) di Discord untuk mencobanya lebih dulu.",
+      "Selamat Natal, dan terima kasih sudah menemani kami sepanjang bulan ini!"
+    ]
+  },
+  "ko": {
+    "title": "30초 만에 보는 어드벤트 캘린더",
+    "cta": "요약 보기",
+    "later": "나중에",
+    "embedText": "24일간의 새 기능을 봇 화면과 함께 만나 보세요.",
+    "calendar": "캘린더 열기",
+    "dayTitle": "대시보드가 공개 베타로 찾아와요",
+    "dayItems": [
+      "RaidProtect에 [대시보드](/blog/4.0.0-dashboard-update)가 생겼어요. 브라우저에서 서버를 설정할 수 있어요.",
+      "아직 테스트 중이에요. Discord에서 [베타에 참여](/blog/4.0.0-dashboard-update#join)하고 먼저 써 보세요.",
+      "메리 크리스마스! 한 달 동안 함께해 주셔서 감사해요."
+    ]
+  },
+  "lt": {
+    "title": "Advento kalendorius per 30 sekundžių",
+    "cta": "Žiūrėti apžvalgą",
+    "later": "Vėliau",
+    "embedText": "24 dienos naujovių su boto ekranais.",
+    "calendar": "Atidaryti kalendorių",
+    "dayTitle": "Valdymo skydelis pasirodo viešoje beta versijoje",
+    "dayItems": [
+      "RaidProtect dabar turi [valdymo skydelį](/blog/4.0.0-dashboard-update), kad serverį galėtumėte tvarkyti naršyklėje.",
+      "Jis dar testuojamas: [prisijunkite prie beta](/blog/4.0.0-dashboard-update#join) Discord ir išbandykite pirmi.",
+      "Linksmų Kalėdų ir ačiū, kad sekėte mus visą mėnesį!"
+    ]
+  },
+  "nl": {
+    "title": "De adventskalender in 30 seconden",
+    "cta": "Bekijk het overzicht",
+    "later": "Later",
+    "embedText": "24 dagen vol nieuwigheden, met schermen van de bot.",
+    "calendar": "De kalender openen",
+    "dayTitle": "Het dashboard komt in publieke bèta",
+    "dayItems": [
+      "RaidProtect heeft nu een [dashboard](/blog/4.0.0-dashboard-update), om je server vanuit de browser in te stellen.",
+      "Het is nog in test: [word lid van de bèta](/blog/4.0.0-dashboard-update#join) op Discord om het als eerste uit te proberen.",
+      "Vrolijk kerstfeest, en bedankt dat je de hele maand met ons hebt meegekeken!"
+    ]
+  },
+  "no": {
+    "title": "Julekalenderen på 30 sekunder",
+    "cta": "Se oppsummeringen",
+    "later": "Senere",
+    "embedText": "24 dager med nyheter, med skjermbilder fra boten.",
+    "calendar": "Åpne kalenderen",
+    "dayTitle": "Dashbordet kommer i åpen beta",
+    "dayItems": [
+      "RaidProtect har nå et [dashbord](/blog/4.0.0-dashboard-update), der du styrer serveren din fra nettleseren.",
+      "Det er fortsatt under testing: [bli med i betaen](/blog/4.0.0-dashboard-update#join) på Discord for å prøve det først.",
+      "God jul, og takk for at du har fulgt oss hele måneden!"
+    ]
+  },
+  "pl": {
+    "title": "Kalendarz adwentowy w 30 sekund",
+    "cta": "Zobacz podsumowanie",
+    "later": "Później",
+    "embedText": "24 dni nowości, z ekranami bota.",
+    "calendar": "Otwórz kalendarz",
+    "dayTitle": "Dashboard trafia do publicznej bety",
+    "dayItems": [
+      "RaidProtect ma teraz [dashboard](/blog/4.0.0-dashboard-update), w którym ustawisz serwer z przeglądarki.",
+      "Wciąż jest testowany: [dołącz do bety](/blog/4.0.0-dashboard-update#join) na Discordzie, aby wypróbować go jako pierwszy.",
+      "Wesołych Świąt i dziękujemy, że byłeś z nami przez cały miesiąc!"
+    ]
+  },
+  "ro": {
+    "title": "Calendarul Adventului în 30 de secunde",
+    "cta": "Vezi rezumatul",
+    "later": "Mai târziu",
+    "embedText": "24 de zile de noutăți, cu ecranele botului.",
+    "calendar": "Deschide calendarul",
+    "dayTitle": "Dashboardul ajunge în beta publică",
+    "dayItems": [
+      "RaidProtect are acum un [dashboard](/blog/4.0.0-dashboard-update), în care îți setezi serverul din browser.",
+      "Este încă în test: [intră în beta](/blog/4.0.0-dashboard-update#join) pe Discord ca să îl încerci în premieră.",
+      "Crăciun fericit și mulțumim că ne-ai urmărit toată luna!"
+    ]
+  },
+  "ru": {
+    "title": "Адвент-календарь за 30 секунд",
+    "cta": "Смотреть итоги",
+    "later": "Позже",
+    "embedText": "24 дня новинок с экранами бота.",
+    "calendar": "Открыть календарь",
+    "dayTitle": "Дашборд выходит в публичную бету",
+    "dayItems": [
+      "У RaidProtect теперь есть [дашборд](/blog/4.0.0-dashboard-update): настраивайте сервер прямо в браузере.",
+      "Он ещё проходит тесты: [вступите в бету](/blog/4.0.0-dashboard-update#join) в Discord и попробуйте его раньше всех.",
+      "С Рождеством, и спасибо, что были с нами весь месяц!"
+    ]
+  },
+  "sv": {
+    "title": "Adventskalendern på 30 sekunder",
+    "cta": "Se sammanfattningen",
+    "later": "Senare",
+    "embedText": "24 dagar med nyheter, med skärmar från boten.",
+    "calendar": "Öppna kalendern",
+    "dayTitle": "Dashboarden kommer i öppen beta",
+    "dayItems": [
+      "RaidProtect har nu en [dashboard](/blog/4.0.0-dashboard-update), där du ställer in din server från webbläsaren.",
+      "Den är fortfarande under test: [gå med i betan](/blog/4.0.0-dashboard-update#join) på Discord för att prova den först.",
+      "God jul, och tack för att du har följt oss hela månaden!"
+    ]
+  },
+  "th": {
+    "title": "ปฏิทินเทศกาลอดเวนต์ใน 30 วินาที",
+    "cta": "ดูสรุป",
+    "later": "ไว้ทีหลัง",
+    "embedText": "24 วันของฟีเจอร์ใหม่ พร้อมหน้าจอของบอท",
+    "calendar": "เปิดปฏิทิน",
+    "dayTitle": "แดชบอร์ดมาแล้วในเบต้าสาธารณะ",
+    "dayItems": [
+      "ตอนนี้ RaidProtect มี[แดชบอร์ด](/blog/4.0.0-dashboard-update)ให้ตั้งค่าเซิร์ฟเวอร์ของคุณจากเบราว์เซอร์แล้ว",
+      "ยังอยู่ในช่วงทดสอบ: [เข้าร่วมเบต้า](/blog/4.0.0-dashboard-update#join)บน Discord เพื่อลองใช้ก่อนใคร",
+      "สุขสันต์วันคริสต์มาส และขอบคุณที่ติดตามเรามาตลอดทั้งเดือน!"
+    ]
+  },
+  "uk": {
+    "title": "Адвент-календар за 30 секунд",
+    "cta": "Дивитися підсумки",
+    "later": "Пізніше",
+    "embedText": "24 дні новинок з екранами бота.",
+    "calendar": "Відкрити календар",
+    "dayTitle": "Дашборд виходить у публічну бету",
+    "dayItems": [
+      "RaidProtect тепер має [дашборд](/blog/4.0.0-dashboard-update): налаштовуйте сервер просто в браузері.",
+      "Він ще тестується: [долучайтеся до бети](/blog/4.0.0-dashboard-update#join) у Discord і спробуйте його першими.",
+      "З Різдвом, і дякуємо, що були з нами весь місяць!"
+    ]
+  }
+}

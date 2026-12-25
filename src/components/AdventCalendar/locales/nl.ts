@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Alle logs van je server",
       items: [
         'De nieuwe [serverlogs](/docs/features/logs) komen op alle servers: vijf families, elk in een eigen kanaal.',
         'Elke log zegt [wie heeft gehandeld](/docs/features/logs#families) en toont de situatie voor en na een wijziging.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "De [linkanalyse](/docs/features/automod#links-scan) volgt elke link tot aan de bestemming en vergelijkt die met lijsten van kwaadaardige sites.",
         "Gevaarlijke, verdachte of schokkende links, of links voor volwassenen: [verwijder ze, waarschuw je team of geef een sanctie](/docs/features/automod#links-action).",
         "Twijfel je? Plak een link in [Een link testen](/docs/features/automod#links-test) om te zien wat RaidProtect ermee zou doen.",
+        "[Oplichtersafbeeldingen](/docs/features/scam-images) worden ook gecontroleerd in WebP, zelfs geanimeerd.",
         "Een [`/display`](/docs/features/display#plain)-paneel kan zonder container worden getoond, zodat het opgaat in je kanaal.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sancties die een stap hoger gaan",
+      title: "Escalatie van sancties",
       items: [
         "De [escalatie van sancties](/docs/features/sanctions#escalation) past de volgende voor je toe. Voorbeeld: 3 waarschuwingen, time-out van een uur, daarna 5 waarschuwingen, time-out van een dag.",
         "Stel [elke stap](/docs/features/sanctions#escalation-steps) in: de sanctie die wordt geteld, het te bereiken aantal en wat er daarna gebeurt. 3 stappen, of 10 met Premium.",

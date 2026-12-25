@@ -1,5 +1,6 @@
 .launcher,
 .dialog,
+.teaser,
 .embed {
   --coral: #d35f5f;
   --surface: #040114;
@@ -118,6 +119,33 @@
   .launcherText {
     display: none;
   }
+}
+
+/* Carte du récap, sur téléphone */
+
+.teaser {
+  position: fixed;
+  inset: auto 0.75rem 0.75rem;
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--ifm-dropdown-background-color, #1b1a25);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: rise 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.teaserTitle {
+  margin: 0;
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+}
+
+.teaserActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 /* Modale */
@@ -557,6 +585,7 @@
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .dialog,
+  .teaser,
   .tileJustOpened .inside .emoji,
   .tileShaking .door,
   .tileToday .door {
