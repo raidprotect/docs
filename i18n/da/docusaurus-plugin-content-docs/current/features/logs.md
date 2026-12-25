@@ -4,7 +4,11 @@ sidebar_label: Serverlogs
 description: "Find ud af, hvem der slettede en besked, oprettede en kanal eller ændrede en rolle på din Discord-server: RaidProtects logs noterer hver handling og dens ophavsmand."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 En besked er forsvundet, en kanal har skiftet navn, et medlem har mistet sin rolle: hvem gjorde det? RaidProtects **serverlogs** gemmer et spor af, hvad der sker på din Discord-server: hvem der oprettede en kanal, ændrede en rolle, slettede en besked eller afbrød et medlem fra en talekanal. Hver log begynder med sin ophavsmand (« @modo har oprettet kanalen #generelt. ») og viser før og efter af en ændring.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Vælg formatet i »**Logformat**« øverst på skærmen for serverlogs.
 | **Standard** | Tidspunkt, ikon, omtaler med navn og derefter detaljerne. |
 | **Indramning** | En farvet boks pr. log med titel og detaljer. |
 | **Kompakt** <PremiumTag /> | Én linje pr. log: tidspunkt, ikon og omtaler. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 En server, der mister Premium, vender tilbage til formatet Standard. Dens valg gemmes til, når den kommer tilbage.
 

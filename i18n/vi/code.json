@@ -1689,21 +1689,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Gửi"
   },
-  "mockup.sanctions.title": {
-    "message": "Hình phạt"
-  },
-  "mockup.sanctions.user": {
-    "message": "Người dùng:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout 2 giờ trước đến ngày mai 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Quảng cáo lặp lại trong #chung"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Người kiểm duyệt:"
-  },
   "mockup.tagroleConcept.config": {
     "message": "Vai trò Tag"
   },
@@ -6060,20 +6045,8 @@
     "message": "Lưu",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Kích hoạt hoặc cài đặt lại các tính năng mong muốn bằng menu chọn. Sau đó bot sẽ gửi cho bạn bản tóm tắt các tính năng đã kích hoạt và những thay đổi mà nó sẽ thực hiện trên máy chủ. (Dùng `/settings` để vô hiệu hóa một tính năng)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Chọn các mô-đun để cài đặt",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Bật",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Bản tóm tắt các tính năng và cấu hình đã chọn:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6082,18 +6055,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Báo cáo",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Kênh HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect đã được khởi tạo!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Lệnh `/settings` cho phép bạn quản lý các cài đặt sau khi cài đặt. Bạn cũng có thể nhấp vào nút `Cài đặt` để chạy lệnh.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7714,78 +7675,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "PIN đơn giản 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Lệnh bằng tin nhắn",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Bật các lệnh bằng tiền tố",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Số thành viên tối đa tham gia trong 10 giây.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Chặn raid bằng Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Tuổi tối thiểu của tài khoản",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Thâm niên tối thiểu của một tài khoản để có thể tham gia",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Chống spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Bảo vệ khỏi spam, liên kết, nhắc đến và selfbot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Báo cáo",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Cho phép các thành viên báo cáo hoạt động đáng ngờ cho đội ngũ kiểm duyệt của bạn",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Vai trò Tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Cấp một vai trò cho các thành viên có tag của bạn",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Đóng tin nhắn riêng",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Đóng tin nhắn riêng để ngăn ngừa lừa đảo",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Kênh bẫy xử phạt các thành viên viết vào đó",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Chào mừng {user.mention} đến với **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Lệnh bằng tin nhắn"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Tuổi tối thiểu của tài khoản"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Tin nhắn chào mừng"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Chống spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Máy chủ khác"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Đóng tin nhắn riêng"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Báo cáo"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Vai trò Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "dùng lệnh bằng tin nhắn (`?ban`, `?warn`…) bên cạnh lệnh slash."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "chuyển máy chủ sang RaidMode khi quá nhiều tài khoản vào cùng lúc."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "người mới vào chứng minh mình là người thật trước khi thấy máy chủ."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "chặn các tài khoản Discord quá mới, thường được tạo ra để raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "một tin nhắn chào từng người mới vào, trong kênh bạn chọn."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "xử phạt spam tin nhắn, lượt nhắc, liên kết và hình ảnh."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "xóa lời mời và các tham chiếu đến máy chủ khác."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "một kênh bẫy: chỉ tài khoản tự động mới viết vào đó, và bị xử phạt."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "đóng tin nhắn riêng giữa các thành viên, kênh lừa đảo ưa chuộng nhất."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "thành viên báo cáo một tin nhắn hoặc một thành viên cho đội ngũ của bạn."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "một vai trò gán cho thành viên đang dùng tag của máy chủ."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Nên dùng cho mọi máy chủ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Nên dùng: máy chủ công khai, có thể vào mà không cần lời mời"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Tùy chọn"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Nên dùng: máy chủ có {count} thành viên"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Nên dùng: máy chủ cộng đồng từ 1 000 thành viên trở lên"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Chung"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Bắt đầu với ngôn ngữ của máy chủ và các lệnh. Không có gì được cài đặt trước phần tóm tắt: bạn có thể quay lại bất cứ lúc nào."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Người mới vào"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Hàng rào đầu tiên: ai vào, với tốc độ nào, và người mới vào thấy gì trước khi truy cập được máy chủ."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Bảo vệ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Những gì giám sát máy chủ hằng ngày: spam, quảng cáo máy chủ khác, tài khoản bị hack, tin nhắn riêng."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Kiểm duyệt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Công cụ của đội ngũ bạn: báo cáo từ thành viên, nhật ký các việc RaidProtect làm, vai trò tự động."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} thành viên"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Máy chủ công khai"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Cộng đồng"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Chọn các biện pháp bảo vệ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kênh tin nhắn chào mừng"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Chọn kênh"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "luôn hoạt động, không cần cài đặt gì. Mức độ nguy hiểm đổi bằng {command}, lệnh này cũng đặt bảng cho đội ngũ."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Slowmode phòng ngừa"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "chỉ dành cho premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Kênh nhật ký"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "được tạo khi cài đặt: RaidProtect báo cáo mọi việc nó làm ở đó."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "bước {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Ngôn ngữ đã chọn"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Các tin nhắn công khai của RaidProtect (chào mừng, captcha, nhật ký) dùng ngôn ngữ này. Có hiệu lực ngay."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Theo ngôn ngữ máy chủ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Cần cài đặt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Tiếp tục"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Tiếp theo"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Xem rút gọn"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Cài đặt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect đã chuẩn bị sẵn các biện pháp bảo vệ phù hợp với máy chủ này. Đánh dấu hoặc bỏ đánh dấu, rồi tiếp tục: không có gì được tạo trước khi bạn xác nhận."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Xem có hướng dẫn"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "xác-minh"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kênh {channel}, hiển thị với quản trị viên và bạn"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Vai trò {role}, gán cho người mới vào cho đến khi họ xác minh xong"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Chưa xác minh"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kênh {channel}, nơi người mới vào xác minh"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Một kênh bẫy: ai viết vào đó sẽ bị xử phạt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Vai trò {role}, gán cho thành viên đang dùng tag của máy chủ"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} danh mục và {count} kênh được ẩn khỏi người mới vào chưa xác minh"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Ngôn ngữ của tin nhắn: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Lệnh bằng tin nhắn với tiền tố `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: bật RaidMode từ {count} lượt vào trong 10 giây"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Tuổi tối thiểu của tài khoản: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Tin nhắn chào mừng trong {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Đã bật chống spam"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: lời mời đến máy chủ khác bị xóa"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Đóng tin nhắn riêng giữa các thành viên"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Đã bật báo cáo"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Tóm tắt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Đây là những gì RaidProtect sẽ làm trên máy chủ này."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Tạo mới"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Sửa đổi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Thiết lập"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Cài đặt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Làm tốt lắm!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Máy chủ của bạn đã được bảo vệ. Để đi xa hơn, bản kiểm tra bên dưới chỉ ra những gì còn có thể cải thiện."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Thử captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Tùy chỉnh lời chào mừng"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Tất cả cài đặt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Bảo mật máy chủ"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Điểm tổng thể"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Tốt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Cần cải thiện trước tiên**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Xác thực hai yếu tố (2FA) cho việc kiểm duyệt"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Thông báo mặc định"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Xem bản kiểm tra đầy đủ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Có trong máy chủ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Bị cấm khỏi máy chủ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Không có trong máy chủ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· tài khoản chính"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Tài khoản liên kết với {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Tài khoản chính"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Gỡ khỏi nhóm"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Quay lại"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Tài khoản trong nhóm: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Liên kết thành viên"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Tài khoản liên kết trên máy chủ này ({count} nhóm)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Quản lý"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Liên kết hai tài khoản"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Lời mời của máy chủ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Tạo lời mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} lời mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord không cho phép quá {max} lời mời mỗi máy chủ: khi đạt số này, không ai tạo thêm được nữa."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Thống kê"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Thời hạn**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} không hết hạn"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** không hết hạn · **{expiring}** có hết hạn"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** lời mời hết hạn trong 24 giờ tới"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Lượt dùng**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} đã được dùng"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** lượt dùng tổng cộng · **{unused}** chưa từng được dùng"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Được dùng nhiều nhất**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** lượt dùng · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** lượt dùng · URL tùy chỉnh"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Người tạo nhiều nhất** · theo số người được mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Người tạo nhiều nhất** · theo số lời mời đã tạo"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** người được mời ({count} lời mời)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** lời mời ({uses} người được mời)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Theo người được mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Theo lời mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Lời mời tạo trong {days} ngày** · {count} lời mời"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Từ {from} đến {to} · cao nhất vào {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Lời mời đang hoạt động và đã xóa: nhật ký kiểm tra của Discord bao phủ toàn bộ giai đoạn."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "bị timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "bị softban"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam nhắc tên"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "bị cảnh cáo"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} đến {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Đăng công khai"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Hình phạt"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "người dùng"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Thành viên của máy chủ"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Áp dụng bộ lọc"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Hình phạt"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Đang hoạt động"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Cảnh cáo"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Hình phạt `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Chỉnh sửa"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Xóa"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Người dùng:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Kiểm duyệt viên:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Thông tin thành viên"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Tin nhắn đã bị xóa"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} đã xóa một tin nhắn của {target} trong {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Gửi lúc"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Xem ngữ cảnh"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Tin nhắn đã được sửa"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} đã sửa tin nhắn của mình trong {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Trước"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Sau"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Xem tin nhắn"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Đã thêm vai trò"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} đã thêm {related} cho {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Quảng cáo lặp lại trong kênh chung"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Xúc phạm thành viên khác"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Sự kiện"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Hãy vào máy chủ của mình, bọn mình tặng Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Giải đấu bắt đầu lúc ~~20:00~~ **__21:00__**, nhớ có mặt nhé!"
   }
 }

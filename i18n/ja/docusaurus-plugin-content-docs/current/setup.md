@@ -35,7 +35,7 @@ RaidProtect を Discord サーバーに追加しましたか？設定に必要�
 
 ### ウィザードの流れ {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />`/setup` を実行します。RaidProtect に足りない権限があるときや、RaidProtect より上にロールがあるときは、ウィザードが知らせます。「**再チェック**」ボタンが表示されたら、問題を直してからクリックします。
 2. 「**次へ**」で、**全般**、**参加**、**保護**、**モデレーション**の各セクションを順に進みます。それぞれ、導入したい保護にチェックを入れます。1 画面ですべて確認するには、「**コンパクト表示**」をクリックします。

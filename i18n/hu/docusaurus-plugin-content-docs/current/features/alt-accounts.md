@@ -44,6 +44,8 @@ A szankció **soha** nem terjed ki a szervert moderáló fiókokra (adminisztrá
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Opció nélkül** a parancs a szerver összekötött fiókcsoportjainak listáját mutatja. A „**Fiókok összekötése**” gombbal két szerveren lévő tagot, vagy két, szerveren nem lévő fiókot köthetsz össze azonosítóval.
 - **A `[user]` opcióval** megmutatja a fiók csoportját, vagy csak a fiókot, ha nincs másikkal összekötve. Minden fiók az állapotával szerepel (a szerverről kitiltva, a szerveren, nem a szerveren, karanténban), elöl a főfiók.
 - **A `[user]` és `[other]` opcióval** közvetlenül összeköti a két fiókot, ugyanazon személyként megjelölve őket.

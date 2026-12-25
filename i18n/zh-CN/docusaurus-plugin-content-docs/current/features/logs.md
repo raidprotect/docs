@@ -4,7 +4,11 @@ sidebar_label: 服务器日志
 description: "查看谁删除了消息、创建了频道或修改了身份组：RaidProtect 日志记录每项操作及执行者。"
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 消息不见了、频道改名了、成员丢了身份组：是谁做的？RaidProtect 的**服务器日志**会记录您 Discord 服务器上发生的一切：谁创建了频道、修改了身份组、删除了消息，或把成员踢出语音频道。每条日志都以执行者开头（“@管理员 创建了频道 #综合。”），并显示修改前后的对比。
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ RaidProtect 自身删除的消息（反垃圾信息、HoneyPot、反诈骗、`/c
 | **默认** | 时间、图标、提及及其名称，然后是详情。 |
 | **卡片** | 每条日志一个彩色卡片，包含标题和详情。 |
 | **精简** <PremiumTag /> | 每条日志一行：时间、图标和提及。 |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 失去 Premium 的服务器会恢复为默认格式。其选择会被保留，待 Premium 恢复后继续使用。
 

@@ -4,7 +4,11 @@ sidebar_label: Server logs
 description: "Find out who deleted a message, created a channel or changed a role on your Discord server: RaidProtect's logs record each action and who did it."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 A message vanished, a channel was renamed, a member lost their role: who did that? RaidProtect's **server logs** keep a trace of what happens on your Discord server: who created a channel, changed a role, deleted a message or disconnected a member from a voice channel. Each log starts with its author ("@mod created the channel #general.") and shows the before and after of a change.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Choose the format in "**Log format**", at the top of the server logs screen.
 | **Default** | The time, the icon, the mentions with their name, then the details. |
 | **Boxed** | A colored box per log, with its title and the details. |
 | **Compact** <PremiumTag /> | One line per log: the time, the icon and the mentions. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 A server that loses Premium goes back to the Default format. Its choice is kept for when it returns.
 

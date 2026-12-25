@@ -44,6 +44,8 @@ Uma sanção **nunca** se estende às contas que moderam o servidor (administra�
 
 <Command name="/alt [membro] [outra]" />
 
+<Settings start="alt:panel" />
+
 - **Sem opção**, o comando mostra a lista dos grupos de contas vinculadas do servidor. O botão “**Vincular contas**” vincula ali dois membros do servidor, ou duas contas ausentes pelos IDs.
 - **Com `[membro]`**, mostra o grupo dessa conta, ou só essa conta se ela não estiver vinculada a nenhuma outra. Cada conta aparece com seu estado (banida do servidor, no servidor, fora do servidor, em quarentena), a conta principal em primeiro.
 - **Com `[membro]` e `[outra]`**, vincula diretamente as duas contas, declaradas como a mesma pessoa.

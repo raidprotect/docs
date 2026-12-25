@@ -35,7 +35,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ### Ακολουθήστε τον οδηγό {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Εκτελέστε την εντολή `/setup`. Αν λείπουν δικαιώματα από το RaidProtect, ή αν υπάρχουν ρόλοι πάνω από τον δικό του, ο οδηγός σας το επισημαίνει. Όταν εμφανιστεί το κουμπί «**Επανέλεγχος**», διορθώστε και πατήστε το.
 2. Διατρέξτε τις ενότητες **Γενικά**, **Αφίξεις**, **Προστασία** και **Συντονισμός** με το «**Επόμενο**». Σε κάθε μία, επιλέξτε τις προστασίες που θέλετε. Για να τα δείτε όλα σε μία οθόνη, πατήστε «**Συμπαγής προβολή**».

@@ -35,7 +35,7 @@ A varázsló szekciónként végigvezet. Az utolsó összegzésig semmi nem jön
 
 ### A varázsló követése {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Add ki a `/setup` parancsot. Ha a RaidProtectnek hiányzik valamilyen jogosultsága, vagy ha szerepkörök állnak az övé fölött, a varázsló jelzi. Ha megjelenik az „**Újraellenőrzés**” gomb, javítsd a hibát, majd kattints rá.
 2. Lépj végig az **Általános**, **Érkezések**, **Védelem** és **Moderáció** szekciókon a „**Következő**” gombbal. Mindegyikben pipáld ki a kívánt védelmeket. Ha mindent egyetlen képernyőn szeretnél látni, kattints a „**Tömör nézet**” gombra.

@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "ส่ง"
   },
-  "mockup.sanctions.title": {
-    "message": "บทลงโทษ"
-  },
-  "mockup.sanctions.user": {
-    "message": "ผู้ใช้:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout เมื่อ 2 ชั่วโมงที่แล้ว จนถึงพรุ่งนี้ 18:42 (`1d`)"
-  },
-  "mockup.sanctions.reason": {
-    "message": "โฆษณาซ้ำๆ ใน #ทั่วไป"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "ผู้ดูแล:"
-  },
   "mockup.settingsMenus.back": {
     "message": "กลับ"
   },
@@ -6123,20 +6108,8 @@
     "message": "บันทึก",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "เปิดใช้งานหรือติดตั้งฟีเจอร์ที่ต้องการใหม่โดยใช้เมนูเลือก จากนั้นบอทจะส่งสรุปฟีเจอร์ที่เปิดใช้งานและการเปลี่ยนแปลงที่จะทำกับเซิร์ฟเวอร์ให้คุณ (ใช้ `/settings` เพื่อปิดใช้งานฟีเจอร์)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "เลือกโมดูลที่จะติดตั้ง",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "เปิดใช้งาน",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "สรุปฟีเจอร์และการตั้งค่าที่เลือก:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "รายงาน",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "ช่อง HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect ตั้งค่าเริ่มต้นเรียบร้อยแล้ว!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "คำสั่ง `/settings` ช่วยให้คุณจัดการการตั้งค่าได้หลังการติดตั้ง คุณยังกดปุ่ม `การตั้งค่า` เพื่อรันคำสั่งนี้ได้ด้วย",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "PIN แบบธรรมดา 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "คำสั่งผ่านข้อความ",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "เปิดใช้งานคำสั่งแบบคำนำหน้า",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "จำนวนสมาชิกสูงสุดที่เข้าร่วมภายใน 10 วินาที",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "บล็อกเรดด้วย Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "อายุบัญชีขั้นต่ำ",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "อายุขั้นต่ำของบัญชีที่จะเข้าร่วมได้",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "ป้องกันสแปม",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "ป้องกันสแปม ลิงก์ การกล่าวถึง และเซลฟ์บอต",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "รายงาน",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "ให้สมาชิกของเซิร์ฟเวอร์รายงานกิจกรรมที่น่าสงสัยถึงทีมดูแลของคุณ",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "บทบาทแท็ก",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "มอบบทบาทให้สมาชิกที่ใช้แท็กของคุณ",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "ปิด DM",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "ป้องกันความพยายามฟิชชิงหรือหลอกลวงด้วยการปิด DM",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "ช่องกับดักที่ลงโทษสมาชิกที่พิมพ์ในช่องนั้น",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "ตัวกรองสามตัวที่ Discord ใช้เองก่อนส่งข้อความ ตั้งค่าจาก RaidProtect Discord เก็บไว้เพียงตัวกรองชนิดละหนึ่งตัวต่อเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "คำสั่งผ่านข้อความ"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "อายุบัญชีขั้นต่ำ"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "ข้อความต้อนรับ"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "ป้องกันสแปม"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "เซิร์ฟเวอร์อื่น"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "ปิด DM"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "รายงาน"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "บทบาทแท็ก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "ใช้คำสั่งผ่านข้อความ (`?ban`, `?warn`…) ควบคู่กับคำสั่ง slash"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "เปิดโหมดเรดเมื่อมีบัญชีเข้ามาพร้อมกันมากเกินไป"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "สมาชิกใหม่พิสูจน์ว่าเป็นมนุษย์ก่อนจะเห็นเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "กันบัญชี Discord ที่สร้างใหม่เกินไป ซึ่งมักสร้างขึ้นเพื่อเรด"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "ข้อความต้อนรับสมาชิกใหม่แต่ละคนในช่องที่คุณเลือก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "ลงโทษการสแปมข้อความ การกล่าวถึง ลิงก์ และรูปภาพ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "ลบลิงก์เชิญและการอ้างถึงเซิร์ฟเวอร์อื่น"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "ช่องล่อ: มีแต่บัญชีอัตโนมัติที่พิมพ์ในช่องนี้ และจะถูกลงโทษ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "ปิด DM ระหว่างสมาชิก ซึ่งเป็นช่องทางโปรดของการหลอกลวง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "สมาชิกรายงานข้อความหรือสมาชิกให้ทีมของคุณ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "บทบาทที่มอบให้สมาชิกที่ใช้แท็กของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "แนะนำสำหรับทุกเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "แนะนำ: เซิร์ฟเวอร์สาธารณะ เข้าได้โดยไม่ต้องมีลิงก์เชิญ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "ไม่บังคับ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "แนะนำ: เซิร์ฟเวอร์ที่มี {count} สมาชิก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "แนะนำ: เซิร์ฟเวอร์ชุมชนที่มีสมาชิก 1,000 คนขึ้นไป"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "ทั่วไป"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "เริ่มจากภาษาของเซิร์ฟเวอร์และคำสั่ง จะยังไม่ติดตั้งอะไรจนกว่าจะถึงหน้าสรุป: ย้อนกลับได้ทุกเมื่อ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "สมาชิกใหม่"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "ด่านแรก: ใครเข้ามา เข้ามาเร็วแค่ไหน และสมาชิกใหม่เห็นอะไรก่อนเข้าถึงเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "การป้องกัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "สิ่งที่เฝ้าดูเซิร์ฟเวอร์ทุกวัน: สแปม โฆษณาเซิร์ฟเวอร์อื่น บัญชีที่ถูกแฮก และ DM"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "การดูแล"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "เครื่องมือของทีมคุณ: รายงานจากสมาชิก บันทึกการทำงานของ RaidProtect และบทบาทอัตโนมัติ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} สมาชิก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "เซิร์ฟเวอร์สาธารณะ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "ชุมชน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "เลือกการป้องกัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "ช่องข้อความต้อนรับ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "เลือกช่อง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "เปิดอยู่เสมอ ไม่ต้องติดตั้ง เปลี่ยนระดับอันตรายด้วย {command} ซึ่งวางแผงสำหรับทีมด้วย"
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "โหมดช้าเชิงป้องกัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "สงวนไว้สำหรับพรีเมียม"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "ช่อง Logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "สร้างตอนติดตั้ง: RaidProtect รายงานทุกสิ่งที่ทำในช่องนี้"
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "ขั้นตอน {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "ภาษาที่เลือก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "ข้อความสาธารณะของ RaidProtect (ข้อความต้อนรับ Captcha Logs) ใช้ภาษานี้ และมีผลทันที"
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "ใช้ภาษาของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "ที่จะติดตั้ง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "ไปต่อ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "ถัดไป"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "มุมมองย่อ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "การติดตั้ง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect เตรียมการป้องกันที่เหมาะกับเซิร์ฟเวอร์นี้ไว้แล้ว ติ๊กหรือเอาออก แล้วไปต่อ: จะยังไม่สร้างอะไรจนกว่าคุณจะยืนยัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "มุมมองนำทาง"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "verification"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "ช่อง {channel} ผู้ดูแลระบบและคุณมองเห็นได้"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "บทบาท {role} มอบให้สมาชิกใหม่จนกว่าจะยืนยันเสร็จ"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "ยังไม่ยืนยัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "ช่อง {channel} ที่สมาชิกใหม่ใช้ยืนยันตัวตน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "ช่องล่อ: ใครพิมพ์ในช่องนี้จะถูกลงโทษ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "บทบาท {role} มอบให้สมาชิกที่ใช้แท็กของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "แท็ก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "ซ่อน {categories} หมวดหมู่และ {count} ช่องจากสมาชิกใหม่ที่ยังไม่ยืนยัน"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "ภาษาของข้อความ: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "คำสั่งผ่านข้อความด้วยคำนำหน้า `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "ป้องกันเรด: เปิดโหมดเรดเมื่อมีสมาชิกใหม่ {count} คนภายใน 10 วินาที"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "อายุขั้นต่ำของบัญชี: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "ข้อความต้อนรับใน {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "เปิดป้องกันสแปมแล้ว"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: ลบลิงก์เชิญไปยังเซิร์ฟเวอร์อื่น"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "ปิด DM ระหว่างสมาชิก"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "เปิดรายงานแล้ว"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "สรุป"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "สิ่งที่ RaidProtect จะทำในเซิร์ฟเวอร์นี้"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "สร้าง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "แก้ไข"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "ตั้งค่า"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "ติดตั้ง"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "เรียบร้อย!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "เซิร์ฟเวอร์ของคุณได้รับการป้องกันแล้ว หากต้องการไปให้ไกลกว่านี้ การตรวจสอบด้านล่างจะชี้สิ่งที่ยังปรับปรุงได้"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "ทดสอบ Captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "ปรับแต่งข้อความต้อนรับ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "การตั้งค่าทั้งหมด"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "ความปลอดภัยของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "คะแนนรวม"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "ดี"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**ควรปรับปรุงก่อน**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "การยืนยันตัวตนสองขั้นตอน (2FA) สำหรับการดูแล"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "การแจ้งเตือนเริ่มต้น"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "ดูการตรวจสอบฉบับเต็ม"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "อยู่ในเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "ถูกแบนจากเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "ไม่อยู่ในเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· บัญชีหลัก"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "บัญชีที่เชื่อมโยงกับ {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "บัญชีหลัก"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "นำออกจากกลุ่ม"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "กลับ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "บัญชีในกลุ่ม: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "เชื่อมโยงสมาชิก"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "บัญชีที่เชื่อมโยงในเซิร์ฟเวอร์นี้ ({count} กลุ่ม)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "จัดการ"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "เชื่อมโยงบัญชี"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} ลิงก์เชิญของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "สร้างลิงก์เชิญ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} ลิงก์เชิญ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord รับลิงก์เชิญได้ไม่เกิน {max} ลิงก์ต่อเซิร์ฟเวอร์ เมื่อถึงจำนวนนี้จะไม่มีใครสร้างเพิ่มได้"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} สถิติ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**การหมดอายุ**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} ไม่หมดอายุ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** ไม่หมดอายุ · **{expiring}** มีวันหมดอายุ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** จะหมดอายุภายใน 24 ชั่วโมง"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**การใช้งาน**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} ถูกใช้แล้ว"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "ใช้งานรวม **{uses}** ครั้ง · **{unused}** ไม่เคยถูกใช้"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **ที่ใช้มากที่สุด**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · ใช้ **{uses}** ครั้ง · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · ใช้ **{uses}** ครั้ง · URL กำหนดเอง"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **ผู้สร้างอันดับต้น** · ตามจำนวนผู้ที่เชิญมา"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **ผู้สร้างอันดับต้น** · ตามจำนวนลิงก์เชิญที่สร้าง"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · เชิญมา **{uses}** คน ({count} ลิงก์เชิญ)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** ลิงก์เชิญ (เชิญมา {uses} คน)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "ตามผู้ที่เชิญมา"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "ตามลิงก์เชิญ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**การสร้างใน {days} วัน** · {count} ลิงก์เชิญ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "ตั้งแต่ {from} ถึง {to} · สูงสุดวันที่ {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "ลิงก์เชิญที่ใช้งานอยู่และที่ถูกลบ : บันทึกการตรวจสอบของ Discord ครอบคลุมทั้งช่วงเวลา"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "ถูก Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "ถูก Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "สแปมการกล่าวถึง"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "ถูกเตือน"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} จนถึง {expireAt} (`{duration}`)"
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}"
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "เผยแพร่"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "บทลงโทษ"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "ผู้ใช้"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "สมาชิกของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "ใช้ตัวกรอง"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "บทลงโทษ"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "มีผลอยู่"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "คำเตือน"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "บทลงโทษ `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "แก้ไข"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "ลบ"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "ผู้ใช้:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "ผู้ดูแล:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "ข้อมูลสมาชิก"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "ลบข้อความ"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} ลบข้อความของ {target} ใน {r1}"
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "ส่งเมื่อ"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "ดูบริบท"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "แก้ไขข้อความ"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} แก้ไขข้อความของตนใน {r1}"
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "ก่อน"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "หลัง"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "ดูข้อความ"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "เพิ่มบทบาท"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} มอบ {related} ให้ {target}"
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "โฆษณาซ้ำ ๆ ในช่องทั่วไป"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "ดูหมิ่นสมาชิกคนอื่น"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "กิจกรรม"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "เข้าร่วมเซิร์ฟเวอร์ของเรา เราแจก Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "การแข่งขันเริ่ม ~~20:00~~ **__21:00__** น. มาให้ได้นะ!"
   }
 }

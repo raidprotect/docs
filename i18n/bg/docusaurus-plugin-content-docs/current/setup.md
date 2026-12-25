@@ -35,7 +35,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ### Следване на помощника {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Изпълни командата `/setup`. Ако на RaidProtect му липсват разрешения или има роли над неговата, помощникът ти го казва. Когато се покаже бутон „**Провери отново**“, поправи проблема и натисни бутона.
 2. Мини през разделите **Общи**, **Присъединявания**, **Защита** и **Модерация** с „**Напред**“. Във всеки отметни желаните защити. За да видиш всичко на един екран, натисни „**Сбит изглед**“.

@@ -44,6 +44,8 @@ Sanksi **tidak pernah** meluas ke akun yang memoderasi server (administrasi, pen
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Tanpa opsi**, perintah menampilkan daftar grup akun terkait di server. Tombol “**Tautkan akun**” di sana menautkan dua anggota server, atau dua akun yang tidak ada di server lewat ID-nya.
 - **Dengan `[user]`**, perintah menampilkan grup akun itu, atau akun itu saja jika tidak tertaut ke akun lain. Setiap akun tampil dengan statusnya (di-ban dari server, ada di server, tidak ada di server, dikarantina), akun utama paling atas.
 - **Dengan `[user]` dan `[other]`**, perintah langsung menautkan kedua akun, dinyatakan sebagai orang yang sama.

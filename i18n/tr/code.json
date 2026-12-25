@@ -1689,21 +1689,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Gönder"
   },
-  "mockup.sanctions.title": {
-    "message": "Yaptırım"
-  },
-  "mockup.sanctions.user": {
-    "message": "Kullanıcı:"
-  },
-  "mockup.sanctions.row": {
-    "message": "2 saat önce yarın 18:42'ye kadar Timeout (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "#genel kanalında tekrarlanan reklam"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderatör:"
-  },
   "mockup.tagroleConcept.config": {
     "message": "Etiket Rolü"
   },
@@ -6060,20 +6045,8 @@
     "message": "Kaydet",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "İstediğiniz özellikleri seçim menüsünü kullanarak etkinleştirin veya yeniden kurun. Ardından bot size etkinleştirilen özelliklerin ve sunucuda yapacağı değişikliklerin bir özetini gönderir. (Bir özelliği devre dışı bırakmak için `/settings` kullanın)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Kurulacak modülleri seç",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Etkinleştir",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Seçilen özellik ve yapılandırmaların özeti:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6082,18 +6055,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Bildirimler",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot kanalı",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect başlatıldı!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "`/settings` komutu, kurulumdan sonra ayarlarınızı yönetmenizi sağlar. Komutu çalıştırmak için `Yapılandırma` düğmesine de tıklayabilirsiniz.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7714,78 +7675,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Basit PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Mesaj komutları",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Ön ek komutlarını etkinleştir",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Otomatik RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "10 saniyede katılan azami üye sayısı.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Captcha ile raidleri engelle",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Minimum hesap yaşı",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Bir hesabın katılabilmesi için gereken minimum yaş",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Spam, bağlantı, bahsetme ve selfbot koruması",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Bildirimler",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Üyelerin şüpheli etkinlikleri moderasyon ekibinize bildirmesine izin verin",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Etiket Rolü",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Etiketinizi taşıyan üyelere bir rol verin",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "DM Kapatma",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Dolandırıcılıkları önlemek için DM'leri kapat",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "İçine yazan üyeleri cezalandıran tuzak kanal",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "**{server.name}** sunucusuna hoş geldin {user.mention}! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Mesaj komutları"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Otomatik RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Minimum hesap yaşı"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Karşılama mesajı"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Diğer sunucular"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "DM Kapatma"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Bildirimler"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Etiket Rolü"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "slash komutlarının yanı sıra mesajla komut kullanma (`?ban`, `?warn`…)."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "çok fazla hesap bir anda geldiğinde sunucuyu RaidMode'a alır."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "gelenler, sunucuyu görmeden önce insan olduklarını kanıtlar."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "çok yeni Discord hesaplarını, çoğu zaman bir raid için açılmış olanları, uzak tutar."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "seçtiğiniz kanalda her gelen üyeyi bir mesaj karşılar."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "mesaj, mention, bağlantı ve görsel spamına yaptırım uygular."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "diğer sunuculara giden davetleri ve referansları siler."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "bir tuzak kanal: buraya yalnızca otomatik hesaplar yazar ve yaptırım alır."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "üyeler arası özel mesajları kapatır, dolandırıcıların en sevdiği kanal."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "üyeler bir mesajı veya üyeyi ekibinize bildirir."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "sunucu etiketini taşıyan üyelere verilen bir rol."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Tüm sunucular için önerilir"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Önerilir: herkese açık sunucu, davetsiz girilebilir"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "İsteğe bağlı"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Önerilir: {count} üyeli sunucu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Önerilir: 1.000 üye ve üzeri topluluk sunucusu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Genel"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Sunucunun dili ve komutlarla başlayalım. Özetten önce hiçbir şey kurulmaz: istediğiniz zaman geri dönebilirsiniz."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Katılımlar"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "İlk savunma hattı: kimin girdiği, hangi hızla girdiği ve gelenlerin sunucuya erişmeden önce ne gördüğü."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Koruma"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Sunucuyu günlük olarak izleyen her şey: spam, diğer sunucuların reklamları, ele geçirilmiş hesaplar, özel mesajlar."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderasyon"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Ekibinizin araçları: üye bildirimleri, RaidProtect'in yaptıklarının kaydı, otomatik roller."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} üye"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Herkese açık sunucu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Topluluk"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Korumaları seç"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Karşılama mesajı kanalı"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Kanalı seç"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "her zaman etkin, kurulacak bir şey yok. Tehlike düzeyi {command} ile değiştirilir, bu komut ekip için paneli de yayınlar."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Önleyici yavaş mod"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "yalnızca premium için."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Log kanalı"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "kurulumda oluşturulur: RaidProtect yaptığı her şeyi buraya bildirir."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "adım {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Seçilen dil"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtect'in herkese açık mesajları (karşılama, captcha, loglar) bu dili izler. Hemen uygulanır."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Sunucunun dilini takip et"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Kurulacaklar"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Devam"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "İleri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Kısa görünüm"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Kurulum"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect bu sunucuya uygun korumaları hazırladı. İşaretleyin veya işaretini kaldırın, ardından devam edin: onayınızdan önce hiçbir şey oluşturulmaz."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Adım adım görünüm"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "doğrulama"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "{channel} kanalı, yöneticilere ve size görünür"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "{role} rolü, gelenlere doğrulanana kadar verilir"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Doğrulanmamış"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "{channel} kanalı, gelenlerin doğrulandığı yer"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Bir tuzak kanal: buraya yazan yaptırım alır"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "{role} rolü, sunucu etiketini taşıyan üyelere verilir"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Etiket"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} kategori ve {count} kanal, doğrulanmamış gelenlerden gizlenir"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Mesaj dili: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "`{prefix}` ön ekiyle mesaj komutları"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-raid: 10 saniyede {count} katılımdan itibaren RaidMode"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Minimum hesap yaşı: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "{channel} kanalında karşılama mesajı"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-spam etkin"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: diğer sunuculara giden davetler silinir"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Üyeler arası özel mesajlar kapalı"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Bildirimler etkin"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Özet"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "RaidProtect bu sunucuda şunları yapacak."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Oluşturulan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Değiştirilen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Ayarlanan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Kur"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Harika iş!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Sunucunuz korunuyor. Daha ileri gitmek için aşağıdaki denetim, iyileştirilebilecek noktaları listeler."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Captcha'yı test et"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Karşılamayı özelleştir"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Tüm ayarlar"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Sunucu güvenliği"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Genel puan"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "İyi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Öncelikle iyileştirilecekler**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Moderasyon için iki adımlı doğrulama (2FA)"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Varsayılan bildirimler"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Tüm denetimi gör"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Sunucuda"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Sunucudan yasaklı"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Sunucuda değil"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· ana hesap"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user} hesabına bağlı hesaplar"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Ana hesap"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Gruptan çıkar"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Geri"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Gruptaki hesaplar: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Üye bağla"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Bu sunucudaki bağlı hesaplar ({count} grup)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Yönet"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Hesap bağla"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Sunucu davetleri"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Davet oluştur"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} davet"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord sunucu başına {max} davetten fazlasını kabul etmez: bu sayıya ulaşıldığında kimse yeni davet oluşturamaz."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} İstatistikler"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Süre sonu**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} süresiz"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** süresiz · **{expiring}** süreli"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** davetin süresi 24 saat içinde doluyor"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Kullanımlar**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} kullanılmış"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "Toplam **{uses}** kullanım · **{unused}** hiç kullanılmamış"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **En çok kullanılanlar**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** kullanım · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** kullanım · özel URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **En çok davet oluşturanlar** · davet edilen kişiye göre"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **En çok davet oluşturanlar** · oluşturulan davete göre"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** davet edilen kişi ({count} davet)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** davet ({uses} davet edilen kişi)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Davet edilen kişiye göre"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Davet sayısına göre"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**{days} günde oluşturulanlar** · {count} davet"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} - {to} arası · zirve: {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Etkin ve silinmiş davetler: Discord denetim kaydı tüm dönemi kapsar."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softban"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Mention spam'i"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "uyarıldı"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {createdAt} {verb}, {expireAt} tarihine kadar (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {createdAt} {verb}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Herkese aç"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Yaptırımlar"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "kullanıcı"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Sunucu üyesi"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Filtre uygula"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Yaptırımlar"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktif"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Uyarı"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Yaptırım `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Düzenle"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Sil"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Kullanıcı:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderatör:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Üye bilgileri"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Mesaj silindi"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} bir mesajı sildi (yazar: {target}, kanal: {r1})."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Gönderildi"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Bağlamı gör"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Mesaj düzenlendi"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} mesajını düzenledi ({r1})."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Önce"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Sonra"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Mesajı gör"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rol eklendi"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor}, {target} için şu rolleri ekledi: {related}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Genel kanalda tekrarlanan reklam"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Başka bir üyeye hakaret"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Etkinlikler"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Sunucuma katılın, Nitro dağıtıyoruz!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnuva saat ~~20.00~~ **__21.00__** itibarıyla başlıyor, orada olun!"
   }
 }

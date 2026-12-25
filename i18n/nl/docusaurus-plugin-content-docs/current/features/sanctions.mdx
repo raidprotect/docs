@@ -6,9 +6,7 @@ description: "Bekijk alle sancties op je Discord-server: wie, wanneer en waarom.
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> tijdelijk verborgen: mockup moet beter */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Met `/sanctions search` zoek je sancties in de geschiedenis. Je kunt meerdere cr
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: alle sancties van een gebruiker. Hoort dit account bij een groep [dubbele accounts](./alt-accounts.md), dan verschijnen ook de sancties van de gekoppelde accounts.
 - `[moderator]`: alle sancties die een moderator heeft toegepast.
 - `[type]`: het type sanctie (Ban, Unban, Kick, Jail, Uit jail, Quarantaine, Time-out, Time-out opgeheven, Mute, Unmute, Waarschuwing, Terugsturen naar de captcha).
@@ -67,8 +67,6 @@ Met `/sanctions search` zoek je sancties in de geschiedenis. Je kunt meerdere cr
 - `[moderator_type]`: wie heeft gesanctioneerd (Menselijke acties, Geautomatiseerde acties, Acties van RaidProtect, Acties van Discord, Antispam, Verval, Antioplichting, HoneyPot, Escalatie, Discord Automod, Discord-verval).
 - `[public]`: [publiceer de resultaten in het kanaal](#public) in plaats van ze voor jezelf te houden.
 
-![Schermafbeelding van het zoeken naar sancties](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Een sanctie bekijken {#info}
 
 `/sanctions info` toont alle details van een sanctie.
@@ -77,7 +75,7 @@ Met `/sanctions search` zoek je sancties in de geschiedenis. Je kunt meerdere cr
 
 Vervang `(id)` door de ID van de sanctie. Voeg `[public]` toe om [de kaart in het kanaal te publiceren](#public).
 
-![Schermafbeelding van de informatie over een sanctie](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Het “...”-menu naast de titel van de kaart bevat “**Bewerken**”, “**Omzetten naar jail**” (voor een lopende ban) en “**Wissen**”, afhankelijk van je machtigingen. Als er maar één actie mogelijk is, blijft het een gewone knop.
 

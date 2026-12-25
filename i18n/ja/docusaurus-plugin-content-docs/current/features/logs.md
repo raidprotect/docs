@@ -4,7 +4,11 @@ sidebar_label: サーバーログ
 description: "メッセージを削除した人、チャンネルを作った人、ロールを変えた人が分かります。RaidProtect が操作と実行者を記録します。"
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 メッセージが消えた、チャンネル名が変わった、メンバーのロールがなくなった。誰がやったのでしょうか。RaidProtect の**サーバーログ**は、Discord サーバーで起きたことを記録します。誰がチャンネルを作ったか、ロールを変えたか、メッセージを削除したか、メンバーをボイスから切断したかが分かります。ログはどれも実行者から始まり（「@mod が #general を作成しました。」）、変更の前後も表示します。
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ RaidProtect 自身が削除したメッセージ（スパム対策、HoneyPot、
 | **標準** | 時刻、アイコン、名前付きのメンション、続いて詳細。 |
 | **枠付き** | ログごとに色付きの枠と、タイトルと詳細。 |
 | **コンパクト** <PremiumTag /> | ログごとに 1 行：時刻、アイコン、メンション。 |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Premium を失ったサーバーは標準の形式に戻ります。選んだ形式は、Premium に戻ったときのために保持されます。
 

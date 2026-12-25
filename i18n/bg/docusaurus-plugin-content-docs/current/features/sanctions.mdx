@@ -6,9 +6,7 @@ description: "Намери всички санкции на Discord сървър
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> временно скрит: макетът трябва да се подобри */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ RaidProtect записва автоматично модераторските �
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: всички санкции на потребител. Ако този акаунт е част от група [двойни акаунти](./alt-accounts.md), санкциите на свързаните акаунти също се показват.
 - `[moderator]`: всички санкции, наложени от модератор.
 - `[type]`: видът санкция (Бан, Сваляне на бан, Изгонване, Затвор, Сваляне на затвор, Карантина, Timeout, Сваляне на timeout, Мют, Сваляне на мют, Предупреждение, Връщане към captcha).
@@ -67,8 +67,6 @@ RaidProtect записва автоматично модераторските �
 - `[moderator_type]`: кой е санкционирал (Действия на хора, Автоматични действия, Действия на RaidProtect, Действия на Discord, Анти-спам, Изтичане, Анти-измама, HoneyPot, Ескалация, Discord Automod, Discord Expiration).
 - `[public]`: [публикуване на резултатите в канала](#public), вместо да ги пазиш за себе си.
 
-![Екранна снимка на търсенето на санкции](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Преглед на санкция {#info}
 
 `/sanctions info` показва всички подробности за санкция.
@@ -77,7 +75,7 @@ RaidProtect записва автоматично модераторските �
 
 Замени `(id)` с идентификатора на санкцията. Добави `[public]`, за да [публикуваш картата в канала](#public).
 
-![Екранна снимка на информацията за санкция](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Менюто „...“ до заглавието на картата събира „**Промени**“, „**Превърни в затвор**“ (за текущ бан) и „**Изтрий**“, според разрешенията ти. Когато е възможно само едно действие, то остава обикновен бутон.
 

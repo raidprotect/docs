@@ -44,6 +44,8 @@ Bir yaptırım, sunucuyu yöneten hesaplara (yönetici, sunucuyu yönetme, üyel
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Seçenek olmadan**, komut sunucudaki bağlı hesap gruplarının listesini gösterir. Oradaki “**Hesap bağla**” düğmesi, sunucudaki iki üyeyi ya da sunucuda olmayan iki hesabı kimlikleriyle bağlar.
 - **`[user]` ile**, o hesabın grubunu gösterir; hiçbir hesaba bağlı değilse yalnızca o hesabı gösterir. Her hesap durumuyla görünür (sunucudan yasaklı, sunucuda, sunucuda değil, karantinada); ana hesap en üsttedir.
 - **`[user]` ve `[other]` ile**, iki hesabı doğrudan bağlar ve aynı kişi olarak bildirir.

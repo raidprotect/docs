@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Kirim"
   },
-  "mockup.sanctions.title": {
-    "message": "Sanksi"
-  },
-  "mockup.sanctions.user": {
-    "message": "Pengguna:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout 2 jam lalu sampai besok 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Iklan berulang di #umum"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderator:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Kembali"
   },
@@ -6123,20 +6108,8 @@
     "message": "Simpan",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Aktifkan atau pasang ulang fitur yang kamu inginkan lewat menu pilihan. Bot lalu akan mengirimkan ringkasan fitur yang diaktifkan dan perubahan yang akan dilakukannya pada server. (Gunakan `/settings` untuk menonaktifkan sebuah fitur)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Pilih modul yang akan dipasang",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Aktifkan",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Ringkasan fitur dan pengaturan yang dipilih:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Laporan",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Kanal HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect sudah diinisialisasi!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Perintah `/settings` memungkinkan kamu mengelola pengaturan setelah pemasangan. Kamu juga bisa mengeklik tombol `Konfigurasi` untuk menjalankan perintah itu.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "PIN sederhana 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Perintah lewat pesan",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Aktifkan perintah berawalan.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Jumlah maksimum anggota yang bergabung dalam 10 detik.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Blokir raid dengan Captcha.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Usia minimum akun",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Usia minimum akun agar bisa bergabung.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Perlindungan dari spam, tautan, sebutan, dan selfbot.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Laporan",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Memungkinkan anggota melaporkan aktivitas mencurigakan ke tim moderasi.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Peran Tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Beri peran kepada anggota yang memakai tag kamu",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Penutupan DM",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Tutup DM untuk mencegah penipuan",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Kanal jebakan yang menyanksi anggota yang menulis di dalamnya",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Tiga filter yang diterapkan Discord sendiri, sebelum pesan terkirim, diatur dari RaidProtect. Discord hanya menyimpan satu untuk setiap jenis per server."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Perintah lewat pesan"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Usia minimum akun"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Pesan selamat datang"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Server lain"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Penutupan DM"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Laporan"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Peran Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "memakai perintah lewat pesan (`?ban`, `?warn`…) selain perintah slash."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "mengalihkan server ke mode raid saat terlalu banyak akun bergabung sekaligus."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "anggota baru membuktikan bahwa mereka manusia sebelum melihat server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "menjauhkan akun Discord yang terlalu baru, yang sering dibuat untuk raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "sebuah pesan menyambut setiap anggota baru di kanal pilihanmu."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "memberi sanksi untuk spam pesan, mention, tautan, dan gambar."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "menghapus undangan dan rujukan ke server lain."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "kanal jebakan: hanya akun otomatis yang menulis di sana, dan mereka dikenai sanksi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "menutup pesan pribadi antaranggota, jalur favorit penipuan."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "anggota melaporkan pesan atau anggota lain kepada timmu."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "peran yang diberikan kepada anggota yang memakai tag server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Disarankan untuk semua server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Disarankan: server publik, orang bisa masuk tanpa undangan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Opsional"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Disarankan: server dengan {count} anggota"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Disarankan: server komunitas dengan 1.000 anggota atau lebih"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Umum"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Mulai dari bahasa server dan perintah. Tidak ada yang dipasang sebelum ringkasan: kamu bisa kembali kapan saja."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Anggota baru"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Benteng pertama: siapa yang masuk, dengan kecepatan berapa, dan apa yang dilihat anggota baru sebelum mendapat akses ke server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Perlindungan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Yang mengawasi server sehari-hari: spam, iklan server lain, akun yang diretas, pesan pribadi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderasi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Alat untuk timmu: laporan anggota, jurnal tindakan RaidProtect, peran otomatis."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} anggota"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Server publik"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Komunitas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Pilih perlindungan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kanal pesan selamat datang"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Pilih kanal"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "selalu aktif, tanpa perlu dipasang. Level bahaya diubah dengan {command}, yang juga memasang panel untuk tim."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Slowmode preventif"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "khusus premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Kanal log"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "dibuat saat instalasi: RaidProtect melaporkan semua yang dilakukannya di sana."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "langkah {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Bahasa terpilih"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Pesan publik RaidProtect (selamat datang, captcha, log) mengikuti bahasa ini. Langsung berlaku."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Ikuti bahasa server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Yang akan dipasang"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Lanjutkan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Berikutnya"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Tampilan ringkas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Instalasi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect telah menyiapkan perlindungan yang sesuai untuk server ini. Centang atau hapus centang, lalu lanjutkan: tidak ada yang dibuat sebelum kamu mengonfirmasi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Tampilan terpandu"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "verifikasi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanal {channel}, terlihat oleh administrator dan kamu"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Peran {role}, diberikan kepada anggota baru sampai terverifikasi"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Belum terverifikasi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanal {channel}, tempat anggota baru memverifikasi diri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Kanal jebakan: siapa pun yang menulis di sana dikenai sanksi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Peran {role}, diberikan kepada anggota yang memakai tag server"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} kategori dan {count} kanal disembunyikan dari anggota baru yang belum terverifikasi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Bahasa pesan: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Perintah lewat pesan dengan prefiks `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-raid: mode raid mulai dari {count} anggota bergabung dalam 10 detik"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Usia minimum akun: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Pesan selamat datang di {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Antispam diaktifkan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: undangan ke server lain dihapus"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Pesan pribadi antaranggota ditutup"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Laporan diaktifkan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Ringkasan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Ini yang akan dilakukan RaidProtect di server ini."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Dibuat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Diubah"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Diatur"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Pasang"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Berhasil!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Servermu sudah terlindungi. Untuk melangkah lebih jauh, audit di bawah menunjukkan apa lagi yang bisa ditingkatkan."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Coba captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Kustomisasi sambutan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Semua pengaturan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Keamanan server"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Skor keseluruhan"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Baik"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Yang perlu diperbaiki lebih dulu**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Autentikasi dua faktor (2FA) untuk moderasi"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Notifikasi default"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Lihat audit lengkap"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Ada di server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Diban dari server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Tidak ada di server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· akun utama"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Akun terkait dengan {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Akun utama"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Keluarkan dari grup"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Kembali"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Akun dalam grup: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Tautkan anggota"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Akun terkait di server ini ({count} grup)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Kelola"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Tautkan akun"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Undangan server"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Buat undangan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} undangan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord tidak menerima lebih dari {max} undangan per server: setelah batas tercapai, tidak ada yang bisa membuat undangan baru."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistik"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Masa berlaku**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} tanpa kedaluwarsa"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** tanpa kedaluwarsa · **{expiring}** dengan kedaluwarsa"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** kedaluwarsa dalam 24 jam"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Penggunaan**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} sudah dipakai"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** penggunaan secara total · **{unused}** tidak pernah dipakai"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Paling sering dipakai**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** penggunaan · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** penggunaan · URL kustom"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Pembuat teratas** · berdasarkan orang yang diundang"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Pembuat teratas** · berdasarkan undangan yang dibuat"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** orang diundang ({count} undangan)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** undangan ({uses} orang diundang)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Menurut orang diundang"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Menurut undangan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Pembuatan selama {days} hari** · {count} undangan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Dari {from} sampai {to} · puncak pada {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Undangan aktif dan yang dihapus: log audit Discord mencakup seluruh periode."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "di-timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "di-softban"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam mention"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "diperingatkan"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} hingga {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Jadikan publik"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sanksi"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "pengguna"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Anggota server"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Terapkan filter"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sanksi"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktif"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Peringatan"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sanksi `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Ubah"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Hapus"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Pengguna:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderator:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Info anggota"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Pesan dihapus"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} menghapus pesan dari {target} di {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Dikirim"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Lihat konteks"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Pesan diubah"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} mengubah pesannya di {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Sebelum"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Sesudah"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Lihat pesan"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Peran ditambahkan"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} memberikan {related} kepada {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Iklan berulang di channel umum"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Menghina anggota lain"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Acara"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Gabung ke server saya, kami bagi-bagi Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnamen dimulai pukul ~~20.00~~ **__21.00__**, jangan sampai ketinggalan!"
   }
 }

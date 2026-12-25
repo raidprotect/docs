@@ -4,7 +4,11 @@ sidebar_label: 서버 로그
 description: "누가 메시지를 지우고 채널을 만들고 역할을 바꿨는지 확인하세요. RaidProtect 로그가 모든 작업과 실행자를 기록해요."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 메시지가 사라지고, 채널 이름이 바뀌고, 멤버가 역할을 잃었어요. 누가 그랬을까요? RaidProtect의 **서버 로그**는 Discord 서버에서 일어난 일을 기록해요. 누가 채널을 만들었는지, 역할을 바꿨는지, 메시지를 삭제했는지, 멤버를 음성 채널에서 연결 해제했는지 알 수 있어요. 각 로그는 실행자로 시작하고(“@운영자님이 #일반 채널을 만들었어요.”), 변경 전과 후를 보여 줘요.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ RaidProtect가 직접 삭제한 메시지(스팸 방지, HoneyPot, 사기 방지
 | **기본** | 시간, 아이콘, 이름이 포함된 멘션, 그다음 상세 내용. |
 | **박스** | 로그마다 제목과 상세 내용이 있는 색상 박스. |
 | **간결** <PremiumTag /> | 로그마다 한 줄: 시간, 아이콘, 멘션. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 프리미엄이 끝난 서버는 기본 형식으로 돌아가요. 선택한 형식은 프리미엄이 다시 시작될 때를 위해 보관돼요.
 

@@ -44,6 +44,8 @@ Sankce se **nikdy** nerozšíří na účty, které server moderují (správa, s
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Bez volby** příkaz zobrazí seznam skupin propojených účtů serveru. Tlačítko „**Propojit účty**“ tam propojí dva členy serveru, nebo dva účty, které na serveru nejsou, podle jejich identifikátorů.
 - **S `[user]`** zobrazí skupinu tohoto účtu, nebo tento účet samotný, pokud není s žádným jiným propojen. Každý účet je tam uveden se svým stavem (zabanovaný na serveru, na serveru, ne na serveru, v karanténě), hlavní účet jako první.
 - **S `[user]` a `[other]`** propojí oba účty přímo, prohlášené za tutéž osobu.

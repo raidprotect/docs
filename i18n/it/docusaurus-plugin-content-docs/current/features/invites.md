@@ -4,6 +4,8 @@ sidebar_label: Inviti
 description: "Scopri chi invita sul tuo server Discord, crea inviti su misura e resta sotto il limite di 1.000 con il comando /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Un server Discord non può avere più di **1.000 inviti**: raggiunto questo numero, nessuno può più crearne, né i tuoi membri né i tuoi partner. Il comando `/invites` di RaidProtect ti mostra a che punto è il tuo server, chi crea gli inviti e quali servono davvero. Crea anche inviti con impostazioni che Discord non offre nella sua interfaccia.
 
 <InBrief>
@@ -20,6 +22,8 @@ Solo tu vedi la risposta, e nessuno vi viene menzionato. Anche RaidProtect ha bi
 ## <BotIcon name="Activity" />Statistiche degli inviti {#stats}
 
 Il pannello “**Inviti del server**” mostra il numero di inviti del server su 1.000. Quando il server si avvicina al limite, o lo ha raggiunto, un riquadro lo segnala e ricorda di eliminare gli inviti inutili in Impostazioni server > Inviti.
+
+<Settings start="invites" />
 
 Sotto, la sezione “**Statistiche**” riporta nel dettaglio:
 

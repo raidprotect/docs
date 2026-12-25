@@ -4,7 +4,11 @@ sidebar_label: Serverio žurnalai
 description: "Sužinokite, kas ištrynė žinutę, sukūrė kanalą ar pakeitė rolę Jūsų Discord serveryje: RaidProtect žurnalai fiksuoja kiekvieną veiksmą ir jo autorių."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Žinutė dingo, kanalas pervadintas, narys neteko rolės: kas tai padarė? RaidProtect **serverio žurnalai** saugo pėdsaką, kas vyksta Jūsų Discord serveryje: kas sukūrė kanalą, pakeitė rolę, ištrynė žinutę ar atjungė narį nuo balso kanalo. Kiekvienas žurnalo įrašas prasideda autoriumi („@modo sukūrė kanalą #bendras.“) ir rodo pakeitimo būseną prieš ir po.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Formatą pasirinkite per „**Žurnalų formatas**“, serverio žurnalų ekrano
 | **Numatytasis** | Laikas, piktograma, paminėjimai su vardu, tada išsami informacija. |
 | **Rėmelis** | Spalvotas blokas kiekvienam žurnalo įrašui, su pavadinimu ir išsamia informacija. |
 | **Kompaktiškas** <PremiumTag /> | Viena eilutė žurnalo įrašui: laikas, piktograma ir paminėjimai. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Serveris, praradęs Premium, grįžta prie numatytojo formato. Jo pasirinkimas išsaugomas sugrįžimui.
 

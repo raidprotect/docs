@@ -35,7 +35,7 @@ Wizard memandu kamu bagian demi bagian. Tidak ada yang dibuat atau diubah sebelu
 
 ### Mengikuti wizard {#recommended}
 
-{/* <Settings start="setup" /> : usang sejak 3.6.0 (menampilkan daftar modul lama, digantikan wizard) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Jalankan perintah `/setup`. Jika RaidProtect kekurangan izin, atau ada peran yang berada di atas perannya, wizard akan memberi tahu. Saat tombol “**Periksa ulang**” muncul, perbaiki lalu klik tombol itu.
 2. Telusuri bagian **Umum**, **Anggota baru**, **Perlindungan**, dan **Moderasi** dengan “**Berikutnya**”. Di tiap bagian, centang perlindungan yang kamu inginkan. Untuk melihat semuanya di satu layar, klik “**Tampilan ringkas**”.

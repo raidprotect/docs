@@ -4,6 +4,8 @@ sidebar_label: Invitasjoner
 description: "Se hvem som inviterer til Discord-serveren din, lag skreddersydde invitasjoner og hold deg under grensen på 1 000 med kommandoen /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 En Discord-server kan ikke ha mer enn **1 000 invitasjoner**: når tallet er nådd, kan ingen opprette flere, verken medlemmene dine eller partnerne dine. Kommandoen `/invites` i RaidProtect viser deg hvor serveren står, hvem som oppretter invitasjonene og hvilke som faktisk brukes. Den oppretter også invitasjoner med innstillinger som Discord ikke tilbyr i sitt grensesnitt.
 
 <InBrief>
@@ -20,6 +22,8 @@ Bare du ser svaret, og ingen nevnes i det. RaidProtect trenger også tillatelsen
 ## <BotIcon name="Activity" />Statistikk over invitasjoner {#stats}
 
 Panelet «**Serverinvitasjoner**» viser antall invitasjoner på serveren av 1 000. Når serveren nærmer seg grensen eller har nådd den, varsler en merknad om det og minner deg på å slette unødvendige invitasjoner i Serverinnstillinger > Invitasjoner.
+
+<Settings start="invites" />
 
 Under det går delen «**Statistikk**» nærmere inn på:
 

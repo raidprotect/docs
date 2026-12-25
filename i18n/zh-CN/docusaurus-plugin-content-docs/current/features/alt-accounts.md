@@ -44,6 +44,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **不带选项**时，命令会列出服务器中所有已关联的账号分组。其中的“**关联两个账号**”按钮可以关联两个服务器成员，或通过 ID 关联两个不在服务器中的账号。
 - **带 `[user]`** 时，命令会显示该账号所在的分组；如果它没有关联任何账号，则只显示它自己。每个账号都会标明状态（在服务器中被封禁、在服务器中、不在服务器中、已隔离），主账号排在最前面。
 - **同时带 `[user]` 和 `[other]`** 时，命令会直接把这两个账号关联起来，视为同一个人。

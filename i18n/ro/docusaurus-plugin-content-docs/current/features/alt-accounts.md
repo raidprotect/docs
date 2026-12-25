@@ -44,6 +44,8 @@ O sancțiune nu se extinde **niciodată** la conturile care moderează serverul 
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Fără opțiuni**, comanda afișează lista grupurilor de conturi legate ale serverului. Butonul „**Leagă conturi**” leagă acolo doi membri ai serverului sau două conturi absente, după ID.
 - **Cu `[user]`**, afișează grupul acelui cont, sau doar contul respectiv dacă nu este legat de niciun altul. Fiecare cont apare cu starea lui (cu ban pe server, pe server, nu este pe server, în carantină), contul principal primul.
 - **Cu `[user]` și `[other]`**, leagă direct cele două conturi, declarate ca aceeași persoană.

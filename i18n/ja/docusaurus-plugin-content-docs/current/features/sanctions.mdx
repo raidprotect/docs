@@ -6,9 +6,7 @@ description: "Discord サーバーの処罰を、誰がいつなぜ行ったか�
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> は一時的に非表示：モックアップを改善予定 */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ AutoMod のルールでメッセージがブロックされるたびに、「**D
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`：ユーザーのすべての処罰。そのアカウントが[複数アカウント](./alt-accounts.md)のグループに入っている場合は、連携アカウントの処罰も表示されます。
 - `[moderator]`：モデレーターが科したすべての処罰。
 - `[type]`：処罰の種類（BAN、BAN解除、キック、Jail、Jail 解除、隔離、タイムアウト、タイムアウト解除、ミュート、ミュート解除、警告、キャプチャへの再送）。
@@ -67,8 +67,6 @@ AutoMod のルールでメッセージがブロックされるたびに、「**D
 - `[moderator_type]`：処罰を行った主体（手動の操作、自動の操作、RaidProtect の操作、Discord の操作、Antispam、期限切れ、Antiscam、HoneyPot、エスカレーション、Discord Automod、Discord の期限切れ）。
 - `[public]`：結果を自分だけに表示するのではなく、[チャンネルに公開](#public)します。
 
-![処罰の検索のスクリーンショット](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />処罰の詳細を見る {#info}
 
 `/sanctions info` は、処罰の詳細をすべて表示します。
@@ -77,7 +75,7 @@ AutoMod のルールでメッセージがブロックされるたびに、「**D
 
 `(id)` には、処罰の ID を指定します。`[public]` を付けると、[詳細をチャンネルに公開](#public)します。
 
-![処罰の情報のスクリーンショット](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 詳細の見出しの横にある「...」メニューには、権限に応じて「**編集**」、「**Jail に変更**」（有効な BAN の場合）、「**削除**」がまとまっています。できる操作が 1 つだけのときは、ただのボタンのままです。
 

@@ -35,7 +35,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ### ทำตามตัวช่วย {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />รันคำสั่ง `/setup` หาก RaidProtect ขาดสิทธิ์ หรือมีบทบาทอยู่เหนือบทบาทของบอท ตัวช่วยจะแจ้งให้ทราบ เมื่อมีปุ่ม “**ตรวจสอบอีกครั้ง**” ให้แก้ไขแล้วกดปุ่มนั้น
 2. ไล่ดูส่วน **ทั่วไป**, **สมาชิกใหม่**, **การป้องกัน** และ **การดูแล** ด้วย “**ถัดไป**” ในแต่ละส่วน ให้เลือกระบบป้องกันที่ต้องการ หากอยากเห็นทั้งหมดในหน้าเดียว ให้กด “**มุมมองย่อ**”

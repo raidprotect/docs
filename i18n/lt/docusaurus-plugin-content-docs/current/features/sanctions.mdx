@@ -6,9 +6,7 @@ description: "Raskite visas Discord serverio sankcijas: kas, kada, kodėl. Paie�
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> masqué temporairement : mockup à améliorer */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Kiekviena AutoMod taisyklės užblokuota žinutė sukuria **įspėjimą** „**D
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: visos naudotojo sankcijos. Jei ši paskyra yra [dvigubų paskyrų](./alt-accounts.md) grupėje, rodomos ir susietų paskyrų sankcijos.
 - `[moderator]`: visos moderatoriaus skirtos sankcijos.
 - `[type]`: sankcijos tipas (Blokavimas, Atblokavimas, Pašalinimas, Įkalinimas, Išlaisvinimas, Karantinas, Timeout, Timeout panaikinimas, Nutildymas, Nutildymo panaikinimas, Įspėjimas, Grąžinimas į captcha).
@@ -67,8 +67,6 @@ Kiekviena AutoMod taisyklės užblokuota žinutė sukuria **įspėjimą** „**D
 - `[moderator_type]`: kas nubaudė (Žmonių veiksmai, Automatiniai veiksmai, RaidProtect veiksmai, Discord veiksmai, Anti-spam, Pasibaigimas, Antiscam, Honeypot, Eskalacija, Discord Automod, Discord Expiration).
 - `[public]`: [paskelbti rezultatus kanale](#public), užuot juos pasilikus sau.
 
-![Sankcijų paieškos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Sankcijos peržiūra {#info}
 
 `/sanctions info` parodo visą sankcijos informaciją.
@@ -77,7 +75,7 @@ Kiekviena AutoMod taisyklės užblokuota žinutė sukuria **įspėjimą** „**D
 
 Vietoje `(id)` įrašykite sankcijos ID. Pridėkite `[public]`, kad [paskelbtumėte kortelę kanale](#public).
 
-![Sankcijos informacijos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Meniu „...“ šalia kortelės pavadinimo sujungia „**Keisti**“, „**Paversti į jail**“ (vykstančiam blokavimui) ir „**Ištrinti**“, pagal Jūsų leidimus. Kai įmanomas tik vienas veiksmas, jis lieka paprastu mygtuku.
 

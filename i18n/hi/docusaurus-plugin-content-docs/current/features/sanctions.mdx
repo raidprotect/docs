@@ -6,9 +6,7 @@ description: "अपने Discord सर्वर की सारी सज़
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> अभी छिपा है: मॉकअप सुधारना है */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ AutoMod के किसी नियम से ब्लॉक हुआ हर
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: किसी यूज़र की सारी सज़ाएँ। अगर यह अकाउंट [डबल अकाउंट](./alt-accounts.md) के किसी समूह में है, तो जुड़े हुए अकाउंट की सज़ाएँ भी दिखती हैं।
 - `[moderator]`: किसी मॉडरेटर की दी हुई सारी सज़ाएँ।
 - `[type]`: सज़ा का प्रकार (बैन, अनबैन, किक, जेल, जेल से रिहाई, क्वारंटीन, टाइमआउट, टाइमआउट हटाना, म्यूट, अनम्यूट, चेतावनी, कैप्चा पर वापस भेजना)।
@@ -67,8 +67,6 @@ AutoMod के किसी नियम से ब्लॉक हुआ हर
 - `[moderator_type]`: सज़ा किसने दी (मानवीय कार्रवाइयाँ, स्वचालित कार्रवाइयाँ, RaidProtect की कार्रवाइयाँ, Discord की कार्रवाइयाँ, एंटी-स्पैम, समाप्ति, एंटी-स्कैम, HoneyPot, एस्केलेशन, Discord Automod, Discord समाप्ति)।
 - `[public]`: नतीजे सिर्फ़ अपने पास रखने की जगह [चैनल में पोस्ट करें](#public)।
 
-![सज़ाओं की खोज का स्क्रीनशॉट](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />सज़ा देखें {#info}
 
 `/sanctions info` किसी सज़ा के सारे ब्योरे दिखाती है।
@@ -77,7 +75,7 @@ AutoMod के किसी नियम से ब्लॉक हुआ हर
 
 `(id)` की जगह सज़ा की आईडी लिखें। [फ़ाइल को चैनल में पोस्ट](#public) करने के लिए `[public]` जोड़ें।
 
-![सज़ा की जानकारी का स्क्रीनशॉट](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 ब्योरे के शीर्षक के बगल का “...” मेन्यू आपकी परमिशन के अनुसार “**बदलें**”, “**जेल में बदलें**” (चल रहे बैन के लिए) और “**हटाएँ**” को एक जगह रखता है। जब सिर्फ़ एक कार्रवाई संभव हो, तो वह सामान्य बटन ही रहती है।
 

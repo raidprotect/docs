@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Küldés"
   },
-  "mockup.sanctions.title": {
-    "message": "Szankció"
-  },
-  "mockup.sanctions.user": {
-    "message": "Felhasználó:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Időkorlát 2 órája, holnap 18:42-ig (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Ismételt reklám itt: #általános"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderátor:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Vissza"
   },
@@ -6123,20 +6108,8 @@
     "message": "Mentés",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Kapcsold be vagy telepítsd újra a kívánt funkciókat a választómenüvel. A bot ezután összefoglalót küld a bekapcsolt funkciókról és a szerveren végrehajtott módosításokról. (Funkció kikapcsolásához használd a `/settings` parancsot.)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Telepítendő modulok kiválasztása",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Bekapcsolás",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "A kiválasztott funkciók és beállítások összefoglalója:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Jelentések",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot csatorna",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "A RaidProtect inicializálva lett!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "A `/settings` paranccsal a telepítés után is kezelheted a beállításaidat. A parancs futtatásához a `Configuration` gombra is kattinthatsz.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Egyszerű PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Üzenetes parancsok",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Az előtagos parancsok bekapcsolása.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "A 10 másodpercen belül csatlakozó tagok maximális száma.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Raidek blokkolása Captchával.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Minimális fiókkor",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "A csatlakozáshoz szükséges minimális fiókkor.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Védelem a spam, a linkek, a megemlítések és a selfbotok ellen.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Jelentések",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "A szerver tagjai jelenthetik a gyanús tevékenységet a moderációs csapatodnak.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Szervercímke-szerepkör",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Szerepkört ad a címkédet viselő tagoknak",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Privát üzenetek zárolása",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Megelőzi az adathalász- és átverési kísérleteket a privát üzenetek zárolásával",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Csapdacsatorna, amely szankcionálja az abba író tagokat",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Három szűrő, amelyet maga a Discord alkalmaz az üzenet elküldése előtt, a RaidProtectből beállítva. A Discord mindegyikből csak egyet tart meg szerverenként."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Üzenetes parancsok"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Minimális fiókkor"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Üdvözlő üzenet"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Más szerverek"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Privát üzenetek zárolása"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Jelentések"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Szervercímke szerepkör"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "üzenetes parancsok (`?ban`, `?warn`…) használata a slash parancsok mellett."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "RaidMode-ba kapcsolja a szervert, ha túl sok fiók érkezik egyszerre."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "az érkezők bizonyítják, hogy emberek, mielőtt látnák a szervert."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "távol tartja a túl új Discord-fiókokat, amelyeket gyakran raidhez hoznak létre."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "egy üzenet köszönt minden érkezőt az általad választott csatornában."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "szankcionálja az üzenet-, említés-, link- és képspamet."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "törli a más szerverekre mutató meghívókat és hivatkozásokat."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "csapdacsatorna: csak automatizált fiókok írnak ide, és szankciót kapnak."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "lezárja a tagok közötti privát üzeneteket, az átverések kedvenc csatornáját."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "a tagok üzenetet vagy tagot jelentenek a csapatodnak."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "szerepkör a szervercímkét viselő tagoknak."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Minden szervernek ajánlott"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Ajánlott: nyilvános szerver, meghívó nélkül is be lehet lépni"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Opcionális"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Ajánlott: {count} tagú szerver"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Ajánlott: legalább 1000 tagú közösségi szerver"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Általános"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Kezdjük a szerver nyelvével és a parancsokkal. Az összefoglalóig semmi nem települ: bármikor visszaléphetsz."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Érkezések"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Az első védvonal: ki lép be, milyen ütemben, és mit látnak az érkezők, mielőtt hozzáférnének a szerverhez."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Védelem"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Ami a szervert naponta őrzi: spam, más szerverek reklámjai, feltört fiókok, privát üzenetek."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderáció"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "A csapatod eszközei: a tagok jelentései, a RaidProtect tevékenységének naplója, automatikus szerepkörök."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Nyilvános szerver"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Közösségi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Védelmek kiválasztása"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Üdvözlőüzenet csatornája"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Csatorna kiválasztása"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "mindig aktív, telepítés nélkül. A veszélyszint a(z) {command} paranccsal módosítható, amely a csapat panelét is kihelyezi."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Megelőző lassított mód"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "csak prémiumhoz."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Naplócsatorna"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "a telepítéskor jön létre: a RaidProtect itt számol be mindenről, amit tesz."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "{current}/{total}. lépés"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Kiválasztott nyelv"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "A RaidProtect nyilvános üzenetei (üdvözlés, captcha, naplók) ezt a nyelvet követik. Azonnal érvénybe lép."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "A szerver nyelvének követése"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Telepítendő"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Tovább"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Következő"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Tömör nézet"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Telepítés"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "A RaidProtect előkészítette a szerverhez illő védelmeket. Jelöld be vagy vedd ki a pipát, majd folytasd: a megerősítésed előtt semmi nem jön létre."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Vezetett nézet"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "ellenorzes"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "{channel} csatorna, az adminisztrátorok és te látjátok"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-naplok"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "{role} szerepkör, az érkezők kapják az ellenőrzésükig"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Nem ellenőrzött"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "{channel} csatorna, ahol az érkezők ellenőrzik magukat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Csapdacsatorna: aki ide ír, szankciót kap"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "{role} szerepkör, a szervercímkét viselő tagok kapják"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Címke"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} kategória és {count} csatorna elrejtve az ellenőrizetlen érkezők elől"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Az üzenetek nyelve: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Üzenetes parancsok a(z) `{prefix}` előtaggal"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: RaidMode 10 másodperc alatt {count} érkezéstől"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "A fiók minimális kora: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Üdvözlőüzenet itt: {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-spam bekapcsolva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: a más szerverekre mutató meghívók törlődnek"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "A tagok közötti privát üzenetek lezárva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Jelentések bekapcsolva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Összefoglaló"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Ezt fogja tenni a RaidProtect a szerveren."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Létrehozva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Módosítva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Beállítva"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Telepítés"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Szép munka!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "A szervered védett. A továbblépéshez az alábbi audit megmutatja, mi javítható még."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Captcha kipróbálása"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Üdvözlés testreszabása"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Az összes beállítás"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "A szerver biztonsága"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Összpontszám"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Jó"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Elsősorban javítandó**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Kétlépcsős hitelesítés (2FA) a moderációhoz"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Alapértelmezett értesítések"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "A teljes audit megtekintése"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "A szerveren van"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Ki van tiltva a szerverről"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Nincs a szerveren"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· főfiók"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user} összekötött fiókjai"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Főfiók"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Eltávolítás a csoportból"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Vissza"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "A csoport fiókjai: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Tag összekötése"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Összekötött fiókok ezen a szerveren ({count} csoport)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Kezelés"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Fiókok összekötése"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} A szerver meghívói"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Meghívó létrehozása"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} meghívó"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# A Discord szerverenként legfeljebb {max} meghívót enged: a határ elérése után senki sem hozhat létre újat."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statisztikák"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Lejárat**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} lejárat nélkül"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** lejárat nélkül · **{expiring}** lejárattal"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** lejár 24 órán belül"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Felhasználások**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} már felhasználva"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** felhasználás összesen · **{unused}** soha nem használt"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Legtöbbet használtak**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** felhasználás · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** felhasználás · egyedi URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Legaktívabb létrehozók** · meghívott személyek szerint"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Legaktívabb létrehozók** · létrehozott meghívók szerint"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** meghívott személy ({count} meghívó)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** meghívó ({uses} meghívott személy)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Meghívott személyek szerint"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Meghívók szerint"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Létrehozások {days} napon át** · {count} meghívó"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} – {to} · csúcs: {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktív és törölt meghívók: a Discord auditnaplója a teljes időszakot lefedi."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "időkorlátozva"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbanolva"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Megemlítésspam"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "figyelmeztetve"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt}, eddig: {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Nyilvánossá tétel"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Szankciók"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "felhasználó"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "A szerver tagja"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Szűrők alkalmazása"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Szankciók"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktív"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Időkorlát"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Figyelmeztetés"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "`{id}` szankció: {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Szerkesztés"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Törlés"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Felhasználó:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderátor:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Tag adatai"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Üzenet törölve"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} törölte {target} egy üzenetét itt: {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Elküldve"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Környezet megtekintése"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Üzenet módosítva"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} módosította az üzenetét itt: {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Előtte"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Utána"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Üzenet megtekintése"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Szerepkör hozzáadva"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} megadta a(z) {related} szerepkört {target} tagnak."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Ismételt hirdetés az általános csatornában"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Másik tag sértegetése"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Események"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Gyertek a szerveremre, Nitrót osztunk!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "A verseny ~~20:00~~ **__21:00__** órakor kezdődik, legyetek ott!"
   }
 }

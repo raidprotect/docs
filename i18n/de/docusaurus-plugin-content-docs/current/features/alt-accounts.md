@@ -44,6 +44,8 @@ Eine Sanktion gilt **nie** für Konten, die den Server moderieren (Administratio
 
 <Command name="/alt [mitglied] [anderes]" />
 
+<Settings start="alt:panel" />
+
 - **Ohne Option** zeigt der Befehl die Liste der Gruppen verknüpfter Konten des Servers. Mit der Schaltfläche „**Konten verknüpfen**“ verknüpfen Sie dort zwei Mitglieder des Servers oder zwei Konten, die nicht auf dem Server sind, über ihre Kennungen.
 - **Mit `[mitglied]`** zeigt er die Gruppe dieses Kontos oder das Konto allein, wenn es mit keinem anderen verknüpft ist. Jedes Konto erscheint mit seinem Status (auf dem Server gebannt, auf dem Server, nicht auf dem Server, in Quarantäne), das Hauptkonto zuerst.
 - **Mit `[mitglied]` und `[anderes]`** verknüpft er die beiden Konten direkt als dieselbe Person.

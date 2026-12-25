@@ -44,6 +44,8 @@ En sanksjon gjelder **aldri** kontoer som modererer serveren (administrasjon, se
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Uten valg** viser kommandoen listen over gruppene med koblede kontoer på serveren. Knappen «**Koble kontoer**» der kobler to medlemmer på serveren, eller to kontoer som ikke er der, via ID-ene deres.
 - **Med `[user]`** viser den gruppen til kontoen, eller bare kontoen hvis den ikke er koblet til noen andre. Hver konto vises med status (utestengt fra serveren, på serveren, ikke på serveren, i karantene), med hovedkontoen øverst.
 - **Med `[user]` og `[other]`** kobler den de to kontoene direkte, erklært som samme person.

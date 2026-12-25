@@ -4,7 +4,11 @@ sidebar_label: Logs du serveur
 description: "Sachez qui a supprimé un message, créé un salon ou changé un rôle sur votre serveur Discord : les logs de RaidProtect notent chaque action et son auteur."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Un message a disparu, un salon a changé de nom, un membre a perdu son rôle : qui a fait ça ? Les **logs du serveur** de RaidProtect gardent une trace de ce qui se passe sur votre serveur Discord : qui a créé un salon, changé un rôle, supprimé un message ou déconnecté un membre d'un vocal. Chaque log commence par son auteur (« @modo a créé le salon #général. ») et montre l'avant et l'après d'une modification.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Choisissez le format dans “**Format des logs**”, en haut de l'écran des log
 | **Défaut** | L'heure, l'icône, les mentions avec leur nom, puis le détail. |
 | **Encadré** | Un encart coloré par log, avec son titre et le détail. |
 | **Compact** <PremiumTag /> | Une ligne par log : l'heure, l'icône et les mentions. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Un serveur qui perd le Premium repasse au format Défaut. Son choix est gardé pour son retour.
 

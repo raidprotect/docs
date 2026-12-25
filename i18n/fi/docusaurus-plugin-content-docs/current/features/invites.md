@@ -4,6 +4,8 @@ sidebar_label: Kutsut
 description: "Katso, kuka kutsuu väkeä Discord-palvelimellesi, luo räätälöityjä kutsuja ja pysy 1 000 kutsun rajan alla komennolla /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Discord-palvelimella voi olla enintään **1 000 kutsua**: kun raja täyttyy, kukaan ei voi luoda uusia, ei jäsenesi eikä kumppanisi. RaidProtectin komento `/invites` näyttää, missä tilassa palvelimesi on, kuka kutsuja luo ja mitkä niistä ovat oikeasti käytössä. Se luo myös kutsuja asetuksilla, joita Discord ei omassa käyttöliittymässään tarjoa.
 
 <InBrief>
@@ -20,6 +22,8 @@ Vastaus näkyy vain sinulle, eikä siinä mainita ketään. Myös RaidProtect ta
 ## <BotIcon name="Activity" />Kutsujen tilastot {#stats}
 
 ”**Palvelimen kutsut**”-paneeli näyttää palvelimen kutsujen määrän suhteessa 1 000:een. Kun palvelin lähestyy rajaa tai on saavuttanut sen, huomautus ilmoittaa asiasta ja muistuttaa poistamaan tarpeettomat kutsut kohdassa Palvelimen asetukset > Kutsut.
+
+<Settings start="invites" />
 
 Sen alla ”**Tilastot**”-osio erittelee:
 

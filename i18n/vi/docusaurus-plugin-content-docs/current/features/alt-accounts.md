@@ -44,6 +44,8 @@ Hình phạt **không bao giờ** lan sang các tài khoản đang kiểm duyệ
 
 <Command name="/alt [thanhvien] [khac]" />
 
+<Settings start="alt:panel" />
+
 - **Không có tùy chọn**, lệnh hiển thị danh sách các nhóm tài khoản liên kết của máy chủ. Nút “**Liên kết hai tài khoản**” ở đó liên kết hai thành viên của máy chủ, hoặc hai tài khoản không có mặt bằng ID của chúng.
 - **Với `[thanhvien]`**, lệnh hiển thị nhóm của tài khoản đó, hoặc riêng tài khoản đó nếu chưa liên kết với tài khoản nào. Mỗi tài khoản hiện kèm trạng thái (bị cấm khỏi máy chủ, trong máy chủ, không trong máy chủ, bị cách ly), tài khoản chính đứng đầu.
 - **Với `[thanhvien]` và `[khac]`**, lệnh liên kết thẳng hai tài khoản, được khai báo là cùng một người.

@@ -6,9 +6,7 @@ description: "Hitta alla sanktioner på din Discord-server: vem, när och varfö
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> tillfälligt dold: mockupen behöver förbättras */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Inställningen är aktiverad som standard. Klicka på ”**Ändra**” och avmar
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: alla sanktioner för en användare. Om kontot ingår i en grupp av [dubbelkonton](./alt-accounts.md) visas även de länkade kontonas sanktioner.
 - `[moderator]`: alla sanktioner som en moderator har gett.
 - `[type]`: sanktionstypen (Ban, Hävd ban, Kick, Jail, Hävd jail, Karantän, Timeout, Hävd timeout, Mute, Unmute, Varning, Tillbaka till captchan).
@@ -67,8 +67,6 @@ Inställningen är aktiverad som standard. Klicka på ”**Ändra**” och avmar
 - `[moderator_type]`: vem som sanktionerade (Mänskliga åtgärder, Automatiska åtgärder, RaidProtects åtgärder, Discords åtgärder, Antispam, Utgång, Antibedrägeri, HoneyPot, Eskalering, Discord Automod, Discord Expiration).
 - `[public]`: [publicera resultaten i kanalen](#public) i stället för att behålla dem för dig själv.
 
-![Skärmbild av sökning efter sanktioner](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Se en sanktion {#info}
 
 `/sanctions info` visar alla detaljer om en sanktion.
@@ -77,7 +75,7 @@ Inställningen är aktiverad som standard. Klicka på ”**Ändra**” och avmar
 
 Ersätt `(id)` med sanktionens id. Lägg till `[public]` för att [publicera kortet i kanalen](#public).
 
-![Skärmbild av information om en sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Menyn ”...” bredvid kortets rubrik samlar ”**Ändra**”, ”**Gör om till jail**” (för en pågående ban) och ”**Radera**”, beroende på dina behörigheter. När bara en åtgärd är möjlig förblir den en vanlig knapp.
 

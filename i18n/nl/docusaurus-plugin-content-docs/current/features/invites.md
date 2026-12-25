@@ -4,6 +4,8 @@ sidebar_label: Uitnodigingen
 description: "Zie wie uitnodigt op je Discord-server, maak uitnodigingen op maat en blijf onder de limiet van 1.000 met het commando /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Een Discord-server kan niet meer dan **1.000 uitnodigingen** hebben: zodra dat aantal is bereikt, kan niemand er nog maken, noch je leden noch je partners. Het commando `/invites` van RaidProtect laat zien hoe ver je server is, wie de uitnodigingen maakt en welke echt worden gebruikt. Het maakt ook uitnodigingen met instellingen die Discord niet in zijn interface aanbiedt.
 
 <InBrief>
@@ -20,6 +22,8 @@ Alleen jij ziet het antwoord en niemand wordt erin vermeld. RaidProtect heeft oo
 ## <BotIcon name="Activity" />Statistieken van uitnodigingen {#stats}
 
 Het paneel “**Uitnodigingen van de server**” toont het aantal uitnodigingen van de server op 1.000. Als de server de limiet nadert of heeft bereikt, meldt een blok dat en herinnert het eraan overbodige uitnodigingen te verwijderen in Serverinstellingen > Uitnodigingen.
+
+<Settings start="invites" />
 
 Daaronder specificeert de sectie “**Statistieken**”:
 

@@ -44,6 +44,8 @@ Una sanzione non si estende **mai** agli account che moderano il server (amminis
 
 <Command name="/alt [membro] [altro]" />
 
+<Settings start="alt:panel" />
+
 - **Senza opzioni**, il comando mostra l'elenco dei gruppi di account collegati del server. Il pulsante “**Collega account**” collega due membri del server, oppure due account assenti tramite i loro ID.
 - **Con `[membro]`**, mostra il gruppo di quell'account, o l'account da solo se non è collegato a nessun altro. Ogni account compare con il suo stato (bannato dal server, sul server, non sul server, in quarantena), con l'account principale in testa.
 - **Con `[membro]` e `[altro]`**, collega direttamente i due account, dichiarati come la stessa persona.

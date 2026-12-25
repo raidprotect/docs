@@ -35,7 +35,7 @@ De assistent loodst je door elk onderdeel. Er wordt niets aangemaakt of gewijzig
 
 ### De assistent volgen {#recommended}
 
-{/* <Settings start="setup" /> : verouderd sinds 3.6.0 (toont de oude lijst met modules, vervangen door de assistent) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Voer het commando `/setup` uit. Als RaidProtect machtigingen mist, of als rollen boven die van RaidProtect staan, meldt de assistent het. Zodra een knop “**Opnieuw controleren**” verschijnt, los het op en klik erop.
 2. Loop de onderdelen **Algemeen**, **Nieuwe leden**, **Bescherming** en **Moderatie** door met “**Volgende**”. Vink in elk onderdeel de gewenste beveiliging aan. Om alles op één scherm te zien, klik je op “**Compacte weergave**”.

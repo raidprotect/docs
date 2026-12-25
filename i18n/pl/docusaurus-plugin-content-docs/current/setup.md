@@ -35,7 +35,7 @@ Kreator prowadzi Cię sekcja po sekcji. Nic nie jest tworzone ani zmieniane prze
 
 ### Kroki kreatora {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Wpisz komendę `/setup`. Jeśli RaidProtect brakuje uprawnień albo role są umieszczone nad jego rolą, kreator Cię o tym poinformuje. Gdy pojawi się przycisk „**Sprawdź ponownie**”, napraw problem i kliknij go.
 2. Przejdź przez sekcje **Ogólne**, **Dołączenia**, **Ochrona** i **Moderacja** przyciskiem „**Dalej**”. W każdej zaznacz wybrane zabezpieczenia. Aby zobaczyć wszystko na jednym ekranie, kliknij „**Widok skrócony**”.

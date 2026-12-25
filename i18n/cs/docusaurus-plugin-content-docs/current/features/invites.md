@@ -4,6 +4,8 @@ sidebar_label: Pozvánky
 description: "Zjistěte, kdo zve na váš Discord server, vytvářejte pozvánky na míru a zůstaňte pod limitem 1 000 příkazem /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Discord server nemůže mít víc než **1 000 pozvánek**: když se tento počet dosáhne, už žádnou nevytvoří nikdo, ani vaši členové, ani partneři. Příkaz `/invites` RaidProtectu ukáže, jak na tom váš server je, kdo pozvánky vytváří a které se skutečně používají. Vytváří také pozvánky s nastavením, které Discord ve svém rozhraní nenabízí.
 
 <InBrief>
@@ -20,6 +22,8 @@ Odpověď vidíte jen vy a nikdo v ní není zmíněn. RaidProtect také potřeb
 ## <BotIcon name="Activity" />Statistiky pozvánek {#stats}
 
 Panel „**Pozvánky serveru**“ zobrazuje počet pozvánek serveru z 1 000. Když se server blíží limitu nebo ho dosáhl, upozorní na to rámeček s připomenutím, že nepotřebné pozvánky je třeba smazat v Nastavení serveru > Pozvánky.
+
+<Settings start="invites" />
 
 Pod ním oddíl „**Statistiky**“ rozebírá:
 

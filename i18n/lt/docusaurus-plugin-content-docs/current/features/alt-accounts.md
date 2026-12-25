@@ -44,6 +44,8 @@ Sankcija **niekada** netaikoma paskyroms, moderuojančioms serverį (administrav
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Be parinkčių** komanda parodo serverio susietų paskyrų grupių sąrašą. Mygtukas „**Susieti paskyras**“ ten susieja du serverio narius arba dvi paskyras, kurių serveryje nėra, pagal jų ID.
 - **Su `[user]`** ji parodo tos paskyros grupę arba tik tą paskyrą, jei ji su niekuo nesusieta. Kiekviena paskyra rodoma su savo būsena (užblokuota serveryje, serveryje, ne serveryje, karantine), pagrindinė paskyra pirma.
 - **Su `[user]` ir `[other]`** ji tiesiogiai susieja abi paskyras kaip tą patį žmogų.

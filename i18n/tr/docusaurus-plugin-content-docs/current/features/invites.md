@@ -4,6 +4,8 @@ sidebar_label: Davetler
 description: "Sunucunuza kimin davet ettiğini görün, özel davetler oluşturun ve /invites komutuyla 1.000 davet sınırının altında kalın."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Bir Discord sunucusu **1.000'den fazla davete** sahip olamaz: bu sayıya ulaşıldığında ne üyeleriniz ne de ortaklarınız yeni davet oluşturabilir. RaidProtect'in `/invites` komutu sunucunuzun durumunu, davetleri kimin oluşturduğunu ve hangilerinin gerçekten kullanıldığını gösterir. Ayrıca Discord'un arayüzünde bulunmayan ayarlarla davet oluşturur.
 
 <InBrief>
@@ -20,6 +22,8 @@ Yanıtı yalnızca siz görürsünüz ve kimse etiketlenmez. RaidProtect'in de d
 ## <BotIcon name="Activity" />Davet istatistikleri {#stats}
 
 “**Sunucu davetleri**” paneli, sunucunun davet sayısını 1.000 üzerinden gösterir. Sunucu sınıra yaklaştığında veya ulaştığında bir uyarı kutusu bunu belirtir ve gereksiz davetleri Sunucu Ayarları > Davetler bölümünden silmenizi hatırlatır.
+
+<Settings start="invites" />
 
 Altındaki “**İstatistikler**” bölümü şunları ayrıntılandırır:
 

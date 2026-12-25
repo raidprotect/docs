@@ -35,7 +35,7 @@ Sihirbaz sizi bölüm bölüm yönlendirir. Son özete kadar hiçbir şey oluşt
 
 ### Sihirbazı izleyin {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />`/setup` komutunu çalıştırın. RaidProtect'in izinleri eksikse ya da bazı roller onunkinin üstündeyse sihirbaz bunu bildirir. “**Yeniden kontrol et**” düğmesi görünürse sorunu düzeltin ve ona tıklayın.
 2. “**İleri**” ile **Genel**, **Katılımlar**, **Koruma** ve **Moderasyon** bölümlerine göz atın. Her birinde istediğiniz korumaları işaretleyin. Hepsini tek ekranda görmek için “**Kısa görünüm**”e tıklayın.

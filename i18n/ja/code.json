@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "送信"
   },
-  "mockup.sanctions.title": {
-    "message": "処罰"
-  },
-  "mockup.sanctions.user": {
-    "message": "ユーザー："
-  },
-  "mockup.sanctions.row": {
-    "message": "2 時間前にタイムアウト。明日 18:42 まで（`1d`）。"
-  },
-  "mockup.sanctions.reason": {
-    "message": "#general での繰り返しの宣伝"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "モデレーター："
-  },
   "mockup.settingsMenus.back": {
     "message": "戻る"
   },
@@ -6123,20 +6108,8 @@
     "message": "保存",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "選択メニューから、有効化または再インストールしたい機能を選んでください。その後、有効になった機能と、ボットがサーバーに加える変更の概要をお送りします。（機能を無効にするには `/settings` を使用してください）",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "インストールするモジュールを選択",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "有効化",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "選択した機能と設定の概要：",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "通報",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "ハニーポットのチャンネル",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect の初期設定が完了しました！",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "インストール後の設定は `/settings` コマンドで管理できます。`設定` ボタンをクリックして、コマンドを実行することもできます。",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "シンプル PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "メッセージコマンド",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "プレフィックスコマンドを有効にします。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "オート RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "10 秒間に参加するメンバーの最大数。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "キャプチャ",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "キャプチャでレイドをブロックします。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "アカウントの最低作成日数",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "サーバーに参加するために必要なアカウントの最低経過日数。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "スパム対策",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "スパム、リンク、メンション、セルフボットからの保護。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "通報",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "不審な行動をモデレーションチームに通報できるようにします。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "タグロール",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "サーバータグを付けているメンバーにロールを付与します",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "DM の遮断",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "DM を閉じて詐欺を防ぎます",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "ハニーポット",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "書き込んだメンバーを処罰するトラップチャンネル",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "{user.mention} さん、**{server.name}** へようこそ！ 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "メッセージコマンド"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "オート RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "キャプチャ"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "アカウントの最低作成日数"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "ようこそメッセージ"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "スパム対策"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "他のサーバー"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "ハニーポット"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "DM の遮断"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "通報"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "タグロール"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "スラッシュコマンドに加えて、メッセージコマンド（`?ban`、`?warn`…）を使えるようにします。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "一度に大量のアカウントが参加すると、サーバーをレイドモードに切り替えます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "新規メンバーは、サーバーが見えるようになる前に人間であることを証明します。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "作成から日が浅い Discord アカウントを遠ざけます。レイド用に作られたものが多いためです。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "新規メンバーを、選んだチャンネルへのメッセージで迎えます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "メッセージ、メンション、リンク、画像のスパムを処罰します。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "招待リンクや他サーバーへの言及を削除します。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "トラップチャンネル：自動化されたアカウントだけが書き込み、処罰されます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "メンバー間の DM を遮断します。DM は詐欺に最もよく使われる経路だからです。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "メンバーがメッセージやメンバーをチームに通報できます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "サーバータグを付けているメンバーにロールを付与します。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "すべてのサーバーにおすすめ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "おすすめ：公開サーバー（招待なしで参加できます）"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "任意"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "おすすめ：メンバー {count} 人のサーバー"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "おすすめ：メンバー1,000人以上のコミュニティサーバー"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "全般"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "まずサーバーの言語とコマンドから始めます。概要を確認するまで何もインストールされません。いつでも前の画面に戻れます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "参加時"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "最初の防壁です。誰が参加できるか、どのペースで参加するか、アクセス権を得る前の新規メンバーに何が見えるかを決めます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "保護"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "サーバーを日常的に見張る機能です：スパム、他サーバーの宣伝、乗っ取られたアカウント、DM。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "モデレーション"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "チームのためのツールです：メンバーからの通報、RaidProtect の動作ログ、自動ロール。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} 人のメンバー"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "公開サーバー"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "コミュニティ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**：{text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "保護機能を選択"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "ようこそメッセージのチャンネル"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "チャンネルを選択"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "常に有効で、インストールは不要です。危険度は {command} で変更でき、チーム向けのパネルも設置されます。"
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "予防スローモード"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "プレミアム限定です。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "ログチャンネル"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "インストール時に作成され、RaidProtect の動作がすべてここに記録されます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "ステップ {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "選択中の言語"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtect の公開メッセージ（ようこそ、キャプチャ、ログ）はこの言語になります。すぐに反映されます。"
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "サーバーの言語に合わせる"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "インストール対象"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "続行"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "次へ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "コンパクト表示"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "セットアップ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect がこのサーバーに合った保護機能を用意しました。チェックを付け外ししてから続行してください。確認するまで何も作成されません。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "ガイド付き表示"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "認証"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "チャンネル {channel}、管理者とあなたのみ閲覧できます"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "ロール {role}、認証が済むまで新規メンバーに付与されます"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "未認証"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "チャンネル {channel}、新規メンバーが認証を行う場所です"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "トラップチャンネル：書き込んだ人は処罰されます"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "ロール {role}、サーバータグを付けているメンバーに付与されます"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "タグ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "未認証の新規メンバーから {categories} 個のカテゴリーと {count} 個のチャンネルを非表示"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "メッセージの言語：{lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "プレフィックス `{prefix}` のメッセージコマンド"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "アンチレイド：10秒間に {count} 人が参加するとレイドモードに移行"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "アカウントの最低作成日数：{duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "{channel} にようこそメッセージ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "スパム対策を有効化"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod：他サーバーへの招待を削除"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "メンバー間の DM を遮断"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "通報を有効化"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "概要"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "RaidProtect がこのサーバーで行う内容です。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "作成"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "変更"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "設定"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "インストール"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "完了しました！"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "サーバーは保護されています。さらに進めるために、下の監査で改善できる点を確認できます。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "キャプチャをテスト"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "ようこそメッセージを編集"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "すべての設定"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "サーバーのセキュリティ"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "総合スコア"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "良好"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**優先して改善すべき点**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "モデレーションの二要素認証（2FA）"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "デフォルトの通知設定"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "監査をすべて表示"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "サーバーに参加中"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "サーバーでBAN済み"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "サーバーに不在"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· 主アカウント"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user} の連携アカウント"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "主アカウント"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "グループから外す"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "戻る"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "グループのアカウント数：{count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "メンバーを連携"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "このサーバーの連携アカウント（{count} グループ）"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "管理"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "2つのアカウントを連携"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} サーバーの招待"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "招待を作成"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "招待：**{count} / {max}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discordではサーバーごとに招待を {max} 件までしか作成できません。上限に達すると、誰も新しい招待を作成できなくなります。"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} 統計"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**有効期限**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} が無期限"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "無期限 **{permanent}** 件 · 期限あり **{expiring}** 件"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "24時間以内に期限切れ：**{count}** 件"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**使用状況**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} が使用済み"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "合計 **{uses}** 回使用 · 未使用 **{unused}** 件"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **使用回数の多い招待**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** 回使用 · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** 回使用 · カスタムURL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **作成数の多いメンバー** · 招待した人数順"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **作成数の多いメンバー** · 作成した招待数順"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** 人を招待（{count} 件）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** 件（{uses} 人を招待）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "招待した人数順"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "招待数順"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**過去 {days} 日間の作成数** · {count} 件"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} から {to} まで · ピークは {peak}（{count}）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "有効な招待と削除済みの招待：Discordの監査ログが全期間をカバーしています。"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "タイムアウトされました"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "ソフトBANされました"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "メンションのスパム"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "警告されました"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {createdAt} に {expireAt} まで{verb} (`{duration}`)。"
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {createdAt} に{verb}。"
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "公開する"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "処罰"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "ユーザー"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "サーバー内のメンバー"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "フィルターを適用"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "処罰"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "有効"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "タイムアウト"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "ソフトBAN"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "警告"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "処罰 `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "編集"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "削除"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "ユーザー："
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "モデレーター："
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "メンバー情報"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "メッセージを削除"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} が {r1} で {target} のメッセージを削除しました。"
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "送信日時"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "前後を見る"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "メッセージを編集"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} が {r1} で自分のメッセージを編集しました。"
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "変更前"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "変更後"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "メッセージを見る"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "ロールを追加"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} が {target} に {related} を追加しました。"
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "雑談チャンネルでの繰り返しの宣伝"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "他のメンバーへの侮辱"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "イベント"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "私のサーバーに参加してね、Nitro を配ってるよ！"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "大会の開始は ~~20時~~ **__21時__** です。ぜひ来てね！"
   }
 }

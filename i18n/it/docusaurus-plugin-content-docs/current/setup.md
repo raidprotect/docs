@@ -35,7 +35,7 @@ L'assistente ti guida sezione per sezione. Non viene creato né modificato nulla
 
 ### Seguire l'assistente {#recommended}
 
-{/* <Settings start="setup" /> : obsoleto dalla 3.6.0 (mostra il vecchio elenco di moduli, sostituito dall'assistente) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Esegui il comando `/setup`. Se mancano dei permessi a RaidProtect, o se dei ruoli sono posizionati sopra il suo, l'assistente te lo segnala. Quando compare il pulsante “**Verifica di nuovo**”, correggi e poi cliccaci.
 2. Scorri le sezioni **Generale**, **Arrivi**, **Protezione** e **Moderazione** con “**Avanti**”. In ciascuna, spunta le protezioni volute. Per vedere tutto in una sola schermata, clicca su “**Vista condensata**”.

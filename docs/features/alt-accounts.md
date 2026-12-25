@@ -44,6 +44,8 @@ Une sanction ne s'étend **jamais** aux comptes qui modèrent le serveur (admini
 
 <Command name="/alt [membre] [autre]" />
 
+<Settings start="alt:panel" />
+
 - **Sans option**, la commande affiche la liste des groupes de comptes liés du serveur. Le bouton “**Lier des comptes**” y lie deux membres du serveur, ou deux comptes absents par leurs identifiants.
 - **Avec `[membre]`**, elle affiche le groupe de ce compte, ou ce compte seul s'il n'est lié à aucun autre. Chaque compte y apparaît avec son état (banni du serveur, sur le serveur, pas sur le serveur, en quarantaine), le compte principal en tête.
 - **Avec `[membre]` et `[autre]`**, elle lie directement les deux comptes, déclarés comme la même personne.

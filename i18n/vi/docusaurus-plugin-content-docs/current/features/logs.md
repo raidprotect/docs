@@ -4,7 +4,11 @@ sidebar_label: Nhật ký máy chủ
 description: "Biết ai đã xóa tin nhắn, tạo kênh hay đổi vai trò trên máy chủ Discord của bạn: nhật ký RaidProtect ghi lại mọi hành động và người thực hiện."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Một tin nhắn biến mất, một kênh đổi tên, một thành viên mất vai trò: ai đã làm vậy? **Nhật ký máy chủ** của RaidProtect lưu lại những gì xảy ra trên máy chủ Discord của bạn: ai tạo kênh, đổi vai trò, xóa tin nhắn hay ngắt kết nối một thành viên khỏi kênh thoại. Mỗi nhật ký mở đầu bằng người thực hiện (« @mod đã tạo kênh #chung. ») và cho thấy trạng thái trước và sau của một thay đổi.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Chọn định dạng trong “**Định dạng nhật ký**”, ở đầu màn
 | **Mặc định** | Giờ, biểu tượng, các lượt nhắc kèm tên, rồi đến chi tiết. |
 | **Khung** | Một khung màu cho mỗi nhật ký, với tiêu đề và chi tiết. |
 | **Gọn** <PremiumTag /> | Một dòng cho mỗi nhật ký: giờ, biểu tượng và các lượt nhắc. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Một máy chủ mất Premium sẽ quay về định dạng Mặc định. Lựa chọn của nó được giữ lại cho lần quay lại.
 

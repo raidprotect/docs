@@ -6,10 +6,6 @@ description: "Retrouvez toutes les sanctions de votre serveur Discord : qui, qua
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
-
-{/* <SanctionsMockup /> masqué temporairement : mockup à améliorer */}
-
 import Icon from "@site/src/components/Icon";
 
 Un membre a-t-il déjà été averti ? Par qui, et pour quelle raison ? L'**historique des sanctions** de RaidProtect garde la trace de toutes les [sanctions](/learn/discord-sanctions) appliquées sur votre serveur Discord. Votre équipe de modération peut consulter le casier d'un membre, corriger une sanction, et laisser l'[escalade](#escalation) sanctionner plus lourdement les récidives.
@@ -58,6 +54,8 @@ Ce réglage est activé par défaut. Pour le couper, cliquez sur “**Modifier**
 
 <Command name="/sanctions search [utilisateur] [modérateur] [type] [raison] [date] [statut] [type_modérateur] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[utilisateur]` : toutes les sanctions d'un utilisateur. Si ce compte fait partie d'un groupe de [doubles comptes](./alt-accounts.md), les sanctions des comptes liés apparaissent aussi.
 - `[modérateur]` : toutes les sanctions appliquées par un modérateur.
 - `[type]` : le type de sanction (Bannissement, Débannissement, Expulsion, Emprisonnement, Libération, Quarantaine, Timeout, Untimeout, Mute, Unmute, Avertissement, Renvoi au captcha).
@@ -67,8 +65,6 @@ Ce réglage est activé par défaut. Pour le couper, cliquez sur “**Modifier**
 - `[type_modérateur]` : qui a sanctionné (Actions humaines, Actions Automatisées, Actions de RaidProtect, Actions de Discord, Antispam, Expiration, Antiscam, HoneyPot, Escalade, Discord Automod, Discord Expiration).
 - `[public]` : [publier les résultats dans le salon](#public) au lieu de les garder pour vous.
 
-![Capture d'écran recherche des sanctions](../assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Consulter une sanction {#info}
 
 `/sanctions info` affiche tous les détails d'une sanction.
@@ -77,7 +73,7 @@ Ce réglage est activé par défaut. Pour le couper, cliquez sur “**Modifier**
 
 Remplacez `(id)` par l'identifiant de la sanction. Ajoutez `[public]` pour [publier la fiche dans le salon](#public).
 
-![Capture d'écran information d'une sanction](../assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Le menu « ... » à côté du titre de la fiche regroupe “**Modifier**”, “**Transformer en jail**” (pour un ban en cours) et “**Supprimer**”, selon vos permissions. Quand une seule action est possible, elle reste un simple bouton.
 

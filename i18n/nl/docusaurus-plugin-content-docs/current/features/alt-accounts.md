@@ -44,6 +44,8 @@ Een sanctie geldt **nooit** voor accounts die de server modereren (beheer, serve
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Zonder optie** toont het commando de lijst van de groepen gekoppelde accounts van de server. Met de knop “**Accounts koppelen**” koppel je daar twee leden van de server, of twee accounts die er niet zijn via hun ID's.
 - **Met `[user]`** toont het de groep van dat account, of alleen dat account als het aan geen ander is gekoppeld. Elk account staat er met zijn status (verbannen van de server, op de server, niet op de server, in quarantaine), het hoofdaccount bovenaan.
 - **Met `[user]` en `[other]`** koppelt het direct de twee accounts, aangegeven als dezelfde persoon.

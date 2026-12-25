@@ -6,9 +6,7 @@ description: "Finn alle sanksjonene på Discord-serveren din: hvem, når, hvorfo
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> skjult midlertidig: mockupen må forbedres */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Denne innstillingen er slått på som standard. For å slå den av klikker du p�
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: alle sanksjonene til en bruker. Hvis kontoen er en del av en gruppe med [dobbeltkontoer](./alt-accounts.md), vises sanksjonene til de koblede kontoene også.
 - `[moderator]`: alle sanksjonene gitt av en moderator.
 - `[type]`: typen sanksjon (Utestengelse, Opphevet utestengelse, Utkastelse, Jail, Løslatelse, Karantene, Timeout, Opphevet timeout, Mute, Opphevet mute, Advarsel, Sendt tilbake til captcha).
@@ -67,8 +67,6 @@ Denne innstillingen er slått på som standard. For å slå den av klikker du p�
 - `[moderator_type]`: hvem som sanksjonerte (Menneskelige handlinger, Automatiserte handlinger, Handlinger fra RaidProtect, Handlinger fra Discord, Antispam, Utløp, Antiscam, HoneyPot, Eskalering, Discord Automod, Discord Expiration).
 - `[public]`: [publiser resultatene i kanalen](#public) i stedet for å beholde dem for deg selv.
 
-![Skjermbilde av søk etter sanksjoner](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Se en sanksjon {#info}
 
 `/sanctions info` viser alle detaljene i en sanksjon.
@@ -77,7 +75,7 @@ Denne innstillingen er slått på som standard. For å slå den av klikker du p�
 
 Bytt ut `(id)` med ID-en til sanksjonen. Legg til `[public]` for å [publisere kortet i kanalen](#public).
 
-![Skjermbilde av informasjon om en sanksjon](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 «...»-menyen ved siden av tittelen på kortet inneholder «**Rediger**», «**Gjør om til jail**» (for en pågående utestengelse) og «**Slett**», avhengig av tillatelsene dine. Når bare én handling er mulig, forblir den en enkel knapp.
 

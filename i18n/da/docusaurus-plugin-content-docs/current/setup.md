@@ -35,7 +35,7 @@ Guiden fører dig igennem sektion for sektion. Intet oprettes eller ændres før
 
 ### Følg guiden {#recommended}
 
-{/* <Settings start="setup" /> : forældet siden 3.6.0 (viser den gamle modulliste, erstattet af guiden) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Kør kommandoen `/setup`. Hvis RaidProtect mangler tilladelser, eller hvis roller står over dens egen, giver guiden besked. Når knappen »**Tjek igen**« vises, så ret det og klik på den.
 2. Gå gennem sektionerne **Generelt**, **Ankomster**, **Beskyttelse** og **Moderering** med »**Næste**«. Afkryds de ønskede beskyttelser i hver. For at se alt på én skærm skal du klikke på »**Kompakt visning**«.

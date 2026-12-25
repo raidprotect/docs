@@ -4,6 +4,8 @@ sidebar_label: Convites
 description: "Veja quem convida no seu servidor Discord, crie convites sob medida e fique abaixo do limite de 1.000 com o comando /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Um servidor Discord não pode ter mais de **1.000 convites**: ao atingir esse número, ninguém mais pode criar um, nem seus membros nem seus parceiros. O comando `/invites` do RaidProtect mostra em que ponto está seu servidor, quem cria os convites e quais deles realmente são usados. Ele também cria convites com ajustes que o Discord não oferece na sua interface.
 
 <InBrief>
@@ -20,6 +22,8 @@ Só você vê a resposta, e ninguém é mencionado nela. O RaidProtect também p
 ## <BotIcon name="Activity" />Estatísticas dos convites {#stats}
 
 O painel “**Convites do servidor**” exibe o número de convites do servidor de um total de 1.000. Quando o servidor se aproxima do limite, ou o atinge, um aviso indica isso e lembra de excluir os convites desnecessários em Configurações do servidor > Convites.
+
+<Settings start="invites" />
 
 Abaixo, a seção “**Estatísticas**” detalha:
 

@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "제출"
   },
-  "mockup.sanctions.title": {
-    "message": "제재"
-  },
-  "mockup.sanctions.user": {
-    "message": "사용자:"
-  },
-  "mockup.sanctions.row": {
-    "message": "타임아웃, 2시간 전부터 내일 오후 6:42까지 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "#일반에서 광고 반복"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "관리자:"
-  },
   "mockup.settingsMenus.back": {
     "message": "뒤로"
   },
@@ -6123,20 +6108,8 @@
     "message": "저장",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "선택 메뉴에서 원하는 기능을 활성화하거나 다시 설치하세요. 그러면 봇이 활성화된 기능과 서버에 적용할 변경 사항의 요약을 보내요. (기능을 비활성화하려면 `/settings`를 사용하세요)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "설치할 모듈 선택",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "활성화",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "선택한 기능과 설정 요약:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "신고",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "허니팟 채널",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect 설정이 완료됐어요!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "설치 후에는 `/settings` 명령어로 설정을 관리할 수 있어요. `Configuration` 버튼을 눌러 이 명령어를 실행해도 돼요.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "일반 PIN 4자리 이상",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "메시지 명령어",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "접두사 명령어를 활성화해요.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "자동 레이드 모드",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "10초 안에 입장할 수 있는 최대 멤버 수예요.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "캡차",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "캡차로 레이드를 막아요.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "계정 최소 나이",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "참가하기 위해 필요한 계정의 최소 나이예요.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "스팸 방지",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "스팸, 링크, 멘션, 셀프봇으로부터의 보호.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "신고",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "멤버가 의심스러운 활동을 운영진에게 신고할 수 있게 해요.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "태그 역할",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "서버 태그를 쓰는 멤버에게 역할 부여",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "DM 차단",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "DM을 닫아 사기 예방",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "허니팟",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "글을 쓰는 멤버를 제재하는 함정 채널",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "**{server.name}**에 오신 것을 환영해요, {user.mention}님! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "메시지 명령어"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "자동 레이드 모드"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "캡차"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "계정 최소 나이"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "환영 메시지"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "스팸 방지"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "다른 서버"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "허니팟"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "DM 차단"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "신고"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "태그 역할"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "슬래시 명령어에 더해 메시지 명령어(`?ban`, `?warn`…)를 사용해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "한꺼번에 너무 많은 계정이 들어오면 서버를 레이드 모드로 전환해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "신규 멤버가 서버를 보기 전에 사람임을 증명해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "레이드용으로 만든 경우가 많은 너무 새로운 Discord 계정을 막아요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "원하는 채널에서 신규 멤버를 메시지로 환영해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "메시지, 멘션, 링크, 이미지 스팸을 제재해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "초대 링크와 다른 서버 관련 언급을 삭제해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "함정 채널: 자동화된 계정만 여기에 글을 쓰고 제재돼요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "사기에 가장 많이 쓰이는 멤버 간 DM을 닫아요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "멤버가 메시지나 멤버를 운영진에게 신고해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "서버 태그를 다는 멤버에게 부여되는 역할이에요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "모든 서버에 권장"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "권장: 공개 서버, 초대 링크 없이 입장 가능"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "선택 사항"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "권장: 멤버 {count}명 규모의 서버"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "권장: 멤버 1,000명 이상의 커뮤니티 서버"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "일반"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "서버 언어와 명령어부터 시작해요. 요약 전에는 아무것도 설치되지 않으니 언제든 돌아갈 수 있어요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "입장"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "첫 번째 방어선이에요. 누가, 어떤 속도로 들어오는지, 서버에 접근하기 전에 신규 멤버가 무엇을 보는지 설정해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "보호"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "서버를 일상적으로 지켜보는 기능이에요: 스팸, 다른 서버 홍보, 탈취된 계정, DM."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "관리"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "운영진을 위한 도구예요: 멤버 신고, RaidProtect가 한 일의 기록, 자동 역할."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "멤버 {count}명"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "공개 서버"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "커뮤니티"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "보호 기능 선택"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "환영 메시지 채널"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "채널 선택"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "설치 없이 항상 켜져 있어요. 위험 수준은 {command}로 바꾸고, 이 명령어는 운영진용 패널도 게시해요."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "예방 슬로우 모드"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "프리미엄 전용이에요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "로그 채널"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "설치할 때 만들어져요. RaidProtect가 하는 모든 일을 여기에 보고해요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "{current}/{total}단계"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "선택한 언어"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtect의 공개 메시지(환영, 캡차, 로그)는 이 언어를 따라요. 바로 적용돼요."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "서버 언어 따르기"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "설치할 항목"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "계속"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "다음"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "간략히 보기"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "설치"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect가 이 서버에 맞는 보호 기능을 준비했어요. 체크하거나 체크를 해제한 뒤 계속하세요. 확인하기 전에는 아무것도 만들어지지 않아요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "안내 보기"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "인증"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "{channel} 채널, 관리자와 회원님에게만 보여요"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "{role} 역할, 인증 전까지 신규 멤버에게 부여돼요"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "미인증"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "{channel} 채널, 신규 멤버가 인증하는 곳이에요"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "함정 채널: 여기에 글을 쓰면 제재돼요"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "{role} 역할, 서버 태그를 다는 멤버에게 부여돼요"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "태그"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "미인증 신규 멤버에게 카테고리 {categories}개와 채널 {count}개 숨김"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "메시지 언어: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "접두사 `{prefix}`로 메시지 명령어 사용"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "레이드 방어: 10초 안에 {count}명이 입장하면 레이드 모드"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "계정 최소 나이: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "{channel} 채널에 환영 메시지"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "스팸 방지 활성화"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: 다른 서버로 가는 초대 링크를 삭제해요"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "멤버 간 DM 닫힘"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "신고 활성화"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "요약"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "RaidProtect가 이 서버에서 할 일이에요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "생성"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "변경"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "설정"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "설치"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "잘했어요!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "서버가 보호되고 있어요. 더 나아가려면 아래 보안 점검에서 개선할 수 있는 부분을 확인하세요."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "캡차 테스트"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "환영 메시지 설정"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "모든 설정"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "서버 보안"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "종합 점수"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "좋음"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**우선 개선할 사항**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "관리용 2단계 인증 (2FA)"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "기본 알림 설정"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "전체 점검 보기"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "서버에 있음"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "서버에서 차단됨"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "서버에 없음"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· 주 계정"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user}님과 연결된 계정"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "주 계정으로 지정"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "그룹에서 제외"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "뒤로"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "그룹의 계정: {count}개"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "멤버 연결"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "이 서버의 연결된 계정 (그룹 {count}개)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "관리"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "계정 연결"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} 서버 초대 링크"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "초대 링크 만들기"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "초대 링크 **{count}** / {max}개"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord는 서버당 초대 링크를 최대 {max}개까지만 허용해요. 이 수에 도달하면 아무도 새로 만들 수 없어요."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} 통계"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**만료**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} 만료 없음"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}**개 만료 없음 · **{expiring}**개 만료 있음"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "24시간 안에 만료되는 초대 링크 **{count}**개"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**사용 횟수**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} 사용됨"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "총 **{uses}**회 사용 · 한 번도 사용되지 않은 초대 링크 **{unused}**개"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **가장 많이 사용됨**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}**회 사용 · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}**회 사용 · 커스텀 URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **상위 생성자** · 초대한 인원순"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **상위 생성자** · 만든 초대 링크순"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}**명 초대 (초대 링크 {count}개)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · 초대 링크 **{count}**개 ({uses}명 초대)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "초대한 인원순"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "초대 링크순"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**최근 {days}일간 생성** · 초대 링크 {count}개"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} ~ {to} · 최다 {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "활성 및 삭제된 초대 링크: Discord 감사 로그가 전체 기간을 포함해요."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "타임아웃됨"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "소프트밴됨"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "멘션 스팸"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "경고받음"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt}, {expireAt}까지 (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "공개로 전환"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "제재"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "사용자"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "서버 멤버"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "필터 적용"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "제재"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "활성"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "타임아웃"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "소프트밴"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "경고"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "제재 `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "수정"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "삭제"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "사용자:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "관리자:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "멤버 정보"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "메시지 삭제"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor}님이 {r1}에서 {target}님의 메시지를 삭제했어요."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "전송"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "맥락 보기"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "메시지 수정"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target}님이 {r1}에서 메시지를 수정했어요."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "변경 전"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "변경 후"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "메시지 보기"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "역할 추가"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor}님이 {target}님에게 {related} 역할을 부여했어요."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "일반 채널에서 반복 광고"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "다른 멤버에 대한 모욕"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "이벤트"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "제 서버에 들어오세요, Nitro를 나눠 드려요!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "대회는 ~~20시~~ **__21시__** 에 시작해요. 꼭 오세요!"
   }
 }

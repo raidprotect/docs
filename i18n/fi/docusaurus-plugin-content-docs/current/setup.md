@@ -35,7 +35,7 @@ Ohjattu toiminto opastaa osio kerrallaan. Mitään ei luoda tai muuteta ennen lo
 
 ### Seuraa ohjattua toimintoa {#recommended}
 
-{/* <Settings start="setup" /> : vanhentunut versiosta 3.6.0 lähtien (näyttää vanhan moduuliluettelon, jonka ohjattu toiminto korvasi) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Käytä komentoa `/setup`. Jos RaidProtectilta puuttuu oikeuksia tai roolit ovat sen oman roolin yläpuolella, ohjattu toiminto ilmoittaa siitä. Kun ”**Tarkista uudelleen**”-painike tulee näkyviin, korjaa asia ja napsauta sitä.
 2. Käy läpi osiot **Yleiset**, **Saapujat**, **Suojaus** ja **Moderointi** painikkeella ”**Seuraava**”. Valitse kussakin haluamasi suojaukset. Jos haluat nähdä kaiken yhdellä näytöllä, napsauta ”**Tiivis näkymä**”.

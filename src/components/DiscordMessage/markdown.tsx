@@ -26,6 +26,14 @@ export function formatInlineMarkdown(text: string): ReactNode[] {
       remaining = remaining.slice(boldMatch[0].length);
       continue;
     }
+    // __souligné__ et ~~barré~~
+    const markMatch = remaining.match(/^(__|~~)(.+?)\1/);
+    if (markMatch) {
+      const Tag = markMatch[1] === "__" ? "u" : "s";
+      result.push(<Tag key={key++}>{formatInlineMarkdown(markMatch[2])}</Tag>);
+      remaining = remaining.slice(markMatch[0].length);
+      continue;
+    }
     // *italic*
     const italicMatch = remaining.match(/^\*(.+?)\*/);
     if (italicMatch) {
@@ -44,8 +52,8 @@ export function formatInlineMarkdown(text: string): ReactNode[] {
       remaining = remaining.slice(codeMatch[0].length);
       continue;
     }
-    // #channel mention
-    const channelMatch = remaining.match(/^#([\wÀ-ɏ-]+)/);
+    // #channel mention, ou #[nom] quand il n'est pas en alphabet latin
+    const channelMatch = remaining.match(/^#\[([^\]]+)\]/) ?? remaining.match(/^#([\wÀ-ɏ-]+)/);
     if (channelMatch) {
       result.push(<span key={key++} className={styles.mention}>#{channelMatch[1]}</span>);
       remaining = remaining.slice(channelMatch[0].length);
@@ -73,7 +81,7 @@ export function formatInlineMarkdown(text: string): ReactNode[] {
       continue;
     }
     // plain char
-    const nextSpecial = remaining.slice(1).search(/[*`#@!<]/);
+    const nextSpecial = remaining.slice(1).search(/[*`#@!<]|__|~~/);
     const chunk = nextSpecial === -1 ? remaining : remaining.slice(0, nextSpecial + 1);
     result.push(chunk);
     remaining = remaining.slice(chunk.length);

@@ -35,7 +35,7 @@ Guiden leder dig avsnitt för avsnitt. Ingenting skapas eller ändras före den 
 
 ### Följ guiden {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Kör kommandot `/setup`. Om RaidProtect saknar behörigheter, eller om roller ligger över dess egen, säger guiden till. När knappen ”**Kontrollera igen**” visas, åtgärda problemet och klicka på den.
 2. Gå igenom avsnitten **Allmänt**, **Ankomster**, **Skydd** och **Moderering** med ”**Nästa**”. Kryssa i de skydd du vill ha i varje avsnitt. Klicka på ”**Kompakt vy**” för att se allt på en skärm.

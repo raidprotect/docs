@@ -44,6 +44,8 @@ Kara **nigdy** nie obejmuje kont, które moderują serwer (administracja, zarzą
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Bez opcji** komenda wyświetla listę grup kont powiązanych na serwerze. Przycisk „**Powiąż konta**” łączy tam dwóch członków serwera albo dwa konta spoza serwera po identyfikatorach.
 - **Z `[user]`** wyświetla grupę tego konta albo samo to konto, jeśli nie jest powiązane z żadnym innym. Każde konto ma swój stan (zbanowane na serwerze, na serwerze, poza serwerem, w kwarantannie), a konto główne jest na początku.
 - **Z `[user]` i `[other]`** łączy bezpośrednio oba konta, uznane za tę samą osobę.

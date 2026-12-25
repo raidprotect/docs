@@ -6,9 +6,7 @@ description: "Ritrova tutte le sanzioni del tuo server Discord: chi, quando, per
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> nascosto temporaneamente: mockup da migliorare */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Questa impostazione è attiva per impostazione predefinita. Per disattivarla, cl
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: tutte le sanzioni di un utente. Se questo account fa parte di un gruppo di [doppi account](./alt-accounts.md), compaiono anche le sanzioni degli account collegati.
 - `[moderator]`: tutte le sanzioni applicate da un moderatore.
 - `[type]`: il tipo di sanzione (Bando, Sbando, Espulsione, Imprigionamento, Rilascio, Quarantena, Timeout, Untimeout, Mute, Unmute, Avvertimento, Rinvio al captcha).
@@ -67,8 +67,6 @@ Questa impostazione è attiva per impostazione predefinita. Per disattivarla, cl
 - `[moderator_type]`: chi ha sanzionato (Azioni umane, Azioni Automatizzate, Azioni di RaidProtect, Azioni di Discord, Antispam, Scadenza, Antiscam, HoneyPot, Escalation, Discord Automod, Discord Expiration).
 - `[public]`: [pubblicare i risultati nel canale](#public) invece di tenerli per te.
 
-![Screenshot della ricerca delle sanzioni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Consultare una sanzione {#info}
 
 `/sanctions info` mostra tutti i dettagli di una sanzione.
@@ -77,7 +75,7 @@ Questa impostazione è attiva per impostazione predefinita. Per disattivarla, cl
 
 Sostituisci `(id)` con l'ID della sanzione. Aggiungi `[public]` per [pubblicare la scheda nel canale](#public).
 
-![Screenshot delle informazioni di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Il menu “...” accanto al titolo della scheda raggruppa “**Modifica**”, “**Trasforma in jail**” (per un ban in corso) e “**Elimina**”, in base ai tuoi permessi. Quando è possibile una sola azione, resta un semplice pulsante.
 

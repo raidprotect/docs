@@ -35,7 +35,7 @@ Vedlys veda Jus skyrius po skyriaus. Iki galutinės suvestinės nieko nesukuriam
 
 ### Vedlio eiga {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Paleiskite komandą `/setup`. Jei RaidProtect trūksta leidimų arba virš jo rolės yra kitų rolių, vedlys Jus perspės. Kai rodomas mygtukas „**Patikrinti iš naujo**“, pataisykite ir spustelėkite jį.
 2. Mygtuku „**Toliau**“ peržiūrėkite skyrius **Bendra**, **Atvykimai**, **Apsauga** ir **Moderavimas**. Kiekviename pažymėkite norimas apsaugas. Kad viską matytumėte viename ekrane, spustelėkite „**Suglaustas vaizdas**“.

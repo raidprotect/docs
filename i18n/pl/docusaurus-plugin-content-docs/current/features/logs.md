@@ -4,7 +4,11 @@ sidebar_label: Logi serwera
 description: "Dowiedz się, kto usunął wiadomość, utworzył kanał albo zmienił rolę na Twoim serwerze Discord: logi RaidProtect zapisują każdą akcję i jej autora."
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Wiadomość zniknęła, kanał zmienił nazwę, członek stracił rolę: kto to zrobił? **Logi serwera** RaidProtect zapisują, co dzieje się na Twoim serwerze Discord: kto utworzył kanał, zmienił rolę, usunął wiadomość albo rozłączył członka z kanału głosowego. Każdy log zaczyna się od autora („@moderator utworzył kanał #ogólny.”) i pokazuje stan przed zmianą i po niej.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +65,10 @@ Wybierz format w „**Format logów**”, u góry ekranu logów serwera.
 | **Domyślny** | Godzina, ikona, wzmianki z nazwami, potem szczegóły. |
 | **Ramka** | Kolorowa ramka na każdy log, z tytułem i szczegółami. |
 | **Kompaktowy** <PremiumTag /> | Jedna linia na log: godzina, ikona i wzmianki. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Serwer, który traci Premium, wraca do formatu Domyślny. Jego wybór zostaje zachowany na wypadek powrotu.
 

@@ -35,7 +35,7 @@ Samo nekoliko postavki traži Discordov [način rada Zajednica](./guides/communi
 
 ### Praćenje čarobnjaka {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Pokrenite naredbu `/setup`. Ako RaidProtectu nedostaju dopuštenja ili su uloge iznad njegove, čarobnjak vas upozorava. Kad se prikaže gumb „**Provjeri ponovno**“, ispravite problem pa kliknite na njega.
 2. Prođite odjeljke **Općenito**, **Dolasci**, **Zaštita** i **Moderacija** gumbom „**Dalje**“. U svakom označite željene zaštite. Za prikaz svega na jednom zaslonu kliknite „**Sažeti prikaz**“.

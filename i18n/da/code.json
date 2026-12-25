@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Send"
   },
-  "mockup.sanctions.title": {
-    "message": "Sanktion"
-  },
-  "mockup.sanctions.user": {
-    "message": "Bruger:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout for 2 timer siden indtil i morgen 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Gentagen reklame i #generelt"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderator:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Tilbage"
   },
@@ -6123,20 +6108,8 @@
     "message": "Gem",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Aktivér eller geninstallér de ønskede funktioner via udvalgsmenuen. Botten sender dig derefter en oversigt over de aktiverede funktioner og de ændringer, den foretager på serveren. (Brug `/settings` for at deaktivere en funktion)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Vælg de moduler, der skal installeres",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Aktivér",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Oversigt over de valgte funktioner og indstillinger:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Anmeldelser",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot-kanal",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect er blevet sat op!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Med kommandoen `/settings` kan du styre dine indstillinger efter installationen. Du kan også klikke på knappen `Opsætning` for at køre kommandoen.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Simpel PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Beskedkommandoer",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Aktivér præfikskommandoerne.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Maksimalt antal medlemmer, der tilslutter sig inden for 10 sekunder.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Bloker raids med Captcha.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Minimumsalder for konto",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Kontoens minimumsalder for at kunne tilslutte sig.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Beskyttelse mod spam, links, omtaler og selfbots.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Anmeldelser",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Lad servermedlemmer anmelde mistænkelig aktivitet til dit modereringsteam.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Tagrolle",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Giv en rolle til medlemmer, der har dit tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Lukning af DM",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Forebyg phishing- eller svindelforsøg ved at lukke DM",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Fældekanal, der sanktionerer medlemmer, som skriver i den",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Velkommen {user.mention} til **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Beskedkommandoer"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Minimumsalder for konto"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Velkomstbesked"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Andre servere"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Lukning af DM"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Anmeldelser"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Tagrolle"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "brug beskedkommandoer (`?ban`, `?warn`…) ud over slash-kommandoer."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "sætter serveren i raidtilstand, når for mange konti ankommer på én gang."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "nyankomne beviser, at de er mennesker, før de ser serveren."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "holder Discord-konti, der er for nye, væk, ofte oprettet til et raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "en besked byder hver nyankommen velkommen i den kanal, du vælger."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "sanktionerer spam af beskeder, omtaler, links og billeder."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "sletter invitationer og henvisninger til andre servere."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "en fælde-kanal: kun automatiserede konti skriver der, og de sanktioneres."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "lukker private beskeder mellem medlemmer, svindlernes foretrukne kanal."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "medlemmer anmelder en besked eller et medlem til dit team."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "en rolle, der gives til medlemmer, som bærer servertagget."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Anbefalet til alle servere"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Anbefalet: offentlig server, man kommer ind uden invitation"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Valgfrit"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Anbefalet: server med {count} medlemmer"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Anbefalet: fællesskabsserver med 1.000 medlemmer eller flere"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Generelt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Vi starter med serverens sprog og kommandoerne. Intet installeres før oversigten: du kan gå tilbage når som helst."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Ankomster"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Det første værn: hvem der kommer ind, i hvilket tempo, og hvad nyankomne ser, før de får adgang til serveren."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Beskyttelse"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Det, der overvåger serveren i hverdagen: spam, reklamer for andre servere, kaprede konti, private beskeder."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderering"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Dit teams værktøjer: medlemmernes anmeldelser, journal over det, RaidProtect gør, automatiske roller."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} medlemmer"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Offentlig server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Fællesskab"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Vælg beskyttelser"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kanal til velkomstbeskeden"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Vælg kanalen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "altid aktiv, uden at du installerer noget. Fareniveauet ændres med {command}, som også sætter panelet op til teamet."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Forebyggende langsom tilstand"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "forbeholdt premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Logkanal"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "oprettet ved installationen: RaidProtect afrapporterer alt, hvad den gør, der."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "trin {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Valgt sprog"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtects offentlige beskeder (velkomst, captcha, logs) følger dette sprog. Det gælder med det samme."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Følg serverens sprog"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Skal installeres"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Fortsæt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Næste"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Kompakt visning"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Installation"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect har gjort de beskyttelser klar, der passer til denne server. Afkryds eller fjern markeringen, og fortsæt: der oprettes intet før din bekræftelse."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Guidet visning"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "verificering"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanal {channel}, synlig for administratorer og dig"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Rollen {role}, givet til nyankomne indtil deres verificering"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Ikke verificeret"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanal {channel}, hvor nyankomne verificeres"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "En fælde-kanal: den, der skriver der, sanktioneres"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Rollen {role}, givet til medlemmer, der bærer servertagget"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} kategori(er) og {count} kanal(er) skjult for ikke-verificerede nyankomne"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Beskedernes sprog: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Beskedkommandoer med præfikset `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-raid: raidtilstand fra {count} ankomster på 10 sekunder"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Minimumsalder for konto: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Velkomstbesked i {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Antispam aktiveret"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: invitationer til andre servere slettes"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Private beskeder mellem medlemmer lukket"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Anmeldelser aktiveret"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Oversigt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Her er, hvad RaidProtect vil gøre på denne server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Oprettet"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Ændret"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Indstillet"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Installér"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Godt klaret!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Din server er beskyttet. For at gå videre viser auditten nedenfor, hvad der stadig kan forbedres."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Test captchaen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Tilpas velkomsten"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Alle indstillinger"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Serverens sikkerhed"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Samlet score"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "God"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Skal forbedres først**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "To-faktor-godkendelse (2FA) til moderering"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Standardnotifikationer"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Se hele auditten"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "På serveren"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Bandlyst fra serveren"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Ikke på serveren"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· hovedkonto"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Konti knyttet til {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Hovedkonto"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Fjern fra gruppen"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Tilbage"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Konti i gruppen: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Knyt et medlem"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Tilknyttede konti på denne server ({count} grupper)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Administrer"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Knyt konti"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Serverens invitationer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Opret en invitation"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} invitationer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord tillader højst {max} invitationer pr. server: når grænsen er nået, kan ingen oprette flere."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistik"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Udløb**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} uden udløb"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** uden udløb · **{expiring}** med udløb"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** udløber inden for 24 timer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Brug**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} allerede brugt"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** brug i alt · **{unused}** aldrig brugt"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Mest brugte**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** brug · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** brug · brugerdefineret URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Største skabere** · efter inviterede personer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Største skabere** · efter oprettede invitationer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** inviterede personer ({count} invitationer)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** invitationer ({uses} inviterede personer)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Efter inviterede personer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Efter invitationer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Oprettelser over {days} dage** · {count} invitationer"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Fra {from} til {to} · top den {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktive og slettede invitationer: Discords auditlog dækker hele perioden."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "sat i timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbanned"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam af omtaler"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "advaret"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} indtil {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Gør offentlig"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sanktioner"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "bruger"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Medlem af serveren"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Anvend filtre"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sanktioner"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktiv"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Advarsel"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sanktion `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Rediger"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Slet"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Bruger:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderator:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Medlemsinfo"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Besked slettet"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} slettede en besked fra {target} i {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Sendt"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Vis kontekst"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Besked redigeret"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} redigerede sin besked i {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Før"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Efter"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Vis besked"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rolle tilføjet"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} gav {related} til {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Gentagen reklame i den generelle kanal"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Fornærmelser mod et andet medlem"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Events"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Kom ind på min server, vi giver Nitro væk!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turneringen starter kl. ~~20~~ **__21__**, vær der!"
   }
 }

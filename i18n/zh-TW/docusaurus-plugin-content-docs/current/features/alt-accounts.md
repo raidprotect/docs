@@ -44,6 +44,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 <Command name="/alt [member] [other]" />
 
+<Settings start="alt:panel" />
+
 - **不帶選項**時，指令會顯示伺服器上所有已關聯的帳號群組。其中的「**關聯兩個帳號**」按鈕可以關聯兩位伺服器成員，或用 ID 關聯兩個不在伺服器的帳號。
 - **帶 `[member]`** 時，會顯示該帳號所在的群組；若它沒有關聯任何帳號，則只顯示該帳號。每個帳號都標示狀態（已被伺服器停權、在伺服器中、不在伺服器中、隔離中），主帳號排在最前面。
 - **帶 `[member]` 與 `[other]`** 時，會直接把兩個帳號關聯起來，視為同一個人。

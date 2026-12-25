@@ -44,6 +44,8 @@ En sanktion udvides **aldrig** til konti, der modererer serveren (administration
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Uden indstillinger** viser kommandoen listen over serverens grupper af tilknyttede konti. Knappen »**Knyt konti**« knytter to medlemmer af serveren eller to konti, der ikke er på serveren, via deres id'er.
 - **Med `[user]`** viser den kontoens gruppe, eller kontoen alene, hvis den ikke er knyttet til andre. Hver konto vises med sin status (bandlyst fra serveren, på serveren, ikke på serveren, i karantæne), hovedkontoen først.
 - **Med `[user]` og `[other]`** knytter den direkte de to konti, der erklæres som den samme person.

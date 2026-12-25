@@ -6,9 +6,7 @@ description: "Pronađite sve sankcije svog Discord poslužitelja: tko, kada, za�
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> privremeno skriven: mockup treba poboljšati */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Ta je postavka prema zadanim postavkama uključena. Da je isključite, kliknite 
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: sve sankcije korisnika. Ako je taj račun dio skupine [duplih računa](./alt-accounts.md), prikazuju se i sankcije povezanih računa.
 - `[moderator]`: sve sankcije koje je izrekao moderator.
 - `[type]`: vrsta sankcije (Ban, Ukidanje bana, Izbacivanje, Jail, Puštanje iz jaila, Karantena, Privremeno isključivanje, Ukidanje isključivanja, Mute, Unmute, Upozorenje, Povratak na captchu).
@@ -67,8 +67,6 @@ Ta je postavka prema zadanim postavkama uključena. Da je isključite, kliknite 
 - `[moderator_type]`: tko je sankcionirao (Ljudske radnje, Automatizirane radnje, Radnje RaidProtecta, Radnje Discorda, Antispam, Istek, Antiscam, HoneyPot, Eskalacija, Discord Automod, Discord Expiration).
 - `[public]`: [objavite rezultate u kanalu](#public) umjesto da ih zadržite za sebe.
 
-![Snimka zaslona pretraživanja sankcija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Pregled sankcije {#info}
 
 `/sanctions info` prikazuje sve pojedinosti sankcije.
@@ -77,7 +75,7 @@ Ta je postavka prema zadanim postavkama uključena. Da je isključite, kliknite 
 
 Zamijenite `(id)` identifikatorom sankcije. Dodajte `[public]` da [objavite karticu u kanalu](#public).
 
-![Snimka zaslona informacija o sankciji](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Izbornik „...“ pokraj naslova kartice okuplja „**Izmijeni**“, „**Pretvori u jail**“ (za ban koji je u tijeku) i „**Izbriši**“, ovisno o vašim dopuštenjima. Kad je moguća samo jedna radnja, ostaje obični gumb.
 

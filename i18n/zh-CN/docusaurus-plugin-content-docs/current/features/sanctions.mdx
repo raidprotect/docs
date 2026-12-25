@@ -6,9 +6,7 @@ description: "查看 Discord 服务器的所有处罚：谁、何时、为什么
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> 暂时隐藏：示意图有待改进 */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ import Icon from "@site/src/components/Icon";
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`：某个用户的所有处罚。如果该账号属于某个[多账号](./alt-accounts.md)分组，关联账号的处罚也会显示。
 - `[moderator]`：某位管理员执行的所有处罚。
 - `[type]`：处罚类型（封禁、解封、踢出、监禁、解除监禁、隔离、超时、解除超时、禁言、解除禁言、警告、重新发送至验证码）。
@@ -67,8 +67,6 @@ import Icon from "@site/src/components/Icon";
 - `[moderator_type]`：处罚来源（人工操作、自动化操作、RaidProtect 操作、Discord 操作、Antispam、自动过期、Antiscam、HoneyPot、处罚升级、Discord Automod、Discord 自动过期）。
 - `[public]`：将结果[发布到频道中](#public)，而不是仅自己可见。
 
-![处罚搜索截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />查看处罚详情 {#info}
 
 `/sanctions info` 会显示某条处罚的全部详情。
@@ -77,7 +75,7 @@ import Icon from "@site/src/components/Icon";
 
 请把 `(id)` 换成处罚的 ID。加上 `[public]` 可[把详情发布到频道中](#public)。
 
-![处罚信息截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 详情标题旁的“...”菜单汇集了“**编辑**”、“**转为监禁**”（针对生效中的封禁）和“**删除**”，视您的权限而定。只有一个操作可用时，它仍是一个普通按钮。
 

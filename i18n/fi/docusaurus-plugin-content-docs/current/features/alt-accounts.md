@@ -44,6 +44,8 @@ Rangaistus ei **koskaan** ulotu tileihin, jotka moderoivat palvelinta (ylläpito
 
 <Command name="/alt [user] [other]" />
 
+<Settings start="alt:panel" />
+
 - **Ilman asetuksia** komento näyttää palvelimen linkitettyjen tilien ryhmien luettelon. ”**Linkitä tilejä**”-painike linkittää siellä kaksi palvelimen jäsentä tai kaksi palvelimella olematonta tiliä tunnusten perusteella.
 - **Asetuksella `[user]`** se näyttää tämän tilin ryhmän tai pelkän tilin, jos se ei ole linkitetty muihin. Jokainen tili näkyy tilansa kanssa (porttikiellossa, palvelimella, ei palvelimella, karanteenissa), pääasiallinen tili ensimmäisenä.
 - **Asetuksilla `[user]` ja `[other]`** se linkittää suoraan kaksi tiliä, jotka ilmoitetaan samaksi henkilöksi.

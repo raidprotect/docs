@@ -4,6 +4,8 @@ sidebar_label: Lời mời
 description: "Xem ai đang mời người vào máy chủ Discord, tạo lời mời tùy chỉnh và giữ dưới giới hạn 1 000 lời mời với lệnh /invites."
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Một máy chủ Discord không thể có quá **1 000 lời mời**: khi đạt con số này, không ai tạo thêm được nữa, cả thành viên lẫn đối tác của bạn. Lệnh `/invites` của RaidProtect cho bạn thấy máy chủ đang ở mức nào, ai tạo lời mời và lời mời nào thực sự được dùng. Lệnh cũng tạo lời mời với những thiết lập mà giao diện Discord không có.
 
 <InBrief>
@@ -20,6 +22,8 @@ Chỉ bạn thấy phản hồi, và không ai được nhắc đến trong đó
 ## <BotIcon name="Activity" />Thống kê lời mời {#stats}
 
 Bảng “**Lời mời của máy chủ**” hiển thị số lời mời của máy chủ trên tổng 1 000. Khi máy chủ sắp chạm hoặc đã chạm giới hạn, một khung thông báo điều đó và nhắc bạn xóa các lời mời không cần thiết trong Cài đặt máy chủ > Lời mời.
+
+<Settings start="invites" />
 
 Bên dưới, mục “**Thống kê**” cho biết chi tiết:
 

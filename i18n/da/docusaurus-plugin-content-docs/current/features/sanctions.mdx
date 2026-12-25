@@ -6,9 +6,7 @@ description: "Find alle sanktioner på din Discord-server: hvem, hvornår og hvo
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> skjult midlertidigt: mockup skal forbedres */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Denne indstilling er slået til som standard. For at slå den fra skal du klikke
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: alle sanktioner for en bruger. Hvis kontoen indgår i en gruppe af [alternative konti](./alt-accounts.md), vises de tilknyttede kontos sanktioner også.
 - `[moderator]`: alle sanktioner givet af en moderator.
 - `[type]`: sanktionstypen (Bandlysning, Ophævet bandlysning, Udsmid, Jail, Løsladelse, Karantæne, Timeout, Ophævet timeout, Mute, Unmute, Advarsel, Sendt til captcha igen).
@@ -67,8 +67,6 @@ Denne indstilling er slået til som standard. For at slå den fra skal du klikke
 - `[moderator_type]`: hvem der sanktionerede (Menneskelige handlinger, Automatiske handlinger, Handlinger fra RaidProtect, Handlinger fra Discord, Antispam, Udløb, Antiscam, HoneyPot, Eskalering, Discord Automod, Discord Expiration).
 - `[public]`: [send resultaterne i kanalen](#public) i stedet for at beholde dem for dig selv.
 
-![Skærmbillede af søgning efter sanktioner](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Se en sanktion {#info}
 
 `/sanctions info` viser alle detaljer om en sanktion.
@@ -77,7 +75,7 @@ Denne indstilling er slået til som standard. For at slå den fra skal du klikke
 
 Erstat `(id)` med sanktionens id. Tilføj `[public]` for at [sende kortet i kanalen](#public).
 
-![Skærmbillede af oplysninger om en sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Menuen »...« ved siden af oversigtens titel samler »**Rediger**«, »**Gør om til jail**« (for en igangværende bandlysning) og »**Slet**« efter dine tilladelser. Når kun én handling er mulig, forbliver den en almindelig knap.
 

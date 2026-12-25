@@ -4,6 +4,8 @@ sidebar_label: 邀请
 description: "用 /invites 查看谁在邀请成员、创建自定义邀请，并避免超过 1,000 个邀请的上限。"
 ---
 
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
 Discord 服务器最多只能有 **1,000 个邀请**：达到上限后，任何人都无法再创建邀请，成员和合作伙伴也不例外。RaidProtect 的 `/invites` 命令会告诉您服务器目前的情况、谁在创建邀请，以及哪些邀请真正有用。它还可以创建带有 Discord 界面中没有的设置的邀请。
 
 <InBrief>
@@ -20,6 +22,8 @@ Discord 服务器最多只能有 **1,000 个邀请**：达到上限后，任何�
 ## <BotIcon name="Activity" />邀请统计 {#stats}
 
 “**服务器邀请**”面板会显示服务器的邀请数量（满额为 1,000）。当服务器接近或已达到上限时，会出现一条提示，并提醒您在“服务器设置 > 邀请”中删除无用的邀请。
+
+<Settings start="invites" />
 
 在其下方，“**统计**”部分会详细列出：
 

@@ -6,9 +6,7 @@ description: "Találd meg a Discord szervered összes szankcióját: ki, mikor, 
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> ideiglenesen elrejtve: a mockupot fejleszteni kell */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ A `/sanctions search` megtalálja a szankciókat az előzményekben. Több szemp
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: egy felhasználó összes szankciója. Ha ez a fiók egy [többes fiókok](./alt-accounts.md) csoportjába tartozik, az összekötött fiókok szankciói is megjelennek.
 - `[moderator]`: egy moderátor által alkalmazott összes szankció.
 - `[type]`: a szankció típusa (Kitiltás, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Karantén, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása, Figyelmeztetés, Visszaküldés a captchához).
@@ -67,8 +67,6 @@ A `/sanctions search` megtalálja a szankciókat az előzményekben. Több szemp
 - `[moderator_type]`: ki szankcionált (Emberi műveletek, Automatikus műveletek, A RaidProtect műveletei, A Discord műveletei, Anti-spam, Lejárat, Anti-átverés, HoneyPot, Eszkaláció, Discord Automod, Discord lejárat).
 - `[public]`: [az eredmények közzététele a csatornában](#public) ahelyett, hogy csak te látnád.
 
-![A szankciók keresésének képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Szankció megtekintése {#info}
 
 A `/sanctions info` egy szankció összes részletét megmutatja.
@@ -77,7 +75,7 @@ A `/sanctions info` egy szankció összes részletét megmutatja.
 
 Cseréld az `(id)` részt a szankció azonosítójára. Add hozzá a `[public]` opciót, hogy [közzétedd az adatlapot a csatornában](#public).
 
-![A szankció adatainak képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 A szankció adatlapja címe melletti „...” menü a „**Szerkesztés**”, az „**Átalakítás jaillé**” (egy folyamatban lévő kitiltásnál) és a „**Törlés**” műveleteket tartalmazza, a jogosultságaid szerint. Ha csak egy művelet lehetséges, az egyszerű gomb marad.
 

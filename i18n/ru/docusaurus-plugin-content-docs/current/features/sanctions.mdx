@@ -6,9 +6,7 @@ description: "Находите все санкции сервера Discord: к�
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> временно скрыт: макет нужно улучшить */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ RaidProtect автоматически записывает действия м�
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: все санкции пользователя. Если этот аккаунт входит в группу [двойных аккаунтов](./alt-accounts.md), показываются и санкции связанных аккаунтов.
 - `[moderator]`: все санкции, применённые модератором.
 - `[type]`: тип санкции (Бан, Разбан, Исключение, Заключение в тюрьму, Освобождение, Карантин, Тайм-аут, Снятие тайм-аута, Мьют, Размьют, Предупреждение, Возврат на капчу).
@@ -67,8 +67,6 @@ RaidProtect автоматически записывает действия м�
 - `[moderator_type]`: кто наказал (Действия людей, Автоматические действия, Действия RaidProtect, Действия Discord, Антиспам, Истечение срока, Антискам, HoneyPot, Эскалация, Discord AutoMod, Истечение срока Discord).
 - `[public]`: [опубликовать результаты в канале](#public) вместо того, чтобы оставить их только себе.
 
-![Скриншот поиска санкций](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Просмотр санкции {#info}
 
 `/sanctions info` показывает все подробности санкции.
@@ -77,7 +75,7 @@ RaidProtect автоматически записывает действия м�
 
 Замените `(id)` идентификатором санкции. Добавьте `[public]`, чтобы [опубликовать карточку в канале](#public).
 
-![Скриншот информации о санкции](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Меню «...» рядом с заголовком карточки собирает «**Изменить**», «**Заменить на тюрьму**» (для действующего бана) и «**Удалить**», в зависимости от ваших прав. Если возможно только одно действие, оно остаётся обычной кнопкой.
 

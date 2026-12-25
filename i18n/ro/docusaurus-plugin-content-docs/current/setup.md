@@ -35,7 +35,7 @@ Asistentul te ghidează secțiune cu secțiune. Nimic nu este creat sau modifica
 
 ### Urmează asistentul {#recommended}
 
-{/* <Settings start="setup" /> : depășit începând cu 3.6.0 (arată vechea listă de module, înlocuită de asistent) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Rulează comanda `/setup`. Dacă RaidProtect nu are toate permisiunile, sau dacă există roluri deasupra celui al lui, asistentul te anunță. Când apare un buton „**Reverifică**”, corectează, apoi apasă pe el.
 2. Parcurge secțiunile **General**, **Sosiri**, **Protecție** și **Moderare** cu „**Următorul**”. În fiecare, bifează protecțiile dorite. Ca să vezi totul pe un singur ecran, apasă „**Vedere condensată**”.

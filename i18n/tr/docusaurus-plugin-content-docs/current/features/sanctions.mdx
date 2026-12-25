@@ -6,9 +6,7 @@ description: "Discord sunucunuzdaki tüm yaptırımları bulun: kim, ne zaman, n
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> geçici olarak gizlendi: mockup geliştirilecek */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +56,8 @@ Bu ayar varsayılan olarak etkindir. Kapatmak için “**Düzenle**”ye tıklay
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: bir kullanıcının tüm yaptırımları. Bu hesap bir [çift hesap](./alt-accounts.md) grubuna aitse, bağlı hesapların yaptırımları da görünür.
 - `[moderator]`: bir moderatörün uyguladığı tüm yaptırımlar.
 - `[type]`: yaptırım türü (Yasaklama, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Karantina, Timeout, Timeout kaldırma, Susturma, Susturma kaldırma, Uyarı, Captcha'ya geri gönderme).
@@ -67,8 +67,6 @@ Bu ayar varsayılan olarak etkindir. Kapatmak için “**Düzenle**”ye tıklay
 - `[moderator_type]`: yaptırımı kimin uyguladığı (İnsan işlemleri, Otomatik işlemler, RaidProtect işlemleri, Discord işlemleri, Antispam, Süre dolumu, Antiscam, HoneyPot, Kademeli yaptırım, Discord Automod, Discord Süre Dolumu).
 - `[public]`: sonuçları kendinize saklamak yerine [kanalda yayınlar](#public).
 
-![Yaptırım arama ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Bir yaptırımı görüntüleme {#info}
 
 `/sanctions info`, bir yaptırımın tüm ayrıntılarını gösterir.
@@ -77,7 +75,7 @@ Bu ayar varsayılan olarak etkindir. Kapatmak için “**Düzenle**”ye tıklay
 
 `(id)` yerine yaptırımın kimliğini yazın. [Kartı kanalda yayınlamak](#public) için `[public]` ekleyin.
 
-![Bir yaptırımın bilgisinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 “...” menüsü, kartın başlığının yanında “**Düzenle**”, “**Jail'e dönüştür**” (devam eden bir yasak için) ve “**Sil**” seçeneklerini, izinlerinize göre bir araya getirir. Yalnızca tek bir eylem mümkünse düz bir düğme olarak kalır.
 

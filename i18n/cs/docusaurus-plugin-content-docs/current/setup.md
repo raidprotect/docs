@@ -35,7 +35,7 @@ Průvodce vás provede sekci po sekci. Nic se nevytvoří ani nezmění před z�
 
 ### Postup s průvodcem {#recommended}
 
-{/* <Settings start="setup" /> : zastaralé od verze 3.6.0 (zobrazuje starý seznam modulů, nahrazený průvodcem) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Zadejte příkaz `/setup`. Pokud RaidProtectu chybí oprávnění nebo jsou nad jeho rolí jiné role, průvodce vás upozorní. Když se zobrazí tlačítko „**Zkontrolovat znovu**“, problém opravte a klikněte na něj.
 2. Projděte sekce **Obecné**, **Příchody**, **Ochrana** a **Moderace** tlačítkem „**Další**“. V každé zaškrtněte požadované ochrany. Chcete-li vidět všechno na jedné obrazovce, klikněte na „**Stručný pohled**“.
