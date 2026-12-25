@@ -2,6 +2,7 @@
 title: "DISCON：Discord サーバーの警戒レベル"
 sidebar_label: DISCON
 description: "ワンクリックでサーバーの警戒レベルを切り替え。DISCON は 5 段階で、レイド中に保護を強化し、解除もできます。"
+keywords: ["警戒レベル", "緊急", "サーバーが荒らされている", "緊急モード", "危険"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

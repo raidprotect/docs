@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: ช่องล่อดักสแปมเมอร์และบอทสแปม"
 sidebar_label: HoneyPot
 description: "สร้างช่องล่อในเซิร์ฟเวอร์ Discord บัญชีที่ถูกแฮ็กและบอทสแปมที่พิมพ์ในช่องนี้จะถูกลงโทษ และข้อความของบัญชีเหล่านั้นจะถูกลบ"
+keywords: ["ห้องกับดัก", "ดักบอท", "เหยื่อล่อ", "honeypot"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

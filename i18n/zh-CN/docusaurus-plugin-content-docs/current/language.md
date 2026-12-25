@@ -2,6 +2,7 @@
 title: "更改 Discord 机器人语言：RaidProtect 语言设置"
 sidebar_label: 语言
 description: "更改 RaidProtect 在 Discord 服务器中的语言：支持 30 种语言，也可自动跟随服务器语言。"
+keywords: ["翻译", "英语", "法语", "切换语言", "中文设置"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord jelentés: a tagjaid jelezhetik a problémákat"
 sidebar_label: Jelentések
 description: "Engedd, hogy a tagjaid üzenetet vagy profilt jelentsenek a Discord-szervereden. A moderátoraid riasztást kapnak, és egyetlen csatornából kezelik."
+keywords: ["panasz", "tag jelentése", "üzenet jelentése", "moderátorok értesítése", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

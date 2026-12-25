@@ -2,6 +2,7 @@
 title: "Raportează un mesaj sau un cont către Discord"
 sidebar_label: Raportează o încălcare către Discord
 description: "Raportează un mesaj sau un cont către Discord: ce încălcări să raportezi, ce dovezi aduni, cum completezi formularul și ce răspuns să aștepți."
+keywords: ["raportare la Discord", "contactare Discord", "Trust and Safety", "hărțuire", "amenințări"]
 ---
 
 Un utilizator îți hărțuiește membrii, distribuie conținut ilegal sau publică informații private? Banul îți protejează serverul, dar contul lui rămâne activ în altă parte. Raportează-l echipei **Trust & Safety** a Discord: dacă încălcarea se confirmă, riscă un avertisment și chiar ștergerea contului.

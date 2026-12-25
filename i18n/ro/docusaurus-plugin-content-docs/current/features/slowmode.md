@@ -2,6 +2,7 @@
 title: "Slowmode automat Discord: încetinește un canal"
 sidebar_label: Slowmode preventiv
 description: "Slowmode-ul preventiv reglează singur modul lent al canalelor tale Discord: crește când mesajele curg prea repede și scade la loc când se liniștește."
+keywords: ["mod lent", "slowmode", "încetinire chat", "prea multe mesaje", "canal prea rapid"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord 日志机器人：记录服务器上的一切"
 sidebar_label: 服务器日志
 description: "查看谁删除了消息、创建了频道或修改了身份组：RaidProtect 日志记录每项操作及执行者。"
+keywords: ["消息记录", "删除的消息", "编辑过的消息", "日志", "谁删的", "监控", "语音频道"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

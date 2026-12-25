@@ -2,6 +2,7 @@
 title: "Αυτόματο slowmode Discord: επιβράδυνση καναλιού"
 sidebar_label: Προληπτική αργή λειτουργία
 description: "Η προληπτική αργή λειτουργία ρυθμίζει μόνη της το slowmode των καναλιών σας στο Discord: ανεβαίνει όταν τα μηνύματα πέφτουν βροχή και κατεβαίνει όταν ηρεμήσει."
+keywords: ["αργή λειτουργία", "slowmode", "επιβράδυνση chat", "πάρα πολλά μηνύματα", "πολύ γρήγορο κανάλι"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

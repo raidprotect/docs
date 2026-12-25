@@ -2,6 +2,7 @@
 title: "Naredbe s prefiksom na Discordu"
 sidebar_label: Naredbe porukama
 description: "Utipkajte ?ban ili ?mute u Discord kanal: uključite RaidProtectove naredbe s prefiksom, odaberite prefiks i postavite dopuštenja."
+keywords: ["uskličnik", "bez slasha", "stare naredbe", "prefiks"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

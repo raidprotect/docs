@@ -2,6 +2,7 @@
 title: "Säkerhetskopia av Discord-server: skapa och återställ"
 sidebar_label: Säkerhetskopior
 description: "Säkerhetskopiera din Discord-server med RaidProtect, återställ den efter en raid och ångra en medlems ändringar med några klick."
+keywords: ["backup", "återställa server", "få tillbaka raderad kanal", "raderade kanaler", "nuke", "förstörd server", "illasinnad moderator", "kopiera server", "ångra"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

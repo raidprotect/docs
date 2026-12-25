@@ -2,6 +2,7 @@
 title: "DISCON: nivelul de alertă al serverului tău Discord"
 sidebar_label: DISCON
 description: "Reglează nivelul de pericol al serverului tău Discord dintr-un clic: DISCON are 5 niveluri care întăresc protecțiile în timpul unui raid, apoi le retrag."
+keywords: ["nivel de alertă", "urgență", "server atacat", "mod panică", "pericol"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

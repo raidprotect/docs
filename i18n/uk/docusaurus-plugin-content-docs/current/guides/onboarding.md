@@ -2,6 +2,7 @@
 title: "Вітальний процес Discord і капча: як їх поєднати"
 sidebar_label: Вітальний процес і капча
 description: "Канал перевірки не видно новим учасникам? Налаштуйте вітальний процес Discord, щоб вони могли пройти капчу."
+keywords: ["онбординг", "запитання на вході", "типові канали", "екран привітання"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

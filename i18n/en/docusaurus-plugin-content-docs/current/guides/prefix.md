@@ -2,6 +2,7 @@
 title: "Prefix commands on Discord"
 sidebar_label: Message commands
 description: "Type ?ban or ?mute in a Discord channel: enable RaidProtect's prefix commands, choose the prefix and set the permissions."
+keywords: ["exclamation mark", "without slash", "old commands", "prefix", "text commands"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Cài đặt bot RaidProtect cho máy chủ Discord"
 sidebar_label: Cài đặt
 description: "Cài RaidProtect cho máy chủ Discord trong vài phút: trình hướng dẫn /setup bật các biện pháp bảo vệ khuyến nghị, /settings chỉnh phần còn lại."
+keywords: ["cài đặt bot", "mời bot", "thêm bot", "cấu hình", "bắt đầu", "hướng dẫn sử dụng"]
 ---
 
 import Head from '@docusaurus/Head';

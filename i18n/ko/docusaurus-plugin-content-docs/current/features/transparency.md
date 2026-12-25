@@ -2,6 +2,7 @@
 title: "Discord 서버 투명한 관리 공개"
 sidebar_label: 투명성
 description: "정기 요약, 채널에 공개하는 제재, /transparency 명령어로 서버가 어떻게 관리되는지 멤버에게 보여주세요."
+keywords: ["처벌 공개", "밴 공지", "제재 채널", "처벌 내역 보여주기"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

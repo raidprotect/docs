@@ -2,6 +2,7 @@
 title: "Lock a Discord channel: /lock and /unlock commands"
 sidebar_label: Channel lock
 description: "Lock a Discord channel or a whole category with /lock: nobody can write in it for the time you choose or until /unlock."
+keywords: ["stop people typing", "lock channel", "close a channel", "lockdown", "unlock", "read-only channel"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

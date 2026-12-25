@@ -2,6 +2,7 @@
 title: "Discord HoneyPot: spąstų kanalas prieš spamerius"
 sidebar_label: HoneyPot
 description: "Sukurkite spąstų kanalą Discord serveryje: ten parašę nulaužtos paskyros ir spam botai baudžiami, o jų žinutės ištrinamos."
+keywords: ["spąstų kanalas", "spąstai botams", "masalas", "medaus puodas"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

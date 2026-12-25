@@ -2,6 +2,7 @@
 title: "Discord-inbjudningar: spårning, gräns och rensning"
 sidebar_label: Inbjudningar
 description: "Se vem som bjuder in till din Discord-server, skapa skräddarsydda inbjudningar och håll dig under gränsen på 1 000 med kommandot /invites."
+keywords: ["vem bjöd in vem", "inbjudningslänkar", "invite tracker", "vem skapade inbjudan", "räkna inbjudningar", "radera inbjudningar"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

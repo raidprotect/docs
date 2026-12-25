@@ -2,6 +2,7 @@
 title: "Cách báo cáo tin nhắn hoặc tài khoản cho Discord"
 sidebar_label: Báo cáo vi phạm cho Discord
 description: "Báo cáo tin nhắn hoặc tài khoản cho Discord: vi phạm nào cần báo cáo, cần thu thập bằng chứng gì, điền biểu mẫu ra sao và phản hồi nào sẽ nhận được."
+keywords: ["báo cáo lên Discord", "liên hệ Discord", "Trust and Safety", "quấy rối", "đe dọa"]
 ---
 
 Một người dùng quấy rối thành viên của bạn, phát tán nội dung bất hợp pháp hoặc đăng thông tin riêng tư? Cấm họ giúp bảo vệ máy chủ, nhưng tài khoản của họ vẫn hoạt động ở nơi khác. Hãy báo cáo họ cho đội **Trust & Safety** của Discord: nếu vi phạm được xác nhận, họ có thể bị cảnh cáo, thậm chí bị xóa tài khoản.

@@ -2,6 +2,7 @@
 title: "Bloquear cuentas de spam en Discord al entrar"
 sidebar_label: Cuentas marcadas por Discord
 description: "Pon en cuarentena, expulsa o banea las cuentas que Discord marca como spammers en cuanto se unen a tu servidor de Discord."
+keywords: ["cuenta sospechosa", "spammer", "marca de spammer", "cuenta marcada", "cuenta de spam"]
 ---
 
 Discord marca algunas cuentas como spammers, pero las deja unirse a los servidores. Con la función **Cuentas marcadas por Discord**, RaidProtect aplica una sanción a esas cuentas: cuando llegan, y en cuanto se marca a un miembro que ya estaba.

@@ -2,6 +2,7 @@
 title: "Dobbeltkontoer på Discord: oppdag og sanksjoner dem"
 sidebar_label: Dobbeltkontoer
 description: "Oppdag dobbeltkontoer på Discord-serveren din, koble dem med /alt og hindre et utestengt medlem i å komme tilbake med en ny konto."
+keywords: ["alt-konto", "ekstra konto", "annen konto", "dobbeltkonto", "omgå en ban", "utestengt bruker tilbake", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

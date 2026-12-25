@@ -2,6 +2,7 @@
 title: "Automatinis Discord slowmode: kanalo lėtinimas"
 sidebar_label: Prevencinis slowmode
 description: "Prevencinis slowmode pats reguliuoja Discord kanalų lėtąjį režimą: padidina, kai žinutės plūsta per greitai, ir sumažina, kai kanalas aprimsta."
+keywords: ["lėtas režimas", "slowmode", "sulėtinti pokalbį", "per daug žinučių", "per greitas kanalas"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

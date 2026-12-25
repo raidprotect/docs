@@ -2,6 +2,7 @@
 title: "Auditoría de seguridad de Discord: revisa tu servidor"
 sidebar_label: Auditoría de seguridad
 description: "Revisa la seguridad de tu servidor de Discord con /audit: una puntuación sobre 100, la lista de fallos y un botón para corregir la mayoría."
+keywords: ["servidor seguro", "revisar la seguridad", "permisos peligrosos", "vulnerabilidades", "diagnóstico", "análisis de seguridad"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

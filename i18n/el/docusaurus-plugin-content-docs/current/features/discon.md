@@ -2,6 +2,7 @@
 title: "DISCON: το επίπεδο συναγερμού του διακομιστή σας στο Discord"
 sidebar_label: DISCON
 description: "Ορίστε το επίπεδο κινδύνου του διακομιστή σας με ένα κλικ: το DISCON έχει 5 επίπεδα που σφίγγουν τις προστασίες κατά τη διάρκεια ενός raid και μετά τις αφαιρούν."
+keywords: ["επίπεδο συναγερμού", "έκτακτη ανάγκη", "επίθεση στον server", "λειτουργία πανικού", "κίνδυνος"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

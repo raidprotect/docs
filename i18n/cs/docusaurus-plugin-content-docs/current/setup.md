@@ -2,6 +2,7 @@
 title: "Instalace RaidProtectu na Discord server"
 sidebar_label: Instalace
 description: "Nainstalujte RaidProtect na svůj Discord server během pár minut: průvodce /setup zapne doporučené ochrany a /settings upraví zbytek."
+keywords: ["instalace", "pozvat bota", "přidat bota", "nastavení", "jak začít", "první použití"]
 ---
 
 import Head from '@docusaurus/Head';

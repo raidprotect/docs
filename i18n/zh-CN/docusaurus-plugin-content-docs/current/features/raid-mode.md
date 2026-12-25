@@ -2,6 +2,7 @@
 title: "Discord 反突袭机器人：自动拦截突袭"
 sidebar_label: 反突袭
 description: "RaidProtect 自动识别并拦截涌入服务器的大批账号。设置、命令与常见问题。"
+keywords: ["攻击", "raid", "大量加入", "爆破服务器", "防炸服"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

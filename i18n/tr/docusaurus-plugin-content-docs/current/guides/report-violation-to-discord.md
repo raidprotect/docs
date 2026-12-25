@@ -2,6 +2,7 @@
 title: "Discord'a mesaj veya hesap bildirme"
 sidebar_label: Discord'a ihlal bildirme
 description: "Bir mesajı ya da hesabı Discord'a bildirin: hangi ihlaller bildirilir, hangi kanıtlar toplanır, form nasıl doldurulur ve nasıl bir yanıt beklenir."
+keywords: ["Discord'a şikayet", "Discord destek", "Trust and Safety", "taciz", "tehdit"]
 ---
 
 Bir kullanıcı üyelerinize taciz mi ediyor, yasa dışı içerik mi yayıyor ya da özel bilgi mi paylaşıyor? Onu yasaklamak sunucunuzu korur, ancak hesabı başka yerlerde aktif kalır. Discord'un **Güven ve Güvenlik** ekibine bildirin: ihlal doğrulanırsa uyarı alabilir, hesabı silinene kadar gidebilir.

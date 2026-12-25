@@ -2,6 +2,7 @@
 title: "Comenzi cu prefix pe Discord"
 sidebar_label: Comenzi prin mesaje
 description: "Scrie ?ban sau ?mute într-un canal Discord: activează comenzile cu prefix RaidProtect, alege prefixul și configurează permisiunile."
+keywords: ["semnul exclamării", "fără slash", "comenzi vechi", "prefix"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

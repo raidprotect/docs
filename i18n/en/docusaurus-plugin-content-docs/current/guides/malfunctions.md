@@ -2,6 +2,7 @@
 title: "RaidProtect is not working: what should I do?"
 sidebar_label: Troubleshooting
 description: "Command error, anti-spam not reacting, captcha bypassed: solutions to the most common RaidProtect problems on Discord."
+keywords: ["not responding", "not working", "stopped working", "bug", "offline", "problem", "missing permissions"]
 ---
 
 RaidProtect shows an error, does not sanction a spammer or lets members in without a captcha? This page gathers the most common problems on a Discord server, and how to solve them.

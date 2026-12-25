@@ -2,6 +2,7 @@
 title: "Onboarding Discord dan captcha: cara membuatnya bekerja bersama"
 sidebar_label: Onboarding dan Captcha
 description: "Kanal verifikasi tidak terlihat oleh anggota baru? Atur Onboarding Discord agar mereka bisa melewati captcha."
+keywords: ["onboarding", "pertanyaan sambutan", "channel default", "layar selamat datang"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

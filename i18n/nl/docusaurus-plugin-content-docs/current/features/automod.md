@@ -2,6 +2,7 @@
 title: "Discord AutoMod: links, woorden en afbeeldingen filteren"
 sidebar_label: Automod
 description: "Blokkeer links, verboden woorden, uitnodigingen en oplichtingsafbeeldingen op je Discord-server met de AutoMod, ingesteld vanuit RaidProtect."
+keywords: ["scheldwoorden", "beledigingen", "verboden woorden", "woordfilter", "woord blokkeren", "links blokkeren", "anti-link", "Discord-uitnodigingen", "reclame"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord एंटी-रेड बॉट: सर्वर को रेड से बचाएँ"
 sidebar_label: एंटी-रेड
 description: "RaidProtect का एंटी-रेड आपके Discord सर्वर पर अकाउंट की लहर पहचानकर उसे अपने आप रोकता है। सेटिंग, कमांड और अक्सर पूछे जाने वाले सवाल।"
+keywords: ["हमला", "raid", "एक साथ बहुत join", "सर्वर पर attack", "raid protection"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

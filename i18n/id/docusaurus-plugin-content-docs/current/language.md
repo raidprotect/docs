@@ -2,6 +2,7 @@
 title: "Ganti bahasa RaidProtect di server Discord"
 sidebar_label: Bahasa
 description: "Ganti bahasa RaidProtect di server Discord kamu: 30 bahasa, atau ikuti bahasa server kamu secara otomatis."
+keywords: ["terjemahan", "bahasa Inggris", "bahasa Prancis", "ganti bahasa", "bahasa Indonesia"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Двойни акаунти в Discord: засичане и санкции"
 sidebar_label: Двойни акаунти
 description: "Засечи двойните акаунти в Discord сървъра си, свържи ги с /alt и не позволявай на банната персона да се върне с втори акаунт."
+keywords: ["мулти акаунт", "втори акаунт", "алт", "друг акаунт", "заобикаляне на бан", "баннат се връща", "избягване на бан"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

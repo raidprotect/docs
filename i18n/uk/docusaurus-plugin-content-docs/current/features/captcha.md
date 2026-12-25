@@ -2,6 +2,7 @@
 title: "Капча Discord: перевірка нових учасників на вході"
 sidebar_label: Капча (перевірка)
 description: "Додайте капчу на вхід до сервера Discord: кожен новий учасник доводить, що він людина, а рейди й селфботи лишаються за дверима."
+keywords: ["верифікація", "людина чи бот", "боти на вході", "перевірка учасників", "селфботи"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

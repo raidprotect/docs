@@ -2,6 +2,7 @@
 title: "Benvenuto Discord e captcha: farli funzionare insieme"
 sidebar_label: Processo di benvenuto e Captcha
 description: "Il canale di verifica è invisibile ai nuovi membri? Imposta il Processo di benvenuto di Discord perché possano superare il captcha."
+keywords: ["onboarding Discord", "domande di benvenuto", "canali predefiniti", "schermata di benvenuto"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

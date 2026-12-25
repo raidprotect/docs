@@ -2,6 +2,7 @@
 title: "Discordin perehdytys ja captcha: näin ne toimivat yhdessä"
 sidebar_label: Perehdytysprosessi ja captcha
 description: "Näkyykö vahvistuskanava uusille jäsenille? Määritä Discordin perehdytysprosessi niin, että he pääsevät läpäisemään captchan."
+keywords: ["Discordin onboarding", "aloituskysymykset", "oletuskanavat", "tervetulonäyttö"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

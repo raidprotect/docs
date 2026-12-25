@@ -2,6 +2,7 @@
 title: "Installera RaidProtect på din Discord-server"
 sidebar_label: Installation
 description: "Installera RaidProtect på din Discord-server på några minuter: guiden /setup aktiverar de rekommenderade skydden och /settings sköter resten."
+keywords: ["installera", "bjuda in botten", "lägga till botten", "konfigurera", "ställa in", "kom igång"]
 ---
 
 import Head from '@docusaurus/Head';

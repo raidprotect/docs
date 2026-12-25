@@ -2,6 +2,7 @@
 title: "Discord HoneyPot: the trap channel against spammers"
 sidebar_label: HoneyPot
 description: "Create a trap channel on your Discord server: hacked accounts and spam bots that write in it are sanctioned, and their messages deleted."
+keywords: ["trap channel", "bot trap", "bait channel", "honey pot", "catch spambots"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

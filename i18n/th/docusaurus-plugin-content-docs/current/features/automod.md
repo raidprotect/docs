@@ -2,6 +2,7 @@
 title: "AutoMod Discord: กรองลิงก์ คำ และรูปภาพ"
 sidebar_label: Automod
 description: "บล็อกลิงก์ คำต้องห้าม คำเชิญ และรูปภาพหลอกลวงในเซิร์ฟเวอร์ Discord ด้วย AutoMod ที่ตั้งค่าผ่าน RaidProtect"
+keywords: ["คำหยาบ", "คำด่า", "คำต้องห้าม", "ตัวกรอง", "บล็อกคำ", "บล็อกลิงก์", "โฆษณา", "ลิงก์เชิญดิส", "กันลิงก์"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

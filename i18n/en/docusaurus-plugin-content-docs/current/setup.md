@@ -2,6 +2,7 @@
 title: "Install the RaidProtect Discord bot on your server"
 sidebar_label: Installation
 description: "Install RaidProtect on your Discord server in minutes: the /setup wizard turns on the recommended protections, /settings adjusts the rest."
+keywords: ["setup", "install", "invite the bot", "add the bot", "configure", "get started", "first time"]
 ---
 
 import Head from '@docusaurus/Head';

@@ -2,6 +2,7 @@
 title: "Discord-logs: følg alt, hvad der sker på serveren"
 sidebar_label: Serverlogs
 description: "Find ud af, hvem der slettede en besked, oprettede en kanal eller ændrede en rolle på din Discord-server: RaidProtects logs noterer hver handling og dens ophavsmand."
+keywords: ["beskedhistorik", "slettet besked", "redigeret besked", "logbog", "hvem slettede", "overvåg", "talekanal"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

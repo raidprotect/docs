@@ -2,6 +2,7 @@
 title: "Reportar un mensaje o una cuenta a Discord"
 sidebar_label: Reportar una infracción a Discord
 description: "Reporta un mensaje o una cuenta a Discord: qué infracciones reportar, qué pruebas reunir, cómo rellenar el formulario y qué respuesta esperar."
+keywords: ["reportar a Discord", "contactar con Discord", "Trust and Safety", "acoso", "amenazas"]
 ---
 
 ¿Un usuario acosa a tus miembros, difunde contenido ilegal o publica información privada? Banearlo protege tu servidor, pero su cuenta sigue activa en otros sitios. Repórtalo al equipo de **Confianza y Seguridad** de Discord: si la infracción se confirma, arriesga un aviso y hasta la eliminación de su cuenta.

@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: канал-ловушка для спамеров"
 sidebar_label: HoneyPot
 description: "Создайте канал-ловушку на сервере Discord: взломанные аккаунты и спам-боты, которые в него пишут, получают санкцию, а их сообщения удаляются."
+keywords: ["канал-ловушка", "ловушка для ботов", "приманка", "горшочек мёда"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

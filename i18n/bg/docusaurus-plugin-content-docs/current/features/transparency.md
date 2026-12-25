@@ -2,6 +2,7 @@
 title: "Прозрачност на модерацията в Discord"
 sidebar_label: Прозрачност
 description: "Покажи на членовете си как се модерира Discord сървърът ти: редовни обобщения, санкции в публичен канал и командата /transparency."
+keywords: ["публични наказания", "обявяване на банове", "показване на наказания", "публични банове"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

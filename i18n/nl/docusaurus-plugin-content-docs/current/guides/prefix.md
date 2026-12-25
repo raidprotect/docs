@@ -2,6 +2,7 @@
 title: "Commando's met prefix op Discord"
 sidebar_label: Commando's via berichten
 description: "Typ ?ban of ?mute in een Discord-kanaal: schakel de prefixcommando's van RaidProtect in, kies het prefix en stel de machtigingen in."
+keywords: ["uitroepteken", "zonder slash", "oude commando's", "prefix", "tekstcommando's"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

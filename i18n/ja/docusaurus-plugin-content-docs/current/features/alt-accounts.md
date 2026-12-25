@@ -2,6 +2,7 @@
 title: "Discord の複数アカウントを見つけて処罰する"
 sidebar_label: 複数アカウント
 description: "複数アカウントを見つけて /alt で連携し、BAN したメンバーがサブ垢で戻ってくるのを防ぎます。"
+keywords: ["サブ垢", "サブアカウント", "複垢", "別アカウント", "BAN回避", "BANしたのに戻ってきた", "BAN逃れ"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

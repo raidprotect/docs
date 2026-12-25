@@ -2,6 +2,7 @@
 title: "DISCON: die Alarmstufe Ihres Discord-Servers"
 sidebar_label: DISCON
 description: "Stellen Sie die Gefahrenstufe Ihres Discord-Servers mit einem Klick ein: DISCON hat 5 Stufen, die den Schutz während eines Raids verschärfen und danach zurücknehmen."
+keywords: ["Alarmstufe", "Notfall", "Server wird angegriffen", "Panikmodus", "Gefahr", "DEFCON"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Comptes spammeurs Discord : les bloquer à l'arrivée"
 sidebar_label: Comptes signalés par Discord
 description: "Mettez en quarantaine, expulsez ou bannissez les comptes que Discord signale comme spammeurs, dès qu'ils rejoignent votre serveur Discord."
+keywords: ["compte suspect", "spammeur", "badge spammeur", "compte signalé"]
 ---
 
 Discord signale certains comptes comme spammeurs, mais il les laisse rejoindre les serveurs. Avec la fonctionnalité **Comptes signalés par Discord**, RaidProtect applique une sanction à ces comptes : à leur arrivée, et dès qu'un membre déjà présent est signalé.

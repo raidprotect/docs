@@ -2,6 +2,7 @@
 title: "Anti-raid de Discord: protege tu servidor"
 sidebar_label: Anti-raid
 description: "El anti-raid de RaidProtect detecta las oleadas de cuentas en tu servidor de Discord y las bloquea automáticamente. Ajustes, comandos y preguntas frecuentes."
+keywords: ["ataque", "raid", "entradas masivas", "raid de bots", "servidor atacado", "protección contra raids", "anti raid"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

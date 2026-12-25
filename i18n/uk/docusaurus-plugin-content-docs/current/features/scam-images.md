@@ -2,6 +2,7 @@
 title: "Антискам Discord: блокування шахрайських зображень"
 sidebar_label: Шахрайські зображення
 description: "ScamLens, антискам RaidProtect, видаляє шахрайські зображення з вашого сервера Discord і карає зламані акаунти. Увімкнено за замовчуванням."
+keywords: ["шахрайство", "скам", "фейкова картинка", "фейковий розіграш", "MrBeast", "крипта", "казино", "фішинг", "фото"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

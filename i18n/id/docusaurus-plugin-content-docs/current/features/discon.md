@@ -2,6 +2,7 @@
 title: "DISCON: level siaga server Discord kamu"
 sidebar_label: DISCON
 description: "Atur level bahaya server Discord kamu dengan satu klik: DISCON punya 5 level yang memperketat perlindungan saat raid, lalu mencabutnya kembali."
+keywords: ["level siaga", "darurat", "server diserang", "mode panik", "bahaya"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

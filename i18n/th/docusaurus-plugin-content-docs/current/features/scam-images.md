@@ -2,6 +2,7 @@
 title: "บอทกันสแกม Discord บล็อกรูปภาพหลอกลวง"
 sidebar_label: รูปภาพหลอกลวง
 description: "ScamLens บอทกันสแกมของ RaidProtect ลบรูปภาพหลอกลวงออกจากเซิร์ฟเวอร์ Discord และลงโทษบัญชีที่ถูกแฮ็ก เปิดใช้งานโดยค่าเริ่มต้น"
+keywords: ["หลอกลวง", "สแกม", "รูปปลอม", "แจกของปลอม", "MrBeast", "คริปโต", "คาสิโน", "ฟิชชิ่ง", "รูปภาพ"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

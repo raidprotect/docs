@@ -2,6 +2,7 @@
 title: "RaidProtect ei toimi: mitä tehdä?"
 sidebar_label: Toimintahäiriöt
 description: "Komentovirhe, anti-spam ei reagoi, captcha ohitetaan: ratkaisut RaidProtectin yleisimpiin ongelmiin Discordissa."
+keywords: ["ei vastaa", "ei toimi", "lakkasi toimimasta", "bugi", "offline", "ongelma", "puuttuva oikeus"]
 ---
 
 RaidProtect näyttää virheen, ei rankaise spämmääjää tai päästää jäseniä sisään ilman captchaa? Tälle sivulle on koottu Discord-palvelimien yleisimmät ongelmat ja ohjeet niiden ratkaisemiseen.

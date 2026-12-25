@@ -2,6 +2,7 @@
 title: "Discord AutoMod: filtriranje poveznica, riječi i slika"
 sidebar_label: Automod
 description: "Blokirajte poveznice, zabranjene riječi, pozivnice i slike prijevara na svom Discord poslužitelju uz AutoMod koji podešavate iz RaidProtecta."
+keywords: ["psovke", "ružne riječi", "zabranjene riječi", "filter", "blokiranje riječi", "blokiranje linkova", "reklame", "Discord pozivnice", "anti-link"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

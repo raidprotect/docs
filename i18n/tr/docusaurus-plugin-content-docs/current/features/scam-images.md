@@ -2,6 +2,7 @@
 title: "Discord anti-scam: dolandırıcılık görsellerini engelleyin"
 sidebar_label: Dolandırıcılık görselleri
 description: "RaidProtect'in anti-scam'i ScamLens, Discord sunucunuzdaki dolandırıcılık görsellerini siler ve ele geçirilmiş hesapları cezalandırır. Varsayılan olarak açık."
+keywords: ["dolandırıcılık", "scam", "sahte görsel", "sahte çekiliş", "MrBeast", "kripto", "casino", "phishing", "fotoğraf"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

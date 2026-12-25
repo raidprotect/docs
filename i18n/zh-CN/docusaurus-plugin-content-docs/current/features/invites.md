@@ -2,6 +2,7 @@
 title: "Discord 邀请管理：统计、上限与清理"
 sidebar_label: 邀请
 description: "用 /invites 查看谁在邀请成员、创建自定义邀请，并避免超过 1,000 个邀请的上限。"
+keywords: ["谁邀请的", "邀请链接", "邀请创建者", "邀请统计", "邀请追踪"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

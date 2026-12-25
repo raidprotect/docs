@@ -2,6 +2,7 @@
 title: "Uvítací zpráva na Discordu a automatické role"
 sidebar_label: Příchody a uvítání
 description: "Přivítejte nové členy svého Discord serveru zprávou a kartou, dejte jim automatickou roli a odfiltrujte čerstvě vytvořené účty."
+keywords: ["uvítání", "uvítací zpráva", "rozloučení", "autorole", "automatická role", "stáří účtu", "nové účty", "profilový obrázek"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

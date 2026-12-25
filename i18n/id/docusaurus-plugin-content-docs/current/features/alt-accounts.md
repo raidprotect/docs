@@ -2,6 +2,7 @@
 title: "Akun ganda Discord: deteksi dan sanksi"
 sidebar_label: Akun ganda
 description: "Temukan akun ganda di server Discord-mu, tautkan dengan /alt, dan cegah anggota yang di-ban kembali dengan akun kedua."
+keywords: ["akun ganda", "akun kedua", "akun alt", "akun tumbal", "hindari ban", "kena ban balik lagi", "ngakalin ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

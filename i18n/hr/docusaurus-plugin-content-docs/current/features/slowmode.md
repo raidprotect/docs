@@ -2,6 +2,7 @@
 title: "Automatski slowmode na Discordu: usporite kanal"
 sidebar_label: Preventivni slowmode
 description: "Preventivni slowmode sam podešava usporeni način vaših Discord kanala: raste kad poruke stižu prebrzo, a u mirnijem razdoblju se spušta."
+keywords: ["spori način", "slowmode", "usporiti chat", "previše poruka", "prebrz kanal"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

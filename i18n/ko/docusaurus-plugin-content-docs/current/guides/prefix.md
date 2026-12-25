@@ -2,6 +2,7 @@
 title: "Discord 접두사 명령어(?ban, ?mute) 사용법"
 sidebar_label: 메시지 명령어
 description: "Discord 채널에서 ?ban이나 ?mute처럼 입력하세요. RaidProtect의 접두사 명령어를 켜고, 접두사와 권한을 설정하는 방법이에요."
+keywords: ["느낌표", "슬래시 없이", "예전 명령어", "접두사", "프리픽스"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

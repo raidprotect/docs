@@ -2,6 +2,7 @@
 title: "Discord の招待を管理：追跡、上限、整理"
 sidebar_label: 招待
 description: "/invites で、誰が招待しているかを確認し、細かく設定した招待を作成。1,000 件の上限も超えません。"
+keywords: ["誰が招待した", "招待リンク", "招待の作成者", "招待数", "招待管理"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

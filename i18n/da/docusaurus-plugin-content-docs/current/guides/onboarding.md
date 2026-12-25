@@ -2,6 +2,7 @@
 title: "Discord-onboarding og captcha: få dem til at virke sammen"
 sidebar_label: Onboarding og captcha
 description: "Er verificeringskanalen usynlig for nye medlemmer? Indstil Discords onboarding, så de kan bestå captchaen."
+keywords: ["Discord-onboarding", "velkomstspørgsmål", "standardkanaler", "velkomstskærm"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

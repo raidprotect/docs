@@ -2,6 +2,7 @@
 title: "Υποδοχή Discord και captcha: πώς να δουλεύουν μαζί"
 sidebar_label: Διαδικασία υποδοχής και Captcha
 description: "Το κανάλι επαλήθευσης είναι αόρατο στα νέα μέλη; Ρυθμίστε τη Διαδικασία υποδοχής του Discord ώστε να μπορούν να περάσουν το captcha."
+keywords: ["onboarding", "ερωτήσεις υποδοχής", "προεπιλεγμένα κανάλια", "υποδοχή Discord"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

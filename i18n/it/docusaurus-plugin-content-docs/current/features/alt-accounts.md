@@ -2,6 +2,7 @@
 title: "Doppi account Discord: individuarli e sanzionarli"
 sidebar_label: Doppi account
 description: "Individua i doppi account sul tuo server Discord, collegali con /alt e impedisci a un membro bannato di tornare con un secondo account."
+keywords: ["doppio account", "secondo account", "altro account", "multiaccount", "aggirare un ban", "bannato ritorna", "evasione del ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

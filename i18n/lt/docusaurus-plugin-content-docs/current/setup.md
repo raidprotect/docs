@@ -2,6 +2,7 @@
 title: "RaidProtect diegimas Discord serveryje"
 sidebar_label: Diegimas
 description: "Įdiekite RaidProtect Discord serveryje per kelias minutes: vedlys /setup įjungia rekomenduojamas apsaugas, o /settings sureguliuoja likusį."
+keywords: ["įdiegti", "pakviesti botą", "pridėti botą", "sukonfigūruoti", "kaip pradėti", "pirmas naudojimas"]
 ---
 
 import Head from '@docusaurus/Head';

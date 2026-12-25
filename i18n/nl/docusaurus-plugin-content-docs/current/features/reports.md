@@ -2,6 +2,7 @@
 title: "Melden op Discord: laat je leden alarm slaan"
 sidebar_label: Meldingen
 description: "Laat je leden een bericht of profiel op je Discord-server melden. Je moderators krijgen een alert en handelen die af vanuit één kanaal."
+keywords: ["klacht", "lid rapporteren", "bericht melden", "mods taggen", "moderators waarschuwen", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

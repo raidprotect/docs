@@ -2,6 +2,7 @@
 title: "Captcha Discord: xác minh thành viên mới vào"
 sidebar_label: Captcha (Xác minh)
 description: "Thêm captcha ở cửa máy chủ Discord: mỗi thành viên mới chứng minh mình là người thật, raid và selfbot bị chặn bên ngoài."
+keywords: ["xác minh", "captcha", "người hay bot", "bot vào server", "verify thành viên", "selfbot"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

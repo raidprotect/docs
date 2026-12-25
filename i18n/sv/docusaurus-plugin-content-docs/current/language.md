@@ -2,6 +2,7 @@
 title: "Byt språk i RaidProtect på Discord"
 sidebar_label: Språk
 description: "Byt språk för RaidProtect på din Discord-server: 30 språk, bland annat svenska, eller låt boten följa serverns språk automatiskt."
+keywords: ["översätta", "engelska", "franska", "byta språk", "på svenska"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

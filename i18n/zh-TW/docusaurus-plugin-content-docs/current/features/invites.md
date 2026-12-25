@@ -2,6 +2,7 @@
 title: "Discord 邀請連結管理：追蹤、上限與清理"
 sidebar_label: 邀請連結
 description: "用 /invites 看誰在替伺服器拉人、建立客製邀請連結，並讓邀請數量維持在 1,000 個上限以下。"
+keywords: ["誰邀請的", "邀請連結", "邀請建立者", "邀請次數", "邀請追蹤"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

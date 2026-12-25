@@ -2,6 +2,7 @@
 title: "Anti-scam for Discord: blokker svindelbilder"
 sidebar_label: Svindelbilder
 description: "ScamLens, anti-scam i RaidProtect, fjerner svindelbilder fra Discord-serveren din og sanksjonerer kapra kontoer. Slått på som standard."
+keywords: ["svindel", "scam", "falskt bilde", "falsk giveaway", "MrBeast", "krypto", "casino", "phishing", "skjermbilde"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

@@ -2,6 +2,7 @@
 title: "安装 RaidProtect 到 Discord 服务器"
 sidebar_label: 安装
 description: "几分钟内在 Discord 服务器上安装 RaidProtect：/setup 向导启用推荐防护，/settings 调整其余设置。"
+keywords: ["安装机器人", "邀请机器人", "添加机器人", "配置", "入门", "第一次使用"]
 ---
 
 import Head from '@docusaurus/Head';

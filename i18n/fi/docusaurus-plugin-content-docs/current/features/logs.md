@@ -2,6 +2,7 @@
 title: "Discordin lokit: seuraa kaikkea, mitä tapahtuu"
 sidebar_label: Palvelimen lokit
 description: "Selvitä, kuka poisti viestin, loi kanavan tai muutti roolia Discord-palvelimellasi: RaidProtectin lokit kirjaavat jokaisen toiminnon ja sen tekijän."
+keywords: ["viestihistoria", "poistettu viesti", "muokattu viesti", "loki", "kuka poisti", "valvonta", "äänikanava"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

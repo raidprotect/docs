@@ -2,6 +2,7 @@
 title: "Discord-invitasjoner: oversikt, grense og opprydding"
 sidebar_label: Invitasjoner
 description: "Se hvem som inviterer til Discord-serveren din, lag skreddersydde invitasjoner og hold deg under grensen på 1 000 med kommandoen /invites."
+keywords: ["hvem inviterte hvem", "invitasjonslenker", "invite tracker", "hvem laget invitasjonen", "telle invitasjoner", "slette invitasjoner"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

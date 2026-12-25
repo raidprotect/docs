@@ -2,6 +2,7 @@
 title: "Een bericht of account melden bij Discord"
 sidebar_label: Overtreding melden bij Discord
 description: "Meld een bericht of account bij Discord: welke overtredingen je meldt, welk bewijs je verzamelt, hoe je het formulier invult en welk antwoord je kunt verwachten."
+keywords: ["melden bij Discord", "contact met Discord", "Trust and Safety", "pesten", "bedreigingen"]
 ---
 
 Een gebruiker pest je leden, verspreidt illegale inhoud of publiceert privégegevens? Hem bannen beschermt je server, maar zijn account blijft elders actief. Meld hem bij het team **Trust & Safety** van Discord: als de overtreding vaststaat, riskeert hij een waarschuwing en zelfs het verwijderen van zijn account.

@@ -2,6 +2,7 @@
 title: "Discord şikayet sistemi: üyeleriniz uyarsın"
 sidebar_label: Bildirimler
 description: "Üyeleriniz Discord sunucunuzda bir mesajı ya da profili bildirsin. Moderatörleriniz uyarı alır ve hepsini tek bir kanaldan işler."
+keywords: ["şikayet", "üye ihbar etme", "mesaj bildirme", "yetkiliye haber verme", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

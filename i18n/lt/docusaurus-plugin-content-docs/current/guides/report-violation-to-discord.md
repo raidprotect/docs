@@ -2,6 +2,7 @@
 title: "Kaip pranešti Discord apie žinutę ar paskyrą"
 sidebar_label: Pranešimas apie pažeidimą Discord
 description: "Pranešti Discord apie žinutę ar paskyrą: kokius pažeidimus nurodyti, kokius įrodymus surinkti, kaip užpildyti formą ir kokio atsakymo laukti."
+keywords: ["pranešti Discord", "susisiekti su Discord", "Trust and Safety", "priekabiavimas", "grasinimai"]
 ---
 
 Naudotojas priekabiauja prie jūsų narių, platina neteisėtą turinį ar skelbia privačią informaciją? Užblokavus jį apsaugomas jūsų serveris, bet jo paskyra kitur lieka aktyvi. Praneškite apie jį Discord **Trust & Safety** komandai: jei pažeidimas pasitvirtins, naudotojui gresia įspėjimas, o rimtais atvejais ir paskyros ištrynimas.

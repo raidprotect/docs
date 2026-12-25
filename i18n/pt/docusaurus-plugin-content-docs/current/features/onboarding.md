@@ -2,6 +2,7 @@
 title: "Mensagem de boas-vindas no Discord e cargos automáticos"
 sidebar_label: Chegadas e boas-vindas
 description: "Dê boas-vindas aos novos membros do seu servidor Discord com uma mensagem e um cartão, dê a eles um cargo automático e filtre as contas recentes."
+keywords: ["boas-vindas", "mensagem de entrada", "mensagem de saída", "cargo automático", "autorole", "idade da conta", "contas recentes", "contas novas", "foto de perfil"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

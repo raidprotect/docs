@@ -2,6 +2,7 @@
 title: "Dubbele accounts op Discord: opsporen en sanctioneren"
 sidebar_label: Dubbele accounts
 description: "Spoor dubbele accounts op je Discord-server op, koppel ze met /alt en voorkom dat een verbannen lid met een tweede account terugkomt."
+keywords: ["alt account", "tweede account", "dubbel account", "ander account", "ban omzeilen", "gebande gebruiker terug", "banontduiking"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

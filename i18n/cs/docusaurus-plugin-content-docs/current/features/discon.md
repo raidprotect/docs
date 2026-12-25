@@ -2,6 +2,7 @@
 title: "DISCON: úroveň ohrožení vašeho Discord serveru"
 sidebar_label: DISCON
 description: "Nastavte úroveň ohrožení Discord serveru jedním kliknutím: DISCON má 5 úrovní, které během raidu zpřísní ochrany a poté je zase odeberou."
+keywords: ["úroveň poplachu", "nouzový stav", "útok na server", "panic mode", "nebezpečí"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Rapportere på Discord: la medlemmene varsle teamet"
 sidebar_label: Rapporter
 description: "La medlemmene rapportere en melding eller en profil på Discord-serveren din. Moderatorene får et varsel og behandler det fra én kanal."
+keywords: ["klage", "rapportere et medlem", "rapportere en melding", "pinge mods", "varsle moderatorer", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

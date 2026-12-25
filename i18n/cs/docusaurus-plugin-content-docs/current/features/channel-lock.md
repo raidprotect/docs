@@ -2,6 +2,7 @@
 title: "Uzamčení kanálu na Discordu: /lock a /unlock"
 sidebar_label: Uzamčení kanálů
 description: "Uzamkněte kanál Discordu nebo celou kategorii příkazem /lock: nikdo v něm nenapíše na zvolenou dobu nebo do /unlock."
+keywords: ["zákaz psaní", "zablokovat kanál", "zavřít kanál", "lock", "unlock", "uzamknout"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

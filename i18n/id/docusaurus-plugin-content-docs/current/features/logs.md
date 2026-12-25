@@ -2,6 +2,7 @@
 title: "Log Discord: pantau semua yang terjadi di server"
 sidebar_label: Log server
 description: "Cari tahu siapa yang menghapus pesan, membuat kanal, atau mengubah peran di server Discord kamu: log RaidProtect mencatat setiap tindakan beserta pelakunya."
+keywords: ["riwayat pesan", "pesan dihapus", "pesan diedit", "log", "siapa yang hapus", "pantau", "voice channel"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

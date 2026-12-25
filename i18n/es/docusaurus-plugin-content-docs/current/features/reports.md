@@ -2,6 +2,7 @@
 title: "Reportes en Discord: deja que tus miembros den la alerta"
 sidebar_label: Reportes
 description: "Deja que tus miembros reporten un mensaje o un perfil en tu servidor de Discord. Tus moderadores reciben una alerta y la gestionan desde un solo canal."
+keywords: ["queja", "denunciar a un miembro", "reportar un mensaje", "avisar a moderadores", "reportes"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

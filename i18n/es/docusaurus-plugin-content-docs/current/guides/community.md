@@ -2,6 +2,7 @@
 title: "Activar la comunidad en un servidor de Discord"
 sidebar_label: Activar la comunidad
 description: "Activa la comunidad en tu servidor de Discord en cuatro pasos para desbloquear el bloqueo de MD y el bloqueo de invitaciones de RaidProtect."
+keywords: ["servidor de comunidad", "activar comunidad", "modo comunidad", "funciones de comunidad"]
 ---
 
 La comunidad es un modo de Discord que desbloquea ajustes de seguridad adicionales en tu servidor. Algunas protecciones de RaidProtect dependen de ella. Esta guía te muestra cómo activarla.

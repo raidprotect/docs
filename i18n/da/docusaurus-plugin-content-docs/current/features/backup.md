@@ -2,6 +2,7 @@
 title: "Discord-sikkerhedskopi af server: opret og gendan"
 sidebar_label: Sikkerhedskopier
 description: "Tag en sikkerhedskopi af din Discord-server, gendan den efter et raid, og fortryd et medlems ændringer med få klik. Kanaler, roller og indstillinger."
+keywords: ["backup", "gendan server", "gendan slettet kanal", "slettede kanaler", "nuke", "server ødelagt", "ondsindet moderator", "kopiér server", "fortryd"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

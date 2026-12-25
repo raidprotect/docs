@@ -2,6 +2,7 @@
 title: "DISCON: уровень тревоги вашего сервера Discord"
 sidebar_label: DISCON
 description: "Меняйте уровень опасности сервера Discord одним щелчком: у DISCON 5 уровней, которые усиливают защиту на время рейда, а потом снимают её."
+keywords: ["уровень угрозы", "экстренная ситуация", "сервер атакуют", "режим паники", "опасность"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

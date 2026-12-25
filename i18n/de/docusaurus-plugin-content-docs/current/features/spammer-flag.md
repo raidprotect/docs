@@ -2,6 +2,7 @@
 title: "Discord-Spammer-Konten beim Beitritt blockieren"
 sidebar_label: Von Discord markierte Konten
 description: "Setzen Sie Konten, die Discord als Spammer markiert, in Quarantäne, kicken oder bannen Sie sie, sobald sie Ihrem Discord-Server beitreten."
+keywords: ["verdächtiges Konto", "Spammer", "Spammer-Markierung", "gemeldeter Account", "Spam-Konto"]
 ---
 
 Discord markiert manche Konten als Spammer, lässt sie aber Servern beitreten. Mit der Funktion **Von Discord markierte Konten** wendet RaidProtect eine Sanktion auf diese Konten an: bei ihrem Beitritt und sobald ein bereits anwesendes Mitglied markiert wird.

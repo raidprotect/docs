@@ -2,6 +2,7 @@
 title: "Discord üdvözlő üzenet és automatikus szerepkörök"
 sidebar_label: Érkezések és üdvözlés
 description: "Köszöntsd a Discord szervered új tagjait üzenettel és kártyával, adj nekik automatikus szerepkört, és szűrd ki a túl friss fiókokat."
+keywords: ["üdvözlés", "üdvözlő üzenet", "búcsúüzenet", "automatikus rang", "autorole", "fiók kora", "új fiókok", "profilkép"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

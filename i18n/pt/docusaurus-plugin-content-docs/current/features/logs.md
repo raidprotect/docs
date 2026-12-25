@@ -2,6 +2,7 @@
 title: "Logs do Discord: acompanhe tudo o que acontece"
 sidebar_label: Logs do servidor
 description: "Saiba quem apagou uma mensagem, criou um canal ou mudou um cargo no seu servidor Discord: os logs do RaidProtect registram cada ação e seu autor."
+keywords: ["histórico de mensagens", "mensagem apagada", "mensagem editada", "registro", "quem apagou", "monitorar", "canal de voz"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

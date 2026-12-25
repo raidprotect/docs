@@ -2,6 +2,7 @@
 title: "Discord 紀錄：掌握伺服器的一舉一動"
 sidebar_label: 伺服器紀錄
 description: "誰刪了訊息、建立頻道或改了身分組？RaidProtect 的紀錄會寫下每個操作與執行者。"
+keywords: ["訊息紀錄", "刪除的訊息", "編輯過的訊息", "日誌", "誰刪的", "監控", "語音頻道"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

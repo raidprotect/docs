@@ -2,6 +2,7 @@
 title: "Duplicitní účty na Discordu: odhalení a sankce"
 sidebar_label: Duplicitní účty
 description: "Odhalte duplicitní účty na svém Discord serveru, propojte je příkazem /alt a zabraňte zabanovanému členovi vrátit se s druhým účtem."
+keywords: ["multiúčet", "druhý účet", "alt", "jiný účet", "obcházení banu", "zabanovaný se vrací", "obejití zákazu"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

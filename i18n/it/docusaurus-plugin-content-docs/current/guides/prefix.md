@@ -2,6 +2,7 @@
 title: "Comandi con prefisso su Discord"
 sidebar_label: Comandi tramite messaggio
 description: "Scrivi ?ban o ?mute in un canale Discord: attiva i comandi con prefisso di RaidProtect, scegli il prefisso e imposta i permessi."
+keywords: ["punto esclamativo", "senza slash", "vecchi comandi", "prefisso", "comandi testuali"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

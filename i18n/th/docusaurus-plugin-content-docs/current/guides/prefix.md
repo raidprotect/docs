@@ -2,6 +2,7 @@
 title: "คำสั่งแบบคำนำหน้าบน Discord: ?ban และ ?mute"
 sidebar_label: คำสั่งผ่านข้อความ
 description: "พิมพ์ ?ban หรือ ?mute ในช่อง Discord: เปิดคำสั่งแบบคำนำหน้าของ RaidProtect เลือกคำนำหน้า และตั้งสิทธิ์"
+keywords: ["เครื่องหมายตกใจ", "ไม่ใช้ slash", "คำสั่งแบบเก่า", "prefix", "คำนำหน้า"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

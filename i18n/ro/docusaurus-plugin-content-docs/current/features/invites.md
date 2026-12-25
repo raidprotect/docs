@@ -2,6 +2,7 @@
 title: "Invitații Discord: urmărire, limită și curățare"
 sidebar_label: Invitații
 description: "Vezi cine invită pe serverul tău Discord, creează invitații personalizate și rămâi sub limita de 1.000 cu comanda /invites."
+keywords: ["cine a invitat", "linkuri de invitație", "creator invitație", "contor de invitații"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

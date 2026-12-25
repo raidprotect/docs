@@ -2,6 +2,7 @@
 title: "RaidProtect không hoạt động: phải làm gì?"
 sidebar_label: Sự cố
 description: "Lỗi lệnh, chống spam không phản ứng, captcha bị lách: cách khắc phục các sự cố thường gặp nhất của RaidProtect trên Discord."
+keywords: ["bot không trả lời", "bot không hoạt động", "bot bị hỏng", "lỗi", "bot offline", "sự cố", "thiếu quyền"]
 ---
 
 RaidProtect báo lỗi, không xử phạt kẻ spam hoặc để thành viên vào mà không qua captcha? Trang này tổng hợp các sự cố thường gặp nhất trên máy chủ Discord và cách giải quyết.

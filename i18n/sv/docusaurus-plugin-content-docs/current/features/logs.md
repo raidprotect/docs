@@ -2,6 +2,7 @@
 title: "Discord-loggar: följ allt som händer på servern"
 sidebar_label: Serverloggar
 description: "Se vem som raderade ett meddelande, skapade en kanal eller ändrade en roll på din Discord-server: RaidProtects loggar noterar varje åtgärd och dess utförare."
+keywords: ["meddelandehistorik", "raderat meddelande", "redigerat meddelande", "logg", "vem raderade", "övervaka", "röstkanal"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

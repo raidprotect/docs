@@ -2,6 +2,7 @@
 title: "AutoMod Discord: chặn liên kết, từ cấm và hình ảnh"
 sidebar_label: Automod
 description: "Chặn liên kết, từ cấm, lời mời và hình ảnh lừa đảo trên máy chủ Discord của bạn, với AutoMod được thiết lập ngay từ RaidProtect."
+keywords: ["chửi bậy", "từ tục", "từ cấm", "bộ lọc", "chặn từ", "chặn link", "quảng cáo", "link mời Discord", "chống link"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

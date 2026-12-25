@@ -2,6 +2,7 @@
 title: "Discord のオンボーディングとキャプチャを連携する"
 sidebar_label: オンボーディングとキャプチャ
 description: "認証チャンネルが新規メンバーに見えない？Discord のオンボーディングを設定して、キャプチャを通れるようにしましょう。"
+keywords: ["オンボーディング", "参加時の質問", "デフォルトチャンネル", "ウェルカム画面"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Lås en Discord-kanal: /lock och /unlock"
 sidebar_label: Kanallåsning
 description: "Lås en Discord-kanal eller en hel kategori med /lock: ingen kan skriva där, så länge du väljer eller tills du kör /unlock."
+keywords: ["hindra att skriva", "låsa kanal", "stänga en kanal", "lock", "unlock", "skrivskyddad"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

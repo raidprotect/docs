@@ -2,6 +2,7 @@
 title: "如何在 Discord 服务器启用社区"
 sidebar_label: 启用社区
 description: "四步启用服务器的社区功能，解锁 RaidProtect 的私信锁定与邀请封锁。"
+keywords: ["社区服务器", "开启社区", "社区功能", "社区模式"]
 ---
 
 社区是 Discord 的一种模式，会为您的服务器开放更多安全设置。RaidProtect 的部分防护功能依赖它。本指南教您如何启用。

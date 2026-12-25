@@ -2,6 +2,7 @@
 title: "Instalare RaidProtect pe serverul tău Discord"
 sidebar_label: Instalare
 description: "Instalează RaidProtect pe serverul tău Discord în câteva minute: asistentul /setup activează protecțiile recomandate, /settings le reglează pe restul."
+keywords: ["instalare", "invitare bot", "adăugare bot", "configurare", "primii pași", "prima utilizare"]
 ---
 
 import Head from '@docusaurus/Head';

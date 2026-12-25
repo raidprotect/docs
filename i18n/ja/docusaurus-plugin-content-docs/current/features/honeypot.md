@@ -2,6 +2,7 @@
 title: "Discord HoneyPot：スパムを捕まえる罠"
 sidebar_label: HoneyPot
 description: "Discord に罠チャンネルを設置。乗っ取られたアカウントやスパムボットを自動で処罰し、メッセージも削除します。"
+keywords: ["罠チャンネル", "bot対策の罠", "おとり", "ハニーポット"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

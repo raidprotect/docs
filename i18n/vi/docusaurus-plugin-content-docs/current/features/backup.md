@@ -2,6 +2,7 @@
 title: "Sao lưu máy chủ Discord: tạo và khôi phục"
 sidebar_label: Sao lưu
 description: "Sao lưu máy chủ Discord (kênh, vai trò, quyền, emoji), khôi phục sau một cuộc raid và hoàn tác thay đổi của một thành viên chỉ với vài cú nhấp."
+keywords: ["backup", "sao lưu server", "khôi phục server", "lấy lại kênh đã xóa", "mất hết kênh", "nuke", "server bị phá", "mod phản bội", "sao chép server"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

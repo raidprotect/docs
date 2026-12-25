@@ -2,6 +2,7 @@
 title: "Poruka dobrodošlice na Discordu i automatske uloge"
 sidebar_label: Dolasci i dobrodošlica
 description: "Dočekajte nove članove svog Discord poslužitelja porukom i karticom, dodijelite im automatsku ulogu i filtrirajte nove račune."
+keywords: ["dobrodošlica", "poruka dobrodošlice", "poruka pri odlasku", "automatska uloga", "autorole", "starost računa", "novi računi", "profilna slika"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

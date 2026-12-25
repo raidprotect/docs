@@ -2,6 +2,7 @@
 title: "Aktivera Community på en Discord-server"
 sidebar_label: Aktivera Community
 description: "Aktivera Community på din Discord-server i fyra steg för att låsa upp RaidProtects stängda DM och blockering av inbjudningar."
+keywords: ["community-server", "aktivera community", "gemenskapsserver", "community-funktioner"]
 ---
 
 Community är ett läge i Discord som låser upp fler säkerhetsinställningar på din server. Vissa av RaidProtects skydd bygger på det. Den här guiden visar hur du aktiverar det.

@@ -2,6 +2,7 @@
 title: "Discord-logs: volg alles wat er op je server gebeurt"
 sidebar_label: Serverlogs
 description: "Weet wie een bericht verwijderde, een kanaal maakte of een rol wijzigde op je Discord-server: de logs van RaidProtect noteren elke actie en wie haar deed."
+keywords: ["berichtgeschiedenis", "verwijderd bericht", "bewerkt bericht", "logboek", "wie heeft verwijderd", "monitoren", "spraakkanaal"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

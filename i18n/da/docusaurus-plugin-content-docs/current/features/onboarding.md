@@ -2,6 +2,7 @@
 title: "Velkomstbesked og automatiske roller på Discord"
 sidebar_label: Ankomster og velkomst
 description: "Byd nye medlemmer velkommen på din Discord-server med en besked og et kort, giv dem en automatisk rolle, og filtrér helt nye konti."
+keywords: ["velkomstbesked", "joinbesked", "farvelbesked", "autorole", "automatisk rolle", "kontoalder", "nye konti", "profilbillede"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

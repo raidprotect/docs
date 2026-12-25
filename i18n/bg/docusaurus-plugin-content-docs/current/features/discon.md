@@ -2,6 +2,7 @@
 title: "DISCON: нивото на тревога на Discord сървъра ти"
 sidebar_label: DISCON
 description: "Нагласи нивото на опасност на Discord сървъра си с едно натискане: DISCON има 5 нива, които затягат защитите по време на рейд, после ги махат."
+keywords: ["ниво на тревога", "спешен случай", "атака над сървъра", "паник режим", "опасност"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

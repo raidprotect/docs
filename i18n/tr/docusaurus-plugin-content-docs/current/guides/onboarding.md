@@ -2,6 +2,7 @@
 title: "Discord karşılama süreci ve captcha birlikte çalışsın"
 sidebar_label: Karşılama süreci ve Captcha
 description: "Doğrulama kanalı yeni üyelerinize görünmüyor mu? Discord karşılama sürecini ayarlayın, captcha'yı geçebilsinler."
+keywords: ["karşılama ekranı", "karşılama soruları", "varsayılan kanallar", "onboarding"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

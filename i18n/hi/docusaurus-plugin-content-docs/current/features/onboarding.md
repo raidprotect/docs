@@ -2,6 +2,7 @@
 title: "Discord वेलकम मैसेज और ऑटो रोल"
 sidebar_label: आगमन और स्वागत
 description: "अपने Discord सर्वर के नए मेंबर का मैसेज और कार्ड से स्वागत करें, उन्हें अपने आप रोल दें और बहुत नए अकाउंट को छाँटें।"
+keywords: ["welcome message", "join message", "leave message", "auto role", "अकाउंट कितना पुराना", "नए अकाउंट", "प्रोफाइल फोटो", "स्वागत संदेश"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

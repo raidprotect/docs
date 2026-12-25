@@ -2,6 +2,7 @@
 title: "Заключване на канал в Discord: /lock и /unlock"
 sidebar_label: Заключване на канали
 description: "Заключи канал или цяла категория в Discord с /lock: никой не пише в тях за времето, което избереш, или до /unlock."
+keywords: ["забрана за писане", "блокиране на канал", "затваряне на канал", "lock", "unlock", "заключване"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

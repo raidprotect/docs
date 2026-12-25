@@ -2,6 +2,7 @@
 title: "Moderavimo skaidrumas Discord serveryje"
 sidebar_label: Skaidrumas
 description: "Parodykite nariams, kaip moderuojamas jūsų Discord serveris: reguliarios santraukos, kanale skelbiamos sankcijos ir komanda /transparency."
+keywords: ["viešos nuobaudos", "skelbti banus", "rodyti nuobaudas", "vieši banai"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Anti-scam Discord: blochează imaginile de înșelătorie"
 sidebar_label: Imagini de înșelătorie
 description: "ScamLens, anti-scam-ul RaidProtect, șterge imaginile de înșelătorie de pe serverul tău Discord și sancționează conturile sparte. Activ implicit."
+keywords: ["înșelătorie", "scam", "imagine falsă", "giveaway fals", "MrBeast", "crypto", "cazinou", "phishing", "poză"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

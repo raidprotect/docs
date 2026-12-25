@@ -2,6 +2,7 @@
 title: "Rapportere en melding eller konto til Discord"
 sidebar_label: Rapporter et regelbrudd til Discord
 description: "Rapporter en melding eller konto til Discord: hvilke regelbrudd du bør rapportere, hvilke bevis du trenger, hvordan du fyller ut skjemaet og hva du kan vente deg."
+keywords: ["rapportere til Discord", "kontakte Discord", "Trust and Safety", "trakassering", "trusler"]
 ---
 
 Trakasserer en bruker medlemmene dine, deler ulovlig innhold eller legger ut private opplysninger? Å utestenge vedkommende beskytter serveren din, men kontoen er fortsatt aktiv andre steder. Rapporter vedkommende til **Trust & Safety**-teamet i Discord: hvis regelbruddet bekreftes, risikerer brukeren en advarsel, og i verste fall at kontoen slettes.

@@ -2,6 +2,7 @@
 title: "Discord モデレーションの透明性：処罰を公開"
 sidebar_label: 透明性
 description: "サーバーのモデレーションをメンバーに見せましょう。定期まとめ、チャンネルへの処罰の公開、/transparency コマンドが使えます。"
+keywords: ["処罰の公開", "BAN通知", "晒し", "処罰を見せる"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

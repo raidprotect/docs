@@ -2,6 +2,7 @@
 title: "RaidProtect 無法運作？常見問題與解決方法"
 sidebar_label: 故障排除
 description: "指令出錯、防垃圾訊息沒反應、驗證碼被繞過：RaidProtect 在 Discord 上最常見問題的解決方法。"
+keywords: ["沒反應", "不能用", "失效", "bug", "離線", "故障", "缺少權限"]
 ---
 
 RaidProtect 顯示錯誤、沒有處罰洗版者，或讓成員未通過驗證碼就進入？本頁整理了伺服器上最常見的問題與解決方法。

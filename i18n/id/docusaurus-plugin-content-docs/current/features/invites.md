@@ -2,6 +2,7 @@
 title: "Undangan Discord: pelacakan, batas, dan pembersihan"
 sidebar_label: Undangan
 description: "Lihat siapa yang mengundang anggota ke server Discord-mu, buat undangan khusus, dan tetap di bawah batas 1.000 dengan perintah /invites."
+keywords: ["siapa yang invite", "link invite", "pembuat invite", "hitung invite", "invite tracker"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

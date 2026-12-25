@@ -2,6 +2,7 @@
 title: "अपने Discord सर्वर पर RaidProtect इंस्टॉल करें"
 sidebar_label: इंस्टॉलेशन
 description: "कुछ ही मिनटों में अपने Discord सर्वर पर RaidProtect इंस्टॉल करें: /setup असिस्टेंट ज़रूरी सुरक्षाएँ चालू करता है, बाकी /settings से सेट करें।"
+keywords: ["setup", "bot invite करना", "bot add करना", "configure करना", "शुरू कैसे करें", "पहली बार इस्तेमाल"]
 ---
 
 import Head from '@docusaurus/Head';

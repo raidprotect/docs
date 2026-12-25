@@ -2,6 +2,7 @@
 title: "Discord HoneyPot：用陷阱頻道擋下垃圾訊息帳號"
 sidebar_label: HoneyPot
 description: "在 Discord 伺服器建立陷阱頻道：被盜帳號與垃圾訊息機器人一發文就會被處罰，訊息也會被刪除。"
+keywords: ["陷阱頻道", "抓機器人", "誘餌", "蜜罐"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

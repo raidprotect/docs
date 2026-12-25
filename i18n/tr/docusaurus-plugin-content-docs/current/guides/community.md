@@ -2,6 +2,7 @@
 title: "Discord sunucusunda topluluğu etkinleştirme"
 sidebar_label: Topluluğu etkinleştirme
 description: "Discord sunucunuzda topluluğu dört adımda etkinleştirin ve RaidProtect'in DM kapatma ile davet kilidi özelliklerini açın."
+keywords: ["topluluk sunucusu", "topluluk açma", "topluluk özelliği", "community sunucu"]
 ---
 
 Topluluk, sunucunuzda ek güvenlik ayarlarını açan bir Discord modudur. RaidProtect'in bazı korumaları buna dayanır. Bu rehber nasıl etkinleştireceğinizi gösterir.

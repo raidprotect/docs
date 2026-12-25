@@ -2,6 +2,7 @@
 title: "Приглашения Discord: учёт, лимит и очистка"
 sidebar_label: Приглашения
 description: "Узнайте, кто приглашает людей на ваш сервер Discord, создавайте свои приглашения и не выходите за лимит в 1000 командой /invites."
+keywords: ["кто пригласил", "ссылки-приглашения", "кто создал приглашение", "счётчик приглашений"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

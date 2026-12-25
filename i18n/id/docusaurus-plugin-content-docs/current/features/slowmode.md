@@ -2,6 +2,7 @@
 title: "Slowmode otomatis Discord: perlambat kanal"
 sidebar_label: Slowmode preventif
 description: "Slowmode preventif mengatur sendiri mode lambat kanal Discord kamu: naik saat pesan datang terlalu cepat, turun lagi saat suasana tenang."
+keywords: ["slowmode", "mode lambat", "perlambat chat", "kebanyakan pesan", "chat terlalu cepat"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

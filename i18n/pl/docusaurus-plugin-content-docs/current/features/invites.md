@@ -2,6 +2,7 @@
 title: "Zaproszenia Discord: śledzenie, limit i porządki"
 sidebar_label: Zaproszenia
 description: "Zobacz, kto zaprasza na Twój serwer Discord, twórz zaproszenia na miarę i nie przekraczaj limitu 1000 dzięki komendzie /invites."
+keywords: ["kto zaprosił", "linki zaproszeń", "autor zaproszenia", "licznik zaproszeń"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

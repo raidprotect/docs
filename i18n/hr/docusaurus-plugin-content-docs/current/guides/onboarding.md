@@ -2,6 +2,7 @@
 title: "Discord onboarding i captcha: kako ih uskladiti"
 sidebar_label: Onboarding i captcha
 description: "Kanal za provjeru nevidljiv je novim članovima? Postavite Discordov onboarding kako bi mogli proći captchu."
+keywords: ["onboarding", "pitanja pri ulasku", "zadani kanali", "uvod na server"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

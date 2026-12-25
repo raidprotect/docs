@@ -2,6 +2,7 @@
 title: "Spammeraccounts op Discord blokkeren bij binnenkomst"
 sidebar_label: Door Discord gemarkeerde accounts
 description: "Zet accounts die Discord als spammer markeert in quarantaine, kick of ban ze zodra ze je Discord-server joinen."
+keywords: ["verdacht account", "spammer", "spammerlabel", "gemarkeerd account", "spamaccount"]
 ---
 
 Discord markeert sommige accounts als spammer, maar laat ze servers wel joinen. Met de functie **Door Discord gemarkeerde accounts** past RaidProtect een sanctie toe op die accounts: bij binnenkomst, en zodra een lid dat er al is wordt gemarkeerd.

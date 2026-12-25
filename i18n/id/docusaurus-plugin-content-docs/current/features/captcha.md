@@ -2,6 +2,7 @@
 title: "Captcha Discord: verifikasi anggota baru"
 sidebar_label: Captcha (Verifikasi)
 description: "Pasang captcha di pintu masuk server Discord-mu: setiap anggota baru membuktikan dirinya manusia, sehingga raid dan selfbot tertahan di luar."
+keywords: ["verifikasi", "captcha", "manusia atau robot", "bot masuk", "verif member", "selfbot"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

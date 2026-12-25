@@ -2,6 +2,7 @@
 title: "Discord 前缀命令：用 ?ban 等命令管理服务器"
 sidebar_label: 消息命令
 description: "在 Discord 频道输入 ?ban 或 ?mute：开启 RaidProtect 前缀命令，选择前缀并设置权限。"
+keywords: ["感叹号", "不用斜杠", "旧指令", "前缀"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

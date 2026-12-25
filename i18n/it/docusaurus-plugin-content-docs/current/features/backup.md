@@ -2,6 +2,7 @@
 title: "Backup del server Discord: creare e ripristinare"
 sidebar_label: Backup
 description: "Fai il backup del tuo server Discord con RaidProtect (canali, ruoli, permessi), ripristinalo dopo un raid e annulla le modifiche di un membro in pochi clic."
+keywords: ["backup", "ripristinare il server", "recuperare canale eliminato", "canali cancellati", "nuke", "server distrutto", "moderatore traditore", "copiare un server", "annullare"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

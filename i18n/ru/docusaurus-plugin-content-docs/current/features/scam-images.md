@@ -2,6 +2,7 @@
 title: "Анти-скам для Discord: блокировка мошеннических картинок"
 sidebar_label: Мошеннические изображения
 description: "ScamLens, анти-скам RaidProtect, удаляет мошеннические картинки на вашем сервере Discord и наказывает взломанные аккаунты. Включён по умолчанию."
+keywords: ["мошенничество", "скам", "фейковая картинка", "фейковый розыгрыш", "MrBeast", "крипта", "казино", "фишинг", "фото"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

@@ -2,6 +2,7 @@
 title: "Transparente Moderation auf Discord"
 sidebar_label: Transparenz
 description: "Zeigen Sie Ihren Mitgliedern, wie Ihr Discord-Server moderiert wird: Zusammenfassungen, veröffentlichte Sanktionen, Befehl /transparency."
+keywords: ["öffentliche Strafen", "Bans ankündigen", "Sanktionen anzeigen", "öffentlicher Modlog", "Transparenz"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

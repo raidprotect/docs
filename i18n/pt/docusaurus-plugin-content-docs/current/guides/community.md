@@ -2,6 +2,7 @@
 title: "Ativar a comunidade em um servidor Discord"
 sidebar_label: Ativar a comunidade
 description: "Ative a comunidade no seu servidor Discord em quatro etapas, para liberar o Bloqueio de DMs e o bloqueio de convites do RaidProtect."
+keywords: ["servidor de comunidade", "ativar comunidade", "modo comunidade", "recursos de comunidade"]
 ---
 
 A comunidade é um modo do Discord que libera configurações de segurança adicionais no seu servidor. Algumas proteções do RaidProtect dependem dela. Este guia mostra como ativá-la.

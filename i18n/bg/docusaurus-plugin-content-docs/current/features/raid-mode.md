@@ -2,6 +2,7 @@
 title: "Анти-рейд бот за Discord: защита на сървъра"
 sidebar_label: Анти-рейд
 description: "Анти-рейдът на RaidProtect засича вълните от акаунти в Discord сървъра ти и ги блокира автоматично. Настройки, команди и често задавани въпроси."
+keywords: ["атака", "рейд", "масово влизане", "нападнат сървър", "защита от рейдове"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

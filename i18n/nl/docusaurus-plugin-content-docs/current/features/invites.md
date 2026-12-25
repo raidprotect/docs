@@ -2,6 +2,7 @@
 title: "Discord-uitnodigingen: beheer, limiet en opruimen"
 sidebar_label: Uitnodigingen
 description: "Zie wie uitnodigt op je Discord-server, maak uitnodigingen op maat en blijf onder de limiet van 1.000 met het commando /invites."
+keywords: ["wie heeft wie uitgenodigd", "uitnodigingslinks", "invite tracker", "maker van uitnodiging", "uitnodigingen tellen", "invites verwijderen"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

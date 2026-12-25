@@ -2,6 +2,7 @@
 title: "Logs Discord : suivre tout ce qui se passe"
 sidebar_label: Logs du serveur
 description: "Sachez qui a supprimé un message, créé un salon ou changé un rôle sur votre serveur Discord : les logs de RaidProtect notent chaque action et son auteur."
+keywords: ["historique des messages", "message supprimé", "message modifié", "journal", "qui a supprimé", "surveiller", "salon vocal"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

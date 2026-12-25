@@ -2,6 +2,7 @@
 title: "Discord 서버 로그: 누가 무엇을 했나"
 sidebar_label: 서버 로그
 description: "누가 메시지를 지우고 채널을 만들고 역할을 바꿨는지 확인하세요. RaidProtect 로그가 모든 작업과 실행자를 기록해요."
+keywords: ["메시지 기록", "삭제된 메시지", "수정된 메시지", "로그", "누가 삭제", "감시", "음성 채널"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

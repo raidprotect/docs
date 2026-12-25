@@ -2,6 +2,7 @@
 title: "Discord पर डबल अकाउंट: पहचानें और सज़ा दें"
 sidebar_label: डबल अकाउंट
 description: "अपने Discord सर्वर पर डबल अकाउंट पहचानें, /alt से उन्हें जोड़ें और बैन किए गए मेंबर को दूसरे अकाउंट से लौटने से रोकें।"
+keywords: ["alt account", "दूसरा अकाउंट", "डुप्लीकेट अकाउंट", "alt id", "ban से बचना", "banned मेंबर वापस आ गया", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord 부계정 찾기와 제재 방법"
 sidebar_label: 부계정
 description: "Discord 서버의 부계정을 찾아 /alt로 연결하고, 차단된 멤버가 다른 계정으로 돌아오는 것을 막으세요."
+keywords: ["부계정", "부계", "다중 계정", "세컨 계정", "밴 우회", "밴했는데 다시 들어옴", "차단 회피"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

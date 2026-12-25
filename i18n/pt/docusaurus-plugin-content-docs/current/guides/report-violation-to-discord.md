@@ -2,6 +2,7 @@
 title: "Denunciar uma mensagem ou uma conta ao Discord"
 sidebar_label: Denunciar uma violação ao Discord
 description: "Denuncie uma mensagem ou uma conta ao Discord: quais infrações denunciar, que provas reunir, como preencher o formulário e que resposta esperar."
+keywords: ["denunciar ao Discord", "contatar o Discord", "Trust and Safety", "assédio", "ameaças"]
 ---
 
 Um usuário assedia seus membros, divulga conteúdo ilegal ou publica informações privadas? Bani-lo protege seu servidor, mas a conta dele continua ativa em outros lugares. Denuncie-o à equipe de **Confiança e Segurança** do Discord: se a infração for confirmada, ele corre o risco de um aviso, e até da exclusão da conta.

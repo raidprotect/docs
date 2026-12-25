@@ -2,6 +2,7 @@
 title: "Discord लॉग: सर्वर पर हर कार्रवाई पर नज़र रखें"
 sidebar_label: सर्वर लॉग
 description: "जानें कि आपके Discord सर्वर पर मैसेज किसने हटाया, चैनल किसने बनाया या रोल किसने बदला: RaidProtect के लॉग हर कार्रवाई और उसके करने वाले को दर्ज करते हैं।"
+keywords: ["मैसेज history", "डिलीट मैसेज", "edit किया मैसेज", "logs", "किसने डिलीट किया", "निगरानी", "voice channel"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

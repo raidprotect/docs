@@ -2,6 +2,7 @@
 title: "Tài khoản phụ Discord: phát hiện và xử phạt"
 sidebar_label: Tài khoản phụ
 description: "Phát hiện tài khoản phụ trên máy chủ Discord, liên kết chúng bằng /alt và chặn thành viên bị cấm quay lại bằng một tài khoản khác."
+keywords: ["acc phụ", "tài khoản phụ", "clone", "nick thứ hai", "lách ban", "bị ban vẫn vào lại", "né lệnh cấm"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

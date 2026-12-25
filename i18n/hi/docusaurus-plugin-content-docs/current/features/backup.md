@@ -2,6 +2,7 @@
 title: "Discord सर्वर बैकअप: बनाएँ और रिस्टोर करें"
 sidebar_label: बैकअप
 description: "RaidProtect से अपने Discord सर्वर का बैकअप लें (चैनल, रोल, परमिशन, सेटिंग, इमोजी), रेड के बाद उसे रिस्टोर करें और किसी मेंबर के किए बदलाव कुछ ही क्लिक में पलट दें।"
+keywords: ["backup", "सर्वर restore", "डिलीट हुआ चैनल वापस लाना", "चैनल डिलीट हो गए", "nuke", "सर्वर बर्बाद", "mod ने धोखा दिया", "सर्वर कॉपी", "undo"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

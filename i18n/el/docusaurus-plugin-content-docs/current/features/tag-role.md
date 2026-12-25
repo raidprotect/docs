@@ -2,6 +2,7 @@
 title: "Ρόλος ετικέτας Discord: ανταμείψτε όσους φορούν την ετικέτα"
 sidebar_label: Ρόλος ετικέτας
 description: "Δώστε αυτόματα έναν ρόλο στα μέλη που φορούν την ετικέτα του διακομιστή σας στο Discord και άλλους ρόλους σε όσους την κρατούν για πολύ καιρό."
+keywords: ["ετικέτα server", "server tag", "σήμα server", "ανταμοιβή"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

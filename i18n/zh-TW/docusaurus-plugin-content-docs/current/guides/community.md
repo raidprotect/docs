@@ -2,6 +2,7 @@
 title: "如何在 Discord 伺服器啟用社群"
 sidebar_label: 啟用社群
 description: "四個步驟啟用 Discord 社群功能，解鎖 RaidProtect 的私訊鎖定與邀請封鎖。"
+keywords: ["社群伺服器", "啟用社群", "社群功能", "社群模式"]
 ---
 
 社群是 Discord 的一種模式，會為您的伺服器開放更多安全設定。RaidProtect 的部分防護需要它。本指南說明如何啟用。

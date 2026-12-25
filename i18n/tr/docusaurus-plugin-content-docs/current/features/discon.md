@@ -2,6 +2,7 @@
 title: "DISCON: Discord sunucunuzun alarm seviyesi"
 sidebar_label: DISCON
 description: "Discord sunucunuzun tehlike seviyesini tek tıkla ayarlayın: DISCON'un 5 seviyesi bir baskın sırasında korumaları sıkılaştırır, sonra geri alır."
+keywords: ["alarm seviyesi", "acil durum", "sunucuya saldırı", "panik modu", "tehlike"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord 自动慢速模式：给频道减速"
 sidebar_label: 预防性慢速模式
 description: "预防性慢速模式会自动调整 Discord 频道的慢速模式：消息刷得太快时调高，恢复平静后调低。"
+keywords: ["慢速模式", "慢速", "限制发言频率", "消息太多", "刷得太快"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Pesan selamat datang Discord dan peran otomatis"
 sidebar_label: Kedatangan dan sambutan
 description: "Sambut anggota baru server Discord kamu dengan pesan dan kartu, beri mereka peran otomatis, dan saring akun yang terlalu baru."
+keywords: ["welcome", "pesan selamat datang", "pesan keluar", "auto role", "autorole", "umur akun", "akun baru", "foto profil"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Κλείδωμα καναλιού Discord: /lock και /unlock"
 sidebar_label: Κλείδωμα καναλιών
 description: "Κλειδώστε ένα κανάλι Discord ή ολόκληρη κατηγορία με το /lock: κανείς δεν γράφει πια, για όσο διαλέξετε ή μέχρι το /unlock."
+keywords: ["απαγόρευση γραφής", "μπλοκάρισμα καναλιού", "κλείσιμο καναλιού", "lock", "unlock", "κλείδωμα"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

@@ -2,6 +2,7 @@
 title: "Wiadomość powitalna Discord i automatyczne role"
 sidebar_label: Dołączenia i powitania
 description: "Powitaj nowych członków serwera Discord wiadomością i kartą, nadaj im automatyczną rolę i odfiltruj świeżo założone konta."
+keywords: ["powitanie", "wiadomość powitalna", "pożegnanie", "autorola", "rola po wejściu", "wiek konta", "nowe konta", "zdjęcie profilowe"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

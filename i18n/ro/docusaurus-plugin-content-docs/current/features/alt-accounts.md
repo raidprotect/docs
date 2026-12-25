@@ -2,6 +2,7 @@
 title: "Conturi duble pe Discord: depistează-le și sancționează-le"
 sidebar_label: Conturi duble
 description: "Depistează conturile duble de pe serverul tău Discord, leagă-le cu /alt și împiedică un membru cu ban să revină cu un al doilea cont."
+keywords: ["cont dublu", "al doilea cont", "alt cont", "multiaccount", "ocolire ban", "banat care revine", "evitare ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

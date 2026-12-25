@@ -2,6 +2,7 @@
 title: "RaidProtect telepítése Discord-szerverre"
 sidebar_label: Telepítés
 description: "Telepítsd a RaidProtectet a Discord-szervereden pár perc alatt: a /setup varázsló bekapcsolja az ajánlott védelmeket, a /settings a többit állítja."
+keywords: ["telepítés", "bot meghívása", "bot hozzáadása", "beállítás", "kezdő lépések", "első használat"]
 ---
 
 import Head from '@docusaurus/Head';

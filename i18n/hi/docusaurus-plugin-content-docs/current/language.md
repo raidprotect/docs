@@ -2,6 +2,7 @@
 title: "RaidProtect की भाषा बदलें"
 sidebar_label: भाषा
 description: "अपने Discord सर्वर पर RaidProtect की भाषा बदलें: हिंदी समेत 30 भाषाएँ, या अपने सर्वर की भाषा अपने आप अपनाएँ।"
+keywords: ["translate", "अंग्रेज़ी", "फ्रेंच", "भाषा बदलना", "हिंदी में"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

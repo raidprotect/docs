@@ -2,6 +2,7 @@
 title: "Cara mengaktifkan Komunitas di server Discord"
 sidebar_label: Mengaktifkan Komunitas
 description: "Aktifkan Komunitas di server Discord kamu dalam empat langkah, untuk membuka penutupan DM dan pemblokiran undangan RaidProtect."
+keywords: ["server komunitas", "aktifkan komunitas", "fitur community", "server community"]
 ---
 
 Komunitas adalah mode Discord yang membuka pengaturan keamanan tambahan di servermu. Beberapa perlindungan RaidProtect bergantung padanya. Panduan ini menunjukkan cara mengaktifkannya.

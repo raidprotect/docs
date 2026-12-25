@@ -2,6 +2,7 @@
 title: "Discord इनवाइट: ट्रैक करें, सीमा और सफ़ाई"
 sidebar_label: इनवाइट
 description: "देखें कि आपके Discord सर्वर पर कौन इनवाइट करता है, मनचाहे इनवाइट बनाएँ और /invites कमांड से 1,000 की सीमा के अंदर रहें।"
+keywords: ["किसने invite किया", "invite link", "invite किसने बनाया", "invite count", "invite tracker"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

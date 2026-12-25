@@ -2,6 +2,7 @@
 title: "DISCON: poziom alarmu serwera Discord"
 sidebar_label: DISCON
 description: "Ustaw poziom zagrożenia serwera Discord jednym kliknięciem: DISCON ma 5 poziomów, które zaostrzają ochronę podczas rajdu, a potem ją wycofują."
+keywords: ["poziom alarmu", "stan zagrożenia", "atak na serwer", "tryb paniki", "niebezpieczeństwo"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Onboarding en captcha op Discord: samen laten werken"
 sidebar_label: Onboarding en captcha
 description: "Is het verificatiekanaal onzichtbaar voor je nieuwe leden? Stel de Onboarding van Discord in zodat ze de captcha kunnen doorlopen."
+keywords: ["Discord-onboarding", "welkomstvragen", "standaardkanalen", "welkomstscherm"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

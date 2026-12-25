@@ -2,6 +2,7 @@
 title: "RaidProtect neveikia: ką daryti?"
 sidebar_label: Trikdžiai
 description: "Komandos klaida, nereaguojantis antispam, apeitas captcha: dažniausių RaidProtect problemų Discord serveryje sprendimai."
+keywords: ["neatsako", "neveikia", "nustojo veikti", "bug", "atsijungęs", "problema", "trūksta leidimų"]
 ---
 
 RaidProtect rodo klaidą, nebaudžia spamerio arba įleidžia narius be captcha? Šiame puslapyje surinktos dažniausios Discord serverio problemos ir jų sprendimai.

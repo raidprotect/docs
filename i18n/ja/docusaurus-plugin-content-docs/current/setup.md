@@ -2,6 +2,7 @@
 title: "Discord に RaidProtect を導入する方法"
 sidebar_label: インストール
 description: "/setup で推奨の保護を一括で有効にし、/settings で細かく調整。数分で RaidProtect を導入できます。"
+keywords: ["導入方法", "botを招待", "bot追加", "設定方法", "始め方", "初めての使い方"]
 ---
 
 import Head from '@docusaurus/Head';

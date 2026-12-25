@@ -2,6 +2,7 @@
 title: "Backup de servidor Discord: criar e restaurar"
 sidebar_label: Backups
 description: "Faça backup do seu servidor Discord (canais, cargos, permissões), restaure-o depois de um raid e desfaça as alterações de um membro em poucos cliques."
+keywords: ["backup", "restaurar servidor", "recuperar canal apagado", "canais excluídos", "nuke", "servidor destruído", "mod traidor", "copiar servidor", "desfazer"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

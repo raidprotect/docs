@@ -2,6 +2,7 @@
 title: "Captcha Discord: verifică membrii noi la intrare"
 sidebar_label: Captcha (Verificare)
 description: "Pune un captcha la intrarea serverului tău Discord: fiecare membru nou dovedește că e om, iar raidurile și selfboturile rămân afară."
+keywords: ["verificare", "om sau robot", "boți la intrare", "validare membri", "selfboți"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

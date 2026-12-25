@@ -2,6 +2,7 @@
 title: "Onboarding Discord și captcha: fă-le să meargă împreună"
 sidebar_label: Onboarding și Captcha
 description: "Canalul de verificare e invizibil pentru membrii noi? Configurează Onboardingul din Discord ca să poată trece de captcha."
+keywords: ["onboarding", "întrebări la intrare", "canale implicite", "întâmpinare Discord"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

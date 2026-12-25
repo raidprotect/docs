@@ -2,6 +2,7 @@
 title: "AutoMod за Discord: филтрирай връзки, думи и изображения"
 sidebar_label: Automod
 description: "Блокирай връзки, забранени думи, покани и измамни изображения в Discord сървъра си с AutoMod, настроен от RaidProtect."
+keywords: ["обиди", "псувни", "забранени думи", "филтър", "блокиране на дума", "блокиране на линкове", "реклами", "Discord покани", "антилинк"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

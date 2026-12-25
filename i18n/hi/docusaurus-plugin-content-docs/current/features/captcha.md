@@ -2,6 +2,7 @@
 title: "Discord कैप्चा: नए मेंबर को वेरिफ़ाई करें"
 sidebar_label: कैप्चा (वेरिफ़िकेशन)
 description: "अपने Discord सर्वर के प्रवेश पर कैप्चा लगाएँ: हर नया मेंबर साबित करता है कि वह इंसान है, और रेड व सेल्फबॉट बाहर रहते हैं।"
+keywords: ["verification", "captcha", "इंसान या रोबोट", "join करते bots", "member verify करना", "selfbot"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

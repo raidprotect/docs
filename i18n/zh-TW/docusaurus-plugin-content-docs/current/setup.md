@@ -2,6 +2,7 @@
 title: "在 Discord 伺服器安裝 RaidProtect 防護機器人"
 sidebar_label: 安裝
 description: "幾分鐘內在 Discord 伺服器安裝 RaidProtect：/setup 精靈啟用建議的防護，/settings 調整其餘設定。"
+keywords: ["安裝機器人", "邀請機器人", "新增機器人", "設定教學", "開始使用", "第一次使用"]
 ---
 
 import Head from '@docusaurus/Head';

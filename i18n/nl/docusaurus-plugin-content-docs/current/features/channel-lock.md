@@ -2,6 +2,7 @@
 title: "Discord-kanaal vergrendelen: /lock en /unlock"
 sidebar_label: Kanaalvergrendeling
 description: "Vergrendel een Discord-kanaal of een hele categorie met /lock: niemand kan er nog schrijven, zo lang als jij kiest of tot /unlock."
+keywords: ["typen verbieden", "kanaal op slot", "kanaal sluiten", "lock", "unlock", "alleen lezen"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

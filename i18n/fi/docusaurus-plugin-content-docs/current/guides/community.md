@@ -2,6 +2,7 @@
 title: "Yhteisö käyttöön Discord-palvelimella: ohje"
 sidebar_label: Ota yhteisö käyttöön
 description: "Ota yhteisö käyttöön Discord-palvelimellasi neljässä vaiheessa ja avaa RaidProtectin yksityisviestien lukitus ja kutsujen esto."
+keywords: ["yhteisöpalvelin", "ota yhteisö käyttöön", "community-tila", "yhteisöominaisuudet"]
 ---
 
 Yhteisö on Discordin tila, joka avaa palvelimellesi lisää turva-asetuksia. Osa RaidProtectin suojauksista tarvitsee sen. Tämä ohje näyttää, miten sen saa käyttöön.

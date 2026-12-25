@@ -2,6 +2,7 @@
 title: "บัญชีซ้ำ Discord: ตรวจจับและลงโทษทั้งกลุ่ม"
 sidebar_label: บัญชีซ้ำ
 description: "ตรวจจับบัญชีซ้ำในเซิร์ฟเวอร์ Discord เชื่อมบัญชีด้วย /alt และกันสมาชิกที่ถูกแบนไม่ให้กลับมาด้วยบัญชีที่สอง"
+keywords: ["แอคหลุม", "ไอดีรอง", "บัญชีที่สอง", "หลายบัญชี", "หลบแบน", "โดนแบนแล้วกลับมา", "เลี่ยงแบน"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Διπλοί λογαριασμοί Discord: εντοπισμός και κυρώσεις"
 sidebar_label: Διπλοί λογαριασμοί
 description: "Εντοπίστε τους διπλούς λογαριασμούς στον διακομιστή σας στο Discord, συνδέστε τους με το /alt και σταματήστε έναν αποκλεισμένο να επιστρέφει."
+keywords: ["πολλαπλοί λογαριασμοί", "δεύτερος λογαριασμός", "alt", "άλλος λογαριασμός", "παράκαμψη ban", "banned που επιστρέφει", "αποφυγή ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord'da moderasyon şeffaflığı"
 sidebar_label: Şeffaflık
 description: "Üyelerinize Discord sunucunuzun nasıl yönetildiğini gösterin: düzenli özetler, bir kanalda yayınlanan yaptırımlar ve /transparency komutu."
+keywords: ["herkese açık cezalar", "ban duyurusu", "ceza kanalı", "cezaları gösterme"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

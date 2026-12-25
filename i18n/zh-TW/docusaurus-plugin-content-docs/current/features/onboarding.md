@@ -2,6 +2,7 @@
 title: "Discord 歡迎訊息與自動身分組設定"
 sidebar_label: 新成員加入與歡迎
 description: "用訊息與卡片歡迎 Discord 新成員，自動授予身分組，並過濾剛建立的帳號。"
+keywords: ["歡迎訊息", "加入通知", "離開訊息", "自動身分組", "autorole", "帳號建立時間", "新帳號", "大頭貼"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

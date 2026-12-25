@@ -2,6 +2,7 @@
 title: "Discord invites: tracking, limit and cleanup"
 sidebar_label: Invites
 description: "See who invites people to your Discord server, create custom invites and stay under the 1,000 limit with the /invites command."
+keywords: ["who invited who", "invite links", "invite tracker", "invite creator", "invite count", "delete invites"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

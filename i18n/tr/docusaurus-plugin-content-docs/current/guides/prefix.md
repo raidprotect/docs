@@ -2,6 +2,7 @@
 title: "Discord'da ön ekli komutlar"
 sidebar_label: Mesaj komutları
 description: "Bir Discord kanalına ?ban ya da ?mute yazın: RaidProtect'in ön ekli komutlarını etkinleştirin, ön eki seçin ve izinleri ayarlayın."
+keywords: ["ünlem işareti", "slashsız komut", "eski komutlar", "prefix", "ön ek"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord-szerver mentése: létrehozás és visszaállítás"
 sidebar_label: Mentések
 description: "Készíts mentést a Discord-szerveredről, állítsd vissza egy raid után, és vond vissza egy tag módosításait néhány kattintással."
+keywords: ["backup", "szerver visszaállítása", "törölt csatorna visszaállítása", "törölt csatornák", "nuke", "tönkretett szerver", "rosszindulatú moderátor", "szervermásolat", "visszavonás"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord-Onboarding und Captcha: So funktionieren sie zusammen"
 sidebar_label: Onboarding-Prozess und Captcha
 description: "Ist der Verifizierungskanal für neue Mitglieder unsichtbar? Stellen Sie das Onboarding von Discord so ein, dass sie das Captcha bestehen können."
+keywords: ["Discord-Onboarding", "Willkommensfragen", "Standardkanäle", "Serverregeln"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

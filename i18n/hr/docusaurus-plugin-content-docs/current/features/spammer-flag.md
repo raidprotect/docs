@@ -2,6 +2,7 @@
 title: "Spameri na Discordu: blokirajte ih pri dolasku"
 sidebar_label: Računi koje je označio Discord
 description: "Stavite u karantenu, izbacite ili banujte račune koje Discord označava kao spamere, čim se pridruže vašem Discord poslužitelju."
+keywords: ["sumnjiv račun", "spamer", "oznaka spamera", "prijavljen račun"]
 ---
 
 Discord neke račune označava kao spamere, ali im dopušta ulazak na poslužitelje. Uz značajku **Računi koje je označio Discord** RaidProtect sankcionira te račune: pri dolasku i čim se već prisutan član označi.

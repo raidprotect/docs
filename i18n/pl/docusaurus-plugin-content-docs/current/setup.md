@@ -2,6 +2,7 @@
 title: "Instalacja bota RaidProtect na serwerze Discord"
 sidebar_label: Instalacja
 description: "Zainstaluj RaidProtect na serwerze Discord w kilka minut: kreator /setup włącza zalecane zabezpieczenia, a /settings pozwala ustawić resztę."
+keywords: ["instalacja", "zaprosić bota", "dodać bota", "konfiguracja", "jak zacząć", "pierwsze uruchomienie"]
 ---
 
 import Head from '@docusaurus/Head';

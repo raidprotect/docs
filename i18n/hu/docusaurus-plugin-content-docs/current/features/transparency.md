@@ -2,6 +2,7 @@
 title: "Moderációs átláthatóság Discordon: mutasd meg a tagoknak"
 sidebar_label: Átláthatóság
 description: "Mutasd meg a tagjaidnak, hogyan moderálják a Discord-szervered: rendszeres összefoglalók, csatornában közzétett szankciók és a /transparency parancs."
+keywords: ["nyilvános büntetések", "banok kihirdetése", "büntetések megjelenítése", "nyilvános banlista"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

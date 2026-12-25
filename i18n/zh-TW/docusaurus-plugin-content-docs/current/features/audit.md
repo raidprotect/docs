@@ -2,6 +2,7 @@
 title: "Discord 伺服器安全稽核：檢查設定"
 sidebar_label: 安全稽核
 description: "用 /audit 檢查伺服器安全：100 分制的分數、漏洞清單，多數問題可一鍵修復。"
+keywords: ["伺服器安全嗎", "安全檢查", "危險權限", "漏洞", "伺服器健檢"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

@@ -2,6 +2,7 @@
 title: "RaidProtect nefunguje: co dělat?"
 sidebar_label: Poruchy
 description: "Chyba příkazu, anti-spam nereaguje, captcha obejita: řešení nejčastějších problémů RaidProtectu na Discordu."
+keywords: ["neodpovídá", "nefunguje", "přestal fungovat", "bug", "offline", "problém", "chybějící oprávnění"]
 ---
 
 RaidProtect zobrazuje chybu, nesankcionuje spamera nebo pouští členy bez captchy? Tato stránka shrnuje nejčastější problémy na serveru Discord a jejich řešení.

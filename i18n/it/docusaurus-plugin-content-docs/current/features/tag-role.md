@@ -2,6 +2,7 @@
 title: "Ruolo del tag Discord: premia chi porta il tuo tag"
 sidebar_label: Ruolo del Tag
 description: "Dai automaticamente un ruolo ai membri che portano il tag del tuo server Discord, poi altri ruoli a chi lo tiene a lungo."
+keywords: ["tag del server", "tag clan", "ruolo del tag", "indossare il tag", "ricompensa"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

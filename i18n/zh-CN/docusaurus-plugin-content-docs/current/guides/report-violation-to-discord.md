@@ -2,6 +2,7 @@
 title: "向 Discord 举报消息或账号"
 sidebar_label: 向 Discord 举报违规行为
 description: "向 Discord 举报消息或账号：哪些违规该举报、要收集哪些证据、如何填写表单以及会收到什么回复。"
+keywords: ["向Discord举报", "联系Discord", "Trust and Safety", "骚扰", "威胁"]
 ---
 
 有用户骚扰成员、传播违法内容或公开他人隐私？封禁他能保护你的服务器，但他的账号在别处仍然可用。请向 Discord 的**信任与安全**团队举报：违规属实的话，他可能被警告，严重时账号会被删除。

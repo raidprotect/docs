@@ -2,6 +2,7 @@
 title: "วิธีติดตั้ง RaidProtect ในเซิร์ฟเวอร์ Discord"
 sidebar_label: การติดตั้ง
 description: "ติดตั้ง RaidProtect ในเซิร์ฟเวอร์ Discord ภายในไม่กี่นาที: /setup เปิดระบบป้องกันที่แนะนำให้ และ /settings ใช้ปรับส่วนที่เหลือ"
+keywords: ["วิธีติดตั้ง", "เชิญบอท", "เพิ่มบอท", "ตั้งค่าบอท", "เริ่มต้นใช้งาน", "ใช้ครั้งแรก"]
 ---
 
 import Head from '@docusaurus/Head';

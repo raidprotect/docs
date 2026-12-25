@@ -2,6 +2,7 @@
 title: "Discord रिपोर्ट सिस्टम: मेंबरों को अलर्ट करने दें"
 sidebar_label: रिपोर्ट
 description: "अपने Discord सर्वर पर मेंबरों को मैसेज या प्रोफ़ाइल रिपोर्ट करने दें। मॉडरेटरों को अलर्ट मिलता है और वे एक ही चैनल से उसे संभालते हैं।"
+keywords: ["शिकायत", "member की report", "मैसेज report करना", "mods को बुलाना"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

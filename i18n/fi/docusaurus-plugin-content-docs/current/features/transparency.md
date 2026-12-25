@@ -2,6 +2,7 @@
 title: "Moderoinnin läpinäkyvyys Discordissa"
 sidebar_label: Läpinäkyvyys
 description: "Näytä jäsenillesi, miten Discord-palvelintasi moderoidaan: säännölliset yhteenvedot, kanavalla julkaistut rangaistukset ja komento /transparency."
+keywords: ["julkiset rangaistukset", "ilmoita bannit", "näytä rangaistukset", "julkinen modiloki", "läpinäkyvyys"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

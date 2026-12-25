@@ -2,6 +2,7 @@
 title: "Discord-captcha: verifiera nya medlemmar"
 sidebar_label: Captcha (Verifiering)
 description: "Lägg till en captcha vid ingången till din Discord-server: varje ny medlem bevisar att hen är människa, och raider och selfbots hålls utanför."
+keywords: ["verifiering", "verifiera medlemmar", "människa eller bot", "bottar som joinar", "selfbots", "anti-bot"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

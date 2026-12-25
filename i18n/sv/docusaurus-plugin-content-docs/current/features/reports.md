@@ -2,6 +2,7 @@
 title: "Anmälan på Discord: låt dina medlemmar slå larm"
 sidebar_label: Anmälningar
 description: "Låt dina medlemmar anmäla ett meddelande eller en profil på din Discord-server. Dina moderatorer får en avisering och hanterar den från en enda kanal."
+keywords: ["klagomål", "anmäla en medlem", "rapportera meddelande", "pinga mods", "larma moderatorer", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

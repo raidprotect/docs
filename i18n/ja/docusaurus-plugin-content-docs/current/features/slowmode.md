@@ -2,6 +2,7 @@
 title: "Discord のスローモード自動調整：チャンネルを減速"
 sidebar_label: 予防スローモード
 description: "予防スローモードが、Discord チャンネルのスローモードを自動で調整。メッセージが急増すると強まり、落ち着くと緩みます。"
+keywords: ["低速モード", "スローモード", "投稿を遅くする", "メッセージが多すぎる", "流れが速い"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

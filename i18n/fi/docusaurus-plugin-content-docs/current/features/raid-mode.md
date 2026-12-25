@@ -2,6 +2,7 @@
 title: "Discordin raidinesto: suojaa palvelimesi raideilta"
 sidebar_label: RaidMode
 description: "RaidProtectin raidinesto tunnistaa tilien aallot Discord-palvelimellasi ja estää ne automaattisesti. Asetukset, komennot ja usein kysytyt kysymykset."
+keywords: ["hyökkäys", "raid", "massaliittyminen", "bottiraid", "palvelin hyökkäyksen kohteena", "raidisuojaus", "anti-raid"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

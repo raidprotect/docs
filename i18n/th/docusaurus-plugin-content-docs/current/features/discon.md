@@ -2,6 +2,7 @@
 title: "DISCON: ระดับเตือนภัยของเซิร์ฟเวอร์ Discord"
 sidebar_label: DISCON
 description: "ตั้งระดับอันตรายของเซิร์ฟเวอร์ Discord ในคลิกเดียว: DISCON มี 5 ระดับที่เพิ่มความเข้มงวดของการป้องกันระหว่างเรด แล้วถอนออกเมื่อจบ"
+keywords: ["ระดับการเตือนภัย", "ฉุกเฉิน", "เซิร์ฟโดนโจมตี", "โหมดฉุกเฉิน", "อันตราย"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Podwójne konta Discord: wykrywanie i kary"
 sidebar_label: Podwójne konta
 description: "Wykrywaj podwójne konta na serwerze Discord, powiąż je komendą /alt i nie pozwól zbanowanemu członkowi wrócić z drugim kontem."
+keywords: ["multikonto", "drugie konto", "alt", "inne konto", "obejście bana", "zbanowany wraca", "unikanie bana"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

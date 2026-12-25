@@ -2,6 +2,7 @@
 title: "Discord serverio saugumo auditas: patikrinkite serverį"
 sidebar_label: Saugumo auditas
 description: "Patikrinkite Discord serverio saugumą su /audit: įvertinimas iš 100, spragų sąrašas ir mygtukas daugumai jų ištaisyti."
+keywords: ["saugus serveris", "saugumo patikrinimas", "pavojingi leidimai", "spragos", "diagnostika"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

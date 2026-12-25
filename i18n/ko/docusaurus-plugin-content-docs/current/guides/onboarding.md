@@ -2,6 +2,7 @@
 title: "Discord 온보딩과 캡차를 함께 쓰는 방법"
 sidebar_label: 온보딩과 캡차
 description: "인증 채널이 신규 멤버에게 보이지 않나요? Discord 온보딩을 설정해서 멤버가 캡차를 통과할 수 있게 하세요."
+keywords: ["온보딩", "가입 질문", "기본 채널", "환영 화면"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

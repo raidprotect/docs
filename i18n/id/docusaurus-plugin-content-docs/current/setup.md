@@ -2,6 +2,7 @@
 title: "Cara memasang RaidProtect di server Discord"
 sidebar_label: Instalasi
 description: "Pasang RaidProtect di server Discord kamu dalam hitungan menit: wizard /setup mengaktifkan perlindungan yang disarankan, /settings mengatur sisanya."
+keywords: ["cara pasang bot", "invite bot", "tambah bot", "setting bot", "mulai", "pertama kali pakai"]
 ---
 
 import Head from '@docusaurus/Head';

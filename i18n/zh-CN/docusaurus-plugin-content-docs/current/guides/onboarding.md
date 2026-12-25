@@ -2,6 +2,7 @@
 title: "Discord 欢迎流程与验证码设置"
 sidebar_label: 欢迎流程与验证码
 description: "新成员看不到验证频道？设置 Discord 欢迎流程，让他们顺利通过验证码。"
+keywords: ["新手引导", "入服问题", "默认频道", "欢迎页面"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

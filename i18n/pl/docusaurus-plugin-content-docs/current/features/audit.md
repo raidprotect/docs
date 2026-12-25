@@ -2,6 +2,7 @@
 title: "Audyt bezpieczeństwa Discord: sprawdź swój serwer"
 sidebar_label: Audyt bezpieczeństwa
 description: "Sprawdź bezpieczeństwo serwera Discord komendą /audit: wynik na 100, lista luk i przycisk, który naprawia większość z nich."
+keywords: ["czy serwer bezpieczny", "sprawdzić zabezpieczenia", "niebezpieczne uprawnienia", "luki", "diagnostyka"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

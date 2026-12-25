@@ -2,6 +2,7 @@
 title: "Discord 欢迎消息与自动身份组"
 sidebar_label: 新成员加入与欢迎
 description: "用消息和欢迎卡片迎接 Discord 服务器的新成员，自动授予身份组，并过滤新注册的账号。"
+keywords: ["欢迎消息", "进群提示", "退出消息", "自动身份组", "自动分配角色", "账号注册时间", "新账号", "头像"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

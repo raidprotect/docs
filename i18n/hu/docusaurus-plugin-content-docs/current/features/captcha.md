@@ -2,6 +2,7 @@
 title: "Discord captcha: az új tagok ellenőrzése"
 sidebar_label: Captcha (Ellenőrzés)
 description: "Tegyél captchát a Discord szervered bejáratára: minden új tag bizonyítja, hogy ember, a raidek és a selfbotok pedig kint maradnak."
+keywords: ["ellenőrzés", "ember vagy robot", "botok belépéskor", "tagok hitelesítése", "selfbotok"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

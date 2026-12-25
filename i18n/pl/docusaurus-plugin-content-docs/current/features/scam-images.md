@@ -2,6 +2,7 @@
 title: "Anti-scam Discord: blokowanie obrazów z oszustwami"
 sidebar_label: Obrazy z oszustwami
 description: "ScamLens, anti-scam RaidProtect, usuwa obrazy z oszustwami z Twojego serwera Discord i karze przejęte konta. Włączony domyślnie."
+keywords: ["oszustwo", "scam", "fałszywy obrazek", "fałszywy giveaway", "MrBeast", "krypto", "kasyno", "phishing", "zdjęcie"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

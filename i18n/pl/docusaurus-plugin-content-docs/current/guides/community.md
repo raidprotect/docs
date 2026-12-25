@@ -2,6 +2,7 @@
 title: "Włączanie Społeczności na serwerze Discord"
 sidebar_label: Włączanie Społeczności
 description: "Włącz Społeczność na swoim serwerze Discord w czterech krokach, aby odblokować blokadę wiadomości prywatnych i blokowanie zaproszeń w RaidProtect."
+keywords: ["serwer społeczności", "włączyć społeczność", "community", "serwer community"]
 ---
 
 Społeczność to tryb Discorda, który odblokowuje dodatkowe ustawienia bezpieczeństwa na Twoim serwerze. Niektóre zabezpieczenia RaidProtect na nim bazują. Ten przewodnik pokazuje, jak ją włączyć.

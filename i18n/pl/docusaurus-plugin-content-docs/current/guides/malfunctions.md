@@ -2,6 +2,7 @@
 title: "RaidProtect nie działa: co zrobić?"
 sidebar_label: Problemy z działaniem
 description: "Błąd komendy, anti-spam, który nie reaguje, ominięta captcha: rozwiązania najczęstszych problemów z RaidProtect na Discordzie."
+keywords: ["nie odpowiada", "nie działa", "przestał działać", "bug", "offline", "problem", "brak uprawnień"]
 ---
 
 RaidProtect wyświetla błąd, nie karze spamera albo wpuszcza członków bez captchy? Ta strona zbiera najczęstsze problemy na serwerze Discord i podpowiada, jak je rozwiązać.

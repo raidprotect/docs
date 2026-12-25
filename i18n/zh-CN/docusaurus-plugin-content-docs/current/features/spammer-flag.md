@@ -2,6 +2,7 @@
 title: "Discord 垃圾账号：入服时自动拦截"
 sidebar_label: Discord 标记的账号
 description: "对被 Discord 标记为垃圾信息发送者的账号，在其加入服务器时立即隔离、踢出或封禁。"
+keywords: ["可疑账号", "垃圾账号", "垃圾信息发送者标记", "被标记的账号"]
 ---
 
 Discord 会把某些账号标记为垃圾信息发送者，却仍允许它们加入服务器。借助 **Discord 标记的账号**功能，RaidProtect 会对这些账号执行处罚：在它们加入时，以及已在服务器内的成员被标记时。

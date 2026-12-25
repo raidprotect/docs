@@ -2,6 +2,7 @@
 title: "Discord anti-raid bot: védd meg a szervered a raidektől"
 sidebar_label: Anti-raid
 description: "A RaidProtect anti-raidje felismeri a Discord-szervereden megjelenő fiókhullámokat, és automatikusan blokkolja őket. Beállítások, parancsok, gyakori kérdések."
+keywords: ["támadás", "raid", "tömeges belépés", "szervertámadás", "raid elleni védelem"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

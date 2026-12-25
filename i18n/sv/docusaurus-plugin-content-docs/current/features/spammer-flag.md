@@ -2,6 +2,7 @@
 title: "Spammarkonton på Discord: blockera dem vid ankomst"
 sidebar_label: Konton markerade av Discord
 description: "Sätt i karantän, kicka eller banna konton som Discord markerar som spammare, så fort de går med på din Discord-server."
+keywords: ["misstänkt konto", "spammare", "spammarmärke", "flaggat konto", "spamkonto"]
 ---
 
 Discord markerar vissa konton som spammare, men låter dem gå med på servrar. Med funktionen **Konton markerade av Discord** tillämpar RaidProtect en sanktion på de kontona: när de kommer, och så fort en medlem som redan finns markeras.

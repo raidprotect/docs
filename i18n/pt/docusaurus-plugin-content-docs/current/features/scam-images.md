@@ -2,6 +2,7 @@
 title: "Anti-golpe Discord: bloqueie imagens de golpe"
 sidebar_label: Imagens de golpe
 description: "O ScamLens, o anti-golpe do RaidProtect, apaga imagens de golpe do seu servidor Discord e sanciona contas invadidas. Ativo por padrão."
+keywords: ["golpe", "scam", "imagem falsa", "sorteio falso", "MrBeast", "cripto", "cassino", "phishing", "print"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

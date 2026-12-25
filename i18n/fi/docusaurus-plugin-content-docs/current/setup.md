@@ -2,6 +2,7 @@
 title: "RaidProtectin asennus Discord-palvelimelle"
 sidebar_label: Asennus
 description: "Asenna RaidProtect Discord-palvelimellesi muutamassa minuutissa: /setup-ohjattu toiminto ottaa suositellut suojaukset käyttöön ja /settings säätää loput."
+keywords: ["asennus", "kutsu botti", "lisää botti", "käyttöönotto", "asetukset", "aloittaminen"]
 ---
 
 import Head from '@docusaurus/Head';

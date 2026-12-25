@@ -2,6 +2,7 @@
 title: "Üzenet vagy fiók jelentése a Discordnak"
 sidebar_label: Szabálysértés jelentése a Discordnak
 description: "Jelents üzenetet vagy fiókot a Discordnak: mit érdemes jelenteni, milyen bizonyítékot gyűjts, hogyan töltsd ki az űrlapot, és mire számíts válaszul."
+keywords: ["jelentés a Discordnak", "Discord elérhetősége", "Trust and Safety", "zaklatás", "fenyegetés"]
 ---
 
 Egy felhasználó zaklatja a tagjaidat, jogellenes tartalmat terjeszt vagy privát információkat tesz közzé? A kitiltása megvédi a szervered, de a fiókja máshol aktív marad. Jelentsd a Discord **Trust & Safety** csapatának: ha a szabálysértés beigazolódik, figyelmeztetést kaphat, és akár a fiókját is törölhetik.

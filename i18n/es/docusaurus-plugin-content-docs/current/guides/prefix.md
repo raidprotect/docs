@@ -2,6 +2,7 @@
 title: "Comandos con prefijo en Discord"
 sidebar_label: Comandos por mensajes
 description: "Escribe ?ban o ?mute en un canal de Discord: activa los comandos con prefijo de RaidProtect, elige el prefijo y ajusta los permisos."
+keywords: ["signo de exclamación", "sin slash", "comandos antiguos", "prefijo", "comandos de texto"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

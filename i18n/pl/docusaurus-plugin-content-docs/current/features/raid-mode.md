@@ -2,6 +2,7 @@
 title: "Anti-raid Discord: ochrona serwera przed rajdami"
 sidebar_label: Anti-raid
 description: "Anti-raid RaidProtect wykrywa fale kont na Twoim serwerze Discord i automatycznie je blokuje. Ustawienia, komendy i najczęstsze pytania."
+keywords: ["atak", "rajd", "raid", "masowe dołączanie", "atak na serwer", "ochrona przed rajdami"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

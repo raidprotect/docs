@@ -2,6 +2,7 @@
 title: "Discord server tag role: reward members who wear your tag"
 sidebar_label: Tag Role
 description: "Automatically give a role to members who wear your Discord server's tag, then more roles to those who keep it for a long time."
+keywords: ["server tag", "clan tag", "tag role", "wear the tag", "reward"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

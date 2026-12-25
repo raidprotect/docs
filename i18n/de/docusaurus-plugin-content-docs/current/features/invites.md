@@ -2,6 +2,7 @@
 title: "Discord-Einladungen: Tracking, Limit und Aufräumen"
 sidebar_label: Einladungen
 description: "Sehen Sie, wer auf Ihrem Discord-Server einlädt, erstellen Sie maßgeschneiderte Einladungen und bleiben Sie mit dem Befehl /invites unter dem Limit von 1.000."
+keywords: ["wer hat eingeladen", "Einladungslinks", "Invite Tracker", "Einladungsersteller", "Einladungen zählen", "Invites löschen"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

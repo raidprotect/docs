@@ -2,6 +2,7 @@
 title: "Bendruomenės įjungimas Discord serveryje"
 sidebar_label: Bendruomenės įjungimas
 description: "Įjunkite bendruomenę savo Discord serveryje per keturis žingsnius, kad veiktų RaidProtect PM užrakinimas ir kvietimų blokavimas."
+keywords: ["bendruomenės serveris", "įjungti bendruomenę", "community", "community serveris"]
 ---
 
 Bendruomenė yra Discord režimas, atrakinantis papildomus saugumo nustatymus Jūsų serveryje. Kai kurios RaidProtect apsaugos jais remiasi. Šis vadovas parodo, kaip ją įjungti.

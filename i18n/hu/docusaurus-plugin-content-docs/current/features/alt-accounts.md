@@ -2,6 +2,7 @@
 title: "Többes fiókok Discordon: felismerés és szankcionálás"
 sidebar_label: Többes fiókok
 description: "Ismerd fel a többes fiókokat a Discord szervereden, kapcsold össze őket az /alt paranccsal, és akadályozd meg, hogy egy kitiltott tag új fiókkal térjen vissza."
+keywords: ["multiaccount", "második fiók", "alt fiók", "másik fiók", "ban kijátszása", "kitiltott visszajön", "kitiltás megkerülése"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

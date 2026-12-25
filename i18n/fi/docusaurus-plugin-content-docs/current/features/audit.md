@@ -2,6 +2,7 @@
 title: "Discordin tietoturvatarkistus: palvelimen suojaus"
 sidebar_label: Tietoturvatarkistus
 description: "Tarkista Discord-palvelimesi turvallisuus komennolla /audit: pisteet sadasta, luettelo puutteista ja painike, joka korjaa useimmat."
+keywords: ["onko palvelin turvallinen", "turvatarkistus", "vaaralliset oikeudet", "haavoittuvuudet", "tietoturva-aukot", "diagnoosi"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

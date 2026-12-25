@@ -2,6 +2,7 @@
 title: "RaidProtect kurulumu: Discord koruma botunu ekleyin"
 sidebar_label: Kurulum
 description: "RaidProtect'i Discord sunucunuza dakikalar içinde kurun: /setup sihirbazı önerilen korumaları açar, /settings geri kalanını ayarlamanızı sağlar."
+keywords: ["kurulum", "bot davet etme", "bot ekleme", "ayarlama", "başlangıç", "ilk kullanım"]
 ---
 
 import Head from '@docusaurus/Head';

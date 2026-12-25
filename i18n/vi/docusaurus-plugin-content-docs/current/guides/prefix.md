@@ -2,6 +2,7 @@
 title: "Lệnh tiền tố trên Discord (?ban, ?mute)"
 sidebar_label: Lệnh bằng tin nhắn
 description: "Gõ ?ban hoặc ?mute ngay trong kênh Discord: bật lệnh tiền tố của RaidProtect, chọn tiền tố và thiết lập quyền sử dụng."
+keywords: ["dấu chấm than", "không dùng slash", "lệnh cũ", "prefix", "tiền tố"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Transparența moderării pe Discord"
 sidebar_label: Transparență
 description: "Arată-le membrilor cum este moderat serverul tău Discord: rezumate periodice, sancțiuni publicate într-un canal și comanda /transparency."
+keywords: ["sancțiuni publice", "anunțare banuri", "afișare sancțiuni", "banuri publice"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

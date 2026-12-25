@@ -2,6 +2,7 @@
 title: "Discord सुरक्षा ऑडिट: अपना सर्वर जाँचें"
 sidebar_label: सुरक्षा ऑडिट
 description: "/audit से अपने Discord सर्वर की सुरक्षा जाँचें: 100 में से स्कोर, कमज़ोरियों की सूची और ज़्यादातर को ठीक करने वाला एक बटन।"
+keywords: ["सर्वर सुरक्षित है या नहीं", "सिक्योरिटी चेक", "खतरनाक permissions", "सुरक्षा खामियां", "सर्वर जांच"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

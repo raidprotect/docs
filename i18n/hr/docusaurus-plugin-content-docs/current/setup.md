@@ -2,6 +2,7 @@
 title: "Instalacija RaidProtecta: bot za zaštitu Discord poslužitelja"
 sidebar_label: Instalacija
 description: "Instalirajte RaidProtect na svoj Discord poslužitelj za nekoliko minuta: čarobnjak /setup uključuje preporučene zaštite, a /settings podešava ostalo."
+keywords: ["instalacija", "pozvati bota", "dodati bota", "postavljanje", "kako početi", "prvo korištenje"]
 ---
 
 import Head from '@docusaurus/Head';

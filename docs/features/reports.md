@@ -2,6 +2,7 @@
 title: "Signalement Discord : laisser vos membres alerter"
 sidebar_label: Signalements
 description: "Laissez vos membres signaler un message ou un profil sur votre serveur Discord. Vos modérateurs reçoivent une alerte et la traitent depuis un seul salon."
+keywords: ["plainte", "dénoncer un membre", "signaler un message", "alerter les modérateurs"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

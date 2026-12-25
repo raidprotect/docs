@@ -2,6 +2,7 @@
 title: "Åpenhet i modereringen på Discord"
 sidebar_label: Åpenhet
 description: "Vis medlemmene hvordan Discord-serveren din modereres: jevnlige oppsummeringer, sanksjoner publisert i en kanal og kommandoen /transparency."
+keywords: ["offentlige sanksjoner", "kunngjøre bans", "vise straffer", "offentlig modlogg", "åpenhet"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

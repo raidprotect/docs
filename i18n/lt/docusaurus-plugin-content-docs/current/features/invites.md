@@ -2,6 +2,7 @@
 title: "Discord kvietimai: stebėjimas, riba ir valymas"
 sidebar_label: Kvietimai
 description: "Sužinokite, kas kviečia į Discord serverį, kurkite pritaikytus kvietimus ir neviršykite 1 000 ribos su komanda /invites."
+keywords: ["kas pakvietė", "kvietimo nuorodos", "kvietimo kūrėjas", "kvietimų skaičiuoklė"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

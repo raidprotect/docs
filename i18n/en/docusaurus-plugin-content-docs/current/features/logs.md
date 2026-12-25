@@ -2,6 +2,7 @@
 title: "Discord logs: track everything happening on your server"
 sidebar_label: Server logs
 description: "Find out who deleted a message, created a channel or changed a role on your Discord server: RaidProtect's logs record each action and who did it."
+keywords: ["message history", "deleted message", "edited message", "audit log", "who deleted", "monitor", "voice channel logs"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

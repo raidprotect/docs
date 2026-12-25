@@ -2,6 +2,7 @@
 title: "Akun spammer Discord: blokir saat bergabung"
 sidebar_label: Akun yang ditandai Discord
 description: "Karantina, kick, atau ban akun yang ditandai Discord sebagai spammer, begitu mereka bergabung ke server Discord kamu."
+keywords: ["akun mencurigakan", "spammer", "lencana spammer", "akun ditandai"]
 ---
 
 Discord menandai sebagian akun sebagai spammer, tetapi tetap membiarkan mereka bergabung ke server. Dengan fitur **Akun yang ditandai Discord**, RaidProtect menjatuhkan sanksi pada akun-akun ini: saat mereka bergabung, dan begitu seorang anggota yang sudah ada ditandai.

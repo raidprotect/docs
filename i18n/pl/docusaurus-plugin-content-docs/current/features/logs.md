@@ -2,6 +2,7 @@
 title: "Logi Discord: śledzenie wszystkiego na serwerze"
 sidebar_label: Logi serwera
 description: "Dowiedz się, kto usunął wiadomość, utworzył kanał albo zmienił rolę na Twoim serwerze Discord: logi RaidProtect zapisują każdą akcję i jej autora."
+keywords: ["historia wiadomości", "usunięta wiadomość", "edytowana wiadomość", "dziennik", "kto usunął", "monitorowanie", "kanał głosowy"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

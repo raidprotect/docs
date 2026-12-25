@@ -2,6 +2,7 @@
 title: "Transparantie van de moderatie op Discord"
 sidebar_label: Transparantie
 description: "Laat je leden zien hoe je Discord-server wordt gemodereerd: regelmatige samenvattingen, sancties in een kanaal en het commando /transparency."
+keywords: ["openbare sancties", "bans aankondigen", "straffen tonen", "openbare modlog", "transparantie"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

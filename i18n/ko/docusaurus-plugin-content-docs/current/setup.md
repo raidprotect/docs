@@ -2,6 +2,7 @@
 title: "Discord 서버에 RaidProtect 설치하기"
 sidebar_label: 설치
 description: "/setup 마법사로 RaidProtect를 몇 분 만에 설치하고, /settings로 나머지 설정을 조정하세요."
+keywords: ["설치 방법", "봇 초대", "봇 추가", "봇 설정", "시작하기", "처음 사용"]
 ---
 
 import Head from '@docusaurus/Head';

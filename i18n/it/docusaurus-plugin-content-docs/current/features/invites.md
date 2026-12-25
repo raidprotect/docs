@@ -2,6 +2,7 @@
 title: "Inviti Discord: tracciamento, limite e pulizia"
 sidebar_label: Inviti
 description: "Scopri chi invita sul tuo server Discord, crea inviti su misura e resta sotto il limite di 1.000 con il comando /invites."
+keywords: ["chi ha invitato", "link di invito", "creatore dell'invito", "contatore inviti", "invite tracker", "eliminare inviti"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

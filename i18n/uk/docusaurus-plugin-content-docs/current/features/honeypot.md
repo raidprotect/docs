@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: канал-пастка проти спамерів"
 sidebar_label: HoneyPot
 description: "Створіть на сервері Discord канал-пастку: зламані акаунти й спам-боти, що пишуть у ньому, отримують санкцію, а їхні повідомлення видаляються."
+keywords: ["канал-пастка", "пастка для ботів", "приманка", "горщик меду"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

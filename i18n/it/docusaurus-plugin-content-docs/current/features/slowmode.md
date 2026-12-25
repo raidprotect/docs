@@ -2,6 +2,7 @@
 title: "Slowmode automatico Discord: rallentare un canale"
 sidebar_label: Slowmode preventivo
 description: "Lo slowmode preventivo regola da solo la modalità lenta dei canali Discord: sale quando i messaggi si susseguono troppo in fretta e scende con la calma."
+keywords: ["modalità lenta", "slowmode", "rallentare la chat", "troppi messaggi", "chat troppo veloce"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

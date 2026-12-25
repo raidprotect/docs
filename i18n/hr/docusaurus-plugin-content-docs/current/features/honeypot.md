@@ -2,6 +2,7 @@
 title: "HoneyPot za Discord: kanal-zamka protiv spamera"
 sidebar_label: HoneyPot
 description: "Izradite kanal-zamku na svom Discord poslužitelju: hakirani računi i spam botovi koji u njega pišu bivaju sankcionirani, a njihove poruke izbrisane."
+keywords: ["kanal zamka", "zamka za botove", "mamac", "teglica meda"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

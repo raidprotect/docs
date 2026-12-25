@@ -2,6 +2,7 @@
 title: "Conturi spammer pe Discord: blochează-le la intrare"
 sidebar_label: Conturi marcate de Discord
 description: "Pune în carantină, exclude sau interzice accesul conturilor marcate de Discord ca spammeri, de îndată ce intră pe serverul tău Discord."
+keywords: ["cont suspect", "spammer", "insignă spammer", "cont semnalat"]
 ---
 
 Discord marchează anumite conturi ca spammeri, dar le lasă să intre pe servere. Cu funcția **Conturi marcate de Discord**, RaidProtect aplică o sancțiune acestor conturi: la intrare și de îndată ce un membru deja prezent este marcat.

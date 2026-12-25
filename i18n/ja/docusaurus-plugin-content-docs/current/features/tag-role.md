@@ -2,6 +2,7 @@
 title: "Discord のサーバータグ ロール：タグ付きメンバーに付与"
 sidebar_label: タグロール
 description: "サーバータグを付けたメンバーにロールを自動付与。タグを長く付け続けた人には、段階ロールも贈れます。"
+keywords: ["サーバータグ", "サーバーバッジ", "タグをつける", "タグ付けロール", "報酬"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

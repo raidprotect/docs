@@ -2,6 +2,7 @@
 title: "Discord anti-raid botas: serverio apsauga nuo reidų"
 sidebar_label: Anti-raid
 description: "RaidProtect anti-raid aptinka paskyrų bangas Jūsų Discord serveryje ir automatiškai jas sustabdo. Nustatymai, komandos ir dažni klausimai."
+keywords: ["ataka", "reidas", "raid", "masiniai prisijungimai", "serverio puolimas", "apsauga nuo reidų"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

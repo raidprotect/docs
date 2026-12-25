@@ -2,6 +2,7 @@
 title: "Laporan Discord: biarkan anggota memberi peringatan"
 sidebar_label: Laporan
 description: "Biarkan anggota melaporkan pesan atau profil di server Discord kamu. Moderator menerima peringatan dan menanganinya dari satu kanal."
+keywords: ["pengaduan", "laporkan member", "report pesan", "panggil mod"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

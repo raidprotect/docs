@@ -2,6 +2,7 @@
 title: "Cambiar el idioma de RaidProtect"
 sidebar_label: Idioma
 description: "Cambia el idioma de RaidProtect en tu servidor de Discord: 30 idiomas, entre ellos el español, o el de tu servidor con seguimiento automático."
+keywords: ["traducir", "inglés", "francés", "cambiar idioma", "en español"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

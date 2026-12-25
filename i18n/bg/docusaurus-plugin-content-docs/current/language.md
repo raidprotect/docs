@@ -2,6 +2,7 @@
 title: "Смяна на езика на RaidProtect"
 sidebar_label: Език
 description: "Смени езика на RaidProtect в твоя Discord сървър: 30 езика, включително български, или езика на сървъра, следван автоматично."
+keywords: ["превод", "английски", "български", "смяна на езика"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Αναφορά στο Discord: αφήστε τα μέλη σας να ειδοποιούν"
 sidebar_label: Αναφορές
 description: "Αφήστε τα μέλη να αναφέρουν ένα μήνυμα ή προφίλ στον διακομιστή σας στο Discord. Οι συντονιστές λαμβάνουν ειδοποίηση και την χειρίζονται από ένα μόνο κανάλι."
+keywords: ["παράπονο", "καταγγελία μέλους", "αναφορά μηνύματος", "ειδοποίηση moderators", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

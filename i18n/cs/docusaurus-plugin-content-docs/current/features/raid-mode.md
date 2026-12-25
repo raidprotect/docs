@@ -2,6 +2,7 @@
 title: "Anti-raid na Discordu: ochrana serveru před raidy"
 sidebar_label: Anti-raid
 description: "Anti-raid RaidProtectu odhalí vlny nových účtů na vašem Discord serveru a automaticky je zablokuje. Nastavení, příkazy a časté dotazy."
+keywords: ["útok", "raid", "hromadné připojování", "útok na server", "ochrana před raidy"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

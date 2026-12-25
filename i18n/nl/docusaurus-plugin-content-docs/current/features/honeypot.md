@@ -2,6 +2,7 @@
 title: "Discord HoneyPot: valkanaal tegen spammers"
 sidebar_label: HoneyPot
 description: "Maak een valkanaal op je Discord-server: gehackte accounts en spambots die erin schrijven worden gesanctioneerd en hun berichten verwijderd."
+keywords: ["valkanaal", "bot-val", "lokaaskanaal", "honingpot", "spambots vangen"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

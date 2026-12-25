@@ -2,6 +2,7 @@
 title: "Anmäl ett meddelande eller konto till Discord"
 sidebar_label: Anmäl ett regelbrott till Discord
 description: "Anmäl ett meddelande eller konto till Discord: vilka regelbrott som ska anmälas, vilka bevis du behöver, hur du fyller i formuläret och vad du kan vänta dig."
+keywords: ["anmäla till Discord", "kontakta Discord", "Trust and Safety", "trakasserier", "hot"]
 ---
 
 Trakasserar en användare dina medlemmar, sprider olagligt innehåll eller publicerar privat information? Att banna användaren skyddar din server, men kontot finns kvar på andra ställen. Anmäl det till Discords **Trust & Safety**-team: om regelbrottet bekräftas riskerar användaren en varning, och i värsta fall att kontot raderas.

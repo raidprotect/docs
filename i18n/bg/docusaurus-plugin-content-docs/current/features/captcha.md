@@ -2,6 +2,7 @@
 title: "Captcha за Discord: проверка на новите членове"
 sidebar_label: Captcha (Проверка)
 description: "Сложи captcha на входа на Discord сървъра си: всеки нов член доказва, че е човек, а рейдовете и селфботовете остават отвън."
+keywords: ["верификация", "човек или бот", "ботове при влизане", "проверка на членове", "селфботове"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

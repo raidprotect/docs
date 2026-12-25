@@ -2,6 +2,7 @@
 title: "Как установить и настроить RaidProtect на сервере Discord"
 sidebar_label: Установка
 description: "Установите бота RaidProtect на сервер Discord за пару минут: мастер /setup включает рекомендуемую защиту, а /settings настроит всё остальное."
+keywords: ["установить", "пригласить бота", "добавить бота", "настроить", "с чего начать", "первый запуск"]
 ---
 
 import Head from '@docusaurus/Head';

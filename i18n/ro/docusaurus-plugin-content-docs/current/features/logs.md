@@ -2,6 +2,7 @@
 title: "Loguri Discord: urmărește tot ce se întâmplă"
 sidebar_label: Logurile serverului
 description: "Află cine a șters un mesaj, a creat un canal sau a schimbat un rol pe serverul tău Discord: logurile RaidProtect notează fiecare acțiune și autorul ei."
+keywords: ["istoric mesaje", "mesaj șters", "mesaj editat", "jurnal", "cine a șters", "monitorizare", "canal vocal"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

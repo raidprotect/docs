@@ -2,6 +2,7 @@
 title: "Антирейд для Discord: як захистити сервер"
 sidebar_label: Антирейд
 description: "Антирейд RaidProtect виявляє хвилі акаунтів на вашому сервері Discord і автоматично блокує їх. Налаштування, команди та поширені запитання."
+keywords: ["атака", "рейд", "масовий вхід", "сервер атакують", "захист від рейдів", "антикраш"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

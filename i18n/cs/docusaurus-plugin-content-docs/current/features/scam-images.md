@@ -2,6 +2,7 @@
 title: "Anti-scam pro Discord: blokování podvodných obrázků"
 sidebar_label: Podvodné obrázky
 description: "ScamLens, anti-scam RaidProtectu, maže podvodné obrázky z vašeho Discord serveru a sankcionuje napadené účty. Je zapnutý hned od začátku."
+keywords: ["podvod", "scam", "falešný obrázek", "falešný giveaway", "MrBeast", "krypto", "kasino", "phishing", "fotka"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

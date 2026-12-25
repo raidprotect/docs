@@ -2,6 +2,7 @@
 title: "Discord AutoMod：リンク・単語・画像を制限"
 sidebar_label: Automod
 description: "詐欺リンク、禁止ワード、招待、詐欺画像を、RaidProtect から設定する AutoMod でブロックします。"
+keywords: ["暴言", "悪口", "NGワード", "禁止ワード", "フィルター", "リンク禁止", "宣伝対策", "招待リンク対策", "URL規制"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

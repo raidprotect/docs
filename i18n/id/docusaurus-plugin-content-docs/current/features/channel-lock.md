@@ -2,6 +2,7 @@
 title: "Kunci kanal Discord: /lock dan /unlock"
 sidebar_label: Penguncian kanal
 description: "Kunci kanal Discord atau satu kategori penuh dengan /lock: tak ada yang bisa menulis, selama durasi pilihanmu atau sampai /unlock."
+keywords: ["larang ngetik", "kunci channel", "tutup channel", "lock", "unlock", "kunci chat"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

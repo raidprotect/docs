@@ -2,6 +2,7 @@
 title: "Message de bienvenue Discord et rôles automatiques"
 sidebar_label: Arrivées et accueil
 description: "Accueillez les nouveaux membres de votre serveur Discord avec un message et une carte, donnez-leur un rôle automatique et filtrez les comptes récents."
+keywords: ["bienvenue", "message d'arrivée", "message d'accueil", "au revoir", "rôle automatique", "autorole", "âge du compte", "comptes récents", "nouveaux comptes", "photo de profil"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord のログ：誰が何をしたかを確認"
 sidebar_label: サーバーログ
 description: "メッセージを削除した人、チャンネルを作った人、ロールを変えた人が分かります。RaidProtect が操作と実行者を記録します。"
+keywords: ["メッセージ履歴", "削除されたメッセージ", "編集されたメッセージ", "ログ", "誰が消した", "監視", "ボイスチャンネル"]
 ---
 
 import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';

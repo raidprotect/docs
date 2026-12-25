@@ -2,6 +2,7 @@
 title: "鎖定 Discord 頻道：/lock 與 /unlock"
 sidebar_label: 頻道鎖定
 description: "用 /lock 鎖定 Discord 頻道或整個類別，成員無法發言，可指定時長，或直到 /unlock 為止。"
+keywords: ["禁止發言", "鎖定頻道", "關閉頻道", "lock", "unlock", "鎖頻"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

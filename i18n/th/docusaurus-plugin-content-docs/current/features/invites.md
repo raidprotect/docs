@@ -2,6 +2,7 @@
 title: "ลิงก์เชิญ Discord: ติดตาม จำกัด และล้างลิงก์"
 sidebar_label: ลิงก์เชิญ
 description: "ดูว่าใครเชิญคนเข้าเซิร์ฟเวอร์ Discord สร้างลิงก์เชิญแบบกำหนดเอง และไม่ให้เกินขีดจำกัด 1,000 ลิงก์ด้วยคำสั่ง /invites"
+keywords: ["ใครเชิญ", "ลิงก์เชิญ", "คนสร้างลิงก์เชิญ", "นับคำเชิญ", "เช็คคำเชิญ"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

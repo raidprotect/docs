@@ -2,6 +2,7 @@
 title: "Sikkerhedsaudit af Discord: tjek din server"
 sidebar_label: Sikkerhedsaudit
 description: "Tjek din Discord-servers sikkerhed med /audit: en score ud af 100, listen over sårbarheder og en knap, der retter de fleste."
+keywords: ["er serveren sikker", "sikkerhedstjek", "farlige tilladelser", "sikkerhedshuller", "scan server", "diagnose"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

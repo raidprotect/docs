@@ -2,6 +2,7 @@
 title: "Discord 환영 메시지와 자동 역할 봇"
 sidebar_label: 입장과 환영
 description: "Discord 서버의 새 멤버에게 환영 메시지와 카드를 보내고, 자동 역할을 주고, 갓 만든 계정은 걸러 내세요."
+keywords: ["환영 메시지", "입장 메시지", "퇴장 메시지", "자동 역할", "autorole", "계정 생성일", "신규 계정", "프로필 사진"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

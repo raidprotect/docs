@@ -2,6 +2,7 @@
 title: "Doppelkonten auf Discord erkennen und sanktionieren"
 sidebar_label: Doppelkonten
 description: "Erkennen Sie Doppelkonten auf Ihrem Discord-Server, verknüpfen Sie sie mit /alt und verhindern Sie, dass ein gebannter Nutzer mit einem Zweitkonto zurückkehrt."
+keywords: ["Zweitaccount", "Doppelaccount", "Zweitkonto", "Multi-Account", "Bann umgehen", "gebannter wieder da", "Ban Evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

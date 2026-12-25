@@ -2,6 +2,7 @@
 title: "Slowmode tự động Discord: làm chậm một kênh"
 sidebar_label: Slowmode phòng ngừa
 description: "Slowmode phòng ngừa tự chỉnh chế độ chậm của các kênh Discord: tăng khi tin nhắn dồn dập quá nhanh và giảm lại khi kênh yên."
+keywords: ["chế độ chậm", "slowmode", "làm chậm chat", "quá nhiều tin nhắn", "kênh trôi nhanh"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Роля за таг в Discord: награди членовете с тага ти"
 sidebar_label: Роля за таг
 description: "Давай автоматично роля на членовете, които носят тага на Discord сървъра ти, и още роли на онези, които го държат дълго."
+keywords: ["таг на сървъра", "значка на сървъра", "носене на таг", "награда"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

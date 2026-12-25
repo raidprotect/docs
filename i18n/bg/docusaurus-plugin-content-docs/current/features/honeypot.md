@@ -2,6 +2,7 @@
 title: "HoneyPot за Discord: канал-капан срещу спамъри"
 sidebar_label: HoneyPot
 description: "Създай канал-капан в Discord сървъра си: хакнатите акаунти и спам ботовете, които пишат в него, се санкционират, а съобщенията им се изтриват."
+keywords: ["капан канал", "капан за ботове", "примамка", "гърне с мед"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

@@ -2,6 +2,7 @@
 title: "Accueil Discord et captcha : les faire marcher ensemble"
 sidebar_label: Processus d’accueil et Captcha
 description: "Le salon de vérification est invisible pour vos nouveaux membres ? Réglez le Processus d'accueil de Discord pour qu'ils puissent passer le captcha."
+keywords: ["accueil Discord", "questions d'accueil", "salons par défaut"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

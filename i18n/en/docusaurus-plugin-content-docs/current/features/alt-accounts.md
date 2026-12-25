@@ -2,6 +2,7 @@
 title: "Alt accounts on Discord: spot and sanction them"
 sidebar_label: Alt Accounts
 description: "Spot alt accounts on your Discord server, link them with /alt and stop a banned member from coming back with a second account."
+keywords: ["alt account", "second account", "multiple accounts", "ban evasion", "bypass a ban", "banned user came back", "alts"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

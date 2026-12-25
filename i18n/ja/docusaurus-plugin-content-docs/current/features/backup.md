@@ -2,6 +2,7 @@
 title: "Discord サーバーのバックアップと復元"
 sidebar_label: バックアップ
 description: "Discord サーバーのバックアップと復元。レイドや誤操作のあとも、数クリックで元に戻せます。"
+keywords: ["バックアップ", "復元", "削除されたチャンネルを戻す", "チャンネル全消し", "nuke", "サーバー破壊", "モデレーターの裏切り", "サーバーコピー", "元に戻す"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

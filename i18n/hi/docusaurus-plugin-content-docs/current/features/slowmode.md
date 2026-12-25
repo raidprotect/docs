@@ -2,6 +2,7 @@
 title: "Discord ऑटो स्लोमोड: तेज़ चैट वाले चैनल को धीमा करें"
 sidebar_label: निवारक स्लोमोड
 description: "निवारक स्लोमोड आपके Discord चैनलों का स्लोमोड अपने आप सेट करता है: मैसेज तेज़ आएँ तो बढ़ाता है, शांत होने पर घटा देता है।"
+keywords: ["slowmode", "धीमा मोड", "chat धीमा करना", "बहुत ज्यादा मैसेज", "तेज़ चैनल"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Команди з префіксом у Discord: ?ban, ?mute"
 sidebar_label: Команди повідомленнями
 description: "Пишіть ?ban або ?mute в каналі Discord: увімкніть команди з префіксом RaidProtect, оберіть префікс і налаштуйте дозволи."
+keywords: ["знак оклику", "без слеша", "старі команди", "префікс"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

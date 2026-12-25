@@ -2,6 +2,7 @@
 title: "Spamerské účty na Discordu: blokace při příchodu"
 sidebar_label: Účty označené Discordem
 description: "Dejte do karantény, vyhoďte nebo zabanujte účty, které Discord označil jako spammery, hned při příchodu na váš Discord server."
+keywords: ["podezřelý účet", "spamer", "odznak spamera", "nahlášený účet"]
 ---
 
 Discord některé účty označí jako spammery, ale nechá je vstupovat na servery. Funkce **Účty označené Discordem** umožňuje RaidProtectu těmto účtům uložit sankci: při jejich příchodu a hned, jakmile je označen člen, který už na serveru je.

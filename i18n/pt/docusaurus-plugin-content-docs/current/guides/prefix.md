@@ -2,6 +2,7 @@
 title: "Comandos por prefixo no Discord"
 sidebar_label: Comandos por mensagem
 description: "Digite ?ban ou ?mute em um canal Discord: ative os comandos por prefixo do RaidProtect, escolha o prefixo e configure as permissões."
+keywords: ["ponto de exclamação", "sem slash", "comandos antigos", "prefixo", "comandos de texto"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

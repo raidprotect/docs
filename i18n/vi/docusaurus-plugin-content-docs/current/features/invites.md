@@ -2,6 +2,7 @@
 title: "Lời mời Discord: theo dõi, giới hạn và dọn dẹp"
 sidebar_label: Lời mời
 description: "Xem ai đang mời người vào máy chủ Discord, tạo lời mời tùy chỉnh và giữ dưới giới hạn 1 000 lời mời với lệnh /invites."
+keywords: ["ai mời", "link mời", "người tạo link mời", "đếm lượt mời", "invite tracker"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

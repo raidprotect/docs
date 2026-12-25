@@ -2,6 +2,7 @@
 title: "Parancsok előtaggal Discordon: ?ban, ?mute és társai"
 sidebar_label: Üzenetes parancsok
 description: "Írd be: ?ban vagy ?mute egy Discord csatornában. Kapcsold be a RaidProtect előtagos parancsait, válaszd ki az előtagot, és állítsd be a jogosultságokat."
+keywords: ["felkiáltójel", "perjel nélkül", "régi parancsok", "prefix"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

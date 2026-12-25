@@ -2,6 +2,7 @@
 title: "Rola tagu na Discordzie: nagradzaj noszących tag"
 sidebar_label: Rola Tagu
 description: "Automatycznie nadawaj rolę członkom, którzy noszą tag Twojego serwera Discord, a kolejne role tym, którzy noszą go długo."
+keywords: ["tag serwera", "odznaka serwera", "noszenie tagu", "nagroda"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

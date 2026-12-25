@@ -2,6 +2,7 @@
 title: "Onboarding Discordu a captcha: jak je spojit"
 sidebar_label: Onboarding a captcha
 description: "Ověřovací kanál noví členové nevidí? Nastavte Onboarding Discordu tak, aby mohli projít captchou."
+keywords: ["onboarding", "uvítací otázky", "výchozí kanály", "úvod do serveru"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

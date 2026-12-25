@@ -2,6 +2,7 @@
 title: "Convites do Discord: acompanhamento, limite e limpeza"
 sidebar_label: Convites
 description: "Veja quem convida no seu servidor Discord, crie convites sob medida e fique abaixo do limite de 1.000 com o comando /invites."
+keywords: ["quem convidou quem", "links de convite", "criador do convite", "contador de convites", "invite tracker", "apagar convites"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

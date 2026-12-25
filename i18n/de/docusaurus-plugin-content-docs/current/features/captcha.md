@@ -2,6 +2,7 @@
 title: "Discord-Captcha: neue Mitglieder verifizieren"
 sidebar_label: Captcha (Verifizierung)
 description: "Fügen Sie Ihrem Discord-Server ein Captcha hinzu: Jedes neue Mitglied beweist, dass es ein Mensch ist, und Raids und Selfbots bleiben draußen."
+keywords: ["Verifizierung", "Verifikation", "Mensch oder Bot", "Bots beim Beitritt", "Mitglieder bestätigen", "Selfbots"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

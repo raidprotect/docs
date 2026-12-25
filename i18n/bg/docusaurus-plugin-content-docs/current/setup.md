@@ -2,6 +2,7 @@
 title: "Инсталиране на RaidProtect в Discord сървър"
 sidebar_label: Инсталиране
 description: "Инсталирай RaidProtect в Discord сървъра си за минути: помощникът /setup включва препоръчаните защити, а /settings настройва всичко останало."
+keywords: ["инсталиране", "покани бота", "добави бота", "настройка", "как да започна", "първо използване"]
 ---
 
 import Head from '@docusaurus/Head';

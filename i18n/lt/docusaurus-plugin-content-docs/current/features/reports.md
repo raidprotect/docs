@@ -2,6 +2,7 @@
 title: "Discord pranešimai: leiskite nariams pranešti apie pažeidimus"
 sidebar_label: Pranešimai
 description: "Leiskite nariams pranešti apie žinutę ar profilį jūsų Discord serveryje. Moderatoriai gauna įspėjimą ir sprendžia jį viename kanale."
+keywords: ["skundas", "pranešti apie narį", "pranešti apie žinutę", "iškviesti moderatorius", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

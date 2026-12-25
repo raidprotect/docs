@@ -2,6 +2,7 @@
 title: "Εγκατάσταση του RaidProtect στον διακομιστή σας στο Discord"
 sidebar_label: Εγκατάσταση
 description: "Εγκαταστήστε το RaidProtect στον διακομιστή σας στο Discord σε λίγα λεπτά: ο οδηγός /setup ενεργοποιεί τις προτεινόμενες προστασίες, η /settings τα υπόλοιπα."
+keywords: ["εγκατάσταση", "πρόσκληση bot", "προσθήκη bot", "ρύθμιση", "πώς να ξεκινήσω", "πρώτη χρήση"]
 ---
 
 import Head from '@docusaurus/Head';
