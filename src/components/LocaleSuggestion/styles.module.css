@@ -77,3 +77,16 @@
     left: 12px;
   }
 }
+
+/* Récap du calendrier ouvert : la proposition se pose par-dessus, sur sa croix. */
+:global(body:has(> [data-recap])) .toast {
+  top: calc(50% - min(720px, 100vh - 2rem) / 2 + 0.8rem);
+  right: calc(50% - min(1120px, 100vw - 2rem) / 2 + 0.7rem);
+  z-index: 1002;
+}
+
+@media (max-width: 800px) {
+  :global(body:has(> [data-recap])) .toast {
+    inset: 0.6rem 0.6rem auto auto;
+  }
+}

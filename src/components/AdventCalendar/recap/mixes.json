@@ -1,0 +1,13 @@
+{
+  "intro": {"pulse": 0.9, "sub": 0.5, "tick": 0.75, "pad": 0.4},
+  "captcha": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "bells": 0.7},
+  "welcome": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "bells": 0.7, "keys": 0.5, "hats": 0.4},
+  "logs": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "bells": 0.6, "keys": 0.4, "hats": 0.55, "arp": 0.5},
+  "invites": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "lead": 0.6, "bells": 0.4, "keys": 0.4, "hats": 0.55, "arp": 0.6},
+  "sanctions": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "lead": 0.5, "break": 0.4, "hats": 0.55, "arp": 0.6},
+  "scams": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "lead": 0.4, "bells": 0.3, "break": 0.45, "hats": 0.6, "arp": 0.6},
+  "languages": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "bells": 0.7, "keys": 0.5, "hats": 0.55, "arp": 0.55},
+  "automod": {"sub": 1, "bass": 1.15, "beat": 0.6, "pad": 0.6, "lead": 0.8, "bells": 0.5, "keys": 0.4, "hats": 0.65, "arp": 0.7},
+  "backup": {"sub": 1, "bass": 1.15, "beat": 0.5, "pad": 0.6, "bells": 0.8, "hats": 0.4, "arp": 0.5},
+  "outro": {"deep": 1.05, "sub": 0.55, "pad": 0.65, "bells": 0.6, "arp": 0.35, "hats": 0.4}
+}

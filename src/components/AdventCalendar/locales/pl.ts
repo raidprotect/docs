@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Wszystkie logi Twojego serwera",
       items: [
         'Nowe [logi serwera](/docs/features/logs) trafiają na wszystkie serwery: pięć rodzin, każda na własnym kanale.',
         'Każdy log mówi, [kto to zrobił](/docs/features/logs#families), i pokazuje stan przed zmianą i po niej.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Analiza linków](/docs/features/automod#links-scan) podąża za każdym linkiem aż do celu i porównuje go z listami złośliwych stron.",
         "Linki niebezpieczne, podejrzane, dla dorosłych lub szokujące: [usuwaj, powiadamiaj swój zespół lub karz](/docs/features/automod#links-action).",
         "Masz wątpliwości? Wklej link w [Przetestuj link](/docs/features/automod#links-test), aby dowiedzieć się, co RaidProtect by z nim zrobił.",
+        "[Obrazy z oszustwami](/docs/features/scam-images) są sprawdzane także w WebP, nawet animowanym.",
         "Panel [`/display`](/docs/features/display#plain) może wyświetlać się bez kontenera, aby wtopić się w Twój kanał.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Kary o stopień wyżej",
+      title: "Eskalacja kar",
       items: [
         "[Eskalacja kar](/docs/features/sanctions#escalation) nakłada kolejną za Ciebie. Przykład: 3 ostrzeżenia to timeout na godzinę, a 5 ostrzeżeń to timeout na dzień.",
         "Ustaw [każdy próg](/docs/features/sanctions#escalation-steps): karę do liczenia, liczbę do osiągnięcia i to, co dzieje się potem. 3 progi, a z Premium 10.",

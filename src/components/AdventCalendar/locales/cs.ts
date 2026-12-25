@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Všechny logy vašeho serveru",
       items: [
         'Nové [logy serveru](/docs/features/logs) přicházejí na všechny servery: pět skupin, každá ve vlastním kanálu.',
         'Každý log říká, [kdo akci provedl](/docs/features/logs#families), a ukazuje stav před změnou i po ní.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Analýza odkazů](/docs/features/automod#links-scan) sleduje každý odkaz až do cíle a porovnává ho se seznamy škodlivých stránek.",
         "Odkazy nebezpečné, podezřelé, pro dospělé nebo šokující: [mažte je, upozorněte svůj tým, nebo sankcionujte](/docs/features/automod#links-action).",
         "Máte pochybnosti? Vložte odkaz do [Otestovat odkaz](/docs/features/automod#links-test) a zjistíte, co by s ním RaidProtect udělal.",
+        "[Podvodné obrázky](/docs/features/scam-images) se kontrolují i ve WebP, dokonce animované.",
         "Panel [`/display`](/docs/features/display#plain) se může zobrazit bez kontejneru, aby splynul s vaším kanálem.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sankce o stupeň výš",
+      title: "Eskalace sankcí",
       items: [
         "[Eskalace sankcí](/docs/features/sanctions#escalation) uplatní tu další za vás. Příklad: 3 varování znamenají timeout na hodinu a 5 varování timeout na den.",
         "Nastavte [každý stupeň](/docs/features/sanctions#escalation-steps): sankci, která se počítá, počet a co se stane potom. 3 stupně, s Premiem 10.",

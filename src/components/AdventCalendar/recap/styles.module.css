@@ -1,0 +1,1200 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 1, 10, 0.8);
+  animation: fade 0.2s ease-out;
+}
+
+.dialog {
+  --coral: #d35f5f;
+  --muted: rgba(255, 255, 255, 0.68);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  height: min(720px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: #0b0718;
+  color: #fff;
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Les 25 cases servent de progression : elles s'ouvrent au fil des chapitres. */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 1rem 0 1.5rem;
+}
+
+.doors[hidden],
+.nav[hidden] {
+  display: none;
+}
+
+.doors {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.door {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 2.4rem;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  cursor: pointer;
+  perspective: 300px;
+}
+
+.doorIn,
+.doorLeaf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+}
+
+.doorIn img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.doorLeaf {
+  background: var(--coral);
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 800;
+  font-size: 0.78rem;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.4s 0.1s;
+}
+
+.doorOpen .doorLeaf {
+  transform: rotateY(-105deg);
+  opacity: 0;
+}
+
+.doorNow {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.doorNow .doorIn img {
+  animation: pop 0.45s 0.15s cubic-bezier(0.2, 0, 0, 1.4) both;
+}
+
+.close,
+.music,
+.musicOn,
+.round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  cursor: pointer;
+}
+
+.close:hover,
+.music:hover,
+.musicOn:hover,
+.round:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.25);
+}
+
+.music .bars::after {
+  content: '';
+  position: absolute;
+  inset: 8px -3px auto;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-42deg);
+}
+
+.musicOn .bars i {
+  animation: bar 1.2s ease-in-out infinite alternate;
+}
+
+.musicOn .bars i:nth-child(2) { animation-duration: 0.6s; }
+.musicOn .bars i:nth-child(3) { animation-duration: 0.9s; }
+.musicOn .bars i:nth-child(4) { animation-duration: 0.75s; }
+
+.top .music,
+.top .musicOn {
+  margin-right: -0.5rem;
+}
+
+.round[data-speed] {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.round[data-speed='4'] {
+  background: #fff;
+  color: #1d1730;
+}
+
+.stats dd {
+  white-space: nowrap;
+}
+
+.count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.count > span {
+  grid-area: 1 / 1;
+}
+
+.countSize {
+  opacity: 0;
+}
+
+/* Diapositives */
+
+.slide {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 1.5rem;
+  overflow-y: auto;
+  animation: slide 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hero,
+.title {
+  margin: 0;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.hero {
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  line-height: 1.02;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.12;
+}
+
+.lead {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats dd,
+.stat strong {
+  margin: 0;
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: var(--ifm-color-primary-light, #ec9090);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats dt {
+  margin-top: 0.4rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Une seule rangée à la hauteur du cadre : le texte et l'écran défilent chacun de leur côté. */
+.chapter {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
+  width: 100%;
+  min-height: 0;
+}
+
+.copy {
+  margin-left: -0.5rem;
+  padding-left: 0.5rem;
+  min-height: 0;
+  max-height: 100%;
+  align-self: center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+  line-height: 1.35;
+}
+
+.date {
+  color: var(--muted);
+}
+
+/* Écran du bot : il défile dans son cadre. */
+.stageWrap {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  align-items: center;
+}
+
+.stage {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  transition: opacity 0.2s;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 12px;
+}
+
+.stage > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.flags {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.flags img {
+  width: 3rem;
+  height: 2rem;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.flags li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  animation: pop 0.4s cubic-bezier(0.2, 0, 0, 1.4) both;
+}
+
+/* Le bouton Suivant se remplit : plein, il passe au chapitre d'après. */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quiet {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quiet:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.replayIcon {
+  display: none;
+}
+
+.next {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 9rem;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.start:hover,
+.join:hover,
+.next:hover {
+  color: #fff;
+  text-decoration: none;
+  filter: brightness(1.1);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.24);
+  transform-origin: left;
+  animation: fill var(--seconds) linear both;
+}
+
+.nextLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress {
+  flex: 1;
+  display: flex;
+  gap: 0.3rem;
+  margin: 0 0.75rem;
+}
+
+.segment,
+.segmentDone {
+  flex: 1;
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.segmentDone,
+.segmentFill {
+  background: var(--coral);
+}
+
+.segmentFill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: fill var(--seconds) linear both;
+}
+
+/* Accueil */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  margin: auto;
+  padding: 0 1rem 2.5rem 1.5rem;
+}
+
+.introActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.start {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speeds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.speeds span {
+  margin-right: 0.35rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.speeds button {
+  min-width: 3rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speeds button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.speeds button[aria-checked='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #1d1730;
+}
+
+.speeds + .introActions {
+  margin-top: 1.25rem;
+}
+
+/* Annonce la musique que ce bouton va lancer. */
+.note {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.8rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--coral);
+  box-shadow: 0 0 0 3px #0b0718;
+}
+
+.time {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.6rem;
+  user-select: none;
+  transform: perspective(1200px) rotateY(-15deg) rotateX(9deg) rotate(2deg);
+  will-change: transform;
+  animation: calendarIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tile,
+.tile25 {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #1d1730;
+}
+
+.tile25 {
+  grid-column: 6 / span 2;
+  grid-row: 3 / span 2;
+  background: var(--coral);
+}
+
+.tile img,
+.tile25 img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tile25 img {
+  filter: brightness(0) invert(1);
+}
+
+.tileNum {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.45rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.tile25 .tileNum {
+  top: 0.5rem;
+  left: 0.8rem;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+/* Jours d'un chapitre : une porte par jour, qui s'ouvre sur son icône. */
+
+.dayList {
+  display: grid;
+  gap: 0.15rem;
+  margin: 1.2rem 0 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.dayList li {
+  margin: 0;
+}
+
+.dayButton {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dayButton:hover,
+.dayButton[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dayDoor {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 9px;
+  background: #1d1730;
+  perspective: 250px;
+}
+
+.dayDoor img {
+  width: 1.3rem;
+  height: 1.3rem;
+  object-fit: contain;
+}
+
+.dayLeaf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--coral);
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 800;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.dayButton:hover .dayLeaf {
+  transform: rotateY(-35deg);
+}
+
+.dayButton[aria-expanded='true'] .dayLeaf {
+  transform: rotateY(-112deg);
+}
+
+.dayDoor {
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1.4), box-shadow 0.4s;
+}
+
+/* La case ouverte reste dans sa ligne et passe devant les suivantes, pour que son contour soit entier. */
+.dayButton[aria-expanded='true'] .dayDoor {
+  z-index: 1;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--coral);
+}
+
+/* Le dernier chapitre s'efface avant l'arrivée du dashboard. */
+.chapter[data-last] {
+  animation: leave var(--seconds) linear both;
+}
+
+@keyframes leave {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.copyWrap {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+  height: 100%;
+}
+
+.copy {
+  isolation: isolate;
+  transition: opacity 0.25s;
+}
+
+.copy[inert] {
+  opacity: 0.12;
+  transition-delay: 0.4s;
+}
+
+.detail,
+.detailClosing {
+  position: absolute;
+  inset: auto 0;
+  align-self: center;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem 1.6rem;
+  border-radius: 20px;
+  background: #221b38;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: unfold 0.4s 0.3s cubic-bezier(0.2, 0, 0, 1.1) both;
+}
+
+.detailClosing {
+  pointer-events: none;
+  animation: fold 0.3s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+
+:is(.detail, .detailClosing) p {
+  margin: 0;
+}
+
+:is(.detail, .detailClosing) h3 {
+  margin: 0.2rem 0 1rem;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+:is(.detail, .detailClosing) ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+:is(.detail, .detailClosing) li + li {
+  margin-top: 0.5rem;
+}
+
+:is(.detail, .detailClosing) a {
+  color: var(--ifm-color-primary-light, #ec9090);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.detailClose {
+  margin-top: 1.25rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Case 25 */
+
+.finale {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+}
+
+.flipCard,
+.pitch,
+.tileSanctions,
+.tileStats {
+  position: absolute;
+  border-radius: 18px;
+}
+
+.flipCard {
+  top: 12%;
+  left: 5%;
+  width: 90%;
+  height: 76%;
+  z-index: 1;
+  perspective: 1600px;
+  animation: riseUp 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 1.1s cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+.flip .flipCard,
+.tour .flipCard {
+  top: 2%;
+  left: 11%;
+  width: 78%;
+  height: 96%;
+}
+
+.bento .flipCard {
+  top: 0;
+  left: 0;
+  width: 57%;
+  height: 63%;
+}
+
+.tilt,
+.flipInner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tilt {
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.flip .tilt {
+  transform: rotateX(10deg) rotateY(-24deg) rotateZ(3deg) scale(0.92);
+}
+
+.tour .tilt {
+  transform: rotateX(5deg) rotateY(20deg) rotateZ(-2deg) scale(0.98);
+  transition: transform 3.2s cubic-bezier(0.45, 0, 0.35, 1);
+}
+
+.bento .tilt {
+  transition-duration: 1.1s;
+}
+
+.flipInner {
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.flip .flipInner,
+.tour .flipInner,
+.bento .flipInner {
+  transform: rotateX(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: top left;
+  backface-visibility: hidden;
+}
+
+.front {
+  object-position: center;
+}
+
+.back,
+.tileSanctions,
+.tileStats {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a0812;
+}
+
+.back {
+  transform: rotateX(180deg);
+}
+
+.pitch,
+.tileSanctions,
+.tileStats {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.bento .pitch,
+.bento .tileSanctions,
+.bento .tileStats {
+  visibility: visible;
+  animation: tileIn 0.7s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bento .tileStats {
+  animation-delay: 0.75s;
+}
+
+.bento .tileSanctions {
+  animation-delay: 0.9s;
+}
+
+.pitch {
+  top: 0;
+  right: 0;
+  width: 41.5%;
+  height: 63%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #a54646;
+}
+
+.pitch p {
+  margin: 0.8rem 0 1.4rem;
+  line-height: 1.5;
+}
+
+.pitchActions,
+.navActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+}
+
+.navActions {
+  flex-direction: row-reverse;
+}
+
+.join {
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #7d2f2f;
+  font-weight: 700;
+}
+
+.join:hover {
+  color: #7d2f2f;
+}
+
+.navActions .join,
+.navActions .join:hover {
+  background: var(--coral);
+  color: #fff;
+}
+
+.read,
+.read:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tileSanctions,
+.tileStats {
+  bottom: 0;
+  height: 34.5%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.tileStats {
+  left: 0;
+  width: 49.5%;
+}
+
+.tileSanctions {
+  right: 0;
+  width: 49%;
+}
+
+@media (max-width: 800px) {
+  .overlay {
+    padding: 0;
+  }
+  .dialog {
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .top {
+    padding: 0.75rem 0.75rem 0 1rem;
+  }
+  .doors {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+  .doorLeaf {
+    font-size: 0.65rem;
+  }
+  .slide {
+    padding: 1.25rem 1rem;
+  }
+  .chapter {
+    height: max-content;
+  }
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    align-content: start;
+    gap: 1.5rem;
+  }
+  .copy,
+  .stage {
+    min-height: auto;
+    max-height: none;
+    align-self: start;
+    overflow: visible;
+  }
+  .stats {
+    gap: 0.5rem;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 0 0 1rem;
+  }
+  .introActions {
+    margin-top: 1.5rem;
+  }
+  .calendar {
+    order: -1;
+    width: 94%;
+    margin: 0 auto;
+    gap: 0.35rem;
+  }
+  .tile,
+  .tile25 {
+    border-radius: 9px;
+  }
+  .tile .tileNum {
+    display: none;
+  }
+  .copyWrap,
+  .stageWrap {
+    position: static;
+    height: auto;
+  }
+  .detail,
+  .detailClosing {
+    inset: auto 0.75rem 7rem;
+    max-height: 60%;
+    z-index: 1;
+  }
+  .nav {
+    flex-wrap: wrap;
+  }
+  .progress {
+    order: -1;
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .nav .quiet {
+    margin-right: auto;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+  }
+  .start {
+    padding: 0.9rem 1.3rem;
+    font-size: 1rem;
+  }
+  .introActions {
+    gap: 0.6rem;
+  }
+  .start > svg,
+  .nextLabel svg,
+  .replayText {
+    display: none;
+  }
+  .replayIcon {
+    display: block;
+  }
+  .slide:has(.finale) {
+    display: block;
+  }
+  .finale {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .flipCard,
+  .flip .flipCard,
+  .tour .flipCard,
+  .bento .flipCard,
+  .pitch,
+  .tileSanctions,
+  .tileStats {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+  }
+  .flipCard {
+    aspect-ratio: 1200 / 484;
+    margin-top: 40%;
+    transition: margin 0.8s cubic-bezier(0.6, 0, 0.1, 1);
+  }
+  .flip .flipCard,
+  .tour .flipCard,
+  .bento .flipCard {
+    aspect-ratio: 16 / 10;
+  }
+  .bento .flipCard {
+    margin-top: 0;
+  }
+  .navActions .join {
+    padding: 0.65rem 1rem;
+  }
+  .navActions {
+    flex-wrap: nowrap;
+    gap: 0.8rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .nav {
+    gap: 0.6rem 0.4rem;
+    padding: 0.75rem 1rem;
+  }
+  .nav .round {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .next {
+    min-width: 0;
+    padding: 0.7rem 1rem;
+    white-space: nowrap;
+    font-size: 0.92rem;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.3); }
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: scale(0.06); }
+}
+
+@keyframes fold {
+  to { opacity: 0; transform: scale(0.06); }
+}
+
+@keyframes bar {
+  to { transform: scaleY(1); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(110%) scale(0.85); }
+}
+
+@keyframes tileIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.94); }
+  to { opacity: 1; }
+}
+
+@keyframes calendarIn {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-32deg) rotateX(16deg) translateY(30px); }
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .slide,
+  .doorNow .doorIn img,
+  .flags li,
+  .calendar,
+  .detail,
+  .detailClosing,
+  .musicOn .bars i,
+  .flipCard {
+    animation: none;
+  }
+  .bento .pitch,
+  .bento .tileSanctions,
+  .bento .tileStats {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+  .segmentFill {
+    animation: none;
+  }
+  .doorLeaf {
+    transition: none;
+  }
+  .fill {
+    display: none;
+  }
+}

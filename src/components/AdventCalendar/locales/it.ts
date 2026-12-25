@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "Tutti i log del tuo server",
       items: [
         "I nuovi [log del server](/docs/features/logs) arrivano su tutti i server: cinque famiglie, ognuna nel suo canale.",
         "Ogni log dice [chi ha agito](/docs/features/logs#families) e mostra il prima e il dopo di una modifica.",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "L'[analisi dei link](/docs/features/automod#links-scan) segue ogni link fino alla sua destinazione e lo confronta con elenchi di siti malevoli.",
         "Link pericolosi, sospetti, per adulti o scioccanti: [elimina, avvisa il tuo team o sanziona](/docs/features/automod#links-action).",
         "Un dubbio? Incolla un link in [Prova un link](/docs/features/automod#links-test) per sapere cosa ne farebbe RaidProtect.",
+        "Le [immagini truffa](/docs/features/scam-images) vengono controllate anche in WebP, pure animate.",
         "Un pannello [`/display`](/docs/features/display#plain) può essere mostrato senza contenitore, per integrarsi nel tuo canale.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sanzioni che salgono di un gradino",
+      title: "L'escalation delle sanzioni",
       items: [
         "L'[escalation delle sanzioni](/docs/features/sanctions#escalation) applica la successiva al posto tuo. Esempio: 3 avvertimenti, timeout di un'ora, poi 5 avvertimenti, timeout di un giorno.",
         "Imposta [ogni soglia](/docs/features/sanctions#escalation-steps): la sanzione da contare, il numero da raggiungere e cosa succede dopo. 3 soglie, o 10 con il Premium.",
