@@ -2,6 +2,7 @@
 title: "Discord HoneyPot：专抓垃圾信息机器人的陷阱频道"
 sidebar_label: HoneyPot
 description: "在 Discord 服务器中设一个陷阱频道：在里面发言的被盗账号和垃圾信息机器人会被处罚，消息也会被删除。"
+keywords: ["陷阱频道", "抓机器人", "诱饵", "蜜罐"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

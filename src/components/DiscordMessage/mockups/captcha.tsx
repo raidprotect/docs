@@ -160,7 +160,7 @@ export default function CaptchaMockup() {
         ) : (
           <div className={`${concept.tight} ${concept.wide}`}>
             <DiscordMessage message={message} />
-            {phase === 1 && <div className={concept.chatText} aria-hidden>{t("opening", "L'Activity de vérification s'ouvre…")}</div>}
+            {phase === 1 && <div className={concept.chatText} aria-hidden>⏳ {t("opening", "L'Activity de vérification s'ouvre…")}</div>}
             {granted && (
               <div className={concept.systemLine}>
                 <img src="/img/icons/iconSucceed.svg" alt="" width={16} height={16} loading="lazy" />

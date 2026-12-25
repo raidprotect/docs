@@ -2,6 +2,7 @@
 title: "Discord 验证码：验证新成员，挡住突袭"
 sidebar_label: 验证码（验证）
 description: "给 Discord 服务器入口加上验证码：新成员需证明自己是真人，突袭和自助机器人都会被挡在门外。"
+keywords: ["验证", "验证码", "人机验证", "机器人进服", "成员验证", "自助机器人"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

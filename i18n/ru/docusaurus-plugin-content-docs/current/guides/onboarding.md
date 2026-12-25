@@ -2,6 +2,7 @@
 title: "Онбординг Discord и капча: как настроить вместе"
 sidebar_label: Онбординг и капча
 description: "Канал проверки не виден новым участникам? Настройте онбординг Discord, чтобы они могли пройти капчу RaidProtect."
+keywords: ["онбординг", "вопросы при входе", "каналы по умолчанию", "приветственный экран"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "ความโปร่งใสของการดูแลบน Discord"
 sidebar_label: ความโปร่งใส
 description: "แสดงให้สมาชิกเห็นว่าเซิร์ฟเวอร์ Discord ถูกดูแลอย่างไร ด้วยสรุปตามรอบเวลา บทลงโทษที่เผยแพร่ในช่อง และคำสั่ง /transparency"
+keywords: ["ลงโทษแบบเปิดเผย", "ประกาศแบน", "ห้องประจาน", "แสดงการลงโทษ"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

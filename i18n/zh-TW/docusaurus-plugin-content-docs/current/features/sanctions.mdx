@@ -2,13 +2,12 @@
 title: "Discord 處罰紀錄：查詢成員的處罰與升級"
 sidebar_label: 處罰紀錄
 description: "查詢 Discord 伺服器的所有處罰：誰、何時、為何。支援搜尋、編輯、統計與自動升級。"
+keywords: ["懲處紀錄", "違規紀錄", "警告", "warn", "累犯加重", "小黑屋", "監獄", "禁言", "撤銷懲處"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> 暫時隱藏：mockup 待改進 */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ RaidProtect 接著會確認私訊的送達狀態：**已收到**、**私訊已�
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`：某位使用者的所有處罰。若該帳號屬於一組[多帳號](./alt-accounts.md)，關聯帳號的處罰也會一併列出。
 - `[moderator]`：某位管理員施加的所有處罰。
 - `[type]`：處罰類型（停權、解除停權、踢出、監禁、解除監禁、隔離、超時、解除超時、禁言、解除禁言、警告、重新送往驗證碼）。
@@ -67,8 +68,6 @@ RaidProtect 接著會確認私訊的送達狀態：**已收到**、**私訊已�
 - `[moderator_type]`：處罰的執行者類型（人工操作、自動化操作、RaidProtect 操作、Discord 操作、Antispam、自動過期、Antiscam、HoneyPot、處罰升級、Discord Automod、Discord 自動過期）。
 - `[public]`：將結果[發布到頻道中](#public)，而不是只給自己看。
 
-![搜尋處罰的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />查看處罰 {#info}
 
 `/sanctions info` 會顯示處罰的所有詳細資訊。
@@ -77,7 +76,7 @@ RaidProtect 接著會確認私訊的送達狀態：**已收到**、**私訊已�
 
 將 `(id)` 換成處罰的編號。加上 `[public]` 可以[將資訊卡發布到頻道中](#public)。
 
-![處罰資訊的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 詳細資訊標題旁的「...」選單匯集了「**編輯**」、「**轉為監禁**」（針對進行中的停權）和「**刪除**」，視您的權限而定。只有一個操作可用時，它仍是一個普通按鈕。
 

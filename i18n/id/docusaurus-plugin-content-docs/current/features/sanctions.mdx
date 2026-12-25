@@ -2,13 +2,12 @@
 title: "Riwayat sanksi Discord: catatan dan eskalasi"
 sidebar_label: Riwayat sanksi
 description: "Temukan semua sanksi di server Discord-mu: siapa, kapan, mengapa. Pencarian, perubahan, statistik, dan eskalasi sanksi otomatis."
+keywords: ["riwayat hukuman", "catatan pelanggaran", "peringatan", "warn", "hukuman bertingkat", "penjara", "jail", "mute", "hapus hukuman"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> disembunyikan sementara: mockup perlu diperbaiki */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ Pengaturan ini aktif secara default. Untuk mematikannya, klik “**Ubah**”, la
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: semua sanksi seorang pengguna. Jika akun ini bagian dari grup [akun ganda](./alt-accounts.md), sanksi akun terkait juga muncul.
 - `[moderator]`: semua sanksi yang diterapkan seorang moderator.
 - `[type]`: jenis sanksi (Ban, Unban, Kick, Jail, Unjail, Karantina, Timeout, Untimeout, Mute, Unmute, Peringatan, Dikirim kembali ke captcha).
@@ -67,8 +68,6 @@ Pengaturan ini aktif secara default. Untuk mematikannya, klik “**Ubah**”, la
 - `[moderator_type]`: siapa yang menyanksi (Tindakan manusia, Tindakan otomatis, Tindakan RaidProtect, Tindakan Discord, Antispam, Kedaluwarsa, Antiscam, HoneyPot, Eskalasi, Discord Automod, Discord Expiration).
 - `[public]`: [kirim hasilnya ke kanal](#public) alih-alih menyimpannya untuk dirimu sendiri.
 
-![Tangkapan layar pencarian sanksi](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Melihat sebuah sanksi {#info}
 
 `/sanctions info` menampilkan semua detail sebuah sanksi.
@@ -77,7 +76,7 @@ Pengaturan ini aktif secara default. Untuk mematikannya, klik “**Ubah**”, la
 
 Ganti `(id)` dengan ID sanksi. Tambahkan `[public]` untuk [memublikasikan kartunya di kanal](#public).
 
-![Tangkapan layar informasi sebuah sanksi](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Menu “...” di samping judul kartu memuat "**Ubah**", "**Ubah jadi jail**" (untuk ban yang sedang berjalan), dan "**Hapus**", sesuai izinmu. Jika hanya satu tindakan yang mungkin, tindakan itu tetap berupa tombol biasa.
 

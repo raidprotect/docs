@@ -2,6 +2,7 @@
 title: "Как сменить язык RaidProtect"
 sidebar_label: Язык
 description: "Смените язык RaidProtect на своём сервере Discord: 30 языков, включая русский, или язык вашего сервера с автоматическим следованием."
+keywords: ["перевод", "английский", "русский", "сменить язык"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

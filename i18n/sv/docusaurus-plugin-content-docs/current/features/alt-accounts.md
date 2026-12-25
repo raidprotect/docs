@@ -2,6 +2,7 @@
 title: "Dubbelkonton på Discord: upptäck och sanktionera"
 sidebar_label: Dubbelkonton
 description: "Upptäck dubbelkonton på din Discord-server, länka dem med /alt och hindra en bannad medlem från att komma tillbaka med ett andra konto."
+keywords: ["alt-konto", "andrakonto", "annat konto", "dubbelkonto", "kringgå en ban", "bannad användare tillbaka", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ En sanktion utökas **aldrig** till konton som modererar servern (administration
 ## <BotIcon name="Invite" />Länka konton med /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Utan alternativ** visar kommandot listan över serverns grupper av länkade konton. Knappen ”**Koppla konton**” där länkar två medlemmar på servern, eller två konton som inte finns på den, via deras id.
 - **Med `[user]`** visar det kontots grupp, eller bara kontot om det inte är länkat till något annat. Varje konto visas med sin status (bannat från servern, på servern, inte på servern, i karantän), med huvudkontot överst.

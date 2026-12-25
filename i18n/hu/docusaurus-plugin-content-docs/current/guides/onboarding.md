@@ -2,6 +2,7 @@
 title: "Discord üdvözlési folyamat és captcha együtt"
 sidebar_label: Üdvözlési folyamat és Captcha
 description: "Nem látják az új tagok az ellenőrzési csatornát? Állítsd be a Discord üdvözlési folyamatát, hogy megoldhassák a captchát."
+keywords: ["onboarding", "belépési kérdések", "alapértelmezett csatornák", "üdvözlőképernyő"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

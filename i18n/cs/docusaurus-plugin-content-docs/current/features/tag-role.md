@@ -2,6 +2,7 @@
 title: "Role podle tagu na Discordu: odměna za nošení tagu"
 sidebar_label: Role podle tagu
 description: "Automaticky dávejte roli členům, kteří nosí tag vašeho serveru na Discordu, a další role těm, kdo ho nosí dlouho."
+keywords: ["tag serveru", "odznak serveru", "nošení tagu", "odměna"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

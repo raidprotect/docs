@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: il canale trappola contro gli spammer"
 sidebar_label: HoneyPot
 description: "Crea un canale trappola sul tuo server Discord: gli account hackerati e i robot di spam che ci scrivono vengono sanzionati e i loro messaggi eliminati."
+keywords: ["canale trappola", "trappola per bot", "canale esca", "barattolo di miele", "catturare spambot"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

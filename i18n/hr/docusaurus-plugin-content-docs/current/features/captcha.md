@@ -2,6 +2,7 @@
 title: "Captcha za Discord: provjera novih članova"
 sidebar_label: Captcha (provjera)
 description: "Dodajte captchu na ulaz svog Discord poslužitelja: svaki novi član dokazuje da je čovjek, a raidovi i selfbotovi ostaju vani."
+keywords: ["verifikacija", "čovjek ili bot", "botovi na ulazu", "provjera članova", "selfbotovi"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

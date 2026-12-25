@@ -2,6 +2,7 @@
 title: "Discord 檢舉功能：讓成員通報可疑訊息"
 sidebar_label: 檢舉
 description: "讓成員檢舉伺服器中的訊息或個人資料，管理人員會收到警報，並在同一個頻道處理。"
+keywords: ["申訴", "檢舉成員", "檢舉訊息", "呼叫管理員"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

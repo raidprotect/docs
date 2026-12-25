@@ -2,6 +2,7 @@
 title: "Discord AutoMod: hivatkozások, szavak és képek szűrése"
 sidebar_label: Automod
 description: "Blokkold a hivatkozásokat, a tiltott szavakat, a meghívókat és az átverős képeket a Discord szervereden a RaidProtectből beállított AutoModdal."
+keywords: ["káromkodás", "csúnya szavak", "tiltott szavak", "szűrő", "szó tiltása", "linkek tiltása", "reklám", "Discord meghívók", "anti-link"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

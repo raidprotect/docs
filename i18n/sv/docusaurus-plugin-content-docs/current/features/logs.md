@@ -2,9 +2,14 @@
 title: "Discord-loggar: följ allt som händer på servern"
 sidebar_label: Serverloggar
 description: "Se vem som raderade ett meddelande, skapade en kanal eller ändrade en roll på din Discord-server: RaidProtects loggar noterar varje åtgärd och dess utförare."
+keywords: ["meddelandehistorik", "raderat meddelande", "redigerat meddelande", "logg", "vem raderade", "övervaka", "röstkanal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Ett meddelande har försvunnit, en kanal har bytt namn, en medlem har förlorat sin roll: vem gjorde det? RaidProtects **serverloggar** håller koll på vad som händer på din Discord-server: vem som skapade en kanal, ändrade en roll, raderade ett meddelande eller kopplade från en medlem i en röstkanal. Varje logg börjar med sin utförare (”@mod skapade kanalen #allmänt.”) och visar före och efter en ändring.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Välj format under ”**Loggformat**”, högst upp på skärmen för serverlogg
 | **Standard** | Tiden, ikonen, omnämnanden med sitt namn och sedan detaljerna. |
 | **Ruta** | En färgad ruta per logg, med sin titel och detaljerna. |
 | **Kompakt** <PremiumTag /> | En rad per logg: tiden, ikonen och omnämnandena. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 En server som förlorar Premium går tillbaka till formatet Standard. Valet sparas till när servern återvänder.
 

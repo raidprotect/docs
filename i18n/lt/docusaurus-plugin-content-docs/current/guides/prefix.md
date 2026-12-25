@@ -2,6 +2,7 @@
 title: "Komandos su prefiksu Discord"
 sidebar_label: Komandos žinutėmis
 description: "Rašykite ?ban ar ?mute Discord kanale: įjunkite RaidProtect komandas su prefiksu, pasirinkite prefiksą ir nustatykite leidimus."
+keywords: ["šauktukas", "be slash", "senos komandos", "prefiksas"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

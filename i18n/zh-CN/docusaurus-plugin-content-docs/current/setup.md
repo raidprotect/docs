@@ -2,6 +2,7 @@
 title: "安装 RaidProtect 到 Discord 服务器"
 sidebar_label: 安装
 description: "几分钟内在 Discord 服务器上安装 RaidProtect：/setup 向导启用推荐防护，/settings 调整其余设置。"
+keywords: ["安装机器人", "邀请机器人", "添加机器人", "配置", "入门", "第一次使用"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ### 按向导操作 {#recommended}
 
-{/* <Settings start="setup" /> : 3.6.0 起已过时（显示的是旧的模块列表，已被向导取代） */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />输入 `/setup` 命令。如果 RaidProtect 缺少权限，或有身份组位于它之上，向导会提示您。出现“**重新检查**”按钮时，请先修正，再点击它。
 2. 用“**下一步**”依次浏览**常规**、**成员加入**、**防护**和**管理**部分。在每个部分中，勾选您想要的防护。要在一个界面中查看全部，请点击“**精简视图**”。

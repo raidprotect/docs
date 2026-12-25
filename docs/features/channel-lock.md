@@ -2,6 +2,7 @@
 title: "Verrouiller un salon Discord : /lock et /unlock"
 sidebar_label: Verrouillage de salons
 description: "Verrouillez un salon Discord ou une catégorie entière avec /lock : plus personne n'y écrit, le temps que vous choisissez ou jusqu'à /unlock."
+keywords: ["interdire d'écrire", "bloquer un salon", "fermer un salon", "lock", "unlock", "verrouiller"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

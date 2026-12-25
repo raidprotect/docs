@@ -2,6 +2,7 @@
 title: "Dvigubos paskyros Discord: aptikimas ir sankcijos"
 sidebar_label: Dvigubos paskyros
 description: "Aptikite dvigubas paskyras Discord serveryje, susiekite jas su /alt ir neleiskite užblokuotam nariui sugrįžti su antra paskyra."
+keywords: ["multi paskyra", "antra paskyra", "alt paskyra", "kita paskyra", "ban apėjimas", "užblokuotas grįžta", "blokavimo vengimas"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Sankcija **niekada** netaikoma paskyroms, moderuojančioms serverį (administrav
 ## <BotIcon name="Invite" />Paskyrų susiejimas su /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Be parinkčių** komanda parodo serverio susietų paskyrų grupių sąrašą. Mygtukas „**Susieti paskyras**“ ten susieja du serverio narius arba dvi paskyras, kurių serveryje nėra, pagal jų ID.
 - **Su `[user]`** ji parodo tos paskyros grupę arba tik tą paskyrą, jei ji su niekuo nesusieta. Kiekviena paskyra rodoma su savo būsena (užblokuota serveryje, serveryje, ne serveryje, karantine), pagrindinė paskyra pirma.

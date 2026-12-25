@@ -2,6 +2,7 @@
 title: "AutoMod på Discord: filtrer lenker, ord og bilder"
 sidebar_label: Automod
 description: "Blokker lenker, forbudte ord, invitasjoner og svindelbilder på Discord-serveren din, med AutoMod stilt inn fra RaidProtect."
+keywords: ["banneord", "skjellsord", "forbudte ord", "ordfilter", "blokkere et ord", "blokkere lenker", "anti-lenke", "Discord-invitasjoner", "reklame"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Viestin tai tilin ilmoittaminen Discordille"
 sidebar_label: Rikkomuksen ilmoittaminen Discordille
 description: "Ilmoita viesti tai tili Discordille: mitkä rikkomukset kannattaa ilmoittaa, mitä todisteita kerätä, miten lomake täytetään ja mitä vastausta odottaa."
+keywords: ["ilmoita Discordille", "yhteys Discordiin", "Trust and Safety", "häirintä", "uhkailu"]
 ---
 
 Käyttäjä ahdistelee jäseniäsi, levittää laitonta sisältöä tai julkaisee yksityisiä tietoja? Porttikielto suojaa palvelintasi, mutta hänen tilinsä pysyy aktiivisena muualla. Ilmoita hänestä Discordin **Trust & Safety** -tiimille: jos rikkomus todetaan, hän saa varoituksen ja pahimmillaan tilinsä poistetaan.

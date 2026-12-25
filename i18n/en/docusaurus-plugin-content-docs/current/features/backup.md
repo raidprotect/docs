@@ -2,6 +2,7 @@
 title: "Discord server backup: create and restore"
 sidebar_label: Backups
 description: "Back up your Discord server with RaidProtect (channels, roles, permissions, settings, emojis), restore it after a raid and undo a member's changes in a few clicks."
+keywords: ["backup", "restore server", "recover deleted channel", "deleted channels", "nuke", "server nuked", "rogue mod", "copy a server", "undo"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Komendy z prefiksem na Discordzie"
 sidebar_label: Komendy tekstowe
 description: "Wpisz ?ban lub ?mute na kanale Discord: włącz komendy z prefiksem RaidProtect, wybierz prefiks i ustaw uprawnienia."
+keywords: ["wykrzyknik", "bez slasha", "stare komendy", "prefiks"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Příkazy s prefixem na Discordu"
 sidebar_label: Příkazy ve zprávách
 description: "Napište ?ban nebo ?mute do kanálu Discordu: zapněte příkazy s prefixem v RaidProtectu, zvolte prefix a nastavte oprávnění."
+keywords: ["vykřičník", "bez lomítka", "staré příkazy", "prefix"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord Meldungen: Mitglieder Inhalte melden lassen"
 sidebar_label: Meldungen
 description: "Lassen Sie Mitglieder Nachrichten oder Profile melden. Ihre Moderatoren erhalten eine Warnung und bearbeiten sie in einem einzigen Kanal."
+keywords: ["Beschwerde", "Mitglied melden", "Nachricht melden", "Mods pingen", "Moderatoren alarmieren", "Report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Transparentnost moderace na Discordu"
 sidebar_label: Transparentnost
 description: "Ukažte členům, jak se váš Discord server moderuje: pravidelné přehledy, sankce zveřejněné v kanálu a příkaz /transparency."
+keywords: ["veřejné tresty", "oznamovat bany", "zobrazit tresty", "veřejné bany"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Sigurnosna revizija Discord poslužitelja: provjera"
 sidebar_label: Revizija
 description: "Provjerite sigurnost svog Discord poslužitelja naredbom /audit: ocjena od 100, popis propusta i gumb koji većinu ispravlja."
+keywords: ["siguran server", "provjera sigurnosti", "opasne dozvole", "sigurnosne rupe", "dijagnostika"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

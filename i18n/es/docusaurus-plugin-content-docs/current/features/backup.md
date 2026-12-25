@@ -2,6 +2,7 @@
 title: "Copia de seguridad de servidor de Discord: crear y restaurar"
 sidebar_label: Copias de seguridad
 description: "Haz copias de seguridad de tu servidor de Discord con RaidProtect, restáuralo tras un raid y deshaz los cambios de un miembro en unos clics."
+keywords: ["backup", "restaurar servidor", "recuperar canal borrado", "canales eliminados", "nuke", "servidor destruido", "moderador traidor", "copiar servidor", "deshacer"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

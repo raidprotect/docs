@@ -2,6 +2,7 @@
 title: "Wprowadzenie Discorda i captcha: jak je połączyć"
 sidebar_label: Wprowadzenie i captcha
 description: "Kanał weryfikacji jest niewidoczny dla nowych członków? Ustaw Wprowadzenie Discorda, żeby mogli przejść captchę."
+keywords: ["wprowadzenie Discord", "pytania na wejściu", "kanały domyślne", "onboarding"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

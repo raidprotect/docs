@@ -2,6 +2,7 @@
 title: "Cambiare la lingua di RaidProtect"
 sidebar_label: Lingua
 description: "Cambia la lingua di RaidProtect sul tuo server Discord: 30 lingue, tra cui l'italiano, oppure quella del tuo server seguita in automatico."
+keywords: ["tradurre", "inglese", "francese", "cambiare lingua", "in italiano"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

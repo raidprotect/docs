@@ -2,6 +2,7 @@
 title: "Tài khoản spam Discord: chặn ngay khi vào máy chủ"
 sidebar_label: Tài khoản bị Discord gắn cờ
 description: "Cách ly, đuổi hoặc cấm các tài khoản Discord gắn cờ là kẻ spam, ngay khi chúng vào máy chủ Discord của bạn."
+keywords: ["acc khả nghi", "spammer", "huy hiệu spammer", "tài khoản bị gắn cờ"]
 ---
 
 Discord gắn cờ một số tài khoản là kẻ spam, nhưng vẫn để chúng vào máy chủ. Với tính năng **Tài khoản bị Discord gắn cờ**, RaidProtect áp dụng hình phạt cho các tài khoản này: khi chúng vừa vào, và ngay khi một thành viên đang có mặt bị gắn cờ.

@@ -2,6 +2,7 @@
 title: "ข้อความต้อนรับ Discord และบทบาทอัตโนมัติ"
 sidebar_label: สมาชิกใหม่และการต้อนรับ
 description: "ต้อนรับสมาชิกใหม่ในเซิร์ฟเวอร์ Discord ด้วยข้อความและการ์ด มอบบทบาทอัตโนมัติ และกรองบัญชีที่สร้างใหม่เกินไป"
+keywords: ["ข้อความต้อนรับ", "แจ้งเตือนคนเข้า", "ข้อความคนออก", "ให้ยศอัตโนมัติ", "autorole", "อายุบัญชี", "บัญชีใหม่", "รูปโปรไฟล์"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

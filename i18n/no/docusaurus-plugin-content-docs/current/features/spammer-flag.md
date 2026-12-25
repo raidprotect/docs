@@ -2,6 +2,7 @@
 title: "Spammerkontoer på Discord: stopp dem ved inngangen"
 sidebar_label: Kontoer flagget av Discord
 description: "Sett kontoer som Discord flagger som spammere i karantene, kast dem ut eller bann dem så snart de blir med på Discord-serveren din."
+keywords: ["mistenkelig konto", "spammer", "spammermerke", "flagget konto", "spamkonto"]
 ---
 
 Discord flagger noen kontoer som spammere, men lar dem likevel bli med på servere. Med funksjonen **Kontoer flagget av Discord** gir RaidProtect disse kontoene en sanksjon: når de kommer, og så snart et medlem som allerede er der, blir flagget.

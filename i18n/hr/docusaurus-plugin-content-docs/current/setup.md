@@ -2,6 +2,7 @@
 title: "Instalacija RaidProtecta: bot za zaštitu Discord poslužitelja"
 sidebar_label: Instalacija
 description: "Instalirajte RaidProtect na svoj Discord poslužitelj za nekoliko minuta: čarobnjak /setup uključuje preporučene zaštite, a /settings podešava ostalo."
+keywords: ["instalacija", "pozvati bota", "dodati bota", "postavljanje", "kako početi", "prvo korištenje"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ Samo nekoliko postavki traži Discordov [način rada Zajednica](./guides/communi
 
 ### Praćenje čarobnjaka {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Pokrenite naredbu `/setup`. Ako RaidProtectu nedostaju dopuštenja ili su uloge iznad njegove, čarobnjak vas upozorava. Kad se prikaže gumb „**Provjeri ponovno**“, ispravite problem pa kliknite na njega.
 2. Prođite odjeljke **Općenito**, **Dolasci**, **Zaštita** i **Moderacija** gumbom „**Dalje**“. U svakom označite željene zaštite. Za prikaz svega na jednom zaslonu kliknite „**Sažeti prikaz**“.

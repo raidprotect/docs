@@ -2,9 +2,14 @@
 title: "Discord Server-Logs: wer hat was geändert oder gelöscht?"
 sidebar_label: Server-Logs
 description: "Erfahren Sie, wer eine Nachricht gelöscht, einen Kanal erstellt oder eine Rolle geändert hat: Die Logs von RaidProtect halten jede Aktion und ihren Urheber fest."
+keywords: ["Nachrichtenverlauf", "gelöschte Nachricht", "bearbeitete Nachricht", "Protokoll", "wer hat gelöscht", "überwachen", "Sprachkanal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Eine Nachricht ist verschwunden, ein Kanal wurde umbenannt, ein Mitglied hat seine Rolle verloren: Wer war das? Die **Server-Logs** von RaidProtect halten fest, was auf Ihrem Discord-Server passiert: wer einen Kanal erstellt, eine Rolle geändert, eine Nachricht gelöscht oder ein Mitglied aus einem Sprachkanal getrennt hat. Jeder Log beginnt mit seinem Urheber („@modo hat den Kanal #allgemein erstellt.“) und zeigt bei einer Änderung den Zustand davor und danach.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Wählen Sie das Format unter „**Log-Format**“, oben auf dem Bildschirm der S
 | **Standard** | Die Uhrzeit, das Symbol, die Erwähnungen mit ihrem Namen, dann die Details. |
 | **Eingerahmt** | Ein farbiger Kasten pro Log, mit seinem Titel und den Details. |
 | **Kompakt** <PremiumTag /> | Eine Zeile pro Log: die Uhrzeit, das Symbol und die Erwähnungen. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Ein Server, der Premium verliert, wechselt zurück zum Format Standard. Seine Wahl bleibt für seine Rückkehr gespeichert.
 

@@ -2,6 +2,7 @@
 title: "Transparens i moderering på Discord"
 sidebar_label: Transparens
 description: "Visa dina medlemmar hur din Discord-server modereras: regelbundna sammanfattningar, sanktioner publicerade i en kanal och kommandot /transparency."
+keywords: ["offentliga straff", "annonsera bans", "visa sanktioner", "offentlig modlogg", "transparens"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

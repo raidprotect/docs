@@ -2,6 +2,7 @@
 title: "Zaključavanje kanala na Discordu: naredbe /lock i /unlock"
 sidebar_label: Zaključavanje kanala
 description: "Zaključajte Discord kanal ili cijelu kategoriju naredbom /lock: nitko ne može pisati koliko god odredite ili do naredbe /unlock."
+keywords: ["zabrana pisanja", "blokiranje kanala", "zatvaranje kanala", "lock", "unlock", "zaključavanje"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

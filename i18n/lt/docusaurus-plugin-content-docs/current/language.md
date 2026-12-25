@@ -2,6 +2,7 @@
 title: "Boto kalbos keitimas Discord serveryje"
 sidebar_label: Kalba
 description: "Pakeiskite RaidProtect kalbą savo Discord serveryje: 30 kalbų, tarp jų ir lietuvių, arba automatiškai sekite serverio kalbą."
+keywords: ["vertimas", "anglų", "lietuvių", "pakeisti kalbą"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

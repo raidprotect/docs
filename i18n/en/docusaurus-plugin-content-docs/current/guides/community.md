@@ -2,6 +2,7 @@
 title: "Enable Community on a Discord server"
 sidebar_label: Enable Community
 description: "Enable Community on your Discord server in four steps, to unlock RaidProtect's DM Lock and invite locking."
+keywords: ["community server", "enable community", "community mode", "community features"]
 ---
 
 Community is a Discord mode that unlocks extra safety settings on your server. Some of RaidProtect's protections rely on it. This guide shows you how to enable it.

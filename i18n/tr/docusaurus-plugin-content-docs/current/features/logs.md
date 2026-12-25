@@ -2,9 +2,14 @@
 title: "Discord log botu: sunucuda olan her şeyi izleyin"
 sidebar_label: Sunucu logları
 description: "Discord sunucunuzda bir mesajı kimin sildiğini, kanal oluşturduğunu ya da rol değiştirdiğini öğrenin: RaidProtect logları her eylemi ve sahibini kaydeder."
+keywords: ["mesaj geçmişi", "silinen mesaj", "düzenlenen mesaj", "log", "kim sildi", "mod log", "ses kanalı"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Bir mesaj kayboldu, bir kanalın adı değişti, bir üye rolünü kaybetti: bunu kim yaptı? RaidProtect **sunucu logları**, Discord sunucunuzda olanların izini tutar: kimin kanal oluşturduğu, rol değiştirdiği, mesaj sildiği ya da bir üyenin sesli kanaldan bağlantısını kestiği. Her log eylemi yapanla başlar (“@modo #genel kanalını oluşturdu.”) ve bir değişikliğin öncesini ve sonrasını gösterir.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Biçimi sunucu loglarının ekranının üstündeki “**Log biçimi**” bölü
 | **Varsayılan** | Saat, simge, adlarıyla birlikte etiketler, ardından ayrıntı. |
 | **Çerçeveli** | Log başına başlığı ve ayrıntısıyla renkli bir kutu. |
 | **Kompakt** <PremiumTag /> | Log başına tek satır: saat, simge ve etiketler. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Premium'u kaybeden bir sunucu Varsayılan biçime döner. Seçimi, geri dönüşü için saklanır.
 

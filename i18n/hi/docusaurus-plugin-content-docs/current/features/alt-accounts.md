@@ -2,6 +2,7 @@
 title: "Discord पर डबल अकाउंट: पहचानें और सज़ा दें"
 sidebar_label: डबल अकाउंट
 description: "अपने Discord सर्वर पर डबल अकाउंट पहचानें, /alt से उन्हें जोड़ें और बैन किए गए मेंबर को दूसरे अकाउंट से लौटने से रोकें।"
+keywords: ["alt account", "दूसरा अकाउंट", "डुप्लीकेट अकाउंट", "alt id", "ban से बचना", "banned मेंबर वापस आ गया", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 ## <BotIcon name="Invite" />/alt से अकाउंट जोड़ें {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **बिना विकल्प के**, कमांड सर्वर के जुड़े हुए अकाउंट के समूहों की सूची दिखाती है। उसमें “**अकाउंट जोड़ें**” बटन सर्वर के दो मेंबर को, या सर्वर में न होने वाले दो अकाउंट को उनकी आईडी से जोड़ता है।
 - **`[user]` के साथ**, वह उस अकाउंट का समूह दिखाती है, या सिर्फ़ वही अकाउंट अगर वह किसी से जुड़ा नहीं है। हर अकाउंट अपनी स्थिति के साथ दिखता है (सर्वर से बैन, सर्वर पर, सर्वर पर नहीं, क्वारंटीन में), मुख्य अकाउंट सबसे ऊपर।

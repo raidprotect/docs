@@ -2,9 +2,14 @@
 title: "Discordin lokit: seuraa kaikkea, mitä tapahtuu"
 sidebar_label: Palvelimen lokit
 description: "Selvitä, kuka poisti viestin, loi kanavan tai muutti roolia Discord-palvelimellasi: RaidProtectin lokit kirjaavat jokaisen toiminnon ja sen tekijän."
+keywords: ["viestihistoria", "poistettu viesti", "muokattu viesti", "loki", "kuka poisti", "valvonta", "äänikanava"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Viesti katosi, kanavan nimi muuttui, jäsen menetti roolinsa: kuka teki sen? RaidProtectin **palvelimen lokit** pitävät kirjaa Discord-palvelimesi tapahtumista: kuka loi kanavan, muutti roolia, poisti viestin tai katkaisi jäsenen yhteyden äänikanavalta. Jokainen loki alkaa tekijästä (”@modaaja loi kanavan #yleinen.”) ja näyttää muutoksen ennen ja jälkeen.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Valitse muoto kohdasta ”**Lokien muoto**” palvelimen lokien näkymän yläos
 | **Oletus** | Aika, kuvake, maininnat nimineen ja sitten yksityiskohdat. |
 | **Kehys** | Värillinen kehys jokaiselle lokille otsikolla ja yksityiskohdilla. |
 | **Tiivis** <PremiumTag /> | Yksi rivi per loki: aika, kuvake ja maininnat. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Palvelin, joka menettää Premiumin, palaa Oletus-muotoon. Sen valinta säilyy, jos Premium palaa.
 

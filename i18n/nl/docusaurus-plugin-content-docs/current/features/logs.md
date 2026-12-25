@@ -2,9 +2,14 @@
 title: "Discord-logs: volg alles wat er op je server gebeurt"
 sidebar_label: Serverlogs
 description: "Weet wie een bericht verwijderde, een kanaal maakte of een rol wijzigde op je Discord-server: de logs van RaidProtect noteren elke actie en wie haar deed."
+keywords: ["berichtgeschiedenis", "verwijderd bericht", "bewerkt bericht", "logboek", "wie heeft verwijderd", "monitoren", "spraakkanaal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Een bericht is verdwenen, een kanaal heeft een andere naam, een lid is een rol kwijt: wie deed dat? De **serverlogs** van RaidProtect houden bij wat er op je Discord-server gebeurt: wie een kanaal maakte, een rol wijzigde, een bericht verwijderde of een lid uit een spraakkanaal haalde. Elk log begint met de dader (“@modo heeft het kanaal #algemeen gemaakt.”) en toont het voor en na van een wijziging.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Kies het formaat bij “**Logformaat**”, bovenaan het scherm van de serverlogs
 | **Standaard** | De tijd, het pictogram, de vermeldingen met hun naam en daarna de details. |
 | **Kader** | Een gekleurd kader per log, met de titel en de details. |
 | **Compact** <PremiumTag /> | Eén regel per log: de tijd, het pictogram en de vermeldingen. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Een server die Premium verliest, valt terug op het formaat Standaard. De keuze blijft bewaard voor als Premium terugkomt.
 

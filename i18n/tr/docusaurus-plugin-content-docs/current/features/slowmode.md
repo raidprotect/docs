@@ -2,6 +2,7 @@
 title: "Discord otomatik yavaş mod: kanalı yavaşlat"
 sidebar_label: Önleyici yavaş mod
 description: "Önleyici yavaş mod, Discord kanallarınızın yavaş modunu kendiliğinden ayarlar: mesajlar çok hızlı aktığında yükselir, sakinleşince düşer."
+keywords: ["yavaş mod", "yavaşlatma", "slowmode", "çok fazla mesaj", "hızlı akan sohbet"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

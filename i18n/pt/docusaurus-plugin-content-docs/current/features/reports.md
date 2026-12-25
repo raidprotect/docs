@@ -2,6 +2,7 @@
 title: "Denúncia no Discord: deixe seus membros alertarem"
 sidebar_label: Denúncias
 description: "Deixe seus membros denunciarem uma mensagem ou um perfil no seu servidor Discord. Seus moderadores recebem um alerta e tratam tudo a partir de um único canal."
+keywords: ["reclamação", "denunciar membro", "denunciar mensagem", "chamar os mods", "report", "avisar moderadores"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

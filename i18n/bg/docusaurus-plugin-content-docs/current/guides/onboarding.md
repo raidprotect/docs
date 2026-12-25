@@ -2,6 +2,7 @@
 title: "Онбординг в Discord и captcha: как да работят заедно"
 sidebar_label: Онбординг и Captcha
 description: "Каналът за потвърждение не се вижда от новите членове? Настрой онбординга на Discord, за да могат да минат captcha."
+keywords: ["онбординг", "въпроси при влизане", "канали по подразбиране", "начален екран"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

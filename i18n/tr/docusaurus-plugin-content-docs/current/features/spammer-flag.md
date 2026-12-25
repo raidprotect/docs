@@ -2,6 +2,7 @@
 title: "Discord spam hesapları: katılırken engelleyin"
 sidebar_label: Discord tarafından işaretlenen hesaplar
 description: "Discord'un spam yapan olarak işaretlediği hesapları sunucunuza katıldıkları anda karantinaya alın, atın veya yasaklayın."
+keywords: ["şüpheli hesap", "spamcı", "spam rozeti", "işaretlenmiş hesap"]
 ---
 
 Discord bazı hesapları spam yapan olarak işaretler ama sunuculara katılmalarına izin verir. **Discord tarafından işaretlenen hesaplar** özelliğiyle RaidProtect bu hesaplara yaptırım uygular: katıldıkları anda ve sunucudaki bir üye işaretlendiği anda.

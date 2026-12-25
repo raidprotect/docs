@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
@@ -17,7 +17,6 @@ const SPAM = "nitro gratuit ici 👉 nitro-gift.click";
 export default function HoneypotMockup() {
   const [step, setStep] = useState(0);
   const [clock, setClock] = useState("00:00");
-  const animated = useRef(true);
 
   // L'heure est figée au moment où le message est posté : elle ne change
   // pas sous les yeux du visiteur pendant l'affichage.
@@ -29,7 +28,6 @@ export default function HoneypotMockup() {
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      animated.current = false;
       setClock(new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }));
       setStep(2);
       return;
@@ -70,23 +68,22 @@ export default function HoneypotMockup() {
             accessory: { type: 11, media: { url: "/img/icons/iconHoneyPot.svg" } },
           },
           {
-            type: 10,
-            content: `-# ${translate(
-              { id: "mockup.honeypot.count", message: "{count} comptes signalés" },
-              { count: flagged }
-            )}`,
-          },
-        ],
-      },
-      {
-        type: 1,
-        components: [
-          {
-            type: 2,
-            style: 2,
-            label: translate({ id: "mockup.honeypot.translate", message: "Translate" }),
-            custom_id: "honeypot-translate",
-            emoji: { name: "/img/icons/iconLanguage.svg" },
+            type: 1,
+            components: [
+              {
+                type: 2,
+                style: 2,
+                label: translate({ id: "mockup.honeypot.count", message: "{count} comptes signalés" }, { count: flagged }),
+                custom_id: "honeypot-flagged",
+              },
+              {
+                type: 2,
+                style: 2,
+                label: translate({ id: "mockup.honeypot.translate", message: "Translate" }),
+                custom_id: "honeypot-translate",
+                emoji: { name: "/img/icons/iconLanguage.svg" },
+              },
+            ],
           },
         ],
       },

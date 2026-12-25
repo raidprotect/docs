@@ -2,7 +2,10 @@
 title: "Discord meghívók: követés, korlát és takarítás"
 sidebar_label: Meghívók
 description: "Nézd meg, ki hív embereket a Discord szerveredre, készíts egyedi meghívókat, és maradj az 1000-es korlát alatt a /invites paranccsal."
+keywords: ["ki hívta meg", "meghívólinkek", "meghívó készítője", "meghívószámláló"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Egy Discord szerveren legfeljebb **1000 meghívó** lehet: ha elérted ezt a számot, senki sem hozhat létre újat, sem a tagjaid, sem a partnereid. A RaidProtect `/invites` parancsa megmutatja, hol tart a szervered, ki hozza létre a meghívókat, és melyiket használják valóban. Olyan beállításokkal is készít meghívót, amelyeket a Discord a saját felületén nem kínál.
 
@@ -20,6 +23,8 @@ A választ csak te látod, és senkit sem említ meg. A RaidProtectnek is szüks
 ## <BotIcon name="Activity" />Meghívó-statisztikák {#stats}
 
 A „**A szerver meghívói**” panel megmutatja a szerver meghívóinak számát az 1000-ből. Ha a szerver közeledik a korláthoz vagy elérte, egy figyelmeztetés jelzi ezt, és emlékeztet, hogy töröld a felesleges meghívókat a Szerverbeállítások > Meghívások részen.
+
+<Settings start="invites" />
 
 Alatta a „**Statisztikák**” szakasz részletezi:
 

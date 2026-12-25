@@ -2,9 +2,14 @@
 title: "Discord zapisnici: pratite sve što se događa na poslužitelju"
 sidebar_label: Zapisnici poslužitelja
 description: "Saznajte tko je izbrisao poruku, izradio kanal ili promijenio ulogu na Vašem Discord poslužitelju: RaidProtectovi zapisnici bilježe svaku radnju i njezina autora."
+keywords: ["povijest poruka", "obrisana poruka", "uređena poruka", "dnevnik", "tko je obrisao", "nadzor", "glasovni kanal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Poruka je nestala, kanal je promijenio ime, član je izgubio ulogu: tko je to učinio? RaidProtectovi **zapisnici poslužitelja** bilježe što se događa na Vašem Discord poslužitelju: tko je izradio kanal, promijenio ulogu, izbrisao poruku ili odspojio člana iz glasovnog kanala. Svaki zapisnik počinje svojim autorom („@moderator je izradio kanal #općenito.”) i prikazuje stanje prije i poslije izmjene.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Oblik odaberite u „**Oblik zapisnika**”, na vrhu zaslona zapisnika poslužit
 | **Zadano** | Vrijeme, ikona, spominjanja s imenom, zatim pojedinosti. |
 | **Okvir** | Obojeni okvir za svaki zapisnik, s naslovom i pojedinostima. |
 | **Kompaktno** <PremiumTag /> | Jedan redak po zapisniku: vrijeme, ikona i spominjanja. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Poslužitelj koji izgubi Premium vraća se na oblik Zadano. Njegov se odabir čuva za slučaj povratka.
 

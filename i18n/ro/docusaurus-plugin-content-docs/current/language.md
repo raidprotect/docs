@@ -2,6 +2,7 @@
 title: "Schimbă limba RaidProtect"
 sidebar_label: Limbă
 description: "Schimbă limba RaidProtect pe serverul tău Discord: 30 de limbi, inclusiv româna, sau limba serverului tău urmărită automat."
+keywords: ["traducere", "engleză", "română", "schimbare limbă"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

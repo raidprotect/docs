@@ -2,6 +2,7 @@
 title: "Promjena jezika RaidProtecta na Discord poslužitelju"
 sidebar_label: Jezik
 description: "Promijenite jezik RaidProtecta na svom Discord poslužitelju: 30 jezika, među njima hrvatski, ili automatsko praćenje jezika poslužitelja."
+keywords: ["prijevod", "engleski", "hrvatski", "promjena jezika"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

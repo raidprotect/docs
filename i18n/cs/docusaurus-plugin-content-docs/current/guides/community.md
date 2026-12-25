@@ -2,6 +2,7 @@
 title: "Zapnutí komunity na serveru Discord"
 sidebar_label: Zapnutí komunity
 description: "Zapněte komunitu na svém Discord serveru ve čtyřech krocích a odemkněte uzavření soukromých zpráv a blokování pozvánek v RaidProtectu."
+keywords: ["komunitní server", "zapnout komunitu", "community", "community server"]
 ---
 
 Komunita je režim Discordu, který na vašem serveru odemyká další bezpečnostní nastavení. Některé ochrany RaidProtectu na něm závisejí. Tento návod ukazuje, jak ji zapnout.

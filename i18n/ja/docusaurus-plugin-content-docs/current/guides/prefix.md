@@ -2,6 +2,7 @@
 title: "Discord のプレフィックスコマンドの使い方"
 sidebar_label: メッセージコマンド
 description: "?ban や ?mute のようなプレフィックスコマンドを有効にし、プレフィックスと権限を設定できます。"
+keywords: ["ビックリマーク", "スラッシュなし", "旧コマンド", "プレフィックス"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

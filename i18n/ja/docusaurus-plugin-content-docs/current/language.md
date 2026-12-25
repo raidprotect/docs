@@ -2,6 +2,7 @@
 title: "RaidProtect の言語を変更する方法"
 sidebar_label: 言語
 description: "Discord サーバーで RaidProtect の言語を変更。30 言語に対応し、サーバーの言語に自動で合わせることもできます。"
+keywords: ["翻訳", "英語", "フランス語", "言語変更", "日本語化"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

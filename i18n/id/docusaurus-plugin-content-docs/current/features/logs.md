@@ -2,9 +2,14 @@
 title: "Log Discord: pantau semua yang terjadi di server"
 sidebar_label: Log server
 description: "Cari tahu siapa yang menghapus pesan, membuat kanal, atau mengubah peran di server Discord kamu: log RaidProtect mencatat setiap tindakan beserta pelakunya."
+keywords: ["riwayat pesan", "pesan dihapus", "pesan diedit", "log", "siapa yang hapus", "pantau", "voice channel"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Sebuah pesan hilang, nama kanal berubah, seorang anggota kehilangan perannya: siapa yang melakukannya? **Log server** RaidProtect menyimpan jejak apa yang terjadi di server Discord kamu: siapa yang membuat kanal, mengubah peran, menghapus pesan, atau memutus anggota dari kanal suara. Setiap log diawali dengan pelakunya (« @modo membuat kanal #umum. ») dan menunjukkan kondisi sebelum dan sesudah sebuah perubahan.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Pilih format di “**Format log**”, di bagian atas layar log server.
 | **Default** | Waktu, ikon, sebutan beserta namanya, lalu detail. |
 | **Embed** | Satu kotak berwarna per log, dengan judul dan detailnya. |
 | **Compact** <PremiumTag /> | Satu baris per log: waktu, ikon, dan sebutan. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Server yang kehilangan Premium kembali ke format Default. Pilihannya tetap disimpan untuk saat Premium kembali.
 

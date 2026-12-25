@@ -2,6 +2,7 @@
 title: "Alternative konti på Discord: find og sanktionér dem"
 sidebar_label: Alternative konti
 description: "Find alternative konti på din Discord-server, knyt dem med /alt, og forhindr et bandlyst medlem i at vende tilbage med en ny konto."
+keywords: ["alt account", "ekstra konto", "anden konto", "dobbeltkonto", "omgå et ban", "bannet bruger tilbage", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ En sanktion udvides **aldrig** til konti, der modererer serveren (administration
 ## <BotIcon name="Invite" />Knyt konti sammen med /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Uden indstillinger** viser kommandoen listen over serverens grupper af tilknyttede konti. Knappen »**Knyt konti**« knytter to medlemmer af serveren eller to konti, der ikke er på serveren, via deres id'er.
 - **Med `[user]`** viser den kontoens gruppe, eller kontoen alene, hvis den ikke er knyttet til andre. Hver konto vises med sin status (bandlyst fra serveren, på serveren, ikke på serveren, i karantæne), hovedkontoen først.

@@ -2,13 +2,12 @@
 title: "Historia kar Discord: kartoteka i eskalacja"
 sidebar_label: Historia kar
 description: "Znajdź wszystkie kary na swoim serwerze Discord: kto, kiedy, dlaczego. Wyszukiwanie, edycja, statystyki i automatyczna eskalacja kar."
+keywords: ["historia kar", "kartoteka", "ostrzeżenie", "warn", "eskalacja", "więzienie", "jail", "mute", "usunąć karę"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> tymczasowo ukryty: mockup do poprawy */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ To ustawienie jest domyślnie włączone. Aby je wyłączyć, kliknij „**Edytu
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: wszystkie kary użytkownika. Jeśli to konto należy do grupy [podwójnych kont](./alt-accounts.md), pojawiają się też kary kont powiązanych.
 - `[moderator]`: wszystkie kary nałożone przez moderatora.
 - `[type]`: rodzaj kary (Ban, Odbanowanie, Wyrzucenie, Jail, Zdjęcie jail, Kwarantanna, Timeout, Zdjęcie timeoutu, Wyciszenie, Zdjęcie wyciszenia, Ostrzeżenie, Odesłanie do captchy).
@@ -67,8 +68,6 @@ To ustawienie jest domyślnie włączone. Aby je wyłączyć, kliknij „**Edytu
 - `[moderator_type]`: kto ukarał (Działania ludzi, Działania zautomatyzowane, Działania RaidProtect, Działania Discorda, Anti-spam, Wygaśnięcie, Anti-scam, HoneyPot, Eskalacja, Discord Automod, Wygaśnięcie Discorda).
 - `[public]`: [opublikuj wyniki na kanale](#public) zamiast zachowywać je dla siebie.
 
-![Zrzut ekranu wyszukiwania kar](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Sprawdzanie kary {#info}
 
 `/sanctions info` wyświetla wszystkie szczegóły kary.
@@ -77,7 +76,7 @@ To ustawienie jest domyślnie włączone. Aby je wyłączyć, kliknij „**Edytu
 
 Zastąp `(id)` identyfikatorem kary. Dodaj `[public]`, aby [opublikować kartę na kanale](#public).
 
-![Zrzut ekranu informacji o karze](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Menu „...” obok tytułu karty zawiera „**Edytuj**”, „**Zamień w jail**” (dla trwającego bana) i „**Usuń**”, zależnie od Twoich uprawnień. Gdy możliwa jest tylko jedna akcja, zostaje zwykłym przyciskiem.
 

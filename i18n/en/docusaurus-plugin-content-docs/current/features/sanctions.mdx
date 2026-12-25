@@ -2,13 +2,12 @@
 title: "Discord sanction history: record and escalation"
 sidebar_label: Sanction history
 description: "Find every sanction on your Discord server: who, when, why. Search, edit, statistics and automatic sanction escalation."
+keywords: ["history", "mod history", "warnings", "warn", "escalation", "jail", "mute", "clear warnings", "remove a sanction"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> hidden for now: mockup to improve */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ This setting is on by default. To turn it off, click "**Edit**", then uncheck "*
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: all of a user's sanctions. If this account is part of a group of [alt accounts](./alt-accounts.md), the sanctions of the linked accounts appear too.
 - `[moderator]`: all the sanctions applied by a moderator.
 - `[type]`: the type of sanction (Ban, Unban, Kick, Jail, Unjail, Quarantine, Timeout, Untimeout, Mute, Unmute, Warn, Sent back to captcha).
@@ -67,8 +68,6 @@ This setting is on by default. To turn it off, click "**Edit**", then uncheck "*
 - `[moderator_type]`: who sanctioned (Human actions, Automated actions, RaidProtect actions, Discord actions, Antispam, Expiration, Antiscam, HoneyPot, Escalation, Discord Automod, Discord Expiration).
 - `[public]`: [post the results in the channel](#public) instead of keeping them to yourself.
 
-![Screenshot of sanctions search](../assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />View a sanction {#info}
 
 `/sanctions info` shows all the details of a sanction.
@@ -77,7 +76,7 @@ This setting is on by default. To turn it off, click "**Edit**", then uncheck "*
 
 Replace `(id)` with the sanction's ID. Add `[public]` to [post the record in the channel](#public).
 
-![Screenshot of sanction information](../assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 The “...” menu next to the title of the record groups "**Edit**", "**Convert to jail**" (for an ongoing ban) and "**Delete**", depending on your permissions. When only one action is possible, it stays a simple button.
 

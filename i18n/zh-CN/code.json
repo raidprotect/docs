@@ -3627,21 +3627,6 @@
   "mockup.reports.modalSubmit": {
     "message": "提交"
   },
-  "mockup.sanctions.title": {
-    "message": "处罚"
-  },
-  "mockup.sanctions.user": {
-    "message": "用户："
-  },
-  "mockup.sanctions.row": {
-    "message": "2 小时前被超时，直至明天 18:42（`1d`）。"
-  },
-  "mockup.sanctions.reason": {
-    "message": "在 #常规 中重复发布广告"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "管理人员："
-  },
   "mockup.settingsMenus.back": {
     "message": "返回"
   },
@@ -5550,20 +5535,8 @@
     "message": "保存",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "使用选择菜单启用或重新安装所需的功能。机器人随后会向您发送一份摘要，列出已启用的功能以及它将对服务器进行的更改。（使用 `/settings` 可停用某项功能）",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "选择要安装的模块",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "启用",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "所选功能与配置摘要：",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -5572,18 +5545,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "举报",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot 频道",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect 已初始化！",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "安装完成后，可使用 `/settings` 命令配置您的偏好设置。您也可以点击 `设置` 按钮来运行该命令。",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7192,78 +7153,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "简单 PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "消息命令",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "启用前缀命令",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "10 秒内加入的成员数量上限。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "验证码",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "使用验证码阻止突袭",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "账号最短注册时长",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "加入服务器所需的最低账户年龄。",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Antispam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "防范垃圾信息、链接、提及和 selfbot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "举报",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "让服务器成员向您的管理团队举报可疑行为",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "标签角色",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "为拥有您标签的成员分配角色",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "私信锁定",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "关闭私信，防范钓鱼或诈骗企图",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "陷阱频道，自动处罚在其中发言的成员",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "欢迎 {user.mention} 来到 **{server.name}**！ 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "消息命令"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "验证码"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "账号最短注册时长"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "欢迎消息"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Antispam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "其他服务器"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "私信锁定"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "举报"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "标签身份组"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "除斜杠命令外，也可使用消息命令（`?ban`、`?warn`…）。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "短时间内涌入过多账号时，自动让服务器进入突袭模式。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "新成员需先证明自己是真人，才能看到服务器。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "拦下注册时间过短的 Discord 账号，这类账号常是为突袭而创建的。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "在您选择的频道里欢迎每一位新成员。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "处罚刷屏消息、提及、链接和图片。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "删除邀请以及指向其他服务器的内容。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "陷阱频道：只有自动化账号会在其中发言，并因此受到处罚。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "关闭成员之间的私信，这是诈骗最常用的渠道。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "成员可以向您的团队举报消息或成员。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "为佩戴服务器标签的成员授予一个身份组。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "推荐所有服务器启用"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "推荐：公开服务器，无需邀请即可加入"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "可选"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "推荐：拥有 {count} 名成员的服务器"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "推荐：成员达 1000 人及以上的社区服务器"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "常规"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "先从服务器语言和命令开始。在摘要确认之前不会安装任何内容，您可以随时返回上一步。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "成员加入"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "第一道防线：谁能进入、加入的节奏，以及新成员在获得服务器访问权限之前能看到什么。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "防护"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "日常守护服务器的功能：垃圾信息、其他服务器的广告、被盗账号、私信。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "管理"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "团队的工具：成员举报、RaidProtect 的操作日志、自动身份组。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} 名成员"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "公开服务器"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "社区服务器"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**：{text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "选择防护模块"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "欢迎消息频道"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "选择频道"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "始终启用，无需安装。危险等级可通过 {command} 更改，该命令还会为团队设置面板。"
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "预防性慢速模式"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "仅限 Premium。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "日志频道"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "安装时创建：RaidProtect 会在其中报告自己执行的所有操作。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "第 {current}/{total} 步"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "已选语言"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtect 的公开消息（欢迎消息、验证码、日志）使用此语言，并立即生效。"
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "跟随服务器语言"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "待安装"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "继续"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "下一步"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "精简视图"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "安装"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect 已为此服务器准备好合适的防护。请勾选或取消勾选，然后继续：在您确认之前不会创建任何内容。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "引导视图"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "验证"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "频道 {channel}，仅管理员和您可见"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "身份组 {role}，授予新加入的成员，直到其通过验证"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "未验证"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "频道 {channel}，新成员在此完成验证"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "一个陷阱频道：在其中发言的人会受到处罚"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "身份组 {role}，授予佩戴服务器标签的成员"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "标签"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "对未验证的新成员隐藏 {categories} 个类别和 {count} 个频道"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "消息语言：{lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "使用前缀 `{prefix}` 的消息命令"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid：10 秒内有 {count} 人加入时启用突袭模式"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "账号最短注册时长：{duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "欢迎消息发送到 {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "已启用 Antispam"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod：指向其他服务器的邀请会被删除"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "成员之间的私信已关闭"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "已启用举报功能"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "摘要"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "RaidProtect 将在此服务器上执行以下操作。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "创建"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "修改"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "设置"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "安装"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "大功告成！"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "您的服务器已受到保护。想更进一步，可查看下方的审计，其中列出了仍可改进之处。"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "测试验证码"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "自定义欢迎消息"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "全部设置"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "服务器安全"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "总体评分"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "良好"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**最需要改进的地方**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "管理操作的双重验证（2FA）"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "默认通知设置"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "查看完整审计"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "在服务器中"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "已被服务器封禁"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "不在服务器中"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· 主账号"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user} 的关联账号"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "主账号"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "移出分组"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "返回"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "分组中的账号：{count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "关联成员"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "此服务器的关联账号（{count} 个分组）"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "管理"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "关联两个账号"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} 服务器邀请"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "创建邀请"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} 个邀请"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord 限制每个服务器最多 {max} 个邀请：达到上限后，任何人都无法再创建邀请。"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} 统计"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**有效期**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} 永久有效"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** 个永久有效 · **{expiring}** 个有有效期"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** 个邀请将在 24 小时内过期"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**使用情况**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} 已被使用"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "共使用 **{uses}** 次 · **{unused}** 个从未使用"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **使用最多**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · 使用 **{uses}** 次 · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · 使用 **{uses}** 次 · 自定义 URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **创建最多的成员** · 按邀请人数"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **创建最多的成员** · 按创建的邀请数"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · 邀请了 **{uses}** 人（{count} 个邀请）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** 个邀请（邀请了 {uses} 人）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "按邀请人数"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "按邀请数"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**近 {days} 天创建的邀请** · 共 {count} 个"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} 至 {to} · 高峰在 {peak}（{count}）"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "包含有效和已删除的邀请：Discord 审核日志涵盖整个时间段。"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "被超时"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "被软封禁"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "滥发提及"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "被警告"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt}，直到 {expireAt}（`{duration}`）。"
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "公开"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "处罚"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "用户"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "在服务器中"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "应用筛选条件"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "处罚"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "生效中"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "超时"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "软封禁"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "警告"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "处罚 `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "编辑"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "删除"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "用户："
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "管理人员："
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "成员信息"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "消息已删除"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} 删除了 {target} 在 {r1} 的一条消息。"
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "发送时间"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "查看上下文"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "消息已编辑"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} 在 {r1} 编辑了自己的消息。"
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "之前"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "之后"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "查看消息"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "已添加身份组"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} 为 {target} 添加了身份组 {related}。"
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "在综合频道反复发布广告"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "辱骂其他成员"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "活动"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "加入我的服务器，我们送 Nitro！"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "比赛 ~~20 点~~ **__21 点__** 开始，不见不散！"
   }
 }

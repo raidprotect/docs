@@ -2,6 +2,7 @@
 title: "Discord 보안 점검: 서버 안전 확인"
 sidebar_label: 보안 감사
 description: "/audit으로 Discord 서버 보안을 점검하세요. 100점 만점 점수와 취약점 목록, 대부분 고쳐 주는 버튼까지."
+keywords: ["서버 보안", "보안 점검", "위험한 권한", "취약점", "서버 진단"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

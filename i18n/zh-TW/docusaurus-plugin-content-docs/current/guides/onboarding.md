@@ -2,6 +2,7 @@
 title: "Discord 新成員引導與驗證碼：一起正常運作"
 sidebar_label: 新成員引導與驗證碼
 description: "新成員看不到驗證頻道？調整 Discord 新成員引導，讓他們能通過驗證碼。"
+keywords: ["新手導覽", "加入問題", "預設頻道", "歡迎畫面"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

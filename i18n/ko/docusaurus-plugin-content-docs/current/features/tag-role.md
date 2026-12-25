@@ -2,6 +2,7 @@
 title: "Discord 태그 역할: 태그 단 멤버 보상"
 sidebar_label: 태그 역할
 description: "서버 태그를 단 멤버에게 역할을 자동으로 주고, 오래 유지한 멤버에게는 다른 역할도 주세요."
+keywords: ["서버 태그", "서버 배지", "태그 달기", "태그 역할", "보상"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Jak nahlásit zprávu nebo účet Discordu"
 sidebar_label: Nahlášení porušení Discordu
 description: "Nahlaste zprávu nebo účet Discordu: která porušení hlásit, jaké důkazy shromáždit, jak vyplnit formulář a jakou odpověď čekat."
+keywords: ["nahlásit Discordu", "kontaktovat Discord", "Trust and Safety", "obtěžování", "výhrůžky"]
 ---
 
 Uživatel obtěžuje vaše členy, šíří nelegální obsah nebo zveřejňuje soukromé údaje? Ban chrání váš server, ale jeho účet jinde funguje dál. Nahlaste ho týmu **Trust & Safety** Discordu: pokud se porušení potvrdí, hrozí mu upozornění až smazání účtu.

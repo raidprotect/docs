@@ -2,6 +2,7 @@
 title: "Discord anti-raid bot: protect your server"
 sidebar_label: Anti-raid
 description: "RaidProtect's anti-raid detects waves of accounts joining your Discord server and blocks them automatically. Settings, commands and FAQ."
+keywords: ["raid", "attack", "mass joins", "bot raid", "server under attack", "raid protection", "anti-raid"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

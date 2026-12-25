@@ -2,6 +2,7 @@
 title: "RaidProtectin kielen vaihtaminen Discordissa"
 sidebar_label: Kieli
 description: "Vaihda RaidProtectin kieli Discord-palvelimellasi: 30 kieltä, myös suomi, tai anna botin seurata palvelimesi kieltä automaattisesti."
+keywords: ["käännös", "englanti", "ranska", "vaihda kieli", "suomeksi"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

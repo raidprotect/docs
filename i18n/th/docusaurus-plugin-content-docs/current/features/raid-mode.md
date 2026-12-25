@@ -2,6 +2,7 @@
 title: "บอทป้องกันเรด Discord: ปกป้องเซิร์ฟเวอร์ของคุณ"
 sidebar_label: ป้องกันเรด
 description: "ระบบป้องกันเรดของ RaidProtect ตรวจจับบัญชีที่ทะลักเข้าเซิร์ฟเวอร์ Discord และบล็อกให้อัตโนมัติ พร้อมการตั้งค่า คำสั่ง และคำถามที่พบบ่อย"
+keywords: ["โจมตี", "เรด", "คนเข้าพร้อมกันเยอะ", "ดิสโดนถล่ม", "กันเรด"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

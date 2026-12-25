@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "भेजें"
   },
-  "mockup.sanctions.title": {
-    "message": "सज़ा"
-  },
-  "mockup.sanctions.user": {
-    "message": "यूज़र:"
-  },
-  "mockup.sanctions.row": {
-    "message": "2 घंटे पहले टाइमआउट, कल 18:42 तक (`1d`)।"
-  },
-  "mockup.sanctions.reason": {
-    "message": "#general में बार-बार विज्ञापन"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "मॉडरेटर:"
-  },
   "mockup.settingsMenus.back": {
     "message": "वापस"
   },
@@ -6123,20 +6108,8 @@
     "message": "सेव करें",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "चुनाव मेनू से अपनी पसंद की सुविधाएँ चालू या दोबारा इंस्टॉल करें। इसके बाद बॉट आपको चालू हुई सुविधाओं का सारांश और सर्वर में किए जाने वाले बदलाव भेजेगा। (किसी सुविधा को बंद करने के लिए `/settings` इस्तेमाल करें)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "इंस्टॉल करने के मॉड्यूल चुनें",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "चालू करें",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "चुनी गई सुविधाओं और सेटिंग का सारांश:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "रिपोर्ट",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "हनीपॉट चैनल",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect सेट हो गया है!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "इंस्टॉल के बाद अपनी सेटिंग मैनेज करने के लिए `/settings` कमांड इस्तेमाल करें। कमांड चलाने के लिए आप `कॉन्फ़िगरेशन` बटन भी दबा सकते हैं।",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "सरल PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "मैसेज कमांड",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "प्रीफ़िक्स वाली कमांड चालू करें।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "ऑटो रेडमोड",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "10 सेकंड में जुड़ने वाले मेंबर की अधिकतम संख्या।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "कैप्चा",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "कैप्चा से रेड रोकें।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "खाते की न्यूनतम आयु",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "जॉइन करने के लिए खाते की न्यूनतम आयु।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "एंटी-स्पैम",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "स्पैम, लिंक, मेंशन और सेल्फ़बॉट से सुरक्षा।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "रिपोर्ट",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "सर्वर के मेंबर को संदिग्ध गतिविधि की रिपोर्ट आपकी मॉडरेशन टीम को करने दें।",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "टैग रोल",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "आपका टैग लगाने वाले मेंबर को रोल दें",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "DM लॉक",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "DM बंद करके फ़िशिंग या ठगी की कोशिशें रोकें",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "हनीपॉट",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "जाल चैनल जो उसमें लिखने वाले मेंबर को सज़ा देता है",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "तीन फ़िल्टर जिन्हें Discord मैसेज भेजे जाने से पहले ख़ुद लागू करता है, RaidProtect से सेट किए जाते हैं। Discord हर सर्वर पर हर प्रकार का सिर्फ़ एक रखता है।"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "मैसेज कमांड"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "ऑटो रेडमोड"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "कैप्चा"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "खाते की न्यूनतम आयु"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "वेलकम मैसेज"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "एंटी-स्पैम"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "अन्य सर्वर"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "हनीपॉट"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "DM बंद करना"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "रिपोर्ट"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "टैग रोल"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "स्लैश कमांड के साथ मैसेज कमांड (`?ban`, `?warn`…) भी इस्तेमाल करें।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "एक साथ बहुत ज़्यादा खाते आने पर सर्वर को रेड मोड में डालता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "नए आने वाले सर्वर देखने से पहले साबित करते हैं कि वे इंसान हैं।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "बहुत नए Discord खातों को दूर रखता है, जो अक्सर रेड के लिए बनाए जाते हैं।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "आपके चुने चैनल में हर नए मेंबर का एक मैसेज स्वागत करता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "मैसेज, मेंशन, लिंक और इमेज के स्पैम पर सज़ा देता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "दूसरे सर्वर के इनवाइट और संदर्भ हटाता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "एक जाल चैनल: उसमें सिर्फ़ ऑटोमेटेड खाते लिखते हैं, और उन्हें सज़ा मिलती है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "मेंबर के बीच निजी मैसेज बंद करता है, जो धोखाधड़ी का पसंदीदा रास्ता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "मेंबर किसी मैसेज या मेंबर की रिपोर्ट आपकी टीम को करते हैं।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "सर्वर का टैग लगाने वाले मेंबर को दिया जाने वाला रोल।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "सभी सर्वर के लिए अनुशंसित"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "अनुशंसित: सार्वजनिक सर्वर, बिना इनवाइट के जुड़ा जा सकता है"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "वैकल्पिक"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "अनुशंसित: {count} मेंबर का सर्वर"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "अनुशंसित: 1 000 या ज़्यादा मेंबर का कम्युनिटी सर्वर"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "सामान्य"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "शुरू करते हैं सर्वर की भाषा और कमांड से। सारांश से पहले कुछ इंस्टॉल नहीं होता: आप कभी भी पीछे लौट सकते हैं।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "नए मेंबर"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "पहली दीवार: कौन आता है, किस रफ़्तार से, और सर्वर की पहुँच मिलने से पहले नए आने वालों को क्या दिखता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "सुरक्षा"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "जो रोज़ सर्वर पर नज़र रखता है: स्पैम, दूसरे सर्वर के विज्ञापन, हैक हुए खाते, निजी मैसेज।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "मॉडरेशन"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "आपकी टीम के औज़ार: मेंबर की रिपोर्ट, RaidProtect के काम का रिकॉर्ड, ऑटो रोल।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} मेंबर"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "सार्वजनिक सर्वर"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "कम्युनिटी"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "सुरक्षाएँ चुनें"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "वेलकम मैसेज का चैनल"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "चैनल चुनें"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "हमेशा चालू, कुछ इंस्टॉल किए बिना। खतरे का स्तर {command} से बदलता है, जो टीम के लिए पैनल भी लगाता है।"
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "निवारक स्लोमोड"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "सिर्फ़ प्रीमियम के लिए।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "लॉग चैनल"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "इंस्टॉलेशन में बनता है: RaidProtect अपने हर काम का हिसाब वहाँ देता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "चरण {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "चुनी हुई भाषा"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtect के सार्वजनिक मैसेज (वेलकम, कैप्चा, लॉग) इसी भाषा में आते हैं। यह तुरंत लागू होती है।"
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "सर्वर की भाषा अपनाएँ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "इंस्टॉल करने के लिए"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "आगे बढ़ें"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "अगला"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "संक्षिप्त दृश्य"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "इंस्टॉलेशन"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect ने इस सर्वर के लिए उपयुक्त सुरक्षाएँ तैयार की हैं। चुनें या हटाएँ, फिर आगे बढ़ें: आपकी पुष्टि से पहले कुछ नहीं बनता।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "निर्देशित दृश्य"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "वेरिफ़िकेशन"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "चैनल {channel}, एडमिन और आपको दिखेगा"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "रोल {role}, नए आने वालों को उनके वेरिफ़िकेशन तक दिया जाएगा"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "अनवेरिफ़ाइड"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "चैनल {channel}, जहाँ नए आने वाले वेरिफ़ाई करेंगे"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "एक जाल चैनल: जो उसमें लिखेगा उसे सज़ा मिलेगी"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "रोल {role}, सर्वर का टैग लगाने वाले मेंबर को दिया जाएगा"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "टैग"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} कैटेगरी और {count} चैनल अनवेरिफ़ाइड नए आने वालों से छिपाए जाएँगे"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "मैसेज की भाषा: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "प्रीफ़िक्स `{prefix}` वाली मैसेज कमांड"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "एंटी-रेड: 10 सेकंड में {count} जॉइन से रेड मोड"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "खाते की न्यूनतम आयु: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "{channel} में वेलकम मैसेज"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "एंटी-स्पैम चालू"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: दूसरे सर्वर के इनवाइट हटाए जाते हैं"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "मेंबर के बीच निजी मैसेज बंद"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "रिपोर्ट चालू"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "सारांश"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "RaidProtect इस सर्वर पर यह करेगा।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "बनाया गया"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "बदला गया"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "सेट किया गया"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "इंस्टॉल करें"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "बहुत बढ़िया!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "आपका सर्वर सुरक्षित है। और आगे जाने के लिए नीचे का ऑडिट बताता है कि क्या सुधारा जा सकता है।"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "कैप्चा आज़माएँ"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "वेलकम कस्टमाइज़ करें"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "सभी सेटिंग"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "सर्वर की सुरक्षा"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "कुल स्कोर"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "अच्छा"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**पहले सुधारने लायक**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "मॉडरेशन के लिए दो-चरणीय प्रमाणीकरण (2FA)"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "डिफ़ॉल्ट नोटिफ़िकेशन"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "पूरा ऑडिट देखें"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "सर्वर पर मौजूद"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "सर्वर से बैन"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "सर्वर पर नहीं"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· मुख्य अकाउंट"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "{user} से जुड़े अकाउंट"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "मुख्य अकाउंट"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "समूह से हटाएँ"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "वापस"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "समूह के अकाउंट: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "मेंबर जोड़ें"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "इस सर्वर के जुड़े अकाउंट ({count} समूह)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "मैनेज करें"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "अकाउंट जोड़ें"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} सर्वर के इनवाइट"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "इनवाइट बनाएँ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} इनवाइट"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord एक सर्वर पर {max} से ज़्यादा इनवाइट नहीं मानता: यह संख्या पूरी होने पर कोई नया इनवाइट नहीं बना सकता."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} आँकड़े"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**समाप्ति**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} की कोई समाप्ति नहीं"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** बिना समाप्ति · **{expiring}** समाप्ति वाले"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** इनवाइट 24 घंटे में समाप्त होंगे"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**इस्तेमाल**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} इस्तेमाल हो चुके"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "कुल **{uses}** इस्तेमाल · **{unused}** कभी इस्तेमाल नहीं हुए"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **सबसे ज़्यादा इस्तेमाल हुए**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** इस्तेमाल · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** इस्तेमाल · कस्टम URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **शीर्ष निर्माता** · बुलाए गए लोगों के अनुसार"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **शीर्ष निर्माता** · बनाए गए इनवाइट के अनुसार"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** लोग बुलाए गए ({count} इनवाइट)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** इनवाइट ({uses} लोग बुलाए गए)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "बुलाए गए लोगों के अनुसार"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "इनवाइट के अनुसार"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**{days} दिनों में बने** · {count} इनवाइट"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from} से {to} तक · {peak} को सबसे ज़्यादा ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "सक्रिय और हटाए गए इनवाइट: Discord का ऑडिट लॉग पूरी अवधि को कवर करता है."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "टाइमआउट किया गया"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "सॉफ़्टबैन किया गया"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "मेंशन स्पैम"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "चेतावनी दी गई"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt}, {expireAt} तक (`{duration}`)।"
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}।"
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "सार्वजनिक करें"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "सज़ाएँ"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "यूज़र"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "सर्वर का मेंबर"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "फ़िल्टर लागू करें"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "सज़ाएँ"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "सक्रिय"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "टाइमआउट"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "सॉफ़्टबैन"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "चेतावनी"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "सज़ा `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "बदलें"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "हटाएँ"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "यूज़र:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "मॉडरेटर:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "मेंबर की जानकारी"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "मैसेज हटा"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} ने {r1} में {target} का एक मैसेज हटाया।"
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "भेजा गया"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "संदर्भ देखें"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "मैसेज बदला"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} ने {r1} में अपना मैसेज बदला।"
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "पहले"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "बाद में"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "मैसेज देखें"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "रोल जोड़ा गया"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} ने {target} को {related} दिया।"
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "सामान्य चैनल में बार-बार विज्ञापन"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "दूसरे सदस्य का अपमान"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "इवेंट"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "मेरे सर्वर में आइए, हम Nitro बाँट रहे हैं!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "टूर्नामेंट ~~रात 8 बजे~~ **__रात 9 बजे__** शुरू होगा, ज़रूर आइए!"
   }
 }

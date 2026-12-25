@@ -2,9 +2,14 @@
 title: "Discord naplók: kövesd, mi történik a szervereden"
 sidebar_label: Szervernaplók
 description: "Tudd meg, ki törölt üzenetet, hozott létre csatornát vagy módosított szerepkört a Discord-szervereden: a RaidProtect naplói rögzítik a műveletet és a végrehajtóját."
+keywords: ["üzenetelőzmények", "törölt üzenet", "szerkesztett üzenet", "napló", "ki törölte", "megfigyelés", "hangcsatorna"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Eltűnt egy üzenet, átnevezték a csatornát, egy tag elvesztette a szerepkörét: ki tette? A RaidProtect **szervernaplói** nyomot őriznek arról, mi történik a Discord-szervereden: ki hozott létre csatornát, módosított szerepkört, törölt üzenetet vagy csatlakoztatott le egy tagot a hangcsatornáról. Minden napló a végrehajtóval kezdődik („@modo létrehozta a #általános csatornát.”), módosításnál pedig az előtte és az utána állapotot is mutatja.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ A formátumot a „**A naplók formátuma**” menüben választhatod ki, a szer
 | **Alapértelmezett** | Az idő, az ikon, a névvel ellátott említések, majd a részletek. |
 | **Keretes** | Naplónként egy színes keret, a címmel és a részletekkel. |
 | **Kompakt** <PremiumTag /> | Naplónként egy sor: az idő, az ikon és az említések. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Az a szerver, amely elveszíti a Premiumot, visszatér az Alapértelmezett formátumra. A választása megmarad arra az esetre, ha visszatér.
 

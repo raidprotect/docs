@@ -2,7 +2,10 @@
 title: "Discord 邀請連結管理：追蹤、上限與清理"
 sidebar_label: 邀請連結
 description: "用 /invites 看誰在替伺服器拉人、建立客製邀請連結，並讓邀請數量維持在 1,000 個上限以下。"
+keywords: ["誰邀請的", "邀請連結", "邀請建立者", "邀請次數", "邀請追蹤"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Discord 伺服器最多只能有 **1,000 個邀請連結**：達到上限後，任何人都無法再建立，不論是成員還是合作夥伴。RaidProtect 的 `/invites` 指令會告訴您伺服器目前的狀況、誰在建立邀請，以及哪些邀請真的有人在用。它也能建立 Discord 介面沒有提供的客製化邀請。
 
@@ -20,6 +23,8 @@ Discord 伺服器最多只能有 **1,000 個邀請連結**：達到上限後，�
 ## <BotIcon name="Activity" />邀請統計 {#stats}
 
 「**伺服器邀請**」面板會顯示伺服器的邀請數量（滿額為 1,000）。當伺服器接近或已達上限時，會出現提示，並提醒您在「伺服器設定 > 邀請」中刪除不需要的邀請。
+
+<Settings start="invites" />
 
 下方的「**統計**」區塊會詳細列出：
 

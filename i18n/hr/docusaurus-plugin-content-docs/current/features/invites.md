@@ -2,7 +2,10 @@
 title: "Pozivnice na Discordu: praćenje, ograničenje i čišćenje"
 sidebar_label: Pozivnice
 description: "Saznajte tko poziva na vaš Discord poslužitelj, izradite pozivnice po mjeri i ostanite ispod ograničenja od 1.000 naredbom /invites."
+keywords: ["tko je pozvao", "linkovi pozivnica", "autor pozivnice", "brojač pozivnica"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Discord poslužitelj ne može imati više od **1.000 pozivnica**: kad se taj broj dosegne, nitko ih više ne može izrađivati, ni vaši članovi ni partneri. Naredba `/invites` RaidProtecta pokazuje vam kako stoji vaš poslužitelj, tko izrađuje pozivnice i koje se doista koriste. Izrađuje i pozivnice s postavkama koje Discord ne nudi u svom sučelju.
 
@@ -20,6 +23,8 @@ Odgovor vidite samo vi i nitko se u njemu ne spominje. RaidProtectu je također 
 ## <BotIcon name="Activity" />Statistika pozivnica {#stats}
 
 Ploča „**Pozivnice poslužitelja**“ prikazuje broj pozivnica poslužitelja od 1.000. Kad se poslužitelj približi ograničenju ili ga dosegne, okvir to javlja i podsjeća da treba izbrisati nepotrebne pozivnice u Postavkama poslužitelja > Pozivnice.
+
+<Settings start="invites" />
 
 Ispod toga odjeljak „**Statistika**“ detaljno prikazuje:
 

@@ -2,6 +2,7 @@
 title: "Discord 前綴指令：用 ?ban、?mute 管理伺服器"
 sidebar_label: 訊息指令
 description: "在 Discord 頻道直接輸入 ?ban 或 ?mute：啟用 RaidProtect 的前綴指令，選擇前綴並設定權限。"
+keywords: ["驚嘆號", "不用斜線", "舊指令", "前綴"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

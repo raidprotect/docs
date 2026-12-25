@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: kanał-pułapka na spamerów"
 sidebar_label: HoneyPot
 description: "Utwórz kanał-pułapkę na serwerze Discord: przejęte konta i boty spamujące, które tam napiszą, dostają karę, a ich wiadomości są usuwane."
+keywords: ["kanał pułapka", "pułapka na boty", "wabik", "garnek miodu"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

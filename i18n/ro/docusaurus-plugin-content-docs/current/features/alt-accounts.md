@@ -2,6 +2,7 @@
 title: "Conturi duble pe Discord: depistează-le și sancționează-le"
 sidebar_label: Conturi duble
 description: "Depistează conturile duble de pe serverul tău Discord, leagă-le cu /alt și împiedică un membru cu ban să revină cu un al doilea cont."
+keywords: ["cont dublu", "al doilea cont", "alt cont", "multiaccount", "ocolire ban", "banat care revine", "evitare ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ O sancțiune nu se extinde **niciodată** la conturile care moderează serverul 
 ## <BotIcon name="Invite" />Leagă conturi cu /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Fără opțiuni**, comanda afișează lista grupurilor de conturi legate ale serverului. Butonul „**Leagă conturi**” leagă acolo doi membri ai serverului sau două conturi absente, după ID.
 - **Cu `[user]`**, afișează grupul acelui cont, sau doar contul respectiv dacă nu este legat de niciun altul. Fiecare cont apare cu starea lui (cu ban pe server, pe server, nu este pe server, în carantină), contul principal primul.

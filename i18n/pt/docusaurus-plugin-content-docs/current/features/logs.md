@@ -2,9 +2,14 @@
 title: "Logs do Discord: acompanhe tudo o que acontece"
 sidebar_label: Logs do servidor
 description: "Saiba quem apagou uma mensagem, criou um canal ou mudou um cargo no seu servidor Discord: os logs do RaidProtect registram cada ação e seu autor."
+keywords: ["histórico de mensagens", "mensagem apagada", "mensagem editada", "registro", "quem apagou", "monitorar", "canal de voz"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Uma mensagem sumiu, um canal mudou de nome, um membro perdeu o cargo: quem fez isso? Os **logs do servidor** do RaidProtect guardam o registro do que acontece no seu servidor Discord: quem criou um canal, mudou um cargo, apagou uma mensagem ou desconectou um membro de um canal de voz. Cada log começa pelo autor (“@mod criou o canal #geral.”) e mostra o antes e o depois de uma modificação.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Escolha o formato em “**Formato dos logs**”, no topo da tela dos logs do ser
 | **Padrão** | A hora, o ícone, as menções com o seu nome e depois o detalhe. |
 | **Destacado** | Um quadro colorido por log, com o seu título e o detalhe. |
 | **Compacto** <PremiumTag /> | Uma linha por log: a hora, o ícone e as menções. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Um servidor que perde o Premium volta ao formato Padrão. A escolha dele é guardada para quando voltar.
 

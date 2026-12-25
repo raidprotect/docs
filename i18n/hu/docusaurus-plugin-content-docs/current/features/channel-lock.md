@@ -2,6 +2,7 @@
 title: "Discord csatorna zárolása: /lock és /unlock parancs"
 sidebar_label: Csatornazárolás
 description: "Zárolj egy Discord csatornát vagy egy egész kategóriát a /lock paranccsal: senki sem írhat, a megadott ideig vagy az /unlock-ig."
+keywords: ["írás letiltása", "csatorna lezárása", "csatorna bezárása", "lock", "unlock", "zárolás"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

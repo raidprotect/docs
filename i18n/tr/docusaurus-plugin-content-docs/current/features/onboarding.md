@@ -2,6 +2,7 @@
 title: "Discord karşılama mesajı ve otomatik rol botu"
 sidebar_label: Katılımlar ve karşılama
 description: "Discord sunucunuza gelen üyeleri mesaj ve kartla karşılayın, otomatik rol verin ve yeni açılmış hesapları filtreleyin."
+keywords: ["hoş geldin", "giriş mesajı", "görüşürüz mesajı", "otorol", "otomatik rol", "hesap yaşı", "yeni hesaplar", "profil fotoğrafı"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

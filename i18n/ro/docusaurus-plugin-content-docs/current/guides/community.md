@@ -2,6 +2,7 @@
 title: "Activează Comunitatea pe un server Discord"
 sidebar_label: Activează Comunitatea
 description: "Activează Comunitatea pe serverul tău Discord în patru pași, ca să deblochezi blocarea mesajelor private și blocarea invitațiilor din RaidProtect."
+keywords: ["server de comunitate", "activare comunitate", "community", "server community"]
 ---
 
 Comunitatea este un mod Discord care deblochează setări de securitate suplimentare pe serverul tău. Unele protecții RaidProtect se bazează pe ea. Acest ghid îți arată cum să o activezi.

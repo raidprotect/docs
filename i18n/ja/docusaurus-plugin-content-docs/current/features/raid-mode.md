@@ -2,6 +2,7 @@
 title: "Discord レイド対策：サーバーを守る方法"
 sidebar_label: アンチレイド
 description: "RaidProtect のレイド対策は、アカウントの大量参加を自動で検知してブロック。設定とコマンドを解説。"
+keywords: ["攻撃", "raid", "大量参加", "荒らし集団", "荒らし対策"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Команды с префиксом в Discord"
 sidebar_label: Команды в сообщениях
 description: "Пишите ?ban или ?mute прямо в канале Discord: включите команды с префиксом RaidProtect, выберите префикс и настройте права."
+keywords: ["восклицательный знак", "без слэша", "старые команды", "префикс"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

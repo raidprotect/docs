@@ -2,6 +2,7 @@
 title: "Discord の複数アカウントを見つけて処罰する"
 sidebar_label: 複数アカウント
 description: "複数アカウントを見つけて /alt で連携し、BAN したメンバーがサブ垢で戻ってくるのを防ぎます。"
+keywords: ["サブ垢", "サブアカウント", "複垢", "別アカウント", "BAN回避", "BANしたのに戻ってきた", "BAN逃れ"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Discord サーバーでメンバーを BAN したのに、翌日には別のア�
 ## <BotIcon name="Invite" />/alt でアカウントを連携する {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **オプションなし**：サーバーの連携アカウントのグループ一覧を表示します。「**アカウントを連携**」ボタンで、サーバーの 2 人のメンバー、またはサーバーにいない 2 つのアカウントを ID で連携できます。
 - **`[user]` を指定**：そのアカウントのグループを表示します。他に連携がなければ、そのアカウントだけを表示します。各アカウントは状態（サーバーで BAN 済み、サーバーに参加中、サーバーに不在、隔離）とともに表示され、主アカウントが先頭に来ます。

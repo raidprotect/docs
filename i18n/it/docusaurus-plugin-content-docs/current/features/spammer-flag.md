@@ -2,6 +2,7 @@
 title: "Account spammer su Discord: bloccarli all'arrivo"
 sidebar_label: Account segnalati da Discord
 description: "Metti in quarantena, espelli o banna gli account che Discord segnala come spammer, non appena entrano nel tuo server Discord."
+keywords: ["account sospetto", "spammer", "badge spammer", "account segnalato", "account di spam"]
 ---
 
 Discord segnala alcuni account come spammer, ma li lascia entrare nei server. Con la funzione **Account segnalati da Discord**, RaidProtect applica una sanzione a questi account: al loro arrivo, e non appena un membro già presente viene segnalato.

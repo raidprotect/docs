@@ -1,21 +1,9 @@
 import type { Component } from "../../types";
 import type { ModalData } from "../../Modal";
-import { t, i, btn, text, sep, row, container, select, screen, COLORS, type IconName } from "./kit";
+import { t, i, btn, text, sep, row, container, select, COLORS } from "./kit";
 import type { Part } from "./state";
 
-/* Personnaliser (pied de /settings, premium) et assistant /setup. */
-
-const SETUP_MODULES: Array<[string, string, IconName]> = [
-  ["Commandes par messages", "Activer les commandes par préfixe.", "iconPrefix"],
-  ["Auto RaidMode", "Nombre maximal de membres qui rejoignent en 10 secondes.", "iconAntiraid"],
-  ["Captcha", "Bloquer les raids avec le Captcha.", "iconCaptcha"],
-  ["Âge minimum du compte", "Ancienneté minimale d'un compte pour qu'il puisse rejoindre.", "iconCalendar"],
-  ["Anti-spam", "Protection contre les spam, les liens, les mentions et les selfbots.", "iconAntispam"],
-  ["Signalements", "Permettre aux membres de signaler les activités suspectes à votre équipe de modération.", "iconReport"],
-  ["Rôle de Tag", "Donner un rôle aux membres qui ont votre tag", "iconTag"],
-  ["Fermeture des MP", "Fermer les MP pour prévenir des arnaques", "iconDmlock"],
-  ["HoneyPot", "Salon piège qui sanctionne les membres qui écrivent dedans", "iconHoneypot"],
-];
+/* Personnaliser (pied de /settings, premium). */
 
 export function extrasPart(): Part {
   const customize = (): Component[] => [
@@ -63,62 +51,6 @@ export function extrasPart(): Part {
     ]),
   ];
 
-  const setupHead = (desc: string) => ({ title: "Installation", icon: "iconSetup" as IconName, desc, docs: "setup" });
-
-  const setup = (): Component[] =>
-    screen({
-      ...setupHead(
-        t(
-          "setup.desc",
-          "Activez ou réinstallez les fonctionnalités souhaitées en utilisant le menu de sélection. Le bot vous enverra ensuite un récapitulatif des fonctionnalités activées et des modifications qu'il apportera au serveur. (Utilisez `/settings` pour désactiver une fonctionnalité)"
-        )
-      ),
-      command: true,
-      body: [
-        select(
-          t("setup.ph", "Choisir les modules à installer"),
-          SETUP_MODULES.map(([label, description, emoji]) => ({ label: t(`setup.m.${label}`, label), description: t(`setup.d.${label}`, description), emoji }))
-        ),
-      ],
-      rows: [row(btn({ label: t("enable", "Activer"), style: 3, emoji: "iconEnableWhite", id: "setupRecap" }))],
-    });
-
-  const setupRecap = (): Component[] =>
-    screen({
-      ...setupHead(t("setup.recapDesc", "Récapitulatif des fonctionnalités et configurations choisies :")),
-      command: true,
-      body: [
-        text(
-          [
-            `**${i("iconLogs")} Logs**\n> \`#raidprotect-logs\``,
-            `**${i("iconAntiraid")} Auto RaidMode**\n> ${t("antiraid.value", "10 membres / 10 secondes")}`,
-            `**${i("iconCaptcha")} Captcha**\n> \`#vérification\`\n> \`@Non vérifié\``,
-            `**${i("iconAntispam")} Anti-spam**\n> ${t("enabled", "Activé")}`,
-            `**${i("iconReport")} ${t("reports.name", "Signalements")}**\n> \`#raidprotect-logs\`\n> @here`,
-            `**${i("iconHoneypot")} HoneyPot**\n> \`#${t("setup.honeypotChannel", "Salon HoneyPot")}\``,
-          ].join("\n\n")
-        ),
-      ],
-      rows: [
-        row(
-          btn({ label: t("back", "Retour"), emoji: "iconPreviousWhite", id: "setup" }),
-          btn({ label: t("enable", "Activer"), style: 3, emoji: "iconEnableWhite", id: "setupDone" })
-        ),
-      ],
-    });
-
-  const setupDone = (): Component[] =>
-    screen({
-      ...setupHead(
-        `${i("iconSuccess")} **${t("setup.doneTitle", "RaidProtect a été initialisé !")}**\n${t(
-          "setup.doneDesc",
-          "La commande `/settings` vous permet de gérer vos paramètres après l'installation. Vous pouvez aussi cliquer sur le bouton `Configuration` pour exécuter la commande."
-        )}`
-      ),
-      command: true,
-      rows: [row(btn({ label: "Configuration", style: 1, emoji: "iconSettingsWhite", id: "home:general" }))],
-    });
-
   const modals: Record<string, () => ModalData> = {
     customize: () => ({
       title: t("customize.modalTitle", "Personnaliser le bot"),
@@ -130,6 +62,6 @@ export function extrasPart(): Part {
     }),
   };
 
-  return { screens: { customize, setup, setupRecap, setupDone }, modals };
+  return { screens: { customize }, modals };
 }
 

@@ -2,6 +2,7 @@
 title: "RaidProtect virker ikke: hvad kan du gøre?"
 sidebar_label: Fejl og problemer
 description: "Kommandofejl, anti-spam der ikke reagerer, captcha der omgås: løsninger på de mest almindelige problemer med RaidProtect på Discord."
+keywords: ["svarer ikke", "virker ikke", "virker ikke længere", "fejl", "offline", "problem", "manglende tilladelse"]
 ---
 
 Viser RaidProtect en fejl, sanktionerer den ikke en spammer, eller lader den medlemmer komme ind uden captcha? Denne side samler de mest almindelige problemer på en Discord-server og viser, hvordan du løser dem.

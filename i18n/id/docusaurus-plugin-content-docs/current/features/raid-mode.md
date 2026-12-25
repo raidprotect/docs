@@ -2,6 +2,7 @@
 title: "Anti-raid Discord: lindungi server dari serangan raid"
 sidebar_label: Anti-raid
 description: "Anti-raid RaidProtect mendeteksi gelombang akun di server Discord kamu dan langsung memblokirnya. Pengaturan, perintah, dan pertanyaan umum."
+keywords: ["serangan", "raid", "join massal", "server diraid", "anti raid"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

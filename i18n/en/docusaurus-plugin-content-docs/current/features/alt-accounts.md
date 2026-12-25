@@ -2,6 +2,7 @@
 title: "Alt accounts on Discord: spot and sanction them"
 sidebar_label: Alt Accounts
 description: "Spot alt accounts on your Discord server, link them with /alt and stop a banned member from coming back with a second account."
+keywords: ["alt account", "second account", "multiple accounts", "ban evasion", "bypass a ban", "banned user came back", "alts"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ A sanction **never** extends to accounts that moderate the server (Administrator
 ## <BotIcon name="Invite" />Link accounts with /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Without options**, the command displays the list of linked account groups on the server. The "**Link accounts**" button links two server members, or two accounts that are not on the server by their IDs.
 - **With `[user]`**, it displays the group of this account, or this account alone if it is not linked to any other. Each account appears there with its status (banned from the server, on the server, not on the server, quarantined), the main account first.

@@ -2,6 +2,7 @@
 title: "Bezpečnostní audit Discord serveru: zkontrolujte si ho"
 sidebar_label: Bezpečnostní audit
 description: "Zkontrolujte zabezpečení svého Discord serveru příkazem /audit: skóre ze 100, seznam slabin a tlačítko, které většinu z nich opraví."
+keywords: ["zabezpečený server", "kontrola zabezpečení", "nebezpečná oprávnění", "slabiny", "diagnostika"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

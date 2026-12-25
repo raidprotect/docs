@@ -2,6 +2,7 @@
 title: "Discord AutoMod：过滤链接、词语和图片"
 sidebar_label: Automod
 description: "拦截服务器里的链接、违禁词、邀请和诈骗图片，用 RaidProtect 统一设置 AutoMod。"
+keywords: ["脏话", "骂人", "违禁词", "过滤器", "屏蔽关键词", "屏蔽链接", "广告", "邀请链接", "防链接"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

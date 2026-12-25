@@ -2,6 +2,7 @@
 title: "Discord bot nyelvének megváltoztatása a RaidProtecten"
 sidebar_label: Nyelv
 description: "Változtasd meg a RaidProtect nyelvét a Discord szervereden: 30 nyelv közül választhatsz, vagy követheti a szerver nyelvét automatikusan."
+keywords: ["fordítás", "angol", "magyar", "nyelvváltás"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

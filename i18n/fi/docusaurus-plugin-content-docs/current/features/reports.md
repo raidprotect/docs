@@ -2,6 +2,7 @@
 title: "Discord-ilmoitus: anna jäsenten hälyttää"
 sidebar_label: Ilmoitukset
 description: "Anna jäsentesi ilmoittaa viestistä tai profiilista Discord-palvelimellasi. Moderaattorisi saavat hälytyksen ja käsittelevät sen yhdeltä kanavalta."
+keywords: ["valitus", "ilmianna jäsen", "ilmoita viestistä", "pingaa modit", "hälytä moderaattorit", "report"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

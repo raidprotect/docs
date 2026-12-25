@@ -2,6 +2,7 @@
 title: "Kaksoistilit Discordissa: tunnista ja rankaise"
 sidebar_label: Kaksoistilit
 description: "Tunnista kaksoistilit Discord-palvelimellasi, linkitä ne komennolla /alt ja estä porttikiellon saanutta jäsentä palaamasta toisella tilillä."
+keywords: ["alt-tili", "toinen tili", "kakkostili", "kaksoistili", "bannin kiertäminen", "bannattu palasi", "porttikiellon kierto"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Rangaistus ei **koskaan** ulotu tileihin, jotka moderoivat palvelinta (ylläpito
 ## <BotIcon name="Invite" />Tilien linkitys komennolla /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Ilman asetuksia** komento näyttää palvelimen linkitettyjen tilien ryhmien luettelon. ”**Linkitä tilejä**”-painike linkittää siellä kaksi palvelimen jäsentä tai kaksi palvelimella olematonta tiliä tunnusten perusteella.
 - **Asetuksella `[user]`** se näyttää tämän tilin ryhmän tai pelkän tilin, jos se ei ole linkitetty muihin. Jokainen tili näkyy tilansa kanssa (porttikiellossa, palvelimella, ei palvelimella, karanteenissa), pääasiallinen tili ensimmäisenä.

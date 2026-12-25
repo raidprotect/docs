@@ -2,6 +2,7 @@
 title: "Discord report system: let your members raise alerts"
 sidebar_label: Reports
 description: "Let your members report a message or a profile on your Discord server. Your moderators get an alert and handle it from a single channel."
+keywords: ["complaint", "report a member", "report a message", "ping mods", "report command", "alert moderators"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

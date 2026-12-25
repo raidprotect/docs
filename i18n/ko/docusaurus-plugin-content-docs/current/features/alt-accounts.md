@@ -2,6 +2,7 @@
 title: "Discord 부계정 찾기와 제재 방법"
 sidebar_label: 부계정
 description: "Discord 서버의 부계정을 찾아 /alt로 연결하고, 차단된 멤버가 다른 계정으로 돌아오는 것을 막으세요."
+keywords: ["부계정", "부계", "다중 계정", "세컨 계정", "밴 우회", "밴했는데 다시 들어옴", "차단 회피"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Discord 서버에서 멤버를 차단했는데 다음 날 다른 계정으로 �
 ## <BotIcon name="Invite" />/alt로 계정 연결하기 {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **옵션 없이** 실행하면 서버의 연결된 계정 그룹 목록이 나와요. “**계정 연결**” 버튼으로 서버 멤버 두 명, 또는 서버에 없는 두 계정을 ID로 연결할 수 있어요.
 - **`[user]`를 넣으면** 그 계정의 그룹이 나오고, 다른 계정과 연결되지 않았다면 그 계정만 나와요. 각 계정에는 상태(서버에서 차단됨, 서버에 있음, 서버에 없음, 격리됨)가 표시되고 주 계정이 맨 위에 와요.

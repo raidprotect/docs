@@ -2,6 +2,7 @@
 title: "Többes fiókok Discordon: felismerés és szankcionálás"
 sidebar_label: Többes fiókok
 description: "Ismerd fel a többes fiókokat a Discord szervereden, kapcsold össze őket az /alt paranccsal, és akadályozd meg, hogy egy kitiltott tag új fiókkal térjen vissza."
+keywords: ["multiaccount", "második fiók", "alt fiók", "másik fiók", "ban kijátszása", "kitiltott visszajön", "kitiltás megkerülése"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ A szankció **soha** nem terjed ki a szervert moderáló fiókokra (adminisztrá
 ## <BotIcon name="Invite" />Fiókok összekötése az /alt paranccsal {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Opció nélkül** a parancs a szerver összekötött fiókcsoportjainak listáját mutatja. A „**Fiókok összekötése**” gombbal két szerveren lévő tagot, vagy két, szerveren nem lévő fiókot köthetsz össze azonosítóval.
 - **A `[user]` opcióval** megmutatja a fiók csoportját, vagy csak a fiókot, ha nincs másikkal összekötve. Minden fiók az állapotával szerepel (a szerverről kitiltva, a szerveren, nem a szerveren, karanténban), elöl a főfiók.

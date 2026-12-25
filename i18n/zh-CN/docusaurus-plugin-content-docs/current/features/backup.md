@@ -2,6 +2,7 @@
 title: "Discord 服务器备份：创建与恢复"
 sidebar_label: 备份
 description: "用 RaidProtect 备份您的 Discord 服务器（频道、身份组、权限、设置、表情符号），遭遇袭击后即可恢复，还能只需几次点击就撤销某个成员做出的更改。"
+keywords: ["备份", "恢复服务器", "找回删除的频道", "频道被删", "炸服", "服务器被毁", "管理员叛变", "复制服务器", "撤销"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

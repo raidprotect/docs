@@ -2,6 +2,7 @@
 title: "Chống lừa đảo Discord: chặn hình ảnh scam"
 sidebar_label: Hình ảnh lừa đảo
 description: "ScamLens, công cụ chống lừa đảo của RaidProtect, xóa hình ảnh scam khỏi máy chủ Discord và xử phạt tài khoản bị chiếm. Bật sẵn theo mặc định."
+keywords: ["lừa đảo", "scam", "ảnh giả", "giveaway giả", "MrBeast", "crypto", "casino", "phishing", "hình ảnh"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

@@ -2,6 +2,7 @@
 title: "Akun ganda Discord: deteksi dan sanksi"
 sidebar_label: Akun ganda
 description: "Temukan akun ganda di server Discord-mu, tautkan dengan /alt, dan cegah anggota yang di-ban kembali dengan akun kedua."
+keywords: ["akun ganda", "akun kedua", "akun alt", "akun tumbal", "hindari ban", "kena ban balik lagi", "ngakalin ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Sanksi **tidak pernah** meluas ke akun yang memoderasi server (administrasi, pen
 ## <BotIcon name="Invite" />Menautkan akun dengan /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Tanpa opsi**, perintah menampilkan daftar grup akun terkait di server. Tombol “**Tautkan akun**” di sana menautkan dua anggota server, atau dua akun yang tidak ada di server lewat ID-nya.
 - **Dengan `[user]`**, perintah menampilkan grup akun itu, atau akun itu saja jika tidak tertaut ke akun lain. Setiap akun tampil dengan statusnya (di-ban dari server, ada di server, tidak ada di server, dikarantina), akun utama paling atas.

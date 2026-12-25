@@ -2,6 +2,7 @@
 title: "Transparentnost moderacije na Discordu"
 sidebar_label: Transparentnost
 description: "Pokažite članovima kako se moderira vaš Discord poslužitelj: redoviti sažetci, sankcije objavljene u kanalu i naredba /transparency."
+keywords: ["javne kazne", "objava banova", "prikaz kazni", "javni banovi"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

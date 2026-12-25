@@ -2,6 +2,7 @@
 title: "Discord-HoneyPot: der Fallenkanal gegen Spammer"
 sidebar_label: HoneyPot
 description: "Richten Sie einen Fallenkanal auf Ihrem Discord-Server ein: Gehackte Konten und Spam-Roboter, die dort schreiben, werden sanktioniert und ihre Nachrichten gelöscht."
+keywords: ["Fallenkanal", "Bot-Falle", "Köderkanal", "Honigtopf", "Spambots fangen"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

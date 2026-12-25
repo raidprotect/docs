@@ -2,9 +2,14 @@
 title: "Logy na Discordu: kdo co na serveru udělal"
 sidebar_label: Logy serveru
 description: "Zjistěte, kdo smazal zprávu, vytvořil kanál nebo změnil roli na vašem Discord serveru: logy RaidProtectu zapisují každou akci i jejího autora."
+keywords: ["historie zpráv", "smazaná zpráva", "upravená zpráva", "záznamy", "kdo smazal", "sledování", "hlasový kanál"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Zpráva zmizela, kanál se přejmenoval, člen přišel o roli: kdo to udělal? **Logy serveru** RaidProtectu uchovávají záznam o tom, co se na vašem Discord serveru děje: kdo vytvořil kanál, změnil roli, smazal zprávu nebo odpojil člena z hlasového kanálu. Každý log začíná svým autorem („@moderátor vytvořil kanál #obecné.“) a u změny ukazuje stav před a po.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Formát vyberte v „**Formát logů**“, nahoře na obrazovce logů serveru.
 | **Výchozí** | Čas, ikona, zmínky se jménem a poté podrobnosti. |
 | **Rámeček** | Barevný rámeček pro každý log s názvem a podrobnostmi. |
 | **Kompaktní** <PremiumTag /> | Jeden řádek na log: čas, ikona a zmínky. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Server, který o Premium přijde, se vrátí k formátu Výchozí. Jeho volba se uchovává pro případ návratu.
 

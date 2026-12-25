@@ -2,6 +2,7 @@
 title: "Community auf einem Discord-Server aktivieren"
 sidebar_label: Community aktivieren
 description: "Aktivieren Sie die Community auf Ihrem Discord-Server in vier Schritten, um die DM-Sperre und das Sperren der Einladungen von RaidProtect freizuschalten."
+keywords: ["Community-Server", "Community aktivieren", "Community einschalten", "Community-Funktionen"]
 ---
 
 Die Community ist ein Modus von Discord, der zusätzliche Sicherheitseinstellungen auf Ihrem Server freischaltet. Einige Schutzfunktionen von RaidProtect setzen ihn voraus. Diese Anleitung zeigt Ihnen, wie Sie ihn aktivieren.

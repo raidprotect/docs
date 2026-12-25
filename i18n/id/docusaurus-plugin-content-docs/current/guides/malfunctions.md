@@ -2,6 +2,7 @@
 title: "RaidProtect tidak berfungsi: apa yang harus dilakukan?"
 sidebar_label: Malfungsi
 description: "Galat perintah, anti-spam yang tidak bereaksi, captcha terlewati: solusi untuk masalah RaidProtect yang paling sering muncul di Discord."
+keywords: ["bot tidak merespons", "bot tidak jalan", "bot error", "bug", "bot offline", "masalah", "permission kurang"]
 ---
 
 RaidProtect menampilkan galat, tidak menyanksi spammer, atau membiarkan anggota masuk tanpa captcha? Halaman ini merangkum masalah yang paling sering terjadi di server Discord dan cara mengatasinya.

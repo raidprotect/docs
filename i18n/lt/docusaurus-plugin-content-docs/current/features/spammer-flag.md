@@ -2,6 +2,7 @@
 title: "Discord šlamšto paskyros: blokuokite jas atvykus"
 sidebar_label: Discord pažymėtos paskyros
 description: "Karantinuokite, pašalinkite ar užblokuokite paskyras, kurias Discord pažymi kaip šlamšto siuntėjas, vos joms prisijungus prie Jūsų Discord serverio."
+keywords: ["įtartina paskyra", "spameris", "spamerio ženklelis", "pažymėta paskyra"]
 ---
 
 Discord pažymi kai kurias paskyras kaip šlamšto siuntėjas, bet leidžia joms jungtis prie serverių. Su funkcija **Discord pažymėtos paskyros** RaidProtect taiko šioms paskyroms sankciją: joms atvykus ir kai tik jau esantis narys pažymimas.

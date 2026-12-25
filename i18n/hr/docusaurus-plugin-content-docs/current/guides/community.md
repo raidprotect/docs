@@ -2,6 +2,7 @@
 title: "Uključivanje zajednice na Discord poslužitelju"
 sidebar_label: Uključivanje zajednice
 description: "Uključite zajednicu na svom Discord poslužitelju u četiri koraka i otključajte zatvaranje privatnih poruka i blokiranje pozivnica RaidProtecta."
+keywords: ["server zajednice", "uključiti zajednicu", "community", "community server"]
 ---
 
 Zajednica je Discordov način rada koji na Vašem poslužitelju otključava dodatne sigurnosne postavke. Neke se RaidProtectove zaštite oslanjaju na nju. Ovaj vodič pokazuje kako je uključiti.

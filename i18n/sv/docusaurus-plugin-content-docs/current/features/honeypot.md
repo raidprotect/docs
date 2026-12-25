@@ -2,6 +2,7 @@
 title: "Discord HoneyPot: fällkanalen mot spammare"
 sidebar_label: HoneyPot
 description: "Skapa en fällkanal på din Discord-server: kapade konton och spamrobotar som skriver där sanktioneras, och deras meddelanden raderas."
+keywords: ["fällkanal", "botfälla", "lockbeteskanal", "honungsfälla", "fånga spambottar"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import { formatInlineMarkdown } from "../markdown";
@@ -17,11 +17,9 @@ const SPAM_TEXT = "@everyone FREE NITRO 🎁 ➜ nitro-gift.click";
 
 export default function AntiSpamMockup() {
   const [step, setStep] = useState(0);
-  const animated = useRef(true);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      animated.current = false;
       setStep(6);
       return;
     }
@@ -44,11 +42,12 @@ export default function AntiSpamMockup() {
             components: [
               {
                 type: 10,
-                content: "**@Chaussette** (`chaussette`)\n-# ![](/img/icons/iconID.svg) `582749300512348171`",
+                content: "## @Chaussette (chaussette)\n![](/img/icons/iconID.svg) `582749300512348171`",
               },
             ],
             accessory: { type: 11, media: { url: "/img/avatar/chaussette.webp" } },
           },
+          { type: 13, divider: true },
           {
             type: 10,
             content: `### ![](/img/icons/SanctionsSOFTBAN.svg) ${translate({

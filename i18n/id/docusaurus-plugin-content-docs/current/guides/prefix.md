@@ -2,6 +2,7 @@
 title: "Perintah prefiks di Discord: ?ban, ?mute dan lainnya"
 sidebar_label: Perintah lewat pesan
 description: "Ketik ?ban atau ?mute di kanal Discord: aktifkan perintah prefiks RaidProtect, pilih prefiksnya, dan atur izinnya."
+keywords: ["tanda seru", "tanpa slash", "command lama", "prefix", "awalan"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

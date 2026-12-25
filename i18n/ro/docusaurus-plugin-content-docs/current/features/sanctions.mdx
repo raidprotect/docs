@@ -2,13 +2,12 @@
 title: "Istoricul sancțiunilor Discord: cazier și escaladare"
 sidebar_label: Istoricul sancțiunilor
 description: "Găsește toate sancțiunile serverului tău Discord: cine, când, de ce. Căutare, modificare, statistici și escaladare automată a sancțiunilor."
+keywords: ["istoric sancțiuni", "cazier", "avertisment", "warn", "escaladare", "închisoare", "jail", "mute", "ștergere sancțiune"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> ascuns temporar: mockup de îmbunătățit */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ Această setare este activată implicit. Pentru a o opri, apasă „**Modifică*
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: toate sancțiunile unui utilizator. Dacă acest cont face parte dintr-un grup de [conturi duble](./alt-accounts.md), apar și sancțiunile conturilor legate.
 - `[moderator]`: toate sancțiunile aplicate de un moderator.
 - `[type]`: tipul sancțiunii (Ban, Unban, Excludere, Jail, Eliberare din jail, Carantină, Timeout, Untimeout, Mute, Unmute, Avertisment, Retrimitere la captcha).
@@ -67,8 +68,6 @@ Această setare este activată implicit. Pentru a o opri, apasă „**Modifică*
 - `[moderator_type]`: cine a sancționat (Acțiuni umane, Acțiuni automate, Acțiuni RaidProtect, Acțiuni Discord, Anti-spam, Expirare, Anti-fraudă, HoneyPot, Escaladare, Discord Automod, Discord Expiration).
 - `[public]`: [publică rezultatele în canal](#public) în loc să le păstrezi doar pentru tine.
 
-![Captură de ecran a căutării sancțiunilor](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Consultă o sancțiune {#info}
 
 `/sanctions info` afișează toate detaliile unei sancțiuni.
@@ -77,7 +76,7 @@ Această setare este activată implicit. Pentru a o opri, apasă „**Modifică*
 
 Înlocuiește `(id)` cu ID-ul sancțiunii. Adaugă `[public]` pentru a [publica fișa în canal](#public).
 
-![Captură de ecran cu informațiile unei sancțiuni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Meniul „...” de lângă titlul fișei cuprinde „**Modifică**”, „**Transformă în jail**” (pentru un ban în curs) și „**Șterge**”, în funcție de permisiunile tale. Când o singură acțiune este posibilă, rămâne un simplu buton.
 

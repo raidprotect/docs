@@ -2,6 +2,7 @@
 title: "Discord çift hesap tespiti ve yaptırımı"
 sidebar_label: Çift hesaplar
 description: "Discord sunucunuzdaki çift hesapları /alt ile bağlayın ve yasaklı bir üyenin ikinci hesapla geri dönmesini engelleyin."
+keywords: ["çift hesap", "yan hesap", "ikinci hesap", "fake hesap", "ban atlatma", "banlanan geri geliyor", "banı aşma"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Bir yaptırım, sunucuyu yöneten hesaplara (yönetici, sunucuyu yönetme, üyel
 ## <BotIcon name="Invite" />/alt ile hesap bağlama {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Seçenek olmadan**, komut sunucudaki bağlı hesap gruplarının listesini gösterir. Oradaki “**Hesap bağla**” düğmesi, sunucudaki iki üyeyi ya da sunucuda olmayan iki hesabı kimlikleriyle bağlar.
 - **`[user]` ile**, o hesabın grubunu gösterir; hiçbir hesaba bağlı değilse yalnızca o hesabı gösterir. Her hesap durumuyla görünür (sunucudan yasaklı, sunucuda, sunucuda değil, karantinada); ana hesap en üsttedir.

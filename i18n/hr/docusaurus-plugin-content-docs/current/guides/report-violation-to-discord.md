@@ -2,6 +2,7 @@
 title: "Prijava poruke ili računa Discordu"
 sidebar_label: Prijava kršenja pravila Discordu
 description: "Prijavite poruku ili račun Discordu: koja kršenja prijaviti, koje dokaze prikupiti, kako ispuniti obrazac i kakav odgovor očekivati."
+keywords: ["prijava Discordu", "kontaktirati Discord", "Trust and Safety", "uznemiravanje", "prijetnje"]
 ---
 
 Korisnik uznemirava vaše članove, širi nezakonit sadržaj ili objavljuje privatne podatke? Banom štitite svoj poslužitelj, ali njegov račun ostaje aktivan drugdje. Prijavite ga Discordovu timu **Trust & Safety**: ako se kršenje potvrdi, prijete mu upozorenje, pa i brisanje računa.

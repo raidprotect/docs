@@ -2,6 +2,7 @@
 title: "Discord 垃圾訊息帳號：加入時自動封鎖"
 sidebar_label: Discord 標記的帳號
 description: "當 Discord 標記的垃圾訊息帳號加入伺服器時，自動隔離、踢出或停權。"
+keywords: ["可疑帳號", "垃圾帳號", "垃圾訊息發送者標記", "被標記的帳號"]
 ---
 
 Discord 會標記部分垃圾訊息帳號，卻仍讓它們加入伺服器。透過 **Discord 標記的帳號** 功能，RaidProtect 會處罰這些帳號：在它們加入時，以及已在伺服器內的成員被標記時。

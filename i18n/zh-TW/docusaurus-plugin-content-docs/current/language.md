@@ -2,6 +2,7 @@
 title: "更改 RaidProtect 語言"
 sidebar_label: 語言
 description: "更改 RaidProtect 在 Discord 伺服器的語言：支援 30 種語言，也可自動跟隨伺服器語言。"
+keywords: ["翻譯", "英文", "法文", "切換語言", "中文設定"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

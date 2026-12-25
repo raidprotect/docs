@@ -2,7 +2,10 @@
 title: "Undangan Discord: pelacakan, batas, dan pembersihan"
 sidebar_label: Undangan
 description: "Lihat siapa yang mengundang anggota ke server Discord-mu, buat undangan khusus, dan tetap di bawah batas 1.000 dengan perintah /invites."
+keywords: ["siapa yang invite", "link invite", "pembuat invite", "hitung invite", "invite tracker"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Server Discord tidak bisa memiliki lebih dari **1.000 undangan**: begitu batas ini tercapai, tidak ada yang bisa membuat undangan lagi, baik anggota maupun mitramu. Perintah `/invites` dari RaidProtect menunjukkan posisi servermu, siapa yang membuat undangan, dan undangan mana yang benar-benar dipakai. Perintah ini juga membuat undangan dengan pengaturan yang tidak ada di antarmuka Discord.
 
@@ -20,6 +23,8 @@ Hanya kamu yang melihat balasannya, dan tidak ada yang disebut di dalamnya. Raid
 ## <BotIcon name="Activity" />Statistik undangan {#stats}
 
 Panel "**Undangan server**" menampilkan jumlah undangan server dari 1.000. Saat server mendekati batas, atau sudah mencapainya, sebuah kotak memberi tahu dan mengingatkan untuk menghapus undangan yang tidak terpakai di Pengaturan Server > Undangan.
+
+<Settings start="invites" />
 
 Di bawahnya, bagian "**Statistik**" merinci:
 

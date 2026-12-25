@@ -2,6 +2,7 @@
 title: "Užrakinti Discord kanalą: komandos /lock ir /unlock"
 sidebar_label: Kanalų užrakinimas
 description: "Užrakinkite Discord kanalą ar visą kategoriją komanda /lock: niekas negali rašyti pasirinktą laiką arba kol atrakinsite su /unlock."
+keywords: ["uždrausti rašyti", "blokuoti kanalą", "uždaryti kanalą", "lock", "unlock", "užrakinti"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

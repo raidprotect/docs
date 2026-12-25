@@ -2,13 +2,12 @@
 title: "Historie sankcí na Discordu: záznamy a eskalace"
 sidebar_label: Historie sankcí
 description: "Najděte všechny sankce na svém Discord serveru: kdo, kdy a proč. Vyhledávání, úpravy, statistiky a automatická eskalace sankcí."
+keywords: ["historie trestů", "rejstřík", "varování", "warn", "eskalace", "vězení", "jail", "mute", "smazat trest"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> dočasně skryto: mockup je potřeba vylepšit */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ Toto nastavení je ve výchozím stavu zapnuté. Vypnete ho kliknutím na „**U
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: všechny sankce uživatele. Pokud tento účet patří do skupiny [duplicitních účtů](./alt-accounts.md), zobrazí se i sankce propojených účtů.
 - `[moderator]`: všechny sankce udělené moderátorem.
 - `[type]`: typ sankce (Ban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Karanténa, Timeout, Zrušení timeoutu, Mute, Zrušení mute, Varování, Návrat k captchě).
@@ -67,8 +68,6 @@ Toto nastavení je ve výchozím stavu zapnuté. Vypnete ho kliknutím na „**U
 - `[moderator_type]`: kdo sankci udělil (Akce lidí, Automatické akce, Akce RaidProtect, Akce Discordu, Antispam, Expirace, Antiscam, HoneyPot, Eskalace, Discord Automod, Discord Expiration).
 - `[public]`: [zveřejní výsledky v kanálu](#public) místo toho, aby zůstaly jen vám.
 
-![Snímek obrazovky vyhledávání sankcí](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Zobrazení sankce {#info}
 
 `/sanctions info` zobrazí všechny podrobnosti o sankci.
@@ -77,7 +76,7 @@ Toto nastavení je ve výchozím stavu zapnuté. Vypnete ho kliknutím na „**U
 
 Místo `(id)` zadejte identifikátor sankce. Přidejte `[public]`, abyste [kartu zveřejnili v kanálu](#public).
 
-![Snímek obrazovky s informacemi o sankci](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Menu „...“ vedle nadpisu karty obsahuje „**Upravit**“, „**Změnit na jail**“ (pro probíhající ban) a „**Smazat**“, podle vašich oprávnění. Když je možná jen jedna akce, zůstává obyčejným tlačítkem.
 

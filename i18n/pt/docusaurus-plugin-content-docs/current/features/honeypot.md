@@ -2,6 +2,7 @@
 title: "HoneyPot Discord: o canal-armadilha contra spammers"
 sidebar_label: HoneyPot
 description: "Crie um canal-armadilha no seu servidor Discord: contas invadidas e bots de spam que escrevem nele são sancionados e têm as mensagens apagadas."
+keywords: ["canal armadilha", "armadilha para bots", "canal isca", "pote de mel", "pegar bots"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

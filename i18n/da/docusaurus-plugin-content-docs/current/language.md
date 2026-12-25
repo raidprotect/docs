@@ -2,6 +2,7 @@
 title: "Skift sprog i RaidProtect"
 sidebar_label: Sprog
 description: "Skift RaidProtects sprog på din Discord-server: 30 sprog, også dansk, eller serverens eget sprog, som botten følger automatisk."
+keywords: ["oversæt", "engelsk", "fransk", "skift sprog", "på dansk"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

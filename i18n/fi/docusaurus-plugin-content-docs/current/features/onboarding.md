@@ -2,6 +2,7 @@
 title: "Discordin tervetuloviesti ja automaattiset roolit"
 sidebar_label: Saapuvat ja tervetuloviesti
 description: "Toivota uudet jäsenet tervetulleiksi Discord-palvelimellesi viestillä ja kortilla, anna heille automaattinen rooli ja suodata uudet tilit pois."
+keywords: ["tervetuloviesti", "liittymisviesti", "lähtöviesti", "autorole", "automaattinen rooli", "tilin ikä", "uudet tilit", "profiilikuva"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

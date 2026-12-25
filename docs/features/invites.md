@@ -2,7 +2,10 @@
 title: "Invitations Discord : suivi, limite et nettoyage"
 sidebar_label: Invitations
 description: "Voyez qui invite sur votre serveur Discord, créez des invitations sur mesure et restez sous la limite de 1 000 avec la commande /invites."
+keywords: ["qui a invité", "liens d'invitation", "créateur d'une invitation", "compteur d'invitations"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Un serveur Discord ne peut pas avoir plus de **1 000 invitations** : une fois ce nombre atteint, plus personne ne peut en créer, ni vos membres ni vos partenaires. La commande `/invites` de RaidProtect vous montre où en est votre serveur, qui crée les invitations et lesquelles servent vraiment. Elle crée aussi des invitations avec des réglages que Discord ne propose pas dans son interface.
 
@@ -20,6 +23,8 @@ Vous seul voyez la réponse, et personne n'y est mentionné. RaidProtect a lui a
 ## <BotIcon name="Activity" />Statistiques des invitations {#stats}
 
 Le panneau “**Invitations du serveur**” affiche le nombre d'invitations du serveur sur 1 000. Quand le serveur approche de la limite, ou l'a atteinte, un encart le signale et rappelle de supprimer les invitations inutiles dans Paramètres du serveur > Invitations.
+
+<Settings start="invites" />
 
 En dessous, la section “**Statistiques**” détaille :
 

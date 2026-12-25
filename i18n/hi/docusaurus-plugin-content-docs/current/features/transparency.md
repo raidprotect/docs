@@ -2,6 +2,7 @@
 title: "Discord पर मॉडरेशन में पारदर्शिता"
 sidebar_label: पारदर्शिता
 description: "अपने मेंबरों को दिखाएँ कि आपका Discord सर्वर कैसे मॉडरेट होता है: नियमित सारांश, चैनल में प्रकाशित सज़ाएँ और /transparency कमांड।"
+keywords: ["public सज़ा", "ban की घोषणा", "सज़ा दिखाना", "mod log सबको दिखाना"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

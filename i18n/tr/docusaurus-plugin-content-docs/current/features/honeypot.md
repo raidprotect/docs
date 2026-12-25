@@ -2,6 +2,7 @@
 title: "Discord HoneyPot: spamcılara karşı tuzak kanal"
 sidebar_label: HoneyPot
 description: "Discord sunucunuzda bir tuzak kanal oluşturun: orada yazan ele geçirilmiş hesaplar ve spam botları cezalandırılır, mesajları silinir."
+keywords: ["tuzak kanal", "bot tuzağı", "spam tuzağı", "honeypot", "yem"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

@@ -2,6 +2,7 @@
 title: "Signaler un message ou un compte à Discord"
 sidebar_label: Signaler une infraction à Discord
 description: "Signalez un message ou un compte à Discord : quelles infractions signaler, quelles preuves réunir, comment remplir le formulaire et quelle réponse attendre."
+keywords: ["signaler à Discord", "contacter Discord", "Trust and Safety", "harcèlement", "menaces"]
 ---
 
 Un utilisateur harcèle vos membres, diffuse du contenu illégal ou publie des informations privées ? Le bannir protège votre serveur, mais son compte reste actif ailleurs. Signalez-le à l'équipe **Confiance & Sécurité** de Discord : si l'infraction est avérée, il risque un avertissement, et jusqu'à la suppression de son compte.

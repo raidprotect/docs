@@ -2,6 +2,7 @@
 title: "Discord-beveiligingsaudit: controleer je server"
 sidebar_label: Beveiligingsaudit
 description: "Controleer de beveiliging van je Discord-server met /audit: een score op 100, de lijst met zwakke plekken en een knop om de meeste te herstellen."
+keywords: ["server veilig", "beveiliging controleren", "gevaarlijke rechten", "kwetsbaarheden", "veiligheidscheck", "diagnose"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

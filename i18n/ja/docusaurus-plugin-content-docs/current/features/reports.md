@@ -2,6 +2,7 @@
 title: "Discord の通報機能：メンバーが問題を知らせる"
 sidebar_label: 通報
 description: "メンバーがメッセージやプロフィールを通報でき、モデレーターは 1 つのチャンネルで対応できます。"
+keywords: ["通報", "メンバーを報告", "メッセージを通報", "モデレーターを呼ぶ"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

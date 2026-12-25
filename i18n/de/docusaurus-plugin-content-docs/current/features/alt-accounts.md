@@ -2,6 +2,7 @@
 title: "Doppelkonten auf Discord erkennen und sanktionieren"
 sidebar_label: Doppelkonten
 description: "Erkennen Sie Doppelkonten auf Ihrem Discord-Server, verknüpfen Sie sie mit /alt und verhindern Sie, dass ein gebannter Nutzer mit einem Zweitkonto zurückkehrt."
+keywords: ["Zweitaccount", "Doppelaccount", "Zweitkonto", "Multi-Account", "Bann umgehen", "gebannter wieder da", "Ban Evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Eine Sanktion gilt **nie** für Konten, die den Server moderieren (Administratio
 ## <BotIcon name="Invite" />Konten mit /alt verknüpfen {#alt}
 
 <Command name="/alt [mitglied] [anderes]" />
+
+<Settings start="alt:panel" />
 
 - **Ohne Option** zeigt der Befehl die Liste der Gruppen verknüpfter Konten des Servers. Mit der Schaltfläche „**Konten verknüpfen**“ verknüpfen Sie dort zwei Mitglieder des Servers oder zwei Konten, die nicht auf dem Server sind, über ihre Kennungen.
 - **Mit `[mitglied]`** zeigt er die Gruppe dieses Kontos oder das Konto allein, wenn es mit keinem anderen verknüpft ist. Jedes Konto erscheint mit seinem Status (auf dem Server gebannt, auf dem Server, nicht auf dem Server, in Quarantäne), das Hauptkonto zuerst.

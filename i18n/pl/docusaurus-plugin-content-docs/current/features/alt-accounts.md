@@ -2,6 +2,7 @@
 title: "Podwójne konta Discord: wykrywanie i kary"
 sidebar_label: Podwójne konta
 description: "Wykrywaj podwójne konta na serwerze Discord, powiąż je komendą /alt i nie pozwól zbanowanemu członkowi wrócić z drugim kontem."
+keywords: ["multikonto", "drugie konto", "alt", "inne konto", "obejście bana", "zbanowany wraca", "unikanie bana"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Kara **nigdy** nie obejmuje kont, które moderują serwer (administracja, zarzą
 ## <BotIcon name="Invite" />Powiązywanie kont komendą /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Bez opcji** komenda wyświetla listę grup kont powiązanych na serwerze. Przycisk „**Powiąż konta**” łączy tam dwóch członków serwera albo dwa konta spoza serwera po identyfikatorach.
 - **Z `[user]`** wyświetla grupę tego konta albo samo to konto, jeśli nie jest powiązane z żadnym innym. Każde konto ma swój stan (zbanowane na serwerze, na serwerze, poza serwerem, w kwarantannie), a konto główne jest na początku.

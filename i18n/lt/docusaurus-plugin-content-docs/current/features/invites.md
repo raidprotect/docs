@@ -2,7 +2,10 @@
 title: "Discord kvietimai: stebėjimas, riba ir valymas"
 sidebar_label: Kvietimai
 description: "Sužinokite, kas kviečia į Discord serverį, kurkite pritaikytus kvietimus ir neviršykite 1 000 ribos su komanda /invites."
+keywords: ["kas pakvietė", "kvietimo nuorodos", "kvietimo kūrėjas", "kvietimų skaičiuoklė"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Discord serveris negali turėti daugiau nei **1 000 kvietimų**: pasiekus šį skaičių niekas nebegali sukurti naujo, nei Jūsų nariai, nei partneriai. RaidProtect komanda `/invites` parodo, kiek kvietimų turi Jūsų serveris, kas juos kuria ir kurie iš tikrųjų naudojami. Ji taip pat sukuria kvietimus su nustatymais, kurių Discord sąsajoje nėra.
 
@@ -20,6 +23,8 @@ Atsakymą mato tik Jūs, ir niekas jame neminimas. RaidProtect taip pat reikia l
 ## <BotIcon name="Activity" />Kvietimų statistika {#stats}
 
 Skydelyje „**Serverio kvietimai**“ rodomas serverio kvietimų skaičius iš 1 000. Kai serveris artėja prie ribos arba ją pasiekė, tai nurodo langelis ir primena ištrinti nereikalingus kvietimus skiltyje Serverio nustatymai > Kvietimai.
+
+<Settings start="invites" />
 
 Žemiau skiltyje „**Statistika**“ pateikiama:
 

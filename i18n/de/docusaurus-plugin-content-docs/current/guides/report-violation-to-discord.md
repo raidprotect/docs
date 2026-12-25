@@ -2,6 +2,7 @@
 title: "Eine Nachricht oder ein Konto bei Discord melden"
 sidebar_label: Einen Verstoß an Discord melden
 description: "Melden Sie eine Nachricht oder ein Konto bei Discord: welche Verstöße, welche Beweise, wie Sie das Formular ausfüllen und welche Antwort zu erwarten ist."
+keywords: ["bei Discord melden", "Discord kontaktieren", "Trust and Safety", "Belästigung", "Drohungen"]
 ---
 
 Ein Nutzer belästigt Ihre Mitglieder, verbreitet illegale Inhalte oder veröffentlicht private Informationen? Ihn zu bannen schützt Ihren Server, aber sein Konto bleibt anderswo aktiv. Melden Sie ihn dem Team **Trust & Safety** von Discord: Ist der Verstoß belegt, drohen ihm eine Verwarnung und bis hin zur Löschung seines Kontos.

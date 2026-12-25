@@ -2,6 +2,7 @@
 title: "Discord 管理透明度：公開處罰與定期彙總"
 sidebar_label: 透明度
 description: "向成員公開伺服器的管理情形：定期彙總、公開處罰紀錄，以及 /transparency 指令。"
+keywords: ["公開懲處", "停權公告", "公審", "顯示懲處"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

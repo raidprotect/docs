@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Odeslat"
   },
-  "mockup.sanctions.title": {
-    "message": "Sankce"
-  },
-  "mockup.sanctions.user": {
-    "message": "Uživatel:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout před 2 hodinami do zítřka 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Opakovaná reklama v #obecné"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderátor:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Zpět"
   },
@@ -6123,20 +6108,8 @@
     "message": "Uložit",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Zapněte nebo znovu nainstalujte požadované funkce pomocí výběrové nabídky. Bot vám poté pošle přehled zapnutých funkcí a změn, které na serveru provede. (K vypnutí funkce použijte `/settings`)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Vyberte moduly k instalaci",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Zapnout",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Přehled vybraných funkcí a nastavení:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Nahlášení",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Kanál HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect byl inicializován!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Příkaz `/settings` vám umožňuje spravovat nastavení po instalaci. Můžete také kliknout na tlačítko `Konfigurace`, které příkaz spustí.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Jednoduchý PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Příkazy ve zprávách",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Zapnout příkazy s prefixem.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Nejvyšší počet členů, kteří se připojí během 10 sekund.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Blokujte raidy pomocí Captchy.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Minimální stáří účtu",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Minimální stáří účtu, aby se mohl připojit.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Ochrana před spamem, odkazy, zmínkami a selfboty.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Nahlášení",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Umožnit členům hlásit podezřelou aktivitu vašemu moderátorskému týmu.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Role tagu",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Dát roli členům, kteří mají váš tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Uzavření soukromých zpráv",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Uzavřít soukromé zprávy proti podvodům",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Kanál-past, který sankcionuje členy, kteří do něj píší",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Vítejte {user.mention} na **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Příkazy ve zprávách"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Minimální stáří účtu"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Uvítací zpráva"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Jiné servery"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Uzavření soukromých zpráv"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Nahlášení"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Role podle tagu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "používat příkazy zprávou (`?ban`, `?warn`…) vedle slash příkazů."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "přepne server do režimu raidu, když najednou přijde příliš mnoho účtů."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "příchozí před zobrazením serveru prokážou, že jsou lidé."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "drží stranou příliš nové účty Discordu, často vytvořené pro raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "zpráva uvítá každého příchozího v kanálu dle vašeho výběru."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "sankcionuje spam zpráv, zmínek, odkazů a obrázků."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "maže pozvánky a odkazy na jiné servery."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "kanál-past: píší do něj jen automatizované účty a jsou sankcionovány."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "uzavře soukromé zprávy mezi členy, oblíbený kanál podvodů."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "členové nahlašují zprávu nebo člena vašemu týmu."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "role přidělená členům, kteří nosí tag serveru."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Doporučeno pro všechny servery"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Doporučeno: veřejný server, vstupuje se bez pozvánky"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Volitelné"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Doporučeno: server s {count} členy"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Doporučeno: komunitní server s 1 000 a více členy"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Obecné"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Začněme jazykem serveru a příkazy. Do přehledu se nic neinstaluje: můžete se kdykoli vrátit."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Příchody"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "První hradba: kdo vstupuje, jakým tempem a co příchozí vidí, než získají přístup na server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Ochrana"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Co server denně hlídá: spam, reklamy na jiné servery, napadené účty, soukromé zprávy."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderace"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Nástroje vašeho týmu: nahlášení od členů, deník toho, co RaidProtect dělá, automatické role."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} členů"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Veřejný server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Komunitní"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Vyberte ochrany"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kanál uvítací zprávy"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Vyberte kanál"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "vždy aktivní, bez instalace. Úroveň nebezpečí se mění příkazem {command}, který také umístí panel pro tým."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Preventivní slowmode"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "vyhrazeno pro premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Kanál logů"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "vytvořeno při instalaci: RaidProtect do něj hlásí vše, co dělá."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "krok {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Vybraný jazyk"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Veřejné zprávy RaidProtect (uvítání, captcha, logy) používají tento jazyk. Platí hned."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Řídit se jazykem serveru"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "K instalaci"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Pokračovat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Další"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Stručný pohled"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Instalace"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect připravil ochrany vhodné pro tento server. Zaškrtněte nebo odškrtněte a pokračujte: nic se nevytvoří před vaším potvrzením."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Průvodce"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "overeni"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanál {channel}, viditelný pro administrátory a vás"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Role {role}, přidělená příchozím do jejich ověření"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Neověřený"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanál {channel}, kde se příchozí ověřují"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Kanál-past: kdo do něj píše, je sankcionován"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Role {role}, přidělená členům, kteří nosí tag serveru"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "Skryté před neověřenými příchozími: kategorie {categories} a kanály {count}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Jazyk zpráv: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Příkazy zprávou s předponou `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-raid: režim raidu od {count} příchodů za 10 sekund"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Minimální stáří účtu: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Uvítací zpráva v {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Antispam zapnut"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: pozvánky na jiné servery jsou mazány"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Soukromé zprávy mezi členy uzavřeny"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Nahlášení zapnuta"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Přehled"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Toto RaidProtect na tomto serveru provede."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Vytvořeno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Změněno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Nastaveno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Nainstalovat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Dobrá práce!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Váš server je chráněn. Pro další kroky audit níže ukazuje, co lze ještě zlepšit."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Vyzkoušet captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Přizpůsobit uvítání"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Všechna nastavení"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Bezpečnost serveru"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Celkové skóre"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Dobré"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Ke zlepšení přednostně**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Dvoufázové ověření (2FA) pro moderaci"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Výchozí oznámení"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Zobrazit celý audit"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Na serveru"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Zabanován na serveru"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Není na serveru"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· hlavní účet"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Účty propojené s {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Hlavní účet"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Odebrat ze skupiny"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Zpět"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Účty ve skupině: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Propojit člena"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Propojené účty na tomto serveru (skupin: {count})"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Spravovat"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Propojit účty"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Pozvánky serveru"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Vytvořit pozvánku"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} pozvánek"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord nepovoluje více než {max} pozvánek na server: po dosažení tohoto počtu už nikdo další nevytvoří."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistiky"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Vypršení**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} bez vypršení"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** bez vypršení · **{expiring}** s vypršením"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** vyprší do 24 hodin"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Použití**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} již použito"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** použití celkem · **{unused}** nikdy nepoužito"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Nejpoužívanější**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** použití · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** použití · vlastní URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Nejčastější tvůrci** · podle pozvaných lidí"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Nejčastější tvůrci** · podle vytvořených pozvánek"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** pozvaných (pozvánek: {count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** pozvánek (pozvaných: {uses})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Podle pozvaných lidí"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Podle pozvánek"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Vytvořeno za {days} dní** · pozvánek: {count}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Od {from} do {to} · maximum {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktivní i smazané pozvánky: protokol auditu Discordu pokrývá celé období."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "dán(a) do timeoutu"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbanován(a)"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam zmínek"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "varován(a)"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} do {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Zveřejnit"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sankce"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "uživatel"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Člen serveru"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Použít filtry"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sankce"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktivní"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Varování"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sankce `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Upravit"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Smazat"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Uživatel:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderátor:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Info o členovi"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Zpráva smazána"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} smazal zprávu od {target} v {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Odesláno"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Zobrazit kontext"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Zpráva upravena"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} upravil svou zprávu v {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Před"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Po"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Zobrazit zprávu"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Role přidána"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} přidal roli {related} členovi {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Opakovaná reklama v obecném kanálu"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Urážky vůči jinému členovi"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Události"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Připojte se na můj server, rozdáváme Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnaj začíná ve ~~20:00~~ **__21:00__**, buďte tam!"
   }
 }

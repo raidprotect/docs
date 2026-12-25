@@ -2,6 +2,7 @@
 title: "Jak zgłosić wiadomość lub konto na Discordzie"
 sidebar_label: Zgłoszenie naruszenia do Discorda
 description: "Zgłoś wiadomość lub konto do Discorda: jakie naruszenia zgłaszać, jakie dowody zebrać, jak wypełnić formularz i jakiej odpowiedzi się spodziewać."
+keywords: ["zgłosić do Discorda", "kontakt z Discordem", "Trust and Safety", "nękanie", "groźby"]
 ---
 
 Użytkownik nęka Twoich członków, rozsyła nielegalne treści albo publikuje prywatne informacje? Ban chroni Twój serwer, ale jego konto nadal działa gdzie indziej. Zgłoś je zespołowi **Trust & Safety** Discorda: jeśli naruszenie się potwierdzi, grozi mu ostrzeżenie, a nawet usunięcie konta.

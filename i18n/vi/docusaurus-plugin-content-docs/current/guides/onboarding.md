@@ -2,6 +2,7 @@
 title: "Chào mừng Discord và captcha: cho chúng chạy cùng nhau"
 sidebar_label: Quy trình chào đón và Captcha
 description: "Kênh xác minh vô hình với thành viên mới? Chỉnh Quy trình chào đón (Onboarding) của Discord để họ vượt qua được captcha."
+keywords: ["onboarding", "câu hỏi chào mừng", "kênh mặc định", "màn hình chào mừng"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

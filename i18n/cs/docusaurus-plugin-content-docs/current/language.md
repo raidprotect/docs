@@ -2,6 +2,7 @@
 title: "Změna jazyka RaidProtectu na Discordu"
 sidebar_label: Jazyk
 description: "Změňte jazyk RaidProtectu na svém Discord serveru: 30 jazyků včetně češtiny, nebo ať se řídí jazykem vašeho serveru."
+keywords: ["překlad", "angličtina", "čeština", "změnit jazyk"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

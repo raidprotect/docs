@@ -2,6 +2,7 @@
 title: "Discord セキュリティ監査：/audit で穴を確認"
 sidebar_label: セキュリティ監査
 description: "/audit で Discord サーバーを100点満点で診断。弱点の一覧を確認し、ほとんどはワンクリックで修正できます。"
+keywords: ["サーバーの安全性", "セキュリティチェック", "危険な権限", "脆弱性", "サーバー診断"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

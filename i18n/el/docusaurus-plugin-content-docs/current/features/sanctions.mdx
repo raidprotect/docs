@@ -2,13 +2,12 @@
 title: "Ιστορικό κυρώσεων Discord: μητρώο και κλιμάκωση"
 sidebar_label: Ιστορικό κυρώσεων
 description: "Βρείτε όλες τις κυρώσεις του διακομιστή σας στο Discord: ποιος, πότε, γιατί. Αναζήτηση, τροποποίηση, στατιστικά και αυτόματη κλιμάκωση των κυρώσεων."
+keywords: ["ιστορικό ποινών", "μητρώο", "προειδοποίηση", "warn", "κλιμάκωση", "φυλακή", "jail", "mute", "διαγραφή ποινής"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> αποκρύπτεται προσωρινά: το mockup χρειάζεται βελτίωση */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ import Icon from "@site/src/components/Icon";
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: όλες οι κυρώσεις ενός χρήστη. Αν αυτός ο λογαριασμός ανήκει σε μια ομάδα [διπλών λογαριασμών](./alt-accounts.md), εμφανίζονται και οι κυρώσεις των συνδεδεμένων λογαριασμών.
 - `[moderator]`: όλες οι κυρώσεις που εφάρμοσε ένας συντονιστής.
 - `[type]`: ο τύπος της κύρωσης (Αποκλεισμός, Άρση αποκλεισμού, Αποβολή, Jail, Άρση jail, Καραντίνα, Χρονικό όριο, Άρση χρονικού ορίου, Σίγαση, Άρση σίγασης, Προειδοποίηση, Νέα αποστολή στο captcha).
@@ -67,8 +68,6 @@ import Icon from "@site/src/components/Icon";
 - `[moderator_type]`: ποιος τιμώρησε (Ανθρώπινες ενέργειες, Αυτοματοποιημένες ενέργειες, Ενέργειες του RaidProtect, Ενέργειες του Discord, Antispam, Λήξη, Antiscam, HoneyPot, Κλιμάκωση, Discord Automod, Λήξη από το Discord).
 - `[public]`: [δημοσίευση των αποτελεσμάτων στο κανάλι](#public) αντί να τα κρατήσετε για εσάς.
 
-![Στιγμιότυπο οθόνης της αναζήτησης κυρώσεων](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Προβολή μιας κύρωσης {#info}
 
 Το `/sanctions info` εμφανίζει όλες τις λεπτομέρειες μιας κύρωσης.
@@ -77,7 +76,7 @@ import Icon from "@site/src/components/Icon";
 
 Αντικαταστήστε το `(id)` με το αναγνωριστικό της κύρωσης. Προσθέστε το `[public]` για να [δημοσιεύσετε την καρτέλα στο κανάλι](#public).
 
-![Στιγμιότυπο οθόνης των πληροφοριών μιας κύρωσης](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 Το μενού «...» δίπλα στον τίτλο της καρτέλας συγκεντρώνει τα «**Επεξεργασία**», «**Μετατροπή σε jail**» (για έναν αποκλεισμό σε εξέλιξη) και «**Διαγραφή**», ανάλογα με τα δικαιώματά σας. Όταν είναι δυνατή μία μόνο ενέργεια, παραμένει απλό κουμπί.
 

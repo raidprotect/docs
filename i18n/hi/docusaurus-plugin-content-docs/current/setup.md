@@ -2,6 +2,7 @@
 title: "अपने Discord सर्वर पर RaidProtect इंस्टॉल करें"
 sidebar_label: इंस्टॉलेशन
 description: "कुछ ही मिनटों में अपने Discord सर्वर पर RaidProtect इंस्टॉल करें: /setup असिस्टेंट ज़रूरी सुरक्षाएँ चालू करता है, बाकी /settings से सेट करें।"
+keywords: ["setup", "bot invite करना", "bot add करना", "configure करना", "शुरू कैसे करें", "पहली बार इस्तेमाल"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ Discord के [कम्युनिटी मोड](./guides/community.md) �
 
 ### असिस्टेंट के साथ चलें {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />`/setup` कमांड चलाएँ। अगर RaidProtect के पास कुछ परमिशन नहीं हैं, या कुछ रोल उसके रोल से ऊपर हैं, तो असिस्टेंट आपको बताता है। “**दोबारा जाँचें**” बटन दिखे तो ठीक करके उस पर क्लिक करें।
 2. “**अगला**” से **सामान्य**, **नए मेंबर**, **सुरक्षा** और **मॉडरेशन** सेक्शन देखें। हर सेक्शन में चाहे गए सुरक्षा विकल्प चुनें। सब कुछ एक ही स्क्रीन पर देखने के लिए “**संक्षिप्त दृश्य**” पर क्लिक करें।

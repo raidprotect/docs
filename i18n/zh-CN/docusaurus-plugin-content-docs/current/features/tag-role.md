@@ -2,6 +2,7 @@
 title: "Discord 标签角色：奖励佩戴标签的成员"
 sidebar_label: 标签角色
 description: "自动给佩戴服务器标签的成员授予角色，佩戴越久，还能获得更多角色。"
+keywords: ["服务器标签", "服务器徽章", "佩戴标签", "标签身份组", "奖励"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

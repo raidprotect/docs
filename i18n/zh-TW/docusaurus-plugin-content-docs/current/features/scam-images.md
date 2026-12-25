@@ -2,6 +2,7 @@
 title: "Discord 防詐騙：封鎖詐騙圖片"
 sidebar_label: 詐騙圖片
 description: "ScamLens 會刪除伺服器中的詐騙圖片，並處罰被盜帳號。預設啟用。"
+keywords: ["詐騙", "scam", "假圖片", "假抽獎", "MrBeast", "加密貨幣", "賭場", "釣魚連結", "圖片"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

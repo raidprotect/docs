@@ -2,6 +2,7 @@
 title: "Installer RaidProtect på Discord-serveren din"
 sidebar_label: Installasjon
 description: "Installer RaidProtect på Discord-serveren din på noen minutter: veiviseren /setup slår på de anbefalte beskyttelsene, og /settings styrer resten."
+keywords: ["installere", "invitere boten", "legge til boten", "sette opp", "konfigurere", "kom i gang"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ Veiviseren guider deg seksjon for seksjon. Ingenting opprettes eller endres før
 
 ### Følg veiviseren {#recommended}
 
-{/* <Settings start="setup" /> : utgått siden 3.6.0 (viser den gamle modullisten, erstattet av veiviseren) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Kjør kommandoen `/setup`. Hvis RaidProtect mangler tillatelser, eller hvis roller ligger over RaidProtects egen, varsler veiviseren deg. Når en knapp «**Kontroller på nytt**» vises, retter du opp og klikker på den.
 2. Gå gjennom seksjonene **Generelt**, **Ankomster**, **Beskyttelse** og **Moderasjon** med «**Neste**». Kryss av for beskyttelsene du vil ha i hver av dem. For å se alt på én skjerm klikker du på «**Kompakt visning**».

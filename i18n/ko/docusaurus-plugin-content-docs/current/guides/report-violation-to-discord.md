@@ -2,6 +2,7 @@
 title: "Discord에 메시지나 계정 신고하기"
 sidebar_label: Discord에 위반 신고
 description: "메시지나 계정을 Discord에 신고하세요. 신고할 위반, 모을 증거, 양식 작성법, 받을 답변을 알려 드려요."
+keywords: ["Discord에 신고", "디스코드 문의", "Trust and Safety", "괴롭힘", "협박"]
 ---
 
 사용자가 멤버를 괴롭히거나, 불법 콘텐츠를 퍼뜨리거나, 개인 정보를 올리나요? 차단하면 서버는 지킬 수 있지만 그 계정은 다른 곳에서 계속 활동해요. Discord의 **Trust & Safety** 팀에 신고하세요. 위반이 사실로 확인되면 경고부터 계정 삭제까지 받을 수 있어요.

@@ -2,6 +2,7 @@
 title: "A Közösség bekapcsolása Discord-szerveren"
 sidebar_label: A Közösség bekapcsolása
 description: "Kapcsold be a Közösség módot a Discord-szervereden négy lépésben, hogy működjön a RaidProtect privátüzenet-zárolása és meghívóblokkolása."
+keywords: ["közösségi szerver", "közösség bekapcsolása", "community", "community szerver"]
 ---
 
 A Közösség a Discord egy módja, amely további biztonsági beállításokat tesz elérhetővé a szervereden. A RaidProtect egyes védelmei erre épülnek. Ez az útmutató megmutatja, hogyan kapcsold be.

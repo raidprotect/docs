@@ -2,6 +2,7 @@
 title: "RaidProtect werkt niet: wat nu?"
 sidebar_label: Storingen
 description: "Foutmelding bij een commando, antispam die niet reageert, captcha omzeild: oplossingen voor de meest voorkomende problemen met RaidProtect op Discord."
+keywords: ["reageert niet", "werkt niet", "doet het niet meer", "bug", "offline", "probleem", "ontbrekende rechten"]
 ---
 
 RaidProtect toont een foutmelding, sanctioneert een spammer niet of laat leden zonder captcha binnen? Deze pagina bundelt de meest voorkomende problemen op een Discord-server en vertelt hoe je ze oplost.

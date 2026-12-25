@@ -2,9 +2,14 @@
 title: "Discord 紀錄：掌握伺服器的一舉一動"
 sidebar_label: 伺服器紀錄
 description: "誰刪了訊息、建立頻道或改了身分組？RaidProtect 的紀錄會寫下每個操作與執行者。"
+keywords: ["訊息紀錄", "刪除的訊息", "編輯過的訊息", "日誌", "誰刪的", "監控", "語音頻道"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 訊息不見了、頻道改名了、成員的身分組沒了：是誰做的？RaidProtect 的**伺服器紀錄**會記下 Discord 伺服器上發生的事：誰建立了頻道、修改了身分組、刪除了訊息，或把成員踢出語音頻道。每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容。
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ RaidProtect 自身的紀錄（「**一般**」、「**管理**」與「**驗證�
 | **預設** | 時間、圖示、附名稱的提及，接著是詳細內容。 |
 | **嵌入** | 每則紀錄一個彩色區塊，附標題與詳細內容。 |
 | **精簡** <PremiumTag /> | 每則紀錄一行：時間、圖示與提及。 |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 失去 Premium 的伺服器會改回預設格式。其選擇會保留，待恢復 Premium 時沿用。
 

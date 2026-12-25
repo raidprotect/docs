@@ -2,6 +2,7 @@
 title: "AutoMod Discord: blokuj linki, słowa i obrazy"
 sidebar_label: Automod
 description: "Blokuj linki, zakazane słowa, zaproszenia i obrazy z oszustwami na swoim serwerze Discord dzięki AutoModowi ustawianemu z poziomu RaidProtect."
+keywords: ["wyzwiska", "przekleństwa", "zakazane słowa", "filtr", "blokada słów", "blokada linków", "reklamy", "zaproszenia Discord", "antylink"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

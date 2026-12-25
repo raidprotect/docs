@@ -2,6 +2,7 @@
 title: "Discord 스팸 계정 입장 차단"
 sidebar_label: Discord 신고 계정
 description: "Discord가 스패머로 표시한 계정이 서버에 들어오면 격리, 추방, 차단으로 대응하세요."
+keywords: ["의심 계정", "스패머", "스패머 배지", "신고된 계정"]
 ---
 
 Discord는 일부 계정을 스패머로 표시하지만 서버에는 들어오게 둬요. **Discord가 신고한 계정** 기능으로 RaidProtect가 이런 계정에 제재를 적용해요. 들어올 때와, 이미 있던 멤버가 신고될 때 모두예요.

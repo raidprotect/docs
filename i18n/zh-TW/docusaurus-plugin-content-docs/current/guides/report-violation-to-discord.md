@@ -2,6 +2,7 @@
 title: "如何向 Discord 檢舉訊息或帳號"
 sidebar_label: 向 Discord 檢舉違規
 description: "向 Discord 檢舉訊息或帳號：哪些違規該檢舉、如何蒐證、怎麼填表，以及會收到什麼回覆。"
+keywords: ["向Discord檢舉", "聯絡Discord", "Trust and Safety", "騷擾", "威脅"]
 ---
 
 有使用者騷擾您的成員、散布非法內容或公開私人資訊嗎？封鎖他能保護您的伺服器，但他的帳號在其他地方仍然可用。請向 Discord 的**信任與安全**團隊檢舉：違規屬實時，他可能會被警告，最嚴重會被刪除帳號。

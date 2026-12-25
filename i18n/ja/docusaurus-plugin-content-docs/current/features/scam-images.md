@@ -2,6 +2,7 @@
 title: "Discord の詐欺対策：詐欺画像を自動ブロック"
 sidebar_label: 詐欺画像
 description: "RaidProtect の詐欺対策 ScamLens が、詐欺画像を削除し乗っ取られたアカウントを処罰。既定で有効です。"
+keywords: ["詐欺", "scam", "偽画像", "偽プレゼント企画", "MrBeast", "仮想通貨", "カジノ", "フィッシング", "写真"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

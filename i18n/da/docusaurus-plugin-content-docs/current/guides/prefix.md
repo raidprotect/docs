@@ -2,6 +2,7 @@
 title: "Præfikskommandoer på Discord"
 sidebar_label: Beskedkommandoer
 description: "Skriv ?ban eller ?mute i en Discord-kanal: slå RaidProtects præfikskommandoer til, vælg præfikset og indstil tilladelserne."
+keywords: ["udråbstegn", "uden slash", "gamle kommandoer", "præfiks", "tekstkommandoer"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

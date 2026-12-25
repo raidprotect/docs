@@ -2,6 +2,7 @@
 title: "Audit keamanan Discord: cek keamanan server"
 sidebar_label: Audit keamanan
 description: "Periksa keamanan server Discord kamu dengan /audit: skor dari 100, daftar celah, dan tombol untuk memperbaiki sebagian besarnya."
+keywords: ["keamanan server", "cek keamanan", "permission berbahaya", "celah keamanan", "diagnosa server"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

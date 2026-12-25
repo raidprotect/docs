@@ -2,6 +2,7 @@
 title: "Роль за тег сервера Discord: нагороджуйте за тег"
 sidebar_label: Роль тегу
 description: "Автоматично видавайте роль учасникам, які носять тег вашого сервера Discord, а тим, хто тримає його довго, дайте ще й інші ролі."
+keywords: ["тег сервера", "значок сервера", "носити тег", "нагорода"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

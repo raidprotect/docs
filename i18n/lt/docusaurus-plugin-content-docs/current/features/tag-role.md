@@ -2,6 +2,7 @@
 title: "Discord tag rolė: apdovanokite nešiojančius jūsų tag"
 sidebar_label: Tag rolė
 description: "Automatiškai suteikite rolę nariams, nešiojantiems jūsų Discord serverio tag, o ilgai jį išlaikiusiems skirkite papildomų rolių."
+keywords: ["serverio tag", "serverio ženklelis", "nešioti tag", "apdovanojimas"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

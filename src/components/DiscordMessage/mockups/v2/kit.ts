@@ -4,7 +4,10 @@ import type { Component, SelectOption } from "../../types";
 /* Briques des écrans /settings en composants V2 (bot 3.5.0), répliquées
  * depuis src/utils/SettingsScreen.ts. */
 
-export const t = (id: string, message: string) => translate({ id: `mockup.v2.${id}`, message });
+export const t = (id: string, message: string, values?: Record<string, string | number>) => translate({ id: `mockup.v2.${id}`, message }, values);
+
+/* Texte repris tel quel des fichiers de langue du bot : `key` est sa clé là-bas. */
+export const b = (key: string, message: string, values?: Record<string, string | number>) => t(`bot.${key}`, message, values);
 
 const IDS = {
   iconSettings: "1398382688372789399",
@@ -165,6 +168,35 @@ const IDS = {
   iconLogEmojiDeleted: "/img/icons/bot/iconLogEmojiDeleted.png",
   iconLogEmojiCreated: "/img/icons/bot/iconLogEmojiCreated.png",
   iconLogMemberRoleAdded: "/img/icons/bot/iconLogMemberRoleAdded.png",
+  iconRankStart_0: "/img/icons/bot/iconRankStart_0.png",
+  iconRankStart_25: "/img/icons/bot/iconRankStart_25.png",
+  iconRankStart_50: "/img/icons/bot/iconRankStart_50.png",
+  iconRankStart_75: "/img/icons/bot/iconRankStart_75.png",
+  iconRankStart_100: "/img/icons/bot/iconRankStart_100.png",
+  iconRankMiddle_0: "/img/icons/bot/iconRankMiddle_0.png",
+  iconRankMiddle_25: "/img/icons/bot/iconRankMiddle_25.png",
+  iconRankMiddle_50: "/img/icons/bot/iconRankMiddle_50.png",
+  iconRankMiddle_75: "/img/icons/bot/iconRankMiddle_75.png",
+  iconRankMiddle_100: "/img/icons/bot/iconRankMiddle_100.png",
+  iconRankEnd_0: "/img/icons/bot/iconRankEnd_0.png",
+  iconRankEnd_25: "/img/icons/bot/iconRankEnd_25.png",
+  iconRankEnd_50: "/img/icons/bot/iconRankEnd_50.png",
+  iconRankEnd_75: "/img/icons/bot/iconRankEnd_75.png",
+  iconRankEnd_100: "/img/icons/bot/iconRankEnd_100.png",
+  iconBarFilled: "/img/icons/bot/iconBarFilled.png",
+  iconBarEmpty: "/img/icons/bot/iconBarEmpty.png",
+  iconStats: "/img/icons/bot/iconStats.png",
+  iconAward: "/img/icons/bot/iconAward.png",
+  iconQuota: "/img/icons/bot/iconQuota.png",
+  iconNextWhite: "/img/icons/bot/iconNextWhite.png",
+  iconAuditLogsWhite: "/img/icons/bot/iconAuditLogsWhite.png",
+  iconBookOpenWhite: "/img/icons/bot/iconBookOpenWhite.png",
+  iconLogMessageDeleted: "/img/icons/bot/iconLogMessageDeleted.png",
+  iconLogMessageEdited: "/img/icons/bot/iconLogMessageEdited.png",
+  iconLogMessageEditedOld: "/img/icons/bot/iconLogMessageEditedOld.png",
+  iconLogMessageEditedNew: "/img/icons/bot/iconLogMessageEditedNew.png",
+  iconAntispamWhite: "/img/icons/bot/iconAntispamWhite.png",
+  iconFilterWhite: "/img/icons/bot/iconFilterWhite.png",
   iconHeart: "1398382606420148350",
   iconImportWhite: "1455545115656585446",
   iconRestricted: "1412742703434698818",
@@ -224,6 +256,14 @@ const ANIMATED = new Set<IconName>(["iconPremium", "iconAlert"]);
 /* Emoji dans un texte markdown. */
 export const i = (name: IconName) =>
   IDS[name].startsWith("/") ? `![](${IDS[name]})` : `![](https://cdn.discordapp.com/emojis/${IDS[name]}.${ANIMATED.has(name) ? "gif" : "webp"})`;
+
+/* Jauge de 0 à 100, comme createProgressBar du bot. */
+export const gauge = (score: number, length = 10) =>
+  Array.from({ length }, (_, n) => {
+    const part = n === 0 ? "Start" : n === length - 1 ? "End" : "Middle";
+    const fraction = Math.max(0, Math.min(1, (score - (n * 100) / length) / (100 / length)));
+    return i(`iconRank${part}_${Math.round(fraction * 4) * 25}` as IconName);
+  }).join("");
 
 /* Emoji d'un composant (bouton, option). */
 export const ce = (name: IconName): { name: string; id?: string; animated?: boolean } =>

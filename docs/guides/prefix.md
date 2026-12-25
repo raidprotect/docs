@@ -2,6 +2,7 @@
 title: "Commandes par préfixe sur Discord"
 sidebar_label: Commandes par messages
 description: "Tapez ?ban ou ?mute dans un salon Discord : activez les commandes par préfixe de RaidProtect, choisissez le préfixe et réglez les permissions."
+keywords: ["point d'exclamation", "sans slash", "anciennes commandes", "préfixe"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

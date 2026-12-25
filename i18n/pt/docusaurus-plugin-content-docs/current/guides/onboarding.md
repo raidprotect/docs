@@ -2,6 +2,7 @@
 title: "Integração do Discord e captcha: como fazer funcionar juntos"
 sidebar_label: Processo de integração e captcha
 description: "O canal de verificação está invisível para os novos membros? Ajuste o Processo de integração do Discord para que eles consigam passar pelo captcha."
+keywords: ["integração do Discord", "perguntas de entrada", "canais padrão", "tela de boas-vindas"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

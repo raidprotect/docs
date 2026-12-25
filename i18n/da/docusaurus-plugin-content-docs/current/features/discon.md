@@ -2,6 +2,7 @@
 title: "DISCON: din Discord-servers alarmniveau"
 sidebar_label: DISCON
 description: "Sæt din Discord-servers fareniveau med ét klik: DISCON har 5 niveauer, der strammer beskyttelsen under et raid og fjerner den igen bagefter."
+keywords: ["alarmniveau", "nødsituation", "server under angreb", "paniktilstand", "fare", "DEFCON"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

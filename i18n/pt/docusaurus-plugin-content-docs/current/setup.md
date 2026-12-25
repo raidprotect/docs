@@ -2,6 +2,7 @@
 title: "Instalar o RaidProtect no seu servidor Discord"
 sidebar_label: Instalação
 description: "Instale o RaidProtect no seu servidor Discord em poucos minutos: o assistente /setup ativa as proteções recomendadas e o /settings ajusta o resto."
+keywords: ["instalar", "convidar o bot", "adicionar o bot", "configurar", "começar", "primeiros passos"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ O assistente guia você seção por seção. Nada é criado nem modificado antes
 
 ### Seguir o assistente {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Use o comando `/setup`. Se faltarem permissões ao RaidProtect, ou se houver cargos acima do dele, o assistente avisa. Quando aparecer o botão “**Verificar novamente**”, corrija e clique nele.
 2. Percorra as seções **Geral**, **Chegadas**, **Proteção** e **Moderação** com “**Próximo**”. Em cada uma, marque as proteções desejadas. Para ver tudo em uma única tela, clique em “**Visão condensada**”.

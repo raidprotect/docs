@@ -2,6 +2,7 @@
 title: "Tài khoản phụ Discord: phát hiện và xử phạt"
 sidebar_label: Tài khoản phụ
 description: "Phát hiện tài khoản phụ trên máy chủ Discord, liên kết chúng bằng /alt và chặn thành viên bị cấm quay lại bằng một tài khoản khác."
+keywords: ["acc phụ", "tài khoản phụ", "clone", "nick thứ hai", "lách ban", "bị ban vẫn vào lại", "né lệnh cấm"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Hình phạt **không bao giờ** lan sang các tài khoản đang kiểm duyệ
 ## <BotIcon name="Invite" />Liên kết tài khoản bằng /alt {#alt}
 
 <Command name="/alt [thanhvien] [khac]" />
+
+<Settings start="alt:panel" />
 
 - **Không có tùy chọn**, lệnh hiển thị danh sách các nhóm tài khoản liên kết của máy chủ. Nút “**Liên kết hai tài khoản**” ở đó liên kết hai thành viên của máy chủ, hoặc hai tài khoản không có mặt bằng ID của chúng.
 - **Với `[thanhvien]`**, lệnh hiển thị nhóm của tài khoản đó, hoặc riêng tài khoản đó nếu chưa liên kết với tài khoản nào. Mỗi tài khoản hiện kèm trạng thái (bị cấm khỏi máy chủ, trong máy chủ, không trong máy chủ, bị cách ly), tài khoản chính đứng đầu.

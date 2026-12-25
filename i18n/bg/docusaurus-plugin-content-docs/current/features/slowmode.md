@@ -2,6 +2,7 @@
 title: "Автоматичен slowmode в Discord: забавяне на канал"
 sidebar_label: Превантивен бавен режим
 description: "Превантивният бавен режим сам настройва slowmode на каналите ти в Discord: расте, когато съобщенията валят твърде бързо, и намалява, щом се успокои."
+keywords: ["бавен режим", "slowmode", "забавяне на чата", "твърде много съобщения", "прекалено бърз канал"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

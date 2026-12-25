@@ -2,6 +2,7 @@
 title: "Εντολές με πρόθεμα στο Discord"
 sidebar_label: Εντολές με μήνυμα
 description: "Πληκτρολογήστε ?ban ή ?mute σε ένα κανάλι Discord: ενεργοποιήστε τις εντολές με πρόθεμα του RaidProtect, επιλέξτε πρόθεμα και ρυθμίστε τα δικαιώματα."
+keywords: ["θαυμαστικό", "χωρίς slash", "παλιές εντολές", "πρόθεμα"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

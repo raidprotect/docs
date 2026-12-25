@@ -2,7 +2,10 @@
 title: "Discord invites: tracking, limit and cleanup"
 sidebar_label: Invites
 description: "See who invites people to your Discord server, create custom invites and stay under the 1,000 limit with the /invites command."
+keywords: ["who invited who", "invite links", "invite tracker", "invite creator", "invite count", "delete invites"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 A Discord server cannot have more than **1,000 invites**: once it is reached, nobody can create any more, neither your members nor your partners. RaidProtect's `/invites` command shows you where your server stands, who creates invites and which ones are really used. It also creates invites with settings that Discord does not offer in its interface.
 
@@ -20,6 +23,8 @@ Only you see the response, and nobody is mentioned in it. RaidProtect also needs
 ## <BotIcon name="Activity" />Invite statistics {#stats}
 
 The "**Server invites**" panel shows the server's number of invites out of 1,000. When the server is close to the limit, or has reached it, a notice says so and reminds you to delete unused invites in Server Settings > Invites.
+
+<Settings start="invites" />
 
 Below, the "**Statistics**" section details:
 

@@ -2,6 +2,7 @@
 title: "RaidProtect'in dilini değiştirme"
 sidebar_label: Dil
 description: "RaidProtect'in dilini Discord sunucunuzda değiştirin: Türkçe dahil 30 dil ya da sunucunuzun dilini otomatik takip etme."
+keywords: ["çeviri", "ingilizce", "fransızca", "dil değiştirme", "Türkçe yapma"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

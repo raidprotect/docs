@@ -2,6 +2,7 @@
 title: "在 Discord 伺服器安裝 RaidProtect 防護機器人"
 sidebar_label: 安裝
 description: "幾分鐘內在 Discord 伺服器安裝 RaidProtect：/setup 精靈啟用建議的防護，/settings 調整其餘設定。"
+keywords: ["安裝機器人", "邀請機器人", "新增機器人", "設定教學", "開始使用", "第一次使用"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ### 跟著精靈操作 {#recommended}
 
-{/* <Settings start="setup" /> : 自 3.6.0 起已過時（顯示舊的模組清單，已由精靈取代） */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />執行 `/setup`。如果 RaidProtect 缺少權限，或有身分組的位置比它高，精靈會告訴您。出現「**重新檢查**」按鈕時，請先修正再點擊它。
 2. 用「**下一步**」依序瀏覽**一般**、**新成員加入**、**防護**與**管理**區段。在每個區段勾選想要的防護。想在同一個畫面看到全部，請點擊「**精簡檢視**」。

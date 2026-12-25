@@ -1689,21 +1689,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Senden"
   },
-  "mockup.sanctions.title": {
-    "message": "Sanktion"
-  },
-  "mockup.sanctions.user": {
-    "message": "Benutzer:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout vor 2 Stunden bis morgen 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Wiederholte Werbung in #allgemein"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderator:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Zurück"
   },
@@ -6011,21 +5996,9 @@
     "message": "Speichern",
     "description": "Mockup /settings V2 – Bot-Anpassung"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Aktiviere oder installiere die gewünschten Funktionen über das Auswahlmenü neu. Der Bot sendet dir dann eine Zusammenfassung der aktivierten Funktionen und der Änderungen, die er am Server vornimmt. (Verwende `/settings`, um eine Funktion zu deaktivieren)",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Wähle die zu installierenden Module",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
   "mockup.v2.enable": {
     "message": "Aktivieren",
     "description": "Mockup /settings V2 – kit.ts"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Zusammenfassung der ausgewählten Funktionen und Konfigurationen:",
-    "description": "Mockup /settings V2 – Installation (/setup)"
   },
   "mockup.v2.antiraid.value": {
     "message": "10 Mitglieder / 10 Sekunden",
@@ -6034,18 +6007,6 @@
   "mockup.v2.reports.name": {
     "message": "Meldungen",
     "description": "Mockup /settings V2 – Meldungen"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot-Kanal",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect wurde initialisiert!",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Mit dem Befehl `/settings` verwaltest du deine Einstellungen nach der Installation. Du kannst auch auf die Schaltfläche `Konfiguration` klicken, um den Befehl auszuführen.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
   },
   "mockup.v2.customize.modalTitle": {
     "message": "Bot anpassen",
@@ -7650,78 +7611,6 @@
   "mockup.v2.grade.E": {
     "message": "Einfacher PIN 4+",
     "description": "Mockup /settings V2 – Sicherheitsgrade"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Nachrichtenbefehle",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Präfix-Befehle aktivieren.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Maximale Anzahl Mitglieder, die in 10 Sekunden beitreten.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Raids mit Captcha blockieren.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Mindestalter des Kontos",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Mindestalter eines Kontos, um beitreten zu können.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-Spam",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Schutz gegen Spam, Links, Erwähnungen und Selfbots.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Meldungen",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Erlaube Server-Mitgliedern, verdächtige Aktivitäten an dein Moderationsteam zu melden.",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Tag-Rolle",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Gib Mitgliedern mit deinem Tag eine Rolle",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "DM-Sperre",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Verhindere Phishing- oder Betrugsversuche durch Schließen von DMs",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2 – Installation (/setup)"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Fallenkanal, der Mitglieder sanktioniert, die hineinschreiben",
-    "description": "Mockup /settings V2 – Installation (/setup)"
   },
   "mockup.v2.sanction.Bannissement": {
     "message": "Bann",
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Willkommen {user.mention} auf **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Nachrichtenbefehle"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Mindestalter des Kontos"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Willkommensnachricht"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-Spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Andere Server"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "DM-Sperre"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Meldungen"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Tag-Rolle"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "Nachrichtenbefehle (`?ban`, `?warn`…) zusätzlich zu den Slash-Befehlen nutzen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "Der Server wechselt in den Raid-Modus, wenn zu viele Konten auf einmal beitreten."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "Neuankömmlinge beweisen, dass sie Menschen sind, bevor sie den Server sehen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "Zu neue Discord-Konten, oft für einen Raid erstellt, bleiben draußen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "Eine Nachricht begrüßt jeden Neuankömmling im Kanal deiner Wahl."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "Sanktioniert Spam mit Nachrichten, Erwähnungen, Links und Bildern."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "Löscht Einladungen und Verweise auf andere Server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "Ein Fallenkanal: Nur automatisierte Konten schreiben dort und werden sanktioniert."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "Sperrt Direktnachrichten zwischen Mitgliedern, den Lieblingsweg für Betrug."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "Mitglieder melden deinem Team eine Nachricht oder ein Mitglied."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "Eine Rolle für Mitglieder, die den Server-Tag tragen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Empfohlen für alle Server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Empfohlen: öffentlicher Server, man tritt ohne Einladung bei"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Optional"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Empfohlen: Server mit {count} Mitgliedern"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Empfohlen: Community-Server ab 1.000 Mitgliedern"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Allgemein"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Beginnen wir mit der Sprache des Servers und den Befehlen. Bis zur Zusammenfassung wird nichts installiert: Du kannst jederzeit zurückgehen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Beitritte"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Die erste Verteidigungslinie: wer hereinkommt, in welchem Tempo und was Neuankömmlinge sehen, bevor sie Zugang zum Server haben."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Schutz"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Was den Server im Alltag überwacht: Spam, Werbung für andere Server, gehackte Konten, Direktnachrichten."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderation"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Die Werkzeuge deines Teams: Meldungen von Mitgliedern, Protokoll dessen, was RaidProtect tut, automatische Rollen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} Mitglieder"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Öffentlicher Server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Community-Server"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Schutzfunktionen wählen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kanal der Willkommensnachricht"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Kanal wählen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "Immer aktiv, ohne Installation. Die Gefahrenstufe änderst du mit {command}, das auch das Panel für das Team anlegt."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Präventiver Slowmodus"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "Nur mit Premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Log-Kanal"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "Wird bei der Installation erstellt: RaidProtect berichtet dort über alles, was es tut."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "Schritt {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Ausgewählte Sprache"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Die öffentlichen Nachrichten von RaidProtect (Willkommen, Captcha, Logs) folgen dieser Sprache. Sie gilt sofort."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Sprache des Servers übernehmen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Zu installieren"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Fortfahren"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Weiter"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Kompakte Ansicht"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Installation"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect hat die passenden Schutzfunktionen für diesen Server vorbereitet. Hake sie an oder ab und mach dann weiter: Bis zu deiner Bestätigung wird nichts erstellt."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Geführte Ansicht"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "verifizierung"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanal {channel}, sichtbar für Administratoren und dich"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Rolle {role}, wird Neuankömmlingen bis zu ihrer Verifizierung gegeben"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Unverifiziert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanal {channel}, in dem sich Neuankömmlinge verifizieren"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Ein Fallenkanal: Wer dort schreibt, wird sanktioniert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Rolle {role}, wird Mitgliedern gegeben, die den Server-Tag tragen"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "Für nicht verifizierte Neuankömmlinge ausgeblendet: {categories} Kategorie(n) und {count} Kanal/Kanäle"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Sprache der Nachrichten: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Nachrichtenbefehle mit dem Präfix `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-Raid: Raid-Modus ab {count} Beitritten in 10 Sekunden"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Mindestalter des Kontos: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Willkommensnachricht in {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-Spam aktiviert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: Einladungen zu anderen Servern werden gelöscht"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Direktnachrichten zwischen Mitgliedern gesperrt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Meldungen aktiviert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Zusammenfassung"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Das wird RaidProtect auf diesem Server tun."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Erstellt"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Geändert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Konfiguriert"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Installieren"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Geschafft!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Dein Server ist geschützt. Für noch mehr Sicherheit zeigt das Audit unten, was sich noch verbessern lässt."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Captcha testen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Willkommensnachricht anpassen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Alle Einstellungen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Serversicherheit"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Gesamtwertung"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Gut"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Vorrangig zu verbessern**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Zwei-Faktor-Authentifizierung (2FA) für die Moderation"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Standard-Benachrichtigungen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Vollständiges Audit ansehen"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Auf dem Server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Auf dem Server gebannt"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Nicht auf dem Server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· Hauptkonto"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Mit {user} verknüpfte Konten"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Hauptkonto"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Aus der Gruppe entfernen"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Zurück"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Konten der Gruppe: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Mitglied verknüpfen"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Verknüpfte Konten auf diesem Server ({count} Gruppen)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Verwalten"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Zwei Konten verknüpfen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Einladungen des Servers"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Einladung erstellen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} Einladungen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord erlaubt höchstens {max} Einladungen pro Server: Ist diese Zahl erreicht, kann niemand mehr eine erstellen."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistiken"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Ablauf**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} ohne Ablauf"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** ohne Ablauf · **{expiring}** mit Ablauf"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** laufen innerhalb von 24 Stunden ab"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Verwendungen**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} bereits verwendet"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** Verwendungen insgesamt · **{unused}** nie verwendet"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Am häufigsten verwendet**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** Verwendungen · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** Verwendungen · individuelle URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Häufigste Ersteller** · nach eingeladenen Personen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Häufigste Ersteller** · nach erstellten Einladungen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** eingeladene Personen ({count} Einladungen)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** Einladungen ({uses} eingeladene Personen)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Nach eingeladenen Personen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Nach Einladungen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Erstellungen in {days} Tagen** · {count} Einladungen"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Vom {from} bis {to} · Spitze am {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktive und gelöschte Einladungen: Das Audit-Log von Discord deckt den gesamten Zeitraum ab."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "stumm geschaltet"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softgebannt"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam von Erwähnungen"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "verwarnt"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} bis {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Veröffentlichen"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sanktionen"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "Benutzer"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Mitglied im Server"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Filter anwenden"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sanktionen"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktiv"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Verwarnung"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sanktion `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Bearbeiten"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Löschen"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Benutzer:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderator:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Mitgliedsinfos"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Nachricht gelöscht"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} hat eine Nachricht von {target} in {r1} gelöscht."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Gesendet"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Kontext ansehen"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Nachricht bearbeitet"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} hat die eigene Nachricht in {r1} bearbeitet."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Vorher"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Nachher"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Nachricht ansehen"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rolle hinzugefügt"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} hat {target} {related} gegeben."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Wiederholte Werbung im allgemeinen Kanal"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Beleidigung eines anderen Mitglieds"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Events"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Kommt auf meinen Server, wir verschenken Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Das Turnier beginnt um ~~20 Uhr~~ **__21 Uhr__**, seid dabei!"
   }
 }

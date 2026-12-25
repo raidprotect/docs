@@ -2,6 +2,7 @@
 title: "Tagrol Discord: beloon wie je servertag draagt"
 sidebar_label: Tagrol
 description: "Geef automatisch een rol aan leden die de tag van je Discord-server dragen, en daarna andere rollen aan wie hem lang blijft dragen."
+keywords: ["servertag", "clantag", "tagrol", "tag dragen", "beloning"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

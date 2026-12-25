@@ -2,6 +2,7 @@
 title: "De taal van RaidProtect wijzigen"
 sidebar_label: Taal
 description: "Wijzig de taal van RaidProtect op je Discord-server: 30 talen, waaronder Nederlands, of de taal van je server automatisch volgen."
+keywords: ["vertalen", "Engels", "Frans", "taal wijzigen", "in het Nederlands"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

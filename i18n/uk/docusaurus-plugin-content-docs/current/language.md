@@ -2,6 +2,7 @@
 title: "Змінити мову RaidProtect"
 sidebar_label: Мова
 description: "Змініть мову RaidProtect на своєму сервері Discord: 30 мов, зокрема українська, або мова вашого сервера, яку бот підхоплює автоматично."
+keywords: ["переклад", "англійська", "українська", "змінити мову"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

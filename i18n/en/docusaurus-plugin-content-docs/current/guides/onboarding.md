@@ -2,6 +2,7 @@
 title: "Discord Onboarding and captcha: make them work together"
 sidebar_label: Onboarding and Captcha
 description: "Is the verification channel invisible to your new members? Set up Discord's Onboarding so they can pass the captcha."
+keywords: ["Discord onboarding", "onboarding questions", "default channels", "rules screening"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

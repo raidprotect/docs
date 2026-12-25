@@ -2,6 +2,7 @@
 title: "Discord 서버 커뮤니티 활성화 방법"
 sidebar_label: 커뮤니티 활성화
 description: "Discord 서버의 커뮤니티를 네 단계로 켜고 RaidProtect의 DM 차단과 초대 링크 차단을 사용하세요."
+keywords: ["커뮤니티 서버", "커뮤니티 활성화", "커뮤니티 설정", "커뮤니티 기능"]
 ---
 
 커뮤니티는 서버에서 추가 보안 설정을 쓸 수 있게 하는 Discord의 모드예요. RaidProtect의 일부 보호 기능이 이 모드를 필요로 해요. 이 가이드는 커뮤니티를 켜는 방법을 알려 드려요.

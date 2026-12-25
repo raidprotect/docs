@@ -2,6 +2,7 @@
 title: "Dupli računi na Discordu: otkrivanje i sankcioniranje"
 sidebar_label: Dupli računi
 description: "Otkrijte dupli račune na svom Discord poslužitelju, povežite ih naredbom /alt i spriječite banirana člana da se vrati s drugim računom."
+keywords: ["multiračun", "drugi račun", "alt račun", "više računa", "zaobilaženje bana", "banani se vraća", "izbjegavanje bana"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Sankcija se **nikad** ne prenosi na račune koji moderiraju poslužitelj (admini
 ## <BotIcon name="Invite" />Povezivanje računa naredbom /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Bez opcija** naredba prikazuje popis skupina povezanih računa poslužitelja. Gumb „**Poveži račune**“ u njemu povezuje dva člana poslužitelja ili dva računa koji nisu na poslužitelju, preko njihovih identifikatora.
 - **S `[user]`** prikazuje skupinu tog računa ili samo taj račun ako nije povezan ni s jednim drugim. Svaki se račun prikazuje sa svojim stanjem (baniran na poslužitelju, na poslužitelju, nije na poslužitelju, u karanteni), a glavni račun je na vrhu.

@@ -2,6 +2,7 @@
 title: "Discord anti-raid botu: sunucunuzu koruyun"
 sidebar_label: Baskın modu
 description: "RaidProtect'in anti-raid özelliği Discord sunucunuza gelen hesap dalgalarını algılar ve otomatik olarak engeller. Ayarlar, komutlar ve sık sorulan sorular."
+keywords: ["saldırı", "raid", "toplu katılım", "sunucu baskını", "raid koruması"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

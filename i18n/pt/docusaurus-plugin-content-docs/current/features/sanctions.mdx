@@ -2,13 +2,12 @@
 title: "Histórico de sanções do Discord: ficha e escalonamento"
 sidebar_label: Histórico de sanções
 description: "Encontre todas as sanções do seu servidor Discord: quem, quando, por quê. Pesquisa, edição, estatísticas e escalonamento automático das sanções."
+keywords: ["histórico", "ficha", "advertência", "warn", "escalonamento", "prisão", "jail", "mute", "apagar punição"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> oculto temporariamente: mockup a melhorar */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ Esse ajuste vem ativado por padrão. Para desligá-lo, clique em “**Editar**�
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: todas as sanções de um usuário. Se essa conta faz parte de um grupo de [contas duplicadas](./alt-accounts.md), as sanções das contas vinculadas também aparecem.
 - `[moderator]`: todas as sanções aplicadas por um moderador.
 - `[type]`: o tipo de sanção (Banimento, Desbanimento, Expulsão, Jail, Soltura, Quarentena, Timeout, Untimeout, Mute, Unmute, Aviso, Reenvio ao captcha).
@@ -67,8 +68,6 @@ Esse ajuste vem ativado por padrão. Para desligá-lo, clique em “**Editar**�
 - `[moderator_type]`: quem sancionou (Ações humanas, Ações automatizadas, Ações do RaidProtect, Ações do Discord, Antispam, Expiração, Antiscam, HoneyPot, Escalonamento, Discord Automod, Discord Expiração).
 - `[public]`: [publicar os resultados no canal](#public) em vez de guardá-los só para você.
 
-![Captura de tela da pesquisa de sanções](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />Consultar uma sanção {#info}
 
 `/sanctions info` mostra todos os detalhes de uma sanção.
@@ -77,7 +76,7 @@ Esse ajuste vem ativado por padrão. Para desligá-lo, clique em “**Editar**�
 
 Substitua `(id)` pelo ID da sanção. Adicione `[public]` para [publicar a ficha no canal](#public).
 
-![Captura de tela das informações de uma sanção](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 O menu “...” ao lado do título da ficha reúne “**Editar**”, “**Transformar em jail**” (para um ban em andamento) e “**Excluir**”, conforme suas permissões. Quando só uma ação é possível, ela continua sendo um simples botão.
 

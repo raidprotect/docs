@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Trimite"
   },
-  "mockup.sanctions.title": {
-    "message": "Sancțiune"
-  },
-  "mockup.sanctions.user": {
-    "message": "Utilizator:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout acum 2 ore până mâine la 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Publicitate repetată în #general"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderator:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Înapoi"
   },
@@ -6123,20 +6108,8 @@
     "message": "Salvează",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Activează sau reinstalează funcțiile dorite folosind meniul de selecție. Botul îți va trimite apoi un rezumat al funcțiilor activate și al modificărilor pe care le va face în server. (Folosește `/settings` pentru a dezactiva o funcție)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Alege modulele de instalat",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Activează",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Rezumatul funcțiilor și configurărilor alese:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Rapoarte",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Canal HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect a fost inițializat!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Comanda `/settings` îți permite să gestionezi setările după instalare. Poți apăsa și butonul `Configurare` pentru a rula comanda.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "PIN simplu 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Comenzi prin mesaje",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Activează comenzile cu prefix.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Numărul maxim de membri care intră în 10 secunde.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Blochează raidurile cu Captcha.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Vârsta minimă a contului",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Vârsta minimă a unui cont pentru a putea intra.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Protecție împotriva spamului, linkurilor, mențiunilor și selfboturilor.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Rapoarte",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Le permite membrilor serverului să raporteze echipei tale de moderare activitățile suspecte.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Rol de Tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Dă un rol membrilor care au tagul tău",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Blocarea mesajelor private",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Previne încercările de phishing sau înșelătorie prin blocarea mesajelor private",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Canal-capcană care sancționează membrii care scriu în el",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Bun venit {user.mention} pe **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Comenzi prin mesaje"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Vârsta minimă a contului"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Mesaj de bun venit"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Alte servere"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Blocarea mesajelor private"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Rapoarte"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Rol de Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "folosește comenzile prin mesaj (`?ban`, `?warn`…) pe lângă comenzile slash."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "trece serverul în mod anti-raid când sosesc prea multe conturi deodată."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "cei care sosesc dovedesc că sunt oameni înainte de a vedea serverul."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "ține departe conturile Discord prea recente, adesea create pentru un raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "un mesaj întâmpină fiecare nou-venit în canalul ales de tine."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "sancționează spamul de mesaje, mențiuni, linkuri și imagini."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "șterge invitațiile și trimiterile către alte servere."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "un canal-capcană: doar conturile automatizate scriu acolo și sunt sancționate."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "blochează mesajele private între membri, canalul preferat al înșelătoriilor."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "membrii raportează un mesaj sau un membru echipei tale."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "un rol dat membrilor care poartă tagul serverului."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Recomandat pentru toate serverele"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Recomandat: server public, se intră fără invitație"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Opțional"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Recomandat: server de {count} membri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Recomandat: server comunitar de 1 000 de membri sau mai mult"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "General"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Începem cu limba serverului și comenzile. Nimic nu este instalat înainte de rezumat: poți reveni oricând."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Sosiri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Prima barieră: cine intră, în ce ritm și ce văd cei care sosesc înainte de a avea acces la server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Protecție"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Ce supraveghează serverul zi de zi: spam, reclame pentru alte servere, conturi piratate, mesaje private."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderare"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Uneltele echipei tale: rapoartele membrilor, jurnalul a ceea ce face RaidProtect, roluri automate."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} membri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Server public"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Comunitar"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Alege protecțiile"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Canalul mesajului de bun venit"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Alege canalul"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "mereu activ, fără nimic de instalat. Nivelul de pericol se schimbă cu {command}, care pune și panoul pentru echipă."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Slowmode preventiv"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "rezervat premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Canal de loguri"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "creat la instalare: RaidProtect raportează acolo tot ce face."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "pasul {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Limba aleasă"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Mesajele publice ale RaidProtect (bun venit, captcha, loguri) urmează această limbă. Se aplică imediat."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Urmează limba serverului"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "De instalat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Continuă"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Următorul"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Vedere condensată"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Instalare"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect a pregătit protecțiile potrivite pentru acest server. Bifează sau debifează, apoi continuă: nimic nu este creat înainte de confirmarea ta."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Vedere ghidată"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "verificare"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Canalul {channel}, vizibil administratorilor și ție"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Rolul {role}, dat celor care sosesc până la verificare"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Neverificat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Canalul {channel}, unde cei care sosesc se verifică"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Un canal-capcană: cine scrie acolo este sancționat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Rolul {role}, dat membrilor care poartă tagul serverului"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} categorie(ii) și {count} canal(e) ascunse celor care sosesc neverificați"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Limba mesajelor: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Comenzi prin mesaje cu prefixul `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Anti-raid: mod anti-raid de la {count} sosiri în 10 secunde"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Vârsta minimă a contului: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Mesaj de bun venit în {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Antispam activat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: invitațiile către alte servere sunt șterse"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Mesaje private între membri blocate"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Rapoarte activate"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Rezumat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Iată ce va face RaidProtect pe acest server."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Creat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Modificat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Setat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Instalează"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Bravo!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Serverul tău este protejat. Pentru a merge mai departe, auditul de mai jos arată ce mai poate fi îmbunătățit."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Testează captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Personalizează bun venit"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Toate setările"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Securitatea serverului"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Scor global"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Bun"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**De îmbunătățit cu prioritate**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Autentificare în doi pași (2FA) pentru moderare"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Notificări implicite"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Vezi auditul complet"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Pe server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Cu ban pe server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Nu este pe server"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· cont principal"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Conturi legate de {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Cont principal"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Scoate din grup"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Înapoi"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Conturi în grup: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Leagă un membru"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Conturi legate pe acest server ({count} grupuri)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Gestionează"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Leagă conturi"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Invitațiile serverului"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Creează o invitație"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} invitații"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord nu acceptă mai mult de {max} invitații pe server: odată atins acest număr, nimeni nu mai poate crea altele."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistici"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Expirare**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} fără expirare"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** fără expirare · **{expiring}** cu expirare"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** expiră în următoarele 24 de ore"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Utilizări**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} deja folosite"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** utilizări în total · **{unused}** niciodată folosite"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Cele mai folosite**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** utilizări · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** utilizări · URL personalizat"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Cei mai activi creatori** · după persoanele invitate"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Cei mai activi creatori** · după invitațiile create"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** persoane invitate ({count} invitații)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** invitații ({uses} persoane invitate)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "După persoanele invitate"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "După invitații"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Creări în {days} zile** · {count} invitații"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "De la {from} la {to} · vârf pe {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Invitații active și șterse: jurnalul de audit Discord acoperă întreaga perioadă."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "pus în timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbanat"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam de mențiuni"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "avertizat"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} până {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Fă public"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sancțiuni"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "utilizator"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Membru al serverului"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Aplică filtre"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sancțiuni"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Activă"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Avertisment"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sancțiunea `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Modifică"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Șterge"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Utilizator:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderator:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Info membru"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Mesaj șters"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} a șters un mesaj de la {target} în {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Trimis"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Vezi contextul"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Mesaj modificat"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} și-a modificat mesajul în {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Înainte"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "După"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Vezi mesajul"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rol adăugat"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} i-a dat {related} lui {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Reclamă repetată pe canalul general"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Insulte la adresa altui membru"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Evenimente"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Intrați pe serverul meu, oferim Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turneul începe la ~~20:00~~ **__21:00__**, să fiți acolo!"
   }
 }

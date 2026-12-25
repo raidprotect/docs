@@ -2,6 +2,7 @@
 title: "RaidProtect 언어 바꾸기"
 sidebar_label: 언어
 description: "서버의 RaidProtect 언어를 30개 중에서 바꾸거나, 서버 언어를 자동으로 따르게 하세요."
+keywords: ["번역", "영어", "프랑스어", "언어 변경", "한글 설정"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Präfix-Befehle auf Discord: ?ban, ?mute und mehr"
 sidebar_label: Nachrichtenbefehle
 description: "Tippen Sie ?ban oder ?mute in einen Discord-Kanal: Aktivieren Sie die Präfix-Befehle von RaidProtect, wählen Sie das Präfix und legen Sie Berechtigungen fest."
+keywords: ["Ausrufezeichen", "ohne Slash", "alte Befehle", "Präfix", "Textbefehle"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

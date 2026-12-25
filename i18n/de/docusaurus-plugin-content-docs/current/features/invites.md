@@ -2,7 +2,10 @@
 title: "Discord-Einladungen: Tracking, Limit und Aufräumen"
 sidebar_label: Einladungen
 description: "Sehen Sie, wer auf Ihrem Discord-Server einlädt, erstellen Sie maßgeschneiderte Einladungen und bleiben Sie mit dem Befehl /invites unter dem Limit von 1.000."
+keywords: ["wer hat eingeladen", "Einladungslinks", "Invite Tracker", "Einladungsersteller", "Einladungen zählen", "Invites löschen"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Ein Discord-Server kann nicht mehr als **1.000 Einladungen** haben: Ist diese Zahl erreicht, kann niemand mehr welche erstellen, weder Ihre Mitglieder noch Ihre Partner. Der Befehl `/invites` von RaidProtect zeigt Ihnen, wo Ihr Server steht, wer die Einladungen erstellt und welche wirklich genutzt werden. Er erstellt auch Einladungen mit Einstellungen, die Discord in seiner Oberfläche nicht anbietet.
 
@@ -20,6 +23,8 @@ Nur Sie sehen die Antwort, und niemand wird darin erwähnt. Auch RaidProtect bra
 ## <BotIcon name="Activity" />Statistiken der Einladungen {#stats}
 
 Das Panel „**Einladungen des Servers**“ zeigt die Anzahl der Einladungen des Servers von 1.000 an. Nähert sich der Server dem Limit oder hat er es erreicht, weist ein Hinweis darauf hin und erinnert daran, unnötige Einladungen unter Servereinstellungen > Einladungen zu löschen.
+
+<Settings start="invites" />
 
 Darunter schlüsselt der Abschnitt „**Statistiken**“ auf:
 

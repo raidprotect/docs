@@ -2,6 +2,7 @@
 title: "Discord 서버 백업과 복원"
 sidebar_label: 백업
 description: "Discord 서버의 채널, 역할, 권한을 백업하고 레이드나 실수 뒤에 클릭 몇 번으로 되돌려요."
+keywords: ["백업", "서버 복구", "삭제된 채널 복구", "채널 삭제됨", "누크", "서버 테러", "관리자 배신", "서버 복사", "되돌리기"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

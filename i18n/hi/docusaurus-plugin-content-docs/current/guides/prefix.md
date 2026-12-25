@@ -2,6 +2,7 @@
 title: "Discord पर प्रीफ़िक्स कमांड"
 sidebar_label: मैसेज कमांड
 description: "Discord चैनल में ?ban या ?mute लिखें: RaidProtect की प्रीफ़िक्स कमांड चालू करें, प्रीफ़िक्स चुनें और परमिशन सेट करें।"
+keywords: ["विस्मयादिबोधक चिह्न", "बिना slash", "पुरानी commands", "prefix"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

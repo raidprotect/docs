@@ -2,6 +2,7 @@
 title: "锁定 Discord 频道：/lock 与 /unlock 命令"
 sidebar_label: 频道锁定
 description: "用 /lock 锁定 Discord 频道或整个分类，成员无法发言，可限时锁定，也可到 /unlock 为止。"
+keywords: ["禁止发言", "锁定频道", "关闭频道", "lock", "unlock", "锁频道"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

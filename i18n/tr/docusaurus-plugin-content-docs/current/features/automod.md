@@ -2,6 +2,7 @@
 title: "Discord AutoMod: bağlantı, kelime ve görsel filtresi"
 sidebar_label: Automod
 description: "Sunucunuzdaki dolandırıcılık bağlantılarını, yasaklı kelimeleri, davetleri ve sahte görselleri RaidProtect üzerinden ayarladığınız AutoMod ile engelleyin."
+keywords: ["küfür engel", "argo", "yasaklı kelime", "hakaret", "filtre", "kelime engelleme", "link engel", "reklam engel", "davet engelleme"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

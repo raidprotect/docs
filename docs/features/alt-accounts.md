@@ -2,6 +2,7 @@
 title: "Doubles comptes Discord : repérer et sanctionner"
 sidebar_label: Doubles comptes
 description: "Repérez les doubles comptes sur votre serveur Discord, liez-les avec /alt et empêchez un membre banni de revenir avec un second compte."
+keywords: ["multi-compte", "second compte", "autre compte", "compte secondaire", "contourner un ban", "banni revient", "évasion de ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Une sanction ne s'étend **jamais** aux comptes qui modèrent le serveur (admini
 ## <BotIcon name="Invite" />Lier des comptes avec /alt {#alt}
 
 <Command name="/alt [membre] [autre]" />
+
+<Settings start="alt:panel" />
 
 - **Sans option**, la commande affiche la liste des groupes de comptes liés du serveur. Le bouton “**Lier des comptes**” y lie deux membres du serveur, ou deux comptes absents par leurs identifiants.
 - **Avec `[membre]`**, elle affiche le groupe de ce compte, ou ce compte seul s'il n'est lié à aucun autre. Chaque compte y apparaît avec son état (banni du serveur, sur le serveur, pas sur le serveur, en quarantaine), le compte principal en tête.

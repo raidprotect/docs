@@ -2,6 +2,7 @@
 title: "Laporkan pesan atau akun ke Discord"
 sidebar_label: Laporkan pelanggaran ke Discord
 description: "Laporkan pesan atau akun ke Discord: pelanggaran apa yang dilaporkan, bukti yang dikumpulkan, cara mengisi formulir, dan balasan yang bisa diharapkan."
+keywords: ["lapor ke Discord", "hubungi Discord", "Trust and Safety", "pelecehan", "ancaman"]
 ---
 
 Ada pengguna yang melecehkan anggota kamu, menyebarkan konten ilegal, atau memposting informasi pribadi? Mem-ban-nya melindungi server kamu, tetapi akunnya tetap aktif di tempat lain. Laporkan ke tim **Trust & Safety** Discord: jika pelanggarannya terbukti, dia bisa mendapat peringatan, bahkan akunnya dihapus.

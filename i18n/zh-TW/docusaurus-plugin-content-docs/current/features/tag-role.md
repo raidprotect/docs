@@ -2,6 +2,7 @@
 title: "Discord 標籤角色：獎勵佩戴伺服器標籤的成員"
 sidebar_label: 標籤角色
 description: "自動給佩戴伺服器標籤的成員一個角色，長期佩戴者還能獲得更多角色。"
+keywords: ["伺服器標籤", "伺服器徽章", "掛標籤", "標籤身分組", "獎勵"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord Kanal sperren: /lock und /unlock"
 sidebar_label: Kanalsperre
 description: "Sperren Sie einen Discord-Kanal oder eine ganze Kategorie mit /lock: Niemand kann mehr schreiben, so lange Sie wollen oder bis /unlock."
+keywords: ["Schreiben verbieten", "Kanal sperren", "Kanal schließen", "lock", "unlock", "nur lesen"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

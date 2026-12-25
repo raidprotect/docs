@@ -2,6 +2,7 @@
 title: "Discord-server back-up maken en herstellen"
 sidebar_label: Back-ups
 description: "Maak een back-up van je Discord-server, herstel hem na een raid en draai de wijzigingen van een lid in een paar klikken terug."
+keywords: ["backup", "server herstellen", "verwijderd kanaal terughalen", "verwijderde kanalen", "nuke", "server vernield", "kwaadwillende mod", "server kopiëren", "ongedaan maken"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

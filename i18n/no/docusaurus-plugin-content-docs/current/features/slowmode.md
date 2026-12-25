@@ -2,6 +2,7 @@
 title: "Automatisk slowmode på Discord: bremse en kanal"
 sidebar_label: Forebyggende slowmode
 description: "Forebyggende slowmode stiller inn sakte modus i Discord-kanalene dine av seg selv: den øker når meldingene kommer for raskt, og går ned igjen når det roer seg."
+keywords: ["slowmode", "sakte modus", "bremse chatten", "for mange meldinger", "chatten går fort"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

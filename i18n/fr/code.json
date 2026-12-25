@@ -1684,21 +1684,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Envoyer"
   },
-  "mockup.sanctions.title": {
-    "message": "Sanction"
-  },
-  "mockup.sanctions.user": {
-    "message": "Utilisateur :"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout il y a 2 heures jusqu'à demain 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Publicité répétée dans #général"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Modérateur :"
-  },
   "mockup.settingsMenus.back": {
     "message": "Retour"
   },

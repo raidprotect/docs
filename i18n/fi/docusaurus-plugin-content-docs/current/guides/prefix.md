@@ -2,6 +2,7 @@
 title: "Etuliitekomennot Discordissa"
 sidebar_label: Viestikomennot
 description: "Kirjoita ?ban tai ?mute Discord-kanavalle: ota RaidProtectin etuliitekomennot käyttöön, valitse etuliite ja määritä oikeudet."
+keywords: ["huutomerkki", "ilman kauttaviivaa", "vanhat komennot", "etuliite", "tekstikomennot"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

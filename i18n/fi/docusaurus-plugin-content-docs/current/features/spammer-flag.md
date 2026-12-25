@@ -2,6 +2,7 @@
 title: "Discordin spämmitilit: estä ne heti liittyessä"
 sidebar_label: Discordin merkitsemät tilit
 description: "Aseta karanteeniin, poista tai anna porttikielto tileille, jotka Discord merkitsee spämmääjiksi, heti kun ne liittyvät Discord-palvelimellesi."
+keywords: ["epäilyttävä tili", "spämmääjä", "spämmimerkintä", "merkitty tili", "spämmitili"]
 ---
 
 Discord merkitsee joitakin tilejä spämmääjiksi, mutta antaa niiden silti liittyä palvelimille. **Discordin merkitsemät tilit** -toiminnolla RaidProtect antaa näille tileille rangaistuksen: kun ne liittyvät ja heti kun palvelimella jo oleva jäsen merkitään.

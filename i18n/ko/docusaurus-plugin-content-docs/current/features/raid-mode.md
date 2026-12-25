@@ -2,6 +2,7 @@
 title: "Discord 레이드 방어 봇: 서버 보호"
 sidebar_label: 레이드 방어
 description: "RaidProtect의 레이드 방어는 서버로 몰려오는 계정을 감지해 자동으로 막아요. 설정, 명령어, 자주 묻는 질문."
+keywords: ["공격", "레이드", "대량 입장", "서버 테러", "테러 방지"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

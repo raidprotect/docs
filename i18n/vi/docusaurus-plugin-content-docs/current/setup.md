@@ -2,6 +2,7 @@
 title: "Cài đặt bot RaidProtect cho máy chủ Discord"
 sidebar_label: Cài đặt
 description: "Cài RaidProtect cho máy chủ Discord trong vài phút: trình hướng dẫn /setup bật các biện pháp bảo vệ khuyến nghị, /settings chỉnh phần còn lại."
+keywords: ["cài đặt bot", "mời bot", "thêm bot", "cấu hình", "bắt đầu", "hướng dẫn sử dụng"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ Trình hướng dẫn dẫn bạn đi qua từng phần. Không có gì được
 
 ### Làm theo trình hướng dẫn {#recommended}
 
-{/* <Settings start="setup" /> : lỗi thời từ bản 3.6.0 (hiển thị danh sách mô-đun cũ, đã được trình hướng dẫn thay thế) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Dùng lệnh `/setup`. Nếu RaidProtect thiếu quyền, hoặc nếu có vai trò nằm trên vai trò của nó, trình hướng dẫn sẽ báo. Khi nút “**Kiểm tra lại**” xuất hiện, hãy sửa rồi nhấp vào nút đó.
 2. Duyệt qua các phần **Chung**, **Thành viên mới**, **Bảo vệ** và **Kiểm duyệt** bằng “**Tiếp theo**”. Trong mỗi phần, đánh dấu các biện pháp bảo vệ bạn muốn. Để xem tất cả trên một màn hình, nhấp “**Xem rút gọn**”.

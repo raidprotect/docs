@@ -2,6 +2,7 @@
 title: "Audit de securitate Discord: verifică-ți serverul"
 sidebar_label: Audit de securitate
 description: "Verifică securitatea serverului tău Discord cu /audit: un scor din 100, lista breșelor și un buton care le remediază pe cele mai multe."
+keywords: ["server securizat", "verificare securitate", "permisiuni periculoase", "vulnerabilități", "diagnostic"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

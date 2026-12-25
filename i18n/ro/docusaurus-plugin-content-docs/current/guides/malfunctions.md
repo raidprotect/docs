@@ -2,6 +2,7 @@
 title: "RaidProtect nu funcționează: ce faci?"
 sidebar_label: Probleme de funcționare
 description: "Eroare la comandă, anti-spam care nu reacționează, captcha ocolit: soluții pentru cele mai frecvente probleme RaidProtect pe Discord."
+keywords: ["nu răspunde", "nu merge", "nu mai funcționează", "bug", "offline", "problemă", "permisiune lipsă"]
 ---
 
 RaidProtect afișează o eroare, nu sancționează un spammer sau lasă membri să intre fără captcha? Această pagină adună cele mai frecvente probleme de pe un server Discord și cum le rezolvi.

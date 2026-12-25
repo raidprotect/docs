@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Αποστολή"
   },
-  "mockup.sanctions.title": {
-    "message": "Κύρωση"
-  },
-  "mockup.sanctions.user": {
-    "message": "Χρήστης:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Χρονικό όριο πριν από 2 ώρες έως αύριο 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Επαναλαμβανόμενη διαφήμιση στο #γενικά"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Συντονιστής:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Πίσω"
   },
@@ -6123,20 +6108,8 @@
     "message": "Αποθήκευση",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Ενεργοποιήστε ή επανεγκαταστήστε τις λειτουργίες που θέλετε με το μενού επιλογής. Το bot θα σας στείλει έπειτα μια σύνοψη των λειτουργιών που ενεργοποιήθηκαν και των αλλαγών που θα κάνει στον διακομιστή. (Χρησιμοποιήστε το `/settings` για να απενεργοποιήσετε μια λειτουργία)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Επιλέξτε τις μονάδες προς εγκατάσταση",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Ενεργοποίηση",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Σύνοψη των επιλεγμένων λειτουργιών και ρυθμίσεων:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Αναφορές",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Κανάλι HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "Το RaidProtect αρχικοποιήθηκε!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Η εντολή `/settings` σας επιτρέπει να διαχειρίζεστε τις ρυθμίσεις σας μετά την εγκατάσταση. Μπορείτε επίσης να πατήσετε το κουμπί `Διαμόρφωση` για να εκτελέσετε την εντολή.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Απλό PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Εντολές με μήνυμα",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Ενεργοποίηση των εντολών με πρόθεμα.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Μέγιστος αριθμός μελών που μπαίνουν μέσα σε 10 δευτερόλεπτα.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Αποκλεισμός των raids με το Captcha.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Ελάχιστη ηλικία λογαριασμού",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Ελάχιστη ηλικία λογαριασμού για να μπορεί να εισέλθει.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Προστασία από spam, συνδέσμους, αναφορές και selfbots.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Αναφορές",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Επιτρέψτε στα μέλη να αναφέρουν ύποπτη δραστηριότητα στην ομάδα συντονισμού.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Ρόλος ετικέτας",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Δώστε έναν ρόλο στα μέλη που έχουν την ετικέτα σας",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Κλείδωμα ιδιωτικών μηνυμάτων",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Κλείστε τα ιδιωτικά μηνύματα για να αποτρέψετε απάτες",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Κανάλι-παγίδα που τιμωρεί τα μέλη που γράφουν σε αυτό",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Τρία φίλτρα που εφαρμόζει το ίδιο το Discord, πριν από την αποστολή του μηνύματος, ρυθμισμένα από το RaidProtect. Το Discord κρατά μόνο ένα από το καθένα ανά διακομιστή."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Εντολές με μήνυμα"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Ελάχιστη ηλικία λογαριασμού"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Μήνυμα υποδοχής"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Άλλοι διακομιστές"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Κλείδωμα ιδιωτικών μηνυμάτων"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Αναφορές"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Ρόλος ετικέτας"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "χρήση εντολών με μηνύματα (`?ban`, `?warn`…) εκτός από τις εντολές slash."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "θέτει τον διακομιστή σε λειτουργία raid όταν φτάνουν πολλοί λογαριασμοί ταυτόχρονα."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "τα νέα μέλη αποδεικνύουν ότι είναι άνθρωποι πριν δουν τον διακομιστή."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "κρατά μακριά τους πολύ πρόσφατους λογαριασμούς Discord, που συχνά δημιουργούνται για raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "ένα μήνυμα καλωσορίζει κάθε νέο μέλος στο κανάλι της επιλογής σας."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "τιμωρεί το spam μηνυμάτων, επισημάνσεων, συνδέσμων και εικόνων."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "διαγράφει τις προσκλήσεις και τις αναφορές σε άλλους διακομιστές."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "ένα κανάλι παγίδα: μόνο αυτοματοποιημένοι λογαριασμοί γράφουν εκεί και τιμωρούνται."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "κλείνει τα ιδιωτικά μηνύματα μεταξύ μελών, το αγαπημένο κανάλι των απατών."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "τα μέλη επισημαίνουν ένα μήνυμα ή ένα μέλος στην ομάδα σας."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "ένας ρόλος που δίνεται στα μέλη που φέρουν την ετικέτα του διακομιστή."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Συνιστάται για όλους τους διακομιστές"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Συνιστάται: δημόσιος διακομιστής, η είσοδος γίνεται χωρίς πρόσκληση"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Προαιρετικό"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Συνιστάται: διακομιστής με {count} μέλη"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Συνιστάται: διακομιστής κοινότητας με 1.000 μέλη και άνω"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Γενικά"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Ξεκινάμε με τη γλώσσα του διακομιστή και τις εντολές. Τίποτα δεν εγκαθίσταται πριν τη σύνοψη: μπορείτε να γυρίσετε πίσω ανά πάσα στιγμή."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Αφίξεις"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Η πρώτη γραμμή άμυνας: ποιος μπαίνει, με ποιον ρυθμό, και τι βλέπουν τα νέα μέλη πριν αποκτήσουν πρόσβαση στον διακομιστή."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Προστασία"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Ό,τι επιτηρεί καθημερινά τον διακομιστή: spam, διαφημίσεις άλλων διακομιστών, παραβιασμένοι λογαριασμοί, ιδιωτικά μηνύματα."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Συντονισμός"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Τα εργαλεία της ομάδας σας: επισημάνσεις των μελών, ημερολόγιο των ενεργειών του RaidProtect, αυτόματοι ρόλοι."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} μέλη"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Δημόσιος διακομιστής"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Κοινότητα"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Επιλέξτε τις προστασίες"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Κανάλι μηνύματος καλωσορίσματος"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Επιλέξτε το κανάλι"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "πάντα ενεργό, χωρίς εγκατάσταση. Το επίπεδο κινδύνου αλλάζει με το {command}, που τοποθετεί και τον πίνακα για την ομάδα."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Προληπτική αργή λειτουργία"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "διαθέσιμο μόνο στα premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Κανάλι καταγραφών"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "δημιουργείται κατά την εγκατάσταση: το RaidProtect αναφέρει εκεί ό,τι κάνει."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "βήμα {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Επιλεγμένη γλώσσα"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Τα δημόσια μηνύματα του RaidProtect (καλωσόρισμα, captcha, καταγραφές) ακολουθούν αυτή τη γλώσσα. Εφαρμόζεται αμέσως."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Ακολούθηση της γλώσσας του διακομιστή"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Προς εγκατάσταση"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Συνέχεια"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Επόμενο"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Συμπαγής προβολή"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Εγκατάσταση"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "Το RaidProtect ετοίμασε τις προστασίες που ταιριάζουν σε αυτόν τον διακομιστή. Επιλέξτε ή αποεπιλέξτε και συνεχίστε: τίποτα δεν δημιουργείται πριν την επιβεβαίωσή σας."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Καθοδηγούμενη προβολή"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "επαλήθευση"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Κανάλι {channel}, ορατό στους διαχειριστές και σε εσάς"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Ρόλος {role}, που δίνεται στα νέα μέλη μέχρι την επαλήθευσή τους"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Μη επαληθευμένος"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Κανάλι {channel}, όπου τα νέα μέλη επαληθεύονται"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Ένα κανάλι παγίδα: όποιος γράψει εκεί τιμωρείται"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Ρόλος {role}, που δίνεται στα μέλη που φέρουν την ετικέτα του διακομιστή"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Ετικέτα"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} κατηγορία(ες) και {count} κανάλι(α) κρυμμένα από τα μη επαληθευμένα νέα μέλη"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Γλώσσα των μηνυμάτων: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Εντολές με μηνύματα με το πρόθεμα `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: λειτουργία raid από {count} αφίξεις σε 10 δευτερόλεπτα"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Ελάχιστη ηλικία λογαριασμού: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Μήνυμα καλωσορίσματος στο {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-spam ενεργοποιημένο"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: οι προσκλήσεις προς άλλους διακομιστές διαγράφονται"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Ιδιωτικά μηνύματα μεταξύ μελών κλειστά"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Επισημάνσεις ενεργοποιημένες"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Σύνοψη"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Αυτά θα κάνει το RaidProtect σε αυτόν τον διακομιστή."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Δημιουργήθηκε"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Τροποποιήθηκε"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Ρυθμίστηκε"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Εγκατάσταση"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Τέλεια!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Ο διακομιστής σας προστατεύεται. Για να προχωρήσετε παραπέρα, ο παρακάτω έλεγχος επισημαίνει τι μπορεί ακόμη να βελτιωθεί."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Δοκιμή του captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Προσαρμογή του καλωσορίσματος"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Όλες οι ρυθμίσεις"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Ασφάλεια διακομιστή"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Συνολική βαθμολογία"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Καλή"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Προς βελτίωση κατά προτεραιότητα**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Έλεγχος ταυτότητας δύο παραγόντων (2FA) για τον συντονισμό"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Προεπιλεγμένες ειδοποιήσεις"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Δείτε ολόκληρο τον έλεγχο"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Στον διακομιστή"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Αποκλεισμένος από τον διακομιστή"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Εκτός διακομιστή"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· κύριος λογαριασμός"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Λογαριασμοί συνδεδεμένοι με τον/την {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Κύριος λογαριασμός"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Αφαίρεση από την ομάδα"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Πίσω"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Λογαριασμοί της ομάδας: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Σύνδεση μέλους"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Συνδεδεμένοι λογαριασμοί σε αυτόν τον διακομιστή ({count} ομάδες)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Διαχείριση"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Σύνδεση λογαριασμών"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Προσκλήσεις του διακομιστή"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Δημιουργία πρόσκλησης"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} προσκλήσεις"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Το Discord δεν δέχεται περισσότερες από {max} προσκλήσεις ανά διακομιστή: μόλις συμπληρωθεί αυτός ο αριθμός, κανείς δεν μπορεί να δημιουργήσει άλλες."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Στατιστικά"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Λήξη**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} χωρίς λήξη"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** χωρίς λήξη · **{expiring}** με λήξη"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** λήγουν εντός 24 ωρών"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Χρήσεις**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} έχουν ήδη χρησιμοποιηθεί"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** χρήσεις συνολικά · **{unused}** δεν χρησιμοποιήθηκαν ποτέ"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Οι πιο χρησιμοποιημένες**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** χρήσεις · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** χρήσεις · προσαρμοσμένο URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Κορυφαίοι δημιουργοί** · ανά άτομα που προσκλήθηκαν"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Κορυφαίοι δημιουργοί** · ανά προσκλήσεις που δημιουργήθηκαν"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** άτομα που προσκλήθηκαν ({count} προσκλήσεις)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** προσκλήσεις ({uses} άτομα που προσκλήθηκαν)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Ανά άτομα που προσκλήθηκαν"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Ανά προσκλήσεις"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Δημιουργίες σε {days} ημέρες** · {count} προσκλήσεις"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Από {from} έως {to} · κορύφωση στις {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Ενεργές και διαγραμμένες προσκλήσεις: το αρχείο καταγραφής ελέγχου του Discord καλύπτει όλη την περίοδο."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "έλαβε χρονικό όριο"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "έλαβε softban"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam αναφορών"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "έλαβε προειδοποίηση"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} έως {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Δημοσιοποίηση"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Κυρώσεις"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "χρήστης"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Μέλος του διακομιστή"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Εφαρμογή φίλτρων"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Κυρώσεις"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Ενεργή"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Χρονικό όριο"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Προειδοποίηση"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Κύρωση `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Επεξεργασία"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Διαγραφή"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Χρήστης:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Συντονιστής:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Πληροφορίες μέλους"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Μήνυμα διαγράφηκε"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "Ο/Η {actor} διέγραψε ένα μήνυμα του/της {target} στο {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Εστάλη"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Προβολή πλαισίου"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Μήνυμα τροποποιήθηκε"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "Ο/Η {target} τροποποίησε το μήνυμά του/της στο {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Πριν"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Μετά"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Προβολή μηνύματος"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Ρόλος προστέθηκε"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "Ο/Η {actor} έδωσε τον ρόλο {related} στον/στην {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Επαναλαμβανόμενη διαφήμιση στο γενικό κανάλι"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Προσβολές προς άλλο μέλος"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Εκδηλώσεις"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Μπείτε στον διακομιστή μου, χαρίζουμε Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Το τουρνουά ξεκινά στις ~~20:00~~ **__21:00__**, να είστε εκεί!"
   }
 }

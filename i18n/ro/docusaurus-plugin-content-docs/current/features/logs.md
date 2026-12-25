@@ -2,9 +2,14 @@
 title: "Loguri Discord: urmărește tot ce se întâmplă"
 sidebar_label: Logurile serverului
 description: "Află cine a șters un mesaj, a creat un canal sau a schimbat un rol pe serverul tău Discord: logurile RaidProtect notează fiecare acțiune și autorul ei."
+keywords: ["istoric mesaje", "mesaj șters", "mesaj editat", "jurnal", "cine a șters", "monitorizare", "canal vocal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 Un mesaj a dispărut, un canal și-a schimbat numele, un membru și-a pierdut rolul: cine a făcut asta? **Logurile serverului** RaidProtect păstrează urma a ceea ce se întâmplă pe serverul tău Discord: cine a creat un canal, a schimbat un rol, a șters un mesaj sau a deconectat un membru dintr-un canal vocal. Fiecare log începe cu autorul lui („@moderator a creat canalul #general.”) și arată starea dinainte și de după a unei modificări.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Alege formatul din „**Formatul logurilor**”, în partea de sus a ecranului l
 | **Implicit** | Ora, pictograma, mențiunile cu numele lor, apoi detaliile. |
 | **Încadrat** | Un chenar colorat pentru fiecare log, cu titlul și detaliile. |
 | **Compact** <PremiumTag /> | Un rând pe log: ora, pictograma și mențiunile. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 Un server care pierde Premium revine la formatul Implicit. Alegerea lui se păstrează pentru când revine.
 

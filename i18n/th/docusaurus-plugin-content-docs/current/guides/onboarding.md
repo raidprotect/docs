@@ -2,6 +2,7 @@
 title: "Onboarding และ Captcha ของ Discord: ตั้งให้ทำงานร่วมกัน"
 sidebar_label: Onboarding และ Captcha
 description: "ช่องยืนยันมองไม่เห็นสำหรับสมาชิกใหม่ใช่ไหม ตั้งค่า Onboarding ของ Discord เพื่อให้สมาชิกใหม่ทำ Captcha ได้"
+keywords: ["หน้าต้อนรับดิส", "คำถามต้อนรับ", "ห้องเริ่มต้น", "onboarding"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

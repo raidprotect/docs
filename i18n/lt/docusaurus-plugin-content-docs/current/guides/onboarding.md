@@ -2,6 +2,7 @@
 title: "Discord onboarding ir captcha: kad veiktų kartu"
 sidebar_label: Onboarding ir Captcha
 description: "Patikros kanalas naujiems nariams nematomas? Sutvarkykite Discord onboarding, kad jie galėtų išspręsti captcha."
+keywords: ["onboarding", "klausimai prisijungiant", "numatytieji kanalai", "naujokų pasitikimas"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

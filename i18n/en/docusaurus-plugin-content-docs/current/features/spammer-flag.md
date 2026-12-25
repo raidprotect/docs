@@ -2,6 +2,7 @@
 title: "Discord spammer accounts: block them when they join"
 sidebar_label: Accounts flagged by Discord
 description: "Quarantine, kick or ban the accounts Discord flags as spammers as soon as they join your Discord server."
+keywords: ["suspicious account", "spammer", "likely spammer", "flagged account", "spam flag"]
 ---
 
 Discord flags some accounts as spammers, but it still lets them join servers. With the **Accounts flagged by Discord** feature, RaidProtect sanctions these accounts: when they arrive, and as soon as a member already there gets flagged.

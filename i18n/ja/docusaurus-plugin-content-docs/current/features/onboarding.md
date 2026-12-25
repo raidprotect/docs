@@ -2,6 +2,7 @@
 title: "Discord のウェルカムメッセージと自動ロール"
 sidebar_label: 参加とウェルカム
 description: "新メンバーにウェルカムメッセージとカードを送り、ロールを自動付与。作成直後のアカウントも防げます。"
+keywords: ["ようこそメッセージ", "入室通知", "退出メッセージ", "自動ロール付与", "autorole", "アカウント作成日", "新規アカウント", "プロフィール画像"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

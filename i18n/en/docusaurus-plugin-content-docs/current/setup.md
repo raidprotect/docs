@@ -2,6 +2,7 @@
 title: "Install the RaidProtect Discord bot on your server"
 sidebar_label: Installation
 description: "Install RaidProtect on your Discord server in minutes: the /setup wizard turns on the recommended protections, /settings adjusts the rest."
+keywords: ["setup", "install", "invite the bot", "add the bot", "configure", "get started", "first time"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ The wizard guides you section by section. Nothing is created or changed before t
 
 ### Follow the wizard {#recommended}
 
-{/* <Settings start="setup" /> : obsolete since 3.6.0 (shows the old module list, replaced by the wizard) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />Run the `/setup` command. If RaidProtect is missing permissions, or if roles are placed above its own, the wizard tells you. When a "**Check again**" button appears, fix the issue then click it.
 2. Go through the **General**, **Arrivals**, **Protection** and **Moderation** sections with "**Next**". In each one, check the protections you want. To see everything on a single screen, click "**Condensed view**".

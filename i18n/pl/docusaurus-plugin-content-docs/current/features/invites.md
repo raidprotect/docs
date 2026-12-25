@@ -2,7 +2,10 @@
 title: "Zaproszenia Discord: śledzenie, limit i porządki"
 sidebar_label: Zaproszenia
 description: "Zobacz, kto zaprasza na Twój serwer Discord, twórz zaproszenia na miarę i nie przekraczaj limitu 1000 dzięki komendzie /invites."
+keywords: ["kto zaprosił", "linki zaproszeń", "autor zaproszenia", "licznik zaproszeń"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Serwer Discord nie może mieć więcej niż **1000 zaproszeń**: po osiągnięciu tej liczby nikt nie może tworzyć nowych, ani Twoi członkowie, ani partnerzy. Komenda `/invites` RaidProtect pokazuje, jak wygląda Twój serwer, kto tworzy zaproszenia i które naprawdę się przydają. Tworzy też zaproszenia z ustawieniami, których Discord nie oferuje w swoim interfejsie.
 
@@ -20,6 +23,8 @@ Odpowiedź widzisz tylko Ty i nikt w niej nie jest wzmiankowany. RaidProtect te�
 ## <BotIcon name="Activity" />Statystyki zaproszeń {#stats}
 
 Panel „**Zaproszenia serwera**” pokazuje liczbę zaproszeń serwera na tle limitu 1000. Gdy serwer zbliża się do limitu lub go osiągnął, wyświetla się ramka z ostrzeżeniem, która przypomina o usunięciu zbędnych zaproszeń w Ustawieniach serwera > Zaproszenia.
+
+<Settings start="invites" />
 
 Poniżej sekcja „**Statystyki**” podaje szczegóły:
 

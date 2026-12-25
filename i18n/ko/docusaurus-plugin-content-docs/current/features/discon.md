@@ -2,6 +2,7 @@
 title: "Discord 레이드 대응: DISCON 경보 수준"
 sidebar_label: DISCON
 description: "클릭 한 번으로 Discord 서버의 위험 수준을 조절하세요. DISCON 5단계가 레이드 중 보호를 단계적으로 강화해요."
+keywords: ["경계 단계", "비상", "서버 공격", "비상 모드", "위험"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

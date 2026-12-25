@@ -2,6 +2,7 @@
 title: "Slå på fellesskap på en Discord-server"
 sidebar_label: Slå på fellesskap
 description: "Slå på fellesskap på Discord-serveren din i fire trinn, for å låse opp stengte DM og blokkering av invitasjoner i RaidProtect."
+keywords: ["fellesskapsserver", "aktivere fellesskap", "community-server", "fellesskapsfunksjoner"]
 ---
 
 Fellesskap er en modus i Discord som låser opp flere sikkerhetsinnstillinger på serveren din. Noen av RaidProtects beskyttelser bygger på den. Denne veiledningen viser deg hvordan du slår den på.

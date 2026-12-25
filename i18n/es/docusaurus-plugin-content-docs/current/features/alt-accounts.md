@@ -2,6 +2,7 @@
 title: "Cuentas duplicadas en Discord: detectar y sancionar"
 sidebar_label: Cuentas duplicadas
 description: "Detecta las cuentas duplicadas en tu servidor de Discord, vincúlalas con /alt e impide que un miembro baneado vuelva con otra cuenta."
+keywords: ["multicuenta", "segunda cuenta", "otra cuenta", "cuenta secundaria", "saltarse un ban", "baneado vuelve", "evasión de ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Una sanción **nunca** se extiende a las cuentas que moderan el servidor (admini
 ## <BotIcon name="Invite" />Vincular cuentas con /alt {#alt}
 
 <Command name="/alt [miembro] [otra]" />
+
+<Settings start="alt:panel" />
 
 - **Sin opciones**, el comando muestra la lista de grupos de cuentas vinculadas del servidor. El botón “**Vincular dos cuentas**” vincula a dos miembros del servidor, o a dos cuentas ausentes mediante sus ID.
 - **Con `[miembro]`**, muestra el grupo de esa cuenta, o solo esa cuenta si no está vinculada a ninguna otra. Cada cuenta aparece con su estado (baneada del servidor, en el servidor, no está en el servidor, en cuarentena), con la cuenta principal primero.

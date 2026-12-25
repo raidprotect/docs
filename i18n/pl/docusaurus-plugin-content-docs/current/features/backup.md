@@ -2,6 +2,7 @@
 title: "Kopia zapasowa serwera Discord: tworzenie i przywracanie"
 sidebar_label: Kopie zapasowe
 description: "Zapisz swój serwer Discord z RaidProtect (kanały, role, uprawnienia, ustawienia, emoji), przywróć go po raidzie i cofnij zmiany jednego członka kilkoma kliknięciami."
+keywords: ["backup", "przywrócić serwer", "odzyskać usunięty kanał", "usunięte kanały", "nuke", "zniszczony serwer", "zły moderator", "kopia serwera", "cofnąć zmiany"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

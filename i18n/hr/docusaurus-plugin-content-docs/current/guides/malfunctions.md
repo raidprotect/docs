@@ -2,6 +2,7 @@
 title: "RaidProtect ne radi: što učiniti?"
 sidebar_label: Kvarovi
 description: "Pogreška naredbe, antispam ne reagira, captcha zaobiđena: rješenja za najčešće probleme RaidProtecta na Discordu."
+keywords: ["ne odgovara", "ne radi", "prestao raditi", "bug", "offline", "problem", "nedostaje dozvola"]
 ---
 
 RaidProtect prikazuje pogrešku, ne sankcionira spamera ili pušta članove bez captche? Ova stranica okuplja najčešće probleme na Discord poslužitelju i način njihova rješavanja.

@@ -2,6 +2,7 @@
 title: "Έλεγχος ασφαλείας Discord: ελέγξτε τον διακομιστή σας"
 sidebar_label: Έλεγχος ασφαλείας
 description: "Ελέγξτε την ασφάλεια του διακομιστή Discord σας με το /audit: βαθμολογία στα 100, λίστα με τα κενά ασφαλείας και κουμπί για να διορθώσετε τα περισσότερα."
+keywords: ["ασφαλής server", "έλεγχος ασφαλείας", "επικίνδυνα δικαιώματα", "κενά ασφαλείας", "διάγνωση"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

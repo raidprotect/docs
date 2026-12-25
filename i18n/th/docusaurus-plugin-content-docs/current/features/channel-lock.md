@@ -2,6 +2,7 @@
 title: "ล็อกช่อง Discord ด้วย /lock และ /unlock"
 sidebar_label: ล็อกช่อง
 description: "ล็อกช่องหรือทั้งหมวดหมู่ Discord ด้วย /lock ไม่ให้ใครพิมพ์ได้ ตามเวลาที่คุณกำหนด หรือจนกว่าจะใช้ /unlock"
+keywords: ["ห้ามพิมพ์", "ล็อกห้อง", "ปิดห้องแชท", "lock", "unlock", "ล็อกแชท"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

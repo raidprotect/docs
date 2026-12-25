@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Pošalji"
   },
-  "mockup.sanctions.title": {
-    "message": "Sankcija"
-  },
-  "mockup.sanctions.user": {
-    "message": "Korisnik:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Privremeno isključivanje prije 2 sata do sutra u 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Ponavljano oglašavanje u #općenito"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderator:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Natrag"
   },
@@ -6123,20 +6108,8 @@
     "message": "Spremi",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Uključite ili ponovno instalirajte željene funkcije pomoću izbornika. Bot će vam zatim poslati sažetak uključenih funkcija i promjena koje će izvršiti na poslužitelju. (Za isključivanje funkcije koristite `/settings`)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Odaberite module za instalaciju",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Uključi",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Sažetak odabranih funkcija i postavki:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Prijave",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Kanal HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect je inicijaliziran!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Naredba `/settings` omogućuje vam upravljanje postavkama nakon instalacije. Naredbu možete pokrenuti i klikom na gumb `Konfiguracija`.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Jednostavni PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Naredbe porukama",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Uključi naredbe s prefiksom.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Najveći broj članova koji se pridruži unutar 10 sekundi.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Blokirajte raidove Captchom.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Minimalna starost računa",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Minimalna starost računa da bi se mogao pridružiti.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Zaštita od spama, poveznica, spominjanja i selfbotova.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Prijave",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Omogućite članovima da vašem moderatorskom timu prijave sumnjive aktivnosti.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Uloga za tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Dati ulogu članovima koji nose vaš tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Zaključavanje privatnih poruka",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Zatvoriti privatne poruke radi sprječavanja prijevara",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Kanal-zamka koji sankcionira članove koji u njega pišu",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Tri filtra koje Discord sam primjenjuje prije slanja poruke, a podešavate ih iz RaidProtecta. Discord dopušta samo jedan od svakog po poslužitelju."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Naredbe porukama"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Minimalna starost računa"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Poruka dobrodošlice"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Drugi poslužitelji"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Zatvaranje privatnih poruka"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Prijave"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Uloga za tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "koristite naredbe preko poruka (`?ban`, `?warn`…) uz slash naredbe."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "prebacuje poslužitelj u raid način kad odjednom stigne previše računa."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "pridošlice dokazuju da su ljudi prije nego vide poslužitelj."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "drži podalje preniske Discord račune, često stvorene za raid."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "poruka dočekuje svaku pridošlicu u kanalu po vašem izboru."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "sankcionira spam poruka, spominjanja, poveznica i slika."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "briše pozivnice i reference na druge poslužitelje."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "kanal-zamka: u njega pišu samo automatizirani računi i sankcioniraju se."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "zatvara privatne poruke među članovima, omiljeni kanal prijevara."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "članovi prijavljuju poruku ili člana vašem timu."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "uloga dana članovima koji nose tag poslužitelja."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Preporučeno za sve poslužitelje"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Preporučeno: javni poslužitelj, ulazi se bez pozivnice"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Neobavezno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Preporučeno: poslužitelj s {count} članova"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Preporučeno: poslužitelj zajednice s 1000 članova i više"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Općenito"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Počnimo s jezikom poslužitelja i naredbama. Ništa se ne instalira prije sažetka: u svakom se trenutku možete vratiti."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Dolasci"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Prva linija obrane: tko ulazi, kojim tempom i što pridošlice vide prije nego dobiju pristup poslužitelju."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Zaštita"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Što svakodnevno nadzire poslužitelj: spam, reklame za druge poslužitelje, hakirani računi, privatne poruke."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderacija"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Alati vašeg tima: prijave članova, zapisnik onoga što RaidProtect radi, automatske uloge."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} članova"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Javni poslužitelj"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Zajednica"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Odaberite zaštite"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Kanal poruke dobrodošlice"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Odaberite kanal"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "uvijek aktivno, bez instalacije. Razina opasnosti mijenja se preko {command}, koji postavlja i panel za tim."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Preventivni slowmode"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "rezervirano za premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Kanal zapisnika"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "stvoreno pri instalaciji: RaidProtect tamo izvješćuje o svemu što radi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "korak {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Odabrani jezik"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Javne poruke RaidProtecta (dobrodošlica, captcha, zapisnici) prate ovaj jezik. Primjenjuje se odmah."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Prati jezik poslužitelja"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Za instalaciju"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Nastavi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Dalje"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Sažeti prikaz"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Instalacija"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect je pripremio zaštite prilagođene ovom poslužitelju. Označite ili odznačite, zatim nastavite: ništa se ne stvara prije vaše potvrde."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Vođeni prikaz"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "provjera"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanal {channel}, vidljiv administratorima i vama"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Uloga {role}, dana pridošlicama do njihove provjere"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Neprovjereni"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanal {channel}, u kojem se pridošlice provjeravaju"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Kanal-zamka: tko u njega piše, sankcionira se"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Uloga {role}, dana članovima koji nose tag poslužitelja"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "Kategorija: {categories}, kanala: {count}, skriveno od neprovjerenih pridošlica"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Jezik poruka: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Naredbe preko poruka s prefiksom `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: raid način od {count} dolazaka u 10 sekundi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Minimalna starost računa: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Poruka dobrodošlice u {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-spam uključen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: pozivnice za druge poslužitelje se brišu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Privatne poruke među članovima zatvorene"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Prijave uključene"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Sažetak"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Evo što će RaidProtect učiniti na ovom poslužitelju."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Stvoreno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Izmijenjeno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Postavljeno"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Instaliraj"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Odlično!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Vaš je poslužitelj zaštićen. Za dalje, revizija ispod bilježi što se još može poboljšati."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Isprobaj captchu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Prilagodi dobrodošlicu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Sve postavke"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Sigurnost poslužitelja"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Ukupni rezultat"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Dobro"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Za poboljšanje prioritetno**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Dvofaktorska autentifikacija (2FA) za moderaciju"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Zadane obavijesti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Prikaži potpunu reviziju"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Na poslužitelju"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Baniran s poslužitelja"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Nije na poslužitelju"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· glavni račun"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Računi povezani s korisnikom {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Glavni račun"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Ukloni iz skupine"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Natrag"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Računi u skupini: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Poveži člana"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Povezani računi na ovom poslužitelju (skupine: {count})"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Upravljaj"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Poveži račune"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Pozivnice poslužitelja"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Izradi pozivnicu"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} pozivnica"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord ne dopušta više od {max} pozivnica po poslužitelju: kad se taj broj dosegne, nitko više ne može izraditi novu."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistika"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Istek**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} bez isteka"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** bez isteka · **{expiring}** s istekom"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** istječe u sljedeća 24 sata"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Korištenja**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} već korišteno"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "Ukupno korištenja: **{uses}** · nikad iskorištenih: **{unused}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Najkorištenije**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** korištenja · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** korištenja · prilagođeni URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Najaktivniji autori** · prema pozvanim osobama"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Najaktivniji autori** · prema izrađenim pozivnicama"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** pozvanih osoba ({count} pozivnica)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** pozivnica ({uses} pozvanih osoba)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Prema pozvanim osobama"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Prema pozivnicama"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Izrađeno u {days} dana** · {count} pozivnica"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Od {from} do {to} · vrhunac {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktivne i izbrisane pozivnice: Discordov revizijski zapisnik pokriva cijelo razdoblje."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "privremeno isključen"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbaniran"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Spam spominjanja"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "upozoren"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user}: {verb} {createdAt} do {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user}: {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Objavi javno"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sankcije"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "korisnik"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Član poslužitelja"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Primijeni filtre"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sankcije"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktivna"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Privremeno isključivanje"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Upozorenje"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sankcija `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Uredi"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Izbriši"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Korisnik:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderator:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Podaci o članu"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Poruka izbrisana"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} je izbrisao/la poruku člana {target} u {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Poslano"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Prikaži kontekst"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Poruka izmijenjena"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} je izmijenio/la svoju poruku u {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Prije"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Poslije"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Prikaži poruku"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Uloga dodana"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} je dodijelio/la {related} članu {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Ponavljano oglašavanje u općem kanalu"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Vrijeđanje drugog člana"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Događaji"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Pridružite se mom serveru, dijelimo Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnir počinje u ~~20:00~~ **__21:00__**, budite tu!"
   }
 }

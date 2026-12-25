@@ -2,6 +2,7 @@
 title: "Discord 自動慢速模式：調整頻道速度"
 sidebar_label: 預防性慢速模式
 description: "預防性慢速模式會自動調整 Discord 頻道的慢速：訊息湧入時調高，恢復平靜後調低。"
+keywords: ["慢速模式", "低速模式", "限制發言頻率", "訊息太多", "洗太快"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

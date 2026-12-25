@@ -2,6 +2,7 @@
 title: "Discord 사기 이미지 차단 봇 ScamLens"
 sidebar_label: 사기 이미지
 description: "RaidProtect의 ScamLens는 서버의 사기 이미지를 지우고 탈취된 계정을 제재해요. 기본으로 켜져 있어요."
+keywords: ["사기", "스캠", "가짜 이미지", "가짜 나눔", "MrBeast", "코인", "카지노", "피싱", "사진"]
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';

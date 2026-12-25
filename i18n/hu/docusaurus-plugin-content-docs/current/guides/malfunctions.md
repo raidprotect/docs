@@ -2,6 +2,7 @@
 title: "A RaidProtect nem működik: mit tegyek?"
 sidebar_label: Hibaelhárítás
 description: "Parancshiba, nem reagáló antispam, megkerült captcha: megoldások a RaidProtect leggyakoribb problémáira a Discordon."
+keywords: ["nem válaszol", "nem működik", "leállt", "bug", "offline", "probléma", "hiányzó jogosultság"]
 ---
 
 A RaidProtect hibát jelez, nem szankcionál egy spammelőt, vagy captcha nélkül enged be tagokat? Ez az oldal a Discord szervereken leggyakrabban előforduló problémákat gyűjti össze, és megmutatja, hogyan oldhatod meg őket.

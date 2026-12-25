@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Lähetä"
   },
-  "mockup.sanctions.title": {
-    "message": "Rangaistus"
-  },
-  "mockup.sanctions.user": {
-    "message": "Käyttäjä:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Aikakatkaisu 2 tuntia sitten huomiseen klo 18.42 asti (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Toistuvaa mainostusta kanavalla #yleinen"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderaattori:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Takaisin"
   },
@@ -6123,20 +6108,8 @@
     "message": "Tallenna",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Ota haluamasi ominaisuudet käyttöön tai asenna ne uudelleen valintavalikon avulla. Botti lähettää sen jälkeen yhteenvedon käyttöön otetuista ominaisuuksista ja palvelimeen tekemistään muutoksista. (Poista ominaisuus käytöstä komennolla `/settings`)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Valitse asennettavat moduulit",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Ota käyttöön",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Yhteenveto valituista ominaisuuksista ja asetuksista:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Ilmoitukset",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot-kanava",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect on alustettu!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Komennolla `/settings` voit hallita asetuksiasi asennuksen jälkeen. Voit myös suorittaa komennon napsauttamalla `Configuration`-painiketta.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Yksinkertainen PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Viestikomennot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Ota etuliitekomennot käyttöön.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Enimmäismäärä jäseniä, jotka voivat liittyä 10 sekunnin sisällä.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Estä raidit Captchalla.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Tilin vähimmäisikä",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Tilin vähimmäisikä, jotta se voi liittyä.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Suojaus spämmiä, linkkejä, mainintoja ja selfbotteja vastaan.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Ilmoitukset",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Anna palvelimen jäsenten ilmoittaa epäilyttävästä toiminnasta moderointitiimillesi.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Tagirooli",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Anna rooli jäsenille, joilla on tagisi",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Yksityisviestien lukitus",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Sulje yksityisviestit huijausten estämiseksi",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Ansakanava, joka rankaisee siihen kirjoittavia jäseniä",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Kolme suodatinta, joita Discord soveltaa itse ennen viestin lähettämistä ja jotka määrität RaidProtectista. Discord sallii palvelimella vain yhden kutakin."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Viestikomennot"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Tilin vähimmäisikä"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Tervetuloviesti"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Muut palvelimet"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Yksityisviestien lukitus"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Ilmoitukset"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Tagirooli"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "käytä viestikomentoja (`?ban`, `?warn`…) slash-komentojen lisäksi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "siirtää palvelimen raid-tilaan, kun liian monta tiliä saapuu kerralla."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "saapujat todistavat olevansa ihmisiä ennen kuin näkevät palvelimen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "pitää poissa liian tuoreet Discord-tilit, jotka on usein luotu raidia varten."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "viesti toivottaa jokaisen saapujan tervetulleeksi valitsemallasi kanavalla."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "rankaisee viestien, mainintojen, linkkien ja kuvien spämmäämisestä."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "poistaa kutsut ja viittaukset muihin palvelimiin."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "ansakanava: vain automatisoidut tilit kirjoittavat sinne ja saavat rangaistuksen."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "sulkee jäsenten väliset yksityisviestit, huijausten suosikkikanavan."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "jäsenet ilmoittavat viestin tai jäsenen tiimillesi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "rooli annetaan jäsenille, jotka kantavat palvelimen tagia."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Suositeltu kaikille palvelimille"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Suositeltu: julkinen palvelin, liittyminen ilman kutsua"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Valinnainen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Suositeltu: palvelin, jolla on {count} jäsentä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Suositeltu: yhteisöpalvelin, jolla on vähintään 1 000 jäsentä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Yleiset"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Aloitetaan palvelimen kielestä ja komennoista. Mitään ei asenneta ennen yhteenvetoa: voit palata taaksepäin milloin tahansa."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Saapujat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Ensimmäinen suoja: kuka tulee sisään, millä tahdilla ja mitä saapujat näkevät ennen pääsyä palvelimelle."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Suojaus"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Mikä valvoo palvelinta päivittäin: spämmi, mainokset muille palvelimille, kaapatut tilit, yksityisviestit."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderointi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Tiimisi työkalut: jäsenten ilmoitukset, loki RaidProtectin toimista, automaattiset roolit."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} jäsentä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Julkinen palvelin"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Yhteisö"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Valitse suojaukset"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Tervetuloviestin kanava"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Valitse kanava"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "aina käytössä, mitään ei tarvitse asentaa. Vaaratasoa muutetaan komennolla {command}, joka asettaa myös tiimin paneelin."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Ennakoiva slowmode"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "varattu premiumille."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Lokikanava"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "luodaan asennuksessa: RaidProtect raportoi siellä kaiken tekemänsä."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "vaihe {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Valittu kieli"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "RaidProtectin julkiset viestit (tervetuloa, captcha, lokit) noudattavat tätä kieltä. Se otetaan käyttöön heti."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Seuraa palvelimen kieltä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Asennettavat"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Jatka"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Seuraava"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Tiivis näkymä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Asennus"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect on valmistellut tälle palvelimelle sopivat suojaukset. Valitse tai poista valinta ja jatka: mitään ei luoda ennen vahvistustasi."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Ohjattu näkymä"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "vahvistus"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanava {channel}, näkyy ylläpitäjille ja sinulle"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-lokit"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Rooli {role}, annetaan saapujille vahvistukseen asti"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Vahvistamaton"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanava {channel}, jolla saapujat vahvistavat itsensä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Ansakanava: siihen kirjoittava saa rangaistuksen"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Rooli {role}, annetaan palvelimen tagia kantaville jäsenille"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tagi"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "{categories} kategoriaa ja {count} kanavaa piilotetaan vahvistamattomilta saapujilta"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Viestien kieli: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Viestikomennot etuliitteellä `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: raid-tila {count} saapujasta 10 sekunnissa"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Tilin vähimmäisikä: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Tervetuloviesti kanavalla {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Antispam käytössä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: kutsut muille palvelimille poistetaan"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Jäsenten väliset yksityisviestit suljettu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Ilmoitukset käytössä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Yhteenveto"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Tämän RaidProtect tekee tällä palvelimella."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Luotu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Muutettu"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Määritetty"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Asenna"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Hyvin tehty!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Palvelimesi on suojattu. Jos haluat jatkaa pidemmälle, alla oleva auditointi listaa, mitä voi vielä parantaa."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Testaa captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Mukauta tervetuloviesti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Kaikki asetukset"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Palvelimen turvallisuus"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Kokonaispisteet"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Hyvä"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Parannettavaa ensisijaisesti**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Kaksivaiheinen todennus (2FA) moderointiin"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Oletusilmoitukset"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Näytä koko auditointi"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Palvelimella"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Porttikiellossa palvelimelta"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Ei palvelimella"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· pääasiallinen tili"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Käyttäjään {user} linkitetyt tilit"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Pääasiallinen tili"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Poista ryhmästä"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Takaisin"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Ryhmän tilit: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Linkitä jäsen"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Palvelimen linkitetyt tilit ({count} ryhmää)"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Hallinnoi"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Linkitä tilejä"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Palvelimen kutsut"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Luo kutsu"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} kutsua"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord sallii enintään {max} kutsua palvelinta kohden: kun raja täyttyy, kukaan ei voi luoda uusia."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Tilastot"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Vanheneminen**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} ilman vanhenemista"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** ilman vanhenemista · **{expiring}** vanhenevaa"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "**{count}** vanhenee 24 tunnin kuluessa"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Käyttökerrat**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} jo käytetty"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "**{uses}** käyttökertaa yhteensä · **{unused}** kutsua ei koskaan käytetty"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Käytetyimmät**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** käyttökertaa · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · **{uses}** käyttökertaa · mukautettu URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Aktiivisimmat kutsujen luojat** · kutsuttujen määrän mukaan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Aktiivisimmat kutsujen luojat** · luotujen kutsujen määrän mukaan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · **{uses}** kutsuttua ({count} kutsua)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · **{count}** kutsua ({uses} kutsuttua)"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Kutsuttujen mukaan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Kutsujen mukaan"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Luodut kutsut {days} päivän ajalta** · {count} kutsua"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "{from}–{to} · huippu {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktiiviset ja poistetut kutsut: Discordin tarkastusloki kattaa koko jakson."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "asetettu aikakatkaisulle"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "softbannattu"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Maininta-spämmi"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "varoitettu"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt}, päättyy {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Tee julkiseksi"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Rangaistukset"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "käyttäjä"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Palvelimen jäsen"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Käytä suodattimia"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Rangaistukset"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktiivinen"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Aikakatkaisu"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Varoitus"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Rangaistus `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Muokkaa"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Poista"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Käyttäjä:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderaattori:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Jäsentiedot"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Viesti poistettu"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} poisti käyttäjän {target} viestin kanavalla {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Lähetetty"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Näytä konteksti"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Viesti muokattu"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} muokkasi viestiään kanavalla {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Ennen"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Jälkeen"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Näytä viesti"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rooli lisätty"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} antoi roolin {related} käyttäjälle {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Toistuva mainostaminen yleisellä kanavalla"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Toisen jäsenen loukkaaminen"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Tapahtumat"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Liity palvelimelleni, jaamme Nitroa!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnaus alkaa klo ~~20~~ **__21__**, tulkaa paikalle!"
   }
 }

@@ -2,6 +2,7 @@
 title: "Discord-kanavan lukitseminen: /lock ja /unlock"
 sidebar_label: Kanavien lukitus
 description: "Lukitse Discord-kanava tai koko kategoria komennolla /lock: kukaan ei voi kirjoittaa, valitsemasi ajan tai kunnes annat /unlock."
+keywords: ["estä kirjoittaminen", "lukitse kanava", "sulje kanava", "lock", "unlock", "vain luku"]
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';

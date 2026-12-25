@@ -2,6 +2,7 @@
 title: "RaidProtect 没反应怎么办？常见问题排查"
 sidebar_label: 故障排除
 description: "命令报错、防刷屏没反应、验证码被绕过：RaidProtect 常见问题的解决办法。"
+keywords: ["没反应", "用不了", "失灵", "bug", "离线", "故障", "缺少权限"]
 ---
 
 RaidProtect 报错、没有处罚刷屏用户，或者让成员未经验证码就进入了服务器？本页汇总了 Discord 服务器上最常见的问题及解决办法。

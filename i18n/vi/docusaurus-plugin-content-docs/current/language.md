@@ -2,6 +2,7 @@
 title: "Đổi ngôn ngữ của RaidProtect"
 sidebar_label: Ngôn ngữ
 description: "Đổi ngôn ngữ của RaidProtect trên máy chủ Discord: 30 ngôn ngữ, gồm tiếng Việt, hoặc tự động theo ngôn ngữ của máy chủ."
+keywords: ["dịch", "tiếng Anh", "tiếng Pháp", "đổi ngôn ngữ", "tiếng Việt"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

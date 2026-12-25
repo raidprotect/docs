@@ -2,6 +2,7 @@
 title: "Discord 多帳號偵測：找出小號並處罰"
 sidebar_label: 多帳號
 description: "找出 Discord 伺服器上的小號，用 /alt 關聯它們，防止被停權的成員換個帳號回來。"
+keywords: ["分身帳號", "小帳", "第二個帳號", "多帳號", "規避停權", "被ban又回來", "繞過封鎖"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 ## <BotIcon name="Invite" />用 /alt 關聯帳號 {#alt}
 
 <Command name="/alt [member] [other]" />
+
+<Settings start="alt:panel" />
 
 - **不帶選項**時，指令會顯示伺服器上所有已關聯的帳號群組。其中的「**關聯兩個帳號**」按鈕可以關聯兩位伺服器成員，或用 ID 關聯兩個不在伺服器的帳號。
 - **帶 `[member]`** 時，會顯示該帳號所在的群組；若它沒有關聯任何帳號，則只顯示該帳號。每個帳號都標示狀態（已被伺服器停權、在伺服器中、不在伺服器中、隔離中），主帳號排在最前面。

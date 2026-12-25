@@ -2,7 +2,10 @@
 title: "Invitații Discord: urmărire, limită și curățare"
 sidebar_label: Invitații
 description: "Vezi cine invită pe serverul tău Discord, creează invitații personalizate și rămâi sub limita de 1.000 cu comanda /invites."
+keywords: ["cine a invitat", "linkuri de invitație", "creator invitație", "contor de invitații"]
 ---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Un server Discord nu poate avea mai mult de **1.000 de invitații**: odată atins acest număr, nimeni nu mai poate crea altele, nici membrii tăi, nici partenerii. Comanda `/invites` din RaidProtect îți arată unde se află serverul tău, cine creează invitațiile și care sunt folosite cu adevărat. Creează și invitații cu setări pe care Discord nu le oferă în interfața lui.
 
@@ -20,6 +23,8 @@ Doar tu vezi răspunsul și nimeni nu este menționat în el. Și RaidProtect ar
 ## <BotIcon name="Activity" />Statisticile invitațiilor {#stats}
 
 Panoul „**Invitațiile serverului**” afișează numărul de invitații ale serverului din 1.000. Când serverul se apropie de limită sau a atins-o, un chenar o semnalează și amintește să ștergi invitațiile inutile din Setări server > Invitații.
+
+<Settings start="invites" />
 
 Dedesubt, secțiunea „**Statistici**” detaliază:
 

@@ -2,6 +2,7 @@
 title: "Discord 신고 기능: 멤버가 직접 알리게 하기"
 sidebar_label: 신고
 description: "멤버가 서버의 메시지나 프로필을 신고하게 하세요. 모더레이터는 알림을 받고 한 채널에서 처리해요."
+keywords: ["신고", "유저 신고", "메시지 신고", "관리자 호출"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

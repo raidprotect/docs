@@ -2,13 +2,12 @@
 title: "ประวัติบทลงโทษ Discord: ดูย้อนหลังและเพิ่มระดับอัตโนมัติ"
 sidebar_label: ประวัติบทลงโทษ
 description: "ดูบทลงโทษทั้งหมดในเซิร์ฟเวอร์ Discord ของคุณ: ใคร เมื่อไร เพราะอะไร ค้นหา แก้ไข ดูสถิติ และให้ระบบเพิ่มระดับบทลงโทษให้เองได้"
+keywords: ["ประวัติการลงโทษ", "ประวัติโทษ", "ใบเตือน", "warn", "เพิ่มโทษ", "คุก", "jail", "มิวท์", "ลบโทษ"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> ซ่อนไว้ชั่วคราว: mockup ต้องปรับปรุง */}
 
 import Icon from "@site/src/components/Icon";
 
@@ -58,6 +57,8 @@ RaidProtect บันทึกการดูแลที่เกิดขึ�
 
 <Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
 
+<Settings start="sanctions:search" />
+
 - `[user]`: บทลงโทษทั้งหมดของผู้ใช้คนหนึ่ง หากบัญชีนี้อยู่ในกลุ่ม[บัญชีซ้ำ](./alt-accounts.md) บทลงโทษของบัญชีที่เชื่อมกันจะแสดงด้วย
 - `[moderator]`: บทลงโทษทั้งหมดที่ผู้ดูแลคนหนึ่งใช้
 - `[type]`: ประเภทบทลงโทษ (แบน, ปลดแบน, เตะ, Jail, ปล่อยจาก Jail, กักกัน, Timeout, Untimeout, ปิดเสียง, เปิดเสียง, คำเตือน, ส่งกลับไปทำ Captcha)
@@ -67,8 +68,6 @@ RaidProtect บันทึกการดูแลที่เกิดขึ�
 - `[moderator_type]`: ผู้ที่ลงโทษ (การกระทำของมนุษย์, การกระทำอัตโนมัติ, การกระทำของ RaidProtect, การกระทำของ Discord, ป้องกันสแปม, หมดอายุ, ป้องกันสแกม, HoneyPot, การเพิ่มระดับ, Discord Automod, Discord หมดอายุ)
 - `[public]`: [โพสต์ผลลัพธ์ในช่อง](#public) แทนที่จะเก็บไว้ดูคนเดียว
 
-![ภาพหน้าจอการค้นหาบทลงโทษ](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
-
 ## <BotIcon name="Info" />ดูบทลงโทษ {#info}
 
 `/sanctions info` แสดงรายละเอียดทั้งหมดของบทลงโทษหนึ่งรายการ
@@ -77,7 +76,7 @@ RaidProtect บันทึกการดูแลที่เกิดขึ�
 
 แทน `(id)` ด้วยรหัสบทลงโทษ เพิ่ม `[public]` เพื่อ[โพสต์ข้อมูลในช่อง](#public)
 
-![ภาพหน้าจอข้อมูลของบทลงโทษ](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+<Settings start="sanctions:info" />
 
 เมนู “...” ข้างชื่อของข้อมูลรวม “**แก้ไข**” “**เปลี่ยนเป็น Jail**” (สำหรับการแบนที่ยังมีผลอยู่) และ “**ลบ**” ไว้ด้วยกัน ตามสิทธิ์ของคุณ เมื่อทำได้เพียงการกระทำเดียว การกระทำนั้นจะยังเป็นปุ่มธรรมดา
 

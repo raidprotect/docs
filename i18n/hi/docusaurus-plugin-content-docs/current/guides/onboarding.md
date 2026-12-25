@@ -2,6 +2,7 @@
 title: "Discord ऑनबोर्डिंग और कैप्चा: दोनों साथ चलाएँ"
 sidebar_label: ऑनबोर्डिंग और कैप्चा
 description: "नए मेंबर को वेरिफ़िकेशन चैनल नहीं दिख रहा? Discord की ऑनबोर्डिंग सेट करें, ताकि वे कैप्चा पास कर सकें।"
+keywords: ["onboarding", "शुरुआती सवाल", "default channels", "welcome screen"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

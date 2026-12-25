@@ -2,6 +2,7 @@
 title: "Dobbeltkontoer på Discord: oppdag og sanksjoner dem"
 sidebar_label: Dobbeltkontoer
 description: "Oppdag dobbeltkontoer på Discord-serveren din, koble dem med /alt og hindre et utestengt medlem i å komme tilbake med en ny konto."
+keywords: ["alt-konto", "ekstra konto", "annen konto", "dobbeltkonto", "omgå en ban", "utestengt bruker tilbake", "ban evasion"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ En sanksjon gjelder **aldri** kontoer som modererer serveren (administrasjon, se
 ## <BotIcon name="Invite" />Koble kontoer med /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Uten valg** viser kommandoen listen over gruppene med koblede kontoer på serveren. Knappen «**Koble kontoer**» der kobler to medlemmer på serveren, eller to kontoer som ikke er der, via ID-ene deres.
 - **Med `[user]`** viser den gruppen til kontoen, eller bare kontoen hvis den ikke er koblet til noen andre. Hver konto vises med status (utestengt fra serveren, på serveren, ikke på serveren, i karantene), med hovedkontoen øverst.

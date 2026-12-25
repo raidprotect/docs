@@ -2,6 +2,7 @@
 title: "Captcha na Discordu: ověřování nových členů"
 sidebar_label: Captcha (ověření)
 description: "Přidejte captchu na vstup na svůj Discord server: každý nový člen prokáže, že je člověk, a raidy i selfboti zůstanou venku."
+keywords: ["ověření", "člověk nebo bot", "boti při připojení", "ověřování členů", "selfboti"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

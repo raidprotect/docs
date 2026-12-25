@@ -2,6 +2,7 @@
 title: "AutoMod Discord: фільтр посилань, слів і зображень"
 sidebar_label: Automod
 description: "Блокуйте посилання, заборонені слова, запрошення та шахрайські зображення на сервері Discord за допомогою AutoMod, який налаштовується через RaidProtect."
+keywords: ["образи", "матюки", "заборонені слова", "фільтр", "заборонити слово", "блокування посилань", "реклама", "запрошення Discord", "антипосилання"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

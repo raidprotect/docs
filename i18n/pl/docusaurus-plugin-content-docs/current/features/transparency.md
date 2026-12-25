@@ -2,6 +2,7 @@
 title: "Przejrzystość moderacji na Discordzie"
 sidebar_label: Przejrzystość
 description: "Pokaż członkom, jak moderowany jest Twój serwer Discord: regularne podsumowania, kary publikowane na kanale i komenda /transparency."
+keywords: ["publiczne kary", "ogłaszanie banów", "pokazywać kary", "jawne bany"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

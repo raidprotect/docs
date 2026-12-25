@@ -2,6 +2,7 @@
 title: "ตรวจสอบความปลอดภัยเซิร์ฟเวอร์ Discord ด้วย /audit"
 sidebar_label: ตรวจสอบความปลอดภัย
 description: "ตรวจความปลอดภัยเซิร์ฟเวอร์ Discord ด้วย /audit ได้คะแนนเต็ม 100 พร้อมรายการจุดอ่อน และปุ่มแก้ไขให้เกือบทั้งหมด"
+keywords: ["เซิร์ฟเวอร์ปลอดภัยไหม", "เช็คความปลอดภัย", "สิทธิ์อันตราย", "ช่องโหว่", "ตรวจสอบเซิร์ฟเวอร์"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

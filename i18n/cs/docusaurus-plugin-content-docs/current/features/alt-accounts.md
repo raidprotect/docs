@@ -2,6 +2,7 @@
 title: "Duplicitní účty na Discordu: odhalení a sankce"
 sidebar_label: Duplicitní účty
 description: "Odhalte duplicitní účty na svém Discord serveru, propojte je příkazem /alt a zabraňte zabanovanému členovi vrátit se s druhým účtem."
+keywords: ["multiúčet", "druhý účet", "alt", "jiný účet", "obcházení banu", "zabanovaný se vrací", "obejití zákazu"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -43,6 +44,8 @@ Sankce se **nikdy** nerozšíří na účty, které server moderují (správa, s
 ## <BotIcon name="Invite" />Propojení účtů příkazem /alt {#alt}
 
 <Command name="/alt [user] [other]" />
+
+<Settings start="alt:panel" />
 
 - **Bez volby** příkaz zobrazí seznam skupin propojených účtů serveru. Tlačítko „**Propojit účty**“ tam propojí dva členy serveru, nebo dva účty, které na serveru nejsou, podle jejich identifikátorů.
 - **S `[user]`** zobrazí skupinu tohoto účtu, nebo tento účet samotný, pokud není s žádným jiným propojen. Každý účet je tam uveden se svým stavem (zabanovaný na serveru, na serveru, ne na serveru, v karanténě), hlavní účet jako první.

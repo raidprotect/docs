@@ -2,6 +2,7 @@
 title: "Kiểm tra bảo mật máy chủ Discord bằng /audit"
 sidebar_label: Kiểm tra bảo mật
 description: "Kiểm tra độ an toàn của máy chủ Discord với /audit: điểm trên 100, danh sách lỗ hổng và nút sửa hầu hết chúng chỉ với một cú nhấp."
+keywords: ["server an toàn", "kiểm tra bảo mật", "quyền nguy hiểm", "lỗ hổng", "chẩn đoán server"]
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';

@@ -2,6 +2,7 @@
 title: "Bật Cộng đồng cho máy chủ Discord"
 sidebar_label: Bật Cộng đồng
 description: "Bật Cộng đồng cho máy chủ Discord trong bốn bước để dùng được tính năng đóng tin nhắn riêng và chặn lời mời của RaidProtect."
+keywords: ["server cộng đồng", "bật cộng đồng", "tính năng cộng đồng", "bật community"]
 ---
 
 Cộng đồng là một chế độ của Discord, mở thêm các thiết lập bảo mật cho máy chủ của bạn. Một số tính năng bảo vệ của RaidProtect dựa vào nó. Hướng dẫn này chỉ bạn cách bật.

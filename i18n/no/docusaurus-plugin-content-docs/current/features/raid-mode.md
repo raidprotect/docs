@@ -2,6 +2,7 @@
 title: "Anti-raid for Discord: beskytt serveren din"
 sidebar_label: Anti-raid
 description: "Anti-raid i RaidProtect oppdager bølger av kontoer på Discord-serveren din og blokkerer dem automatisk. Innstillinger, kommandoer og vanlige spørsmål."
+keywords: ["angrep", "raid", "masseinnmelding", "botraid", "server angrepet", "raidbeskyttelse", "anti-raid"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

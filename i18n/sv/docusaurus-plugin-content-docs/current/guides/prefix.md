@@ -2,6 +2,7 @@
 title: "Prefixkommandon på Discord (?ban, ?mute)"
 sidebar_label: Meddelandekommandon
 description: "Skriv ?ban eller ?mute i en Discord-kanal: aktivera RaidProtects prefixkommandon, välj prefix och ställ in behörigheterna."
+keywords: ["utropstecken", "utan slash", "gamla kommandon", "prefix", "textkommandon"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

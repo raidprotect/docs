@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Siųsti"
   },
-  "mockup.sanctions.title": {
-    "message": "Sankcija"
-  },
-  "mockup.sanctions.user": {
-    "message": "Naudotojas:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout prieš 2 valandas iki rytojaus 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Pakartotinė reklama #bendra"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Moderatorius:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Atgal"
   },
@@ -6123,20 +6108,8 @@
     "message": "Išsaugoti",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Įjunkite arba iš naujo įdiekite norimas funkcijas naudodami pasirinkimo meniu. Tada botas atsiųs įjungtų funkcijų ir serveryje atliksimų pakeitimų santrauką. (Funkcijai išjungti naudokite `/settings`)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Pasirinkite diegiamus modulius",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Įjungti",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Pasirinktų funkcijų ir konfigūracijų santrauka:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Pranešimai",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "HoneyPot kanalas",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect inicializuotas!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Komanda `/settings` leidžia tvarkyti nustatymus po įdiegimo. Komandai paleisti taip pat galite spustelėti mygtuką `Konfigūracija`.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Paprastas PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Komandos žinutėmis",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Įjungti komandas su prefiksu.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Auto RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Didžiausias narių, prisijungiančių per 10 sekundžių, skaičius.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Captcha",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Blokuokite raid atakas su Captcha.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Mažiausias paskyros amžius",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Mažiausias paskyros amžius, kad ji galėtų prisijungti.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Anti-spam",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Apsauga nuo šlamšto, nuorodų, paminėjimų ir selfbot.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Pranešimai",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Leisti serverio nariams pranešti jūsų moderavimo komandai apie įtartiną veiklą.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Tag rolė",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Suteikti rolę nariams, turintiems jūsų tag",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "PM užrakinimas",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Uždaryti PM, kad būtų išvengta sukčiavimo",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Spąstų kanalas, baudžiantis ten rašančius narius",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.native.description": {
     "message": "Trys filtrai, kuriuos Discord taiko pats, prieš išsiunčiant žinutę, nustatomi iš RaidProtect. Discord leidžia turėti tik po vieną kiekvieno serveryje."
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Komandos žinutėmis"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Auto RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Captcha"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Mažiausias paskyros amžius"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Sveikinimo žinutė"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Anti-spam"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Kiti serveriai"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "PM užrakinimas"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Pranešimai"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Tag rolė"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "naudoti komandas per žinutes (`?ban`, `?warn`…) kartu su slash komandomis."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "perjungia serverį į raid režimą, kai vienu metu atvyksta per daug paskyrų."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "naujokai įrodo, kad yra žmonės, prieš pamatydami serverį."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "neįleidžia per naujų Discord paskyrų, dažnai sukurtų reidui."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "žinutė pasveikina kiekvieną naujoką Jūsų pasirinktame kanale."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "baudžia už žinučių, paminėjimų, nuorodų ir paveikslėlių šlamštą."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "ištrina kvietimus ir nuorodas į kitus serverius."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "spąstų kanalas: ten rašo tik automatizuotos paskyros, ir jos baudžiamos."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "uždaro privačias žinutes tarp narių, mėgstamiausią sukčių kanalą."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "nariai praneša Jūsų komandai apie žinutę ar narį."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "rolė, suteikiama nariams, turintiems serverio tag."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Rekomenduojama visiems serveriams"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Rekomenduojama: viešas serveris, įeinama be kvietimo"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "Nebūtina"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Rekomenduojama: {count} narių serveris"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Rekomenduojama: 1 000 ir daugiau narių bendruomenės serveris"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Bendra"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Pradėkime nuo serverio kalbos ir komandų. Iki santraukos niekas neįdiegiama: bet kada galite grįžti atgal."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Atvykimai"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Pirmoji siena: kas įeina, kokiu tempu ir ką naujokai mato, kol dar neturi prieigos prie serverio."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Apsauga"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Kas kasdien stebi serverį: šlamštas, kitų serverių reklama, nulaužtos paskyros, privačios žinutės."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Moderavimas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Jūsų komandos įrankiai: narių pranešimai, RaidProtect veiksmų žurnalas, automatinės rolės."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "{count} narių"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Viešas serveris"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Bendruomenės"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Pasirinkite apsaugas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Sveikinimo žinutės kanalas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Pasirinkite kanalą"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "visada aktyvus, nieko nediegiant. Pavojaus lygis keičiamas per {command}, kuri taip pat padeda skydelį komandai."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Prevencinis slowmode"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "tik premium."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Žurnalų kanalas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "sukuriamas diegiant: RaidProtect ten praneša apie viską, ką daro."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "{current}/{total} žingsnis"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Pasirinkta kalba"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Viešos RaidProtect žinutės (sveikinimas, captcha, žurnalai) naudoja šią kalbą. Ji pritaikoma iškart."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Sekti serverio kalbą"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Diegti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Tęsti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Toliau"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Suglaustas vaizdas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Diegimas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect paruošė šiam serveriui tinkamas apsaugas. Pažymėkite arba nuimkite žymes, tada tęskite: iki Jūsų patvirtinimo niekas nesukuriama."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Vedamas vaizdas"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "patikra"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Kanalas {channel}, matomas administratoriams ir Jums"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-zurnalai"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Rolė {role}, suteikiama naujokams iki jų patikros"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Nepatikrintas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Kanalas {channel}, kuriame naujokai patikrinami"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Spąstų kanalas: ten rašantis baudžiamas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Rolė {role}, suteikiama nariams, turintiems serverio tag"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Tag"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "Nepatikrintiems naujokams paslėptų kategorijų: {categories}, kanalų: {count}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Žinučių kalba: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Komandos per žinutes su prefiksu `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: raid režimas nuo {count} atvykimų per 10 sekundžių"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Mažiausias paskyros amžius: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Sveikinimo žinutė kanale {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Anti-spam įjungtas"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: kvietimai į kitus serverius ištrinami"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Privačios žinutės tarp narių uždarytos"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Pranešimai įjungti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Santrauka"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Štai ką RaidProtect padarys šiame serveryje."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Sukurta"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Pakeista"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Nustatyta"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Įdiegti"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Puikiai!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Jūsų serveris apsaugotas. Kad pažengtumėte toliau, žemiau pateiktas auditas parodo, ką dar galima patobulinti."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Išbandyti captcha"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Pritaikyti sveikinimą"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Visi nustatymai"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Serverio saugumas"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Bendras įvertinimas"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Geras"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Pirmiausia tobulintina**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Dviejų veiksnių autentifikacija (2FA) moderavimui"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Numatytieji pranešimai"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Peržiūrėti visą auditą"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "Serveryje"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Užblokuota serveryje"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Ne serveryje"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· pagrindinė paskyra"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Su {user} susietos paskyros"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Pagrindinė paskyra"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Pašalinti iš grupės"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Atgal"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Grupės paskyros: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Susieti narį"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Šiame serveryje susietos paskyros (grupių: {count})"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Tvarkyti"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Susieti paskyras"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Serverio kvietimai"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Sukurti kvietimą"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} kvietimų"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord leidžia ne daugiau kaip {max} kvietimų serveryje: pasiekus šį skaičių, niekas nebegali sukurti naujų."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Statistika"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Galiojimas**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} be galiojimo pabaigos"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "**{permanent}** be galiojimo pabaigos · **{expiring}** su galiojimo pabaiga"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "Galiojimas baigsis per 24 val.: **{count}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Panaudojimai**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} jau panaudota"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "Iš viso panaudojimų: **{uses}** · niekada nepanaudotų: **{unused}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Dažniausiai naudojami**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · **{uses}** panaudojimų · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · panaudojimų: **{uses}** · pasirinktinis URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Aktyviausi kūrėjai** · pagal pakviestus žmones"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Aktyviausi kūrėjai** · pagal sukurtus kvietimus"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · pakviesta žmonių: **{uses}** (kvietimų: {count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · kvietimų: **{count}** (pakviesta žmonių: {uses})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "Pagal pakviestus žmones"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "Pagal kvietimus"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Sukurta per {days} d.** · kvietimų: {count}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "Nuo {from} iki {to} · pikas {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Aktyvūs ir ištrinti kvietimai: Discord audito žurnalas apima visą laikotarpį."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "apribotas (timeout)"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "užblokuotas (softban)"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Paminėjimų šlamštas"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "įspėtas"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} iki {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Paskelbti viešai"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Sankcijos"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "naudotojas"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Serverio narys"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Taikyti filtrus"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Sankcijos"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Aktyvi"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Timeout"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Softban"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Įspėjimas"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Sankcija `{id}` {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Keisti"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Ištrinti"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Naudotojas:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Moderatorius:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Nario informacija"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Žinutė ištrinta"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} ištrynė nario {target} žinutę kanale {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Išsiųsta"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Žiūrėti kontekstą"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Žinutė pakeista"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} pakeitė savo žinutę kanale {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "Prieš"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "Po"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Žiūrėti žinutę"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Rolė pridėta"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} suteikė rolę {related} nariui {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Kartotinė reklama bendrajame kanale"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Kito nario įžeidinėjimas"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Renginiai"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Junkitės į mano serverį, dalijame Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Turnyras prasideda ~~20:00~~ **__21:00__**, būkite!"
   }
 }

@@ -2,6 +2,7 @@
 title: "Konta spamerskie na Discordzie: blokada przy dołączeniu"
 sidebar_label: Konta oznaczone przez Discord
 description: "Izoluj, wyrzucaj albo banuj konta, które Discord oznacza jako spamerskie, gdy tylko dołączą do Twojego serwera Discord."
+keywords: ["podejrzane konto", "spamer", "oznaczenie spamera", "zgłoszone konto"]
 ---
 
 Discord oznacza niektóre konta jako spamerskie, ale pozwala im dołączać do serwerów. Dzięki funkcji **Konta oznaczone przez Discord** RaidProtect nakłada karę na te konta: przy dołączeniu i gdy tylko oznaczony zostanie członek, który już jest na serwerze.

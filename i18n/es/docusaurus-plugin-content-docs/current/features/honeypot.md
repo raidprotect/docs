@@ -2,6 +2,7 @@
 title: "HoneyPot de Discord: canal trampa contra spammers y bots"
 sidebar_label: HoneyPot
 description: "Crea un canal trampa en tu servidor de Discord: las cuentas hackeadas y los bots de spam que escriben en él son sancionados y sus mensajes eliminados."
+keywords: ["canal trampa", "trampa para bots", "canal señuelo", "tarro de miel", "cazar bots"]
 ---
 
 import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';

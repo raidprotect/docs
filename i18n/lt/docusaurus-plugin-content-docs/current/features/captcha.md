@@ -2,6 +2,7 @@
 title: "Discord captcha: naujų narių patikra"
 sidebar_label: Captcha (Patikra)
 description: "Pridėkite captcha prie Discord serverio įėjimo: kiekvienas naujas narys įrodo esąs žmogus, o reidai ir selfbotai lieka už durų."
+keywords: ["verifikacija", "žmogus ar robotas", "botai prisijungiant", "narių patvirtinimas", "selfbotai"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discordos spammerfiókok: blokkold őket belépéskor"
 sidebar_label: Discord által megjelölt fiókok
 description: "Tedd karanténba, rúgd ki vagy tiltsd ki azokat a fiókokat, amelyeket a Discord spammerként jelöl meg, amint csatlakoznak a Discord-szervereden."
+keywords: ["gyanús fiók", "spammer", "spammer jelvény", "megjelölt fiók"]
 ---
 
 A Discord megjelöl bizonyos fiókokat spammerként, de beengedi őket a szerverekre. A **Discord által megjelölt fiókok** funkcióval a RaidProtect szankciót alkalmaz ezekre a fiókokra: belépésükkor, és akkor is, ha egy már jelen lévő tagot jelölnek meg.

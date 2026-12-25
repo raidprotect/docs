@@ -2,6 +2,7 @@
 title: "Taggroll på Discord: belöna dem som bär din tagg"
 sidebar_label: Taggroll
 description: "Ge automatiskt en roll till medlemmar som bär din Discord-servers tagg, och fler roller till dem som behåller den länge."
+keywords: ["servertagg", "clantagg", "taggroll", "bära taggen", "belöning"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

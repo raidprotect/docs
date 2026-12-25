@@ -2,6 +2,7 @@
 title: "Minh bạch kiểm duyệt trên Discord"
 sidebar_label: Minh bạch
 description: "Cho thành viên thấy máy chủ Discord được kiểm duyệt ra sao: tóm tắt định kỳ, hình phạt đăng trong một kênh và lệnh /transparency."
+keywords: ["công khai hình phạt", "thông báo ban", "kênh bêu tên", "hiển thị án phạt"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Discord 서버에 RaidProtect 설치하기"
 sidebar_label: 설치
 description: "/setup 마법사로 RaidProtect를 몇 분 만에 설치하고, /settings로 나머지 설정을 조정하세요."
+keywords: ["설치 방법", "봇 초대", "봇 추가", "봇 설정", "시작하기", "처음 사용"]
 ---
 
 import Head from '@docusaurus/Head';
@@ -35,7 +36,7 @@ RaidProtect를 방금 Discord 서버에 추가하셨나요? 명령어 두 개면
 
 ### 마법사 따라가기 {#recommended}
 
-{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
+<Settings start="setup:0" />
 
 1. <Anchor id="wizard" />`/setup` 명령어를 실행하세요. RaidProtect에 부족한 권한이 있거나 RaidProtect보다 위에 역할이 있으면 마법사가 알려줘요. “**다시 확인**” 버튼이 보이면 문제를 고친 뒤 클릭하세요.
 2. “**다음**”으로 **일반**, **입장**, **보호**, **관리** 섹션을 차례로 살펴보세요. 각 섹션에서 원하는 보호 기능을 선택하세요. 한 화면에서 모두 보려면 “**간략히 보기**”를 클릭하세요.

@@ -2,6 +2,7 @@
 title: "Contas spammer do Discord: bloqueie-as na entrada"
 sidebar_label: Contas sinalizadas pelo Discord
 description: "Coloque em quarentena, expulse ou bana as contas que o Discord sinaliza como spammers, assim que entrarem no seu servidor Discord."
+keywords: ["conta suspeita", "spammer", "selo de spammer", "conta sinalizada", "conta de spam"]
 ---
 
 O Discord sinaliza algumas contas como spammers, mas deixa que elas entrem nos servidores. Com a funcionalidade **Contas sinalizadas pelo Discord**, o RaidProtect aplica uma sanção a essas contas: quando entram e assim que um membro já presente é sinalizado.

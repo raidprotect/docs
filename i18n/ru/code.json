@@ -3550,21 +3550,6 @@
   "mockup.reports.modalSubmit": {
     "message": "Отправить"
   },
-  "mockup.sanctions.title": {
-    "message": "Санкция"
-  },
-  "mockup.sanctions.user": {
-    "message": "Пользователь:"
-  },
-  "mockup.sanctions.row": {
-    "message": "Тайм-аут 2 часа назад, до завтра 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Повторная реклама в #общий"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Модератор:"
-  },
   "mockup.settingsMenus.back": {
     "message": "Назад"
   },
@@ -6123,20 +6108,8 @@
     "message": "Сохранить",
     "description": "Mockup /settings V2"
   },
-  "mockup.v2.setup.desc": {
-    "message": "Включите или переустановите нужные функции в меню выбора. Затем бот пришлёт сводку включённых функций и изменений, которые он внесёт на сервер. (Чтобы выключить функцию, используйте `/settings`)",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.ph": {
-    "message": "Выберите модули для установки",
-    "description": "Mockup /settings V2"
-  },
   "mockup.v2.enable": {
     "message": "Включить",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.recapDesc": {
-    "message": "Сводка выбранных функций и настроек:",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.antiraid.value": {
@@ -6148,18 +6121,6 @@
   },
   "mockup.v2.reports.name": {
     "message": "Жалобы",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.honeypotChannel": {
-    "message": "Канал HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneTitle": {
-    "message": "RaidProtect инициализирован!",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.doneDesc": {
-    "message": "Команда `/settings` позволяет управлять настройками после установки. Чтобы выполнить её, можно также нажать кнопку `Конфигурация`.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.customize.modalTitle": {
@@ -7780,78 +7741,6 @@
   },
   "mockup.v2.grade.E": {
     "message": "Простой PIN 4+",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Commandes par messages": {
-    "message": "Команды в сообщениях",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Commandes par messages": {
-    "message": "Включить команды с префиксом.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Auto RaidMode": {
-    "message": "Авто-RaidMode",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Auto RaidMode": {
-    "message": "Максимальное число участников, входящих за 10 секунд.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Captcha": {
-    "message": "Капча",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Captcha": {
-    "message": "Блокируйте рейды с помощью капчи.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Âge minimum du compte": {
-    "message": "Минимальный возраст аккаунта",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Âge minimum du compte": {
-    "message": "Минимальный возраст аккаунта, чтобы войти на сервер.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Anti-spam": {
-    "message": "Антиспам",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Anti-spam": {
-    "message": "Защита от спама, ссылок, упоминаний и селфботов.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Signalements": {
-    "message": "Жалобы",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Signalements": {
-    "message": "Позвольте участникам сообщать вашей команде модерации о подозрительной активности.",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Rôle de Tag": {
-    "message": "Роль тега",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Rôle de Tag": {
-    "message": "Выдавать роль участникам с вашим тегом",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.Fermeture des MP": {
-    "message": "Закрытие ЛС",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.Fermeture des MP": {
-    "message": "Закрыть ЛС для защиты от мошенников",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.m.HoneyPot": {
-    "message": "HoneyPot",
-    "description": "Mockup /settings V2"
-  },
-  "mockup.v2.setup.d.HoneyPot": {
-    "message": "Канал-ловушка, наказывающий участников, которые пишут в нём",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.sanction.Bannissement": {
@@ -10733,5 +10622,515 @@
   },
   "mockup.v2.welcome.textExample": {
     "message": "Добро пожаловать, {user.mention}, на **{server.name}**! 🎉"
+  },
+  "mockup.v2.bot.settings:messages.prefix.name": {
+    "message": "Команды в сообщениях"
+  },
+  "mockup.v2.bot.settings:messages.antiraid.name": {
+    "message": "Авто-RaidMode"
+  },
+  "mockup.v2.bot.settings:messages.captcha.name": {
+    "message": "Капча"
+  },
+  "mockup.v2.bot.settings:messages.minage.name": {
+    "message": "Минимальный возраст аккаунта"
+  },
+  "mockup.v2.bot.settings:messages.onboarding.message.name": {
+    "message": "Приветствие"
+  },
+  "mockup.v2.bot.settings:messages.antispam.name": {
+    "message": "Антиспам"
+  },
+  "mockup.v2.bot.settings:messages.automod.servers.name": {
+    "message": "Другие серверы"
+  },
+  "mockup.v2.bot.settings:messages.honeypot.name": {
+    "message": "HoneyPot"
+  },
+  "mockup.v2.bot.settings:messages.dmlock.name": {
+    "message": "Закрытие ЛС"
+  },
+  "mockup.v2.bot.settings:messages.report.name": {
+    "message": "Жалобы"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.name": {
+    "message": "Роль тега"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.prefix": {
+    "message": "использовать команды в сообщениях (`?ban`, `?warn`…) в дополнение к слеш-командам."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antiraid": {
+    "message": "переводит сервер в режим рейда, когда слишком много аккаунтов входит разом."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.captcha": {
+    "message": "новые участники доказывают, что они люди, прежде чем увидят сервер."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.minage": {
+    "message": "не пускает слишком новые аккаунты Discord, которые часто создаются для рейда."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.welcome": {
+    "message": "сообщение встречает каждого нового участника в выбранном вами канале."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.antispam": {
+    "message": "наказывает за спам сообщениями, упоминаниями, ссылками и изображениями."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.automod": {
+    "message": "удаляет приглашения и ссылки на другие серверы."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.honeypot": {
+    "message": "канал-ловушка: в нём пишут только автоматизированные аккаунты, и их наказывают."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.dmlock": {
+    "message": "закрывает личные сообщения между участниками, любимый канал мошенников."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.report": {
+    "message": "участники жалуются вашей команде на сообщение или участника."
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.tags": {
+    "message": "роль для участников, у которых есть тег сервера."
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.always": {
+    "message": "Рекомендуется для всех серверов"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.public": {
+    "message": "Рекомендуется: публичный сервер, на него заходят без приглашения"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.optional": {
+    "message": "По желанию"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.size": {
+    "message": "Рекомендуется: сервер с числом участников {count}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.reasons.community": {
+    "message": "Рекомендуется: сервер сообщества от 1 000 участников"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.name": {
+    "message": "Общее"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.general.description": {
+    "message": "Начнём с языка сервера и команд. До сводки ничего не устанавливается: вернуться назад можно в любой момент."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.name": {
+    "message": "Входы"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.arrivals.description": {
+    "message": "Первый рубеж: кто входит, в каком темпе и что видят новые участники до получения доступа к серверу."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.name": {
+    "message": "Защита"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.protection.description": {
+    "message": "Что следит за сервером изо дня в день: спам, реклама других серверов, взломанные аккаунты, личные сообщения."
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.name": {
+    "message": "Модерация"
+  },
+  "mockup.v2.bot.setup:messages.wizard.sections.moderation.description": {
+    "message": "Инструменты вашей команды: жалобы участников, журнал действий RaidProtect, автороли."
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.members": {
+    "message": "Участников: {count}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.public": {
+    "message": "Публичный сервер"
+  },
+  "mockup.v2.bot.setup:messages.wizard.profile.community": {
+    "message": "Сообщество"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explainLine": {
+    "message": "**{name}**: {text}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.placeholder": {
+    "message": "Выберите защиту"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.field": {
+    "message": "Канал приветствия"
+  },
+  "mockup.v2.bot.setup:messages.wizard.welcome.placeholder": {
+    "message": "Выберите канал"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.discon": {
+    "message": "всегда включён, ничего устанавливать не нужно. Уровень опасности меняется командой {command}, которая также размещает панель для команды."
+  },
+  "mockup.v2.bot.settings:messages.slowmode.name": {
+    "message": "Превентивный медленный режим"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.slowmodePremium": {
+    "message": "только для премиума."
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.steps.logs": {
+    "message": "Канал логов"
+  },
+  "mockup.v2.bot.setup:messages.wizard.explain.logs": {
+    "message": "создаётся при установке: RaidProtect отчитывается там обо всём, что делает."
+  },
+  "mockup.v2.bot.setup:messages.wizard.step": {
+    "message": "шаг {current}/{total}"
+  },
+  "mockup.v2.bot.settings:messages.lang.field": {
+    "message": "Выбранный язык"
+  },
+  "mockup.v2.bot.setup:messages.wizard.lang.hint": {
+    "message": "Публичные сообщения RaidProtect (приветствие, капча, логи) используют этот язык. Он применяется сразу."
+  },
+  "mockup.v2.bot.settings:messages.lang.followServer": {
+    "message": "Следовать языку сервера"
+  },
+  "mockup.v2.bot.setup:messages.wizard.modules.field": {
+    "message": "Что установить"
+  },
+  "mockup.v2.bot.setup:messages.wizard.continue": {
+    "message": "Продолжить"
+  },
+  "mockup.v2.bot.setup:messages.wizard.nextStep": {
+    "message": "Далее"
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.condensed": {
+    "message": "Краткий вид"
+  },
+  "mockup.v2.bot.setup:messages.wizard.title": {
+    "message": "Установка"
+  },
+  "mockup.v2.bot.setup:messages.wizard.description": {
+    "message": "RaidProtect подготовил защиту, подходящую для этого сервера. Отметьте или снимите отметки, затем продолжайте: до вашего подтверждения ничего не создаётся."
+  },
+  "mockup.v2.bot.setup:messages.wizard.views.guided": {
+    "message": "Пошаговый вид"
+  },
+  "mockup.v2.bot.settings:messages.captcha.channel.default": {
+    "message": "проверка"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.logsChannel": {
+    "message": "Канал {channel}, виден администраторам и вам"
+  },
+  "mockup.v2.bot.settings:messages.logs.MISC.defaultChannel": {
+    "message": "raidprotect-logs"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaRole": {
+    "message": "Роль {role}, выдаётся новым участникам до их проверки"
+  },
+  "mockup.v2.bot.settings:messages.captcha.role.default": {
+    "message": "Не проверен"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaChannel": {
+    "message": "Канал {channel}, где новые участники проходят проверку"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.honeypotChannel": {
+    "message": "Канал-ловушка: тот, кто пишет в нём, наказывается"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.tagRole": {
+    "message": "Роль {role}, выдаётся участникам с тегом сервера"
+  },
+  "mockup.v2.bot.settings:messages.tagrole.default": {
+    "message": "Тег"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.captchaHideBoth": {
+    "message": "Скрыто от непроверенных новых участников: категорий {categories}, каналов {count}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.lang": {
+    "message": "Язык сообщений: {lang}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.prefix": {
+    "message": "Команды в сообщениях с префиксом `{prefix}`"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antiraid": {
+    "message": "Antiraid: режим рейда при {count} входах за 10 секунд"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.minage": {
+    "message": "Минимальный возраст аккаунта: {duration}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.welcome": {
+    "message": "Приветствие в {channel}"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.antispam": {
+    "message": "Антиспам включён"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.automod": {
+    "message": "AutoMod: приглашения на другие серверы удаляются"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.dmlock": {
+    "message": "Личные сообщения между участниками закрыты"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.report": {
+    "message": "Жалобы включены"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.title": {
+    "message": "Сводка"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.description": {
+    "message": "Вот что RaidProtect сделает на этом сервере."
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.created": {
+    "message": "Создано"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.changed": {
+    "message": "Изменено"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.configured": {
+    "message": "Настроено"
+  },
+  "mockup.v2.bot.setup:messages.wizard.recap.confirm": {
+    "message": "Установить"
+  },
+  "mockup.v2.bot.setup:messages.wizard.apply.done": {
+    "message": "Отлично!"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.description": {
+    "message": "Ваш сервер защищён. Чтобы пойти дальше, аудит ниже отмечает, что ещё можно улучшить."
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.captcha": {
+    "message": "Проверить капчу"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.welcome": {
+    "message": "Настроить приветствие"
+  },
+  "mockup.v2.bot.setup:messages.wizard.next.settings": {
+    "message": "Все настройки"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.title": {
+    "message": "Безопасность сервера"
+  },
+  "mockup.v2.bot.security:scoreGlobal": {
+    "message": "Общая оценка"
+  },
+  "mockup.v2.bot.security:scoreLabel.good": {
+    "message": "Хорошо"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.findings": {
+    "message": "**Улучшить в первую очередь**"
+  },
+  "mockup.v2.bot.security:checks.mfa.title": {
+    "message": "Двухфакторная аутентификация (2FA) для модерации"
+  },
+  "mockup.v2.bot.security:checks.notifications.title": {
+    "message": "Уведомления по умолчанию"
+  },
+  "mockup.v2.bot.setup:messages.wizard.audit.open": {
+    "message": "Открыть полный аудит"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.statePresent": {
+    "message": "На сервере"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateBanned": {
+    "message": "Забанен на сервере"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.stateAbsent": {
+    "message": "Не на сервере"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.main": {
+    "message": "· основной аккаунт"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.title": {
+    "message": "Аккаунты, связанные с {user}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuSetMain": {
+    "message": "Основной аккаунт"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.menuUnlink": {
+    "message": "Убрать из группы"
+  },
+  "mockup.v2.bot.common:navigation.back": {
+    "message": "Назад"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.groupCount": {
+    "message": "Аккаунтов в группе: {count}"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.linkMember": {
+    "message": "Связать участника"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.listTitle": {
+    "message": "Связанные аккаунты на этом сервере (групп: {count})"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.manage": {
+    "message": "Управлять"
+  },
+  "mockup.v2.bot.sanctions:messages.alt.pairAccounts": {
+    "message": "Связать аккаунты"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.title": {
+    "message": "## {icon} Приглашения сервера"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.buttons.create": {
+    "message": "Создать приглашение"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.count": {
+    "message": "**{count}** / {max} приглашений"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.limit": {
+    "message": "-# Discord допускает не более {max} приглашений на сервер: при достижении этого числа никто больше не сможет их создавать."
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.title": {
+    "message": "### {icon} Статистика"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryTitle": {
+    "message": "**Срок действия**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryGauge": {
+    "message": "{percent} бессрочных"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiryDetail": {
+    "message": "Бессрочных: **{permanent}** · с ограничением срока: **{expiring}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.expiringSoon": {
+    "message": "Истекают в течение 24 часов: **{count}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesTitle": {
+    "message": "**Использования**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesGauge": {
+    "message": "{percent} уже использованы"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.usesDetail": {
+    "message": "Всего использований: **{uses}** · ни разу не использованы: **{unused}**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedTitle": {
+    "message": "{icon} **Самые используемые**"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsed": {
+    "message": "{rank}. `{code}` · использований: **{uses}** · {user}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topUsedVanity": {
+    "message": "{rank}. `{code}` · использований: **{uses}** · персональный URL"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.invited": {
+    "message": "{icon} **Главные создатели** · по числу приглашённых"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.topInvitersTitle.created": {
+    "message": "{icon} **Главные создатели** · по числу созданных приглашений"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.invited": {
+    "message": "{rank}. {user} · приглашено: **{uses}** (приглашений: {count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.inviter.created": {
+    "message": "{rank}. {user} · приглашений: **{count}** (приглашено: {uses})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.invited": {
+    "message": "По числу приглашённых"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.stats.sortBy.created": {
+    "message": "По числу приглашений"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.title": {
+    "message": "**Созданные за {days} дн.** · приглашений: {count}"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.legend": {
+    "message": "С {from} по {to} · пик: {peak} ({count})"
+  },
+  "mockup.v2.bot.antiraid:messages.invites.panel.chart.sourceAudit": {
+    "message": "Активные и удалённые приглашения: журнал аудита Discord охватывает весь период."
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.verb": {
+    "message": "получил тайм-аут"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.verb": {
+    "message": "получил софтбан"
+  },
+  "mockup.v2.bot.sanctions:fields.reasons.mention": {
+    "message": "Спам упоминаниями"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.verb": {
+    "message": "получил предупреждение"
+  },
+  "mockup.v2.bot.sanctions:fields.rowUntil": {
+    "message": "{emoji} {user} {verb} {createdAt} до {expireAt} (`{duration}`)."
+  },
+  "mockup.v2.bot.sanctions:fields.row": {
+    "message": "{emoji} {user} {verb} {createdAt}."
+  },
+  "mockup.v2.bot.common:publish.button": {
+    "message": "Опубликовать"
+  },
+  "mockup.v2.bot.sanctions:name": {
+    "message": "Санкции"
+  },
+  "mockup.v2.bot.common:fields.user": {
+    "message": "пользователь"
+  },
+  "mockup.v2.bot.common:fields.memberInGuild": {
+    "message": "Участник сервера"
+  },
+  "mockup.v2.bot.sanctions:fields.filters.apply": {
+    "message": "Применить фильтры"
+  },
+  "mockup.v2.bot.sanctions:fields.title": {
+    "message": "Санкции"
+  },
+  "mockup.v2.bot.sanctions:fields.status.ACTIVE": {
+    "message": "Действует"
+  },
+  "mockup.v2.bot.sanctions:fields.TIMEOUT.title": {
+    "message": "Тайм-аут"
+  },
+  "mockup.v2.bot.sanctions:fields.SOFTBAN.title": {
+    "message": "Софтбан"
+  },
+  "mockup.v2.bot.sanctions:fields.WARN.title": {
+    "message": "Предупреждение"
+  },
+  "mockup.v2.bot.sanctions:fields.hardTitleStatus": {
+    "message": "Санкция `{id}`: {status}"
+  },
+  "mockup.v2.bot.common:actions.edit": {
+    "message": "Изменить"
+  },
+  "mockup.v2.bot.common:actions.delete": {
+    "message": "Удалить"
+  },
+  "mockup.v2.bot.sanctions:fields.user": {
+    "message": "Пользователь:"
+  },
+  "mockup.v2.bot.sanctions:fields.moderator": {
+    "message": "Модератор:"
+  },
+  "mockup.v2.bot.logs:buttons.member": {
+    "message": "Об участнике"
+  },
+  "mockup.v2.bot.logs:kinds.message.deleted": {
+    "message": "Сообщение удалено"
+  },
+  "mockup.v2.bot.logs:lines.message.deletedBy": {
+    "message": "{actor} удалил сообщение участника {target} в {r1}."
+  },
+  "mockup.v2.bot.logs:fields.sent": {
+    "message": "Отправлено"
+  },
+  "mockup.v2.bot.logs:buttons.context": {
+    "message": "Открыть контекст"
+  },
+  "mockup.v2.bot.logs:kinds.message.edited": {
+    "message": "Сообщение изменено"
+  },
+  "mockup.v2.bot.logs:lines.message.edited": {
+    "message": "{target} изменил своё сообщение в {r1}."
+  },
+  "mockup.v2.bot.logs:fields.before": {
+    "message": "До"
+  },
+  "mockup.v2.bot.logs:fields.after": {
+    "message": "После"
+  },
+  "mockup.v2.bot.logs:buttons.message": {
+    "message": "Открыть сообщение"
+  },
+  "mockup.v2.bot.logs:kinds.member.role.added": {
+    "message": "Роль добавлена"
+  },
+  "mockup.v2.bot.logs:lines.member.role.added": {
+    "message": "{actor} выдал роль {related} участнику {target}."
+  },
+  "mockup.v2.sanctions.sample.ads": {
+    "message": "Повторная реклама в общем канале"
+  },
+  "mockup.v2.sanctions.sample.insults": {
+    "message": "Оскорбления другого участника"
+  },
+  "mockup.v2.logs.sample.role": {
+    "message": "Мероприятия"
+  },
+  "mockup.v2.logs.sample.deleted": {
+    "message": "Заходите на мой сервер, раздаём Nitro!"
+  },
+  "mockup.v2.logs.sample.edited": {
+    "message": "Турнир начнётся в ~~20:00~~ **__21:00__**, приходите!"
   }
 }

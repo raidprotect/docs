@@ -2,6 +2,7 @@
 title: "Discord-slowmode automaattisesti: hidasta kanavaa"
 sidebar_label: Ennakoiva slowmode
 description: "Ennakoiva slowmode säätää Discord-kanaviesi hidastilaa itsestään: se kiristyy, kun viestit tulevat liian tiheään, ja löystyy rauhoituttua."
+keywords: ["slowmode", "hidas tila", "hidasta chattia", "liikaa viestejä", "chatti liian nopea"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Servermerke-rolle på Discord: belønn de som bruker merket"
 sidebar_label: Servermerke-rolle
 description: "Gi automatisk en rolle til medlemmer som bruker Discord-serverens merke, og flere roller til de som beholder det lenge."
+keywords: ["servermerke", "servertag", "clan tag", "merkerolle", "bruke merket", "belønning"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

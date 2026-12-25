@@ -2,6 +2,7 @@
 title: "How to report a message or account to Discord"
 sidebar_label: Report a violation to Discord
 description: "Report a message or account to Discord: which violations to report, what evidence to gather, how to fill in the form and what response to expect."
+keywords: ["report to Discord", "contact Discord", "Trust and Safety", "harassment", "threats"]
 ---
 
 A user harasses your members, shares illegal content or posts private information? Banning them protects your server, but their account stays active elsewhere. Report them to Discord's **Trust & Safety** team: if the violation is confirmed, they risk a warning, and up to the deletion of their account.

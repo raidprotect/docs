@@ -2,6 +2,7 @@
 title: "Discord-tagirooli: palkitse tagisi näyttävät jäsenet"
 sidebar_label: Tagirooli
 description: "Anna automaattisesti rooli jäsenille, jotka näyttävät Discord-palvelimesi tagin, ja lisää sitten muita rooleja niille, jotka pitävät sitä pitkään."
+keywords: ["palvelintagi", "klaanitagi", "tagirooli", "käytä tagia", "palkinto"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

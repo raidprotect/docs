@@ -2,6 +2,7 @@
 title: "Segnalare un messaggio o un account a Discord"
 sidebar_label: Segnalare una violazione a Discord
 description: "Segnala un messaggio o un account a Discord: quali violazioni segnalare, quali prove raccogliere, come compilare il modulo e quale risposta aspettarti."
+keywords: ["segnalare a Discord", "contattare Discord", "Trust and Safety", "molestie", "minacce"]
 ---
 
 Un utente molesta i tuoi membri, diffonde contenuti illegali o pubblica informazioni private? Bandirlo protegge il tuo server, ma il suo account resta attivo altrove. Segnalalo al team **Trust & Safety** di Discord: se la violazione è accertata, rischia un avvertimento e fino alla cancellazione del suo account.

@@ -2,6 +2,7 @@
 title: "Discord 伺服器備份：建立與還原"
 sidebar_label: 備份
 description: "用 RaidProtect 備份您的 Discord 伺服器（頻道、身分組、權限、設定、表情符號），遭遇突襲後即可還原，還能只需幾次點擊就復原某位成員做出的變更。"
+keywords: ["備份", "還原伺服器", "救回刪除的頻道", "頻道被刪", "炸群", "伺服器被毀", "管理員叛變", "複製伺服器", "復原"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

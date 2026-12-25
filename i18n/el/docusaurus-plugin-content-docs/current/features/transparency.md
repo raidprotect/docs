@@ -2,6 +2,7 @@
 title: "Διαφάνεια του συντονισμού στο Discord"
 sidebar_label: Διαφάνεια
 description: "Δείξτε στα μέλη σας πώς συντονίζεται ο διακομιστής σας στο Discord: τακτικές συνόψεις, κυρώσεις σε κανάλι και η εντολή /transparency."
+keywords: ["δημόσιες ποινές", "ανακοίνωση ban", "εμφάνιση ποινών", "δημόσια ban"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

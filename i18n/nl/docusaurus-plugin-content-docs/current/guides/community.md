@@ -2,6 +2,7 @@
 title: "De community inschakelen op een Discord-server"
 sidebar_label: Community inschakelen
 description: "Schakel de community op je Discord-server in vier stappen in, om het sluiten van DM's en het blokkeren van uitnodigingen van RaidProtect te ontgrendelen."
+keywords: ["communityserver", "community inschakelen", "community aanzetten", "communityfuncties"]
 ---
 
 De community is een modus van Discord die extra beveiligingsinstellingen op je server ontgrendelt. Sommige beveiligingen van RaidProtect steunen erop. Deze gids laat zien hoe je haar inschakelt.

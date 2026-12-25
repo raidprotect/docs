@@ -2,9 +2,14 @@
 title: "Discord-logger: følg med på alt som skjer"
 sidebar_label: Serverlogger
 description: "Se hvem som slettet en melding, opprettet en kanal eller endret en rolle på Discord-serveren din: RaidProtect-loggene noterer hver handling og hvem som gjorde den."
+keywords: ["meldingshistorikk", "slettet melding", "redigert melding", "logg", "hvem slettet", "overvåke", "talekanal"]
 ---
 
+import LogsMockup from '@site/src/components/DiscordMessage/mockups/logs';
+
 En melding har forsvunnet, en kanal har skiftet navn, et medlem har mistet rollen sin: hvem gjorde det? **Serverloggene** i RaidProtect holder oversikt over det som skjer på Discord-serveren din: hvem som opprettet en kanal, endret en rolle, slettet en melding eller koblet et medlem fra en talekanal. Hver logg begynner med den som gjorde det («@modo opprettet kanalen #generelt.») og viser før og etter en endring.
+
+<LogsMockup count={2} />
 
 <InBrief>
 
@@ -61,6 +66,10 @@ Velg formatet i «**Loggformat**», øverst på skjermen for serverloggene.
 | **Standard** | Klokkeslett, ikon, omtaler med navn, deretter detaljene. |
 | **Innramming** | En farget boks per logg, med tittel og detaljer. |
 | **Kompakt** <PremiumTag /> | Én linje per logg: klokkeslett, ikon og omtaler. |
+
+<LogsMockup format="default" count={1} />
+
+<LogsMockup format="compact" />
 
 En server som mister Premium, går tilbake til formatet Standard. Valget beholdes til serveren får det tilbake.
 

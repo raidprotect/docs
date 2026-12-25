@@ -2,6 +2,7 @@
 title: "Automatische slowmode Discord: een kanaal vertragen"
 sidebar_label: Preventieve slowmode
 description: "De preventieve slowmode stelt de slowmode van je Discord-kanalen vanzelf in: hij gaat omhoog als berichten te snel komen en omlaag zodra het rustig is."
+keywords: ["slowmode", "langzame modus", "chat vertragen", "te veel berichten", "chat te snel"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

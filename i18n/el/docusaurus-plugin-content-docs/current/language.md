@@ -2,6 +2,7 @@
 title: "Αλλαγή γλώσσας του RaidProtect"
 sidebar_label: Γλώσσα
 description: "Αλλάξτε τη γλώσσα του RaidProtect στον διακομιστή Discord σας: 30 γλώσσες, ή η γλώσσα του διακομιστή σας που ακολουθείται αυτόματα."
+keywords: ["μετάφραση", "αγγλικά", "ελληνικά", "αλλαγή γλώσσας"]
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

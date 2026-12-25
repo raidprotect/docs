@@ -2,6 +2,7 @@
 title: "Anmeld en besked eller en konto til Discord"
 sidebar_label: Anmeld en overtrædelse til Discord
 description: "Anmeld en besked eller en konto til Discord: hvilke overtrædelser du skal anmelde, hvilke beviser du skal samle, hvordan formularen udfyldes, og hvad du kan vente."
+keywords: ["anmeld til Discord", "kontakt Discord", "Trust and Safety", "chikane", "trusler"]
 ---
 
 Chikanerer en bruger dine medlemmer, deler ulovligt indhold eller offentliggør private oplysninger? At bandlyse vedkommende beskytter din server, men kontoen er stadig aktiv andre steder. Anmeld brugeren til Discords **Trust & Safety**-team: hvis overtrædelsen viser sig at være reel, risikerer vedkommende en advarsel og i værste fald, at kontoen bliver slettet.

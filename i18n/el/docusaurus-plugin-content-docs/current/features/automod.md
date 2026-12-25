@@ -2,6 +2,7 @@
 title: "Discord AutoMod: φίλτρα για συνδέσμους, λέξεις και εικόνες"
 sidebar_label: Automod
 description: "Αποκλείστε συνδέσμους, απαγορευμένες λέξεις, προσκλήσεις και εικόνες απάτης στον διακομιστή Discord σας, με το AutoMod που ρυθμίζεται από το RaidProtect."
+keywords: ["βρισιές", "κακές λέξεις", "απαγορευμένες λέξεις", "φίλτρο", "μπλοκάρισμα λέξης", "μπλοκάρισμα links", "διαφημίσεις", "προσκλήσεις Discord", "anti-link"]
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';

@@ -2,6 +2,7 @@
 title: "Attivare la community su un server Discord"
 sidebar_label: Attivare la community
 description: "Attiva la community sul tuo server Discord in quattro passaggi, per sbloccare la chiusura dei MP e il blocco degli inviti di RaidProtect."
+keywords: ["server community", "attivare la community", "modalità community", "funzioni community"]
 ---
 
 La community è una modalità di Discord che sblocca impostazioni di sicurezza aggiuntive sul tuo server. Alcune protezioni di RaidProtect si basano su di essa. Questa guida ti mostra come attivarla.

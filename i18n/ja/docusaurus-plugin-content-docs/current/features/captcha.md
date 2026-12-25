@@ -2,6 +2,7 @@
 title: "Discord のキャプチャで新規メンバーを認証"
 sidebar_label: キャプチャ（認証）
 description: "Discord サーバーの入口にキャプチャを設置。新規メンバーに人間であることを証明させ、レイドとセルフボットを防ぎます。"
+keywords: ["認証", "captcha", "ロボット確認", "参加してくるbot", "メンバー認証", "セルフボット"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';

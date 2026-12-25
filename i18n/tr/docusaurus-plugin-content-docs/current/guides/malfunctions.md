@@ -2,6 +2,7 @@
 title: "RaidProtect çalışmıyor: ne yapmalı?"
 sidebar_label: Aksaklıklar
 description: "Komut hatası, tepki vermeyen anti-spam, aşılan captcha: RaidProtect'in Discord'daki en yaygın sorunlarının çözümleri."
+keywords: ["cevap vermiyor", "çalışmıyor", "artık çalışmıyor", "bot hatası", "çevrimdışı", "sorun", "eksik yetki"]
 ---
 
 RaidProtect hata mı gösteriyor, bir spamcıya yaptırım uygulamıyor ya da captcha'sız üye mi alıyor? Bu sayfa, bir Discord sunucusundaki en yaygın sorunları ve nasıl çözüleceğini bir araya getirir.

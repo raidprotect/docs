@@ -2,6 +2,7 @@
 title: "รายงานบน Discord ให้สมาชิกแจ้งข้อความหรือโปรไฟล์"
 sidebar_label: รายงาน
 description: "ให้สมาชิกรายงานข้อความหรือโปรไฟล์บนเซิร์ฟเวอร์ Discord ผู้ดูแลจะได้รับการแจ้งเตือนและจัดการได้จากช่องเดียว"
+keywords: ["ร้องเรียน", "รายงานสมาชิก", "รีพอร์ตข้อความ", "แจ้งแอดมิน"]
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
