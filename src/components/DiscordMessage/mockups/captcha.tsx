@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
+import { usePace } from "./pace";
 import concept from "./concept.module.css";
 import styles from "./captcha.module.css";
 
@@ -115,15 +116,16 @@ function Activity({ phase }: { phase: number }) {
 
 export default function CaptchaMockup() {
   const [phase, setPhase] = useState(0);
+  const pace = usePace();
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setPhase(LAST);
       return;
     }
-    const timer = setTimeout(() => setPhase((p) => (p + 1) % PHASE_DURATIONS.length), PHASE_DURATIONS[phase]);
+    const timer = setTimeout(() => setPhase((p) => (p + 1) % PHASE_DURATIONS.length), PHASE_DURATIONS[phase] / pace);
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase, pace]);
 
   const message: DiscordMessageData = {
     components: [
