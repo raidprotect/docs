@@ -755,8 +755,29 @@
   text-underline-offset: 2px;
 }
 
-.detailClose {
-  margin-top: 1.25rem;
+/* Toujours visibles, même quand la carte défile. */
+.detailActions {
+  position: sticky;
+  bottom: -1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.5rem 0 -1.5rem;
+  padding: 0.75rem 0 1.5rem;
+  background: #221b38;
+}
+
+/* D'une carte à l'autre, on tourne la page : pas de retour par la case. */
+.detail[data-turned] {
+  animation: turn 0.25s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes turn {
+  from { opacity: 0; transform: translateX(1.25rem); }
+}
+
+.detailClose,
+.detailNext {
   padding: 0.55rem 1.1rem;
   border: none;
   border-radius: 999px;
@@ -765,6 +786,15 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+.detailNext {
+  background: var(--coral);
+}
+
+.detailClose:hover,
+.detailNext:hover {
+  filter: brightness(1.15);
 }
 
 /* Case 25 */
