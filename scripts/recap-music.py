@@ -55,7 +55,7 @@ def bell(f,d=2.2,b=1.0):
 def epiano(f,d=.9):
     t=t_(d); m=np.sin(2*np.pi*f*t)*np.exp(-t*4)*1.1+.5*np.sin(2*np.pi*f*14*t)*np.exp(-t*25)*.4
     return fade(np.sin(2*np.pi*f*t+m)*np.exp(-t*3.2)*.5,.003,.08)
-def bass(f,d=.3,cut=1150,drive=2.4):
+def bass(f,d=.3,cut=900,drive=1.8):
     t=t_(d); y=saw(f,t,20)*.6+np.sin(2*np.pi*f*t)*.9
     env=np.exp(-t*3.2); y=lp(y,cut)*env+.35*lp(y,cut*2.2)*np.exp(-t*16)
     return fade(np.tanh(y*drive)/drive,.004,.03)
@@ -132,7 +132,7 @@ T['bass']=x
 x=Track(8)                                    # nappe de basse, commune à tous les chapitres
 for b,(r,c) in enumerate(CH):
     f=hz(LOW[r]); f=f/2 if f>70 else f; t=t_(BAR+.25)
-    y=np.sin(2*np.pi*f*t)+.75*np.sin(4*np.pi*f*t)+.5*np.sin(6*np.pi*f*t)+.25*np.sin(8*np.pi*f*t)
+    y=np.sin(2*np.pi*f*t)+.55*np.sin(4*np.pi*f*t)+.3*np.sin(6*np.pi*f*t)+.12*np.sin(8*np.pi*f*t)
     x.add(b*4,fade(np.tanh(y*.9)*np.minimum(1,.72+.28*np.sin(np.pi*t/B-1.2)**2),.05,.25),.7)
 T['sub']=x
 x=Track(4)
@@ -216,7 +216,7 @@ L,R=pad([hz(n) for n in ('D3','A3','F4')],2.6); x.add(0,L,1,-.8); x.add(0,R,1,.8
 T['read']=x.verb(2.2,.4)
 
 # ---------- Export ----------
-LEVEL={'sub':-20,'pad':-24.5,'pulse':-21,'tick':-28.5,'bass':-17.5,'beat':-19.5,'hats':-29,'arp':-22,'bells':-21.5,'lead':-21.5,'keys':-22.5,'break':-20,'deep':-17,'finale':-14,'start':-18,'join':-20,'read':-21}
+LEVEL={'sub':-20,'pad':-24.5,'pulse':-21,'tick':-28.5,'bass':-19.5,'beat':-19.5,'hats':-29,'arp':-22,'bells':-21.5,'lead':-21.5,'keys':-22.5,'break':-20,'deep':-17,'finale':-14,'start':-18,'join':-20,'read':-21}
 MONO={'sub','pulse','bass','beat','lead','deep','start','break'}
 PRE=.1
 for k,tr in T.items():
