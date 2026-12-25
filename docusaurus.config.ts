@@ -378,6 +378,11 @@ export default async function createConfigAsync() {
                         // Sans match : regroupe les entrées manuelles, toujours en tête.
                         {id: 'quick', label: quickLinks, priority: 10},
                     ],
+                    // Le changelog et la liste des commandes citent tout : la page du sujet passe devant.
+                    pageBoosts: [
+                        {match: '^/docs/changelog', boost: 0.5},
+                        {match: '^/docs/commands', boost: 0.8},
+                    ],
                     // Une seule liste pour toutes les langues : un terme absent d'une
                     // langue n'y a simplement aucun effet.
                     synonyms: [
