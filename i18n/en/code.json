@@ -474,7 +474,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect is a Discord bot whose mission is to easily protect your server from malicious users.",
+    "message": "Protect your Discord server from raids, spam and scams: captcha, anti-raid, anti-spam and moderation, free and in 30 languages.",
     "description": "Meta description for the landing page"
   },
   "landing.about.title": {
@@ -1094,7 +1094,7 @@
     "message": "Regular follow-up with an expert"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: benefits and pricing"
   },
   "premium.layout.description": {
     "message": "Discover RaidProtect Premium: bot customization, extended Authentification Manager, advanced HoneyPot sanctions, access to public beta features."

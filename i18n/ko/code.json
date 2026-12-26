@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect는 악의적인 사용자로부터 서버를 간편하게 지키는 것을 목표로 만든 프랑스산 Discord 봇이에요.",
+    "message": "레이드, 스팸, 사기로부터 Discord 서버를 지켜요. 캡차, 레이드 방어, 스팸 방지, 관리를 무료로, 30개 언어로 써요.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder는 봇 커스터마이징과 모든 모듈의 확장된 한도를 열어줘요. Business는 여기에 전용 격리 인스턴스와 사람이 직접 하는 지원(점검, 맞춤형 연동, 전문가 관리)을 더하고, 문의를 통해 제공돼요."
   },
   "premium.layout.title": {
-    "message": "프리미엄"
+    "message": "프리미엄 혜택과 요금"
   },
   "premium.layout.description": {
     "message": "RaidProtect 프리미엄을 만나보세요. 봇 커스터마이징, 확장된 인증 매니저, 고급 HoneyPot 제재, 공개 베타 기능 이용까지 포함돼요."

@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect 是一款来自法国的 Discord 机器人，致力于简单地保护您的服务器免受恶意用户的侵害。",
+    "message": "保护 Discord 服务器免受突袭、垃圾信息和诈骗：验证码、反突袭、Antispam 与管理，免费且支持 30 种语言。",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder 开放机器人的自定义功能，并提高所有模块的上限。Business 则额外提供专用隔离实例以及真人支持（审计、定制集成、专家跟进），按需提供。"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium：优势与价格"
   },
   "premium.layout.description": {
     "message": "了解 RaidProtect Premium：机器人自定义、扩展的 Authentification Manager、高级 HoneyPot 处罚，以及公开测试版功能的使用权。"

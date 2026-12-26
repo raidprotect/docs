@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "A RaidProtect egy francia Discord-bot, amelynek küldetése, hogy egyszerűen megvédje a szerveredet a rosszindulatú felhasználóktól.",
+    "message": "Védd meg a Discord-szervered a raidektől, a spamtől és a csalásoktól: captcha, anti-raid, anti-spam és moderálás, ingyen, 30 nyelven.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "A Founder megnyitja a bot testreszabását és a kibővített korlátokat minden modulban. A Business ezen felül dedikált és elszigetelt példányt, valamint személyes támogatást ad (audit, egyedi integráció, szakértői követés), igény szerint."
   },
   "premium.layout.title": {
-    "message": "Prémium"
+    "message": "Premium: előnyök és árak"
   },
   "premium.layout.description": {
     "message": "Ismerd meg a RaidProtect Prémiumot: a bot testreszabása, bővített Authentification Manager, speciális HoneyPot-szankciók, hozzáférés a nyilvános béta funkcióihoz."

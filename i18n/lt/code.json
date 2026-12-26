@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect yra prancūziškas Discord botas, kurio misija yra paprastai apsaugoti jūsų serverį nuo piktavalių naudotojų.",
+    "message": "Apsaugokite savo Discord serverį nuo reidų, šlamšto ir sukčiavimo: captcha, anti-raid, anti-spam ir moderavimas, nemokamai ir 30 kalbų.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder atveria boto pritaikymą ir išplėstus limitus visuose moduliuose. Business papildomai suteikia atskirą izoliuotą instanciją ir žmogišką palaikymą (auditą, individualią integraciją, eksperto priežiūrą), pagal užklausą."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: privalumai ir kainos"
   },
   "premium.layout.description": {
     "message": "Susipažinkite su RaidProtect Premium: boto pritaikymas, išplėstas Authentication Manager, pažangios HoneyPot sankcijos, prieiga prie viešosios beta versijos funkcijų."

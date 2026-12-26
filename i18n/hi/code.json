@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect एक फ़्रेंच Discord बॉट है, जिसका मकसद आपके सर्वर को बुरी नीयत वाले यूज़र से आसानी से बचाना है।",
+    "message": "अपने Discord सर्वर को रेड, स्पैम और ठगी से बचाएँ: कैप्चा, एंटी-रेड, एंटी-स्पैम और मॉडरेशन, मुफ़्त और 30 भाषाओं में।",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder से बॉट का कस्टमाइज़ेशन और सभी मॉड्यूल की बढ़ी हुई सीमाएँ खुलती हैं। Business में अलग और समर्पित इंस्टेंस के साथ इंसानी सहयोग (ऑडिट, आपकी ज़रूरत के हिसाब से इंटीग्रेशन, विशेषज्ञ का फ़ॉलो-अप) भी जुड़ता है, अनुरोध पर।"
   },
   "premium.layout.title": {
-    "message": "प्रीमियम"
+    "message": "प्रीमियम: फ़ायदे और कीमतें"
   },
   "premium.layout.description": {
     "message": "RaidProtect प्रीमियम को जानें: बॉट का कस्टमाइज़ेशन, बढ़ा हुआ ऑथेंटिकेशन मैनेजर, HoneyPot की उन्नत सज़ाएँ, पब्लिक बीटा की सुविधाओं तक पहुँच।"

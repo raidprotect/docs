@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect adalah bot Discord asal Prancis dengan misi melindungi server kamu dari pengguna jahat dengan mudah.",
+    "message": "Lindungi server Discord kamu dari raid, spam, dan penipuan: captcha, anti-raid, anti-spam, dan moderasi, gratis dan tersedia dalam 30 bahasa.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder membuka kustomisasi bot dan batas yang diperluas di semua modul. Business menambahkan instance khusus dan terisolasi serta pendampingan oleh manusia (audit, integrasi sesuai kebutuhan, tindak lanjut bersama pakar), sesuai permintaan."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: keunggulan dan harga"
   },
   "premium.layout.description": {
     "message": "Kenali RaidProtect Premium: kustomisasi bot, Authentification Manager yang diperluas, sanksi HoneyPot tingkat lanjut, dan akses ke fitur beta publik."
