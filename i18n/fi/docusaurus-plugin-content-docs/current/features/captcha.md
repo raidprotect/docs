@@ -1,5 +1,6 @@
 ---
 title: "Discord-captcha: vahvista uudet jäsenet"
+heading: "Captcha: vahvista uudet jäsenet"
 sidebar_label: Captcha (vahvistus)
 description: "Lisää captcha Discord-palvelimesi sisäänkäynnille: jokainen uusi jäsen todistaa olevansa ihminen, ja raidit ja selfbotit pysyvät ulkona."
 keywords: ["vahvistus", "jäsenten varmennus", "ihminen vai botti", "botit liittyvät", "selfbotit", "anti-botti"]

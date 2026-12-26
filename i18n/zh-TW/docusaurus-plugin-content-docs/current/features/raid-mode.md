@@ -1,5 +1,6 @@
 ---
 title: "Discord 防突襲機器人：保護伺服器"
+heading: "防突襲：封鎖大批帳號湧入"
 sidebar_label: 防突襲
 description: "RaidProtect 的防突襲會偵測湧入伺服器的帳號人潮並自動封堵。設定、指令與常見問題一次看。"
 keywords: ["攻擊", "raid", "大量加入", "炸群攻擊", "防炸群"]

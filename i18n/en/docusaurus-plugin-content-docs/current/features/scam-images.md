@@ -1,5 +1,6 @@
 ---
 title: "Discord anti-scam: block scam images automatically"
+heading: "Block scam images with ScamLens"
 sidebar_label: Scam images
 description: "ScamLens, RaidProtect's anti-scam, deletes scam images from your Discord server and sanctions hacked accounts. On by default."
 keywords: ["scam", "fake image", "fake giveaway", "MrBeast", "crypto scam", "casino", "phishing", "screenshot"]

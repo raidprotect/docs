@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: το κανάλι-παγίδα κατά των spammers"
+heading: "HoneyPot: ένα κανάλι-παγίδα κατά των spammers"
 sidebar_label: HoneyPot
 description: "Φτιάξτε ένα κανάλι-παγίδα στον διακομιστή σας στο Discord: οι παραβιασμένοι λογαριασμοί και τα spam bots που γράφουν εκεί τιμωρούνται."
 keywords: ["κανάλι παγίδα", "παγίδα για bots", "δόλωμα", "βάζο με μέλι"]

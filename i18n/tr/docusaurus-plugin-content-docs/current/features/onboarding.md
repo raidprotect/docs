@@ -1,5 +1,6 @@
 ---
 title: "Discord karşılama mesajı ve otomatik rol botu"
+heading: "Katılımlar: yeni üyeleri karşılama ve süzme"
 sidebar_label: Katılımlar ve karşılama
 description: "Discord sunucunuza gelen üyeleri mesaj ve kartla karşılayın, otomatik rol verin ve yeni açılmış hesapları filtreleyin."
 keywords: ["hoş geldin", "giriş mesajı", "görüşürüz mesajı", "otorol", "otomatik rol", "hesap yaşı", "yeni hesaplar", "profil fotoğrafı"]

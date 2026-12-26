@@ -1,5 +1,6 @@
 ---
 title: "Discord-kutsut: seuranta, raja ja siivous"
+heading: "Kutsut: seuraa, luo ja siivoa"
 sidebar_label: Kutsut
 description: "Katso, kuka kutsuu väkeä Discord-palvelimellesi, luo räätälöityjä kutsuja ja pysy 1 000 kutsun rajan alla komennolla /invites."
 keywords: ["kuka kutsui kenet", "kutsulinkit", "invite tracker", "kutsun luoja", "kutsujen määrä", "poista kutsut"]

@@ -1,5 +1,6 @@
 ---
 title: "Laporan Discord: biarkan anggota memberi peringatan"
+heading: "Laporan: biarkan anggota memperingatkan kamu"
 sidebar_label: Laporan
 description: "Biarkan anggota melaporkan pesan atau profil di server Discord kamu. Moderator menerima peringatan dan menanganinya dari satu kanal."
 keywords: ["pengaduan", "laporkan member", "report pesan", "panggil mod"]

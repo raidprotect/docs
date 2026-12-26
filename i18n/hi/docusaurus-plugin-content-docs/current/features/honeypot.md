@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: स्पैमर के लिए जाल चैनल"
+heading: "HoneyPot: स्पैमर के लिए जाल चैनल"
 sidebar_label: HoneyPot
 description: "अपने Discord सर्वर में जाल चैनल बनाएँ: उसमें लिखने वाले हैक हुए अकाउंट और स्पैम बॉट को सज़ा मिलती है और उनके मैसेज हट जाते हैं।"
 keywords: ["जाल चैनल", "trap channel", "bot पकड़ना", "honeypot"]

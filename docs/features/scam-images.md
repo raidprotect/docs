@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam Discord : bloquer les images d'arnaque"
+heading: "Bloquer les images d'arnaque avec ScamLens"
 sidebar_label: Images d'arnaque
 description: "ScamLens, l'anti-scam de RaidProtect, supprime les images d'arnaque de votre serveur Discord et sanctionne les comptes piratés. Actif par défaut."
 keywords: ["arnaque", "scam", "fausse image", "faux giveaway", "MrBeast", "crypto", "casino", "phishing", "photo"]

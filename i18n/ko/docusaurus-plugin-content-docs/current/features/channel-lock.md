@@ -1,5 +1,6 @@
 ---
 title: "Discord 채널 잠금: /lock, /unlock"
+heading: "채널이나 카테고리 잠그기"
 sidebar_label: 채널 잠금
 description: "/lock으로 Discord 채널이나 카테고리를 잠그세요. 정한 시간 동안, 또는 /unlock까지 아무도 글을 쓸 수 없어요."
 keywords: ["채팅 금지", "채널 잠금", "채널 닫기", "lock", "unlock", "채팅 잠금"]

@@ -1,5 +1,6 @@
 ---
 title: "Audit de securitate Discord: verifică-ți serverul"
+heading: "Audit de securitate: găsește breșele serverului tău"
 sidebar_label: Audit de securitate
 description: "Verifică securitatea serverului tău Discord cu /audit: un scor din 100, lista breșelor și un buton care le remediază pe cele mai multe."
 keywords: ["server securizat", "verificare securitate", "permisiuni periculoase", "vulnerabilități", "diagnostic"]

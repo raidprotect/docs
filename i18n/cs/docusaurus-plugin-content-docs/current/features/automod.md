@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: blokování odkazů, slov a obrázků"
+heading: "AutoMod: filtrování odkazů, slov a obrázků"
 sidebar_label: Automod
 description: "Blokujte na svém Discord serveru odkazy, zakázaná slova, pozvánky a podvodné obrázky pomocí AutoModu nastaveného z RaidProtectu."
 keywords: ["nadávky", "sprostá slova", "zakázaná slova", "filtr", "blokovat slovo", "blokovat odkazy", "reklama", "pozvánky na Discord", "anti-link"]

@@ -1,5 +1,6 @@
 ---
 title: "Discordin AutoMod: estä linkit, sanat ja kuvat"
+heading: "AutoMod: suodata linkit, sanat ja kuvat"
 sidebar_label: Automod
 description: "Estä linkit, kielletyt sanat, kutsut ja huijauskuvat Discord-palvelimellasi RaidProtectista säädettävällä AutoModilla."
 keywords: ["kirosanat", "loukkaukset", "kielletyt sanat", "sanasuodatin", "estä sana", "estä linkit", "linkkien esto", "Discord-kutsut", "mainostaminen"]

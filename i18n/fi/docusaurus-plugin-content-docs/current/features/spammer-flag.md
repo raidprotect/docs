@@ -1,5 +1,6 @@
 ---
 title: "Discordin spämmitilit: estä ne heti liittyessä"
+heading: "Estä Discordin merkitsemät tilit"
 sidebar_label: Discordin merkitsemät tilit
 description: "Aseta karanteeniin, poista tai anna porttikielto tileille, jotka Discord merkitsee spämmääjiksi, heti kun ne liittyvät Discord-palvelimellesi."
 keywords: ["epäilyttävä tili", "spämmääjä", "spämmimerkintä", "merkitty tili", "spämmitili"]

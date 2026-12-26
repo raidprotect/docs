@@ -1,5 +1,6 @@
 ---
 title: "Discord 스팸 계정 입장 차단"
+heading: "Discord 신고 계정 차단하기"
 sidebar_label: Discord 신고 계정
 description: "Discord가 스패머로 표시한 계정이 서버에 들어오면 격리, 추방, 차단으로 대응하세요."
 keywords: ["의심 계정", "스패머", "스패머 배지", "신고된 계정"]

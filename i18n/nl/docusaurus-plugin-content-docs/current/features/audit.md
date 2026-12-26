@@ -1,5 +1,6 @@
 ---
 title: "Discord-beveiligingsaudit: controleer je server"
+heading: "Beveiligingsaudit: de zwakke plekken van je server vinden"
 sidebar_label: Beveiligingsaudit
 description: "Controleer de beveiliging van je Discord-server met /audit: een score op 100, de lijst met zwakke plekken en een knop om de meeste te herstellen."
 keywords: ["server veilig", "beveiliging controleren", "gevaarlijke rechten", "kwetsbaarheden", "veiligheidscheck", "diagnose"]

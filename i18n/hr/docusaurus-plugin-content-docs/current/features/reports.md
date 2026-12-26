@@ -1,5 +1,6 @@
 ---
 title: "Prijava na Discordu: neka vaši članovi dojavljuju"
+heading: "Prijave: neka vas članovi upozore"
 sidebar_label: Prijave
 description: "Neka članovi na vašem Discord poslužitelju prijave poruku ili profil. Moderatori dobivaju upozorenje i obrađuju ga iz jednog kanala."
 keywords: ["žalba", "prijaviti člana", "prijaviti poruku", "obavijestiti moderatore", "report"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: लिंक, शब्द और इमेज फ़िल्टर करें"
+heading: "AutoMod: लिंक, शब्द और इमेज फ़िल्टर करें"
 sidebar_label: Automod
 description: "RaidProtect से सेट किए AutoMod के साथ अपने Discord सर्वर पर लिंक, प्रतिबंधित शब्द, इनवाइट और स्कैम इमेज ब्लॉक करें।"
 keywords: ["गाली", "गंदे शब्द", "अपशब्द", "filter", "word block करना", "link block करना", "प्रमोशन", "invite link रोकना", "anti link"]

@@ -1,5 +1,6 @@
 ---
 title: "DISCON: Discord serverio pavojaus lygis"
+heading: "DISCON: jūsų serverio pavojaus lygis"
 sidebar_label: DISCON
 description: "Nustatykite Discord serverio pavojaus lygį vienu spustelėjimu: DISCON turi 5 lygius, kurie per reidą sugriežtina apsaugas, o vėliau jas atšaukia."
 keywords: ["pavojaus lygis", "ekstremali situacija", "serverio puolimas", "panikos režimas", "pavojus"]

@@ -1,5 +1,6 @@
 ---
 title: "Slowmode automático en Discord: frena un canal"
+heading: "Slowmode preventivo: frenar un canal que se desborda"
 sidebar_label: Slowmode preventivo
 description: "El slowmode preventivo ajusta solo el modo lento de tus canales de Discord: sube cuando los mensajes se encadenan demasiado rápido y baja con la calma."
 keywords: ["modo lento", "slowmode", "ralentizar el chat", "demasiados mensajes", "canal muy rápido"]

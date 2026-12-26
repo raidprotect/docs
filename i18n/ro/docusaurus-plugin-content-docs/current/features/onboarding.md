@@ -1,5 +1,6 @@
 ---
 title: "Mesaj de bun venit Discord și roluri automate"
+heading: "Sosiri: întâmpină și filtrează membrii noi"
 sidebar_label: Sosiri și bun venit
 description: "Întâmpină noii membri ai serverului tău Discord cu un mesaj și un card, dă-le un rol automat și filtrează conturile create recent."
 keywords: ["bun venit", "mesaj de întâmpinare", "la revedere", "rol automat", "autorole", "vechime cont", "conturi noi", "poză de profil"]

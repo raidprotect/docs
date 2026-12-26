@@ -1,5 +1,6 @@
 ---
 title: "Sikkerhetsrevisjon på Discord: sjekk serveren din"
+heading: "Sikkerhetsrevisjon: finn svakhetene på serveren din"
 sidebar_label: Sikkerhetsrevisjon
 description: "Sjekk sikkerheten til Discord-serveren din med /audit: en score på 100, listen over svakheter og en knapp som retter opp de fleste."
 keywords: ["er serveren sikker", "sikkerhetssjekk", "farlige tillatelser", "sikkerhetshull", "skann serveren", "diagnose"]

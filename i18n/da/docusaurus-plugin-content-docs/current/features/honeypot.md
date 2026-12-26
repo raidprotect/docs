@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot til Discord: fældekanalen mod spammere"
+heading: "HoneyPot: en fældekanal mod spammere"
 sidebar_label: HoneyPot
 description: "Opret en fældekanal på din Discord-server: hackede konti og spambots, der skriver i den, bliver sanktioneret, og deres beskeder slettet."
 keywords: ["fældekanal", "botfælde", "lokkekanal", "honningkrukke", "fang spambots"]

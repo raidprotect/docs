@@ -1,5 +1,6 @@
 ---
 title: "Anti-truffa Discord: bloccare le immagini di truffa"
+heading: "Bloccare le immagini di truffa con ScamLens"
 sidebar_label: Immagini di truffa
 description: "ScamLens, l'anti-truffa di RaidProtect, elimina le immagini di truffa dal tuo server Discord e sanziona gli account hackerati. Attivo per impostazione predefinita."
 keywords: ["truffa", "scam", "immagine falsa", "giveaway falso", "MrBeast", "crypto", "casinò", "phishing", "screenshot"]

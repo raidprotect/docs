@@ -1,5 +1,6 @@
 ---
 title: "Discord captcha: yeni üyeleri doğrulama"
+heading: "Captcha: yeni üyeleri doğrulama"
 sidebar_label: Captcha (Doğrulama)
 description: "Discord sunucunuzun girişine captcha ekleyin: her yeni üye insan olduğunu kanıtlar, raidler ve selfbotlar dışarıda kalır."
 keywords: ["doğrulama", "captcha", "robot musun", "bot girişi", "üye doğrulama", "selfbot"]

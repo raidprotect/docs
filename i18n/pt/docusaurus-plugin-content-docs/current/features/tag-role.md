@@ -1,5 +1,6 @@
 ---
 title: "Cargo de tag do Discord: recompense quem usa a sua tag"
+heading: "Cargo de tag: recompensar quem usa a sua tag"
 sidebar_label: Cargo de Tag
 description: "Dê automaticamente um cargo aos membros que usam a tag do seu servidor Discord, e outros cargos para quem a mantém por muito tempo."
 keywords: ["tag do servidor", "tag de clã", "cargo de tag", "usar a tag", "recompensa"]

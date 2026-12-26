@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: blochează linkuri, cuvinte și imagini"
+heading: "AutoMod: filtrează linkuri, cuvinte și imagini"
 sidebar_label: Automod
 description: "Blochează linkurile, cuvintele interzise, invitațiile și imaginile de înșelătorie de pe serverul tău Discord, cu AutoMod reglat din RaidProtect."
 keywords: ["înjurături", "cuvinte urâte", "cuvinte interzise", "filtru", "blocare cuvânt", "blocare linkuri", "reclame", "invitații Discord", "anti-link"]

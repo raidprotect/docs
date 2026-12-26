@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod：封鎖連結、字詞與圖片"
+heading: "AutoMod：過濾連結、字詞與圖片"
 sidebar_label: Automod
 description: "封鎖伺服器中的連結、違禁字詞、邀請與詐騙圖片，AutoMod 在 RaidProtect 一處設定。"
 keywords: ["髒話", "罵人", "禁用詞", "過濾器", "封鎖關鍵字", "阻擋連結", "廣告", "邀請連結", "防連結"]

@@ -1,5 +1,6 @@
 ---
 title: "Sigurnosna kopija Discord poslužitelja: izrada i vraćanje"
+heading: "Sigurnosne kopije: vratite poslužitelj nakon problema"
 sidebar_label: Sigurnosne kopije
 description: "Izradite sigurnosnu kopiju Discord poslužitelja s RaidProtectom, vratite ga nakon raida ili poništite promjene jednog člana u nekoliko klikova."
 keywords: ["backup", "vraćanje servera", "vraćanje obrisanog kanala", "obrisani kanali", "nuke", "uništen server", "zlonamjerni moderator", "kopija servera", "poništavanje promjena"]

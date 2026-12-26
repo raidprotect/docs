@@ -1,5 +1,6 @@
 ---
 title: "Nhật ký Discord: theo dõi mọi việc xảy ra"
+heading: "Nhật ký: biết ai đã làm gì"
 sidebar_label: Nhật ký máy chủ
 description: "Biết ai đã xóa tin nhắn, tạo kênh hay đổi vai trò trên máy chủ Discord của bạn: nhật ký RaidProtect ghi lại mọi hành động và người thực hiện."
 keywords: ["lịch sử tin nhắn", "tin nhắn đã xóa", "tin nhắn đã sửa", "log", "ai xóa", "nhật ký", "theo dõi", "kênh thoại"]

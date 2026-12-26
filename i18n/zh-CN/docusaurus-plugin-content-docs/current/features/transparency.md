@@ -1,5 +1,6 @@
 ---
 title: "Discord 管理透明度：公开处罚记录"
+heading: "透明度：向成员公开管理工作"
 sidebar_label: 透明度
 description: "向成员展示服务器如何被管理：定期汇总、在频道公开处罚，以及 /transparency 命令。"
 keywords: ["处罚公示", "封禁公告", "公开处刑", "展示处罚"]

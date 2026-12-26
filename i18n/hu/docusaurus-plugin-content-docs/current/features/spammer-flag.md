@@ -1,5 +1,6 @@
 ---
 title: "Discordos spammerfiókok: blokkold őket belépéskor"
+heading: "A Discord által megjelölt fiókok blokkolása"
 sidebar_label: Discord által megjelölt fiókok
 description: "Tedd karanténba, rúgd ki vagy tiltsd ki azokat a fiókokat, amelyeket a Discord spammerként jelöl meg, amint csatlakoznak a Discord-szervereden."
 keywords: ["gyanús fiók", "spammer", "spammer jelvény", "megjelölt fiók"]

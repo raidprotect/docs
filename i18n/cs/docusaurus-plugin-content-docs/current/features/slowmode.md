@@ -1,5 +1,6 @@
 ---
 title: "Automatický slowmode na Discordu: zpomalení kanálu"
+heading: "Preventivní slowmode: zpomalte rozjetý kanál"
 sidebar_label: Preventivní slowmode
 description: "Preventivní slowmode sám nastavuje pomalý režim kanálů na Discordu: zvýší ho, když zprávy chodí příliš rychle, a v klidu ho zase sníží."
 keywords: ["pomalý režim", "slowmode", "zpomalit chat", "moc zpráv", "rychlý kanál"]

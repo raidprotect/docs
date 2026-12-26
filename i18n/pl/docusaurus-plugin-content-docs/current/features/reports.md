@@ -1,5 +1,6 @@
 ---
 title: "Zgłaszanie na Discordzie: pozwól członkom alarmować"
+heading: "Zgłoszenia: pozwól członkom Cię alarmować"
 sidebar_label: Zgłoszenia
 description: "Pozwól członkom zgłaszać wiadomość lub profil na Twoim serwerze Discord. Moderatorzy dostają alert i rozpatrują go z jednego kanału."
 keywords: ["skarga", "zgłosić użytkownika", "zgłosić wiadomość", "powiadomić moderatorów", "report"]

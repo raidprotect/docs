@@ -1,5 +1,6 @@
 ---
 title: "Minh bạch kiểm duyệt trên Discord"
+heading: "Minh bạch: cho thành viên thấy việc kiểm duyệt"
 sidebar_label: Minh bạch
 description: "Cho thành viên thấy máy chủ Discord được kiểm duyệt ra sao: tóm tắt định kỳ, hình phạt đăng trong một kênh và lệnh /transparency."
 keywords: ["công khai hình phạt", "thông báo ban", "kênh bêu tên", "hiển thị án phạt"]

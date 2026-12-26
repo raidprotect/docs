@@ -1,5 +1,6 @@
 ---
 title: "Discord 举报功能：让成员举报违规"
+heading: "举报：让成员向您报警"
 sidebar_label: 举报
 description: "让成员举报 Discord 服务器中的消息或资料，管理员会收到提醒，并在同一个频道中处理。"
 keywords: ["投诉", "举报成员", "举报消息", "呼叫管理员"]

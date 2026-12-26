@@ -1,5 +1,6 @@
 ---
 title: "Automatisk slowmode på Discord: sænk farten i en kanal"
+heading: "Forebyggende slowmode: sænk farten i en løbsk kanal"
 sidebar_label: Forebyggende slowmode
 description: "Forebyggende slowmode justerer selv langsom tilstand i dine Discord-kanaler: den stiger, når beskederne vælter ind, og falder igen, når det bliver roligt."
 keywords: ["slowmode", "langsom tilstand", "sænk farten", "for mange beskeder", "chatten går hurtigt"]

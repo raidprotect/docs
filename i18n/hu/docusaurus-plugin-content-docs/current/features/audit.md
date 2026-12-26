@@ -1,5 +1,6 @@
 ---
 title: "Discord szerver biztonsági ellenőrzése és auditja"
+heading: "Biztonsági audit: találd meg a szervered gyenge pontjait"
 sidebar_label: Biztonsági audit
 description: "Ellenőrizd a Discord szervered biztonságát az /audit paranccsal: 100-as pontszám, a hibák listája, és egy gomb a legtöbb javításához."
 keywords: ["biztonságos szerver", "biztonság ellenőrzése", "veszélyes jogosultságok", "biztonsági rések", "diagnosztika"]

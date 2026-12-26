@@ -1,5 +1,6 @@
 ---
 title: "Bezpečnostní audit Discord serveru: zkontrolujte si ho"
+heading: "Bezpečnostní audit: najděte slabiny svého serveru"
 sidebar_label: Bezpečnostní audit
 description: "Zkontrolujte zabezpečení svého Discord serveru příkazem /audit: skóre ze 100, seznam slabin a tlačítko, které většinu z nich opraví."
 keywords: ["zabezpečený server", "kontrola zabezpečení", "nebezpečná oprávnění", "slabiny", "diagnostika"]

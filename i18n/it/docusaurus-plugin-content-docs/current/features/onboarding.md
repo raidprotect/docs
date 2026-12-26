@@ -1,5 +1,6 @@
 ---
 title: "Messaggio di benvenuto Discord e ruoli automatici"
+heading: "Arrivi: accogliere e filtrare i nuovi membri"
 sidebar_label: Arrivi e accoglienza
 description: "Accogli i nuovi membri del tuo server Discord con un messaggio e una scheda, dai loro un ruolo automatico e filtra gli account recenti."
 keywords: ["benvenuto", "messaggio di benvenuto", "messaggio di addio", "ruolo automatico", "autorole", "età dell'account", "account recenti", "nuovi account", "foto profilo"]

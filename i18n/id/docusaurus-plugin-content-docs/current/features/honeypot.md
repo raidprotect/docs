@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: kanal jebakan untuk spammer"
+heading: "HoneyPot: kanal jebakan untuk spammer"
 sidebar_label: HoneyPot
 description: "Buat kanal jebakan di server Discord-mu: akun yang diretas dan bot spam yang menulis di sana disanksi, dan pesan mereka dihapus."
 keywords: ["channel jebakan", "jebak bot", "umpan", "honeypot"]

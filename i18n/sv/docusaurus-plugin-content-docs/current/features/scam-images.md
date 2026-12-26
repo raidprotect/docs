@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam på Discord: blockera bedrägeribilder"
+heading: "Blockera bedrägeribilder med ScamLens"
 sidebar_label: Bedrägeribilder
 description: "ScamLens, RaidProtects anti-scam, tar bort bedrägeribilder från din Discord-server och sanktionerar kapade konton. Aktivt som standard."
 keywords: ["bedrägeri", "scam", "falsk bild", "fejkad giveaway", "MrBeast", "krypto", "casino", "phishing", "skärmdump"]

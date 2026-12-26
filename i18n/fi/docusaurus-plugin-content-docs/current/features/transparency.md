@@ -1,5 +1,6 @@
 ---
 title: "Moderoinnin läpinäkyvyys Discordissa"
+heading: "Läpinäkyvyys: näytä moderointisi jäsenillesi"
 sidebar_label: Läpinäkyvyys
 description: "Näytä jäsenillesi, miten Discord-palvelintasi moderoidaan: säännölliset yhteenvedot, kanavalla julkaistut rangaistukset ja komento /transparency."
 keywords: ["julkiset rangaistukset", "ilmoita bannit", "näytä rangaistukset", "julkinen modiloki", "läpinäkyvyys"]

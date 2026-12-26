@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: csapdacsatorna a spammerek ellen"
+heading: "HoneyPot: csapdacsatorna a spammerek ellen"
 sidebar_label: HoneyPot
 description: "Hozz létre csapdacsatornát a Discord szervereden: a feltört fiókok és spambotok, amelyek írnak bele, szankciót kapnak, az üzeneteik pedig törlődnek."
 keywords: ["csapdacsatorna", "botcsapda", "csali", "mézesmadzag"]

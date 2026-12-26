@@ -1,5 +1,6 @@
 ---
 title: "Audit keamanan Discord: cek keamanan server"
+heading: "Audit keamanan: temukan celah di server kamu"
 sidebar_label: Audit keamanan
 description: "Periksa keamanan server Discord kamu dengan /audit: skor dari 100, daftar celah, dan tombol untuk memperbaiki sebagian besarnya."
 keywords: ["keamanan server", "cek keamanan", "permission berbahaya", "celah keamanan", "diagnosa server"]

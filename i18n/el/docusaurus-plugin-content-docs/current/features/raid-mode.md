@@ -1,5 +1,6 @@
 ---
 title: "Anti-raid Discord: προστατέψτε τον διακομιστή σας"
+heading: "Anti-raid: αποκλεισμός μαζικών αφίξεων"
 sidebar_label: Anti-raid
 description: "Το anti-raid του RaidProtect εντοπίζει τα κύματα λογαριασμών στον διακομιστή σας στο Discord και τα μπλοκάρει αυτόματα. Ρυθμίσεις, εντολές και συχνές ερωτήσεις."
 keywords: ["επίθεση", "raid", "μαζικές είσοδοι", "επίθεση στον server", "προστασία από raid"]

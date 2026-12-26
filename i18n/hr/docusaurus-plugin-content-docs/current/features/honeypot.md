@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot za Discord: kanal-zamka protiv spamera"
+heading: "HoneyPot: kanal-zamka za spamere"
 sidebar_label: HoneyPot
 description: "Izradite kanal-zamku na svom Discord poslužitelju: hakirani računi i spam botovi koji u njega pišu bivaju sankcionirani, a njihove poruke izbrisane."
 keywords: ["kanal zamka", "zamka za botove", "mamac", "teglica meda"]

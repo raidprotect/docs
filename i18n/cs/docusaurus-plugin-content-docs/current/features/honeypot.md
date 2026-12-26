@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot na Discordu: kanál-past proti spammerům"
+heading: "HoneyPot: kanál-past na spammery"
 sidebar_label: HoneyPot
 description: "Vytvořte na Discord serveru kanál-past: napadené účty a spamovací boty, kteří do něj napíšou, jsou sankcionováni a jejich zprávy smazány."
 keywords: ["kanál past", "past na boty", "návnada", "hrnec medu"]

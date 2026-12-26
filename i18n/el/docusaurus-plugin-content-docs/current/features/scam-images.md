@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam Discord: αποκλείστε τις εικόνες απάτης"
+heading: "Αποκλεισμός εικόνων απάτης με το ScamLens"
 sidebar_label: Εικόνες απάτης
 description: "Το ScamLens, το anti-scam του RaidProtect, διαγράφει τις εικόνες απάτης από το Discord σας και τιμωρεί τους παραβιασμένους λογαριασμούς. Ενεργό από προεπιλογή."
 keywords: ["απάτη", "scam", "ψεύτικη εικόνα", "ψεύτικο giveaway", "MrBeast", "crypto", "καζίνο", "phishing", "φωτογραφία"]

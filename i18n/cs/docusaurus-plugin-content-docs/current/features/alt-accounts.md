@@ -1,5 +1,6 @@
 ---
 title: "Duplicitní účty na Discordu: odhalení a sankce"
+heading: "Duplicitní účty: jak je odhalit a sankcionovat"
 sidebar_label: Duplicitní účty
 description: "Odhalte duplicitní účty na svém Discord serveru, propojte je příkazem /alt a zabraňte zabanovanému členovi vrátit se s druhým účtem."
 keywords: ["multiúčet", "druhý účet", "alt", "jiný účet", "obcházení banu", "zabanovaný se vrací", "obejití zákazu"]

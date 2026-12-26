@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: block links, words and scam images"
+heading: "AutoMod: filter links, words and images"
 sidebar_label: Automod
 description: "Block links, banned words, invites and scam images on your Discord server with the AutoMod set up from RaidProtect."
 keywords: ["swear words", "bad words", "banned words", "word filter", "block a word", "block links", "anti-link", "Discord invites", "insults"]

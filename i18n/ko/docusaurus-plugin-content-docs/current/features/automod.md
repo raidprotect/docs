@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: 링크·단어·이미지 차단"
+heading: "AutoMod: 링크, 단어, 이미지 필터"
 sidebar_label: Automod
 description: "링크, 금지 단어, 초대 링크, 사기 이미지를 RaidProtect에서 설정하는 AutoMod로 자동 차단해요."
 keywords: ["욕설", "비속어", "금지어", "필터", "단어 차단", "링크 차단", "홍보 차단", "초대 링크 차단", "링크 방지"]

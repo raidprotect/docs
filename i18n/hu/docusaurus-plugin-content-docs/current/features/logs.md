@@ -1,5 +1,6 @@
 ---
 title: "Discord naplók: kövesd, mi történik a szervereden"
+heading: "Naplók: ki mit csinált a szervereden"
 sidebar_label: Szervernaplók
 description: "Tudd meg, ki törölt üzenetet, hozott létre csatornát vagy módosított szerepkört a Discord-szervereden: a RaidProtect naplói rögzítik a műveletet és a végrehajtóját."
 keywords: ["üzenetelőzmények", "törölt üzenet", "szerkesztett üzenet", "napló", "ki törölte", "megfigyelés", "hangcsatorna"]

@@ -1,5 +1,6 @@
 ---
 title: "Pozvánky na Discordu: přehled, limit a úklid"
+heading: "Pozvánky: sledujte je, vytvářejte a třiďte"
 sidebar_label: Pozvánky
 description: "Zjistěte, kdo zve na váš Discord server, vytvářejte pozvánky na míru a zůstaňte pod limitem 1 000 příkazem /invites."
 keywords: ["kdo pozval", "odkazy s pozvánkou", "autor pozvánky", "počítadlo pozvánek"]

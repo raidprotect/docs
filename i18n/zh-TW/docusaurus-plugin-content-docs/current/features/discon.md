@@ -1,5 +1,6 @@
 ---
 title: "DISCON：Discord 伺服器的警戒等級"
+heading: "DISCON：伺服器的警戒等級"
 sidebar_label: DISCON
 description: "一鍵調整伺服器的危險等級：DISCON 有 5 個等級，突襲時加強防護，結束後再撤除。"
 keywords: ["警戒等級", "緊急狀況", "伺服器被攻擊", "緊急模式", "危險"]

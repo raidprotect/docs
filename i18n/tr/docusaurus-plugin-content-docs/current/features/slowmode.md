@@ -1,5 +1,6 @@
 ---
 title: "Discord otomatik yavaş mod: kanalı yavaşlat"
+heading: "Önleyici yavaş mod: kontrolden çıkan kanalı yavaşlatma"
 sidebar_label: Önleyici yavaş mod
 description: "Önleyici yavaş mod, Discord kanallarınızın yavaş modunu kendiliğinden ayarlar: mesajlar çok hızlı aktığında yükselir, sakinleşince düşer."
 keywords: ["yavaş mod", "yavaşlatma", "slowmode", "çok fazla mesaj", "hızlı akan sohbet"]

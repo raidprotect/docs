@@ -1,5 +1,6 @@
 ---
 title: "Anmeld på Discord: lad dine medlemmer give alarm"
+heading: "Anmeldelser: lad dine medlemmer advare dig"
 sidebar_label: Anmeldelser
 description: "Lad dine medlemmer anmelde en besked eller en profil på din Discord-server. Dine moderatorer får en alarm og behandler den fra én kanal."
 keywords: ["klage", "anmeld et medlem", "anmeld en besked", "ping mods", "tilkald moderatorer", "report"]

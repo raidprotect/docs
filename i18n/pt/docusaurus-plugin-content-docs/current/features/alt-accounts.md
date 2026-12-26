@@ -1,5 +1,6 @@
 ---
 title: "Contas duplicadas no Discord: detectar e sancionar"
+heading: "Contas duplicadas: detectá-las e sancioná-las"
 sidebar_label: Contas duplicadas
 description: "Detecte contas duplicadas no seu servidor Discord, vincule-as com /alt e impeça um membro banido de voltar com uma segunda conta."
 keywords: ["conta fake", "segunda conta", "outra conta", "conta secundária", "burlar ban", "banido voltou", "evasão de ban"]

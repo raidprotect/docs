@@ -1,5 +1,6 @@
 ---
 title: "Discord sunucu yedeği: oluşturma ve geri yükleme"
+heading: "Yedekler: sorun sonrası sunucunuzu geri yükleme"
 sidebar_label: Yedekler
 description: "RaidProtect ile Discord sunucunuzu yedekleyin, bir raidden sonra geri yükleyin ve bir üyenin değişikliklerini birkaç tıkla geri alın."
 keywords: ["yedek", "backup", "geri yükleme", "silinen kanalı geri getirme", "kanallar silindi", "nuke", "sunucu patlatma", "hain yetkili", "sunucu kopyalama"]

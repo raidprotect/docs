@@ -1,5 +1,6 @@
 ---
 title: "Discord Willkommensnachricht und automatische Rollen"
+heading: "Ankünfte: neue Mitglieder begrüßen und prüfen"
 sidebar_label: Ankünfte und Empfang
 description: "Begrüßen Sie neue Mitglieder Ihres Discord-Servers mit Nachricht und Karte, vergeben Sie automatische Rollen und halten Sie neue Konten fern."
 keywords: ["Willkommensnachricht", "Begrüßung", "Beitrittsnachricht", "Abschiedsnachricht", "Autorole", "automatische Rolle", "Kontoalter", "neue Accounts", "Profilbild"]

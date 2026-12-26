@@ -15,7 +15,11 @@ import FeatureBadges, {type FeatureBadge} from '@site/src/components/FeatureBadg
 function useSyntheticTitle() {
   const {metadata, frontMatter, contentTitle} = useDoc();
   const shouldRender = !frontMatter.hide_title && typeof contentTitle === 'undefined';
-  return shouldRender ? metadata.title : null;
+  if (!shouldRender) return null;
+  /* `heading` : le titre affiché sur la page. Sans lui, ces pages prennent le nom du menu. `title` sert à l'onglet et aux moteurs de recherche. */
+  const {heading} = frontMatter as {heading?: string};
+  const menuName = /^(features\/|commands$|changelog$)/.test(metadata.id) ? frontMatter.sidebar_label : undefined;
+  return heading ?? menuName ?? metadata.title;
 }
 
 function findBadges(items: PropSidebarItem[], docId: string): FeatureBadge[] {

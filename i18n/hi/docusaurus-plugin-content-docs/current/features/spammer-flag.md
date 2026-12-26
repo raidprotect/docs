@@ -1,5 +1,6 @@
 ---
 title: "Discord स्पैमर अकाउंट: आते ही रोकें"
+heading: "Discord द्वारा चिह्नित अकाउंट ब्लॉक करें"
 sidebar_label: Discord द्वारा चिह्नित अकाउंट
 description: "जिन अकाउंट को Discord स्पैमर बताता है, उन्हें आपके Discord सर्वर में जुड़ते ही क्वारंटीन, किक या बैन करें।"
 keywords: ["संदिग्ध अकाउंट", "spammer", "spammer badge", "flagged account"]

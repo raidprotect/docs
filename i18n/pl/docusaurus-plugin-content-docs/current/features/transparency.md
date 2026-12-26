@@ -1,5 +1,6 @@
 ---
 title: "Przejrzystość moderacji na Discordzie"
+heading: "Przejrzystość: pokaż członkom swoją moderację"
 sidebar_label: Przejrzystość
 description: "Pokaż członkom, jak moderowany jest Twój serwer Discord: regularne podsumowania, kary publikowane na kanale i komenda /transparency."
 keywords: ["publiczne kary", "ogłaszanie banów", "pokazywać kary", "jawne bany"]

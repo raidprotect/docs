@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam Discord: blokuoti sukčiavimo vaizdus"
+heading: "Sukčiavimo vaizdų blokavimas su ScamLens"
 sidebar_label: Sukčiavimo vaizdai
 description: "ScamLens, RaidProtect apsauga nuo sukčiavimo, ištrina sukčiavimo vaizdus jūsų Discord serveryje ir baudžia nulaužtas paskyras. Įjungta iš karto."
 keywords: ["sukčiavimas", "scam", "netikras paveikslėlis", "netikras giveaway", "MrBeast", "kripto", "kazino", "phishing", "nuotrauka"]

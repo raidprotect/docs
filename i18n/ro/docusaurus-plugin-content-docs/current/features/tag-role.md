@@ -1,5 +1,6 @@
 ---
 title: "Rol de tag Discord: recompensează cine poartă tagul"
+heading: "Rol de tag: recompensează cine poartă tagul tău"
 sidebar_label: Rol de Tag
 description: "Dă automat un rol membrilor care poartă tagul serverului tău Discord, apoi alte roluri celor care îl păstrează mult timp."
 keywords: ["tag de server", "insigna serverului", "purtare tag", "recompensă"]

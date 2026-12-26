@@ -1,5 +1,6 @@
 ---
 title: "Blochează un canal Discord cu /lock și /unlock"
+heading: "Blochează un canal sau o categorie"
 sidebar_label: Blocarea canalelor
 description: "Blochează un canal Discord sau o categorie întreagă cu /lock: nimeni nu mai scrie, pentru cât timp alegi sau până la /unlock."
 keywords: ["interzice scrisul", "blocare canal", "închidere canal", "lock", "unlock", "blocare chat"]

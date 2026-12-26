@@ -1,5 +1,6 @@
 ---
 title: "Välkomstmeddelande på Discord och automatiska roller"
+heading: "Ankomster: välkomna och granska nya medlemmar"
 sidebar_label: Ankomster och välkomst
 description: "Välkomna nya medlemmar på din Discord-server med ett meddelande och ett kort, ge dem en automatisk roll och filtrera nya konton."
 keywords: ["välkomstmeddelande", "joinmeddelande", "hejdå-meddelande", "autorole", "automatisk roll", "kontoålder", "nya konton", "profilbild"]

@@ -1,5 +1,6 @@
 ---
 title: "Audit di sicurezza Discord: controlla il tuo server"
+heading: "Audit di sicurezza: trovare le falle del tuo server"
 sidebar_label: Audit di sicurezza
 description: "Controlla la sicurezza del tuo server Discord con /audit: un punteggio su 100, l'elenco delle falle e un pulsante per correggere la maggior parte."
 keywords: ["server sicuro", "controllo sicurezza", "permessi pericolosi", "vulnerabilità", "falle", "diagnosi"]

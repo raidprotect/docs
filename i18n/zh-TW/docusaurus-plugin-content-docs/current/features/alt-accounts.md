@@ -1,5 +1,6 @@
 ---
 title: "Discord 多帳號偵測：找出小號並處罰"
+heading: "多帳號：找出並處罰"
 sidebar_label: 多帳號
 description: "找出 Discord 伺服器上的小號，用 /alt 關聯它們，防止被停權的成員換個帳號回來。"
 keywords: ["分身帳號", "小帳", "第二個帳號", "多帳號", "規避停權", "被ban又回來", "繞過封鎖"]

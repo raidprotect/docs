@@ -1,5 +1,6 @@
 ---
 title: "Discord átverés elleni védelem: átverős képek blokkolása"
+heading: "Átverős képek blokkolása a ScamLensszel"
 sidebar_label: Átverős képek
 description: "A ScamLens, a RaidProtect átverés elleni védelme törli az átverős képeket a Discord szerveredről, és szankcionálja a feltört fiókokat. Alapból aktív."
 keywords: ["átverés", "scam", "kamu kép", "kamu giveaway", "MrBeast", "kripto", "kaszinó", "adathalászat", "fotó"]

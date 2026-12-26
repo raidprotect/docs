@@ -1,5 +1,6 @@
 ---
 title: "Discord szervercímke szerepkör: jutalmazd a címke viselőit"
+heading: "Címkeszerepkör: jutalmazd a címkédet viselőket"
 sidebar_label: Szervercímke szerepkör
 description: "Adj automatikusan szerepkört azoknak a tagoknak, akik a Discord-szervered címkéjét viselik, és további szerepköröket azoknak, akik sokáig megtartják."
 keywords: ["szervercímke", "szerver jelvény", "tag viselése", "jutalom"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord meghívók: követés, korlát és takarítás"
+heading: "Meghívók: követés, létrehozás és rendrakás"
 sidebar_label: Meghívók
 description: "Nézd meg, ki hív embereket a Discord szerveredre, készíts egyedi meghívókat, és maradj az 1000-es korlát alatt a /invites paranccsal."
 keywords: ["ki hívta meg", "meghívólinkek", "meghívó készítője", "meghívószámláló"]

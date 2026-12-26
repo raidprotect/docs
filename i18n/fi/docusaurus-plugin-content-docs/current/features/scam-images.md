@@ -1,5 +1,6 @@
 ---
 title: "Discordin huijauksentorjunta: estä huijauskuvat"
+heading: "Estä huijauskuvat ScamLensillä"
 sidebar_label: Huijauskuvat
 description: "ScamLens, RaidProtectin huijauksentorjunta, poistaa huijauskuvat Discord-palvelimeltasi ja rankaisee kaapattuja tilejä. Oletuksena käytössä."
 keywords: ["huijaus", "scam", "väärennetty kuva", "feikki giveaway", "MrBeast", "krypto", "kasino", "phishing", "kuvakaappaus"]

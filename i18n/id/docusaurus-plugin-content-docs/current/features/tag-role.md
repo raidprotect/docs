@@ -1,5 +1,6 @@
 ---
 title: "Peran tag Discord: beri hadiah bagi pemakai tag server"
+heading: "Peran tag: beri hadiah bagi pemakai tag kamu"
 sidebar_label: Peran Tag
 description: "Beri peran otomatis kepada anggota yang memakai tag server Discord kamu, lalu peran lain bagi yang memakainya dalam waktu lama."
 keywords: ["tag server", "lencana server", "pakai tag", "role tag", "hadiah"]

@@ -1,5 +1,6 @@
 ---
 title: "Pozivnice na Discordu: praćenje, ograničenje i čišćenje"
+heading: "Pozivnice: pratite ih, izrađujte i sređujte"
 sidebar_label: Pozivnice
 description: "Saznajte tko poziva na vaš Discord poslužitelj, izradite pozivnice po mjeri i ostanite ispod ograničenja od 1.000 naredbom /invites."
 keywords: ["tko je pozvao", "linkovi pozivnica", "autor pozivnice", "brojač pozivnica"]

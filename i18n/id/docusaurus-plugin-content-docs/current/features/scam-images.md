@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam Discord: blokir gambar penipuan"
+heading: "Blokir gambar penipuan dengan ScamLens"
 sidebar_label: Gambar penipuan
 description: "ScamLens, anti-scam RaidProtect, menghapus gambar penipuan di server Discord kamu dan menyanksi akun yang diretas. Aktif secara default."
 keywords: ["penipuan", "scam", "gambar palsu", "giveaway palsu", "MrBeast", "crypto", "kasino", "phishing", "foto"]
