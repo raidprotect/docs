@@ -117,6 +117,8 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const [panel, setPanel] = useState<{day: number; closing: boolean; turned?: boolean} | null>(null);
   /* Carte à ouvrir en arrivant dans le chapitre suivant. */
   const nextCard = useRef<number | null>(null);
+  const cameByCard = useRef(false);
+  const [backwards, setBackwards] = useState(false);
   const musicRef = useRef<RecapMusic | null>(null);
   const settled = useRef(false);
   const [muted, setMuted] = useState(false);
@@ -140,6 +142,7 @@ export default function Recap({onClose}: {onClose: () => void}) {
   useEffect(() => {
     setHovered(false);
     setBusy(false);
+    cameByCard.current = nextCard.current !== null;
     setDetail(nextCard.current);
     setAuto(null);
     setPanel(null);
@@ -200,7 +203,9 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const open = detail ?? auto;
   useEffect(() => {
     if (open !== null) {
-      setPanel((p) => ({day: open, closing: false, turned: p !== null && !p.closing && p.day !== open}));
+      const byCard = cameByCard.current;
+      cameByCard.current = false;
+      setPanel((p) => ({day: open, closing: false, turned: byCard || (p !== null && !p.closing && p.day !== open)}));
       return undefined;
     }
     setPanel((p) => p && {...p, closing: true});
@@ -254,18 +259,19 @@ export default function Recap({onClose}: {onClose: () => void}) {
     }
     setMuted(!muted);
   };
-  /* La carte d'après, puis celles du chapitre suivant. Après la dernière, on arrive sur le dashboard. */
-  const showNext = (day: number) => {
+  /* D'une carte à l'autre, en passant d'un chapitre au suivant. Après la dernière, on arrive sur le dashboard. */
+  const turnCard = (day: number, by: 1 | -1) => {
     if (!chapter) return;
-    const next = chapter.days[chapter.days.indexOf(day) + 1];
-    if (next) {
+    setBackwards(by < 0);
+    const card = chapter.days[chapter.days.indexOf(day) + by];
+    if (card) {
       tookOver.current = true;
       setHovered(false);
-      setDetail(next);
+      setDetail(card);
       return;
     }
-    nextCard.current = CHAPTERS[step]?.days[0] ?? null;
-    go(step + 1);
+    nextCard.current = CHAPTERS[step - 1 + by]?.days.at(by < 0 ? -1 : 0) ?? null;
+    go(step + by);
   };
   const wakeMusic = (e: React.SyntheticEvent) => {
     if (!(e.target as HTMLElement).closest('[data-music]')) musicRef.current?.resume();
@@ -467,14 +473,16 @@ export default function Recap({onClose}: {onClose: () => void}) {
                     day={panel.day}
                     content={days[panel.day]}
                     date={dayLabel(panel.day)}
-                    back={t.back}
+                    previous={t.previous}
+                    close={t.close}
                     next={t.next}
                     closing={panel.closing}
-                    turned={panel.turned}
+                    turned={panel.turned ? (backwards ? 'back' : 'forward') : undefined}
                     onHold={() => !panel.closing && setDetail(panel.day)}
                     onHover={setHovered}
-                    onBack={closePanel}
-                    onNext={() => showNext(panel.day)}
+                    onClose={closePanel}
+                    onPrevious={panel.day === CHAPTERS[0].days[0] ? undefined : () => turnCard(panel.day, -1)}
+                    onNext={() => turnCard(panel.day, 1)}
                   />
                 )}
               </div>

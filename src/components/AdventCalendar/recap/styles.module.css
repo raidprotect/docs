@@ -792,11 +792,42 @@
   animation: turn 0.25s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
+.detail[data-turned='back'] {
+  animation-name: turnBack;
+}
+
 @keyframes turn {
   from { opacity: 0; transform: translateX(1.25rem); }
 }
 
-.detailClose,
+@keyframes turnBack {
+  from { opacity: 0; transform: translateX(-1.25rem); }
+}
+
+.detailHead {
+  position: sticky;
+  top: -1.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -0.5rem -0.5rem 0 0;
+  background: #221b38;
+}
+
+.detailClose {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+
+.detailPrevious,
 .detailNext {
   padding: 0.55rem 1.1rem;
   border: none;
@@ -813,6 +844,7 @@
 }
 
 .detailClose:hover,
+.detailPrevious:hover,
 .detailNext:hover {
   filter: brightness(1.15);
 }
