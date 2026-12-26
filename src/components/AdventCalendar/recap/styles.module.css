@@ -953,6 +953,7 @@
 }
 
 .pitch,
+.tilePremium,
 .tileSanctions,
 .tileStats {
   opacity: 0;
@@ -960,6 +961,7 @@
 }
 
 .bento .pitch,
+.bento .tilePremium,
 .bento .tileSanctions,
 .bento .tileStats {
   visibility: visible;
@@ -1032,18 +1034,108 @@
 .tileStats {
   bottom: 0;
   height: 34.5%;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.tileSanctions img,
+.tileStats img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top left;
 }
 
-.tileStats {
+.zoomOverview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: none;
+  border-radius: 18px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoomOverview:hover,
+.tileSanctions:hover,
+.tileStats:hover {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: zoom-out;
+}
+
+.zoom::backdrop {
+  background: rgba(5, 3, 12, 0.88);
+}
+
+.zoomScroll {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  overflow: auto;
+}
+
+.zoomScroll img {
+  width: min(100%, 1572px);
+  max-height: 100%;
+  margin: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  animation: zoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zoomClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: #2b2540;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.94); }
+}
+
+a.tilePremium {
+  position: absolute;
+  bottom: 0;
   left: 0;
-  width: 49.5%;
+  width: 30%;
+  height: 34.5%;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+}
+
+.tileStats {
+  left: 31.5%;
+  width: 33.5%;
 }
 
 .tileSanctions {
   right: 0;
-  width: 49%;
+  width: 33.5%;
 }
 
 @media (max-width: 800px) {
@@ -1181,6 +1273,20 @@
   }
   .bento .flipCard {
     margin-top: 0;
+  }
+  /* Au doigt, la capture reste assez haute pour se lire et se fait glisser. */
+  .zoomScroll {
+    padding: 4.5rem 1rem 1rem;
+  }
+  .zoomScroll img {
+    width: auto;
+    max-width: none;
+    height: 50dvh;
+  }
+  a.tilePremium {
+    position: relative;
+    width: 100%;
+    height: auto;
   }
   .navActions .join {
     padding: 0.65rem 1rem;

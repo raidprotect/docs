@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Дізнатися про преміум",
+    "message": "Дізнатися про переваги",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -1082,7 +1082,7 @@
     "description": "Creators premium perk 2"
   },
   "communities.creators.premium.cta": {
-    "message": "Дізнатися про преміум",
+    "message": "Дізнатися про переваги",
     "description": "Creators premium CTA label"
   },
   "communities.creators.cta.title": {
@@ -1242,7 +1242,7 @@
     "description": "Games premium perk 3"
   },
   "communities.games.premium.cta": {
-    "message": "Дізнатися про преміум",
+    "message": "Дізнатися про переваги",
     "description": "Games premium CTA label"
   },
   "communities.games.cta.title": {
@@ -9580,7 +9580,7 @@
     "message": "Більше можливостей з Premium"
   },
   "premiumPromo.cta": {
-    "message": "Дізнатися про Premium"
+    "message": "Дізнатися про переваги"
   },
   "premiumPromo.only": {
     "message": "Лише для серверів Premium"

@@ -358,7 +358,7 @@ export default function CreatorsCommunity(): ReactNode {
         <Translate
           id="communities.creators.premium.cta"
           description="Creators premium CTA label">
-          Découvrir le premium
+          Découvrir les avantages
         </Translate>
       ),
     },

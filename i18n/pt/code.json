@@ -2796,7 +2796,7 @@
     "description": "Games premium perk 3"
   },
   "communities.games.premium.cta": {
-    "message": "Descobrir o premium",
+    "message": "Conhecer as vantagens",
     "description": "Games premium CTA label"
   },
   "communities.games.cta.title": {
@@ -2964,7 +2964,7 @@
     "description": "Creators premium perk 2"
   },
   "communities.creators.premium.cta": {
-    "message": "Descobrir o premium",
+    "message": "Conhecer as vantagens",
     "description": "Creators premium CTA label"
   },
   "communities.creators.cta.title": {
@@ -5111,7 +5111,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Conhecer o Premium",
+    "message": "Conhecer as vantagens",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -9580,7 +9580,7 @@
     "message": "Vá mais longe com o Premium"
   },
   "premiumPromo.cta": {
-    "message": "Conhecer o Premium"
+    "message": "Conhecer as vantagens"
   },
   "premiumPromo.only": {
     "message": "Exclusivo para servidores Premium"

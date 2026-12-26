@@ -8,6 +8,7 @@ import {Pace, usePace} from '@site/src/components/DiscordMessage/mockups/pace';
 import DayPanel from './DayPanel';
 import Stage, {STAGE_PACE} from './Stage';
 import Finale from './Finale';
+import {PremiumLinkCard} from '@site/src/components/PremiumPromo';
 import IntroCalendar from './Intro';
 import {ARTICLE_URL} from './teaser';
 import {RecapMusic, type Scene} from './music';
@@ -348,6 +349,17 @@ export default function Recap({onClose}: {onClose: () => void}) {
       </Link>
     </>
   );
+  const premium = (
+    <PremiumLinkCard
+      title={t.support}
+      className={styles.tilePremium}
+      onClick={() => {
+        musicRef.current?.leave('read');
+        onClose();
+      }}>
+      {t.supportText}
+    </PremiumLinkCard>
+  );
   const release = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest('[data-hold]')) return;
     setBusy(false);
@@ -508,7 +520,7 @@ export default function Recap({onClose}: {onClose: () => void}) {
             </Pace.Provider>
           )}
 
-          {step === LAST && <Finale t={t} actions={finalActions} onSettled={onSettled} />}
+          {step === LAST && <Finale t={t} actions={finalActions} premium={premium} onSettled={onSettled} />}
         </div>
 
         <footer

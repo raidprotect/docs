@@ -108,6 +108,44 @@ a.cta:hover {
   outline-offset: 2px;
 }
 
+.linkCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  border-color: rgba(255, 170, 34, 0.65);
+  background: rgba(255, 170, 34, 0.15);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.4;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.linkCard:hover {
+  border-color: var(--gold);
+  background: rgba(255, 170, 34, 0.22);
+  color: #fff;
+  text-decoration: none;
+}
+
+.linkCard:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.linkCard .title {
+  color: #ffc25c;
+  font-size: 1.5rem;
+}
+
+.linkCard .watermark {
+  top: -4.25rem;
+  right: -4.25rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  opacity: 0.85;
+}
+
 .price {
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.95rem;

@@ -37,6 +37,8 @@ export interface RecapTexts {
   finalText: string;
   finalJoin: string;
   finalRead: string;
+  support: string;
+  supportText: string;
   replay: string;
   chapters: Record<ChapterId, ChapterText>;
 }
