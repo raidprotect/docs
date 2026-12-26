@@ -10,6 +10,7 @@ import Stage, {STAGE_PACE} from './Stage';
 import Finale from './Finale';
 import {PremiumLinkCard} from '@site/src/components/PremiumPromo';
 import IntroCalendar from './Intro';
+import Note from './Note';
 import {ARTICLE_URL} from './teaser';
 import {RecapMusic, type Scene} from './music';
 import {getTexts, type ChapterId} from './texts';
@@ -93,12 +94,20 @@ function Arrow({back}: {back?: boolean}) {
   );
 }
 
-export default function Recap({onClose}: {onClose: () => void}) {
+function rememberLaunch() {
+  try {
+    localStorage.setItem(LAUNCHED_KEY, '1');
+  } catch {
+    /* Sans stockage, le récap repart comme la première fois. */
+  }
+}
+
+export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; onClose: () => void}) {
   const {i18n} = useDocusaurusContext();
   const t = getTexts(i18n.currentLocale);
   const {days} = getLocale(i18n.currentLocale);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(autoPlay ? 1 : 0);
   const [paused, setPaused] = useState(false);
   const [again, setAgain] = useState(launchedBefore);
   const [speed, setSpeed] = useState(again ? 1 : 2);
@@ -127,9 +136,13 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
   /* L'accueil est silencieux : la musique part avec le récap, ou avec son bouton. */
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(!!autoPlay);
   const audible = playing && started;
   useDialog(dialogRef, onClose);
+
+  useEffect(() => {
+    if (autoPlay) rememberLaunch();
+  }, [autoPlay]);
 
   const go = useCallback((to: number) => setStep(Math.max(0, Math.min(LAST, to))), []);
 
@@ -170,8 +183,11 @@ export default function Recap({onClose}: {onClose: () => void}) {
 
   /* Tout ce qui bouge dans le chapitre suit la vitesse choisie. */
   const chapterRef = useRef<HTMLDivElement>(null);
-  /* Les drapeaux sont prêts avant leur chapitre, pour s'afficher sans à-coup. */
-  useEffect(() => i18n.locales.forEach((l) => (new Image().src = `/img/lang/${l}.svg`)), [i18n.locales]);
+  /* Les drapeaux sont prêts avant leur chapitre, pour s'afficher sans à-coup. Pas au lancement, où ils retarderaient le reste. */
+  const nearFlags = step >= 3;
+  useEffect(() => {
+    if (nearFlags) i18n.locales.forEach((l) => (new Image().src = `/img/lang/${l}.svg`));
+  }, [nearFlags, i18n.locales]);
   useEffect(() => {
     const root = chapterRef.current;
     if (!root || !chapter) return undefined;
@@ -285,11 +301,7 @@ export default function Recap({onClose}: {onClose: () => void}) {
     if (!(e.target as HTMLElement).closest('[data-music]')) musicRef.current?.resume();
   };
   const launch = () => {
-    try {
-      localStorage.setItem(LAUNCHED_KEY, '1');
-    } catch {
-      /* Sans stockage, le récap repart comme la première fois. */
-    }
+    rememberLaunch();
     setMuted(false);
     go(1);
   };
@@ -431,11 +443,7 @@ export default function Recap({onClose}: {onClose: () => void}) {
                 )}
                 <div className={styles.introActions}>
                   <button type="button" className={styles.start} onClick={launch}>{t.start}<span className={styles.time}>{duration}</span><Arrow />
-                    <span className={styles.note} aria-hidden>
-                      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                        <path d="M9 4.6v9.9a3.6 3.6 0 1 0 2 3.2V9.3l7-1.6v4.8a3.6 3.6 0 1 0 2 3.2V2.1z" />
-                      </svg>
-                    </span>
+                    <Note />
                   </button>
                   <button type="button" className={styles.quiet} onClick={() => go(LAST)}>{t.skip}</button>
                 </div>

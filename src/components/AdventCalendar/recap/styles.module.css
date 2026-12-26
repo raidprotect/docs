@@ -443,13 +443,15 @@
   transition: transform 0.15s, background-color 0.15s;
 }
 
-.segment:hover .track,
-.segmentDone:hover .track {
-  transform: scaleY(1.8);
-}
+@media (hover: hover) {
+  .segment:hover .track,
+  .segmentDone:hover .track {
+    transform: scaleY(1.8);
+  }
 
-.segment:hover .track {
-  background: rgba(255, 255, 255, 0.3);
+  .segment:hover .track {
+    background: rgba(255, 255, 255, 0.3);
+  }
 }
 
 .segmentDone .track,
@@ -538,7 +540,6 @@
   margin-top: 1.25rem;
 }
 
-/* Annonce la musique que ce bouton va lancer. */
 .note {
   position: absolute;
   right: -0.15rem;
@@ -1138,9 +1139,86 @@ a.tilePremium {
   width: 33.5%;
 }
 
+/* Annonce du récap, sur téléphone */
+
+.teaserOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  align-items: end;
+  padding: 0.75rem;
+  background: rgba(2, 1, 10, 0.7);
+  touch-action: none;
+  animation: fade 0.25s ease-out;
+}
+
+:global(html[data-advent-teaser]) .teaserOverlay {
+  display: grid;
+}
+
+:global(html[data-advent-teaser] body) {
+  overflow: hidden;
+}
+
+.teaser {
+  --coral: #d35f5f;
+  --muted: rgba(255, 255, 255, 0.68);
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: #0b0718;
+  color: #fff;
+  animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.teaser:focus {
+  outline: none;
+}
+
+.teaserSway {
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.teaserTitle {
+  margin: 1.5rem 0 0;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.teaserActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+@keyframes sway {
+  from { transform: perspective(900px) rotateY(-7deg) rotateX(3deg); }
+  to { transform: perspective(900px) rotateY(9deg) rotateX(-4deg); }
+}
+
 @media (max-width: 800px) {
   .overlay {
     padding: 0;
+  }
+  /* À plat : 25 portes en 3D, c'est autant de calques à dessiner pour le téléphone. */
+  .door {
+    perspective: none;
+  }
+  .doorLeaf {
+    backface-visibility: visible;
+    transition: opacity 0.3s;
+  }
+  .doorOpen .doorLeaf {
+    transform: none;
   }
   .dialog {
     height: 100dvh;
@@ -1198,6 +1276,11 @@ a.tilePremium {
   }
   .tile .tileNum {
     display: none;
+  }
+  .tile25 .tileNum {
+    top: 0.3rem;
+    left: 0.5rem;
+    font-size: 1rem;
   }
   .copyWrap,
   .stageWrap {
@@ -1365,6 +1448,9 @@ a.tilePremium {
 
 @media (prefers-reduced-motion: reduce) {
   .overlay,
+  .teaserOverlay,
+  .teaser,
+  .teaserSway,
   .slide,
   .doorNow .doorIn img,
   .flags li,

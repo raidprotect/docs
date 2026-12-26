@@ -1,7 +1,5 @@
 import React, {
-  Suspense,
   createContext,
-  lazy,
   useCallback,
   useContext,
   useEffect,
@@ -18,13 +16,19 @@ import {SUPPORT_INVITE_URL} from '@site/src/components/docs/SupportCta/supportSe
 import {ADVENT_YEAR, CHANGELOG_URL, EMOJI, emojiUrl, getLocale, type UiKey} from './days';
 import Rich from './Rich';
 import {getTeaser} from './recap/teaser';
+import TeaserCard from './recap/TeaserCard';
 import {useDialog} from './useDialog';
 import styles from './styles.module.css';
 
-const Recap = lazy(() => import('./recap'));
+type RecapModule = typeof import('./recap');
+/* Gardé une fois chargé : le récap s'affiche alors dans le geste lui-même, sans attente. */
+let recapModule: RecapModule | null = null;
+const loadRecap = () => import('./recap').then((m) => (recapModule = m));
 
 const STORAGE_KEY = `rp-advent-${ADVENT_YEAR}`;
 const RECAP_KEY = `rp-recap-${ADVENT_YEAR}`;
+/* Langue dans laquelle le récap est ouvert dans cet onglet : après un changement de langue, il se rouvre. */
+const OPEN_KEY = `${RECAP_KEY}-open`;
 /* Pages où le récap ne s'ouvre jamais de lui-même. */
 const QUIET_PAGES = /\/(thank-you|legal|premium|business)(\/|$)/;
 
@@ -53,6 +57,26 @@ function rememberRecap() {
   try {
     localStorage.setItem(RECAP_KEY, 'seen');
   } catch {}
+}
+
+/* La carte du téléphone est affichée par cet attribut, posé avant même que React démarre. */
+const TEASER_ATTR = 'data-advent-teaser';
+const showTeaser = (on: boolean) => document.documentElement.toggleAttribute(TEASER_ATTR, on);
+
+function rememberOpen(locale: string | null) {
+  try {
+    if (locale) sessionStorage.setItem(OPEN_KEY, locale);
+    else sessionStorage.removeItem(OPEN_KEY);
+  } catch {}
+}
+
+function openInOtherLocale(locale: string): boolean {
+  try {
+    const open = sessionStorage.getItem(OPEN_KEY);
+    return open !== null && open !== locale;
+  } catch {
+    return false;
+  }
 }
 
 function useTeaser() {
@@ -88,18 +112,23 @@ export function AdventProvider({children}: {children: ReactNode}) {
   const [today, setToday] = useState<number | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [recap, setRecap] = useState<'closed' | 'teaser' | 'open'>('closed');
+  const [recap, setRecap] = useState<'closed' | 'loading' | 'teaser' | 'open' | 'playing'>('closed');
+  /* Jusqu'au démarrage de React, la carte du téléphone reste dans la page. */
+  const [mounted, setMounted] = useState(false);
+  const {i18n: {currentLocale}} = useDocusaurusContext();
   const {pathname, search, hash} = useLocation();
   const history = useHistory();
 
   useEffect(() => {
     setToday(currentAdventDay());
+    /* Page rechargée dans la même langue : rien à rouvrir. */
+    if (!openInOtherLocale(currentLocale)) rememberOpen(null);
     try {
       setOpened(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'));
     } catch {
       setOpened([]);
     }
-  }, []);
+  }, [currentLocale]);
 
   const openDay = useCallback((n: number) => {
     setOpened((prev) => {
@@ -117,14 +146,27 @@ export function AdventProvider({children}: {children: ReactNode}) {
     document.body.classList.toggle('has-advent-launcher', showLauncher);
   }, [showLauncher]);
 
-  const openRecap = useCallback(() => {
+  const startRecap = useCallback((play: boolean) => {
     rememberRecap();
     openDay(25);
+    rememberOpen(currentLocale);
+    showTeaser(false);
     setModalOpen(false);
-    setRecap('open');
-  }, [openDay]);
+    const next = play ? 'playing' : 'open';
+    if (recapModule) return setRecap(next);
+    setRecap('loading');
+    loadRecap().then(
+      () => setRecap((r) => (r === 'loading' ? next : r)),
+      () => setRecap('closed'),
+    );
+  }, [openDay, currentLocale]);
+  const openRecap = useCallback(() => startRecap(false), [startRecap]);
+  /* Depuis la carte du téléphone, le récap part tout de suite. */
+  const playRecap = useCallback(() => startRecap(true), [startRecap]);
   const closeRecap = useCallback(() => {
     rememberRecap();
+    rememberOpen(null);
+    showTeaser(false);
     setRecap('closed');
     /* Sans ça, un nouveau lien vers #recap ne le rouvrirait pas. */
     if (hash === '#recap') history.replace(pathname + search);
@@ -136,19 +178,33 @@ export function AdventProvider({children}: {children: ReactNode}) {
   }, [today, openRecap]);
   const closeModal = useCallback(() => setModalOpen(false), []);
 
-  // Une seule fois par visiteur, dès le 25. Sur téléphone, une petite carte à la place du plein écran.
   useEffect(() => {
-    if (hash === '#recap') {
+    setMounted(true);
+    const early = window as Window & {adventEarly?: 'play' | 'ready'};
+    const play = early.adventEarly === 'play';
+    early.adventEarly = 'ready';
+    if (play) playRecap();
+    else if (document.documentElement.hasAttribute(TEASER_ATTR)) setRecap('teaser');
+    // Au démarrage seulement.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Une seule fois par visiteur, dès le 25. Sur téléphone, le calendrier dans une carte à la place du plein écran.
+  useEffect(() => {
+    if (hash === '#recap' || openInOtherLocale(currentLocale)) {
       openRecap();
       return undefined;
     }
     if (today === null || today < 25 || recapSeen() || QUIET_PAGES.test(pathname)) return undefined;
-    const timer = window.setTimeout(() => {
-      if (window.matchMedia('(max-width: 800px)').matches) setRecap('teaser');
-      else openRecap();
-    }, 1200);
+    loadRecap().catch(() => {});
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      showTeaser(true);
+      setRecap((r) => (r === 'closed' ? 'teaser' : r));
+      return undefined;
+    }
+    const timer = window.setTimeout(openRecap, 1200);
     return () => window.clearTimeout(timer);
-  }, [today, pathname, hash, openRecap]);
+  }, [today, pathname, hash, openRecap, currentLocale]);
 
   const value = useMemo(
     () => ({today, opened, openModal, openRecap}),
@@ -166,26 +222,10 @@ export function AdventProvider({children}: {children: ReactNode}) {
           )}
         </>
       )}
-      {recap === 'teaser' && <RecapTeaser onOpen={openRecap} onClose={closeRecap} />}
-      {recap === 'open' && (
-        <Suspense fallback={null}>
-          <Recap onClose={closeRecap} />
-        </Suspense>
-      )}
+      {recap === 'loading' && createPortal(<div data-recap className={styles.loading} onClick={closeRecap} />, document.body)}
+      {(!mounted || recap === 'teaser') && <TeaserCard active={recap === 'teaser'} onOpen={playRecap} onClose={closeRecap} />}
+      {recapModule && (recap === 'open' || recap === 'playing') && <recapModule.default playing={recap === 'playing'} onClose={closeRecap} />}
     </AdventContext.Provider>
-  );
-}
-
-function RecapTeaser({onOpen, onClose}: {onOpen: () => void; onClose: () => void}) {
-  const teaser = useTeaser();
-  return (
-    <div className={styles.teaser} role="region" aria-label={teaser.title}>
-      <p className={styles.teaserTitle}><Emoji id={EMOJI.calendar} className={styles.titleEmoji} />{teaser.title}</p>
-      <div className={styles.teaserActions}>
-        <button type="button" className={styles.primary} onClick={onOpen}>{teaser.cta}</button>
-        <button type="button" className={styles.secondary} onClick={onClose}>{teaser.later}</button>
-      </div>
-    </div>
   );
 }
 
@@ -193,8 +233,9 @@ function Launcher({today, opened, onClick, hidden}: {today: number; opened: numb
   const {t} = useUi();
   const day = Math.min(today, 25);
   const fresh = day >= 1 && !opened.includes(day);
+  const preload = today >= 25 ? () => void loadRecap().catch(() => {}) : undefined;
   return (
-    <button type="button" className={styles.launcher} onClick={onClick} hidden={hidden} aria-haspopup="dialog" aria-label={day >= 1 ? `${t('launcher')}, ${t('day', day)}` : t('launcher')}>
+    <button type="button" className={styles.launcher} onPointerEnter={preload} onFocus={preload} onClick={onClick} hidden={hidden} aria-haspopup="dialog" aria-label={day >= 1 ? `${t('launcher')}, ${t('day', day)}` : t('launcher')}>
       <span className={styles.launcherIcon} aria-hidden><Emoji id={EMOJI.calendar} /></span>
       <span className={styles.launcherText}>
         <span className={styles.launcherLabel}>{t('launcher')}</span>
@@ -414,7 +455,7 @@ export function AdventRecapEmbed() {
         <p className={styles.embedTitle}><Emoji id={EMOJI.calendar} className={styles.titleEmoji} />{teaser.title}</p>
         <p className={styles.embedText}>{teaser.embedText}</p>
       </div>
-      <button type="button" className={styles.primary} onClick={() => ctx?.openRecap()}>{teaser.cta}</button>
+      <button type="button" className={styles.primary} onPointerEnter={() => void loadRecap().catch(() => {})} onClick={() => ctx?.openRecap()}>{teaser.cta}</button>
     </div>
   );
 }

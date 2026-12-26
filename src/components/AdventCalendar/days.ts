@@ -95,3 +95,5 @@ export const LOCALES: Record<string, AdventLocale> = {
 export function getLocale(locale: string): AdventLocale {
   return LOCALES[locale] ?? en;
 }
+
+export const dayIcon = (days: AdventLocale['days'], n: number) => emojiUrl(n === 25 ? EMOJI.heart : days[n]?.emoji ?? EMOJI.calendar);
