@@ -71,6 +71,7 @@ export default function Finale({t, actions, premium, onSettled}: Props) {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'bento' : 'rise',
   );
 
+  const ref = useRef<HTMLDivElement>(null);
   const [zoomed, setZoomed] = useState<Shot | null>(null);
   const closeZoom = useCallback(() => setZoomed(null), []);
   const shots = {
@@ -89,8 +90,18 @@ export default function Finale({t, actions, premium, onSettled}: Props) {
     return () => window.clearTimeout(timer);
   }, [phase, onSettled]);
 
+  /* Le logo Premium s'anime une fois quand sa carte arrive, comme au survol. */
+  useEffect(() => {
+    if (phase !== 'bento') return undefined;
+    const timer = window.setTimeout(
+      () => ref.current?.querySelector('[data-tier-hover]')?.dispatchEvent(new MouseEvent('mouseenter')),
+      1400,
+    );
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
   return (
-    <div className={[styles.finale, styles[phase]].join(' ')} onClick={() => setPhase('bento')}>
+    <div ref={ref} className={[styles.finale, styles[phase]].join(' ')} onClick={() => setPhase('bento')}>
       <div className={styles.flipCard}>
         <div className={styles.tilt}>
           <div className={styles.flipInner}>
