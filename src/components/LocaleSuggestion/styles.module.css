@@ -78,15 +78,19 @@
   }
 }
 
-/* Récap du calendrier ouvert : la proposition se pose par-dessus, sur sa croix. */
-:global(body:has(> [data-recap])) .toast {
-  top: calc(50% - min(720px, 100vh - 2rem) / 2 + 0.8rem);
-  right: calc(50% - min(1120px, 100vw - 2rem) / 2 + 0.7rem);
+/* Récap du calendrier ouvert : la proposition passe devant, en haut de l'écran, sans cacher sa croix. */
+:global(:is(body:has(> [data-recap]), html[data-advent-teaser])) .toast {
+  inset: 0.6rem auto auto 50%;
   z-index: 1002;
+  translate: -50%;
+  white-space: nowrap;
 }
 
 @media (max-width: 800px) {
-  :global(body:has(> [data-recap])) .toast {
-    inset: 0.6rem 0.6rem auto auto;
+  :global(:is(body:has(> [data-recap]), html[data-advent-teaser])) .toast {
+    inset: 0.6rem 3.75rem auto 0.6rem;
+    max-width: none;
+    translate: none;
+    white-space: normal;
   }
 }
