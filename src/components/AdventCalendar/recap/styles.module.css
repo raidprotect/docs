@@ -344,7 +344,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  animation: pop 0.4s cubic-bezier(0.2, 0, 0, 1.4) both;
+  animation: appear 0.4s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 /* Le bouton Suivant se remplit : plein, il passe au chapitre d'après. */
@@ -423,16 +423,36 @@
   margin: 0 0.75rem;
 }
 
+/* Chaque trait ramène à son chapitre. La zone cliquable est plus haute que le trait. */
 .segment,
 .segmentDone {
   flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
   height: 0.35rem;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
+  transition: transform 0.15s, background-color 0.15s;
 }
 
-.segmentDone,
+.segment:hover .track,
+.segmentDone:hover .track {
+  transform: scaleY(1.8);
+}
+
+.segment:hover .track {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.segmentDone .track,
 .segmentFill {
   background: var(--coral);
 }
@@ -1072,7 +1092,7 @@
   .progress {
     order: -1;
     flex-basis: 100%;
-    margin: 0;
+    margin: -0.6rem 0 -0.5rem;
   }
   .nav .quiet {
     margin-right: auto;
@@ -1161,6 +1181,11 @@
 
 @keyframes slide {
   from { opacity: 0; transform: translateX(24px); }
+}
+
+/* Sans changement de taille : redessiner 30 drapeaux à chaque image saccade. */
+@keyframes appear {
+  from { opacity: 0; transform: translateY(0.6rem); }
 }
 
 @keyframes pop {

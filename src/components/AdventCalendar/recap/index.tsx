@@ -154,13 +154,17 @@ export default function Recap({onClose}: {onClose: () => void}) {
 
   /* Tout ce qui bouge dans le chapitre suit la vitesse choisie. */
   const chapterRef = useRef<HTMLDivElement>(null);
+  /* Les drapeaux sont prêts avant leur chapitre, pour s'afficher sans à-coup. */
+  useEffect(() => i18n.locales.forEach((l) => (new Image().src = `/img/lang/${l}.svg`)), [i18n.locales]);
   useEffect(() => {
     const root = chapterRef.current;
     if (!root || !chapter) return undefined;
     const pace = (a: Animation) => {
       const el = (a.effect as KeyframeEffect | null)?.target;
       if (!el || el === root) return;
-      a.updatePlaybackRate(speed * (el.closest('[data-stage]') ? STAGE_PACE[chapter.id] ?? 1 : 1));
+      const rate = speed * (el.closest('[data-stage]') ? STAGE_PACE[chapter.id] ?? 1 : 1);
+      /* La refixer en cours de route ferait sauter l'animation. */
+      if (a.playbackRate !== rate) a.updatePlaybackRate(rate);
     };
     const onStart = (e: Event) => (e.target as Element).getAnimations({subtree: true}).forEach(pace);
     root.getAnimations({subtree: true}).forEach(pace);
@@ -287,19 +291,29 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const progress = (
     <div
       className={styles.progress}
-      role="progressbar"
-      aria-label={t.progress}
-      aria-valuemin={1}
-      aria-valuemax={CHAPTERS.length}
-      aria-valuenow={Math.min(step, CHAPTERS.length)}>
-      {CHAPTERS.map((c, i) => (
-        <span
-          key={c.id}
-          className={i + 1 < step ? styles.segmentDone : styles.segment}
-          style={{flexGrow: c.seconds}}>
-          {i + 1 === step && <span data-fill className={styles.segmentFill} style={{animationPlayState: playState}} />}
-        </span>
-      ))}
+      role="group"
+      aria-label={t.progress}>
+      {CHAPTERS.map((c, i) => {
+        const label = t.chapters[c.id].title;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            className={i + 1 < step ? styles.segmentDone : styles.segment}
+            style={{flexGrow: c.seconds}}
+            aria-label={label}
+            aria-current={i + 1 === step ? 'step' : undefined}
+            title={label}
+            onClick={() => {
+              setPaused(false);
+              go(i + 1);
+            }}>
+            <span className={styles.track}>
+              {i + 1 === step && <span data-fill className={styles.segmentFill} style={{animationPlayState: playState}} />}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
   const finalActions = (
