@@ -119,15 +119,21 @@ export function AdventProvider({children}: {children: ReactNode}) {
 
   const openRecap = useCallback(() => {
     rememberRecap();
+    openDay(25);
     setModalOpen(false);
     setRecap('open');
-  }, []);
+  }, [openDay]);
   const closeRecap = useCallback(() => {
     rememberRecap();
     setRecap('closed');
     /* Sans ça, un nouveau lien vers #recap ne le rouvrirait pas. */
     if (hash === '#recap') history.replace(pathname + search);
   }, [history, pathname, search, hash]);
+  /* Dès le 25, le récap remplace le calendrier partout. */
+  const openModal = useCallback(() => {
+    if (today !== null && today >= 25) openRecap();
+    else setModalOpen(true);
+  }, [today, openRecap]);
   const closeModal = useCallback(() => setModalOpen(false), []);
 
   // Une seule fois par visiteur, dès le 25. Sur téléphone, une petite carte à la place du plein écran.
@@ -145,8 +151,8 @@ export function AdventProvider({children}: {children: ReactNode}) {
   }, [today, pathname, hash, openRecap]);
 
   const value = useMemo(
-    () => ({today, opened, openModal: () => setModalOpen(true), openRecap}),
-    [today, opened, openRecap],
+    () => ({today, opened, openModal, openRecap}),
+    [today, opened, openModal, openRecap],
   );
 
   return (
@@ -154,7 +160,7 @@ export function AdventProvider({children}: {children: ReactNode}) {
       {children}
       {today !== null && (
         <>
-          <Launcher today={today} opened={opened} onClick={() => setModalOpen(true)} hidden={modalOpen || recap === 'teaser'} />
+          <Launcher today={today} opened={opened} onClick={openModal} hidden={modalOpen || recap === 'teaser'} />
           {modalOpen && (
             <CalendarModal today={today} opened={opened} onOpenDay={openDay} onRecap={openRecap} onClose={closeModal} />
           )}
@@ -373,7 +379,8 @@ const stripStart = (today: number) => Math.min(Math.max(today - 8, 1), 25 - STRI
 export function AdventCalendarEmbed() {
   const {t} = useUi();
   const ctx = useAdventCalendar();
-  const today = ctx?.today ?? 0;
+  const today = ctx?.today ?? 25;
+  if (today >= 25) return <AdventRecapEmbed />;
   return (
     <div className={styles.embed}>
       <div className={styles.embedStrip} aria-hidden>
@@ -408,9 +415,6 @@ export function AdventRecapEmbed() {
         <p className={styles.embedText}>{teaser.embedText}</p>
       </div>
       <button type="button" className={styles.primary} onClick={() => ctx?.openRecap()}>{teaser.cta}</button>
-      {ctx?.today != null && (
-        <button type="button" className={styles.secondary} onClick={() => ctx.openModal()}>{teaser.calendar}</button>
-      )}
     </div>
   );
 }

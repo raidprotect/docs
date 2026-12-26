@@ -10,7 +10,6 @@ export interface Teaser {
   later: string;
   /** Encart d'article. */
   embedText: string;
-  calendar: string;
   /** Case 25 du calendrier. */
   dayTitle: string;
   dayItems: string[];

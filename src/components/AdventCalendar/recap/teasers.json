@@ -4,7 +4,6 @@
     "cta": "Voir le récap",
     "later": "Plus tard",
     "embedText": "24 jours de nouveautés, avec les écrans du bot.",
-    "calendar": "Ouvrir le calendrier",
     "dayTitle": "Le dashboard arrive en bêta publique",
     "dayItems": [
       "RaidProtect a maintenant un [dashboard](/blog/4.0.0-dashboard-update), pour régler votre serveur depuis le navigateur.",
@@ -17,7 +16,6 @@
     "cta": "See the recap",
     "later": "Later",
     "embedText": "24 days of new features, with the bot's real screens.",
-    "calendar": "Open the calendar",
     "dayTitle": "The dashboard is now in public beta",
     "dayItems": [
       "RaidProtect now has a [dashboard](/blog/4.0.0-dashboard-update), to set up your server from your browser.",
@@ -30,7 +28,6 @@
     "cta": "Rückblick ansehen",
     "later": "Später",
     "embedText": "24 Tage voller Neuerungen, mit Bildschirmen des Bots.",
-    "calendar": "Kalender öffnen",
     "dayTitle": "Das Dashboard startet als öffentliche Beta",
     "dayItems": [
       "RaidProtect hat jetzt ein [Dashboard](/blog/4.0.0-dashboard-update), um Ihren Server im Browser einzustellen.",
@@ -43,7 +40,6 @@
     "cta": "Ver el resumen",
     "later": "Más tarde",
     "embedText": "24 días de novedades, con las pantallas del bot.",
-    "calendar": "Abrir el calendario",
     "dayTitle": "El dashboard llega en beta pública",
     "dayItems": [
       "RaidProtect ya tiene un [dashboard](/blog/4.0.0-dashboard-update), para ajustar tu servidor desde el navegador.",
@@ -56,7 +52,6 @@
     "cta": "Ver o resumo",
     "later": "Mais tarde",
     "embedText": "24 dias de novidades, com as telas do bot.",
-    "calendar": "Abrir o calendário",
     "dayTitle": "O dashboard chega em beta pública",
     "dayItems": [
       "O RaidProtect agora tem um [dashboard](/blog/4.0.0-dashboard-update), para configurar seu servidor pelo navegador.",
@@ -69,7 +64,6 @@
     "cta": "Vedi il riepilogo",
     "later": "Più tardi",
     "embedText": "24 giorni di novità, con le schermate del bot.",
-    "calendar": "Apri il calendario",
     "dayTitle": "La dashboard arriva in beta pubblica",
     "dayItems": [
       "RaidProtect ha ora una [dashboard](/blog/4.0.0-dashboard-update), per impostare il tuo server dal browser.",
@@ -82,7 +76,6 @@
     "cta": "Özeti gör",
     "later": "Sonra",
     "embedText": "24 günlük yenilik, botun ekranlarıyla.",
-    "calendar": "Takvimi aç",
     "dayTitle": "Dashboard herkese açık betada",
     "dayItems": [
       "RaidProtect'in artık bir [dashboard](/blog/4.0.0-dashboard-update)'u var: sunucunuzu tarayıcıdan ayarlayabilirsiniz.",
@@ -95,7 +88,6 @@
     "cta": "Xem tổng kết",
     "later": "Để sau",
     "embedText": "24 ngày tính năng mới, kèm màn hình của bot.",
-    "calendar": "Mở lịch",
     "dayTitle": "Dashboard ra mắt bản beta công khai",
     "dayItems": [
       "RaidProtect nay có [dashboard](/blog/4.0.0-dashboard-update) để chỉnh máy chủ của bạn ngay trên trình duyệt.",
@@ -108,7 +100,6 @@
     "cta": "まとめを見る",
     "later": "あとで",
     "embedText": "24 日分の新機能を、ボットの画面つきで。",
-    "calendar": "カレンダーを開く",
     "dayTitle": "ダッシュボードが公開ベータで登場",
     "dayItems": [
       "RaidProtect に[ダッシュボード](/blog/4.0.0-dashboard-update)が加わり、ブラウザからサーバーを設定できるようになりました。",
@@ -121,7 +112,6 @@
     "cta": "查看回顾",
     "later": "稍后",
     "embedText": "24 天的新功能，附机器人的实际界面。",
-    "calendar": "打开日历",
     "dayTitle": "控制面板开启公开测试",
     "dayItems": [
       "RaidProtect 现在有了[控制面板](/blog/4.0.0-dashboard-update)，可以在浏览器中设置您的服务器。",
@@ -134,7 +124,6 @@
     "cta": "查看回顧",
     "later": "稍後",
     "embedText": "24 天的新功能，附機器人的實際畫面。",
-    "calendar": "開啟月曆",
     "dayTitle": "控制面板開啟公開測試",
     "dayItems": [
       "RaidProtect 現在有了[控制面板](/blog/4.0.0-dashboard-update)，可以在瀏覽器中設定您的伺服器。",
@@ -147,7 +136,6 @@
     "cta": "Виж обобщението",
     "later": "По-късно",
     "embedText": "24 дни новости, с екраните на бота.",
-    "calendar": "Отвори календара",
     "dayTitle": "Дашбордът идва в публична бета",
     "dayItems": [
       "RaidProtect вече има [дашборд](/blog/4.0.0-dashboard-update), с който настройваш сървъра си от браузъра.",
@@ -160,7 +148,6 @@
     "cta": "Zobrazit shrnutí",
     "later": "Později",
     "embedText": "24 dní novinek s obrazovkami bota.",
-    "calendar": "Otevřít kalendář",
     "dayTitle": "Dashboard přichází do veřejné bety",
     "dayItems": [
       "RaidProtect má nově [dashboard](/blog/4.0.0-dashboard-update), ve kterém nastavíte server z prohlížeče.",
@@ -173,7 +160,6 @@
     "cta": "Se oversigten",
     "later": "Senere",
     "embedText": "24 dage med nyheder, med skærmbilleder fra botten.",
-    "calendar": "Åbn kalenderen",
     "dayTitle": "Dashboardet kommer i offentlig beta",
     "dayItems": [
       "RaidProtect har nu et [dashboard](/blog/4.0.0-dashboard-update), hvor du kan indstille din server fra browseren.",
@@ -186,7 +172,6 @@
     "cta": "Δείτε την ανασκόπηση",
     "later": "Αργότερα",
     "embedText": "24 ημέρες καινοτομιών, με τις οθόνες του bot.",
-    "calendar": "Άνοιγμα του ημερολογίου",
     "dayTitle": "Το dashboard έρχεται σε δημόσιο beta",
     "dayItems": [
       "Το RaidProtect έχει πλέον [dashboard](/blog/4.0.0-dashboard-update), για να ρυθμίζετε τον διακομιστή σας από τον browser.",
@@ -199,7 +184,6 @@
     "cta": "Katso yhteenveto",
     "later": "Myöhemmin",
     "embedText": "24 päivää uutuuksia, botin näkymien kera.",
-    "calendar": "Avaa kalenteri",
     "dayTitle": "Hallintapaneeli tulee julkiseen betaan",
     "dayItems": [
       "RaidProtectilla on nyt [hallintapaneeli](/blog/4.0.0-dashboard-update), jolla säädät palvelintasi selaimesta.",
@@ -212,7 +196,6 @@
     "cta": "रीकैप देखें",
     "later": "बाद में",
     "embedText": "24 दिनों के नए फ़ीचर, बॉट की स्क्रीन के साथ।",
-    "calendar": "कैलेंडर खोलें",
     "dayTitle": "डैशबोर्ड पब्लिक बीटा में आ रहा है",
     "dayItems": [
       "RaidProtect में अब एक [डैशबोर्ड](/blog/4.0.0-dashboard-update) है, जिससे आप ब्राउज़र से अपना सर्वर सेट कर सकते हैं।",
@@ -225,7 +208,6 @@
     "cta": "Pogledaj sažetak",
     "later": "Kasnije",
     "embedText": "24 dana novosti, sa zaslonima bota.",
-    "calendar": "Otvori kalendar",
     "dayTitle": "Dashboard stiže u javnu betu",
     "dayItems": [
       "RaidProtect sada ima [dashboard](/blog/4.0.0-dashboard-update) u kojem poslužitelj postavljate iz preglednika.",
@@ -238,7 +220,6 @@
     "cta": "Összefoglaló megtekintése",
     "later": "Később",
     "embedText": "24 nap újdonságai, a bot képernyőivel.",
-    "calendar": "Naptár megnyitása",
     "dayTitle": "A dashboard nyilvános bétába érkezik",
     "dayItems": [
       "A RaidProtectnek mostantól van [dashboardja](/blog/4.0.0-dashboard-update), amellyel a böngészőből állíthatod be a szervered.",
@@ -251,7 +232,6 @@
     "cta": "Lihat rangkuman",
     "later": "Nanti saja",
     "embedText": "24 hari fitur baru, lengkap dengan layar bot.",
-    "calendar": "Buka kalender",
     "dayTitle": "Dashboard hadir dalam beta publik",
     "dayItems": [
       "RaidProtect kini punya [dashboard](/blog/4.0.0-dashboard-update) untuk mengatur servermu dari browser.",
@@ -264,7 +244,6 @@
     "cta": "요약 보기",
     "later": "나중에",
     "embedText": "24일간의 새 기능을 봇 화면과 함께 만나 보세요.",
-    "calendar": "캘린더 열기",
     "dayTitle": "대시보드가 공개 베타로 찾아와요",
     "dayItems": [
       "RaidProtect에 [대시보드](/blog/4.0.0-dashboard-update)가 생겼어요. 브라우저에서 서버를 설정할 수 있어요.",
@@ -277,7 +256,6 @@
     "cta": "Žiūrėti apžvalgą",
     "later": "Vėliau",
     "embedText": "24 dienos naujovių su boto ekranais.",
-    "calendar": "Atidaryti kalendorių",
     "dayTitle": "Valdymo skydelis pasirodo viešoje beta versijoje",
     "dayItems": [
       "RaidProtect dabar turi [valdymo skydelį](/blog/4.0.0-dashboard-update), kad serverį galėtumėte tvarkyti naršyklėje.",
@@ -290,7 +268,6 @@
     "cta": "Bekijk het overzicht",
     "later": "Later",
     "embedText": "24 dagen vol nieuwigheden, met schermen van de bot.",
-    "calendar": "De kalender openen",
     "dayTitle": "Het dashboard komt in publieke bèta",
     "dayItems": [
       "RaidProtect heeft nu een [dashboard](/blog/4.0.0-dashboard-update), om je server vanuit de browser in te stellen.",
@@ -303,7 +280,6 @@
     "cta": "Se oppsummeringen",
     "later": "Senere",
     "embedText": "24 dager med nyheter, med skjermbilder fra boten.",
-    "calendar": "Åpne kalenderen",
     "dayTitle": "Dashbordet kommer i åpen beta",
     "dayItems": [
       "RaidProtect har nå et [dashbord](/blog/4.0.0-dashboard-update), der du styrer serveren din fra nettleseren.",
@@ -316,7 +292,6 @@
     "cta": "Zobacz podsumowanie",
     "later": "Później",
     "embedText": "24 dni nowości, z ekranami bota.",
-    "calendar": "Otwórz kalendarz",
     "dayTitle": "Dashboard trafia do publicznej bety",
     "dayItems": [
       "RaidProtect ma teraz [dashboard](/blog/4.0.0-dashboard-update), w którym ustawisz serwer z przeglądarki.",
@@ -329,7 +304,6 @@
     "cta": "Vezi rezumatul",
     "later": "Mai târziu",
     "embedText": "24 de zile de noutăți, cu ecranele botului.",
-    "calendar": "Deschide calendarul",
     "dayTitle": "Dashboardul ajunge în beta publică",
     "dayItems": [
       "RaidProtect are acum un [dashboard](/blog/4.0.0-dashboard-update), în care îți setezi serverul din browser.",
@@ -342,7 +316,6 @@
     "cta": "Смотреть итоги",
     "later": "Позже",
     "embedText": "24 дня новинок с экранами бота.",
-    "calendar": "Открыть календарь",
     "dayTitle": "Дашборд выходит в публичную бету",
     "dayItems": [
       "У RaidProtect теперь есть [дашборд](/blog/4.0.0-dashboard-update): настраивайте сервер прямо в браузере.",
@@ -355,7 +328,6 @@
     "cta": "Se sammanfattningen",
     "later": "Senare",
     "embedText": "24 dagar med nyheter, med skärmar från boten.",
-    "calendar": "Öppna kalendern",
     "dayTitle": "Dashboarden kommer i öppen beta",
     "dayItems": [
       "RaidProtect har nu en [dashboard](/blog/4.0.0-dashboard-update), där du ställer in din server från webbläsaren.",
@@ -368,7 +340,6 @@
     "cta": "ดูสรุป",
     "later": "ไว้ทีหลัง",
     "embedText": "24 วันของฟีเจอร์ใหม่ พร้อมหน้าจอของบอท",
-    "calendar": "เปิดปฏิทิน",
     "dayTitle": "แดชบอร์ดมาแล้วในเบต้าสาธารณะ",
     "dayItems": [
       "ตอนนี้ RaidProtect มี[แดชบอร์ด](/blog/4.0.0-dashboard-update)ให้ตั้งค่าเซิร์ฟเวอร์ของคุณจากเบราว์เซอร์แล้ว",
@@ -381,7 +352,6 @@
     "cta": "Дивитися підсумки",
     "later": "Пізніше",
     "embedText": "24 дні новинок з екранами бота.",
-    "calendar": "Відкрити календар",
     "dayTitle": "Дашборд виходить у публічну бету",
     "dayItems": [
       "RaidProtect тепер має [дашборд](/blog/4.0.0-dashboard-update): налаштовуйте сервер просто в браузері.",
