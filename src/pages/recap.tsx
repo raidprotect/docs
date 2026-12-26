@@ -4,23 +4,22 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import {getTeaser} from '@site/src/components/AdventCalendar/recap/teaser';
+import {getTexts} from '@site/src/components/AdventCalendar/recap/texts';
 
-const banner: string = require('@site/blog/4.0.0/assets/rp-dashboard-update.webp').default;
-
-/* Lien court à partager : raidprotect.bot/recap ouvre le récap sur l'accueil. */
+/* Lien court à partager : raidprotect.bot/recap ouvre le récap sur l'accueil.
+ * Sa carte Discord est dans plugins/social-preview/component-embed.js. */
 export default function RecapLink(): ReactNode {
   const {i18n} = useDocusaurusContext();
-  const teaser = getTeaser(i18n.currentLocale);
+  const t = getTexts(i18n.currentLocale);
   const history = useHistory();
   const {search} = useLocation();
   const home = useBaseUrl('/');
-  const image = useBaseUrl(banner, {absolute: true});
+  const image = useBaseUrl('/img/advent/recap.webp', {absolute: true});
 
   useEffect(() => history.replace(`${home}${search}#recap`), [history, home, search]);
 
   return (
-    <Layout title={teaser.title} description={teaser.embedText}>
+    <Layout title={t.introTitle} description={t.introText}>
       <Head>
         <meta name="robots" content="noindex" />
         <meta property="og:image" content={image} />

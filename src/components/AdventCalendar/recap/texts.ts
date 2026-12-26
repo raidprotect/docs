@@ -30,7 +30,6 @@ export interface RecapTexts {
   musicOff: string;
   day: string;
   progress: string;
-  back: string;
   sanctionsAlt: string;
   overviewAlt: string;
   statsAlt: string;

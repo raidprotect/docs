@@ -10,8 +10,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const RECAP_TEXTS = require('../../src/components/AdventCalendar/recap/texts.json');
+const RECAP_TEASERS = require('../../src/components/AdventCalendar/recap/teasers.json');
 
 const ACCENT_COLOR = 0xd35f5f; // --ifm-color-primary
+const BETA_URL = 'https://raidprotect.bot/beta';
 const SUPPORT_URL = 'https://raidprotect.bot/discord';
 const MAX_COMPONENTS = 40;
 
@@ -437,6 +440,30 @@ function footerRow(t, base, {onDocs} = {}) {
   };
 }
 
+/* Carte de /recap : le calendrier, les chiffres du mois, puis le dashboard. */
+function recapCard(locale, base, image) {
+  const t = RECAP_TEXTS[locale] || RECAP_TEXTS.en;
+  const teaser = RECAP_TEASERS[locale] || RECAP_TEASERS.en;
+  const url = `${base}/recap`;
+  const article = `${base}/blog/4.0.0-dashboard-update`;
+  return [
+    gallery(image, t.introTitle),
+    textDisplay(
+      `# [${escapeMd(t.introTitle)}](${url})\n${t.introText}\n` +
+        [[24, t.statDays], ['+110', t.statFeatures], [24, t.statIdeas]].map(([n, label]) => `- **${n}** ${label}`).join('\n'),
+    ),
+    separator(),
+    section(`### [${escapeMd(teaser.dayTitle)}](${article})\n${t.finalText}`, 'https://raidprotect.bot/img/advent/dashboard/overview.webp'),
+    {
+      type: 1,
+      components: [
+        {type: 2, style: 5, url, label: teaser.cta},
+        {type: 2, style: 5, url: BETA_URL, label: t.finalJoin},
+      ],
+    },
+  ];
+}
+
 function countComponents(node) {
   let n = 1;
   for (const child of node.components || []) n += countComponents(child);
@@ -495,6 +522,7 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
   addIfExists('learn.html', 'learn-index');
   addIfExists('blog.html', 'blog-index');
   addIfExists('index.html', 'home');
+  addIfExists('recap.html', 'recap');
   for (const rel of marketing) addIfExists(rel, 'marketing');
 
   let count = 0;
@@ -560,7 +588,8 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
       }
     }
 
-    components.push(footerRow(t, base, {onDocs}));
+    if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base, image));
+    else components.push(footerRow(t, base, {onDocs}));
 
     const tag = scriptTag(components);
     if (countComponents({components}) > MAX_COMPONENTS) {

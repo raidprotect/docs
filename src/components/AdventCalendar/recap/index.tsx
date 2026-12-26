@@ -16,8 +16,8 @@ import styles from './styles.module.css';
 
 /*
  * Chaque case du 1er au 24 est dans un chapitre, dans l'ordre où le sujet est apparu.
- * `seconds` : la durée en x1. Le récap démarre en x1,5 : 28,8 secondes,
- * soit 12 mesures de musique, puis le dashboard. Elle donne aussi la longueur du trait dans la barre de progression,
+ * `seconds` : la durée en x1, une minute en tout. La première fois, le récap démarre en x2 : 28,8 secondes,
+ * soit 12 mesures de musique, puis le dashboard. Des multiples de 1,2 : les chapitres changent sur un temps. Elle donne aussi la longueur du trait dans la barre de progression,
  * et laisse à la démo du chapitre le temps d'aller au bout (voir STAGE_PACE).
  * `demos` : les cases qui s'ouvrent toutes seules, à la seconde `at` et pendant `for` secondes.
  */
@@ -30,15 +30,15 @@ interface Chapter {
   demos?: {day: number; at: number; for: number; wide?: boolean}[];
 }
 const CHAPTERS: Chapter[] = [
-  {id: 'captcha', days: [2, 5, 11], seconds: 8.4, demos: [{day: 2, at: 1.6, for: 4.8, wide: true}]},
-  {id: 'welcome', days: [4, 14], seconds: 3},
-  {id: 'logs', days: [6, 12], seconds: 3.2, stat: 5},
-  {id: 'invites', days: [7, 15], seconds: 3.2, stat: 1000},
-  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 6.4, demos: [{day: 24, at: 1.4, for: 4.5}]},
-  {id: 'scams', days: [13, 22], seconds: 4.2},
-  {id: 'languages', days: [16], seconds: 2.6, stat: 30},
-  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 6.2, stat: 100, demos: [{day: 21, at: 1.4, for: 4.4}]},
-  {id: 'backup', days: [18, 23], seconds: 6, stat: 500},
+  {id: 'captcha', days: [2, 5, 11], seconds: 8.4, demos: [{day: 2, at: 1.7, for: 5.3, wide: true}]},
+  {id: 'welcome', days: [4, 14], seconds: 4.8},
+  {id: 'logs', days: [6, 12], seconds: 4.8, stat: 5},
+  {id: 'invites', days: [7, 15], seconds: 4.8, stat: 1000},
+  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 9.6, demos: [{day: 24, at: 1.9, for: 6.6}]},
+  {id: 'scams', days: [13, 22], seconds: 4.8},
+  {id: 'languages', days: [16], seconds: 3.6, stat: 30},
+  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 9.6, stat: 100, demos: [{day: 21, at: 1.9, for: 6.6}]},
+  {id: 'backup', days: [18, 23], seconds: 7.2, stat: 500},
 ];
 const SPEEDS = [1, 1.5, 2, 4];
 const TOTAL = CHAPTERS.reduce((sum, c) => sum + c.seconds, 0);
@@ -100,8 +100,13 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const [again, setAgain] = useState(launchedBefore);
-  const [speed, setSpeed] = useState(again ? 1 : 1.5);
-  const duration = (Math.round(TOTAL / speed / 5) * 5).toLocaleString(i18n.currentLocale, {style: 'unit', unit: 'second', unitDisplay: 'short'});
+  const [speed, setSpeed] = useState(again ? 1 : 2);
+  const seconds = Math.round(TOTAL / speed / 5) * 5;
+  const duration = (seconds < 60 ? seconds : seconds / 60).toLocaleString(i18n.currentLocale, {
+    style: 'unit',
+    unit: seconds < 60 ? 'second' : 'minute',
+    unitDisplay: 'short',
+  });
   /* L'avance attend tant qu'on survole l'écran, qu'on y clique ou qu'on lit le détail d'un jour. */
   const [hovered, setHovered] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -112,6 +117,10 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const [panel, setPanel] = useState<{day: number; closing: boolean; turned?: boolean} | null>(null);
   /* Carte à ouvrir en arrivant dans le chapitre suivant. */
   const nextCard = useRef<number | null>(null);
+  const cameByCard = useRef(false);
+  /* L'instant exact où le chapitre devait finir. */
+  const chapterEnd = useRef<number | null>(null);
+  const [backwards, setBackwards] = useState(false);
   const musicRef = useRef<RecapMusic | null>(null);
   const settled = useRef(false);
   const [muted, setMuted] = useState(false);
@@ -135,6 +144,7 @@ export default function Recap({onClose}: {onClose: () => void}) {
   useEffect(() => {
     setHovered(false);
     setBusy(false);
+    cameByCard.current = nextCard.current !== null;
     setDetail(nextCard.current);
     setAuto(null);
     setPanel(null);
@@ -145,22 +155,31 @@ export default function Recap({onClose}: {onClose: () => void}) {
 
   /* Changer la durée en CSS ferait sauter la barre : on change la vitesse de l'animation en cours. */
   useEffect(() => {
-    dialogRef.current?.querySelectorAll('[data-fill]').forEach((el) =>
-      el.getAnimations().forEach((a) => a.updatePlaybackRate(speed)),
-    );
+    const fills = [...(dialogRef.current?.querySelectorAll('[data-fill]') ?? [])].flatMap((el) => el.getAnimations());
+    fills.forEach((a) => a.updatePlaybackRate(speed));
+    /* On rattrape le temps passé à changer de chapitre, sinon le récap prend du retard sur la musique. */
+    if (chapterEnd.current !== null) {
+      const late = Math.min(performance.now() - chapterEnd.current, 200);
+      fills.forEach((a) => (a.currentTime = late * speed));
+      chapterEnd.current = null;
+    }
   }, [step, speed]);
 
   const chapter = CHAPTERS[step - 1];
 
   /* Tout ce qui bouge dans le chapitre suit la vitesse choisie. */
   const chapterRef = useRef<HTMLDivElement>(null);
+  /* Les drapeaux sont prêts avant leur chapitre, pour s'afficher sans à-coup. */
+  useEffect(() => i18n.locales.forEach((l) => (new Image().src = `/img/lang/${l}.svg`)), [i18n.locales]);
   useEffect(() => {
     const root = chapterRef.current;
     if (!root || !chapter) return undefined;
     const pace = (a: Animation) => {
       const el = (a.effect as KeyframeEffect | null)?.target;
       if (!el || el === root) return;
-      a.updatePlaybackRate(speed * (el.closest('[data-stage]') ? STAGE_PACE[chapter.id] ?? 1 : 1));
+      const rate = speed * (el.closest('[data-stage]') ? STAGE_PACE[chapter.id] ?? 1 : 1);
+      /* La refixer en cours de route ferait sauter l'animation. */
+      if (a.playbackRate !== rate) a.updatePlaybackRate(rate);
     };
     const onStart = (e: Event) => (e.target as Element).getAnimations({subtree: true}).forEach(pace);
     root.getAnimations({subtree: true}).forEach(pace);
@@ -191,7 +210,9 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const open = detail ?? auto;
   useEffect(() => {
     if (open !== null) {
-      setPanel((p) => ({day: open, closing: false, turned: p !== null && !p.closing && p.day !== open}));
+      const byCard = cameByCard.current;
+      cameByCard.current = false;
+      setPanel((p) => ({day: open, closing: false, turned: byCard || (p !== null && !p.closing && p.day !== open)}));
       return undefined;
     }
     setPanel((p) => p && {...p, closing: true});
@@ -245,18 +266,19 @@ export default function Recap({onClose}: {onClose: () => void}) {
     }
     setMuted(!muted);
   };
-  /* La carte d'après, puis celles du chapitre suivant. Après la dernière, on arrive sur le dashboard. */
-  const showNext = (day: number) => {
+  /* D'une carte à l'autre, en passant d'un chapitre au suivant. Après la dernière, on arrive sur le dashboard. */
+  const turnCard = (day: number, by: 1 | -1) => {
     if (!chapter) return;
-    const next = chapter.days[chapter.days.indexOf(day) + 1];
-    if (next) {
+    setBackwards(by < 0);
+    const card = chapter.days[chapter.days.indexOf(day) + by];
+    if (card) {
       tookOver.current = true;
       setHovered(false);
-      setDetail(next);
+      setDetail(card);
       return;
     }
-    nextCard.current = CHAPTERS[step]?.days[0] ?? null;
-    go(step + 1);
+    nextCard.current = CHAPTERS[step - 1 + by]?.days.at(by < 0 ? -1 : 0) ?? null;
+    go(step + by);
   };
   const wakeMusic = (e: React.SyntheticEvent) => {
     if (!(e.target as HTMLElement).closest('[data-music]')) musicRef.current?.resume();
@@ -287,19 +309,29 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const progress = (
     <div
       className={styles.progress}
-      role="progressbar"
-      aria-label={t.progress}
-      aria-valuemin={1}
-      aria-valuemax={CHAPTERS.length}
-      aria-valuenow={Math.min(step, CHAPTERS.length)}>
-      {CHAPTERS.map((c, i) => (
-        <span
-          key={c.id}
-          className={i + 1 < step ? styles.segmentDone : styles.segment}
-          style={{flexGrow: c.seconds}}>
-          {i + 1 === step && <span data-fill className={styles.segmentFill} style={{animationPlayState: playState}} />}
-        </span>
-      ))}
+      role="group"
+      aria-label={t.progress}>
+      {CHAPTERS.map((c, i) => {
+        const label = t.chapters[c.id].title;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            className={i + 1 < step ? styles.segmentDone : styles.segment}
+            style={{flexGrow: c.seconds}}
+            aria-label={label}
+            aria-current={i + 1 === step ? 'step' : undefined}
+            title={label}
+            onClick={() => {
+              setPaused(false);
+              go(i + 1);
+            }}>
+            <span className={styles.track}>
+              {i + 1 === step && <span data-fill className={styles.segmentFill} style={{animationPlayState: playState}} />}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
   const finalActions = (
@@ -448,14 +480,16 @@ export default function Recap({onClose}: {onClose: () => void}) {
                     day={panel.day}
                     content={days[panel.day]}
                     date={dayLabel(panel.day)}
-                    back={t.back}
+                    previous={t.previous}
+                    close={t.close}
                     next={t.next}
                     closing={panel.closing}
-                    turned={panel.turned}
+                    turned={panel.turned ? (backwards ? 'back' : 'forward') : undefined}
                     onHold={() => !panel.closing && setDetail(panel.day)}
                     onHover={setHovered}
-                    onBack={closePanel}
-                    onNext={() => showNext(panel.day)}
+                    onClose={closePanel}
+                    onPrevious={panel.day === CHAPTERS[0].days[0] ? undefined : () => turnCard(panel.day, -1)}
+                    onNext={() => turnCard(panel.day, 1)}
                   />
                 )}
               </div>
@@ -500,7 +534,12 @@ export default function Recap({onClose}: {onClose: () => void}) {
                   data-fill
                   className={styles.fill}
                   style={{animationPlayState: playState}}
-                  onAnimationEnd={() => go(step + 1)}
+                  onAnimationEnd={(e) => {
+                    const a = e.currentTarget.getAnimations()[0];
+                    const end = Number(a?.startTime) + Number(a?.effect?.getComputedTiming().endTime) / speed;
+                    chapterEnd.current = Number.isFinite(end) ? end : null;
+                    go(step + 1);
+                  }}
                   aria-hidden
                 />
                 <span className={styles.nextLabel}>{t.next}<Arrow /></span>

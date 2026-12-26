@@ -18,7 +18,7 @@ const DROP = 7.2;
 const FADE = 0.4;
 /* Ce qui reste un instant sous l'arrivée du dashboard, pendant que le rythme laisse la place. */
 const SUSTAINED = ['sub', 'pad', 'bells', 'arp', 'lead', 'keys'];
-const VOLUME = 0.42;
+const VOLUME = 0.18;
 const FIRST = ['start', 'sub', 'beat', 'bass', 'pad', 'bells'];
 const REST = ['pulse', 'tick', 'keys', 'hats', 'arp', 'lead', 'break', 'finale', 'deep', 'join', 'read'];
 /* Durée des sons joués quand on quitte le récap. */
@@ -154,8 +154,9 @@ export class RecapMusic {
     if (!this.scene || this.closed) return;
     const target: Mix = mixes[this.scene === 'finale' ? 'outro' : this.scene];
     const now = this.ctx.currentTime;
-    /* Le changement tombe sur le temps suivant. */
-    const at = now < this.epoch ? this.epoch : this.epoch + Math.ceil((now - this.epoch) / BEAT) * BEAT;
+    /* Le changement tombe sur le temps : tout de suite s'il vient de passer, sinon au suivant. */
+    const beats = (now - this.epoch) / BEAT;
+    const at = now < this.epoch ? this.epoch : beats % 1 < 0.3 ? now : this.epoch + Math.ceil(beats) * BEAT;
     this.voices.forEach(({gain}, name) => {
       if (!(name in target)) gain.gain.setTargetAtTime(0, at, FADE);
     });
