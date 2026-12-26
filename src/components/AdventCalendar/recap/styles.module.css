@@ -1344,18 +1344,19 @@ a.tilePremium {
     width: 100%;
     height: auto;
   }
+  /* Même taille du début à la fin, sinon la carte saute en se retournant. */
   .flipCard {
-    aspect-ratio: 1200 / 484;
-    margin-top: 40%;
-    transition: margin 0.8s cubic-bezier(0.6, 0, 0.1, 1);
-  }
-  .flip .flipCard,
-  .tour .flipCard,
-  .bento .flipCard {
     aspect-ratio: 16 / 10;
+    translate: 0 46%;
+    transition: translate 0.8s cubic-bezier(0.6, 0, 0.1, 1);
   }
   .bento .flipCard {
-    margin-top: 0;
+    translate: none;
+  }
+  .front {
+    height: auto;
+    margin: auto 0;
+    aspect-ratio: 1200 / 484;
   }
   /* Au doigt, la capture reste assez haute pour se lire et se fait glisser. */
   .zoomScroll {
