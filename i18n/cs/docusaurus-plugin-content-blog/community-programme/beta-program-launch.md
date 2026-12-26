@@ -1,5 +1,6 @@
 ---
 title: 'Spuštění programu Beta'
+description: "Vyzkoušejte novinky RaidProtectu dřív než ostatní a pomozte nám je vylepšit: program Beta je otevřený, tady se dozvíte, jak se přidat."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

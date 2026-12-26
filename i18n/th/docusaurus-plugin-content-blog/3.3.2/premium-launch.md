@@ -1,5 +1,6 @@
 ---
 title: 'เปิดตัว Premium บน RaidProtect'
+description: "RaidProtect ยังฟรีเหมือนเดิม Premium เพิ่มขีดจำกัดที่สูงขึ้น และให้ลองฟีเจอร์ใหม่ก่อนใคร ช่วยหนุนให้โปรเจกต์เดินหน้าต่อ"
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

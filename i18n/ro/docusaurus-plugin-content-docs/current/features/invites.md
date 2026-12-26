@@ -1,5 +1,6 @@
 ---
 title: "Invitații Discord: urmărire, limită și curățare"
+heading: "Invitații: urmărește-le, creează-le și fă ordine"
 sidebar_label: Invitații
 description: "Vezi cine invită pe serverul tău Discord, creează invitații personalizate și rămâi sub limita de 1.000 cu comanda /invites."
 keywords: ["cine a invitat", "linkuri de invitație", "creator invitație", "contor de invitații"]

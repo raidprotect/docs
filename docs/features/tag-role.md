@@ -1,5 +1,6 @@
 ---
 title: "Rôle de tag Discord : récompenser qui porte votre tag"
+heading: "Rôle de tag : récompenser ceux qui portent votre tag"
 sidebar_label: Rôle de Tag
 description: "Donnez automatiquement un rôle aux membres qui portent le tag de votre serveur Discord, puis d'autres rôles à ceux qui le gardent longtemps."
 keywords: ["tag du serveur", "badge du serveur", "porter le tag", "récompense"]

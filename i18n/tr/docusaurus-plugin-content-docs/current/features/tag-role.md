@@ -1,5 +1,6 @@
 ---
 title: "Discord etiket rolü: etiketinizi taşıyanları ödüllendirin"
+heading: "Etiket Rolü: etiketinizi taşıyanları ödüllendirme"
 sidebar_label: Etiket Rolü
 description: "Discord sunucunuzun etiketini taşıyan üyelere otomatik rol verin, etiketi uzun süre koruyanlara da ek roller tanımlayın."
 keywords: ["sunucu etiketi", "sunucu tagı", "tag alma", "tag rol", "ödül"]

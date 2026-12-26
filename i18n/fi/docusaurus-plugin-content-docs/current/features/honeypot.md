@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: houkutuskanava spämmääjiä vastaan"
+heading: "HoneyPot: houkutuskanava spämmääjiä vastaan"
 sidebar_label: HoneyPot
 description: "Luo Discord-palvelimellesi houkutuskanava: sinne kirjoittavat kaapatut tilit ja spämmibotit saavat rangaistuksen ja niiden viestit poistetaan."
 keywords: ["ansakanava", "bottiansa", "syöttikanava", "hunajapurkki", "spämmibotit kiinni"]

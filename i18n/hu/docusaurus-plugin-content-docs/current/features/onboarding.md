@@ -1,5 +1,6 @@
 ---
 title: "Discord üdvözlő üzenet és automatikus szerepkörök"
+heading: "Érkezések: az új tagok fogadása és szűrése"
 sidebar_label: Érkezések és üdvözlés
 description: "Köszöntsd a Discord szervered új tagjait üzenettel és kártyával, adj nekik automatikus szerepkört, és szűrd ki a túl friss fiókokat."
 keywords: ["üdvözlés", "üdvözlő üzenet", "búcsúüzenet", "automatikus rang", "autorole", "fiók kora", "új fiókok", "profilkép"]

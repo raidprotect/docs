@@ -1,5 +1,6 @@
 ---
 title: 'Elindult a bétaprogram'
+description: "Próbáld ki a RaidProtect újdonságait elsőként, és segíts jobbá tenni őket: megnyílt a bétaprogram, így csatlakozhatsz."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

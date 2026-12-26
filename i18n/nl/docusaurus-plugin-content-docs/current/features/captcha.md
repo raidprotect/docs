@@ -1,5 +1,6 @@
 ---
 title: "Discord-captcha: nieuwe leden verifiëren"
+heading: "Captcha: nieuwe leden verifiëren"
 sidebar_label: Captcha (Verificatie)
 description: "Zet een captcha aan de ingang van je Discord-server: elk nieuw lid bewijst dat het een mens is en raids en selfbots blijven buiten."
 keywords: ["verificatie", "leden verifiëren", "mens of bot", "bots die joinen", "selfbots", "anti-bot"]

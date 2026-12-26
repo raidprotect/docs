@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect Premium paleidimas'
+description: "RaidProtect lieka nemokamas. Premium suteikia aukštesnes ribas ir ankstyvą prieigą prie naujienų bei finansuoja tolesnį projekto vystymą."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

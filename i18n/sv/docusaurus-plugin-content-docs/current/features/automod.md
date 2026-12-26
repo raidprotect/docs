@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: filtrera länkar, ord och bilder"
+heading: "AutoMod: filtrera länkar, ord och bilder"
 sidebar_label: Automod
 description: "Blockera länkar, förbjudna ord, inbjudningar och bedrägeribilder på din Discord-server med AutoMod, inställt från RaidProtect."
 keywords: ["svordomar", "fula ord", "förbjudna ord", "ordfilter", "blockera ett ord", "blockera länkar", "anti-länk", "Discord-inbjudningar", "reklam"]

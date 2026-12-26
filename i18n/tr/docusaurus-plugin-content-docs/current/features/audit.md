@@ -1,5 +1,6 @@
 ---
 title: "Discord sunucu güvenlik denetimi: /audit ile kontrol"
+heading: "Güvenlik denetimi: sunucunuzdaki açıkları bulun"
 sidebar_label: Güvenlik denetimi
 description: "/audit ile Discord sunucunuzun güvenliğini kontrol edin: 100 üzerinden puan, açıkların listesi ve çoğunu düzelten bir düğme."
 keywords: ["güvenli sunucu", "güvenlik kontrolü", "tehlikeli yetkiler", "güvenlik açığı", "sunucu analizi"]

@@ -1,5 +1,6 @@
 ---
 title: "Dubbelkonton på Discord: upptäck och sanktionera"
+heading: "Dubbelkonton: upptäck och sanktionera dem"
 sidebar_label: Dubbelkonton
 description: "Upptäck dubbelkonton på din Discord-server, länka dem med /alt och hindra en bannad medlem från att komma tillbaka med ett andra konto."
 keywords: ["alt-konto", "andrakonto", "annat konto", "dubbelkonto", "kringgå en ban", "bannad användare tillbaka", "ban evasion"]

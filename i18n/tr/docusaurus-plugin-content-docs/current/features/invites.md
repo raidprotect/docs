@@ -1,5 +1,6 @@
 ---
 title: "Discord davet takibi, sınır ve temizlik: /invites"
+heading: "Davetler: takip etme, oluşturma ve temizleme"
 sidebar_label: Davetler
 description: "Sunucunuza kimin davet ettiğini görün, özel davetler oluşturun ve /invites komutuyla 1.000 davet sınırının altında kalın."
 keywords: ["kim davet etti", "davet linki", "davet sahibi", "davet sayacı", "davet takip"]

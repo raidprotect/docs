@@ -1,5 +1,6 @@
 ---
 title: "Khóa kênh Discord bằng /lock và /unlock"
+heading: "Khóa một kênh hoặc một danh mục"
 sidebar_label: Khóa kênh
 description: "Khóa một kênh hoặc cả danh mục Discord bằng /lock: không ai nhắn được nữa, trong thời gian bạn chọn hoặc đến khi dùng /unlock."
 keywords: ["cấm chat", "khóa kênh", "đóng kênh", "lock", "unlock", "khóa chat"]

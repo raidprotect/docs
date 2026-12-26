@@ -1,5 +1,6 @@
 ---
 title: "Transparentnost moderace na Discordu"
+heading: "Transparentnost: ukažte členům svou moderaci"
 sidebar_label: Transparentnost
 description: "Ukažte členům, jak se váš Discord server moderuje: pravidelné přehledy, sankce zveřejněné v kanálu a příkaz /transparency."
 keywords: ["veřejné tresty", "oznamovat bany", "zobrazit tresty", "veřejné bany"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord-palvelimen varmuuskopio: luo ja palauta"
+heading: "Varmuuskopiot: palauta palvelimesi ongelman jälkeen"
 sidebar_label: Varmuuskopiot
 description: "Varmuuskopioi Discord-palvelimesi RaidProtectilla ja palauta se raidin jälkeen tai peruuta jäsenen tekemät muutokset muutamalla napsautuksella."
 keywords: ["backup", "palvelimen palautus", "poistetun kanavan palautus", "poistetut kanavat", "nuke", "tuhottu palvelin", "petturimoderaattori", "kopioi palvelin", "kumoa"]

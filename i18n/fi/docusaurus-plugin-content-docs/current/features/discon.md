@@ -1,5 +1,6 @@
 ---
 title: "DISCON: Discord-palvelimesi hälytystaso"
+heading: "DISCON: palvelimesi hälytystaso"
 sidebar_label: DISCON
 description: "Säädä Discord-palvelimesi vaaratasoa yhdellä napsautuksella: DISCONissa on 5 tasoa, jotka kiristävät suojauksia raidin aikana ja purkavat ne sen jälkeen."
 keywords: ["hälytystaso", "hätätilanne", "palvelimeen hyökätään", "paniikkitila", "vaara", "DEFCON"]

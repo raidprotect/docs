@@ -1,5 +1,6 @@
 ---
 title: "Account spammer su Discord: bloccarli all'arrivo"
+heading: "Bloccare gli account segnalati da Discord"
 sidebar_label: Account segnalati da Discord
 description: "Metti in quarantena, espelli o banna gli account che Discord segnala come spammer, non appena entrano nel tuo server Discord."
 keywords: ["account sospetto", "spammer", "badge spammer", "account segnalato", "account di spam"]

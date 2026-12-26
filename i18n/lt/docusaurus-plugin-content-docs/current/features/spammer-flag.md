@@ -1,5 +1,6 @@
 ---
 title: "Discord šlamšto paskyros: blokuokite jas atvykus"
+heading: "Discord pažymėtų paskyrų blokavimas"
 sidebar_label: Discord pažymėtos paskyros
 description: "Karantinuokite, pašalinkite ar užblokuokite paskyras, kurias Discord pažymi kaip šlamšto siuntėjas, vos joms prisijungus prie Jūsų Discord serverio."
 keywords: ["įtartina paskyra", "spameris", "spamerio ženklelis", "pažymėta paskyra"]

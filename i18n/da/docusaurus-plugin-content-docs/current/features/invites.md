@@ -1,5 +1,6 @@
 ---
 title: "Discord-invitationer: overblik, grænse og oprydning"
+heading: "Invitationer: følg, opret og ryd op i dem"
 sidebar_label: Invitationer
 description: "Se, hvem der inviterer på din Discord-server, opret skræddersyede invitationer, og hold dig under grænsen på 1.000 med kommandoen /invites."
 keywords: ["hvem inviterede hvem", "invitationslinks", "invite tracker", "hvem oprettede invitationen", "tæl invitationer", "slet invitationer"]

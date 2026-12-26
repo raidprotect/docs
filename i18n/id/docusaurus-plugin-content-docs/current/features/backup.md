@@ -1,5 +1,6 @@
 ---
 title: "Cadangan server Discord: buat dan pulihkan"
+heading: "Cadangan: pulihkan server kamu setelah masalah"
 sidebar_label: Cadangan
 description: "Cadangkan kanal, peran, izin, dan pengaturan server Discord kamu dengan RaidProtect, pulihkan setelah raid, dan urungkan perubahan seorang anggota."
 keywords: ["backup", "cadangan server", "pulihkan server", "balikin channel yang dihapus", "channel terhapus", "nuke", "server dihancurkan", "mod khianat", "salin server"]

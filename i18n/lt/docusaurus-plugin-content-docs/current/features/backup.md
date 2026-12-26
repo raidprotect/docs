@@ -1,5 +1,6 @@
 ---
 title: "Discord serverio atsarginė kopija: sukurti ir atkurti"
+heading: "Atsarginės kopijos: atkurkite serverį po problemos"
 sidebar_label: Atsarginės kopijos
 description: "Sukurkite Discord serverio atsarginę kopiją su RaidProtect, atkurkite jį po atakos ir keliais paspaudimais atšaukite nario atliktus pakeitimus."
 keywords: ["backup", "atkurti serverį", "atgauti ištrintą kanalą", "ištrinti kanalai", "nuke", "sugriautas serveris", "piktavalis moderatorius", "serverio kopija", "atšaukti pakeitimus"]

@@ -1,5 +1,6 @@
 ---
 title: "Spamerské účty na Discordu: blokace při příchodu"
+heading: "Blokování účtů označených Discordem"
 sidebar_label: Účty označené Discordem
 description: "Dejte do karantény, vyhoďte nebo zabanujte účty, které Discord označil jako spammery, hned při příchodu na váš Discord server."
 keywords: ["podezřelý účet", "spamer", "odznak spamera", "nahlášený účet"]

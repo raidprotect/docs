@@ -1,5 +1,6 @@
 ---
 title: "Discord server security audit: check your server"
+heading: "Security audit: find the weak points of your server"
 sidebar_label: Security audit
 description: "Check your Discord server's security with /audit: a score out of 100, a list of weaknesses and a button to fix most of them."
 keywords: ["is my server secure", "security check", "dangerous permissions", "vulnerabilities", "security scan", "diagnostic"]

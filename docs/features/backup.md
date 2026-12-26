@@ -1,5 +1,6 @@
 ---
 title: "Sauvegarde de serveur Discord : créer et restaurer"
+heading: "Sauvegardes : restaurer votre serveur après un problème"
 sidebar_label: Sauvegardes
 description: "Sauvegardez votre serveur Discord avec RaidProtect : restaurez salons, rôles et permissions après un raid, ou défaites les changements d'un membre."
 keywords: ["backup", "restaurer", "récupérer un salon supprimé", "salons supprimés", "nuke", "serveur détruit", "modérateur pirate", "copie du serveur", "annuler"]

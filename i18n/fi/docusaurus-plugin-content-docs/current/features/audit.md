@@ -1,5 +1,6 @@
 ---
 title: "Discordin tietoturvatarkistus: palvelimen suojaus"
+heading: "Tietoturvatarkistus: löydä palvelimesi heikkoudet"
 sidebar_label: Tietoturvatarkistus
 description: "Tarkista Discord-palvelimesi turvallisuus komennolla /audit: pisteet sadasta, luettelo puutteista ja painike, joka korjaa useimmat."
 keywords: ["onko palvelin turvallinen", "turvatarkistus", "vaaralliset oikeudet", "haavoittuvuudet", "tietoturva-aukot", "diagnoosi"]

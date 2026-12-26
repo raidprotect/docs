@@ -1,5 +1,6 @@
 ---
 title: "Undangan Discord: pelacakan, batas, dan pembersihan"
+heading: "Undangan: lacak, buat, dan rapikan"
 sidebar_label: Undangan
 description: "Lihat siapa yang mengundang anggota ke server Discord-mu, buat undangan khusus, dan tetap di bawah batas 1.000 dengan perintah /invites."
 keywords: ["siapa yang invite", "link invite", "pembuat invite", "hitung invite", "invite tracker"]

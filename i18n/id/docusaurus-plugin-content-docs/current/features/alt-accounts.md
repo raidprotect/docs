@@ -1,5 +1,6 @@
 ---
 title: "Akun ganda Discord: deteksi dan sanksi"
+heading: "Akun ganda: cara mendeteksi dan menyanksinya"
 sidebar_label: Akun ganda
 description: "Temukan akun ganda di server Discord-mu, tautkan dengan /alt, dan cegah anggota yang di-ban kembali dengan akun kedua."
 keywords: ["akun ganda", "akun kedua", "akun alt", "akun tumbal", "hindari ban", "kena ban balik lagi", "ngakalin ban"]

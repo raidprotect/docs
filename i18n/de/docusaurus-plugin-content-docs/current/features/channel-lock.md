@@ -1,5 +1,6 @@
 ---
 title: "Discord Kanal sperren: /lock und /unlock"
+heading: "Einen Kanal oder eine Kategorie sperren"
 sidebar_label: Kanalsperre
 description: "Sperren Sie einen Discord-Kanal oder eine ganze Kategorie mit /lock: Niemand kann mehr schreiben, so lange Sie wollen oder bis /unlock."
 keywords: ["Schreiben verbieten", "Kanal sperren", "Kanal schließen", "lock", "unlock", "nur lesen"]

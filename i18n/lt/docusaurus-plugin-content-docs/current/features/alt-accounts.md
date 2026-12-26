@@ -1,5 +1,6 @@
 ---
 title: "Dvigubos paskyros Discord: aptikimas ir sankcijos"
+heading: "Dvigubos paskyros: kaip jas aptikti ir bausti"
 sidebar_label: Dvigubos paskyros
 description: "Aptikite dvigubas paskyras Discord serveryje, susiekite jas su /alt ir neleiskite užblokuotam nariui sugrįžti su antra paskyra."
 keywords: ["multi paskyra", "antra paskyra", "alt paskyra", "kita paskyra", "ban apėjimas", "užblokuotas grįžta", "blokavimo vengimas"]

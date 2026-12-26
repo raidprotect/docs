@@ -1,5 +1,6 @@
 ---
 title: "Audyt bezpieczeństwa Discord: sprawdź swój serwer"
+heading: "Audyt bezpieczeństwa: znajdź luki na swoim serwerze"
 sidebar_label: Audyt bezpieczeństwa
 description: "Sprawdź bezpieczeństwo serwera Discord komendą /audit: wynik na 100, lista luk i przycisk, który naprawia większość z nich."
 keywords: ["czy serwer bezpieczny", "sprawdzić zabezpieczenia", "niebezpieczne uprawnienia", "luki", "diagnostyka"]

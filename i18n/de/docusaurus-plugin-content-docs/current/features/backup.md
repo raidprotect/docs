@@ -1,5 +1,6 @@
 ---
 title: "Discord-Server-Backup: erstellen und wiederherstellen"
+heading: "Backups: Ihren Server nach einem Problem wiederherstellen"
 sidebar_label: Backups
 description: "Sichern Sie Ihren Discord-Server mit RaidProtect, stellen Sie ihn nach einem Raid wieder her und machen Sie Änderungen eines Mitglieds rückgängig."
 keywords: ["Backup", "Server wiederherstellen", "gelöschten Kanal wiederherstellen", "gelöschte Kanäle", "Nuke", "Server zerstört", "böser Mod", "Server kopieren", "rückgängig machen"]

@@ -1,5 +1,6 @@
 ---
 title: "Záloha Discord serveru: vytvoření a obnova"
+heading: "Zálohy: obnovte server po problému"
 sidebar_label: Zálohy
 description: "Zálohujte svůj server Discord s RaidProtectem (kanály, role, oprávnění, nastavení, emoji), obnovte ho po nájezdu a vraťte změny jednoho člena na pár kliknutí."
 keywords: ["backup", "obnovit server", "obnovit smazaný kanál", "smazané kanály", "nuke", "zničený server", "zlý moderátor", "kopie serveru", "vrátit změny"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord एंटी-स्कैम: स्कैम इमेज ब्लॉक करें"
+heading: "ScamLens से स्कैम इमेज ब्लॉक करें"
 sidebar_label: स्कैम इमेज
 description: "RaidProtect का एंटी-स्कैम ScamLens आपके Discord सर्वर से स्कैम इमेज हटाता है और हैक हुए अकाउंट को सज़ा देता है। डिफ़ॉल्ट रूप से चालू।"
 keywords: ["धोखाधड़ी", "scam", "फर्जी इमेज", "fake giveaway", "MrBeast", "crypto", "casino", "phishing", "फोटो"]

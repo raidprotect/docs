@@ -1,5 +1,6 @@
 ---
 title: "Säkerhetskopia av Discord-server: skapa och återställ"
+heading: "Säkerhetskopior: återställ din server efter ett problem"
 sidebar_label: Säkerhetskopior
 description: "Säkerhetskopiera din Discord-server med RaidProtect, återställ den efter en raid och ångra en medlems ändringar med några klick."
 keywords: ["backup", "återställa server", "få tillbaka raderad kanal", "raderade kanaler", "nuke", "förstörd server", "illasinnad moderator", "kopiera server", "ångra"]

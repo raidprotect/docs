@@ -1,5 +1,6 @@
 ---
 title: "Invitations Discord : suivi, limite et nettoyage"
+heading: "Invitations : les suivre, les créer et faire le tri"
 sidebar_label: Invitations
 description: "Voyez qui invite sur votre serveur Discord, créez des invitations sur mesure et restez sous la limite de 1 000 avec la commande /invites."
 keywords: ["qui a invité", "liens d'invitation", "créateur d'une invitation", "compteur d'invitations"]

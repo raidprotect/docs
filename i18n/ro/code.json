@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect este un bot Discord francez care are drept misiune să-ți protejeze simplu serverul de utilizatorii rău-intenționați.",
+    "message": "Protejează-ți serverul Discord de raiduri, spam și înșelătorii: captcha, anti-raid, anti-spam și moderare, gratuit și în 30 de limbi.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -445,7 +445,7 @@
     "message": "Founder deschide personalizarea botului și limitele extinse pe toate modulele. Business adaugă o instanță dedicată și izolată, precum și asistență umană (audit, integrare la comandă, monitorizare cu un expert), la cerere."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: avantaje și prețuri"
   },
   "premium.layout.description": {
     "message": "Descoperă RaidProtect Premium: personalizarea botului, Authentification Manager extins, sancțiuni HoneyPot avansate, acces la funcțiile din beta publică."

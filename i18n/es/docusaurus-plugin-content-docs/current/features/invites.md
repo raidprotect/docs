@@ -1,5 +1,6 @@
 ---
 title: "Invitaciones de Discord: seguimiento, límite y limpieza"
+heading: "Invitaciones: seguirlas, crearlas y ordenarlas"
 sidebar_label: Invitaciones
 description: "Mira quién invita a tu servidor de Discord, crea invitaciones a medida y mantente por debajo del límite de 1000 con el comando /invites."
 keywords: ["quién invitó a quién", "enlaces de invitación", "creador de invitación", "contador de invitaciones", "invite tracker", "borrar invitaciones"]

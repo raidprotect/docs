@@ -1,5 +1,6 @@
 ---
 title: "Discord 垃圾訊息帳號：加入時自動封鎖"
+heading: "封鎖被 Discord 標記的帳號"
 sidebar_label: Discord 標記的帳號
 description: "當 Discord 標記的垃圾訊息帳號加入伺服器時，自動隔離、踢出或停權。"
 keywords: ["可疑帳號", "垃圾帳號", "垃圾訊息發送者標記", "被標記的帳號"]

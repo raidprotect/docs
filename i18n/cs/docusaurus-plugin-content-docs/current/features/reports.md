@@ -1,5 +1,6 @@
 ---
 title: "Nahlášení na Discordu: nechte členy upozorňovat"
+heading: "Nahlášení: nechte členy, ať vás upozorní"
 sidebar_label: Nahlášení
 description: "Nechte členy nahlásit zprávu nebo profil na vašem serveru na Discordu. Moderátoři dostanou upozornění a vyřídí ho z jednoho kanálu."
 keywords: ["stížnost", "nahlásit člena", "nahlásit zprávu", "upozornit moderátory", "report"]

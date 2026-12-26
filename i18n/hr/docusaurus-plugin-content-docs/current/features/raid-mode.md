@@ -1,5 +1,6 @@
 ---
 title: "Anti-raid za Discord: zaštitite svoj poslužitelj"
+heading: "Anti-raid: blokiranje masovnih dolazaka"
 sidebar_label: Anti-raid
 description: "RaidProtectov anti-raid otkriva valove računa na vašem Discord poslužitelju i automatski ih blokira. Postavke, naredbe i često postavljana pitanja."
 keywords: ["napad", "raid", "masovni ulasci", "napad na server", "zaštita od raida"]

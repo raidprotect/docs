@@ -1,5 +1,6 @@
 ---
 title: "Copie de rezervă server Discord: creează și restaurează"
+heading: "Copii de rezervă: restaurează serverul după o problemă"
 sidebar_label: Copii de rezervă
 description: "Fă copii de rezervă ale serverului tău Discord, restaurează-l după un raid și anulează modificările unui membru în câteva clicuri."
 keywords: ["backup", "restaurare server", "recuperare canal șters", "canale șterse", "nuke", "server distrus", "moderator rău intenționat", "copie server", "anulare modificări"]

@@ -1,5 +1,6 @@
 ---
 title: "Slowmode otomatis Discord: perlambat kanal"
+heading: "Slowmode preventif: perlambat kanal yang ramai"
 sidebar_label: Slowmode preventif
 description: "Slowmode preventif mengatur sendiri mode lambat kanal Discord kamu: naik saat pesan datang terlalu cepat, turun lagi saat suasana tenang."
 keywords: ["slowmode", "mode lambat", "perlambat chat", "kebanyakan pesan", "chat terlalu cepat"]

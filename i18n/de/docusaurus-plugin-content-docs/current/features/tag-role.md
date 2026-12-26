@@ -1,5 +1,6 @@
 ---
 title: "Discord Tag-Rolle: Mitglieder mit Server-Tag belohnen"
+heading: "Tag-Rolle: Mitglieder mit Ihrem Tag belohnen"
 sidebar_label: Tag-Rolle
 description: "Geben Sie Mitgliedern, die den Tag Ihres Discord-Servers tragen, automatisch eine Rolle, und weitere Rollen, wenn sie ihn lange behalten."
 keywords: ["Server-Tag", "Clan-Tag", "Tag-Rolle", "Tag tragen", "Belohnung"]

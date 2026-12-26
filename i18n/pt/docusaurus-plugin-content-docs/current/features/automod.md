@@ -1,5 +1,6 @@
 ---
 title: "AutoMod do Discord: filtre links, palavras e imagens"
+heading: "AutoMod: filtrar links, palavras e imagens"
 sidebar_label: Automod
 description: "Bloqueie links, palavras proibidas, convites e imagens de golpe no seu servidor Discord, com o AutoMod configurado a partir do RaidProtect."
 keywords: ["xingamentos", "palavrões", "palavras proibidas", "filtro de palavras", "bloquear palavra", "bloquear links", "anti link", "convites do Discord", "divulgação"]

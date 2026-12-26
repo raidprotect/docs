@@ -1,5 +1,6 @@
 ---
 title: "Transparansi moderasi di Discord"
+heading: "Transparansi: tunjukkan moderasimu kepada anggota"
 sidebar_label: Transparansi
 description: "Tunjukkan ke anggota cara server Discord kamu dimoderasi: rekap berkala, sanksi yang dipublikasikan di sebuah kanal, dan perintah /transparency."
 keywords: ["hukuman publik", "umumkan ban", "channel hukuman", "tampilkan hukuman"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord 反诈骗：拦截诈骗图片"
+heading: "用 ScamLens 拦截诈骗图片"
 sidebar_label: 诈骗图片
 description: "RaidProtect 的反诈骗功能 ScamLens 会删除服务器里的诈骗图片，并处罚被盗账号。默认启用。"
 keywords: ["诈骗", "scam", "假图片", "假抽奖", "MrBeast", "加密货币", "赌场", "钓鱼链接", "图片"]

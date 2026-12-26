@@ -1,5 +1,6 @@
 ---
 title: "Segnalazione Discord: far avvisare i tuoi membri"
+heading: "Segnalazioni: lascia che i tuoi membri ti avvisino"
 sidebar_label: Segnalazioni
 description: "Lascia che i tuoi membri segnalino un messaggio o un profilo sul tuo server Discord. I moderatori ricevono un avviso e lo gestiscono da un unico canale."
 keywords: ["reclamo", "segnalare un membro", "segnalare un messaggio", "avvisare i moderatori", "segnalazioni"]

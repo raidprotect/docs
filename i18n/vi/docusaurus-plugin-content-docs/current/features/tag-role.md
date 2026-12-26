@@ -1,5 +1,6 @@
 ---
 title: "Vai trò Tag Discord: thưởng người đeo tag máy chủ"
+heading: "Vai trò Tag: thưởng người đeo tag của bạn"
 sidebar_label: Vai trò Tag
 description: "Tự động cấp vai trò cho thành viên đeo tag của máy chủ Discord, rồi cấp thêm vai trò khác cho những người đeo tag lâu dài."
 keywords: ["tag server", "huy hiệu server", "gắn tag", "role tag", "phần thưởng"]

@@ -891,7 +891,7 @@ export default function PremiumPage(): React.ReactNode {
         },
     ]
 
-    const layoutTitle = translate({ id: 'premium.layout.title', message: 'Premium' })
+    const layoutTitle = translate({ id: 'premium.layout.title', message: 'Premium : avantages et tarifs' })
     const layoutDescription = translate({
         id: 'premium.layout.description',
         message: 'Découvrez RaidProtect Premium : personnalisation du bot, Authentification Manager étendu, sanctions HoneyPot avancées, accès aux fonctionnalités en bêta publique.',

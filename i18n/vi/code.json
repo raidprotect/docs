@@ -474,7 +474,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect là một bot Discord của Pháp với sứ mệnh bảo vệ máy chủ của bạn khỏi những người dùng có ý đồ xấu một cách đơn giản.",
+    "message": "Bảo vệ máy chủ Discord khỏi raid, spam và lừa đảo: captcha, chống raid, chống spam và kiểm duyệt, miễn phí, 30 ngôn ngữ.",
     "description": "Meta description for the landing page"
   },
   "landing.about.title": {
@@ -1094,7 +1094,7 @@
     "message": "Theo dõi định kỳ cùng một chuyên gia"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: quyền lợi và giá"
   },
   "premium.layout.description": {
     "message": "Khám phá RaidProtect Premium: tùy chỉnh bot, Authentification Manager mở rộng, hình phạt HoneyPot nâng cao, truy cập các tính năng ở bản beta công khai."

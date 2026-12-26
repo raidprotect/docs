@@ -1,5 +1,6 @@
 ---
 title: "Discord-Anti-Raid-Bot: Server vor Raids schützen"
+heading: "Anti-Raid: Massenbeitritte blockieren"
 sidebar_label: Anti-Raid
 description: "Der Anti-Raid von RaidProtect erkennt Wellen neuer Konten auf Ihrem Discord-Server und stoppt sie automatisch. Einstellungen, Befehle und häufige Fragen."
 keywords: ["Angriff", "Raid", "Massenbeitritte", "Bot-Raid", "Server angegriffen", "Raid-Schutz", "Anti-Raid"]

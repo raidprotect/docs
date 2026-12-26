@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: kênh bẫy chống bot spam"
+heading: "HoneyPot: kênh bẫy chống spammer"
 sidebar_label: HoneyPot
 description: "Tạo kênh bẫy trên máy chủ Discord: tài khoản bị chiếm và bot spam nhắn vào đó sẽ bị xử phạt, tin nhắn của chúng bị xóa."
 keywords: ["kênh bẫy", "bẫy bot", "mồi nhử", "honeypot"]

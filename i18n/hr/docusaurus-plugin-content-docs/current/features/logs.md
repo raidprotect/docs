@@ -1,5 +1,6 @@
 ---
 title: "Discord zapisnici: pratite sve što se događa na poslužitelju"
+heading: "Zapisnici: tko je što učinio na vašem poslužitelju"
 sidebar_label: Zapisnici poslužitelja
 description: "Saznajte tko je izbrisao poruku, izradio kanal ili promijenio ulogu na Vašem Discord poslužitelju: RaidProtectovi zapisnici bilježe svaku radnju i njezina autora."
 keywords: ["povijest poruka", "obrisana poruka", "uređena poruka", "dnevnik", "tko je obrisao", "nadzor", "glasovni kanal"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord Meldungen: Mitglieder Inhalte melden lassen"
+heading: "Meldungen: Ihre Mitglieder Sie alarmieren lassen"
 sidebar_label: Meldungen
 description: "Lassen Sie Mitglieder Nachrichten oder Profile melden. Ihre Moderatoren erhalten eine Warnung und bearbeiten sie in einem einzigen Kanal."
 keywords: ["Beschwerde", "Mitglied melden", "Nachricht melden", "Mods pingen", "Moderatoren alarmieren", "Report"]

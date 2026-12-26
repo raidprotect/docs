@@ -1,5 +1,6 @@
 ---
 title: "Discord log botu: sunucuda olan her şeyi izleyin"
+heading: "Loglar: sunucunuzda kimin ne yaptığını görün"
 sidebar_label: Sunucu logları
 description: "Discord sunucunuzda bir mesajı kimin sildiğini, kanal oluşturduğunu ya da rol değiştirdiğini öğrenin: RaidProtect logları her eylemi ve sahibini kaydeder."
 keywords: ["mesaj geçmişi", "silinen mesaj", "düzenlenen mesaj", "log", "kim sildi", "mod log", "ses kanalı"]

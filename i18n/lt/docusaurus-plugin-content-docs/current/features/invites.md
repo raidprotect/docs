@@ -1,5 +1,6 @@
 ---
 title: "Discord kvietimai: stebėjimas, riba ir valymas"
+heading: "Kvietimai: sekite, kurkite ir tvarkykite"
 sidebar_label: Kvietimai
 description: "Sužinokite, kas kviečia į Discord serverį, kurkite pritaikytus kvietimus ir neviršykite 1 000 ribos su komanda /invites."
 keywords: ["kas pakvietė", "kvietimo nuorodos", "kvietimo kūrėjas", "kvietimų skaičiuoklė"]

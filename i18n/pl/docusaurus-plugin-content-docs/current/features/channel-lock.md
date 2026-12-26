@@ -1,5 +1,6 @@
 ---
 title: "Zablokuj kanał Discord: /lock i /unlock"
+heading: "Zablokuj kanał lub kategorię"
 sidebar_label: Blokada kanałów
 description: "Zablokuj kanał Discord lub całą kategorię komendą /lock: nikt już tam nie pisze, na wybrany czas albo do /unlock."
 keywords: ["zakaz pisania", "zablokować kanał", "zamknąć kanał", "lock", "unlock", "wyciszyć kanał"]

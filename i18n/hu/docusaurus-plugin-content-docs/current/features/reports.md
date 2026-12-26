@@ -1,5 +1,6 @@
 ---
 title: "Discord jelentés: a tagjaid jelezhetik a problémákat"
+heading: "Jelentések: hagyd, hogy a tagjaid szóljanak neked"
 sidebar_label: Jelentések
 description: "Engedd, hogy a tagjaid üzenetet vagy profilt jelentsenek a Discord-szervereden. A moderátoraid riasztást kapnak, és egyetlen csatornából kezelik."
 keywords: ["panasz", "tag jelentése", "üzenet jelentése", "moderátorok értesítése", "report"]

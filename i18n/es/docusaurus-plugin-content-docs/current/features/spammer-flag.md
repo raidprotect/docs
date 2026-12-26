@@ -1,5 +1,6 @@
 ---
 title: "Bloquear cuentas de spam en Discord al entrar"
+heading: "Bloquear las cuentas marcadas por Discord"
 sidebar_label: Cuentas marcadas por Discord
 description: "Pon en cuarentena, expulsa o banea las cuentas que Discord marca como spammers en cuanto se unen a tu servidor de Discord."
 keywords: ["cuenta sospechosa", "spammer", "marca de spammer", "cuenta marcada", "cuenta de spam"]

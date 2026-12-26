@@ -1,5 +1,6 @@
 ---
 title: "Discord 服务器安全审计：检查权限与漏洞"
+heading: "安全审计：找出服务器的漏洞"
 sidebar_label: 安全审计
 description: "用 /audit 检查 Discord 服务器的安全性：100 分制评分、漏洞清单，大多数可一键修复。"
 keywords: ["服务器安全吗", "安全检查", "危险权限", "漏洞", "服务器体检"]

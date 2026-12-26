@@ -1,5 +1,6 @@
 ---
 title: "Tin nhắn chào mừng Discord và vai trò tự động"
+heading: "Thành viên mới: chào đón và sàng lọc"
 sidebar_label: Thành viên mới và chào mừng
 description: "Chào đón thành viên mới của máy chủ Discord bằng tin nhắn và thẻ chào mừng, cấp vai trò tự động và lọc các tài khoản mới tạo."
 keywords: ["chào mừng", "tin nhắn chào", "tin nhắn tạm biệt", "tự động cấp role", "autorole", "tuổi tài khoản", "acc mới tạo", "ảnh đại diện"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: filtruokite nuorodas, žodžius, vaizdus"
+heading: "AutoMod: nuorodų, žodžių ir vaizdų filtravimas"
 sidebar_label: Automod
 description: "Blokuokite nuorodas, draudžiamus žodžius, kvietimus ir sukčiavimo vaizdus savo Discord serveryje su RaidProtect nustatomu AutoMod."
 keywords: ["keiksmai", "necenzūriniai žodžiai", "draudžiami žodžiai", "filtras", "blokuoti žodį", "blokuoti nuorodas", "reklama", "Discord kvietimai", "anti-link"]

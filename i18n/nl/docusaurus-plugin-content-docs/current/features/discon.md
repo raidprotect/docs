@@ -1,5 +1,6 @@
 ---
 title: "DISCON: het alarmniveau van je Discord-server"
+heading: "DISCON: het alarmniveau van je server"
 sidebar_label: DISCON
 description: "Stel het gevarenniveau van je Discord-server met één klik in: DISCON heeft 5 niveaus die de beveiliging tijdens een raid aanscherpen en daarna weer terugdraaien."
 keywords: ["alarmniveau", "noodgeval", "server wordt aangevallen", "paniekmodus", "gevaar", "DEFCON"]

@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam za Discord: blokiranje slika prijevara"
+heading: "Blokiranje prijevarnih slika uz ScamLens"
 sidebar_label: Slike prijevara
 description: "ScamLens, RaidProtectov anti-scam, briše slike prijevara s Vašeg Discord poslužitelja i sankcionira hakirane račune. Uključen prema zadanim postavkama."
 keywords: ["prijevara", "scam", "lažna slika", "lažni giveaway", "MrBeast", "kripto", "casino", "phishing", "fotografija"]

@@ -1,5 +1,6 @@
 ---
 title: "Bloccare un canale Discord: /lock e /unlock"
+heading: "Bloccare un canale o una categoria"
 sidebar_label: Blocco dei canali
 description: "Blocca un canale Discord o un'intera categoria con /lock: nessuno può più scrivere, per il tempo che scegli o fino a /unlock."
 keywords: ["impedire di scrivere", "bloccare un canale", "chiudere un canale", "lock", "unlock", "sola lettura"]

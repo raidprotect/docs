@@ -1,5 +1,6 @@
 ---
 title: "Discord serverio saugumo auditas: patikrinkite serverį"
+heading: "Saugumo auditas: raskite savo serverio spragas"
 sidebar_label: Saugumo auditas
 description: "Patikrinkite Discord serverio saugumą su /audit: įvertinimas iš 100, spragų sąrašas ir mygtukas daugumai jų ištaisyti."
 keywords: ["saugus serveris", "saugumo patikrinimas", "pavojingi leidimai", "spragos", "diagnostika"]

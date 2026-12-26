@@ -1,5 +1,6 @@
 ---
 title: "Uloga za tag na Discordu: nagradite nositelje vašeg taga"
+heading: "Uloga za tag: nagradite one koji nose vaš tag"
 sidebar_label: Uloga za tag
 description: "Automatski dodijelite ulogu članovima koji nose tag vašeg Discord poslužitelja, a zatim i dodatne uloge onima koji ga nose dugo."
 keywords: ["tag servera", "značka servera", "nošenje taga", "nagrada"]

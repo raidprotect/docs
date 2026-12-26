@@ -1,5 +1,6 @@
 ---
 title: "Rol de etiqueta en Discord: premia a quien la lleva"
+heading: "Rol de etiqueta: premiar a quien lleva tu etiqueta"
 sidebar_label: Rol de Etiqueta
 description: "Da automáticamente un rol a los miembros que llevan la etiqueta de tu servidor de Discord, y otros roles a quienes la mantienen mucho tiempo."
 keywords: ["etiqueta del servidor", "tag del servidor", "rol por tag", "llevar la etiqueta", "recompensa"]

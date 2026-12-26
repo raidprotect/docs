@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect प्रीमियम का लॉन्च'
+description: "RaidProtect मुफ़्त ही रहेगा। Premium में ऊँची सीमाएँ और नई सुविधाओं तक जल्दी पहुँच मिलती है, और इससे प्रोजेक्ट आगे चलता है।"
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: canalul-capcană împotriva spammerilor"
+heading: "HoneyPot: un canal-capcană împotriva spammerilor"
 sidebar_label: HoneyPot
 description: "Creează un canal-capcană pe serverul tău Discord: conturile sparte și boții de spam care scriu în el sunt sancționați, iar mesajele lor șterse."
 keywords: ["canal capcană", "capcană pentru boți", "momeală", "borcan cu miere"]

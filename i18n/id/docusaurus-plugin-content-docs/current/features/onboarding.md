@@ -1,5 +1,6 @@
 ---
 title: "Pesan selamat datang Discord dan peran otomatis"
+heading: "Kedatangan: sambut dan saring anggota baru"
 sidebar_label: Kedatangan dan sambutan
 description: "Sambut anggota baru server Discord kamu dengan pesan dan kartu, beri mereka peran otomatis, dan saring akun yang terlalu baru."
 keywords: ["welcome", "pesan selamat datang", "pesan keluar", "auto role", "autorole", "umur akun", "akun baru", "foto profil"]

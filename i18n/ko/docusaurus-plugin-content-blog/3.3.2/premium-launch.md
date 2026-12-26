@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect 프리미엄 출시'
+description: "RaidProtect는 계속 무료예요. 프리미엄은 더 높은 한도와 신기능 먼저 써 보기를 주고, 프로젝트 운영에 쓰여요."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

@@ -1,5 +1,6 @@
 ---
 title: "Discord kanalını kilitleme: /lock ve /unlock"
+heading: "Bir kanalı veya kategoriyi kilitleme"
 sidebar_label: Kanal kilitleme
 description: "/lock ile bir Discord kanalını ya da kategorisini kilitleyin: seçtiğiniz süre boyunca veya /unlock'a kadar kimse yazamaz."
 keywords: ["yazmayı engelleme", "kanal kilitleme", "kanal kapatma", "lock", "unlock", "sohbet kilitleme"]

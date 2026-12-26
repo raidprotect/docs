@@ -1,5 +1,6 @@
 ---
 title: 'Het bètaprogramma is geopend'
+description: "Test de nieuwigheden van RaidProtect vóór iedereen en help ons ze te verbeteren: het bètaprogramma is open, zo doe je mee."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

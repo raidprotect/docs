@@ -1,5 +1,6 @@
 ---
 title: "Discord çift hesap tespiti ve yaptırımı"
+heading: "Çift hesaplar: tespit etme ve yaptırım uygulama"
 sidebar_label: Çift hesaplar
 description: "Discord sunucunuzdaki çift hesapları /alt ile bağlayın ve yasaklı bir üyenin ikinci hesapla geri dönmesini engelleyin."
 keywords: ["çift hesap", "yan hesap", "ikinci hesap", "fake hesap", "ban atlatma", "banlanan geri geliyor", "banı aşma"]

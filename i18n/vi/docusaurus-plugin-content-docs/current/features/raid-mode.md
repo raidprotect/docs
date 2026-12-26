@@ -1,5 +1,6 @@
 ---
 title: "Chống raid Discord: bảo vệ máy chủ của bạn"
+heading: "Chống raid: chặn lượng lớn người vào cùng lúc"
 sidebar_label: Chống raid
 description: "Chống raid của RaidProtect phát hiện đợt tài khoản ồ ạt vào máy chủ Discord và tự động chặn. Thiết lập, lệnh và câu hỏi thường gặp."
 keywords: ["tấn công", "raid", "vào server ồ ạt", "bị raid", "chống raid"]

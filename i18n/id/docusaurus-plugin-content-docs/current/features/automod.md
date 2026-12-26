@@ -1,5 +1,6 @@
 ---
 title: "Bot AutoMod Discord: blokir tautan, kata, dan gambar"
+heading: "AutoMod: saring tautan, kata, dan gambar"
 sidebar_label: Automod
 description: "Blokir tautan, kata terlarang, undangan, dan gambar penipuan di server Discord kamu lewat AutoMod yang diatur dari RaidProtect."
 keywords: ["kata kasar", "toxic", "kata terlarang", "filter", "blokir kata", "blokir link", "promosi", "link invite Discord", "anti link"]

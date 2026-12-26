@@ -1,5 +1,6 @@
 ---
 title: "Role podle tagu na Discordu: odměna za nošení tagu"
+heading: "Role podle tagu: odměňte ty, kdo nosí váš tag"
 sidebar_label: Role podle tagu
 description: "Automaticky dávejte roli členům, kteří nosí tag vašeho serveru na Discordu, a další role těm, kdo ho nosí dlouho."
 keywords: ["tag serveru", "odznak serveru", "nošení tagu", "odměna"]

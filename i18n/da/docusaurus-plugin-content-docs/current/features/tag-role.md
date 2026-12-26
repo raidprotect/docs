@@ -1,5 +1,6 @@
 ---
 title: "Tagrolle på Discord: beløn dem, der bærer dit tag"
+heading: "Tagrolle: beløn dem, der bærer dit tag"
 sidebar_label: Tagrolle
 description: "Giv automatisk en rolle til medlemmer, der bærer din Discord-servers tag, og flere roller til dem, der beholder det længe."
 keywords: ["servertag", "clan tag", "tagrolle", "bære tagget", "belønning"]

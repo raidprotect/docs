@@ -1,5 +1,6 @@
 ---
 title: 'Premium w RaidProtect już dostępne'
+description: "RaidProtect pozostaje darmowy. Premium daje wyższe limity i wcześniejszy dostęp do nowości oraz finansuje dalszy rozwój projektu."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

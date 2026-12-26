@@ -1,5 +1,6 @@
 ---
 title: 'Beta programos pradžia'
+description: "Išbandykite RaidProtect naujoves pirmi ir padėkite mums jas tobulinti: beta programa atvira, štai kaip prisijungti."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

@@ -1,5 +1,6 @@
 ---
 title: 'Peluncuran Premium di RaidProtect'
+description: "RaidProtect tetap gratis. Premium menambah batas yang lebih tinggi dan akses awal ke fitur baru, sekaligus membiayai kelanjutan proyek."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

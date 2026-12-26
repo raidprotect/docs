@@ -1,5 +1,6 @@
 ---
 title: "Discord-antiscam: oplichtingsafbeeldingen blokkeren"
+heading: "Oplichtingsafbeeldingen blokkeren met ScamLens"
 sidebar_label: Oplichtingsafbeeldingen
 description: "ScamLens, de antiscam van RaidProtect, verwijdert oplichtingsafbeeldingen van je Discord-server en sanctioneert gehackte accounts. Standaard actief."
 keywords: ["oplichting", "scam", "nepafbeelding", "nep giveaway", "MrBeast", "crypto", "casino", "phishing", "screenshot"]
