@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Premium ontdekken",
+    "message": "Ontdek de voordelen",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -1082,7 +1082,7 @@
     "description": "Creators premium perk 2"
   },
   "communities.creators.premium.cta": {
-    "message": "Premium ontdekken",
+    "message": "Ontdek de voordelen",
     "description": "Creators premium CTA label"
   },
   "communities.creators.cta.title": {
@@ -1242,7 +1242,7 @@
     "description": "Games premium perk 3"
   },
   "communities.games.premium.cta": {
-    "message": "Premium ontdekken",
+    "message": "Ontdek de voordelen",
     "description": "Games premium CTA label"
   },
   "communities.games.cta.title": {
@@ -9580,7 +9580,7 @@
     "message": "Ga verder met Premium"
   },
   "premiumPromo.cta": {
-    "message": "Ontdek Premium"
+    "message": "Ontdek de voordelen"
   },
   "premiumPromo.only": {
     "message": "Alleen voor Premium-servers"

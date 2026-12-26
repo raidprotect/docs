@@ -364,7 +364,7 @@ export default function GamesCommunity(): ReactNode {
         <Translate
           id="communities.games.premium.cta"
           description="Games premium CTA label">
-          Découvrir le premium
+          Découvrir les avantages
         </Translate>
       ),
     },

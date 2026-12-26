@@ -2843,7 +2843,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "了解 Premium",
+    "message": "了解权益",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -2999,7 +2999,7 @@
     "description": "Creators premium perk 2"
   },
   "communities.creators.premium.cta": {
-    "message": "了解 Premium",
+    "message": "了解权益",
     "description": "Creators premium CTA label"
   },
   "communities.creators.cta.title": {
@@ -3159,7 +3159,7 @@
     "description": "Games premium perk 3"
   },
   "communities.games.premium.cta": {
-    "message": "了解 Premium",
+    "message": "了解权益",
     "description": "Games premium CTA label"
   },
   "communities.games.cta.title": {
@@ -9580,7 +9580,7 @@
     "message": "Premium 助您更进一步"
   },
   "premiumPromo.cta": {
-    "message": "了解 Premium"
+    "message": "了解权益"
   },
   "premiumPromo.only": {
     "message": "Premium 服务器专属"
