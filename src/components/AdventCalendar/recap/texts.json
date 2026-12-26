@@ -69,7 +69,9 @@
         "text": "Un compte piraté a tout cassé ? /backup recrée ce qui manque ou défait seulement ce que vous cochez.",
         "stat": "changements défaits en une fois"
       }
-    }
+    },
+    "support": "Nous soutenir",
+    "supportText": "Découvrez les avantages Premium : c'est ce qui finance la suite."
   },
   "en": {
     "label": "Advent calendar recap",
@@ -141,7 +143,9 @@
         "text": "A hacked account wrecked everything? /backup recreates what is missing or undoes only what you tick.",
         "stat": "changes undone at once"
       }
-    }
+    },
+    "support": "Support us",
+    "supportText": "See the Premium benefits: that's what funds what comes next."
   },
   "de": {
     "label": "Rückblick auf den Adventskalender",
@@ -213,7 +217,9 @@
         "text": "Ein gehacktes Konto hat alles zerstört? /backup erstellt Fehlendes neu oder macht nur das rückgängig, was Sie anhaken.",
         "stat": "Änderungen auf einmal rückgängig gemacht"
       }
-    }
+    },
+    "support": "Uns unterstützen",
+    "supportText": "Entdecken Sie die Premium-Vorteile: Damit finanzieren wir, was als Nächstes kommt."
   },
   "es": {
     "label": "Resumen del calendario de Adviento",
@@ -285,7 +291,9 @@
         "text": "¿Una cuenta hackeada lo ha roto todo? /backup recrea lo que falta o deshace solo lo que marques.",
         "stat": "cambios deshechos de una vez"
       }
-    }
+    },
+    "support": "Apóyanos",
+    "supportText": "Descubre las ventajas Premium: es lo que financia lo que viene."
   },
   "pt": {
     "label": "Resumo do calendário do Advento",
@@ -357,7 +365,9 @@
         "text": "Uma conta hackeada quebrou tudo? O /backup recria o que falta ou desfaz só o que você marcar.",
         "stat": "alterações desfeitas de uma só vez"
       }
-    }
+    },
+    "support": "Apoie-nos",
+    "supportText": "Conheça as vantagens do Premium: é o que financia o que vem a seguir."
   },
   "it": {
     "label": "Riepilogo del calendario dell'Avvento",
@@ -429,7 +439,9 @@
         "text": "Un account hackerato ha rotto tutto? /backup ricrea ciò che manca o annulla solo ciò che selezioni.",
         "stat": "modifiche annullate in una volta"
       }
-    }
+    },
+    "support": "Sostienici",
+    "supportText": "Scopri i vantaggi Premium: è ciò che finanzia il seguito."
   },
   "tr": {
     "label": "Advent Takvimi özeti",
@@ -501,7 +513,9 @@
         "text": "Ele geçirilen bir hesap her şeyi mi bozdu? /backup eksik olanı yeniden oluşturur ya da yalnızca işaretlediğinizi geri alır.",
         "stat": "değişiklik tek seferde geri alınır"
       }
-    }
+    },
+    "support": "Bize destek olun",
+    "supportText": "Premium avantajlarını keşfedin: bundan sonrasını finanse eden budur."
   },
   "vi": {
     "label": "Tổng kết Lịch Mùa Vọng",
@@ -573,7 +587,9 @@
         "text": "Tài khoản bị chiếm đã phá hỏng mọi thứ? /backup tạo lại phần còn thiếu hoặc chỉ hoàn tác những gì bạn chọn.",
         "stat": "thay đổi được hoàn tác cùng lúc"
       }
-    }
+    },
+    "support": "Ủng hộ chúng tôi",
+    "supportText": "Khám phá các ưu đãi Premium: đó là nguồn kinh phí cho những gì sắp tới."
   },
   "ja": {
     "label": "アドベントカレンダーのまとめ",
@@ -645,7 +661,9 @@
         "text": "アカウントが乗っ取られて壊されても、/backup が足りないものを作り直し、選んだ変更だけを元に戻します。",
         "stat": "件の変更を一度に元に戻せます"
       }
-    }
+    },
+    "support": "RaidProtect を応援",
+    "supportText": "Premium の特典をご覧ください。その収益が今後の開発を支えます。"
   },
   "zh-CN": {
     "label": "圣诞倒数日历回顾",
@@ -717,7 +735,9 @@
         "text": "账号被盗后一团糟？/backup 会重建缺失的内容，或只撤销您勾选的更改。",
         "stat": "项更改可一次撤销"
       }
-    }
+    },
+    "support": "支持我们",
+    "supportText": "了解 Premium 权益：后续开发的资金就来自这里。"
   },
   "zh-TW": {
     "label": "聖誕倒數月曆回顧",
@@ -789,7 +809,9 @@
         "text": "帳號被盜後一團亂？/backup 會重建缺少的內容，或只復原您勾選的變更。",
         "stat": "項變更可一次復原"
       }
-    }
+    },
+    "support": "支持我們",
+    "supportText": "了解 Premium 權益：後續開發的資金就來自這裡。"
   },
   "bg": {
     "label": "Обобщение на адвент календара",
@@ -861,7 +883,9 @@
         "text": "Пробит акаунт е развалил всичко? /backup възстановява липсващото или отменя само това, което отбележиш.",
         "stat": "промени се отменят наведнъж"
       }
-    }
+    },
+    "support": "Подкрепи ни",
+    "supportText": "Открий предимствата на Premium: това финансира следващите новости."
   },
   "cs": {
     "label": "Shrnutí adventního kalendáře",
@@ -933,7 +957,9 @@
         "text": "Napadený účet všechno rozbil? /backup vytvoří znovu, co chybí, nebo vrátí jen to, co zaškrtnete.",
         "stat": "změn vrácených najednou"
       }
-    }
+    },
+    "support": "Podpořte nás",
+    "supportText": "Objevte výhody Premium: právě to financuje další vývoj."
   },
   "da": {
     "label": "Oversigt over julekalenderen",
@@ -1005,7 +1031,9 @@
         "text": "Har en kapret konto ødelagt alt? /backup genskaber det, der mangler, eller fortryder kun det, du markerer.",
         "stat": "ændringer fortrudt på én gang"
       }
-    }
+    },
+    "support": "Støt os",
+    "supportText": "Se fordelene ved Premium: det er det, der finansierer det næste."
   },
   "el": {
     "label": "Ανασκόπηση του ημερολογίου του Advent",
@@ -1077,7 +1105,9 @@
         "text": "Ένας παραβιασμένος λογαριασμός τα χάλασε όλα; Το /backup ξαναφτιάχνει ό,τι λείπει ή αναιρεί μόνο ό,τι επιλέξετε.",
         "stat": "αλλαγές αναιρούνται με μία κίνηση"
       }
-    }
+    },
+    "support": "Στηρίξτε μας",
+    "supportText": "Ανακαλύψτε τα πλεονεκτήματα του Premium: αυτό χρηματοδοτεί τη συνέχεια."
   },
   "fi": {
     "label": "Adventtikalenterin yhteenveto",
@@ -1149,7 +1179,9 @@
         "text": "Kaapattu tili rikkoi kaiken? /backup luo puuttuvan uudelleen tai peruu vain sen, minkä valitset.",
         "stat": "muutosta peruttu kerralla"
       }
-    }
+    },
+    "support": "Tue meitä",
+    "supportText": "Tutustu Premiumin etuihin: sillä rahoitetaan jatkokehitys."
   },
   "hi": {
     "label": "एडवेंट कैलेंडर का रीकैप",
@@ -1221,7 +1253,9 @@
         "text": "हैक हुए अकाउंट ने सब बिगाड़ दिया? /backup जो गायब है उसे दोबारा बनाता है, या सिर्फ़ वही वापस करता है जो आप चुनें।",
         "stat": "बदलाव एक साथ वापस किए गए"
       }
-    }
+    },
+    "support": "हमारा साथ दें",
+    "supportText": "Premium के फ़ायदे देखें: इसी से आगे का काम चलता है।"
   },
   "hr": {
     "label": "Sažetak adventskog kalendara",
@@ -1293,7 +1327,9 @@
         "text": "Preuzeti račun sve je uništio? /backup ponovno stvara što nedostaje ili poništava samo ono što označite.",
         "stat": "promjena poništenih odjednom"
       }
-    }
+    },
+    "support": "Podržite nas",
+    "supportText": "Otkrijte prednosti Premiuma: time se financira ono što slijedi."
   },
   "hu": {
     "label": "Az adventi naptár összefoglalója",
@@ -1365,7 +1401,9 @@
         "text": "Egy meghackelt fiók mindent tönkretett? A /backup újra létrehozza, ami hiányzik, vagy csak azt vonja vissza, amit bejelölsz.",
         "stat": "módosítás visszavonva egyszerre"
       }
-    }
+    },
+    "support": "Támogass minket",
+    "supportText": "Fedezd fel a Premium előnyeit: ebből finanszírozzuk a folytatást."
   },
   "id": {
     "label": "Rangkuman Kalender Advent",
@@ -1437,7 +1475,9 @@
         "text": "Akun yang diretas merusak semuanya? /backup membuat ulang yang hilang atau hanya membatalkan apa yang kamu centang.",
         "stat": "perubahan dibatalkan sekaligus"
       }
-    }
+    },
+    "support": "Dukung kami",
+    "supportText": "Lihat keuntungan Premium: itulah yang mendanai kelanjutannya."
   },
   "ko": {
     "label": "어드벤트 캘린더 요약",
@@ -1509,7 +1549,9 @@
         "text": "해킹된 계정이 서버를 망가뜨렸나요? /backup이 빠진 것을 다시 만들거나, 고른 변경만 되돌려요.",
         "stat": "개의 변경을 한 번에 되돌려요"
       }
-    }
+    },
+    "support": "후원하기",
+    "supportText": "Premium 혜택을 알아보세요. 그 수익으로 다음 기능을 만듭니다."
   },
   "lt": {
     "label": "Advento kalendoriaus apžvalga",
@@ -1581,7 +1623,9 @@
         "text": "Nulaužta paskyra viską sugadino? /backup atkuria tai, ko trūksta, arba atšaukia tik tai, ką pažymėsite.",
         "stat": "pakeitimų atšaukiama vienu metu"
       }
-    }
+    },
+    "support": "Paremkite mus",
+    "supportText": "Atraskite Premium privalumus: tai finansuoja tolesnį kūrimą."
   },
   "nl": {
     "label": "Overzicht van de adventskalender",
@@ -1653,7 +1697,9 @@
         "text": "Een gekaapt account heeft alles gesloopt? /backup maakt aan wat ontbreekt of draait alleen terug wat je aanvinkt.",
         "stat": "wijzigingen tegelijk ongedaan gemaakt"
       }
-    }
+    },
+    "support": "Steun ons",
+    "supportText": "Ontdek de voordelen van Premium: daarmee betalen we wat er nog komt."
   },
   "no": {
     "label": "Oppsummering av julekalenderen",
@@ -1725,7 +1771,9 @@
         "text": "Har en kapret konto ødelagt alt? /backup gjenskaper det som mangler, eller angrer bare det du merker av.",
         "stat": "endringer angret på én gang"
       }
-    }
+    },
+    "support": "Støtt oss",
+    "supportText": "Oppdag fordelene med Premium: det er det som finansierer det neste."
   },
   "pl": {
     "label": "Podsumowanie kalendarza adwentowego",
@@ -1797,7 +1845,9 @@
         "text": "Przejęte konto wszystko zepsuło? /backup odtwarza to, czego brakuje, albo cofa tylko to, co zaznaczysz.",
         "stat": "zmian cofanych za jednym razem"
       }
-    }
+    },
+    "support": "Wesprzyj nas",
+    "supportText": "Odkryj korzyści Premium: to finansuje dalszy rozwój."
   },
   "ro": {
     "label": "Rezumatul calendarului Adventului",
@@ -1869,7 +1919,9 @@
         "text": "Un cont compromis a stricat totul? /backup recreează ce lipsește sau anulează doar ce bifezi.",
         "stat": "modificări anulate dintr-o dată"
       }
-    }
+    },
+    "support": "Susține-ne",
+    "supportText": "Descoperă avantajele Premium: asta finanțează ce urmează."
   },
   "ru": {
     "label": "Итоги адвент-календаря",
@@ -1941,7 +1993,9 @@
         "text": "Взломанный аккаунт всё сломал? /backup воссоздаёт недостающее или отменяет только то, что вы отметите.",
         "stat": "изменений отменяются за один раз"
       }
-    }
+    },
+    "support": "Поддержать нас",
+    "supportText": "Узнайте о преимуществах Premium: это оплачивает дальнейшую разработку."
   },
   "sv": {
     "label": "Sammanfattning av adventskalendern",
@@ -2013,7 +2067,9 @@
         "text": "Har ett kapat konto förstört allt? /backup återskapar det som saknas eller ångrar bara det du markerar.",
         "stat": "ändringar ångrade på en gång"
       }
-    }
+    },
+    "support": "Stöd oss",
+    "supportText": "Upptäck fördelarna med Premium: det är det som finansierar fortsättningen."
   },
   "th": {
     "label": "สรุปปฏิทินเทศกาลอดเวนต์",
@@ -2085,7 +2141,9 @@
         "text": "บัญชีที่ถูกแฮ็กทำทุกอย่างพังหรือเปล่า /backup สร้างส่วนที่หายไปใหม่ หรือย้อนเฉพาะสิ่งที่คุณเลือก",
         "stat": "การเปลี่ยนแปลงที่ย้อนได้ในครั้งเดียว"
       }
-    }
+    },
+    "support": "สนับสนุนเรา",
+    "supportText": "ดูสิทธิประโยชน์ Premium รายได้ส่วนนี้คือทุนสำหรับพัฒนาต่อไป"
   },
   "uk": {
     "label": "Підсумки адвент-календаря",
@@ -2157,6 +2215,8 @@
         "text": "Зламаний акаунт усе зіпсував? /backup відтворює те, чого бракує, або скасовує лише те, що ви позначите.",
         "stat": "змін скасовуються за один раз"
       }
-    }
+    },
+    "support": "Підтримати нас",
+    "supportText": "Дізнайтеся про переваги Premium: це фінансує подальшу розробку."
   }
 }
