@@ -1,5 +1,6 @@
 ---
 title: 'ベータプログラムの開始'
+description: "RaidProtect の新機能をいち早く試して、改善に協力しませんか。ベータプログラムの参加方法をご案内します。"
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

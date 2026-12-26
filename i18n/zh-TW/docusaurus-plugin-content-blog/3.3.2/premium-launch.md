@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect 推出 Premium'
+description: "RaidProtect 依然免費。Premium 提供更高額度和新功能搶先體驗，並為專案後續發展提供資金。"
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

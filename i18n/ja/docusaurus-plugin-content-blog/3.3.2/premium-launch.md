@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect で Premium の提供を開始'
+description: "RaidProtect は無料のままです。Premium は上限の拡大と新機能の先行利用を提供し、今後の開発を支えます。"
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch
