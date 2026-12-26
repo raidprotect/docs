@@ -20,7 +20,9 @@ const FADE = 0.4;
 const SUSTAINED = ['sub', 'pad', 'bells', 'arp', 'lead', 'keys'];
 const VOLUME = 0.18;
 const FIRST = ['start', 'sub', 'beat', 'bass', 'pad', 'bells'];
-const REST = ['pulse', 'tick', 'keys', 'hats', 'arp', 'lead', 'break', 'finale', 'deep', 'join', 'read'];
+/* Dans l'ordre où le récap en a besoin. */
+const REST = ['keys', 'hats', 'arp', 'lead', 'break', 'finale', 'deep', 'join', 'read'];
+const INTRO = ['pulse', 'tick'];
 /* Durée des sons joués quand on quitte le récap. */
 const EXIT = 3.4;
 
@@ -43,6 +45,8 @@ export class RecapMusic {
   private epoch = 0;
   private shotAt = 0;
   private closed = false;
+  private first: Promise<void>;
+  private asked = new Set<string>();
 
   constructor(private onState: (playing: boolean) => void) {
     this.ctx = new AudioContext();
@@ -54,7 +58,7 @@ export class RecapMusic {
     this.ctx.onstatechange = () => this.onState(this.ctx.state === 'running');
     this.epoch = this.ctx.currentTime + 0.1;
     this.onState(this.ctx.state === 'running');
-    void this.load(FIRST).then(() => this.load(REST));
+    this.first = this.load(FIRST);
   }
 
   /** À appeler depuis un geste : les navigateurs refusent le son avant. */
@@ -70,6 +74,7 @@ export class RecapMusic {
     if (scene === this.scene) return;
     const from = this.scene;
     this.scene = scene;
+    void this.loadRest(scene);
     const now = this.ctx.currentTime;
     if (scene === 'finale') {
       this.voices.forEach((voice, name) => this.release(voice, SUSTAINED.includes(name) ? 2.4 : 0.5));
@@ -133,6 +138,17 @@ export class RecapMusic {
 
   private exitLeft() {
     return this.exitEnd - this.ctx.currentTime;
+  }
+
+  /* Une piste à la fois : tout charger d'un coup fait ramer les téléphones au lancement. */
+  private async loadRest(scene: Scene) {
+    await this.first;
+    const names = (scene === 'intro' ? [...INTRO, ...REST] : REST).filter((n) => !this.asked.has(n));
+    names.forEach((n) => this.asked.add(n));
+    for (const name of names) {
+      if (this.closed) return;
+      await this.load([name]);
+    }
   }
 
   private async load(names: string[]) {

@@ -355,6 +355,7 @@ export default async function createConfigAsync() {
         plugins: [
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
+            require.resolve('./plugins/advent-teaser'),
             [
                 '@docusaurus/plugin-client-redirects',
                 {
