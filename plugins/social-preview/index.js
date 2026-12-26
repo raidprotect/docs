@@ -7,7 +7,8 @@
  * puis injecte og:image / twitter:image / og:type / og:image:alt et le payload
  * discord:component-embed (carte enrichie quand le lien est collé dans Discord).
  * Rendu via Satori (HTML/CSS -> SVG) + resvg (SVG -> PNG) + sharp (compression).
- * Tourne par locale (titres localisés). Cache persistant pour des rebuilds rapides.
+ * Tourne par locale (titres localisés). Cache persistant pour des rebuilds rapides,
+ * et rendu réparti sur les cœurs de la machine (render-pool.js).
  *
  * Build-time only : les polices TTF/OTF vivent dans ce dossier (non servies). */
 
@@ -15,6 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const injectComponentEmbeds = require('./component-embed');
+const renderCards = require('./render-pool');
 
 const TEMPLATE_VERSION = '3'; // bump pour invalider le cache
 const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
@@ -279,14 +281,7 @@ module.exports = function socialPreviewPlugin(context) {
         console.log(`[social-preview] (${currentLocale}) ${fallback} pages sur la carte générique, ${embeds} cartes Discord.`);
         return;
       }
-      const satori = (await import('satori')).default;
       const {Resvg} = require('@resvg/resvg-js');
-      const sharp = require('sharp');
-
-      const fonts = [
-        {name: 'Nohemi', data: fs.readFileSync(path.join(__dirname, 'fonts/nohemi-700.ttf')), weight: 700, style: 'normal'},
-        {name: 'Objectivity', data: fs.readFileSync(path.join(__dirname, 'fonts/objectivity-regular.otf')), weight: 400, style: 'normal'},
-      ];
 
       const iconCache = {};
       const iconDataUri = (file) => {
@@ -351,6 +346,8 @@ module.exports = function socialPreviewPlugin(context) {
       fs.mkdirSync(cacheDir, {recursive: true});
       const base = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '') + localePrefix;
       let count = 0;
+      const missing = new Map();
+      const copies = [];
 
       for (const p of pages) {
         if (!fs.existsSync(p.file)) continue;
@@ -393,99 +390,93 @@ module.exports = function socialPreviewPlugin(context) {
           .digest('hex');
         const cachePath = path.join(cacheDir, `${key}.png`);
 
-        let png;
-        if (fs.existsSync(cachePath)) {
-          png = fs.readFileSync(cachePath);
-        } else {
+        if (!fs.existsSync(cachePath) && !missing.has(cachePath)) {
           const icon = iconFile ? iconDataUri(iconFile) : null;
-          const svg = await satori(
+          missing.set(
+            cachePath,
             el('div', {
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              width: '100%',
-              height: '100%',
-              padding: 72,
-              backgroundColor: '#111019',
-              backgroundImage: 'radial-gradient(1200px 630px at 100% 0%, rgba(211,95,95,0.28), rgba(17,16,25,0) 60%)',
-              color: '#ffffff',
-              fontFamily: 'Objectivity',
-            }, [
-              el('div', {display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between'}, [
-                el('div', {display: 'flex', flexDirection: 'column'}, [
-                  logoUri
-                    ? {type: 'img', props: {src: logoUri, width: 330, height: 42, style: {width: 330, height: 42}}}
-                    : el('div', {display: 'flex', fontFamily: 'Nohemi', fontSize: 34, fontWeight: 700}, 'RaidProtect'),
-                  el('div', {display: 'flex', fontSize: 23, color: '#8f8ea0', marginTop: 16}, tagline),
-                ]),
-                ...(category
-                  ? [el('div', {
-                      display: 'flex',
-                      fontSize: 22,
-                      padding: '8px 20px',
-                      borderRadius: 999,
-                      color: '#cbcad6',
-                      border: '1px solid rgba(255,255,255,0.22)',
-                    }, category)]
-                  : []),
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            width: '100%',
+            height: '100%',
+            padding: 72,
+            backgroundColor: '#111019',
+            backgroundImage: 'radial-gradient(1200px 630px at 100% 0%, rgba(211,95,95,0.28), rgba(17,16,25,0) 60%)',
+            color: '#ffffff',
+            fontFamily: 'Objectivity',
+          }, [
+            el('div', {display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between'}, [
+              el('div', {display: 'flex', flexDirection: 'column'}, [
+                logoUri
+                  ? {type: 'img', props: {src: logoUri, width: 330, height: 42, style: {width: 330, height: 42}}}
+                  : el('div', {display: 'flex', fontFamily: 'Nohemi', fontSize: 34, fontWeight: 700}, 'RaidProtect'),
+                el('div', {display: 'flex', fontSize: 23, color: '#8f8ea0', marginTop: 16}, tagline),
               ]),
-              el(
-                'div',
-                {display: 'flex', flexDirection: 'column'},
-                hlTitle
-                  ? [
-                      el('div', {
-                        display: 'flex',
-                        fontFamily: 'Nohemi',
-                        fontSize: 50,
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        marginBottom: 30,
-                        maxWidth: 1000,
-                      }, hlTitle),
-                      el('div', {display: 'flex', flexDirection: 'column'},
-                        hlPoints.map((pt) =>
-                          el('div', {display: 'flex', alignItems: 'center', marginTop: 16, fontSize: 29, color: '#e1e0e9'}, [
-                            {type: 'img', props: {src: checkUri, width: 30, height: 30, style: {width: 30, height: 30, marginRight: 18}}},
-                            pt,
-                          ]),
-                        ),
-                      ),
-                    ]
-                  : [
-                      ...(icon
-                        ? [el('div', {
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: 116,
-                            height: 116,
-                            borderRadius: 26,
-                            backgroundColor: 'rgba(255,255,255,0.08)',
-                            marginBottom: 30,
-                          }, [{type: 'img', props: {src: icon, width: 68, height: 68, style: {width: 68, height: 68}}}])]
-                        : []),
-                      el('div', {
-                        display: 'flex',
-                        fontFamily: 'Nohemi',
-                        fontSize: title.length > 48 ? 56 : 68,
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        maxWidth: 1000,
-                      }, title),
-                    ],
-              ),
-              el('div', {display: 'flex', fontSize: 26, color: '#8f8ea0'}, footer),
+              ...(category
+                ? [el('div', {
+                    display: 'flex',
+                    fontSize: 22,
+                    padding: '8px 20px',
+                    borderRadius: 999,
+                    color: '#cbcad6',
+                    border: '1px solid rgba(255,255,255,0.22)',
+                  }, category)]
+                : []),
             ]),
-            {width: 1200, height: 630, fonts},
+            el(
+              'div',
+              {display: 'flex', flexDirection: 'column'},
+              hlTitle
+                ? [
+                    el('div', {
+                      display: 'flex',
+                      fontFamily: 'Nohemi',
+                      fontSize: 50,
+                      fontWeight: 700,
+                      lineHeight: 1.1,
+                      marginBottom: 30,
+                      maxWidth: 1000,
+                    }, hlTitle),
+                    el('div', {display: 'flex', flexDirection: 'column'},
+                      hlPoints.map((pt) =>
+                        el('div', {display: 'flex', alignItems: 'center', marginTop: 16, fontSize: 29, color: '#e1e0e9'}, [
+                          {type: 'img', props: {src: checkUri, width: 30, height: 30, style: {width: 30, height: 30, marginRight: 18}}},
+                          pt,
+                        ]),
+                      ),
+                    ),
+                  ]
+                : [
+                    ...(icon
+                      ? [el('div', {
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: 116,
+                          height: 116,
+                          borderRadius: 26,
+                          backgroundColor: 'rgba(255,255,255,0.08)',
+                          marginBottom: 30,
+                        }, [{type: 'img', props: {src: icon, width: 68, height: 68, style: {width: 68, height: 68}}}])]
+                      : []),
+                    el('div', {
+                      display: 'flex',
+                      fontFamily: 'Nohemi',
+                      fontSize: title.length > 48 ? 56 : 68,
+                      fontWeight: 700,
+                      lineHeight: 1.1,
+                      maxWidth: 1000,
+                    }, title),
+                  ],
+            ),
+            el('div', {display: 'flex', fontSize: 26, color: '#8f8ea0'}, footer),
+          ]),
           );
-          const raw = new Resvg(svg).render().asPng();
-          png = await sharp(raw).png({palette: true, compressionLevel: 9, effort: 8}).toBuffer();
-          fs.writeFileSync(cachePath, png);
         }
 
         const name = (p.rel === 'index.html' ? 'home' : p.rel.replace(/\.html$/, '').replace(/\//g, '-')) + '.png';
-        fs.writeFileSync(path.join(ogDir, name), png);
+        copies.push([cachePath, path.join(ogDir, name)]);
 
         const url = `${base}/img/og/${name}`;
         const alt = title.replace(/"/g, '&quot;');
@@ -507,6 +498,9 @@ module.exports = function socialPreviewPlugin(context) {
         fs.writeFileSync(p.file, head);
         count++;
       }
+
+      await renderCards(missing);
+      for (const [from, to] of copies) fs.copyFileSync(from, to);
 
       /* La carte de l'accueil (logo, accroche, chiffre clé) fait une carte
        * générique parfaitement valable : on la duplique plutôt que d'en
