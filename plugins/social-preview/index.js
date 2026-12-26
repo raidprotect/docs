@@ -269,7 +269,14 @@ module.exports = function socialPreviewPlugin(context) {
         // Sans carte propre à la langue, on reprend la carte générique de la locale par défaut.
         const siteUrl = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '');
         const fallback = injectFallbackImage(outDir, `${siteUrl}/img/og/default.png`);
-        console.log(`[social-preview] (${currentLocale}) ${fallback} pages sur la carte générique.`);
+        const embeds = injectComponentEmbeds({
+          siteDir: context.siteDir,
+          outDir,
+          base: `${siteUrl}${localePrefix}`,
+          locale: currentLocale,
+          marketing: MARKETING,
+        });
+        console.log(`[social-preview] (${currentLocale}) ${fallback} pages sur la carte générique, ${embeds} cartes Discord.`);
         return;
       }
       const satori = (await import('satori')).default;
