@@ -17,7 +17,7 @@ import styles from './styles.module.css';
 /*
  * Chaque case du 1er au 24 est dans un chapitre, dans l'ordre où le sujet est apparu.
  * `seconds` : la durée en x1, une minute en tout. La première fois, le récap démarre en x2 : 28,8 secondes,
- * soit 12 mesures de musique, puis le dashboard. Elle donne aussi la longueur du trait dans la barre de progression,
+ * soit 12 mesures de musique, puis le dashboard. Des multiples de 1,2 : les chapitres changent sur un temps. Elle donne aussi la longueur du trait dans la barre de progression,
  * et laisse à la démo du chapitre le temps d'aller au bout (voir STAGE_PACE).
  * `demos` : les cases qui s'ouvrent toutes seules, à la seconde `at` et pendant `for` secondes.
  */
@@ -30,15 +30,15 @@ interface Chapter {
   demos?: {day: number; at: number; for: number; wide?: boolean}[];
 }
 const CHAPTERS: Chapter[] = [
-  {id: 'captcha', days: [2, 5, 11], seconds: 11.2, demos: [{day: 2, at: 2.1, for: 6.4, wide: true}]},
-  {id: 'welcome', days: [4, 14], seconds: 4},
-  {id: 'logs', days: [6, 12], seconds: 4.3, stat: 5},
-  {id: 'invites', days: [7, 15], seconds: 4.3, stat: 1000},
-  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 8.5, demos: [{day: 24, at: 1.9, for: 6}]},
-  {id: 'scams', days: [13, 22], seconds: 5.6},
-  {id: 'languages', days: [16], seconds: 3.5, stat: 30},
-  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 8.2, stat: 100, demos: [{day: 21, at: 1.9, for: 5.8}]},
-  {id: 'backup', days: [18, 23], seconds: 8, stat: 500},
+  {id: 'captcha', days: [2, 5, 11], seconds: 8.4, demos: [{day: 2, at: 1.7, for: 5.3, wide: true}]},
+  {id: 'welcome', days: [4, 14], seconds: 4.8},
+  {id: 'logs', days: [6, 12], seconds: 4.8, stat: 5},
+  {id: 'invites', days: [7, 15], seconds: 4.8, stat: 1000},
+  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 9.6, demos: [{day: 24, at: 1.9, for: 6.6}]},
+  {id: 'scams', days: [13, 22], seconds: 4.8},
+  {id: 'languages', days: [16], seconds: 3.6, stat: 30},
+  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 9.6, stat: 100, demos: [{day: 21, at: 1.9, for: 6.6}]},
+  {id: 'backup', days: [18, 23], seconds: 7.2, stat: 500},
 ];
 const SPEEDS = [1, 1.5, 2, 4];
 const TOTAL = CHAPTERS.reduce((sum, c) => sum + c.seconds, 0);
@@ -118,6 +118,8 @@ export default function Recap({onClose}: {onClose: () => void}) {
   /* Carte à ouvrir en arrivant dans le chapitre suivant. */
   const nextCard = useRef<number | null>(null);
   const cameByCard = useRef(false);
+  /* L'instant exact où le chapitre devait finir. */
+  const chapterEnd = useRef<number | null>(null);
   const [backwards, setBackwards] = useState(false);
   const musicRef = useRef<RecapMusic | null>(null);
   const settled = useRef(false);
@@ -153,9 +155,14 @@ export default function Recap({onClose}: {onClose: () => void}) {
 
   /* Changer la durée en CSS ferait sauter la barre : on change la vitesse de l'animation en cours. */
   useEffect(() => {
-    dialogRef.current?.querySelectorAll('[data-fill]').forEach((el) =>
-      el.getAnimations().forEach((a) => a.updatePlaybackRate(speed)),
-    );
+    const fills = [...(dialogRef.current?.querySelectorAll('[data-fill]') ?? [])].flatMap((el) => el.getAnimations());
+    fills.forEach((a) => a.updatePlaybackRate(speed));
+    /* On rattrape le temps passé à changer de chapitre, sinon le récap prend du retard sur la musique. */
+    if (chapterEnd.current !== null) {
+      const late = Math.min(performance.now() - chapterEnd.current, 200);
+      fills.forEach((a) => (a.currentTime = late * speed));
+      chapterEnd.current = null;
+    }
   }, [step, speed]);
 
   const chapter = CHAPTERS[step - 1];
@@ -527,7 +534,12 @@ export default function Recap({onClose}: {onClose: () => void}) {
                   data-fill
                   className={styles.fill}
                   style={{animationPlayState: playState}}
-                  onAnimationEnd={() => go(step + 1)}
+                  onAnimationEnd={(e) => {
+                    const a = e.currentTarget.getAnimations()[0];
+                    const end = Number(a?.startTime) + Number(a?.effect?.getComputedTiming().endTime) / speed;
+                    chapterEnd.current = Number.isFinite(end) ? end : null;
+                    go(step + 1);
+                  }}
                   aria-hidden
                 />
                 <span className={styles.nextLabel}>{t.next}<Arrow /></span>

@@ -24,7 +24,7 @@ function Languages() {
 }
 
 /* Rythme de chaque démo en x1, pour qu'elle finisse avant son chapitre. */
-export const STAGE_PACE: Partial<Record<ChapterId, number>> = {captcha: 0.94, scams: 0.83, backup: 1.05};
+export const STAGE_PACE: Partial<Record<ChapterId, number>> = {captcha: 0.9, scams: 0.95, backup: 1.2};
 
 /* Les écrans de la doc, tels quels : ils restent cliquables. */
 export default function Stage({id, speed}: {id: ChapterId; speed: number}) {
@@ -37,7 +37,7 @@ export default function Stage({id, speed}: {id: ChapterId; speed: number}) {
 
 function Screen({id}: {id: ChapterId}) {
   switch (id) {
-    case 'captcha': return <CaptchaMockup />;
+    case 'captcha': return <CaptchaMockup brisk />;
     case 'welcome': return <Settings start="welcome" />;
     case 'invites': return <Settings start="invites" />;
     case 'sanctions': return <Settings start="policies" />;

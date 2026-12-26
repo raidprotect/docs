@@ -14,6 +14,8 @@ import styles from "./captcha.module.css";
  * Phases : 0 = panneau, 1 = clic, 2 = accord, 3 = accord accepté,
  * 4 = puzzle, 5 = pièce placée, 6 = réussite, 7 = accès accordé. */
 const PHASE_DURATIONS = [1800, 600, 1900, 500, 1000, 1500, 2300, 2600];
+/* Pour le récap : les mêmes étapes, sans les temps d'attente. */
+const BRISK_DURATIONS = [900, 350, 1100, 350, 900, 1300, 1400, 1300];
 const LAST = 6;
 const SLIDE = 150;
 
@@ -114,7 +116,8 @@ function Activity({ phase }: { phase: number }) {
   );
 }
 
-export default function CaptchaMockup() {
+export default function CaptchaMockup({ brisk = false }: { brisk?: boolean }) {
+  const durations = brisk ? BRISK_DURATIONS : PHASE_DURATIONS;
   const [phase, setPhase] = useState(0);
   const pace = usePace();
 
@@ -123,9 +126,9 @@ export default function CaptchaMockup() {
       setPhase(LAST);
       return;
     }
-    const timer = setTimeout(() => setPhase((p) => (p + 1) % PHASE_DURATIONS.length), PHASE_DURATIONS[phase] / pace);
+    const timer = setTimeout(() => setPhase((p) => (p + 1) % durations.length), durations[phase] / pace);
     return () => clearTimeout(timer);
-  }, [phase, pace]);
+  }, [phase, pace, durations]);
 
   const message: DiscordMessageData = {
     components: [

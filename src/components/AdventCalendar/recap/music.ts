@@ -154,8 +154,9 @@ export class RecapMusic {
     if (!this.scene || this.closed) return;
     const target: Mix = mixes[this.scene === 'finale' ? 'outro' : this.scene];
     const now = this.ctx.currentTime;
-    /* Le changement tombe sur le temps suivant. */
-    const at = now < this.epoch ? this.epoch : this.epoch + Math.ceil((now - this.epoch) / BEAT) * BEAT;
+    /* Le changement tombe sur le temps : tout de suite s'il vient de passer, sinon au suivant. */
+    const beats = (now - this.epoch) / BEAT;
+    const at = now < this.epoch ? this.epoch : beats % 1 < 0.3 ? now : this.epoch + Math.ceil(beats) * BEAT;
     this.voices.forEach(({gain}, name) => {
       if (!(name in target)) gain.gain.setTargetAtTime(0, at, FADE);
     });
