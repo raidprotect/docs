@@ -18,7 +18,7 @@ const DROP = 7.2;
 const FADE = 0.4;
 /* Ce qui reste un instant sous l'arrivée du dashboard, pendant que le rythme laisse la place. */
 const SUSTAINED = ['sub', 'pad', 'bells', 'arp', 'lead', 'keys'];
-const VOLUME = 0.42;
+const VOLUME = 0.18;
 const FIRST = ['start', 'sub', 'beat', 'bass', 'pad', 'bells'];
 const REST = ['pulse', 'tick', 'keys', 'hats', 'arp', 'lead', 'break', 'finale', 'deep', 'join', 'read'];
 /* Durée des sons joués quand on quitte le récap. */

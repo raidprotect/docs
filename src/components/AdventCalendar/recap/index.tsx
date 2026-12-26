@@ -16,7 +16,7 @@ import styles from './styles.module.css';
 
 /*
  * Chaque case du 1er au 24 est dans un chapitre, dans l'ordre où le sujet est apparu.
- * `seconds` : la durée en x1. Le récap démarre en x1,5 : 28,8 secondes,
+ * `seconds` : la durée en x1, une minute en tout. La première fois, le récap démarre en x2 : 28,8 secondes,
  * soit 12 mesures de musique, puis le dashboard. Elle donne aussi la longueur du trait dans la barre de progression,
  * et laisse à la démo du chapitre le temps d'aller au bout (voir STAGE_PACE).
  * `demos` : les cases qui s'ouvrent toutes seules, à la seconde `at` et pendant `for` secondes.
@@ -30,15 +30,15 @@ interface Chapter {
   demos?: {day: number; at: number; for: number; wide?: boolean}[];
 }
 const CHAPTERS: Chapter[] = [
-  {id: 'captcha', days: [2, 5, 11], seconds: 8.4, demos: [{day: 2, at: 1.6, for: 4.8, wide: true}]},
-  {id: 'welcome', days: [4, 14], seconds: 3},
-  {id: 'logs', days: [6, 12], seconds: 3.2, stat: 5},
-  {id: 'invites', days: [7, 15], seconds: 3.2, stat: 1000},
-  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 6.4, demos: [{day: 24, at: 1.4, for: 4.5}]},
-  {id: 'scams', days: [13, 22], seconds: 4.2},
-  {id: 'languages', days: [16], seconds: 2.6, stat: 30},
-  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 6.2, stat: 100, demos: [{day: 21, at: 1.4, for: 4.4}]},
-  {id: 'backup', days: [18, 23], seconds: 6, stat: 500},
+  {id: 'captcha', days: [2, 5, 11], seconds: 11.2, demos: [{day: 2, at: 2.1, for: 6.4, wide: true}]},
+  {id: 'welcome', days: [4, 14], seconds: 4},
+  {id: 'logs', days: [6, 12], seconds: 4.3, stat: 5},
+  {id: 'invites', days: [7, 15], seconds: 4.3, stat: 1000},
+  {id: 'sanctions', days: [8, 9, 10, 24], seconds: 8.5, demos: [{day: 24, at: 1.9, for: 6}]},
+  {id: 'scams', days: [13, 22], seconds: 5.6},
+  {id: 'languages', days: [16], seconds: 3.5, stat: 30},
+  {id: 'automod', days: [1, 3, 17, 19, 20, 21], seconds: 8.2, stat: 100, demos: [{day: 21, at: 1.9, for: 5.8}]},
+  {id: 'backup', days: [18, 23], seconds: 8, stat: 500},
 ];
 const SPEEDS = [1, 1.5, 2, 4];
 const TOTAL = CHAPTERS.reduce((sum, c) => sum + c.seconds, 0);
@@ -100,8 +100,13 @@ export default function Recap({onClose}: {onClose: () => void}) {
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const [again, setAgain] = useState(launchedBefore);
-  const [speed, setSpeed] = useState(again ? 1 : 1.5);
-  const duration = (Math.round(TOTAL / speed / 5) * 5).toLocaleString(i18n.currentLocale, {style: 'unit', unit: 'second', unitDisplay: 'short'});
+  const [speed, setSpeed] = useState(again ? 1 : 2);
+  const seconds = Math.round(TOTAL / speed / 5) * 5;
+  const duration = (seconds < 60 ? seconds : seconds / 60).toLocaleString(i18n.currentLocale, {
+    style: 'unit',
+    unit: seconds < 60 ? 'second' : 'minute',
+    unitDisplay: 'short',
+  });
   /* L'avance attend tant qu'on survole l'écran, qu'on y clique ou qu'on lit le détail d'un jour. */
   const [hovered, setHovered] = useState(false);
   const [busy, setBusy] = useState(false);
