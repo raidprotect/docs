@@ -1129,6 +1129,24 @@ a.tilePremium {
   border-radius: 18px;
 }
 
+/* La carte suit la hauteur de l'écran : son texte aussi, sinon il déborde. */
+@media (min-width: 801px) {
+  a.tilePremium {
+    container-type: size;
+    gap: 0.25rem;
+  }
+  a.tilePremium.tilePremium > strong {
+    font-size: min(1.5rem, 13cqh);
+    text-wrap: balance;
+  }
+  a.tilePremium.tilePremium > span {
+    font-size: clamp(0.75rem, 9.5cqh, 1rem);
+  }
+  a.tilePremium.tilePremium > span strong {
+    font-size: 1.2em;
+  }
+}
+
 .tileStats {
   left: 31.5%;
   width: 33.5%;
