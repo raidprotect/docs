@@ -1778,3 +1778,22 @@ html[data-theme="light"] .auditLogItem {
     overflow-x: clip;
   }
 }
+
+/* Sur téléphone : la place va au texte des arrivées (anti-raid), et les corrections passent sous le rapport (audit). */
+@media (max-width: 480px) {
+  .joinTime {
+    display: none;
+  }
+
+  .raidScene .memberList {
+    width: 132px;
+  }
+
+  .auditFlex {
+    flex-wrap: wrap;
+  }
+
+  .auditWrap {
+    min-height: 470px;
+  }
+}
