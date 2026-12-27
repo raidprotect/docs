@@ -14,6 +14,31 @@ export type LearnEntry = {
 
 export const LEARN_ARTICLES: LearnEntry[] = [
   {
+    slug: 'hacked-account',
+    term: translate({id: 'learn.hacked-account.cardTerm', message: "Compte Discord piraté"}),
+    teaser: translate({id: 'learn.hacked-account.cardTeaser', message: "Un compte qui poste tout seul, un e-mail changé : comment reprendre la main, et quoi faire quand c’est un membre de votre serveur."}),
+  },
+  {
+    slug: 'discord-scams',
+    term: translate({id: 'learn.discord-scams.cardTerm', message: "Arnaques Discord"}),
+    teaser: translate({id: 'learn.discord-scams.cardTeaser', message: "Faux Nitro, casino, « teste mon jeu », faux support : à quoi elles ressemblent, et les détails qui les trahissent."}),
+  },
+  {
+    slug: 'secure-discord-server',
+    term: translate({id: 'learn.secure-discord-server.cardTerm', message: "Sécuriser son serveur Discord"}),
+    teaser: translate({id: 'learn.secure-discord-server.cardTeaser', message: "Permissions, bots, vérification, logs : dix réglages à cocher un par un, du plus important au plus confortable."}),
+  },
+  {
+    slug: 'discord-permissions',
+    term: translate({id: 'learn.discord-permissions.cardTerm', message: "Permissions Discord"}),
+    teaser: translate({id: 'learn.discord-permissions.cardTeaser', message: "Administrateur, Gérer les rôles, Gérer les webhooks : ce que chacune permet vraiment, et à qui la donner."}),
+  },
+  {
+    slug: 'discord-webhook',
+    term: translate({id: 'learn.discord-webhook.cardTerm', message: "Webhook Discord"}),
+    teaser: translate({id: 'learn.discord-webhook.cardTeaser', message: "Une adresse qui permet de poster dans un salon sans compte. Pourquoi elle fuite, et comment arrêter le spam."}),
+  },
+  {
     slug: 'discord-raid',
     term: translate({
       id: 'learn.discord-raid.cardTerm',
