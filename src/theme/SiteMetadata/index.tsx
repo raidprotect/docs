@@ -135,6 +135,18 @@ function CanonicalUrlHeaders({permalink}: {permalink?: string}) {
   );
 }
 
+// Listes d'articles sans contenu propre (tags, auteurs, archive) : hors des moteurs de recherche et du sitemap.
+function BlogListingRobots(): ReactNode {
+  const {siteConfig: {baseUrl}} = useDocusaurusContext();
+  const {pathname} = useLocation();
+  const path = pathname.startsWith(baseUrl) ? pathname.slice(baseUrl.length) : pathname;
+  return /^blog\/(tags|authors|archive)(\/|$)/.test(path) ? (
+    <Head>
+      <meta name="robots" content="noindex, follow" />
+    </Head>
+  ) : null;
+}
+
 export default function SiteMetadata(): ReactNode {
   const {
     i18n: {currentLocale},
@@ -155,6 +167,8 @@ export default function SiteMetadata(): ReactNode {
       <CanonicalUrlHeaders />
 
       <AlternateLangHeaders />
+
+      <BlogListingRobots />
 
       <SearchMetadata tag={DEFAULT_SEARCH_TAG} locale={currentLocale} />
 
