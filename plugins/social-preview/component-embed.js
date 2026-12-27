@@ -17,6 +17,7 @@ const ACCENT_COLOR = 0xd35f5f; // --ifm-color-primary
 const BETA_URL = 'https://raidprotect.bot/beta';
 const SUPPORT_URL = 'https://raidprotect.bot/discord';
 const MAX_COMPONENTS = 40;
+const FOUNDER_URL = 'https://raidprotect.bot/founder';
 
 // Derniers articles listés sur la carte du hub Blog.
 const LATEST_POSTS = 2;
@@ -464,6 +465,57 @@ function recapCard(locale, base, image) {
   ];
 }
 
+/* Textes de la page Premium : ceux de code.json, sinon (français) ceux écrits dans la page. */
+function premiumTexts(siteDir, locale) {
+  const file = path.join(siteDir, 'i18n', locale, 'code.json');
+  const json = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  const page = fs.readFileSync(path.join(siteDir, 'src/pages/premium.tsx'), 'utf8');
+  return (key) => {
+    const id = `premium.${key}`;
+    if (json[id]) return json[id].message;
+    const safe = id.replace(/\./g, '\\.');
+    const call = page.match(new RegExp(`id: '${safe}',\\s*message: '((?:\\\\.|[^'\\\\])*)'`));
+    if (call) return call[1].replace(/\\(.)/g, '$1');
+    const tag = page.match(new RegExp(`<Translate id="${safe}"[^>]*>([^<{]+)</Translate>`));
+    if (tag) return tag[1].replace(/\s+/g, ' ').trim();
+    throw new Error(`[social-preview] texte Premium introuvable : ${id}`);
+  };
+}
+
+/* Carte de /premium : ce que le Premium apporte, puis le tarif. */
+function premiumCard(siteDir, locale, base, title) {
+  const t = premiumTexts(siteDir, locale);
+  const limits = [['autoroles', '3 → 10'], ['protectedRoles', '3 → 10'], ['authorizedUsers', '20 → 50']]
+    .map(([row, change]) => `${t(`compare.row.${row}`)} ${change}`)
+    .join(', ');
+  const perks = [
+    [t('flagship.title'), t('compare.row.botIdentity')],
+    [t('feature.limits.title'), limits],
+    [t('feature.kickMode.title'), t('feature.kickMode.desc')],
+    [t('compare.row.preventiveSlowmode')],
+    [t('feature.honeypot.title'), t('compare.row.kickTimeout')],
+    [t('feature.captcha.title')],
+    [t('feature.sanctionNames.title')],
+    [t('feature.beta.title')],
+  ];
+  return [
+    section(`# [${escapeMd(withBrand(title))}](${base}/premium)\n${t('compare.subtitle')}`, 'https://raidprotect.bot/img/logo.png'),
+    separator(),
+    textDisplay(perks.map(([name, detail]) => `- **${name}**${detail ? `\n-# ${detail}` : ''}`).join('\n')),
+    separator(),
+    textDisplay(`**${t('hero.badge')}**\n~~${t('tier.founder.priceStrike')}~~ **${t('tier.founder.price')}** ${t('tier.founder.priceUnit')}`),
+    {
+      type: 1,
+      components: [
+        {type: 2, style: 5, url: FOUNDER_URL, label: t('tier.founder.cta')},
+        {type: 2, style: 5, url: SUPPORT_URL, label: (T[locale] || T.fr).support},
+      ],
+    },
+  ];
+}
+
+const payloadOf = (components) => ({component: {type: 17, accent_color: ACCENT_COLOR, components}});
+
 function countComponents(node) {
   let n = 1;
   for (const child of node.components || []) n += countComponents(child);
@@ -473,8 +525,7 @@ function countComponents(node) {
 }
 
 function scriptTag(components) {
-  const payload = {component: {type: 17, accent_color: ACCENT_COLOR, components}};
-  const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+  const json = JSON.stringify(payloadOf(components)).replace(/</g, '\\u003c');
   return `<script id="discord:component-embed" type="application/json">${json}</script>`;
 }
 
@@ -588,7 +639,8 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
       }
     }
 
-    if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base, image));
+    if (p.rel === 'premium.html') components.splice(0, components.length, ...premiumCard(siteDir, locale, base, m.title));
+    else if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base, image));
     else components.push(footerRow(t, base, {onDocs}));
 
     const tag = scriptTag(components);
