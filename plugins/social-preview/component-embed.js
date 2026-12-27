@@ -17,7 +17,9 @@ const ACCENT_COLOR = 0xd35f5f; // --ifm-color-primary
 const BETA_URL = 'https://raidprotect.bot/beta';
 const SUPPORT_URL = 'https://raidprotect.bot/discord';
 const MAX_COMPONENTS = 40;
-const FOUNDER_URL = 'https://raidprotect.bot/founder';
+// Destination de raidprotect.bot/founder : un lien direct s'ouvre dans Discord, sans passer par le navigateur.
+const STORE_URL = 'https://discord.com/discovery/applications/466578580449525760/store/1484304292553687111';
+const FOUNDER_EMOJI = {id: '1584585612793487430', name: 'rpPremiumFounder', animated: true};
 
 // Derniers articles listés sur la carte du hub Blog.
 const LATEST_POSTS = 2;
@@ -483,7 +485,7 @@ function premiumTexts(siteDir, locale) {
 }
 
 /* Carte de /premium : ce que le Premium apporte, puis le tarif. */
-function premiumCard(siteDir, locale, base, title) {
+function premiumCard(siteDir, locale, base, title, image) {
   const t = premiumTexts(siteDir, locale);
   const limits = [['autoroles', '3 → 10'], ['protectedRoles', '3 → 10'], ['authorizedUsers', '20 → 50']]
     .map(([row, change]) => `${t(`compare.row.${row}`)} ${change}`)
@@ -499,7 +501,8 @@ function premiumCard(siteDir, locale, base, title) {
     [t('feature.beta.title')],
   ];
   return [
-    section(`# [${escapeMd(withBrand(title))}](${base}/premium)\n${t('compare.subtitle')}`, 'https://raidprotect.bot/img/logo.png'),
+    gallery(image, title),
+    section(`# [${escapeMd(withBrand(title))}](${base}/premium)\n${t('compare.subtitle')}`, `${base}/img/og/premium-logo.webp`),
     separator(),
     textDisplay(perks.map(([name, detail]) => `- **${name}**${detail ? `\n-# ${detail}` : ''}`).join('\n')),
     separator(),
@@ -507,7 +510,7 @@ function premiumCard(siteDir, locale, base, title) {
     {
       type: 1,
       components: [
-        {type: 2, style: 5, url: FOUNDER_URL, label: t('tier.founder.cta')},
+        {type: 2, style: 5, url: STORE_URL, label: t('tier.founder.cta'), emoji: FOUNDER_EMOJI},
         {type: 2, style: 5, url: SUPPORT_URL, label: (T[locale] || T.fr).support},
       ],
     },
@@ -639,7 +642,7 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
       }
     }
 
-    if (p.rel === 'premium.html') components.splice(0, components.length, ...premiumCard(siteDir, locale, base, m.title));
+    if (p.rel === 'premium.html') components.splice(0, components.length, ...premiumCard(siteDir, locale, base, m.title, image));
     else if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base, image));
     else components.push(footerRow(t, base, {onDocs}));
 
@@ -656,3 +659,5 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
   }
   return count;
 };
+
+module.exports.premiumTexts = premiumTexts;
