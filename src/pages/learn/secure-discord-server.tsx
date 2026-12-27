@@ -80,7 +80,7 @@ export default function SecureServerPage(): ReactNode {
           <>
             <ul>
               <li><Rich text={translate({id: 'learn.secure-discord-server.s4.1.1', message: "**Des dizaines de comptes arrivent d’un coup :** c’est un [raid](/learn/discord-raid). Fermez les invitations, le mode anti-raid de RaidProtect le fait tout seul."})} /></li>
-              <li><Rich text={translate({id: 'learn.secure-discord-server.s4.1.2', message: "**Des salons disparaissent :** c’est un [nuke](/learn/discord-nuke). Retirez tout de suite les rôles du compte responsable, puis restaurez la sauvegarde."})} /></li>
+              <li><Rich text={translate({id: 'learn.secure-discord-server.s4.1.2', message: "**Des salons disparaissent :** c’est un [nuke](/learn/discord-nuke). Retirez tout de suite les rôles du compte responsable, puis [récupérez votre serveur](/learn/discord-nuke#recover) : c’est possible même si vous ajoutez RaidProtect après l’attaque."})} /></li>
               <li><Rich text={translate({id: 'learn.secure-discord-server.s4.1.3', message: "**Un membre poste des arnaques partout :** son compte est [piraté](/learn/hacked-account). Un softban nettoie ses messages sans le punir."})} /></li>
             </ul>
           </>
