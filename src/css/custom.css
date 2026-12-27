@@ -32,6 +32,8 @@ html[data-theme='dark'] {
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  /* Le fichier contient un μ grec vide. */
+  unicode-range: U+0-3BB, U+3BD-10FFFF;
 }
 
 :root {
