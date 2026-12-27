@@ -34,9 +34,13 @@ const LIGUE1: Identity = { slug: 'ligue1', avatar: { kind: 'img', src: ICON('ico
 const ROOSTER: Identity = { slug: 'slashfr', avatar: { kind: 'img', src: ICON('iconSlashFR.webp') }, nameSrc: NAME('slashfr'), bannerSrc: BANNER('slashfr'), label: 'Rooster' }
 const BEN: Identity = { slug: 'whiteoutsurvival', avatar: { kind: 'img', src: AVATAR('whiteoutsurvival') }, nameSrc: NAME('whiteoutsurvival'), bannerSrc: BANNER('whiteoutsurvival'), label: 'Ben' }
 
+const LOUD: Identity = { slug: 'loud', avatar: { kind: 'img', src: AVATAR('loud') }, nameSrc: NAME('loud'), bannerSrc: BANNER('loud'), label: 'LOUD' }
+const WAZZ: Identity = { slug: 'wazz', avatar: { kind: 'img', src: '/img/communities/wazz.webp' }, nameSrc: NAME('wazz'), bannerSrc: BANNER('wazz'), label: 'WaZz' }
+
 // Des serveurs connus dans la langue du visiteur.
 const BY_LOCALE: Record<string, Identity[]> = {
-    fr: [RAIDPROTECT, CYRIL, LIGUE1, BEN, ROOSTER],
+    fr: [RAIDPROTECT, CYRIL, LIGUE1, WAZZ, BEN, ROOSTER],
+    pt: [RAIDPROTECT, LOUD, LIGUE1, BEN],
 }
 const DEFAULT_IDENTITIES = [RAIDPROTECT, LIGUE1, BEN]
 

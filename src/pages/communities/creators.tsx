@@ -4,13 +4,15 @@ import CommunityLanding, {
   Highlight,
   type CommunityContent,
 } from '@site/src/components/communities/CommunityLanding';
-import {CREATOR_SERVERS} from '@site/src/components/communities/communityServers';
+import {forLocale, CREATOR_SERVERS} from '@site/src/data/servers';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/transparency';
 
 export default function CreatorsCommunity(): ReactNode {
+  const {i18n} = useDocusaurusContext();
   const content: CommunityContent = {
     slug: 'creators',
     metaTitle: translate({
@@ -75,7 +77,7 @@ export default function CreatorsCommunity(): ReactNode {
           Des créateurs qui protègent leur communauté avec RaidProtect
         </Translate>
       ),
-      servers: CREATOR_SERVERS,
+      servers: forLocale(CREATOR_SERVERS, i18n.currentLocale),
     },
     threatsTitle: (
       <Translate

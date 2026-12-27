@@ -274,10 +274,12 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
 }
 
 // Mêmes communautés que la maquette « Le bot prend l'identité de votre serveur ».
-const CAPTCHA_SERVERS: { name: string; icon: string; fr?: boolean }[] = [
-    { name: 'CYRILmp4', icon: '/img/landing/iconCyrilmp4.webp', fr: true },
+const CAPTCHA_SERVERS: { name: string; icon: string; locale?: string }[] = [
+    { name: 'LOUD', icon: '/img/identity/loud-avatar.webp', locale: 'pt' },
+    { name: 'WaZz', icon: '/img/communities/wazz.webp', locale: 'fr' },
+    { name: 'CYRILmp4', icon: '/img/landing/iconCyrilmp4.webp', locale: 'fr' },
     { name: 'Ligue 1', icon: '/img/landing/iconLigue1.webp' },
-    { name: 'Slash FR', icon: '/img/landing/iconSlashFR.webp', fr: true },
+    { name: 'Slash FR', icon: '/img/landing/iconSlashFR.webp', locale: 'fr' },
     { name: 'Whiteout Survival', icon: '/img/identity/whiteoutsurvival-avatar.webp' },
 ]
 
@@ -285,7 +287,7 @@ const CAPTCHA_CYCLE_MS = 3200
 
 function CaptchaScene(): React.ReactNode {
     const { i18n } = useDocusaurusContext()
-    const servers = CAPTCHA_SERVERS.filter(s => !s.fr || i18n.currentLocale === 'fr')
+    const servers = CAPTCHA_SERVERS.filter(s => !s.locale || s.locale === i18n.currentLocale)
     const count = servers.length
     const [index, setIndex] = useState(0)
     const [animated, setAnimated] = useState(false)

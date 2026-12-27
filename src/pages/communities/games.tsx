@@ -4,13 +4,15 @@ import CommunityLanding, {
   Highlight,
   type CommunityContent,
 } from '@site/src/components/communities/CommunityLanding';
-import {GAMING_SERVERS} from '@site/src/components/communities/communityServers';
+import {forLocale, GAMING_SERVERS} from '@site/src/data/servers';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
 
 export default function GamesCommunity(): ReactNode {
+  const {i18n} = useDocusaurusContext();
   const content: CommunityContent = {
     slug: 'games',
     metaTitle: translate({
@@ -75,7 +77,7 @@ export default function GamesCommunity(): ReactNode {
           Ils protègent leur communauté gaming avec RaidProtect
         </Translate>
       ),
-      servers: GAMING_SERVERS,
+      servers: forLocale(GAMING_SERVERS, i18n.currentLocale),
     },
     threatsTitle: (
       <Translate

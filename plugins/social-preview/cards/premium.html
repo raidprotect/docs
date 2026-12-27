@@ -62,7 +62,7 @@
   <div class="dm"><i></i><span>{{t.sanction}}</span></div>
   <script>
     const S = '{{static}}/img';
-    const ICONS = {cyrilmp4: 'landing/iconCyrilmp4.webp', ligue1: 'landing/iconLigue1.webp', whiteoutsurvival: 'identity/whiteoutsurvival-avatar.webp'};
+    const ICONS = {loud: 'identity/loud-avatar.webp', cyrilmp4: 'landing/iconCyrilmp4.webp', ligue1: 'landing/iconLigue1.webp', whiteoutsurvival: 'identity/whiteoutsurvival-avatar.webp'};
     const servers = '{{servers}}'.split(',');
     document.querySelector('.dm i').style.backgroundImage = `url(${S}/${ICONS[servers[2]]})`;
     document.getElementById('fan').innerHTML = servers.map((slug, i) => ['abc'[i], slug]).map(([cls, slug]) => `<div class="card ${cls}">

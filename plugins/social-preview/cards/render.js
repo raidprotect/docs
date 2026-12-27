@@ -27,7 +27,7 @@ function breakable(title, locale) {
 
 const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffaa22" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 // Des serveurs connus dans la langue, le dernier devant les autres.
-const SERVERS = {fr: ['cyrilmp4', 'whiteoutsurvival', 'ligue1']};
+const SERVERS = {fr: ['cyrilmp4', 'whiteoutsurvival', 'ligue1'], pt: ['ligue1', 'whiteoutsurvival', 'loud']};
 const DEFAULT_SERVERS = ['raidprotect', 'ligue1', 'whiteoutsurvival'];
 
 function recap(locale) {

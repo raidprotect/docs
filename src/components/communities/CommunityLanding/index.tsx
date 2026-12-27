@@ -6,7 +6,8 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {localizedRedirectUrl} from '@site/src/utils/links';
 import CommunityTabs from '@site/src/components/communities/CommunityTabs';
-import Servers, {type Server} from '@site/src/components/landing/Servers';
+import Servers from '@site/src/components/landing/Servers';
+import type {Server} from '@site/src/data/servers';
 import FeatureRows, {
   type CommunityFeatureRowData,
 } from '@site/src/components/communities/FeatureRows';
