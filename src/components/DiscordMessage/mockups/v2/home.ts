@@ -1,3 +1,4 @@
+import { BOT_VERSION } from "../version";
 import type { Component } from "../../types";
 import {
   t, i, btn, sep, row, section, container, setting, configure, edit, toggle,
@@ -84,7 +85,7 @@ export function homePart(ctx: Ctx): Part {
   const home = (tab: Tab) => (): Component[] => [
     container([
       section(
-        `## ${i("iconSettings")} Configuration\n-# RaidProtect v3.5.0\n\n${t(
+        `## ${i("iconSettings")} Configuration\n-# RaidProtect v${BOT_VERSION}\n\n${t(
           "home.desc",
           "Les réglages de RaidProtect pour ce serveur. Pour commencer, regardez **Arrivées** (captcha, anti-raid) et **Modération** (salon de logs, sanctions). Tout changement s'applique immédiatement."
         )}`,

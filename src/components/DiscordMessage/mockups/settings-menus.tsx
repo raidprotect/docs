@@ -1,3 +1,4 @@
+import { BOT_VERSION } from "./version";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { translate } from "@docusaurus/Translate";
@@ -56,7 +57,7 @@ const t = {
   disable: () => translate({ id: "mockup.settingsMenus.disable", message: "Désactiver" }),
   enable: () => translate({ id: "mockup.settingsMenus.enable", message: "Activer" }),
   reset: () => translate({ id: "mockup.settingsMenus.reset", message: "Réinitialiser" }),
-  footer: (path: string) => `RaidProtect v3.4.0 • Configuration > ${path}`,
+  footer: (path: string) => `RaidProtect v${BOT_VERSION} • Configuration > ${path}`,
 };
 
 function btn(
