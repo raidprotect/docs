@@ -67,7 +67,7 @@ export default function HackedAccountPage(): ReactNode {
           <>
             <p><Rich text={translate({id: 'learn.hacked-account.s4.1', message: "La personne n’y est pour rien, mais son compte est dangereux tant qu’elle ne l’a pas repris. L’objectif : arrêter les dégâts sans la punir."})} /></p>
             <ol>
-              <li><Rich text={translate({id: 'learn.hacked-account.s4.2.1', message: "**Coupez l’accès.** Un [softban](/learn/discord-sanctions) sort le compte du serveur et efface ses messages récents, et la personne pourra revenir."})} /></li>
+              <li><Rich text={translate({id: 'learn.hacked-account.s4.2.1', message: "**Coupez l’accès avec un [jail](/docs/features/moderation#jail).** Le compte ne voit plus vos salons et ne peut plus rien y poster. La personne reste sur le serveur et retrouve ses accès avec `/unjail`, une fois son compte récupéré. Il faut avoir configuré le [rôle Jail](/docs/features/sanctions#jail). **Il a déjà spammé partout ?** Préférez un [softban](/docs/features/moderation#softban) : ses messages récents disparaissent, et la personne revient avec une invitation."})} /></li>
               <li><Rich text={translate({id: 'learn.hacked-account.s4.2.2', message: "**S’il fait partie de l’équipe, retirez-lui d’abord ses rôles.** Un compte avec des permissions peut [nuke le serveur](/learn/discord-nuke) en quelques secondes."})} /></li>
               <li><Rich text={translate({id: 'learn.hacked-account.s4.2.3', message: "**Cherchez ce qu’il a changé** dans les [logs](/docs/features/logs) : salons, rôles, bots ajoutés et [webhooks](/learn/discord-webhook)."})} /></li>
               <li><Rich text={translate({id: 'learn.hacked-account.s4.2.4', message: "**Prévenez la personne** par un autre moyen que Discord, et envoyez-lui cette page."})} /></li>
@@ -108,7 +108,7 @@ export default function HackedAccountPage(): ReactNode {
       },
       {
         question: translate({id: 'learn.hacked-account.faq.q4', message: "Faut-il bannir un membre dont le compte est piraté ?"}),
-        answer: translate({id: 'learn.hacked-account.faq.a4', message: "Mieux vaut un softban : ses messages récents sont supprimés, le compte sort du serveur, et la personne peut revenir une fois son compte récupéré."}),
+        answer: translate({id: 'learn.hacked-account.faq.a4', message: "Non, mieux vaut un jail : le compte ne peut plus rien poster, et vous rendez ses accès à la personne une fois qu’elle l’a récupéré. S’il a déjà spammé dans plusieurs salons, un softban efface aussi ses messages récents et la laisse revenir."}),
       },
     ],
     related: [
