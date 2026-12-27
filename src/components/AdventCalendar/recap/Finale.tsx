@@ -1,4 +1,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {dayIcon, getLocale} from '../days';
+import {getTeaser} from './teaser';
 import type {RecapTexts} from './texts';
 import styles from './styles.module.css';
 
@@ -59,16 +62,47 @@ function Zoom({shot, close, onClose}: {shot: Shot; close: string; onClose: () =>
   );
 }
 
+/* Les cases visibles dans la carte du récap, la 25 en grand au milieu. */
+const RECAP_DAYS = [5, 14, 12, 16, 21, 23, 7, 13, 18, 22, 24];
+
+/* À la place de la capture des sanctions quand la fenêtre s'ouvre sur le dashboard : toute la carte mène au récap. */
+function RecapTile({t, onOpen}: {t: RecapTexts; onOpen: () => void}) {
+  const {i18n: {currentLocale}} = useDocusaurusContext();
+  const {days} = getLocale(currentLocale);
+  return (
+    <button type="button" className={styles.tileRecap} onClick={onOpen}>
+      <span className={styles.recapDays} aria-hidden>
+        {[25, ...RECAP_DAYS].map((n) => (
+          <span key={n}>
+            <i>{n}</i>
+            <img src={dayIcon(days, n)} alt="" draggable={false} />
+          </span>
+        ))}
+      </span>
+      <strong className={styles.recapTitle}>{t.introTitle}</strong>
+      <span className={styles.recapStat}><strong>+110</strong> {t.statFeatures}</span>
+      <span className={styles.recapCta}>
+        {getTeaser(currentLocale).cta}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+      </span>
+    </button>
+  );
+}
+
 interface Props {
   t: RecapTexts;
   actions: React.ReactNode;
   premium: React.ReactNode;
   onSettled: () => void;
+  /** L'animation a déjà été vue, dans la carte du téléphone. */
+  still: boolean;
+  /** Fenêtre ouverte sur le dashboard : une case propose le récap. */
+  onRecap?: () => void;
 }
 
-export default function Finale({t, actions, premium, onSettled}: Props) {
+export default function Finale({t, actions, premium, onSettled, still, onRecap}: Props) {
   const [phase, setPhase] = useState<Phase>(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'bento' : 'rise',
+    still || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'bento' : 'rise',
   );
 
   const ref = useRef<HTMLDivElement>(null);
@@ -122,9 +156,11 @@ export default function Finale({t, actions, premium, onSettled}: Props) {
       <button type="button" className={styles.tileStats} onClick={() => setZoomed(shots.stats)}>
         <img {...shots.stats} />
       </button>
-      <button type="button" className={styles.tileSanctions} onClick={() => setZoomed(shots.sanctions)}>
-        <img {...shots.sanctions} />
-      </button>
+      {onRecap ? <RecapTile t={t} onOpen={onRecap} /> : (
+        <button type="button" className={styles.tileSanctions} onClick={() => setZoomed(shots.sanctions)}>
+          <img {...shots.sanctions} />
+        </button>
+      )}
       {zoomed && <Zoom shot={zoomed} close={t.close} onClose={closeZoom} />}
     </div>
   );

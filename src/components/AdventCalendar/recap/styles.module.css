@@ -861,6 +861,7 @@
 .flipCard,
 .pitch,
 .tileSanctions,
+.tileRecap,
 .tileStats {
   position: absolute;
   border-radius: 18px;
@@ -956,6 +957,7 @@
 .pitch,
 .tilePremium,
 .tileSanctions,
+.tileRecap,
 .tileStats {
   opacity: 0;
   visibility: hidden;
@@ -964,6 +966,7 @@
 .bento .pitch,
 .bento .tilePremium,
 .bento .tileSanctions,
+.bento .tileRecap,
 .bento .tileStats {
   visibility: visible;
   animation: tileIn 0.7s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -973,7 +976,8 @@
   animation-delay: 0.75s;
 }
 
-.bento .tileSanctions {
+.bento .tileSanctions,
+.bento .tileRecap {
   animation-delay: 0.9s;
 }
 
@@ -1004,6 +1008,7 @@
 
 .navActions {
   flex-direction: row-reverse;
+  margin-left: auto;
 }
 
 .join {
@@ -1157,7 +1162,170 @@ a.tilePremium {
   width: 33.5%;
 }
 
-/* Annonce du récap, sur téléphone */
+.tileRecap {
+  container-type: size;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: min(0.5rem, 4cqh);
+  width: 33.5%;
+  height: 34.5%;
+  padding: 0.75rem 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(238, 128, 128, 0.35);
+  background: linear-gradient(115deg, #4a2036 20%, #2a1747);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tileRecap > :not(.recapDays) {
+  position: relative;
+  max-width: 62%;
+}
+
+/* Le calendrier dépasse du bord, et se redresse quand on survole la carte. */
+.recapDays {
+  position: absolute;
+  top: 50%;
+  right: -1.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  width: max(11.5rem, 48%);
+  transform: translateY(-50%) perspective(700px) rotateY(-24deg) rotateX(10deg) rotate(5deg);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tileRecap:hover .recapDays,
+.tileRecap:focus-visible .recapDays {
+  transform: translateY(-50%) translateX(-0.7rem) perspective(700px) rotateY(-10deg) rotateX(4deg) rotate(2deg);
+}
+
+.recapDays > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  background: #1c1230;
+}
+
+.recapDays > span:first-child {
+  grid-area: 2 / 2 / span 2 / span 2;
+  background: #d35f5f;
+}
+
+.recapDays i {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 700 0.55rem/1 var(--ifm-heading-font-family);
+}
+
+.recapDays > span:first-child i {
+  font-size: 0.8rem;
+}
+
+.recapDays img {
+  width: 46%;
+}
+
+.recapDays > span:first-child img {
+  filter: brightness(0) invert(1);
+}
+
+/* Même taille que le titre de la carte Premium, à l'autre bout de la rangée. */
+.recapTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: min(1.3rem, 12cqh);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.recapStat {
+  font-size: clamp(0.75rem, 9.5cqh, 1rem);
+  line-height: 1;
+}
+
+.recapStat strong {
+  color: #ff9d9d;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.7em;
+}
+
+.recapCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4em 0.75em 0.4em 1em;
+  border-radius: 999px;
+  background: #fff;
+  color: #7d2f2f;
+  font-size: clamp(0.75rem, 9cqh, 0.95rem);
+  font-weight: 700;
+}
+
+.recapCta svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transition: transform 0.3s;
+}
+
+.tileRecap:hover .recapCta svg {
+  transform: translateX(3px);
+}
+
+/* Annonce du dashboard, sur téléphone */
+
+/* L'animation du grand écran, en petit : la bannière monte, se retourne sur le dashboard, puis se redresse. */
+/* À part : un fondu sur la carte elle-même l'empêcherait de montrer son dos. */
+.teaserStage {
+  animation: fade 0.5s 0.2s both;
+}
+
+.teaserFlip {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  transform: perspective(900px) rotateX(180deg);
+  transform-style: preserve-3d;
+  animation: teaserFlip 5.2s 0.2s both;
+}
+
+.teaserFlip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  backface-visibility: hidden;
+}
+
+.teaserFlip img:first-child {
+  height: auto;
+  margin: auto 0;
+  aspect-ratio: 1200 / 484;
+  object-fit: cover;
+}
+
+.teaserFlip img:last-child {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a0812;
+  transform: rotateX(180deg);
+}
+
+@keyframes teaserFlip {
+  0% { transform: perspective(900px) translateY(45%) scale(0.85); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  18%, 32% { transform: perspective(900px); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  58% { transform: perspective(900px) scale(0.9) rotateZ(3deg) rotateY(-22deg) rotateX(190deg); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  82% { transform: perspective(900px) scale(0.95) rotateZ(-2deg) rotateY(18deg) rotateX(185deg); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  100% { transform: perspective(900px) rotateX(180deg); }
+}
 
 .teaserOverlay {
   position: fixed;
@@ -1197,10 +1365,6 @@ a.tilePremium {
   outline: none;
 }
 
-.teaserSway {
-  animation: sway 5s ease-in-out infinite alternate;
-}
-
 .teaserTitle {
   margin: 1.5rem 0 0;
   font-family: var(--ifm-heading-font-family);
@@ -1216,11 +1380,6 @@ a.tilePremium {
   align-items: center;
   gap: 0.75rem;
   margin-top: 1.25rem;
-}
-
-@keyframes sway {
-  from { transform: perspective(900px) rotateY(-7deg) rotateX(3deg); }
-  to { transform: perspective(900px) rotateY(9deg) rotateX(-4deg); }
 }
 
 @media (max-width: 800px) {
@@ -1353,6 +1512,7 @@ a.tilePremium {
   .bento .flipCard,
   .pitch,
   .tileSanctions,
+  .tileRecap,
   .tileStats {
     position: relative;
     top: auto;
@@ -1390,6 +1550,18 @@ a.tilePremium {
     width: 100%;
     height: auto;
   }
+  .tileRecap {
+    container-type: inline-size;
+    gap: 0.7rem;
+    padding: 1.4rem 1.25rem;
+  }
+  .recapTitle {
+    font-size: 1.35rem;
+  }
+  .recapStat,
+  .recapCta {
+    font-size: 1rem;
+  }
   .navActions .join {
     padding: 0.65rem 1rem;
   }
@@ -1402,6 +1574,10 @@ a.tilePremium {
   .nav {
     gap: 0.6rem 0.4rem;
     padding: 0.75rem 1rem;
+  }
+  /* « Lire l'article » est déjà dans la carte rouge. */
+  .preview .read {
+    display: none;
   }
   .nav .round {
     width: 2.4rem;
@@ -1469,7 +1645,8 @@ a.tilePremium {
   .overlay,
   .teaserOverlay,
   .teaser,
-  .teaserSway,
+  .teaserStage,
+  .teaserFlip,
   .slide,
   .doorNow .doorIn img,
   .flags li,
@@ -1482,6 +1659,7 @@ a.tilePremium {
   }
   .bento .pitch,
   .bento .tileSanctions,
+  .bento .tileRecap,
   .bento .tileStats {
     animation-duration: 0.01s;
     animation-delay: 0s;

@@ -4,11 +4,12 @@ import teasers from './teasers.json';
 export const ARTICLE_URL = '/blog/4.0.0-dashboard-update';
 
 export interface Teaser {
-  /** Petite carte sur téléphone. */
+  /** Encart d'article. */
   title: string;
+  /** Petite carte sur téléphone, avec dayTitle. */
+  dashboardCta: string;
   cta: string;
   later: string;
-  /** Encart d'article. */
   embedText: string;
   /** Case 25 du calendrier. */
   dayTitle: string;

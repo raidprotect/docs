@@ -1,11 +1,11 @@
 import React, {useRef, type RefObject} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {getLocale} from '../days';
 import {useDialog} from '../useDialog';
-import IntroCalendar from './Intro';
 import Note from './Note';
 import {getTeaser} from './teaser';
 import styles from './styles.module.css';
+
+const banner: string = require('@site/blog/4.0.0/assets/rp-dashboard-update.webp').default;
 
 function Lock({dialog, onClose}: {dialog: RefObject<HTMLDivElement | null>; onClose: () => void}) {
   useDialog(dialog, onClose);
@@ -13,7 +13,7 @@ function Lock({dialog, onClose}: {dialog: RefObject<HTMLDivElement | null>; onCl
 }
 
 /*
- * Sur téléphone, le récap s'annonce avec le calendrier. Toucher à côté le ferme.
+ * Sur téléphone, le dashboard s'annonce dans une carte. Toucher à côté le ferme.
  * La carte est dans le HTML de chaque page, cachée : plugins/advent-teaser l'affiche en même temps que la page.
  * Les attributs data-teaser lui servent pour les touches faites avant que React ait démarré.
  */
@@ -23,13 +23,16 @@ export default function TeaserCard({active, onOpen, onClose}: {active: boolean; 
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div data-teaser="close" className={styles.teaserOverlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} data-teaser="card" className={styles.teaser} role="dialog" aria-modal="true" aria-label={teaser.title} tabIndex={-1}>
-        <div className={styles.teaserSway}>
-          <IntroCalendar days={getLocale(i18n.currentLocale).days} lazy />
+      <div ref={ref} data-teaser="card" className={styles.teaser} role="dialog" aria-modal="true" aria-label={teaser.dayTitle} tabIndex={-1}>
+        <div className={styles.teaserStage}>
+          <div className={styles.teaserFlip}>
+            <img src={banner} alt="" loading="lazy" draggable={false} />
+            <img src="/img/advent/dashboard/overview-small.webp" alt="" loading="lazy" draggable={false} />
+          </div>
         </div>
-        <p className={styles.teaserTitle}>{teaser.title}</p>
+        <p className={styles.teaserTitle}>{teaser.dayTitle}</p>
         <div className={styles.teaserActions}>
-          <button type="button" data-teaser="open" className={styles.start} onClick={onOpen}>{teaser.cta}<Note /></button>
+          <button type="button" data-teaser="open" className={styles.start} onClick={onOpen}>{teaser.dashboardCta}<Note /></button>
           <button type="button" data-teaser="close" className={styles.quiet} onClick={onClose}>{teaser.later}</button>
         </div>
       </div>
