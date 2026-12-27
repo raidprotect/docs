@@ -15,7 +15,7 @@ Un [compte piraté](/learn/token-grabber) ou un robot de spam poste souvent le m
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**À quoi ça sert :** attraper les comptes piratés et les robots qui spamment des liens ou du texte.
+- <BotIcon name="HoneyPotWhite" />**À quoi ça sert :** attraper les [comptes piratés](/learn/hacked-account) et les robots qui spamment des liens ou du texte.
 - <BotIcon name="Sanctions" />**Par défaut :** une fois activé, il applique un softban immédiat.
 - <BotIcon name="Settings" />**Où le régler :** <SettingsPath to={['Protection', 'HoneyPot']} />
 

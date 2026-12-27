@@ -8,7 +8,7 @@ keywords: ["insultes", "gros mots", "mots interdits", "injures", "filtre", "bloq
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Un lien d'arnaque, une insulte ou une invitation vers un autre serveur peut être posté à toute heure, même quand aucun modérateur n'est là. L'**Automod** de RaidProtect retire ces contenus tout seul, avec ses propres filtres et ceux de l'**AutoMod de Discord**, réunis sur un même écran. Chaque filtre a sa propre sanction pour l'auteur du message.
+Un lien d'[arnaque](/learn/discord-scams), une insulte ou une invitation vers un autre serveur peut être posté à toute heure, même quand aucun modérateur n'est là. L'**Automod** de RaidProtect retire ces contenus tout seul, avec ses propres filtres et ceux de l'**AutoMod de Discord**, réunis sur un même écran. Chaque filtre a sa propre sanction pour l'auteur du message.
 
 <InBrief>
 

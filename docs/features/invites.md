@@ -64,7 +64,7 @@ Il vous faut la permission **Créer une invitation** dans le salon choisi, et Ra
 Une fois l'invitation créée, RaidProtect récapitule ses réglages : salon, expiration, utilisations, rôles et liste d'utilisateurs.
 
 :::warning Rôles refusés
-Une invitation ne donne jamais un rôle qui porte une permission sensible (administrateur, gestion, modération…), même si c'est le propriétaire qui la crée : l'[audit de sécurité](./audit.md) signalerait aussitôt une telle invitation. L'éditeur refuse le rôle et nomme les permissions en cause.
+Une invitation ne donne jamais un rôle qui porte une [permission sensible](/learn/discord-permissions) (administrateur, gestion, modération…), même si c'est le propriétaire qui la crée : l'[audit de sécurité](./audit.md) signalerait aussitôt une telle invitation. L'éditeur refuse le rôle et nomme les permissions en cause.
 :::
 
 ## <BotIcon name="Filter" />Limite automatique <span className="badge-premium">Premium</span> {#auto-limit}

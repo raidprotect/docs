@@ -68,7 +68,7 @@ Le [DISCON](./features/discon.md) est aussi expliqué dans l'assistant : il est
 En plus des protections choisies, l'installation :
 
 - **crée le salon `#raidprotect-logs`** s'il n'existe pas, visible des administrateurs et de la personne qui a ajouté le bot ;
-- **retire à `@everyone` les permissions dangereuses** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les rôles, les messages, les webhooks et les fils, Mentionner `@everyone`, Exclure temporairement.
+- **retire à `@everyone` les [permissions dangereuses](/learn/discord-permissions)** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les rôles, les messages, les webhooks et les fils, Mentionner `@everyone`, Exclure temporairement.
 
 À la fin, un aperçu de l'[audit de sécurité](./features/audit.md) vous montre ce qui peut encore être amélioré. Des raccourcis vous permettent de tester le captcha, de personnaliser le message de bienvenue ou d'ouvrir tous les réglages.
 
@@ -166,7 +166,7 @@ L'assistant `/setup` couvre déjà l'essentiel. Pour aller plus loin, ou pour pr
 | Des [raids](/learn/discord-raid) : des vagues de comptes qui débarquent d'un coup | L'[Auto RaidMode](./features/raid-mode.md) bloque ou filtre les arrivées le temps de l'attaque. Le [DISCON](./features/discon.md) vous permet de durcir tout le serveur en un clic. |
 | Du [spam](/learn/spam-discord), de la pub, des liens d'arnaque | L'[anti-spam](./features/anti-spam.mdx) sanctionne automatiquement. Le [HoneyPot](./features/honeypot.md) piège les comptes de spam. |
 | Des [bots](/learn/self-bot) qui rejoignent en masse | Le [captcha](./features/captcha.md) fait prouver à chaque arrivant qu'il est humain. L'[âge minimum du compte](./features/onboarding.md#minage) écarte les comptes créés la veille. |
-| Des arnaques en image (faux giveaways, phishing) | Le [filtre d'images](./features/scam-images.md) les détecte et les supprime. |
+| Des arnaques en image ([faux giveaways, phishing](/learn/discord-scams)) | Le [filtre d'images](./features/scam-images.md) les détecte et les supprime. |
 | Un risque de [nuke](/learn/discord-nuke) ou des comptes du staff piratés | Appliquez le [moindre privilège](/learn/least-privilege) et utilisez l'[Authentification Manager](./features/authentication-manager.mdx). |
 | Une communauté qui peut vous aider à modérer | Activez les [signalements](./features/reports.md). |
 
