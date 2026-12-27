@@ -3,11 +3,13 @@ import clsx from 'clsx';
 import Translate, {translate} from '@docusaurus/Translate';
 import {draw} from './draw';
 import {COLS, ROWS, SnakeSim} from './sim';
+import {playSound, unlockSound, type Sound} from './sound';
 import styles from './styles.module.css';
 
 /* Easter egg de la page 404 : un Serpent où le bouclier avale le spam. */
 
 const BEST_KEY = 'rp-404-snake';
+const MUTE_KEY = 'rp-404-muted';
 const SWIPE_PX = 18;
 const KEYS: Record<string, number> = {ArrowUp: 0, w: 0, z: 0, ArrowRight: 1, d: 1, ArrowDown: 2, s: 2, ArrowLeft: 3, a: 3, q: 3};
 
@@ -19,11 +21,19 @@ function idleSim(): SnakeSim {
   return sim;
 }
 
-function readBest(): number {
+function read(key: string): number {
   try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
+    return Number(localStorage.getItem(key)) || 0;
   } catch {
     return 0;
+  }
+}
+
+function save(key: string, value: number): void {
+  try {
+    localStorage.setItem(key, String(value));
+  } catch {
+    // Stockage bloqué : la valeur ne dure que le temps de la visite.
   }
 }
 
@@ -35,7 +45,16 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
 
-  useEffect(() => setBest(readBest()), []);
+  const [muted, setMuted] = useState(false);
+  const record = useRef(0);
+  const silent = useRef(false);
+
+  useEffect(() => {
+    record.current = read(BEST_KEY);
+    silent.current = read(MUTE_KEY) === 1;
+    setBest(record.current);
+    setMuted(silent.current);
+  }, []);
 
   // Toile nette à toutes les tailles, redessinée quand la partie ne tourne pas.
   useEffect(() => {
@@ -60,11 +79,17 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
 
     const sim = new SnakeSim();
     last.current = sim;
+    const sound = (name: Sound) => {
+      if (!silent.current) playSound(name);
+    };
     // Deux virages rapides dans le même pas restent tous les deux pris.
     const queue: number[] = [];
     const steer = (next: number) => {
       const reference = queue[queue.length - 1] ?? sim.direction;
-      if (queue.length < 2 && next !== reference && (next + 2) % 4 !== reference) queue.push(next);
+      if (queue.length < 2 && next !== reference && (next + 2) % 4 !== reference) {
+        queue.push(next);
+        sound('turn');
+      }
     };
 
     let previous = performance.now();
@@ -75,18 +100,7 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
       frame = requestAnimationFrame(tick);
       if (deadAt) {
         draw(g, node.width / COLS, sim, now, now - deadAt);
-        if (now - deadAt > 600) {
-          setBest((value) => {
-            const record = Math.max(value, sim.score);
-            try {
-              localStorage.setItem(BEST_KEY, String(record));
-            } catch {
-              // Stockage bloqué : le record ne dure que le temps de la visite.
-            }
-            return record;
-          });
-          setState('over');
-        }
+        if (now - deadAt > 600) setState('over');
         return;
       }
       elapsed += now - previous;
@@ -95,10 +109,21 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
       if (elapsed > sim.interval * 4) elapsed = sim.interval;
       while (elapsed >= sim.interval && !sim.dead) {
         elapsed -= sim.interval;
+        const eaten = sim.score;
         sim.step(queue.shift());
+        if (sim.score > eaten) sound('eat');
       }
       setScore(sim.score);
-      if (sim.dead) deadAt = now;
+      if (sim.dead) {
+        deadAt = now;
+        const beaten = sim.score > record.current;
+        sound(beaten ? 'record' : 'over');
+        if (beaten) {
+          record.current = sim.score;
+          save(BEST_KEY, sim.score);
+          setBest(sim.score);
+        }
+      }
       draw(g, node.width / COLS, sim, now);
     };
     frame = requestAnimationFrame(tick);
@@ -149,8 +174,16 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
   }, [state]);
 
   const start = () => {
+    unlockSound();
     setScore(0);
     setState('playing');
+  };
+
+  const toggleSound = () => {
+    silent.current = !muted;
+    setMuted(!muted);
+    save(MUTE_KEY, muted ? 0 : 1);
+    unlockSound();
   };
 
   return (
@@ -182,6 +215,12 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
         <span className={styles.scores}>
           {state === 'playing' && <b>{score}</b>}
           {best > 0 && <Translate id="notFound.snake.best" values={{best}}>{'Record : {best}'}</Translate>}
+          <button type="button" className={styles.sound} onClick={toggleSound} aria-pressed={!muted} aria-label={translate({id: 'notFound.snake.sound', message: 'Son du jeu'})}>
+            <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+              <path d={muted ? 'm16 9.5 5 5m0-5-5 5' : 'M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'} />
+            </svg>
+          </button>
         </span>
       </div>
     </section>
