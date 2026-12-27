@@ -174,7 +174,7 @@ export function useAuthPart(): Part {
       text(`-# ${t("profile.log1", "il y a 2 jours Activation de la 2FA")}\n-# ${t("profile.log2", "il y a 2 jours Ajout d'un code PIN")}`),
       row(btn({ label: t("profile.allLogs", "Voir tous les logs"), style: 1 })),
       sep(),
-      text(`### ${t("profile.lang", "Langue du bot")}\n${t("profile.langHint", "Langue actuelle : **Suivre la langue de Discord**. Elle s'applique à vos réponses sur tous les serveurs.")}`),
+      text(`### ${t("profile.lang", "Langue du bot")}\n${t("profile.langHint", "Langue actuelle : **Suivre la langue de Discord**. Elle s'applique à vos réponses sur tous les serveurs et sur le tableau de bord.")}`),
       select(t("profile.langPh", "Choisir la langue du bot"), [
         { label: t("profile.langFollow", "Suivre la langue de Discord"), emoji: "iconLanguage", default: true },
         ...LANGS.map(([label, emoji]) => ({ label, emoji })),
