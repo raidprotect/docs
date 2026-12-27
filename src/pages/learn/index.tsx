@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
-import {LEARN_ARTICLES} from '@site/src/components/learn/registry';
+import {LEARN_ARTICLES, LEARN_GROUPS} from '@site/src/components/learn/registry';
+import Thumb from '@site/src/components/learn/Thumb';
 import shared from '@site/src/components/landing/styles/shared.module.css';
 import styles from './learn.module.css';
 
@@ -28,11 +29,7 @@ export default function LearnHub(): ReactNode {
       <main className={clsx(shared.landing, styles.page)}>
         <div className={shared.container}>
           <header className={styles.header}>
-            <span className={styles.eyebrow}>
-              <Translate id="learn.eyebrow" description="Learn section eyebrow">
-                Glossaire sécurité Discord
-              </Translate>
-            </span>
+            <div>
             <h1 className={styles.title}>
               <Translate id="learn.hub.title" description="Learn hub title">
                 Comprendre la sécurité de votre serveur Discord
@@ -45,23 +42,33 @@ export default function LearnHub(): ReactNode {
                 bons réflexes pour protéger votre communauté.
               </Translate>
             </p>
+            </div>
+            <div className={styles.fan} aria-hidden="true">
+              {['discord-raid', 'captcha-discord', 'discord-scams'].map((slug) => (
+                <Thumb key={slug} slug={slug} className={styles.fanCard} />
+              ))}
+            </div>
           </header>
 
-          <ul className={styles.grid}>
-            {LEARN_ARTICLES.map((entry) => (
-              <li key={entry.slug}>
-                <Link to={`/learn/${entry.slug}`} className={styles.card}>
-                  <span className={styles.cardTerm}>{entry.term}</span>
-                  <span className={styles.cardTeaser}>{entry.teaser}</span>
-                  <span className={styles.cardArrow} aria-hidden="true">
-                    <Translate id="learn.hub.readMore" description="Learn hub card read link">
-                      Lire
-                    </Translate>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {LEARN_GROUPS.map((group) => (
+            <section key={group.id} className={styles.group}>
+              <h2 className={styles.groupTitle}>{group.title}</h2>
+              <p className={styles.groupText}>{group.text}</p>
+              <ul className={styles.grid}>
+                {LEARN_ARTICLES.filter((entry) => entry.group === group.id).map((entry) => (
+                  <li key={entry.slug}>
+                    <Link to={`/learn/${entry.slug}`} className={styles.card}>
+                      <Thumb slug={entry.slug} className={styles.thumb} />
+                      <span className={styles.cardBody}>
+                        <span className={styles.cardTerm}>{entry.term}</span>
+                        <span className={styles.cardTeaser}>{entry.teaser}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </main>
     </Layout>
