@@ -1170,7 +1170,7 @@ a.tilePremium {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: min(0.5rem, 4cqh);
+  gap: min(0.5rem, 3.5cqh);
   width: 33.5%;
   height: 34.5%;
   padding: 0.75rem 1.25rem;
@@ -1185,7 +1185,6 @@ a.tilePremium {
 
 .tileRecap > :not(.recapDays) {
   position: relative;
-  max-width: 62%;
 }
 
 /* Le calendrier dépasse du bord, et se redresse quand on survole la carte. */
@@ -1241,9 +1240,11 @@ a.tilePremium {
 
 /* Même taille que le titre de la carte Premium, à l'autre bout de la rangée. */
 .recapTitle {
+  max-width: 60%;
   font-family: var(--ifm-heading-font-family);
-  font-size: min(1.3rem, 12cqh);
-  line-height: 1.12;
+  font-size: min(1.25rem, 11cqh);
+  line-height: 1.1;
+  hyphens: auto;
   text-wrap: balance;
 }
 
@@ -1268,6 +1269,7 @@ a.tilePremium {
   color: #7d2f2f;
   font-size: clamp(0.75rem, 9cqh, 0.95rem);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .recapCta svg {
@@ -1555,8 +1557,11 @@ a.tilePremium {
     gap: 0.7rem;
     padding: 1.4rem 1.25rem;
   }
+  .recapDays {
+    right: -3rem;
+  }
   .recapTitle {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
   .recapStat,
   .recapCta {

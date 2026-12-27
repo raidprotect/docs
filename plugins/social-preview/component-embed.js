@@ -450,7 +450,7 @@ function recapCard(locale, base) {
   const url = `${base}/recap`;
   const article = `${base}/blog/4.0.0-dashboard-update`;
   return [
-    gallery(`${base}/img/og/recap.webp`, `${t.introTitle} : 24 ${t.statDays}, +110 ${t.statFeatures}, 24 ${t.statIdeas}`),
+    gallery(`${base}/img/og/recap.webp`, `${t.introTitle}. 24 ${t.statDays}, +110 ${t.statFeatures}, 24 ${t.statIdeas}`),
     textDisplay(`## [${escapeMd(t.introTitle)}](${url})`),
     separator(),
     section(`### [${escapeMd(teaser.dayTitle)}](${article})\n${t.finalText}`, 'https://raidprotect.bot/img/advent/dashboard/overview.webp'),
