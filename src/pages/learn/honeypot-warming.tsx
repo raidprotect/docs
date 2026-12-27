@@ -1,6 +1,9 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import HoneypotMockup from '@site/src/components/DiscordMessage/mockups/honeypot';
+import {FakeActivityScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -55,6 +58,7 @@ export default function HoneypotActifPage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <p>
             <Translate
               id="learn.honeypot-warming.s1.p1"
@@ -80,6 +84,10 @@ export default function HoneypotActifPage(): ReactNode {
               }
             </Translate>
           </p>
+            <Figure plain caption={translate({id: 'learn.honeypot-warming.fig', message: "Un compte automatisé écrit dans le salon piège : il est sanctionné aussitôt."})}>
+              <HoneypotMockup />
+            </Figure>
+          </>
         ),
       },
       {
@@ -140,6 +148,9 @@ export default function HoneypotActifPage(): ReactNode {
                 trahit toujours le fait que l'activité est bidon.
               </Translate>
             </p>
+            <Figure caption={translate({id: 'learn.honeypot-warming.fig2', message: "Une fausse conversation se repère d’un coup d’œil : le même bot a tout écrit."})}>
+              <FakeActivityScene />
+            </Figure>
           </>
         ),
       },

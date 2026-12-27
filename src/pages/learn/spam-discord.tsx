@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -52,6 +54,7 @@ export default function SpamDiscordPage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <ul>
             <li>
               <Translate id="learn.spam-discord.s1.i1" description="li">
@@ -78,6 +81,10 @@ export default function SpamDiscordPage(): ReactNode {
               </Translate>
             </li>
           </ul>
+            <Figure plain caption={translate({id: 'learn.spam-discord.fig', message: "Un compte envoie le même message en boucle. L’anti-spam supprime tout et sanctionne son auteur."})}>
+              <AntiSpamMockup />
+            </Figure>
+          </>
         ),
       },
       {

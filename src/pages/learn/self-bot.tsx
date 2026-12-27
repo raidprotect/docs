@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {SelfBotScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -136,6 +138,9 @@ export default function SelfBotPage(): ReactNode {
                 </tr>
               </tbody>
             </table>
+            <Figure caption={translate({id: 'learn.self-bot.fig', message: "Un bot officiel affiche un badge. Un self-bot ressemble à n’importe quel membre, jusqu’au moment où il spamme."})}>
+              <SelfBotScene />
+            </Figure>
           </>
         ),
       },

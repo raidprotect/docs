@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ExternalAppsScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -180,6 +182,9 @@ export default function ServerRaidablePage(): ReactNode {
                 </Translate>
               </li>
             </ul>
+            <Figure caption={translate({id: 'learn.server-raidable.fig', message: "Sans la permission, la réponse d’une application externe n’est visible que par celui qui l’utilise."})}>
+              <ExternalAppsScene />
+            </Figure>
           </>
         ),
       },

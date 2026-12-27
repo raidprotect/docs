@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {NukeScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -84,6 +86,9 @@ export default function DiscordNukePage(): ReactNode {
                 rapidité est ce qui rend le nuke si destructeur.
               </Translate>
             </p>
+            <Figure caption={translate({id: 'learn.discord-nuke.fig', message: "Un compte de l’équipe est piraté : tous les salons disparaissent en moins d’une minute."})}>
+              <NukeScene />
+            </Figure>
           </>
         ),
       },

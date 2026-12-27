@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {TokenScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -100,6 +102,9 @@ export default function TokenGrabberPage(): ReactNode {
                 et sans le moindre signe visible.
               </Translate>
             </p>
+            <Figure caption={translate({id: 'learn.token-grabber.fig', message: "Le scénario classique : un fichier à tester, et votre compte ne vous appartient plus."})}>
+              <TokenScene />
+            </Figure>
           </>
         ),
       },

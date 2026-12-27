@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -90,6 +92,9 @@ export default function DiscordRaidPage(): ReactNode {
                 quelques comptes à plusieurs centaines en quelques secondes.
               </Translate>
             </p>
+            <Figure plain caption={translate({id: 'learn.discord-raid.fig', message: "Une vague de comptes arrive en quelques secondes. Le mode anti-raid ferme les invitations et expulse les arrivants."})}>
+              <RaidModeMockup />
+            </Figure>
           </>
         ),
       },

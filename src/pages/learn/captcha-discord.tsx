@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {CaptchaWays} from '@site/src/components/learn/visuals/defence';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -88,6 +90,7 @@ export default function CaptchaDiscordPage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <ul>
             <li>
               <Translate id="learn.captcha-discord.s2.i1" description="li">
@@ -112,6 +115,10 @@ export default function CaptchaDiscordPage(): ReactNode {
               </Translate>
             </li>
           </ul>
+            <Figure caption={translate({id: 'learn.captcha-discord.fig', message: "Trois façons de vérifier un membre. Une seule donne son adresse IP à un site."})}>
+              <CaptchaWays />
+            </Figure>
+          </>
         ),
       },
       {
