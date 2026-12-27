@@ -9,7 +9,7 @@ keywords: ["backup", "restaurar servidor", "recuperar canal borrado", "canales e
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-¿Un raid, una cuenta del staff hackeada o un error de manipulación? Con la copia de seguridad de RaidProtect, dejas tu servidor de Discord como estaba, sin rehacerlo todo a mano.
+¿Un raid, una [cuenta del staff hackeada](/learn/hacked-account) o un error de manipulación? Con la copia de seguridad de RaidProtect, dejas tu servidor de Discord como estaba, sin rehacerlo todo a mano.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
 | Tu situación | Qué hacer |
 | --- | --- |
-| Un miembro lo ha roto todo, o se ha eliminado un canal por error | [Volver atrás](#undo): solo se deshacen los cambios elegidos. |
+| Un miembro [lo ha roto todo](/learn/discord-nuke), o se ha eliminado un canal por error | [Volver atrás](#undo): solo se deshacen los cambios elegidos. |
 | Todo el servidor está afectado | [Restaurar una copia de seguridad](#restore): el servidor recupera el estado de un día concreto. |
 | Preparas un cambio importante | [Crea una copia de seguridad](#create) antes de empezar. |
 
@@ -118,7 +118,7 @@ Al volver atrás se deshacen **500 cambios como máximo**. Si hay más, lanza un
 | Bots, invitaciones, hilos y reglas de AutoMod añadidos | |
 
 :::warning
-Un canal recreado vuelve **sin sus mensajes**. Un webhook recreado cambia de dirección: sustituye la antigua en todos los sitios donde la usabas.
+Un canal recreado vuelve **sin sus mensajes**. Un [webhook](/learn/discord-webhook) recreado cambia de dirección: sustituye la antigua en todos los sitios donde la usabas.
 :::
 
 <details>

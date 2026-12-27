@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord のヌークとは、権限の悪用によるサーバーの内部破壊です。チャンネルの削除や大量 BAN などが行われます。定義、レイドとの違い、予防策。",
+    "message": "Discord のヌークは、サーバーを内部から破壊します。チャンネルの削除や大量 BAN など。防ぎ方と、被害後にサーバーを復旧する方法を解説します。",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -3368,7 +3368,7 @@
     "message": "今日 {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette さんはソフトBAN され、メッセージが削除されました。"
+    "message": "lucas4821 さんはソフトBAN され、メッセージが削除されました。"
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "#honeypot にメッセージを送信"
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "大会の開始は ~~20時~~ **__21時__** です。ぜひ来てね！"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect はまだサーバーにいませんか？"
+  },
+  "inviteCard.text": {
+    "message": "無料で、すでに 40 万以上のサーバーで使われています。"
+  },
+  "notFound.snake.label": {
+    "message": "ミニゲーム：スパム退治のヘビ"
+  },
+  "notFound.snake.score": {
+    "message": "食べたスパム：{score}"
+  },
+  "notFound.snake.title": {
+    "message": "ページはありませんが、食べきれないスパムが残っています。"
+  },
+  "notFound.snake.again": {
+    "message": "もう一度"
+  },
+  "notFound.snake.play": {
+    "message": "プレイ"
+  },
+  "notFound.snake.keys": {
+    "message": "矢印キーで曲がります"
+  },
+  "notFound.snake.swipe": {
+    "message": "指をスワイプして曲がります"
+  },
+  "notFound.snake.best": {
+    "message": "ベスト：{best}"
+  },
+  "notFound.snake.sound": {
+    "message": "ゲームの音"
+  },
+  "learn.group.urgent": {
+    "message": "困ったことが起きた"
+  },
+  "learn.group.urgent.text": {
+    "message": "アカウント乗っ取り、レイド、スパム。まず何をすべきか、そして再発を防ぐ方法。"
+  },
+  "learn.group.protect": {
+    "message": "サーバーを守る"
+  },
+  "learn.group.protect.text": {
+    "message": "困る前に、一度やっておきたい設定。"
+  },
+  "learn.group.spot": {
+    "message": "罠を見抜く"
+  },
+  "learn.group.spot.text": {
+    "message": "詐欺、アカウントの乗っ取り、よくある思い込み。実際にはどんな姿をしているのか。"
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "乗っ取られた Discord アカウント"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "勝手に投稿する、メールアドレスが変わっている。アカウントを取り戻す方法と、サーバーのメンバーが被害に遭ったときの対応。"
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord のウェブフック"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "アカウントなしでチャンネルに投稿できる URL。なぜ漏れるのか、スパムを止めるにはどうするか。"
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord サーバーのセキュリティ強化"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "権限、ボット、認証、ログ。重要なものから順に、1 つずつ確認できる 10 の設定。"
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord の権限"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "管理者、ロールの管理、ウェブフックの管理。それぞれが実際に何を許すのか、誰に与えるべきか。"
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord の詐欺"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "偽の Nitro、カジノ、「ゲームを試して」、偽のサポート。どんな見た目で、どこに怪しさが出るのか。"
+  },
+  "learn.captcha-discord.fig": {
+    "message": "メンバーを確認する 3 つの方法。IP アドレスをサイトに渡すのは、そのうち 1 つだけです。"
+  },
+  "learn.discord-nuke.fig": {
+    "message": "運営メンバーのアカウントが乗っ取られ、1 分もかからずにすべてのチャンネルが消えます。"
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "ほぼ一瞬で、Discord には取り消しボタンもありません。[バックアップ](#recover)がなければ、チャンネル、ロール、権限は手作業でやり直すことになります。"
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "ヌークの後にサーバーを復旧する"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "破壊されたサーバーも、失われたとは限りません。[RaidProtect のバックアップ](/docs/features/backup)なら元に戻せます。削除されたチャンネルとロールを権限ごと作り直し、攻撃者が追加したものを取り除きます。"
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "削除された 3 つのチャンネルが、ワンクリックで権限ごと戻ります。"
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**攻撃の時点で RaidProtect がいなかった？ 今から追加しましょう。** Discord はすべての変更を、実行者つきで記録しています。RaidProtect はその記録を読み直し、直近 2 日前のサーバー（[Premium](/premium) なら 30 日前）の状態を再現します。"
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**まず攻撃者を止めます。** ロールを外すか BAN し、追加されたボットをキックしてください。そうしないと、復旧中に再び攻撃されるおそれがあります。"
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**`/backup` を開き**、「自動バックアップ」を選びます。デフォルトでは、復元できるのはサーバーのオーナーだけです。"
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**メンバーで絞り込みます。** そのアカウントが変更したものすべてにあらかじめチェックが入り、サーバーのそれ以外の部分は変わりません。"
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**プレビューを確認して**から実行します。それまでは何も変更されません。"
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**戻らないもの：**削除されたチャンネルのメッセージと、BAN されたメンバー（BAN を解除して、招待し直す必要があります）。"
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**急いでください。**攻撃から時間が経つほど、さかのぼれる範囲は狭くなります。今は何も起きていなくても、一度 `/backup` を開いておきましょう。自動バックアップが始まり、攻撃者が RaidProtect をキックしても残ります。"
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "はい、ほとんどは可能です。/backup コマンドで、RaidProtect はチャンネル、ロール、その権限を作り直します。攻撃の後に追加した場合でも、2 日前まで（Premium なら 30 日前まで）さかのぼれます。削除されたメッセージは失われ、BAN されたメンバーは BAN を解除する必要があります。"
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord の権限：危険なのはどれ？"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "管理者、ロールの管理、ウェブフックの管理。Discord の各権限が実際に何を許すのか、どれが危険か、誰に与えるべきかを解説します。"
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord の権限"
+  },
+  "learn.discord-permissions.title": {
+    "message": "リスクのある Discord の権限"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "権限が危険かどうかは、乗っ取られたアカウント 1 つでサーバーを破壊できるか、全メンバーを罠にかけられるかで決まります。特に注意が必要なのは、管理者、サーバー管理、ロールの管理、チャンネルの管理、ウェブフックの管理です。"
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "乗っ取られたアカウントにできること"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "権限を与える前に、自分に問いかけてください。明日このアカウントが[乗っ取られたら](/learn/hacked-account)どうなるか。"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "権限を選ぶと、悪意のある人の手に渡ったときに何ができるかが分かります。"
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "権限の一覧：危険度の高い順"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "権限"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "できること"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "与える相手"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "管理者"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "プライベートチャンネルも含め、例外なくすべて"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "オーナーと、あと 1、2 人"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "サーバー管理"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "サーバーの設定変更とボットの追加"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "管理者"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "ロールの管理"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "自分より下のロールの作成、編集、付与"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "管理者"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "チャンネルの管理"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "チャンネルの作成、編集、削除"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "管理者"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "ウェブフックの管理"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "外部から投稿できる[ウェブフック](/learn/discord-webhook)の作成"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "管理者"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "BAN、キック"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "メンバーをサーバーから外す"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "信頼できるモデレーター"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "@everyone をメンション"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "サーバー全体に通知を送る"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "お知らせを担当するチーム"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "メッセージの管理"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "他の人のメッセージを削除する"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "モデレーター"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "メンバーをタイムアウト"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "メンバーが書き込めないようにする（最長 28 日）"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "すべてのモデレーター"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "管理者が特別な理由"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "この権限は他のすべての権限を与え、**チャンネルの設定を無視します**。管理者ロールを持つメンバーには、アクセスを拒否していても、プライベートチャンネルが見えます。"
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "手軽だからと、多くのボットが求めてくる権限でもあります。ほとんどのボットには必要ありません。外してみて、ドキュメントに書かれた権限だけを残してください。"
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "運営チームには、RaidProtect の [Authentication Manager](/docs/features/authentication-manager) を使うと、このロールを常時付けておく必要がなくなります。必要なときに認証し、セッションが終わればロールは外されます。"
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "ロールの階層"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "サーバー設定でのロールの順番が、誰が誰に対して操作できるかを決めます。モデレーターやボットが処罰できるのは、最上位のロールが**自分より下**のメンバーだけです。自分より上のロールを付与することもできません。"
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**RaidProtect はリストの上のほうに置いてください。** そうしないと、一部のメンバーを処罰できません。"
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**飾りのロールは下に置き**、権限は一切付けません。"
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**チャンネルで 2 つのロールの設定が食い違うときは、許可が優先されます。** メンバーをブロックしたいなら、許可しているロールを外してください。"
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "権限を整理する"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**まず @everyone から始めます。** 全メンバーが持つ権限なので、管理やモデレーションに使うものは 1 つも残してはいけません。"
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**運営チームのロールを 1 つずつ開き**、毎週使わない権限を外します。"
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**ボットのロールを確認します。** 特に管理者権限を持つものを。"
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**結果を確認します。** RaidProtect の[監査](/docs/features/audit)が、リスクのある権限をチャンネルごとに知らせます。"
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord で最も危険な権限は何ですか？"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "管理者です。他のすべての権限を与え、チャンネルの制限も無視します。管理者のアカウントが 1 つ乗っ取られるだけで、サーバーは破壊されてしまいます。"
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "ボットに管理者権限を与えるべきですか？"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "ほとんどの場合、与えるべきではありません。乗っ取られたボットがすべてを削除するおそれがあります。使う機能が求める権限だけを与えてください。"
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "モデレーターがメンバーを処罰できないのはなぜですか？"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "そのメンバーの最上位のロールが、モデレーターのロールと同じか、それより上にあるからです。ロール一覧で、モデレーターのロールを上に移動してください。"
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone に残すべき権限は？"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "公開チャンネルの閲覧と書き込み、リアクション、ボイスでの発言です。管理、モデレーション、サーバー全体へのメンションに使えるものは残さないでください。"
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "最小権限の原則"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord サーバーのセキュリティ強化"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "盗まれた Discord のウェブフック"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Discord のヌークとは？"
+  },
+  "learn.discord-raid.fig": {
+    "message": "数秒で大量のアカウントが押し寄せます。アンチレイドモードが招待を閉じ、参加者をキックします。"
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "処罰を選ぶと、そのメンバーに何ができるかが分かります。"
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord の詐欺：見抜き方とメンバーの守り方"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "偽の Nitro、MrBeast のカジノ、「ゲームを試して」、偽のサポート、QR コード。よくある Discord の詐欺を画像つきで紹介し、見分け方を解説します。"
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord の詐欺"
+  },
+  "learn.discord-scams.title": {
+    "message": "よくある Discord の詐欺"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Discord の詐欺のほとんどは、あなたのアカウントを盗み、それを使って友達を罠にかけようとします。よく知る人の乗っ取られたアカウントから、プレゼント、急ぎの用件、頼みごとという形で届きます。"
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "無料の偽 Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "「Nitro をプレゼント」というメッセージと、急いで開くよう促すリンク。ページは Discord そっくりで、ログインを求めてきます。入力したパスワードは、そのまま詐欺師に渡ります。"
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "偽の Nitro ギフト。アドレスを 1 文字ずつ確認してください。詐欺はそこに表れます。"
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "本物のギフトは Discord の中で開き、再ログインを求められることはありません。"
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "画像で広がるカジノと暗号資産の詐欺"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "スクリーンショットが 4 枚、文章はほとんどなし。MrBeast のような有名人がカジノサイトでお金を配っているように見せかけます。「賞金」を引き出すには、先にお金を払う必要があります。お金は存在しません。"
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "今いちばん多い詐欺です。乗っ取られたアカウントが、すべてのチャンネルに画像を投稿します。"
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "この詐欺を狙い撃ちするのが [ScamLens](/docs/features/scam-images) で、RaidProtect を使うサーバーでは最初から有効です。最初の 1 か月だけで、[26 万枚の画像を削除しました](/blog/scamlens-1-month-recap)。"
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "「ゲームを試してくれない？」"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "友達や親切な知らない人が、開発中のゲームの感想を聞かせてほしいと頼んできます。ファイルには[トークングラバー](/learn/token-grabber)が入っていて、パスワードがなくてもアカウントを盗まれます。"
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "ファイルを開いても何も起きませんが、アカウントはすでに盗まれています。"
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "偽の Discord サポートと QR コード"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "通報された、もうすぐアカウントが削除される、認証が必須だ、などと知らされます。コードをスキャンする、パスワードを教える、「担当者」と話す、といった行動を求められます。"
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "名前とロゴは証拠になりません。誰でもコピーできます。"
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "よくある手口：「間違えてあなたのアカウントを通報してしまった。取り消すにはこの管理者に連絡して」。通報も管理者も存在しません。"
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "ほとんどの場合に役立つ心がけ"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**別の方法で確認します。** 友達からいつもと違うリンクが届いたら、クリックする前に電話や別の連絡手段で聞いてください。"
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**サイトのアドレスを最後まで読みます。** 特に、最初の「/」の直前までを。"
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**急かされたら疑います。** 本物のギフトも本物のサポートも、1 時間くらい待ってくれます。"
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**パスワード、SMS で届いたコード、バックアップコードは絶対に教えません。**"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "すでにクリックしてしまいましたか？ [乗っ取られた Discord アカウント](/learn/hacked-account)のページの手順に従ってください。"
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "サーバーを守る方法"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**詐欺画像を [ScamLens](/docs/features/scam-images) で除外します。** 設定は不要です。"
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**リンクを RaidProtect の[Automod](/docs/features/automod#links)で除外します。**"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**メンバー同士の DM を[DM の遮断](/docs/features/dm-lock)で閉じます。** 多くの詐欺は DM 経由で届きます。"
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**新しい参加者を[キャプチャ](/docs/features/captcha)で確認し**、自動化されたアカウントを止めます。"
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**メンバーに知らせます。** 長いルールより、例を 2 つ添えたお知らせのほうが効果的です。"
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Nitro のギフトが本物かどうか、どうすれば分かりますか？"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "本物のギフトは、Discord の中でそのまま表示され、受け取れます。パスワード、QR コード、クレジットカードを求めるページに誘導されたら、詐欺です。"
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "友達が詐欺のメッセージを送ってくるのはなぜですか？"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "友達のアカウントが乗っ取られているからです。詐欺師は、信頼してくれる連絡先全員にメッセージを送ります。Discord 以外の方法で友達に知らせてあげてください。"
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Discord で QR コードをスキャンしてしまいました。どうすればいいですか？"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "すぐにパスワードを変更してください。詐欺師の端末も含め、すべての端末がログアウトされます。そのあと、二段階認証を有効にしてください。"
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast は本当に Discord でプレゼントを配っていますか？"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "いいえ。知らない人や友達が投稿したスクリーンショットでも、カジノサイトでも配っていません。あの画像は合成です。"
+  },
+  "learn.discord-scams.rel1": {
+    "message": "乗っ取られた Discord アカウント：どうすれば？"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "トークングラバーとは？"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "詐欺画像と ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "メッセージやアカウントを Discord に通報する"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "盗まれた・スパムするウェブフック：どう対処する？"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "ウェブフックが Discord サーバーで詐欺を投稿している？ 削除の方法、漏洩元の見つけ方、再発の防ぎ方を解説します。"
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord のウェブフック"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord のウェブフック：スパムを止める"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "ウェブフックは、アカウントもボットも使わずに Discord のチャンネルへ投稿できる URL です。この URL を知っている人なら誰でも投稿できます。スパムを送ってきたら削除してください。その URL はすぐに使えなくなります。"
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "ウェブフックは何に使う？"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "外部のサービスとチャンネルをつなぎます。新しい動画、アップデート、ストアでの販売通知などです。サービスがウェブフックの URL にメッセージを送ると、Discord が好きな名前とアイコンで表示します。"
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**この URL はパスワードと同じです。** Discord は、誰が使っているかを確認しません。ただし、できるのは投稿だけで、メンバーにも他のメッセージにもアクセスできません。"
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "スパムするウェブフックを止める"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**サーバー設定を開き**、「連携サービス」、「ウェブフック」の順に進みます。"
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**投稿しているものを見つけます。** メッセージに表示される名前は、送信のたびに変えられるので当てにしないでください。チャンネルで判断します。"
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**削除します。** 名前やチャンネルを変えても意味がありません。URL は有効なままです。"
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**メッセージを削除し**、メンバーにクリックしないよう知らせます。"
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "ウェブフックを削除すれば、盗まれた URL は役に立たなくなります。"
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**BAN は効きません。** アカウントが存在しないからです。Discord の AutoMod も役に立ちません。ボットとウェブフックは対象外です。"
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "どこから漏れた？"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**URL が共有された：**スクリーンショット、メッセージ、GitHub で公開されたプロジェクトなど。"
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**連携先のサービスが乗っ取られた**、または設定が見える状態だった。"
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**運営メンバーのアカウントが乗っ取られ**、そのアカウントがウェブフックを作った。最も深刻なケースです。[他に何を変更したか](/learn/hacked-account)を確認してください。"
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "誰がウェブフックを作ったかは、サーバーのログで分かります。Discord の監査ログか、[RaidProtect](/docs/features/logs) のログを見てください。"
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "再発を防ぐ"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**「ウェブフックの管理」権限は管理者だけに与えます。** URL の閲覧と作成ができる権限です。[リスクのある権限](/learn/discord-permissions)のひとつです。"
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**サービスごとにウェブフックを作り**、分かりやすい名前を付けます。漏れても、削除するのは 1 つで済みます。"
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**使わなくなったものは削除します。** RaidProtect の[監査](/docs/features/audit)は、古いウェブフックを知らせます。"
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**ウェブフックの URL は、非公開チャンネルであっても、絶対に投稿しないでください。**"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "誰がウェブフックを使っているか分かりますか？"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "いいえ。Discord は、誰がメッセージを送ったかを表示しません。サーバーのログに残るのは、ウェブフックを作成、編集、削除した人だけです。"
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "盗まれたウェブフックで、サーバーを乗っ取られますか？"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "いいえ。そのチャンネルに投稿できるだけです。危険なのは、投稿される詐欺リンクです。メンバーが公式のお知らせだと信じてしまうからです。"
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "ウェブフックは @everyone をメンションできますか？"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "はい。盗まれたウェブフックが厄介なのは、そのためです。メッセージを片付ける前に、まずウェブフックを削除してください。"
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "ウェブフックの URL を変えるには？"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "新しいウェブフックを作り、連携先のサービスに新しい URL を設定してから、古いものを削除します。"
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "リスクのある Discord の権限"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "乗っ取られた Discord アカウント：どうすれば？"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Discord のスパムとは？"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord サーバーのセキュリティ強化"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Discord アカウントを乗っ取られたら：取り戻す方法"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Discord アカウントが乗っ取られた、勝手にメッセージを送っている？ メールアドレスを変えられていても取り戻す方法と、サーバーの守り方を解説します。"
+  },
+  "learn.hacked-account.term": {
+    "message": "乗っ取られた Discord アカウント"
+  },
+  "learn.hacked-account.title": {
+    "message": "Discord アカウントを乗っ取られたら"
+  },
+  "learn.hacked-account.definition": {
+    "message": "まだアカウントにアクセスできるなら、安全な端末からパスワードを変更してください。攻撃者もログアウトされます。メールアドレスを変えられていたら、以前のアドレスに届いた Discord のメールを開いてください。そのリンクで、48 時間以内なら変更を取り消せます。"
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "アカウントが乗っ取られたかどうかの見分け方"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "たいていは、本人より先に周りの人が気づきます。確実なサインは次のとおりです。"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**書いた覚えのないメッセージ。** カジノや暗号資産の画像が、数秒であちこちに投稿されることが多いです。"
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discord からのメール。** 自分で依頼していないメールアドレスやパスワードの変更を知らせるものです。"
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**ログイン中の端末に、知らないものがある。**"
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**知らないサーバーに入っている**、または身に覚えのない BAN を受けている。"
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "まだアカウントにアクセスできる場合"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "この順番で進めてください。できれば、いつも使っていたのとは別の端末で行ってください。マルウェアがまだ動いていると、新しいログイン情報まで盗まれるおそれがあります。"
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**パスワードを変更します。** ログイン中の接続はすべて切断され、攻撃者の接続も切れます。盗まれた[トークン](/learn/token-grabber)も使えなくなります。"
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**端末を確認します。** Discord の設定にある「デバイス」のページに、アカウントへの接続が一覧表示されます。見覚えのないものはログアウトしてください。"
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**二段階認証を有効にし**、バックアップコードは Discord 以外の場所に保管します。"
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**知らないアプリを削除します。** 設定の「認証済みのアプリ」のページで行います。"
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**メールアカウントのパスワードも変更します。** 同じパスワードだった場合は特に重要です。"
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**感染したパソコンを掃除します。** 怪しいファイルを削除し、ウイルススキャンを実行してください。"
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "「デバイス」のページに、アカウントにログインしている端末が表示されます。知らない端末があれば、それが攻撃者です。"
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "メールアドレスやパスワードを変更された場合"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "**以前のメールの受信箱**で、アドレスが変更されるたびに Discord が送るメッセージを探してください。迷惑メールフォルダも確認します。そこには、変更を取り消してアカウントを取り戻せるリンクがあります。"
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**このリンクの有効期間は 48 時間だけで**、Discord がもう一度送ることはできません。期限が切れていたら、Discord の乗っ取り被害用ページ [dis.gd/hackedaccount](https://dis.gd/hackedaccount) から申請してください。"
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord がアプリ内の DM で返信してくることはありません。お金やコードと引き換えに「アカウントを取り戻す」と持ちかける人は、別の詐欺師です。"
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "サーバーのメンバーが乗っ取られた場合"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "本人に落ち度はありませんが、取り戻すまでそのアカウントは危険です。目的は、本人を罰することなく被害を止めることです。"
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**[Jail](/docs/features/moderation#jail) でアクセスを断ちます。** アカウントにはチャンネルが見えなくなり、何も投稿できなくなります。本人はサーバーに残り、アカウントを取り戻したら `/unjail` でアクセスが戻ります。事前に [Jail ロール](/docs/features/sanctions#jail)の設定が必要です。**すでにあちこちでスパムされている場合は、**[ソフトBAN](/docs/features/moderation#softban)が適しています。最近のメッセージが消え、本人は招待で戻れます。"
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**運営チームのメンバーなら、まずロールを外します。** 権限を持つアカウントは、数秒で[サーバーをヌーク](/learn/discord-nuke)できてしまいます。"
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**何を変更されたかを、[ログ](/docs/features/logs)で確認します。** チャンネル、ロール、追加されたボット、[ウェブフック](/learn/discord-webhook)などです。"
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**本人に連絡します。** Discord 以外の方法で、このページを送ってください。"
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens が詐欺画像を見つけて削除し、メンバーがクリックする前に乗っ取られたアカウントを処罰します。"
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect が、その大部分を引き受けます。[ScamLens](/docs/features/scam-images) が詐欺画像を削除し、[スパム対策](/docs/features/anti-spam)が連続投稿を止め、[バックアップ](/docs/features/backup#undo-member)なら、乗っ取られたメンバーが変更したことをすべて元に戻せます。"
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "再発を防ぐには"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**DM で届いたファイルは開かないでください。** 友達からのものでも同じです。友達のアカウントが乗っ取られているのかもしれません。"
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**送られてきた QR コードはスキャンしないでください。** Discord の QR コードは、端末をあなたのアカウントに接続するためのものです。"
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord とメールで、別のパスワードを使います。**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**手口を知っておきます。** [よくある詐欺](/learn/discord-scams)を確認してください。"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "二段階認証を使っていたのに、アカウントを乗っ取られたのはなぜですか？"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "二段階認証が守るのはログインです。マルウェアは、すでにログイン済みのアカウントのトークンを盗み、スキャンされた QR コードは、あなたの代わりにログインを承認してしまいます。どちらの場合も、攻撃者はコードを求められません。"
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Discord アカウントが勝手にメッセージを送るのはなぜですか？"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "他の誰かがアカウントを使っているからです。たいていは、すべてのサーバーに詐欺を投稿するスクリプトです。すぐにパスワードを変更してください。アクセスを断てます。"
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "メールアドレスの変更を取り消せるのは、どのくらいの間ですか？"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 時間です。リンクは、変更の際に Discord が以前のアドレスに送ったメッセージに入っています。"
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "アカウントが乗っ取られたメンバーは BAN すべきですか？"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "いいえ、Jail のほうが適しています。アカウントは何も投稿できなくなり、本人が取り戻したらアクセスを返せます。すでに複数のチャンネルでスパムされている場合は、ソフトBAN で最近のメッセージも消せて、本人は戻ってこられます。"
+  },
+  "learn.hacked-account.rel1": {
+    "message": "よくある Discord の詐欺"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "トークングラバーとは？"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord サーバーのセキュリティ強化"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord の処罰を解説"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "自動化されたアカウントが罠のチャンネルに書き込み、すぐに処罰されます。"
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "偽の会話は一目で分かります。同じボットがすべて書いているからです。"
+  },
+  "learn.hub.search": {
+    "message": "記事を検索"
+  },
+  "learn.hub.search.none": {
+    "message": "一致する記事はありません。"
+  },
+  "learn.hub.search.site": {
+    "message": "「{query}」をサイト全体で検索"
+  },
+  "learn.least-privilege.fig": {
+    "message": "同じモデレーターのロールを、管理者権限つきと、必要な権限だけの場合で比べます。"
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord サーバーのセキュリティ強化：10 項目チェックリスト"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "権限、認証レベル、ボット、キャプチャ、ログ、バックアップ。Discord サーバーを守る 10 の設定を、1 つずつチェックできます。"
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord サーバーのセキュリティ強化"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord サーバーを守る 10 のポイント"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Discord サーバーを守るには、まず運営メンバーのアカウントから始めます。二段階認証を有効にし、管理者権限をごく少数に絞ります。次にサーバーの入口を整え、問題が起きたときに復旧できる備えをしましょう。"
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "チェックリスト"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "できたものからチェックしてください。進み具合は、この端末に保存されます。"
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "最初の 3 項目が、最悪の被害を防ぎます。10 分しかないなら、まずここから始めましょう。"
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "自分のアカウントで二段階認証を有効にする"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "サーバーを所有しているのは、あなたのアカウントです。もし[乗っ取られたら](/learn/hacked-account)、他の対策は意味を失います。"
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "運営チーム全員に必須にする"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "サーバーのオーナーは、モデレーションを行う全員に二段階認証を必須にできます。"
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "管理者権限をごく少数に絞る"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "2、3 アカウントで十分です。他の人には、[必要な権限だけ](/learn/least-privilege)を与えます。"
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "@everyone から機密性の高い権限を外す"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "全員へのメンション、メッセージの管理、ウェブフックの作成など。[リスクのある権限の一覧](/learn/discord-permissions)を確認してください。"
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "ボットを整理する"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "使っていないボットは外し、必要ないボットからは管理者権限を外します。"
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "認証レベルを「中」以上にする"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "数分前に作られたアカウントを防げます。他のメンバーの邪魔にはなりません。"
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "新しいメンバーを確認する"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[キャプチャ](/learn/captcha-discord)で、自動化されたアカウントがチャンネルを見る前に止められます。"
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "スパムと詐欺を除外する"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[スパム対策](/docs/features/anti-spam)と [ScamLens](/docs/features/scam-images) は、誰もオンラインにいないときも働きます。"
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "ログを有効にする"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "[ログ](/docs/features/logs)がないと、誰がチャンネルを削除したか、ロールを変更したかが分かりません。"
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "バックアップを取っておく"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "[バックアップ](/docs/features/backup)があれば、削除されたチャンネルやロールを数クリックで作り直せます。"
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "どの認証レベルにすればいい？"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord のこの設定は、参加してすぐに書き込めるのは誰かを決めます。サーバー設定の、他のセキュリティ設定と同じ場所にあります。"
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "レベル"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "書き込みに必要なこと"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "なし"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "なし"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "低"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "メールアドレスの認証"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "中"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "上に加えて、アカウント作成から 5 分以上経過していること"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "高"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "上に加えて、サーバーのメンバーになってから 10 分以上経過していること"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "最高"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "電話番号の認証"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**ほとんどのサーバーには「中」で十分です。** [レイド](/learn/discord-raid)のときは「高」に上げてください。「最高」は、電話番号を教えたくない本物のメンバーも締め出してしまいます。"
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "コマンド 1 つでサーバーを確認する"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect の[セキュリティ監査](/docs/features/audit)が、このリストの大部分を代わりに確認します。`/audit` と入力すると、100 点満点のスコア、問題点の一覧、そしてほとんどを修正するボタンが表示されます。"
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "監査がサーバーを点検し、ほとんどの問題をワンクリックで修正するよう提案します。"
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "攻撃されたらどうする？"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**数十のアカウントが一度に来た：**[レイド](/learn/discord-raid)です。招待を閉じてください。RaidProtect のアンチレイドモードなら自動で閉じます。"
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**チャンネルが消えている：**[ヌーク](/learn/discord-nuke)です。原因のアカウントのロールをすぐに外し、[サーバーを復旧](/learn/discord-nuke#recover)してください。攻撃の後に RaidProtect を追加しても可能です。"
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**メンバーが詐欺をあちこちに投稿している：**そのアカウントは[乗っ取られています](/learn/hacked-account)。Jail なら罰することなく止められ、ソフトBAN なら最近のメッセージも消せます。"
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Discord サーバーを守るには、何から始めればいい？"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "運営チームのアカウントからです。二段階認証を有効にし、必要のない人から管理者権限を外してください。破壊されたサーバーの多くは、権限が多すぎたアカウントが原因でした。"
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "小さなサーバーでも対策は必要ですか？"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "はい。ただし、そこまで多くは必要ありません。乗っ取られたアカウントは、サーバーの規模に関係なく、あちこちに詐欺を投稿します。友達同士のサーバーなら、チェックリストの最初の 5 項目で十分です。"
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Discord サーバーを守るのに、ボットは必要ですか？"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "権限、二段階認証、認証レベルは Discord で設定できます。ボットは、Discord にないものを補います。キャプチャ、詐欺画像の検出、詳細なログ、バックアップです。"
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "これらの設定は、どのくらいの頻度で見直すべきですか？"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "運営メンバーが替わったとき、ボットを追加したときに加えて、そうでなくても 2、3 か月ごとに。忘れられたロールは、最もよくある穴のひとつです。"
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "リスクのある Discord の権限"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "最小権限の原則"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "セキュリティ監査"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "乗っ取られた Discord アカウント：どうすれば？"
+  },
+  "learn.self-bot.fig": {
+    "message": "公式のボットにはバッジが付いています。セルフボットは、スパムを始めるまで普通のメンバーと見分けがつきません。"
+  },
+  "learn.server-raidable.fig": {
+    "message": "権限がないと、外部アプリの応答は、使った本人にしか見えません。"
+  },
+  "learn.spam-discord.fig": {
+    "message": "1 つのアカウントが同じメッセージを繰り返し送っています。スパム対策がすべて削除し、送信者を処罰します。"
+  },
+  "learn.token-grabber.fig": {
+    "message": "よくある流れ：試してほしいファイルを開いただけで、アカウントはあなたのものではなくなります。"
+  },
+  "learn.toc.title": {
+    "message": "このページの内容",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "お知らせ"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "雑談"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "質問"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "メディア"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "サーバー破壊済み"
+  },
+  "learn.visual.perm.admin": {
+    "message": "管理者"
+  },
+  "learn.visual.perm.roles": {
+    "message": "ロールの管理"
+  },
+  "learn.visual.perm.channels": {
+    "message": "チャンネルの管理"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "ウェブフックの管理"
+  },
+  "learn.visual.perm.ban": {
+    "message": "メンバーをBAN"
+  },
+  "learn.visual.nuke.log": {
+    "message": "サーバーログ"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "#{channel} を削除しました"
+  },
+  "learn.visual.token.1": {
+    "message": "ファイルを開きます。何も起きていないように見えます。"
+  },
+  "learn.visual.token.2": {
+    "message": "パソコンに保存されたあなたのトークンがコピーされます。"
+  },
+  "learn.visual.token.3": {
+    "message": "攻撃者は、パスワードなしであなたのアカウントを使います。"
+  },
+  "learn.visual.token.msg": {
+    "message": "やっほー！ ゲーム完成したから、試して感想聞かせてくれない？ 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "このサーバーに参加して、Nitro プレゼント！"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "名前の横に「APP」バッジ"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "サーバーの管理者が追加"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "権限は自分で選べる"
+  },
+  "learn.visual.apps.permission": {
+    "message": "外部のアプリを使う"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone ロール"
+  },
+  "learn.visual.apps.spam": {
+    "message": "このサーバーに参加して、Nitro プレゼント！"
+  },
+  "learn.visual.apps.public": {
+    "message": "チャンネルの全員にメッセージが見えます。"
+  },
+  "learn.visual.apps.private": {
+    "message": "コマンドを実行した本人にしかメッセージは見えません。"
+  },
+  "learn.visual.webhook.name": {
+    "message": "お知らせ"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "新しい動画を公開しました！"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "先着 100 名に Nitro プレゼント："
+  },
+  "learn.visual.webhook.active": {
+    "message": "#お知らせ チャンネルのウェブフック"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "削除しました。この URL は、誰にも使えなくなります。"
+  },
+  "learn.visual.webhook.delete": {
+    "message": "削除"
+  },
+  "learn.visual.fake.1": {
+    "message": "みんな、やっほー"
+  },
+  "learn.visual.fake.2": {
+    "message": "今夜、誰かゲームしない？"
+  },
+  "learn.visual.fake.3": {
+    "message": "あはは、それな"
+  },
+  "learn.visual.fake.bot": {
+    "message": "雰囲気ボット"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 件のメッセージ、書いたのは 1 人だけ。しかもボットです。"
+  },
+  "learn.visual.captcha.w1": {
+    "message": "メッセージの中"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "メンバーがコードを入力するか、ボタンをクリックします。"
+  },
+  "learn.visual.captcha.w2": {
+    "message": "外部サイト"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "ボタンを押すと、ブラウザーでページが開きます。"
+  },
+  "learn.visual.captcha.w3": {
+    "message": "アクティビティの中"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "チャレンジは、ゲームのように Discord の中で開きます。"
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "サイトに IP アドレスが見えます"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "IP アドレスは見えません"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "サーバーに残る"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "チャンネルを読める"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "チャンネルに書き込める"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "最近のメッセージが残る"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "招待があれば戻れる"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "警告"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "本人には何も変わりませんが、記録は履歴に残ります。"
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "タイムアウト"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "最長 28 日。リアクションもボイスでの発言もできなくなります。"
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "ミュート"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "ロールで書き込み権限を外します。期間は好きなだけ続けられます。"
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "案内用のチャンネルしか見えなくなります。乗っ取られたアカウントに便利で、あとからアクセスを戻せます。"
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "キック"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "サーバーを出ますが、メッセージは残ります。"
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "ソフトBAN"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "サーバーを出て、最近のメッセージが消えます。乗っ取られたアカウントがすでにあちこちでスパムした場合に向いています。"
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "BAN"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "BAN が続く限り戻れません。ここでは、最近のメッセージも削除されています。"
+  },
+  "learn.visual.role.admin": {
+    "message": "管理者"
+  },
+  "learn.visual.role.timeout": {
+    "message": "メンバーをタイムアウト"
+  },
+  "learn.visual.role.messages": {
+    "message": "メッセージの管理"
+  },
+  "learn.visual.role.kick": {
+    "message": "メンバーをキック"
+  },
+  "learn.visual.role.title": {
+    "message": "モデレーターのロール"
+  },
+  "learn.visual.role.before": {
+    "message": "乗っ取られたら、すべてのチャンネルとロールを削除されるおそれがあります。"
+  },
+  "learn.visual.role.after": {
+    "message": "乗っ取られても、チャンネルとロールには手が届きません。"
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "どこでも何でもできます。閉ざされたチャンネルでも同じです。チャンネルの設定では止められません。"
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "仲間に自分より下のロールを与えたり、運営チームのロールを外したりできます。"
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "チャンネルとそのメッセージを削除し、スパム用に新しく作れます。"
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "ウェブフックを作って外部から投稿できます。ロールを失ったあとでも使えます。"
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "自分のロールより下のメンバー全員を、最近のメッセージごとBANできます。"
+  },
+  "learn.visual.perm.everyone": {
+    "message": "@everyone をメンション"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "詐欺リンクを、サーバー全体への通知つきで送れます。"
+  },
+  "learn.visual.perm.title": {
+    "message": "乗っ取られたアカウントにできること："
+  },
+  "learn.visual.devices.title": {
+    "message": "デバイス"
+  },
+  "learn.visual.devices.current": {
+    "message": "リヨン、フランス · この端末"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "不明な都市 · 4 分前"
+  },
+  "learn.visual.devices.logout": {
+    "message": "すべての端末をログアウト"
+  },
+  "learn.visual.devices.done": {
+    "message": "不明な端末はログアウトされました。今すぐパスワードを変更してください。"
+  },
+  "learn.visual.scam.nitro": {
+    "message": "プレゼント！ Nitro 1 年分、あと 10 分間有効 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "アドレスが Discord に似せてあり、「i」の代わりに「l」が使われています。"
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "カウントダウンで、考える間もなくクリックさせようとします。"
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "友達はこんな書き方をしません。アカウントが乗っ取られている可能性が高いです。"
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "文字フィルターを避けるため、内容がすべて画像に入っています。"
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "有名人が、カジノや暗号資産のサイトでお金を「配って」います。"
+  },
+  "learn.visual.scam.game": {
+    "message": "ねえ、僕のゲーム試してくれない？ 公開前に感想がほしくて"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "DM で送られてくる、実行するプログラム。"
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Steam や itch.io のページはなく、ファイルか知らないサイトだけ。"
+  },
+  "learn.visual.scam.support": {
+    "message": "あなたのアカウントは通報され、24 時間以内に削除されます。本人確認のため、このコードをスキャンしてください。"
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord のスタッフが、メールでも DM でも、パスワードを聞くことはありません。"
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "この QR コードで、詐欺師があなたのアカウントにログインします。"
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "「Discord Support」という名前は、誰でも名乗れます。"
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total} 項目中 {done} 項目"
+  },
+  "learn.visual.report.msg": {
+    "message": "お前の家知ってるぞ、住所を晒してやる"
+  },
+  "learn.visual.report.title": {
+    "message": "メッセージを報告"
+  },
+  "learn.visual.report.text": {
+    "message": "違反の内容を選び、詳細を書いて、送信します。"
+  },
+  "learn.visual.report.reply": {
+    "message": "返信"
+  },
+  "learn.visual.report.copy": {
+    "message": "メッセージリンクをコピー"
+  },
+  "inviteCard.cta": {
+    "message": "ボットを追加"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "ボットの言語"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "現在の言語：**Discordの言語に従う**。すべてのサーバーとダッシュボードでのあなたへの応答に適用されます。"
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "ボットの言語を選択"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Discordの言語に従う"
   }
 }

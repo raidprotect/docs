@@ -8,7 +8,7 @@ keywords: ["küfür engel", "argo", "yasaklı kelime", "hakaret", "filtre", "kel
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Bir dolandırıcılık bağlantısı, bir hakaret ya da başka bir sunucuya davet her saatte paylaşılabilir, hiçbir moderatör yokken bile. RaidProtect'in **Automod**'u bu içerikleri kendi filtreleriyle ve **Discord AutoMod**'unun filtreleriyle, tek bir ekranda toplayarak kendiliğinden kaldırır. Her filtrenin, mesajın yazarına uygulanan kendi yaptırımı vardır.
+Bir [dolandırıcılık](/learn/discord-scams) bağlantısı, bir hakaret ya da başka bir sunucuya davet her saatte paylaşılabilir, hiçbir moderatör yokken bile. RaidProtect'in **Automod**'u bu içerikleri kendi filtreleriyle ve **Discord AutoMod**'unun filtreleriyle, tek bir ekranda toplayarak kendiliğinden kaldırır. Her filtrenin, mesajın yazarına uygulanan kendi yaptırımı vardır.
 
 <InBrief>
 

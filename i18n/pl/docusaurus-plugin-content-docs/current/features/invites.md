@@ -128,7 +128,7 @@ Użyj `/invites` i spójrz na „**Najlepsi twórcy**”: sekcja pokazuje 3 czł
 
 ### Jak utworzyć zaproszenie Discord, które nadaje rolę?
 
-W `/invites` kliknij „**Utwórz zaproszenie**”, wybierz role w „**Role nadawane po dołączeniu**”, a potem kliknij „**Utwórz**”. Role z wrażliwym uprawnieniem są odrzucane.
+W `/invites` kliknij „**Utwórz zaproszenie**”, wybierz role w „**Role nadawane po dołączeniu**”, a potem kliknij „**Utwórz**”. Role z [wrażliwym uprawnieniem](/learn/discord-permissions) są odrzucane.
 
 ### Jak usunąć niepotrzebne zaproszenia Discord?
 

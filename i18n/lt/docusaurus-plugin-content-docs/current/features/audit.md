@@ -47,7 +47,7 @@ Ataskaita padalyta į tris kategorijas, kurių kiekviena turi savo įvertinimą:
 |---|---|---|
 | **Serverio konfigūracija** | Patikros lygis, atviro turinio filtras, dviejų veiksnių autentifikavimas (2FA) moderavimui, numatytieji pranešimai, reidų įspėjimai | DM Lock (viešas serveris), botų skaičius |
 | **Rolės** | `@everyone` leidimai, savarankiškai gaunamos rolės, kvietimais suteikiamos rolės, administratoriaus rolės | Administratoriai botai |
-| **Kanalai** | Kanalų leidimai `@everyone`, pertekliniai kanalų leidimai | Komandos rolių kalbėjimo leidimai, seni webhooks |
+| **Kanalai** | Kanalų leidimai `@everyone`, pertekliniai kanalų leidimai | Komandos rolių kalbėjimo leidimai, seni [webhooks](/learn/discord-webhook) |
 
 Keli paaiškinimai apie šiuos patikrinimus:
 
@@ -108,7 +108,7 @@ Paleiskite RaidProtect komandą `/audit`. Ji patikrina serverio konfigūraciją,
 
 ### Kaip apsaugoti Discord serverį?
 
-Pradėkite nuo dalykų, kuriuos auditas tikrina: patikros lygis „**Vidutinis**“ ar aukštesnis, atviro turinio filtras, įjungtas visiems nariams, dviejų veiksnių autentifikavimas moderavimui ir jokių jautrių leidimų `@everyone`. Tada apsaugokite administratoriaus roles su [Authentication Manager](./authentication-manager.mdx).
+Pradėkite nuo [esminių nustatymų](/learn/secure-discord-server), kuriuos auditas tikrina iš dalies: patikros lygis „**Vidutinis**“ ar aukštesnis, atviro turinio filtras, įjungtas visiems nariams, dviejų veiksnių autentifikavimas moderavimui ir jokių jautrių leidimų `@everyone`. Tada apsaugokite administratoriaus roles su [Authentication Manager](./authentication-manager.mdx).
 
 ### Kokius leidimus Discord reikia atimti iš `@everyone`?
 

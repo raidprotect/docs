@@ -15,7 +15,7 @@ Discord-palvelimesi jäsen julkaisee yhtäkkiä väärän lahjajaon tai kasinoma
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Mihin sitä käytetään:** poistamaan huijauskuvat (kryptohuijaukset, väärät lahjajaot, väärät kasinomainokset), ennen kuin jäsen jää ansaan.
+- <BotIcon name="ScamLens" />**Mihin sitä käytetään:** poistamaan [huijauskuvat](/learn/discord-scams) (kryptohuijaukset, väärät lahjajaot, väärät kasinomainokset), ennen kuin jäsen jää ansaan.
 - <BotIcon name="Time" />**Oletuksena:** käytössä heti, kun RaidProtect saapuu palvelimellesi, ilman asetuksia.
 - <BotIcon name="Settings" />**Mistä sen asetukset löytyvät:** <SettingsPath to={['Suojaus', 'Automod', 'Kuvat']} />
 

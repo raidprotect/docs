@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect mówi we wszystkich językach Discorda. Wybierasz język, który Twoi członkowie widzą w publicznych wiadomościach bota, albo pozwalasz mu stosować język Twojego serwera.
 
 - **Wiadomości publiczne** (logi, captcha, zgłoszenia…): wyświetlają się w języku wybranym dla serwera.
-- **Wiadomości prywatne lub tymczasowe**: pozostają w języku osoby, która używa bota.
+- **Wiadomości prywatne lub tymczasowe**: wyświetlają się w języku osoby, która używa bota, i może go [wybrać sama](#me).
 
 ## <BotIcon name="Settings" />Zmień język bota {#change}
 
@@ -25,6 +25,14 @@ Zmiana jest natychmiastowa i pojawia się w logach serwera.
 ### Używanie języka serwera {#follow}
 
 Pierwsza opcja, „**Używaj języka serwera**”, przejmuje główny język ustawiony w ustawieniach Społeczności Discorda. Jest to ustawienie domyślne.
+
+## <BotIcon name="User" />Wybór języka odpowiedzi {#me}
+
+<Command name="/me" />
+
+Domyślnie RaidProtect odpowiada Ci w języku Twojej aplikacji Discord. Aby go zmienić, użyj `/me` i wybierz język z listy. Dotyczy to Twoich odpowiedzi na wszystkich serwerach i niczego nie zmienia dla pozostałych członków.
+
+Aby wrócić do ustawienia początkowego, wybierz „**Używaj języka Discorda**”.
 
 ## <BotIcon name="Language" />Dostępne języki {#supported}
 
@@ -45,4 +53,4 @@ W `/settings`, zakładka „**Ogólne**”, kliknij „**Edytuj**” obok „**J
 
 ### Dlaczego bot odpowiada mi w innym języku niż język serwera?
 
-Odpowiedzi prywatne lub tymczasowe wyświetlają się w języku osoby, która używa bota, a nie w języku serwera. Tylko wiadomości publiczne stosują język wybrany w `/settings`.
+Odpowiedzi prywatne lub tymczasowe wyświetlają się w języku osoby, która używa bota, a nie w języku serwera. Tylko wiadomości publiczne stosują język wybrany w `/settings`. Aby wybrać swój, użyj [`/me`](#me).

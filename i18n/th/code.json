@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Nuke Discord คือการทำลายเซิร์ฟเวอร์จากภายในโดยใช้สิทธิ์ในทางที่ผิด: ลบช่อง แบนจำนวนมาก ความหมาย ความต่างจากเรด และวิธีป้องกัน",
+    "message": "Nuke Discord ทำลายเซิร์ฟเวอร์จากภายใน: ลบช่อง แบนจำนวนมาก วิธีป้องกัน และวิธีกู้เซิร์ฟเวอร์กลับมาหลังเกิดเหตุ",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "บอทอย่าง Jalapeno แสดง “this server is raidable” ใช่หรือไม่ ข้อความนี้แค่บอกว่าอนุญาตให้ใช้แอปภายนอก หมายความว่าอย่างไรจริงๆ และปกป้องเซิร์ฟเวอร์ของคุณได้อย่างไร",
+    "message": "บอทแสดง “this server is raidable” ใช่หรือไม่ ข้อความนี้แค่บอกว่าอนุญาตให้ใช้แอปภายนอก จริงๆ แล้วหมายความว่าอย่างไร และควรตั้งค่าอะไร",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "วันนี้ เวลา {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette ถูก Softban และข้อความถูกลบแล้ว"
+    "message": "lucas4821 ถูก Softban และข้อความถูกลบแล้ว"
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "ส่งข้อความใน #honeypot"
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "การแข่งขันเริ่ม ~~20:00~~ **__21:00__** น. มาให้ได้นะ!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ยังไม่อยู่ในเซิร์ฟเวอร์ของคุณใช่ไหม"
+  },
+  "inviteCard.text": {
+    "message": "ใช้ฟรี และอยู่ในเซิร์ฟเวอร์มากกว่า 400,000 แห่งแล้ว"
+  },
+  "notFound.snake.label": {
+    "message": "มินิเกม: งูกินสแปม"
+  },
+  "notFound.snake.score": {
+    "message": "สแปมที่กินแล้ว: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "ไม่มีหน้านี้ แต่ยังมีสแปมให้กินอีกเพียบ"
+  },
+  "notFound.snake.again": {
+    "message": "เล่นอีกครั้ง"
+  },
+  "notFound.snake.play": {
+    "message": "เล่น"
+  },
+  "notFound.snake.keys": {
+    "message": "ใช้ปุ่มลูกศรบนคีย์บอร์ดเพื่อเลี้ยว"
+  },
+  "notFound.snake.swipe": {
+    "message": "ปัดนิ้วเพื่อเลี้ยว"
+  },
+  "notFound.snake.best": {
+    "message": "สถิติสูงสุด: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "เสียงในเกม"
+  },
+  "learn.group.urgent": {
+    "message": "คุณกำลังเจอปัญหา"
+  },
+  "learn.group.urgent.text": {
+    "message": "บัญชีถูกแฮ็ก เรด สแปม: ต้องทำอะไรทันที และจะป้องกันไม่ให้เกิดซ้ำได้อย่างไร"
+  },
+  "learn.group.protect": {
+    "message": "ปกป้องเซิร์ฟเวอร์ของคุณ"
+  },
+  "learn.group.protect.text": {
+    "message": "การตั้งค่าที่ทำครั้งเดียวจบ ก่อนที่คุณจะต้องใช้จริง"
+  },
+  "learn.group.spot": {
+    "message": "รู้ทันกับดัก"
+  },
+  "learn.group.spot.text": {
+    "message": "การหลอกลวง การขโมยบัญชี และความเชื่อผิดๆ: หน้าตาเป็นอย่างไร"
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "บัญชี Discord ถูกแฮ็ก"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "บัญชีที่โพสต์เอง อีเมลที่ถูกเปลี่ยน: ทวงบัญชีคืนได้อย่างไร และต้องทำอะไรเมื่อเป็นสมาชิกในเซิร์ฟเวอร์ของคุณ"
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "เว็บฮุค Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "ที่อยู่ที่ใช้โพสต์ในช่องได้โดยไม่ต้องมีบัญชี ทำไมจึงรั่วไหล และจะหยุดสแปมได้อย่างไร"
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "สิทธิ์ บอท การยืนยัน Logs: สิบข้อให้ติ๊กทีละข้อ เรียงจากสำคัญที่สุดไปจนถึงที่ช่วยให้สบายขึ้น"
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "สิทธิ์ใน Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "ผู้ดูแลระบบ จัดการบทบาท จัดการเว็บฮุค: แต่ละสิทธิ์ทำอะไรได้จริง และควรให้ใคร"
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "การหลอกลวงบน Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Nitro ปลอม คาสิโน “ช่วยลองเกมหน่อย” ซัพพอร์ตปลอม: หน้าตาเป็นอย่างไร และจุดที่ทำให้จับได้"
+  },
+  "learn.captcha-discord.fig": {
+    "message": "สามวิธียืนยันสมาชิก มีเพียงวิธีเดียวที่ไม่ส่งที่อยู่ IP ให้เว็บไซต์"
+  },
+  "learn.discord-nuke.fig": {
+    "message": "บัญชีของทีมงานถูกแฮ็ก: ช่องทั้งหมดหายไปในเวลาไม่ถึงหนึ่งนาที"
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "เกิดขึ้นแทบทันที และ Discord ไม่มีปุ่มให้ยกเลิก: ถ้าไม่มี[การสำรองข้อมูล](#recover) ช่อง บทบาท และสิทธิ์ต้องสร้างใหม่ด้วยมือ"
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "กู้เซิร์ฟเวอร์หลังโดน Nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "เซิร์ฟเวอร์ที่ถูกทำลายไม่ได้หายไปเสมอไป [การสำรองข้อมูลของ RaidProtect](/docs/features/backup) ย้อนกลับได้ โดยสร้างช่องและบทบาทที่ถูกลบกลับมาพร้อมสิทธิ์ และลบสิ่งที่ผู้โจมตีเพิ่มเข้ามา"
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "ช่องสามช่องถูกลบ คลิกครั้งเดียว ก็กลับมาพร้อมสิทธิ์ครบ"
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**ตอนถูกโจมตียังไม่มี RaidProtect ใช่ไหม เพิ่มเข้ามาตอนนี้ได้เลย** Discord เก็บร่องรอยของทุกการเปลี่ยนแปลงพร้อมชื่อผู้ทำ RaidProtect อ่านย้อนกลับและคืนเซิร์ฟเวอร์ไปเป็นเหมือน 2 วันก่อนหน้า หรือ 30 วันด้วย[Premium](/premium)"
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**หยุดผู้โจมตีก่อน** ถอดบทบาทของเขาหรือแบน และเตะบอทที่เขาเพิ่มเข้ามา ไม่เช่นนั้นเขาอาจทำซ้ำระหว่างที่คุณซ่อม"
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**เปิด `/backup`** แล้วเลือก “การสำรองอัตโนมัติ” โดยค่าเริ่มต้น มีแต่เจ้าของเซิร์ฟเวอร์เท่านั้นที่กู้คืนได้"
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**กรองตามสมาชิก**: ทุกอย่างที่บัญชีนั้นเปลี่ยนจะถูกติ๊กไว้ให้แล้ว ส่วนอื่นของเซิร์ฟเวอร์ไม่ถูกแตะต้อง"
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**ตรวจดูตัวอย่าง** แล้วค่อยยืนยัน ก่อนหน้านั้นจะไม่มีอะไรเปลี่ยน"
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**สิ่งที่กู้กลับมาไม่ได้:** ข้อความในช่องที่ถูกลบ และสมาชิกที่ถูกแบน ซึ่งต้องปลดแบนแล้วเชิญใหม่"
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**อย่ารอนานเกินไป**: ยิ่งผ่านการโจมตีมานาน ก็ยิ่งย้อนกลับได้น้อยลง และถ้าวันนี้ทุกอย่างยังปกติ ลองเปิด `/backup` สักครั้ง: การสำรองข้อมูลอัตโนมัติจะเริ่มทำงาน และคุณยังมีมันอยู่แม้ผู้โจมตีจะเตะ RaidProtect ออก"
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "ได้เป็นส่วนใหญ่ ด้วยคำสั่ง /backup RaidProtect จะสร้างช่อง บทบาท และสิทธิ์กลับมาให้ แม้คุณจะเพิ่มบอทหลังการโจมตี: ย้อนกลับได้ 2 วัน หรือ 30 วันด้วย Premium ส่วนข้อความที่ถูกลบจะหายไป และสมาชิกที่ถูกแบนต้องปลดแบน"
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "สิทธิ์ใน Discord: สิทธิ์ไหนอันตราย"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "ผู้ดูแลระบบ จัดการบทบาท จัดการเว็บฮุค: แต่ละสิทธิ์ใน Discord ทำอะไรได้จริง สิทธิ์ไหนเสี่ยง และควรให้ใคร"
+  },
+  "learn.discord-permissions.term": {
+    "message": "สิทธิ์ใน Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "สิทธิ์ใน Discord ที่มีความเสี่ยง"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "สิทธิ์หนึ่งจะอันตรายเมื่อบัญชีที่ถูกแฮ็กเพียงบัญชีเดียวก็ทำลายเซิร์ฟเวอร์หรือหลอกสมาชิกทุกคนได้ สิทธิ์ที่อ่อนไหวที่สุดคือ ผู้ดูแลระบบ จัดการเซิร์ฟเวอร์ จัดการบทบาท จัดการช่อง และจัดการเว็บฮุค"
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "บัญชีที่ถูกแฮ็กทำอะไรได้บ้าง"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "ก่อนให้สิทธิ์ใดๆ ถามตัวเองข้อเดียว: ถ้าบัญชีนี้ถูก[แฮ็ก](/learn/hacked-account)พรุ่งนี้ จะเกิดอะไรขึ้น"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "เลือกสิทธิ์เพื่อดูว่าคนที่ไม่หวังดีทำอะไรได้บ้าง"
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "สิทธิ์เรียงจากเสี่ยงที่สุดไปจนถึงที่พบบ่อยที่สุด"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "สิทธิ์"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "ทำอะไรได้"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "ควรให้ใคร"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "ทุกอย่าง ไม่มีข้อยกเว้น รวมถึงในช่องส่วนตัว"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "เจ้าของเซิร์ฟเวอร์และอีกหนึ่งหรือสองคน"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "จัดการเซิร์ฟเวอร์"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "เปลี่ยนการตั้งค่าเซิร์ฟเวอร์และเพิ่มบอท"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "จัดการบทบาท"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "สร้าง แก้ไข และมอบบทบาทที่อยู่ต่ำกว่าบทบาทของตน"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "จัดการช่อง"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "สร้าง แก้ไข และลบช่อง"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "จัดการเว็บฮุค"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "สร้าง[เว็บฮุค](/learn/discord-webhook) ซึ่งโพสต์จากภายนอกได้"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "แบน เตะ"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "พาสมาชิกออกจากเซิร์ฟเวอร์"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "ผู้ดูแลที่ไว้ใจได้"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "กล่าวถึง @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "ส่งการแจ้งเตือนถึงทั้งเซิร์ฟเวอร์"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "ทีมที่ประกาศข่าว"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "จัดการข้อความ"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "ลบข้อความของผู้อื่น"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "ผู้ดูแล"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Timeout สมาชิก"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "ห้ามสมาชิกพิมพ์ นานสุด 28 วัน"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "ผู้ดูแลทุกคน"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "ทำไมผู้ดูแลระบบจึงพิเศษ"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "สิทธิ์นี้ให้สิทธิ์อื่นทั้งหมด และ**ข้ามการตั้งค่าของช่อง** บทบาทผู้ดูแลระบบมองเห็นช่องส่วนตัวของคุณ แม้คุณจะปฏิเสธการเข้าถึงก็ตาม"
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "บอทจำนวนมากก็ขอสิทธิ์นี้เพราะสะดวก ส่วนใหญ่ไม่จำเป็นต้องใช้: ลองถอดออก แล้วเหลือไว้เฉพาะที่เอกสารของบอทระบุ"
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "สำหรับทีมงาน [Authentication Manager](/docs/features/authentication-manager) ของ RaidProtect ช่วยให้ไม่ต้องคงบทบาทนี้ไว้ตลอดเวลา: แต่ละคนยืนยันตัวตนเมื่อจำเป็น และบทบาทจะถูกถอดหลังจบเซสชัน"
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "ลำดับชั้นของบทบาท"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "ลำดับของบทบาทในการตั้งค่าเซิร์ฟเวอร์เป็นตัวกำหนดว่าใครทำอะไรกับใครได้ ผู้ดูแลหรือบอทจะลงโทษได้เฉพาะสมาชิกที่บทบาทสูงสุดอยู่**ต่ำกว่าของตน** และมอบบทบาทที่อยู่เหนือกว่าไม่ได้เช่นกัน"
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**วาง RaidProtect ไว้บนสุดของรายการ** ไม่เช่นนั้นจะลงโทษสมาชิกบางส่วนไม่ได้"
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**วางบทบาทตกแต่งไว้ล่างสุด** โดยไม่มีสิทธิ์ใดๆ"
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**เมื่อสองบทบาทขัดแย้งกันในช่อง การอนุญาตจะชนะ** หากต้องการบล็อกสมาชิก ให้ถอดบทบาทที่อนุญาตเขา"
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "จัดระเบียบสิทธิ์ของคุณ"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**เริ่มที่ @everyone** สมาชิกทุกคนมีสิทธิ์เหล่านี้: ต้องไม่มีสิทธิ์ใดที่ใช้จัดการหรือดูแลได้"
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**เปิดดูทุกบทบาทของทีมงาน** แล้วถอดสิทธิ์ที่ไม่ได้ใช้ทุกสัปดาห์"
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**ตรวจบทบาทของบอท** โดยเฉพาะตัวที่มีสิทธิ์ผู้ดูแลระบบ"
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**ตรวจผลลัพธ์** ด้วย[การตรวจสอบความปลอดภัย](/docs/features/audit)ของ RaidProtect: จะระบุสิทธิ์เสี่ยงให้ทีละช่อง"
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "สิทธิ์ไหนอันตรายที่สุดใน Discord"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "ผู้ดูแลระบบ สิทธิ์นี้ให้สิทธิ์อื่นทั้งหมดและข้ามข้อจำกัดของช่อง บัญชีผู้ดูแลระบบที่ถูกแฮ็กเพียงบัญชีเดียวก็ทำลายเซิร์ฟเวอร์ได้"
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "ควรให้สิทธิ์ผู้ดูแลระบบกับบอทไหม"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "เกือบไม่เคย บอทที่ถูกเจาะอาจลบได้ทุกอย่าง ให้เฉพาะสิทธิ์ที่ฟังก์ชันที่คุณใช้ต้องการ"
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "ทำไมผู้ดูแลจึงลงโทษสมาชิกคนหนึ่งไม่ได้"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "เพราะบทบาทสูงสุดของสมาชิกคนนั้นอยู่ระดับเดียวกับผู้ดูแล หรือสูงกว่า ให้เลื่อนบทบาทของผู้ดูแลขึ้นในรายการบทบาท"
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "ควรให้สิทธิ์อะไรกับ @everyone"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "อ่านและพิมพ์ในช่องสาธารณะ ตอบสนองด้วยอีโมจิ พูดในช่องเสียง ไม่มีสิทธิ์ใดที่ใช้จัดการ ดูแล หรือกล่าวถึงทั้งเซิร์ฟเวอร์"
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "หลักการให้สิทธิ์น้อยที่สุด"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "เว็บฮุค Discord ที่ถูกขโมย"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Nuke Discord คืออะไร"
+  },
+  "learn.discord-raid.fig": {
+    "message": "บัญชีทะลักเข้ามาเป็นระลอกในไม่กี่วินาที โหมดป้องกันเรดปิดคำเชิญและเตะผู้มาใหม่ออก"
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "เลือกบทลงโทษเพื่อดูว่าสมาชิกยังทำอะไรได้บ้าง"
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "การหลอกลวงบน Discord: รู้ทันและปกป้องสมาชิก"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Nitro ปลอม คาสิโน MrBeast “ช่วยลองเกมหน่อย” ซัพพอร์ตปลอม และ QR code: การหลอกลวงบน Discord ที่พบบ่อย พร้อมภาพ และวิธีสังเกต"
+  },
+  "learn.discord-scams.term": {
+    "message": "การหลอกลวงบน Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "การหลอกลวงบน Discord ที่พบบ่อยที่สุด"
+  },
+  "learn.discord-scams.definition": {
+    "message": "การหลอกลวงบน Discord ส่วนใหญ่มุ่งขโมยบัญชีของคุณ แล้วใช้บัญชีนั้นหลอกเพื่อนของคุณต่อ มักมาจากบัญชีที่ถูกแฮ็กของคนที่คุณรู้จัก พร้อมของขวัญ เรื่องด่วน หรือขอให้ช่วย"
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Nitro ฟรีปลอม"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "ข้อความเสนอ Nitro พร้อมลิงก์ให้เปิดเร็วๆ หน้าเว็บเลียนแบบ Discord และให้คุณล็อกอิน: รหัสผ่านของคุณส่งตรงไปถึงมิจฉาชีพ"
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "ของขวัญ Nitro ปลอม ลองอ่านที่อยู่ทีละตัวอักษร: ตรงนั้นแหละที่เห็นว่าเป็นการหลอก"
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "ของขวัญจริงเปิดใน Discord และไม่เคยให้คุณล็อกอินใหม่"
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "คาสิโนและคริปโต ผ่านรูปภาพ"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "ภาพหน้าจอสี่ภาพ แทบไม่มีข้อความ: คนดังอย่าง MrBeast แจกเงินบนเว็บไซต์คาสิโน แต่จะถอน “เงินที่ชนะ” ได้ ต้องจ่ายเงินก่อน เงินนั้นไม่มีอยู่จริง"
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "การหลอกลวงที่แพร่หลายที่สุดตอนนี้: รูปภาพที่บัญชีที่ถูกแฮ็กโพสต์ไปทุกช่อง"
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "การหลอกลวงนี้คือเป้าหมายของ [ScamLens](/docs/features/scam-images) ซึ่งเปิดใช้โดยค่าเริ่มต้นในเซิร์ฟเวอร์ที่ใช้ RaidProtect: [ลบรูปภาพไปแล้ว 260,000 รูป](/blog/scamlens-1-month-recap) ภายในเดือนแรกเดือนเดียว"
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“ช่วยลองเกมของฉันหน่อยได้ไหม”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "เพื่อน หรือคนแปลกหน้าที่เป็นมิตร ขอให้คุณช่วยแสดงความเห็นเกมที่กำลังพัฒนา ไฟล์นั้นมี[token grabber](/learn/token-grabber) ซึ่งขโมยบัญชีของคุณได้โดยไม่ต้องใช้รหัสผ่าน"
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "ไฟล์เปิดได้ ไม่มีอะไรเกิดขึ้น และบัญชีของคุณถูกขโมยไปแล้ว"
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "ซัพพอร์ต Discord ปลอมและ QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "มีคนแจ้งว่ามีการรายงาน บัญชีกำลังจะถูกลบ หรือต้องยืนยันตัวตน แล้วให้คุณสแกนโค้ด บอกรหัสผ่าน หรือคุยกับ “เจ้าหน้าที่”"
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "ชื่อและโลโก้พิสูจน์อะไรไม่ได้: ใครก็ลอกเลียนได้"
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "รูปแบบที่พบบ่อยมาก: “ฉันรายงานบัญชีคุณผิดพลาด ติดต่อแอดมินคนนี้เพื่อยกเลิก” ไม่มีทั้งการรายงานและแอดมิน"
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "วิธีรับมือที่ได้ผลเกือบทุกครั้ง"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**ตรวจสอบผ่านช่องทางอื่น** เพื่อนส่งลิงก์แปลกๆ มาให้ใช่ไหม โทรหาหรือทักไปที่อื่นก่อนกด"
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**อ่านที่อยู่เว็บไซต์ให้ครบ** โดยเฉพาะส่วนท้าย ก่อนเครื่องหมาย “/” ตัวแรก"
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**ระวังเรื่องที่ทำให้รีบ** ของขวัญจริงและซัพพอร์ตจริงรอได้หนึ่งชั่วโมง"
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**ห้ามบอก**รหัสผ่าน รหัสที่ได้ทาง SMS หรือรหัสสำรองกับใครเด็ดขาด"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "กดไปแล้วใช่ไหม ทำตามขั้นตอนในหน้า[บัญชี Discord ถูกแฮ็ก](/learn/hacked-account) ของเรา"
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "วิธีปกป้องเซิร์ฟเวอร์ของคุณ"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**กรองรูปภาพหลอกลวง** ด้วย [ScamLens](/docs/features/scam-images): ไม่ต้องตั้งค่าอะไร"
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**กรองลิงก์** ด้วย [Automod](/docs/features/automod#links) ของ RaidProtect"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**ปิดข้อความส่วนตัว**ระหว่างสมาชิกด้วย[การล็อก DM](/docs/features/dm-lock): การหลอกลวงจำนวนมากมาทางนี้"
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**ยืนยันผู้มาใหม่** ด้วย[Captcha](/docs/features/captcha) เพื่อหยุดบัญชีอัตโนมัติ"
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**เตือนสมาชิกของคุณ** ประกาศพร้อมตัวอย่างสองข้อดีกว่ากฎยาวๆ"
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "จะรู้ได้อย่างไรว่าของขวัญ Nitro เป็นของจริง"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "ของขวัญจริงแสดงและรับได้โดยตรงใน Discord หากมีคนพาคุณไปหน้าเว็บที่ขอรหัสผ่าน QR code หรือบัตรธนาคาร นั่นคือการหลอกลวง"
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "ทำไมเพื่อนของฉันจึงส่งการหลอกลวงมาให้"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "เพราะบัญชีของเขาถูกแฮ็ก มิจฉาชีพส่งข้อความถึงทุกคนในรายชื่อ ซึ่งไว้ใจเขา แจ้งเพื่อนของคุณผ่านช่องทางอื่นที่ไม่ใช่ Discord"
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "ฉันสแกน QR code บน Discord ไปแล้ว ต้องทำอย่างไร"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "เปลี่ยนรหัสผ่านทันที: จะทำให้ทุกอุปกรณ์ออกจากระบบ รวมถึงของมิจฉาชีพ จากนั้นเปิดการยืนยันตัวตนสองขั้นตอน"
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast แจกของรางวัลบน Discord จริงหรือไม่"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "ไม่ใช่ผ่านภาพหน้าจอที่คนแปลกหน้าหรือเพื่อนโพสต์ และไม่ใช่บนเว็บไซต์คาสิโน ภาพเหล่านั้นเป็นภาพตัดต่อ"
+  },
+  "learn.discord-scams.rel1": {
+    "message": "บัญชี Discord ถูกแฮ็ก: ต้องทำอย่างไร"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Token grabber คืออะไร"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "รูปภาพหลอกลวงและ ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "รายงานข้อความหรือบัญชีให้ Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "เว็บฮุค Discord ถูกขโมยหรือสแปม: ต้องทำอย่างไร"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "เว็บฮุคโพสต์การหลอกลวงในเซิร์ฟเวอร์ Discord ของคุณ ลบอย่างไร หาจุดรั่วไหลได้อย่างไร และป้องกันไม่ให้เกิดซ้ำ"
+  },
+  "learn.discord-webhook.term": {
+    "message": "เว็บฮุค Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "เว็บฮุค Discord: หยุดเมื่อมันสแปม"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "เว็บฮุคคือที่อยู่เว็บที่ใช้โพสต์ในช่อง Discord ได้โดยไม่ต้องมีบัญชีหรือบอท ใครมีที่อยู่นี้ก็โพสต์ได้ หากมันสแปม ให้ลบเว็บฮุค: ที่อยู่นั้นจะใช้ไม่ได้ทันที"
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "เว็บฮุคใช้ทำอะไร"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "เว็บฮุคเชื่อมบริการภายนอกกับช่อง: วิดีโอใหม่ การอัปเดต การขายในร้านค้า บริการส่งข้อความไปที่ที่อยู่ของเว็บฮุค แล้ว Discord แสดงด้วยชื่อและภาพที่คุณเลือก"
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**ที่อยู่นี้เปรียบเสมือนรหัสผ่าน** Discord ไม่ตรวจว่าใครเป็นคนใช้ แต่ที่อยู่นี้ใช้ได้แค่โพสต์ ไม่ให้สิทธิ์เข้าถึงสมาชิกหรือข้อความอื่น"
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "หยุดเว็บฮุคที่สแปม"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**เปิดการตั้งค่าเซิร์ฟเวอร์** แล้วไปที่ “การเชื่อมต่อ” และ “เว็บฮุค”"
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**หาตัวที่กำลังโพสต์** อย่าเชื่อชื่อที่แสดงบนข้อความ: เปลี่ยนได้ทุกครั้งที่ส่ง ให้ดูจากช่องแทน"
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**ลบเว็บฮุคนั้น** การเปลี่ยนชื่อหรือช่องไม่ช่วยอะไร ที่อยู่เดิมยังใช้ได้"
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**ลบข้อความ** และเตือนสมาชิกไม่ให้กดลิงก์"
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "เมื่อลบเว็บฮุคแล้ว ที่อยู่ที่ถูกขโมยก็ไม่มีประโยชน์อีก"
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**แบนไม่ได้ผล** เพราะไม่มีบัญชีอยู่เบื้องหลัง AutoMod ของ Discord ก็ช่วยไม่ได้เช่นกัน: ไม่ตรวจทั้งบอทและเว็บฮุค"
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "จุดรั่วไหลอยู่ที่ไหน"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**ที่อยู่ถูกแชร์ออกไป**: ผ่านภาพหน้าจอ ข้อความ หรือโปรเจกต์ที่เผยแพร่บน GitHub"
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**บริการที่เชื่อมไว้ถูกแฮ็ก** หรือการตั้งค่าของมันถูกมองเห็นได้"
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**บัญชีของทีมงานถูกแฮ็ก** และสร้างเว็บฮุคเอง เป็นกรณีร้ายแรงที่สุด: ตรวจดู[สิ่งอื่นที่เขาเปลี่ยน](/learn/hacked-account)"
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "หากต้องการรู้ว่าใครสร้างเว็บฮุค ดู Logs ของเซิร์ฟเวอร์: ของคุณเองใน Discord หรือของ [RaidProtect](/docs/features/logs)"
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "ป้องกันไม่ให้เกิดซ้ำ"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**จำกัดสิทธิ์ “จัดการเว็บฮุค”** ไว้ให้ผู้ดูแลระบบ: สิทธิ์นี้ดูที่อยู่และสร้างเว็บฮุคได้ เป็นหนึ่งใน[สิทธิ์ที่มีความเสี่ยง](/learn/discord-permissions)"
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**สร้างหนึ่งเว็บฮุคต่อหนึ่งบริการ** ตั้งชื่อให้ชัดเจน หากรั่วไหล คุณลบแค่ตัวเดียว"
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**ลบตัวที่ไม่ได้ใช้แล้ว** [การตรวจสอบความปลอดภัย](/docs/features/audit)ของ RaidProtect จะระบุเว็บฮุคเก่าให้"
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**ห้ามเผยแพร่ที่อยู่เว็บฮุค** แม้ในช่องส่วนตัว"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "รู้ได้ไหมว่าใครใช้เว็บฮุค"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "ไม่ได้ Discord ไม่แสดงว่าใครเป็นผู้ส่งข้อความ Logs ของเซิร์ฟเวอร์แสดงเพียงว่าใครสร้าง แก้ไข หรือลบเว็บฮุค"
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "เว็บฮุคที่ถูกขโมยแฮ็กเซิร์ฟเวอร์ของฉันได้ไหม"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "ไม่ได้ มันโพสต์ได้เฉพาะในช่องของมัน อันตรายมาจากลิงก์หลอกลวงที่มันโพสต์ เพราะสมาชิกคิดว่าเป็นประกาศทางการ"
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "เว็บฮุคกล่าวถึง @everyone ได้ไหม"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "ได้ และนี่คือสิ่งที่ทำให้เว็บฮุคที่ถูกขโมยน่ารำคาญนัก ลบมันก่อนเป็นอย่างแรก แล้วค่อยล้างข้อความ"
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "จะเปลี่ยนที่อยู่ของเว็บฮุคอย่างไร"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "สร้างตัวใหม่ ใส่ที่อยู่ใหม่ในบริการที่เชื่อมไว้ แล้วลบตัวเก่า"
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "สิทธิ์ใน Discord ที่มีความเสี่ยง"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "บัญชี Discord ถูกแฮ็ก: ต้องทำอย่างไร"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "สแปม Discord คืออะไร"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "บัญชี Discord ถูกแฮ็ก: ทำอย่างไรให้ได้คืน"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "บัญชี Discord ถูกแฮ็กหรือส่งข้อความเอง กู้คืนอย่างไร แม้อีเมลจะถูกเปลี่ยน และปกป้องเซิร์ฟเวอร์ของคุณ"
+  },
+  "learn.hacked-account.term": {
+    "message": "บัญชี Discord ถูกแฮ็ก"
+  },
+  "learn.hacked-account.title": {
+    "message": "บัญชี Discord ถูกแฮ็ก: ต้องทำอย่างไร"
+  },
+  "learn.hacked-account.definition": {
+    "message": "หากคุณยังเข้าบัญชีได้ ให้เปลี่ยนรหัสผ่านจากอุปกรณ์ที่ปลอดภัย: แฮ็กเกอร์จะถูกเตะออกไปด้วย หากอีเมลถูกเปลี่ยน ให้เปิดข้อความจาก Discord ที่ส่งไปยังที่อยู่เดิมของคุณ ลิงก์ในนั้นยกเลิกการเปลี่ยนแปลงได้ภายใน 48 ชั่วโมง"
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "รู้ได้อย่างไรว่าบัญชีถูกแฮ็ก"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "บ่อยครั้งคนอื่นเป็นฝ่ายสังเกตเห็นก่อนคุณ สัญญาณที่ชัดเจน:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**ข้อความที่คุณไม่ได้เขียน** มักเป็นรูปคาสิโนหรือคริปโตที่โพสต์ไปทั่วในไม่กี่วินาที"
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**อีเมลจาก Discord** แจ้งการเปลี่ยนที่อยู่หรือรหัสผ่านที่คุณไม่ได้ขอ"
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**อุปกรณ์ที่ไม่รู้จัก** ในรายการที่เข้าสู่ระบบ"
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**เซิร์ฟเวอร์ที่คุณไม่รู้จัก** หรือการแบนที่คุณไม่เข้าใจ"
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "คุณยังเข้าบัญชีได้อยู่"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "ทำตามลำดับนี้ ถ้าได้ควรทำจากอุปกรณ์อื่นที่ไม่ใช่เครื่องที่คุณใช้อยู่: หากมีโปรแกรมอันตรายยังทำงานอยู่ มันจะขโมยการเข้าถึงใหม่ของคุณด้วย"
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**เปลี่ยนรหัสผ่าน** ทุกการเข้าสู่ระบบที่ค้างอยู่จะถูกตัด รวมถึงของแฮ็กเกอร์ และ[โทเค็น](/learn/token-grabber)ที่ถูกขโมยใช้ไม่ได้อีก"
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**ตรวจอุปกรณ์ของคุณ** ในการตั้งค่า Discord หน้า “อุปกรณ์” แสดงรายการที่เข้าบัญชีของคุณ ให้ออกจากระบบทุกอุปกรณ์ที่คุณไม่รู้จัก"
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**เปิดการยืนยันตัวตนสองขั้นตอน** และเก็บรหัสสำรองไว้ที่อื่นที่ไม่ใช่ Discord"
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**ถอดแอปที่ไม่รู้จัก** ในหน้า “แอปที่ได้รับอนุญาต” ในการตั้งค่า"
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**เปลี่ยนรหัสผ่านอีเมลของคุณด้วย** โดยเฉพาะถ้าเป็นรหัสเดียวกัน"
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**ทำความสะอาดคอมพิวเตอร์ที่ติดมัลแวร์** ลบไฟล์ที่น่าสงสัยแล้วสแกนด้วยโปรแกรมแอนตี้ไวรัส"
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "หน้า “อุปกรณ์” แสดงว่าใครเข้าบัญชีของคุณอยู่ อุปกรณ์ที่ไม่รู้จักคือแฮ็กเกอร์"
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "แฮ็กเกอร์เปลี่ยนอีเมลหรือรหัสผ่านของคุณ"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "ค้นใน**กล่องอีเมลเดิม**ของคุณ หาข้อความที่ Discord ส่งทุกครั้งที่เปลี่ยนที่อยู่ รวมถึงในจดหมายขยะ ข้อความนั้นมีลิงก์ที่ยกเลิกการเปลี่ยนแปลงและคืนบัญชีให้คุณ"
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**ลิงก์นี้ใช้ได้เพียง 48 ชั่วโมง** และ Discord ส่งซ้ำให้ไม่ได้ หากหมดอายุแล้ว ให้ส่งคำร้องที่ [dis.gd/hackedaccount](https://dis.gd/hackedaccount) หน้าของ Discord สำหรับบัญชีที่ถูกแฮ็ก"
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord จะไม่ตอบคุณทางข้อความส่วนตัวในแอปเด็ดขาด ใครที่เสนอ “กู้บัญชีให้” โดยแลกกับเงินหรือรหัส คือมิจฉาชีพอีกราย"
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "สมาชิกในเซิร์ฟเวอร์ของคุณถูกแฮ็ก"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "เจ้าของบัญชีไม่ได้ทำผิด แต่บัญชีนั้นอันตรายตราบที่เขายังไม่ได้คืน เป้าหมายคือหยุดความเสียหายโดยไม่ลงโทษเขา"
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**ตัดการเข้าถึงด้วย [Jail](/docs/features/moderation#jail)** บัญชีจะไม่เห็นช่องของคุณและโพสต์อะไรในนั้นไม่ได้ เจ้าของยังอยู่ในเซิร์ฟเวอร์ และได้สิทธิ์คืนด้วย `/unjail` เมื่อกู้บัญชีได้แล้ว ต้องตั้งค่า[บทบาท Jail](/docs/features/sanctions#jail) ไว้ก่อน **สแปมไปทั่วแล้วหรือยัง** ใช้ [Softban](/docs/features/moderation#softban) ดีกว่า: ข้อความล่าสุดของเขาจะหาย และเขากลับมาได้ด้วยคำเชิญ"
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**หากเขาอยู่ในทีมงาน ให้ถอดบทบาทของเขาก่อน** บัญชีที่มีสิทธิ์สามารถ[ทำ Nuke เซิร์ฟเวอร์](/learn/discord-nuke)ได้ในไม่กี่วินาที"
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**ค้นหาสิ่งที่เขาเปลี่ยน** ใน [Logs](/docs/features/logs): ช่อง บทบาท บอทที่เพิ่ม และ[เว็บฮุค](/learn/discord-webhook)"
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**แจ้งเจ้าของบัญชี** ผ่านช่องทางอื่นที่ไม่ใช่ Discord และส่งหน้านี้ให้เขา"
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens ตรวจพบรูปภาพหลอกลวง ลบทิ้ง และลงโทษบัญชีที่ถูกแฮ็กก่อนที่สมาชิกของคุณจะกดลิงก์"
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect จัดการให้เป็นส่วนใหญ่: [ScamLens](/docs/features/scam-images) ลบรูปภาพหลอกลวง [ระบบป้องกันสแปม](/docs/features/anti-spam) หยุดข้อความที่โพสต์รัวๆ และ[การสำรองข้อมูล](/docs/features/backup#undo-member)ย้อนทุกอย่างที่สมาชิกที่ถูกแฮ็กเปลี่ยนไว้ได้"
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "ป้องกันไม่ให้เกิดซ้ำ"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**อย่าเปิดไฟล์ที่ได้รับทางข้อความส่วนตัว** แม้จากเพื่อน: อาจเป็นบัญชีของเพื่อนที่ถูกแฮ็ก"
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**อย่าสแกน QR code** ที่มีคนส่งมาให้: QR code ของ Discord ใช้เชื่อมอุปกรณ์เข้ากับบัญชีของคุณ"
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**ใช้รหัสผ่านที่ต่างกัน** สำหรับ Discord และกล่องอีเมลของคุณ"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**เรียนรู้ที่จะสังเกต**[การหลอกลวงที่พบบ่อยที่สุด](/learn/discord-scams)"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "ทำไมบัญชีของฉันถูกแฮ็กทั้งที่เปิดการยืนยันตัวตนสองขั้นตอนแล้ว"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "การยืนยันตัวตนสองขั้นตอนปกป้องขั้นตอนการเข้าสู่ระบบ แต่โปรแกรมอันตรายขโมยโทเค็นของบัญชีที่ล็อกอินอยู่แล้ว และ QR code ที่สแกนจะอนุมัติการเข้าสู่ระบบแทนคุณ ทั้งสองกรณีไม่มีการขอรหัสจากแฮ็กเกอร์"
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "ทำไมบัญชี Discord ของฉันส่งข้อความเอง"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "เพราะมีคนอื่นใช้บัญชีอยู่ โดยทั่วไปด้วยสคริปต์ที่โพสต์การหลอกลวงในทุกเซิร์ฟเวอร์ของคุณ เปลี่ยนรหัสผ่านทันที: จะตัดการเข้าถึงของเขา"
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "ฉันมีเวลานานเท่าไรในการยกเลิกการเปลี่ยนอีเมล"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 ชั่วโมง ลิงก์อยู่ในข้อความที่ Discord ส่งไปยังที่อยู่เดิมของคุณตอนที่มีการเปลี่ยน"
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "ควรแบนสมาชิกที่บัญชีถูกแฮ็กหรือไม่"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "ไม่ ใช้ Jail ดีกว่า: บัญชีโพสต์อะไรไม่ได้ และคุณคืนสิทธิ์ให้เจ้าของเมื่อเขากู้บัญชีได้ หากสแปมไปหลายช่องแล้ว Softban จะลบข้อความล่าสุดของเขาด้วยและให้เขากลับมาได้"
+  },
+  "learn.hacked-account.rel1": {
+    "message": "การหลอกลวงบน Discord ที่พบบ่อยที่สุด"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Token grabber คืออะไร"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "บทลงโทษของ Discord อธิบายแบบเข้าใจง่าย"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "บัญชีอัตโนมัติเขียนในช่องกับดัก: ถูกลงโทษทันที"
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "บทสนทนาปลอมดูก็รู้ในแวบเดียว: บอทตัวเดียวกันเขียนทั้งหมด"
+  },
+  "learn.hub.search": {
+    "message": "ค้นหาบทความ"
+  },
+  "learn.hub.search.none": {
+    "message": "ไม่พบบทความที่ตรงกัน"
+  },
+  "learn.hub.search.site": {
+    "message": "ค้นหา “{query}” ทั่วทั้งเว็บไซต์"
+  },
+  "learn.least-privilege.fig": {
+    "message": "บทบาทผู้ดูแลเดียวกัน ทั้งแบบมีสิทธิ์ผู้ดูแลระบบ และแบบมีเฉพาะสิทธิ์ที่ใช้จริง"
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "เพิ่มความปลอดภัยเซิร์ฟเวอร์ Discord: เช็กลิสต์ 10 ข้อ"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "สิทธิ์ ระดับการยืนยัน บอท Captcha Logs การสำรองข้อมูล: 10 การตั้งค่าที่ช่วยให้เซิร์ฟเวอร์ Discord ปลอดภัย ติ๊กทีละข้อ"
+  },
+  "learn.secure-discord-server.term": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "เพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord ใน 10 ข้อ"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "การเพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord ให้เริ่มที่บัญชีของทีมงาน: เปิดการยืนยันตัวตนสองขั้นตอนและจำกัดสิทธิ์ผู้ดูแลระบบไว้กับคนไม่กี่คน จากนั้นตั้งค่าทางเข้าเซิร์ฟเวอร์ แล้วเตรียมวิธีซ่อมแซมไว้เผื่อเกิดปัญหา"
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "เช็กลิสต์"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "ติ๊กไปทีละข้อ: ความคืบหน้าของคุณจะถูกบันทึกไว้ในอุปกรณ์นี้"
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "สามข้อแรกป้องกันความเสียหายที่หนักที่สุด หากมีเวลาแค่สิบนาที ให้เริ่มจากสามข้อนี้"
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "เปิดการยืนยันตัวตนสองขั้นตอนในบัญชีของคุณ"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "บัญชีของคุณคือเจ้าของเซิร์ฟเวอร์ หากบัญชีนั้นถูก[แฮ็ก](/learn/hacked-account) อย่างอื่นก็ปกป้องอะไรไม่ได้อีก"
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "บังคับใช้กับทั้งทีมงาน"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "เจ้าของเซิร์ฟเวอร์บังคับให้ทุกคนที่ดูแลเซิร์ฟเวอร์ใช้การยืนยันตัวตนสองขั้นตอนได้"
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "จำกัดสิทธิ์ผู้ดูแลระบบไว้กับคนไม่กี่คน"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "สองหรือสามบัญชีก็พอ คนอื่นได้รับ[เฉพาะสิ่งที่จำเป็น](/learn/least-privilege)"
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "ถอดสิทธิ์อ่อนไหวออกจาก @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "กล่าวถึงทุกคน จัดการข้อความ สร้างเว็บฮุค: [รายการสิทธิ์ที่มีความเสี่ยง](/learn/discord-permissions)"
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "จัดระเบียบบอท"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "เอาตัวที่ไม่ได้ใช้แล้วออก และถอดสิทธิ์ผู้ดูแลระบบจากตัวที่ไม่จำเป็นต้องมี"
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "เลือกระดับการยืนยันปานกลางขึ้นไป"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "กันบัญชีที่เพิ่งสร้างเมื่อไม่กี่นาทีก่อนออกไป โดยไม่รบกวนคนอื่น"
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "ยืนยันสมาชิกใหม่"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) หยุดบัญชีอัตโนมัติก่อนที่พวกมันจะเห็นช่องของคุณ"
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "กรองสแปมและการหลอกลวง"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[ระบบป้องกันสแปม](/docs/features/anti-spam)และ [ScamLens](/docs/features/scam-images) ทำงานแม้ไม่มีใครออนไลน์"
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "เปิด Logs"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "ถ้าไม่มี [Logs](/docs/features/logs) จะไม่มีทางรู้ว่าใครลบช่องหรือเปลี่ยนบทบาท"
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "เก็บการสำรองข้อมูลไว้"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "ด้วย[การสำรองข้อมูล](/docs/features/backup) ช่องหรือบทบาทที่ถูกลบจะสร้างกลับมาได้ในไม่กี่คลิก"
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "ควรเลือกระดับการยืนยันแบบไหน"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "การตั้งค่านี้ของ Discord กำหนดว่าใครพิมพ์ได้ตั้งแต่เข้ามา อยู่ในการตั้งค่าเซิร์ฟเวอร์ ร่วมกับการตั้งค่าความปลอดภัยอื่นๆ"
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "ระดับ"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "เงื่อนไขในการพิมพ์"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "ไม่มี"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "ไม่มีเงื่อนไข"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "ต่ำ"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "ที่อยู่อีเมลที่ยืนยันแล้ว"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "ปานกลาง"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "และบัญชีที่สร้างมานานกว่า 5 นาที"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "สูง"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "และเป็นสมาชิกของเซิร์ฟเวอร์มานานกว่า 10 นาที"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "สูงสุด"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "หมายเลขโทรศัพท์ที่ยืนยันแล้ว"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**ระดับปานกลางเหมาะกับเซิร์ฟเวอร์ส่วนใหญ่** เพิ่มเป็นระดับสูงในช่วงที่เจอ[เรด](/learn/discord-raid) ระดับสูงสุดจะกันสมาชิกตัวจริงออกไปด้วย ซึ่งไม่อยากให้เบอร์โทรศัพท์"
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "ตรวจเซิร์ฟเวอร์ของคุณด้วยคำสั่งเดียว"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[การตรวจสอบความปลอดภัย](/docs/features/audit)ของ RaidProtect ตรวจรายการนี้ให้คุณเป็นส่วนใหญ่ พิมพ์ `/audit` แล้วคุณจะได้คะแนนเต็ม 100 รายการช่องโหว่ และปุ่มที่แก้ไขให้ได้เกือบทั้งหมด"
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "การตรวจสอบจะไล่ดูเซิร์ฟเวอร์ของคุณ และเสนอแก้ช่องโหว่ส่วนใหญ่ให้ด้วยคลิกเดียว"
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "ถ้าถูกโจมตีต้องทำอย่างไร"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**บัญชีหลายสิบบัญชีเข้ามาพร้อมกัน:** นี่คือ[เรด](/learn/discord-raid) ปิดคำเชิญ โหมดป้องกันเรดของ RaidProtect ทำให้เองอัตโนมัติ"
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**ช่องหายไป:** นี่คือ [Nuke](/learn/discord-nuke) ถอดบทบาทของบัญชีที่เป็นต้นเหตุทันที แล้ว[กู้เซิร์ฟเวอร์ของคุณ](/learn/discord-nuke#recover): ทำได้แม้คุณเพิ่ม RaidProtect หลังการโจมตี"
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**สมาชิกโพสต์การหลอกลวงไปทั่ว:** บัญชีของเขาถูก[แฮ็ก](/learn/hacked-account) Jail หยุดเขาได้โดยไม่ลงโทษ และ Softban จะลบข้อความล่าสุดของเขาด้วย"
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "ควรเริ่มอะไรก่อนเพื่อเพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "เริ่มที่บัญชีของทีมงาน เปิดการยืนยันตัวตนสองขั้นตอน แล้วถอดสิทธิ์ผู้ดูแลระบบจากทุกคนที่ไม่จำเป็นต้องมี เซิร์ฟเวอร์ที่ถูกทำลายส่วนใหญ่ถูกโจมตีผ่านบัญชีที่มีสิทธิ์มากเกินไป"
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "เซิร์ฟเวอร์เล็กๆ ต้องเพิ่มความปลอดภัยไหม"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "ต้อง แต่ไม่ต้องมากเท่า บัญชีที่ถูกแฮ็กโพสต์การหลอกลวงไปทุกที่ ไม่ว่าเซิร์ฟเวอร์จะใหญ่แค่ไหน ห้าข้อแรกของเช็กลิสต์ก็เพียงพอสำหรับเซิร์ฟเวอร์ของกลุ่มเพื่อน"
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "ต้องใช้บอทเพื่อเพิ่มความปลอดภัยให้เซิร์ฟเวอร์ Discord หรือไม่"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "สิทธิ์ การยืนยันตัวตนสองขั้นตอน และระดับการยืนยันตั้งได้ใน Discord บอทเพิ่มสิ่งที่ Discord ไม่มี: Captcha การตรวจจับรูปภาพหลอกลวง Logs แบบละเอียด และการสำรองข้อมูล"
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "ควรทบทวนการตั้งค่าเหล่านี้บ่อยแค่ไหน"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "ทุกครั้งที่ทีมงานเปลี่ยนหรือเพิ่มบอท และนอกนั้นทุกสองถึงสามเดือน บทบาทที่ถูกลืมเป็นหนึ่งในช่องโหว่ที่พบบ่อยที่สุด"
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "สิทธิ์ใน Discord ที่มีความเสี่ยง"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "หลักการให้สิทธิ์น้อยที่สุด"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "การตรวจสอบความปลอดภัย"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "บัญชี Discord ถูกแฮ็ก: ต้องทำอย่างไร"
+  },
+  "learn.self-bot.fig": {
+    "message": "บอทอย่างเป็นทางการมีป้ายกำกับ ส่วน Self-bot ดูเหมือนสมาชิกทั่วไป จนกว่าจะเริ่มสแปม"
+  },
+  "learn.server-raidable.fig": {
+    "message": "หากไม่มีสิทธิ์นี้ คำตอบจากแอปภายนอกจะมองเห็นได้เฉพาะคนที่ใช้งานเท่านั้น"
+  },
+  "learn.spam-discord.fig": {
+    "message": "บัญชีหนึ่งส่งข้อความเดิมซ้ำๆ ระบบป้องกันสแปมลบทั้งหมดและลงโทษผู้ส่ง"
+  },
+  "learn.token-grabber.fig": {
+    "message": "สถานการณ์คลาสสิก: ไฟล์ให้ลอง และบัญชีของคุณก็ไม่ใช่ของคุณอีกต่อไป"
+  },
+  "learn.toc.title": {
+    "message": "ในหน้านี้",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "ประกาศ"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "ทั่วไป"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "ช่วยเหลือ"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "มีเดีย"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "เซิร์ฟเวอร์-พัง"
+  },
+  "learn.visual.perm.admin": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.visual.perm.roles": {
+    "message": "จัดการบทบาท"
+  },
+  "learn.visual.perm.channels": {
+    "message": "จัดการช่อง"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "จัดการเว็บฮุค"
+  },
+  "learn.visual.perm.ban": {
+    "message": "แบนสมาชิก"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Logs ของเซิร์ฟเวอร์"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "ลบ #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "คุณเปิดไฟล์ ดูเหมือนไม่มีอะไรเกิดขึ้น"
+  },
+  "learn.visual.token.2": {
+    "message": "ไฟล์คัดลอกโทเค็นของคุณที่เก็บไว้ในคอมพิวเตอร์"
+  },
+  "learn.visual.token.3": {
+    "message": "ผู้โจมตีใช้บัญชีของคุณ โดยไม่ต้องใช้รหัสผ่าน"
+  },
+  "learn.visual.token.msg": {
+    "message": "ไง! ทำเกมเสร็จแล้ว ช่วยลองเล่นแล้วบอกความเห็นหน่อยได้ไหม 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "เข้ามาเซิร์ฟเวอร์นี้สิ แจก Nitro ฟรี!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "ป้าย “APP” ข้างชื่อ"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "แอดมินเซิร์ฟเวอร์เป็นคนเพิ่ม"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "สิทธิ์ที่คุณเป็นคนเลือก"
+  },
+  "learn.visual.apps.permission": {
+    "message": "ใช้แอปภายนอก"
+  },
+  "learn.visual.apps.role": {
+    "message": "บทบาท @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "เข้ามาเซิร์ฟเวอร์นี้สิ แจก Nitro ฟรี!"
+  },
+  "learn.visual.apps.public": {
+    "message": "ทุกคนในช่องเห็นข้อความนี้"
+  },
+  "learn.visual.apps.private": {
+    "message": "เฉพาะคนที่สั่งคำสั่งเท่านั้นที่เห็นข้อความนี้"
+  },
+  "learn.visual.webhook.name": {
+    "message": "ประกาศ"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "วิดีโอใหม่ออกแล้ว!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "แจก Nitro ฟรีให้ 100 คนแรก:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "เว็บฮุคของช่อง #ประกาศ"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "ลบแล้ว: ที่อยู่ใช้ไม่ได้อีก สำหรับทุกคน"
+  },
+  "learn.visual.webhook.delete": {
+    "message": "ลบ"
+  },
+  "learn.visual.fake.1": {
+    "message": "สวัสดีทุกคน"
+  },
+  "learn.visual.fake.2": {
+    "message": "คืนนี้มีใครเล่นเกมไหม"
+  },
+  "learn.visual.fake.3": {
+    "message": "555 จริงมาก"
+  },
+  "learn.visual.fake.bot": {
+    "message": "บอทสร้างบรรยากาศ"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 ข้อความ ผู้เขียนคนเดียว และเป็นบอท"
+  },
+  "learn.visual.captcha.w1": {
+    "message": "ในข้อความ"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "สมาชิกพิมพ์รหัสตามหรือกดปุ่ม"
+  },
+  "learn.visual.captcha.w2": {
+    "message": "บนเว็บไซต์ภายนอก"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "ปุ่มเปิดหน้าเว็บในเบราว์เซอร์ของเขา"
+  },
+  "learn.visual.captcha.w3": {
+    "message": "ใน Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "การทดสอบเปิดใน Discord เหมือนเกม"
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "เว็บไซต์เห็นที่อยู่ IP ของเขา"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "ที่อยู่ IP ของเขายังถูกซ่อนไว้"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "ยังอยู่ในเซิร์ฟเวอร์"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "อ่านช่องได้"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "พิมพ์ในช่องได้"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "ข้อความล่าสุดยังอยู่"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "กลับมาด้วยคำเชิญได้"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "คำเตือน"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "ไม่มีอะไรเปลี่ยนสำหรับเขา แต่ร่องรอยยังอยู่ในประวัติ"
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "นานสุด 28 วัน เขาตอบสนองด้วยอีโมจิหรือพูดในช่องเสียงไม่ได้เช่นกัน"
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "บทบาทหนึ่งถอนสิทธิ์พิมพ์ของเขา นานเท่าที่คุณต้องการ"
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "เขาเห็นเพียงช่องข้อมูลช่องเดียว มีประโยชน์กับบัญชีที่ถูกแฮ็ก: คืนสิทธิ์ให้ภายหลัง"
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "เตะ"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "เขาออกไป แต่ข้อความของเขายังอยู่"
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "เขาออกไปและข้อความล่าสุดหายไป เหมาะกว่าเมื่อบัญชีที่ถูกแฮ็กสแปมไปทั่วแล้ว"
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "แบน"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "เขาไม่กลับมาตราบที่ยังถูกแบน ที่นี่ข้อความล่าสุดของเขาก็ถูกลบด้วย"
+  },
+  "learn.visual.role.admin": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Timeout สมาชิก"
+  },
+  "learn.visual.role.messages": {
+    "message": "จัดการข้อความ"
+  },
+  "learn.visual.role.kick": {
+    "message": "เตะสมาชิก"
+  },
+  "learn.visual.role.title": {
+    "message": "บทบาทผู้ดูแล"
+  },
+  "learn.visual.role.before": {
+    "message": "บัญชีถูกแฮ็ก: ลบได้ทุกช่องและทุกบทบาท"
+  },
+  "learn.visual.role.after": {
+    "message": "บัญชีถูกแฮ็ก: ช่องและบทบาทอยู่นอกเอื้อมมือเขา"
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "ทำได้ทุกอย่าง ทุกที่ แม้ในช่องที่ปิดไม่ให้เขาเข้า ไม่มีการตั้งค่าช่องใดหยุดเขาได้"
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "มอบบทบาทที่อยู่ต่ำกว่าให้พวก หรือถอดบทบาทของทีมงานคุณ"
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "ลบช่องพร้อมข้อความ แล้วสร้างช่องอื่นขึ้นมาสแปม"
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "สร้างเว็บฮุคและโพสต์จากภายนอก แม้บทบาทจะถูกถอดไปแล้ว"
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "แบนสมาชิกทุกคนที่อยู่ต่ำกว่าบทบาทของเขา พร้อมข้อความล่าสุดของพวกเขา"
+  },
+  "learn.visual.perm.everyone": {
+    "message": "กล่าวถึง @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "ส่งลิงก์หลอกลวงพร้อมแจ้งเตือนทั้งเซิร์ฟเวอร์"
+  },
+  "learn.visual.perm.title": {
+    "message": "บัญชีที่ถูกแฮ็กทำได้:"
+  },
+  "learn.visual.devices.title": {
+    "message": "อุปกรณ์"
+  },
+  "learn.visual.devices.current": {
+    "message": "เชียงใหม่ ประเทศไทย · อุปกรณ์นี้"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "ไม่ทราบเมือง · 4 นาทีที่แล้ว"
+  },
+  "learn.visual.devices.logout": {
+    "message": "ออกจากระบบทุกอุปกรณ์"
+  },
+  "learn.visual.devices.done": {
+    "message": "อุปกรณ์ที่ไม่รู้จักออกจากระบบแล้ว เปลี่ยนรหัสผ่านของคุณตอนนี้"
+  },
+  "learn.visual.scam.nitro": {
+    "message": "ของขวัญ! Nitro ฟรี 1 ปี ใช้ได้อีก 10 นาที 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "ที่อยู่เลียนแบบ Discord โดยใช้ “l” แทน “i”"
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "การนับถอยหลังกดดันให้คุณกดโดยไม่คิด"
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "เพื่อนที่ไม่เคยเขียนแบบนี้: บัญชีน่าจะถูกแฮ็ก"
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "ทุกอย่างอยู่ในรูปภาพ เพื่อหลบตัวกรองข้อความ"
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "คนดัง “แจก” เงินบนเว็บไซต์คาสิโนหรือคริปโต"
+  },
+  "learn.visual.scam.game": {
+    "message": "เฮ้ ช่วยลองเกมของฉันหน่อยได้ไหม ต้องการความเห็นก่อนปล่อย"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "โปรแกรมให้เปิดรัน ส่งมาทางข้อความส่วนตัว"
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "ไม่มีหน้า Steam หรือ itch.io มีแค่ไฟล์หรือเว็บไซต์ที่ไม่รู้จัก"
+  },
+  "learn.visual.scam.support": {
+    "message": "บัญชีของคุณถูกรายงานและจะถูกลบใน 24 ชม. สแกนโค้ดนี้เพื่อพิสูจน์ตัวตน"
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "ทีมงาน Discord ไม่เคยขอรหัสผ่านของคุณ ไม่ว่าทางอีเมลหรือข้อความส่วนตัว"
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "QR code นี้เชื่อมมิจฉาชีพเข้ากับบัญชีของคุณ"
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "ใครก็ตั้งชื่อตัวเองว่า “Discord Support” ได้"
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} จาก {total} ข้อ"
+  },
+  "learn.visual.report.msg": {
+    "message": "รู้นะว่าอยู่ที่ไหน จะเอาที่อยู่ไปโพสต์"
+  },
+  "learn.visual.report.title": {
+    "message": "รายงานข้อความ"
+  },
+  "learn.visual.report.text": {
+    "message": "เลือกการละเมิด ระบุรายละเอียด แล้วส่ง"
+  },
+  "learn.visual.report.reply": {
+    "message": "ตอบกลับ"
+  },
+  "learn.visual.report.copy": {
+    "message": "คัดลอกลิงก์ข้อความ"
+  },
+  "inviteCard.cta": {
+    "message": "เพิ่มบอท"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "ภาษาของบอท"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "ภาษาปัจจุบัน: **ใช้ตามภาษาของ Discord** ใช้กับการตอบกลับถึงคุณในทุกเซิร์ฟเวอร์และบนแดชบอร์ด"
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "เลือกภาษาของบอท"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "ใช้ตามภาษาของ Discord"
   }
 }

@@ -64,7 +64,7 @@ Du skal have tilladelsen **Opret invitation** i den valgte kanal, og det skal Ra
 Når invitationen er oprettet, opsummerer RaidProtect dens indstillinger: kanal, udløb, anvendelser, roller og brugerliste.
 
 :::warning Afviste roller
-En invitation giver aldrig en rolle med en følsom tilladelse (administrator, administration, moderering osv.), heller ikke når det er ejeren, der opretter den: [sikkerhedsauditten](./audit.md) ville straks advare om en sådan invitation. Editoren afviser rollen og nævner de tilladelser, der er årsagen.
+En invitation giver aldrig en rolle med en [følsom tilladelse](/learn/discord-permissions) (administrator, administration, moderering osv.), heller ikke når det er ejeren, der opretter den: [sikkerhedsauditten](./audit.md) ville straks advare om en sådan invitation. Editoren afviser rollen og nævner de tilladelser, der er årsagen.
 :::
 
 ## <BotIcon name="Filter" />Automatisk grænse <span className="badge-premium">Premium</span> {#auto-limit}

@@ -64,7 +64,7 @@ Szükséged van a **Meghívó létrehozása** jogosultságra a kiválasztott csa
 A meghívó létrehozása után a RaidProtect összefoglalja a beállításait: csatorna, lejárat, felhasználások, szerepkörök és felhasználói lista.
 
 :::warning Elutasított szerepkörök
-A meghívó sosem ad érzékeny jogosultsággal (adminisztrátori, kezelési, moderációs…) rendelkező szerepkört, még akkor sem, ha a tulajdonos hozza létre: a [biztonsági audit](./audit.md) azonnal jelezné az ilyen meghívót. A szerkesztő elutasítja a szerepkört, és megnevezi az érintett jogosultságokat.
+A meghívó sosem ad [érzékeny jogosultsággal](/learn/discord-permissions) (adminisztrátori, kezelési, moderációs…) rendelkező szerepkört, még akkor sem, ha a tulajdonos hozza létre: a [biztonsági audit](./audit.md) azonnal jelezné az ilyen meghívót. A szerkesztő elutasítja a szerepkört, és megnevezi az érintett jogosultságokat.
 :::
 
 ## <BotIcon name="Filter" />Automatikus korlát <span className="badge-premium">Premium</span> {#auto-limit}

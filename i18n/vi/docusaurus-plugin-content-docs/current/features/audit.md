@@ -47,7 +47,7 @@ Các mục kiểm tra **mang tính tham khảo** có trong báo cáo nhưng khô
 |---|---|---|
 | **Cấu hình máy chủ** | Mức độ xác minh, bộ lọc nội dung phản cảm, xác thực hai yếu tố (2FA) cho kiểm duyệt, thông báo mặc định, cảnh báo raid | DM Lock (máy chủ công khai), số lượng bot |
 | **Vai trò** | Quyền của `@everyone`, vai trò tự nhận, vai trò được cấp qua lời mời, vai trò quản trị viên | Bot quản trị viên |
-| **Kênh** | Quyền kênh của `@everyone`, quyền kênh dư thừa | Quyền biểu đạt của vai trò đội ngũ, webhook cũ |
+| **Kênh** | Quyền kênh của `@everyone`, quyền kênh dư thừa | Quyền biểu đạt của vai trò đội ngũ, [webhook](/learn/discord-webhook) cũ |
 
 Một vài chi tiết về các mục kiểm tra này:
 
@@ -108,7 +108,7 @@ Chạy lệnh `/audit` của RaidProtect. Lệnh kiểm tra cấu hình máy ch�
 
 ### Làm sao bảo mật máy chủ Discord?
 
-Hãy bắt đầu với các điểm mà kiểm tra bảo mật xem xét: mức độ xác minh “**Trung bình**” trở lên, bộ lọc nội dung phản cảm bật cho mọi thành viên, xác thực hai yếu tố bắt buộc với kiểm duyệt và không có quyền nhạy cảm nào ở `@everyone`. Sau đó hãy bảo vệ các vai trò quản trị viên bằng [Authentication Manager](./authentication-manager.mdx).
+Hãy bắt đầu với [các thiết lập thiết yếu](/learn/secure-discord-server), mà kiểm tra bảo mật xem xét một phần: mức độ xác minh “**Trung bình**” trở lên, bộ lọc nội dung phản cảm bật cho mọi thành viên, xác thực hai yếu tố bắt buộc với kiểm duyệt và không có quyền nhạy cảm nào ở `@everyone`. Sau đó hãy bảo vệ các vai trò quản trị viên bằng [Authentication Manager](./authentication-manager.mdx).
 
 ### Nên gỡ những quyền nào của `@everyone` trên Discord?
 

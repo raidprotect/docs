@@ -64,7 +64,7 @@ Necesitas el permiso **Crear invitación** en el canal elegido, y RaidProtect ta
 Una vez creada la invitación, RaidProtect resume sus ajustes: canal, caducidad, usos, roles y lista de usuarios.
 
 :::warning Roles rechazados
-Una invitación nunca da un rol con un permiso sensible (administrador, gestión, moderación…), aunque sea el propietario quien la crea: la [auditoría de seguridad](./audit.md) señalaría de inmediato una invitación así. El editor rechaza el rol y nombra los permisos en cuestión.
+Una invitación nunca da un rol con un [permiso sensible](/learn/discord-permissions) (administrador, gestión, moderación…), aunque sea el propietario quien la crea: la [auditoría de seguridad](./audit.md) señalaría de inmediato una invitación así. El editor rechaza el rol y nombra los permisos en cuestión.
 :::
 
 ## <BotIcon name="Filter" />Límite automático <span className="badge-premium">Premium</span> {#auto-limit}

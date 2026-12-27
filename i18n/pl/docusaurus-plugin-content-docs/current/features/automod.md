@@ -8,7 +8,7 @@ keywords: ["wyzwiska", "przekleństwa", "zakazane słowa", "filtr", "blokada sł
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Link z oszustwem, wyzwisko albo zaproszenie na inny serwer może pojawić się o każdej porze, także wtedy, gdy nie ma żadnego moderatora. **Automod** RaidProtect sam usuwa takie treści własnymi filtrami i filtrami **AutoModa Discorda**, zebranymi na jednym ekranie. Każdy filtr ma własną karę dla autora wiadomości.
+Link z [oszustwem](/learn/discord-scams), wyzwisko albo zaproszenie na inny serwer może pojawić się o każdej porze, także wtedy, gdy nie ma żadnego moderatora. **Automod** RaidProtect sam usuwa takie treści własnymi filtrami i filtrami **AutoModa Discorda**, zebranymi na jednym ekranie. Każdy filtr ma własną karę dla autora wiadomości.
 
 <InBrief>
 

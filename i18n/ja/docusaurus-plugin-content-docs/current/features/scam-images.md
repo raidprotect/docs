@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**用途**：メンバーが騙される前に、詐欺画像（仮想通貨、偽のプレゼント企画、偽のカジノ宣伝）を取り除きます。
+- <BotIcon name="ScamLens" />**用途**：メンバーが騙される前に、[詐欺](/learn/discord-scams)画像（仮想通貨、偽のプレゼント企画、偽のカジノ宣伝）を取り除きます。
 - <BotIcon name="Time" />**既定**：RaidProtect がサーバーに参加した時点で有効になり、設定は不要です。
 - <BotIcon name="Settings" />**設定場所**：<SettingsPath to={['保護', 'Automod', '画像']} />
 

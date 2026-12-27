@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect'i bir Discord sunucusuna kurma","description":"RaidProtect koruma botunu /setup ve /settings komutlarıyla kurun ve yapılandırın.","step":[{"@type":"HowToStep","position":1,"name":"/setup komutunu çalıştırın","text":"Botun etkin olduğu bir kanalda /setup yazarak kurulum sihirbazını açın."},{"@type":"HowToStep","position":2,"name":"Korumaları seçin","text":"Genel, Katılımlar, Koruma ve Moderasyon bölümlerine göz atın. Sunucunuz için önerilen korumalar zaten işaretlidir: dilediğiniz gibi ayarlayın."},{"@type":"HowToStep","position":3,"name":"Özeti onaylayın","text":"Bot, neyi oluşturacağını, değiştireceğini ve ayarlayacağını gösteren bir özet sunar. Uygulamak için “Kur”a tıklayın."},{"@type":"HowToStep","position":4,"name":"/settings ile ayarlayın","text":"/settings komutunu istediğiniz zaman kullanın: panel ayarları beş sekmede toplar: Genel, Katılımlar, Koruma, Moderasyon ve Araçlar."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect'i Discord sunucunuza yeni mi eklediniz? Yapılandırmak için iki komut yeter: [`/setup`](#install) önerilen korumaları tek seferde kurar, [`/settings`](#settings) ise sonrasında her şeyi istediğiniz zaman ayarlamanızı sağlar. Bot henüz sunucunuzda değil mi? Önce [davet edin](https://raidprotect.bot/invite).
+RaidProtect'i Discord sunucunuza yeni mi eklediniz? Yapılandırmak için iki komut yeter: [`/setup`](#install) önerilen korumaları tek seferde kurar, [`/settings`](#settings) ise sonrasında her şeyi istediğiniz zaman ayarlamanızı sağlar.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Nereden başlamalı {#etapes}
 
@@ -68,7 +70,7 @@ Sihirbaz, sunucunuzun boyutuna, herkese açık, topluluk sunucusu olup olmadığ
 Seçtiğiniz korumalara ek olarak kurulum:
 
 - varsa dokunmaz, yoksa **`#raidprotect-logs` kanalını oluşturur**; kanalı yöneticiler ve botu ekleyen kişi görür;
-- **`@everyone` rolünden tehlikeli izinleri kaldırır**: Yönetici, Üyeleri Yasakla, Üyeleri At, Sunucuyu Yönet, kanalları, rolleri, mesajları, webhook'ları ve alt başlıkları yönetme, `@everyone` Bahsetme, Üyelere Zaman Aşımı Uygula.
+- **`@everyone` rolünden [tehlikeli izinleri](/learn/discord-permissions) kaldırır**: Yönetici, Üyeleri Yasakla, Üyeleri At, Sunucuyu Yönet, kanalları, rolleri, mesajları, webhook'ları ve alt başlıkları yönetme, `@everyone` Bahsetme, Üyelere Zaman Aşımı Uygula.
 
 Sonunda [güvenlik denetiminin](./features/audit.md) bir önizlemesi, neyin hâlâ iyileştirilebileceğini gösterir. Kısayollarla captcha'yı deneyebilir, karşılama mesajını özelleştirebilir veya tüm ayarları açabilirsiniz.
 
@@ -166,7 +168,7 @@ Kabul edilen görseller PNG, JPEG, GIF veya WebP biçimindedir ve en fazla 10 MB
 | [Baskınlar](/learn/discord-raid): bir anda gelen hesap dalgaları | [Otomatik RaidMode](./features/raid-mode.md) saldırı süresince katılımları engeller ya da filtreler. [DISCON](./features/discon.md) tüm sunucuyu tek tıkla sertleştirmenizi sağlar. |
 | [Spam](/learn/spam-discord), reklam, dolandırıcılık bağlantıları | [Anti-spam](./features/anti-spam.mdx) otomatik olarak yaptırım uygular. [HoneyPot](./features/honeypot.md) spam hesaplarını tuzağa düşürür. |
 | Toplu olarak katılan [botlar](/learn/self-bot) | [Captcha](./features/captcha.md) her gelene insan olduğunu kanıtlatır. [Minimum hesap yaşı](./features/onboarding.md#minage) bir gün önce oluşturulan hesapları eler. |
-| Görselle dolandırıcılık (sahte çekilişler, kimlik avı) | [Görsel filtresi](./features/scam-images.md) bunları tespit eder ve siler. |
+| Görselle dolandırıcılık ([sahte çekilişler, kimlik avı](/learn/discord-scams)) | [Görsel filtresi](./features/scam-images.md) bunları tespit eder ve siler. |
 | [Nuke](/learn/discord-nuke) riski ya da ele geçirilmiş ekip hesapları | [En az ayrıcalık](/learn/least-privilege) ilkesini uygulayın ve [Kimlik Doğrulama Yöneticisi](./features/authentication-manager.mdx)'ni kullanın. |
 | Moderasyonda size yardım edebilecek bir topluluk | [Raporları](./features/reports.md) etkinleştirin. |
 

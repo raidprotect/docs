@@ -47,7 +47,7 @@ As verificações **indicativas** aparecem no relatório, mas não influenciam a
 |---|---|---|
 | **Configuração do servidor** | Nível de verificação, filtro de conteúdo explícito, autenticação em duas etapas (2FA) para a moderação, notificações padrão, alertas de raid | DM Lock (servidor público), número de bots |
 | **Cargos** | Permissões de `@everyone`, cargos autoatribuíveis, cargos concedidos por convites, cargos administradores | Bots administradores |
-| **Canais** | Permissões de canal para `@everyone`, permissões de canal redundantes | Permissões de expressão dos cargos de equipe, webhooks antigos |
+| **Canais** | Permissões de canal para `@everyone`, permissões de canal redundantes | Permissões de expressão dos cargos de equipe, [webhooks](/learn/discord-webhook) antigos |
 
 Alguns esclarecimentos sobre essas verificações:
 
@@ -108,7 +108,7 @@ Execute o comando `/audit` do RaidProtect. Ele verifica a configuração do serv
 
 ### Como proteger meu servidor Discord?
 
-Comece pelos pontos que a auditoria verifica: um nível de verificação “**Médio**” ou mais, o filtro de conteúdo explícito ativo para todos os membros, a autenticação em duas etapas exigida para a moderação e nenhuma permissão sensível para `@everyone`. Proteja depois seus cargos administradores com o [Authentication Manager](./authentication-manager.mdx).
+Comece pelas [configurações essenciais](/learn/secure-discord-server), que a auditoria verifica em parte: um nível de verificação “**Médio**” ou mais, o filtro de conteúdo explícito ativo para todos os membros, a autenticação em duas etapas exigida para a moderação e nenhuma permissão sensível para `@everyone`. Proteja depois seus cargos administradores com o [Authentication Manager](./authentication-manager.mdx).
 
 ### Quais permissões retirar de `@everyone` no Discord?
 

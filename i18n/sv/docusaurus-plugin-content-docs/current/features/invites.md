@@ -64,7 +64,7 @@ Du behöver behörigheten **Skapa inbjudan** i den valda kanalen, och RaidProtec
 När inbjudan är skapad sammanfattar RaidProtect dess inställningar: kanal, utgång, användningar, roller och användarlista.
 
 :::warning Nekade roller
-En inbjudan ger aldrig en roll som har en känslig behörighet (administratör, hantering, moderering …), inte ens när det är ägaren som skapar den: [säkerhetsgranskningen](./audit.md) skulle genast flagga en sådan inbjudan. Redigeraren nekar rollen och anger vilka behörigheter det gäller.
+En inbjudan ger aldrig en roll som har en [känslig behörighet](/learn/discord-permissions) (administratör, hantering, moderering …), inte ens när det är ägaren som skapar den: [säkerhetsgranskningen](./audit.md) skulle genast flagga en sådan inbjudan. Redigeraren nekar rollen och anger vilka behörigheter det gäller.
 :::
 
 ## <BotIcon name="Filter" />Automatisk gräns <span className="badge-premium">Premium</span> {#auto-limit}

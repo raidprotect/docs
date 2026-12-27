@@ -53,7 +53,7 @@ A Szervercímke szerepkört automatikusan megkapja bármelyik tag, ezért elutas
 - **Kezelt szerepkör**, amelyet egy alkalmazás vagy a szerverboost kezel: a Discord tiltja a kézi kiosztását. Hozz létre helyette egy hagyományos szerepkört.
 - **A RaidProtect szerepköre fölött lévő szerepkör**: húzd a RaidProtect szerepkörét fölé a **Szerverbeállítások > Szerepkörök** menüben.
 - **A legmagasabb szerepköröd fölött lévő szerepkör** (a szerver tulajdonosát kivéve).
-- **Érzékeny jogosultságokkal rendelkező szerepkör**: Adminisztrátor, Kitiltás, Kirúgás, Szerver kezelése, a csatornák, üzenetek, szerepkörök, webhookok, kifejezések, események vagy témák kezelése. A hiba alatti „**Jogosultságok elvétele**” gomb helyetted elveszi ezeket.
+- **[Érzékeny jogosultságokkal](/learn/discord-permissions) rendelkező szerepkör**: Adminisztrátor, Kitiltás, Kirúgás, Szerver kezelése, a csatornák, üzenetek, szerepkörök, webhookok, kifejezések, események vagy témák kezelése. A hiba alatti „**Jogosultságok elvétele**” gomb helyetted elveszi ezeket.
 
 ### Figyelmeztető keretek {#warnings}
 

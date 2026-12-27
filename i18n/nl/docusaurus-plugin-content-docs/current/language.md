@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect spreekt alle talen van Discord. Je kiest welke je leden zien in de openbare berichten, of laat hem de taal van je server volgen.
 
 - **Openbare berichten** (logs, captcha, meldingen…): ze worden getoond in de taal die voor de server is gekozen.
-- **Privéberichten of tijdelijke berichten**: ze blijven in de taal van de persoon die de bot gebruikt.
+- **Privéberichten of tijdelijke berichten**: ze verschijnen in de taal van de persoon die de bot gebruikt. Die kan haar [zelf kiezen](#me).
 
 ## <BotIcon name="Settings" />De taal van de bot wijzigen {#change}
 
@@ -25,6 +25,14 @@ De wijziging is direct van kracht en verschijnt in de logs van de server.
 ### De taal van de server volgen {#follow}
 
 De eerste optie, “**De taal van de server volgen**”, gebruikt de hoofdtaal die is ingesteld in de Community-instellingen van Discord. Dit is de standaardinstelling.
+
+## <BotIcon name="User" />De taal van je antwoorden kiezen {#me}
+
+<Command name="/me" />
+
+Standaard antwoordt RaidProtect je in de taal van je Discord-app. Om die te wijzigen, voer je `/me` uit en kies je een taal uit de lijst. Ze geldt voor je antwoorden op alle servers en verandert niets voor de andere leden.
+
+Om terug te gaan naar de standaardinstelling, kies je “**De taal van Discord volgen**”.
 
 ## <BotIcon name="Language" />Beschikbare talen {#supported}
 
@@ -45,4 +53,4 @@ Klik in `/settings`, tabblad “**Algemeen**”, op “**Bewerken**” naast “
 
 ### Waarom antwoordt de bot me in een andere taal dan die van de server?
 
-Privé- of tijdelijke antwoorden worden getoond in de taal van de persoon die de bot gebruikt, niet in die van de server. Alleen openbare berichten volgen de taal die in `/settings` is gekozen.
+Privé- of tijdelijke antwoorden worden getoond in de taal van de persoon die de bot gebruikt, niet in die van de server. Alleen openbare berichten volgen de taal die in `/settings` is gekozen. Om je eigen taal te kiezen, voer je [`/me`](#me) uit.

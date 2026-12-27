@@ -53,7 +53,7 @@ Vai trò Tag được cấp tự động cho bất kỳ thành viên nào: vì v
 - **Một vai trò được quản lý** bởi một ứng dụng hoặc bởi boost máy chủ: Discord cấm cấp nó thủ công. Hãy tạo một vai trò thông thường thay vào đó.
 - **Một vai trò nằm trên vai trò của RaidProtect**: hãy kéo vai trò của RaidProtect lên trên trong **Cài đặt máy chủ > Vai trò**.
 - **Một vai trò nằm trên vai trò cao nhất của bạn** (trừ với chủ sở hữu máy chủ).
-- **Một vai trò có quyền nhạy cảm**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, tin nhắn, vai trò, webhook, biểu tượng, sự kiện hoặc luồng. Nút “**Gỡ các quyền này**”, bên dưới thông báo lỗi, sẽ gỡ chúng thay bạn.
+- **Một vai trò có [quyền nhạy cảm](/learn/discord-permissions)**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, tin nhắn, vai trò, webhook, biểu tượng, sự kiện hoặc luồng. Nút “**Gỡ các quyền này**”, bên dưới thông báo lỗi, sẽ gỡ chúng thay bạn.
 
 ### Khung cảnh báo {#warnings}
 

@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect diegimas Discord serveryje","description":"RaidProtect apsaugos boto diegimas ir konfigūravimas su komandomis /setup ir /settings.","step":[{"@type":"HowToStep","position":1,"name":"Paleiskite /setup","text":"Kanale, kuriame botas aktyvus, įveskite /setup, kad atsidarytų diegimo vedlys."},{"@type":"HowToStep","position":2,"name":"Pasirinkite apsaugas","text":"Peržiūrėkite skyrius Bendra, Atvykimai, Apsauga ir Moderavimas. Jūsų serveriui rekomenduojamos apsaugos jau pažymėtos: pakoreguokite jas."},{"@type":"HowToStep","position":3,"name":"Patvirtinkite suvestinę","text":"Botas parodo suvestinę, ką sukurs, pakeis ir nustatys. Spustelėkite „Įdiegti“, kad ją pritaikytumėte."},{"@type":"HowToStep","position":4,"name":"Sureguliuokite su /settings","text":"Naudokite /settings bet kada: valdymo skydelyje nustatymai sugrupuoti į penkis skirtukus: Bendra, Atvykimai, Apsauga, Moderavimas ir Įrankiai."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Ką tik įtraukėte RaidProtect į savo Discord serverį? Jam sukonfigūruoti pakanka dviejų komandų: [`/setup`](#install) iš karto įdiegia rekomenduojamas apsaugas, o [`/settings`](#settings) vėliau leidžia sureguliuoti viską, kada tik norite. Boto dar nėra Jūsų serveryje? Pirmiausia [pakvieskite jį](https://raidprotect.bot/invite).
+Ką tik įtraukėte RaidProtect į savo Discord serverį? Jam sukonfigūruoti pakanka dviejų komandų: [`/setup`](#install) iš karto įdiegia rekomenduojamas apsaugas, o [`/settings`](#settings) vėliau leidžia sureguliuoti viską, kada tik norite.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Nuo ko pradėti {#etapes}
 
@@ -68,7 +70,7 @@ Vedlys jau pažymi Jūsų serveriui rekomenduojamas apsaugas pagal jo dydį, ar 
 Be pasirinktų apsaugų, diegimas:
 
 - **sukuria kanalą `#raidprotect-logs`**, jei jo nėra, matomą administratoriams ir boto pridėjusiam asmeniui;
-- **atima iš `@everyone` pavojingus leidimus**: Administratorius, Blokuoti narius, Išmesti narius, Valdyti serverį, kanalus, roles, žinutes, webhook'us ir gijas, Minėti `@everyone`, Laikinai apriboti narius.
+- **atima iš `@everyone` [pavojingus leidimus](/learn/discord-permissions)**: Administratorius, Blokuoti narius, Išmesti narius, Valdyti serverį, kanalus, roles, žinutes, webhook'us ir gijas, Minėti `@everyone`, Laikinai apriboti narius.
 
 Pabaigoje [saugumo audito](./features/audit.md) apžvalga parodo, ką dar galima pagerinti. Nuorodos leidžia išbandyti captcha, pritaikyti sveikinimo žinutę ar atidaryti visus nustatymus.
 
@@ -166,7 +168,7 @@ Vedlys `/setup` jau apima svarbiausius dalykus. Norėdami eiti toliau arba pasir
 | [Reidai](/learn/discord-raid): paskyrų bangos, atvykstančios iš karto | [Auto RaidMode](./features/raid-mode.md) blokuoja ar filtruoja atvykimus atakos metu. [DISCON](./features/discon.md) leidžia sugriežtinti visą serverį vienu spustelėjimu. |
 | [Šlamštas](/learn/spam-discord), reklama, sukčiavimo nuorodos | [Anti-spam](./features/anti-spam.mdx) baudžia automatiškai. [HoneyPot](./features/honeypot.md) sugauna šlamšto paskyras. |
 | [Botai](/learn/self-bot), masiškai jungiantys prie serverio | [Captcha](./features/captcha.md) priverčia kiekvieną atvykėlį įrodyti, kad jis žmogus. [Minimalus paskyros amžius](./features/onboarding.md#minage) atmeta vakar sukurtas paskyras. |
-| Sukčiavimas paveikslėliais (netikri giveaway, phishing) | [Vaizdų filtras](./features/scam-images.md) juos aptinka ir ištrina. |
+| Sukčiavimas paveikslėliais ([netikri giveaway, phishing](/learn/discord-scams)) | [Vaizdų filtras](./features/scam-images.md) juos aptinka ir ištrina. |
 | [Nuke](/learn/discord-nuke) rizika ar nulaužtos darbuotojų paskyros | Taikykite [mažiausių privilegijų principą](/learn/least-privilege) ir naudokite [Authentification Manager](./features/authentication-manager.mdx). |
 | Bendruomenė, galinti padėti moderuoti | Įjunkite [pranešimus](./features/reports.md). |
 

@@ -64,7 +64,7 @@ You need the **Create Invite** permission in the chosen channel, and RaidProtect
 Once the invite is created, RaidProtect sums up its settings: channel, expiration, uses, roles and user list.
 
 :::warning Refused roles
-An invite never gives a role that carries a sensitive permission (administrator, management, moderation...), even if the owner creates it: the [security audit](./audit.md) would immediately flag such an invite. The editor refuses the role and names the permissions involved.
+An invite never gives a role that carries a [sensitive permission](/learn/discord-permissions) (administrator, management, moderation...), even if the owner creates it: the [security audit](./audit.md) would immediately flag such an invite. The editor refuses the role and names the permissions involved.
 :::
 
 ## <BotIcon name="Filter" />Automatic limit <span className="badge-premium">Premium</span> {#auto-limit}

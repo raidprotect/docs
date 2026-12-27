@@ -8,7 +8,7 @@ keywords: ["psovke", "ružne riječi", "zabranjene riječi", "filter", "blokiran
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Poveznica prijevare, uvreda ili pozivnica na drugi poslužitelj mogu se objaviti u bilo koje doba, čak i kad nijedan moderator nije prisutan. **Automod** RaidProtecta sam uklanja takav sadržaj, svojim filtrima i filtrima **Discordova AutoModa**, okupljenima na jednom zaslonu. Svaki filtar ima vlastitu sankciju za autora poruke.
+Poveznica [prijevare](/learn/discord-scams), uvreda ili pozivnica na drugi poslužitelj mogu se objaviti u bilo koje doba, čak i kad nijedan moderator nije prisutan. **Automod** RaidProtecta sam uklanja takav sadržaj, svojim filtrima i filtrima **Discordova AutoModa**, okupljenima na jednom zaslonu. Svaki filtar ima vlastitu sankciju za autora poruke.
 
 <InBrief>
 

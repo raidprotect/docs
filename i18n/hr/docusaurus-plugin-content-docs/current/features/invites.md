@@ -64,7 +64,7 @@ Potrebno vam je dopuštenje **Izrada pozivnice** u odabranom kanalu, a potrebno 
 Kad je pozivnica izrađena, RaidProtect sažima njezine postavke: kanal, istek, korištenja, uloge i popis korisnika.
 
 :::warning Odbijene uloge
-Pozivnica nikad ne daje ulogu koja nosi osjetljivo dopuštenje (administrator, upravljanje, moderacija…), čak i ako je izrađuje vlasnik: [sigurnosna revizija](./audit.md) odmah bi označila takvu pozivnicu. Uređivač odbija ulogu i navodi dopuštenja o kojima je riječ.
+Pozivnica nikad ne daje ulogu koja nosi [osjetljivo dopuštenje](/learn/discord-permissions) (administrator, upravljanje, moderacija…), čak i ako je izrađuje vlasnik: [sigurnosna revizija](./audit.md) odmah bi označila takvu pozivnicu. Uređivač odbija ulogu i navodi dopuštenja o kojima je riječ.
 :::
 
 ## <BotIcon name="Filter" />Automatsko ograničenje <span className="badge-premium">Premium</span> {#auto-limit}

@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**K čemu to je:** chytat napadené účty a boty, které spamují odkazy nebo text.
+- <BotIcon name="HoneyPotWhite" />**K čemu to je:** chytat [napadené účty](/learn/hacked-account) a boty, které spamují odkazy nebo text.
 - <BotIcon name="Sanctions" />**Ve výchozím stavu:** po zapnutí uplatní okamžitý softban.
 - <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'HoneyPot']} />
 

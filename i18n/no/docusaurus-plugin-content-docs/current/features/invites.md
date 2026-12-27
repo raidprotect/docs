@@ -64,7 +64,7 @@ Du trenger tillatelsen **Opprett invitasjon** i den valgte kanalen, og RaidProte
 Når invitasjonen er opprettet, oppsummerer RaidProtect innstillingene: kanal, utløp, bruk, roller og brukerliste.
 
 :::warning Avviste roller
-En invitasjon gir aldri en rolle med en sensitiv tillatelse (administrator, administrasjon, moderering …), selv om det er eieren som oppretter den: [sikkerhetsrevisjonen](./audit.md) ville straks varslet om en slik invitasjon. Editoren avviser rollen og nevner tillatelsene det gjelder.
+En invitasjon gir aldri en rolle med en [sensitiv tillatelse](/learn/discord-permissions) (administrator, administrasjon, moderering …), selv om det er eieren som oppretter den: [sikkerhetsrevisjonen](./audit.md) ville straks varslet om en slik invitasjon. Editoren avviser rollen og nevner tillatelsene det gjelder.
 :::
 
 ## <BotIcon name="Filter" />Automatisk grense <span className="badge-premium">Premium</span> {#auto-limit}

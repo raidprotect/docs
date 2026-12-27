@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect auf einem Discord-Server installieren","description":"Den Schutzbot RaidProtect mit den Befehlen /setup und /settings installieren und konfigurieren.","step":[{"@type":"HowToStep","position":1,"name":"/setup starten","text":"Geben Sie /setup in einen Kanal ein, in dem der Bot aktiv ist, um den Installationsassistenten zu öffnen."},{"@type":"HowToStep","position":2,"name":"Schutzfunktionen wählen","text":"Gehen Sie die Abschnitte Allgemein, Beitritte, Schutz und Moderation durch. Die für Ihren Server empfohlenen Schutzfunktionen sind bereits angehakt: Passen Sie sie an."},{"@type":"HowToStep","position":3,"name":"Zusammenfassung bestätigen","text":"Der Bot zeigt eine Zusammenfassung dessen, was er erstellen, ändern und einstellen wird. Klicken Sie auf „Installieren“, um sie anzuwenden."},{"@type":"HowToStep","position":4,"name":"Mit /settings anpassen","text":"Nutzen Sie /settings jederzeit: Das Dashboard gruppiert die Einstellungen in fünf Tabs: Allgemein, Ankünfte, Schutz, Moderation und Werkzeuge."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Sie haben RaidProtect gerade zu Ihrem Discord-Server hinzugefügt? Zwei Befehle genügen zur Konfiguration: [`/setup`](#install) installiert die empfohlenen Schutzfunktionen auf einmal, und mit [`/settings`](#settings) stellen Sie danach alles ein, wann Sie möchten. Der Bot ist noch nicht auf Ihrem Server? [Laden Sie ihn](https://raidprotect.bot/invite) zuerst ein.
+Sie haben RaidProtect gerade zu Ihrem Discord-Server hinzugefügt? Zwei Befehle genügen zur Konfiguration: [`/setup`](#install) installiert die empfohlenen Schutzfunktionen auf einmal, und mit [`/settings`](#settings) stellen Sie danach alles ein, wann Sie möchten.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Wo anfangen {#etapes}
 
@@ -68,7 +70,7 @@ Der [DISCON](./features/discon.md) wird im Assistenten ebenfalls erklärt: Er is
 Zusätzlich zu den gewählten Schutzfunktionen bewirkt die Installation:
 
 - **Sie erstellt den Kanal `#raidprotect-logs`**, falls er nicht existiert, sichtbar für die Administratoren und die Person, die den Bot hinzugefügt hat;
-- **Sie entzieht `@everyone` die gefährlichen Berechtigungen**: Administrator, Bannen, Kicken, Server verwalten, Kanäle, Rollen, Nachrichten, Webhooks und Threads verwalten, `@everyone` erwähnen, Timeout.
+- **Sie entzieht `@everyone` die [gefährlichen Berechtigungen](/learn/discord-permissions)**: Administrator, Bannen, Kicken, Server verwalten, Kanäle, Rollen, Nachrichten, Webhooks und Threads verwalten, `@everyone` erwähnen, Timeout.
 
 Am Ende zeigt Ihnen eine Vorschau des [Sicherheitsaudits](./features/audit.md), was sich noch verbessern lässt. Mit Verknüpfungen können Sie das Captcha testen, die Willkommensnachricht anpassen oder alle Einstellungen öffnen.
 
@@ -166,7 +168,7 @@ Der Assistent `/setup` deckt bereits das Wesentliche ab. Um weiterzugehen oder I
 | [Raids](/learn/discord-raid): Wellen von Konten, die auf einmal hereinkommen | Der [Auto RaidMode](./features/raid-mode.md) blockiert oder filtert die Beitritte für die Dauer des Angriffs. Mit dem [DISCON](./features/discon.md) verschärfen Sie den ganzen Server mit einem Klick. |
 | [Spam](/learn/spam-discord), Werbung, Betrugslinks | Der [Anti-Spam](./features/anti-spam.mdx) sanktioniert automatisch. Der [HoneyPot](./features/honeypot.md) fängt Spam-Konten in der Falle. |
 | [Bots](/learn/self-bot), die massenhaft beitreten | Das [Captcha](./features/captcha.md) lässt jeden Neuankömmling beweisen, dass er ein Mensch ist. Das [Mindestalter des Kontos](./features/onboarding.md#minage) hält erst gestern erstellte Konten fern. |
-| Bildbetrug (falsche Giveaways, Phishing) | Der [Bildfilter](./features/scam-images.md) erkennt und löscht ihn. |
+| Bildbetrug ([falsche Giveaways, Phishing](/learn/discord-scams)) | Der [Bildfilter](./features/scam-images.md) erkennt und löscht ihn. |
 | Ein [Nuke](/learn/discord-nuke)-Risiko oder gekaperte Konten im Team | Wenden Sie das [Prinzip der minimalen Rechte](/learn/least-privilege) an und nutzen Sie den [Authentication Manager](./features/authentication-manager.mdx). |
 | Eine Community, die Ihnen beim Moderieren helfen kann | Aktivieren Sie die [Meldungen](./features/reports.md). |
 

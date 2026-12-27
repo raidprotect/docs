@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Nuke Discord adalah penghancuran server dari dalam lewat penyalahgunaan izin: kanal dihapus, ban massal. Definisi, perbedaannya dengan raid, dan pencegahannya.",
+    "message": "Nuke Discord menghancurkan server dari dalam: kanal dihapus, ban massal. Cara mencegahnya, dan cara memulihkan server setelah kejadian.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Raid Discord adalah kedatangan puluhan akun secara terkoordinasi untuk men-spam dan membanjiri server. Definisi, perbedaannya dengan nuke, dan cara memblokirnya.",
+    "message": "Raid Discord adalah kedatangan puluhan akun secara terkoordinasi untuk men-spam server. Bagaimana prosesnya, bedanya dengan nuke, dan cara memblokirnya.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, peringatan: apa yang sebenarnya dilakukan setiap sanksi Discord, mana yang dipilih sesuai situasi, dan kesalahan yang paling sering terjadi.",
+    "message": "Ban, softban, kick, timeout, mute, jail, peringatan: apa yang sebenarnya dilakukan tiap sanksi Discord, mana yang dipilih, dan kesalahan tersering.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Hak akses minimum berarti memberi setiap anggota dan bot hanya izin yang benar-benar diperlukan. Mengapa ini pertahanan anti-nuke terbaik kamu, dan cara menerapkannya.",
+    "message": "Beri setiap anggota dan bot hanya izin yang diperlukan. Mengapa ini pertahanan terbaik kamu melawan nuke, dan cara menerapkannya.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Self-bot mengotomatisasi akun pengguna Discord lewat API, dan hal ini dilarang oleh Discord. Apa itu self-bot, bagaimana ia dipakai untuk raid dan spam, dan cara melindungi diri.",
+    "message": "Self-bot mengotomatisasi akun Discord biasa, dan Discord melarangnya. Apa itu self-bot, bagaimana ia dipakai untuk raid dan spam, dan cara melindungi diri.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot seperti Jalapeno menampilkan \"this server is raidable\"? Pesan ini hanya menandakan bahwa aplikasi eksternal diizinkan. Arti sebenarnya, dan cara melindungi server kamu.",
+    "message": "Ada bot yang menampilkan \"this server is raidable\"? Itu hanya berarti aplikasi eksternal diizinkan. Arti sebenarnya, dan apa yang perlu diatur.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "hari ini pukul {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Kaoskaki di-softban dan pesannya dihapus."
+    "message": "lucas4821 di-softban dan pesannya dihapus."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Pesan #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha di dalam Discord, halaman web eksternal, atau Activity: cara memverifikasi anggota baru, apa yang diambil oleh masing-masing, dan cara mengenali akun ganda tanpa alamat IP.",
+    "message": "Captcha di Discord, halaman web, atau Activity: cara memverifikasi anggota baru, apa yang diambil tiap metode, dan cara mengenali akun ganda tanpa IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnamen dimulai pukul ~~20.00~~ **__21.00__**, jangan sampai ketinggalan!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect belum ada di server kamu?"
+  },
+  "inviteCard.text": {
+    "message": "Gratis, dan sudah dipakai di lebih dari 400.000 server."
+  },
+  "notFound.snake.label": {
+    "message": "Mini game: ular anti-spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spam termakan: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Halaman tidak ada di sini, tapi masih ada spam untuk dimakan."
+  },
+  "notFound.snake.again": {
+    "message": "Main lagi"
+  },
+  "notFound.snake.play": {
+    "message": "Main"
+  },
+  "notFound.snake.keys": {
+    "message": "Tombol panah untuk berbelok"
+  },
+  "notFound.snake.swipe": {
+    "message": "Geser jari untuk berbelok"
+  },
+  "notFound.snake.best": {
+    "message": "Rekor: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Suara game"
+  },
+  "learn.group.urgent": {
+    "message": "Kamu sedang punya masalah"
+  },
+  "learn.group.urgent.text": {
+    "message": "Akun diretas, raid, spam: apa yang harus dilakukan sekarang, lalu cara mencegahnya terulang."
+  },
+  "learn.group.protect": {
+    "message": "Melindungi server kamu"
+  },
+  "learn.group.protect.text": {
+    "message": "Pengaturan yang cukup dilakukan sekali, sebelum kamu benar-benar membutuhkannya."
+  },
+  "learn.group.spot": {
+    "message": "Mengenali jebakan"
+  },
+  "learn.group.spot.text": {
+    "message": "Penipuan, pencurian akun, dan anggapan keliru: seperti apa bentuknya."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Akun Discord diretas"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Akun yang memposting sendiri, e-mail yang diganti: cara mengambil alih kembali, dan apa yang dilakukan kalau korbannya anggota servermu."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Alamat yang memungkinkan memposting di kanal tanpa akun. Mengapa alamatnya bocor, dan cara menghentikan spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Mengamankan server Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Izin, bot, verifikasi, log: sepuluh pengaturan untuk dicentang satu per satu, dari yang terpenting sampai yang sekadar menambah kenyamanan."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Izin Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administrator, Kelola Peran, Kelola Webhook: apa yang sebenarnya diizinkan masing-masing, dan kepada siapa sebaiknya diberikan."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Penipuan di Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Nitro palsu, kasino, “coba game-ku”, dukungan palsu: seperti apa bentuknya, dan detail yang membongkarnya."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tiga cara memverifikasi anggota. Hanya satu yang tidak memberikan alamat IP-nya ke sebuah situs."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Akun tim diretas: semua kanal hilang dalam waktu kurang dari semenit."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Hampir seketika, dan Discord tidak punya tombol untuk membatalkan: tanpa [cadangan](#recover), kanal, peran, dan izin harus dibuat ulang dengan tangan."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Memulihkan server setelah nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Server yang hancur belum tentu hilang. [Cadangan RaidProtect](/docs/features/backup) bisa mengembalikannya: ia membuat ulang kanal dan peran yang dihapus beserta izinnya, dan menghapus apa yang ditambahkan penyerang."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tiga kanal dihapus, satu klik, dan semuanya kembali beserta izinnya."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Belum memasang RaidProtect saat serangan terjadi? Tambahkan sekarang.** Discord menyimpan jejak setiap perubahan beserta pelakunya. RaidProtect membacanya kembali dan mengembalikan server seperti 2 hari terakhir sebelum serangan, atau 30 hari dengan [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Hentikan penyerang lebih dulu.** Cabut perannya atau ban dia, dan keluarkan bot yang ia tambahkan, kalau tidak ia bisa mengulanginya selagi kamu memperbaiki."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Buka `/backup`**, lalu “Cadangan otomatis”. Secara bawaan, hanya pemilik server yang bisa memulihkan."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filter berdasarkan anggota**: semua yang diubah akun itu sudah tercentang, dan bagian server lainnya tidak disentuh."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Periksa pratinjau**, lalu konfirmasi. Tidak ada yang berubah sebelum itu."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Yang tidak bisa kembali:** pesan di kanal yang dihapus, dan anggota yang di-ban, yang harus di-unban lalu diundang lagi."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Jangan menunggu terlalu lama**: makin lama serangannya, makin sedikit yang bisa dikembalikan. Dan kalau hari ini semuanya aman, buka `/backup` sekali saja: cadangan otomatis mulai berjalan, dan kamu tetap memilikinya meski penyerang mengeluarkan RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Ya, sebagian besar. Dengan perintah /backup, RaidProtect membuat ulang kanal, peran, dan izinnya, bahkan jika kamu menambahkannya setelah serangan: ia bisa mundur 2 hari, atau 30 hari dengan Premium. Pesan yang sudah dihapus hilang, dan anggota yang di-ban harus di-unban."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Izin Discord: mana yang berbahaya?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administrator, Kelola Peran, Kelola Webhook: apa yang sebenarnya diizinkan tiap izin Discord, mana yang berisiko, dan kepada siapa sebaiknya diberikan."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Izin Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Izin Discord yang berisiko"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Sebuah izin berbahaya jika satu akun yang diretas cukup untuk menghancurkan server atau menjebak semua anggotanya. Yang paling sensitif adalah Administrator, Kelola Server, Kelola Peran, Kelola Kanal, dan Kelola Webhook."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Apa yang bisa dilakukan akun yang diretas"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Sebelum memberikan sebuah izin, tanyakan satu hal: apa yang terjadi kalau akun itu [diretas](/learn/hacked-account) besok?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Pilih sebuah izin untuk melihat apa yang bisa dilakukan orang yang salah dengannya."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Izin dari yang paling berisiko sampai yang paling umum"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Izin"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Yang diizinkan"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Berikan kepada"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administrator"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Semuanya, tanpa kecuali, termasuk di kanal privat"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Pemilik dan satu atau dua orang"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Kelola Server"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Mengubah pengaturan server dan menambahkan bot"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Para administrator"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Kelola Peran"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Membuat, mengubah, dan memberikan peran yang posisinya di bawahnya"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Para administrator"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Kelola Kanal"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Membuat, mengubah, dan menghapus kanal"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Para administrator"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Kelola Webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Membuat [webhook](/learn/discord-webhook), yang memposting dari luar"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Para administrator"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Ban, kick"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Mengeluarkan anggota dari server"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Moderator tepercaya"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Mention @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Mengirim notifikasi ke seluruh server"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Tim yang membuat pengumuman"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Kelola Pesan"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Menghapus pesan orang lain"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Para moderator"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Timeout Anggota"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Mencegah anggota menulis, maksimal 28 hari"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Semua moderator"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Mengapa Administrator istimewa"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Izin ini memberi semua izin lainnya dan **mengabaikan pengaturan kanal**. Peran Administrator bisa melihat kanal privatmu, meskipun kamu menolak aksesnya."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Izin ini juga yang diminta banyak bot demi kemudahan. Kebanyakan tidak membutuhkannya: coba cabut, dan sisakan hanya yang diminta dokumentasi mereka."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Untuk tim, [Authentication Manager](/docs/features/authentication-manager) dari RaidProtect membuat peran ini tidak perlu dipegang terus-menerus: setiap orang mengautentikasi diri saat membutuhkannya, dan peran dicabut setelah sesi berakhir."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Hierarki peran"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Urutan peran di pengaturan server menentukan siapa yang bisa bertindak terhadap siapa. Moderator atau bot hanya bisa menjatuhkan sanksi kepada anggota yang peran tertingginya **di bawah perannya**. Ia juga tidak bisa memberikan peran yang posisinya lebih tinggi."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Taruh RaidProtect di urutan paling atas**, kalau tidak ia tidak bisa menjatuhkan sanksi kepada sebagian anggota."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Taruh peran dekoratif di paling bawah**, tanpa izin apa pun."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Jika dua peran bertentangan di sebuah kanal, izin yang menang.** Untuk memblokir anggota, cabut peran yang mengizinkannya."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Merapikan izin kamu"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Mulai dari @everyone.** Semua anggota punya izin ini: tidak boleh ada yang dipakai untuk mengelola atau memoderasi."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Buka setiap peran tim** dan cabut yang tidak dipakai setiap minggu."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Periksa peran bot**, terutama yang punya Administrator."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Periksa hasilnya** dengan [audit](/docs/features/audit) RaidProtect: ia menandai izin berisiko, kanal demi kanal."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Izin apa yang paling berbahaya di Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administrator. Izin ini memberi semua izin lainnya dan mengabaikan pembatasan kanal. Satu akun Administrator yang diretas sudah cukup untuk menghancurkan server."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Haruskah bot diberi Administrator?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Hampir tidak pernah. Bot yang disusupi bisa menghapus semuanya. Berikan hanya izin yang dibutuhkan fitur yang kamu pakai."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Mengapa moderator tidak bisa menjatuhkan sanksi kepada seorang anggota?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Karena peran tertinggi anggota itu sejajar dengan peran moderator, atau lebih tinggi. Naikkan peran moderator di daftar peran."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Izin apa yang sebaiknya dimiliki @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Membaca dan menulis di kanal publik, memberi reaksi, berbicara di kanal suara. Tidak ada yang dipakai untuk mengelola, memoderasi, atau me-mention seluruh server."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Prinsip hak akses minimum"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Mengamankan server Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Webhook Discord yang dicuri"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Apa itu nuke Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Gelombang akun datang dalam hitungan detik. Mode anti-raid menutup undangan dan mengeluarkan para pendatang."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Pilih sebuah sanksi untuk melihat apa yang masih bisa dilakukan anggota."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Penipuan Discord: kenali dan lindungi anggota kamu"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Nitro palsu, kasino MrBeast, “coba game-ku”, dukungan palsu, dan QR code: penipuan Discord paling umum, lengkap dengan gambar, dan cara mengenalinya."
+  },
+  "learn.discord-scams.term": {
+    "message": "Penipuan Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Penipuan Discord yang paling umum"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Kebanyakan penipuan Discord bertujuan mencuri akun kamu, lalu memakainya untuk menjebak teman-temanmu. Penipuan ini sering datang dari akun yang diretas milik seseorang yang kamu kenal, dengan hadiah, desakan waktu, atau permintaan tolong."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Nitro gratis palsu"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Sebuah pesan menawarkan Nitro, dengan tautan yang harus cepat dibuka. Halamannya meniru Discord dan memintamu masuk: kata sandimu langsung dikirim ke penipu."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Hadiah Nitro palsu. Baca alamatnya huruf demi huruf: di situlah penipuan terlihat."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Hadiah asli dibuka di dalam Discord dan tidak pernah memintamu masuk lagi."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kasino dan kripto, dalam gambar"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Empat tangkapan layar, hampir tanpa teks: seorang selebritas seperti MrBeast konon membagikan uang di situs kasino. Untuk menarik “kemenanganmu”, kamu harus membayar dulu. Uang itu tidak ada."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Penipuan yang paling marak saat ini: gambar yang diposting di semua kanal oleh akun yang diretas."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Penipuan inilah yang disasar [ScamLens](/docs/features/scam-images), aktif secara bawaan di server yang memakai RaidProtect: [260.000 gambar dihapus](/blog/scamlens-1-month-recap) hanya dalam bulan pertamanya."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Bisa coba game-ku?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Seorang teman, atau orang asing yang ramah, meminta pendapatmu tentang game yang sedang ia buat. File-nya berisi [token grabber](/learn/token-grabber), yang mencuri akunmu tanpa butuh kata sandi."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "File terbuka, tidak ada yang terjadi, dan akunmu sudah dicuri."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Dukungan Discord palsu dan QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Kamu diberi tahu ada laporan, akun yang akan segera dihapus, atau verifikasi wajib. Kamu diminta memindai kode, memberikan kata sandi, atau bicara dengan seorang “agen”."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Nama dan logo tidak membuktikan apa-apa: siapa pun bisa menirunya."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Varian yang sangat umum: “aku tidak sengaja melaporkan akunmu, hubungi admin ini untuk membatalkannya”. Tidak ada laporan, dan tidak ada admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Kebiasaan yang hampir selalu cukup"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Periksa lewat cara lain.** Teman mengirim tautan yang tidak biasa? Telepon atau hubungi dia di tempat lain sebelum mengeklik."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Baca alamat situs sampai habis**, terutama bagian akhirnya, tepat sebelum tanda “/” pertama."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Waspadai desakan waktu.** Hadiah dan dukungan yang asli bisa menunggu satu jam."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Jangan pernah memberikan** kata sandi, kode dari SMS, atau kode cadangan."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Sudah terlanjur mengeklik? Ikuti langkah-langkah di halaman kami tentang [akun Discord yang diretas](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Cara melindungi server kamu"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Saring gambar penipuan** dengan [ScamLens](/docs/features/scam-images): tidak ada yang perlu diatur."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Saring tautan** dengan [Automod](/docs/features/automod#links) RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Tutup pesan pribadi** antaranggota dengan [Penguncian DM](/docs/features/dm-lock): banyak penipuan lewat jalur itu."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Verifikasi pendatang baru** dengan [captcha](/docs/features/captcha), untuk menghentikan akun otomatis."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Beri tahu anggota kamu.** Satu pengumuman dengan dua contoh lebih berguna daripada peraturan yang panjang."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Bagaimana cara tahu hadiah Nitro itu asli?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Hadiah asli ditampilkan dan diterima langsung di dalam Discord. Kalau kamu diarahkan ke halaman yang meminta kata sandi, QR code, atau kartu bank, itu penipuan."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Mengapa teman saya mengirimi saya penipuan?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Karena akunnya diretas. Penipu menulis ke semua kontaknya, yang memercayainya. Beri tahu temanmu lewat cara selain Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Saya memindai QR code di Discord, apa yang harus dilakukan?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Segera ganti kata sandi: ini mengeluarkan semua perangkat, termasuk perangkat penipu. Lalu aktifkan autentikasi dua faktor."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Apakah MrBeast benar-benar membagikan hadiah di Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Tidak lewat tangkapan layar yang diposting orang asing atau teman, dan tidak di situs kasino. Gambar-gambar itu hasil rekayasa."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Akun Discord diretas: apa yang harus dilakukan?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Apa itu token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Gambar penipuan dan ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Melaporkan pesan atau akun ke Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook Discord dicuri atau spam: apa yang harus dilakukan?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook memposting penipuan di server Discord kamu? Cara menghapusnya, menemukan sumber kebocoran, dan mencegah kejadian ini terulang."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook Discord: menghentikannya saat mengirim spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook adalah alamat web yang memungkinkan memposting di kanal Discord tanpa akun atau bot. Siapa pun yang memegang alamat ini bisa memposting. Jika mengirim spam, hapus webhook-nya: alamatnya langsung berhenti berfungsi."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Untuk apa webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Webhook menghubungkan layanan luar ke sebuah kanal: video baru, pembaruan, penjualan di toko. Layanan mengirim pesannya ke alamat webhook, lalu Discord menampilkannya dengan nama dan gambar sesuai pilihanmu."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Alamat ini sama dengan kata sandi.** Discord tidak memeriksa siapa yang memakainya. Tapi alamat ini hanya bisa dipakai untuk memposting: ia tidak memberi akses ke anggota maupun pesan lainnya."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Menghentikan webhook yang mengirim spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Buka pengaturan server**, lalu “Integrasi” dan “Webhook”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Temukan yang sedang memposting.** Jangan percaya nama yang tampil di pesan: namanya bisa diganti di setiap pengiriman. Andalkan kanalnya."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Hapus webhook-nya.** Mengganti nama atau kanalnya tidak berguna, alamatnya tetap berlaku."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Hapus pesan-pesannya** dan beri tahu anggota agar tidak mengeklik."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Setelah webhook dihapus, alamat yang dicuri tidak berguna lagi."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Ban tidak berguna**, karena tidak ada akun di baliknya. AutoMod Discord juga tidak membantu: ia tidak memeriksa bot maupun webhook."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Dari mana kebocoran terjadi?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Alamatnya dibagikan**: lewat tangkapan layar, pesan, atau proyek yang diterbitkan di GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Layanan yang terhubung diretas**, atau konfigurasinya terlihat."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Akun tim diretas** dan membuat webhook itu sendiri. Ini kasus terparah: periksa [apa lagi yang ia ubah](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Untuk tahu siapa yang membuat webhook, lihat log server: log milikmu di Discord, atau log [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Mencegah kejadian ini terulang"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Sediakan izin “Kelola Webhook”** hanya untuk administrator: izin ini memungkinkan melihat alamat dan membuatnya. Ini salah satu [izin berisiko](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Buat satu webhook per layanan**, dengan nama yang jelas. Kalau bocor, kamu hanya menghapus satu."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Hapus yang tidak dipakai lagi.** [Audit](/docs/features/audit) RaidProtect menandai webhook yang sudah lama."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Jangan pernah menerbitkan alamat webhook**, bahkan di kanal privat."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Apakah bisa tahu siapa yang memakai webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Tidak. Discord tidak menampilkan siapa pengirim pesannya. Log server hanya menunjukkan siapa yang membuat, mengubah, atau menghapus webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Bisakah webhook yang dicuri meretas server saya?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Tidak, ia hanya bisa memposting di kanalnya. Bahayanya datang dari tautan penipuan yang diposting, karena anggota mengira itu pengumuman resmi."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Bisakah webhook me-mention @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Bisa, dan itulah yang membuat webhook yang dicuri begitu merepotkan. Hapus dulu webhook-nya, sebelum membersihkan pesan."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Bagaimana cara mengganti alamat webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Buat yang baru, pasang alamat barunya di layanan yang terhubung, lalu hapus yang lama."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Izin Discord yang berisiko"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Akun Discord diretas: apa yang harus dilakukan?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Apa itu spam Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Mengamankan server Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Akun Discord diretas: cara memulihkannya"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Akun Discord kamu diretas atau mengirim pesan sendiri? Cara memulihkannya, bahkan jika e-mail diganti, dan melindungi server kamu."
+  },
+  "learn.hacked-account.term": {
+    "message": "Akun Discord diretas"
+  },
+  "learn.hacked-account.title": {
+    "message": "Akun Discord diretas: apa yang harus dilakukan?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Jika kamu masih bisa mengakses akun, ganti kata sandi dari perangkat yang aman: ini juga mengeluarkan peretas. Jika e-mail kamu diganti, buka pesan Discord yang masuk ke alamat lamamu: tautannya membatalkan perubahan selama 48 jam."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Cara tahu akun kamu diretas"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Biasanya orang lain yang menyadarinya lebih dulu. Tanda-tanda yang pasti:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Pesan yang tidak kamu tulis**, sering berupa gambar kasino atau kripto yang diposting di mana-mana dalam hitungan detik."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**E-mail dari Discord** yang memberi tahu perubahan alamat atau kata sandi yang tidak kamu minta."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Perangkat asing** di daftar login kamu."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Server yang tidak kamu kenal**, atau ban yang tidak kamu mengerti."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Kamu masih bisa mengakses akun"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Lakukan berurutan, kalau bisa dari perangkat lain selain yang kamu pakai tadi: jika ada program berbahaya yang masih berjalan di sana, ia akan mencuri akses barumu juga."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Ganti kata sandi.** Semua sesi yang sedang berjalan diputus, termasuk milik peretas, dan [token](/learn/token-grabber) yang dicuri tidak berfungsi lagi."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Periksa perangkat kamu.** Di pengaturan Discord, halaman “Perangkat” mendaftar semua sesi akunmu. Keluarkan semua yang tidak kamu kenali."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Aktifkan autentikasi dua faktor**, dan simpan kode cadangan di tempat selain Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Cabut aplikasi yang tidak dikenal**, di halaman “Aplikasi Resmi” pada pengaturanmu."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Ganti juga kata sandi e-mail kamu**, terutama jika sama."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Bersihkan komputer yang terkena**: hapus file mencurigakan dan jalankan pemindaian antivirus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Halaman “Perangkat” menunjukkan siapa yang masuk ke akun kamu. Perangkat asing berarti peretas."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Peretas mengganti e-mail atau kata sandi kamu"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Cari di **e-mail lamamu** pesan yang dikirim Discord setiap kali alamat diganti, termasuk di folder spam. Pesan itu berisi tautan yang membatalkan perubahan dan mengembalikan akunmu."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Tautan ini hanya berlaku 48 jam**, dan Discord tidak bisa mengirim ulang. Jika sudah kedaluwarsa, ajukan permintaan di [dis.gd/hackedaccount](https://dis.gd/hackedaccount), halaman Discord untuk akun yang diretas."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord tidak akan pernah membalas lewat pesan pribadi di aplikasi. Orang yang menawarkan “memulihkan akunmu” dengan imbalan uang atau kode adalah penipu lain."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Anggota server kamu diretas"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Orangnya tidak bersalah, tetapi akunnya berbahaya selama belum ia ambil kembali. Tujuannya: menghentikan kerusakan tanpa menghukumnya."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Putuskan aksesnya dengan [jail](/docs/features/moderation#jail).** Akun tidak bisa lagi melihat kanalmu dan tidak bisa memposting apa pun di sana. Orangnya tetap berada di server dan mendapat aksesnya kembali dengan `/unjail`, setelah akunnya pulih. Kamu perlu sudah mengatur [peran Jail](/docs/features/sanctions#jail). **Sudah terlanjur spam di mana-mana?** Pilih [softban](/docs/features/moderation#softban): pesan-pesan terbarunya hilang, dan orangnya bisa kembali dengan undangan."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Jika ia bagian dari tim, cabut dulu perannya.** Akun dengan izin bisa me-[nuke server](/learn/discord-nuke) dalam hitungan detik."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Cari apa yang ia ubah** di [log](/docs/features/logs): kanal, peran, bot yang ditambahkan, dan [webhook](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Beri tahu orangnya** lewat cara selain Discord, dan kirimkan halaman ini."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens mendeteksi gambar penipuan, menghapusnya, dan menjatuhkan sanksi kepada akun yang diretas sebelum anggota kamu sempat mengeklik."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect menangani sebagian besarnya: [ScamLens](/docs/features/scam-images) menghapus gambar penipuan, [anti-spam](/docs/features/anti-spam) menghentikan pesan yang dikirim beruntun, dan [cadangan](/docs/features/backup#undo-member) bisa membatalkan semua yang diubah anggota yang diretas."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Cara mencegah kejadian ini terulang"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Jangan buka file yang diterima lewat pesan pribadi**, bahkan dari teman: bisa jadi akunnya yang diretas."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Jangan pindai QR code** yang dikirim kepadamu: QR code Discord dipakai untuk menghubungkan perangkat ke akunmu."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Pakai kata sandi yang berbeda** untuk Discord dan e-mail kamu."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Pelajari cara mengenali** [penipuan yang paling umum](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Bagaimana akun saya bisa diretas padahal sudah memakai autentikasi dua faktor?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Autentikasi dua faktor melindungi proses login. Program berbahaya mencuri token akun yang sudah masuk, dan QR code yang dipindai mengesahkan login atas namamu. Dalam kedua kasus, peretas tidak pernah diminta kode apa pun."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Mengapa akun Discord saya mengirim pesan sendiri?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Karena orang lain memakainya, biasanya dengan skrip yang memposting penipuan di semua server kamu. Segera ganti kata sandi: ini memutus aksesnya."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Berapa lama saya bisa membatalkan perubahan e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 jam. Tautannya ada di pesan yang dikirim Discord ke alamat lamamu saat perubahan terjadi."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Haruskah anggota yang akunnya diretas di-ban?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Tidak, lebih baik jail: akun tidak bisa memposting apa pun, dan kamu mengembalikan aksesnya setelah orangnya memulihkan akun. Jika sudah spam di beberapa kanal, softban juga menghapus pesan-pesan terbarunya dan membiarkannya kembali."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Penipuan Discord yang paling umum"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Apa itu token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Mengamankan server Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Sanksi Discord, dijelaskan"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Akun otomatis menulis di kanal jebakan: ia langsung dijatuhi sanksi."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Percakapan palsu langsung ketahuan: bot yang sama menulis semuanya."
+  },
+  "learn.hub.search": {
+    "message": "Cari artikel"
+  },
+  "learn.hub.search.none": {
+    "message": "Tidak ada artikel yang cocok."
+  },
+  "learn.hub.search.site": {
+    "message": "Cari “{query}” di seluruh situs"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Peran Moderator yang sama, dengan Administrator lalu hanya dengan izin yang dibutuhkan."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Mengamankan server Discord: checklist 10 poin"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Izin, level verifikasi, bot, captcha, log, cadangan: 10 pengaturan untuk mengamankan server Discord kamu, dicentang satu per satu."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Mengamankan server Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Mengamankan server Discord dalam 10 poin"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Untuk mengamankan server Discord, mulailah dari akun tim: autentikasi dua faktor dan izin Administrator yang dibatasi untuk sangat sedikit orang. Lalu atur pintu masuk server, dan siapkan cara memperbaiki jika terjadi masalah."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Checklist"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Centang sambil jalan: kemajuan kamu tersimpan di perangkat ini."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Tiga poin pertama melindungi dari kerusakan terburuk. Kalau hanya punya sepuluh menit, mulai dari situ."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Aktifkan autentikasi dua faktor di akun kamu"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Akun kamulah yang memiliki server. Jika akun itu [diretas](/learn/hacked-account), pengaturan lainnya tidak melindungi apa-apa lagi."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Wajibkan untuk seluruh tim"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Pemilik server bisa mewajibkan autentikasi dua faktor untuk semua yang memoderasi."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Batasi Administrator untuk sangat sedikit orang"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Dua atau tiga akun sudah cukup. Yang lain hanya menerima [apa yang mereka butuhkan](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Cabut izin sensitif dari @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Me-mention semua orang, mengelola pesan, membuat webhook: [daftar izin berisiko](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Rapikan bot"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Keluarkan yang tidak dipakai lagi, dan cabut Administrator dari yang tidak membutuhkannya."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Pilih level verifikasi Sedang atau lebih tinggi"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Level ini menyingkirkan akun yang baru dibuat beberapa menit lalu, tanpa mengganggu yang lain."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Verifikasi anggota baru"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) menghentikan akun otomatis sebelum mereka melihat kanal kamu."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Saring spam dan penipuan"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) dan [ScamLens](/docs/features/scam-images) bekerja bahkan saat tidak ada yang online."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Aktifkan log"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Tanpa [log](/docs/features/logs), tidak mungkin tahu siapa yang menghapus kanal atau mengubah peran."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Simpan cadangan"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Dengan [cadangan](/docs/features/backup), kanal atau peran yang dihapus bisa dibuat ulang dalam beberapa klik."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Level verifikasi mana yang dipilih?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Pengaturan Discord ini menentukan siapa yang bisa menulis sejak bergabung. Letaknya di pengaturan server, bersama pengaturan keamanan lainnya."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Level"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Syarat untuk menulis"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Tidak ada"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Tidak ada"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Rendah"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Alamat e-mail yang terverifikasi"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Sedang"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Ditambah akun yang dibuat lebih dari 5 menit lalu"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Tinggi"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Ditambah menjadi anggota server lebih dari 10 menit"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Tertinggi"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Nomor telepon yang terverifikasi"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Sedang cocok untuk kebanyakan server.** Naikkan ke Tinggi saat terjadi [raid](/learn/discord-raid). Level Tertinggi juga menyingkirkan anggota asli yang tidak mau memberikan nomor teleponnya."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Periksa server kamu dengan satu perintah"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Audit keamanan](/docs/features/audit) RaidProtect memeriksa sebagian besar daftar ini untukmu. Ketik `/audit`: kamu mendapat skor dari 100, daftar celah, dan tombol untuk memperbaiki sebagian besarnya."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Audit memeriksa server kamu dan menawarkan perbaikan sebagian besar celah dengan satu klik."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Apa yang dilakukan saat diserang?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Puluhan akun datang sekaligus:** ini [raid](/learn/discord-raid). Tutup undangan, mode anti-raid RaidProtect melakukannya sendiri."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanal menghilang:** ini [nuke](/learn/discord-nuke). Segera cabut peran akun pelakunya, lalu [pulihkan server kamu](/learn/discord-nuke#recover): ini bisa dilakukan bahkan jika kamu menambahkan RaidProtect setelah serangan."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Anggota memposting penipuan di mana-mana:** akunnya [diretas](/learn/hacked-account). Jail menghentikannya tanpa menghukum, dan softban juga menghapus pesan-pesan terbarunya."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Mulai dari mana untuk mengamankan server Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Dari akun tim. Aktifkan autentikasi dua faktor, lalu cabut izin Administrator dari semua yang tidak membutuhkannya. Kebanyakan server yang hancur diserang lewat akun yang punya terlalu banyak hak."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Apakah server kecil perlu diamankan?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Ya, tapi tidak sebanyak itu. Akun yang diretas memposting penipuannya di mana-mana, berapa pun ukuran servernya. Lima poin pertama checklist sudah cukup untuk server antarteman."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Apakah perlu bot untuk mengamankan server Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Izin, autentikasi dua faktor, dan level verifikasi diatur di Discord. Bot menambahkan apa yang tidak dilakukan Discord: captcha, deteksi gambar penipuan, log terperinci, dan cadangan."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Seberapa sering pengaturan ini perlu ditinjau?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Setiap ada perubahan di tim atau penambahan bot, dan kalau tidak, setiap dua atau tiga bulan. Peran yang terlupakan adalah salah satu celah paling sering."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Izin Discord yang berisiko"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Prinsip hak akses minimum"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Audit keamanan"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Akun Discord diretas: apa yang harus dilakukan?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Bot resmi menampilkan lencana. Self-bot terlihat seperti anggota biasa, sampai saat ia mulai spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Tanpa izin itu, balasan aplikasi eksternal hanya terlihat oleh orang yang memakainya."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Satu akun mengirim pesan yang sama berulang-ulang. Anti-spam menghapus semuanya dan menjatuhkan sanksi kepada pelakunya."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Skenario klasik: sebuah file untuk dicoba, dan akun kamu bukan lagi milikmu."
+  },
+  "learn.toc.title": {
+    "message": "Di halaman ini",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "pengumuman"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "umum"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "bantuan"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-hancur"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Kelola Peran"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Kelola Kanal"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Kelola Webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Ban Anggota"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Log server"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "menghapus #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Kamu membuka file itu. Sepertinya tidak terjadi apa-apa."
+  },
+  "learn.visual.token.2": {
+    "message": "File itu menyalin token kamu, yang tersimpan di komputer."
+  },
+  "learn.visual.token.3": {
+    "message": "Penyerang memakai akun kamu, tanpa kata sandi."
+  },
+  "learn.visual.token.msg": {
+    "message": "hai! game-ku udah jadi, bisa tolong dicoba dan kasih tahu pendapatmu? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Gabung server ini, Nitro gratis!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Lencana “APP” di samping nama"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Ditambahkan oleh admin server"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Izin dipilih oleh kamu"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Gunakan Aplikasi Eksternal"
+  },
+  "learn.visual.apps.role": {
+    "message": "Peran @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Gabung server ini, Nitro gratis!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Seisi kanal melihat pesan ini."
+  },
+  "learn.visual.apps.private": {
+    "message": "Hanya yang menjalankan perintah yang melihat pesan ini."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Pengumuman"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Video baru sudah tayang!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro gratis untuk 100 orang pertama:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook kanal #pengumuman"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Dihapus: alamatnya tidak berfungsi lagi, untuk siapa pun."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Hapus"
+  },
+  "learn.visual.fake.1": {
+    "message": "halo semuanya"
+  },
+  "learn.visual.fake.2": {
+    "message": "ada yang mau main nanti malam?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha bener banget"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot ramai-ramai"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 pesan, 1 penulis, dan itu bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Di dalam pesan"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Anggota menyalin kode atau mengeklik tombol."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Di situs eksternal"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Sebuah tombol membuka halaman di browsernya."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Di Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Tantangannya terbuka di dalam Discord, seperti game."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Situs melihat alamat IP-nya"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Alamat IP-nya tetap tersembunyi"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Tetap di server"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Membaca kanal"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Menulis di kanal"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Pesan terbarunya tetap ada"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Bisa kembali dengan undangan"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Peringatan"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Tidak ada yang berubah untuknya, tetapi jejaknya tetap ada di riwayatnya."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Maksimal 28 hari. Ia juga tidak bisa memberi reaksi atau berbicara di kanal suara."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Sebuah peran mencabut haknya untuk menulis, selama yang kamu mau."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Ia hanya melihat satu kanal informasi. Berguna untuk akun yang diretas: aksesnya dikembalikan setelahnya."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Kick"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Ia keluar, tetapi pesan-pesannya tetap ada."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Ia keluar dan pesan-pesan terbarunya hilang. Lebih tepat jika akun yang diretas sudah spam di mana-mana."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Ban"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Ia tidak kembali selama ban berlaku. Di sini, pesan-pesan terbarunya juga ikut dihapus."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Timeout Anggota"
+  },
+  "learn.visual.role.messages": {
+    "message": "Kelola Pesan"
+  },
+  "learn.visual.role.kick": {
+    "message": "Keluarkan Anggota"
+  },
+  "learn.visual.role.title": {
+    "message": "Peran Moderator"
+  },
+  "learn.visual.role.before": {
+    "message": "Akun diretas: ia bisa menghapus semua kanal dan semua peran."
+  },
+  "learn.visual.role.after": {
+    "message": "Akun diretas: kanal dan peran di luar jangkauannya."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Melakukan apa saja, di mana saja, bahkan di kanal yang tertutup untuknya. Tidak ada pengaturan kanal yang menghentikannya."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Memberi komplotan peran yang posisinya di bawahnya, atau mencabut peran dari timmu."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Menghapus kanal beserta pesannya, lalu membuat kanal baru untuk spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Membuat webhook dan memposting dari luar, bahkan setelah perannya dicabut."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Mem-ban semua anggota yang posisinya di bawah perannya, beserta pesan-pesan terbaru mereka."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Mention @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Mengirim tautan penipuan dengan notifikasi ke seluruh server."
+  },
+  "learn.visual.perm.title": {
+    "message": "Akun yang diretas bisa:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Perangkat"
+  },
+  "learn.visual.devices.current": {
+    "message": "Bandung, Indonesia · perangkat ini"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Kota tidak dikenal · 4 menit lalu"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Keluarkan semua perangkat"
+  },
+  "learn.visual.devices.done": {
+    "message": "Perangkat asing sudah dikeluarkan. Ganti kata sandi kamu sekarang."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Hadiah! Nitro gratis 1 tahun, berlaku 10 menit lagi 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Alamatnya meniru Discord, dengan “l” menggantikan “i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Hitung mundur mendorong kamu mengeklik tanpa berpikir."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Seorang teman yang tidak pernah menulis seperti ini: akunnya kemungkinan besar diretas."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Semuanya ada di gambar, untuk menghindari filter teks."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Seorang selebritas “membagikan” uang di situs kasino atau kripto."
+  },
+  "learn.visual.scam.game": {
+    "message": "hei, bisa coba game-ku? butuh masukan sebelum dirilis"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Program untuk dijalankan, dikirim lewat pesan pribadi."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Tidak ada halaman Steam atau itch.io, hanya file atau situs yang tidak dikenal."
+  },
+  "learn.visual.scam.support": {
+    "message": "Akun kamu dilaporkan dan akan dihapus dalam 24 jam. Pindai kode ini untuk membuktikan identitas kamu."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Tim Discord tidak pernah meminta kata sandi kamu, baik lewat e-mail maupun pesan pribadi."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "QR code ini menghubungkan penipu ke akun kamu."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Siapa pun bisa menamai dirinya “Discord Support”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} dari {total} poin"
+  },
+  "learn.visual.report.msg": {
+    "message": "aku tahu kamu tinggal di mana, aku akan sebarkan alamatmu"
+  },
+  "learn.visual.report.title": {
+    "message": "Laporkan pesan"
+  },
+  "learn.visual.report.text": {
+    "message": "Pilih pelanggarannya, jelaskan, lalu kirim."
+  },
+  "learn.visual.report.reply": {
+    "message": "Balas"
+  },
+  "learn.visual.report.copy": {
+    "message": "Salin tautan pesan"
+  },
+  "inviteCard.cta": {
+    "message": "Tambahkan bot"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Bahasa bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Bahasa saat ini: **Ikuti bahasa Discord**. Bahasa ini berlaku untuk balasan kepadamu di semua server dan di dasbor."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Pilih bahasa bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Ikuti bahasa Discord"
   }
 }

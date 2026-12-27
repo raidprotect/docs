@@ -9,7 +9,7 @@ keywords: ["backup", "vraćanje servera", "vraćanje obrisanog kanala", "obrisan
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, hakiran račun osoblja ili pogrešan potez? Uz RaidProtectovu sigurnosnu kopiju svoj Discord poslužitelj vraćate u prijašnje stanje, bez ručnog ponovnog slaganja.
+Raid, [hakiran račun osoblja](/learn/hacked-account) ili pogrešan potez? Uz RaidProtectovu sigurnosnu kopiju svoj Discord poslužitelj vraćate u prijašnje stanje, bez ručnog ponovnog slaganja.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Raid, hakiran račun osoblja ili pogrešan potez? Uz RaidProtectovu sigurnosnu k
 
 | Vaša situacija | Što učiniti |
 | --- | --- |
-| Član je sve pokvario ili je kanal greškom izbrisan | [Povratak](#undo): poništavaju se samo odabrane promjene. |
+| Član je [sve pokvario](/learn/discord-nuke) ili je kanal greškom izbrisan | [Povratak](#undo): poništavaju se samo odabrane promjene. |
 | Pogođen je cijeli poslužitelj | [Vraćanje sigurnosne kopije](#restore): poslužitelj dobiva stanje točno određenog dana. |
 | Pripremate veliku promjenu | [Izradite sigurnosnu kopiju](#create) prije početka. |
 
@@ -118,7 +118,7 @@ Jedan povratak poništava **najviše 500 promjena**. Ako ih ima više, pokrenite
 | Dodani botovi, pozivnice, niti i pravila AutoMod | |
 
 :::warning
-Ponovno izrađen kanal vraća se **bez svojih poruka**. Ponovno izrađen webhook mijenja adresu: zamijenite staru svugdje gdje ste je koristili.
+Ponovno izrađen kanal vraća se **bez svojih poruka**. Ponovno izrađen [webhook](/learn/discord-webhook) mijenja adresu: zamijenite staru svugdje gdje ste je koristili.
 :::
 
 <details>

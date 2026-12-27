@@ -64,7 +64,7 @@ Seçilen kanalda **Davet Oluştur** iznine sahip olmanız gerekir, RaidProtect'i
 Davet oluşturulduğunda RaidProtect ayarlarını özetler: kanal, süre sonu, kullanımlar, roller ve kullanıcı listesi.
 
 :::warning Reddedilen roller
-Bir davet, oluşturan sunucu sahibi olsa bile, hassas bir izin (yönetici, yönetim, moderasyon…) taşıyan bir rolü asla vermez: [güvenlik denetimi](./audit.md) böyle bir daveti hemen işaretlerdi. Düzenleyici rolü reddeder ve sorunlu izinleri belirtir.
+Bir davet, oluşturan sunucu sahibi olsa bile, [hassas bir izin](/learn/discord-permissions) (yönetici, yönetim, moderasyon…) taşıyan bir rolü asla vermez: [güvenlik denetimi](./audit.md) böyle bir daveti hemen işaretlerdi. Düzenleyici rolü reddeder ve sorunlu izinleri belirtir.
 :::
 
 ## <BotIcon name="Filter" />Otomatik sınır <span className="badge-premium">Premium</span> {#auto-limit}

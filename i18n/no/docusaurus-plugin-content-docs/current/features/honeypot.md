@@ -15,7 +15,7 @@ En [kapra konto](/learn/token-grabber) eller en spambot poster ofte den samme me
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Hva den brukes til:** fange kapra kontoer og boter som spammer lenker eller tekst.
+- <BotIcon name="HoneyPotWhite" />**Hva den brukes til:** fange [kaprede kontoer](/learn/hacked-account) og boter som spammer lenker eller tekst.
 - <BotIcon name="Sanctions" />**Som standard:** når den er slått på, gir den en softban med en gang.
 - <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Beskyttelse', 'HoneyPot']} />
 

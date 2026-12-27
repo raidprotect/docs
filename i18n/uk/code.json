@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Нюк у Discord: знищення сервера зсередини через зловживання дозволами, видалені канали, масові бани. Визначення, відмінність від рейду та профілактика.",
+    "message": "Нюк у Discord знищує сервер зсередини: видалені канали, масові бани. Як його уникнути й відновити сервер після атаки.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Селф-бот автоматизує користувацький акаунт Discord через API, що заборонено Discord. Що це таке, як його використовують для рейдів і спаму та як від нього захиститися.",
+    "message": "Селф-бот автоматизує звичайний акаунт Discord, що заборонено Discord. Що це таке, як його використовують для рейдів і спаму та як захиститися.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Бот на кшталт Jalapeno показує «this server is raidable»? Це повідомлення лише сигналізує, що зовнішні застосунки дозволені. Що це означає насправді й як захистити сервер.",
+    "message": "Бот показує «this server is raidable»? Це означає лише, що зовнішні застосунки дозволені. Що це означає насправді й що налаштувати.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "сьогодні о {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Шкарпетку забанено через софтбан, а її повідомлення видалено."
+    "message": "lucas4821 забанено через софтбан, а її повідомлення видалено."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Написати в #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Капча в Discord, на зовнішній веб-сторінці чи в Activity: способи перевірити нових учасників, що збирає кожен із них і як виявляти подвійні акаунти без IP-адреси.",
+    "message": "Капча в Discord, на веб-сторінці чи в Activity: як перевіряти нових учасників, що збирає кожен спосіб і як виявляти подвійні акаунти без IP-адреси.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Турнір почнеться о ~~20:00~~ **__21:00__**, приходьте!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ще не на вашому сервері?"
+  },
+  "inviteCard.text": {
+    "message": "Безкоштовно, і вже на понад 400 000 серверів."
+  },
+  "notFound.snake.label": {
+    "message": "Міні-гра: антиспам-змійка"
+  },
+  "notFound.snake.score": {
+    "message": "Спаму з’їдено: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Тут немає сторінки, але спаму ще вдосталь."
+  },
+  "notFound.snake.again": {
+    "message": "Грати знову"
+  },
+  "notFound.snake.play": {
+    "message": "Грати"
+  },
+  "notFound.snake.keys": {
+    "message": "Стрілки на клавіатурі, щоб повертати"
+  },
+  "notFound.snake.swipe": {
+    "message": "Проведіть пальцем, щоб повернути"
+  },
+  "notFound.snake.best": {
+    "message": "Рекорд: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Звук гри"
+  },
+  "learn.group.urgent": {
+    "message": "У вас проблема"
+  },
+  "learn.group.urgent.text": {
+    "message": "Зламаний акаунт, рейд, спам: що робити негайно і як не допустити повтору."
+  },
+  "learn.group.protect": {
+    "message": "Захист вашого сервера"
+  },
+  "learn.group.protect.text": {
+    "message": "Налаштування, які варто зробити раз і назавжди, поки вони ще не знадобилися."
+  },
+  "learn.group.spot": {
+    "message": "Розпізнати пастки"
+  },
+  "learn.group.spot.text": {
+    "message": "Шахрайства, крадіжки акаунтів і помилкові уявлення: як вони виглядають."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Зламаний акаунт Discord"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Акаунт сам пише повідомлення, змінилася пошта: як повернути контроль і що робити, якщо це учасник вашого сервера."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Вебхук Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Адреса, яка дає змогу писати в канал без акаунта. Чому вона витікає і як зупинити спам."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Як захистити сервер Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Дозволи, боти, верифікація, логи: десять налаштувань, які можна відмічати по черзі, від найважливішого до найзручнішого."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Дозволи Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Адміністратор, Керувати ролями, Керувати вебхуками: що кожен із них насправді дозволяє і кому його давати."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Шахрайства в Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Фальшивий Nitro, казино, «протестуй мою гру», фальшива підтримка: як вони виглядають і які деталі їх видають."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Три способи перевірити учасника. Лише один передає його IP-адресу стороннього сайту."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Акаунт із команди зламано: усі канали зникають менше ніж за хвилину."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Це майже миттєво, а в Discord немає кнопки скасування: без [резервної копії](#recover) канали, ролі та дозволи доведеться відновлювати вручну."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Як відновити сервер після нюку"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Знищений сервер не обов’язково втрачено. [Резервна копія RaidProtect](/docs/features/backup) вміє повертатися назад: вона відновлює видалені канали та ролі разом з їхніми дозволами й прибирає те, що додав зловмисник."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Три видалені канали, один клік, і вони повертаються зі своїми дозволами."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**У вас не було RaidProtect під час атаки? Додайте його зараз.** Discord зберігає слід кожної зміни разом з її автором. RaidProtect перечитує його й знаходить сервер таким, яким він був за 2 останні дні, або за 30 з [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Спершу зупиніть зловмисника.** Заберіть його ролі або забаньте його й виженіть ботів, яких він додав, інакше він зможе почати знову під час відновлення."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Відкрийте `/backup`**, потім «Автоматична резервна копія». За замовчуванням відновлювати може лише власник сервера."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Відфільтруйте за учасником**: усе, що змінив цей акаунт, уже позначено, а решта сервера не зміниться."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Перегляньте попередній перегляд**, потім підтвердьте. До цього нічого не змінюється."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Що не повертається:** повідомлення у видалених каналах і забанених учасників: їх треба розбанити й запросити знову."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Не зволікайте**: що давніша атака, то менше можна відновити. А якщо сьогодні все гаразд, відкрийте `/backup` один раз: автоматична резервна копія запуститься, і ви знайдете її, навіть якщо зловмисник вижене RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Так, здебільшого. За допомогою команди /backup RaidProtect відновлює канали, ролі та їхні дозволи, навіть якщо ви додали його після атаки: він повертається на 2 дні назад, або на 30 з Premium. Видалені повідомлення втрачено, а забаненим учасникам потрібен розбан."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Дозволи Discord: які з них небезпечні?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Адміністратор, Керувати ролями, Керувати вебхуками: що кожен дозвіл Discord насправді дає, які з них ризиковані і кому їх надавати."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Дозволи Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Ризиковані дозволи Discord"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Дозвіл небезпечний, коли одного зламаного акаунта досить, щоб знищити сервер або підставити всіх його учасників. Найчутливіші з них: Адміністратор, Керувати сервером, Керувати ролями, Керувати каналами та Керувати вебхуками."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Що може зробити зламаний акаунт"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Перш ніж дати дозвіл, поставте собі запитання: що буде, якщо цей акаунт завтра [зламають](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Виберіть дозвіл, щоб побачити, що він дає не тій людині."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Дозволи від найризикованіших до найпоширеніших"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Дозвіл"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Що він дозволяє"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Кому його давати"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Адміністратор"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Усе без винятку, зокрема в приватних каналах"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Власнику та одній-двом людям"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Керувати сервером"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Змінювати налаштування сервера й додавати ботів"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Адміністраторам"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Керувати ролями"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Створювати, змінювати й видавати ролі, розташовані нижче своєї"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Адміністраторам"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Керувати каналами"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Створювати, змінювати й видаляти канали"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Адміністраторам"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Керувати вебхуками"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Створювати [вебхуки](/learn/discord-webhook), які пишуть ззовні"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Адміністраторам"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Банити, виганяти"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Прибирати учасників із сервера"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Довіреним модераторам"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Згадувати @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Надсилати сповіщення всьому серверу"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Команді, яка робить оголошення"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Керувати повідомленнями"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Видаляти чужі повідомлення"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Модераторам"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Відправляти учасників на тайм-аут"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Забороняти учасникові писати, щонайбільше на 28 днів"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Усім модераторам"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Чому Адміністратор стоїть окремо"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Цей дозвіл дає всі інші й **ігнорує налаштування каналів**. Роль Адміністратора бачить ваші приватні канали, навіть якщо ви забороняєте їй доступ."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Його також просять багато ботів, для зручності. Більшості він не потрібен: спробуйте його забрати й залиште лише те, що вимагає їхня документація."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Для команди [Authentication Manager](/docs/features/authentication-manager) від RaidProtect дає змогу не тримати цю роль постійно: кожен автентифікується, коли йому потрібно, а після сесії роль знімається."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Ієрархія ролей"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Порядок ролей у налаштуваннях сервера визначає, хто на кого може впливати. Модератор або бот може карати лише тих учасників, чия найвища роль **нижча за його власну**. Він також не може видати роль, розташовану вище."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Поставте RaidProtect угорі списку**, інакше він не зможе карати частину учасників."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Декоративні ролі поставте внизу**, без жодних дозволів."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Якщо дві ролі суперечать одна одній у каналі, перемагає дозвіл.** Щоб заблокувати учасника, заберіть у нього роль, яка це дозволяє."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Наведіть лад у дозволах"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Почніть з @everyone.** Ці дозволи мають усі учасники: жоден із них не повинен давати змогу керувати чи модерувати."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Відкрийте кожну роль команди** й заберіть усе, що не потрібне щотижня."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Перевірте ролі ботів**, особливо тих, що мають Адміністратор."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Перевірте результат** за допомогою [аудиту](/docs/features/audit) RaidProtect: він показує ризиковані дозволи канал за каналом."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Який дозвіл на Discord найнебезпечніший?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Адміністратор. Він дає всі інші дозволи й ігнорує обмеження каналів. Одного зламаного акаунта з Адміністратором досить, щоб знищити сервер."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Чи треба давати боту Адміністратор?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Майже ніколи. Зламаний бот міг би видалити все. Давайте йому лише ті дозволи, яких потребують функції, якими ви користуєтеся."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Чому модератор не може покарати учасника?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Бо найвища роль учасника на одному рівні з роллю модератора або вище. Підніміть роль модератора в списку ролей."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Які дозволи залишити для @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Читати й писати в публічних каналах, реагувати, говорити в голосових. Нічого, що дає керувати, модерувати чи згадувати весь сервер."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Принцип найменших привілеїв"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Як захистити сервер Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Викрадений вебхук Discord"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Що таке нюк у Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "За кілька секунд приходить хвиля акаунтів. Режим захисту від рейду закриває запрошення й виганяє новачків."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Виберіть санкцію, щоб побачити, що учасник ще може робити."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Шахрайства в Discord: як їх розпізнати й захистити учасників"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Фальшивий Nitro, казино MrBeast, «протестуй мою гру», фальшива підтримка й QR-код: найпоширеніші шахрайства в Discord на прикладах і як їх виявити."
+  },
+  "learn.discord-scams.term": {
+    "message": "Шахрайства в Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Найпоширеніші шахрайства в Discord"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Більшість шахрайств у Discord націлені на крадіжку вашого акаунта, який потім використовують, щоб підставити ваших друзів. Вони часто приходять із зламаного акаунта знайомої вам людини, з подарунком, терміновою справою або проханням про послугу."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Фальшивий безкоштовний Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "У повідомленні вам пропонують Nitro і посилання, яке треба швидко відкрити. Сторінка імітує Discord і просить увійти: ваш пароль одразу потрапляє до шахрая."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Фальшивий подарунок Nitro. Прочитайте адресу літера за літерою: саме там видно шахрайство."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Справжній подарунок відкривається в самому Discord і ніколи не просить увійти знову."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Казино й крипта в картинках"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Чотири скриншоти, майже без тексту: відома людина на кшталт MrBeast нібито роздає гроші на сайті казино. Щоб зняти свій «виграш», треба спершу заплатити. Грошей не існує."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Найпоширеніше шахрайство зараз: картинки, які зламаний акаунт розсилає в усі канали."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Саме на це шахрайство націлений [ScamLens](/docs/features/scam-images), який за замовчуванням працює на серверах із RaidProtect: [260 000 видалених зображень](/blog/scamlens-1-month-recap) лише за перший місяць."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "«Можеш протестувати мою гру?»"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Друг або привітна незнайомка просить вашої думки про гру, яку розробляє. Файл містить [token grabber](/learn/token-grabber), який краде ваш акаунт, навіть не знаючи пароля."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Файл відкривається, нічого не відбувається, а ваш акаунт уже вкрадено."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Фальшива підтримка Discord і QR-код"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Вам повідомляють про скаргу, акаунт, який скоро видалять, або обов’язкову перевірку. Начебто треба відсканувати код, назвати пароль або поговорити з «агентом»."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Ім’я та логотип нічого не доводять: їх може скопіювати будь-хто."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Дуже поширений варіант: «я помилково поскаржився на твій акаунт, звернися до цього адміна, щоб скасувати». Ні скарги, ні адміна немає."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Звички, яких майже завжди досить"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Перевірте іншим способом.** Друг надсилає незвичне посилання? Зателефонуйте йому або напишіть деінде, перш ніж натискати."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Прочитайте адресу сайту повністю**, особливо її кінець, прямо перед першим «/»."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Остерігайтеся терміновості.** Справжній подарунок і справжня підтримка можуть зачекати годину."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Ніколи не повідомляйте** пароль, код із SMS чи резервний код."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Ви вже натиснули? Виконайте кроки зі сторінки про [зламаний акаунт Discord](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Як захистити ваш сервер"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Фільтруйте шахрайські зображення** за допомогою [ScamLens](/docs/features/scam-images): нічого налаштовувати не треба."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Фільтруйте посилання** за допомогою [Automod](/docs/features/automod#links) від RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Закрийте приватні повідомлення** між учасниками за допомогою [блокування ПП](/docs/features/dm-lock): багато шахрайств ідуть саме так."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Перевіряйте новачків** за допомогою [капчі](/docs/features/captcha), щоб зупинити автоматизовані акаунти."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Попередьте учасників.** Оголошення з двома прикладами краще за довгі правила."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Як зрозуміти, що подарунок Nitro справжній?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Справжній подарунок показується й приймається просто в Discord. Якщо вас відправляють на сторінку, яка просить пароль, QR-код або банківську картку, це шахрайство."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Чому друг надсилає мені шахрайство?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Бо його акаунт зламано. Шахрай пише всім його контактам, які йому довіряють. Попередьте друга не через Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Я відсканував QR-код у Discord, що робити?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Негайно змініть пароль: це розлогінить усі пристрої, зокрема й шахрая. Потім увімкніть двофакторну автентифікацію."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Чи справді MrBeast роздає подарунки в Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ні, не через скриншоти, які публікує незнайомець чи друг, і не на сайті казино. Ці зображення змонтовані."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Зламаний акаунт Discord: що робити?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Що таке token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Шахрайські зображення та ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Поскаржитися на повідомлення чи акаунт у Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Вебхук Discord викрадено або він спамить: що робити?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Вебхук розсилає шахрайство на вашому сервері Discord? Як його видалити, знайти джерело витоку й не допустити повтору."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Вебхук Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Вебхук Discord: як зупинити його спам"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Вебхук це веб-адреса, яка дає змогу публікувати в каналі Discord без акаунта чи бота. Будь-хто, хто має цю адресу, може писати. Якщо він спамить, видаліть його: адреса одразу перестане працювати."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Для чого потрібен вебхук?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Він з’єднує зовнішній сервіс із каналом: нове відео, оновлення, продаж у магазині. Сервіс надсилає повідомлення на адресу вебхука, а Discord показує його з вибраними вами іменем і зображенням."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Ця адреса як пароль.** Discord не перевіряє, хто нею користується. Проте вона дає змогу лише публікувати: доступу ні до ваших учасників, ні до інших повідомлень немає."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Зупинити вебхук, що спамить"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Відкрийте налаштування сервера**, потім «Інтеграції» та «Вебхуки»."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Знайдіть той, що пише.** Не довіряйте імені на повідомленнях: його можна змінювати щоразу. Орієнтуйтеся на канал."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Видаліть його.** Змінювати ім’я чи канал марно: адреса залишиться чинною."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Видаліть повідомлення** й попередьте учасників не натискати на посилання."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Після видалення вебхука викрадена адреса вже нікому не потрібна."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Бан не допоможе**, бо за вебхуком немає акаунта. AutoMod від Discord теж не рятує: він не контролює ні ботів, ні вебхуки."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Звідки витік?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Адресою поділилися**: скриншот, повідомлення, проєкт, опублікований на GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Підключений сервіс зламано**, або його конфігурація була видима."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Акаунт із команди зламано**, і він сам створив вебхук. Це найтяжчий випадок: перевірте, [що ще він змінив](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Щоб дізнатися, хто створив вебхук, перегляньте логи сервера: ваші в Discord або логи [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Як не допустити повтору"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Залиште дозвіл «Керувати вебхуками»** лише адміністраторам: він дає змогу бачити адреси й створювати їх. Це один із [ризикованих дозволів](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Створюйте окремий вебхук для кожного сервісу**, із зрозумілою назвою. У разі витоку ви видалите лише один."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Видаліть непотрібні.** [Аудит](/docs/features/audit) RaidProtect повідомляє про старі вебхуки."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Ніколи не публікуйте адресу вебхука**, навіть у приватному каналі."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Чи можна дізнатися, хто користується вебхуком?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ні. Discord не показує, хто надіслав повідомлення. Логи сервера показують лише, хто створив, змінив або видалив вебхук."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Чи може викрадений вебхук зламати мій сервер?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ні, він дає змогу лише публікувати у своєму каналі. Небезпека в шахрайських посиланнях, які він розсилає, бо учасники думають, що читають офіційне оголошення."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Чи може вебхук згадати @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Так, саме тому викрадений вебхук так заважає. Спершу видаліть його, а вже потім чистіть повідомлення."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Як змінити адресу вебхука?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Створіть новий, уставте його нову адресу в підключений сервіс, а потім видаліть старий."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Ризиковані дозволи Discord"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Зламаний акаунт Discord: що робити?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Що таке спам у Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Як захистити сервер Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Зламаний акаунт Discord: як його повернути?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Ваш акаунт Discord зламано або він сам надсилає повідомлення? Як його повернути, навіть якщо змінено пошту, і захистити свої сервери."
+  },
+  "learn.hacked-account.term": {
+    "message": "Зламаний акаунт Discord"
+  },
+  "learn.hacked-account.title": {
+    "message": "Зламаний акаунт Discord: що робити?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Якщо ви ще маєте доступ до акаунта, змініть пароль із надійного пристрою: це також розлогінить зловмисника. Якщо пошту змінено, відкрийте лист від Discord, який прийшов на вашу стару адресу: посилання в ньому скасовує зміну протягом 48 годин."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Як зрозуміти, що акаунт зламано"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Найчастіше інші помічають це раніше за вас. Ознаки, які не обманюють:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Повідомлення, яких ви не писали**, часто картинки з казино чи крипти, розіслані всюди за кілька секунд."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Лист від Discord** про зміну адреси чи пароля, яку ви не просили."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Невідомий пристрій** у списку ваших підключень."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Сервери, яких ви не знаєте**, або бан, який ви не розумієте."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Ви ще маєте доступ до акаунта"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Дійте в такому порядку, якщо можливо з іншого пристрою, ніж той, яким ви користувалися: якщо на ньому ще працює шкідлива програма, вона вкраде й нові дані для входу."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Змініть пароль.** Усі поточні сесії завершаться, зокрема й зловмисника, а викрадений [токен](/learn/token-grabber) перестане працювати."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Перевірте пристрої.** У налаштуваннях Discord сторінка «Пристрої» показує підключення до вашого акаунта. Вийдіть з усіх, яких не впізнаєте."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Увімкніть двофакторну автентифікацію** і зберігайте резервні коди не в Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Приберіть невідомі застосунки** на сторінці «Авторизовані застосунки» у ваших налаштуваннях."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Змініть також пароль від пошти**, особливо якщо він був той самий."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Очистьте уражений комп’ютер**: видаліть підозрілий файл і запустіть антивірусну перевірку."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Сторінка «Пристрої» показує, хто підключений до вашого акаунта. Невідомий пристрій це зловмисник."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Зловмисник змінив вашу пошту чи пароль"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Пошукайте у **старій поштовій скриньці** лист, який Discord надсилає при кожній зміні адреси, зокрема в спамі. У ньому є посилання, яке скасовує зміну й повертає вам акаунт."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Це посилання діє лише 48 годин**, і Discord не може надіслати його знову. Якщо термін минув, подайте запит на [dis.gd/hackedaccount](https://dis.gd/hackedaccount), сторінці Discord для зламаних акаунтів."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord ніколи не відповість вам у приватних повідомленнях у застосунку. Той, хто пропонує «повернути акаунт» за гроші чи код, це ще один шахрай."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Зламано учасника вашого сервера"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Людина ні в чому не винна, але її акаунт небезпечний, доки вона не поверне над ним контроль. Мета: зупинити шкоду, не караючи її."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Закрийте доступ за допомогою [джейлу](/docs/features/moderation#jail).** Акаунт більше не бачить ваших каналів і нічого в них не може писати. Людина залишається на сервері й повертає доступ командою `/unjail`, коли поверне акаунт. Для цього потрібно налаштувати [роль джейлу](/docs/features/sanctions#jail). **Він уже розіслав спам усюди?** Краще [софтбан](/docs/features/moderation#softban): його останні повідомлення зникають, а людина повертається за запрошенням."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Якщо він із команди, спершу заберіть у нього ролі.** Акаунт із дозволами може [знищити сервер нюком](/learn/discord-nuke) за кілька секунд."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Знайдіть, що він змінив**, у [логах](/docs/features/logs): канали, ролі, додані боти та [вебхуки](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Попередьте людину** не через Discord і надішліть їй цю сторінку."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens помічає шахрайське зображення, видаляє його й карає зламаний акаунт, поки учасники не встигли натиснути на посилання."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect здебільшого робить це сам: [ScamLens](/docs/features/scam-images) видаляє шахрайські зображення, [антиспам](/docs/features/anti-spam) зупиняє повідомлення, що сиплються серією, а [резервна копія](/docs/features/backup#undo-member) дає змогу скасувати все, що змінив зламаний учасник."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Як не допустити повтору"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Не відкривайте файли з приватних повідомлень**, навіть від друга: можливо, зламано саме його акаунт."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Не скануйте QR-коди**, які вам надсилають: QR-код Discord підключає пристрій до вашого акаунта."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Використовуйте різні паролі** для Discord і для пошти."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Навчіться розпізнавати** [найпоширеніші шахрайства](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Як мій акаунт зламали, попри двофакторну автентифікацію?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Двофакторна автентифікація захищає вхід. Шкідлива програма ж краде токен акаунта, в який уже ввійшли, а відсканований QR-код підтверджує вхід замість вас. В обох випадках зловмисника ніхто не просить ввести код."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Чому мій акаунт Discord сам надсилає повідомлення?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Бо ним користується хтось інший, зазвичай зі скриптом, який постить шахрайство в усіх ваших серверах. Негайно змініть пароль: це відріже йому доступ."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Скільки часу є, щоб скасувати зміну пошти?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 годин. Посилання є в листі, який Discord надсилає на вашу стару адресу під час зміни."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Чи треба банити учасника зі зламаним акаунтом?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ні, краще джейл: акаунт більше нічого не може постити, а доступ ви повернете людині, коли вона відновить акаунт. Якщо він уже розіслав спам у кілька каналів, софтбан додатково стирає його останні повідомлення й дозволяє людині повернутися."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Найпоширеніші шахрайства в Discord"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Що таке token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Як захистити сервер Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Санкції Discord: пояснення"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Автоматизований акаунт пише в канал-пастку: його одразу карають."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Фальшиву розмову видно з першого погляду: все написав той самий бот."
+  },
+  "learn.hub.search": {
+    "message": "Шукати статтю"
+  },
+  "learn.hub.search.none": {
+    "message": "Жодна стаття не підходить."
+  },
+  "learn.hub.search.site": {
+    "message": "Шукати «{query}» на всьому сайті"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Та сама роль Модератора: спершу з Адміністратором, потім лише з тим, що їй потрібно."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Захист сервера Discord: чекліст із 10 пунктів"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Дозволи, рівень верифікації, боти, капча, логи, резервна копія: 10 налаштувань для захисту вашого сервера Discord, які можна відмічати по черзі."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Як захистити сервер Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Захист сервера Discord у 10 пунктів"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Щоб захистити сервер Discord, почніть з акаунтів команди: двофакторна автентифікація й дозвіл Адміністратор лише для дуже небагатьох. Потім налаштуйте вхід на сервер і підготуйте все, щоб відновити його у разі проблем."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Чекліст"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Відмічайте пункти по ходу: ваш прогрес зберігається на цьому пристрої."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Перші три пункти захищають від найгіршої шкоди. Якщо у вас лише десять хвилин, почніть із них."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Увімкнути двофакторну автентифікацію на вашому акаунті"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Сервером володіє саме ваш акаунт. Якщо його [зламають](/learn/hacked-account), решта нічого не захищає."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Вимагати її від усієї команди"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Власник сервера може зробити двофакторну автентифікацію обов’язковою для всіх, хто модерує."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Обмежити Адміністратора дуже малим колом людей"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Досить двох-трьох акаунтів. Решта отримують [лише потрібне](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Прибрати чутливі дозволи в @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Згадувати всіх, керувати повідомленнями, створювати вебхуки: [список ризикованих дозволів](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Навести лад серед ботів"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Приберіть тих, що більше не потрібні, і заберіть Адміністратора в тих, кому він не потрібен."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Вибрати рівень верифікації Середній або вище"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Він відсіює акаунти, створені кілька хвилин тому, не заважаючи іншим."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Перевіряти нових учасників"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Капча](/learn/captcha-discord) зупиняє автоматизовані акаунти раніше, ніж вони побачать ваші канали."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Фільтрувати спам і шахрайство"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Антиспам](/docs/features/anti-spam) і [ScamLens](/docs/features/scam-images) діють, навіть коли нікого немає онлайн."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Увімкнути логи"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Без [логів](/docs/features/logs) неможливо дізнатися, хто видалив канал чи змінив роль."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Мати резервну копію"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "З [резервною копією](/docs/features/backup) видалений канал чи роль відновлюються за кілька кліків."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Який рівень верифікації вибрати?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Це налаштування Discord визначає, хто може писати відразу після приєднання. Воно є в налаштуваннях сервера, поруч з іншими налаштуваннями безпеки."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Рівень"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Що потрібно, щоб писати"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Немає"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Нічого"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Низький"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Підтверджена адреса пошти"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Середній"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Додатково акаунт, створений понад 5 хвилин тому"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Високий"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Додатково бути учасником сервера понад 10 хвилин"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Найвищий"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Підтверджений номер телефону"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Середній підходить більшості серверів.** Підвищуйте до Високого під час [рейду](/learn/discord-raid). Найвищий рівень відсіює й справжніх учасників, які не хочуть давати свій номер."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Перевірте сервер однією командою"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Аудит безпеки](/docs/features/audit) RaidProtect перевіряє за вас значну частину цього списку. Введіть `/audit`: ви отримаєте оцінку зі 100, список вразливостей і кнопку, щоб виправити більшість із них."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Аудит проходить по вашому серверу й пропонує виправити більшість вразливостей одним кліком."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Що робити під час атаки?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Десятки акаунтів приходять одразу:** це [рейд](/learn/discord-raid). Закрийте запрошення: режим захисту від рейду RaidProtect робить це сам."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Канали зникають:** це [нюк](/learn/discord-nuke). Негайно заберіть ролі в акаунта, який це робить, а потім [відновіть сервер](/learn/discord-nuke#recover): це можливо, навіть якщо ви додасте RaidProtect після атаки."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Учасник усюди постить шахрайство:** його акаунт [зламано](/learn/hacked-account). Джейл зупиняє його, не караючи, а софтбан стирає ще й його останні повідомлення."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "З чого почати захист сервера Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "З акаунтів команди. Увімкніть двофакторну автентифікацію, потім заберіть дозвіл Адміністратор у всіх, хто може без нього. Більшість знищених серверів постраждали від акаунта, який мав забагато прав."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Чи потрібен захист маленькому серверу?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Так, але не такий серйозний. Зламані акаунти постять шахрайство всюди, незалежно від розміру сервера. Для сервера друзів вистачить перших п’яти пунктів чеклісту."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Чи потрібен бот, щоб захистити сервер Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Дозволи, двофакторна автентифікація й рівень верифікації налаштовуються в самому Discord. Бот додає те, чого Discord не робить: капчу, виявлення шахрайських зображень, докладні логи та резервну копію."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Як часто переглядати ці налаштування?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Щоразу, коли змінюється команда чи додається бот, а в інший час раз на два-три місяці. Забута роль це одна з найчастіших вразливостей."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Ризиковані дозволи Discord"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Принцип найменших привілеїв"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Аудит безпеки"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Зламаний акаунт Discord: що робити?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Офіційний бот має значок. Селф-бот схожий на будь-якого учасника, доки не почне спамити."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Без дозволу відповідь зовнішнього застосунку бачить лише той, хто ним користується."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Акаунт безперервно надсилає те саме повідомлення. Антиспам видаляє все й карає автора."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Класичний сценарій: файл для тестування, і ваш акаунт вам більше не належить."
+  },
+  "learn.toc.title": {
+    "message": "На цій сторінці",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "оголошення"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "загальний"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "взаємодопомога"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "медіа"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "сервер-знищено"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Адміністратор"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Керувати ролями"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Керувати каналами"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Керувати вебхуками"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Банити учасників"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Логи сервера"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "видалив #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Ви відкриваєте файл. Здається, нічого не відбувається."
+  },
+  "learn.visual.token.2": {
+    "message": "Він копіює ваш токен, збережений на вашому комп’ютері."
+  },
+  "learn.visual.token.3": {
+    "message": "Зловмисник користується вашим акаунтом без пароля."
+  },
+  "learn.visual.token.msg": {
+    "message": "привіт! я закінчив свою гру, можеш протестувати й сказати, що думаєш? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Заходь на цей сервер, Nitro в подарунок!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Значок «APP» біля імені"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Доданий адміном сервера"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Дозволи вибираєте ви"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Використовувати зовнішні застосунки"
+  },
+  "learn.visual.apps.role": {
+    "message": "Роль @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Заходь на цей сервер, Nitro в подарунок!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Повідомлення бачить увесь канал."
+  },
+  "learn.visual.apps.private": {
+    "message": "Повідомлення бачить лише той, хто запустив команду."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Оголошення"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Нове відео вже на каналі!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro в подарунок першим 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Вебхук каналу #оголошення"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Видалено: його адреса більше ні в кого не працює."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Видалити"
+  },
+  "learn.visual.fake.1": {
+    "message": "привіт усім"
+  },
+  "learn.visual.fake.2": {
+    "message": "хтось грає сьогодні ввечері?"
+  },
+  "learn.visual.fake.3": {
+    "message": "ахах, так і є"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Бот-атмосфера"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 повідомлення, 1 автор, і це бот."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "У повідомленні"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Учасник переписує код або натискає кнопку."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "На зовнішньому сайті"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Кнопка відкриває сторінку в його браузері."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "В Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Випробування відкривається в Discord, як гра."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Сайт бачить його IP-адресу"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Його IP-адреса залишається прихованою"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Лишається на сервері"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Читає канали"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Пише в каналах"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Зберігає свої останні повідомлення"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Може повернутися за запрошенням"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Попередження"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Для нього нічого не змінюється, але слід лишається в його історії."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Тайм-аут"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Щонайбільше 28 днів. Він також не може реагувати й говорити в голосових."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Мут"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Роль забирає в нього право писати на стільки, на скільки ви захочете."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Джейл"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Він бачить лише інформаційний канал. Корисно для зламаного акаунта: потім йому повертають доступ."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Вигнання"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Він іде, але його повідомлення лишаються."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Софтбан"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Він іде, а його останні повідомлення зникають. Краще, якщо зламаний акаунт уже розіслав спам усюди."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Бан"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Він не повертається, доки діє бан. Тут його останні повідомлення також видалено."
+  },
+  "learn.visual.role.admin": {
+    "message": "Адміністратор"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Відправляти учасників на тайм-аут"
+  },
+  "learn.visual.role.messages": {
+    "message": "Керувати повідомленнями"
+  },
+  "learn.visual.role.kick": {
+    "message": "Виганяти учасників"
+  },
+  "learn.visual.role.title": {
+    "message": "Роль Модератора"
+  },
+  "learn.visual.role.before": {
+    "message": "Зламаний акаунт: він може видалити всі канали та всі ролі."
+  },
+  "learn.visual.role.after": {
+    "message": "Зламаний акаунт: канали та ролі поза його досяжністю."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Робити все й скрізь, навіть у каналах, закритих для нього. Жодне налаштування каналу його не зупинить."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Видати спільникові ролі, розташовані нижче своєї, або забрати їх у вашої команди."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Видалити канали разом із повідомленнями, а потім створити інші для спаму."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Створити вебхук і писати ззовні, навіть після втрати своєї ролі."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Забанити всіх учасників нижче своєї ролі разом із їхніми останніми повідомленнями."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Згадувати @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Надіслати шахрайське посилання зі сповіщенням усьому серверу."
+  },
+  "learn.visual.perm.title": {
+    "message": "Зламаний акаунт може:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Пристрої"
+  },
+  "learn.visual.devices.current": {
+    "message": "Львів, Україна · цей пристрій"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Невідоме місто · 4 хвилини тому"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Вийти з усіх пристроїв"
+  },
+  "learn.visual.devices.done": {
+    "message": "Невідомий пристрій відключено. Тепер змініть пароль."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Подарунок! 1 рік Nitro в подарунок, діє ще 10 хвилин 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Адреса імітує Discord, з «l» замість «i»."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Зворотний відлік змушує натиснути, не замислюючись."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Друг, який ніколи так не пише: його акаунт, імовірно, зламано."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Усе в картинках, щоб обійти текстові фільтри."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Відома людина «роздає» гроші на сайті казино чи крипти."
+  },
+  "learn.visual.scam.game": {
+    "message": "привіт, можеш протестувати мою гру? мені потрібні відгуки перед випуском"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Програма для запуску, надіслана в приватні повідомлення."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Ні сторінки Steam чи itch.io, лише файл або невідомий сайт."
+  },
+  "learn.visual.scam.support": {
+    "message": "Ваш акаунт позначено скаргою й буде видалено за 24 год. Відскануйте цей код, щоб підтвердити особу."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Команда Discord ніколи не просить ваш пароль ні поштою, ні в приватних повідомленнях."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Цей QR-код підключає шахрая до вашого акаунта."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Будь-хто може назватися «Discord Support»."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} пунктів із {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "я знаю, де ти живеш, опублікую твою адресу"
+  },
+  "learn.visual.report.title": {
+    "message": "Поскаржитися на повідомлення"
+  },
+  "learn.visual.report.text": {
+    "message": "Виберіть порушення, уточніть його й надішліть."
+  },
+  "learn.visual.report.reply": {
+    "message": "Відповісти"
+  },
+  "learn.visual.report.copy": {
+    "message": "Копіювати посилання на повідомлення"
+  },
+  "inviteCard.cta": {
+    "message": "Додати бота"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Мова бота"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Поточна мова: **Як у Discord**. Вона застосовується до відповідей вам на всіх серверах і на панелі керування."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Виберіть мову бота"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Як у Discord"
   }
 }

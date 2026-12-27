@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect parle toutes les langues de Discord. Vous choisissez celle que vos membres voient dans ses messages publics, ou vous le laissez suivre la langue de votre serveur.
 
 - **Messages publics** (logs, captcha, signalements…) : ils s'affichent dans la langue choisie pour le serveur.
-- **Messages privés ou temporaires** : ils restent dans la langue de la personne qui utilise le bot.
+- **Messages privés ou temporaires** : ils s'affichent dans la langue de la personne qui utilise le bot, qu'elle peut [choisir elle-même](#me).
 
 ## <BotIcon name="Settings" />Changer la langue du bot {#change}
 
@@ -25,6 +25,14 @@ Le changement est immédiat et apparaît dans les logs du serveur.
 ### Suivre la langue du serveur {#follow}
 
 La première option, “**Suivre la langue du serveur**”, reprend la langue principale définie dans les paramètres Communauté de Discord. C'est le réglage par défaut.
+
+## <BotIcon name="User" />Choisir la langue de vos réponses {#me}
+
+<Command name="/me" />
+
+Par défaut, RaidProtect vous répond dans la langue de votre application Discord. Pour en changer, faites `/me` et choisissez une langue dans la liste. Elle s'applique à vos réponses sur tous les serveurs, et ne change rien pour les autres membres.
+
+Pour revenir au réglage de départ, choisissez “**Suivre la langue de Discord**”.
 
 ## <BotIcon name="Language" />Langues disponibles {#supported}
 
@@ -45,4 +53,4 @@ Dans `/settings`, onglet “**Général**”, cliquez sur “**Modifier**” à 
 
 ### Pourquoi le bot me répond-il dans une autre langue que celle du serveur ?
 
-Les réponses privées ou temporaires s'affichent dans la langue de la personne qui utilise le bot, pas dans celle du serveur. Seuls les messages publics suivent la langue choisie dans `/settings`.
+Les réponses privées ou temporaires s'affichent dans la langue de la personne qui utilise le bot, pas dans celle du serveur. Seuls les messages publics suivent la langue choisie dans `/settings`. Pour choisir la vôtre, faites [`/me`](#me).

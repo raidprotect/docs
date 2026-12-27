@@ -9,7 +9,7 @@ keywords: ["backup", "przywrócić serwer", "odzyskać usunięty kanał", "usuni
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Rajd, przejęte konto zespołu albo pomyłka? Dzięki kopii zapasowej RaidProtect przywrócisz swój serwer Discord do poprzedniego stanu, bez odtwarzania wszystkiego ręcznie.
+Rajd, [przejęte konto zespołu](/learn/hacked-account) albo pomyłka? Dzięki kopii zapasowej RaidProtect przywrócisz swój serwer Discord do poprzedniego stanu, bez odtwarzania wszystkiego ręcznie.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Rajd, przejęte konto zespołu albo pomyłka? Dzięki kopii zapasowej RaidProtec
 
 | Twoja sytuacja | Co zrobić |
 | --- | --- |
-| Członek wszystko zepsuł albo kanał został usunięty przez pomyłkę | [Cofnij zmiany](#undo): cofane są tylko wybrane zmiany. |
+| Członek [wszystko zepsuł](/learn/discord-nuke) albo kanał został usunięty przez pomyłkę | [Cofnij zmiany](#undo): cofane są tylko wybrane zmiany. |
 | Dotknięty jest cały serwer | [Przywróć kopię zapasową](#restore): serwer wraca do stanu z wybranego dnia. |
 | Szykujesz dużą zmianę | [Utwórz kopię zapasową](#create) przed rozpoczęciem. |
 
@@ -118,7 +118,7 @@ Jedno cofnięcie zmian obejmuje **najwyżej 500 zmian**. Jeśli jest ich więcej
 | Dodane boty, zaproszenia, wątki i reguły AutoMod | |
 
 :::warning
-Odtworzony kanał wraca **bez swoich wiadomości**. Odtworzony webhook zmienia adres: zastąp stary wszędzie, gdzie był używany.
+Odtworzony kanał wraca **bez swoich wiadomości**. Odtworzony [webhook](/learn/discord-webhook) zmienia adres: zastąp stary wszędzie, gdzie był używany.
 :::
 
 <details>

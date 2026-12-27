@@ -15,7 +15,7 @@ Discord 서버의 멤버가 갑자기 가짜 경품 행사나 카지노 홍보�
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**용도:** 멤버가 속기 전에 사기 이미지(암호화폐, 가짜 경품 행사, 가짜 카지노 홍보)를 지워요.
+- <BotIcon name="ScamLens" />**용도:** 멤버가 속기 전에 [사기](/learn/discord-scams) 이미지(암호화폐, 가짜 경품 행사, 가짜 카지노 홍보)를 지워요.
 - <BotIcon name="Time" />**기본값:** RaidProtect가 서버에 들어오는 즉시 켜져요. 따로 설정할 필요가 없어요.
 - <BotIcon name="Settings" />**설정 위치:** <SettingsPath to={['보호', 'Automod', '이미지']} />
 

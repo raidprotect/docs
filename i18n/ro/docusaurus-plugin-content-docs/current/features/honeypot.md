@@ -15,7 +15,7 @@ Un [cont spart](/learn/token-grabber) sau un bot de spam postează adesea acela�
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**La ce folosește:** prinde conturile sparte și boții care dau spam cu linkuri sau text.
+- <BotIcon name="HoneyPotWhite" />**La ce folosește:** prinde [conturile sparte](/learn/hacked-account) și boții care dau spam cu linkuri sau text.
 - <BotIcon name="Sanctions" />**Implicit:** odată activat, aplică imediat un softban.
 - <BotIcon name="Settings" />**Unde se reglează:** <SettingsPath to={['Protecție', 'HoneyPot']} />
 

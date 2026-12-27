@@ -53,7 +53,7 @@ Die Tag-Rolle wird jedem Mitglied automatisch gegeben: Wir lehnen daher Rollen a
 - **Eine verwaltete Rolle** einer Anwendung oder des Server-Boosts: Discord verbietet, sie manuell zuzuweisen. Erstellen Sie stattdessen eine normale Rolle.
 - **Eine Rolle über der Rolle von RaidProtect**: Ziehen Sie die Rolle von RaidProtect in **Servereinstellungen > Rollen** darüber.
 - **Eine Rolle über Ihrer höchsten Rolle** (außer für den Server-Eigentümer).
-- **Eine Rolle mit sensiblen Berechtigungen**: Administrator, Bannen, Kicken, Server verwalten, Kanäle, Nachrichten, Rollen, Webhooks, Emojis und Sticker, Events oder Threads verwalten. Die Schaltfläche „**Berechtigungen entfernen**“ unter dem Fehler entfernt sie für Sie.
+- **Eine Rolle mit [sensiblen Berechtigungen](/learn/discord-permissions)**: Administrator, Bannen, Kicken, Server verwalten, Kanäle, Nachrichten, Rollen, Webhooks, Emojis und Sticker, Events oder Threads verwalten. Die Schaltfläche „**Berechtigungen entfernen**“ unter dem Fehler entfernt sie für Sie.
 
 ### Warnkästen {#warnings}
 

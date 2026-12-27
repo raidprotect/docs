@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord-nuke tarkoittaa palvelimen tuhoamista sisältäpäin oikeuksien väärinkäytöllä: kanavia poistetaan ja jäsenille annetaan massana porttikieltoja. Määritelmä, ero raidiin ja ehkäisy.",
+    "message": "Discord-nuke tuhoaa palvelimen sisältäpäin: poistettuja kanavia ja joukkoporttikieltoja. Miten sen välttää ja miten palvelimen saa palautettua.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Porttikielto, softban, poisto palvelimelta, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä niistä sopii mihinkin tilanteeseen ja mitkä ovat yleisimmät virheet.",
+    "message": "Porttikielto, softban, poisto, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä valita ja yleisimmät virheet.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Vähimmän oikeuden periaate tarkoittaa, että jokaiselle jäsenelle ja botille annetaan vain ehdottoman tarpeelliset oikeudet. Miksi se on paras nuke-puolustuksesi ja miten sitä sovelletaan.",
+    "message": "Anna jokaiselle jäsenelle ja botille vain tarpeelliset oikeudet. Miksi se on paras puolustuksesi nukea vastaan ja miten sitä sovelletaan.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Selfbot automatisoi Discord-käyttäjätilin API:n kautta, mikä on Discordin kieltämää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
+    "message": "Selfbot automatisoi tavallisen Discord-tilin, minkä Discord kieltää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Näyttääkö Jalapeno-tyyppinen botti viestin ”this server is raidable”? Viesti kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja miten palvelimesi suojataan.",
+    "message": "Näyttääkö botti viestin ”this server is raidable”? Se kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja mitä säätää.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2770,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Discord-spämmi tarkoittaa ei-toivottujen ja toistuvien viestien lähettämistä palvelimelle tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
+    "message": "Discord-spämmi on ei-toivottuja, toistuvia viestejä palvelimella tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -3368,7 +3368,7 @@
     "message": "tänään klo {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Sukka sai softbanin ja hänen viestinsä poistettiin."
+    "message": "lucas4821 sai softbanin ja hänen viestinsä poistettiin."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Viesti kanavalle #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha Discordissa, ulkoisella verkkosivulla tai Activityssä: tavat vahvistaa uudet jäsenet, mitä kukin kerää ja miten kaksoistilit tunnistetaan ilman IP-osoitetta.",
+    "message": "Captcha Discordissa, verkkosivulla tai Activityssä: miten uudet jäsenet vahvistetaan, mitä kukin tapa kerää ja miten kaksoistilit tunnistetaan ilman IP:tä.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnaus alkaa klo ~~20~~ **__21__**, tulkaa paikalle!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ei ole vielä palvelimellasi?"
+  },
+  "inviteCard.text": {
+    "message": "Ilmainen, ja jo yli 400 000 palvelimella."
+  },
+  "notFound.snake.label": {
+    "message": "Minipeli: anti-spam-käärme"
+  },
+  "notFound.snake.score": {
+    "message": "Spämmiä syöty: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Sivua ei löytynyt, mutta spämmiä on vielä syötävänä."
+  },
+  "notFound.snake.again": {
+    "message": "Pelaa uudelleen"
+  },
+  "notFound.snake.play": {
+    "message": "Pelaa"
+  },
+  "notFound.snake.keys": {
+    "message": "Käänny nuolinäppäimillä"
+  },
+  "notFound.snake.swipe": {
+    "message": "Käänny pyyhkäisemällä sormella"
+  },
+  "notFound.snake.best": {
+    "message": "Ennätys: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Pelin äänet"
+  },
+  "learn.group.urgent": {
+    "message": "Sinulla on ongelma"
+  },
+  "learn.group.urgent.text": {
+    "message": "Kaapattu tili, raid, spämmi: mitä tehdä heti ja miten estät sen toistumisen."
+  },
+  "learn.group.protect": {
+    "message": "Suojaa palvelimesi"
+  },
+  "learn.group.protect.text": {
+    "message": "Asetukset, jotka kannattaa tehdä kerralla ennen kuin niitä tarvitaan."
+  },
+  "learn.group.spot": {
+    "message": "Tunnista ansat"
+  },
+  "learn.group.spot.text": {
+    "message": "Huijaukset, tilivarkaudet ja virheelliset uskomukset: miltä ne näyttävät."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Kaapattu Discord-tili"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Tili, joka postaa itsekseen, vaihdettu sähköpostiosoite: miten saat tilin takaisin ja mitä teet, kun kyse on palvelimesi jäsenestä."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Osoite, jolla kanavalle voi postata ilman tiliä. Miksi se vuotaa ja miten saat spämmin loppumaan."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Oikeudet, botit, vahvistus, lokit: kymmenen asetusta, jotka rastitaan yksi kerrallaan tärkeimmästä mukavuusasetuksiin."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord-oikeudet"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Ylläpitäjä, Hallinnoi rooleja, Hallinnoi webhookeja: mitä kukin oikeus todella sallii ja kenelle se kannattaa antaa."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord-huijaukset"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Väärä Nitro, kasino, ”testaa pelini”, väärä tuki: miltä ne näyttävät ja mitkä yksityiskohdat paljastavat ne."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Kolme tapaa vahvistaa jäsen. Vain yksi antaa jäsenen IP-osoitteen verkkosivustolle."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Tiimin tili kaapataan: kaikki kanavat katoavat alle minuutissa."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Se tapahtuu lähes hetkessä, eikä Discordissa ole peruutuspainiketta: ilman [varmuuskopiota](#recover) kanavat, roolit ja oikeudet pitää tehdä käsin uudelleen."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Palvelimen palauttaminen nuken jälkeen"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Tuhottu palvelin ei välttämättä ole menetetty. [RaidProtectin varmuuskopio](/docs/features/backup) osaa palata ajassa taaksepäin: se luo poistetut kanavat ja roolit uudelleen oikeuksineen ja poistaa sen, minkä hyökkääjä lisäsi."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Kolme poistettua kanavaa, yksi napsautus, ja ne palaavat oikeuksineen."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Eikö RaidProtect ollut käytössä hyökkäyksen aikana? Lisää se nyt.** Discord säilyttää jäljen jokaisesta muutoksesta tekijöineen. RaidProtect lukee sen uudelleen ja palauttaa palvelimen sellaiseksi, millainen se oli enintään 2 päivää sitten, tai 30 päivää [Premiumilla](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Pysäytä ensin hyökkääjä.** Poista hänen roolinsa tai anna hänelle porttikielto ja poista hänen lisäämänsä botit, muuten hän voi aloittaa uudelleen korjauksen aikana."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Avaa `/backup`** ja valitse ”Automaattinen varmuuskopio”. Oletuksena vain palvelimen omistaja voi palauttaa."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Suodata jäsenen mukaan**: kaikki, mitä kyseinen tili on muuttanut, on valmiiksi valittu, eikä muu palvelin muutu."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Tarkista esikatselu** ja vahvista sitten. Mitään ei muuteta ennen sitä."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Mikä ei palaa:** poistettujen kanavien viestit ja porttikiellon saaneet jäsenet, joiden porttikielto pitää ensin poistaa ja jotka pitää sitten kutsua uudelleen."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Älä odota liian kauan**: mitä vanhempi hyökkäys on, sitä vähemmän voi palata taaksepäin. Ja jos kaikki on tänään kunnossa, avaa `/backup` kerran: automaattinen varmuuskopio käynnistyy, ja löydät sen, vaikka hyökkääjä poistaisi RaidProtectin."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Kyllä, suurelta osin. /backup-komennolla RaidProtect luo kanavat, roolit ja niiden oikeudet uudelleen, vaikka lisäisit sen vasta hyökkäyksen jälkeen: se voi palata 2 päivää taaksepäin tai 30 päivää Premiumilla. Poistetut viestit sen sijaan menetetään, ja porttikiellon saaneiden jäsenten porttikielto pitää poistaa."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord-oikeudet: mitkä ovat vaarallisia?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Ylläpitäjä, Hallinnoi rooleja, Hallinnoi webhookeja: mitä kukin Discord-oikeus todella sallii, mitkä ovat riskialttiita ja kenelle ne kannattaa antaa."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord-oikeudet"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Oikeus on vaarallinen, kun yksi kaapattu tili riittää tuhoamaan palvelimen tai jäämään kaikkien jäsenten ansaksi. Arkaluonteisimmat ovat Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi rooleja, Hallinnoi kanavia ja Hallinnoi webhookeja."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Mitä kaapattu tili voi tehdä"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Kysy itseltäsi ennen oikeuden antamista: mitä tapahtuu, jos kyseinen tili [kaapataan](/learn/hacked-account) huomenna?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Valitse oikeus nähdäksesi, mitä se sallii väärälle henkilölle."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Oikeudet riskialttiimmasta yleisimpään"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Oikeus"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Mitä se sallii"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kenelle se kannattaa antaa"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Kaiken poikkeuksetta, myös yksityisillä kanavilla"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Omistajalle ja yhdelle tai kahdelle muulle"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Hallinnoi palvelinta"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Muuttaa palvelimen asetuksia ja lisätä botteja"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Hallinnoi rooleja"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Luoda, muokata ja antaa omansa alapuolella olevia rooleja"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Hallinnoi kanavia"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Luoda, muokata ja poistaa kanavia"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Hallinnoi webhookeja"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Luoda [webhookeja](/learn/discord-webhook), jotka postaavat ulkopuolelta"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Anna jäsenille porttikielto, poista jäseniä palvelimelta"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Poistaa jäseniä palvelimelta"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Luotettaville moderaattoreille"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Mainitse @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Lähettää ilmoituksen koko palvelimelle"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Tiedotuksista vastaavalle tiimille"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Hallinnoi viestejä"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Poistaa muiden viestejä"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderaattoreille"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Aseta jäsenille aikakatkaisu"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Estää jäsentä kirjoittamasta, enintään 28 päivää"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Kaikille moderaattoreille"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Miksi Ylläpitäjä on erikoistapaus"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Tämä oikeus antaa kaikki muut ja **ohittaa kanava-asetukset**. Ylläpitäjä-rooli näkee yksityiset kanavasi, vaikka estäisit sen pääsyn."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Sitä pyytävät myös monet botit mukavuussyistä. Useimmat eivät tarvitse sitä: yritä poistaa se ja jätä vain se, mitä niiden dokumentaatio vaatii."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Tiimille RaidProtectin [Authentication Manager](/docs/features/authentication-manager) välttää tämän roolin pysyvän käytön: jokainen tunnistautuu tarvittaessa, ja rooli poistetaan istunnon jälkeen."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Roolihierarkia"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Roolien järjestys palvelimen asetuksissa ratkaisee, kuka voi toimia keneenkin nähden. Moderaattori tai botti voi rangaista vain jäseniä, joiden korkein rooli on **hänen omansa alapuolella**. Hän ei myöskään voi antaa itseään ylempänä olevaa roolia."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Aseta RaidProtect luettelon kärkeen**, muuten se ei voi rangaista osaa jäsenistä."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Aseta koristeroolit alimmaiseksi**, ilman mitään oikeuksia."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Kun kaksi roolia on ristiriidassa kanavalla, sallivuus voittaa.** Estääksesi jäsenen poista häneltä rooli, joka sallii."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Oikeuksien siivous"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Aloita @everyone-roolista.** Kaikilla jäsenillä on nämä oikeudet: yhtäkään ei saa voida käyttää hallintaan tai moderointiin."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Avaa jokainen tiimin rooli** ja poista se, mitä ei tarvita joka viikko."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Tarkista bottien roolit**, erityisesti ne, joilla on Ylläpitäjä."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Tarkista lopputulos** RaidProtectin [tarkastuksella](/docs/features/audit): se huomauttaa riskialttiista oikeuksista kanava kerrallaan."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Mikä on Discordin vaarallisin oikeus?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Ylläpitäjä. Se antaa kaikki muut oikeudet ja ohittaa kanavien rajoitukset. Yksi kaapattu Ylläpitäjä-tili riittää tuhoamaan palvelimen."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Pitääkö botille antaa Ylläpitäjä?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Lähes ei koskaan. Vaarantunut botti voisi poistaa kaiken. Anna sille vain ne oikeudet, joita käyttämäsi toiminnot vaativat."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Miksi moderaattori ei voi rangaista jäsentä?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Koska jäsenen korkein rooli on samalla tasolla kuin moderaattorin tai sen yläpuolella. Nosta moderaattorin roolia roolilistassa."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Mitkä oikeudet @everyone-roolille kannattaa jättää?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Julkisten kanavien lukeminen ja kirjoittaminen, reagointi, puhuminen puhekanavilla. Ei mitään, mitä käytetään hallintaan, moderointiin tai koko palvelimen mainitsemiseen."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Vähimmän oikeuden periaate"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Varastettu Discord-webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Mikä on Discord-nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Tilien aalto saapuu muutamassa sekunnissa. Anti-raid-tila sulkee kutsut ja poistaa tulijat palvelimelta."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Valitse rangaistus nähdäksesi, mitä jäsen voi vielä tehdä."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord-huijaukset: tunnista ne ja suojaa jäsenesi"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Väärä Nitro, MrBeast-kasino, ”testaa pelini”, väärä tuki ja QR-koodi: yleisimmät Discord-huijaukset kuvina ja miten tunnistat ne."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord-huijaukset"
+  },
+  "learn.discord-scams.title": {
+    "message": "Yleisimmät Discord-huijaukset"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Useimmat Discord-huijaukset yrittävät varastaa tilisi ja käyttää sitä sitten ystäviesi höynäyttämiseen. Ne tulevat usein jonkun tuntemasi ihmisen kaapatulta tililtä, ja mukana on lahja, kiire tai palvelus."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Väärä ilmainen Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Viesti tarjoaa sinulle Nitroa, ja linkki pitää avata nopeasti. Sivu jäljittelee Discordia ja pyytää sinua kirjautumaan: salasanasi menee suoraan huijarille."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Väärä Nitro-lahja. Lue osoite kirjain kirjaimelta: huijaus paljastuu siitä."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Oikea lahja avautuu Discordissa, eikä se koskaan pyydä sinua kirjautumaan uudelleen."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kasino ja krypto kuvina"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Neljä kuvakaappausta, lähes ei tekstiä: MrBeastin kaltainen julkkis muka jakaa rahaa kasinosivustolla. ”Voittojesi” nostamiseksi pitää ensin maksaa. Rahaa ei ole olemassa."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Tällä hetkellä yleisin huijaus: kaapattu tili postaa kuvia kaikille kanaville."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Juuri tätä huijausta vastaan on [ScamLens](/docs/features/scam-images), joka on oletuksena käytössä RaidProtectia käyttävillä palvelimilla: [260 000 kuvaa poistettu](/blog/scamlens-1-month-recap) pelkästään ensimmäisen kuukauden aikana."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "”Voitko testata pelini?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Ystävä tai ystävällinen tuntematon pyytää mielipidettäsi kehittämästään pelistä. Tiedosto sisältää [token grabberin](/learn/token-grabber), joka varastaa tilisi tarvitsematta salasanaasi."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Tiedosto aukeaa, mitään ei tapahdu, ja tilisi on jo varastettu."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Väärä Discord-tuki ja QR-koodi"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Sinulle kerrotaan ilmoituksesta, tilin pian tapahtuvasta poistosta tai pakollisesta vahvistuksesta. Pitäisi skannata koodi, antaa salasana tai jutella ”agentin” kanssa."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Nimi ja logo eivät todista mitään: kuka tahansa voi kopioida ne."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Hyvin yleinen muunnelma: ”ilmoitin tilisi vahingossa, ota yhteyttä tähän ylläpitäjään peruaksesi sen”. Ilmoitusta ei ole, eikä ylläpitäjää."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Refleksit, jotka riittävät lähes aina"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Tarkista toista kautta.** Lähettääkö ystävä epätavallisen linkin? Soita hänelle tai kirjoita muualla ennen kuin napsautat."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Lue sivuston osoite kokonaan**, erityisesti loppuosa juuri ennen ensimmäistä ”/”-merkkiä."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Varo kiirettä.** Oikea lahja ja oikea tuki voivat odottaa tunnin."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Älä koskaan anna** salasanaa, tekstiviestillä saatua koodia tai varakoodia."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Oletko jo napsauttanut? Noudata sivumme [kaapattu Discord-tili](/learn/hacked-account) ohjeita."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Näin suojaat palvelimesi"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Suodata huijauskuvat** [ScamLensillä](/docs/features/scam-images): mitään ei tarvitse säätää."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Suodata linkit** RaidProtectin [Automodilla](/docs/features/automod#links)."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Sulje jäsenten väliset yksityisviestit** [yksityisviestien lukituksella](/docs/features/dm-lock): moni huijaus kulkee sitä kautta."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Vahvista tulijat** [captchalla](/docs/features/captcha) automatisoitujen tilien pysäyttämiseksi."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Varoita jäseniäsi.** Tiedote ja kaksi esimerkkiä ovat parempi kuin pitkä sääntökokoelma."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Mistä tiedän, onko Nitro-lahja aito?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Oikea lahja näkyy ja hyväksytään suoraan Discordissa. Jos sinut ohjataan sivulle, joka pyytää salasanaasi, QR-koodia tai pankkikorttia, se on huijaus."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Miksi ystävä lähettää minulle huijauksen?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Koska hänen tilinsä on kaapattu. Huijari kirjoittaa kaikille tilin yhteystiedoille, jotka luottavat häneen. Varoita ystävääsi muualla kuin Discordissa."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Skannasin QR-koodin Discordissa, mitä teen?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Vaihda salasanasi heti: se kirjaa ulos kaikki laitteet, myös huijarin laitteen. Ota sitten kaksivaiheinen tunnistautuminen käyttöön."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Jakaako MrBeast oikeasti lahjoja Discordissa?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ei tuntemattoman tai ystävän postaamilla kuvakaappauksilla eikä kasinosivustolla. Nämä kuvat ovat kuvamanipulaatioita."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Mikä on token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Huijauskuvat ja ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Viestin tai tilin ilmoittaminen Discordille"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Varastettu tai spämmäävä Discord-webhook: mitä tehdä?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Postaako webhook huijauksia Discord-palvelimellesi? Näin poistat sen, löydät vuodon lähteen ja estät sen toistumisen."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord-webhook: pysäytä se, kun se spämmää"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook on verkko-osoite, jolla voi julkaista Discord-kanavalla ilman tiliä tai bottia. Kuka tahansa, jolla on osoite, voi postata. Jos se spämmää, poista se: sen osoite lakkaa heti toimimasta."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Mihin webhookia käytetään?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Se yhdistää ulkoisen palvelun kanavaan: uusi video, päivitys, myynti verkkokaupassa. Palvelu lähettää viestinsä webhookin osoitteeseen, ja Discord näyttää sen valitsemallasi nimellä ja kuvalla."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Tämä osoite on salasana.** Discord ei tarkista, kuka sitä käyttää. Toisaalta se sallii vain julkaisemisen: se ei anna pääsyä jäseniisi eikä muihin viesteihin."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Spämmäävän webhookin pysäyttäminen"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Avaa palvelimen asetukset**, sitten ”Integraatiot” ja ”Webhookit”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Etsi se, joka postaa.** Älä luota viestien nimeen: se voidaan vaihtaa jokaisella lähetyksellä. Luota kanavaan."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Poista se.** Sen nimen tai kanavan vaihtamisesta ei ole hyötyä, osoite pysyisi voimassa."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Poista viestit** ja pyydä jäseniä olemaan napsauttamatta."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Kun webhook on poistettu, varastetusta osoitteesta ei ole enää hyötyä."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Porttikielto ei toimi**, koska takana ei ole tiliä. Discordin AutoModkaan ei auta: se ei valvo botteja eikä webhookeja."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Mistä vuoto tuli?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Osoite jaettiin**: kuvakaappaus, viesti, GitHubiin julkaistu projekti."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Yhdistetty palvelu kaapattiin**, tai sen asetukset olivat näkyvissä."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Tiimin tili on kaapattu** ja se loi webhookin itse. Tämä on vakavin tapaus: tarkista, [mitä muuta se on muuttanut](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Saat selville, kuka loi webhookin, palvelimen lokeista: omistasi Discordissa tai [RaidProtectin](/docs/features/logs) lokeista."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Estä toistuminen"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Varaa ”Hallinnoi webhookeja” -oikeus** ylläpitäjille: se sallii osoitteiden näkemisen ja uusien luomisen. Se on yksi [riskialttiista oikeuksista](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Luo yksi webhook palvelua kohti**, selkeällä nimellä. Vuodon sattuessa poistat vain yhden."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Poista käyttämättömät.** RaidProtectin [tarkastus](/docs/features/audit) huomauttaa vanhoista webhookeista."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Älä koskaan julkaise webhookin osoitetta**, ei edes yksityisellä kanavalla."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Voiko webhookin käyttäjän selvittää?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ei. Discord ei näytä, kuka viestin lähettää. Palvelimen lokit näyttävät vain, kuka loi, muokkasi tai poisti webhookin."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Voiko varastettu webhook kaapata palvelimeni?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ei, se voi vain postata omalle kanavalleen. Vaara tulee sen postaamista huijauslinkeistä, koska jäsenesi luulevat lukevansa virallista tiedotetta."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Voiko webhook mainita @everyonen?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Kyllä, juuri siksi varastettu webhook on niin hankala. Poista se ensin ja siivoa viestit vasta sen jälkeen."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Miten webhookin osoitteen vaihtaa?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Luo uusi, aseta sen uusi osoite yhdistettyyn palveluun ja poista sitten vanha."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Mitä on Discord-spämmi?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Kaapattu Discord-tili: miten saat sen takaisin?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Onko Discord-tilisi kaapattu tai lähettääkö se viestejä itsekseen? Näin saat sen takaisin, vaikka sähköpostiosoite olisi vaihdettu, ja suojaat palvelimesi."
+  },
+  "learn.hacked-account.term": {
+    "message": "Kaapattu Discord-tili"
+  },
+  "learn.hacked-account.title": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Jos sinulla on vielä pääsy tiliisi, vaihda salasanasi turvalliselta laitteelta: se kirjaa ulos myös kaappaajan. Jos sähköpostiosoitteesi on vaihdettu, avaa Discordin viesti vanhassa osoitteessasi: sen linkki peruu muutoksen 48 tunnin ajan."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Mistä tiedät, että tilisi on kaapattu"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Useimmiten muut huomaavat sen ennen sinua. Merkit, jotka eivät petä:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Viestejä, joita et ole kirjoittanut**, usein kasino- tai kryptokuvia, joita postataan joka paikkaan muutamassa sekunnissa."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discordin sähköposti**, jossa kerrotaan osoitteen tai salasanan vaihdosta, jota et ole pyytänyt."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Tuntematon laite** kirjautumisluettelossasi."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Palvelimia, joita et tunne**, tai porttikielto, jota et ymmärrä."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Sinulla on vielä pääsy tiliisi"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Tee nämä tässä järjestyksessä, mieluiten toisella laitteella kuin sillä, jota käytit: jos haittaohjelma pyörii siinä yhä, se varastaisi myös uudet tunnuksesi."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Vaihda salasanasi.** Kaikki käynnissä olevat yhteydet katkeavat, kaappaajan yhteys mukaan lukien, ja varastettu [token](/learn/token-grabber) lakkaa toimimasta."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Tarkista laitteesi.** Discordin asetuksissa ”Laitteet”-sivu luettelee tilisi yhteydet. Kirjaa ulos kaikki, joita et tunnista."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Ota kaksivaiheinen tunnistautuminen käyttöön** ja säilytä varakoodit muualla kuin Discordissa."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Poista tuntemattomat sovellukset** asetusten ”Valtuutetut sovellukset” -sivulla."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Vaihda myös sähköpostisi salasana**, varsinkin jos se oli sama."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Puhdista vaurioitunut tietokone**: poista epäilyttävä tiedosto ja suorita virustarkistus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "”Laitteet”-sivu näyttää, kuka on kirjautunut tilillesi. Tuntematon laite on kaappaaja."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Kaappaaja on vaihtanut sähköpostisi tai salasanasi"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Etsi **vanhasta sähköpostilaatikostasi** viesti, jonka Discord lähettää jokaisen osoitteenvaihdon yhteydessä, myös roskapostista. Siinä on linkki, joka peruu muutoksen ja palauttaa tilisi."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Tämä linkki toimii vain 48 tuntia**, eikä Discord voi lähettää sinulle uutta. Jos se on vanhentunut, tee pyyntö osoitteessa [dis.gd/hackedaccount](https://dis.gd/hackedaccount), joka on Discordin sivu kaapatuille tileille."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord ei koskaan vastaa sinulle yksityisviestillä sovelluksessa. Joku, joka tarjoutuu ”palauttamaan tilisi” rahaa tai koodia vastaan, on toinen huijari."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Palvelimesi jäsen on kaapattu"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Henkilö ei ole syyllinen, mutta hänen tilinsä on vaarallinen, kunnes hän saa sen takaisin. Tavoite: pysäyttää vahingot rankaisematta häntä."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Katkaise pääsy [jailillä](/docs/features/moderation#jail).** Tili ei enää näe kanaviasi eikä voi postata niille mitään. Henkilö pysyy palvelimella ja saa pääsynsä takaisin komennolla `/unjail`, kun tili on palautettu. [Jail-rooli](/docs/features/sanctions#jail) pitää olla määritetty. **Onko tili jo spämmännyt joka paikkaan?** Valitse mieluummin [softban](/docs/features/moderation#softban): viimeaikaiset viestit katoavat, ja henkilö palaa kutsulla."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Jos tili kuuluu tiimiin, poista siltä ensin roolit.** Tili, jolla on oikeuksia, voi [nukettaa palvelimen](/learn/discord-nuke) muutamassa sekunnissa."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Etsi, mitä tili on muuttanut**, [lokeista](/docs/features/logs): kanavat, roolit, lisätyt botit ja [webhookit](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Varoita henkilöä** muualla kuin Discordissa ja lähetä hänelle tämä sivu."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens tunnistaa huijauskuvan, poistaa sen ja rankaisee kaapattua tiliä, ennen kuin jäsenesi ehtivät napsauttaa."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect hoitaa suurimman osan: [ScamLens](/docs/features/scam-images) poistaa huijauskuvat, [anti-spam](/docs/features/anti-spam) pysäyttää purskeena postatut viestit, ja [varmuuskopio](/docs/features/backup#undo-member) mahdollistaa kaiken sen peruuttamisen, mitä kaapattu jäsen on muuttanut."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Estä toistuminen"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Älä avaa yksityisviestinä saatuja tiedostoja**, ei edes ystävältä: hänen tilinsä on ehkä kaapattu."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Älä skannaa QR-koodeja**, joita sinulle lähetetään: Discordin QR-koodilla yhdistetään laite tiliisi."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Käytä eri salasanaa** Discordissa ja sähköpostissasi."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Opi tunnistamaan** [yleisimmät huijaukset](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Miten tilini kaapattiin kaksivaiheisesta tunnistautumisesta huolimatta?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Kaksivaiheinen tunnistautuminen suojaa kirjautumista. Haittaohjelma sen sijaan varastaa jo kirjautuneen tilin tokenin, ja skannattu QR-koodi vahvistaa yhteyden puolestasi. Kummassakaan tapauksessa kaappaajalta ei kysytä koodia."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Miksi Discord-tilini lähettää viestejä itsekseen?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Koska joku muu käyttää sitä, yleensä skriptillä, joka postaa huijauksen kaikille palvelimillesi. Vaihda salasanasi heti: se katkaisee hänen pääsynsä."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Kuinka kauan minulla on aikaa perua sähköpostin vaihto?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 tuntia. Linkki on viestissä, jonka Discord lähettää vanhaan osoitteeseesi muutoksen yhteydessä."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Pitääkö kaapatun tilin jäsenelle antaa porttikielto?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ei, jail on parempi: tili ei voi enää postata mitään, ja annat pääsyn takaisin henkilölle, kun hän on saanut tilinsä takaisin. Jos tili on jo spämmännyt useille kanaville, softban poistaa myös viimeaikaiset viestit ja antaa henkilön palata."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Yleisimmät Discord-huijaukset"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Mikä on token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discordin rangaistukset selitettynä"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Automatisoitu tili kirjoittaa loukkukanavalle: se saa rangaistuksen heti."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Väärä keskustelu tunnistetaan yhdellä silmäyksellä: sama botti on kirjoittanut kaiken."
+  },
+  "learn.hub.search": {
+    "message": "Hae artikkelia"
+  },
+  "learn.hub.search.none": {
+    "message": "Mikään artikkeli ei vastaa hakua."
+  },
+  "learn.hub.search.site": {
+    "message": "Hae ”{query}” koko sivustolta"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Sama Moderaattori-rooli, ensin Ylläpitäjä-oikeudella ja sitten vain sillä, mitä se tarvitsee."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord-palvelimen suojaaminen: 10 kohdan tarkistuslista"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Oikeudet, vahvistustaso, botit, captcha, lokit, varmuuskopio: 10 asetusta Discord-palvelimesi suojaamiseen, rastitettavina yksi kerrallaan."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord-palvelimen suojaaminen 10 kohdassa"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Aloita Discord-palvelimen suojaaminen tiimin tileistä: kaksivaiheinen tunnistautuminen ja Ylläpitäjä-oikeus vain hyvin harvoille. Määritä sitten palvelimen sisäänkäynti ja valmistaudu korjaamaan vahingot ongelman sattuessa."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Tarkistuslista"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Rastita sitä mukaa, kun etenet: edistymisesi tallentuu tälle laitteelle."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Kolme ensimmäistä kohtaa suojaavat pahimmilta vahingoilta. Jos sinulla on vain kymmenen minuuttia, aloita niistä."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Ota kaksivaiheinen tunnistautuminen käyttöön tilillesi"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Palvelimen omistaa sinun tilisi. Jos se [kaapataan](/learn/hacked-account), muu ei suojaa enää mitään."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Vaadi se koko tiimiltä"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Palvelimen omistaja voi vaatia kaksivaiheista tunnistautumista kaikilta moderoivilta."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Rajoita Ylläpitäjä hyvin harvoille"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Kaksi tai kolme tiliä riittää. Muut saavat [vain tarvitsemansa](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Poista arkaluonteiset oikeudet @everyone-roolilta"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Kaikkien mainitseminen, viestien hallinta, webhookien luonti: [luettelo riskialttiista oikeuksista](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Siivoa botit"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Poista käyttämättömät ja Ylläpitäjä-oikeus niiltä, jotka eivät sitä tarvitse."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Valitse vahvistustasoksi Keskitaso tai korkeampi"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Se pitää loitolla vain muutama minuutti sitten luodut tilit muita häiritsemättä."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Vahvista uudet jäsenet"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) pysäyttää automatisoidut tilit, ennen kuin ne näkevät kanavasi."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Suodata spämmi ja huijaukset"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) ja [ScamLens](/docs/features/scam-images) toimivat silloinkin, kun kukaan ei ole paikalla."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Ota lokit käyttöön"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Ilman [lokeja](/docs/features/logs) ei voi tietää, kuka poisti kanavan tai muutti roolia."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Pidä varmuuskopio"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "[Varmuuskopiolla](/docs/features/backup) poistettu kanava tai rooli luodaan uudelleen parilla napsautuksella."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Mikä vahvistustaso kannattaa valita?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Tämä Discordin asetus ratkaisee, kuka voi kirjoittaa heti saavuttuaan. Se löytyy palvelimen asetuksista muiden turva-asetusten joukosta."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Taso"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Mitä kirjoittamiseen tarvitaan"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Ei mitään"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Ei vaatimuksia"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Matala"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Vahvistettu sähköpostiosoite"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Keskitaso"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Lisäksi yli 5 minuuttia sitten luotu tili"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Korkea"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Lisäksi yli 10 minuuttia palvelimen jäsenenä"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Korkein"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Vahvistettu puhelinnumero"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Keskitaso sopii useimmille palvelimille.** Nosta tasoksi Korkea [raidin](/learn/discord-raid) aikana. Korkein taso pitää loitolla myös oikeita jäseniä, jotka eivät halua antaa numeroaan."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Palvelimesi tarkistus yhdellä komennolla"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtectin [tietoturvatarkastus](/docs/features/audit) tarkistaa suuren osan tästä luettelosta puolestasi. Kirjoita `/audit`: saat pisteet sadasta, luettelon heikkouksista ja painikkeen, jolla useimmat korjataan."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Tarkastus käy palvelimesi läpi ja ehdottaa useimpien heikkouksien korjaamista yhdellä napsautuksella."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Mitä tehdä hyökkäyksessä?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Kymmeniä tilejä saapuu kerralla:** se on [raid](/learn/discord-raid). Sulje kutsut, RaidProtectin anti-raid-tila tekee sen itsestään."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanavia katoaa:** se on [nuke](/learn/discord-nuke). Poista heti vastuussa olevan tilin roolit ja [palauta palvelimesi](/learn/discord-nuke#recover): se onnistuu, vaikka lisäisit RaidProtectin vasta hyökkäyksen jälkeen."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Jäsen postaa huijauksia joka paikkaan:** hänen tilinsä on [kaapattu](/learn/hacked-account). Jail pysäyttää sen rankaisematta, ja softban poistaa myös viimeaikaiset viestit."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Mistä aloittaa Discord-palvelimen suojaaminen?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Tiimin tileistä. Ota kaksivaiheinen tunnistautuminen käyttöön ja poista Ylläpitäjä-oikeus kaikilta, jotka pärjäävät ilman sitä. Useimmat tuhotut palvelimet on tuhonnut tili, jolla oli liikaa oikeuksia."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Tarvitseeko pieni palvelin suojausta?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Kyllä, mutta ei yhtä paljon. Kaapatut tilit postaavat huijauksensa joka paikkaan palvelimen koosta riippumatta. Tarkistuslistan viisi ensimmäistä kohtaa riittävät kaveriporukan palvelimelle."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Tarvitaanko bottia Discord-palvelimen suojaamiseen?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Oikeudet, kaksivaiheinen tunnistautuminen ja vahvistustaso määritetään Discordissa. Botti lisää sen, mitä Discord ei tee: captcha, huijauskuvien tunnistus, yksityiskohtaiset lokit ja varmuuskopio."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Kuinka usein nämä asetukset kannattaa tarkistaa?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Aina kun tiimi muuttuu tai botti lisätään, ja muuten kahden tai kolmen kuukauden välein. Unohdettu rooli on yksi yleisimmistä heikkouksista."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Vähimmän oikeuden periaate"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Tietoturvatarkastus"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Virallisella botilla on merkki. Selfbot näyttää tavalliselta jäseneltä, kunnes se alkaa spämmätä."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Ilman oikeutta ulkoisen sovelluksen vastaus näkyy vain sen käyttäjälle."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Tili lähettää samaa viestiä toistuvasti. Anti-spam poistaa kaiken ja rankaisee lähettäjää."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klassinen tilanne: testattava tiedosto, ja tilisi ei enää kuulu sinulle."
+  },
+  "learn.toc.title": {
+    "message": "Tällä sivulla",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "tiedotukset"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "yleinen"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "apu"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "palvelin-tuhottu"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Hallinnoi rooleja"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Hallinnoi kanavia"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Hallinnoi webhookeja"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Anna jäsenille porttikielto"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Palvelimen lokit"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "poisti kanavan #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Avaat tiedoston. Mitään ei näytä tapahtuvan."
+  },
+  "learn.visual.token.2": {
+    "message": "Se kopioi tokenisi, joka on tallennettu tietokoneellesi."
+  },
+  "learn.visual.token.3": {
+    "message": "Hyökkääjä käyttää tiliäsi ilman salasanaa."
+  },
+  "learn.visual.token.msg": {
+    "message": "moi! sain pelini valmiiksi, voisitko testata sen ja kertoa mitä mieltä olet? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Liity tälle palvelimelle, ilmainen Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "”APP”-merkki nimen vieressä"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Palvelimen ylläpitäjän lisäämä"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Oikeudet valitset sinä"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Käytä ulkoisia sovelluksia"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone-rooli"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Liity tälle palvelimelle, ilmainen Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Koko kanava näkee viestin."
+  },
+  "learn.visual.apps.private": {
+    "message": "Vain komennon käyttäjä näkee viestin."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Tiedotukset"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Uusi video on julkaistu!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Ilmainen Nitro 100 ensimmäiselle:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Kanavan #tiedotukset webhook"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Poistettu: sen osoite ei enää toimi kenellekään."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Poista"
+  },
+  "learn.visual.fake.1": {
+    "message": "moi kaikki"
+  },
+  "learn.visual.fake.2": {
+    "message": "kukaan pelaamaan tänään?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha niin totta"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Tunnelmabotti"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 viestiä, vain 1 lähettäjä, ja se on botti."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Viestissä"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Jäsen kirjoittaa koodin tai napsauttaa painiketta."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Ulkoisella sivustolla"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Painike avaa sivun jäsenen selaimessa."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Activityssä"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Tehtävä aukeaa Discordissa kuin peli."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Sivusto näkee hänen IP-osoitteensa"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Hänen IP-osoitteensa pysyy piilossa"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Pysyy palvelimella"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Lukee kanavia"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Kirjoittaa kanaville"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Säilyttää viimeaikaiset viestinsä"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Voi palata kutsulla"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Varoitus"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Jäsenelle mikään ei muutu, mutta jälki jää hänen historiaansa."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Aikakatkaisu"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Enintään 28 päivää. Hän ei myöskään voi enää reagoida eikä puhua puhekanavalla."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Rooli poistaa kirjoitusoikeuden niin pitkäksi aikaa kuin haluat."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Hän näkee vain yhden infokanavan. Hyödyllinen kaapatulle tilille: pääsy palautetaan myöhemmin."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Poisto palvelimelta"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Hän poistuu, mutta hänen viestinsä jäävät."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Hän poistuu ja hänen viimeaikaiset viestinsä katoavat. Parempi, jos kaapattu tili on jo spämmännyt joka paikkaan."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Porttikielto"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Hän ei palaa niin kauan kuin porttikielto on voimassa. Tässä myös hänen viimeaikaiset viestinsä on poistettu."
+  },
+  "learn.visual.role.admin": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Aseta jäsenille aikakatkaisu"
+  },
+  "learn.visual.role.messages": {
+    "message": "Hallinnoi viestejä"
+  },
+  "learn.visual.role.kick": {
+    "message": "Poista jäseniä palvelimelta"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderaattori-rooli"
+  },
+  "learn.visual.role.before": {
+    "message": "Kaapattu tili: se voi poistaa kaikki kanavat ja kaikki roolit."
+  },
+  "learn.visual.role.after": {
+    "message": "Kaapattu tili: kanavat ja roolit ovat sen ulottumattomissa."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Tehdä mitä tahansa missä tahansa, myös kanavilla, jotka on suljettu siltä. Mikään kanava-asetus ei pysäytä sitä."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Antaa rikoskumppanille omansa alapuolella olevia rooleja tai poistaa ne tiimiltäsi."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Poistaa kanavat viesteineen ja luoda uusia spämmäystä varten."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Luoda webhookin ja postata ulkopuolelta, vaikka tili menettäisi roolinsa."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Antaa porttikiellon kaikille rooliaan alempana oleville jäsenille viimeaikaisine viesteineen."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Mainitse @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Lähettää huijauslinkin ilmoituksella koko palvelimelle."
+  },
+  "learn.visual.perm.title": {
+    "message": "Kaapattu tili voi:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Laitteet"
+  },
+  "learn.visual.devices.current": {
+    "message": "Helsinki, Suomi · tämä laite"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Tuntematon kaupunki · 4 minuuttia sitten"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Kirjaa ulos kaikki laitteet"
+  },
+  "learn.visual.devices.done": {
+    "message": "Tuntematon laite on kirjattu ulos. Vaihda salasanasi nyt."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Lahja! 1 vuosi Nitroa ilmaiseksi, voimassa vielä 10 minuuttia 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Osoite jäljittelee Discordia: ”i”:n tilalla on ”l”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Lähtölaskenta saa sinut napsauttamaan ajattelematta."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Ystävä, joka ei koskaan kirjoita näin: hänen tilinsä on luultavasti kaapattu."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Kaikki on kuvissa tekstisuodattimien välttämiseksi."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Julkkis muka ”jakaa” rahaa kasino- tai kryptosivustolla."
+  },
+  "learn.visual.scam.game": {
+    "message": "moi, voisitko testata pelini? tarvitsen mielipiteitä ennen julkaisua"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Käynnistettävä ohjelma, lähetetty yksityisviestinä."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Ei Steam- tai itch.io-sivua, vain tiedosto tai tuntematon sivusto."
+  },
+  "learn.visual.scam.support": {
+    "message": "Tilisi on ilmoitettu ja se poistetaan 24 tunnin kuluttua. Skannaa tämä koodi todistaaksesi henkilöllisyytesi."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discordin tiimi ei koskaan kysy salasanaasi, ei sähköpostilla eikä yksityisviestillä."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Tämä QR-koodi yhdistää huijarin tiliisi."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Kuka tahansa voi kutsua itseään ”Discord Supportiksi”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} / {total} kohtaa"
+  },
+  "learn.visual.report.msg": {
+    "message": "tiedän missä asut, aion julkaista osoitteesi"
+  },
+  "learn.visual.report.title": {
+    "message": "Ilmoita viesti"
+  },
+  "learn.visual.report.text": {
+    "message": "Valitse rikkomus, tarkenna sitä ja lähetä."
+  },
+  "learn.visual.report.reply": {
+    "message": "Vastaa"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopioi viestin linkki"
+  },
+  "inviteCard.cta": {
+    "message": "Lisää botti"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Botin kieli"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Nykyinen kieli: **Käytä Discordin kieltä**. Sitä käytetään sinulle annettavissa vastauksissa kaikilla palvelimilla ja hallintapaneelissa."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Valitse botin kieli"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Käytä Discordin kieltä"
   }
 }

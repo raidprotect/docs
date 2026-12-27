@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect govori sve jezike Discorda. Birate jezik koji Vaši članovi vide u javnim porukama bota ili mu dopuštate da prati jezik Vašeg poslužitelja.
 
 - **Javne poruke** (zapisnici, captcha, prijave…): prikazuju se na jeziku odabranom za poslužitelj.
-- **Privatne ili privremene poruke**: ostaju na jeziku osobe koja koristi bota.
+- **Privatne ili privremene poruke**: prikazuju se na jeziku osobe koja koristi bota, koji ta osoba može [sama odabrati](#me).
 
 ## <BotIcon name="Settings" />Promjena jezika bota {#change}
 
@@ -25,6 +25,14 @@ Promjena je trenutačna i pojavljuje se u zapisnicima poslužitelja.
 ### Praćenje jezika poslužitelja {#follow}
 
 Prva opcija, „**Prati jezik poslužitelja**“, preuzima glavni jezik određen u postavkama zajednice na Discordu. To je zadana postavka.
+
+## <BotIcon name="User" />Odabir jezika vaših odgovora {#me}
+
+<Command name="/me" />
+
+RaidProtect vam prema zadanim postavkama odgovara na jeziku vaše Discord aplikacije. Da biste ga promijenili, pokrenite `/me` i odaberite jezik s popisa. Primjenjuje se na vaše odgovore na svim poslužiteljima i ne mijenja ništa za ostale članove.
+
+Da biste se vratili na početnu postavku, odaberite „**Prati jezik Discorda**“.
 
 ## <BotIcon name="Language" />Dostupni jezici {#supported}
 
@@ -45,4 +53,4 @@ U `/settings`, na kartici „**Općenito**“, kliknite „**Uredi**“ pokraj �
 
 ### Zašto mi bot odgovara na drugom jeziku od onog poslužitelja?
 
-Privatni ili privremeni odgovori prikazuju se na jeziku osobe koja koristi bota, a ne na jeziku poslužitelja. Samo javne poruke slijede jezik odabran u `/settings`.
+Privatni ili privremeni odgovori prikazuju se na jeziku osobe koja koristi bota, a ne na jeziku poslužitelja. Samo javne poruke slijede jezik odabran u `/settings`. Svoj jezik odaberite naredbom [`/me`](#me).

@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {CaptchaWays} from '@site/src/components/learn/visuals/defence';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -19,7 +21,7 @@ export default function CaptchaDiscordPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.captcha-discord.metaDescription',
       message:
-        "Captcha dans Discord, page web externe ou Activity : les façons de vérifier les nouveaux membres, ce que chacune récupère, et comment repérer les doubles comptes sans adresse IP.",
+        "Captcha dans Discord, page web ou Activity : les façons de vérifier un membre, ce que chacune récupère, et comment repérer les doubles comptes sans IP.",
       description: 'Learn article meta description: captcha-discord',
     }),
     term: translate({
@@ -88,6 +90,7 @@ export default function CaptchaDiscordPage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <ul>
             <li>
               <Translate id="learn.captcha-discord.s2.i1" description="li">
@@ -112,6 +115,10 @@ export default function CaptchaDiscordPage(): ReactNode {
               </Translate>
             </li>
           </ul>
+            <Figure caption={translate({id: 'learn.captcha-discord.fig', message: "Trois façons de vérifier un membre. Une seule donne son adresse IP à un site."})}>
+              <CaptchaWays />
+            </Figure>
+          </>
         ),
       },
       {

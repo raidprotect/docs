@@ -8,7 +8,7 @@ keywords: ["暴言", "悪口", "NGワード", "禁止ワード", "フィルタ�
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-詐欺リンクや暴言、他のサーバーへの招待は、モデレーターがいない時間帯でも投稿されます。RaidProtect の **Automod** は、独自のフィルターと **Discord の AutoMod** を1つの画面にまとめ、こうしたコンテンツを自動で削除します。フィルターごとに、投稿者への処罰を設定できます。
+[詐欺](/learn/discord-scams)リンクや暴言、他のサーバーへの招待は、モデレーターがいない時間帯でも投稿されます。RaidProtect の **Automod** は、独自のフィルターと **Discord の AutoMod** を1つの画面にまとめ、こうしたコンテンツを自動で削除します。フィルターごとに、投稿者への処罰を設定できます。
 
 <InBrief>
 

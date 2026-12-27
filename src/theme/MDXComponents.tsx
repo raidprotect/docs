@@ -10,6 +10,7 @@ import FaqSection from '@site/src/components/FaqSection';
 import FaqSchema from '@site/src/components/FaqSchema';
 import FeatureCard from '@site/src/components/FeatureCard';
 import InBrief from '@site/src/components/InBrief';
+import InviteCard from '@site/src/components/InviteCard';
 import SanctionColors from '@site/src/components/SanctionColors';
 import SettingsPath from '@site/src/components/SettingsPath';
 import {PremiumCard, PremiumTag} from '@site/src/components/PremiumPromo';
@@ -27,6 +28,7 @@ export default {
   FaqSection,
   FeatureCard,
   InBrief,
+  InviteCard,
   PremiumCard,
   PremiumTag,
   SanctionColors,

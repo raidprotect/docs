@@ -1507,7 +1507,7 @@
     "message": "bugün {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette softban edildi ve mesajları silindi."
+    "message": "lucas4821 softban edildi ve mesajları silindi."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "#honeypot kanalına mesaj gönder"
@@ -3021,7 +3021,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Bir Discord nuke'u, bir sunucunun izinlerin kötüye kullanılmasıyla içeriden yok edilmesidir: silinen kanallar, toplu yasaklamalar. Tanım, baskından farkı ve önleme.",
+    "message": "Discord nuke'u bir sunucuyu içeriden yok eder: silinen kanallar, toplu yasaklar. Nasıl önlenir ve sonradan sunucu nasıl kurtarılır.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3737,7 +3737,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Bir self-bot, bir Discord kullanıcı hesabını API üzerinden otomatikleştirir; bu Discord tarafından yasaktır. Nedir, baskınlarda ve spam'de nasıl kullanılır ve nasıl korunulur.",
+    "message": "Self-bot, normal bir Discord hesabını otomatikleştirir; Discord bunu yasaklar. Nedir, baskınlarda ve spam'de nasıl kullanılır ve nasıl korunulur.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.title": {
@@ -3929,7 +3929,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Jalapeno gibi bir bot “this server is raidable” mı gösteriyor? Bu mesaj yalnızca harici uygulamalara izin verildiğini bildirir. Gerçekte ne anlama geldiği ve sunucunuzu nasıl koruyacağınız.",
+    "message": "Bir bot “this server is raidable” mı gösteriyor? Bu yalnızca harici uygulamalara izin verildiğini bildirir. Gerçekte ne anlama gelir ve neyi ayarlamalı.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -7983,7 +7983,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Discord içinde captcha, harici web sayfası veya Activity: yeni üyeleri doğrulamanın yolları, her birinin ne topladığı ve çift hesapların IP adresi olmadan nasıl tespit edileceği.",
+    "message": "Discord içinde, web sayfasında veya Activity'de captcha: yeni üyeler nasıl doğrulanır, her yöntem ne toplar ve çift hesaplar IP olmadan nasıl bulunur.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnuva saat ~~20.00~~ **__21.00__** itibarıyla başlıyor, orada olun!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect henüz sunucunuzda değil mi?"
+  },
+  "inviteCard.text": {
+    "message": "Ücretsiz ve şimdiden 400.000'den fazla sunucuda."
+  },
+  "notFound.snake.label": {
+    "message": "Mini oyun: anti-spam yılanı"
+  },
+  "notFound.snake.score": {
+    "message": "Yutulan spam: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Burada sayfa yok, ama yutulacak spam hâlâ var."
+  },
+  "notFound.snake.again": {
+    "message": "Tekrar oyna"
+  },
+  "notFound.snake.play": {
+    "message": "Oyna"
+  },
+  "notFound.snake.keys": {
+    "message": "Dönmek için klavyedeki ok tuşları"
+  },
+  "notFound.snake.swipe": {
+    "message": "Dönmek için parmağınızı kaydırın"
+  },
+  "notFound.snake.best": {
+    "message": "Rekor: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Oyun sesi"
+  },
+  "learn.group.urgent": {
+    "message": "Bir sorununuz var"
+  },
+  "learn.group.urgent.text": {
+    "message": "Ele geçirilmiş hesap, baskın, spam: hemen ne yapılmalı ve tekrarlanmaması için ne yapılmalı."
+  },
+  "learn.group.protect": {
+    "message": "Sunucunuzu koruyun"
+  },
+  "learn.group.protect.text": {
+    "message": "İhtiyaç duymadan önce bir kez yapılacak ayarlar."
+  },
+  "learn.group.spot": {
+    "message": "Tuzakları tanıyın"
+  },
+  "learn.group.spot.text": {
+    "message": "Dolandırıcılıklar, hesap hırsızlığı ve yanlış inanışlar: neye benzedikleri."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Ele geçirilmiş Discord hesabı"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Kendi kendine mesaj atan bir hesap, değişmiş bir e-posta: kontrolü nasıl geri alırsınız ve sunucunuzdan bir üye olduğunda ne yapılır."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord webhook'u"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Hesap olmadan bir kanala mesaj göndermeyi sağlayan bir adres. Neden sızar ve spam nasıl durdurulur."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord sunucunuzu güvene alın"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "İzinler, botlar, doğrulama, loglar: en önemlisinden en rahatına, tek tek işaretlenecek on ayar."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord izinleri"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Yönetici, Rolleri Yönet, Webhook'ları Yönet: her birinin gerçekte neye izin verdiği ve kime verilmesi gerektiği."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord dolandırıcılıkları"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Sahte Nitro, kumarhane, “oyunumu dene”, sahte destek: neye benzedikleri ve onları ele veren ayrıntılar."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Bir üyeyi doğrulamanın üç yolu. Yalnızca biri IP adresini bir siteye verir."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Ekibin bir hesabı ele geçiriliyor: tüm kanallar bir dakikadan kısa sürede kayboluyor."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Neredeyse anlıktır ve Discord'da geri alma düğmesi yoktur: [yedek](#recover) olmadan kanalları, rolleri ve izinleri elle yeniden kurmanız gerekir."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Bir nuke'tan sonra sunucunuzu kurtarma"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Yok edilmiş bir sunucu mutlaka kaybolmuş değildir. [RaidProtect yedeği](/docs/features/backup) geri alabilir: silinen kanalları ve rolleri izinleriyle birlikte yeniden oluşturur, saldırganın eklediklerini de kaldırır."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Üç kanal silindi, tek tıklama ve izinleriyle birlikte geri geliyorlar."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Saldırı sırasında RaidProtect sunucunuzda değildi mi? Şimdi ekleyin.** Discord her değişikliğin kaydını, yapanla birlikte tutar. RaidProtect bu kaydı okuyarak sunucuyu 2 güne kadar, [Premium](/premium) ile 30 güne kadar geriye giderek eski haline getirir."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Önce saldırganı durdurun.** Rollerini kaldırın ya da onu yasaklayın, eklediği botları da atın; yoksa onarım sırasında yeniden başlayabilir."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**`/backup` komutunu açın**, ardından “Otomatik yedek”i seçin. Varsayılan olarak yalnızca sunucu sahibi geri yükleyebilir."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Üyeye göre filtreleyin**: o hesabın değiştirdiği her şey önceden işaretlidir, sunucunun geri kalanına dokunulmaz."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Önizlemeyi kontrol edin**, sonra onaylayın. O zamana kadar hiçbir şey değişmez."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Geri gelmeyenler:** silinen kanallardaki mesajlar ve yasaklanan üyeler; yasaklarını kaldırıp yeniden davet etmeniz gerekir."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Fazla beklemeyin**: saldırı ne kadar eskiyse o kadar az geriye gidilebilir. Bugün her şey yolundaysa bile `/backup` komutunu bir kez açın: otomatik yedek başlar ve saldırgan RaidProtect'i atsa bile yedeğiniz yerinde kalır."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Evet, büyük ölçüde. /backup komutuyla RaidProtect, saldırıdan sonra eklemiş olsanız bile kanalları, rolleri ve izinlerini yeniden oluşturur: 2 güne, Premium ile 30 güne kadar geri gider. Silinen mesajlar kaybolur, yasaklanan üyelerin yasağını ise kaldırmanız gerekir."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord izinleri: hangileri tehlikeli?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Yönetici, Rolleri Yönet, Webhook'ları Yönet: her Discord izninin gerçekte neye izin verdiği, hangilerinin riskli olduğu ve kime verilmesi gerektiği."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord izinleri"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Riskli Discord izinleri"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Tek bir ele geçirilmiş hesap sunucuyu yok etmeye ya da tüm üyelerini tuzağa düşürmeye yetiyorsa, o izin tehlikelidir. En hassasları Yönetici, Sunucuyu Yönet, Rolleri Yönet, Kanalları Yönet ve Webhook'ları Yönet izinleridir."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Ele geçirilmiş bir hesap neler yapabilir"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Bir izin vermeden önce kendinize şunu sorun: bu hesap yarın [ele geçirilirse](/learn/hacked-account) ne olur?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Yanlış kişinin elinde neye izin verdiğini görmek için bir izin seçin."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "İzinler, en riskliden en yaygına"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "İzin"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Neye izin verir"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kime verilmeli"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Yönetici"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Özel kanallar dahil, istisnasız her şey"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Sunucu sahibine ve bir iki kişiye"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Sunucuyu Yönet"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Sunucu ayarlarını değiştirmek ve bot eklemek"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Yöneticilere"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Rolleri Yönet"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Kendi rolünün altındaki rolleri oluşturmak, düzenlemek ve vermek"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Yöneticilere"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Kanalları Yönet"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Kanal oluşturmak, düzenlemek ve silmek"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Yöneticilere"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Webhook'ları Yönet"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Dışarıdan mesaj gönderen [webhook'lar](/learn/discord-webhook) oluşturmak"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Yöneticilere"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Yasakla, at"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Üyeleri sunucudan çıkarmak"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Güvenilir moderatörlere"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "@everyone'ı etiketle"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Tüm sunucuya bildirim göndermek"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Duyuruları yapan ekibe"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Mesajları Yönet"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Başkalarının mesajlarını silmek"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderatörlere"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Üyelere Zaman Aşımı Uygula"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Bir üyenin yazmasını engellemek, en fazla 28 gün"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Tüm moderatörlere"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Yönetici neden ayrı bir yerde duruyor"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Bu izin diğer tüm izinleri verir ve **kanal ayarlarını yok sayar**. Yönetici rolü, erişimini reddetseniz bile özel kanallarınızı görür."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Birçok botun kolaylık olsun diye istediği izin de budur. Çoğunun buna ihtiyacı yoktur: kaldırmayı deneyin ve yalnızca belgelerinin istediklerini bırakın."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Ekip için RaidProtect'in [Authentication Manager](/docs/features/authentication-manager)'ı bu rolün kalıcı olarak bırakılmasını önler: herkes ihtiyaç duyduğunda kimliğini doğrular ve rol oturumdan sonra kaldırılır."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Rol hiyerarşisi"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Sunucu ayarlarındaki rol sırası, kimin kimin üzerinde işlem yapabileceğini belirler. Bir moderatör ya da bot yalnızca en yüksek rolü **kendi rolünün altında** olan üyelere yaptırım uygulayabilir. Üstündeki bir rolü de veremez."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**RaidProtect'i listenin en üstüne koyun**, yoksa üyelerin bir kısmına yaptırım uygulayamaz."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Süs rollerini en alta koyun**, hiçbir izin vermeden."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Bir kanalda birbiriyle çelişen iki rol arasında izin veren kazanır.** Bir üyeyi engellemek için ona izin veren rolü kaldırın."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "İzinlerinizi gözden geçirin"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**@everyone ile başlayın.** Tüm üyelerde bu izinler vardır: hiçbiri yönetmek ya da moderasyon yapmak için kullanılmamalı."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Ekibin her rolünü açın** ve her hafta kullanılmayanları kaldırın."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Botların rollerini kontrol edin**, özellikle Yönetici izni olanları."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Sonucu doğrulayın**: RaidProtect'in [denetimi](/docs/features/audit) riskli izinleri kanal kanal gösterir."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord'daki en tehlikeli izin hangisi?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Yönetici. Diğer tüm izinleri verir ve kanal kısıtlamalarını yok sayar. Ele geçirilmiş tek bir Yönetici hesabı bir sunucuyu yok etmeye yeter."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Bir bota Yönetici izni verilmeli mi?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Neredeyse hiçbir zaman. Ele geçirilmiş bir bot her şeyi silebilir. Ona yalnızca kullandığınız özelliklerin istediği izinleri verin."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Bir moderatör neden bir üyeye yaptırım uygulayamıyor?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Çünkü üyenin en yüksek rolü moderatörünkiyle aynı seviyede ya da onun üstünde. Moderatörün rolünü rol listesinde yukarı taşıyın."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone için hangi izinler bırakılmalı?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Herkese açık kanallarda okumak ve yazmak, tepki vermek, sesli kanalda konuşmak. Yönetmeye, moderasyon yapmaya ya da tüm sunucuyu etiketlemeye yarayan hiçbir şey olmamalı."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "En az ayrıcalık ilkesi"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord sunucunuzu güvene alın"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Çalınmış Discord webhook'u"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Discord nuke'u nedir?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Birkaç saniye içinde bir hesap dalgası geliyor. Anti-raid modu davetleri kapatıyor ve gelenleri atıyor."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Üyenin hâlâ neler yapabildiğini görmek için bir yaptırım seçin."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord dolandırıcılıkları: tanıyın, üyelerinizi koruyun"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Sahte Nitro, MrBeast kumarhanesi, “oyunumu dene”, sahte destek ve QR kod: en yaygın Discord dolandırıcılıkları görsellerle ve nasıl fark edilecekleri."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord dolandırıcılıkları"
+  },
+  "learn.discord-scams.title": {
+    "message": "En yaygın Discord dolandırıcılıkları"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Discord dolandırıcılıklarının çoğu hesabınızı çalmayı, sonra da onunla arkadaşlarınızı tuzağa düşürmeyi amaçlar. Çoğu zaman tanıdığınız birinin ele geçirilmiş hesabından gelir; bir hediye, bir aciliyet ya da bir iyilik talebiyle."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Sahte bedava Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Bir mesaj size Nitro hediye eder ve çabuk açmanız gereken bir bağlantı verir. Sayfa Discord'u taklit eder ve giriş yapmanızı ister: şifreniz doğrudan dolandırıcıya gider."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Sahte bir Nitro hediyesi. Adrese harf harf bakın: dolandırıcılık orada belli olur."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Gerçek bir hediye Discord içinde açılır ve sizden asla yeniden giriş yapmanızı istemez."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kumarhane ve kripto, görsellerle"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Dört ekran görüntüsü, neredeyse hiç yazı yok: MrBeast gibi bir ünlü bir kumarhane sitesinde para dağıtıyormuş gibi. “Kazançlarınızı” çekmek için önce ödeme yapmanız gerekir. Para yok."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Şu sıralar en yaygın dolandırıcılık: ele geçirilmiş bir hesabın tüm kanallara gönderdiği görseller."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "[ScamLens](/docs/features/scam-images) tam olarak bu dolandırıcılığı hedefler ve RaidProtect kullanan sunucularda varsayılan olarak etkindir: yalnızca ilk ayında [260.000 görsel silindi](/blog/scamlens-1-month-recap)."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Oyunumu test edebilir misin?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Bir arkadaşınız ya da sempatik bir yabancı, geliştirdiği oyun hakkında görüş ister. Dosyada, şifrenize ihtiyaç duymadan hesabınızı çalan bir [token grabber](/learn/token-grabber) vardır."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Dosya açılır, hiçbir şey olmaz ve hesabınız çoktan çalınmıştır."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Sahte Discord desteği ve QR kod"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Size bir bildirim, yakında silinecek bir hesap ya da zorunlu bir doğrulama haber verilir. Bir kodu taramanız, şifre vermeniz ya da bir “yetkiliyle” konuşmanız istenir."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Bir ad ve bir logo hiçbir şeyi kanıtlamaz: herkes kopyalayabilir."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Çok yaygın bir çeşidi: “Hesabını yanlışlıkla bildirdim, iptal etmek için bu yöneticiyle iletişime geç.” Ne bildirim vardır ne de yönetici."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Hemen her zaman yeten refleksler"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Başka bir yoldan doğrulayın.** Bir arkadaşınız alışılmadık bir bağlantı mı gönderdi? Tıklamadan önce onu arayın ya da başka bir yerden yazın."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Sitenin adresini sonuna kadar okuyun**, özellikle ilk “/” işaretinden hemen önceki kısmı."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Acelecilikten şüphelenin.** Gerçek bir hediye ve gerçek bir destek bir saat bekleyebilir."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Asla vermeyin**: şifrenizi, SMS ile gelen kodu ya da yedek kodu."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Zaten tıkladınız mı? [Ele geçirilmiş Discord hesabı](/learn/hacked-account) sayfamızdaki adımları izleyin."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Sunucunuzu nasıl korursunuz"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Dolandırıcılık görsellerini** [ScamLens](/docs/features/scam-images) ile filtreleyin: ayarlanacak bir şey yok."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Bağlantıları** RaidProtect'in [Automod](/docs/features/automod#links)'uyla filtreleyin."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Üyeler arasındaki özel mesajları kapatın** ([DM Kapatma](/docs/features/dm-lock) ile): birçok dolandırıcılık buradan geçer."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Gelenleri doğrulayın**: otomatik hesapları durdurmak için bir [captcha](/docs/features/captcha) kullanın."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Üyelerinizi uyarın.** İki örnekli bir duyuru, uzun bir kuraldan iyidir."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Bir Nitro hediyesinin gerçek olup olmadığını nasıl anlarım?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Gerçek bir hediye doğrudan Discord içinde görünür ve kabul edilir. Sizi şifrenizi, bir QR kodu ya da banka kartınızı isteyen bir sayfaya yönlendiriyorlarsa bu bir dolandırıcılıktır."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Bir arkadaşım neden bana dolandırıcılık gönderiyor?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Çünkü hesabı ele geçirilmiş. Dolandırıcı, ona güvenen tüm kişilerine yazar. Arkadaşınızı Discord dışında bir yoldan uyarın."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Discord'da bir QR kod taradım, ne yapmalıyım?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Şifrenizi hemen değiştirin: bu, dolandırıcınınki dahil tüm cihazların oturumunu kapatır. Ardından iki faktörlü kimlik doğrulamayı etkinleştirin."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast gerçekten Discord'da hediye dağıtıyor mu?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Bir yabancının ya da arkadaşın gönderdiği ekran görüntüleriyle de, bir kumarhane sitesinde de hayır. Bu görseller montajdır."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Ele geçirilmiş Discord hesabı: ne yapmalı?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Token grabber nedir?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Dolandırıcılık görselleri ve ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Discord'a bir mesaj ya da hesap bildirme"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Çalınmış ya da spam yapan Discord webhook'u: ne yapmalı?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Bir webhook Discord sunucunuzda dolandırıcılık mı paylaşıyor? Nasıl silinir, sızıntının nereden geldiği nasıl bulunur ve tekrarı nasıl önlenir."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord webhook'u"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord webhook'u: spam yaptığında durdurma"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook, hesap ya da bot olmadan bir Discord kanalına mesaj göndermeyi sağlayan bir web adresidir. Bu adrese sahip olan herkes mesaj gönderebilir. Spam yapıyorsa silin: adresi anında çalışmaz hale gelir."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Webhook ne işe yarar?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Harici bir hizmeti bir kanala bağlar: yeni bir video, bir güncelleme, bir mağaza satışı. Hizmet mesajını webhook adresine gönderir ve Discord onu seçtiğiniz ad ve görselle gösterir."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Bu adres bir şifredir.** Discord onu kimin kullandığını kontrol etmez. Buna karşılık yalnızca mesaj göndermeye yarar: üyelerinize ya da diğer mesajlara erişim vermez."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Spam yapan bir webhook'u durdurma"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Sunucu ayarlarını açın**, ardından “Entegrasyonlar” ve “Webhook'lar”a gidin."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Mesaj göndereni bulun.** Mesajlarda görünen ada güvenmeyin: her gönderimde değiştirilebilir. Kanala bakın."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Silin.** Adını ya da kanalını değiştirmek işe yaramaz, adres geçerli kalır."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Mesajları silin** ve üyelerinizi tıklamamaları için uyarın."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Webhook silindikten sonra çalınan adres artık işe yaramaz."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Yasaklamak işe yaramaz**, çünkü arkasında bir hesap yok. Discord'un AutoMod'u da yardımcı olmaz: botları ve webhook'ları denetlemez."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Sızıntı nereden geliyor?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adres paylaşıldı**: bir ekran görüntüsü, bir mesaj, GitHub'da yayımlanmış bir proje."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Bağlı hizmet ele geçirildi** ya da yapılandırması görünür durumdaydı."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Ekibin bir hesabı ele geçirildi** ve webhook'u kendisi oluşturdu. En ciddi durum budur: [başka neleri değiştirdiğine](/learn/hacked-account) bakın."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Webhook'u kimin oluşturduğunu öğrenmek için sunucu loglarına bakın: Discord'daki kendi loglarınıza ya da [RaidProtect](/docs/features/logs) loglarına."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Tekrarını önleme"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**“Webhook'ları Yönet” iznini** yöneticilere ayırın: adresleri görmeye ve oluşturmaya izin verir. [Riskli izinlerden](/learn/discord-permissions) biridir."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Her hizmet için bir webhook oluşturun**, açık bir adla. Sızıntı olursa yalnızca birini silersiniz."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Artık kullanılmayanları silin.** RaidProtect'in [denetimi](/docs/features/audit) eski webhook'ları işaretler."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Bir webhook adresini asla yayımlamayın**, özel bir kanalda bile."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Bir webhook'u kimin kullandığı öğrenilebilir mi?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Hayır. Discord mesajı kimin gönderdiğini göstermez. Sunucu logları yalnızca webhook'u kimin oluşturduğunu, değiştirdiğini ya da sildiğini gösterir."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Çalınmış bir webhook sunucumu hackleyebilir mi?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Hayır, yalnızca kendi kanalına mesaj gönderebilir. Tehlike, paylaştığı dolandırıcılık bağlantılarından gelir: üyeleriniz resmî bir duyuru okuduklarını sanır."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Bir webhook @everyone'ı etiketleyebilir mi?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Evet, çalınmış bir webhook'u bu kadar sorunlu yapan da bu. Mesajları temizlemeden önce önce onu silin."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Bir webhook'un adresi nasıl değiştirilir?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Yeni bir tane oluşturun, yeni adresini bağlı hizmete girin, ardından eskisini silin."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Riskli Discord izinleri"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Ele geçirilmiş Discord hesabı: ne yapmalı?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Discord spam'i nedir?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord sunucunuzu güvene alın"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Ele geçirilmiş Discord hesabı: geri almak için ne yapmalı?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Discord hesabınız ele mi geçirildi ya da kendi kendine mesaj mı gönderiyor? E-posta değişmiş olsa bile nasıl geri alınır ve sunucularınız nasıl korunur."
+  },
+  "learn.hacked-account.term": {
+    "message": "Ele geçirilmiş Discord hesabı"
+  },
+  "learn.hacked-account.title": {
+    "message": "Ele geçirilmiş Discord hesabı: ne yapmalı?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Hesabınıza hâlâ erişebiliyorsanız şifrenizi güvenli bir cihazdan değiştirin: bu, hesabı ele geçireni de oturumdan çıkarır. E-postanız değiştirilmişse eski adresinize gelen Discord mesajını açın: bağlantısı değişikliği 48 saat boyunca iptal eder."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Hesabınızın ele geçirildiğini nasıl anlarsınız"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Çoğu zaman bunu sizden önce başkaları fark eder. Yanıltmayan işaretler:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Sizin yazmadığınız mesajlar**, çoğunlukla birkaç saniyede her yere gönderilen kumarhane ya da kripto görselleri."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "Sizin istemediğiniz bir adres ya da şifre değişikliğini bildiren **Discord e-postası**."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "Oturum açtığınız cihazların listesinde **tanımadığınız bir cihaz**."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Tanımadığınız sunucular** ya da anlamadığınız bir yasak."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Hesabınıza hâlâ erişebiliyorsunuz"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Bu sırayla yapın, mümkünse kullandığınızdan farklı bir cihazdan: orada hâlâ kötü amaçlı bir program çalışıyorsa yeni erişimlerinizi de çalar."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Şifrenizi değiştirin.** Hesabı ele geçirenin oturumu dahil tüm açık oturumlar kapanır ve çalınan [token](/learn/token-grabber) işe yaramaz."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Cihazlarınızı kontrol edin.** Discord ayarlarınızdaki “Cihazlar” sayfası hesabınıza yapılan oturumları listeler. Tanımadığınız her şeyin oturumunu kapatın."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**İki faktörlü kimlik doğrulamayı etkinleştirin** ve yedek kodlarınızı Discord dışında bir yerde saklayın."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Tanımadığınız uygulamaları kaldırın**, ayarlarınızdaki “Yetkili Uygulamalar” sayfasından."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**E-posta hesabınızın şifresini de değiştirin**, özellikle aynıysa."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Etkilenen bilgisayarı temizleyin**: şüpheli dosyayı silin ve bir antivirüs taraması başlatın."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "“Cihazlar” sayfası hesabınıza kimin bağlı olduğunu gösterir. Tanımadığınız bir cihaz, hesabı ele geçirendir."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Hesabı ele geçiren e-postanızı ya da şifrenizi değiştirdi"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "**Eski e-posta kutunuzda**, spam klasörü dahil, Discord'un her adres değişikliğinde gönderdiği mesajı arayın. İçinde değişikliği iptal eden ve hesabınızı size geri veren bir bağlantı vardır."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Bu bağlantı yalnızca 48 saat geçerlidir** ve Discord size yenisini gönderemez. Süresi dolduysa Discord'un ele geçirilmiş hesaplar sayfası olan [dis.gd/hackedaccount](https://dis.gd/hackedaccount) üzerinden bir talep oluşturun."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord size uygulamadaki özel mesajla asla yanıt vermez. Para ya da bir kod karşılığında “hesabınızı geri almayı” öneren biri başka bir dolandırıcıdır."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Sunucunuzdan bir üyenin hesabı ele geçirildi"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Kişinin bunda bir kusuru yok, ama hesabını geri alana kadar hesap tehlikelidir. Amaç: kişiyi cezalandırmadan zararı durdurmak."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Erişimi bir [jail](/docs/features/moderation#jail) ile kesin.** Hesap kanallarınızı artık görmez ve oraya hiçbir şey gönderemez. Kişi sunucuda kalır ve hesabını geri aldığında `/unjail` ile erişimlerine kavuşur. [Jail rolünü](/docs/features/sanctions#jail) yapılandırmış olmanız gerekir. **Zaten her yere spam mı yaptı?** Bir [softban](/docs/features/moderation#softban) tercih edin: son mesajları silinir ve kişi bir davetle geri dönebilir."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Ekipten biriyse önce rollerini kaldırın.** İzinleri olan bir hesap saniyeler içinde [sunucuyu nuke'layabilir](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Neleri değiştirdiğine bakın**: [loglarda](/docs/features/logs) kanallar, roller, eklenen botlar ve [webhook'lar](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Kişiyi Discord dışında bir yoldan uyarın** ve ona bu sayfayı gönderin."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens bir dolandırıcılık görselini tespit eder, siler ve üyeleriniz tıklamadan önce ele geçirilmiş hesaba yaptırım uygular."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect bunun büyük kısmını üstlenir: [ScamLens](/docs/features/scam-images) dolandırıcılık görsellerini siler, [anti-spam](/docs/features/anti-spam) seri halinde gönderilen mesajları durdurur ve [yedek](/docs/features/backup#undo-member) ele geçirilmiş bir üyenin değiştirdiği her şeyi geri almayı sağlar."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Tekrarını nasıl önlersiniz"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Özel mesajla gelen dosyaları açmayın**, bir arkadaştan gelse bile: ele geçirilmiş olan onun hesabı olabilir."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Size gönderilen QR kodları taramayın**: Discord'unki bir cihazı hesabınıza bağlamaya yarar."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord ve e-posta hesabınız için farklı bir şifre kullanın.**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**[En yaygın dolandırıcılıkları](/learn/discord-scams) tanımayı öğrenin.**"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "İki faktörlü kimlik doğrulamaya rağmen hesabım nasıl ele geçirildi?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "İki faktörlü kimlik doğrulama girişi korur. Kötü amaçlı bir program ise zaten açık olan bir hesabın token'ını çalar ve taranan bir QR kod girişi sizin yerinize onaylar. Her iki durumda da hesabı ele geçirenden kod istenmez."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Discord hesabım neden kendi kendine mesaj gönderiyor?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Çünkü onu başkası kullanıyor, genellikle tüm sunucularınıza bir dolandırıcılık gönderen bir betikle. Şifrenizi hemen değiştirin: bu, erişimini keser."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Bir e-posta değişikliğini iptal etmek için ne kadar sürem var?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 saat. Bağlantı, değişiklik sırasında Discord'un eski adresinize gönderdiği mesajdadır."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Hesabı ele geçirilmiş bir üye yasaklanmalı mı?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Hayır, jail daha iyidir: hesap artık hiçbir şey gönderemez ve kişi hesabını geri aldığında erişimlerini ona geri verirsiniz. Zaten birkaç kanala spam yaptıysa softban son mesajlarını da siler ve kişinin geri dönmesine izin verir."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "En yaygın Discord dolandırıcılıkları"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Token grabber nedir?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord sunucunuzu güvene alın"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord yaptırımları açıklandı"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Otomatik bir hesap tuzak kanala yazıyor: anında yaptırım uygulanıyor."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Sahte bir sohbet bir bakışta anlaşılır: her şeyi aynı bot yazmış."
+  },
+  "learn.hub.search": {
+    "message": "Bir makale ara"
+  },
+  "learn.hub.search.none": {
+    "message": "Eşleşen makale yok."
+  },
+  "learn.hub.search.site": {
+    "message": "“{query}” için tüm sitede ara"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Aynı Moderatör rolü, önce Yönetici izniyle, sonra yalnızca işine yarayanlarla."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord sunucunuzu güvene alın: 10 maddelik kontrol listesi"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "İzinler, doğrulama düzeyi, botlar, captcha, loglar, yedek: Discord sunucunuzu güvene almak için tek tek işaretlenecek 10 ayar."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord sunucunuzu güvene alın"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord sunucunuzu 10 maddede güvene alın"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Bir Discord sunucusunu güvene almak için ekibin hesaplarıyla başlayın: iki faktörlü kimlik doğrulama ve çok az kişiyle sınırlı Yönetici izni. Ardından sunucunun girişini ayarlayın, sonra bir sorun olursa onarım için hazırlık yapın."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Kontrol listesi"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Yaptıkça işaretleyin: ilerlemeniz bu cihazda kayıtlı kalır."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "İlk üç madde en kötü zararlara karşı korur. Yalnızca on dakikanız varsa onlarla başlayın."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Hesabınızda iki faktörlü kimlik doğrulamayı etkinleştirin"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Sunucunun sahibi sizin hesabınızdır. Hesabınız [ele geçirilirse](/learn/hacked-account) geri kalanı hiçbir şeyi korumaz."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Tüm ekipten bunu isteyin"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Sunucu sahibi, moderasyon yapan herkese iki faktörlü kimlik doğrulamayı zorunlu kılabilir."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Yönetici iznini çok az kişiyle sınırlayın"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "İki ya da üç hesap yeter. Diğerleri [yalnızca ihtiyaç duyduklarını](/learn/least-privilege) alır."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "@everyone'dan hassas izinleri kaldırın"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Herkesi etiketlemek, mesajları yönetmek, webhook oluşturmak: [riskli izinlerin listesi](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Botları gözden geçirin"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Artık kullanılmayanları kaldırın, Yönetici iznine ihtiyacı olmayanlardan da bu izni alın."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Orta ya da daha yüksek bir doğrulama düzeyi seçin"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Birkaç dakika önce oluşturulmuş hesapları eler, diğerlerini rahatsız etmez."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Yeni üyeleri doğrulayın"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Bir [captcha](/learn/captcha-discord), otomatik hesapları kanallarınızı görmeden önce durdurur."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Spam ve dolandırıcılığı filtreleyin"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) ve [ScamLens](/docs/features/scam-images), kimse çevrimiçi değilken bile çalışır."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Logları etkinleştirin"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "[Loglar](/docs/features/logs) olmadan bir kanalı kimin sildiğini ya da bir rolü kimin değiştirdiğini bilemezsiniz."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Bir yedek tutun"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Bir [yedekle](/docs/features/backup), silinen bir kanal ya da rol birkaç tıklamayla yeniden oluşturulur."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Hangi doğrulama düzeyi seçilmeli?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord'un bu ayarı, gelir gelmez kimin yazabileceğini belirler. Sunucu ayarlarında, diğer güvenlik ayarlarının yanındadır."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Düzey"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Yazmak için gerekenler"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Yok"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Hiçbir şey"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Düşük"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Doğrulanmış bir e-posta adresi"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Orta"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Ek olarak, 5 dakikadan daha eski bir hesap"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Yüksek"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Ek olarak, 10 dakikadan uzun süredir sunucunun üyesi olmak"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "En Yüksek"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Doğrulanmış bir telefon numarası"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Orta, sunucuların çoğuna uygundur.** Bir [baskın](/learn/discord-raid) sırasında Yüksek'e çıkın. En Yüksek düzey, numarasını vermek istemeyen gerçek üyeleri de eler."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Sunucunuzu tek komutla kontrol edin"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect'in [güvenlik denetimi](/docs/features/audit) bu listenin önemli bir kısmını sizin yerinize kontrol eder. `/audit` yazın: 100 üzerinden bir puan, açıkların listesi ve çoğunu düzeltmek için bir düğme alırsınız."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Denetim sunucunuzu gözden geçirir ve açıkların çoğunu tek tıkla düzeltmeyi önerir."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Saldırı olursa ne yapmalı?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Bir anda onlarca hesap geliyor:** bu bir [baskın](/learn/discord-raid). Davetleri kapatın; RaidProtect'in anti-raid modu bunu kendiliğinden yapar."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanallar kayboluyor:** bu bir [nuke](/learn/discord-nuke). Sorumlu hesabın rollerini hemen kaldırın, ardından [sunucunuzu kurtarın](/learn/discord-nuke#recover): RaidProtect'i saldırıdan sonra eklemiş olsanız bile mümkündür."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Bir üye her yere dolandırıcılık gönderiyor:** hesabı [ele geçirilmiş](/learn/hacked-account). Jail onu cezalandırmadan durdurur, softban ise son mesajlarını da siler."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Bir Discord sunucusunu güvene almak için nereden başlanmalı?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Ekibin hesaplarından. İki faktörlü kimlik doğrulamayı etkinleştirin, ardından Yönetici iznini onsuz yapabilen herkesten kaldırın. Yok edilen sunucuların çoğu, fazla yetkisi olan bir hesap yüzünden yok edildi."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Küçük bir sunucunun güvene alınmasına ihtiyacı var mı?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Evet, ama o kadar değil. Ele geçirilmiş hesaplar sunucunun boyutuna bakmadan dolandırıcılıklarını her yere gönderir. Arkadaşlar arasındaki bir sunucu için kontrol listesinin ilk beş maddesi yeter."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Bir Discord sunucusunu güvene almak için bot gerekir mi?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "İzinler, iki faktörlü kimlik doğrulama ve doğrulama düzeyi Discord'da ayarlanır. Bot, Discord'un yapmadıklarını ekler: captcha, dolandırıcılık görselleri tespiti, ayrıntılı loglar ve yedek."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Bu ayarlar ne sıklıkla gözden geçirilmeli?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Ekipte her değişiklikte ya da bot eklendiğinde, bunun dışında iki üç ayda bir. Unutulmuş bir rol, en sık görülen açıklardan biridir."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Riskli Discord izinleri"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "En az ayrıcalık ilkesi"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Güvenlik denetimi"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Ele geçirilmiş Discord hesabı: ne yapmalı?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Resmî bir bot bir rozet taşır. Bir self-bot, spam yapmaya başlayana kadar sıradan bir üyeye benzer."
+  },
+  "learn.server-raidable.fig": {
+    "message": "İzin yoksa harici bir uygulamanın yanıtını yalnızca onu kullanan kişi görür."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Bir hesap aynı mesajı döngüyle gönderiyor. Anti-spam hepsini siliyor ve yazarına yaptırım uyguluyor."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klasik senaryo: test edilecek bir dosya ve hesabınız artık size ait değil."
+  },
+  "learn.toc.title": {
+    "message": "Bu sayfada",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "duyurular"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "genel"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "yardımlaşma"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "medya"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "sunucu-yok-edildi"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Yönetici"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Rolleri Yönet"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Kanalları Yönet"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Webhook'ları Yönet"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Üyeleri Yasakla"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Sunucu logları"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "#{channel} kanalını sildi"
+  },
+  "learn.visual.token.1": {
+    "message": "Dosyayı açıyorsunuz. Hiçbir şey olmuyor gibi görünüyor."
+  },
+  "learn.visual.token.2": {
+    "message": "Bilgisayarınızda kayıtlı token'ınızı kopyalıyor."
+  },
+  "learn.visual.token.3": {
+    "message": "Saldırgan hesabınızı şifresiz kullanıyor."
+  },
+  "learn.visual.token.msg": {
+    "message": "selam! oyunumu bitirdim, test edip ne düşündüğünü söyleyebilir misin? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Bu sunucuya katıl, bedava Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Adın yanında “UYGULAMA” rozeti"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Sunucunun bir yöneticisi ekledi"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "İzinleri siz seçtiniz"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Harici Uygulamaları Kullan"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone rolü"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Bu sunucuya katıl, bedava Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Mesajı kanaldaki herkes görür."
+  },
+  "learn.visual.apps.private": {
+    "message": "Mesajı yalnızca komutu çalıştıran kişi görür."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Duyurular"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Yeni video yayında!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "İlk 100 kişiye bedava Nitro:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "#duyurular kanalının webhook'u"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Silindi: adresi artık kimse için çalışmıyor."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Sil"
+  },
+  "learn.visual.fake.1": {
+    "message": "herkese selam"
+  },
+  "learn.visual.fake.2": {
+    "message": "bu akşam oynayacak biri var mı?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha çok doğru"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Ortam botu"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 mesaj, 1 yazar ve o da bir bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Bir mesajda"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Üye bir kodu yazar ya da bir düğmeye tıklar."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Harici bir sitede"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Bir düğme, üyenin tarayıcısında bir sayfa açar."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Bir Activity içinde"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Sınama Discord'da, bir oyun gibi açılır."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Site IP adresini görür"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "IP adresi gizli kalır"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Sunucuda kalır"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Kanalları okur"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Kanallara yazar"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Son mesajları kalır"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Bir davetle geri dönebilir"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Uyarı"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Onun için hiçbir şey değişmez, ama kayıt geçmişinde kalır."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "En fazla 28 gün. Tepki de veremez, sesli kanalda da konuşamaz."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Bir rol, yazma hakkını istediğiniz süre boyunca alır."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Yalnızca bir bilgi kanalını görür. Ele geçirilmiş bir hesap için kullanışlıdır: erişimleri sonra geri verilir."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Atma"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Çıkar, ama mesajları kalır."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Çıkar ve son mesajları silinir. Ele geçirilmiş bir hesap zaten her yere spam yaptıysa tercih edin."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Yasaklama"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Yasak sürdükçe geri dönemez. Burada son mesajları da silindi."
+  },
+  "learn.visual.role.admin": {
+    "message": "Yönetici"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Üyelere Zaman Aşımı Uygula"
+  },
+  "learn.visual.role.messages": {
+    "message": "Mesajları Yönet"
+  },
+  "learn.visual.role.kick": {
+    "message": "Üyeleri At"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderatör rolü"
+  },
+  "learn.visual.role.before": {
+    "message": "Ele geçirilmiş hesap: tüm kanalları ve tüm rolleri silebilir."
+  },
+  "learn.visual.role.after": {
+    "message": "Ele geçirilmiş hesap: kanallar ve roller erişiminin dışında."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Her yerde her şeyi yapabilir, kendisine kapalı kanallarda bile. Hiçbir kanal ayarı onu durdurmaz."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Kendi rolünün altındaki rolleri bir suç ortağına verebilir ya da ekibinizden alabilir."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Kanalları mesajlarıyla birlikte silebilir, sonra spam yapmak için yenilerini oluşturabilir."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Bir webhook oluşturup dışarıdan mesaj gönderebilir, rolünü kaybettikten sonra bile."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Rolünün altındaki tüm üyeleri son mesajlarıyla birlikte yasaklayabilir."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "@everyone'ı etiketle"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Tüm sunucuya bildirimle bir dolandırıcılık bağlantısı gönderebilir."
+  },
+  "learn.visual.perm.title": {
+    "message": "Ele geçirilmiş bir hesap şunları yapabilir:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Cihazlar"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Fransa · bu cihaz"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Bilinmeyen şehir · 4 dakika önce"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Tüm cihazların oturumunu kapat"
+  },
+  "learn.visual.devices.done": {
+    "message": "Tanımadığınız cihazın oturumu kapatıldı. Şimdi şifrenizi değiştirin."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Hediye! 1 yıllık Nitro bedava, 10 dakika daha geçerli 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adres Discord'u taklit ediyor, “i” yerine “l” var."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Geri sayım sizi düşünmeden tıklamaya itiyor."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Hiç böyle yazmayan bir arkadaş: hesabı büyük olasılıkla ele geçirilmiş."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Metin filtrelerinden kaçmak için her şey görsellerde."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Bir ünlü bir kumarhane ya da kripto sitesinde para “dağıtıyor”."
+  },
+  "learn.visual.scam.game": {
+    "message": "hey, oyunumu test edebilir misin? çıkarmadan önce görüşe ihtiyacım var"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Özel mesajla gelen, çalıştırılması istenen bir program."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Steam ya da itch.io sayfası yok, yalnızca bir dosya ya da bilinmeyen bir site."
+  },
+  "learn.visual.scam.support": {
+    "message": "Hesabınız bildirildi ve 24 saat içinde silinecek. Kimliğinizi kanıtlamak için bu kodu tarayın."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord ekibi sizden asla şifrenizi istemez, e-postayla da özel mesajla da."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Bu QR kod dolandırıcıyı hesabınıza bağlar."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Herkes kendine “Discord Support” diyebilir."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total} maddeden {done} tanesi"
+  },
+  "learn.visual.report.msg": {
+    "message": "nerede yaşadığını biliyorum, adresini yayınlayacağım"
+  },
+  "learn.visual.report.title": {
+    "message": "Mesajı Bildir"
+  },
+  "learn.visual.report.text": {
+    "message": "İhlali seçin, ayrıntı verin, sonra gönderin."
+  },
+  "learn.visual.report.reply": {
+    "message": "Yanıtla"
+  },
+  "learn.visual.report.copy": {
+    "message": "Mesaj Bağlantısını Kopyala"
+  },
+  "inviteCard.cta": {
+    "message": "Botu ekle"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Botun dili"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Geçerli dil: **Discord'un dilini kullan**. Tüm sunuculardaki ve paneldeki yanıtlarınız için geçerlidir."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Botun dilini seçin"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Discord'un dilini kullan"
   }
 }

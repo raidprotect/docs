@@ -15,7 +15,7 @@ Członek Twojego serwera Discord nagle wrzuca fałszywy giveaway albo promocję 
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Do czego służy:** usuwa obrazy z oszustwami (krypto, fałszywe giveaway'e, fałszywe promocje kasyn), zanim ktoś da się nabrać.
+- <BotIcon name="ScamLens" />**Do czego służy:** usuwa obrazy z [oszustwami](/learn/discord-scams) (krypto, fałszywe giveaway'e, fałszywe promocje kasyn), zanim ktoś da się nabrać.
 - <BotIcon name="Time" />**Domyślnie:** włączony od chwili, gdy RaidProtect pojawia się na serwerze, bez żadnej konfiguracji.
 - <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Ochrona', 'Automod', 'Obrazy']} />
 

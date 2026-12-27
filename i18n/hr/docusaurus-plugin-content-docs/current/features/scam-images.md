@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Čemu služi:** uklanja slike prijevara (kripto, lažne nagradne igre, lažne promocije kockarnica) prije nego što se član uhvati u zamku.
+- <BotIcon name="ScamLens" />**Čemu služi:** uklanja slike [prijevara](/learn/discord-scams) (kripto, lažne nagradne igre, lažne promocije kockarnica) prije nego što se član uhvati u zamku.
 - <BotIcon name="Time" />**Prema zadanim postavkama:** aktivan čim RaidProtect stigne na Vaš poslužitelj, bez ikakvog podešavanja.
 - <BotIcon name="Settings" />**Gdje se podešava:** <SettingsPath to={['Zaštita', 'Automod', 'Slike']} />
 

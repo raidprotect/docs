@@ -8,7 +8,7 @@ keywords: ["kirosanat", "loukkaukset", "kielletyt sanat", "sanasuodatin", "estä
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Huijauslinkki, haukkumasana tai kutsu toiselle palvelimelle voidaan julkaista mihin aikaan tahansa, vaikka yksikään moderaattori ei olisi paikalla. RaidProtectin **Automod** poistaa tällaiset sisällöt itse omilla suodattimillaan ja **Discordin AutoModin** suodattimilla, jotka on koottu samaan näkymään. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
+[Huijauslinkki](/learn/discord-scams), haukkumasana tai kutsu toiselle palvelimelle voidaan julkaista mihin aikaan tahansa, vaikka yksikään moderaattori ei olisi paikalla. RaidProtectin **Automod** poistaa tällaiset sisällöt itse omilla suodattimillaan ja **Discordin AutoModin** suodattimilla, jotka on koottu samaan näkymään. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
 
 <InBrief>
 

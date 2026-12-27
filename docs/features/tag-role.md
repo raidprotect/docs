@@ -53,7 +53,7 @@ Le Rôle de Tag est donné automatiquement à n'importe quel membre : nous refu
 - **Un rôle géré** par une application ou par le boost du serveur : Discord interdit de l'attribuer manuellement. Créez un rôle normal à la place.
 - **Un rôle placé au-dessus du rôle de RaidProtect** : faites glisser le rôle de RaidProtect au-dessus dans **Paramètres du serveur > Rôles**.
 - **Un rôle placé au-dessus de votre rôle le plus haut** (sauf pour le propriétaire du serveur).
-- **Un rôle avec des permissions sensibles** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les messages, les rôles, les webhooks, les expressions, les événements ou les fils. Le bouton “**Retirer ces permissions**”, sous l'erreur, les retire à votre place.
+- **Un rôle avec des [permissions sensibles](/learn/discord-permissions)** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les messages, les rôles, les webhooks, les expressions, les événements ou les fils. Le bouton “**Retirer ces permissions**”, sous l'erreur, les retire à votre place.
 
 ### Encarts d'alerte {#warnings}
 

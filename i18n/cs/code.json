@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Nuke na Discordu je zničení serveru zevnitř zneužitím oprávnění: smazané kanály, hromadné bany. Definice, rozdíl oproti raidu a prevence.",
+    "message": "Nuke na Discordu zničí server zevnitř: smazané kanály, hromadné bany. Jak mu předejít a jak server po útoku obnovit.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Nejmenší oprávnění znamená dát každému členovi a botovi jen oprávnění, která jsou nezbytně nutná. Proč je to vaše nejlepší obrana proti nuku a jak ji uplatnit.",
+    "message": "Dávejte každému členovi a botovi jen oprávnění, která opravdu potřebuje. Proč je to vaše nejlepší obrana proti nuku a jak to uplatnit.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot jako Jalapeno zobrazuje „this server is raidable“? Ta zpráva jen signalizuje, že jsou povolené externí aplikace. Co to doopravdy znamená a jak server ochránit.",
+    "message": "Bot zobrazuje „this server is raidable“? Jen upozorňuje, že jsou povolené externí aplikace. Co to doopravdy znamená a co nastavit.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "dnes v {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Ponožka dostal(a) softban a jeho/její zprávy byly smazány."
+    "message": "lucas4821 dostal(a) softban a jeho/její zprávy byly smazány."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Zpráva #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha v Discordu, na externí webové stránce nebo v Activity: způsoby ověřování nových členů, co každý z nich zjišťuje a jak odhalit duplicitní účty bez IP adresy.",
+    "message": "Captcha v Discordu, na webové stránce nebo v Activity: jak ověřovat nové členy, co každý způsob zjišťuje a jak odhalit duplicitní účty bez IP adresy.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnaj začíná ve ~~20:00~~ **__21:00__**, buďte tam!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ještě není na vašem serveru?"
+  },
+  "inviteCard.text": {
+    "message": "Zdarma a už na více než 400 000 serverech."
+  },
+  "notFound.snake.label": {
+    "message": "Minihra: antispamový had"
+  },
+  "notFound.snake.score": {
+    "message": "Snězený spam: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Tady žádná stránka není, ale spamu k snězení je dost."
+  },
+  "notFound.snake.again": {
+    "message": "Hrát znovu"
+  },
+  "notFound.snake.play": {
+    "message": "Hrát"
+  },
+  "notFound.snake.keys": {
+    "message": "Zatáčejte šipkami na klávesnici"
+  },
+  "notFound.snake.swipe": {
+    "message": "Zatáčejte přejetím prstu"
+  },
+  "notFound.snake.best": {
+    "message": "Rekord: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Zvuk hry"
+  },
+  "learn.group.urgent": {
+    "message": "Máte problém"
+  },
+  "learn.group.urgent.text": {
+    "message": "Napadený účet, raid, spam: co dělat hned a jak předejít tomu, aby se to opakovalo."
+  },
+  "learn.group.protect": {
+    "message": "Chraňte svůj server"
+  },
+  "learn.group.protect.text": {
+    "message": "Nastavení, která stačí udělat jednou a dobře, dřív než je budete potřebovat."
+  },
+  "learn.group.spot": {
+    "message": "Poznejte pasti"
+  },
+  "learn.group.spot.text": {
+    "message": "Podvody, krádeže účtů a mýty: jak vypadají."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Napadený účet na Discordu"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Účet, který píše sám od sebe, změněný e-mail: jak ho získat zpět a co dělat, když je to člen vašeho serveru."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook na Discordu"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Adresa, která umožňuje psát do kanálu bez účtu. Proč uniká a jak zastavit spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Zabezpečení serveru Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Oprávnění, boti, ověřování, logy: deset nastavení k postupnému odškrtání, od nejdůležitějšího po nejpohodlnější."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Oprávnění na Discordu"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administrátor, Spravovat role, Spravovat webhooky: co každé z nich skutečně umožňuje a komu ho dát."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Podvody na Discordu"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Falešné Nitro, kasino, „vyzkoušej mou hru“, falešná podpora: jak vypadají a podle čeho je poznáte."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tři způsoby, jak ověřit člena. Jen jeden prozradí jeho IP adresu webu."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Účet někoho z týmu je napaden: všechny kanály zmizí za méně než minutu."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Děje se to téměř okamžitě a Discord nemá tlačítko zpět: bez [zálohy](#recover) je nutné kanály, role i oprávnění vytvořit ručně znovu."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Obnovení serveru po nuku"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Zničený server nemusí být ztracený. [Záloha RaidProtectu](/docs/features/backup) umí vrátit změny zpět: znovu vytvoří smazané kanály a role i s jejich oprávněními a odstraní to, co útočník přidal."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tři smazané kanály, jedno kliknutí a vrátí se i s oprávněními."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Neměli jste RaidProtect v době útoku? Přidejte ho teď.** Discord uchovává záznam o každé změně včetně jejího autora. RaidProtect ho přečte a najde stav serveru před posledními 2 dny, nebo před posledními 30 dny s [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Nejdřív zastavte útočníka.** Odeberte mu role nebo ho zabanujte a vyhoďte boty, které přidal, jinak může během opravy začít znovu."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Otevřete `/backup`** a poté „Automatická záloha“. Ve výchozím nastavení může obnovovat jen vlastník serveru."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtrujte podle člena**: vše, co tento účet změnil, je předem zaškrtnuté a zbytek serveru se nezmění."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Zkontrolujte náhled** a potvrďte. Do té doby se nic nemění."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Co se nevrátí:** zprávy ve smazaných kanálech a zabanovaní členové, které je třeba odbanovat a znovu pozvat."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Nečekejte příliš dlouho**: čím starší je útok, tím méně lze vrátit. A pokud je dnes vše v pořádku, otevřete jednou `/backup`: automatická záloha se spustí a zůstane k dispozici, i když útočník RaidProtect vyhodí."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Ano, z velké části. Příkazem /backup RaidProtect znovu vytvoří kanály, role a jejich oprávnění, i když ho přidáte až po útoku: vrátí se o 2 dny, s Premium o 30. Smazané zprávy jsou ale ztracené a zabanovaní členové se musí odbanovat."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Oprávnění na Discordu: která jsou nebezpečná?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administrátor, Spravovat role, Spravovat webhooky: co která oprávnění na Discordu skutečně umožňuje, která jsou riziková a komu je dát."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Oprávnění na Discordu"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Riziková oprávnění na Discordu"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Oprávnění je nebezpečné, když stačí jediný napadený účet ke zničení serveru nebo ke klamání všech jeho členů. Nejcitlivější jsou Administrátor, Spravovat server, Spravovat role, Spravovat kanály a Spravovat webhooky."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Co může napadený účet udělat"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Než někomu oprávnění dáte, zeptejte se: co se stane, když bude tento účet zítra [napaden](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Vyberte oprávnění a uvidíte, co umožňuje nesprávné osobě."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Oprávnění od nejrizikovějšího po nejběžnější"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Oprávnění"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Co umožňuje"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Komu ho dát"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administrátor"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Všechno, bez výjimky, včetně soukromých kanálů"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Vlastníkovi a jedné či dvěma osobám"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Spravovat server"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Měnit nastavení serveru a přidávat boty"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Administrátorům"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Spravovat role"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Vytvářet, upravovat a přidělovat role umístěné pod svou"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Administrátorům"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Spravovat kanály"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Vytvářet, upravovat a mazat kanály"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Administrátorům"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Spravovat webhooky"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Vytvářet [webhooky](/learn/discord-webhook), které píšou zvenčí"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Administrátorům"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Zabanovat členy, Vyhodit členy"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Odstraňovat členy ze serveru"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Důvěryhodným moderátorům"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Zmínit @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Poslat oznámení celému serveru"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Týmu, který dělá oznámení"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Spravovat zprávy"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Mazat zprávy ostatních"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderátorům"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Dočasně vyloučit členy"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Zakázat členovi psát, nejvýše na 28 dní"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Všem moderátorům"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Proč je Administrátor výjimečný"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Toto oprávnění dává všechna ostatní a **ignoruje nastavení kanálů**. Role Administrátor vidí vaše soukromé kanály, i když jí k nim přístup odepřete."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Je to také oprávnění, které si z pohodlnosti vyžaduje mnoho botů. Většina ho nepotřebuje: zkuste ho odebrat a nechte jen to, co uvádí jejich dokumentace."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Pro tým [Authentication Manager](/docs/features/authentication-manager) RaidProtectu odstraňuje potřebu mít tuto roli trvale: každý se ověří, když ji potřebuje, a po relaci se role odebere."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Hierarchie rolí"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Pořadí rolí v nastavení serveru určuje, kdo může zasahovat proti komu. Moderátor nebo bot může sankcionovat jen členy, jejichž nejvyšší role je **pod jeho vlastní**. Nemůže také přidělit roli umístěnou výš."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Umístěte RaidProtect na začátek seznamu**, jinak nebude moci sankcionovat část členů."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Dekorativní role umístěte dolů**, bez jakýchkoli oprávnění."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Když se dvě role v kanálu protiřečí, vyhrává povolení.** Chcete-li člena zablokovat, odeberte mu roli, která mu to povoluje."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Pročistěte svá oprávnění"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Začněte u @everyone.** Tato oprávnění mají všichni členové: žádné z nich nesmí sloužit ke správě nebo moderování."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Otevřete každou roli týmu** a odeberte vše, co se nepoužívá každý týden."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Zkontrolujte role botů**, zejména těch s Administrátorem."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Ověřte výsledek** pomocí [auditu](/docs/features/audit) RaidProtectu: upozorní na riziková oprávnění, kanál po kanálu."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Které oprávnění je na Discordu nejnebezpečnější?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administrátor. Dává všechna ostatní oprávnění a ignoruje omezení kanálů. K zničení serveru stačí jediný napadený účet s Administrátorem."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Mám botovi dát Administrátora?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Téměř nikdy. Napadený bot by mohl všechno smazat. Dejte mu jen oprávnění, která vyžadují funkce, jež používáte."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Proč moderátor nemůže sankcionovat člena?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Protože nejvyšší role člena je na stejné úrovni jako role moderátora, nebo výš. Posuňte roli moderátora v seznamu rolí nahoru."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Která oprávnění nechat roli @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Číst a psát ve veřejných kanálech, reagovat, mluvit v hlasových kanálech. Nic, co slouží ke správě, moderování nebo zmínění celého serveru."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Princip nejmenších oprávnění"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Zabezpečení serveru Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Ukradený webhook na Discordu"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Co je nuke na Discordu?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Během několika sekund dorazí vlna účtů. Anti-raid režim zavře pozvánky a příchozí vyhodí."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Vyberte sankci a uvidíte, co člen ještě může dělat."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Podvody na Discordu: jak je poznat a chránit členy"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Falešné Nitro, kasino MrBeast, „vyzkoušej mou hru“, falešná podpora a QR kód: nejčastější podvody na Discordu v obrázcích a jak je odhalit."
+  },
+  "learn.discord-scams.term": {
+    "message": "Podvody na Discordu"
+  },
+  "learn.discord-scams.title": {
+    "message": "Nejčastější podvody na Discordu"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Většina podvodů na Discordu se snaží ukrást váš účet a pak ho použít k oklamání vašich přátel. Často přicházejí z napadeného účtu někoho, koho znáte, s dárkem, naléhavou věcí nebo prosbou o laskavost."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Falešné Nitro zdarma"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Zpráva vám nabízí Nitro s odkazem, který je třeba rychle otevřít. Stránka napodobuje Discord a žádá vás o přihlášení: vaše heslo putuje přímo k podvodníkovi."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Falešný dárek Nitro. Čtěte adresu písmeno po písmenu: právě tam je podvod vidět."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Skutečný dárek se otevře v Discordu a nikdy vás nežádá o nové přihlášení."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kasino a krypto v obrázcích"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Čtyři snímky obrazovky, skoro žádný text: celebrita jako MrBeast údajně rozdává peníze na stránce kasina. Abyste si vybrali „výhru“, musíte nejdřív zaplatit. Žádné peníze neexistují."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Nejrozšířenější podvod současnosti: obrázky, které napadený účet rozesílá do všech kanálů."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Právě proti tomuto podvodu míří [ScamLens](/docs/features/scam-images), ve výchozím nastavení aktivní na serverech s RaidProtectem: [260 000 smazaných obrázků](/blog/scamlens-1-month-recap) jen za první měsíc."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "„Můžeš vyzkoušet mou hru?“"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Kamarád nebo milý neznámý vás požádá o názor na hru, kterou vyvíjí. Soubor obsahuje [token grabber](/learn/token-grabber), který vám ukradne účet, aniž by potřeboval vaše heslo."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Soubor se otevře, nic se neděje a váš účet je už ukradený."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Falešná podpora Discordu a QR kód"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Oznámí vám nahlášení, brzké smazání účtu nebo povinné ověření. Měli byste naskenovat kód, sdělit heslo nebo si promluvit s „agentem“."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Jméno a logo nic nedokazují: může je okopírovat kdokoli."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Velmi rozšířená varianta: „omylem jsem nahlásil tvůj účet, kontaktuj tohoto admina a zruší to“. Žádné nahlášení ani admin neexistuje."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Zásady, které téměř vždy stačí"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Ověřte to jinou cestou.** Kamarád vám posílá neobvyklý odkaz? Zavolejte mu nebo mu napište jinde, než kliknete."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Přečtěte si celou adresu webu**, zejména konec, těsně před prvním „/“."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Mějte se na pozoru před naléhavostí.** Skutečný dárek i skutečná podpora počkají hodinu."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Nikdy nesdělujte** heslo, kód z SMS ani záložní kód."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Už jste klikli? Postupujte podle kroků na naší stránce o [napadeném účtu na Discordu](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Jak chránit svůj server"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtrujte podvodné obrázky** pomocí [ScamLens](/docs/features/scam-images): nic nemusíte nastavovat."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtrujte odkazy** pomocí [Automodu](/docs/features/automod#links) RaidProtectu."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Zavřete soukromé zprávy** mezi členy pomocí [Zámku DM](/docs/features/dm-lock): mnoho podvodů vede právě tudy."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Ověřujte příchozí** pomocí [captchy](/docs/features/captcha), abyste zastavili automatizované účty."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Upozorněte své členy.** Oznámení se dvěma příklady je lepší než dlouhý řád."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Jak poznat, že je dárek Nitro pravý?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Pravý dárek se zobrazí a přijme přímo v Discordu. Pokud vás někdo posílá na stránku, která žádá heslo, QR kód nebo platební kartu, je to podvod."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Proč mi kamarád posílá podvod?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Protože mu byl napaden účet. Podvodník píše všem jeho kontaktům, kteří mu důvěřují. Upozorněte kamaráda jinou cestou než přes Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Naskenoval jsem QR kód na Discordu, co mám dělat?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Okamžitě změňte heslo: odhlásí to všechna zařízení, včetně zařízení podvodníka. Poté zapněte dvoufázové ověření."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Rozdává MrBeast opravdu dárky na Discordu?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ne přes snímky obrazovky od neznámého či kamaráda ani na stránce kasina. Ty obrázky jsou fotomontáže."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Napadený účet na Discordu: co dělat?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Co je token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Podvodné obrázky a ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Nahlásit zprávu nebo účet Discordu"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Ukradený webhook na Discordu nebo spam: co dělat?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook posílá podvody na váš server Discord? Jak ho smazat, najít, kudy unikl, a zabránit tomu, aby se to opakovalo."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook na Discordu"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook na Discordu: jak ho zastavit, když spamuje"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook je webová adresa, která umožňuje psát do kanálu na Discordu bez účtu nebo bota. Kdokoli tuto adresu má, může psát. Pokud spamuje, smažte ho: jeho adresa přestane okamžitě fungovat."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "K čemu webhook slouží?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Propojuje externí službu s kanálem: nové video, aktualizace, prodej v obchodě. Služba pošle zprávu na adresu webhooku a Discord ji zobrazí pod jménem a s obrázkem, které zvolíte."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Tato adresa je heslo.** Discord nekontroluje, kdo ji používá. Na druhou stranu umožňuje jen psát: nedává přístup ani k vašim členům, ani k ostatním zprávám."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Zastavení webhooku, který spamuje"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Otevřete nastavení serveru**, pak „Integrace“ a „Webhooky“."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Najděte ten, který píše.** Nevěřte jménu zobrazenému u zpráv: lze ho měnit při každém odeslání. Spolehněte se na kanál."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Smažte ho.** Změna jména nebo kanálu nepomůže, adresa by zůstala platná."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Smažte zprávy** a upozorněte členy, ať neklikají."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Po smazání webhooku je ukradená adresa k ničemu."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Ban nefunguje**, protože za webhookem žádný účet není. Nepomůže ani AutoMod od Discordu: nekontroluje ani boty, ani webhooky."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Kudy unikl?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adresa byla sdílena**: snímek obrazovky, zpráva, projekt zveřejněný na GitHubu."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Propojená služba byla napadena**, nebo byla vidět její konfigurace."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Účet někoho z týmu je napaden** a webhook sám vytvořil. To je nejzávažnější případ: zkontrolujte, [co dalšího změnil](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Kdo webhook vytvořil, zjistíte v logách serveru: v těch vašich v Discordu nebo v [logách RaidProtectu](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Jak zabránit opakování"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Oprávnění „Spravovat webhooky“ vyhraďte administrátorům**: umožňuje vidět adresy i je vytvářet. Je to jedno z [rizikových oprávnění](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Vytvořte jeden webhook na službu**, s jasným jménem. Při úniku smažete jen jeden."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Smažte ty, které se už nepoužívají.** [Audit](/docs/features/audit) RaidProtectu upozorní na staré webhooky."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Adresu webhooku nikdy nezveřejňujte**, ani v soukromém kanálu."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Dá se zjistit, kdo webhook používá?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ne. Discord nezobrazuje, kdo zprávu posílá. Logy serveru ukazují jen to, kdo webhook vytvořil, upravil nebo smazal."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Může ukradený webhook napadnout můj server?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ne, umožňuje jen psát do svého kanálu. Nebezpečné jsou podvodné odkazy, které rozesílá, protože členové věří, že čtou oficiální oznámení."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Může webhook zmínit @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Ano, právě proto je ukradený webhook tak nepříjemný. Smažte ho jako první, než začnete mazat zprávy."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Jak změnit adresu webhooku?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Vytvořte nový, vložte jeho novou adresu do propojené služby a starý smažte."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Riziková oprávnění na Discordu"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Napadený účet na Discordu: co dělat?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Co je spam na Discordu?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Zabezpečení serveru Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Napadený účet na Discordu: jak ho získat zpět?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Je váš účet na Discordu napaden nebo píše zprávy sám? Jak ho získat zpět, i když byl změněn e-mail, a ochránit své servery."
+  },
+  "learn.hacked-account.term": {
+    "message": "Napadený účet na Discordu"
+  },
+  "learn.hacked-account.title": {
+    "message": "Napadený účet na Discordu: co dělat?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Pokud máte ke svému účtu ještě přístup, změňte heslo z bezpečného zařízení: odhlásí to i útočníka. Pokud byl změněn váš e-mail, otevřete zprávu od Discordu doručenou na vaši starou adresu: její odkaz změnu na 48 hodin zruší."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Jak poznat, že je váš účet napaden"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Nejčastěji si toho všimnou dřív ostatní než vy. Spolehlivé příznaky:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Zprávy, které jste nenapsali**, často obrázky kasina nebo kryptoměn rozeslané všude během několika sekund."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**E-mail od Discordu** oznamující změnu adresy nebo hesla, o kterou jste nežádali."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Neznámé zařízení** v seznamu vašich přihlášení."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Servery, které neznáte**, nebo ban, kterému nerozumíte."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "K účtu ještě máte přístup"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Postupujte v tomto pořadí, pokud možno z jiného zařízení, než jaké jste používali: pokud na něm stále běží škodlivý program, ukradl by i vaše nové přístupy."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Změňte heslo.** Všechna probíhající přihlášení se přeruší, i útočníkovo, a ukradený [token](/learn/token-grabber) přestane fungovat."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Zkontrolujte svá zařízení.** V nastavení Discordu stránka „Zařízení“ vypisuje přihlášení k vašemu účtu. Odhlaste vše, co nepoznáváte."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Zapněte dvoufázové ověření** a záložní kódy uložte jinde než na Discordu."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Odeberte neznámé aplikace** na stránce „Autorizované aplikace“ v nastavení."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Změňte také heslo ke své e-mailové schránce**, zejména pokud bylo stejné."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Vyčistěte napadený počítač**: smažte podezřelý soubor a spusťte antivirovou kontrolu."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Stránka „Zařízení“ ukazuje, kdo je k vašemu účtu přihlášen. Neznámé zařízení je útočník."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Útočník změnil váš e-mail nebo heslo"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Ve své **staré e-mailové schránce** hledejte zprávu, kterou Discord posílá při každé změně adresy, včetně nevyžádané pošty. Obsahuje odkaz, který změnu zruší a vrátí vám účet."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Tento odkaz funguje jen 48 hodin** a Discord vám ho nemůže poslat znovu. Pokud vypršel, podejte žádost na [dis.gd/hackedaccount](https://dis.gd/hackedaccount), stránce Discordu pro napadené účty."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord vám nikdy neodpoví v soukromé zprávě v aplikaci. Kdo vám nabízí, že „získá váš účet zpět“ za peníze nebo kód, je další podvodník."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Člen vašeho serveru je napaden"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Dotyčný za to nemůže, ale jeho účet je nebezpečný, dokud ho nezíská zpět. Cíl: zastavit škody a nepotrestat ho."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Přerušte přístup pomocí [jailu](/docs/features/moderation#jail).** Účet už nevidí vaše kanály a nemůže do nich nic psát. Dotyčný zůstane na serveru a po získání účtu zpět dostane přístup zpátky příkazem `/unjail`. Je nutné mít nastavenou [roli Jail](/docs/features/sanctions#jail). **Už spamoval všude?** Zvolte raději [softban](/docs/features/moderation#softban): jeho poslední zprávy zmizí a dotyčný se vrátí s pozvánkou."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Pokud patří do týmu, nejdřív mu odeberte role.** Účet s oprávněními může během několika sekund [nukovat server](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Zjistěte, co změnil**, v [logách](/docs/features/logs): kanály, role, přidané boty a [webhooky](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Upozorněte dotyčného** jinou cestou než přes Discord a pošlete mu tuto stránku."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens rozpozná podvodný obrázek, smaže ho a sankcionuje napadený účet dřív, než členové kliknou."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect to z velké části zvládne: [ScamLens](/docs/features/scam-images) maže podvodné obrázky, [anti-spam](/docs/features/anti-spam) zastavuje zprávy posílané v dávkách a [záloha](/docs/features/backup#undo-member) umožňuje vrátit vše, co napadený člen změnil."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Jak zabránit opakování"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Neotevírejte soubory přijaté v soukromé zprávě**, ani od kamaráda: možná je napaden jeho účet."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Neskenujte QR kódy**, které vám někdo pošle: ten od Discordu slouží k přihlášení zařízení k vašemu účtu."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Používejte různá hesla** pro Discord a pro e-mailovou schránku."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Naučte se poznat** [nejčastější podvody](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Jak mi mohl být účet napaden navzdory dvoufázovému ověření?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Dvoufázové ověření chrání přihlášení. Škodlivý program ale ukradne token už přihlášeného účtu a naskenovaný QR kód potvrdí přihlášení za vás. V obou případech se od útočníka žádný kód nevyžaduje."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Proč můj účet na Discordu píše zprávy sám?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Protože ho používá někdo jiný, obvykle skriptem, který rozesílá podvod do všech vašich serverů. Okamžitě změňte heslo: přeruší to jeho přístup."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Kolik času mám na zrušení změny e-mailu?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 hodin. Odkaz najdete ve zprávě, kterou Discord posílá na vaši starou adresu v okamžiku změny."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Mám zabanovat člena s napadeným účtem?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ne, lepší je jail: účet už nemůže nic psát a dotyčnému vrátíte přístup, jakmile účet získá zpět. Pokud už spamoval ve více kanálech, softban smaže i jeho poslední zprávy a umožní mu vrátit se."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Nejčastější podvody na Discordu"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Co je token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Zabezpečení serveru Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Sankce na Discordu vysvětleny"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Automatizovaný účet píše do kanálu-pasti: okamžitě je sankcionován."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Falešný rozhovor poznáte na první pohled: všechno napsal tentýž bot."
+  },
+  "learn.hub.search": {
+    "message": "Hledat článek"
+  },
+  "learn.hub.search.none": {
+    "message": "Žádný článek neodpovídá."
+  },
+  "learn.hub.search.site": {
+    "message": "Hledat „{query}“ na celém webu"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Stejná role Moderátor, nejdřív s Administrátorem, pak jen s tím, co potřebuje."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Zabezpečení serveru Discord: checklist o 10 bodech"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Oprávnění, úroveň ověření, boti, captcha, logy, záloha: 10 nastavení k zabezpečení vašeho serveru Discord, k postupnému odškrtání."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Zabezpečení serveru Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Zabezpečení serveru Discord v 10 bodech"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Zabezpečení serveru Discord začněte u účtů týmu: dvoufázové ověření a oprávnění Administrátor omezené na minimum lidí. Poté nastavte vstup na server a připravte si, čím případný problém napravíte."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Checklist"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Odškrtávejte průběžně: váš postup se ukládá na tomto zařízení."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "První tři body chrání před nejhoršími škodami. Pokud máte jen deset minut, začněte jimi."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Zapnout dvoufázové ověření na svém účtu"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Server vlastní váš účet. Pokud je [napaden](/learn/hacked-account), zbytek už nic nechrání."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Vyžadovat ho po celém týmu"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Vlastník serveru může dvoufázové ověření nařídit všem, kdo moderují."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Omezit Administrátora na minimum lidí"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Stačí dva nebo tři účty. Ostatní dostanou [jen to, co potřebují](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Odebrat citlivá oprávnění roli @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Zmínit všechny, spravovat zprávy, vytvářet webhooky: [seznam rizikových oprávnění](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Pročistit boty"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Odeberte ty, které se už nepoužívají, a Administrátora těm, kteří ho nepotřebují."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Zvolit úroveň ověření Střední nebo vyšší"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Vyřadí účty vytvořené před pár minutami, aniž by obtěžovalo ostatní."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Ověřovat nové členy"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) zastaví automatizované účty dřív, než uvidí vaše kanály."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrovat spam a podvody"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) a [ScamLens](/docs/features/scam-images) fungují, i když není nikdo přihlášen."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Zapnout logy"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Bez [logů](/docs/features/logs) nezjistíte, kdo smazal kanál nebo změnil roli."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Mít zálohu"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Se [zálohou](/docs/features/backup) se smazaný kanál nebo role obnoví několika kliknutími."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Jakou úroveň ověření zvolit?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Toto nastavení Discordu určuje, kdo může psát hned po příchodu. Najdete ho v nastavení serveru mezi ostatními bezpečnostními nastaveními."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Úroveň"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Co je třeba k psaní"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Žádná"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Nic"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Nízká"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Ověřená e-mailová adresa"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Střední"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Navíc účet starší než 5 minut"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Vysoká"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Navíc členství na serveru déle než 10 minut"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Nejvyšší"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Ověřené telefonní číslo"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Střední vyhovuje většině serverů.** Během [raidu](/learn/discord-raid) přejděte na Vysokou. Nejvyšší úroveň vyřadí i skutečné členy, kteří nechtějí uvést své číslo."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Ověřte server jedním příkazem"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Bezpečnostní audit](/docs/features/audit) RaidProtectu zkontroluje velkou část tohoto seznamu za vás. Napište `/audit`: dostanete skóre ze 100, seznam slabin a tlačítko, které většinu z nich opraví."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Audit projde váš server a nabídne opravu většiny slabin jedním kliknutím."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Co dělat při útoku?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Najednou dorazí desítky účtů:** je to [raid](/learn/discord-raid). Zavřete pozvánky, anti-raid režim RaidProtectu to udělá sám."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Mizí kanály:** je to [nuke](/learn/discord-nuke). Okamžitě odeberte role zodpovědnému účtu a pak [obnovte server](/learn/discord-nuke#recover): jde to, i když RaidProtect přidáte až po útoku."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Člen všude posílá podvody:** jeho účet je [napaden](/learn/hacked-account). Jail ho zastaví bez trestu a softban smaže i jeho poslední zprávy."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Čím začít se zabezpečením serveru Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Účty týmu. Zapněte dvoufázové ověření a pak odeberte oprávnění Administrátor všem, kdo se bez něj obejdou. Většina zničených serverů padla kvůli účtu s příliš mnoha právy."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Potřebuje malý server zabezpečení?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Ano, ale ne tolik. Napadené účty rozesílají podvody všude, bez ohledu na velikost serveru. Pro server mezi přáteli stačí prvních pět bodů checklistu."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Potřebuji bota k zabezpečení serveru Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Oprávnění, dvoufázové ověření a úroveň ověření se nastavují přímo v Discordu. Bot přidá to, co Discord neumí: captchu, rozpoznávání podvodných obrázků, podrobné logy a zálohu."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Jak často tato nastavení kontrolovat?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Při každé změně v týmu nebo přidání bota, jinak každé dva až tři měsíce. Zapomenutá role je jednou z nejčastějších slabin."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Riziková oprávnění na Discordu"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Princip nejmenších oprávnění"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Bezpečnostní audit"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Napadený účet na Discordu: co dělat?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Oficiální bot má odznak. Self-bot vypadá jako obyčejný člen, dokud nezačne spamovat."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Bez oprávnění je odpověď externí aplikace vidět jen tomu, kdo ji použil."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Účet dokola posílá tutéž zprávu. Anti-spam všechno smaže a autora sankcionuje."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klasický scénář: soubor k vyzkoušení a váš účet už vám nepatří."
+  },
+  "learn.toc.title": {
+    "message": "Na této stránce",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "oznámení"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "obecné"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "pomoc"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "média"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-znicen"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administrátor"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Spravovat role"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Spravovat kanály"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Spravovat webhooky"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Zabanovat členy"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Logy serveru"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "smazal #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Otevřete soubor. Zdá se, že se nic neděje."
+  },
+  "learn.visual.token.2": {
+    "message": "Zkopíruje váš token uložený v počítači."
+  },
+  "learn.visual.token.3": {
+    "message": "Útočník používá váš účet bez hesla."
+  },
+  "learn.visual.token.msg": {
+    "message": "čau! dodělal jsem hru, můžeš ji vyzkoušet a říct mi, co si myslíš? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Pojď na tenhle server, Nitro zdarma!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Odznak „APP“ vedle jména"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Přidal ho admin serveru"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Oprávnění zvolená vámi"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Používat externí aplikace"
+  },
+  "learn.visual.apps.role": {
+    "message": "Role @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Pojď na tenhle server, Nitro zdarma!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Zprávu vidí celý kanál."
+  },
+  "learn.visual.apps.private": {
+    "message": "Zprávu vidí jen ten, kdo příkaz spustil."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Oznámení"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Nové video je venku!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro zdarma pro prvních 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook kanálu #oznameni"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Smazán: jeho adresa už nefunguje, nikomu."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Smazat"
+  },
+  "learn.visual.fake.1": {
+    "message": "čau všichni"
+  },
+  "learn.visual.fake.2": {
+    "message": "někdo na hraní dneska večer?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha to je pravda"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot pro atmosféru"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 zprávy, 1 autor, a ten je bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Ve zprávě"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Člen opíše kód nebo klikne na tlačítko."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Na externím webu"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Tlačítko otevře stránku v prohlížeči."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "V Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Zkouška se otevře přímo v Discordu, jako hra."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Web vidí jeho IP adresu"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Jeho IP adresa zůstává skrytá"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Zůstává na serveru"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Čte kanály"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Píše do kanálů"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Zachovají se jeho poslední zprávy"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Může se vrátit s pozvánkou"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Varování"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Pro něj se nic nemění, ale záznam zůstane v jeho historii."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Nejvýše 28 dní. Nemůže ani reagovat, ani mluvit v hlasovém kanálu."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Role mu odebere právo psát, na jak dlouho chcete."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Vidí už jen informační kanál. Užitečné pro napadený účet: přístup se mu pak vrátí."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Kick"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Odejde, ale jeho zprávy zůstanou."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Odejde a jeho poslední zprávy zmizí. Lepší, pokud napadený účet už všude spamoval."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Ban"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Nevrátí se, dokud ban platí. Tady byly smazány i jeho poslední zprávy."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administrátor"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Dočasně vyloučit členy"
+  },
+  "learn.visual.role.messages": {
+    "message": "Spravovat zprávy"
+  },
+  "learn.visual.role.kick": {
+    "message": "Vyhodit členy"
+  },
+  "learn.visual.role.title": {
+    "message": "Role Moderátor"
+  },
+  "learn.visual.role.before": {
+    "message": "Napadený účet: může smazat všechny kanály i všechny role."
+  },
+  "learn.visual.role.after": {
+    "message": "Napadený účet: kanály a role má mimo dosah."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Dělat cokoli kdekoli, i v kanálech, které jsou mu zavřené. Žádné nastavení kanálu ho nezastaví."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Přidělit komplicovi role umístěné pod svou, nebo je odebrat vašemu týmu."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Smazat kanály i jejich zprávy a pak vytvořit další pro spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Vytvořit webhook a psát zvenčí, i po ztrátě své role."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Zabanovat všechny členy pod svou rolí, i s jejich posledními zprávami."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Zmínit @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Poslat podvodný odkaz s oznámením celému serveru."
+  },
+  "learn.visual.perm.title": {
+    "message": "Napadený účet může:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Zařízení"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Francie · toto zařízení"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Neznámé město · před 4 minutami"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Odhlásit všechna zařízení"
+  },
+  "learn.visual.devices.done": {
+    "message": "Neznámý je odhlášen. Teď změňte heslo."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Dárek! 1 rok Nitro zdarma, platí ještě 10 minut 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adresa napodobuje Discord, s „l“ místo „i“."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Odpočet vás nutí kliknout bez přemýšlení."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Kamarád, který takhle nikdy nepíše: jeho účet je nejspíš napaden."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Všechno je v obrázcích, aby unikly textovým filtrům."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Celebrita „rozdává“ peníze na stránce kasina nebo kryptoměn."
+  },
+  "learn.visual.scam.game": {
+    "message": "čau, můžeš vyzkoušet mou hru? potřebuju zpětnou vazbu, než ji vydám"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Program ke spuštění, poslaný v soukromé zprávě."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Žádná stránka na Steamu nebo itch.io, jen soubor nebo neznámý web."
+  },
+  "learn.visual.scam.support": {
+    "message": "Váš účet byl nahlášen a za 24 h bude smazán. Naskenujte tento kód a prokažte svou identitu."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Tým Discordu po vás nikdy nechce heslo, ani e-mailem, ani v soukromé zprávě."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Tento QR kód připojí podvodníka k vašemu účtu."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Každý se může jmenovat „Discord Support“."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} bodů z {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "vím, kde bydlíš, zveřejním tvou adresu"
+  },
+  "learn.visual.report.title": {
+    "message": "Nahlásit zprávu"
+  },
+  "learn.visual.report.text": {
+    "message": "Vyberte přestupek, upřesněte ho a odešlete."
+  },
+  "learn.visual.report.reply": {
+    "message": "Odpovědět"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopírovat odkaz na zprávu"
+  },
+  "inviteCard.cta": {
+    "message": "Přidat bota"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Jazyk bota"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Aktuální jazyk: **Podle jazyka Discordu**. Platí pro odpovědi určené vám na všech serverech i na dashboardu."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Vyberte jazyk bota"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Podle jazyka Discordu"
   }
 }

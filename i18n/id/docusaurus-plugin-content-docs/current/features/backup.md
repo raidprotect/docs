@@ -9,7 +9,7 @@ keywords: ["backup", "cadangan server", "pulihkan server", "balikin channel yang
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, akun staf yang diretas, atau salah klik? Dengan cadangan RaidProtect, kamu mengembalikan server Discord seperti semula, tanpa mengulang semuanya dengan tangan.
+Raid, [akun staf yang diretas](/learn/hacked-account), atau salah klik? Dengan cadangan RaidProtect, kamu mengembalikan server Discord seperti semula, tanpa mengulang semuanya dengan tangan.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Raid, akun staf yang diretas, atau salah klik? Dengan cadangan RaidProtect, kamu
 
 | Situasimu | Yang perlu dilakukan |
 | --- | --- |
-| Seorang anggota merusak semuanya, atau sebuah kanal terhapus karena salah | [Urungkan perubahan](#undo): hanya perubahan yang kamu pilih yang dibatalkan. |
+| Seorang anggota [merusak semuanya](/learn/discord-nuke), atau sebuah kanal terhapus karena salah | [Urungkan perubahan](#undo): hanya perubahan yang kamu pilih yang dibatalkan. |
 | Seluruh server terdampak | [Pulihkan cadangan](#restore): server kembali ke keadaan pada hari tertentu. |
 | Kamu akan membuat perubahan besar | [Buat cadangan](#create) sebelum mulai. |
 
@@ -118,7 +118,7 @@ Satu kali pengurungan membatalkan **paling banyak 500 perubahan**. Jika lebih, j
 | Bot, undangan, utas, dan aturan AutoMod yang ditambahkan | |
 
 :::warning
-Kanal yang dibuat ulang kembali **tanpa pesannya**. Webhook yang dibuat ulang berganti alamat: ganti yang lama di mana pun kamu memakainya.
+Kanal yang dibuat ulang kembali **tanpa pesannya**. [Webhook](/learn/discord-webhook) yang dibuat ulang berganti alamat: ganti yang lama di mana pun kamu memakainya.
 :::
 
 <details>

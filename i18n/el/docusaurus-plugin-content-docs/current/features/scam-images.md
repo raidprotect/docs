@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Σε τι χρησιμεύει:** αφαιρεί τις εικόνες απάτης (κρυπτονομίσματα, ψεύτικα giveaways, ψεύτικες προσφορές καζίνο) πριν παγιδευτεί κάποιο μέλος.
+- <BotIcon name="ScamLens" />**Σε τι χρησιμεύει:** αφαιρεί τις εικόνες [απάτης](/learn/discord-scams) (κρυπτονομίσματα, ψεύτικα giveaways, ψεύτικες προσφορές καζίνο) πριν παγιδευτεί κάποιο μέλος.
 - <BotIcon name="Time" />**Από προεπιλογή:** ενεργό μόλις το RaidProtect φτάσει στον διακομιστή σας, χωρίς καμία ρύθμιση.
 - <BotIcon name="Settings" />**Πού ρυθμίζεται:** <SettingsPath to={['Προστασία', 'Automod', 'Εικόνες']} />
 

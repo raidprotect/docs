@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Installer RaidProtect på en Discord-server","description":"Installer og indstil beskyttelsesbotten RaidProtect med kommandoerne /setup og /settings.","step":[{"@type":"HowToStep","position":1,"name":"Kør /setup","text":"Skriv /setup i en kanal, hvor botten er aktiv, for at åbne installationsguiden."},{"@type":"HowToStep","position":2,"name":"Vælg beskyttelser","text":"Gå gennem sektionerne Generelt, Ankomster, Beskyttelse og Moderering. De beskyttelser, der anbefales til din server, er allerede afkrydset: justér dem."},{"@type":"HowToStep","position":3,"name":"Bekræft oversigten","text":"Botten viser en oversigt over, hvad den vil oprette, ændre og indstille. Klik på »Installér« for at anvende den."},{"@type":"HowToStep","position":4,"name":"Justér med /settings","text":"Brug /settings når som helst: betjeningspanelet samler indstillingerne i fem faner: Generelt, Ankomster, Beskyttelse, Moderering og Værktøjer."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Har du lige tilføjet RaidProtect til din Discord-server? To kommandoer er nok til at indstille den: [`/setup`](#install) installerer de anbefalede beskyttelser på én gang, og med [`/settings`](#settings) kan du bagefter justere alt, når du vil. Er botten ikke på din server endnu? [Inviter den](https://raidprotect.bot/invite) først.
+Har du lige tilføjet RaidProtect til din Discord-server? To kommandoer er nok til at indstille den: [`/setup`](#install) installerer de anbefalede beskyttelser på én gang, og med [`/settings`](#settings) kan du bagefter justere alt, når du vil.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Sådan kommer du i gang {#etapes}
 
@@ -68,7 +70,7 @@ Guiden afkrydser allerede de beskyttelser, der anbefales til din server, ud fra 
 Ud over de valgte beskyttelser gør installationen følgende:
 
 - **opretter kanalen `#raidprotect-logs`**, hvis den ikke findes, synlig for administratorerne og den person, der har tilføjet botten;
-- **fjerner farlige tilladelser fra `@everyone`**: Administrator, Bandlys medlemmer, Smid medlemmer ud, Administrer server, kanaler, roller, beskeder, webhooks og tråde, Omtal `@everyone`, Sæt medlemmer på timeout.
+- **fjerner [farlige tilladelser](/learn/discord-permissions) fra `@everyone`**: Administrator, Bandlys medlemmer, Smid medlemmer ud, Administrer server, kanaler, roller, beskeder, webhooks og tråde, Omtal `@everyone`, Sæt medlemmer på timeout.
 
 Til sidst viser et overblik over [sikkerhedsauditten](./features/audit.md), hvad der stadig kan forbedres. Genveje lader dig teste captchaen, tilpasse velkomstbeskeden eller åbne alle indstillinger.
 
@@ -166,7 +168,7 @@ Guiden `/setup` dækker allerede det vigtigste. For at komme videre, eller for a
 | [Raids](/learn/discord-raid): bølger af konti, der dukker op på én gang | [Auto RaidMode](./features/raid-mode.md) blokerer eller filtrerer ankomster, mens angrebet varer. Med [DISCON](./features/discon.md) kan du stramme hele serveren til med ét klik. |
 | [Spam](/learn/spam-discord), reklamer, svindellinks | [Anti-spam](./features/anti-spam.mdx) sanktionerer automatisk. [HoneyPot](./features/honeypot.md) fanger spamkonti i en fælde. |
 | [Bots](/learn/self-bot), der tilmelder sig i massevis | [Captchaen](./features/captcha.md) får hver ny ankomst til at bevise, at vedkommende er et menneske. [Minimumsalderen for konti](./features/onboarding.md#minage) holder konti oprettet i går ude. |
-| Billedsvindel (falske giveaways, phishing) | [Billedfilteret](./features/scam-images.md) opdager og sletter dem. |
+| Billedsvindel ([falske giveaways, phishing](/learn/discord-scams)) | [Billedfilteret](./features/scam-images.md) opdager og sletter dem. |
 | Risiko for et [nuke](/learn/discord-nuke) eller hackede staff-konti | Anvend [mindste privilegium](/learn/least-privilege), og brug [Authentication Manager](./features/authentication-manager.mdx). |
 | Et fællesskab, der kan hjælpe dig med at moderere | Aktivér [anmeldelser](./features/reports.md). |
 

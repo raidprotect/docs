@@ -47,7 +47,7 @@ import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 |---|---|---|
 | **伺服器設定** | 驗證等級、不當內容過濾器、管理員的雙重驗證（2FA）、預設通知設定、突襲警報 | DM Lock（公開伺服器）、機器人數量 |
 | **角色** | `@everyone` 的權限、可自行取得的身分組、透過邀請連結授予的身分組、管理員身分組 | 擁有管理員權限的機器人 |
-| **頻道** | `@everyone` 的頻道權限、冗餘的頻道權限 | 團隊身分組的發言權限、舊的 Webhook |
+| **頻道** | `@everyone` 的頻道權限、冗餘的頻道權限 | 團隊身分組的發言權限、舊的 [Webhook](/learn/discord-webhook) |
 
 關於這些檢查的一些補充說明：
 
@@ -108,7 +108,7 @@ import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
 ### 如何提升 Discord 伺服器的安全性？
 
-先從稽核檢查的項目著手：驗證等級設為「**中**」或更高、對所有成員啟用不當內容過濾器、要求管理員啟用雙重驗證，並且不讓 `@everyone` 擁有敏感權限。接著用 [Authentication Manager](./authentication-manager.mdx) 保護您的管理員身分組。
+先從[基本設定](/learn/secure-discord-server)著手，稽核會檢查其中一部分：驗證等級設為「**中**」或更高、對所有成員啟用不當內容過濾器、要求管理員啟用雙重驗證，並且不讓 `@everyone` 擁有敏感權限。接著用 [Authentication Manager](./authentication-manager.mdx) 保護您的管理員身分組。
 
 ### Discord 上應該移除 `@everyone` 的哪些權限？
 

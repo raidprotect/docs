@@ -8,7 +8,7 @@ keywords: ["髒話", "罵人", "禁用詞", "過濾器", "封鎖關鍵字", "阻
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-詐騙連結、辱罵或其他伺服器的邀請，隨時都可能被貼出，即使沒有管理人員在線也一樣。RaidProtect 的 **Automod** 會自動移除這些內容，同時使用自己的過濾器與 **Discord 的 AutoMod**，並整合在同一個畫面中。每個過濾器都有各自針對訊息作者的處罰。
+[詐騙](/learn/discord-scams)連結、辱罵或其他伺服器的邀請，隨時都可能被貼出，即使沒有管理人員在線也一樣。RaidProtect 的 **Automod** 會自動移除這些內容，同時使用自己的過濾器與 **Discord 的 AutoMod**，並整合在同一個畫面中。每個過濾器都有各自針對訊息作者的處罰。
 
 <InBrief>
 

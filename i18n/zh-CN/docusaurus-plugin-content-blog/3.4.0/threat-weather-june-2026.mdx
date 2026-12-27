@@ -5,13 +5,15 @@ tags: [threats]
 authors: [zallom]
 slug: threat-weather-june-2026
 date: 2026-07-01
+last_update:
+  date: 2026-07-04
 image: ./assets/rp-scamlens-4-month-recap.webp
 ---
 
 import Timestamp from '@site/src/components/Timestamp';
 import Head from '@docusaurus/Head';
 
-受 RaidProtect 保护的 **375,000 个 Discord 服务器**的 2026 年 6 月总结（2026 年 6 月 1 日至 7 月 1 日）：ScamLens **删除了 400 万张诈骗图片**，并识别出 **160,000 个被盗 Discord 账户**。这些诈骗**盗用了名人的形象**，例如 MrBeast、Elon Musk 或 Andrew Tate，而他们显然与这些消息毫无关系。本月新内容：ScamLens **现在在检测到第一张图片时就会处罚**，而不是先清理整波攻击再处罚，从而切断被盗账户的访问，不给它发布更多图片的时间。
+受 RaidProtect 保护的 **375,000 个 Discord 服务器**的 2026 年 6 月总结（2026 年 6 月 1 日至 7 月 1 日）：ScamLens **删除了 400 万张诈骗图片**，并识别出 **160,000 个[被盗 Discord 账户](/learn/hacked-account)**。这些诈骗**盗用了名人的形象**，例如 MrBeast、Elon Musk 或 Andrew Tate，而他们显然与这些消息毫无关系。本月新内容：ScamLens **现在在检测到第一张图片时就会处罚**，而不是先清理整波攻击再处罚，从而切断被盗账户的访问，不给它发布更多图片的时间。
 
 ![RaidProtect：2026 年 6 月威胁气象](./assets/rp-scamlens-4-month-recap.webp)
 
@@ -19,7 +21,7 @@ import Head from '@docusaurus/Head';
 
 ## 🛰️ 回顾：ScamLens，RaidProtect 的图片反诈骗模块 {#what-is-scamlens}
 
-写给初次了解 RaidProtect 的服务器：ScamLens 是专门处理**诈骗图片**的模块。图片一经发布，它就会将其与目录进行比对，并自动删除欺诈图片：**加密货币诈骗**、**冒充名人的虚假抽奖**（MrBeast、Elon Musk、Andrew Tate、Kick、Stake……）、**虚假的网络赌场推广**。您无需进行任何设置或维护：只要[添加 RaidProtect](https://raidprotect.bot/zh-CN/invite)，ScamLens 就会**默认**运行。
+写给初次了解 RaidProtect 的服务器：ScamLens 是专门处理**[诈骗](/learn/discord-scams)图片**的模块。图片一经发布，它就会将其与目录进行比对，并自动删除欺诈图片：**加密货币诈骗**、**冒充名人的虚假抽奖**（MrBeast、Elon Musk、Andrew Tate、Kick、Stake……）、**虚假的网络赌场推广**。您无需进行任何设置或维护：只要[添加 RaidProtect](https://raidprotect.bot/zh-CN/invite)，ScamLens 就会**默认**运行。
 <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
   <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
   <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />

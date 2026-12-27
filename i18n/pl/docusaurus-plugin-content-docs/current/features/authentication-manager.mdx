@@ -30,7 +30,7 @@ Jeśli konto Discorda administratora zostanie przejęte, włamywacz dostaje wszy
 Authentication Manager opiera się na **rolach chronionych** i **sesjach tymczasowych**. Gdy administrator chroni rolę:
 
 1. Rola Discorda nie jest już nadawana na stałe: aby ją otrzymać, trzeba się uwierzytelnić.
-2. Każdy uprawniony członek raz tworzy swój **profil uwierzytelniania** komendą `/auth-profile`. Bez profilu nie może się uwierzytelnić.
+2. Każdy uprawniony członek raz tworzy swój **profil uwierzytelniania** komendą `/me`. Bez profilu nie może się uwierzytelnić.
 3. Gdy potrzebuje roli, uwierzytelnia się komendą `/auth` albo przyciskiem „**Weź rolę**” w [panelu staffu](./display.mdx#staff).
 4. Zaczyna się **sesja tymczasowa**, na czas ustawiony dla roli.
 5. Gdy sesja wygasa, automatycznie odbieramy rolę.
@@ -88,11 +88,11 @@ Gdy używasz passkey, w przeglądarce otwiera się zewnętrzny link, w języku
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil uwierzytelniania (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil uwierzytelniania (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Ta komenda zarządza Twoim osobistym profilem uwierzytelniania. Działa na każdym serwerze i w wiadomościach prywatnych, a Twój profil jest wszędzie taki sam.
+Ta komenda, która przed wersją 4.0.0 nazywała się `/auth-profile`, zarządza Twoim osobistym profilem uwierzytelniania. Działa na każdym serwerze i w wiadomościach prywatnych, a Twój profil jest wszędzie taki sam.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Twoje aktywne sesje wraz z terminem wygaśnięcia są wyświetlane w panelu ko
 ### Dziennik audytu {#profile-audit}
 
 Twój profil pokazuje 3 ostatnie akcje wykonane na Twoim koncie. Przycisk „**Pokaż wszystkie logi**” otwiera pełny dziennik z podziałem na strony, wraz z serwerem, którego dotyczą.
+
+### Język bota {#profile-language}
+
+Menu „**Wybierz język bota**” decyduje, w jakim języku RaidProtect Ci odpowiada, na wszystkich serwerach. Szczegóły są na stronie [Język](../language.md#me).
 
 ### Reset konta {#reset}
 
@@ -202,7 +206,7 @@ Kliknij „**Edytuj**” obok „**Konfiguracja serwera**”, aby otworzyć okno
 - **Domyślny czas sesji**: czas proponowany dla nowych ról, w formacie `30m`, `2h` lub `1d`. Do 8 godzin w wersji darmowej, 24 godziny na serwerze <PremiumTag />. Domyślnie: 10 minut.
 - **Domyślny minimalny stopień**: stopień proponowany dla nowych ról. Domyślnie: A.
 - **Minimalny stopień zarządców**: stopień, który zarządca musi osiągnąć, aby otworzyć panel. Domyślnie: A.
-- **URL webhooka (puste = usuń)**: webhook Discorda, który odbiera logi AM (opcjonalnie). Akceptowane są tylko adresy URL webhooków Discorda.
+- **URL webhooka (puste = usuń)**: [webhook Discorda](/learn/discord-webhook), który odbiera logi AM (opcjonalnie). Akceptowane są tylko adresy URL webhooków Discorda.
 
 Zarządcy nie mogą zmieniać tych ustawień.
 
@@ -222,7 +226,7 @@ Zakładka Role wyświetla Twoje chronione role wraz z ich stopniem, czasem sesji
 6. Wybierz **strategię** (zobacz poniżej).
 7. Wykrywamy członków, którzy mają już tę rolę: popraw wybór, a potem kliknij „**Wyślij zaproszenia**” (lub „**Pomiń**”).
 
-Każdy wybrany członek zostaje powiązany z rolą ze statusem **Aktywny**, jeśli jego stopień wystarcza, a w przeciwnym razie **Zaproszony**: dostaje wtedy wiadomość prywatną z prośbą o skonfigurowanie `/auth-profile`.
+Każdy wybrany członek zostaje powiązany z rolą ze statusem **Aktywny**, jeśli jego stopień wystarcza, a w przeciwnym razie **Zaproszony**: dostaje wtedy wiadomość prywatną z prośbą o skonfigurowanie `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Dodaj je do Authentication Managera: rola nie jest już nadawana na stałe, a ka
 
 ### Jak zapobiec zniszczeniu serwera przez przejęte konto admina?
 
-Nie zostawiaj wrażliwych uprawnień nadanych na stałe. Przy roli chronionej włamywacz, który przejmie konto Discorda, nadal musi przejść passkey, kod 2FA lub PIN członka, by dostać rolę. Po 5 niepowodzeniach profil jest blokowany na 1 godzinę, a po 10 niepowodzeniach wszystkie jego dostępy są cofane.
+Nie zostawiaj wrażliwych uprawnień nadanych na stałe. Przy roli chronionej włamywacz, który [przejmie konto Discorda](/learn/hacked-account), nadal musi przejść passkey, kod 2FA lub PIN członka, by dostać rolę. Po 5 niepowodzeniach profil jest blokowany na 1 godzinę, a po 10 niepowodzeniach wszystkie jego dostępy są cofane.
 
 ### Czy Authentication Manager jest darmowy?
 
@@ -322,7 +326,7 @@ Tak, dla 3 chronionych ról i 20 użytkowników, z sesjami do 8 godzin. Serwery 
 
 ### Czy trzeba się uwierzytelniać na każdym serwerze?
 
-Profil tworzysz tylko raz: `/auth-profile` jest wspólny dla wszystkich serwerów. Sesje otwierasz natomiast komendą `/auth` na serwerze, na którym jest rola.
+Profil tworzysz tylko raz: `/me` jest wspólny dla wszystkich serwerów. Sesje otwierasz natomiast komendą `/auth` na serwerze, na którym jest rola.
 
 ### Jakie metody uwierzytelniania są dostępne?
 
@@ -338,7 +342,7 @@ Automatycznie odbieramy członkowi chronioną rolę. Aby otrzymać ją ponownie,
 
 ### Co zrobić, jeśli zapomnę danych uwierzytelniających?
 
-W swoim profilu `/auth-profile` przycisk „**Zapomniałem moich auth**” całkowicie resetuje Twoje konto: wszystkie metody są usuwane, a dostępy cofane. Tej akcji nie można cofnąć i wymaga ona pełnej ponownej konfiguracji.
+W swoim profilu `/me` przycisk „**Zapomniałem moich auth**” całkowicie resetuje Twoje konto: wszystkie metody są usuwane, a dostępy cofane. Tej akcji nie można cofnąć i wymaga ona pełnej ponownej konfiguracji.
 
 ### Ile ról można chronić w Authentication Managerze?
 

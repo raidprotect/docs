@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord nuke je uništavanje poslužitelja iznutra zlouporabom dopuštenja: obrisani kanali, masovni banovi. Definicija, razlika u odnosu na raid i prevencija.",
+    "message": "Discord nuke uništava poslužitelj iznutra: izbrisani kanali, masovni banovi. Kako ga spriječiti i kako poslije oporaviti svoj poslužitelj.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, izbacivanje, privremeno isključivanje, mute, jail, upozorenje: što svaka Discord sankcija zapravo radi, koju odabrati ovisno o situaciji i koje su najčešće pogreške.",
+    "message": "Ban, softban, izbacivanje, timeout, mute, jail, upozorenje: što svaka Discord sankcija zapravo radi, koju odabrati i koje su najčešće pogreške.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot poput Jalapeña prikazuje „this server is raidable“? Ta poruka samo upozorava da su vanjske aplikacije dopuštene. Što to zapravo znači i kako zaštititi svoj poslužitelj.",
+    "message": "Bot prikazuje „this server is raidable“? Samo upozorava da su vanjske aplikacije dopuštene. Što to zapravo znači i što treba podesiti.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "danas u {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette je softbaniran, a poruke su mu izbrisane."
+    "message": "lucas4821 je softbaniran, a poruke su mu izbrisane."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Poruka #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha u Discordu, na vanjskoj web-stranici ili u Activityju: načini provjere novih članova, što svaki prikuplja i kako prepoznati duple račune bez IP adrese.",
+    "message": "Captcha u Discordu, na web-stranici ili u Activityju: kako provjeriti nove članove, što svaki način prikuplja i kako prepoznati duple račune bez IP adrese.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnir počinje u ~~20:00~~ **__21:00__**, budite tu!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect još nije na vašem poslužitelju?"
+  },
+  "inviteCard.text": {
+    "message": "Besplatan je i već je na više od 400 000 poslužitelja."
+  },
+  "notFound.snake.label": {
+    "message": "Mini-igra: anti-spam zmija"
+  },
+  "notFound.snake.score": {
+    "message": "Pojedenog spama: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Ove stranice nema, ali spama za pojesti još ima."
+  },
+  "notFound.snake.again": {
+    "message": "Igraj ponovno"
+  },
+  "notFound.snake.play": {
+    "message": "Igraj"
+  },
+  "notFound.snake.keys": {
+    "message": "Strelice na tipkovnici za skretanje"
+  },
+  "notFound.snake.swipe": {
+    "message": "Povucite prstom za skretanje"
+  },
+  "notFound.snake.best": {
+    "message": "Rekord: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Zvuk igre"
+  },
+  "learn.group.urgent": {
+    "message": "Imate problem"
+  },
+  "learn.group.urgent.text": {
+    "message": "Hakirani račun, raid, spam: što učiniti odmah i kako spriječiti da se ponovi."
+  },
+  "learn.group.protect": {
+    "message": "Zaštitite svoj poslužitelj"
+  },
+  "learn.group.protect.text": {
+    "message": "Postavke koje je dovoljno jednom podesiti, prije nego zatrebaju."
+  },
+  "learn.group.spot": {
+    "message": "Prepoznajte zamke"
+  },
+  "learn.group.spot.text": {
+    "message": "Prijevare, krađe računa i zablude: kako izgledaju."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Hakirani Discord račun"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Račun koji sam objavljuje poruke, promijenjena e-pošta: kako ga vratiti i što učiniti kad je riječ o članu vašeg poslužitelja."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Adresa koja omogućuje objavu u kanalu bez računa. Zašto procuri i kako zaustaviti spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Zaštita Discord poslužitelja"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Dopuštenja, botovi, provjera, zapisnici: deset postavki za označavanje jednu po jednu, od najvažnije do najudobnije."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord dopuštenja"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administrator, Upravljanje ulogama, Upravljanje webhookovima: što svako od njih doista omogućuje i kome ga dati."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord prijevare"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Lažni Nitro, kockarnica, „testiraj moju igru“, lažna podrška: kako izgledaju i detalji koji ih odaju."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tri načina provjere člana. Samo jedan stranici daje njegovu IP adresu."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Hakiran je račun nekoga iz tima: svi kanali nestaju za manje od minute."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Gotovo je trenutačno, a Discord nema gumb za poništavanje: bez [sigurnosne kopije](#recover) kanale, uloge i dopuštenja morate ponovno postavljati ručno."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Oporavak poslužitelja nakon nukea"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Uništen poslužitelj nije nužno izgubljen. [Sigurnosna kopija RaidProtecta](/docs/features/backup) zna vratiti stanje unatrag: ponovno stvara izbrisane kanale i uloge, s njihovim dopuštenjima, i uklanja ono što je napadač dodao."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tri izbrisana kanala, jedan klik, i vraćaju se s dopuštenjima."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Niste imali RaidProtect u trenutku napada? Dodajte ga sada.** Discord bilježi svaku promjenu zajedno s autorom. RaidProtect je ponovno pročita i vraća poslužitelj u stanje do 2 dana unatrag, a s [Premiumom](/premium) do 30 dana unatrag."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Prvo zaustavite napadača.** Oduzmite mu uloge ili ga banirajte te izbacite botove koje je dodao, inače može ponoviti napad tijekom popravka."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Otvorite `/backup`**, zatim „Automatska sigurnosna kopija“. Prema zadanim postavkama vraćati može samo vlasnik poslužitelja."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtrirajte po članu**: sve što je taj račun promijenio unaprijed je označeno, a ostatak poslužitelja ostaje netaknut."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Provjerite pregled**, a zatim potvrdite. Do tada se ništa ne mijenja."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Što se ne vraća:** poruke izbrisanih kanala i banirani članovi, koje treba odbanirati pa ponovno pozvati."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Ne čekajte predugo**: što je napad stariji, to se manje može vratiti unatrag. A ako je danas sve u redu, jednom otvorite `/backup`: automatska sigurnosna kopija počinje se izrađivati i bit će vam dostupna čak i ako napadač izbaci RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Da, uvelike. Naredbom /backup RaidProtect ponovno stvara kanale, uloge i njihova dopuštenja, čak i ako ga dodate nakon napada: vraća se do 2 dana unatrag, a s Premiumom do 30. Izbrisane poruke su izgubljene, a banirane članove treba odbanirati."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord dopuštenja: koja su opasna?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administrator, Upravljanje ulogama, Upravljanje webhookovima: što svako Discord dopuštenje doista omogućuje, koja su rizična i kome ih dati."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord dopuštenja"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Rizična Discord dopuštenja"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Dopuštenje je opasno kad je dovoljan jedan hakiran račun da se uništi poslužitelj ili u zamku namame svi članovi. Najosjetljivija su Administrator, Upravljanje poslužiteljem, Upravljanje ulogama, Upravljanje kanalima i Upravljanje webhookovima."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Što hakirani račun može učiniti"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Prije nego što nekome date dopuštenje, postavite si pitanje: što će se dogoditi ako taj račun sutra bude [hakiran](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Odaberite dopuštenje i vidite što omogućuje pogrešnoj osobi."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Dopuštenja, od najrizičnijeg do najčešćeg"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Dopuštenje"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Što omogućuje"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kome ga dati"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administrator"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Sve, bez iznimke, uključujući privatne kanale"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Vlasniku i jednoj ili dvije osobe"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Upravljanje poslužiteljem"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Mijenjanje postavki poslužitelja i dodavanje botova"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Administratorima"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Upravljanje ulogama"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Stvaranje, uređivanje i dodjeljivanje uloga koje su ispod vlastite"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Administratorima"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Upravljanje kanalima"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Stvaranje, uređivanje i brisanje kanala"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Administratorima"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Upravljanje webhookovima"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Stvaranje [webhookova](/learn/discord-webhook) koji objavljuju izvana"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Administratorima"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Banovanje, izbacivanje"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Izbacivanje članova s poslužitelja"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Pouzdanim moderatorima"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Spominjanje @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Slanje obavijesti cijelom poslužitelju"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Timu koji objavljuje obavijesti"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Upravljanje porukama"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Brisanje tuđih poruka"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderatorima"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Privremeno isključivanje"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Sprječavanje člana da piše, najviše 28 dana"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Svim moderatorima"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Zašto je Administrator posebna priča"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "To dopuštenje daje sva ostala i **zanemaruje postavke kanala**. Uloga Administrator vidi vaše privatne kanale, čak i ako joj uskratite pristup."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Mnogi botovi ga traže i iz pukog komoditeta. Većini ne treba: pokušajte ga ukloniti i ostaviti samo ono što traži njihova dokumentacija."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Za tim [Authentication Manager](/docs/features/authentication-manager) RaidProtecta izbjegava da se ta uloga trajno ostavlja: svatko se autentificira kad mu zatreba, a uloga se uklanja nakon sesije."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Hijerarhija uloga"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Redoslijed uloga u postavkama poslužitelja određuje tko na koga može djelovati. Moderator ili bot može sankcionirati samo članove čija je najviša uloga **ispod njegove**. Ne može dodijeliti ni ulogu koja je iznad njegove."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Stavite RaidProtect na vrh popisa**, inače neće moći sankcionirati dio članova."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Ukrasne uloge stavite na dno**, bez ikakvih dopuštenja."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Kad se dvije uloge u kanalu proturječe, pobjeđuje dopuštenje.** Da biste blokirali člana, uklonite mu ulogu koja mu to dopušta."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Pregledajte svoja dopuštenja"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Počnite s @everyone.** Ta dopuštenja imaju svi članovi: nijedno ne smije služiti za upravljanje ili moderiranje."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Otvorite svaku ulogu tima** i uklonite ono što se ne koristi svaki tjedan."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Provjerite uloge botova**, osobito one s dopuštenjem Administrator."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Provjerite rezultat** [revizijom](/docs/features/audit) RaidProtecta: označava rizična dopuštenja, kanal po kanal."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Koje je najopasnije dopuštenje na Discordu?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administrator. Daje sva ostala dopuštenja i zanemaruje ograničenja kanala. Dovoljan je jedan hakiran račun s tim dopuštenjem da se uništi poslužitelj."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Treba li botu dati Administrator?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Gotovo nikad. Kompromitirani bot mogao bi sve izbrisati. Dajte mu samo dopuštenja koja traže funkcije koje koristite."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Zašto moderator ne može sankcionirati člana?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Zato što je najviša uloga tog člana na istoj razini kao moderatorova ili iznad nje. Podignite moderatorovu ulogu na popisu uloga."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Koja dopuštenja ostaviti ulozi @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Čitanje i pisanje u javnim kanalima, reagiranje, razgovor u glasovnom kanalu. Ništa što služi za upravljanje, moderiranje ili spominjanje cijelog poslužitelja."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Načelo najmanjih privilegija"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Zaštita Discord poslužitelja"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Ukradeni Discord webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Što je Discord nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Val računa stiže u nekoliko sekundi. Anti-raid način zatvara pozivnice i izbacuje pridošlice."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Odaberite sankciju i vidite što član još može raditi."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord prijevare: kako ih prepoznati i zaštititi članove"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Lažni Nitro, kockarnica MrBeast, „testiraj moju igru“, lažna podrška i QR kod: najčešće Discord prijevare, na slikama, i kako ih uočiti."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord prijevare"
+  },
+  "learn.discord-scams.title": {
+    "message": "Najčešće Discord prijevare"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Većina Discord prijevara želi ukrasti vaš račun, a onda ga iskoristi da namami vaše prijatelje. Često stižu s hakiranog računa nekoga koga poznajete, uz poklon, hitnost ili molbu za uslugu."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Lažni besplatni Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Poruka vam nudi Nitro, uz poveznicu koju treba brzo otvoriti. Stranica imitira Discordovu i traži da se prijavite: vaša lozinka odlazi ravno prevarantu."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Lažni Nitro poklon. Pročitajte adresu slovo po slovo: prijevara se vidi upravo tu."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Pravi se poklon otvara unutar Discorda i nikad ne traži da se ponovno prijavite."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kockarnica i kripto, u slikama"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Četiri snimke zaslona, gotovo bez teksta: poznata osoba poput MrBeasta navodno dijeli novac na stranici kockarnice. Da biste podigli svoj „dobitak“, prvo morate platiti. Novca nema."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Trenutačno najraširenija prijevara: slike koje hakirani račun objavljuje u svim kanalima."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Upravo tu prijevaru cilja [ScamLens](/docs/features/scam-images), koji je prema zadanim postavkama aktivan na poslužiteljima s RaidProtectom: [260 000 izbrisanih slika](/blog/scamlens-1-month-recap) samo u prvom mjesecu."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "„Možeš li testirati moju igru?“"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Prijatelj, ili simpatičan stranac, traži vaše mišljenje o igri koju razvija. Datoteka sadrži [token grabber](/learn/token-grabber), koji krade vaš račun i ne treba mu vaša lozinka."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Datoteka se otvori, ništa se ne dogodi, a vaš je račun već ukraden."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Lažna Discord podrška i QR kod"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Javljaju vam prijavu, račun koji će uskoro biti izbrisan ili obaveznu provjeru. Trebalo bi skenirati kod, dati lozinku ili razgovarati s „agentom“."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Ime i logotip ništa ne dokazuju: svatko ih može kopirati."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Vrlo raširena inačica: „greškom sam prijavio tvoj račun, javi se ovom adminu da to poništi“. Nema ni prijave ni admina."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Navike koje gotovo uvijek dostaju"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Provjerite drugim putem.** Prijatelj vam šalje neobičnu poveznicu? Nazovite ga ili mu pišite drugdje prije nego što kliknete."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Pročitajte cijelu adresu stranice**, osobito kraj, tik prije prve kose crte „/“."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Čuvajte se hitnosti.** Pravi poklon i prava podrška mogu pričekati sat vremena."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Nikad ne dajte** lozinku, kod primljen SMS-om ni sigurnosni kod."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Već ste kliknuli? Slijedite korake na našoj stranici o [hakiranom Discord računu](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Kako zaštititi svoj poslužitelj"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtrirajte slike prijevara** pomoću [ScamLensa](/docs/features/scam-images): ništa se ne mora podešavati."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtrirajte poveznice** pomoću [Automoda](/docs/features/automod#links) RaidProtecta."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Zatvorite privatne poruke** među članovima funkcijom [Blokiranje privatnih poruka](/docs/features/dm-lock): mnoge prijevare idu tim putem."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Provjeravajte pridošlice** [captchom](/docs/features/captcha) kako biste zaustavili automatizirane račune."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Upozorite članove.** Obavijest s dva primjera vrijedi više od dugog pravilnika."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Kako znati je li Nitro poklon pravi?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Pravi se poklon prikazuje i prihvaća izravno u Discordu. Ako vas šalju na stranicu koja traži lozinku, QR kod ili bankovnu karticu, riječ je o prijevari."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Zašto mi prijatelj šalje prijevaru?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Zato što mu je račun hakiran. Prevarant piše svim njegovim kontaktima, koji mu vjeruju. Upozorite prijatelja nekim drugim putem, ne preko Discorda."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Skenirao sam QR kod na Discordu, što da radim?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Odmah promijenite lozinku: tako se odjavljuju svi uređaji, uključujući prevarantov. Zatim uključite dvofaktorsku autentifikaciju."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Dijeli li MrBeast doista poklone na Discordu?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ne putem snimki zaslona koje objavljuje stranac ili prijatelj, niti na stranici kockarnice. Te su slike montaže."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Hakirani Discord račun: što učiniti?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Što je token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Slike prijevara i ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Prijava poruke ili računa Discordu"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Ukraden Discord webhook ili webhook koji spama: što učiniti?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook objavljuje prijevare na vašem Discord poslužitelju? Kako ga izbrisati, naći gdje je procurio i spriječiti da se ponovi."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord webhook: kako ga zaustaviti kad spama"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook je web adresa koja omogućuje objavu u Discord kanalu bez računa i bota. Tko god ima tu adresu, može objavljivati. Ako spama, izbrišite ga: njegova adresa odmah prestaje raditi."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Čemu služi webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Povezuje vanjsku uslugu s kanalom: novi video, ažuriranje, prodaja u trgovini. Usluga šalje poruku na adresu webhooka, a Discord je prikazuje s imenom i slikom po vašem izboru."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Ta je adresa lozinka.** Discord ne provjerava tko je koristi. S druge strane, ona omogućuje samo objavljivanje: ne daje pristup ni vašim članovima ni ostalim porukama."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Zaustavljanje webhooka koji spama"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Otvorite postavke poslužitelja**, zatim „Integracije“ i „Webhookovi“."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Pronađite onaj koji objavljuje.** Ne vjerujte imenu prikazanom na porukama: može se mijenjati pri svakom slanju. Pouzdajte se u kanal."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Izbrišite ga.** Mijenjanje imena ili kanala ne pomaže, adresa bi i dalje vrijedila."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Izbrišite poruke** i upozorite članove da ne klikaju."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Kad je webhook izbrisan, ukradena adresa više ne vrijedi ništa."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Banovanje ne pomaže**, jer iza njega nema računa. Ni Discordov AutoMod ne pomaže: ne nadzire ni botove ni webhookove."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Odakle je procurio?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adresa je podijeljena**: snimka zaslona, poruka, projekt objavljen na GitHubu."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Povezana usluga je hakirana**, ili je njezina konfiguracija bila vidljiva."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Hakiran je račun nekoga iz tima** koji je sam stvorio webhook. To je najgori slučaj: provjerite [što je još promijenio](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Da biste saznali tko je stvorio webhook, pogledajte zapisnike poslužitelja: vaše u Discordu ili one [RaidProtecta](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Kako spriječiti ponavljanje"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Dopuštenje „Upravljanje webhookovima“ ostavite administratorima**: omogućuje vidjeti adrese i stvarati ih. Jedno je od [rizičnih dopuštenja](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Stvorite jedan webhook po usluzi**, s jasnim imenom. U slučaju curenja brišete samo jedan."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Izbrišite one koji se više ne koriste.** [Revizija](/docs/features/audit) RaidProtecta označava stare webhookove."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Nikad ne objavljujte adresu webhooka**, čak ni u privatnom kanalu."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Može li se znati tko koristi webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ne. Discord ne prikazuje tko šalje poruku. Zapisnici poslužitelja pokazuju samo tko je stvorio, izmijenio ili izbrisao webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Može li ukradeni webhook hakirati moj poslužitelj?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ne, omogućuje samo objavljivanje u svom kanalu. Opasnost dolazi od prijevarnih poveznica koje objavljuje, jer članovi misle da čitaju službenu obavijest."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Može li webhook spomenuti @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Da, zbog toga je ukradeni webhook tako neugodan. Prvo ga izbrišite, a tek onda čistite poruke."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Kako promijeniti adresu webhooka?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Stvorite novi, unesite njegovu novu adresu u povezanu uslugu, a zatim izbrišite stari."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Rizična Discord dopuštenja"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Hakirani Discord račun: što učiniti?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Što je Discord spam?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Zaštita Discord poslužitelja"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Hakirani Discord račun: što učiniti da ga vratite?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Vaš Discord račun je hakiran ili sam šalje poruke? Kako ga vratiti, čak i ako je e-pošta promijenjena, i zaštititi svoje poslužitelje."
+  },
+  "learn.hacked-account.term": {
+    "message": "Hakirani Discord račun"
+  },
+  "learn.hacked-account.title": {
+    "message": "Hakirani Discord račun: što učiniti?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Ako i dalje imate pristup računu, promijenite lozinku s pouzdanog uređaja: time se odjavljuje i napadač. Ako je vaša e-pošta promijenjena, otvorite Discordovu poruku primljenu na staru adresu: njezina poveznica 48 sati poništava promjenu."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Kako znati je li vaš račun hakiran"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Najčešće drugi to primijete prije vas. Znakovi koji ne varaju:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Poruke koje niste napisali**, često slike kockarnica ili kriptovaluta objavljene posvuda u nekoliko sekundi."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**E-poruka od Discorda** koja javlja promjenu adrese ili lozinke koju niste tražili."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Nepoznat uređaj** na popisu vaših prijava."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Poslužitelji koje ne poznajete**, ili ban koji ne razumijete."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Još imate pristup računu"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Učinite to ovim redoslijedom, ako je moguće s drugog uređaja od onog kojim ste se koristili: ako se na njemu još vrti zlonamjerni program, ukrao bi i vaše nove pristupe."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Promijenite lozinku.** Sve aktivne prijave se prekidaju, i napadačeva, a ukradeni [token](/learn/token-grabber) prestaje vrijediti."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Provjerite uređaje.** U Discordovim postavkama stranica „Uređaji“ navodi prijave na vaš račun. Odjavite sve što ne prepoznajete."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Uključite dvofaktorsku autentifikaciju** i čuvajte sigurnosne kodove negdje drugdje, ne na Discordu."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Uklonite nepoznate aplikacije** na stranici „Ovlaštene aplikacije“ u postavkama."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Promijenite i lozinku svog e-mail sandučića**, osobito ako je bila ista."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Očistite zaraženo računalo**: izbrišite sumnjivu datoteku i pokrenite antivirusno skeniranje."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Stranica „Uređaji“ pokazuje tko je prijavljen na vaš račun. Nepoznat uređaj je napadač."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Napadač je promijenio vašu e-poštu ili lozinku"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "U **staroj e-mail pretincu** potražite poruku koju Discord šalje pri svakoj promjeni adrese, uključujući mapu neželjene pošte. Sadrži poveznicu koja poništava promjenu i vraća vam račun."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Ta poveznica vrijedi samo 48 sati**, a Discord vam ne može poslati novu. Ako je istekla, podnesite zahtjev na [dis.gd/hackedaccount](https://dis.gd/hackedaccount), Discordovoj stranici za hakirane račune."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord vam nikad neće odgovoriti privatnom porukom u aplikaciji. Tko vam nudi da „povrati vaš račun“ za novac ili kod, još je jedan prevarant."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Član vašeg poslužitelja je hakiran"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Ta osoba nije ništa kriva, ali je njezin račun opasan dok ga ne vrati. Cilj: zaustaviti štetu bez kažnjavanja."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Prekinite pristup [jailom](/docs/features/moderation#jail).** Račun više ne vidi vaše kanale i ništa u njima ne može objaviti. Osoba ostaje na poslužitelju i pristupe vraća naredbom `/unjail`, kad povrati račun. Treba biti podešena [uloga Jail](/docs/features/sanctions#jail). **Već je posvuda spamao?** Radije koristite [softban](/docs/features/moderation#softban): njegove nedavne poruke nestaju, a osoba se vraća s pozivnicom."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Ako je član tima, prvo mu oduzmite uloge.** Račun s dopuštenjima može [nukeati poslužitelj](/learn/discord-nuke) u nekoliko sekundi."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Potražite što je promijenio** u [zapisnicima](/docs/features/logs): kanali, uloge, dodani botovi i [webhookovi](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Upozorite osobu** nekim drugim putem, ne preko Discorda, i pošaljite joj ovu stranicu."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens uočava sliku prijevare, briše je i sankcionira hakirani račun prije nego što članovi kliknu."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect to većinom rješava sam: [ScamLens](/docs/features/scam-images) briše slike prijevara, [anti-spam](/docs/features/anti-spam) zaustavlja poruke poslane u nizu, a [sigurnosna kopija](/docs/features/backup#undo-member) omogućuje poništavanje svega što je hakirani član promijenio."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Kako spriječiti ponavljanje"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Ne otvarajte datoteke primljene u privatnoj poruci**, čak ni od prijatelja: možda je njegov račun hakiran."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Ne skenirajte QR kodove** koje vam šalju: Discordov služi za povezivanje uređaja s vašim računom."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Koristite različite lozinke** za Discord i za svoj e-mail sandučić."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Naučite prepoznavati** [najčešće prijevare](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Kako mi je račun hakiran unatoč dvofaktorskoj autentifikaciji?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Dvofaktorska autentifikacija štiti prijavu. Zlonamjerni program, međutim, krade token već prijavljenog računa, a skenirani QR kod potvrđuje prijavu umjesto vas. U oba slučaja napadaču se ne traži nikakav kod."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Zašto moj Discord račun sam šalje poruke?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Zato što ga netko drugi koristi, obično skriptom koja objavljuje prijevaru na svim vašim poslužiteljima. Odmah promijenite lozinku: time mu prekidate pristup."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Koliko vremena imam za poništavanje promjene e-pošte?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 sati. Poveznica se nalazi u poruci koju Discord šalje na vašu staru adresu u trenutku promjene."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Treba li banirati člana čiji je račun hakiran?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ne, bolje je koristiti jail: račun više ništa ne može objaviti, a pristupe osobi vraćate kad ga povrati. Ako je već spamao u više kanala, softban briše i njegove nedavne poruke i dopušta mu povratak."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Najčešće Discord prijevare"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Što je token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Zaštita Discord poslužitelja"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord sankcije objašnjene"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Automatizirani račun piše u kanal-zamku: odmah je sankcioniran."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Lažni razgovor uočava se na prvi pogled: sve je napisao isti bot."
+  },
+  "learn.hub.search": {
+    "message": "Pretraži članke"
+  },
+  "learn.hub.search.none": {
+    "message": "Nijedan članak ne odgovara."
+  },
+  "learn.hub.search.site": {
+    "message": "Traži „{query}“ na cijeloj stranici"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Ista uloga Moderator, najprije s dopuštenjem Administrator, a zatim samo s onim što joj treba."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Zaštita Discord poslužitelja: kontrolna lista u 10 točaka"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Dopuštenja, razina provjere, botovi, captcha, zapisnici, sigurnosna kopija: 10 postavki za zaštitu vašeg Discord poslužitelja, za označavanje jednu po jednu."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Zaštita Discord poslužitelja"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Zaštita Discord poslužitelja u 10 točaka"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Za zaštitu Discord poslužitelja počnite s računima tima: dvofaktorska autentifikacija i dopuštenje Administrator ograničeno na vrlo malo ljudi. Zatim podesite ulazak na poslužitelj i pripremite sve potrebno za popravak ako nešto pođe po zlu."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Kontrolna lista"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Označavajte kako idete: vaš napredak ostaje spremljen na ovom uređaju."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Prve tri točke štite od najgore štete. Ako imate samo deset minuta, počnite s njima."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Uključiti dvofaktorsku autentifikaciju na svom računu"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Vaš račun posjeduje poslužitelj. Ako je [hakiran](/learn/hacked-account), ostalo više ništa ne štiti."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Zatražiti je od cijelog tima"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Vlasnik poslužitelja može nametnuti dvofaktorsku autentifikaciju svima koji moderiraju."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Ograničiti Administratora na vrlo malo ljudi"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Dovoljna su dva ili tri računa. Ostali dobivaju [samo ono što im treba](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Ukloniti osjetljiva dopuštenja ulozi @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Spominjanje svih, upravljanje porukama, stvaranje webhookova: [popis rizičnih dopuštenja](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Počistiti botove"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Uklonite one koji se više ne koriste, a Administratora onima kojima ne treba."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Odabrati razinu provjere Srednja ili višu"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Odbija račune stvorene prije nekoliko minuta, a ostale ne ometa."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Provjeravati nove članove"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) zaustavlja automatizirane račune prije nego što vide vaše kanale."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrirati spam i prijevare"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) i [ScamLens](/docs/features/scam-images) rade čak i kad nitko nije prijavljen."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Uključiti zapisnike"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Bez [zapisnika](/docs/features/logs) nemoguće je saznati tko je izbrisao kanal ili promijenio ulogu."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Čuvati sigurnosnu kopiju"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Sa [sigurnosnom kopijom](/docs/features/backup) izbrisani kanal ili uloga ponovno se stvara u nekoliko klikova."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Koju razinu provjere odabrati?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Ova Discordova postavka određuje tko smije pisati odmah po dolasku. Nalazi se u postavkama poslužitelja, uz ostale sigurnosne postavke."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Razina"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Što je potrebno za pisanje"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Nema"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Ništa"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Niska"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Potvrđena e-mail adresa"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Srednja"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Uz to, račun stariji od 5 minuta"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Visoka"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Uz to, članstvo na poslužitelju dulje od 10 minuta"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Najviša"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Potvrđen telefonski broj"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Srednja razina odgovara većini poslužitelja.** Tijekom [raida](/learn/discord-raid) podignite na Visoku. Najviša razina odbija i prave članove, koji ne žele dati svoj broj."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Provjerite svoj poslužitelj jednom naredbom"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Sigurnosna revizija](/docs/features/audit) RaidProtecta umjesto vas provjerava velik dio ovog popisa. Upišite `/audit`: dobit ćete ocjenu od 100, popis propusta i gumb za ispravak većine njih."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Revizija pregledava vaš poslužitelj i nudi ispravak većine propusta jednim klikom."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Što učiniti u slučaju napada?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Deseci računa stižu odjednom:** to je [raid](/learn/discord-raid). Zatvorite pozivnice, a anti-raid način RaidProtecta to radi sam."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanali nestaju:** to je [nuke](/learn/discord-nuke). Odmah odgovornom računu oduzmite uloge, zatim [oporavite poslužitelj](/learn/discord-nuke#recover): moguće je čak i ako RaidProtect dodate nakon napada."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Član posvuda objavljuje prijevare:** njegov je račun [hakiran](/learn/hacked-account). Jail ga zaustavlja bez kažnjavanja, a softban briše i njegove nedavne poruke."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Čime početi zaštitu Discord poslužitelja?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Računima tima. Uključite dvofaktorsku autentifikaciju, a zatim dopuštenje Administrator oduzmite svima kojima ne treba. Većinu uništenih poslužitelja uništio je račun s previše ovlasti."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Treba li i mali poslužitelj zaštititi?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Da, ali ne toliko. Hakirani računi svoje prijevare objavljuju posvuda, bez obzira na veličinu poslužitelja. Prvih pet točaka kontrolne liste dovoljno je za poslužitelj među prijateljima."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Treba li bot za zaštitu Discord poslužitelja?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Dopuštenja, dvofaktorska autentifikacija i razina provjere postavljaju se u Discordu. Bot dodaje ono što Discord ne radi: captchu, otkrivanje slika prijevara, detaljne zapisnike i sigurnosnu kopiju."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Koliko često pregledavati ove postavke?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Pri svakoj promjeni u timu ili dodavanju bota, a inače svaka dva do tri mjeseca. Zaboravljena uloga jedan je od najčešćih propusta."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Rizična Discord dopuštenja"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Načelo najmanjih privilegija"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Sigurnosna revizija"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Hakirani Discord račun: što učiniti?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Službeni bot ima značku. Self-bot izgleda kao bilo koji član, sve dok ne počne spamati."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Bez dopuštenja, odgovor vanjske aplikacije vidi samo onaj tko je koristi."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Račun u petlji šalje istu poruku. Anti-spam sve briše i sankcionira autora."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klasičan scenarij: datoteka za testiranje, i vaš račun više nije vaš."
+  },
+  "learn.toc.title": {
+    "message": "Na ovoj stranici",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "obavijesti"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "općenito"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "pomoć"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "mediji"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "poslužitelj-uništen"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Upravljanje ulogama"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Upravljanje kanalima"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Upravljanje webhookovima"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Banovanje članova"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Zapisnici poslužitelja"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "izbrisao je #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Otvarate datoteku. Čini se da se ništa ne događa."
+  },
+  "learn.visual.token.2": {
+    "message": "Kopira vaš token, pohranjen na vašem računalu."
+  },
+  "learn.visual.token.3": {
+    "message": "Napadač koristi vaš račun, bez lozinke."
+  },
+  "learn.visual.token.msg": {
+    "message": "bok! gotova mi je igra, možeš ga testirati i reći mi što misliš? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Uđi na ovaj poslužitelj, besplatan Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Značka „APP“ pored imena"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Dodao ga je admin poslužitelja"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Dopuštenja birate vi"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Korištenje vanjskih aplikacija"
+  },
+  "learn.visual.apps.role": {
+    "message": "Uloga @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Uđi na ovaj poslužitelj, besplatan Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Cijeli kanal vidi poruku."
+  },
+  "learn.visual.apps.private": {
+    "message": "Poruku vidi samo onaj tko je pokrenuo naredbu."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Obavijesti"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Novi video je objavljen!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Besplatan Nitro za prvih 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook kanala #obavijesti"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Izbrisan: njegova adresa više ne radi, ni za koga."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Izbriši"
+  },
+  "learn.visual.fake.1": {
+    "message": "bok svima"
+  },
+  "learn.visual.fake.2": {
+    "message": "ima li netko za igru večeras?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha baš tako"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot za atmosferu"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 poruke, 1 autor, i to je bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "U poruci"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Član prepisuje kod ili klikne gumb."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Na vanjskoj stranici"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Gumb otvara stranicu u njegovu pregledniku."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "U Activityju"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Zadatak se otvara unutar Discorda, poput igre."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Stranica vidi njegovu IP adresu"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Njegova IP adresa ostaje skrivena"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Ostaje na poslužitelju"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Čita kanale"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Piše u kanalima"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Zadržava nedavne poruke"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Može se vratiti s pozivnicom"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Upozorenje"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Za njega se ništa ne mijenja, ali trag ostaje u njegovoj povijesti."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Najviše 28 dana. Ne može ni reagirati ni govoriti u glasovnom kanalu."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Uloga mu oduzima pravo pisanja, koliko god dugo želite."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Vidi samo jedan informativni kanal. Korisno za hakirani račun: pristupi mu se poslije vraćaju."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Izbacivanje"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Odlazi, ali njegove poruke ostaju."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Odlazi, a njegove nedavne poruke nestaju. Bolji izbor ako je hakirani račun već posvuda spamao."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Ban"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Ne vraća se dok ban traje. Ovdje su mu izbrisane i nedavne poruke."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Privremeno isključivanje članova"
+  },
+  "learn.visual.role.messages": {
+    "message": "Upravljanje porukama"
+  },
+  "learn.visual.role.kick": {
+    "message": "Izbacivanje članova"
+  },
+  "learn.visual.role.title": {
+    "message": "Uloga Moderator"
+  },
+  "learn.visual.role.before": {
+    "message": "Hakirani račun: može izbrisati sve kanale i sve uloge."
+  },
+  "learn.visual.role.after": {
+    "message": "Hakirani račun: kanali i uloge su mu izvan dosega."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Sve, posvuda, čak i u kanalima koji su mu zatvoreni. Nijedna postavka kanala ga ne zaustavlja."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Dati suučesniku uloge ispod svoje ili ih oduzeti vašem timu."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Izbrisati kanale i njihove poruke, a zatim stvoriti nove za spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Stvoriti webhook i objavljivati izvana, čak i nakon gubitka uloge."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Banirati sve članove ispod svoje uloge, zajedno s njihovim nedavnim porukama."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Spominjanje @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Poslati prijevarnu poveznicu s obavijesti cijelom poslužitelju."
+  },
+  "learn.visual.perm.title": {
+    "message": "Hakirani račun može:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Uređaji"
+  },
+  "learn.visual.devices.current": {
+    "message": "Zagreb, Hrvatska · ovaj uređaj"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Nepoznat grad · prije 4 minute"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Odjavi sve uređaje"
+  },
+  "learn.visual.devices.done": {
+    "message": "Nepoznati uređaj je odjavljen. Sada promijenite lozinku."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Poklon! 1 godina Nitra gratis, vrijedi još 10 minuta 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adresa imitira Discord, s „l“ umjesto „i“."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Odbrojavanje vas tjera da kliknete bez razmišljanja."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Prijatelj koji nikad ne piše ovako: njegov je račun vjerojatno hakiran."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Sve je u slikama, kako bi izbjegle filtre teksta."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Poznata osoba navodno „dijeli“ novac na stranici kockarnice ili kriptovaluta."
+  },
+  "learn.visual.scam.game": {
+    "message": "hej, možeš li testirati moju igru? trebaju mi mišljenja prije izlaska"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Program za pokretanje, poslan privatnom porukom."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Nema stranice na Steamu ili itch.io, samo datoteka ili nepoznata stranica."
+  },
+  "learn.visual.scam.support": {
+    "message": "Vaš je račun prijavljen i bit će izbrisan za 24 h. Skenirajte ovaj kod kako biste dokazali identitet."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discordov tim nikad ne traži vašu lozinku, ni e-poštom ni privatnom porukom."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Ovaj QR kod povezuje prevaranta s vašim računom."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Svatko se može zvati „Discord Support“."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} od {total} točaka"
+  },
+  "learn.visual.report.msg": {
+    "message": "znam gdje živiš, objavit ću tvoju adresu"
+  },
+  "learn.visual.report.title": {
+    "message": "Prijavi poruku"
+  },
+  "learn.visual.report.text": {
+    "message": "Odaberite kršenje, opišite ga, a zatim pošaljite."
+  },
+  "learn.visual.report.reply": {
+    "message": "Odgovori"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopiraj poveznicu poruke"
+  },
+  "inviteCard.cta": {
+    "message": "Dodaj bota"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Jezik bota"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Trenutačni jezik: **Prati jezik Discorda**. Primjenjuje se na odgovore koje dobivate na svim poslužiteljima i na nadzornoj ploči."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Odaberite jezik bota"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Prati jezik Discorda"
   }
 }

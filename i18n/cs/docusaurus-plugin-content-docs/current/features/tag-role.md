@@ -53,7 +53,7 @@ Role podle tagu se automaticky uděluje kterémukoli členovi, proto odmítáme 
 - **Spravovaná role** aplikací nebo boostem serveru: Discord zakazuje její ruční přidělování. Vytvořte místo ní běžnou roli.
 - **Role umístěná nad rolí RaidProtectu**: přetáhněte roli RaidProtectu výš v **Nastavení serveru > Role**.
 - **Role umístěná nad vaší nejvyšší rolí** (kromě vlastníka serveru).
-- **Role s citlivými oprávněními**: Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, zprávy, role, webhooky, výrazy, události nebo vlákna. Tlačítko „**Odebrat tato oprávnění**“ pod chybou je odebere za vás.
+- **Role s [citlivými oprávněními](/learn/discord-permissions)**: Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, zprávy, role, webhooky, výrazy, události nebo vlákna. Tlačítko „**Odebrat tato oprávnění**“ pod chybou je odebere za vás.
 
 ### Upozorňující rámečky {#warnings}
 

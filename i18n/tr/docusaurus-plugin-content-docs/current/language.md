@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect, Discord'un desteklediği tüm dilleri konuşur. Üyelerinizin herkese açık mesajlarında hangi dili göreceğini siz seçersiniz ya da botun sunucunuzun dilini takip etmesine izin verirsiniz.
 
 - **Herkese açık mesajlar** (loglar, captcha, bildirimler…): sunucu için seçilen dilde görünür.
-- **Özel veya geçici mesajlar**: botu kullanan kişinin dilinde kalır.
+- **Özel veya geçici mesajlar**: botu kullanan kişinin dilinde görünür; kişi bu dili [kendisi seçebilir](#me).
 
 ## <BotIcon name="Settings" />Botun dilini değiştirme {#change}
 
@@ -25,6 +25,14 @@ Değişiklik anında uygulanır ve sunucunun loglarında görünür.
 ### Sunucunun dilini takip etme {#follow}
 
 İlk seçenek olan “**Sunucunun dilini takip et**”, Discord'un Topluluk ayarlarında tanımlanan ana dili kullanır. Bu, varsayılan ayardır.
+
+## <BotIcon name="User" />Yanıtlarınızın dilini seçme {#me}
+
+<Command name="/me" />
+
+Varsayılan olarak RaidProtect size Discord uygulamanızın dilinde yanıt verir. Değiştirmek için `/me` yazın ve listeden bir dil seçin. Seçtiğiniz dil tüm sunuculardaki yanıtlarınız için geçerlidir ve diğer üyeleri etkilemez.
+
+Başlangıç ayarına dönmek için “**Discord'un dilini kullan**” seçeneğini seçin.
 
 ## <BotIcon name="Language" />Desteklenen diller {#supported}
 
@@ -45,4 +53,4 @@ Bir dil mi eksik? [Önerin veya oy verin](https://suggestions.raidprotect.bot), 
 
 ### Bot neden bana sunucunun dilinden farklı bir dilde yanıt veriyor?
 
-Özel veya geçici yanıtlar sunucunun değil, botu kullanan kişinin dilinde görünür. Yalnızca herkese açık mesajlar `/settings` içinde seçilen dili takip eder.
+Özel veya geçici yanıtlar sunucunun değil, botu kullanan kişinin dilinde görünür. Yalnızca herkese açık mesajlar `/settings` içinde seçilen dili takip eder. Kendi dilinizi seçmek için [`/me`](#me) yazın.

@@ -30,7 +30,7 @@ Dacă contul Discord al unui administrator este spart, atacatorul îi preia toat
 Authentication Manager se bazează pe **roluri protejate** și **sesiuni temporare**. Când un administrator protejează un rol:
 
 1. Rolul Discord nu mai este atribuit permanent: trebuie să te autentifici ca să îl primești.
-2. Fiecare membru autorizat își creează o dată **profilul de autentificare** cu `/auth-profile`. Fără profil, nu se poate autentifica.
+2. Fiecare membru autorizat își creează o dată **profilul de autentificare** cu `/me`. Fără profil, nu se poate autentifica.
 3. Când are nevoie de rol, se autentifică cu comanda `/auth` sau cu butonul „**Preia un rol**” dintr-un [panou pentru echipă](./display.mdx#staff).
 4. Începe o **sesiune temporară**, pentru durata definită pe rol.
 5. La expirarea sesiunii, retragem automat rolul.
@@ -88,11 +88,11 @@ Când folosești un passkey, se deschide un link extern în browserul tău, în 
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil de autentificare (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil de autentificare (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Această comandă gestionează profilul tău personal de autentificare. Funcționează pe orice server și în mesaje private, iar profilul tău este același peste tot.
+Această comandă, care se numea `/auth-profile` înainte de versiunea 4.0.0, gestionează profilul tău personal de autentificare. Funcționează pe orice server și în mesaje private, iar profilul tău este același peste tot.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Sesiunile tale active, cu data expirării, apar în panoul comenzii [`/auth`](#s
 ### Jurnal de audit {#profile-audit}
 
 Profilul tău afișează ultimele 3 acțiuni efectuate pe contul tău. Butonul „**Vezi toate logurile**” deschide jurnalul complet, paginat, cu serverul vizat.
+
+### Limba botului {#profile-language}
+
+Meniul „**Alege limba botului**” stabilește limba în care îți răspunde RaidProtect, pe toate serverele. Detaliile sunt pe pagina [Limbă](../language.md#me).
 
 ### Resetarea contului {#reset}
 
@@ -202,7 +206,7 @@ Fă clic pe „**Modifică**”, lângă „**Configurare server**”, ca să de
 - **Durata implicită a sesiunii**: durata propusă pentru rolurile noi, în formatul `30m`, `2h` sau `1d`. Până la 8 ore în versiunea gratuită, 24 de ore pe un server <PremiumTag />. Implicit: 10 minute.
 - **Gradul minim implicit**: gradul propus pentru rolurile noi. Implicit: A.
 - **Gradul minim al managerilor**: gradul pe care un manager trebuie să îl atingă ca să deschidă panoul. Implicit: A.
-- **URL webhook (gol pentru a șterge)**: webhook Discord care primește logurile AM (opțional). Sunt acceptate doar URL-uri de webhook Discord.
+- **URL webhook (gol pentru a șterge)**: [webhook Discord](/learn/discord-webhook) care primește logurile AM (opțional). Sunt acceptate doar URL-uri de webhook Discord.
 
 Managerii nu pot modifica aceste setări.
 
@@ -222,7 +226,7 @@ Fila Roluri listează rolurile tale protejate cu gradul, durata sesiunii și num
 6. Alege o **strategie de integrare** (vezi mai jos).
 7. Detectăm membrii care au deja acest rol: ajustează selecția, apoi fă clic pe „**Trimite invitațiile**” (sau pe „**Ignoră**”).
 
-Fiecare membru ales este asociat rolului cu statutul **Activ** dacă gradul lui este suficient, altfel cu statutul **Invitat**: primește atunci un mesaj privat care îl invită să configureze `/auth-profile`.
+Fiecare membru ales este asociat rolului cu statutul **Activ** dacă gradul lui este suficient, altfel cu statutul **Invitat**: primește atunci un mesaj privat care îl invită să configureze `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Adaugă-le în Authentication Manager: rolul nu mai este atribuit permanent, iar
 
 ### Cum împiedici un cont de admin spart să distrugă serverul?
 
-Nu lăsa permisiuni sensibile atribuite permanent. Cu un rol protejat, un atacator care preia contul Discord trebuie totuși să treacă de passkey-ul, codul 2FA sau PIN-ul membrului ca să obțină rolul. După 5 eșecuri, profilul este blocat 1 oră, iar după 10 eșecuri toate accesele lui sunt revocate.
+Nu lăsa permisiuni sensibile atribuite permanent. Cu un rol protejat, un atacator care [preia contul Discord](/learn/hacked-account) trebuie totuși să treacă de passkey-ul, codul 2FA sau PIN-ul membrului ca să obțină rolul. După 5 eșecuri, profilul este blocat 1 oră, iar după 10 eșecuri toate accesele lui sunt revocate.
 
 ### Este Authentication Manager gratuit?
 
@@ -322,7 +326,7 @@ Da, pentru 3 roluri protejate și 20 de utilizatori, cu sesiuni de cel mult 8 or
 
 ### Trebuie să te autentifici pe fiecare server?
 
-Îți creezi profilul o singură dată: `/auth-profile` este comun tuturor serverelor. Sesiunile, în schimb, se deschid cu `/auth` pe serverul unde se află rolul.
+Îți creezi profilul o singură dată: `/me` este comun tuturor serverelor. Sesiunile, în schimb, se deschid cu `/auth` pe serverul unde se află rolul.
 
 ### Ce metode de autentificare sunt disponibile?
 
@@ -338,7 +342,7 @@ Retragem automat rolul protejat de la membru. Acesta trebuie să se autentifice 
 
 ### Ce faci dacă îți uiți datele de autentificare?
 
-Din profilul tău `/auth-profile`, butonul „**Mi-am uitat metodele de autentificare**” îți resetează complet contul: toate metodele tale sunt șterse, iar accesele revocate. Această acțiune este ireversibilă și necesită o reconfigurare completă.
+Din profilul tău `/me`, butonul „**Mi-am uitat metodele de autentificare**” îți resetează complet contul: toate metodele tale sunt șterse, iar accesele revocate. Această acțiune este ireversibilă și necesită o reconfigurare completă.
 
 ### Câte roluri poți proteja cu Authentication Manager?
 

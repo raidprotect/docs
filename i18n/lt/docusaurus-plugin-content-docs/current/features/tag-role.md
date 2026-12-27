@@ -53,7 +53,7 @@ Tag rolė suteikiama automatiškai bet kuriam nariui, todėl atmetame roles, kur
 - **Valdoma rolė**, priklausanti programėlei arba serverio boost: Discord draudžia ją suteikti rankiniu būdu. Vietoj jos sukurkite įprastą rolę.
 - **Rolė, esanti aukščiau už RaidProtect rolę:** nuvilkite RaidProtect rolę aukščiau per **Serverio nustatymai > Rolės**.
 - **Rolė, esanti aukščiau už jūsų aukščiausią rolę** (išskyrus serverio savininką).
-- **Rolė su jautriais leidimais**: Administratorius, Blokuoti narius, Išmesti narius, Tvarkyti serverį, kanalus, žinutes, roles, webhook'us, išraiškas, įvykius ar gijas. Mygtukas „**Pašalinti šiuos leidimus**“ po klaida juos pašalina už jus.
+- **Rolė su [jautriais leidimais](/learn/discord-permissions)**: Administratorius, Blokuoti narius, Išmesti narius, Tvarkyti serverį, kanalus, žinutes, roles, webhook'us, išraiškas, įvykius ar gijas. Mygtukas „**Pašalinti šiuos leidimus**“ po klaida juos pašalina už jus.
 
 ### Įspėjamieji blokai {#warnings}
 

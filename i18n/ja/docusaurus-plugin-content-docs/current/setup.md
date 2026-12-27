@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Discord サーバーに RaidProtect を導入する","description":"/setup と /settings で、保護ボット RaidProtect を導入して設定します。","step":[{"@type":"HowToStep","position":1,"name":"/setup を実行する","text":"ボットが使えるチャンネルで /setup と入力し、セットアップウィザードを開きます。"},{"@type":"HowToStep","position":2,"name":"保護を選ぶ","text":"「全般」「参加」「保護」「モデレーション」の各セクションを順に確認します。サーバーに合う推奨の保護は最初からオンになっているので、必要に応じて調整します。"},{"@type":"HowToStep","position":3,"name":"まとめを確認する","text":"ボットが作成、変更、設定する内容のまとめを表示します。「インストール」をクリックして適用します。"},{"@type":"HowToStep","position":4,"name":"/settings で調整する","text":"/settings はいつでも使えます。ダッシュボードは「全般」「参加」「保護」「モデレーション」「ユーティリティ」の 5 つのタブに分かれています。"}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect を Discord サーバーに追加しましたか？設定に必要なコマンドは 2 つだけです。[`/setup`](#install) は推奨の保護をまとめて導入し、[`/settings`](#settings) では、あとからいつでもすべての設定を変更できます。まだサーバーにボットがない場合は、先に[招待](https://raidprotect.bot/invite)してください。
+RaidProtect を Discord サーバーに追加しましたか？設定に必要なコマンドは 2 つだけです。[`/setup`](#install) は推奨の保護をまとめて導入し、[`/settings`](#settings) では、あとからいつでもすべての設定を変更できます。
+
+<InviteCard />
 
 ## <BotIcon name="Info" />最初にやること {#etapes}
 
@@ -68,7 +70,7 @@ RaidProtect を Discord サーバーに追加しましたか？設定に必要�
 選んだ保護に加えて、インストールでは次のことを行います。
 
 - **`#raidprotect-logs` チャンネルを作成**します（なければ）。管理者と、ボットを追加した人だけに表示されます。
-- **`@everyone` から危険な権限を外します**。管理者、メンバーのBAN、メンバーのキック、サーバーの管理、チャンネル・ロール・メッセージ・Webhook・スレッドの管理、`@everyone` へのメンション、メンバーのタイムアウトです。
+- **`@everyone` から[危険な権限](/learn/discord-permissions)を外します**。管理者、メンバーのBAN、メンバーのキック、サーバーの管理、チャンネル・ロール・メッセージ・Webhook・スレッドの管理、`@everyone` へのメンション、メンバーのタイムアウトです。
 
 最後に、[セキュリティ監査](./features/audit.md)のプレビューで、まだ改善できる点を確認できます。ショートカットから、キャプチャのテストやウェルカムメッセージのカスタマイズ、すべての設定の表示ができます。
 
@@ -166,7 +168,7 @@ Discord では、ボットが管理できるのは、自分の最上位ロール
 | [レイド](/learn/discord-raid)：アカウントが一気に押し寄せる | [Auto RaidMode](./features/raid-mode.md) が、攻撃のあいだ参加をブロックまたは制限します。[DISCON](./features/discon.md) なら、サーバー全体をワンクリックで強化できます。 |
 | [スパム](/learn/spam-discord)、宣伝、詐欺リンク | [スパム対策](./features/anti-spam.mdx)が自動で処罰します。[HoneyPot](./features/honeypot.md) は、スパムアカウントを罠にかけます。 |
 | [ボット](/learn/self-bot)の大量参加 | [キャプチャ](./features/captcha.md)で、参加者全員に人間であることを証明させます。[アカウントの最低年齢](./features/onboarding.md#minage)で、前日に作られたアカウントを弾けます。 |
-| 画像による詐欺（偽のプレゼント企画、フィッシング） | [画像フィルター](./features/scam-images.md)が検出して削除します。 |
+| 画像による詐欺（[偽のプレゼント企画、フィッシング](/learn/discord-scams)） | [画像フィルター](./features/scam-images.md)が検出して削除します。 |
 | [ヌーク](/learn/discord-nuke)の危険や、スタッフのアカウント乗っ取り | [最小権限](/learn/least-privilege)を徹底し、[Authentification Manager](./features/authentication-manager.mdx) を使います。 |
 | モデレーションを手伝ってくれるコミュニティがある | [通報](./features/reports.md)を有効にします。 |
 

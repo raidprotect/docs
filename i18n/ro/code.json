@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Un nuke Discord este distrugerea unui server din interior prin abuz de permisiuni: canale șterse, banuri în masă. Definiție, diferența față de un raid și prevenție.",
+    "message": "Un nuke Discord distruge un server din interior: canale șterse, banuri în masă. Cum îl eviți și cum îți recuperezi serverul după aceea.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, avertisment: ce face cu adevărat fiecare sancțiune Discord, pe care s-o alegi în funcție de situație și cele mai frecvente greșeli.",
+    "message": "Ban, softban, kick, timeout, mute, jail, avertisment: ce face cu adevărat fiecare sancțiune Discord, pe care s-o alegi și cele mai frecvente greșeli.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Un bot precum Jalapeno afișează „this server is raidable”? Mesajul arată doar că aplicațiile externe sunt permise. Ce înseamnă cu adevărat și cum îți protejezi serverul.",
+    "message": "Un bot afișează „this server is raidable”? Arată doar că aplicațiile externe sunt permise. Ce înseamnă cu adevărat și ce trebuie setat.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "Astăzi la {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Ciorap a primit softban, iar mesajele lui au fost șterse."
+    "message": "lucas4821 a primit softban, iar mesajele lui au fost șterse."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Mesaj #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha în Discord, pagină web externă sau Activity: modurile de a verifica membrii noi, ce colectează fiecare și cum depistezi conturile duble fără adresă IP.",
+    "message": "Captcha în Discord, pagină web sau Activity: cum verifici membrii noi, ce colectează fiecare metodă și cum depistezi conturile duble fără adresă IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turneul începe la ~~20:00~~ **__21:00__**, să fiți acolo!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect nu este încă pe serverul tău?"
+  },
+  "inviteCard.text": {
+    "message": "Gratuit, și deja pe peste 400.000 de servere."
+  },
+  "notFound.snake.label": {
+    "message": "Minijoc: șarpele anti-spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spamuri mâncate: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Aici nu e nicio pagină, dar mai e spam de mâncat."
+  },
+  "notFound.snake.again": {
+    "message": "Joacă din nou"
+  },
+  "notFound.snake.play": {
+    "message": "Joacă"
+  },
+  "notFound.snake.keys": {
+    "message": "Săgețile tastaturii pentru a vira"
+  },
+  "notFound.snake.swipe": {
+    "message": "Glisează degetul pentru a vira"
+  },
+  "notFound.snake.best": {
+    "message": "Record: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Sunetul jocului"
+  },
+  "learn.group.urgent": {
+    "message": "Ai o problemă"
+  },
+  "learn.group.urgent.text": {
+    "message": "Cont piratat, raid, spam: ce faci imediat și cum eviți să se repete."
+  },
+  "learn.group.protect": {
+    "message": "Protejează-ți serverul"
+  },
+  "learn.group.protect.text": {
+    "message": "Setările pe care le faci o dată pentru totdeauna, înainte să ai nevoie de ele."
+  },
+  "learn.group.spot": {
+    "message": "Recunoaște capcanele"
+  },
+  "learn.group.spot.text": {
+    "message": "Escrocherii, furturi de conturi și idei false: cum arată."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Cont Discord piratat"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Un cont care postează singur, un e-mail schimbat: cum îți reiei controlul și ce faci când este un membru al serverului tău."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "O adresă care permite să postezi într-un canal fără cont. De ce se scurge și cum oprești spamul."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Securizează-ți serverul Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Permisiuni, boți, verificare, loguri: zece setări de bifat una câte una, de la cea mai importantă la cea mai comodă."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Permisiuni Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administrator, Gestionează rolurile, Gestionează webhookurile: ce permite cu adevărat fiecare și cui o dai."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Escrocherii Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Nitro fals, cazino, „testează-mi jocul”, suport fals: cum arată și detaliile care le dau de gol."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Trei moduri de a verifica un membru. Doar unul îi dă adresa IP unui site."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Un cont din echipă este piratat: toate canalele dispar în mai puțin de un minut."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Este aproape instantaneu, iar Discord nu are un buton de anulare: fără o [copie de rezervă](#recover), canalele, rolurile și permisiunile trebuie refăcute de mână."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Recuperează-ți serverul după un nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Un server distrus nu este neapărat pierdut. [Copia de rezervă RaidProtect](/docs/features/backup) poate da timpul înapoi: recreează canalele și rolurile șterse, cu permisiunile lor, și elimină ce a adăugat atacatorul."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Trei canale șterse, un clic, și revin cu permisiunile lor."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Nu aveai RaidProtect în momentul atacului? Adaugă-l acum.** Discord păstrează evidența fiecărei modificări, cu autorul ei. RaidProtect o recitește și regăsește serverul de dinainte de ultimele 2 zile sau de ultimele 30 de zile cu [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Oprește mai întâi atacatorul.** Retrage-i rolurile sau dă-i ban și exclude boții pe care i-a adăugat, altfel poate relua atacul în timpul reparării."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Deschide `/backup`**, apoi „Copie de rezervă automată”. Implicit, doar proprietarul serverului poate restaura."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtrează după membru**: tot ce a schimbat acel cont este bifat dinainte, iar restul serverului nu se atinge."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Verifică previzualizarea**, apoi confirmă. Până atunci nu se modifică nimic."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Ce nu revine:** mesajele din canalele șterse și membrii cu ban, pe care trebuie să-i deblochezi și apoi să-i inviți din nou."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Nu aștepta prea mult**: cu cât atacul e mai vechi, cu atât se poate reveni mai puțin în timp. Iar dacă astăzi totul e în regulă, deschide o dată `/backup`: copia de rezervă automată pornește și o regăsești chiar dacă atacatorul exclude RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Da, în mare parte. Cu comanda /backup, RaidProtect recreează canalele, rolurile și permisiunile lor, chiar dacă îl adaugi după atac: revine până la 2 zile în urmă, sau 30 cu Premium. Mesajele șterse, în schimb, sunt pierdute, iar membrii cu ban trebuie deblocați."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Permisiuni Discord: care sunt periculoase?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administrator, Gestionează rolurile, Gestionează webhookurile: ce permite cu adevărat fiecare permisiune Discord, care sunt riscante și cui le dai."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Permisiuni Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Permisiunile Discord riscante"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "O permisiune este periculoasă atunci când un singur cont piratat poate distruge serverul sau poate prinde în capcană toți membrii lui. Cele mai sensibile sunt Administrator, Gestionează serverul, Gestionează rolurile, Gestionează canalele și Gestionează webhookurile."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Ce poate face un cont piratat"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Înainte să dai o permisiune, întreabă-te: ce se întâmplă dacă acel cont este [piratat](/learn/hacked-account) mâine?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Alege o permisiune ca să vezi ce îi permite persoanei nepotrivite."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Permisiunile, de la cea mai riscantă la cea mai obișnuită"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Permisiune"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Ce permite"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Cui o dai"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administrator"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Orice, fără excepție, inclusiv în canalele private"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Proprietarului și încă una sau două persoane"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Gestionează serverul"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Schimbarea setărilor serverului și adăugarea de boți"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Administratorilor"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Gestionează rolurile"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Crearea, modificarea și acordarea rolurilor aflate sub al lui"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Administratorilor"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Gestionează canalele"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Crearea, modificarea și ștergerea canalelor"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Administratorilor"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Gestionează webhookurile"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Crearea de [webhookuri](/learn/discord-webhook), care postează din exterior"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Administratorilor"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Interzice accesul, exclude"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Scoaterea membrilor de pe server"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Moderatorilor de încredere"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Menționează @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Trimiterea unei notificări întregului server"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Echipei care face anunțurile"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Gestionează mesajele"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Ștergerea mesajelor altora"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderatorilor"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Pune membri în timeout"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Împiedicarea unui membru să scrie, cel mult 28 de zile"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Tuturor moderatorilor"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "De ce Administrator este un caz aparte"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Această permisiune le dă pe toate celelalte și **ignoră setările canalelor**. Un rol Administrator îți vede canalele private, chiar dacă îi refuzi accesul."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Este și cea pe care o cer mulți boți, de comoditate. Cei mai mulți nu au nevoie de ea: încearcă s-o retragi și să lași doar ce cere documentația lor."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Pentru echipă, [Authentication Manager](/docs/features/authentication-manager) de la RaidProtect evită să lași acest rol permanent: fiecare se autentifică atunci când are nevoie, iar rolul este retras la sfârșitul sesiunii."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Ierarhia rolurilor"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Ordinea rolurilor, în setările serverului, stabilește cine poate acționa asupra cui. Un moderator sau un bot poate sancționa doar membrii al căror cel mai înalt rol este **sub al lui**. Nici nu poate acorda un rol aflat mai sus."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Pune RaidProtect în capul listei**, altfel nu va putea sancționa o parte dintre membri."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Pune rolurile decorative la coadă**, fără nicio permisiune."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Între două roluri care se contrazic într-un canal, câștigă permisiunea.** Ca să blochezi un membru, retrage-i rolul care îl autorizează."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Pune ordine în permisiunile tale"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Începe cu @everyone.** Toți membrii au aceste permisiuni: niciuna nu trebuie să servească la gestionare sau moderare."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Deschide fiecare rol al echipei** și retrage ce nu folosești în fiecare săptămână."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Verifică rolurile boților**, mai ales pe cele cu Administrator."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Verifică rezultatul** cu [auditul](/docs/features/audit) RaidProtect: semnalează permisiunile riscante, canal cu canal."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Care este cea mai periculoasă permisiune pe Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administrator. Dă toate celelalte permisiuni și ignoră restricțiile canalelor. Un singur cont Administrator piratat este de ajuns ca să distrugă un server."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Trebuie să dau Administrator unui bot?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Aproape niciodată. Un bot compromis ar putea să șteargă totul. Dă-i doar permisiunile cerute de funcțiile pe care le folosești."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "De ce nu poate un moderator să sancționeze un membru?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Pentru că cel mai înalt rol al membrului este la același nivel cu al moderatorului sau deasupra lui. Urcă rolul moderatorului în lista de roluri."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Ce permisiuni las pentru @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Citirea și scrierea în canalele publice, reacții, vorbitul în canalele vocale. Nimic care să servească la gestionare, moderare sau la menționarea întregului server."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Principiul privilegiului minim"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Securizează-ți serverul Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Webhook Discord furat"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Ce este un nuke Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Un val de conturi sosește în câteva secunde. Modul anti-raid închide invitațiile și exclude noii veniți."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Alege o sancțiune ca să vezi ce mai poate face membrul."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Escrocherii Discord: cum le recunoști și îți aperi membrii"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Nitro fals, cazino MrBeast, „testează-mi jocul”, suport fals și cod QR: cele mai frecvente escrocherii Discord, în imagini, și cum le recunoști."
+  },
+  "learn.discord-scams.term": {
+    "message": "Escrocherii Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Cele mai frecvente escrocherii Discord"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Cele mai multe escrocherii Discord încearcă să-ți fure contul, apoi îl folosesc ca să-ți prindă în capcană prietenii. Vin adesea de la contul piratat al cuiva pe care îl cunoști, cu un cadou, o urgență sau o favoare de făcut."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Falsul Nitro gratuit"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Un mesaj îți oferă Nitro, cu un link de deschis repede. Pagina imită Discord și îți cere să te conectezi: parola ta ajunge direct la escroc."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Un cadou Nitro fals. Citește adresa literă cu literă: acolo se vede înșelătoria."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Un cadou adevărat se deschide în Discord și nu îți cere niciodată să te conectezi din nou."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Cazinoul și cripto, în imagini"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Patru capturi de ecran, aproape fără text: o celebritate precum MrBeast ar oferi bani pe un site de cazino. Ca să-ți retragi „câștigurile”, trebuie mai întâi să plătești. Banii nu există."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Cea mai răspândită escrocherie în acest moment: imagini postate în toate canalele de un cont piratat."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Împotriva acestei escrocherii acționează [ScamLens](/docs/features/scam-images), activ implicit pe serverele care folosesc RaidProtect: [260.000 de imagini șterse](/blog/scamlens-1-month-recap) doar în prima lui lună."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "„Poți să-mi testezi jocul?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Un prieten sau un necunoscut simpatic îți cere părerea despre jocul pe care îl dezvoltă. Fișierul conține un [token grabber](/learn/token-grabber), care îți fură contul fără să aibă nevoie de parolă."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Fișierul se deschide, nu se întâmplă nimic, iar contul tău este deja furat."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Falsul suport Discord și codul QR"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Ți se anunță o raportare, un cont care va fi șters în curând sau o verificare obligatorie. Ți se cere să scanezi un cod, să dai o parolă sau să vorbești cu un „agent”."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Un nume și un logo nu dovedesc nimic: oricine le poate copia."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "O variantă foarte răspândită: „ți-am raportat contul din greșeală, contactează acest admin ca să anulezi”. Nu există nici raportare, nici admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Reflexele care aproape întotdeauna sunt de ajuns"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Verifică pe altă cale.** Un prieten îți trimite un link neobișnuit? Sună-l sau scrie-i în altă parte înainte să dai clic."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Citește adresa site-ului până la capăt**, mai ales finalul, chiar înainte de primul „/”."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Fii precaut cu urgența.** Un cadou adevărat și un suport adevărat pot aștepta o oră."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Nu da niciodată** o parolă, un cod primit prin SMS sau un cod de rezervă."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Ai dat deja clic? Urmează pașii din pagina noastră [cont Discord piratat](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Cum îți aperi serverul"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtrează imaginile de înșelătorie** cu [ScamLens](/docs/features/scam-images): nu ai nimic de setat."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtrează linkurile** cu [Automod](/docs/features/automod#links) de la RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Închide mesajele private** dintre membri cu [Blocarea mesajelor private](/docs/features/dm-lock): multe escrocherii trec pe acolo."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Verifică noii veniți** cu un [captcha](/docs/features/captcha), ca să oprești conturile automatizate."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Avertizează-ți membrii.** Un anunț cu două exemple valorează mai mult decât un regulament lung."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Cum îmi dau seama dacă un cadou Nitro este adevărat?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Un cadou adevărat se afișează și se acceptă direct în Discord. Dacă ești trimis pe o pagină care cere parola, un cod QR sau un card bancar, este o escrocherie."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "De ce îmi trimite un prieten o escrocherie?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Pentru că i-a fost piratat contul. Escrocul scrie tuturor contactelor lui, care au încredere în el. Anunță-ți prietenul pe altă cale decât Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Am scanat un cod QR pe Discord, ce fac?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Schimbă imediat parola: deconectează toate dispozitivele, inclusiv pe cel al escrocului. Apoi activează autentificarea în doi pași."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Face MrBeast cu adevărat cadouri pe Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Nu prin capturi de ecran postate de un necunoscut sau de un prieten și nici pe un site de cazino. Imaginile acelea sunt fotomontaje."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Cont Discord piratat: ce faci?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Ce este un token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Imaginile de înșelătorie și ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Raportează un mesaj sau un cont către Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook Discord furat sau care dă spam: ce faci?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Un webhook postează înșelătorii pe serverul tău Discord? Cum îl ștergi, cum afli de unde s-a scurs și cum eviți să se repete."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook Discord: cum îl oprești când dă spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Un webhook este o adresă web care permite să publici într-un canal Discord fără cont și fără bot. Oricine are această adresă poate posta. Dacă dă spam, șterge-l: adresa lui încetează imediat să funcționeze."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "La ce folosește un webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Leagă un serviciu extern de un canal: un videoclip nou, o actualizare, o vânzare în magazin. Serviciul își trimite mesajul la adresa webhookului, iar Discord îl afișează cu numele și imaginea alese de tine."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Această adresă este o parolă.** Discord nu verifică cine o folosește. În schimb, permite doar să publici: nu dă acces nici la membrii tăi, nici la celelalte mesaje."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Oprește un webhook care dă spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Deschide setările serverului**, apoi „Integrări” și „Webhookuri”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Găsește-l pe cel care postează.** Nu te baza pe numele afișat pe mesaje: poate fi schimbat la fiecare trimitere. Ghidează-te după canal."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Șterge-l.** Schimbarea numelui sau a canalului nu ajută la nimic, adresa ar rămâne valabilă."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Șterge mesajele** și cere-le membrilor să nu dea clic."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "După ce webhookul a fost șters, adresa furată nu mai servește la nimic."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Banul nu funcționează**, fiindcă în spate nu există niciun cont. AutoMod-ul Discord nu ajută nici el: nu controlează nici boții, nici webhookurile."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "De unde s-a scurs?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adresa a fost distribuită**: o captură de ecran, un mesaj, un proiect publicat pe GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Serviciul conectat a fost piratat** sau configurația lui era vizibilă."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Un cont din echipă este piratat** și a creat el însuși webhookul. Este cazul cel mai grav: verifică [ce a mai schimbat](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Ca să afli cine a creat webhookul, uită-te în logurile serverului: ale tale din Discord sau cele de la [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Evită să se repete"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Rezervă permisiunea „Gestionează webhookurile”** administratorilor: permite să vezi adresele și să creezi altele. Este una dintre [permisiunile riscante](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Creează câte un webhook pentru fiecare serviciu**, cu un nume clar. Dacă se scurge unul, ștergi doar unul."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Șterge-le pe cele care nu mai servesc.** [Auditul](/docs/features/audit) RaidProtect semnalează webhookurile vechi."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Nu publica niciodată adresa unui webhook**, nici măcar într-un canal privat."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Se poate afla cine folosește un webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Nu. Discord nu afișează cine trimite mesajul. Logurile serverului arată doar cine a creat, modificat sau șters webhookul."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Poate un webhook furat să-mi pirateze serverul?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Nu, permite doar să publici în canalul lui. Pericolul vine de la linkurile de înșelătorie pe care le postează, pentru că membrii tăi cred că citesc un anunț oficial."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Poate un webhook să menționeze @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Da, tocmai asta face un webhook furat atât de supărător. Șterge-l primul, înainte să cureți mesajele."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Cum schimb adresa unui webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Creează unul nou, pune noua adresă în serviciul conectat, apoi șterge-l pe cel vechi."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Permisiunile Discord riscante"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Cont Discord piratat: ce faci?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Ce este spamul pe Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Securizează-ți serverul Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Cont Discord piratat: cum îl recuperezi?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Contul tău Discord este piratat sau trimite mesaje singur? Cum îl recuperezi, chiar dacă e-mailul a fost schimbat, și cum îți aperi serverele."
+  },
+  "learn.hacked-account.term": {
+    "message": "Cont Discord piratat"
+  },
+  "learn.hacked-account.title": {
+    "message": "Cont Discord piratat: ce faci?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Dacă mai ai acces la cont, schimbă-ți parola de pe un dispozitiv sigur: îl deconectează și pe atacator. Dacă ți-a fost schimbat e-mailul, deschide mesajul de la Discord primit pe vechea adresă: linkul din el anulează schimbarea timp de 48 de ore."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Cum îți dai seama că ți-a fost piratat contul"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Cel mai adesea, ceilalți observă înaintea ta. Semnele care nu înșală:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Mesaje pe care nu le-ai scris**, adesea imagini cu cazinouri sau cripto postate peste tot în câteva secunde."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Un e-mail de la Discord** care anunță o schimbare de adresă sau de parolă pe care nu ai cerut-o."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Un dispozitiv necunoscut** în lista conexiunilor tale."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Servere pe care nu le cunoști** sau un ban pe care nu-l înțelegi."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Mai ai acces la cont"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Fă-o în această ordine, dacă se poate de pe alt dispozitiv decât cel pe care îl foloseai: dacă un program rău intenționat rulează încă pe el, ți-ar fura și noile accesuri."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Schimbă parola.** Toate conexiunile în curs sunt întrerupte, inclusiv a atacatorului, iar [tokenul](/learn/token-grabber) furat nu mai funcționează."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Verifică-ți dispozitivele.** În setările Discord, pagina „Dispozitive” listează conexiunile la contul tău. Deconectează tot ce nu recunoști."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Activează autentificarea în doi pași** și păstrează codurile de rezervă în altă parte decât pe Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Elimină aplicațiile necunoscute**, din pagina „Aplicații autorizate” din setările tale."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Schimbă și parola căsuței de e-mail**, mai ales dacă era aceeași."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Curăță computerul afectat**: șterge fișierul suspect și rulează o scanare antivirus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Pagina „Dispozitive” arată cine este conectat la contul tău. Un dispozitiv necunoscut înseamnă atacatorul."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Atacatorul ți-a schimbat e-mailul sau parola"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Caută în **vechea ta căsuță de e-mail** mesajul pe care Discord îl trimite la fiecare schimbare de adresă, inclusiv în spam. Conține un link care anulează schimbarea și îți redă contul."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Acel link funcționează doar 48 de ore**, iar Discord nu îți poate trimite altul. Dacă a expirat, fă o cerere la [dis.gd/hackedaccount](https://dis.gd/hackedaccount), pagina Discord pentru conturile piratate."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord nu îți va răspunde niciodată prin mesaj privat în aplicație. Cine îți propune să-ți „recupereze contul” în schimbul banilor sau al unui cod este un alt escroc."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Un membru al serverului tău este piratat"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Persoana nu are nicio vină, dar contul ei este periculos cât timp nu l-a recuperat. Scopul: oprești pagubele fără să o pedepsești."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Taie accesul cu un [jail](/docs/features/moderation#jail).** Contul nu-ți mai vede canalele și nu mai poate posta nimic în ele. Persoana rămâne pe server și își regăsește accesele cu `/unjail`, după ce și-a recuperat contul. Trebuie să fi configurat [rolul Jail](/docs/features/sanctions#jail). **A dat deja spam peste tot?** Alege mai bine un [softban](/docs/features/moderation#softban): mesajele lui recente dispar, iar persoana revine cu o invitație."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Dacă face parte din echipă, retrage-i mai întâi rolurile.** Un cont cu permisiuni poate face un [nuke serverului](/learn/discord-nuke) în câteva secunde."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Caută ce a schimbat** în [loguri](/docs/features/logs): canale, roluri, boți adăugați și [webhookuri](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Anunță persoana** pe altă cale decât Discord și trimite-i această pagină."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens recunoaște o imagine de înșelătorie, o șterge și sancționează contul piratat înainte ca membrii tăi să dea clic."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect se ocupă în mare parte: [ScamLens](/docs/features/scam-images) șterge imaginile de înșelătorie, [anti-spamul](/docs/features/anti-spam) oprește mesajele postate în rafală, iar [copia de rezervă](/docs/features/backup#undo-member) permite să anulezi tot ce a schimbat un membru piratat."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Cum eviți să se repete"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Nu deschide fișierele primite în mesaje private**, nici de la un prieten: poate chiar contul lui este piratat."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Nu scana coduri QR** care ți se trimit: cel din Discord servește la conectarea unui dispozitiv la contul tău."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Folosește o parolă diferită** pentru Discord și pentru căsuța de e-mail."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Învață să le recunoști** pe [cele mai frecvente escrocherii](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Cum mi-a fost piratat contul în ciuda autentificării în doi pași?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Autentificarea în doi pași protejează conectarea. Un program rău intenționat, în schimb, fură tokenul unui cont deja conectat, iar un cod QR scanat validează conectarea în locul tău. În ambele cazuri, atacatorului nu i se cere niciun cod."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "De ce trimite contul meu Discord mesaje singur?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Pentru că îl folosește altcineva, de obicei cu un script care postează o escrocherie pe toate serverele tale. Schimbă imediat parola: îi tai accesul."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Cât timp am ca să anulez o schimbare de e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 de ore. Linkul se află în mesajul pe care Discord îl trimite la vechea ta adresă în momentul schimbării."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Trebuie să dau ban unui membru al cărui cont este piratat?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Nu, mai bine un jail: contul nu mai poate posta nimic, iar persoanei îi redai accesele după ce și-a recuperat contul. Dacă a dat deja spam în mai multe canale, un softban îi șterge și mesajele recente și o lasă să revină."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Cele mai frecvente escrocherii Discord"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Ce este un token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Securizează-ți serverul Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Sancțiunile Discord explicate"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Un cont automatizat scrie în canalul-capcană: este sancționat pe loc."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "O conversație falsă se recunoaște dintr-o privire: același bot a scris totul."
+  },
+  "learn.hub.search": {
+    "message": "Caută un articol"
+  },
+  "learn.hub.search.none": {
+    "message": "Niciun articol nu corespunde."
+  },
+  "learn.hub.search.site": {
+    "message": "Caută „{query}” pe tot site-ul"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Același rol Moderator, mai întâi cu Administrator, apoi doar cu ce îi trebuie."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Securizează-ți serverul Discord: lista de 10 puncte"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Permisiuni, nivel de verificare, boți, captcha, loguri, copie de rezervă: 10 setări ca să-ți securizezi serverul Discord, de bifat una câte una."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Securizează-ți serverul Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Securizează-ți serverul Discord în 10 puncte"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Ca să securizezi un server Discord, începe cu conturile echipei: autentificare în doi pași și permisiunea Administrator limitată la foarte puține persoane. Apoi setează intrarea pe server și pregătește tot ce trebuie ca să repari în caz de problemă."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Lista de verificare"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Bifează pe parcurs: progresul tău rămâne salvat pe acest dispozitiv."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Primele trei puncte te protejează de cele mai mari pagube. Dacă ai doar zece minute, începe cu ele."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Activează autentificarea în doi pași pe contul tău"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Contul tău deține serverul. Dacă este [piratat](/learn/hacked-account), restul nu mai protejează nimic."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Cere-o întregii echipe"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Proprietarul serverului poate impune autentificarea în doi pași tuturor celor care moderează."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Limitează Administrator la foarte puține persoane"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Două sau trei conturi sunt de ajuns. Ceilalți primesc [doar ce le trebuie](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Retrage permisiunile sensibile de la @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Menționarea tuturor, gestionarea mesajelor, crearea de webhookuri: [lista permisiunilor riscante](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Pune ordine în boți"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Elimină-i pe cei care nu mai servesc și retrage Administrator celor care nu au nevoie de el."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Alege un nivel de verificare Mediu sau mai mare"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Ține la distanță conturile create acum câteva minute, fără să-i incomodeze pe ceilalți."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Verifică membrii noi"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Un [captcha](/learn/captcha-discord) oprește conturile automatizate înainte să-ți vadă canalele."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrează spamul și escrocheriile"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spamul](/docs/features/anti-spam) și [ScamLens](/docs/features/scam-images) acționează chiar și când nu e nimeni conectat."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Activează logurile"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Fără [loguri](/docs/features/logs), nu poți afla cine a șters un canal sau a schimbat un rol."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Păstrează o copie de rezervă"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Cu o [copie de rezervă](/docs/features/backup), un canal sau un rol șters se recreează în câteva clicuri."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Ce nivel de verificare alegi?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Această setare Discord decide cine poate scrie de la sosire. Se află în setările serverului, alături de celelalte setări de securitate."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Nivel"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Ce trebuie ca să scrii"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Fără"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Nimic"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Scăzut"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "O adresă de e-mail verificată"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Mediu"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "În plus, un cont creat acum mai mult de 5 minute"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Ridicat"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "În plus, să fii membru al serverului de mai mult de 10 minute"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Maxim"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Un număr de telefon verificat"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Nivelul Mediu se potrivește celor mai multe servere.** Urcă la Ridicat în timpul unui [raid](/learn/discord-raid). Nivelul Maxim îndepărtează și membri adevărați, care nu vor să-și dea numărul."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Verifică-ți serverul cu o singură comandă"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Auditul de securitate](/docs/features/audit) RaidProtect controlează în locul tău o bună parte din această listă. Scrie `/audit`: primești un scor din 100, lista vulnerabilităților și un buton care le corectează pe cele mai multe."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Auditul trece în revistă serverul tău și propune să corecteze cele mai multe vulnerabilități cu un clic."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Ce faci în caz de atac?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Zeci de conturi sosesc deodată:** este un [raid](/learn/discord-raid). Închide invitațiile, modul anti-raid RaidProtect o face singur."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Canalele dispar:** este un [nuke](/learn/discord-nuke). Retrage imediat rolurile contului responsabil, apoi [recuperează-ți serverul](/learn/discord-nuke#recover): este posibil chiar dacă adaugi RaidProtect după atac."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Un membru postează escrocherii peste tot:** contul lui este [piratat](/learn/hacked-account). Un jail îl oprește fără să-l pedepsească, iar un softban îi șterge și mesajele recente."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Cu ce încep ca să securizez un server Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Cu conturile echipei. Activează autentificarea în doi pași, apoi retrage permisiunea Administrator tuturor celor care se pot lipsi de ea. Cele mai multe servere distruse au fost distruse de un cont cu prea multe drepturi."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Are nevoie un server mic să fie securizat?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Da, dar nu atât de mult. Conturile piratate își postează escrocheriile peste tot, oricât de mare ar fi serverul. Primele cinci puncte ale listei sunt de ajuns pentru un server între prieteni."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Ai nevoie de un bot ca să-ți securizezi serverul Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Permisiunile, autentificarea în doi pași și nivelul de verificare se setează în Discord. Un bot adaugă ce nu face Discord: captcha, detectarea imaginilor de înșelătorie, loguri detaliate și copie de rezervă."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Cât de des revăd aceste setări?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "La fiecare schimbare în echipă sau adăugare de bot, iar în rest la două sau trei luni. Un rol uitat este una dintre cele mai frecvente vulnerabilități."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Permisiunile Discord riscante"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Principiul privilegiului minim"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Auditul de securitate"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Cont Discord piratat: ce faci?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Un bot oficial afișează o insignă. Un self-bot arată ca orice alt membru, până în clipa în care dă spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Fără permisiune, răspunsul unei aplicații externe este vizibil doar pentru cel care o folosește."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Un cont trimite același mesaj în buclă. Anti-spamul șterge tot și sancționează autorul."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Scenariul clasic: un fișier de testat, iar contul tău nu mai este al tău."
+  },
+  "learn.toc.title": {
+    "message": "Pe această pagină",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "anunțuri"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "general"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "ajutor"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-distrus"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Gestionează rolurile"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Gestionează canalele"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Gestionează webhookurile"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Interzice accesul membrilor"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Logurile serverului"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "a șters #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Deschizi fișierul. Pare că nu se întâmplă nimic."
+  },
+  "learn.visual.token.2": {
+    "message": "Îți copiază tokenul, salvat pe computerul tău."
+  },
+  "learn.visual.token.3": {
+    "message": "Atacatorul îți folosește contul, fără parolă."
+  },
+  "learn.visual.token.msg": {
+    "message": "salut! mi-am terminat jocul, poți să-l testezi și să-mi spui ce părere ai? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Intră pe acest server, Nitro gratis!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Insigna „APP” lângă nume"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Adăugat de un admin al serverului"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Permisiuni alese de tine"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Folosește aplicații externe"
+  },
+  "learn.visual.apps.role": {
+    "message": "Rolul @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Intră pe acest server, Nitro gratis!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Tot canalul vede mesajul."
+  },
+  "learn.visual.apps.private": {
+    "message": "Doar cel care a dat comanda vede mesajul."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Anunțuri"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Noul videoclip este online!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro gratis pentru primii 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhookul canalului #anunțuri"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Șters: adresa lui nu mai funcționează, pentru nimeni."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Șterge"
+  },
+  "learn.visual.fake.1": {
+    "message": "salut tuturor"
+  },
+  "learn.visual.fake.2": {
+    "message": "cineva să joace diseară?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha adevărat"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot de atmosferă"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 mesaje, un singur autor, și e un bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Într-un mesaj"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Membrul retastează un cod sau apasă un buton."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Pe un site extern"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Un buton deschide o pagină în browserul lui."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Într-un Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Proba se deschide în Discord, ca un joc."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Site-ul îi vede adresa IP"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Adresa lui IP rămâne ascunsă"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Rămâne pe server"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Citește canalele"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Scrie în canale"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Își păstrează mesajele recente"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Poate reveni cu o invitație"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Avertisment"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Pentru el nu se schimbă nimic, dar evidența rămâne în istoricul lui."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Cel mult 28 de zile. Nu mai poate nici să reacționeze, nici să vorbească în vocal."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Un rol îi retrage dreptul de a scrie, cât timp vrei tu."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Vede doar un canal de informare. Util pentru un cont piratat: apoi îi redai accesele."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Excludere"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Iese, dar mesajele lui rămân."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Iese, iar mesajele lui recente dispar. De preferat dacă un cont piratat a dat deja spam peste tot."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Ban"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Nu revine cât timp banul este valabil. Aici, i-au fost șterse și mesajele recente."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Pune membri în timeout"
+  },
+  "learn.visual.role.messages": {
+    "message": "Gestionează mesajele"
+  },
+  "learn.visual.role.kick": {
+    "message": "Exclude membri"
+  },
+  "learn.visual.role.title": {
+    "message": "Rolul Moderator"
+  },
+  "learn.visual.role.before": {
+    "message": "Cont piratat: poate șterge toate canalele și toate rolurile."
+  },
+  "learn.visual.role.after": {
+    "message": "Cont piratat: canalele și rolurile sunt în afara controlului lui."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Face orice, oriunde, chiar și în canalele care îi sunt închise. Nicio setare de canal nu-l oprește."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Să dea unui complice rolurile aflate sub al lui sau să le retragă echipei tale."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Să șteargă canalele și mesajele lor, apoi să creeze altele ca să dea spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Să creeze un webhook și să posteze din exterior, chiar și după ce își pierde rolul."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Să interzică accesul tuturor membrilor aflați sub rolul lui, cu tot cu mesajele lor recente."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Menționează @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Să trimită un link de înșelătorie cu o notificare către tot serverul."
+  },
+  "learn.visual.perm.title": {
+    "message": "Un cont piratat poate:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Dispozitive"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Franța · acest dispozitiv"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Oraș necunoscut · acum 4 minute"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Deconectează toate dispozitivele"
+  },
+  "learn.visual.devices.done": {
+    "message": "Necunoscutul este deconectat. Schimbă-ți acum parola."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Cadou! 1 an de Nitro gratis, valabil încă 10 minute 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adresa imită Discord, cu un „l” în locul lui „i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Numărătoarea inversă te împinge să dai clic fără să gândești."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Un prieten care nu scrie niciodată așa: contul lui este probabil piratat."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Totul e în imagini, ca să scape de filtrele de text."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "O celebritate „oferă” bani pe un site de cazino sau de cripto."
+  },
+  "learn.visual.scam.game": {
+    "message": "hei, poți să-mi testezi jocul? am nevoie de păreri înainte să-l lansez"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Un program de rulat, trimis în mesaj privat."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Nicio pagină Steam sau itch.io, doar un fișier sau un site necunoscut."
+  },
+  "learn.visual.scam.support": {
+    "message": "Contul tău a fost raportat și va fi șters în 24 de ore. Scanează acest cod ca să-ți dovedești identitatea."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Echipa Discord nu îți cere niciodată parola, nici prin e-mail, nici în mesaj privat."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Acest cod QR îl conectează pe escroc la contul tău."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Oricine se poate numi „Discord Support”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} puncte din {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "știu unde locuiești, o să-ți public adresa"
+  },
+  "learn.visual.report.title": {
+    "message": "Raportează mesajul"
+  },
+  "learn.visual.report.text": {
+    "message": "Alege încălcarea, precizeaz-o, apoi trimite."
+  },
+  "learn.visual.report.reply": {
+    "message": "Răspunde"
+  },
+  "learn.visual.report.copy": {
+    "message": "Copiază linkul mesajului"
+  },
+  "inviteCard.cta": {
+    "message": "Adaugă botul"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Limba botului"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Limba actuală: **Urmează limba din Discord**. Se aplică răspunsurilor pe care le primești pe toate serverele și în panoul de control."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Alege limba botului"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Urmează limba din Discord"
   }
 }

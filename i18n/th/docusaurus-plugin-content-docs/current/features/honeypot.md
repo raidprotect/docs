@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" /> **ใช้ทำอะไร:** จับบัญชีที่ถูกแฮ็กและบอทที่สแปมลิงก์หรือข้อความ
+- <BotIcon name="HoneyPotWhite" /> **ใช้ทำอะไร:** จับ[บัญชีที่ถูกแฮ็ก](/learn/hacked-account)และบอทที่สแปมลิงก์หรือข้อความ
 - <BotIcon name="Sanctions" /> **ค่าเริ่มต้น:** เมื่อเปิดใช้งาน จะใช้ Softban ทันที
 - <BotIcon name="Settings" /> **ตั้งค่าที่ไหน:** <SettingsPath to={['การป้องกัน', 'HoneyPot']} />
 

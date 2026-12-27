@@ -1,12 +1,12 @@
 import { useState } from "react";
 import type { Component } from "../../types";
 import type { ModalData } from "../../Modal";
-import { t, i, btn, text, sep, row, section, container, type IconName } from "./kit";
-import { selectField, textField } from "./general";
+import { t, i, btn, text, sep, row, section, select, container, type IconName } from "./kit";
+import { LANGS, selectField, textField } from "./general";
 import { RO, type Part } from "./state";
 
 /* Authentification Manager (/settings › Protection, ou /auth-settings) et
- * profil d'authentification du membre (/auth-profile). Ces écrans n'ont ni
+ * profil d'authentification du membre (/me). Ces écrans n'ont ni
  * fil d'Ariane ni rangée Support/Documentation. */
 
 const GRADES = ["S", "A", "B", "C", "D", "E"] as const;
@@ -173,6 +173,12 @@ export function useAuthPart(): Part {
       sep(),
       text(`-# ${t("profile.log1", "il y a 2 jours Activation de la 2FA")}\n-# ${t("profile.log2", "il y a 2 jours Ajout d'un code PIN")}`),
       row(btn({ label: t("profile.allLogs", "Voir tous les logs"), style: 1 })),
+      sep(),
+      text(`### ${t("profile.lang", "Langue du bot")}\n${t("profile.langHint", "Langue actuelle : **Suivre la langue de Discord**. Elle s'applique à vos réponses sur tous les serveurs et sur le tableau de bord.")}`),
+      select(t("profile.langPh", "Choisir la langue du bot"), [
+        { label: t("profile.langFollow", "Suivre la langue de Discord"), emoji: "iconLanguage", default: true },
+        ...LANGS.map(([label, emoji]) => ({ label, emoji })),
+      ]),
       sep(),
       text(`-# ${t("profile.gradeIs", "Votre Grade de Sécurité est")} ${rank("A")}, ${t("profile.hintA", "Ajoutez un Passkey pour atteindre le grade maximum.")}`),
     ]),

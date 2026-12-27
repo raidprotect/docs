@@ -64,7 +64,7 @@ Bạn cần quyền **Tạo lời mời** trong kênh đã chọn, và RaidProte
 Sau khi lời mời được tạo, RaidProtect tóm tắt các thiết lập của nó: kênh, thời hạn, lượt dùng, vai trò và danh sách người dùng.
 
 :::warning Vai trò bị từ chối
-Một lời mời không bao giờ cấp một vai trò mang quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…), kể cả khi chính chủ sở hữu tạo lời mời: [kiểm tra bảo mật](./audit.md) sẽ báo ngay một lời mời như vậy. Trình chỉnh sửa từ chối vai trò đó và nêu tên các quyền liên quan.
+Một lời mời không bao giờ cấp một vai trò mang [quyền nhạy cảm](/learn/discord-permissions) (quản trị viên, quản lý, kiểm duyệt…), kể cả khi chính chủ sở hữu tạo lời mời: [kiểm tra bảo mật](./audit.md) sẽ báo ngay một lời mời như vậy. Trình chỉnh sửa từ chối vai trò đó và nêu tên các quyền liên quan.
 :::
 
 ## <BotIcon name="Filter" />Giới hạn tự động <span className="badge-premium">Premium</span> {#auto-limit}

@@ -15,7 +15,7 @@ Tiba-tiba seorang anggota servermu memposting giveaway palsu atau promosi kasino
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Gunanya:** menghapus gambar penipuan (kripto, giveaway palsu, promosi kasino palsu) sebelum ada anggota yang tertipu.
+- <BotIcon name="ScamLens" />**Gunanya:** menghapus [gambar penipuan](/learn/discord-scams) (kripto, giveaway palsu, promosi kasino palsu) sebelum ada anggota yang tertipu.
 - <BotIcon name="Time" />**Awalnya:** aktif begitu RaidProtect masuk ke servermu, tanpa perlu mengatur apa pun.
 - <BotIcon name="Settings" />**Tempat mengaturnya:** <SettingsPath to={['Perlindungan', 'Automod', 'Gambar']} />
 

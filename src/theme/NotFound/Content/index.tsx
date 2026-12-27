@@ -5,14 +5,15 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Props} from '@theme/NotFound/Content';
 import Heading from '@theme/Heading';
 import SearchHero from '@theme/SearchHero';
+import SpamSnake from '@site/src/components/SpamSnake';
 import styles from './styles.module.css';
 
 export default function NotFoundContent({className}: Props): ReactNode {
   const homeUrl = useBaseUrl('/');
   return (
     <main className={clsx('container margin-vert--xl', className)}>
-      <div className="row">
-        <div className={clsx("col col--6 col--offset-3", styles.container404)}>
+      <div className={styles.layout}>
+        <div className={styles.container404}>
           <Heading as="h1" className={styles.title404}>
             <Translate
               id="theme.NotFound.title"
@@ -53,6 +54,7 @@ export default function NotFoundContent({className}: Props): ReactNode {
             </a>
           </div>
         </div>
+        <SpamSnake className={styles.game} />
       </div>
     </main>
   );

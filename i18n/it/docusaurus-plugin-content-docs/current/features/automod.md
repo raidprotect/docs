@@ -8,7 +8,7 @@ keywords: ["insulti", "parolacce", "parole vietate", "filtro parole", "bloccare 
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Un link truffa, un insulto o un invito a un altro server può essere pubblicato a qualsiasi ora, anche quando nessun moderatore è presente. L'**Automod** di RaidProtect elimina questi contenuti da solo, con i suoi filtri e quelli dell'**AutoMod di Discord**, riuniti in un'unica schermata. Ogni filtro ha la sua sanzione per l'autore del messaggio.
+Un link [truffa](/learn/discord-scams), un insulto o un invito a un altro server può essere pubblicato a qualsiasi ora, anche quando nessun moderatore è presente. L'**Automod** di RaidProtect elimina questi contenuti da solo, con i suoi filtri e quelli dell'**AutoMod di Discord**, riuniti in un'unica schermata. Ogni filtro ha la sua sanzione per l'autore del messaggio.
 
 <InBrief>
 

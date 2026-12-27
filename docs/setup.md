@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Installer RaidProtect sur un serveur Discord","description":"Installer et configurer le bot de protection RaidProtect avec les commandes /setup et /settings.","step":[{"@type":"HowToStep","position":1,"name":"Lancer /setup","text":"Tapez /setup dans un salon où le bot est actif pour ouvrir l'assistant d'installation."},{"@type":"HowToStep","position":2,"name":"Choisir les protections","text":"Parcourez les sections Général, Arrivées, Protection et Modération. Les protections conseillées pour votre serveur sont déjà cochées : ajustez-les."},{"@type":"HowToStep","position":3,"name":"Valider le récapitulatif","text":"Le bot affiche un récapitulatif de ce qu'il va créer, modifier et régler. Cliquez sur « Installer » pour l'appliquer."},{"@type":"HowToStep","position":4,"name":"Ajuster avec /settings","text":"Utilisez /settings à tout moment : le tableau de bord regroupe les réglages en cinq onglets, Général, Arrivées, Protection, Modération et Utilitaires."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Vous venez d'ajouter RaidProtect à votre serveur Discord ? Deux commandes suffisent pour le configurer : [`/setup`](#install) installe en une fois les protections conseillées, et [`/settings`](#settings) vous permet de tout régler ensuite, quand vous le voulez. Le bot n'est pas encore sur votre serveur ? [Invitez-le](https://raidprotect.bot/invite) d'abord.
+Vous venez d'ajouter RaidProtect à votre serveur Discord ? Deux commandes suffisent pour le configurer : [`/setup`](#install) installe en une fois les protections conseillées, et [`/settings`](#settings) vous permet de tout régler ensuite, quand vous le voulez.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Par où commencer {#etapes}
 
@@ -68,7 +70,7 @@ Le [DISCON](./features/discon.md) est aussi expliqué dans l'assistant : il est
 En plus des protections choisies, l'installation :
 
 - **crée le salon `#raidprotect-logs`** s'il n'existe pas, visible des administrateurs et de la personne qui a ajouté le bot ;
-- **retire à `@everyone` les permissions dangereuses** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les rôles, les messages, les webhooks et les fils, Mentionner `@everyone`, Exclure temporairement.
+- **retire à `@everyone` les [permissions dangereuses](/learn/discord-permissions)** : Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les rôles, les messages, les webhooks et les fils, Mentionner `@everyone`, Exclure temporairement.
 
 À la fin, un aperçu de l'[audit de sécurité](./features/audit.md) vous montre ce qui peut encore être amélioré. Des raccourcis vous permettent de tester le captcha, de personnaliser le message de bienvenue ou d'ouvrir tous les réglages.
 
@@ -166,7 +168,7 @@ L'assistant `/setup` couvre déjà l'essentiel. Pour aller plus loin, ou pour pr
 | Des [raids](/learn/discord-raid) : des vagues de comptes qui débarquent d'un coup | L'[Auto RaidMode](./features/raid-mode.md) bloque ou filtre les arrivées le temps de l'attaque. Le [DISCON](./features/discon.md) vous permet de durcir tout le serveur en un clic. |
 | Du [spam](/learn/spam-discord), de la pub, des liens d'arnaque | L'[anti-spam](./features/anti-spam.mdx) sanctionne automatiquement. Le [HoneyPot](./features/honeypot.md) piège les comptes de spam. |
 | Des [bots](/learn/self-bot) qui rejoignent en masse | Le [captcha](./features/captcha.md) fait prouver à chaque arrivant qu'il est humain. L'[âge minimum du compte](./features/onboarding.md#minage) écarte les comptes créés la veille. |
-| Des arnaques en image (faux giveaways, phishing) | Le [filtre d'images](./features/scam-images.md) les détecte et les supprime. |
+| Des arnaques en image ([faux giveaways, phishing](/learn/discord-scams)) | Le [filtre d'images](./features/scam-images.md) les détecte et les supprime. |
 | Un risque de [nuke](/learn/discord-nuke) ou des comptes du staff piratés | Appliquez le [moindre privilège](/learn/least-privilege) et utilisez l'[Authentification Manager](./features/authentication-manager.mdx). |
 | Une communauté qui peut vous aider à modérer | Activez les [signalements](./features/reports.md). |
 

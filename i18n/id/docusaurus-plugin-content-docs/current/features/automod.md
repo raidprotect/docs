@@ -8,7 +8,7 @@ keywords: ["kata kasar", "toxic", "kata terlarang", "filter", "blokir kata", "bl
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Tautan penipuan, hinaan, atau undangan ke server lain bisa diposting kapan saja, bahkan saat tidak ada moderator yang berjaga. **Automod** RaidProtect menghapus konten seperti itu secara otomatis, lewat filternya sendiri dan filter **AutoMod Discord**, semuanya di satu layar. Setiap filter punya sanksi sendiri untuk pengirim pesan.
+[Tautan penipuan](/learn/discord-scams), hinaan, atau undangan ke server lain bisa diposting kapan saja, bahkan saat tidak ada moderator yang berjaga. **Automod** RaidProtect menghapus konten seperti itu secara otomatis, lewat filternya sendiri dan filter **AutoMod Discord**, semuanya di satu layar. Setiap filter punya sanksi sendiri untuk pengirim pesan.
 
 <InBrief>
 

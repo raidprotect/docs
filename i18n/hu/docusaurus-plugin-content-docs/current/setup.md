@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect telepítése Discord-szerverre","description":"A RaidProtect védelmi bot telepítése és beállítása a /setup és a /settings paranccsal.","step":[{"@type":"HowToStep","position":1,"name":"A /setup elindítása","text":"Írd be a /setup parancsot egy olyan csatornában, ahol a bot aktív, hogy megnyisd a telepítővarázslót."},{"@type":"HowToStep","position":2,"name":"A védelmek kiválasztása","text":"Lépj végig az Általános, Érkezések, Védelem és Moderáció szekciókon. A szervered számára ajánlott védelmek már ki vannak pipálva: igazítsd őket a szükségleteidhez."},{"@type":"HowToStep","position":3,"name":"Az összegzés jóváhagyása","text":"A bot összegzést mutat arról, mit fog létrehozni, módosítani és beállítani. Kattints a „Telepítés” gombra az alkalmazáshoz."},{"@type":"HowToStep","position":4,"name":"Finomhangolás a /settings paranccsal","text":"Használd bármikor a /settings parancsot: a vezérlőpult a beállításokat öt lapon gyűjti össze: Általános, Érkezések, Védelem, Moderálás és Eszközök."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Épp most adtad hozzá a RaidProtectet a Discord-szerveredhez? Két parancs elég a beállításához: a [`/setup`](#install) egyszerre telepíti az ajánlott védelmeket, a [`/settings`](#settings) pedig később bármikor mindent beállíthatsz vele. A bot még nincs a szervereden? Előbb [hívd meg](https://raidprotect.bot/invite).
+Épp most adtad hozzá a RaidProtectet a Discord-szerveredhez? Két parancs elég a beállításához: a [`/setup`](#install) egyszerre telepíti az ajánlott védelmeket, a [`/settings`](#settings) pedig később bármikor mindent beállíthatsz vele.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Hol kezdd {#etapes}
 
@@ -68,7 +70,7 @@ A [DISCON](./features/discon.md) is szerepel a varázslóban magyarázattal: min
 A kiválasztott védelmeken túl a telepítés:
 
 - **létrehozza a `#raidprotect-logs` csatornát**, ha még nem létezik, az adminisztrátorok és a bothoz hozzáadó személy számára láthatóan;
-- **elveszi az `@everyone` szerepkörtől a veszélyes jogosultságokat**: Adminisztrátor, Tagok kitiltása, Tagok kirúgása, Szerver kezelése, Csatornák, Szerepkörök, Üzenetek, Webhookok és Szálak kezelése, az `@everyone` megemlítése, Tagok időkorlátozása.
+- **elveszi az `@everyone` szerepkörtől a [veszélyes jogosultságokat](/learn/discord-permissions)**: Adminisztrátor, Tagok kitiltása, Tagok kirúgása, Szerver kezelése, Csatornák, Szerepkörök, Üzenetek, Webhookok és Szálak kezelése, az `@everyone` megemlítése, Tagok időkorlátozása.
 
 A végén a [biztonsági audit](./features/audit.md) előnézete megmutatja, mi javítható még. Gyorsgombokkal kipróbálhatod a captchát, testreszabhatod az üdvözlőüzenetet, vagy megnyithatod az összes beállítást.
 
@@ -166,7 +168,7 @@ A `/setup` varázsló már lefedi a lényeget. A továbblépéshez, vagy ha MI-v
 | [Raidek](/learn/discord-raid): fiókok hullámai, amelyek egyszerre érkeznek | Az [Auto RaidMode](./features/raid-mode.md) a támadás idejére blokkolja vagy szűri az érkezéseket. A [DISCON](./features/discon.md) egy kattintással megerősíti az egész szervert. |
 | [Spam](/learn/spam-discord), reklám, átverő linkek | Az [anti-spam](./features/anti-spam.mdx) automatikusan szankcionál. A [HoneyPot](./features/honeypot.md) csapdába ejti a spamfiókokat. |
 | Tömegesen csatlakozó [botok](/learn/self-bot) | A [captcha](./features/captcha.md) minden érkezővel bizonyíttatja, hogy ember. A [minimális fiókkor](./features/onboarding.md#minage) kiszűri az előző nap létrehozott fiókokat. |
-| Képes átverések (hamis nyereményjátékok, adathalászat) | A [képszűrő](./features/scam-images.md) felismeri és törli őket. |
+| Képes átverések ([hamis nyereményjátékok, adathalászat](/learn/discord-scams)) | A [képszűrő](./features/scam-images.md) felismeri és törli őket. |
 | [Nuke](/learn/discord-nuke) veszélye vagy meghackelt staff-fiókok | Alkalmazd a [legkisebb jogosultság elvét](/learn/least-privilege), és használd az [Authentication Managert](./features/authentication-manager.mdx). |
 | Egy közösség, amely segíthet a moderálásban | Kapcsold be a [jelentéseket](./features/reports.md). |
 

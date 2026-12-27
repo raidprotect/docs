@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"วิธีติดตั้ง RaidProtect ในเซิร์ฟเวอร์ Discord","description":"ติดตั้งและตั้งค่าบอทป้องกัน RaidProtect ด้วยคำสั่ง /setup และ /settings","step":[{"@type":"HowToStep","position":1,"name":"รัน /setup","text":"พิมพ์ /setup ในช่องที่บอทใช้งานได้ เพื่อเปิดตัวช่วยติดตั้ง"},{"@type":"HowToStep","position":2,"name":"เลือกระบบป้องกัน","text":"ไล่ดูส่วนทั่วไป สมาชิกใหม่ การป้องกัน และการดูแล ระบบป้องกันที่แนะนำสำหรับเซิร์ฟเวอร์ของคุณถูกเลือกไว้แล้ว ปรับได้ตามต้องการ"},{"@type":"HowToStep","position":3,"name":"ตรวจสรุป","text":"บอทแสดงสรุปสิ่งที่จะสร้าง แก้ไข และตั้งค่า กด «ติดตั้ง» เพื่อใช้งาน"},{"@type":"HowToStep","position":4,"name":"ปรับด้วย /settings","text":"ใช้ /settings ได้ทุกเมื่อ: แดชบอร์ดแบ่งการตั้งค่าเป็นห้าแท็บ ได้แก่ ทั่วไป การเข้าร่วม การป้องกัน การดูแล และเครื่องมือ"}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-เพิ่ม RaidProtect เข้าเซิร์ฟเวอร์ Discord แล้วใช่ไหม? ใช้แค่สองคำสั่งก็ตั้งค่าได้: [`/setup`](#install) ติดตั้งระบบป้องกันที่แนะนำให้ในครั้งเดียว และ [`/settings`](#settings) ให้คุณปรับทุกอย่างทีหลังได้ตามต้องการ ถ้าบอทยังไม่อยู่ในเซิร์ฟเวอร์ ให้[เชิญบอท](https://raidprotect.bot/invite)ก่อน
+เพิ่ม RaidProtect เข้าเซิร์ฟเวอร์ Discord แล้วใช่ไหม? ใช้แค่สองคำสั่งก็ตั้งค่าได้: [`/setup`](#install) ติดตั้งระบบป้องกันที่แนะนำให้ในครั้งเดียว และ [`/settings`](#settings) ให้คุณปรับทุกอย่างทีหลังได้ตามต้องการ
+
+<InviteCard />
 
 ## <BotIcon name="Info" />เริ่มจากตรงไหน {#etapes}
 
@@ -68,7 +70,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 นอกจากระบบป้องกันที่เลือก การติดตั้งยังทำสิ่งต่อไปนี้:
 
 - **สร้างช่อง `#raidprotect-logs`** หากยังไม่มี โดยให้เฉพาะผู้ดูแลระบบและคนที่เพิ่มบอทมองเห็น
-- **ถอดสิทธิ์อันตรายออกจาก `@everyone`**: ผู้ดูแลระบบ, แบนสมาชิก, เตะสมาชิก, จัดการเซิร์ฟเวอร์, ช่อง, บทบาท, ข้อความ, เว็บฮุก และเธรด, กล่าวถึง `@everyone`, หมดเวลาสมาชิก
+- **ถอด[สิทธิ์อันตราย](/learn/discord-permissions)ออกจาก `@everyone`**: ผู้ดูแลระบบ, แบนสมาชิก, เตะสมาชิก, จัดการเซิร์ฟเวอร์, ช่อง, บทบาท, ข้อความ, เว็บฮุก และเธรด, กล่าวถึง `@everyone`, หมดเวลาสมาชิก
 
 ตอนท้าย ตัวอย่าง[การตรวจสอบความปลอดภัย](./features/audit.md)จะแสดงสิ่งที่ยังปรับปรุงได้ และมีทางลัดให้ทดสอบ Captcha ปรับข้อความต้อนรับ หรือเปิดการตั้งค่าทั้งหมด
 
@@ -166,7 +168,7 @@ Discord ให้บอทจัดการได้เฉพาะบทบา
 | [เรด](/learn/discord-raid): บัญชีจำนวนมากทะลักเข้ามาพร้อมกัน | [Auto RaidMode](./features/raid-mode.md) บล็อกหรือกรองสมาชิกใหม่ตลอดช่วงการโจมตี [DISCON](./features/discon.md) ให้คุณเพิ่มความเข้มงวดทั้งเซิร์ฟเวอร์ได้ในคลิกเดียว |
 | [สแปม](/learn/spam-discord) โฆษณา ลิงก์หลอกลวง | [ระบบป้องกันสแปม](./features/anti-spam.mdx) ลงโทษโดยอัตโนมัติ [HoneyPot](./features/honeypot.md) ดักบัญชีสแปม |
 | [บอท](/learn/self-bot)ที่เข้าร่วมเป็นจำนวนมาก | [Captcha](./features/captcha.md) ให้สมาชิกใหม่ทุกคนพิสูจน์ว่าเป็นมนุษย์ [อายุบัญชีขั้นต่ำ](./features/onboarding.md#minage) กันบัญชีที่เพิ่งสร้างเมื่อวาน |
-| การหลอกลวงด้วยรูปภาพ (แจกของปลอม ฟิชชิง) | [ตัวกรองรูปภาพ](./features/scam-images.md) ตรวจจับและลบให้ |
+| การหลอกลวงด้วยรูปภาพ ([แจกของปลอม ฟิชชิง](/learn/discord-scams)) | [ตัวกรองรูปภาพ](./features/scam-images.md) ตรวจจับและลบให้ |
 | ความเสี่ยงจาก[nuke](/learn/discord-nuke) หรือบัญชีทีมงานถูกแฮ็ก | ใช้[หลักสิทธิ์น้อยที่สุด](/learn/least-privilege)และ[Authentication Manager](./features/authentication-manager.mdx) |
 | ชุมชนที่ช่วยคุณดูแลได้ | เปิด[รายงาน](./features/reports.md) |
 

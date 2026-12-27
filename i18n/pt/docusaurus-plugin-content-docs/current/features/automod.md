@@ -8,7 +8,7 @@ keywords: ["xingamentos", "palavrões", "palavras proibidas", "filtro de palavra
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Um link de golpe, um insulto ou um convite para outro servidor pode ser postado a qualquer hora, mesmo sem nenhum moderador por perto. O **Automod** do RaidProtect retira esses conteúdos sozinho, com os filtros dele e os do **AutoMod do Discord**, reunidos em uma única tela. Cada filtro tem a sua própria sanção para o autor da mensagem.
+Um link de [golpe](/learn/discord-scams), um insulto ou um convite para outro servidor pode ser postado a qualquer hora, mesmo sem nenhum moderador por perto. O **Automod** do RaidProtect retira esses conteúdos sozinho, com os filtros dele e os do **AutoMod do Discord**, reunidos em uma única tela. Cada filtro tem a sua própria sanção para o autor da mensagem.
 
 <InBrief>
 

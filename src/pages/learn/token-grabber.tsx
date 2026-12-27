@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {TokenScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +20,7 @@ export default function TokenGrabberPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.token-grabber.metaDescription',
       message:
-        "Un token grabber est un programme malveillant qui vole le token Discord d'un compte pour le pirater, sans mot de passe. Comment ça marche et comment se protéger.",
+        "Un token grabber est un programme malveillant qui vole l'accès à un compte Discord, sans mot de passe. Comment ça marche, et comment s'en protéger.",
       description: 'Learn article meta description: token grabber',
     }),
     term: translate({
@@ -100,6 +102,9 @@ export default function TokenGrabberPage(): ReactNode {
                 et sans le moindre signe visible.
               </Translate>
             </p>
+            <Figure caption={translate({id: 'learn.token-grabber.fig', message: "Le scénario classique : un fichier à tester, et votre compte ne vous appartient plus."})}>
+              <TokenScene />
+            </Figure>
           </>
         ),
       },

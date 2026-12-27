@@ -9,7 +9,7 @@ keywords: ["backup", "server herstellen", "verwijderd kanaal terughalen", "verwi
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Een raid, een gehackt staffaccount of een verkeerde handeling? Met de back-up van RaidProtect zet je je Discord-server terug zoals hij was, zonder alles met de hand opnieuw te doen.
+Een raid, een [gehackt staffaccount](/learn/hacked-account) of een verkeerde handeling? Met de back-up van RaidProtect zet je je Discord-server terug zoals hij was, zonder alles met de hand opnieuw te doen.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Een raid, een gehackt staffaccount of een verkeerde handeling? Met de back-up va
 
 | Jouw situatie | Wat je moet doen |
 | --- | --- |
-| Een lid heeft alles kapotgemaakt, of een kanaal is per ongeluk verwijderd | [Terugdraaien](#undo): alleen de gekozen wijzigingen worden ongedaan gemaakt. |
+| Een lid heeft [alles kapotgemaakt](/learn/discord-nuke), of een kanaal is per ongeluk verwijderd | [Terugdraaien](#undo): alleen de gekozen wijzigingen worden ongedaan gemaakt. |
 | De hele server is getroffen | [Een back-up herstellen](#restore): de server krijgt de staat van een bepaalde dag terug. |
 | Je bereidt een grote wijziging voor | [Een back-up maken](#create) voordat je begint. |
 
@@ -118,7 +118,7 @@ Een terugdraaiactie maakt **maximaal 500 wijzigingen** ongedaan. Wil je meer, st
 | Toegevoegde bots, uitnodigingen, threads en AutoMod-regels | |
 
 :::warning
-Een opnieuw gemaakt kanaal komt terug **zonder zijn berichten**. Een opnieuw gemaakte webhook krijgt een ander adres: vervang het oude overal waar je het gebruikte.
+Een opnieuw gemaakt kanaal komt terug **zonder zijn berichten**. Een opnieuw gemaakte [webhook](/learn/discord-webhook) krijgt een ander adres: vervang het oude overal waar je het gebruikte.
 :::
 
 <details>

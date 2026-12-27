@@ -15,7 +15,7 @@ Et medlem af din Discord-server poster pludselig en falsk giveaway eller en casi
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Hvad det bruges til:** at fjerne svindelbilleder (krypto, falske giveaways, falske casinoreklamer), før et medlem går i fælden.
+- <BotIcon name="ScamLens" />**Hvad det bruges til:** at fjerne [svindelbilleder](/learn/discord-scams) (krypto, falske giveaways, falske casinoreklamer), før et medlem går i fælden.
 - <BotIcon name="Time" />**Som standard:** aktivt, så snart RaidProtect kommer til din server, uden at du indstiller noget.
 - <BotIcon name="Settings" />**Hvor du indstiller det:** <SettingsPath to={['Beskyttelse', 'Automod', 'Billeder']} />
 

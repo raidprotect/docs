@@ -1585,7 +1585,7 @@ html[data-theme="light"] .authVerify {
 
 .auditCard {
   flex-shrink: 0;
-  max-width: 300px;
+  max-width: min(300px, 100%);
   background: #393b40;
   border: 1px solid #4c4f55;
   border-left: 4px solid #e58422;
@@ -1655,6 +1655,10 @@ html[data-theme="light"] .auditCardClean {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.gaugeLabelLong {
+  width: 94px;
 }
 
 .gaugeLabel img {
@@ -1776,5 +1780,24 @@ html[data-theme="light"] .auditLogItem {
   .animWrap {
     max-width: 100%;
     overflow-x: clip;
+  }
+}
+
+/* Sur téléphone : la place va au texte des arrivées (anti-raid), et les corrections passent sous le rapport (audit). */
+@media (max-width: 480px) {
+  .joinTime {
+    display: none;
+  }
+
+  .raidScene .memberList {
+    width: 132px;
+  }
+
+  .auditFlex {
+    flex-wrap: wrap;
+  }
+
+  .auditWrap {
+    min-height: 470px;
   }
 }

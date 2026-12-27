@@ -64,7 +64,7 @@ Ti serve il permesso **Creare invito** nel canale scelto, e serve anche a RaidPr
 Una volta creato l'invito, RaidProtect ne riepiloga le impostazioni: canale, scadenza, utilizzi, ruoli ed elenco degli utenti.
 
 :::warning Ruoli rifiutati
-Un invito non assegna mai un ruolo che ha un permesso sensibile (amministratore, gestione, moderazione…), nemmeno se a crearlo è il proprietario: l'[audit di sicurezza](./audit.md) segnalerebbe subito un invito del genere. L'editor rifiuta il ruolo e nomina i permessi in questione.
+Un invito non assegna mai un ruolo che ha un [permesso sensibile](/learn/discord-permissions) (amministratore, gestione, moderazione…), nemmeno se a crearlo è il proprietario: l'[audit di sicurezza](./audit.md) segnalerebbe subito un invito del genere. L'editor rifiuta il ruolo e nomina i permessi in questione.
 :::
 
 ## <BotIcon name="Filter" />Limite automatico <span className="badge-premium">Premium</span> {#auto-limit}

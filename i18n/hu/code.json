@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "A Discord nuke egy szerver belülről való tönkretétele jogosultságokkal visszaélve: törölt csatornák, tömeges kitiltások. Meghatározás, különbség a raidhez képest, és megelőzés.",
+    "message": "A Discord nuke belülről rombol le egy szervert: törölt csatornák, tömeges kitiltások. Hogyan előzd meg, és hogyan állítsd vissza utólag a szervered.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "A Discord raid több tucat fiók összehangolt érkezése, hogy spameljenek és lebénítsanak egy szervert. Meghatározás, különbség a nuke-hoz képest, és hogyan blokkolhatod.",
+    "message": "A Discord raid során több tucat fiók érkezik összehangoltan, hogy spameljen egy szervert. Hogyan zajlik, miben más, mint a nuke, és hogyan blokkold.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Kitiltás, softban, kirúgás, időkorlát, mute, jail, figyelmeztetés: mit csinál valójában az egyes Discord-szankció, melyiket válaszd az adott helyzetben, és melyek a leggyakoribb hibák.",
+    "message": "Kitiltás, softban, kirúgás, időkorlát, mute, jail, figyelmeztetés: mit csinál valójában minden Discord-szankció, melyiket válaszd, és mik a gyakori hibák.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "A legkisebb jogosultság azt jelenti, hogy minden tagnak és botnak csak a szigorúan szükséges jogosultságokat adod meg. Miért ez a legjobb védekezésed a nuke ellen, és hogyan alkalmazd.",
+    "message": "Minden tagnak és botnak csak a szükséges jogosultságokat add meg. Miért ez a legjobb védekezésed a nuke ellen, és hogyan alkalmazd.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "A self-bot egy Discord-felhasználói fiókot automatizál az API-n keresztül, amit a Discord tilt. Mi ez, hogyan használják raidekhez és spamhez, és hogyan védekezhetsz ellene.",
+    "message": "A self-bot egy hagyományos Discord-fiókot automatizál, amit a Discord tilt. Mi ez, hogyan használják raidekhez és spamhez, és hogyan védekezz ellene.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Egy bot, például a Jalapeno, kiírja, hogy „this server is raidable”? Ez az üzenet csak azt jelzi, hogy a külső alkalmazások engedélyezettek. Mit jelent valójában, és hogyan védd meg a szerveredet.",
+    "message": "Egy bot kiírja, hogy „this server is raidable”? Csak azt jelzi, hogy a külső alkalmazások engedélyezettek. Mit jelent valójában, és mit állíts be.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3368,7 @@
     "message": "ma {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Zokni softbant kapott, az üzenetei törölve lettek."
+    "message": "lucas4821 softbant kapott, az üzenetei törölve lettek."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Üzenet: #honeypot"
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha a Discordon belül, külső weboldalon vagy Activityben: az új tagok ellenőrzésének módjai, hogy mit gyűjt be mindegyik, és hogyan ismerhetők fel a többes fiókok IP-cím nélkül.",
+    "message": "Captcha a Discordon belül, weboldalon vagy Activityben: hogyan ellenőrizd az új tagokat, mit gyűjt be az egyes módszer, és hogyan szűrd ki a többes fiókokat.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "A verseny ~~20:00~~ **__21:00__** órakor kezdődik, legyetek ott!"
+  },
+  "inviteCard.title": {
+    "message": "A RaidProtect még nincs a szervereden?"
+  },
+  "inviteCard.text": {
+    "message": "Ingyenes, és már több mint 400 000 szerveren ott van."
+  },
+  "notFound.snake.label": {
+    "message": "Minijáték: az antispam kígyó"
+  },
+  "notFound.snake.score": {
+    "message": "Lenyelt spamek: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Itt nincs oldal, de még maradt lenyelni való spam."
+  },
+  "notFound.snake.again": {
+    "message": "Újra"
+  },
+  "notFound.snake.play": {
+    "message": "Játék"
+  },
+  "notFound.snake.keys": {
+    "message": "A billentyűzet nyilaival tudsz fordulni"
+  },
+  "notFound.snake.swipe": {
+    "message": "Húzd az ujjad a fordulathoz"
+  },
+  "notFound.snake.best": {
+    "message": "Rekord: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "A játék hangja"
+  },
+  "learn.group.urgent": {
+    "message": "Gondod van"
+  },
+  "learn.group.urgent.text": {
+    "message": "Feltört fiók, raid, spam: mit tegyél azonnal, és hogyan előzd meg, hogy újra megtörténjen."
+  },
+  "learn.group.protect": {
+    "message": "Védd meg a szervered"
+  },
+  "learn.group.protect.text": {
+    "message": "A beállítások, amelyeket egyszer érdemes elvégezni, mielőtt szükség lenne rájuk."
+  },
+  "learn.group.spot": {
+    "message": "Ismerd fel a csapdákat"
+  },
+  "learn.group.spot.text": {
+    "message": "Átverések, fióklopások és tévhitek: hogyan néznek ki."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Feltört Discord-fiók"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Magától posztoló fiók, megváltoztatott e-mail-cím: hogyan szerezheted vissza az irányítást, és mit tegyél, ha a szervered egyik tagjáról van szó."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Egy cím, amellyel fiók nélkül is lehet posztolni egy csatornában. Miért szivárog ki, és hogyan állítsd meg a spamet."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "A Discord-szerver biztonságossá tétele"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Jogosultságok, botok, ellenőrzés, naplók: tíz beállítás, amelyet egyenként pipálhatsz ki, a legfontosabbtól a legkényelmesebbig."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord-jogosultságok"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Adminisztrátor, Szerepkörök kezelése, Webhookok kezelése: mit tesz lehetővé valójában mindegyik, és kinek add meg."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord-átverések"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Hamis Nitro, kaszinó, „teszteld a játékomat”, hamis ügyfélszolgálat: hogyan néznek ki, és melyek az árulkodó részletek."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Három mód egy tag ellenőrzésére. Csak az egyik adja meg az IP-címét egy weboldalnak."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "A csapat egyik fiókját feltörik: egy percen belül eltűnik az összes csatorna."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Szinte azonnal megtörténik, és a Discordon nincs visszavonás gomb: [mentés](#recover) nélkül a csatornákat, a szerepköröket és a jogosultságokat kézzel kell újra felépíteni."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "A szerver visszaállítása egy nuke után"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Egy lerombolt szerver nem feltétlenül veszett el. A [RaidProtect mentése](/docs/features/backup) vissza tud állítani: újra létrehozza a törölt csatornákat és szerepköröket a jogosultságaikkal együtt, és eltávolítja, amit a támadó hozzáadott."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Három törölt csatorna, egy kattintás, és visszatérnek a jogosultságaikkal együtt."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Nem volt még fent a RaidProtect a támadáskor? Add hozzá most.** A Discord minden változást nyilvántart a szerzőjével együtt. A RaidProtect ezt visszaolvassa, és visszaállítja a szervert az utolsó 2 nap előtti állapotába, vagy a [Premiummal](/premium) az utolsó 30 nap előttibe."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Először állítsd meg a támadót.** Vedd el a szerepköreit vagy tiltsd ki, és rúgd ki az általa hozzáadott botokat, különben a helyreállítás közben újra kezdheti."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Nyisd meg a `/backup` parancsot**, majd az „Automatikus biztonsági mentés” részt. Alapértelmezés szerint csak a szerver tulajdonosa állíthat vissza."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Szűrj tagra**: minden, amit az a fiók megváltoztatott, előre ki van pipálva, a szerver többi része pedig nem változik."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Nézd át az előnézetet**, majd erősítsd meg. Addig semmi sem módosul."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Ami nem tér vissza:** a törölt csatornák üzenetei, valamint a kitiltott tagok, akiket fel kell oldani, majd újra meg kell hívni."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Ne várj túl sokáig**: minél régebbi a támadás, annál kevésbé lehet visszamenni az időben. És ha ma minden rendben van, nyisd meg egyszer a `/backup` parancsot: elindul az automatikus mentés, és akkor is megtalálod, ha a támadó kirúgja a RaidProtectet."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Igen, nagyrészt. A /backup paranccsal a RaidProtect újra létrehozza a csatornákat, a szerepköröket és a jogosultságaikat, még akkor is, ha a támadás után adod hozzá: 2 napra megy vissza, a Premiummal 30 napra. A törölt üzenetek viszont elvesznek, a kitiltott tagokat pedig fel kell oldani."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord-jogosultságok: melyek veszélyesek?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Adminisztrátor, Szerepkörök kezelése, Webhookok kezelése: mit tesz lehetővé valójában az egyes Discord-jogosultság, melyik kockázatos, és kinek add meg."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord-jogosultságok"
+  },
+  "learn.discord-permissions.title": {
+    "message": "A kockázatos Discord-jogosultságok"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Egy jogosultság akkor veszélyes, ha egyetlen feltört fiók elég a szerver tönkretételéhez vagy az összes tag csapdába csalásához. A legérzékenyebbek: Adminisztrátor, Szerver kezelése, Szerepkörök kezelése, Csatornák kezelése és Webhookok kezelése."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Mit tehet egy feltört fiók"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Mielőtt megadsz egy jogosultságot, tedd fel a kérdést: mi történik, ha ezt a fiókot holnap [feltörik](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Válassz egy jogosultságot, és nézd meg, mit tehet vele a rossz kezekben lévő fiók."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "A jogosultságok a legkockázatosabbtól a leggyakoribbig"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Jogosultság"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Mit tesz lehetővé"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kinek add meg"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Adminisztrátor"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Mindent, kivétel nélkül, a privát csatornákat is beleértve"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "A tulajdonosnak és egy-két embernek"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Szerver kezelése"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "A szerver beállításainak módosítása és botok hozzáadása"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Az adminisztrátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Szerepkörök kezelése"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "A saját szerepköre alatti szerepkörök létrehozása, módosítása és kiosztása"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Az adminisztrátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Csatornák kezelése"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Csatornák létrehozása, módosítása és törlése"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Az adminisztrátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Webhookok kezelése"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "[Webhookok](/learn/discord-webhook) létrehozása, amelyek kívülről posztolnak"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Az adminisztrátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Tagok kitiltása, kirúgása"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Tagok eltávolítása a szerverről"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "A megbízható moderátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Az @everyone megemlítése"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Értesítés küldése az egész szervernek"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "A közleményeket író csapatnak"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Üzenetek kezelése"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Mások üzeneteinek törlése"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "A moderátoroknak"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Tagok időkorlátozása"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Egy tag írásának megakadályozása, legfeljebb 28 napra"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Minden moderátornak"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Miért különleges az Adminisztrátor"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Ez a jogosultság az összes többit megadja, és **figyelmen kívül hagyja a csatornák beállításait**. Egy Adminisztrátor szerepkör látja a privát csatornáidat, akkor is, ha megtagadod tőle a hozzáférést."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Sok bot ezt kéri, mert így egyszerűbb. A legtöbbnek nincs rá szüksége: próbáld meg elvenni, és csak azt hagyd meg, amit a dokumentációjuk kér."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "A csapat számára a RaidProtect [Authentication Managere](/docs/features/authentication-manager) segít, hogy ez a szerepkör ne legyen állandóan kiosztva: mindenki akkor hitelesíti magát, amikor szüksége van rá, és a munkamenet után a szerepkör eltávolításra kerül."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "A szerepkörök hierarchiája"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "A szerepkörök sorrendje a szerverbeállításokban dönti el, ki kivel szemben léphet fel. Egy moderátor vagy bot csak azokat a tagokat szankcionálhatja, akiknek a legmagasabb szerepköre **az övé alatt** van. A fölötte lévő szerepkört sem tudja kiosztani."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Tedd a RaidProtectet a lista tetejére**, különben nem tud szankcionálni néhány tagot."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**A dekorációs szerepköröket tedd alulra**, jogosultságok nélkül."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Ha két szerepkör ellentmond egymásnak egy csatornában, az engedély nyer.** Egy tag blokkolásához vedd el tőle az engedélyező szerepkört."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Rendet tenni a jogosultságaid között"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Kezdd az @everyone szerepkörrel.** Ezek a jogosultságok minden tagnak megvannak: egyik sem szolgálhat kezelésre vagy moderálásra."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Nyisd meg a csapat minden szerepkörét**, és vedd el, amit nem használnak hetente."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Ellenőrizd a botok szerepköreit**, különösen azokét, amelyeknek Adminisztrátor jogosultságuk van."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Ellenőrizd az eredményt** a RaidProtect [auditjával](/docs/features/audit): csatornánként jelzi a kockázatos jogosultságokat."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Melyik a legveszélyesebb jogosultság a Discordon?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Az Adminisztrátor. Az összes többi jogosultságot megadja, és figyelmen kívül hagyja a csatornák korlátozásait. Egyetlen feltört Adminisztrátor-fiók elég egy szerver tönkretételéhez."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Adjunk Adminisztrátor jogosultságot egy botnak?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Szinte soha. Egy feltört bot mindent törölhetne. Csak azokat a jogosultságokat add meg neki, amelyeket az általad használt funkciók kérnek."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Miért nem tud egy moderátor szankcionálni egy tagot?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Mert a tag legmagasabb szerepköre ugyanazon a szinten van, mint a moderátoré, vagy fölötte. Told feljebb a moderátor szerepkörét a szerepkörök listájában."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Milyen jogosultságokat hagyjak az @everyone szerepkörnek?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "A nyilvános csatornákban való olvasást és írást, a reagálást és a hangcsatornás beszélgetést. Semmit, ami kezelésre, moderálásra vagy az egész szerver megemlítésére szolgál."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "A legkisebb jogosultság elve"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "A Discord-szerver biztonságossá tétele"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Ellopott Discord webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Mi az a Discord nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Néhány másodperc alatt fiókok hulláma érkezik. A raid elleni mód lezárja a meghívókat, és kirúgja az érkezőket."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Válassz egy szankciót, és nézd meg, mit tehet még a tag."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord-átverések: ismerd fel őket, és védd a tagjaidat"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Hamis Nitro, MrBeast-kaszinó, „teszteld a játékomat”, hamis ügyfélszolgálat, QR-kód: a leggyakoribb Discord-átverések képekkel, és a felismerésük."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord-átverések"
+  },
+  "learn.discord-scams.title": {
+    "message": "A leggyakoribb Discord-átverések"
+  },
+  "learn.discord-scams.definition": {
+    "message": "A Discord-átverések többsége a fiókodat akarja megszerezni, majd a barátaid csapdába csalására használja. Gyakran egy olyan valaki feltört fiókjáról érkeznek, akit ismersz, ajándékkal, sürgős üggyel vagy valamilyen szívességgel."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Az ingyenes hamis Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Egy üzenet Nitrót ajánl fel, és gyorsan meg kell nyitni a linket. Az oldal a Discordot utánozza, és bejelentkezést kér: a jelszavad egyenesen a csaló kezébe kerül."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Egy hamis Nitro-ajándék. Nézd meg betűről betűre a címet: ott látszik az átverés."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Egy valódi ajándék magában a Discordban nyílik meg, és soha nem kér, hogy újra bejelentkezz."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kaszinó és kripto, képekben"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Négy képernyőkép, szinte szöveg nélkül: egy híresség, például MrBeast állítólag pénzt oszt egy kaszinóoldalon. A „nyereményed” kivételéhez előbb fizetned kell. A pénz nem létezik."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "A jelenleg legelterjedtebb átverés: képek, amelyeket egy feltört fiók posztol minden csatornába."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Ezt az átverést célozza a [ScamLens](/docs/features/scam-images), amely alapértelmezés szerint aktív a RaidProtectet használó szervereken: [260 000 képet törölt](/blog/scamlens-1-month-recap) már az első hónapjában."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "„Kipróbálnád a játékomat?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Egy barát vagy egy kedves ismeretlen véleményt kér a játékáról, amelyet fejleszt. A fájl egy [token grabbert](/learn/token-grabber) tartalmaz, amely a jelszavad nélkül is ellopja a fiókodat."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "A fájl megnyílik, semmi sem történik, és a fiókodat már ellopták."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "A hamis Discord-ügyfélszolgálat és a QR-kód"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Azt mondják, bejelentettek, a fiókodat hamarosan törlik, vagy kötelező ellenőrzés jön. Be kellene szkennelned egy kódot, meg kellene adnod egy jelszót, vagy egy „ügyintézővel” kellene beszélned."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Egy név és egy logó semmit sem bizonyít: bárki lemásolhatja őket."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Nagyon elterjedt változat: „tévedésből jelentettem a fiókodat, keresd ezt az admint, hogy visszavonja”. Nincs sem jelentés, sem admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "A szokások, amelyek szinte mindig elegendők"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Ellenőrizd más úton.** Egy barátod szokatlan linket küld? Hívd fel, vagy írj neki máshol, mielőtt rákattintasz."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Olvasd el a weboldal teljes címét**, főleg a végét, az első „/” előtt."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Légy gyanakvó a sürgetéssel szemben.** Egy valódi ajándék és a valódi ügyfélszolgálat várhat egy órát."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Soha ne add meg** a jelszavadat, az SMS-ben kapott kódot vagy a tartalék kódot."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Már rákattintottál? Kövesd a [feltört Discord-fiókról](/learn/hacked-account) szóló oldalunk lépéseit."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Hogyan védd meg a szervered"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Szűrd az átverős képeket** a [ScamLensszel](/docs/features/scam-images): nincs mit beállítani."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Szűrd a linkeket** a RaidProtect [Automodjával](/docs/features/automod#links)."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Zárd le a privát üzeneteket** a tagok között a [privátüzenet-zárolással](/docs/features/dm-lock): sok átverés ezen az úton érkezik."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Ellenőrizd az érkezőket** egy [captchával](/docs/features/captcha), hogy megállítsd az automatizált fiókokat."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Figyelmeztesd a tagjaidat.** Egy közlemény két példával többet ér, mint egy hosszú szabályzat."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Honnan tudom, hogy egy Nitro-ajándék valódi?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Egy valódi ajándék közvetlenül a Discordban jelenik meg és fogadható el. Ha olyan oldalra küldenek, ahol jelszót, QR-kódot vagy bankkártyát kérnek, az átverés."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Miért küld nekem átverést egy barátom?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Mert feltörték a fiókját. A csaló az összes ismerősének ír, akik megbíznak benne. Értesítsd a barátodat a Discordon kívül."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Beszkenneltem egy QR-kódot a Discordon, mit tegyek?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Azonnal változtasd meg a jelszavadat: ez minden eszközről kijelentkeztet, a csaló eszközéről is. Utána kapcsold be a kétlépcsős hitelesítést."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast tényleg ajándékoz a Discordon?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Nem ismeretlenek vagy barátok által posztolt képernyőképeken keresztül, és nem is kaszinóoldalon. Ezek a képek montázsok."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Feltört Discord-fiók: mit tegyél?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Mi az a token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Az átverős képek és a ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Üzenet vagy fiók jelentése a Discordnak"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Ellopott vagy spamelő Discord webhook: mit tegyél?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Egy webhook átveréseket posztol a Discord-szervereden? Hogyan töröld, hogyan találd meg a szivárgás forrását, és hogyan előzd meg az ismétlődést."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord webhook: állítsd meg, ha spamel"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "A webhook egy webcím, amellyel fiók vagy bot nélkül lehet posztolni egy Discord-csatornában. Aki ismeri a címet, posztolhat vele. Ha spamel, töröld: a címe azonnal használhatatlanná válik."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Mire jó egy webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Egy külső szolgáltatást köt össze egy csatornával: új videó, frissítés, egy vásárlás a webshopban. A szolgáltatás elküldi az üzenetét a webhook címére, a Discord pedig az általad választott névvel és képpel jeleníti meg."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Ez a cím egy jelszó.** A Discord nem ellenőrzi, ki használja. Viszont csak posztolásra jó: sem a tagjaidhoz, sem a többi üzenethez nem ad hozzáférést."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Egy spamelő webhook leállítása"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Nyisd meg a szerverbeállításokat**, majd az „Integrációk”, azon belül a „Webhookok” részt."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Keresd meg, amelyik posztol.** Ne higgy az üzeneteken látható névnek: minden küldésnél más lehet. A csatornára hagyatkozz."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Töröld.** A nevének vagy a csatornájának módosítása semmit sem ér, a cím érvényes maradna."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Töröld az üzeneteket**, és figyelmeztesd a tagjaidat, hogy ne kattintsanak."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "A webhook törlése után az ellopott cím használhatatlan."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**A kitiltás nem működik**, mert nincs mögötte fiók. A Discord AutoModja sem segít: sem a botokat, sem a webhookokat nem ellenőrzi."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Honnan szivárgott ki?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**A címet megosztották**: képernyőkép, üzenet, GitHubon közzétett projekt."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**A hozzákapcsolt szolgáltatást feltörték**, vagy látható volt a konfigurációja."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**A csapat egyik fiókját feltörték**, és maga hozta létre a webhookot. Ez a legsúlyosabb eset: nézd meg, [mi mást változtatott még meg](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Hogy kiderítsd, ki hozta létre a webhookot, nézd meg a szerver naplóit: a sajátjaidat a Discordban, vagy a [RaidProtectét](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Hogyan előzd meg az ismétlődést"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**A „Webhookok kezelése” jogosultságot tartsd az adminisztrátoroknak**: ezzel látni lehet a címeket, és újakat is lehet létrehozni. Ez az egyik [kockázatos jogosultság](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Szolgáltatásonként hozz létre egy webhookot**, érthető névvel. Szivárgás esetén csak egyet kell törölnöd."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Töröld, amelyik már nem kell.** A RaidProtect [auditja](/docs/features/audit) jelzi a régi webhookokat."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Soha ne tedd közzé egy webhook címét**, még privát csatornában sem."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Megtudható, ki használ egy webhookot?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Nem. A Discord nem mutatja, ki küldi az üzenetet. A szerver naplói csak azt mutatják, ki hozta létre, módosította vagy törölte a webhookot."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Egy ellopott webhookkal fel lehet törni a szerveremet?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Nem, csak a saját csatornájában lehet vele posztolni. A veszélyt az általa posztolt átverős linkek jelentik, mert a tagjaid hivatalos közleménynek hiszik."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Egy webhook megemlítheti az @everyone-t?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Igen, ettől olyan kellemetlen egy ellopott webhook. Először töröld, és csak utána takaríts az üzenetek között."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Hogyan változtassam meg egy webhook címét?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Hozz létre egy újat, add meg az új címét a hozzákapcsolt szolgáltatásban, majd töröld a régit."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "A kockázatos Discord-jogosultságok"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Feltört Discord-fiók: mit tegyél?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Mi az a Discord spam?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "A Discord-szerver biztonságossá tétele"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Feltört Discord-fiók: hogyan szerezd vissza?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Feltörték a Discord-fiókodat, vagy magától küld üzeneteket? Hogyan szerezd vissza, még ha az e-mail-címet is megváltoztatták, és hogyan védd a szervereidet."
+  },
+  "learn.hacked-account.term": {
+    "message": "Feltört Discord-fiók"
+  },
+  "learn.hacked-account.title": {
+    "message": "Feltört Discord-fiók: mit tegyél?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Ha még hozzáférsz a fiókodhoz, változtasd meg a jelszavadat egy biztonságos eszközről: ez a hackert is kijelentkezteti. Ha az e-mail-címedet megváltoztatták, nyisd meg a régi címedre érkezett Discord-üzenetet: a benne lévő link 48 óráig visszavonja a változtatást."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Honnan tudod, hogy feltörték a fiókodat"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Leggyakrabban mások veszik észre előbb, mint te. A félreérthetetlen jelek:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Olyan üzenetek, amelyeket nem te írtál**, gyakran kaszinós vagy kriptós képek, amelyek másodpercek alatt mindenhol megjelennek."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Egy Discord-e-mail**, amely olyan cím- vagy jelszómódosításról értesít, amelyet nem te kértél."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Egy ismeretlen eszköz** a bejelentkezéseid listájában."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Olyan szerverek, amelyeket nem ismersz**, vagy egy kitiltás, amelyet nem értesz."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Még hozzáférsz a fiókodhoz"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Ebben a sorrendben csináld, lehetőleg egy másik eszközről, mint amit eddig használtál: ha ott még fut egy kártevő program, az az új hozzáféréseidet is ellopná."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Változtasd meg a jelszavadat.** Minden folyamatban lévő bejelentkezés megszakad, a hackeré is, és az ellopott [token](/learn/token-grabber) nem működik tovább."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Ellenőrizd az eszközeidet.** A Discord-beállításaidban az „Eszközök” oldal listázza a fiókodba való bejelentkezéseket. Jelentkeztess ki mindent, amit nem ismersz fel."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Kapcsold be a kétlépcsős hitelesítést**, és a tartalék kódokat a Discordon kívül tárold."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Távolítsd el az ismeretlen alkalmazásokat** a beállításaid „Engedélyezett alkalmazások” oldalán."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Változtasd meg az e-mail-fiókod jelszavát is**, főleg ha ugyanaz volt."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Takarítsd ki az érintett számítógépet**: töröld a gyanús fájlt, és futtass víruskeresést."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Az „Eszközök” oldal megmutatja, ki van bejelentkezve a fiókodba. Egy ismeretlen eszköz a hacker."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "A hacker megváltoztatta az e-mail-címedet vagy a jelszavadat"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Keresd meg a **régi postaládádban** azt az üzenetet, amelyet a Discord minden címváltoztatáskor küld, a levélszemét között is. Van benne egy link, amely visszavonja a változtatást, és visszaadja a fiókodat."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Ez a link csak 48 óráig működik**, és a Discord nem tud újat küldeni. Ha lejárt, kérelmezd a [dis.gd/hackedaccount](https://dis.gd/hackedaccount) oldalon, ami a Discord oldala a feltört fiókokhoz."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "A Discord soha nem fog privát üzenetben válaszolni az alkalmazásban. Aki pénzért vagy egy kódért cserébe felajánlja, hogy „visszaszerzi a fiókodat”, az újabb csaló."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "A szervered egyik tagját feltörték"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "A személy ártatlan, de a fiókja addig veszélyes, amíg vissza nem szerzi. A cél: megállítani a károkozást anélkül, hogy megbüntetnéd."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Vágd el a hozzáférést egy [jaillel](/docs/features/moderation#jail).** A fiók nem látja többé a csatornáidat, és nem posztolhat bennük. A személy a szerveren marad, és a `/unjail` paranccsal visszakapja a hozzáféréseit, miután visszaszerezte a fiókját. Ehhez be kell állítani a [Jail szerepkört](/docs/features/sanctions#jail). **Már mindenhol spamelt?** Inkább egy [softban](/docs/features/moderation#softban): a friss üzenetei eltűnnek, és a személy egy meghívóval visszatérhet."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Ha a csapat tagja, először vedd el a szerepköreit.** Egy jogosultságokkal rendelkező fiók másodpercek alatt [nuke-olhatja a szervert](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Nézd meg, mit változtatott meg** a [naplókban](/docs/features/logs): csatornák, szerepkörök, hozzáadott botok és [webhookok](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Értesítsd a személyt** a Discordon kívül, és küldd el neki ezt az oldalt."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "A ScamLens felismeri az átverős képet, törli, és megszankcionálja a feltört fiókot, mielőtt a tagjaid rákattintanának."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "A RaidProtect ezt nagyrészt elvégzi: a [ScamLens](/docs/features/scam-images) törli az átverős képeket, az [anti-spam](/docs/features/anti-spam) megállítja a sorozatban érkező üzeneteket, a [mentés](/docs/features/backup#undo-member) pedig lehetővé teszi, hogy visszavond mindent, amit egy feltört tag megváltoztatott."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Hogyan előzd meg az ismétlődést"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Ne nyisd meg a privát üzenetben kapott fájlokat**, még egy baráttól sem: lehet, hogy az ő fiókját törték fel."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Ne szkenneld be a neked küldött QR-kódokat**: a Discord QR-kódja arra való, hogy egy eszközt a fiókodhoz kapcsolj."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Használj különböző jelszót** a Discordhoz és az e-mail-fiókodhoz."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Tanuld meg felismerni** a [leggyakoribb átveréseket](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Hogyan törhették fel a fiókomat a kétlépcsős hitelesítés ellenére?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "A kétlépcsős hitelesítés a bejelentkezést védi. Egy kártevő program viszont egy már bejelentkezett fiók tokenjét lopja el, a beszkennelt QR-kód pedig helyetted hagyja jóvá a bejelentkezést. Mindkét esetben a hackertől nem kérnek kódot."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Miért küld üzeneteket magától a Discord-fiókom?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Mert valaki más használja, általában egy szkripttel, amely átverést posztol az összes szervereden. Azonnal változtasd meg a jelszavadat: ez elvágja a hozzáférését."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Mennyi időm van egy e-mail-cím-módosítás visszavonására?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 óra. A link abban az üzenetben van, amelyet a Discord a módosításkor a régi címedre küld."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Ki kell tiltani egy tagot, akinek feltörték a fiókját?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Nem, jobb egy jail: a fiók nem posztolhat többé, és a hozzáféréseit visszaadod a személynek, ha már visszaszerezte. Ha már több csatornában spamelt, egy softban a friss üzeneteit is törli, és hagyja visszatérni."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "A leggyakoribb Discord-átverések"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Mi az a token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "A Discord-szerver biztonságossá tétele"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "A Discord-szankciók magyarázata"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Egy automatizált fiók ír a csapdacsatornába: azonnal szankcionálják."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Egy hamis beszélgetés első ránézésre felismerhető: ugyanaz a bot írt mindent."
+  },
+  "learn.hub.search": {
+    "message": "Cikk keresése"
+  },
+  "learn.hub.search.none": {
+    "message": "Nincs egyező cikk."
+  },
+  "learn.hub.search.site": {
+    "message": "„{query}” keresése az egész oldalon"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Ugyanaz a Moderátor szerepkör, először Adminisztrátor jogosultsággal, majd csak azzal, amire szüksége van."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord-szerver védelme: ellenőrzőlista 10 pontban"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Jogosultságok, ellenőrzési szint, botok, captcha, naplók, mentés: 10 beállítás a Discord-szervered biztonságához, egyenként kipipálható."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "A Discord-szerver biztonságossá tétele"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "A Discord-szerver biztonságossá tétele 10 pontban"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Egy Discord-szerver biztonságossá tételét a csapat fiókjaival kezdd: kétlépcsős hitelesítés, és az Adminisztrátor jogosultság nagyon kevés embernél. Utána állítsd be a szerverre való belépést, majd készülj fel arra, hogy javítani tudj, ha baj van."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Az ellenőrzőlista"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Pipáld ki menet közben: a haladásod ezen az eszközön megmarad."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Az első három pont véd a legrosszabb károk ellen. Ha csak tíz perced van, ezekkel kezdd."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Kapcsold be a kétlépcsős hitelesítést a fiókodon"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "A szerver a te fiókodhoz tartozik. Ha [feltörik](/learn/hacked-account), a többi semmit sem véd."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Követeld meg az egész csapattól"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "A szerver tulajdonosa mindenkitől megkövetelheti a kétlépcsős hitelesítést, aki moderál."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Korlátozd az Adminisztrátor jogosultságot nagyon kevés emberre"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Két-három fiók elég. A többiek [csak azt kapják, amire szükségük van](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Vedd el az érzékeny jogosultságokat az @everyone szerepkörtől"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Mindenki megemlítése, üzenetek kezelése, webhookok létrehozása: [a kockázatos jogosultságok listája](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Tegyél rendet a botok között"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Távolítsd el, amelyikre már nincs szükség, és vedd el az Adminisztrátor jogosultságot attól, akinek nem kell."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Válassz Közepes vagy magasabb ellenőrzési szintet"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Kizárja a néhány perce létrehozott fiókokat, a többieket pedig nem zavarja."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Ellenőrizd az új tagokat"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Egy [captcha](/learn/captcha-discord) megállítja az automatizált fiókokat, mielőtt látnák a csatornáidat."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Szűrd a spamet és az átveréseket"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "Az [anti-spam](/docs/features/anti-spam) és a [ScamLens](/docs/features/scam-images) akkor is működik, ha senki sincs fent."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Kapcsold be a naplókat"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "[Naplók](/docs/features/logs) nélkül nem derül ki, ki törölt egy csatornát vagy módosított egy szerepkört."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Tarts meg egy mentést"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Egy [mentéssel](/docs/features/backup) a törölt csatorna vagy szerepkör néhány kattintással újra létrejön."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Melyik ellenőrzési szintet válaszd?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "A Discord ezen beállítása dönti el, ki írhat rögtön a belépés után. A szerverbeállításokban találod, a többi biztonsági beállítás mellett."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Szint"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Mi kell az íráshoz"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Nincs"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Semmi"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Alacsony"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Ellenőrzött e-mail-cím"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Közepes"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Ezenfelül 5 percnél régebben létrehozott fiók"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Magas"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Ezenfelül 10 percnél régebbi szervertagság"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Legmagasabb"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Ellenőrzött telefonszám"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**A Közepes a legtöbb szervernek megfelel.** [Raid](/learn/discord-raid) idején válts Magasra. A Legmagasabb szint valódi tagokat is kizár, akik nem akarják megadni a telefonszámukat."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "A szervered ellenőrzése egyetlen paranccsal"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "A RaidProtect [biztonsági auditja](/docs/features/audit) helyetted ellenőrzi a lista nagy részét. Írd be: `/audit`, és kapsz egy 100-as pontszámot, a hibák listáját, és egy gombot a legtöbb javításához."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Az audit átvizsgálja a szervered, és felajánlja, hogy a legtöbb hibát egy kattintással kijavítja."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Mit tegyél támadás esetén?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Egyszerre több tucat fiók érkezik:** ez egy [raid](/learn/discord-raid). Zárd le a meghívókat, a RaidProtect raid elleni módja ezt magától megteszi."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Csatornák tűnnek el:** ez egy [nuke](/learn/discord-nuke). Azonnal vedd el a felelős fiók szerepköreit, majd [állítsd vissza a szervered](/learn/discord-nuke#recover): ez akkor is lehetséges, ha a támadás után adod hozzá a RaidProtectet."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Egy tag mindenhol átveréseket posztol:** a fiókját [feltörték](/learn/hacked-account). Egy jail megállítja anélkül, hogy megbüntetnéd, egy softban pedig a friss üzeneteit is törli."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Mivel kezdjem a Discord-szerver biztonságossá tételét?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "A csapat fiókjaival. Kapcsold be a kétlépcsős hitelesítést, majd vedd el az Adminisztrátor jogosultságot mindenkitől, aki nélkülözni tudja. A legtöbb tönkretett szervert olyan fiók rombolta le, amelynek túl sok joga volt."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Egy kis szervert is biztonságossá kell tenni?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Igen, de nem annyira. A feltört fiókok a szerver méretétől függetlenül mindenhol posztolják az átveréseiket. Egy baráti szervernek elég az ellenőrzőlista első öt pontja."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Kell bot a Discord-szerver biztonságossá tételéhez?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "A jogosultságokat, a kétlépcsős hitelesítést és az ellenőrzési szintet a Discordban állítod be. A bot azt adja hozzá, amit a Discord nem tud: captcha, átverős képek felismerése, részletes naplók és mentés."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Milyen gyakran nézzem át ezeket a beállításokat?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "A csapat minden változásakor és minden új bot hozzáadásakor, egyébként két-három havonta. Az elfelejtett szerepkör az egyik leggyakoribb biztonsági rés."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "A kockázatos Discord-jogosultságok"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "A legkisebb jogosultság elve"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "A biztonsági audit"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Feltört Discord-fiók: mit tegyél?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Egy hivatalos bot jelvényt visel. A self-bot úgy néz ki, mint bármelyik tag, egészen addig, amíg spamelni nem kezd."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Jogosultság nélkül egy külső alkalmazás válasza csak annak látható, aki használta."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Egy fiók ismétlődően ugyanazt az üzenetet küldi. Az anti-spam mindent töröl, és megszankcionálja a szerzőjét."
+  },
+  "learn.token-grabber.fig": {
+    "message": "A klasszikus forgatókönyv: egy kipróbálandó fájl, és a fiókod már nem a tiéd."
+  },
+  "learn.toc.title": {
+    "message": "Ezen az oldalon",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "közlemények"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "általános"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "segítség"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "média"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "szerver-lerombolva"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Adminisztrátor"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Szerepkörök kezelése"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Csatornák kezelése"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Webhookok kezelése"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Tagok kitiltása"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Szervernaplók"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "törölte: #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Megnyitod a fájlt. Úgy tűnik, nem történik semmi."
+  },
+  "learn.visual.token.2": {
+    "message": "Lemásolja a tokenedet, amely a számítógépeden van tárolva."
+  },
+  "learn.visual.token.3": {
+    "message": "A támadó a fiókodat használja, jelszó nélkül."
+  },
+  "learn.visual.token.msg": {
+    "message": "szia! elkészültem a játékommal, kipróbálnád, és megmondanád, mit gondolsz róla? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Csatlakozz ehhez a szerverhez, ingyen Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "„APP” jelvény a név mellett"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "A szerver egyik adminja adta hozzá"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Az általad választott jogosultságok"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Külső alkalmazások használata"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone szerepkör"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Csatlakozz ehhez a szerverhez, ingyen Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Az egész csatorna látja az üzenetet."
+  },
+  "learn.visual.apps.private": {
+    "message": "Csak az látja az üzenetet, aki a parancsot futtatta."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Közlemények"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Kint van az új videó!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Ingyen Nitro az első 100-nak:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "A #közlemények csatorna webhookja"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Törölve: a címe senkinek sem működik többé."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Törlés"
+  },
+  "learn.visual.fake.1": {
+    "message": "sziasztok mindenkinek"
+  },
+  "learn.visual.fake.2": {
+    "message": "van kedve valakinek ma este játszani?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha nagyon igaz"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Hangulatbot"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 üzenet, 1 szerző, és az egy bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Egy üzenetben"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "A tag begépel egy kódot, vagy rákattint egy gombra."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Külső weboldalon"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Egy gomb megnyit egy oldalt a böngészőjében."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Egy Activityben"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "A feladat magában a Discordban nyílik meg, mint egy játék."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "A weboldal látja az IP-címét"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Az IP-címe rejtve marad"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "A szerveren marad"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Olvassa a csatornákat"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Ír a csatornákba"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Megmaradnak a friss üzenetei"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Meghívóval visszatérhet"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Figyelmeztetés"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Neki semmi sem változik, de a nyoma megmarad az előzményeiben."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Időkorlát"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Legfeljebb 28 nap. Reagálni és hangcsatornában beszélni sem tud."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Egy szerepkör elveszi az írási jogát, olyan hosszú ideig, ameddig akarod."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Csak egy tájékoztató csatornát lát. Feltört fióknál hasznos: utána visszakapja a hozzáféréseit."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Kirúgás"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Kikerül a szerverről, de az üzenetei megmaradnak."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Kikerül a szerverről, és a friss üzenetei eltűnnek. Jobb választás, ha egy feltört fiók már mindenhol spamelt."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Kitiltás"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Nem tér vissza, amíg a kitiltás érvényes. Itt a friss üzeneteit is törölték."
+  },
+  "learn.visual.role.admin": {
+    "message": "Adminisztrátor"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Tagok időkorlátozása"
+  },
+  "learn.visual.role.messages": {
+    "message": "Üzenetek kezelése"
+  },
+  "learn.visual.role.kick": {
+    "message": "Tagok kirúgása"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderátor szerepkör"
+  },
+  "learn.visual.role.before": {
+    "message": "Feltört fiók: törölheti az összes csatornát és az összes szerepkört."
+  },
+  "learn.visual.role.after": {
+    "message": "Feltört fiók: a csatornák és a szerepkörök kívül esnek a hatókörén."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Bármit megtehet, bárhol, még a számára lezárt csatornákban is. Egyetlen csatornabeállítás sem állítja meg."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Egy bűntársnak kioszthatja a saját szerepköre alatti szerepköröket, vagy elveheti őket a csapatodtól."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Törölheti a csatornákat és az üzeneteiket, majd újakat hozhat létre a spameléshez."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Létrehozhat egy webhookot, és kívülről posztolhat, még a szerepköre elvesztése után is."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Kitilthatja az összes tagot, aki a szerepköre alatt van, a friss üzeneteikkel együtt."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Az @everyone megemlítése"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Átverős linket küldhet az egész szervernek értesítéssel."
+  },
+  "learn.visual.perm.title": {
+    "message": "Egy feltört fiók ezt teheti:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Eszközök"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Franciaország · ez az eszköz"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Ismeretlen város · 4 perccel ezelőtt"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Kijelentkeztetés minden eszközről"
+  },
+  "learn.visual.devices.done": {
+    "message": "Az ismeretlen eszköz kijelentkezett. Most változtasd meg a jelszavadat."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Ajándék! 1 év Nitro ingyen, még 10 percig érvényes 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "A cím a Discordot utánozza, az „i” helyett „l” betűvel."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "A visszaszámlálás arra sürget, hogy gondolkodás nélkül kattints."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Egy barát, aki sosem ír így: a fiókját valószínűleg feltörték."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Minden a képeken van, hogy kikerüljék a szövegszűrőket."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Egy híresség állítólag pénzt „oszt” egy kaszinó- vagy kriptooldalon."
+  },
+  "learn.visual.scam.game": {
+    "message": "szia, kipróbálnád a játékomat? kell egy vélemény, mielőtt kiadom"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Egy futtatandó program, privát üzenetben elküldve."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Nincs Steam- vagy itch.io-oldal, csak egy fájl vagy egy ismeretlen weboldal."
+  },
+  "learn.visual.scam.support": {
+    "message": "A fiókodat bejelentették, és 24 órán belül törölni fogják. Szkenneld be ezt a kódot a személyazonosságod igazolásához."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "A Discord csapata soha nem kéri a jelszavadat, sem e-mailben, sem privát üzenetben."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Ez a QR-kód az átverőt köti össze a fiókoddal."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Bárki nevezheti magát „Discord Supportnak”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} pont {total}-ból"
+  },
+  "learn.visual.report.msg": {
+    "message": "tudom, hol laksz, kiteszem a címedet"
+  },
+  "learn.visual.report.title": {
+    "message": "Üzenet jelentése"
+  },
+  "learn.visual.report.text": {
+    "message": "Válaszd ki a szabálysértést, pontosítsd, majd küldd el."
+  },
+  "learn.visual.report.reply": {
+    "message": "Válasz"
+  },
+  "learn.visual.report.copy": {
+    "message": "Üzenet linkjének másolása"
+  },
+  "inviteCard.cta": {
+    "message": "Bot hozzáadása"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "A bot nyelve"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Jelenlegi nyelv: **A Discord nyelvének követése**. Ez érvényes a neked küldött válaszokra minden szerveren és az irányítópulton."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Válaszd ki a bot nyelvét"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "A Discord nyelvének követése"
   }
 }

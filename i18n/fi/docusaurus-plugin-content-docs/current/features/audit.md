@@ -47,7 +47,7 @@ Raportti on jaettu kolmeen luokkaan, joilla kullakin on omat pisteensä: **Palve
 |---|---|---|
 | **Palvelimen asetukset** | Vahvistustaso, selkeän sisällön suodatin, kaksivaiheinen tunnistautuminen (2FA) moderointiin, oletusilmoitukset, raid-hälytykset | YV-lukko (julkinen palvelin), bottien määrä |
 | **Roolit** | `@everyone`-oikeudet, itse otettavat roolit, kutsuilla annettavat roolit, ylläpitäjäroolit | Ylläpitäjäbotit |
-| **Kanavat** | `@everyone`-kanavaoikeudet, tarpeettomat kanavaoikeudet | Tiimiroolien puheoikeudet, vanhat webhookit |
+| **Kanavat** | `@everyone`-kanavaoikeudet, tarpeettomat kanavaoikeudet | Tiimiroolien puheoikeudet, vanhat [webhookit](/learn/discord-webhook) |
 
 Joitakin tarkennuksia näihin tarkistuksiin:
 
@@ -108,7 +108,7 @@ Suorita RaidProtectin komento `/audit`. Se tarkistaa palvelimen asetukset, rooli
 
 ### Miten suojaan Discord-palvelimeni?
 
-Aloita asioista, joita tarkistus katsoo: vahvistustaso ”**Keskitaso**” tai korkeampi, selkeän sisällön suodatin käytössä kaikille jäsenille, moderointiin vaadittu kaksivaiheinen tunnistautuminen ja ei arkaluonteisia oikeuksia `@everyone`-roolilla. Suojaa sitten ylläpitäjäroolisi [Authentication Managerilla](./authentication-manager.mdx).
+Aloita [keskeisistä asetuksista](/learn/secure-discord-server), jotka tarkistus osittain käy läpi: vahvistustaso ”**Keskitaso**” tai korkeampi, selkeän sisällön suodatin käytössä kaikille jäsenille, moderointiin vaadittu kaksivaiheinen tunnistautuminen ja ei arkaluonteisia oikeuksia `@everyone`-roolilla. Suojaa sitten ylläpitäjäroolisi [Authentication Managerilla](./authentication-manager.mdx).
 
 ### Mitkä oikeudet kannattaa poistaa `@everyone`-roolilta Discordissa?
 

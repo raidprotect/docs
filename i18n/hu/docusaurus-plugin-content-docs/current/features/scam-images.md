@@ -15,7 +15,7 @@ A Discord szervered egyik tagja hirtelen hamis nyereményjátékot vagy kaszinó
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Mire jó:** eltávolítja az átverős képeket (kripto, hamis nyereményjátékok, hamis kaszinóakciók), mielőtt egy tag bedőlne nekik.
+- <BotIcon name="ScamLens" />**Mire jó:** eltávolítja az [átverős](/learn/discord-scams) képeket (kripto, hamis nyereményjátékok, hamis kaszinóakciók), mielőtt egy tag bedőlne nekik.
 - <BotIcon name="Time" />**Alapértelmezés:** aktív, amint a RaidProtect megérkezik a szerveredre, beállítás nélkül.
 - <BotIcon name="Settings" />**Hol állítható be:** <SettingsPath to={['Védelem', 'Automod', 'Képek']} />
 
