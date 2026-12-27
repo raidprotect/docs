@@ -15,7 +15,7 @@ Un [account hackerato](/learn/token-grabber) o un robot di spam pubblica spesso 
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**A cosa serve:** catturare gli account hackerati e i robot che inviano spam di link o di testo.
+- <BotIcon name="HoneyPotWhite" />**A cosa serve:** catturare gli [account hackerati](/learn/hacked-account) e i robot che inviano spam di link o di testo.
 - <BotIcon name="Sanctions" />**Per impostazione predefinita:** una volta attivato, applica un softban immediato.
 - <BotIcon name="Settings" />**Dove si regola:** <SettingsPath to={['Protezione', 'HoneyPot']} />
 

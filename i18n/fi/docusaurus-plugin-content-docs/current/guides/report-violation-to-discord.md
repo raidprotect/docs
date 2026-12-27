@@ -1,9 +1,13 @@
 ---
 title: "Viestin tai tilin ilmoittaminen Discordille"
+heading: "Viestin, tilin tai palvelimen ilmoittaminen Discordille"
 sidebar_label: Rikkomuksen ilmoittaminen Discordille
-description: "Ilmoita viesti tai tili Discordille: mitkä rikkomukset kannattaa ilmoittaa, mitä todisteita kerätä, miten lomake täytetään ja mitä vastausta odottaa."
+description: "Ilmoita viesti, profiili tai palvelin Discordille vaihe vaiheelta: mistä napsautat, mitä todisteita säilytät ja mitä tapahtuu sen jälkeen."
 keywords: ["ilmoita Discordille", "yhteys Discordiin", "Trust and Safety", "häirintä", "uhkailu"]
 ---
+
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
 Käyttäjä ahdistelee jäseniäsi, levittää laitonta sisältöä tai julkaisee yksityisiä tietoja? Porttikielto suojaa palvelintasi, mutta hänen tilinsä pysyy aktiivisena muualla. Ilmoita hänestä Discordin **Trust & Safety** -tiimille: jos rikkomus todetaan, hän saa varoituksen ja pahimmillaan tilinsä poistetaan.
 
@@ -13,30 +17,53 @@ Käyttäjä ahdistelee jäseniäsi, levittää laitonta sisältöä tai julkaise
 - **Hoida ilman Discordia:** lievemmissä tapauksissa **anna käyttäjälle porttikielto** palvelimeltasi tai [estä hänet](https://support.discordapp.com/hc/fi/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) koko Discordissa.
 - **Jos et ole palvelimen moderaattori:** ilmoita asiasta myös sen moderointitiimille, jonka kuuluu toimia.
 
-Discordin säännöt on kuvattu sen [yhteisöohjeissa](https://discord.com/guidelines). Sen [käyttöehdot](https://discord.com/terms) ovat juridisempia ja vaikeampia lukea. Nopeasti pääset alkuun ilmoituslomakkeen raporttityyppien luettelolla, joka on hyvä tiivistelmä.
+Discordin säännöt on kuvattu sen [yhteisöohjeissa](https://discord.com/guidelines). Sen [käyttöehdot](https://discord.com/terms) ovat juridisempia ja vaikeampia lukea.
 
-## <BotIcon name="Search" />Todisteiden kerääminen {#recover-evidences}
+## <BotIcon name="Report" />Ilmoittaminen Discordista {#report-to-tns}
 
-Tarvitset vähintään yhden **viestilinkin**, mieluiten useamman. **Kuvakaappauksista ei ole hyötyä**: ne on liian helppo väärentää.
+Tämä on nopein tapa: Discord saa viestin suoraan, kirjoittajan ja päivämäärän kanssa.
 
-Ilmoitettavassa viestissä:
+<Figure caption="Ilmoitus tehdään viestin valikosta.">
+  <ReportScene />
+</Figure>
 
-- **Tietokoneella:** napsauta hiiren kakkospainikkeella > ”**Kopioi viestin linkki**”.
-- **Mobiilissa:** paina pitkään > ”**Jaa**” > ”**Kopioi leikepöydälle**”.
+### Viesti {#report-message}
 
-## <BotIcon name="Report" />Ilmoituksen lähettäminen {#report-to-tns}
+1. Napsauta viestiä **hiiren kakkospainikkeella**, tai paina sitä **pitkään** mobiilissa.
+2. Valitse ”**Ilmoita viesti**”.
+3. Valitse rikkomus, tarkenna sitä seuraavalla näytöllä ja lähetä.
 
-Ilmoituksen tekeminen vie muutaman minuutin:
+:::warning
+**Ilmoita ennen poistamista.** Kun viesti on poistettu, et voi enää ilmoittaa sitä. Kirjoittajalle annettu porttikielto, jolla poistetaan hänen viimeaikaiset viestinsä, vaikuttaa samoin.
+:::
 
-1. Avaa Discordin lomake: **https://dis.gd/report**.
-2. Valitse raportin tyyppi. **Pyydetyt tiedot vaihtelevat** valintasi mukaan.
-3. Liitä viestin linkki sille varattuun kohtaan. Jos sinulla on muita, lisää ne kuvaukseen.
-4. Kuvaile tapahtumat mahdollisimman täydellisesti ja kohteliaasti ja lähetä sitten.
+### Profiili {#report-profile}
 
-![Kuvakaappaus Discordin ilmoituksesta](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
+Rikkooko nimimerkki, avatar tai esittely sääntöjä? Avaa profiili, napsauta **kolmea pistettä** ja valitse ”**Ilmoita profiili**”. Valitse, mikä on ongelma.
 
-### Discordin vastaus {#discord-response}
+### Palvelin {#report-server}
 
-Discord **vastaa sähköpostilla** muutaman päivän kuluttua, yleensä viikon sisällä. Se ei kerro, onko käyttäjää rangaistu eikä miten.
+Mobiilissa napauta **palvelimen nimeä** ja vieritä kohtaan ”**Ilmoita palvelin**”. Jos et löydä vaihtoehtoa, ilmoita useita palvelimen viestejä: ne osoittavat rikkomuksen.
 
-![Kuvakaappaus Discordin vastauksesta](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)
+## <BotIcon name="Search" />Todisteiden säilyttäminen {#evidence}
+
+<Anchor id="recover-evidences" />Säilytä jokaisen viestin **linkki**, varsinkin toistuvissa tapauksissa tai valitusta varten: napsauta viestiä hiiren kakkospainikkeella ja valitse ”**Kopioi viestin linkki**”. Kirjoita ylös myös tilin [tunnus](./id.mdx), joka pysyy samana, vaikka nimimerkki vaihtuu.
+
+Pelkkä kuvakaappaus ei todista Discordille paljon, koska sen voi helposti väärentää. Se on silti hyödyllinen tiimillesi.
+
+:::danger
+Välittömässä vaaratilanteessa ota ensin yhteys oman maasi hätäpalveluihin. Discord ei voi puuttua asiaan heidän sijastaan.
+:::
+
+## <BotIcon name="Info" />Laittoman sisällön ilmoittaminen Euroopan unionissa {#dsa}
+
+Jos asut Euroopan unionissa, voit ilmoittaa laittoman sisällön myös lomakkeella **[discord.com/report](https://discord.com/report)**. Se pyytää viestin linkkiä.
+
+## <BotIcon name="Time" />Entä sen jälkeen? {#discord-response}
+
+- **Ilmoituksesi on anonyymi.** Discord ei kerro ilmoituksen kohteelle, kuka sen teki.
+- **Aika riippuu vakavuudesta.** Euroopan lomakkeella Discord tähtää 24–48 tuntiin vakavissa tapauksissa ja noin viikkoon muissa.
+- **Vastausta ei aina tule.** Discord voi poistaa sisällön, varoittaa tiliä tai jäädyttää sen kertomatta yksityiskohtia.
+- **Älä lähetä samaa ilmoitusta kymmenen kertaa:** kaksoiskappaleet hidastavat käsittelyä.
+
+Suojaa sillä välin palvelimesi: [anna tilille porttikielto](../features/moderation.mdx#ban) ja säilytä jälki [lokien](../features/logs.md) avulla.

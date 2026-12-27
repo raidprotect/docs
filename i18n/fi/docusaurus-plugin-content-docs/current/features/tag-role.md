@@ -53,7 +53,7 @@ Tagirooli annetaan automaattisesti kenelle tahansa jäsenelle, joten hylkäämme
 - **Sovelluksen tai palvelimen tehostuksen hallinnoima rooli**: Discord kieltää antamasta sitä manuaalisesti. Luo sen sijaan tavallinen rooli.
 - **RaidProtectin roolin yläpuolella oleva rooli**: vedä RaidProtectin rooli sen yläpuolelle kohdassa **Palvelimen asetukset > Roolit**.
 - **Korkeimman roolisi yläpuolella oleva rooli** (paitsi palvelimen omistajalle).
-- **Rooli, jolla on arkaluonteisia oikeuksia**: Ylläpitäjä, Porttikielto, Poisto palvelimelta, palvelimen, kanavien, viestien, roolien, webhookien, ilmaisujen, tapahtumien tai ketjujen hallinta. Virheen alla oleva ”**Poista nämä oikeudet**”-painike poistaa ne puolestasi.
+- **Rooli, jolla on [arkaluonteisia oikeuksia](/learn/discord-permissions)**: Ylläpitäjä, Porttikielto, Poisto palvelimelta, palvelimen, kanavien, viestien, roolien, webhookien, ilmaisujen, tapahtumien tai ketjujen hallinta. Virheen alla oleva ”**Poista nämä oikeudet**”-painike poistaa ne puolestasi.
 
 ### Varoituskehykset {#warnings}
 

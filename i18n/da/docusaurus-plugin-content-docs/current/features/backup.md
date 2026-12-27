@@ -9,7 +9,7 @@ keywords: ["backup", "gendan server", "gendan slettet kanal", "slettede kanaler"
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Et raid, en kapret staff-konto eller en fejl? Med RaidProtects sikkerhedskopi sætter du din Discord-server tilbage, som den var, uden at gøre alt om i hånden.
+Et raid, en [kapret staff-konto](/learn/hacked-account) eller en fejl? Med RaidProtects sikkerhedskopi sætter du din Discord-server tilbage, som den var, uden at gøre alt om i hånden.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Et raid, en kapret staff-konto eller en fejl? Med RaidProtects sikkerhedskopi s�
 
 | Din situation | Hvad du skal gøre |
 | --- | --- |
-| Et medlem har ødelagt alt, eller en kanal er slettet ved en fejl | [Gå tilbage](#undo): kun de valgte ændringer fortrydes. |
+| Et medlem har [ødelagt alt](/learn/discord-nuke), eller en kanal er slettet ved en fejl | [Gå tilbage](#undo): kun de valgte ændringer fortrydes. |
 | Hele serveren er ramt | [Gendan en sikkerhedskopi](#restore): serveren vender tilbage til tilstanden på en bestemt dag. |
 | Du forbereder en stor ændring | [Opret en sikkerhedskopi](#create), før du går i gang. |
 
@@ -118,7 +118,7 @@ Når du går tilbage, fortrydes der **højst 500 ændringer**. Ud over det start
 | Tilføjede bots, invitationer, tråde og AutoMod-regler | |
 
 :::warning
-En genoprettet kanal kommer tilbage **uden sine beskeder**. En genoprettet webhook skifter adresse: erstat den gamle overalt, hvor du brugte den.
+En genoprettet kanal kommer tilbage **uden sine beskeder**. En genoprettet [webhook](/learn/discord-webhook) skifter adresse: erstat den gamle overalt, hvor du brugte den.
 :::
 
 <details>

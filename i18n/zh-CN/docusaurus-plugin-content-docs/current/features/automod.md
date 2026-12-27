@@ -8,7 +8,7 @@ keywords: ["脏话", "骂人", "违禁词", "过滤器", "屏蔽关键词", "屏
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-诈骗链接、辱骂或其他服务器的邀请，随时都可能被发出来，哪怕此时没有任何管理员在线。RaidProtect 的 **Automod** 会自动清除这些内容，它同时使用自己的过滤器和 **Discord 的 AutoMod**，并把它们集中在同一个界面里。每个过滤器都可以为消息发送者设置各自的处罚。
+[诈骗](/learn/discord-scams)链接、辱骂或其他服务器的邀请，随时都可能被发出来，哪怕此时没有任何管理员在线。RaidProtect 的 **Automod** 会自动清除这些内容，它同时使用自己的过滤器和 **Discord 的 AutoMod**，并把它们集中在同一个界面里。每个过滤器都可以为消息发送者设置各自的处罚。
 
 <InBrief>
 

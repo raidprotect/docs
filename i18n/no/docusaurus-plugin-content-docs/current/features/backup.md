@@ -9,7 +9,7 @@ keywords: ["backup", "gjenopprette server", "få tilbake slettet kanal", "slette
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Et raid, en kapret staff-konto eller en tabbe? Med sikkerhetskopiene i RaidProtect setter du Discord-serveren tilbake som den var, uten å gjøre alt om for hånd.
+Et raid, en [kapret staff-konto](/learn/hacked-account) eller en tabbe? Med sikkerhetskopiene i RaidProtect setter du Discord-serveren tilbake som den var, uten å gjøre alt om for hånd.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Et raid, en kapret staff-konto eller en tabbe? Med sikkerhetskopiene i RaidProte
 
 | Situasjonen din | Hva du gjør |
 | --- | --- |
-| Et medlem har ødelagt alt, eller en kanal ble slettet ved en feil | [Gå tilbake i tid](#undo): bare endringene du velger angres. |
+| Et medlem har [ødelagt alt](/learn/discord-nuke), eller en kanal ble slettet ved en feil | [Gå tilbake i tid](#undo): bare endringene du velger angres. |
 | Hele serveren er rammet | [Gjenopprett en sikkerhetskopi](#restore): serveren går tilbake til tilstanden på en bestemt dag. |
 | Du forbereder en stor endring | [Opprett en sikkerhetskopi](#create) før du starter. |
 
@@ -118,7 +118,7 @@ De tre filtrene kan kombineres. For en bestemt periode klikker du på «**Velg d
 | Bots, invitasjoner, tråder og AutoMod-regler som er lagt til | |
 
 :::warning
-En gjenopprettet kanal kommer tilbake **uten meldingene sine**. En gjenopprettet webhook får ny adresse: bytt ut den gamle overalt hvor du brukte den.
+En gjenopprettet kanal kommer tilbake **uten meldingene sine**. En gjenopprettet [webhook](/learn/discord-webhook) får ny adresse: bytt ut den gamle overalt hvor du brukte den.
 :::
 
 <details>

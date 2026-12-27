@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect mluví všemi jazyky Discordu. Vyberete jazyk, který členové uvidí ve veřejných zprávách bota, nebo ho necháte řídit se jazykem serveru.
 
 - **Veřejné zprávy** (logy, captcha, nahlášení…): zobrazují se v jazyce zvoleném pro server.
-- **Soukromé nebo dočasné zprávy**: zůstávají v jazyce toho, kdo bota používá.
+- **Soukromé nebo dočasné zprávy**: zobrazují se v jazyce toho, kdo bota používá, a každý si ho může [zvolit sám](#me).
 
 ## <BotIcon name="Settings" />Změna jazyka bota {#change}
 
@@ -25,6 +25,14 @@ Změna se projeví okamžitě a zapíše se do logů serveru.
 ### Řídit se jazykem serveru {#follow}
 
 První možnost, „**Řídit se jazykem serveru**“, převezme hlavní jazyk nastavený v nastavení Komunity na Discordu. Je to výchozí nastavení.
+
+## <BotIcon name="User" />Volba jazyka vašich odpovědí {#me}
+
+<Command name="/me" />
+
+Ve výchozím nastavení vám RaidProtect odpovídá v jazyce vaší aplikace Discord. Chcete-li ho změnit, použijte `/me` a vyberte jazyk ze seznamu. Platí pro vaše odpovědi na všech serverech a pro ostatní členy nic nemění.
+
+Chcete-li se vrátit k původnímu nastavení, vyberte „**Podle jazyka Discordu**“.
 
 ## <BotIcon name="Language" />Dostupné jazyky {#supported}
 
@@ -45,4 +53,4 @@ V `/settings` na záložce „**Obecné**“ klikněte na „**Upravit**“ vedl
 
 ### Proč mi bot odpovídá jiným jazykem, než jaký má server?
 
-Soukromé nebo dočasné odpovědi se zobrazují v jazyce toho, kdo bota používá, ne v jazyce serveru. Jazyk nastavený v `/settings` se řídí jen veřejné zprávy.
+Soukromé nebo dočasné odpovědi se zobrazují v jazyce toho, kdo bota používá, ne v jazyce serveru. Jazyk nastavený v `/settings` se řídí jen veřejné zprávy. Svůj jazyk zvolíte pomocí [`/me`](#me).

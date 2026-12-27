@@ -15,7 +15,7 @@ Một thành viên máy chủ Discord của bạn bỗng đăng giveaway giả h
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Công dụng:** gỡ hình ảnh lừa đảo (crypto, giveaway giả, khuyến mãi casino giả) trước khi có thành viên mắc bẫy.
+- <BotIcon name="ScamLens" />**Công dụng:** gỡ hình ảnh [lừa đảo](/learn/discord-scams) (crypto, giveaway giả, khuyến mãi casino giả) trước khi có thành viên mắc bẫy.
 - <BotIcon name="Time" />**Mặc định:** hoạt động ngay khi RaidProtect vào máy chủ của bạn, không cần cấu hình gì.
 - <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Bảo vệ', 'Automod', 'Hình ảnh']} />
 

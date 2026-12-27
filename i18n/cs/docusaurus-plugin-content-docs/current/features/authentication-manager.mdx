@@ -30,7 +30,7 @@ Pokud je hacknut účet Discordu administrátora, útočník získá všechna je
 Authentication Manager stojí na **chráněných rolích** a **dočasných relacích**. Když administrátor roli chrání:
 
 1. Role na Discordu se už nepřidělí natrvalo: k jejímu získání je nutné se ověřit.
-2. Každý oprávněný člen si jednou vytvoří svůj **profil ověření** příkazem `/auth-profile`. Bez profilu se ověřit nemůže.
+2. Každý oprávněný člen si jednou vytvoří svůj **profil ověření** příkazem `/me`. Bez profilu se ověřit nemůže.
 3. Když roli potřebuje, ověří se příkazem `/auth` nebo tlačítkem „**Získat roli**“ v [panelu pro tým](./display.mdx#staff).
 4. Začne **dočasná relace** na dobu nastavenou u role.
 5. Po vypršení relace roli automaticky odebereme.
@@ -88,11 +88,11 @@ Když použijete Passkey, ve vašem prohlížeči se otevře externí odkaz v j
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil ověření (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil ověření (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Tento příkaz spravuje váš osobní profil ověření. Funguje na kterémkoli serveru i v soukromých zprávách a váš profil je všude stejný.
+Tento příkaz, který se před verzí 4.0.0 jmenoval `/auth-profile`, spravuje váš osobní profil ověření. Funguje na kterémkoli serveru i v soukromých zprávách a váš profil je všude stejný.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Vaše aktivní relace s dobou vypršení se zobrazují v panelu příkazu [`/a
 ### Protokol auditu {#profile-audit}
 
 Ve vašem profilu se zobrazují poslední 3 akce provedené s vaším účtem. Tlačítko „**Zobrazit všechny logy**“ otevře úplný protokol po stránkách, s uvedením dotčeného serveru.
+
+### Jazyk bota {#profile-language}
+
+Nabídka „**Vyberte jazyk bota**“ určuje jazyk, ve kterém vám RaidProtect odpovídá, na všech serverech. Podrobnosti najdete na stránce [Jazyk](../language.md#me).
 
 ### Obnovení účtu {#reset}
 
@@ -202,7 +206,7 @@ Kliknutím na „**Upravit**“ vedle „**Nastavení serveru**“ otevřete okn
 - **Výchozí délka relace**: délka navrhovaná pro nové role, ve tvaru `30m`, `2h` nebo `1d`. Až 8 hodin ve verzi zdarma, 24 hodin na serveru <PremiumTag />. Výchozí hodnota: 10 minut.
 - **Výchozí minimální úroveň**: úroveň navrhovaná pro nové role. Výchozí hodnota: A.
 - **Minimální úroveň správců**: úroveň, které musí správce dosáhnout, aby mohl otevřít panel. Výchozí hodnota: A.
-- **URL webhooku (prázdné = smazat)**: webhook Discordu, který přijímá logy AM (volitelné). Přijímají se jen URL webhooků Discordu.
+- **URL webhooku (prázdné = smazat)**: [webhook Discordu](/learn/discord-webhook), který přijímá logy AM (volitelné). Přijímají se jen URL webhooků Discordu.
 
 Správci tato nastavení měnit nemohou.
 
@@ -222,7 +226,7 @@ Záložka Role vypisuje vaše chráněné role s jejich úrovní, délkou relace
 6. Vyberte **postup zapojení** (viz níže).
 7. Zjistíme členy, kteří tuto roli už mají: upravte výběr a klikněte na „**Odeslat pozvánky**“ (nebo „**Přeskočit**“).
 
-Každý vybraný člen se k roli přiřadí se stavem **Aktivní**, pokud mu úroveň stačí, jinak **Pozvaný**: dostane pak přímou zprávu s výzvou, aby si nastavil `/auth-profile`.
+Každý vybraný člen se k roli přiřadí se stavem **Aktivní**, pokud mu úroveň stačí, jinak **Pozvaný**: dostane pak přímou zprávu s výzvou, aby si nastavil `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Přidejte je do Authentication Manageru: role se už nepřiděluje trvale, každ
 
 ### Jak zabránit hacknutému admin účtu zničit server?
 
-Nenechávejte citlivá oprávnění přidělená trvale. U chráněné role musí útočník, který převezme účet Discordu, ještě projít passkey, kódem 2FA nebo PINem člena, aby roli získal. Po 5 neúspěších se profil na 1 hodinu zablokuje a po 10 neúspěších se zruší všechny jeho přístupy.
+Nenechávejte citlivá oprávnění přidělená trvale. U chráněné role musí útočník, který [převezme účet Discordu](/learn/hacked-account), ještě projít passkey, kódem 2FA nebo PINem člena, aby roli získal. Po 5 neúspěších se profil na 1 hodinu zablokuje a po 10 neúspěších se zruší všechny jeho přístupy.
 
 ### Je Authentication Manager zdarma?
 
@@ -322,7 +326,7 @@ Ano, pro 3 chráněné role a 20 uživatelů, s relacemi nejvýše 8 hodin. Serv
 
 ### Musím se ověřovat na každém serveru?
 
-Profil si vytvoříte jen jednou: `/auth-profile` je společný pro všechny servery. Relace se otevírají příkazem `/auth` na serveru, kde se role nachází.
+Profil si vytvoříte jen jednou: `/me` je společný pro všechny servery. Relace se otevírají příkazem `/auth` na serveru, kde se role nachází.
 
 ### Jaké způsoby ověření jsou k dispozici?
 
@@ -338,7 +342,7 @@ Chráněnou roli členovi automaticky odebereme. Aby ji získal znovu, musí se 
 
 ### Co dělat, když zapomenu své přihlašovací údaje?
 
-Z profilu `/auth-profile` tlačítko „**Zapomněl(a) jsem své ověření**“ účet zcela obnoví: všechny vaše způsoby se smažou a přístupy zruší. Tato akce je nevratná a vyžaduje úplné nové nastavení.
+Z profilu `/me` tlačítko „**Zapomněl(a) jsem své ověření**“ účet zcela obnoví: všechny vaše způsoby se smažou a přístupy zruší. Tato akce je nevratná a vyžaduje úplné nové nastavení.
 
 ### Kolik rolí lze s Authentication Managerem chránit?
 

@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**किसलिए:** किसी मेंबर के फँसने से पहले स्कैम इमेज (क्रिप्टो, नकली गिवअवे, कैसीनो के नकली प्रमोशन) हटाना।
+- <BotIcon name="ScamLens" />**किसलिए:** किसी मेंबर के फँसने से पहले [स्कैम](/learn/discord-scams) इमेज (क्रिप्टो, नकली गिवअवे, कैसीनो के नकली प्रमोशन) हटाना।
 - <BotIcon name="Time" />**डिफ़ॉल्ट रूप से:** RaidProtect के आपके सर्वर में आते ही चालू, कुछ सेट किए बिना।
 - <BotIcon name="Settings" />**कहाँ सेट करें:** <SettingsPath to={['सुरक्षा', 'Automod', 'इमेज']} />
 

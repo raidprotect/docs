@@ -47,7 +47,7 @@ Rapporten er delt i tre kategorier, hver med sin egen score: **Serverkonfigurasj
 |---|---|---|
 | **Serverkonfigurasjon** | Verifiseringsnivå, filter for eksplisitt innhold, tofaktorautentisering (2FA) for moderering, standardvarsler, raidvarsler | Stengte DM (offentlig server), antall boter |
 | **Roller** | Tillatelser for `@everyone`, roller man kan tildele seg selv, roller gitt via invitasjoner, administratorroller | Administratorboter |
-| **Kanaler** | Kanaltillatelser for `@everyone`, overflødige kanaltillatelser | Uttrykkelige tillatelser for teamroller, gamle webhooks |
+| **Kanaler** | Kanaltillatelser for `@everyone`, overflødige kanaltillatelser | Uttrykkelige tillatelser for teamroller, gamle [webhooks](/learn/discord-webhook) |
 
 Noen presiseringer om disse kontrollene:
 
@@ -108,7 +108,7 @@ Kjør kommandoen `/audit` fra RaidProtect. Den sjekker konfigurasjonen av server
 
 ### Hvordan sikrer jeg Discord-serveren min?
 
-Begynn med punktene revisjonen sjekker: et verifiseringsnivå på «**Middels**» eller høyere, filteret for eksplisitt innhold slått på for alle medlemmer, tofaktorautentisering kreves for moderering, og ingen sensitive tillatelser på `@everyone`. Beskytt deretter administratorrollene dine med [Authentication Manager](./authentication-manager.mdx).
+Begynn med [de viktigste innstillingene](/learn/secure-discord-server), som revisjonen delvis sjekker: et verifiseringsnivå på «**Middels**» eller høyere, filteret for eksplisitt innhold slått på for alle medlemmer, tofaktorautentisering kreves for moderering, og ingen sensitive tillatelser på `@everyone`. Beskytt deretter administratorrollene dine med [Authentication Manager](./authentication-manager.mdx).
 
 ### Hvilke tillatelser bør jeg fjerne fra `@everyone` på Discord?
 

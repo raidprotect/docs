@@ -53,7 +53,7 @@ Etiket Rolü herhangi bir üyeye otomatik olarak verilir: bu nedenle sorun çık
 - Bir uygulama veya sunucu boost'u tarafından **yönetilen bir rol**: Discord bunun elle verilmesini yasaklar. Bunun yerine normal bir rol oluşturun.
 - **RaidProtect'in rolünün üstüne yerleştirilmiş bir rol**: **Sunucu Ayarları > Roller** içinde RaidProtect'in rolünü üste sürükleyin.
 - **En yüksek rolünüzün üstüne yerleştirilmiş bir rol** (sunucu sahibi hariç).
-- **Hassas izinleri olan bir rol**: Yönetici, Yasakla, At, Sunucuyu Yönet, Kanalları, Mesajları, Rolleri, Webhook'ları, İfadeleri, Etkinlikleri ya da Alt Başlıkları Yönet. Hatanın altındaki “**Bu izinleri kaldır**” düğmesi bunları sizin yerinize kaldırır.
+- **[Hassas izinleri](/learn/discord-permissions) olan bir rol**: Yönetici, Yasakla, At, Sunucuyu Yönet, Kanalları, Mesajları, Rolleri, Webhook'ları, İfadeleri, Etkinlikleri ya da Alt Başlıkları Yönet. Hatanın altındaki “**Bu izinleri kaldır**” düğmesi bunları sizin yerinize kaldırır.
 
 ### Uyarı kutuları {#warnings}
 

@@ -64,7 +64,7 @@ Potřebujete oprávnění **Vytvořit pozvánku** ve zvoleném kanálu a RaidPro
 Po vytvoření pozvánky RaidProtect shrne její nastavení: kanál, vypršení, použití, role a seznam uživatelů.
 
 :::warning Odmítnuté role
-Pozvánka nikdy neudělí roli s citlivým oprávněním (administrátor, správa, moderace…), ani když ji vytváří majitel: [bezpečnostní audit](./audit.md) by takovou pozvánku okamžitě nahlásil. Editor roli odmítne a pojmenuje dotčená oprávnění.
+Pozvánka nikdy neudělí roli s [citlivým oprávněním](/learn/discord-permissions) (administrátor, správa, moderace…), ani když ji vytváří majitel: [bezpečnostní audit](./audit.md) by takovou pozvánku okamžitě nahlásil. Editor roli odmítne a pojmenuje dotčená oprávnění.
 :::
 
 ## <BotIcon name="Filter" />Automatický limit <span className="badge-premium">Premium</span> {#auto-limit}

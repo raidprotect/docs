@@ -1355,7 +1355,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord nuke 是透過濫用權限，從內部摧毀伺服器：頻道被刪除、大量停權。定義、與突襲的差別，以及預防方法。",
+    "message": "Discord nuke 是從內部摧毀伺服器：頻道被刪、成員被大量停權。如何預防，以及事後如何救回伺服器。",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "比賽 ~~20 點~~ **__21 點__** 開始，不見不散！"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect 還不在您的伺服器上嗎？"
+  },
+  "inviteCard.text": {
+    "message": "免費，已在超過 40 萬個伺服器上運作。"
+  },
+  "notFound.snake.label": {
+    "message": "小遊戲：Antispam 貪食蛇"
+  },
+  "notFound.snake.score": {
+    "message": "已吞掉的垃圾訊息：{score}"
+  },
+  "notFound.snake.title": {
+    "message": "這裡沒有頁面，但還有垃圾訊息等著被吞掉。"
+  },
+  "notFound.snake.again": {
+    "message": "再玩一次"
+  },
+  "notFound.snake.play": {
+    "message": "開始遊戲"
+  },
+  "notFound.snake.keys": {
+    "message": "用鍵盤方向鍵轉彎"
+  },
+  "notFound.snake.swipe": {
+    "message": "用手指滑動轉彎"
+  },
+  "notFound.snake.best": {
+    "message": "最高紀錄：{best}"
+  },
+  "notFound.snake.sound": {
+    "message": "遊戲音效"
+  },
+  "learn.group.urgent": {
+    "message": "您遇到問題了"
+  },
+  "learn.group.urgent.text": {
+    "message": "帳號被盜、突襲、垃圾訊息：現在該做什麼，以及如何避免再次發生。"
+  },
+  "learn.group.protect": {
+    "message": "保護您的伺服器"
+  },
+  "learn.group.protect.text": {
+    "message": "一次設定到位的選項，趁還沒出事先做好。"
+  },
+  "learn.group.spot": {
+    "message": "識破陷阱"
+  },
+  "learn.group.spot.text": {
+    "message": "詐騙、盜號與常見迷思：它們長什麼樣子。"
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "被盜的 Discord 帳號"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "帳號自己發訊息、電子郵件被改：如何奪回帳號，以及伺服器成員的帳號被盜時該怎麼辦。"
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord Webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "一個不需要帳號就能在頻道裡發訊息的網址。它為什麼會外洩，以及如何制止洗版。"
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "保護您的 Discord 伺服器"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "權限、機器人、驗證、日誌：十項設定，從最重要到最省事，逐項勾選。"
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord 權限"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "管理員、管理身分組、管理 Webhook：每項權限究竟能做什麼，又該給誰。"
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord 詐騙"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "假 Nitro、賭場、「幫我測試遊戲」、假客服：它們長什麼樣子，以及會露餡的細節。"
+  },
+  "learn.captcha-discord.fig": {
+    "message": "驗證成員的三種方式，只有一種會把 IP 位址交給網站。"
+  },
+  "learn.discord-nuke.fig": {
+    "message": "團隊的一個帳號被盜：所有頻道在不到一分鐘內消失。"
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "這幾乎是瞬間完成的，而且 Discord 沒有復原按鈕：沒有[備份](#recover)，頻道、身分組和權限就得手動重建。"
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "被 nuke 後如何救回伺服器"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "被摧毀的伺服器不一定就此失去。[RaidProtect 的備份](/docs/features/backup)能夠回到過去：它會重建被刪除的頻道和身分組及其權限，並移除攻擊者新增的內容。"
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "三個頻道被刪除，點一下，它們連同權限一起回來了。"
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**攻擊發生時您沒有 RaidProtect？現在就加入。** Discord 會記錄每一次變更及其執行者。RaidProtect 會讀取這些紀錄，把伺服器還原成最近 2 天之前的樣子，使用 [Premium](/premium) 則是最近 30 天之前。"
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**先制止攻擊者。** 移除他的身分組或將他停權，並踢出他新增的機器人，否則他可能在您修復期間捲土重來。"
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**開啟 `/backup`**，然後選擇「自動備份」。預設只有伺服器擁有者可以執行還原。"
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**依成員篩選**：該帳號更動過的一切都已預先勾選，伺服器的其餘部分不受影響。"
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**檢查預覽**，然後確認。在此之前不會修改任何內容。"
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**無法救回的內容：**被刪除頻道中的訊息，以及被停權的成員，後者需要先解除停權再重新邀請。"
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**不要拖太久**：攻擊越久遠，能回溯的就越少。如果今天一切正常，也請開啟一次 `/backup`：自動備份會就此啟動，即使攻擊者把 RaidProtect 踢出伺服器，您也找得到備份。"
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "大部分可以。使用 /backup 指令，即使您是在攻擊之後才加入 RaidProtect，它也能重建頻道、身分組及其權限：可回溯 2 天，使用 Premium 則為 30 天。被刪除的訊息無法找回，被停權的成員需要手動解除停權。"
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord 權限：哪些最危險？"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "管理員、管理身分組、管理 Webhook：每項 Discord 權限究竟能做什麼，哪些有風險，又該給誰。"
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord 權限"
+  },
+  "learn.discord-permissions.title": {
+    "message": "有風險的 Discord 權限"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "當一個被盜的帳號就足以摧毀伺服器，或坑害所有成員時，這項權限就是危險的。最敏感的有：管理員、管理伺服器、管理身分組、管理頻道和管理 Webhook。"
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "被盜帳號能做什麼"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "給出權限之前，先問自己：如果這個帳號明天被[盜](/learn/hacked-account)，會發生什麼事？"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "選一項權限，看看落入壞人手裡會怎麼樣。"
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "權限，從風險最高到最常見"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "權限"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "能做什麼"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "該給誰"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "管理員"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "一切，毫無例外，包括私人頻道"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "擁有者和一兩個人"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "管理伺服器"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "變更伺服器設定、新增機器人"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "管理員"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "管理身分組"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "建立、修改並授予位階低於自己的身分組"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "管理員"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "管理頻道"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "建立、修改和刪除頻道"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "管理員"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "管理 Webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "建立能從外部發訊息的 [Webhook](/learn/discord-webhook)"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "管理員"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "停權、踢出"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "把成員請出伺服器"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "值得信任的版主"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "提及 @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "對整個伺服器發出通知"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "負責發公告的團隊"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "管理訊息"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "刪除別人的訊息"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "版主"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "暫時禁言成員"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "禁止成員發言，最長 28 天"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "所有版主"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "為什麼管理員權限與眾不同"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "這項權限等於擁有其他所有權限，而且**無視頻道設定**。擁有管理員權限的身分組看得到您的私人頻道，即使您拒絕了它的存取。"
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "許多機器人圖方便也會索取這項權限，但大多數其實用不到：試著把它移除，只保留它們文件所要求的權限。"
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "對團隊來說，RaidProtect 的 [Authentication Manager](/docs/features/authentication-manager) 可以避免長期保留這個身分組：每個人需要時才進行身分驗證，工作階段結束後身分組就會被移除。"
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "身分組階層"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "伺服器設定中身分組的排列順序，決定了誰能對誰採取行動。版主或機器人只能處罰最高身分組**位階低於自己**的成員，也無法授予位階高於自己的身分組。"
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**把 RaidProtect 放在清單最上方**，否則它無法處罰部分成員。"
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**把裝飾用的身分組放在最下方**，並且不帶任何權限。"
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**當兩個身分組在某個頻道中互相矛盾時，允許優先。** 要限制某位成員，請移除允許他的那個身分組。"
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "整理您的權限"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**先從 @everyone 開始。** 所有成員都擁有這些權限：其中不該有任何一項是用於管理或版務。"
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**逐一打開團隊的身分組**，移除不是每週都會用到的權限。"
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**檢查機器人的身分組**，尤其是擁有管理員權限的那些。"
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**檢查結果**：用 RaidProtect 的[稽核](/docs/features/audit)，它會逐一頻道標出有風險的權限。"
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord 上最危險的權限是什麼？"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "管理員。它授予所有其他權限，並無視頻道的限制。只要一個管理員帳號被盜，就足以摧毀整個伺服器。"
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "要給機器人管理員權限嗎？"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "幾乎不要。被入侵的機器人可能刪光一切。只給它您所用功能要求的權限就好。"
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "為什麼版主無法處罰某位成員？"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "因為該成員的最高身分組與版主的身分組同級，或是更高。請在身分組清單中把版主的身分組往上移。"
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone 該保留哪些權限？"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "在公開頻道閱讀與發言、加表情回應、在語音中說話。凡是用於管理、版務或提及整個伺服器的，一概不要。"
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "最小權限原則"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "保護您的 Discord 伺服器"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "被盜的 Webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "什麼是 Discord nuke？"
+  },
+  "learn.discord-raid.fig": {
+    "message": "一大批帳號在幾秒內湧入。防突襲模式會關閉邀請，並踢出新來的人。"
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "選一種處罰，看看該成員還能做什麼。"
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord 詐騙：如何識別並保護成員"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "假 Nitro、MrBeast 賭場、「幫我測試遊戲」、假客服與 QR code：最常見的 Discord 詐騙，附圖說明，教您如何識破。"
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord 詐騙"
+  },
+  "learn.discord-scams.title": {
+    "message": "最常見的 Discord 詐騙"
+  },
+  "learn.discord-scams.definition": {
+    "message": "大多數 Discord 詐騙是想盜走您的帳號，再用它去坑您的朋友。它們常常來自您認識的人被盜的帳號，借著禮物、緊急狀況或請您幫個忙的名義出現。"
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "假的免費 Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "一則訊息送您 Nitro，並附上一個要趕快點開的連結。頁面模仿 Discord，要求您登入：您的密碼會直接落入詐騙者手裡。"
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "一份假的 Nitro 禮物。把網址一個字母一個字母看清楚：騙局就藏在這裡。"
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "真正的禮物在 Discord 裡開啟，絕不會要求您重新登入。"
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "賭場與加密貨幣，看圖就懂"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "四張截圖，幾乎沒有文字：像 MrBeast 這樣的名人據說會在賭場網站上送錢。要提領您的「獎金」，得先付錢。這筆錢根本不存在。"
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "目前最氾濫的騙局：由被盜帳號在所有頻道裡張貼的圖片。"
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "[ScamLens](/docs/features/scam-images) 針對的正是這種騙局，在使用 RaidProtect 的伺服器上預設啟用：光是上線的第一個月，就[刪除了 26 萬張圖片](/blog/scamlens-1-month-recap)。"
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "「你可以幫我測試遊戲嗎？」"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "朋友，或是一位友善的陌生人，請您對他開發的遊戲提供意見。檔案裡藏著 [token grabber](/learn/token-grabber)，不需要您的密碼就能盜走帳號。"
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "檔案打開了，什麼也沒發生，而您的帳號已經被盜。"
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "假的 Discord 客服與 QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "對方告訴您，您被檢舉了、帳號即將被刪除，或必須完成驗證。要您掃描一個碼、提供密碼，或聯絡某位「客服」。"
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "名稱和標誌證明不了任何事：誰都可以複製。"
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "一個很常見的變體：「我不小心檢舉了你的帳號，聯絡這位管理員來撤銷」。既沒有檢舉，也沒有這位管理員。"
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "幾乎總是管用的幾個習慣"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**用另一種方式確認。** 朋友傳來一個不尋常的連結？點開之前，先打電話或在別處傳訊息給他。"
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**把網站網址完整讀一遍**，尤其是第一個「/」之前的結尾部分。"
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**提防緊迫感。** 真正的禮物和真正的客服，等一個小時也沒關係。"
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**絕對不要提供**密碼、簡訊驗證碼或備用碼。"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "已經點開了？請依照我們的[被盜 Discord 帳號](/learn/hacked-account)頁面中的步驟處理。"
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "如何保護您的伺服器"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**用 [ScamLens](/docs/features/scam-images) 過濾詐騙圖片**：不需要任何設定。"
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**用 RaidProtect 的 [Automod](/docs/features/automod#links) 過濾連結。**"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**用[私訊鎖定](/docs/features/dm-lock)關閉成員之間的私訊**：很多詐騙都是透過私訊進行的。"
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**用[驗證碼](/docs/features/captcha)檢查新來的成員**，擋下自動化帳號。"
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**提醒您的成員。** 一則附兩個例子的公告，勝過一長串規章。"
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "如何判斷 Nitro 禮物是不是真的？"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "真正的禮物直接在 Discord 裡顯示並領取。如果把您帶到一個要求密碼、QR code 或信用卡的頁面，那就是騙局。"
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "為什麼朋友會傳詐騙訊息給我？"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "因為他的帳號被盜了。詐騙者會傳訊息給他所有的聯絡人，而聯絡人都信任他。請用 Discord 以外的方式提醒您的朋友。"
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "我在 Discord 上掃了 QR code，怎麼辦？"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "立刻更改密碼：這會讓所有裝置登出，包括詐騙者的裝置。接著啟用雙重驗證。"
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast 真的會在 Discord 上送禮物嗎？"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "不會透過陌生人或朋友傳來的截圖，也不會在賭場網站上。這些圖片都是拼湊偽造的。"
+  },
+  "learn.discord-scams.rel1": {
+    "message": "被盜的 Discord 帳號：該怎麼辦？"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "什麼是 token grabber？"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "詐騙圖片與 ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "向 Discord 檢舉訊息或帳號"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook 被盜或在洗版：該怎麼辦？"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook 在您的 Discord 伺服器裡張貼詐騙訊息？如何刪除它、找出外洩源頭，並避免再次發生。"
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord Webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord Webhook：在它洗版時如何制止"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook 是一個網址，不需要帳號或機器人就能在 Discord 頻道裡發訊息。誰拿到這個網址，誰就能發訊息。如果它在洗版，請刪除它：網址會立即失效。"
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Webhook 有什麼用？"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "它把外部服務和頻道連起來：新影片、更新、商店裡的一筆訂單。服務把訊息送到 Webhook 的網址，Discord 再以您選定的名稱和圖像顯示出來。"
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**這個網址就是密碼。** Discord 不會檢查是誰在使用它。不過它只能用來發訊息：既不能存取您的成員，也不能存取其他訊息。"
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "制止洗版的 Webhook"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**開啟伺服器設定**，然後進入「整合」和「Webhook」。"
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**找出正在發訊息的那個。** 別輕信訊息上顯示的名稱：每次發送都可以更改。以頻道為準。"
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**刪除它。** 改名稱或換頻道都沒用，網址依然有效。"
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**刪除這些訊息**，並提醒成員不要點開。"
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Webhook 一旦刪除，被盜的網址就再也沒用了。"
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**停權沒有用**，因為背後並沒有帳號。Discord 的 AutoMod 也幫不上忙：它既不檢查機器人，也不檢查 Webhook。"
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "外洩從何而來？"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**網址被分享了**：一張截圖、一則訊息、一個發布在 GitHub 上的專案。"
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**所連接的服務被入侵**，或是它的設定被人看到了。"
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**團隊的某個帳號被盜**，並親自建立了這個 Webhook。這是最嚴重的情況：請檢查[它還更動了什麼](/learn/hacked-account)。"
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "想知道是誰建立了 Webhook，請查看伺服器的日誌：Discord 內建的，或 [RaidProtect](/docs/features/logs) 的。"
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "避免再次發生"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**把「管理 Webhook」權限只留給管理員**：它可以查看網址，也可以建立網址。這是[有風險的權限](/learn/discord-permissions)之一。"
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**每個服務建立一個 Webhook**，並取一個清楚的名稱。一旦外洩，您只需刪除一個。"
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**刪除不再使用的。** RaidProtect 的[稽核](/docs/features/audit)會標出陳舊的 Webhook。"
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**絕對不要公開 Webhook 網址**，即使是在私人頻道裡。"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "能知道是誰在使用 Webhook 嗎？"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "不能。Discord 不會顯示是誰發的訊息。伺服器日誌只會顯示是誰建立、修改或刪除了 Webhook。"
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "被盜的 Webhook 能入侵我的伺服器嗎？"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "不能，它只能在自己的頻道裡發訊息。危險來自它發出的詐騙連結，因為您的成員會以為那是官方公告。"
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Webhook 能提及 @everyone 嗎？"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "能，這正是被盜的 Webhook 如此麻煩的原因。請先刪除它，再清理訊息。"
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "如何更換 Webhook 的網址？"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "建立一個新的，把新網址填到所連接的服務中，然後刪除舊的。"
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "有風險的 Discord 權限"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "被盜的 Discord 帳號：該怎麼辦？"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "什麼是 Discord 垃圾訊息？"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "保護您的 Discord 伺服器"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Discord 帳號被盜：如何救回來？"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Discord 帳號被盜，或自己在發訊息？如何救回帳號（即使電子郵件已被更改），並保護您的伺服器。"
+  },
+  "learn.hacked-account.term": {
+    "message": "被盜的 Discord 帳號"
+  },
+  "learn.hacked-account.title": {
+    "message": "Discord 帳號被盜：該怎麼辦？"
+  },
+  "learn.hacked-account.definition": {
+    "message": "如果您還能登入帳號，請在安全的裝置上更改密碼：這也會讓駭客登出。如果您的電子郵件被更改，請開啟 Discord 寄到您舊信箱的郵件：其中的連結可在 48 小時內撤銷這次更改。"
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "如何得知帳號是否被盜"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "多數時候，別人會比您更早發現。以下這些跡象不會騙人："
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**出現您沒發過的訊息**，通常是賭場或加密貨幣的圖片，幾秒內被貼到各處。"
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**一封來自 Discord 的電子郵件**，通知您電子郵件或密碼已被更改，而這不是您的操作。"
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**登入清單中有陌生裝置。**"
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**出現您不認識的伺服器**，或一個您莫名其妙的停權。"
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "您還能登入帳號"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "請照這個順序操作，最好換一台與之前不同的裝置：如果惡意程式還在原來的裝置上執行，它也會盜走您的新憑證。"
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**更改密碼。** 目前所有登入都會被切斷，包括駭客的，被竊取的 [token](/learn/token-grabber) 也隨之失效。"
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**檢查您的裝置。** 在 Discord 設定中，「裝置」頁面列出了登入過您帳號的裝置。把所有不認識的都登出。"
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**啟用雙重驗證**，並把備用碼存放在 Discord 以外的地方。"
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**移除陌生的應用程式**，在設定裡的「已授權的應用程式」頁面操作。"
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**同時更改信箱的密碼**，尤其是兩者用的是同一個密碼的話。"
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**清理受影響的電腦**：刪除可疑檔案，並執行防毒掃描。"
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "「裝置」頁面會顯示誰登入了您的帳號。出現陌生裝置，那就是駭客。"
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "駭客更改了您的電子郵件或密碼"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "到您的**舊信箱**裡找 Discord 在每次更換電子郵件時寄出的信件，垃圾郵件匣也要看。裡面有一個連結，可以撤銷更改並讓您拿回帳號。"
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**這個連結只在 48 小時內有效**，而且 Discord 無法再寄一個給您。如果已經過期，請透過 [dis.gd/hackedaccount](https://dis.gd/hackedaccount) 提出申請，這是 Discord 處理被盜帳號的頁面。"
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord 絕不會在應用程式內透過私訊回覆您。凡是提出「幫您救回帳號」、要錢或要驗證碼的人，都是另一個詐騙者。"
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "您伺服器的一位成員帳號被盜"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "這位成員沒有任何過錯，但在他奪回帳號之前，這個帳號是危險的。目標是：止住損害，同時不懲罰他。"
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**用[監禁](/docs/features/moderation#jail)切斷存取。** 該帳號看不到您的頻道，也無法在其中發任何東西。這位成員留在伺服器裡，帳號救回後用 `/unjail` 就能恢復存取權。前提是您已設定好[監禁身分組](/docs/features/sanctions#jail)。**已經到處洗版了？** 請改用[軟停權](/docs/features/moderation#softban)：他最近的訊息會被清除，之後他可以憑邀請回來。"
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**如果他是團隊成員，先移除他的身分組。** 擁有權限的帳號幾秒內就能 [nuke 伺服器](/learn/discord-nuke)。"
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**在[日誌](/docs/features/logs)裡查看他更動了什麼**：頻道、身分組、新增的機器人和 [Webhook](/learn/discord-webhook)。"
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**用 Discord 以外的方式通知他**，並把這個頁面傳給他。"
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens 發現詐騙圖片就會將其刪除，並在您的成員點開之前處罰被盜帳號。"
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect 大部分都能代您處理：[ScamLens](/docs/features/scam-images) 刪除詐騙圖片，[Antispam](/docs/features/anti-spam) 擋下連發的訊息，[備份](/docs/features/backup#undo-member)則能復原被盜成員做出的所有更動。"
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "如何避免再次發生"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**不要開啟私訊裡收到的檔案**，即使來自朋友：也許是他的帳號被盜了。"
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**不要掃描別人傳給您的 QR code**：Discord 的 QR code 是用來把裝置連接到您的帳號的。"
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord 和信箱使用不同的密碼。**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**學會識別**[最常見的詐騙](/learn/discord-scams)。"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "我啟用了雙重驗證，帳號為什麼還是被盜了？"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "雙重驗證保護的是登入環節。而惡意程式竊取的是已登入帳號的 token，掃描 QR code 則會替您確認登入。這兩種情況下，駭客都不會被要求輸入驗證碼。"
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "為什麼我的 Discord 帳號自己在發訊息？"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "因為有別人在使用它，通常是用腳本在您所有的伺服器裡張貼詐騙訊息。請立刻更改密碼：這會切斷對方的存取。"
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "撤銷電子郵件變更，我有多長時間？"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 小時。連結在變更發生時 Discord 寄到您舊信箱的郵件裡。"
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "要停權帳號被盜的成員嗎？"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "不要，監禁更合適：帳號無法再發任何內容，等他奪回帳號後，您再恢復他的存取權。如果他已經在多個頻道洗過版，軟停權還會清除他最近的訊息，並讓他可以回來。"
+  },
+  "learn.hacked-account.rel1": {
+    "message": "最常見的 Discord 詐騙"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "什麼是 token grabber？"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "保護您的 Discord 伺服器"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord 處罰詳解"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "一個自動化帳號在陷阱頻道裡發訊息：立刻被處罰。"
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "一段假對話一眼就能看出來：所有內容都出自同一個機器人。"
+  },
+  "learn.hub.search": {
+    "message": "搜尋文章"
+  },
+  "learn.hub.search.none": {
+    "message": "沒有符合的文章。"
+  },
+  "learn.hub.search.site": {
+    "message": "在整個網站中搜尋「{query}」"
+  },
+  "learn.least-privilege.fig": {
+    "message": "同一個版主身分組：先是擁有管理員權限，再是只保留它用得到的權限。"
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "保護 Discord 伺服器：10 項檢查清單"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "權限、驗證等級、機器人、驗證碼、日誌、備份：10 項設定幫您保護 Discord 伺服器，逐項勾選即可。"
+  },
+  "learn.secure-discord-server.term": {
+    "message": "保護您的 Discord 伺服器"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "10 項設定，保護您的 Discord 伺服器"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "要保護 Discord 伺服器，先從團隊的帳號做起：啟用雙重驗證，並把管理員權限限制在極少數人手裡。接著設定好入口，再準備好出問題時的修復手段。"
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "檢查清單"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "邊做邊勾選：您的進度會儲存在這台裝置上。"
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "前三項能防住最嚴重的損害。如果您只有十分鐘，就先做它們。"
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "為您的帳號啟用雙重驗證"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "伺服器屬於您的帳號。如果它被[盜](/learn/hacked-account)，其他一切都形同虛設。"
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "要求整個團隊都啟用"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "伺服器擁有者可以要求所有參與管理的人啟用雙重驗證。"
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "把管理員權限限制在極少數人手裡"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "兩三個帳號就夠了。其他人只取得[他們所需要的權限](/learn/least-privilege)。"
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "移除 @everyone 的敏感權限"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "提及所有人、管理訊息、建立 Webhook：見[有風險的權限清單](/learn/discord-permissions)。"
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "整理機器人"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "移除不再使用的機器人，並收回不需要的機器人的管理員權限。"
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "選擇「中」或更高的驗證等級"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "它能擋住幾分鐘前才建立的帳號，又不妨礙其他人。"
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "驗證新成員"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[驗證碼](/learn/captcha-discord)能在自動化帳號看到您的頻道之前就將其擋下。"
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "過濾垃圾訊息和詐騙"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "即使沒有人在線上，[Antispam](/docs/features/anti-spam) 和 [ScamLens](/docs/features/scam-images) 也在運作。"
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "啟用日誌"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "沒有[日誌](/docs/features/logs)，就無從得知是誰刪除了頻道或更改了身分組。"
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "保留一份備份"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "有了[備份](/docs/features/backup)，被刪除的頻道或身分組只需點幾下就能重建。"
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "該選哪個驗證等級？"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord 的這項設定決定誰一加入就能發言。它在伺服器設定裡，和其他安全性設定放在一起。"
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "等級"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "發言所需條件"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "無"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "無任何要求"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "低"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "已驗證的電子郵件地址"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "中"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "此外，帳號建立時間超過 5 分鐘"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "高"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "此外，加入伺服器超過 10 分鐘"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "最高"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "已驗證的手機號碼"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**「中」適合大多數伺服器。** 遇到[突襲](/learn/discord-raid)時調到「高」。「最高」也會擋住一些真正的成員，因為他們不想提供手機號碼。"
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "一個指令檢查您的伺服器"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect 的[安全稽核](/docs/features/audit)會代您檢查這份清單中的大部分內容。輸入 `/audit`：您會得到一個滿分 100 的分數、漏洞清單，以及能修復大部分漏洞的按鈕。"
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "稽核會全面檢查您的伺服器，並提供一鍵修復大部分漏洞的選項。"
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "遭到攻擊時該怎麼辦？"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**幾十個帳號同時湧入：** 這是[突襲](/learn/discord-raid)。關閉邀請，RaidProtect 的防突襲模式會自動完成。"
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**頻道在消失：** 這是 [nuke](/learn/discord-nuke)。立刻移除肇事帳號的身分組，然後[救回您的伺服器](/learn/discord-nuke#recover)：即使您是在攻擊之後才加入 RaidProtect，也辦得到。"
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**一位成員到處張貼詐騙訊息：** 他的帳號被[盜](/learn/hacked-account)了。監禁能讓他停手而不懲罰他，軟停權還會清除他最近的訊息。"
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "保護 Discord 伺服器該從哪裡開始？"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "從團隊的帳號開始。啟用雙重驗證，然後把管理員權限從所有不需要的人手裡收回。大多數被摧毀的伺服器，都是毀在一個權限過大的帳號上。"
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "小伺服器也需要保護嗎？"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "需要，但不必這麼嚴。被盜的帳號會到處張貼詐騙訊息，不論伺服器大小。對朋友之間的伺服器來說，清單的前五項就夠了。"
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "保護 Discord 伺服器需要機器人嗎？"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "權限、雙重驗證和驗證等級都可以在 Discord 裡設定。機器人補上 Discord 沒有的功能：驗證碼、詐騙圖片偵測、詳細日誌和備份。"
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "多久檢視一次這些設定？"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "團隊有人員異動或新增機器人時就檢視，其他情況下每兩三個月一次。被遺忘的身分組是最常見的漏洞之一。"
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "有風險的 Discord 權限"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "最小權限原則"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "安全稽核"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "被盜的 Discord 帳號：該怎麼辦？"
+  },
+  "learn.self-bot.fig": {
+    "message": "官方機器人帶有標章。selfbot 看起來和一般成員沒兩樣，直到它開始洗版。"
+  },
+  "learn.server-raidable.fig": {
+    "message": "沒有這項權限時，外部應用程式的回覆只有使用者本人看得到。"
+  },
+  "learn.spam-discord.fig": {
+    "message": "一個帳號在重複發送同一則訊息。Antispam 會刪除全部內容並處罰發送者。"
+  },
+  "learn.token-grabber.fig": {
+    "message": "經典的套路：一個讓您測試的檔案，然後您的帳號就不再屬於您了。"
+  },
+  "learn.toc.title": {
+    "message": "本頁內容",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "公告"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "綜合"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "互助"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "媒體"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "伺服器已被摧毀"
+  },
+  "learn.visual.perm.admin": {
+    "message": "管理員"
+  },
+  "learn.visual.perm.roles": {
+    "message": "管理身分組"
+  },
+  "learn.visual.perm.channels": {
+    "message": "管理頻道"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "管理 Webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "停權成員"
+  },
+  "learn.visual.nuke.log": {
+    "message": "伺服器日誌"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "刪除了 #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "您開啟了檔案。看起來什麼也沒發生。"
+  },
+  "learn.visual.token.2": {
+    "message": "它複製了儲存在您電腦上的 token。"
+  },
+  "learn.visual.token.3": {
+    "message": "攻擊者不需要密碼就能使用您的帳號。"
+  },
+  "learn.visual.token.msg": {
+    "message": "嗨！我的遊戲做完了，你可以幫我測試一下，告訴我覺得怎麼樣嗎？🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "加入這個伺服器，免費領 Nitro！"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "名稱旁有「APP」標章"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "由伺服器管理員新增"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "權限由您決定"
+  },
+  "learn.visual.apps.permission": {
+    "message": "使用外部應用程式"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone 身分組"
+  },
+  "learn.visual.apps.spam": {
+    "message": "加入這個伺服器，免費領 Nitro！"
+  },
+  "learn.visual.apps.public": {
+    "message": "整個頻道都看得到這則訊息。"
+  },
+  "learn.visual.apps.private": {
+    "message": "只有執行指令的人看得到這則訊息。"
+  },
+  "learn.visual.webhook.name": {
+    "message": "公告"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "新影片上線囉！"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "前 100 名免費領 Nitro："
+  },
+  "learn.visual.webhook.active": {
+    "message": "#公告 頻道的 Webhook"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "已刪除：它的網址對任何人都不再有效。"
+  },
+  "learn.visual.webhook.delete": {
+    "message": "刪除"
+  },
+  "learn.visual.fake.1": {
+    "message": "大家好"
+  },
+  "learn.visual.fake.2": {
+    "message": "今晚有人要一起玩嗎？"
+  },
+  "learn.visual.fake.3": {
+    "message": "哈哈超真實"
+  },
+  "learn.visual.fake.bot": {
+    "message": "氣氛機器人"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 則訊息，只有 1 個發送者，而且是機器人。"
+  },
+  "learn.visual.captcha.w1": {
+    "message": "在訊息裡"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "成員抄一段代碼，或按一個按鈕。"
+  },
+  "learn.visual.captcha.w2": {
+    "message": "在外部網站"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "一個按鈕在他的瀏覽器裡開啟頁面。"
+  },
+  "learn.visual.captcha.w3": {
+    "message": "在 Activity 裡"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "驗證在 Discord 內進行，就像玩遊戲。"
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "網站看得到他的 IP 位址"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "他的 IP 位址不會曝光"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "留在伺服器裡"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "看得到頻道"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "能在頻道裡發言"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "保留最近的訊息"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "可憑邀請回來"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "警告"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "對他沒有任何影響，但紀錄會留在他的歷史中。"
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "超時"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "最長 28 天。他也不能再加表情回應，或在語音中說話。"
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "禁言"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "透過身分組取消他的發言權限，想持續多久都行。"
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "監禁"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "他只看得到一個資訊頻道。適合被盜的帳號：之後再恢復他的權限。"
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "踢出"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "他會離開，但訊息還在。"
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "軟停權"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "他會離開，最近的訊息也會消失。被盜帳號已經到處洗版時，更適合用它。"
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "停權"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "只要停權有效，他就回不來。這裡他最近的訊息也一併刪除了。"
+  },
+  "learn.visual.role.admin": {
+    "message": "管理員"
+  },
+  "learn.visual.role.timeout": {
+    "message": "暫時禁言成員"
+  },
+  "learn.visual.role.messages": {
+    "message": "管理訊息"
+  },
+  "learn.visual.role.kick": {
+    "message": "踢出成員"
+  },
+  "learn.visual.role.title": {
+    "message": "版主身分組"
+  },
+  "learn.visual.role.before": {
+    "message": "帳號被盜：它能刪除所有頻道和所有身分組。"
+  },
+  "learn.visual.role.after": {
+    "message": "帳號被盜：頻道和身分組它都動不了。"
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "在任何地方做任何事，即使是對它關閉的頻道。沒有任何頻道設定攔得住它。"
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "把位階低於自己的身分組授予同夥，或從您的團隊成員身上移除。"
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "刪除頻道及其中的訊息，再建立別的頻道來洗版。"
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "建立 Webhook，從外部發訊息，即使它的身分組已被收回。"
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "停權所有位階低於其身分組的成員，連同他們最近的訊息。"
+  },
+  "learn.visual.perm.everyone": {
+    "message": "提及 @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "發送帶通知的詐騙連結，覆蓋整個伺服器。"
+  },
+  "learn.visual.perm.title": {
+    "message": "被盜的帳號可以："
+  },
+  "learn.visual.devices.title": {
+    "message": "裝置"
+  },
+  "learn.visual.devices.current": {
+    "message": "里昂，法國 · 目前裝置"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "未知城市 · 4 分鐘前"
+  },
+  "learn.visual.devices.logout": {
+    "message": "登出所有裝置"
+  },
+  "learn.visual.devices.done": {
+    "message": "陌生裝置已登出。現在請更改您的密碼。"
+  },
+  "learn.visual.scam.nitro": {
+    "message": "禮物！免費贈送 1 年 Nitro，剩 10 分鐘有效 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "網址仿冒 Discord，把「i」換成了「l」。"
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "倒數計時逼您不假思索地點下去。"
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "一個從不這樣發訊息的朋友：他的帳號多半被盜了。"
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "全靠圖片，好躲過文字過濾。"
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "一位名人在賭場或加密貨幣網站上「送錢」。"
+  },
+  "learn.visual.scam.game": {
+    "message": "嘿，你可以幫我測試遊戲嗎？上架前我需要聽聽意見"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "透過私訊傳來、要您執行的程式。"
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "沒有 Steam 或 itch.io 頁面，只有一個檔案或一個陌生網站。"
+  },
+  "learn.visual.scam.support": {
+    "message": "您的帳號已被檢舉，將在 24 小時後刪除。請掃描此碼證明您的身分。"
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord 團隊絕不會向您索取密碼，無論是透過電子郵件還是私訊。"
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "這個 QR code 會把詐騙者連接到您的帳號。"
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "任何人都可以叫「Discord Support」。"
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total} 項中已完成 {done} 項"
+  },
+  "learn.visual.report.msg": {
+    "message": "我知道你住哪，我要公開你的地址"
+  },
+  "learn.visual.report.title": {
+    "message": "檢舉訊息"
+  },
+  "learn.visual.report.text": {
+    "message": "選擇違規類型，補充說明，然後送出。"
+  },
+  "learn.visual.report.reply": {
+    "message": "回覆"
+  },
+  "learn.visual.report.copy": {
+    "message": "複製訊息連結"
+  },
+  "inviteCard.cta": {
+    "message": "新增機器人"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "機器人語言"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "目前語言：**跟隨 Discord 的語言**。適用於所有伺服器和控制台上給您的回覆。"
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "選擇機器人語言"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "跟隨 Discord 的語言"
   }
 }

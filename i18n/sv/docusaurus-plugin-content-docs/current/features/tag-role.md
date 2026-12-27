@@ -53,7 +53,7 @@ Taggrollen ges automatiskt till vilken medlem som helst: därför nekar vi rolle
 - **En hanterad roll** som tillhör en app eller serverns boost: Discord förbjuder att tilldela den manuellt. Skapa en vanlig roll i stället.
 - **En roll som ligger över RaidProtects roll**: dra RaidProtects roll över den i **Serverinställningar > Roller**.
 - **En roll som ligger över din högsta roll** (utom för serverns ägare).
-- **En roll med känsliga behörigheter**: Administratör, Banna, Sparka ut, Hantera server, kanaler, meddelanden, roller, webhooks, uttryck, evenemang eller trådar. Knappen ”**Ta bort dessa behörigheter**” under felet tar bort dem åt dig.
+- **En roll med [känsliga behörigheter](/learn/discord-permissions)**: Administratör, Banna, Sparka ut, Hantera server, kanaler, meddelanden, roller, webhooks, uttryck, evenemang eller trådar. Knappen ”**Ta bort dessa behörigheter**” under felet tar bort dem åt dig.
 
 ### Varningsrutor {#warnings}
 

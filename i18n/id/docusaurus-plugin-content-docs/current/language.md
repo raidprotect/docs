@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect berbicara semua bahasa Discord. Kamu memilih bahasa yang dilihat anggotamu di pesan publiknya, atau membiarkannya mengikuti bahasa server.
 
 - **Pesan publik** (log, captcha, laporan…): tampil dalam bahasa yang dipilih untuk server.
-- **Pesan pribadi atau sementara**: tetap dalam bahasa orang yang memakai bot.
+- **Pesan pribadi atau sementara**: tampil dalam bahasa orang yang memakai bot, yang bisa [memilihnya sendiri](#me).
 
 ## <BotIcon name="Settings" />Mengganti bahasa bot {#change}
 
@@ -25,6 +25,14 @@ Perubahan berlaku seketika dan muncul di log server.
 ### Mengikuti bahasa server {#follow}
 
 Opsi pertama, “**Ikuti bahasa server**”, memakai bahasa utama yang ditetapkan di pengaturan Komunitas Discord. Ini adalah pengaturan default.
+
+## <BotIcon name="User" />Memilih bahasa balasanmu {#me}
+
+<Command name="/me" />
+
+Secara default, RaidProtect membalasmu dalam bahasa aplikasi Discord-mu. Untuk menggantinya, jalankan `/me` lalu pilih bahasa dari daftar. Pilihan ini berlaku untuk balasanmu di semua server dan tidak mengubah apa pun bagi anggota lain.
+
+Untuk kembali ke pengaturan awal, pilih “**Ikuti bahasa Discord**”.
 
 ## <BotIcon name="Language" />Bahasa yang tersedia {#supported}
 
@@ -45,4 +53,4 @@ Di `/settings`, tab “**Umum**”, klik “**Ubah**” di samping “**Bahasa**
 
 ### Kenapa bot membalas saya dalam bahasa yang berbeda dari bahasa server?
 
-Balasan pribadi atau sementara tampil dalam bahasa orang yang memakai bot, bukan bahasa server. Hanya pesan publik yang mengikuti bahasa yang dipilih di `/settings`.
+Balasan pribadi atau sementara tampil dalam bahasa orang yang memakai bot, bukan bahasa server. Hanya pesan publik yang mengikuti bahasa yang dipilih di `/settings`. Untuk memilih bahasamu sendiri, jalankan [`/me`](#me).

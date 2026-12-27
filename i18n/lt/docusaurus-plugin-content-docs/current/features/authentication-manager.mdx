@@ -30,7 +30,7 @@ Jei administratoriaus Discord paskyra nulaužiama, įsilaužėlis gauna visas jo
 Authentication Manager remiasi **apsaugotomis rolėmis** ir **laikinomis sesijomis**. Kai administratorius apsaugo rolę:
 
 1. Discord rolė nebėra suteikiama visam laikui: norint ją gauti, reikia autentifikuotis.
-2. Kiekvienas įgaliotas narys vieną kartą sukuria savo **autentifikacijos profilį** su `/auth-profile`. Be profilio jis negali autentifikuotis.
+2. Kiekvienas įgaliotas narys vieną kartą sukuria savo **autentifikacijos profilį** su `/me`. Be profilio jis negali autentifikuotis.
 3. Kai jam reikia rolės, jis autentifikuojasi komanda `/auth` arba mygtuku „**Gauti rolę**“ [personalo skydelyje](./display.mdx#staff).
 4. Prasideda **laikina sesija** rolei nustatytam laikui.
 5. Sesijai pasibaigus, rolę automatiškai pašaliname.
@@ -88,11 +88,11 @@ Kai naudojate passkey, naršyklėje atsidaro išorinė nuoroda Jūsų Discord ka
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Autentifikacijos profilis (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Autentifikacijos profilis (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Ši komanda valdo jūsų asmeninį autentifikacijos profilį. Ji veikia bet kuriame serveryje ir privačiose žinutėse, o profilis visur tas pats.
+Ši komanda, iki 4.0.0 versijos vadinta `/auth-profile`, valdo jūsų asmeninį autentifikacijos profilį. Ji veikia bet kuriame serveryje ir privačiose žinutėse, o profilis visur tas pats.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Jūsų aktyvios sesijos su jų pasibaigimo laiku rodomos komandos [`/auth`](#ses
 ### Audito žurnalas {#profile-audit}
 
 Jūsų profilyje rodomi 3 paskutiniai Jūsų paskyroje atlikti veiksmai. Mygtukas „**Peržiūrėti visus žurnalus**“ atidaro pilną puslapiais suskirstytą žurnalą su atitinkamu serveriu.
+
+### Boto kalba {#profile-language}
+
+Meniu „**Pasirinkite boto kalbą**“ nusprendžia, kuria kalba RaidProtect jums atsako visuose serveriuose. Daugiau informacijos rasite puslapyje [Kalba](../language.md#me).
 
 ### Paskyros atstatymas {#reset}
 
@@ -202,7 +206,7 @@ Spustelėkite „**Redaguoti**“ šalia „**Serverio konfigūracija**“, kad 
 - **Numatytoji sesijos trukmė**: naujoms rolėms siūloma trukmė, formatu `30m`, `2h` ar `1d`. Iki 8 valandų nemokamoje versijoje, 24 valandos <PremiumTag /> serveryje. Numatyta: 10 minučių.
 - **Numatytasis minimalus lygis**: lygis, siūlomas naujoms rolėms. Numatytoji reikšmė: A.
 - **Minimalus valdytojų lygis**: lygis, kurį valdytojas turi pasiekti, kad galėtų atidaryti skydelį. Numatytoji reikšmė: A.
-- **Webhook URL (palikite tuščią, kad pašalintumėte)**: Discord webhook, gaunantis AM žurnalus (nebūtina). Priimami tik Discord webhook URL.
+- **Webhook URL (palikite tuščią, kad pašalintumėte)**: [Discord webhook](/learn/discord-webhook), gaunantis AM žurnalus (nebūtina). Priimami tik Discord webhook URL.
 
 Valdytojai šių nustatymų keisti negali.
 
@@ -222,7 +226,7 @@ Skirtuke Rolės pateikiamos apsaugotos rolės su jų lygiu, sesijos trukme ir na
 6. Pasirinkite **įtraukimo strategiją** (žr. žemiau).
 7. Aptinkame narius, kurie jau turi šią rolę: pakoreguokite pasirinkimą, tada spustelėkite „**Siųsti kvietimus**“ (arba „**Praleisti**“).
 
-Kiekvienas pasirinktas narys prie rolės priskiriamas su būsena **Aktyvus**, jei jo lygio pakanka, o jei ne, su būsena **Pakviestas**: tuomet jis gauna privačią žinutę su kvietimu nustatyti `/auth-profile`.
+Kiekvienas pasirinktas narys prie rolės priskiriamas su būsena **Aktyvus**, jei jo lygio pakanka, o jei ne, su būsena **Pakviestas**: tuomet jis gauna privačią žinutę su kvietimu nustatyti `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Pridėkite jas į Authentication Manager: rolė nebesuteikiama visam laikui, kie
 
 ### Kaip neleisti nulaužtai administratoriaus paskyrai sunaikinti serverio?
 
-Nepalikite jautrių leidimų suteiktų visam laikui. Su apsaugota role įsilaužėlis, perėmęs Discord paskyrą, vis tiek turi pateikti nario passkey, 2FA kodą ar PIN, kad gautų rolę. Po 5 nesėkmių profilis užrakinamas 1 valandai, o po 10 nesėkmių visa jo prieiga atšaukiama.
+Nepalikite jautrių leidimų suteiktų visam laikui. Su apsaugota role įsilaužėlis, [perėmęs Discord paskyrą](/learn/hacked-account), vis tiek turi pateikti nario passkey, 2FA kodą ar PIN, kad gautų rolę. Po 5 nesėkmių profilis užrakinamas 1 valandai, o po 10 nesėkmių visa jo prieiga atšaukiama.
 
 ### Ar Authentication Manager nemokamas?
 
@@ -322,7 +326,7 @@ Taip, 3 apsaugotoms rolėms ir 20 naudotojų, su ne ilgesnėmis nei 8 valandų s
 
 ### Ar reikia autentifikuotis kiekviename serveryje?
 
-Profilį sukuriate tik vieną kartą: `/auth-profile` bendras visiems serveriams. Sesijos atidaromos su `/auth` serveryje, kuriame yra rolė.
+Profilį sukuriate tik vieną kartą: `/me` bendras visiems serveriams. Sesijos atidaromos su `/auth` serveryje, kuriame yra rolė.
 
 ### Kokie autentifikacijos metodai prieinami?
 
@@ -338,7 +342,7 @@ Apsaugotą rolę nariui pašaliname automatiškai. Norėdamas ją vėl gauti, ji
 
 ### Ką daryti, jei pamiršau savo autentifikaciją?
 
-Savo `/auth-profile` profilyje mygtukas „**Pamiršau savo autentifikaciją**“ visiškai atstato jūsų paskyrą: visi metodai ištrinami, o prieiga atšaukiama. Šis veiksmas negrįžtamas ir reikalauja visiško iš naujo nustatymo.
+Savo `/me` profilyje mygtukas „**Pamiršau savo autentifikaciją**“ visiškai atstato jūsų paskyrą: visi metodai ištrinami, o prieiga atšaukiama. Šis veiksmas negrįžtamas ir reikalauja visiško iš naujo nustatymo.
 
 ### Kiek rolių galima apsaugoti su Authentication Manager?
 

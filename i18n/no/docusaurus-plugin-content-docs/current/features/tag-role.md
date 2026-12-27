@@ -53,7 +53,7 @@ Servermerke-rollen gis automatisk til hvilket som helst medlem: vi avviser derfo
 - **En administrert rolle** som hører til en app eller til serverboost: Discord forbyr å gi den manuelt. Opprett en vanlig rolle i stedet.
 - **En rolle plassert over rollen til RaidProtect**: dra rollen til RaidProtect over den i **Serverinnstillinger > Roller**.
 - **En rolle plassert over din høyeste rolle** (unntatt for serverens eier).
-- **En rolle med sensitive tillatelser**: Administrator, Utesteng, Kast ut, Administrer server, kanaler, meldinger, roller, webhooks, uttrykk, arrangementer eller tråder. Knappen «**Fjern disse tillatelsene**» under feilen fjerner dem for deg.
+- **En rolle med [sensitive tillatelser](/learn/discord-permissions)**: Administrator, Utesteng, Kast ut, Administrer server, kanaler, meldinger, roller, webhooks, uttrykk, arrangementer eller tråder. Knappen «**Fjern disse tillatelsene**» under feilen fjerner dem for deg.
 
 ### Varselbokser {#warnings}
 

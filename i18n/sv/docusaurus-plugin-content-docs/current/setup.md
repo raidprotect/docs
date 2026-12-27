@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Installera RaidProtect på en Discord-server","description":"Installera och konfigurera skyddsboten RaidProtect med kommandona /setup och /settings.","step":[{"@type":"HowToStep","position":1,"name":"Starta /setup","text":"Skriv /setup i en kanal där boten är aktiv för att öppna installationsguiden."},{"@type":"HowToStep","position":2,"name":"Välj skydd","text":"Gå igenom avsnitten Allmänt, Ankomster, Skydd och Moderering. De skydd som rekommenderas för din server är redan förkryssade: justera dem."},{"@type":"HowToStep","position":3,"name":"Godkänn sammanfattningen","text":"Boten visar en sammanfattning av vad den kommer att skapa, ändra och ställa in. Klicka på ”Installera” för att tillämpa den."},{"@type":"HowToStep","position":4,"name":"Justera med /settings","text":"Använd /settings när du vill: kontrollpanelen samlar inställningarna i fem flikar, Allmänt, Ankomster, Skydd, Moderering och Verktyg."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Har du precis lagt till RaidProtect på din Discord-server? Två kommandon räcker för att konfigurera den: [`/setup`](#install) installerar de rekommenderade skydden på en gång, och med [`/settings`](#settings) kan du sedan justera allt när du vill. Finns boten inte på din server än? [Bjud in den](https://raidprotect.bot/invite) först.
+Har du precis lagt till RaidProtect på din Discord-server? Två kommandon räcker för att konfigurera den: [`/setup`](#install) installerar de rekommenderade skydden på en gång, och med [`/settings`](#settings) kan du sedan justera allt när du vill.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Var ska jag börja {#etapes}
 
@@ -68,7 +70,7 @@ Guiden kryssar redan i de skydd som rekommenderas för din server, utifrån dess
 Utöver de valda skydden gör installationen följande:
 
 - **skapar kanalen `#raidprotect-logs`** om den inte finns, synlig för administratörer och för den som lade till boten;
-- **tar bort farliga behörigheter från `@everyone`**: Administratör, Banna medlemmar, Kicka medlemmar, Hantera server, kanaler, roller, meddelanden, webhooks och trådar, Nämn `@everyone`, Tidsgränsa medlemmar.
+- **tar bort [farliga behörigheter](/learn/discord-permissions) från `@everyone`**: Administratör, Banna medlemmar, Kicka medlemmar, Hantera server, kanaler, roller, meddelanden, webhooks och trådar, Nämn `@everyone`, Tidsgränsa medlemmar.
 
 Till sist visar en förhandsvisning av [säkerhetsgranskningen](./features/audit.md) vad som fortfarande kan förbättras. Genvägar låter dig testa captcha, anpassa välkomstmeddelandet eller öppna alla inställningar.
 
@@ -166,7 +168,7 @@ Guiden `/setup` täcker redan det mesta. För att gå längre, eller för att f�
 | [Raider](/learn/discord-raid): vågor av konton som dyker upp på en gång | [Auto RaidMode](./features/raid-mode.md) blockerar eller filtrerar ankomsterna medan attacken pågår. Med [DISCON](./features/discon.md) kan du skärpa hela servern med ett klick. |
 | [Spam](/learn/spam-discord), reklam, bedrägerilänkar | [Antispam](./features/anti-spam.mdx) sanktionerar automatiskt. [HoneyPot](./features/honeypot.md) fångar spamkonton i en fälla. |
 | [Botar](/learn/self-bot) som går med i massor | [Captcha](./features/captcha.md) får varje nykomling att bevisa att hen är människa. [Lägsta kontoålder](./features/onboarding.md#minage) stoppar konton som skapades dagen innan. |
-| Bedrägerier i bildform (falska giveaways, nätfiske) | [Bildfiltret](./features/scam-images.md) upptäcker och tar bort dem. |
+| Bedrägerier i bildform ([falska giveaways, nätfiske](/learn/discord-scams)) | [Bildfiltret](./features/scam-images.md) upptäcker och tar bort dem. |
 | Risk för [nuke](/learn/discord-nuke) eller kapade konton hos personalen | Tillämpa [minsta möjliga behörighet](/learn/least-privilege) och använd [Authentication Manager](./features/authentication-manager.mdx). |
 | En community som kan hjälpa dig att moderera | Aktivera [anmälningar](./features/reports.md). |
 

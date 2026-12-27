@@ -8,7 +8,7 @@ keywords: ["bandeord", "skældsord", "forbudte ord", "ordfilter", "bloker et ord
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Et svindellink, en fornærmelse eller en invitation til en anden server kan blive postet når som helst, også når ingen moderator er til stede. RaidProtects **Automod** fjerner indholdet af sig selv med sine egne filtre og med dem fra **Discords AutoMod**, samlet på én skærm. Hvert filter har sin egen sanktion for beskedens afsender.
+Et [svindellink](/learn/discord-scams), en fornærmelse eller en invitation til en anden server kan blive postet når som helst, også når ingen moderator er til stede. RaidProtects **Automod** fjerner indholdet af sig selv med sine egne filtre og med dem fra **Discords AutoMod**, samlet på én skærm. Hvert filter har sin egen sanktion for beskedens afsender.
 
 <InBrief>
 

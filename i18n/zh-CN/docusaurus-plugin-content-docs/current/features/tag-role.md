@@ -53,7 +53,7 @@ import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/ta
 - **由应用或服务器助力管理的角色**：Discord 禁止手动授予。请改为创建一个普通角色。
 - **位于 RaidProtect 角色之上的角色**：请在**服务器设置 > 角色**中将 RaidProtect 的角色拖到其上方。
 - **位于您最高角色之上的角色**（服务器所有者除外）。
-- **带有敏感权限的角色**：管理员、封禁、踢出、管理服务器、管理频道、管理消息、管理角色、管理 Webhook、管理表情、管理活动或管理子区。错误提示下方的“**移除这些权限**”按钮会替你移除它们。
+- **带有[敏感权限](/learn/discord-permissions)的角色**：管理员、封禁、踢出、管理服务器、管理频道、管理消息、管理角色、管理 Webhook、管理表情、管理活动或管理子区。错误提示下方的“**移除这些权限**”按钮会替你移除它们。
 
 ### 警示提示框 {#warnings}
 

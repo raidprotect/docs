@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 A RaidProtect a Discord összes nyelvén beszél. Te választod ki, milyen nyelven látják a tagjaid a nyilvános üzeneteit, vagy hagyhatod, hogy a szerver nyelvét kövesse.
 
 - **Nyilvános üzenetek** (naplók, captcha, jelentések…): a szerverhez beállított nyelven jelennek meg.
-- **Privát vagy ideiglenes üzenetek**: a bot használójának a nyelvén maradnak.
+- **Privát vagy ideiglenes üzenetek**: a bot használójának a nyelvén jelennek meg, amelyet [ő maga választhat](#me).
 
 ## <BotIcon name="Settings" />A bot nyelvének megváltoztatása {#change}
 
@@ -25,6 +25,14 @@ A módosítás azonnal érvénybe lép, és megjelenik a szerver naplóiban.
 ### A szerver nyelvének követése {#follow}
 
 Az első lehetőség, „**A szerver nyelvének követése**”, a Discord Közösség beállításaiban megadott fő nyelvet használja. Ez az alapértelmezett beállítás.
+
+## <BotIcon name="User" />A válaszaid nyelvének kiválasztása {#me}
+
+<Command name="/me" />
+
+Alapértelmezés szerint a RaidProtect a Discord-alkalmazásod nyelvén válaszol neked. Ennek megváltoztatásához használd a `/me` parancsot, és válassz egy nyelvet a listából. Ez minden szerveren érvényes a neked adott válaszokra, a többi tagnál semmi sem változik.
+
+Az alapbeállításhoz való visszatéréshez válaszd a „**A Discord nyelvének követése**” lehetőséget.
 
 ## <BotIcon name="Language" />Elérhető nyelvek {#supported}
 
@@ -45,4 +53,4 @@ A `/settings` parancs „**Általános**” lapján kattints a „**Nyelv**” m
 
 ### Miért válaszol a bot más nyelven, mint a szerver nyelve?
 
-A privát vagy ideiglenes válaszok a bot használójának a nyelvén jelennek meg, nem a szerveréén. Csak a nyilvános üzenetek követik a `/settings` parancsban választott nyelvet.
+A privát vagy ideiglenes válaszok a bot használójának a nyelvén jelennek meg, nem a szerveréén. Csak a nyilvános üzenetek követik a `/settings` parancsban választott nyelvet. A saját nyelvedet a [`/me`](#me) paranccsal választhatod ki.

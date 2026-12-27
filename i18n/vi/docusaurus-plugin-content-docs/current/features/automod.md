@@ -8,7 +8,7 @@ keywords: ["chửi bậy", "từ tục", "từ cấm", "bộ lọc", "chặn t�
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Một liên kết lừa đảo, một lời xúc phạm hay lời mời sang máy chủ khác có thể được đăng vào bất kỳ giờ nào, kể cả khi không có kiểm duyệt viên nào online. **Automod** của RaidProtect tự động gỡ những nội dung này, bằng các bộ lọc riêng của nó và các bộ lọc của **AutoMod Discord**, gộp trên cùng một màn hình. Mỗi bộ lọc có hình phạt riêng cho tác giả tin nhắn.
+Một [liên kết lừa đảo](/learn/discord-scams), một lời xúc phạm hay lời mời sang máy chủ khác có thể được đăng vào bất kỳ giờ nào, kể cả khi không có kiểm duyệt viên nào online. **Automod** của RaidProtect tự động gỡ những nội dung này, bằng các bộ lọc riêng của nó và các bộ lọc của **AutoMod Discord**, gộp trên cùng một màn hình. Mỗi bộ lọc có hình phạt riêng cho tác giả tin nhắn.
 
 <InBrief>
 

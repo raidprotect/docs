@@ -53,7 +53,7 @@ Uloga za tag automatski se daje bilo kojem članu: zato odbijamo uloge koje bi m
 - **Upravljana uloga** koju vodi aplikacija ili boost poslužitelja: Discord zabranjuje njezino ručno dodjeljivanje. Umjesto nje stvorite običnu ulogu.
 - **Uloga postavljena iznad RaidProtectove uloge**: povucite RaidProtectovu ulogu iznad nje u **Postavke poslužitelja > Uloge**.
 - **Uloga postavljena iznad Vaše najviše uloge** (osim za vlasnika poslužitelja).
-- **Uloga s osjetljivim dopuštenjima**: Administrator, Banovanje, Izbacivanje, Upravljanje poslužiteljem, kanalima, porukama, ulogama, webhookovima, izrazima, događajima ili nitima. Gumb „**Ukloni ova dopuštenja**” ispod pogreške uklanja ih umjesto vas.
+- **Uloga s [osjetljivim dopuštenjima](/learn/discord-permissions)**: Administrator, Banovanje, Izbacivanje, Upravljanje poslužiteljem, kanalima, porukama, ulogama, webhookovima, izrazima, događajima ili nitima. Gumb „**Ukloni ova dopuštenja**” ispod pogreške uklanja ih umjesto vas.
 
 ### Okviri upozorenja {#warnings}
 

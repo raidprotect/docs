@@ -9,7 +9,7 @@ keywords: ["백업", "서버 복구", "삭제된 채널 복구", "채널 삭제�
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-레이드, 탈취된 스태프 계정, 실수가 있었나요? RaidProtect 백업이 있으면 직접 하나하나 다시 만들 필요 없이 Discord 서버를 예전 상태로 돌려놓을 수 있어요.
+레이드, [탈취된 스태프 계정](/learn/hacked-account), 실수가 있었나요? RaidProtect 백업이 있으면 직접 하나하나 다시 만들 필요 없이 Discord 서버를 예전 상태로 돌려놓을 수 있어요.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
 | 이런 상황이라면 | 할 일 |
 | --- | --- |
-| 멤버가 모든 것을 망가뜨렸거나 채널이 실수로 삭제됐어요 | [되돌리기](#undo): 고른 변경만 되돌려요. |
+| 멤버가 [모든 것을 망가뜨렸거나](/learn/discord-nuke) 채널이 실수로 삭제됐어요 | [되돌리기](#undo): 고른 변경만 되돌려요. |
 | 서버 전체가 피해를 입었어요 | [백업 복원하기](#restore): 서버가 특정 날짜의 상태로 돌아가요. |
 | 큰 변경을 앞두고 있어요 | 시작하기 전에 [백업 만들기](#create). |
 
@@ -118,7 +118,7 @@ RaidProtect는 두 가지를 보관해요.
 | 추가된 봇, 초대, 스레드, AutoMod 규칙 | |
 
 :::warning
-다시 만든 채널에는 **메시지가 없어요**. 다시 만든 웹후크는 주소가 바뀌니, 쓰던 곳마다 이전 주소를 새 주소로 바꾸세요.
+다시 만든 채널에는 **메시지가 없어요**. 다시 만든 [웹후크](/learn/discord-webhook)는 주소가 바뀌니, 쓰던 곳마다 이전 주소를 새 주소로 바꾸세요.
 :::
 
 <details>

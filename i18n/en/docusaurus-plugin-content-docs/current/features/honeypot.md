@@ -15,7 +15,7 @@ A [hacked account](/learn/token-grabber) or a spam bot often posts the same mess
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**What it does:** catches hacked accounts and bots that spam links or text.
+- <BotIcon name="HoneyPotWhite" />**What it does:** catches [hacked accounts](/learn/hacked-account) and bots that spam links or text.
 - <BotIcon name="Sanctions" />**By default:** once enabled, it applies an immediate softban.
 - <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Protection', 'HoneyPot']} />
 

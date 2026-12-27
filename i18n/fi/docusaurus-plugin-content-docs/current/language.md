@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect puhuu kaikkia Discordin kieliä. Valitset kielen, jolla jäsenesi näkevät botin julkiset viestit, tai annat botin seurata palvelimesi kieltä.
 
 - **Julkiset viestit** (lokit, captcha, ilmoitukset…): ne näytetään palvelimelle valitulla kielellä.
-- **Yksityiset tai väliaikaiset viestit**: ne pysyvät botin käyttäjän omalla kielellä.
+- **Yksityiset tai väliaikaiset viestit**: ne näytetään botin käyttäjän omalla kielellä, jonka hän voi [valita itse](#me).
 
 ## <BotIcon name="Settings" />Botin kielen vaihtaminen {#change}
 
@@ -25,6 +25,14 @@ Muutos tulee voimaan heti, ja se näkyy palvelimen lokeissa.
 ### Palvelimen kielen seuraaminen {#follow}
 
 Ensimmäinen vaihtoehto, ”**Seuraa palvelimen kieltä**”, käyttää pääkieltä, joka on määritetty Discordin yhteisöasetuksissa. Tämä on oletusasetus.
+
+## <BotIcon name="User" />Vastaustesi kielen valinta {#me}
+
+<Command name="/me" />
+
+Oletuksena RaidProtect vastaa sinulle Discord-sovelluksesi kielellä. Vaihda kieli komennolla `/me` ja valitse kieli luettelosta. Se pätee vastauksiisi kaikilla palvelimilla, eikä muuta mitään muille jäsenille.
+
+Palaa alkuperäiseen asetukseen valitsemalla ”**Seuraa Discordin kieltä**”.
 
 ## <BotIcon name="Language" />Käytettävissä olevat kielet {#supported}
 
@@ -45,4 +53,4 @@ Avaa `/settings`, ”**Yleiset**”-välilehti, napsauta ”**Muokkaa**” ”**
 
 ### Miksi botti vastaa eri kielellä kuin palvelimen kieli?
 
-Yksityiset tai väliaikaiset vastaukset näytetään botin käyttäjän kielellä, ei palvelimen kielellä. Vain julkiset viestit seuraavat `/settings`-komennossa valittua kieltä.
+Yksityiset tai väliaikaiset vastaukset näytetään botin käyttäjän kielellä, ei palvelimen kielellä. Vain julkiset viestit seuraavat `/settings`-komennossa valittua kieltä. Valitse omasi komennolla [`/me`](#me).

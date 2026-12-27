@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalacja RaidProtect na serwerze Discord","description":"Zainstaluj i skonfiguruj bota ochronnego RaidProtect za pomocą komend /setup i /settings.","step":[{"@type":"HowToStep","position":1,"name":"Uruchom /setup","text":"Wpisz /setup na kanale, na którym bot jest aktywny, aby otworzyć kreator instalacji."},{"@type":"HowToStep","position":2,"name":"Wybierz zabezpieczenia","text":"Przejdź przez sekcje Ogólne, Dołączenia, Ochrona i Moderacja. Zabezpieczenia zalecane dla Twojego serwera są już zaznaczone: dostosuj je."},{"@type":"HowToStep","position":3,"name":"Zatwierdź podsumowanie","text":"Bot pokazuje podsumowanie tego, co utworzy, zmieni i ustawi. Kliknij „Zainstaluj”, aby to zastosować."},{"@type":"HowToStep","position":4,"name":"Dostosuj w /settings","text":"Używaj /settings w dowolnej chwili: panel grupuje ustawienia w pięciu zakładkach: Ogólne, Dołączenia, Ochrona, Moderacja i Narzędzia."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Właśnie dodałeś RaidProtect na swój serwer Discord? Do konfiguracji wystarczą dwie komendy: [`/setup`](#install) za jednym razem instaluje zalecane zabezpieczenia, a [`/settings`](#settings) pozwala potem ustawić wszystko, kiedy zechcesz. Bota nie ma jeszcze na serwerze? Najpierw [zaproś go](https://raidprotect.bot/invite).
+Właśnie dodałeś RaidProtect na swój serwer Discord? Do konfiguracji wystarczą dwie komendy: [`/setup`](#install) za jednym razem instaluje zalecane zabezpieczenia, a [`/settings`](#settings) pozwala potem ustawić wszystko, kiedy zechcesz.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Od czego zacząć {#etapes}
 
@@ -68,7 +70,7 @@ Kreator zaznacza już zabezpieczenia zalecane dla Twojego serwera, zależnie od 
 Oprócz wybranych zabezpieczeń instalacja:
 
 - **tworzy kanał `#raidprotect-logs`**, jeśli nie istnieje, widoczny dla administratorów i osoby, która dodała bota;
-- **odbiera `@everyone` niebezpieczne uprawnienia**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, rolami, wiadomościami, webhookami i wątkami, Wzmiankowanie `@everyone`, Wyciszanie członków.
+- **odbiera `@everyone` [niebezpieczne uprawnienia](/learn/discord-permissions)**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, rolami, wiadomościami, webhookami i wątkami, Wzmiankowanie `@everyone`, Wyciszanie członków.
 
 Na końcu podgląd [audytu bezpieczeństwa](./features/audit.md) pokazuje, co jeszcze można poprawić. Skróty pozwalają przetestować captchę, dostosować wiadomość powitalną albo otworzyć wszystkie ustawienia.
 
@@ -166,7 +168,7 @@ Kreator `/setup` obejmuje już to, co najważniejsze. Aby pójść dalej albo pr
 | [Rajdy](/learn/discord-raid): fale kont, które wchodzą naraz | [Auto RaidMode](./features/raid-mode.md) blokuje lub filtruje dołączenia na czas ataku. [DISCON](./features/discon.md) pozwala jednym kliknięciem wzmocnić cały serwer. |
 | [Spam](/learn/spam-discord), reklamy, linki do oszustw | [Anti-spam](./features/anti-spam.mdx) karze automatycznie. [HoneyPot](./features/honeypot.md) łapie konta spamujące w pułapkę. |
 | [Boty](/learn/self-bot) dołączające masowo | [Captcha](./features/captcha.md) wymaga od każdego nowego członka udowodnienia, że jest człowiekiem. [Minimalny wiek konta](./features/onboarding.md#minage) odsiewa konta założone dzień wcześniej. |
-| Oszustwa w obrazkach (fałszywe giveaway'e, phishing) | [Filtr obrazów](./features/scam-images.md) wykrywa je i usuwa. |
+| Oszustwa w obrazkach ([fałszywe giveaway'e, phishing](/learn/discord-scams)) | [Filtr obrazów](./features/scam-images.md) wykrywa je i usuwa. |
 | Ryzyko [nuke](/learn/discord-nuke) albo przejęte konta zespołu | Stosuj [zasadę najmniejszych uprawnień](/learn/least-privilege) i użyj [Authentication Managera](./features/authentication-manager.mdx). |
 | Społeczność, która może pomóc w moderacji | Włącz [zgłoszenia](./features/reports.md). |
 

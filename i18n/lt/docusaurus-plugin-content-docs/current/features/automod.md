@@ -8,7 +8,7 @@ keywords: ["keiksmai", "necenzūriniai žodžiai", "draudžiami žodžiai", "fil
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Sukčiavimo nuoroda, įžeidimas ar kvietimas į kitą serverį gali būti paskelbtas bet kada, net kai nėra nė vieno moderatoriaus. RaidProtect **Automod** pats pašalina tokį turinį, naudodamas savo filtrus ir **Discord AutoMod** filtrus, sujungtus viename ekrane. Kiekvienas filtras turi savo sankciją žinutės autoriui.
+[Sukčiavimo](/learn/discord-scams) nuoroda, įžeidimas ar kvietimas į kitą serverį gali būti paskelbtas bet kada, net kai nėra nė vieno moderatoriaus. RaidProtect **Automod** pats pašalina tokį turinį, naudodamas savo filtrus ir **Discord AutoMod** filtrus, sujungtus viename ekrane. Kiekvienas filtras turi savo sankciją žinutės autoriui.
 
 <InBrief>
 

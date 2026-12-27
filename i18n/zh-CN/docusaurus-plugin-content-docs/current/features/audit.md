@@ -47,7 +47,7 @@ import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 |---|---|---|
 | **服务器设置** | 验证级别、不当内容过滤器、管理员的双重验证（2FA）、默认通知设置、突袭警报 | 私信锁定（公开服务器）、机器人数量 |
 | **身份组** | `@everyone` 的权限、可自助获取的身份组、通过邀请授予的身份组、管理员身份组 | 管理员机器人 |
-| **频道** | `@everyone` 的频道权限、冗余的频道权限 | 团队身份组的发言许可、旧的 Webhook |
+| **频道** | `@everyone` 的频道权限、冗余的频道权限 | 团队身份组的发言许可、旧的 [Webhook](/learn/discord-webhook) |
 
 关于这些检查的几点说明：
 
@@ -108,7 +108,7 @@ import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
 ### 如何加固 Discord 服务器？
 
-先从审计检查的几项入手：验证级别为“**中**”或更高，对所有成员启用不当内容过滤器，要求管理员启用双重验证，并且 `@everyone` 没有任何敏感权限。然后用 [Authentication Manager](./authentication-manager.mdx) 保护您的管理员身份组。
+先从[基本设置](/learn/secure-discord-server)入手，审计会检查其中的一部分：验证级别为“**中**”或更高，对所有成员启用不当内容过滤器，要求管理员启用双重验证，并且 `@everyone` 没有任何敏感权限。然后用 [Authentication Manager](./authentication-manager.mdx) 保护您的管理员身份组。
 
 ### Discord 中应该取消 `@everyone` 的哪些权限？
 

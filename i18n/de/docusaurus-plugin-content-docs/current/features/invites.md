@@ -64,7 +64,7 @@ Sie brauchen die Berechtigung **Einladung erstellen** im gewählten Kanal, und R
 Sobald die Einladung erstellt ist, fasst RaidProtect ihre Einstellungen zusammen: Kanal, Ablauf, Verwendungen, Rollen und Nutzerliste.
 
 :::warning Abgelehnte Rollen
-Eine Einladung vergibt nie eine Rolle mit einer sensiblen Berechtigung (Administrator, Verwaltung, Moderation…), selbst wenn der Eigentümer sie erstellt: Das [Sicherheitsaudit](./audit.md) würde eine solche Einladung sofort melden. Der Editor lehnt die Rolle ab und nennt die betroffenen Berechtigungen.
+Eine Einladung vergibt nie eine Rolle mit einer [sensiblen Berechtigung](/learn/discord-permissions) (Administrator, Verwaltung, Moderation…), selbst wenn der Eigentümer sie erstellt: Das [Sicherheitsaudit](./audit.md) würde eine solche Einladung sofort melden. Der Editor lehnt die Rolle ab und nennt die betroffenen Berechtigungen.
 :::
 
 ## <BotIcon name="Filter" />Automatisches Limit <span className="badge-premium">Premium</span> {#auto-limit}

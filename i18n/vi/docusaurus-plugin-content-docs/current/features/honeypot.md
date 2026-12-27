@@ -15,7 +15,7 @@ Một [tài khoản bị chiếm](/learn/token-grabber) hoặc một bot spam th
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Công dụng:** bắt các tài khoản bị chiếm và bot spam liên kết hoặc văn bản.
+- <BotIcon name="HoneyPotWhite" />**Công dụng:** bắt các [tài khoản bị chiếm](/learn/hacked-account) và bot spam liên kết hoặc văn bản.
 - <BotIcon name="Sanctions" />**Mặc định:** khi được bật, nó áp dụng softban ngay lập tức.
 - <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Bảo vệ', 'HoneyPot']} />
 

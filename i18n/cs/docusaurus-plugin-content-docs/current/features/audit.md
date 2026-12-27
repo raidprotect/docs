@@ -47,7 +47,7 @@ Zpráva je rozdělena do tří kategorií, každá s vlastním skóre: **Konfigu
 |---|---|---|
 | **Konfigurace serveru** | Úroveň ověření, filtr explicitního obsahu, dvoufázové ověření (2FA) pro moderování, výchozí oznámení, upozornění na raid | DM Lock (veřejný server), počet botů |
 | **Role** | Oprávnění `@everyone`, role, které si členové přidělí sami, role získané přes pozvánky, role administrátorů | Boti s oprávněním administrátora |
-| **Kanály** | Oprávnění kanálů pro `@everyone`, nadbytečná oprávnění kanálů | Povolení rolí týmu, staré webhooky |
+| **Kanály** | Oprávnění kanálů pro `@everyone`, nadbytečná oprávnění kanálů | Povolení rolí týmu, staré [webhooky](/learn/discord-webhook) |
 
 Několik upřesnění k těmto kontrolám:
 
@@ -108,7 +108,7 @@ Spusťte příkaz `/audit` RaidProtectu. Zkontroluje konfiguraci serveru, role a
 
 ### Jak zabezpečit Discord server?
 
-Začněte body, které audit kontroluje: úroveň ověření „**Střední**“ nebo vyšší, filtr explicitního obsahu zapnutý pro všechny členy, dvoufázové ověření vyžadované pro moderování a žádná citlivá oprávnění pro `@everyone`. Pak ochraňte role administrátorů pomocí [Authentication Manageru](./authentication-manager.mdx).
+Začněte [body](/learn/secure-discord-server), které audit kontroluje: úroveň ověření „**Střední**“ nebo vyšší, filtr explicitního obsahu zapnutý pro všechny členy, dvoufázové ověření vyžadované pro moderování a žádná citlivá oprávnění pro `@everyone`. Pak ochraňte role administrátorů pomocí [Authentication Manageru](./authentication-manager.mdx).
 
 ### Která oprávnění odebrat roli `@everyone` na Discordu?
 

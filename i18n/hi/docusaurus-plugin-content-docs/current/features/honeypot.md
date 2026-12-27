@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**यह किस काम का है:** हैक हुए अकाउंट और लिंक या टेक्स्ट से स्पैम करने वाले बॉट को पकड़ना।
+- <BotIcon name="HoneyPotWhite" />**यह किस काम का है:** [हैक हुए अकाउंट](/learn/hacked-account) और लिंक या टेक्स्ट से स्पैम करने वाले बॉट को पकड़ना।
 - <BotIcon name="Sanctions" />**डिफ़ॉल्ट रूप से:** चालू होने पर यह तुरंत सॉफ़्टबैन लगाता है।
 - <BotIcon name="Settings" />**इसे कहाँ सेट करें:** <SettingsPath to={['सुरक्षा', 'हनीपॉट']} />
 

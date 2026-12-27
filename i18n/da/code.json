@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "En Discord-nuke ødelægger en server indefra: slettede kanaler og massebandlysninger. Hvordan det sker, forskellen på et raid, og hvordan du forebygger det.",
+    "message": "En Discord-nuke ødelægger en server indefra: slettede kanaler og massebandlysninger. Sådan undgår du den, og sådan gendanner du din server bagefter.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turneringen starter kl. ~~20~~ **__21__**, vær der!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect er der ikke endnu på din server?"
+  },
+  "inviteCard.text": {
+    "message": "Gratis, og allerede på mere end 400.000 servere."
+  },
+  "notFound.snake.label": {
+    "message": "Minispil: anti-spam-slangen"
+  },
+  "notFound.snake.score": {
+    "message": "Spam slugt: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Ingen side her, men der er stadig spam at sluge."
+  },
+  "notFound.snake.again": {
+    "message": "Spil igen"
+  },
+  "notFound.snake.play": {
+    "message": "Spil"
+  },
+  "notFound.snake.keys": {
+    "message": "Brug piletasterne til at dreje"
+  },
+  "notFound.snake.swipe": {
+    "message": "Stryg med fingeren for at dreje"
+  },
+  "notFound.snake.best": {
+    "message": "Rekord: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Spillets lyd"
+  },
+  "learn.group.urgent": {
+    "message": "Du har et problem"
+  },
+  "learn.group.urgent.text": {
+    "message": "Hacket konto, raid, spam: hvad du skal gøre med det samme, og hvordan du undgår, at det sker igen."
+  },
+  "learn.group.protect": {
+    "message": "Beskyt din server"
+  },
+  "learn.group.protect.text": {
+    "message": "De indstillinger, du bør tage én gang for alle, før du får brug for dem."
+  },
+  "learn.group.spot": {
+    "message": "Gennemskue fælderne"
+  },
+  "learn.group.spot.text": {
+    "message": "Svindel, kontotyverier og misforståelser: hvordan de ser ud."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Hacket Discord-konto"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "En konto, der poster af sig selv, en ændret e-mail: hvordan du får kontrollen tilbage, og hvad du gør, når det er et medlem af din server."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "En adresse, der gør det muligt at poste i en kanal uden en konto. Hvorfor den lækker, og hvordan du stopper spammen."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Sikr din Discord-server"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Tilladelser, bots, verificering, logs: ti indstillinger at krydse af én for én, fra den vigtigste til den mest bekvemme."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord-tilladelser"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administrator, Administrer roller, Administrer webhooks: hvad hver af dem egentlig giver lov til, og hvem der bør have dem."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord-svindel"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Falsk Nitro, casino, »test mit spil«, falsk support: hvordan de ser ud, og de detaljer, der afslører dem."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tre måder at verificere et medlem på. Kun én giver en hjemmeside medlemmets IP-adresse."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "En konto på holdet bliver hacket: alle kanaler forsvinder på under et minut."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Det sker næsten øjeblikkeligt, og Discord har ingen knap til at fortryde: uden en [sikkerhedskopi](#recover) skal kanaler, roller og tilladelser genskabes i hånden."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Gendan din server efter en nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "En ødelagt server er ikke nødvendigvis tabt. [RaidProtects sikkerhedskopi](/docs/features/backup) kan rulle tilbage: den genskaber de slettede kanaler og roller med deres tilladelser og fjerner det, angriberen har tilføjet."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tre slettede kanaler, ét klik, og de er tilbage med deres tilladelser."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Havde du ikke RaidProtect, da angrebet skete? Tilføj det nu.** Discord gemmer sporet af hver ændring sammen med dens ophavsmand. RaidProtect læser det igen og finder serveren, som den så ud for op til 2 dage siden, eller 30 dage med [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Stop angriberen først.** Fjern vedkommendes roller eller bandlys vedkommende, og smid de bots ud, som vedkommende har tilføjet, ellers kan angrebet starte forfra under genopretningen."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Åbn `/backup`**, og vælg derefter »Automatisk sikkerhedskopi«. Som standard kan kun serverens ejer gendanne."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtrer efter medlem**: alt, hvad den konto har ændret, er afkrydset på forhånd, og resten af serveren bliver ikke rørt."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Tjek forhåndsvisningen**, og bekræft derefter. Intet ændres før da."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Det, der ikke kommer tilbage:** beskederne i de slettede kanaler og de bandlyste medlemmer, som du først skal ophæve bandlysningen for og derefter invitere igen."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Vent ikke for længe**: jo ældre angrebet er, jo mindre kan rulles tilbage. Og hvis alt er i orden i dag, så åbn `/backup` én gang: den automatiske sikkerhedskopi starter, og du kan finde den igen, selv hvis angriberen smider RaidProtect ud."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Ja, for en stor del. Med kommandoen /backup genskaber RaidProtect kanaler, roller og deres tilladelser, selv hvis du tilføjer det efter angrebet: det kan gå op til 2 dage tilbage, eller 30 med Premium. De slettede beskeder er til gengæld tabt, og de bandlyste medlemmer skal have ophævet bandlysningen."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord-tilladelser: hvilke er farlige?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administrator, Administrer roller, Administrer webhooks: hvad hver Discord-tilladelse egentlig tillader, hvilke der er risikable, og hvem der bør have dem."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord-tilladelser"
+  },
+  "learn.discord-permissions.title": {
+    "message": "De risikable Discord-tilladelser"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "En tilladelse er farlig, når én enkelt hacket konto er nok til at ødelægge serveren eller fange alle dens medlemmer i en fælde. De mest følsomme er Administrator, Administrer server, Administrer roller, Administrer kanaler og Administrer webhooks."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Hvad en hacket konto kan gøre"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Før du giver en tilladelse, så spørg dig selv: hvad sker der, hvis den konto bliver [hacket](/learn/hacked-account) i morgen?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Vælg en tilladelse for at se, hvad den giver den forkerte person mulighed for."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Tilladelserne, fra den mest risikable til den mest almindelige"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Tilladelse"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Hvad den giver lov til"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Hvem der bør have den"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administrator"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Alt, uden undtagelse, også i private kanaler"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Ejeren og en eller to andre"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Administrer server"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Ændre serverens indstillinger og tilføje bots"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Administratorerne"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Administrer roller"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Oprette, ændre og give de roller, der står under ens egen"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Administratorerne"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Administrer kanaler"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Oprette, ændre og slette kanaler"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Administratorerne"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Administrer webhooks"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Oprette [webhooks](/learn/discord-webhook), som poster udefra"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Administratorerne"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Bandlys og smid medlemmer ud"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Fjerne medlemmer fra serveren"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Moderatorer, du stoler på"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Omtal @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Sende en notifikation til hele serveren"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Holdet, der laver meddelelserne"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Administrer beskeder"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Slette andres beskeder"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderatorerne"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Sæt medlemmer på timeout"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Forhindre et medlem i at skrive, i højst 28 dage"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Alle moderatorer"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Hvorfor Administrator er noget for sig"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Denne tilladelse giver alle de andre og **ignorerer kanalindstillingerne**. En Administrator-rolle ser dine private kanaler, selv hvis du nægter den adgang."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Det er også den, mange bots beder om, fordi det er nemmest. De fleste har ikke brug for den: prøv at fjerne den og kun lade det blive, som deres dokumentation beder om."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "For holdet sørger RaidProtects [Authentication Manager](/docs/features/authentication-manager) for, at denne rolle ikke skal stå på permanent: hver enkelt godkender sig, når vedkommende har brug for den, og rollen fjernes efter sessionen."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Rollehierarkiet"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Rækkefølgen af rollerne i serverindstillingerne afgør, hvem der kan handle over for hvem. En moderator eller en bot kan kun sanktionere medlemmer, hvis højeste rolle står **under ens egen**. Man kan heller ikke give en rolle, der står over."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Placér RaidProtect øverst på listen**, ellers kan den ikke sanktionere en del af medlemmerne."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Placér de dekorative roller nederst**, helt uden tilladelser."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Når to roller modsiger hinanden i en kanal, vinder tilladelsen.** For at blokere et medlem skal du fjerne den rolle, der giver vedkommende lov."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Ryd op i dine tilladelser"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Start med @everyone.** Alle medlemmer har disse tilladelser: ingen af dem må bruges til at administrere eller moderere."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Åbn hver rolle på holdet**, og fjern det, der ikke bruges hver uge."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Tjek botternes roller**, især dem med Administrator."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Tjek resultatet** med RaidProtects [audit](/docs/features/audit): den markerer de risikable tilladelser, kanal for kanal."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Hvilken tilladelse er den farligste på Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administrator. Den giver alle de andre tilladelser og ignorerer kanalernes begrænsninger. Én hacket Administrator-konto er nok til at ødelægge en server."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Skal man give en bot Administrator?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Næsten aldrig. En kompromitteret bot kunne slette alt. Giv den kun de tilladelser, som de funktioner, du bruger, kræver."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Hvorfor kan en moderator ikke sanktionere et medlem?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Fordi medlemmets højeste rolle står på samme niveau som moderatorens eller over den. Flyt moderatorens rolle op på rollelisten."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Hvilke tilladelser skal @everyone beholde?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Læse og skrive i de offentlige kanaler, reagere, tale i talekanaler. Intet, der bruges til at administrere, moderere eller nævne hele serveren."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Princippet om mindste privilegium"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Sikr din Discord-server"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Stjålet Discord-webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Hvad er en Discord-nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "En bølge af konti ankommer på få sekunder. Anti-raid-tilstanden lukker invitationerne og smider de nyankomne ud."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Vælg en sanktion for at se, hvad medlemmet stadig kan gøre."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord-svindel: genkend den og beskyt dine medlemmer"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Falsk Nitro, MrBeast-casino, »test mit spil«, falsk support og QR-kode: de mest almindelige Discord-svindelnumre i billeder, og hvordan du spotter dem."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord-svindel"
+  },
+  "learn.discord-scams.title": {
+    "message": "De mest almindelige Discord-svindelnumre"
+  },
+  "learn.discord-scams.definition": {
+    "message": "De fleste Discord-svindelnumre vil stjæle din konto og bruge den til at snyde dine venner. De kommer ofte fra den hackede konto tilhørende en, du kender, med en gave, en hastesag eller en tjeneste, du skal gøre."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Den falske gratis Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "En besked tilbyder dig Nitro med et link, du skal åbne hurtigt. Siden efterligner Discords og beder dig logge ind: din adgangskode går direkte til svindleren."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "En falsk Nitro-gave. Læs adressen bogstav for bogstav: det er her, svindlen afsløres."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "En ægte gave åbnes i Discord og beder dig aldrig om at logge ind igen."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Casino og krypto, i billeder"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Fire skærmbilleder, næsten ingen tekst: en berømthed som MrBeast skulle give penge væk på et casinoside. For at hæve dine »gevinster« skal du først betale. Pengene findes ikke."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Den mest udbredte svindel lige nu: billeder, der postes i alle kanaler af en hacket konto."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Det er denne svindel, [ScamLens](/docs/features/scam-images) går efter. Den er aktiv som standard på de servere, der bruger RaidProtect: [260.000 billeder slettet](/blog/scamlens-1-month-recap) alene i den første måned."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "»Vil du teste mit spil?«"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "En ven, eller en flink fremmed, beder dig om din mening om det spil, vedkommende udvikler. Filen indeholder en [token grabber](/learn/token-grabber), som stjæler din konto uden at have brug for din adgangskode."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Filen åbnes, intet sker, og din konto er allerede stjålet."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Den falske Discord-support og QR-koden"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Man fortæller dig, at du er blevet anmeldt, at din konto snart bliver slettet, eller at en verificering er obligatorisk. Du skal scanne en kode, oplyse en adgangskode eller tale med en »medarbejder«."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Et navn og et logo beviser intet: alle kan kopiere dem."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "En meget udbredt variant: »jeg har anmeldt din konto ved en fejl, kontakt denne admin for at annullere det«. Der er hverken en anmeldelse eller en admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "De reflekser, der næsten altid er nok"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Tjek på en anden måde.** Sender en ven dig et usædvanligt link? Ring eller skriv til vedkommende et andet sted, før du klikker."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Læs hele sidens adresse**, især enden lige før den første »/«."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Vær på vagt over for hastværk.** En ægte gave og en ægte support kan vente en time."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Giv aldrig** en adgangskode, en kode modtaget på sms eller en backupkode væk."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Har du allerede klikket? Følg trinene på vores side om [hacket Discord-konto](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Sådan beskytter du din server"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtrer svindelbillederne** med [ScamLens](/docs/features/scam-images): der er intet at indstille."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtrer linkene** med RaidProtects [Automod](/docs/features/automod#links)."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Luk for private beskeder** mellem medlemmer med [Lukning af DM](/docs/features/dm-lock): mange svindelnumre går den vej."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Verificér nyankomne** med en [captcha](/docs/features/captcha) for at stoppe automatiserede konti."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Advar dine medlemmer.** En meddelelse med to eksempler er bedre end et langt regelsæt."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Hvordan kan jeg se, om en Nitro-gave er ægte?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "En ægte gave vises og accepteres direkte i Discord. Hvis man sender dig til en side, der beder om din adgangskode, en QR-kode eller et bankkort, er det svindel."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Hvorfor sender en ven mig svindel?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Fordi vennens konto er blevet hacket. Svindleren skriver til alle kontoens kontakter, som stoler på vedkommende. Advar din ven på en anden måde end via Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Jeg har scannet en QR-kode på Discord, hvad gør jeg?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Skift din adgangskode med det samme: det logger alle enheder ud, også svindlerens. Slå derefter tofaktorgodkendelse til."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Giver MrBeast virkelig gaver væk på Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ikke via skærmbilleder postet af en fremmed eller en ven, og heller ikke på et casinoside. Disse billeder er fotomontager."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Hacket Discord-konto: hvad gør jeg?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Hvad er en token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Svindelbilleder og ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Anmeld en besked eller en konto til Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Stjålet eller spammende Discord-webhook: hvad gør jeg?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Poster en webhook svindel på din Discord-server? Sådan sletter du den, finder ud af, hvor lækagen kom fra, og undgår, at det sker igen."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord-webhook: stop den, når den spammer"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "En webhook er en webadresse, der gør det muligt at poste i en Discord-kanal uden konto eller bot. Alle, der har adressen, kan poste. Hvis den spammer, så slet den: adressen holder øjeblikkeligt op med at virke."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Hvad bruges en webhook til?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Den forbinder en ekstern tjeneste med en kanal: en ny video, en opdatering, et salg i en webshop. Tjenesten sender sin besked til webhookens adresse, og Discord viser den med det navn og det billede, du vælger."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Denne adresse er en adgangskode.** Discord tjekker ikke, hvem der bruger den. Til gengæld giver den kun mulighed for at poste: den giver ikke adgang til dine medlemmer eller til de andre beskeder."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Stop en webhook, der spammer"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Åbn serverindstillingerne**, derefter »Integrationer« og »Webhooks«."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Find den, der poster.** Stol ikke på navnet på beskederne: det kan ændres ved hver afsendelse. Hold dig til kanalen."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Slet den.** Det nytter ikke at ændre dens navn eller kanal, adressen ville stadig være gyldig."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Slet beskederne**, og bed dine medlemmer om ikke at klikke."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Når webhooken er slettet, er den stjålne adresse ubrugelig."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Bandlysning virker ikke**, da der ikke er nogen konto bag. Discords AutoMod hjælper heller ikke: den kontrollerer hverken bots eller webhooks."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Hvor kom lækagen fra?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adressen blev delt**: et skærmbillede, en besked, et projekt udgivet på GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Den tilknyttede tjeneste blev hacket**, eller dens konfiguration var synlig."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**En konto på holdet er hacket** og har selv oprettet webhooken. Det er det alvorligste tilfælde: tjek, [hvad den ellers har ændret](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "For at finde ud af, hvem der oprettede webhooken, så se serverens logs: dine egne i Discord eller dem fra [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Undgå, at det sker igen"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Forbehold tilladelsen »Administrer webhooks«** til administratorerne: den gør det muligt at se adresserne og oprette nye. Det er en af de [risikable tilladelser](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Opret én webhook pr. tjeneste**, med et tydeligt navn. Ved en lækage sletter du kun én."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Slet dem, der ikke bruges længere.** RaidProtects [audit](/docs/features/audit) markerer gamle webhooks."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Publicér aldrig en webhook-adresse**, heller ikke i en privat kanal."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Kan man se, hvem der bruger en webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Nej. Discord viser ikke, hvem der sender beskeden. Serverens logs viser kun, hvem der har oprettet, ændret eller slettet webhooken."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Kan en stjålet webhook hacke min server?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Nej, den kan kun poste i sin egen kanal. Faren kommer fra de svindellinks, den poster, fordi dine medlemmer tror, at de læser en officiel meddelelse."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Kan en webhook nævne @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Ja, det er det, der gør en stjålet webhook så generende. Slet den først, før du rydder op i beskederne."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Hvordan ændrer jeg en webhooks adresse?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Opret en ny, sæt den nye adresse ind i den tilknyttede tjeneste, og slet derefter den gamle."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "De risikable Discord-tilladelser"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Hacket Discord-konto: hvad gør jeg?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Hvad er Discord-spam?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Sikr din Discord-server"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Hacket Discord-konto: hvordan får du den tilbage?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Er din Discord-konto hacket eller sender den beskeder af sig selv? Sådan får du den tilbage, også hvis e-mailen er ændret, og beskytter dine servere."
+  },
+  "learn.hacked-account.term": {
+    "message": "Hacket Discord-konto"
+  },
+  "learn.hacked-account.title": {
+    "message": "Hacket Discord-konto: hvad gør jeg?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Hvis du stadig har adgang til din konto, så skift din adgangskode fra en sikker enhed: det logger også hackeren ud. Hvis din e-mail er blevet ændret, så åbn Discords besked på din gamle adresse: dens link annullerer ændringen i 48 timer."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Sådan ser du, om din konto er hacket"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Oftest opdager andre det før dig. De tegn, der ikke kan tage fejl af:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Beskeder, du ikke har skrevet**, ofte casino- eller kryptobilleder, der postes overalt på få sekunder."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**En e-mail fra Discord** om en ændring af adresse eller adgangskode, som du ikke har bedt om."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**En ukendt enhed** på listen over dine forbindelser."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Servere, du ikke kender**, eller en bandlysning, du ikke forstår."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Du har stadig adgang til din konto"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Gør det i denne rækkefølge, helst fra en anden enhed end den, du brugte: hvis et ondsindet program stadig kører på den, ville det også stjæle dine nye adgange."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Skift din adgangskode.** Alle igangværende forbindelser afbrydes, også hackerens, og den stjålne [token](/learn/token-grabber) virker ikke længere."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Tjek dine enheder.** I dine Discord-indstillinger viser siden »Enheder« forbindelserne til din konto. Log ud af alt, du ikke genkender."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Slå tofaktorgodkendelse til**, og opbevar dine backupkoder et andet sted end på Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Fjern ukendte apps** på siden »Godkendte apps« i dine indstillinger."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Skift også adgangskoden til din e-mailkonto**, især hvis det var den samme."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Rens den ramte computer**: slet den mistænkelige fil, og kør en virusscanning."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Siden »Enheder« viser, hvem der er logget ind på din konto. En ukendt enhed er hackeren."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Hackeren har ændret din e-mail eller din adgangskode"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Led i din **gamle e-mailkonto** efter den besked, Discord sender ved hver ændring af adresse, også i spam. Den indeholder et link, der annullerer ændringen og giver dig din konto tilbage."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Dette link virker kun i 48 timer**, og Discord kan ikke sende dig et nyt. Hvis det er udløbet, så send en anmodning på [dis.gd/hackedaccount](https://dis.gd/hackedaccount), Discords side for hackede konti."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord svarer dig aldrig med en privat besked i appen. Den, der tilbyder at »få din konto tilbage« mod penge eller en kode, er endnu en svindler."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Et medlem af din server er hacket"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Personen kan ikke gøre for det, men kontoen er farlig, indtil vedkommende har overtaget den igen. Målet: stop skaden uden at straffe personen."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Luk adgangen med en [jail](/docs/features/moderation#jail).** Kontoen ser ikke længere dine kanaler og kan ikke poste noget der. Personen bliver på serveren og får sine adgange tilbage med `/unjail`, når kontoen er genvundet. Du skal have indstillet [Jail-rollen](/docs/features/sanctions#jail). **Har kontoen allerede spammet overalt?** Foretræk en [softban](/docs/features/moderation#softban): de seneste beskeder forsvinder, og personen kommer tilbage med en invitation."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Hvis kontoen tilhører holdet, så fjern først dens roller.** En konto med tilladelser kan [nuke serveren](/learn/discord-nuke) på få sekunder."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Find ud af, hvad kontoen har ændret**, i [logs](/docs/features/logs): kanaler, roller, tilføjede bots og [webhooks](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Advar personen** på en anden måde end via Discord, og send vedkommende denne side."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens finder et svindelbillede, sletter det og sanktionerer den hackede konto, før dine medlemmer når at klikke."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect klarer det meste: [ScamLens](/docs/features/scam-images) sletter svindelbillederne, [anti-spam](/docs/features/anti-spam) stopper beskeder, der postes i en byge, og [sikkerhedskopien](/docs/features/backup#undo-member) gør det muligt at fortryde alt, hvad et hacket medlem har ændret."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Sådan undgår du, at det sker igen"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Åbn ikke filer modtaget i private beskeder**, heller ikke fra en ven: det er måske vennens konto, der er hacket."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Scan ikke QR-koder**, man sender dig: Discords bruges til at forbinde en enhed til din konto."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Brug forskellige adgangskoder** til Discord og til din e-mailkonto."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Lær at genkende** de [mest almindelige svindelnumre](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Hvordan blev min konto hacket, selv om jeg har tofaktorgodkendelse?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Tofaktorgodkendelsen beskytter selve login. Et ondsindet program stjæler til gengæld tokenen fra en konto, der allerede er logget ind, og en scannet QR-kode godkender forbindelsen i dit sted. I begge tilfælde bliver hackeren ikke bedt om nogen kode."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Hvorfor sender min Discord-konto beskeder af sig selv?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Fordi en anden bruger den, som regel med et script, der poster en svindel på alle dine servere. Skift din adgangskode med det samme: det afbryder hackerens adgang."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Hvor lang tid har jeg til at annullere en ændring af e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 timer. Linket står i den besked, Discord sender til din gamle adresse, når ændringen sker."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Skal man bandlyse et medlem, hvis konto er hacket?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Nej, en jail er bedre: kontoen kan ikke længere poste noget, og du giver personen adgangene tilbage, når vedkommende har fået kontoen igen. Hvis kontoen allerede har spammet i flere kanaler, sletter en softban også de seneste beskeder og lader personen vende tilbage."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "De mest almindelige Discord-svindelnumre"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Hvad er en token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Sikr din Discord-server"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord-sanktioner forklaret"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "En automatiseret konto skriver i fældekanalen: den bliver sanktioneret med det samme."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "En falsk samtale ses på et øjeblik: den samme bot har skrevet det hele."
+  },
+  "learn.hub.search": {
+    "message": "Søg efter en artikel"
+  },
+  "learn.hub.search.none": {
+    "message": "Ingen artikler matcher."
+  },
+  "learn.hub.search.site": {
+    "message": "Søg efter »{query}« på hele webstedet"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Den samme Moderator-rolle, først med Administrator og derefter kun med det, den har brug for."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Sikr din Discord-server: checklisten i 10 punkter"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Tilladelser, verificeringsniveau, bots, captcha, logs, sikkerhedskopi: 10 indstillinger til at sikre din Discord-server, som du krydser af én for én."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Sikr din Discord-server"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Sikr din Discord-server i 10 punkter"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "For at sikre en Discord-server skal du starte med holdets konti: tofaktorgodkendelse og Administrator-tilladelsen begrænset til meget få personer. Indstil derefter indgangen til serveren, og gør klar til at kunne reparere, hvis der sker noget."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Checklisten"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Kryds af undervejs: din fremgang gemmes på denne enhed."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "De første tre punkter beskytter mod den værste skade. Hvis du kun har ti minutter, så start med dem."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Slå tofaktorgodkendelse til på din konto"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Det er din konto, der ejer serveren. Hvis den bliver [hacket](/learn/hacked-account), beskytter resten ikke længere noget."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Kræv det af hele holdet"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Serverens ejer kan kræve tofaktorgodkendelse af alle, der modererer."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Begræns Administrator til meget få personer"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "To eller tre konti er nok. De andre får [kun det, de har brug for](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Fjern de følsomme tilladelser fra @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Nævne alle, administrere beskeder, oprette webhooks: [listen over risikable tilladelser](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Ryd op i botterne"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Fjern dem, der ikke bruges længere, og Administrator fra dem, der ikke har brug for den."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Vælg et verificeringsniveau på Middel eller højere"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Det holder konti, der er oprettet for få minutter siden, ude, uden at genere de andre."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Verificér de nye medlemmer"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "En [captcha](/learn/captcha-discord) stopper automatiserede konti, før de ser dine kanaler."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrér spam og svindel"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) og [ScamLens](/docs/features/scam-images) virker, selv når ingen er logget ind."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Slå logs til"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Uden [logs](/docs/features/logs) kan man ikke vide, hvem der har slettet en kanal eller ændret en rolle."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Hav en sikkerhedskopi"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Med en [sikkerhedskopi](/docs/features/backup) kan en slettet kanal eller rolle genskabes med få klik."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Hvilket verificeringsniveau skal du vælge?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Denne Discord-indstilling afgør, hvem der kan skrive, så snart de kommer ind. Den findes i serverindstillingerne sammen med de andre sikkerhedsindstillinger."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Niveau"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Hvad der kræves for at skrive"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Ingen"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Intet"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Lav"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "En bekræftet e-mailadresse"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Middel"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Derudover en konto, der er oprettet for mere end 5 minutter siden"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Høj"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Derudover at have været medlem af serveren i mere end 10 minutter"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Højeste"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Et bekræftet telefonnummer"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Middel passer til de fleste servere.** Gå op til Høj under et [raid](/learn/discord-raid). Niveauet Højeste holder også rigtige medlemmer ude, som ikke vil opgive deres nummer."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Tjek din server med én kommando"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtects [sikkerhedsaudit](/docs/features/audit) kontrollerer en god del af denne liste for dig. Skriv `/audit`: du får en score på 100, listen over sårbarheder og en knap til at rette de fleste."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Auditten gennemgår din server og foreslår at rette de fleste sårbarheder med ét klik."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Hvad gør du ved et angreb?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Dusinvis af konti kommer på én gang:** det er et [raid](/learn/discord-raid). Luk invitationerne, RaidProtects anti-raid-tilstand gør det helt af sig selv."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanaler forsvinder:** det er en [nuke](/learn/discord-nuke). Fjern straks rollerne fra den ansvarlige konto, og [gendan din server](/learn/discord-nuke#recover): det er muligt, selv hvis du tilføjer RaidProtect efter angrebet."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Et medlem poster svindel overalt:** kontoen er [hacket](/learn/hacked-account). En jail stopper den uden at straffe, og en softban sletter også de seneste beskeder."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Hvad skal man starte med for at sikre en Discord-server?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Med holdets konti. Slå tofaktorgodkendelse til, og fjern derefter Administrator-tilladelsen fra alle, der kan undvære den. De fleste ødelagte servere blev ødelagt af en konto, der havde for mange rettigheder."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Har en lille server brug for at blive sikret?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Ja, men ikke så meget. Hackede konti poster deres svindel overalt, uanset serverens størrelse. De fem første punkter på checklisten er nok til en server mellem venner."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Skal man bruge en bot for at sikre sin Discord-server?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Tilladelser, tofaktorgodkendelse og verificeringsniveau indstilles i Discord. En bot tilføjer det, Discord ikke gør: captcha, opdagelse af svindelbilleder, detaljerede logs og sikkerhedskopi."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Hvor ofte skal man gennemgå disse indstillinger?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Ved hver ændring på holdet eller tilføjelse af en bot, ellers hver anden eller tredje måned. En glemt rolle er en af de hyppigste sårbarheder."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "De risikable Discord-tilladelser"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Princippet om mindste privilegium"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Sikkerhedsauditten"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Hacket Discord-konto: hvad gør jeg?"
+  },
+  "learn.self-bot.fig": {
+    "message": "En officiel bot viser et badge. En selfbot ligner et hvilket som helst medlem, indtil den begynder at spamme."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Uden tilladelsen er svaret fra en ekstern app kun synligt for den, der bruger den."
+  },
+  "learn.spam-discord.fig": {
+    "message": "En konto sender den samme besked igen og igen. Anti-spam sletter det hele og sanktionerer afsenderen."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Det klassiske scenarie: en fil, du skal teste, og din konto tilhører ikke længere dig."
+  },
+  "learn.toc.title": {
+    "message": "På denne side",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "meddelelser"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "generelt"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "hjælp"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "medier"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-ødelagt"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Administrer roller"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Administrer kanaler"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Administrer webhooks"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Bandlys medlemmer"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Serverlogs"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "slettede #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Du åbner filen. Det ser ikke ud til, at der sker noget."
+  },
+  "learn.visual.token.2": {
+    "message": "Den kopierer din token, som er gemt på din computer."
+  },
+  "learn.visual.token.3": {
+    "message": "Angriberen bruger din konto uden adgangskode."
+  },
+  "learn.visual.token.msg": {
+    "message": "hej! jeg er færdig med mit spil, vil du teste det og sige, hvad du synes? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Kom med på denne server, gratis Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Badget »APP« ved siden af navnet"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Tilføjet af en admin på serveren"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Tilladelser valgt af dig"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Brug eksterne apps"
+  },
+  "learn.visual.apps.role": {
+    "message": "Rollen @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Kom med på denne server, gratis Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Hele kanalen kan se beskeden."
+  },
+  "learn.visual.apps.private": {
+    "message": "Kun den, der brugte kommandoen, kan se beskeden."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Meddelelser"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Den nye video er ude!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Gratis Nitro til de første 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook i kanalen #meddelelser"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Slettet: dens adresse virker ikke længere, for ingen."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Slet"
+  },
+  "learn.visual.fake.1": {
+    "message": "hej alle sammen"
+  },
+  "learn.visual.fake.2": {
+    "message": "er der nogen, der vil spille i aften?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha så sandt"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Stemningsbot"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 beskeder, 1 eneste afsender, og det er en bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "I en besked"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Medlemmet skriver en kode af eller klikker på en knap."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "På et eksternt websted"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "En knap åbner en side i medlemmets browser."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "I en Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Prøven åbnes i Discord, som et spil."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Webstedet kan se medlemmets IP-adresse"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "IP-adressen forbliver skjult"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Bliver på serveren"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Kan læse kanalerne"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Kan skrive i kanalerne"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Beholder sine seneste beskeder"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Kan vende tilbage med en invitation"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Advarsel"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Intet ændrer sig for medlemmet, men sporet bliver i historikken."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Højst 28 dage. Medlemmet kan heller ikke længere reagere eller tale i en talekanal."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "En rolle fjerner retten til at skrive, så længe du vil."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Medlemmet ser kun én informationskanal. Nyttigt til en hacket konto: adgangene gives tilbage bagefter."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Udsmid"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Medlemmet forlader serveren, men beskederne bliver."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Medlemmet forlader serveren, og de seneste beskeder forsvinder. Bedst, hvis en hacket konto allerede har spammet overalt."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Bandlysning"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Medlemmet kommer ikke tilbage, så længe bandlysningen gælder. Her er de seneste beskeder også blevet slettet."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administrator"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Sæt medlemmer på timeout"
+  },
+  "learn.visual.role.messages": {
+    "message": "Administrer beskeder"
+  },
+  "learn.visual.role.kick": {
+    "message": "Smid medlemmer ud"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderator-rolle"
+  },
+  "learn.visual.role.before": {
+    "message": "Hacket konto: den kan slette alle kanaler og alle roller."
+  },
+  "learn.visual.role.after": {
+    "message": "Hacket konto: kanalerne og rollerne er uden for dens rækkevidde."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Gøre alt, overalt, selv i kanaler, der er lukket for kontoen. Ingen kanalindstilling stopper den."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Give en medskyldig de roller, der står under ens egen, eller fjerne dem fra dit hold."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Slette kanalerne og deres beskeder og derefter oprette andre til at spamme i."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Oprette en webhook og poste udefra, selv efter at kontoen har mistet sin rolle."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Bandlyse alle medlemmer, der står under ens rolle, sammen med deres seneste beskeder."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Omtal @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Sende et svindellink med en notifikation til hele serveren."
+  },
+  "learn.visual.perm.title": {
+    "message": "En hacket konto kan:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Enheder"
+  },
+  "learn.visual.devices.current": {
+    "message": "København, Danmark · denne enhed"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Ukendt by · for 4 minutter siden"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Log ud af alle enheder"
+  },
+  "learn.visual.devices.done": {
+    "message": "Den ukendte enhed er logget ud. Skift din adgangskode nu."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Gave! 1 års Nitro gratis, gælder kun 10 minutter endnu 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adressen efterligner Discord, med et »l« i stedet for et »i«."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Nedtællingen får dig til at klikke uden at tænke."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "En ven, der aldrig skriver sådan: kontoen er nok hacket."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Det hele ligger i billederne, for at slippe uden om tekstfiltre."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "En berømthed »giver« penge væk på et casino- eller kryptosted."
+  },
+  "learn.visual.scam.game": {
+    "message": "hej, vil du teste mit spil? jeg har brug for feedback, før jeg udgiver det"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Et program, du skal starte, sendt i en privat besked."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Ingen Steam- eller itch.io-side, bare en fil eller et ukendt websted."
+  },
+  "learn.visual.scam.support": {
+    "message": "Din konto er blevet anmeldt og bliver slettet om 24 timer. Scan denne kode for at bevise din identitet."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discords hold beder dig aldrig om din adgangskode, hverken pr. e-mail eller i en privat besked."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Denne QR-kode forbinder svindleren til din konto."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Alle kan kalde sig »Discord Support«."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} af {total} punkter"
+  },
+  "learn.visual.report.msg": {
+    "message": "jeg ved, hvor du bor, jeg vil offentliggøre din adresse"
+  },
+  "learn.visual.report.title": {
+    "message": "Anmeld besked"
+  },
+  "learn.visual.report.text": {
+    "message": "Vælg overtrædelsen, uddyb den, og send."
+  },
+  "learn.visual.report.reply": {
+    "message": "Svar"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopiér beskedlink"
+  },
+  "inviteCard.cta": {
+    "message": "Tilføj botten"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Bottens sprog"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Nuværende sprog: **Følg sproget i Discord**. Det gælder for svarene til dig på alle servere og på dashboardet."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Vælg bottens sprog"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Følg sproget i Discord"
   }
 }

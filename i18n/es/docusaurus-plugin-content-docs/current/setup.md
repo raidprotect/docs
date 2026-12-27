@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalar RaidProtect en un servidor de Discord","description":"Instalar y configurar el bot de protección RaidProtect con los comandos /setup y /settings.","step":[{"@type":"HowToStep","position":1,"name":"Ejecutar /setup","text":"Escribe /setup en un canal donde el bot esté activo para abrir el asistente de instalación."},{"@type":"HowToStep","position":2,"name":"Elegir las protecciones","text":"Recorre las secciones General, Llegadas, Protección y Moderación. Las protecciones aconsejadas para tu servidor ya están marcadas: ajústalas."},{"@type":"HowToStep","position":3,"name":"Validar el resumen","text":"El bot muestra un resumen de lo que va a crear, modificar y ajustar. Haz clic en «Instalar» para aplicarlo."},{"@type":"HowToStep","position":4,"name":"Ajustar con /settings","text":"Usa /settings en cualquier momento: el panel de control reúne los ajustes en cinco pestañas, General, Llegadas, Protección, Moderación y Utilidades."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-¿Acabas de añadir RaidProtect a tu servidor de Discord? Bastan dos comandos para configurarlo: [`/setup`](#install) instala de una vez las protecciones aconsejadas, y [`/settings`](#settings) te permite ajustarlo todo después, cuando quieras. ¿El bot aún no está en tu servidor? [Invítalo](https://raidprotect.bot/invite) primero.
+¿Acabas de añadir RaidProtect a tu servidor de Discord? Bastan dos comandos para configurarlo: [`/setup`](#install) instala de una vez las protecciones aconsejadas, y [`/settings`](#settings) te permite ajustarlo todo después, cuando quieras.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Por dónde empezar {#etapes}
 
@@ -68,7 +70,7 @@ El [DISCON](./features/discon.md) también se explica en el asistente: siempre e
 Además de las protecciones elegidas, la instalación:
 
 - **crea el canal `#raidprotect-logs`** si no existe, visible para los administradores y para la persona que añadió el bot;
-- **quita a `@everyone` los permisos peligrosos**: Administrador, Banear, Expulsar, Gestionar servidor, canales, roles, mensajes, webhooks e hilos, Mencionar `@everyone`, Excluir temporalmente.
+- **quita a `@everyone` los [permisos peligrosos](/learn/discord-permissions)**: Administrador, Banear, Expulsar, Gestionar servidor, canales, roles, mensajes, webhooks e hilos, Mencionar `@everyone`, Excluir temporalmente.
 
 Al final, una vista previa de la [auditoría de seguridad](./features/audit.md) te muestra lo que aún se puede mejorar. Unos atajos te permiten probar el captcha, personalizar el mensaje de bienvenida o abrir todos los ajustes.
 
@@ -166,7 +168,7 @@ El asistente `/setup` ya cubre lo esencial. Para ir más lejos, o para preparar 
 | [Raids](/learn/discord-raid): oleadas de cuentas que llegan de golpe | El [Auto RaidMode](./features/raid-mode.md) bloquea o filtra las llegadas durante el ataque. El [DISCON](./features/discon.md) te permite reforzar todo el servidor con un clic. |
 | [Spam](/learn/spam-discord), publicidad, enlaces de estafa | El [anti-spam](./features/anti-spam.mdx) sanciona automáticamente. El [HoneyPot](./features/honeypot.md) atrapa las cuentas de spam. |
 | [Bots](/learn/self-bot) que se unen en masa | El [captcha](./features/captcha.md) hace que cada recién llegado demuestre que es humano. La [antigüedad mínima de la cuenta](./features/onboarding.md#minage) aparta las cuentas creadas el día anterior. |
-| Estafas en imagen (falsos sorteos, phishing) | El [filtro de imágenes](./features/scam-images.md) las detecta y las elimina. |
+| Estafas en imagen ([falsos sorteos, phishing](/learn/discord-scams)) | El [filtro de imágenes](./features/scam-images.md) las detecta y las elimina. |
 | Riesgo de [nuke](/learn/discord-nuke) o cuentas del staff hackeadas | Aplica el [mínimo privilegio](/learn/least-privilege) y usa el [Authentification Manager](./features/authentication-manager.mdx). |
 | Una comunidad que puede ayudarte a moderar | Activa los [reportes](./features/reports.md). |
 

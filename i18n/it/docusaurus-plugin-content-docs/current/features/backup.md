@@ -9,7 +9,7 @@ keywords: ["backup", "ripristinare il server", "recuperare canale eliminato", "c
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Un raid, un account dello staff violato o un errore di manovra? Con il backup di RaidProtect rimetti il tuo server Discord com'era prima, senza rifare tutto a mano.
+Un raid, un [account dello staff violato](/learn/hacked-account) o un errore di manovra? Con il backup di RaidProtect rimetti il tuo server Discord com'era prima, senza rifare tutto a mano.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Un raid, un account dello staff violato o un errore di manovra? Con il backup di
 
 | La tua situazione | Cosa fare |
 | --- | --- |
-| Un membro ha rotto tutto, o un canale è stato eliminato per errore | [Torna indietro](#undo): solo le modifiche scelte vengono annullate. |
+| Un membro ha [rotto tutto](/learn/discord-nuke), o un canale è stato eliminato per errore | [Torna indietro](#undo): solo le modifiche scelte vengono annullate. |
 | Tutto il server è colpito | [Ripristina un backup](#restore): il server torna allo stato di un giorno preciso. |
 | Prepari un grosso cambiamento | [Crea un backup](#create) prima di iniziare. |
 
@@ -118,7 +118,7 @@ Un ritorno indietro annulla **al massimo 500 modifiche**. Oltre, lanciane un sec
 | Bot, inviti, thread e regole AutoMod aggiunti | |
 
 :::warning
-Un canale ricreato torna **senza i suoi messaggi**. Un webhook ricreato cambia indirizzo: sostituisci il vecchio ovunque lo usavi.
+Un canale ricreato torna **senza i suoi messaggi**. Un [webhook](/learn/discord-webhook) ricreato cambia indirizzo: sostituisci il vecchio ovunque lo usavi.
 :::
 
 <details>

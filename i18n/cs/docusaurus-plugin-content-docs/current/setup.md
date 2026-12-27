@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalace RaidProtectu na Discord server","description":"Instalace a nastavení ochranného bota RaidProtect pomocí příkazů /setup a /settings.","step":[{"@type":"HowToStep","position":1,"name":"Spustit /setup","text":"Zadejte /setup v kanálu, kde je bot aktivní, a otevře se instalační průvodce."},{"@type":"HowToStep","position":2,"name":"Vybrat ochrany","text":"Projděte sekce Obecné, Příchody, Ochrana a Moderace. Doporučené ochrany pro váš server jsou už zaškrtnuté: upravte je podle sebe."},{"@type":"HowToStep","position":3,"name":"Potvrdit shrnutí","text":"Bot zobrazí shrnutí toho, co vytvoří, změní a nastaví. Kliknutím na „Nainstalovat“ ho použijete."},{"@type":"HowToStep","position":4,"name":"Upravit v /settings","text":"Použijte /settings kdykoli: ovládací panel seskupuje nastavení do pěti záložek, Obecné, Příchody, Ochrana, Moderace a Nástroje."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Právě jste přidali RaidProtect na svůj Discord server? K nastavení stačí dva příkazy: [`/setup`](#install) nainstaluje najednou doporučené ochrany a [`/settings`](#settings) vám pak umožní všechno upravit, kdykoli budete chtít. Bot ještě na vašem serveru není? Nejdřív ho [pozvěte](https://raidprotect.bot/invite).
+Právě jste přidali RaidProtect na svůj Discord server? K nastavení stačí dva příkazy: [`/setup`](#install) nainstaluje najednou doporučené ochrany a [`/settings`](#settings) vám pak umožní všechno upravit, kdykoli budete chtít.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Čím začít {#etapes}
 
@@ -68,7 +70,7 @@ Průvodce už zaškrtává ochrany doporučené pro váš server podle jeho veli
 Kromě vybraných ochran instalace:
 
 - **vytvoří kanál `#raidprotect-logs`**, pokud neexistuje, viditelný pro administrátory a pro osobu, která přidala bota;
-- **odebere `@everyone` nebezpečná oprávnění**: Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, role, zprávy, webhooky a vlákna, Zmínit `@everyone`, Časově omezit členy.
+- **odebere `@everyone` [nebezpečná oprávnění](/learn/discord-permissions)**: Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, role, zprávy, webhooky a vlákna, Zmínit `@everyone`, Časově omezit členy.
 
 Na konci vám náhled [bezpečnostního auditu](./features/audit.md) ukáže, co se ještě dá zlepšit. Zkratky vám umožní vyzkoušet captchu, upravit uvítací zprávu nebo otevřít všechna nastavení.
 
@@ -166,7 +168,7 @@ Průvodce `/setup` pokryje to hlavní. Chcete-li jít dál, nebo si instalaci p�
 | [Raidy](/learn/discord-raid): vlny účtů, které přijdou najednou | [Auto RaidMode](./features/raid-mode.md) zablokuje nebo filtruje příchody po dobu útoku. [DISCON](./features/discon.md) vám umožní zpřísnit celý server jedním kliknutím. |
 | [Spam](/learn/spam-discord), reklamy, podvodné odkazy | [Anti-spam](./features/anti-spam.mdx) sankcionuje automaticky. [HoneyPot](./features/honeypot.md) chytá spamové účty do pasti. |
 | [Boti](/learn/self-bot), kteří se připojují hromadně | [Captcha](./features/captcha.md) nutí každého příchozího dokázat, že je člověk. [Minimální stáří účtu](./features/onboarding.md#minage) odfiltruje účty vytvořené den předtím. |
-| Podvody v obrázcích (falešné giveaway, phishing) | [Filtr obrázků](./features/scam-images.md) je odhalí a smaže. |
+| Podvody v obrázcích ([falešné giveaway, phishing](/learn/discord-scams)) | [Filtr obrázků](./features/scam-images.md) je odhalí a smaže. |
 | Riziko [nuke](/learn/discord-nuke) nebo napadené účty týmu | Uplatněte [princip nejmenších oprávnění](/learn/least-privilege) a použijte [Authentication Manager](./features/authentication-manager.mdx). |
 | Komunita, která vám může pomáhat s moderováním | Zapněte [nahlášení](./features/reports.md). |
 

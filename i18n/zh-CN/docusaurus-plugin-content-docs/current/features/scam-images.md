@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**作用**：在成员上当之前，清除诈骗图片（加密货币、虚假抽奖、虚假赌场促销）。
+- <BotIcon name="ScamLens" />**作用**：在成员上当之前，清除[诈骗](/learn/discord-scams)图片（加密货币、虚假抽奖、虚假赌场促销）。
 - <BotIcon name="Time" />**默认**：RaidProtect 加入服务器后即启用，无需任何设置。
 - <BotIcon name="Settings" />**设置位置**：<SettingsPath to={['防护', 'Automod', '图片']} />
 

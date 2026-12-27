@@ -15,7 +15,7 @@ A member of your Discord server suddenly posts a fake giveaway or a casino promo
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**What it's for:** removing scam images (crypto, fake giveaways, fake casino promotions) before a member gets tricked.
+- <BotIcon name="ScamLens" />**What it's for:** removing [scam](/learn/discord-scams) images (crypto, fake giveaways, fake casino promotions) before a member gets tricked.
 - <BotIcon name="Time" />**By default:** on as soon as RaidProtect joins your server, with nothing to set up.
 - <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Protection', 'Automod', 'Images']} />
 

@@ -15,7 +15,7 @@ Un miembro de tu servidor de Discord publica de repente un falso sorteo o una pr
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Para qué sirve:** retirar las imágenes de estafa (cripto, falsos sorteos, falsas promociones de casinos) antes de que un miembro caiga en la trampa.
+- <BotIcon name="ScamLens" />**Para qué sirve:** retirar las imágenes de [estafa](/learn/discord-scams) (cripto, falsos sorteos, falsas promociones de casinos) antes de que un miembro caiga en la trampa.
 - <BotIcon name="Time" />**Por defecto:** activo desde que RaidProtect llega a tu servidor, sin configurar nada.
 - <BotIcon name="Settings" />**Dónde ajustarlo:** <SettingsPath to={['Protección', 'Automod', 'Imágenes']} />
 

@@ -9,7 +9,7 @@ keywords: ["backup", "atkurti serverį", "atgauti ištrintą kanalą", "ištrint
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Reidas, nulaužta darbuotojo paskyra ar nesėkmingas veiksmas? Su RaidProtect atsargine kopija grąžinate Discord serverį į ankstesnę būseną, nieko nekurdami iš naujo rankomis.
+Reidas, [nulaužta darbuotojo paskyra](/learn/hacked-account) ar nesėkmingas veiksmas? Su RaidProtect atsargine kopija grąžinate Discord serverį į ankstesnę būseną, nieko nekurdami iš naujo rankomis.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Reidas, nulaužta darbuotojo paskyra ar nesėkmingas veiksmas? Su RaidProtect at
 
 | Jūsų situacija | Ką daryti |
 | --- | --- |
-| Narys viską sugadino arba kanalas ištrintas per klaidą | [Grįžkite atgal](#undo): atšaukiami tik pasirinkti pakeitimai. |
+| Narys [viską sugadino](/learn/discord-nuke) arba kanalas ištrintas per klaidą | [Grįžkite atgal](#undo): atšaukiami tik pasirinkti pakeitimai. |
 | Paveiktas visas serveris | [Atkurkite atsarginę kopiją](#restore): serveris grįžta į konkrečios dienos būseną. |
 | Ruošiatės dideliam pakeitimui | Prieš pradėdami [sukurkite atsarginę kopiją](#create). |
 
@@ -118,7 +118,7 @@ Vienas grįžimas atgal atšaukia **daugiausia 500 pakeitimų**. Jei jų daugiau
 | Pridėti botai, kvietimai, gijos ir AutoMod taisyklės | |
 
 :::warning
-Atkurtas kanalas grįžta **be žinučių**. Atkurtas webhook pakeičia adresą: pakeiskite seną visur, kur jį naudojote.
+Atkurtas kanalas grįžta **be žinučių**. Atkurtas [webhook](/learn/discord-webhook) pakeičia adresą: pakeiskite seną visur, kur jį naudojote.
 :::
 
 <details>

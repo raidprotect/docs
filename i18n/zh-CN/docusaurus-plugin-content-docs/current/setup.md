@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"在 Discord 服务器上安装 RaidProtect","description":"使用 /setup 和 /settings 命令安装并配置防护机器人 RaidProtect。","step":[{"@type":"HowToStep","position":1,"name":"运行 /setup","text":"在机器人可用的频道中输入 /setup，打开安装向导。"},{"@type":"HowToStep","position":2,"name":"选择防护","text":"依次浏览“常规”、“成员加入”、“防护”和“管理”部分。适合您服务器的推荐防护已经勾选好，您可以按需调整。"},{"@type":"HowToStep","position":3,"name":"确认摘要","text":"机器人会列出它将要创建、修改和设置的内容。点击“安装”即可应用。"},{"@type":"HowToStep","position":4,"name":"用 /settings 调整","text":"随时使用 /settings：控制面板把设置分成五个选项卡：常规、新成员、防护、管理和实用工具。"}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-刚把 RaidProtect 添加到您的 Discord 服务器？只需两个命令就能完成配置：[`/setup`](#install) 一次性安装推荐的防护，[`/settings`](#settings) 让您之后随时调整所有设置。机器人还没加入您的服务器？请先[邀请它](https://raidprotect.bot/invite)。
+刚把 RaidProtect 添加到您的 Discord 服务器？只需两个命令就能完成配置：[`/setup`](#install) 一次性安装推荐的防护，[`/settings`](#settings) 让您之后随时调整所有设置。
+
+<InviteCard />
 
 ## <BotIcon name="Info" />从哪里开始 {#etapes}
 
@@ -68,7 +70,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 除了您选择的防护，安装还会：
 
 - **创建 `#raidprotect-logs` 频道**（如果不存在），仅管理员和添加机器人的人可见；
-- **移除 `@everyone` 的危险权限**：管理员、封禁成员、踢出成员、管理服务器、管理频道、管理身份组、管理消息、管理 Webhook、管理子区、提及 `@everyone`、对成员超时。
+- **移除 `@everyone` 的[危险权限](/learn/discord-permissions)**：管理员、封禁成员、踢出成员、管理服务器、管理频道、管理身份组、管理消息、管理 Webhook、管理子区、提及 `@everyone`、对成员超时。
 
 最后，[安全审计](./features/audit.md)的预览会告诉您还有哪些地方可以改进。快捷入口让您可以测试验证码、自定义欢迎消息，或打开全部设置。
 
@@ -166,7 +168,7 @@ Discord 只允许机器人管理位于其最高身份组之下的身份组。如
 | [突袭](/learn/discord-raid)：成群的账号一下子涌入 | [Auto RaidMode](./features/raid-mode.md) 会在攻击期间拦截或过滤新成员。[DISCON](./features/discon.md) 让您一键收紧整个服务器。 |
 | [垃圾信息](/learn/spam-discord)、广告、诈骗链接 | [Antispam](./features/anti-spam.mdx) 自动处罚。[HoneyPot](./features/honeypot.md) 用陷阱抓出垃圾信息账号。 |
 | 成批加入的[机器人](/learn/self-bot) | [验证码](./features/captcha.md)要求每位新成员证明自己是真人。[账号最短注册时长](./features/onboarding.md#minage)会挡掉前一天才注册的账号。 |
-| 图片形式的诈骗（虚假抽奖、网络钓鱼） | [图片过滤器](./features/scam-images.md)会检测并删除它们。 |
+| 图片形式的诈骗（[虚假抽奖、网络钓鱼](/learn/discord-scams)） | [图片过滤器](./features/scam-images.md)会检测并删除它们。 |
 | 存在[毁服](/learn/discord-nuke)风险，或团队账号被盗 | 采用[最小权限](/learn/least-privilege)，并使用 [Authentication Manager](./features/authentication-manager.mdx)。 |
 | 有社区成员可以帮您管理 | 启用[举报](./features/reports.md)。 |
 

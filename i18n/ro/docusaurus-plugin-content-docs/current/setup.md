@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalarea RaidProtect pe un server Discord","description":"Instalează și configurează botul de protecție RaidProtect cu comenzile /setup și /settings.","step":[{"@type":"HowToStep","position":1,"name":"Pornește /setup","text":"Scrie /setup într-un canal în care botul este activ ca să deschizi asistentul de instalare."},{"@type":"HowToStep","position":2,"name":"Alege protecțiile","text":"Parcurge secțiunile General, Sosiri, Protecție și Moderare. Protecțiile recomandate pentru serverul tău sunt deja bifate: ajustează-le."},{"@type":"HowToStep","position":3,"name":"Validează rezumatul","text":"Botul afișează un rezumat al a ceea ce va crea, modifica și regla. Apasă „Instalează” ca să îl aplici."},{"@type":"HowToStep","position":4,"name":"Ajustează cu /settings","text":"Folosește /settings oricând: panoul de control grupează setările în cinci file, General, Sosiri, Protecție, Moderare și Utilitare."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Tocmai ai adăugat RaidProtect pe serverul tău Discord? Două comenzi sunt de ajuns ca să îl configurezi: [`/setup`](#install) instalează dintr-o dată protecțiile recomandate, iar [`/settings`](#settings) îți permite apoi să reglezi tot, oricând vrei. Botul nu este încă pe serverul tău? [Invită-l](https://raidprotect.bot/invite) mai întâi.
+Tocmai ai adăugat RaidProtect pe serverul tău Discord? Două comenzi sunt de ajuns ca să îl configurezi: [`/setup`](#install) instalează dintr-o dată protecțiile recomandate, iar [`/settings`](#settings) îți permite apoi să reglezi tot, oricând vrei.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />De unde începi {#etapes}
 
@@ -68,7 +70,7 @@ Asistentul bifează deja protecțiile recomandate pentru serverul tău, după m�
 Pe lângă protecțiile alese, instalarea:
 
 - **creează canalul `#raidprotect-logs`** dacă nu există, vizibil pentru administratori și pentru persoana care a adăugat botul;
-- **retrage de la `@everyone` permisiunile periculoase**: Administrator, Banează, Exclude, Gestionează serverul, canalele, rolurile, mesajele, webhookurile și firele, Menționează `@everyone`, Timeout.
+- **retrage de la `@everyone` [permisiunile periculoase](/learn/discord-permissions)**: Administrator, Banează, Exclude, Gestionează serverul, canalele, rolurile, mesajele, webhookurile și firele, Menționează `@everyone`, Timeout.
 
 La final, o previzualizare a [auditului de securitate](./features/audit.md) îți arată ce se mai poate îmbunătăți. Scurtături îți permit să testezi captcha, să personalizezi mesajul de bun venit sau să deschizi toate setările.
 
@@ -166,7 +168,7 @@ Asistentul `/setup` acoperă deja esențialul. Ca să mergi mai departe, sau ca 
 | [Raiduri](/learn/discord-raid): valuri de conturi care sosesc dintr-odată | [Auto RaidMode](./features/raid-mode.md) blochează sau filtrează sosirile cât timp durează atacul. [DISCON](./features/discon.md) îți permite să întărești tot serverul dintr-un clic. |
 | [Spam](/learn/spam-discord), reclame, linkuri de înșelătorie | [Anti-spamul](./features/anti-spam.mdx) sancționează automat. [HoneyPot](./features/honeypot.md) prinde conturile de spam. |
 | [Boți](/learn/self-bot) care intră în masă | [Captcha](./features/captcha.md) îi pune pe toți cei care sosesc să dovedească că sunt oameni. [Vârsta minimă a contului](./features/onboarding.md#minage) îndepărtează conturile create cu o zi înainte. |
-| Înșelătorii în imagini (giveaway-uri false, phishing) | [Filtrul de imagini](./features/scam-images.md) le detectează și le șterge. |
+| Înșelătorii în imagini ([giveaway-uri false, phishing](/learn/discord-scams)) | [Filtrul de imagini](./features/scam-images.md) le detectează și le șterge. |
 | Un risc de [nuke](/learn/discord-nuke) sau conturi de staff compromise | Aplică [privilegiul minim](/learn/least-privilege) și folosește [Authentication Manager](./features/authentication-manager.mdx). |
 | O comunitate care te poate ajuta să moderezi | Activează [rapoartele](./features/reports.md). |
 

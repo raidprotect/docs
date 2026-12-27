@@ -47,7 +47,7 @@ Le verifiche **indicative** compaiono nel rapporto, ma non influenzano il punteg
 |---|---|---|
 | **Configurazione del server** | Livello di verifica, filtro dei contenuti espliciti, autenticazione a due fattori (2FA) per la moderazione, notifiche predefinite, avvisi di raid | DM Lock (server pubblico), numero di bot |
 | **Ruoli** | Permessi di `@everyone`, ruoli auto-assegnabili, ruoli concessi da inviti, ruoli amministratori | Bot amministratori |
-| **Canali** | Permessi di canale per `@everyone`, permessi di canale ridondanti | Permessi di espressione dei ruoli del team, webhook vecchi |
+| **Canali** | Permessi di canale per `@everyone`, permessi di canale ridondanti | Permessi di espressione dei ruoli del team, [webhook](/learn/discord-webhook) vecchi |
 
 Alcune precisazioni su queste verifiche:
 
@@ -108,7 +108,7 @@ Avvia il comando `/audit` di RaidProtect. Verifica la configurazione del server,
 
 ### Come mettere in sicurezza il proprio server Discord?
 
-Parti dai punti che l'audit verifica: un livello di verifica “**Medio**” o superiore, il filtro dei contenuti espliciti attivo per tutti i membri, l'autenticazione a due fattori richiesta per la moderazione e nessun permesso sensibile su `@everyone`. Proteggi poi i tuoi ruoli amministratori con l'[Authentication Manager](./authentication-manager.mdx).
+Parti dalle [impostazioni essenziali](/learn/secure-discord-server), che l'audit verifica in parte: un livello di verifica “**Medio**” o superiore, il filtro dei contenuti espliciti attivo per tutti i membri, l'autenticazione a due fattori richiesta per la moderazione e nessun permesso sensibile su `@everyone`. Proteggi poi i tuoi ruoli amministratori con l'[Authentication Manager](./authentication-manager.mdx).
 
 ### Quali permessi togliere a `@everyone` su Discord?
 

@@ -30,7 +30,7 @@ Si la cuenta de Discord de un administrador es pirateada, el atacante obtiene to
 El Authentication Manager se basa en **roles protegidos** y **sesiones temporales**. Cuando un administrador protege un rol:
 
 1. El rol de Discord ya no se asigna de forma permanente: hay que autenticarse para obtenerlo.
-2. Cada miembro autorizado crea una sola vez su **perfil de autenticación** con `/auth-profile`. Sin perfil, no puede autenticarse.
+2. Cada miembro autorizado crea una sola vez su **perfil de autenticación** con `/me`. Sin perfil, no puede autenticarse.
 3. Cuando necesita el rol, se autentica con el comando `/auth` o con el botón “**Tomar un rol**” de un [panel staff](./display.mdx#staff).
 4. Empieza una **sesión temporal**, con la duración definida en el rol.
 5. Cuando la sesión caduca, retiramos el rol automáticamente.
@@ -88,11 +88,11 @@ Cuando usas una passkey, se abre un enlace externo en tu navegador, en el idioma
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Perfil de autenticación (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Perfil de autenticación (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Este comando gestiona tu perfil de autenticación personal. Funciona en cualquier servidor y por mensaje directo, y tu perfil es el mismo en todas partes.
+Este comando, que se llamaba `/auth-profile` antes de la versión 4.0.0, gestiona tu perfil de autenticación personal. Funciona en cualquier servidor y por mensaje directo, y tu perfil es el mismo en todas partes.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Tus sesiones activas, con su caducidad, se muestran en el panel del comando [`/a
 ### Registro de auditoría {#profile-audit}
 
 Tu perfil muestra las 3 últimas acciones realizadas en tu cuenta. El botón “**Ver registros completos**” abre el registro completo, paginado, con el servidor afectado.
+
+### Idioma del bot {#profile-language}
+
+El menú “**Elegir el idioma del bot**” decide el idioma en el que RaidProtect te responde, en todos los servidores. El detalle está en la página [Idioma](../language.md#me).
 
 ### Restablecimiento de la cuenta {#reset}
 
@@ -202,7 +206,7 @@ Haz clic en “**Editar**” junto a “**Configuración del servidor**” para 
 - **Duración de sesión predeterminada**: duración propuesta para los nuevos roles, con el formato `30m`, `2h` o `1d`. Hasta 8 horas en la versión gratuita y 24 horas en un servidor <PremiumTag />. Por defecto: 10 minutos.
 - **Grado mínimo predeterminado**: grado propuesto para los nuevos roles. Por defecto: A.
 - **Grado mínimo de gestores**: grado que un gestor debe alcanzar para abrir el panel. Por defecto: A.
-- **URL del Webhook (dejar vacío para borrar)**: webhook de Discord que recibe los logs del AM (opcional). Solo se aceptan URL de webhook de Discord.
+- **URL del Webhook (dejar vacío para borrar)**: [webhook de Discord](/learn/discord-webhook) que recibe los logs del AM (opcional). Solo se aceptan URL de webhook de Discord.
 
 Los gestores no pueden modificar estos ajustes.
 
@@ -222,7 +226,7 @@ La pestaña Roles lista tus roles protegidos con su grado, la duración de la se
 6. Elige una **estrategia de integración** (ver más abajo).
 7. Detectamos los miembros que ya tienen ese rol: ajusta la selección y luego haz clic en “**Enviar invitaciones**” (o “**Ignorar**”).
 
-Cada miembro elegido se vincula al rol con el estado **Activo** si su grado es suficiente; si no, **Invitado**: recibe entonces un MD que le invita a configurar `/auth-profile`.
+Cada miembro elegido se vincula al rol con el estado **Activo** si su grado es suficiente; si no, **Invitado**: recibe entonces un MD que le invita a configurar `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Añádelos al Authentication Manager: el rol deja de asignarse de forma permanen
 
 ### ¿Cómo evitar que una cuenta de administrador pirateada destruya el servidor?
 
-No dejes permisos sensibles asignados de forma permanente. Con un rol protegido, un atacante que toma el control de la cuenta de Discord aún debe superar la passkey, el código 2FA o el PIN del miembro para obtener el rol. Tras 5 fallos, el perfil se bloquea durante 1 hora y, tras 10 fallos, se revocan todos sus accesos.
+No dejes permisos sensibles asignados de forma permanente. Con un rol protegido, un atacante que [toma el control de la cuenta de Discord](/learn/hacked-account) aún debe superar la passkey, el código 2FA o el PIN del miembro para obtener el rol. Tras 5 fallos, el perfil se bloquea durante 1 hora y, tras 10 fallos, se revocan todos sus accesos.
 
 ### ¿El Authentication Manager es gratuito?
 
@@ -322,7 +326,7 @@ Sí, para 3 roles protegidos y 20 usuarios, con sesiones de 8 horas como máximo
 
 ### ¿Hay que autenticarse en cada servidor?
 
-Solo creas tu perfil una vez: `/auth-profile` es común a todos los servidores. Las sesiones, en cambio, se abren con `/auth` en el servidor donde está el rol.
+Solo creas tu perfil una vez: `/me` es común a todos los servidores. Las sesiones, en cambio, se abren con `/auth` en el servidor donde está el rol.
 
 ### ¿Qué métodos de autenticación hay disponibles?
 
@@ -338,7 +342,7 @@ Retiramos automáticamente el rol protegido al miembro. Debe volver a autenticar
 
 ### ¿Qué hacer si olvido mis credenciales?
 
-Desde tu perfil `/auth-profile`, el botón “**He olvidado mis auths**” restablece por completo tu cuenta: se eliminan todos tus métodos y se revocan tus accesos. Esta acción es irreversible y exige una reconfiguración completa.
+Desde tu perfil `/me`, el botón “**He olvidado mis auths**” restablece por completo tu cuenta: se eliminan todos tus métodos y se revocan tus accesos. Esta acción es irreversible y exige una reconfiguración completa.
 
 ### ¿Cuántos roles se pueden proteger con el Authentication Manager?
 

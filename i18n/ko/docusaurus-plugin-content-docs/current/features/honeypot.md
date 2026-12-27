@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**용도:** 링크나 텍스트를 뿌리는 탈취된 계정과 봇을 잡아요.
+- <BotIcon name="HoneyPotWhite" />**용도:** 링크나 텍스트를 뿌리는 [탈취된 계정](/learn/hacked-account)과 봇을 잡아요.
 - <BotIcon name="Sanctions" />**기본값:** 켜면 즉시 소프트밴을 적용해요.
 - <BotIcon name="Settings" />**설정 위치:** <SettingsPath to={['보호', '허니팟']} />
 

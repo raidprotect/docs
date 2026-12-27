@@ -30,7 +30,7 @@ Bir yöneticinin Discord hesabı ele geçirilirse, saldırgan sunucunuzdaki tüm
 Authentication Manager, **korumalı roller** ve **geçici oturumlara** dayanır. Bir yönetici bir rolü korumaya aldığında:
 
 1. Discord rolü artık kalıcı olarak verilmez: onu almak için kimlik doğrulamak gerekir.
-2. Yetkili her üye **kimlik doğrulama profilini** `/auth-profile` ile bir kez oluşturur. Profili yoksa kimlik doğrulayamaz.
+2. Yetkili her üye **kimlik doğrulama profilini** `/me` ile bir kez oluşturur. Profili yoksa kimlik doğrulayamaz.
 3. Role ihtiyacı olduğunda `/auth` komutuyla ya da bir [ekip panelinin](./display.mdx#staff) “**Bir rol al**” düğmesiyle kimlik doğrular.
 4. Rol için tanımlanan süre boyunca **geçici bir oturum** başlar.
 5. Oturum sona erdiğinde rolü otomatik olarak kaldırırız.
@@ -88,11 +88,11 @@ Bir passkey kullandığınızda, Discord'unuzun dilinde bir harici bağlantı ta
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Kimlik doğrulama profili (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Kimlik doğrulama profili (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Bu komut kişisel kimlik doğrulama profilinizi yönetir. Her sunucuda ve özel mesajda çalışır; profiliniz her yerde aynıdır.
+4.0.0 sürümünden önce `/auth-profile` adını taşıyan bu komut, kişisel kimlik doğrulama profilinizi yönetir. Her sunucuda ve özel mesajda çalışır; profiliniz her yerde aynıdır.
 
 <Settings start="authProfile" />
 
@@ -122,6 +122,10 @@ Etkin oturumlarınız, sona erme zamanlarıyla birlikte, her sunucuda [`/auth`](
 ### Denetim günlüğü {#profile-audit}
 
 Profiliniz, hesabınızda yapılan son 3 eylemi gösterir. “**Tüm kayıtları gör**” düğmesi, ilgili sunucuyla birlikte sayfalı tam günlüğü açar.
+
+### Botun dili {#profile-language}
+
+“**Botun dilini seçin**” menüsü, RaidProtect'in size tüm sunucularda hangi dilde yanıt vereceğini belirler. Ayrıntılar [Dil](../language.md#me) sayfasındadır.
 
 ### Hesabın sıfırlanması {#reset}
 
@@ -202,7 +206,7 @@ Başarısız denemeler [`/auth` ile aynı şekilde](#auth-security) işlenir: uy
 - **Varsayılan oturum süresi**: yeni roller için önerilen süre, `30m`, `2h` veya `1d` biçiminde. Ücretsiz sürümde en fazla 8 saat, <PremiumTag /> bir sunucuda 24 saat. Varsayılan: 10 dakika.
 - **Varsayılan minimum seviye**: yeni roller için önerilen seviye. Varsayılan: A.
 - **Yöneticilerin minimum seviyesi**: bir yöneticinin (manager) paneli açabilmesi için ulaşması gereken seviye. Varsayılan: A.
-- **Webhook URL'si (silmek için boş bırakın)**: AM loglarını alan Discord webhook'u (isteğe bağlı). Yalnızca Discord webhook URL'leri kabul edilir.
+- **Webhook URL'si (silmek için boş bırakın)**: AM loglarını alan [Discord webhook'u](/learn/discord-webhook) (isteğe bağlı). Yalnızca Discord webhook URL'leri kabul edilir.
 
 Yöneticiler (manager) bu ayarları değiştiremez.
 
@@ -222,7 +226,7 @@ Roller sekmesi, korumalı rollerinizi seviyeleri, oturum süreleri ve kullanıc�
 6. Bir **entegrasyon stratejisi** seçin (aşağıya bakın).
 7. Bu role zaten sahip olan üyeleri algılarız: seçimi ayarlayın, ardından “**Davetleri gönder**”e tıklayın (veya “**Yok say**”).
 
-Seçilen her üye, seviyesi yeterliyse **Aktif** durumuyla, değilse **Davet edildi** durumuyla role bağlanır: bu durumda `/auth-profile` yapılandırmasına davet eden bir DM alır.
+Seçilen her üye, seviyesi yeterliyse **Aktif** durumuyla, değilse **Davet edildi** durumuyla role bağlanır: bu durumda `/me` yapılandırmasına davet eden bir DM alır.
 
 <SettingsModal name="authAddRole" />
 
@@ -314,7 +318,7 @@ Rolleri Authentication Manager'a ekleyin: rol artık kalıcı olarak verilmez, h
 
 ### Ele geçirilmiş bir yönetici hesabı sunucuyu yok etmekten nasıl alıkonur?
 
-Hassas izinleri kalıcı olarak atanmış bırakmayın. Korumalı bir rolde, Discord hesabını ele geçiren bir saldırganın rolü alabilmesi için üyenin passkey'ini, 2FA kodunu veya PIN'ini de geçmesi gerekir. 5 başarısız denemeden sonra profil 1 saat kilitlenir, 10 başarısız denemeden sonra tüm erişimleri iptal edilir.
+Hassas izinleri kalıcı olarak atanmış bırakmayın. Korumalı bir rolde, [Discord hesabını ele geçiren](/learn/hacked-account) bir saldırganın rolü alabilmesi için üyenin passkey'ini, 2FA kodunu veya PIN'ini de geçmesi gerekir. 5 başarısız denemeden sonra profil 1 saat kilitlenir, 10 başarısız denemeden sonra tüm erişimleri iptal edilir.
 
 ### Authentication Manager ücretsiz mi?
 
@@ -322,7 +326,7 @@ Evet: 3 korumalı rol ve 20 kullanıcı için, en fazla 8 saatlik oturumlarla. [
 
 ### Her sunucuda kimlik doğrulamak gerekir mi?
 
-Profilinizi yalnızca bir kez oluşturursunuz: `/auth-profile` tüm sunucular için ortaktır. Oturumlar ise rolün bulunduğu sunucuda `/auth` ile açılır.
+Profilinizi yalnızca bir kez oluşturursunuz: `/me` tüm sunucular için ortaktır. Oturumlar ise rolün bulunduğu sunucuda `/auth` ile açılır.
 
 ### Hangi kimlik doğrulama yöntemleri var?
 
@@ -338,7 +342,7 @@ Korumalı rolü üyeden otomatik olarak kaldırırız. Onu yeniden almak için `
 
 ### Kimlik bilgilerimi unutursam ne yapmalıyım?
 
-`/auth-profile` profilinizdeki “**Kimlik doğrulamalarımı unuttum**” düğmesi hesabınızı tamamen sıfırlar: tüm yöntemleriniz silinir ve erişimleriniz iptal edilir. Bu eylem geri alınamaz ve her şeyin yeniden yapılandırılmasını gerektirir.
+`/me` profilinizdeki “**Kimlik doğrulamalarımı unuttum**” düğmesi hesabınızı tamamen sıfırlar: tüm yöntemleriniz silinir ve erişimleriniz iptal edilir. Bu eylem geri alınamaz ve her şeyin yeniden yapılandırılmasını gerektirir.
 
 ### Authentication Manager ile kaç rol korunabilir?
 

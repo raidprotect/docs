@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**K čemu to je:** odstranit podvodné obrázky (krypto, falešné giveaway, falešné reklamy na kasina), než na ně někdo naletí.
+- <BotIcon name="ScamLens" />**K čemu to je:** odstranit [podvodné obrázky](/learn/discord-scams) (krypto, falešné giveaway, falešné reklamy na kasina), než na ně někdo naletí.
 - <BotIcon name="Time" />**Ve výchozím stavu:** zapnuto, jakmile RaidProtect přijde na váš server, bez jakéhokoli nastavování.
 - <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'Automod', 'Obrázky']} />
 

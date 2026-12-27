@@ -8,7 +8,7 @@ keywords: ["scheldwoorden", "beledigingen", "verboden woorden", "woordfilter", "
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Een oplichtingslink, een belediging of een uitnodiging voor een andere server kan op elk moment worden gepost, ook als er geen moderator aanwezig is. De **Automod** van RaidProtect verwijdert zulke berichten automatisch, met eigen filters en die van de **Discord AutoMod**, samengebracht op één scherm. Elk filter heeft een eigen sanctie voor de auteur van het bericht.
+Een [oplichtingslink](/learn/discord-scams), een belediging of een uitnodiging voor een andere server kan op elk moment worden gepost, ook als er geen moderator aanwezig is. De **Automod** van RaidProtect verwijdert zulke berichten automatisch, met eigen filters en die van de **Discord AutoMod**, samengebracht op één scherm. Elk filter heeft een eigen sanctie voor de auteur van het bericht.
 
 <InBrief>
 

@@ -15,7 +15,7 @@ Una [cuenta hackeada](/learn/token-grabber) o un bot de spam suele publicar el m
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Para qué sirve:** atrapar las cuentas hackeadas y los bots que hacen spam de enlaces o de texto.
+- <BotIcon name="HoneyPotWhite" />**Para qué sirve:** atrapar las [cuentas hackeadas](/learn/hacked-account) y los bots que hacen spam de enlaces o de texto.
 - <BotIcon name="Sanctions" />**Por defecto:** una vez activado, aplica un softban inmediato.
 - <BotIcon name="Settings" />**Dónde ajustarlo:** <SettingsPath to={['Protección', 'HoneyPot']} />
 

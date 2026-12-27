@@ -8,7 +8,7 @@ keywords: ["Beleidigungen", "Schimpfwörter", "verbotene Wörter", "Wortfilter",
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Ein Betrugslink, eine Beleidigung oder eine Einladung zu einem anderen Server kann zu jeder Zeit gepostet werden, auch wenn kein Moderator da ist. Der **Automod** von RaidProtect entfernt solche Inhalte von selbst, mit eigenen Filtern und denen des **AutoMod von Discord**, vereint auf einem Bildschirm. Jeder Filter hat seine eigene Sanktion für den Verfasser der Nachricht.
+Ein [Betrugslink](/learn/discord-scams), eine Beleidigung oder eine Einladung zu einem anderen Server kann zu jeder Zeit gepostet werden, auch wenn kein Moderator da ist. Der **Automod** von RaidProtect entfernt solche Inhalte von selbst, mit eigenen Filtern und denen des **AutoMod von Discord**, vereint auf einem Bildschirm. Jeder Filter hat seine eigene Sanktion für den Verfasser der Nachricht.
 
 <InBrief>
 

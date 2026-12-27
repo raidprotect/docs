@@ -47,7 +47,7 @@ Verificările **orientative** apar în raport, dar nu influențează scorul.
 |---|---|---|
 | **Configurarea serverului** | Nivelul de verificare, filtrul de conținut explicit, autentificarea în doi pași (2FA) pentru moderare, notificările implicite, alertele de raid | DM Lock (server public), numărul de boți |
 | **Roluri** | Permisiunile lui `@everyone`, rolurile care se pot obține singur, rolurile date prin invitații, rolurile de administrator | Boți administratori |
-| **Canale** | Permisiunile de canal pentru `@everyone`, permisiunile de canal redundante | Permisiunile de expresie ale rolurilor de echipă, webhook-uri vechi |
+| **Canale** | Permisiunile de canal pentru `@everyone`, permisiunile de canal redundante | Permisiunile de expresie ale rolurilor de echipă, [webhook-uri](/learn/discord-webhook) vechi |
 
 Câteva precizări despre aceste verificări:
 
@@ -108,7 +108,7 @@ Lansează comanda `/audit` a RaidProtect. Verifică configurația serverului, ro
 
 ### Cum îmi securizez serverul Discord?
 
-Începe cu punctele pe care auditul le verifică: un nivel de verificare „**Mediu**” sau mai mare, filtrul de conținut explicit activ pentru toți membrii, autentificarea în doi pași cerută pentru moderare și nicio permisiune sensibilă pentru `@everyone`. Protejează apoi rolurile de administrator cu [Authentication Manager](./authentication-manager.mdx).
+Începe cu [setările esențiale](/learn/secure-discord-server), pe care auditul le verifică în parte: un nivel de verificare „**Mediu**” sau mai mare, filtrul de conținut explicit activ pentru toți membrii, autentificarea în doi pași cerută pentru moderare și nicio permisiune sensibilă pentru `@everyone`. Protejează apoi rolurile de administrator cu [Authentication Manager](./authentication-manager.mdx).
 
 ### Ce permisiuni să retrag de la `@everyone` pe Discord?
 

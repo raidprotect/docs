@@ -1,9 +1,13 @@
 ---
 title: "Anmeld en besked eller en konto til Discord"
+heading: "Anmeld en besked, en konto eller en server til Discord"
 sidebar_label: Anmeld en overtrædelse til Discord
-description: "Anmeld en besked eller en konto til Discord: hvilke overtrædelser du skal anmelde, hvilke beviser du skal samle, hvordan formularen udfyldes, og hvad du kan vente."
+description: "Anmeld en besked, en profil eller en server til Discord, trin for trin: hvor du skal klikke, hvilke beviser du skal gemme, og hvad der sker bagefter."
 keywords: ["anmeld til Discord", "kontakt Discord", "Trust and Safety", "chikane", "trusler"]
 ---
+
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
 Chikanerer en bruger dine medlemmer, deler ulovligt indhold eller offentliggør private oplysninger? At bandlyse vedkommende beskytter din server, men kontoen er stadig aktiv andre steder. Anmeld brugeren til Discords **Trust & Safety**-team: hvis overtrædelsen viser sig at være reel, risikerer vedkommende en advarsel og i værste fald, at kontoen bliver slettet.
 
@@ -13,30 +17,53 @@ Chikanerer en bruger dine medlemmer, deler ulovligt indhold eller offentliggør 
 - **Løs uden Discord:** ved mindre alvorlig adfærd kan du **bandlyse** brugeren fra din server eller [blokere](https://support.discordapp.com/hc/da/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) vedkommende på hele Discord.
 - **Hvis du ikke er moderator på serveren:** giv også serverens modereringsteam besked. Det har pligt til at handle.
 
-Discords regler er beskrevet i dets [Retningslinjer for community](https://discord.com/guidelines). Dets [Servicevilkår](https://discord.com/terms) er mere juridiske og sværere at læse. Hvis du vil være hurtig, er listen over rapporttyper i anmeldelsesformularen et godt resumé.
+Discords regler er beskrevet i dets [Retningslinjer for community](https://discord.com/guidelines). Dets [Servicevilkår](https://discord.com/terms) er mere juridiske og sværere at læse.
 
-## <BotIcon name="Search" />Indsaml beviser {#recover-evidences}
+## <BotIcon name="Report" />Anmeld fra Discord {#report-to-tns}
 
-Du skal bruge mindst ét **beskedlink**, gerne flere. **Skærmbilleder er til ingen nytte**: de er alt for nemme at forfalske.
+Det er den hurtigste metode: Discord modtager beskeden direkte, med afsender og dato.
 
-På den besked, du vil anmelde:
+<Figure caption="Anmeldelsen foretages fra beskedens menu.">
+  <ReportScene />
+</Figure>
 
-- **På computer:** højreklik > »**Kopiér beskedlink**«.
-- **På mobil:** tryk længe > »**Del**« > »**Kopiér til udklipsholderen**«.
+### En besked {#report-message}
 
-## <BotIcon name="Report" />Send anmeldelsen {#report-to-tns}
+1. **Højreklik** på beskeden, eller **tryk længe** på mobil.
+2. Vælg »**Anmeld besked**«.
+3. Vælg overtrædelsen, uddyb den på næste skærmbillede, og send.
 
-Anmeldelsen tager kun få minutter:
+:::warning
+**Anmeld, før du sletter.** Når beskeden er slettet, kan du ikke længere anmelde den. Hvis du bandlyser afsenderen og sletter vedkommendes seneste beskeder, har det samme virkning.
+:::
 
-1. Åbn Discords formular: **https://dis.gd/report**.
-2. Vælg rapporttype. **De oplysninger, der bliver bedt om, ændrer sig** efter dit valg.
-3. Indsæt beskedlinket det rigtige sted. Hvis du har flere, så tilføj dem i beskrivelsen.
-4. Beskriv hændelsen så udførligt som muligt og med en høflig tone, og send den derefter.
+### En profil {#report-profile}
 
-![Skærmbillede af Discords anmeldelse](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
+Overtræder brugernavnet, avataren eller bioen reglerne? Åbn profilen, klik på de **tre prikker**, og vælg derefter »**Anmeld profil**«. Sæt kryds ved det, der er problemet.
 
-### Discords svar {#discord-response}
+### En server {#report-server}
 
-Discord **svarer på e-mail** nogle dage senere, som regel på under en uge. Du får ikke at vide, om brugeren er blevet sanktioneret, eller hvordan.
+På mobil skal du trykke på **servernavnet** og derefter rulle ned til »**Anmeld server**«. Hvis du ikke kan finde muligheden, så anmeld flere af serverens beskeder: det er dem, der viser overtrædelsen.
 
-![Skærmbillede af Discords svar](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)
+## <BotIcon name="Search" />Gem beviser {#evidence}
+
+<Anchor id="recover-evidences" />Gem **linket** til hver besked, især ved gentagne hændelser eller en klage: højreklik på beskeden, og vælg derefter »**Kopiér beskedlink**«. Notér også kontoens [ID](./id.mdx), som forbliver det samme, når brugeren skifter navn.
+
+Et skærmbillede alene beviser ikke meget over for Discord, for det er nemt at forfalske. Det er stadig nyttigt for dit hold.
+
+:::danger
+Ved umiddelbar fare skal du først kontakte nødtjenesterne i dit land. Discord kan ikke gribe ind i stedet for dem.
+:::
+
+## <BotIcon name="Info" />Anmeld ulovligt indhold i Den Europæiske Union {#dsa}
+
+Hvis du bor i Den Europæiske Union, kan du også anmelde ulovligt indhold med formularen **[discord.com/report](https://discord.com/report)**. Den beder om beskedens link.
+
+## <BotIcon name="Time" />Og bagefter? {#discord-response}
+
+- **Din anmeldelse er anonym.** Discord fortæller det ikke til den person, der er blevet anmeldt.
+- **Tiden afhænger af alvoren.** Ved den europæiske formular sigter Discord mod 24 til 48 timer for alvorlige tilfælde og omkring en uge for de andre.
+- **Du får ikke altid et svar.** Discord kan slette indholdet, advare eller suspendere kontoen uden at give dig detaljerne.
+- **Send ikke den samme anmeldelse ti gange:** dubletter forsinker behandlingen.
+
+I mellemtiden kan du beskytte din server: [bandlys](../features/moderation.mdx#ban) kontoen, og gem et spor med [logs](../features/logs.md).

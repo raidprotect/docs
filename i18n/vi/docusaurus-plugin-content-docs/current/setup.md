@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Cài đặt RaidProtect trên máy chủ Discord","description":"Cài đặt và cấu hình bot bảo vệ RaidProtect bằng các lệnh /setup và /settings.","step":[{"@type":"HowToStep","position":1,"name":"Chạy /setup","text":"Gõ /setup trong một kênh nơi bot hoạt động để mở trình hướng dẫn cài đặt."},{"@type":"HowToStep","position":2,"name":"Chọn các biện pháp bảo vệ","text":"Duyệt qua các phần Chung, Thành viên mới, Bảo vệ và Kiểm duyệt. Các biện pháp khuyến nghị cho máy chủ của bạn đã được đánh dấu sẵn: hãy điều chỉnh chúng."},{"@type":"HowToStep","position":3,"name":"Xác nhận bản tóm tắt","text":"Bot hiển thị bản tóm tắt những gì nó sẽ tạo, sửa và thiết lập. Nhấp “Cài đặt” để áp dụng."},{"@type":"HowToStep","position":4,"name":"Điều chỉnh bằng /settings","text":"Dùng /settings bất cứ lúc nào: bảng điều khiển gom các thiết lập vào năm thẻ, Chung, Thành viên mới, Bảo vệ, Kiểm duyệt và Tiện ích."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Bạn vừa thêm RaidProtect vào máy chủ Discord? Hai lệnh là đủ để cấu hình: [`/setup`](#install) cài một lượt các biện pháp bảo vệ khuyến nghị, và [`/settings`](#settings) cho phép bạn chỉnh mọi thứ sau đó, bất cứ lúc nào. Bot chưa có trên máy chủ của bạn? Hãy [mời bot](https://raidprotect.bot/invite) trước.
+Bạn vừa thêm RaidProtect vào máy chủ Discord? Hai lệnh là đủ để cấu hình: [`/setup`](#install) cài một lượt các biện pháp bảo vệ khuyến nghị, và [`/settings`](#settings) cho phép bạn chỉnh mọi thứ sau đó, bất cứ lúc nào.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Bắt đầu từ đâu {#etapes}
 
@@ -68,7 +70,7 @@ Trình hướng dẫn đã đánh dấu sẵn các biện pháp bảo vệ khuy�
 Ngoài các biện pháp bảo vệ đã chọn, quá trình cài đặt:
 
 - **tạo kênh `#raidprotect-logs`** nếu chưa có, hiển thị với quản trị viên và người đã thêm bot;
-- **gỡ khỏi `@everyone` các quyền nguy hiểm**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, vai trò, tin nhắn, webhook và luồng, Đề cập `@everyone`, Loại trừ tạm thời.
+- **gỡ khỏi `@everyone` các [quyền nguy hiểm](/learn/discord-permissions)**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, vai trò, tin nhắn, webhook và luồng, Đề cập `@everyone`, Loại trừ tạm thời.
 
 Cuối cùng, bản xem trước của [kiểm tra bảo mật](./features/audit.md) cho bạn thấy những gì còn có thể cải thiện. Các lối tắt cho phép bạn thử captcha, tùy chỉnh tin nhắn chào mừng hoặc mở toàn bộ thiết lập.
 
@@ -166,7 +168,7 @@ Trình hướng dẫn `/setup` đã bao quát phần cốt lõi. Để đi xa h�
 | Các [đợt raid](/learn/discord-raid): từng đợt tài khoản ập vào cùng lúc | [Auto RaidMode](./features/raid-mode.md) chặn hoặc lọc người vào trong lúc bị tấn công. [DISCON](./features/discon.md) cho phép bạn siết chặt cả máy chủ chỉ bằng một cú nhấp. |
 | [Spam](/learn/spam-discord), quảng cáo, liên kết lừa đảo | [Chống spam](./features/anti-spam.mdx) tự động xử phạt. [HoneyPot](./features/honeypot.md) bẫy các tài khoản spam. |
 | [Bot](/learn/self-bot) vào hàng loạt | [Captcha](./features/captcha.md) bắt mỗi người vào chứng minh mình là người thật. [Tuổi tối thiểu của tài khoản](./features/onboarding.md#minage) loại các tài khoản mới tạo hôm trước. |
-| Lừa đảo bằng hình ảnh (giveaway giả, phishing) | [Bộ lọc hình ảnh](./features/scam-images.md) phát hiện và xóa chúng. |
+| Lừa đảo bằng hình ảnh ([giveaway giả, phishing](/learn/discord-scams)) | [Bộ lọc hình ảnh](./features/scam-images.md) phát hiện và xóa chúng. |
 | Nguy cơ bị [nuke](/learn/discord-nuke) hoặc tài khoản đội ngũ bị chiếm | Áp dụng [nguyên tắc đặc quyền tối thiểu](/learn/least-privilege) và dùng [Authentication Manager](./features/authentication-manager.mdx). |
 | Một cộng đồng có thể giúp bạn kiểm duyệt | Bật [báo cáo](./features/reports.md). |
 

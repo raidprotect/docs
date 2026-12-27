@@ -15,7 +15,7 @@ Discord 伺服器的成員突然貼出假贈獎或賭場促銷：這通常是[�
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**用途：** 在成員受騙之前，移除詐騙圖片（加密貨幣、假贈獎、假賭場促銷）。
+- <BotIcon name="ScamLens" />**用途：** 在成員受騙之前，移除[詐騙](/learn/discord-scams)圖片（加密貨幣、假贈獎、假賭場促銷）。
 - <BotIcon name="Time" />**預設：** RaidProtect 加入您的伺服器後立即啟用，不需設定。
 - <BotIcon name="Settings" />**設定位置：** <SettingsPath to={['防護', 'Automod', '圖片']} />
 

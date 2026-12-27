@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Een Discord-nuke vernietigt een server van binnenuit: verwijderde kanalen, massale bans. Hoe het gebeurt, het verschil met een raid en hoe je het voorkomt.",
+    "message": "Een Discord-nuke vernietigt een server van binnenuit: verwijderde kanalen, massale bans. Zo voorkom je het en zo herstel je je server achteraf.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Het toernooi begint om ~~20:00~~ **__21:00__**, zorg dat je er bent!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect staat nog niet op je server?"
+  },
+  "inviteCard.text": {
+    "message": "Gratis, en al op meer dan 400.000 servers."
+  },
+  "notFound.snake.label": {
+    "message": "Minigame: de antispamslang"
+  },
+  "notFound.snake.score": {
+    "message": "Spam opgegeten: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Hier is geen pagina, maar er is nog spam om op te eten."
+  },
+  "notFound.snake.again": {
+    "message": "Opnieuw spelen"
+  },
+  "notFound.snake.play": {
+    "message": "Spelen"
+  },
+  "notFound.snake.keys": {
+    "message": "Pijltjestoetsen om te draaien"
+  },
+  "notFound.snake.swipe": {
+    "message": "Veeg om te draaien"
+  },
+  "notFound.snake.best": {
+    "message": "Record: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Geluid van het spel"
+  },
+  "learn.group.urgent": {
+    "message": "Je hebt een probleem"
+  },
+  "learn.group.urgent.text": {
+    "message": "Gehackt account, raid, spam: wat je meteen doet en hoe je voorkomt dat het opnieuw gebeurt."
+  },
+  "learn.group.protect": {
+    "message": "Je server beschermen"
+  },
+  "learn.group.protect.text": {
+    "message": "De instellingen die je één keer goed zet, voordat je ze nodig hebt."
+  },
+  "learn.group.spot": {
+    "message": "Valkuilen herkennen"
+  },
+  "learn.group.spot.text": {
+    "message": "Oplichting, accountdiefstal en misverstanden: hoe ze eruitzien."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Gehackt Discord-account"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Een account dat zelf berichten plaatst, een gewijzigd e-mailadres: hoe je weer de controle krijgt en wat je doet als het een lid van je server is."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Een adres waarmee je in een kanaal kunt posten zonder account. Waarom het uitlekt en hoe je de spam stopt."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Je Discord-server beveiligen"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Machtigingen, bots, verificatie, logs: tien instellingen om een voor een af te vinken, van het belangrijkste tot het handigste."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord-machtigingen"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Beheerder, Rollen beheren, Webhooks beheren: wat elke machtiging echt toestaat en aan wie je ze geeft."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord-oplichting"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Nep-Nitro, casino, “test mijn spel”, nepsupport: hoe ze eruitzien en welke details ze verraden."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Drie manieren om een lid te controleren. Slechts één geeft zijn IP-adres aan een website."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Een account van het team wordt gehackt: alle kanalen verdwijnen in minder dan een minuut."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Het gaat bijna direct, en Discord heeft geen knop om het ongedaan te maken: zonder [back-up](#recover) moet je de kanalen, rollen en machtigingen met de hand opnieuw maken."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Je server herstellen na een nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Een vernietigde server is niet per se verloren. De [back-up van RaidProtect](/docs/features/backup) kan terugdraaien: ze maakt de verwijderde kanalen en rollen opnieuw aan, met hun machtigingen, en verwijdert wat de aanvaller heeft toegevoegd."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Drie verwijderde kanalen, één klik, en ze komen terug met hun machtigingen."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Had je RaidProtect niet toen de aanval plaatsvond? Voeg het nu toe.** Discord houdt elke wijziging bij, met de maker erbij. RaidProtect leest dat terug en vindt je server van vóór de laatste 2 dagen, of de laatste 30 met [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Stop eerst de aanvaller.** Haal zijn rollen weg of ban hem, en kick de bots die hij heeft toegevoegd, anders kan hij tijdens het herstel opnieuw beginnen."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Open `/backup`**, en dan de “Automatische back-up”. Standaard kan alleen de servereigenaar herstellen."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filter op lid**: alles wat dat account heeft gewijzigd is vooraf aangevinkt, en de rest van de server blijft zoals het is."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Controleer het voorbeeld** en bevestig dan. Daarvoor verandert er niets."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Wat niet terugkomt:** de berichten uit de verwijderde kanalen, en de verbannen leden, die je moet unbannen en opnieuw moet uitnodigen."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Wacht niet te lang**: hoe ouder de aanval, hoe minder ver je terug kunt. En gaat het vandaag goed, open dan één keer `/backup`: de automatische back-up start, en je vindt hem terug, zelfs als de aanvaller RaidProtect kickt."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Ja, grotendeels. Met het commando /backup maakt RaidProtect de kanalen, rollen en hun machtigingen opnieuw aan, zelfs als je het pas na de aanval toevoegt: het gaat 2 dagen terug, of 30 met Premium. Verwijderde berichten zijn wel verloren, en verbannen leden moet je unbannen."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord-machtigingen: welke zijn gevaarlijk?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Beheerder, Rollen beheren, Webhooks beheren: wat elke Discord-machtiging echt toestaat, welke riskant zijn en aan wie je ze geeft."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord-machtigingen"
+  },
+  "learn.discord-permissions.title": {
+    "message": "De riskante Discord-machtigingen"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Een machtiging is gevaarlijk als één gehackt account genoeg is om de server te vernietigen of al zijn leden erin te laten lopen. De gevoeligste zijn Beheerder, Server beheren, Rollen beheren, Kanalen beheren en Webhooks beheren."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Wat een gehackt account kan doen"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Vraag je, voordat je een machtiging geeft, af: wat gebeurt er als dit account morgen [gehackt](/learn/hacked-account) wordt?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Kies een machtiging om te zien wat die de verkeerde persoon toestaat."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "De machtigingen, van de riskantste tot de gewoonste"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Machtiging"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Wat ze toestaat"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Aan wie je ze geeft"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Beheerder"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Alles, zonder uitzondering, ook in privékanalen"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "De eigenaar en één of twee personen"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Server beheren"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "De serverinstellingen wijzigen en bots toevoegen"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "De beheerders"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Rollen beheren"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Rollen onder de eigen rol maken, wijzigen en geven"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "De beheerders"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Kanalen beheren"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Kanalen maken, wijzigen en verwijderen"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "De beheerders"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Webhooks beheren"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "[Webhooks](/learn/discord-webhook) maken, die van buitenaf posten"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "De beheerders"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Verbannen, kicken"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Leden van de server verwijderen"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Vertrouwde moderators"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "@everyone vermelden"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Een melding naar de hele server sturen"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Het team dat aankondigingen doet"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Berichten beheren"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Berichten van anderen verwijderen"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "De moderators"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Time-out geven aan leden"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Een lid tijdelijk het schrijven verbieden, maximaal 28 dagen"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Alle moderators"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Waarom Beheerder een aparte plek heeft"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Deze machtiging geeft alle andere en **negeert de kanaalinstellingen**. Een rol met Beheerder ziet je privékanalen, ook als je hem de toegang weigert."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Het is ook de machtiging die veel bots vragen, uit gemak. De meeste hebben ze niet nodig: probeer haar weg te halen en laat alleen staan wat hun documentatie vraagt."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Voor het team zorgt de [Authentication Manager](/docs/features/authentication-manager) van RaidProtect dat die rol niet permanent blijft: iedereen authenticeert zich wanneer nodig, en de rol wordt na de sessie weer ingetrokken."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "De rolhiërarchie"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "De volgorde van de rollen in de serverinstellingen bepaalt wie op wie kan ingrijpen. Een moderator of bot kan alleen leden straffen van wie de hoogste rol **onder zijn eigen rol** staat. Hij kan ook geen rol geven die hoger staat."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Zet RaidProtect bovenaan de lijst**, anders kan het een deel van de leden niet straffen."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Zet de decoratieve rollen onderaan**, zonder enige machtiging."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Spreken twee rollen elkaar tegen in een kanaal, dan wint de toestemming.** Om een lid te blokkeren, haal je de rol weg die hem toestemming geeft."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Je machtigingen opruimen"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Begin bij @everyone.** Alle leden hebben deze machtigingen: geen enkele mag dienen om te beheren of te modereren."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Open elke rol van het team** en haal weg wat niet elke week nodig is."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Controleer de rollen van de bots**, vooral die met Beheerder."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Controleer het resultaat** met de [audit](/docs/features/audit) van RaidProtect: die meldt de riskante machtigingen, kanaal per kanaal."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Wat is de gevaarlijkste machtiging op Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Beheerder. Ze geeft alle andere machtigingen en negeert de beperkingen van kanalen. Eén gehackt Beheerder-account is genoeg om een server te vernietigen."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Moet je een bot Beheerder geven?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Bijna nooit. Een gehackte bot zou alles kunnen verwijderen. Geef hem alleen de machtigingen die de functies die je gebruikt nodig hebben."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Waarom kan een moderator een lid niet straffen?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Omdat de hoogste rol van het lid op hetzelfde niveau staat als die van de moderator, of hoger. Zet de rol van de moderator hoger in de lijst met rollen."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Welke machtigingen laat je aan @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Lezen en schrijven in openbare kanalen, reageren, praten in spraakkanalen. Niets waarmee je kunt beheren, modereren of de hele server vermelden."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Het principe van de minste rechten"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Je Discord-server beveiligen"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Gestolen Discord-webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Wat is een Discord-nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Een golf accounts komt binnen in een paar seconden. De antiraidmodus sluit de uitnodigingen en kickt de nieuwkomers."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Kies een sanctie om te zien wat het lid nog kan doen."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord-oplichting: herken het en bescherm je leden"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Nep-Nitro, MrBeast-casino, “test mijn spel”, nepsupport en QR-code: de meest voorkomende Discord-oplichting in beeld, en hoe je het herkent."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord-oplichting"
+  },
+  "learn.discord-scams.title": {
+    "message": "De meest voorkomende Discord-oplichting"
+  },
+  "learn.discord-scams.definition": {
+    "message": "De meeste Discord-oplichting wil je account stelen en het dan gebruiken om je vrienden erin te laten lopen. Het komt vaak van het gehackte account van iemand die je kent, met een cadeau, een spoedgeval of een gunst."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "De gratis nep-Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Een bericht biedt je Nitro aan, met een link die je snel moet openen. De pagina bootst die van Discord na en vraagt je in te loggen: je wachtwoord gaat rechtstreeks naar de oplichter."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Een nepcadeau met Nitro. Lees het adres letter voor letter: daar zie je de oplichting."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Een echt cadeau opent in Discord zelf en vraagt je nooit om opnieuw in te loggen."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Casino en crypto, in beeld"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Vier schermafbeeldingen, bijna geen tekst: een beroemdheid zoals MrBeast zou geld weggeven op een casinosite. Om je “winst” op te nemen moet je eerst betalen. Het geld bestaat niet."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "De meest verspreide oplichting van dit moment: afbeeldingen, door een gehackt account in alle kanalen gepost."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Deze oplichting wordt aangepakt door [ScamLens](/docs/features/scam-images), standaard actief op servers met RaidProtect: [260.000 afbeeldingen verwijderd](/blog/scamlens-1-month-recap) in alleen al de eerste maand."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Kun je mijn spel testen?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Een vriend, of een aardige onbekende, vraagt je mening over het spel dat hij maakt. Het bestand bevat een [token grabber](/learn/token-grabber), die je account steelt zonder je wachtwoord nodig te hebben."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Het bestand opent, er gebeurt niets, en je account is al gestolen."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "De nep-Discordsupport en de QR-code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Ze melden een rapportage, een account dat bijna wordt verwijderd of een verplichte verificatie. Je moet een code scannen, een wachtwoord geven of met een “medewerker” praten."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Een naam en een logo bewijzen niets: iedereen kan ze kopiëren."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Een veelvoorkomende variant: “ik heb je account per ongeluk gemeld, neem contact op met deze admin om het te annuleren”. Er is geen melding en geen admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "De reflexen die bijna altijd genoeg zijn"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Controleer het op een andere manier.** Stuurt een vriend je een ongewone link? Bel hem of schrijf hem ergens anders voordat je klikt."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Lees het hele adres van de site**, vooral het einde, vlak voor de eerste “/”."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Wees op je hoede bij haast.** Een echt cadeau en echte support kunnen een uur wachten."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Geef nooit** een wachtwoord, een code uit een sms of een back-upcode."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Heb je al geklikt? Volg de stappen op onze pagina over een [gehackt Discord-account](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Zo bescherm je je server"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filter oplichtingsafbeeldingen** met [ScamLens](/docs/features/scam-images): niets in te stellen."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filter links** met de [Automod](/docs/features/automod#links) van RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Sluit privéberichten** tussen leden met het [DM-slot](/docs/features/dm-lock): veel oplichting loopt daarlangs."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Controleer nieuwkomers** met een [captcha](/docs/features/captcha), om geautomatiseerde accounts tegen te houden."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Waarschuw je leden.** Een aankondiging met twee voorbeelden is beter dan een lang reglement."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Hoe weet je of een Nitro-cadeau echt is?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Een echt cadeau wordt rechtstreeks in Discord getoond en geaccepteerd. Word je naar een pagina gestuurd die om je wachtwoord, een QR-code of een bankkaart vraagt, dan is het oplichting."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Waarom stuurt een vriend me oplichting?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Omdat zijn account is gehackt. De oplichter schrijft al zijn contacten aan, die hem vertrouwen. Waarschuw je vriend op een andere manier dan via Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Ik heb een QR-code op Discord gescand, wat nu?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Wijzig meteen je wachtwoord: dat logt alle apparaten uit, ook dat van de oplichter. Zet daarna tweestapsverificatie aan."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Geeft MrBeast echt cadeaus weg op Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Niet via schermafbeeldingen die een onbekende of een vriend post, en niet op een casinosite. Die afbeeldingen zijn nepmontages."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Gehackt Discord-account: wat nu?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Wat is een token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Oplichtingsafbeeldingen en ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Een bericht of account melden bij Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Gestolen of spammende Discord-webhook: wat nu?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Plaatst een webhook oplichting op je Discord-server? Zo verwijder je hem, vind je waar het lek zit en voorkom je dat het opnieuw gebeurt."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord-webhook: stoppen als hij spamt"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Een webhook is een webadres waarmee je in een Discord-kanaal kunt posten zonder account of bot. Iedereen die dit adres heeft, kan posten. Spamt hij, verwijder hem dan: zijn adres werkt meteen niet meer."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Waar dient een webhook voor?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Hij koppelt een externe dienst aan een kanaal: een nieuwe video, een update, een verkoop in een webshop. De dienst stuurt zijn bericht naar het adres van de webhook, en Discord toont het met de naam en afbeelding die jij kiest."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Dit adres is een wachtwoord.** Discord controleert niet wie het gebruikt. Het staat alleen posten toe: je krijgt er geen toegang mee tot je leden of andere berichten."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Een spammende webhook stoppen"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Open de serverinstellingen**, dan “Integraties” en “Webhooks”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Zoek degene die post.** Vertrouw niet op de naam bij de berichten: die kan bij elke verzending anders zijn. Kijk naar het kanaal."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Verwijder hem.** Zijn naam of kanaal wijzigen helpt niet, het adres blijft geldig."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Verwijder de berichten** en waarschuw je leden om niet te klikken."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Is de webhook verwijderd, dan is het gestolen adres nutteloos."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Verbannen werkt niet**, want er zit geen account achter. De AutoMod van Discord helpt ook niet: die controleert noch bots, noch webhooks."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Waar komt het lek vandaan?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Het adres is gedeeld**: een schermafbeelding, een bericht, een project op GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**De gekoppelde dienst is gehackt**, of zijn configuratie was zichtbaar."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Een account van het team is gehackt** en heeft de webhook zelf gemaakt. Dat is het ergste geval: kijk [wat het nog meer heeft gewijzigd](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Om te weten wie de webhook heeft gemaakt, kijk je in de serverlogs: die van jou in Discord, of die van [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Voorkomen dat het opnieuw gebeurt"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Geef de machtiging “Webhooks beheren”** alleen aan beheerders: ze maakt het mogelijk de adressen te zien en nieuwe te maken. Het is een van de [riskante machtigingen](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Maak één webhook per dienst**, met een duidelijke naam. Bij een lek verwijder je er maar één."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Verwijder de webhooks die je niet meer gebruikt.** De [audit](/docs/features/audit) van RaidProtect meldt oude webhooks."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Publiceer nooit het adres van een webhook**, ook niet in een privékanaal."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Kun je weten wie een webhook gebruikt?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Nee. Discord toont niet wie het bericht verstuurt. De serverlogs laten alleen zien wie de webhook heeft gemaakt, gewijzigd of verwijderd."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Kan een gestolen webhook mijn server hacken?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Nee, hij kan alleen in zijn kanaal posten. Het gevaar komt van de oplichtingslinks die hij plaatst, omdat je leden denken dat het een officiële aankondiging is."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Kan een webhook @everyone vermelden?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Ja, en dat maakt een gestolen webhook zo vervelend. Verwijder hem eerst, voordat je de berichten opruimt."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Hoe wijzig je het adres van een webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Maak een nieuwe, zet het nieuwe adres in de gekoppelde dienst en verwijder dan de oude."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "De riskante Discord-machtigingen"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Gehackt Discord-account: wat nu?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Wat is Discord-spam?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Je Discord-server beveiligen"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Gehackt Discord-account: wat doe je om het terug te krijgen?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Is je Discord-account gehackt of stuurt het zelf berichten? Zo krijg je het terug, ook als het e-mailadres is gewijzigd, en bescherm je je servers."
+  },
+  "learn.hacked-account.term": {
+    "message": "Gehackt Discord-account"
+  },
+  "learn.hacked-account.title": {
+    "message": "Gehackt Discord-account: wat nu?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Heb je nog toegang tot je account, wijzig dan je wachtwoord vanaf een veilig apparaat: dat logt ook de hacker uit. Is je e-mailadres gewijzigd, open dan het bericht van Discord op je oude adres: de link erin maakt de wijziging 48 uur lang ongedaan."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Hoe weet je dat je account is gehackt?"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Meestal merken anderen het eerder dan jij. De tekenen die niet liegen:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Berichten die je niet hebt geschreven**, vaak casino- of cryptoafbeeldingen die in een paar seconden overal worden gepost."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Een e-mail van Discord** over een wijziging van je adres of wachtwoord die je niet hebt gevraagd."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Een onbekend apparaat** in de lijst van je aanmeldingen."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Servers die je niet kent**, of een ban die je niet begrijpt."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Je hebt nog toegang tot je account"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Doe het in deze volgorde, bij voorkeur vanaf een ander apparaat dan het apparaat dat je gebruikte: draait daar nog kwaadaardige software, dan steelt die ook je nieuwe toegangsgegevens."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Wijzig je wachtwoord.** Alle lopende sessies worden beëindigd, ook die van de hacker, en de gestolen [token](/learn/token-grabber) werkt niet meer."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Controleer je apparaten.** In je Discord-instellingen staat op de pagina “Apparaten” wie er bij je account is aangemeld. Log alles uit wat je niet herkent."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Zet tweestapsverificatie aan**, en bewaar je back-upcodes ergens anders dan op Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Verwijder onbekende apps**, op de pagina “Geautoriseerde apps” in je instellingen."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Wijzig ook het wachtwoord van je mailbox**, vooral als het hetzelfde was."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Maak de getroffen computer schoon**: verwijder het verdachte bestand en voer een antiviruscontrole uit."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "De pagina “Apparaten” toont wie er is aangemeld bij je account. Een onbekend apparaat is de hacker."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "De hacker heeft je e-mailadres of wachtwoord gewijzigd"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Zoek in je **oude mailbox** naar het bericht dat Discord bij elke adreswijziging stuurt, ook in de spam. Het bevat een link die de wijziging ongedaan maakt en je account teruggeeft."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Deze link werkt maar 48 uur**, en Discord kan je er geen nieuwe sturen. Is hij verlopen, doe dan een aanvraag op [dis.gd/hackedaccount](https://dis.gd/hackedaccount), de pagina van Discord voor gehackte accounts."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord antwoordt je nooit via een privébericht in de app. Iemand die aanbiedt je account “terug te halen”, tegen geld of een code, is een andere oplichter."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Een lid van je server is gehackt"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Het is niet de schuld van de persoon, maar zijn account is gevaarlijk zolang hij het niet heeft teruggepakt. Het doel: de schade stoppen zonder hem te straffen."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Sluit de toegang af met een [jail](/docs/features/moderation#jail).** Het account ziet je kanalen niet meer en kan er niets meer posten. De persoon blijft op de server en krijgt zijn toegang terug met `/unjail`, zodra hij zijn account terug heeft. Je moet de [Jail-rol](/docs/features/sanctions#jail) hebben ingesteld. **Heeft hij al overal gespamd?** Kies dan liever een [softban](/docs/features/moderation#softban): zijn recente berichten verdwijnen en de persoon komt terug met een uitnodiging."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Hoort hij bij het team, haal dan eerst zijn rollen weg.** Een account met machtigingen kan in een paar seconden [de server nuken](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Zoek wat hij heeft gewijzigd** in de [logs](/docs/features/logs): kanalen, rollen, toegevoegde bots en [webhooks](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Waarschuw de persoon** op een andere manier dan via Discord, en stuur hem deze pagina."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens herkent een oplichtingsafbeelding, verwijdert haar en straft het gehackte account voordat je leden klikken."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect neemt dit grotendeels over: [ScamLens](/docs/features/scam-images) verwijdert oplichtingsafbeeldingen, de [antispam](/docs/features/anti-spam) stopt berichten die in een stroom worden gepost, en met de [back-up](/docs/features/backup#undo-member) maak je alles ongedaan wat een gehackt lid heeft gewijzigd."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Voorkomen dat het opnieuw gebeurt"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Open geen bestanden die je via privébericht ontvangt**, ook niet van een vriend: misschien is zijn account gehackt."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Scan geen QR-codes** die iemand je stuurt: die van Discord dient om een apparaat aan je account te koppelen."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Gebruik een ander wachtwoord** voor Discord en voor je mailbox."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Leer de [meest voorkomende oplichting](/learn/discord-scams) herkennen.**"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Hoe kon mijn account gehackt worden ondanks tweestapsverificatie?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Tweestapsverificatie beschermt het inloggen. Kwaadaardige software steelt de token van een account dat al is aangemeld, en een gescande QR-code bevestigt de aanmelding in jouw plaats. In beide gevallen wordt de hacker niet om een code gevraagd."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Waarom stuurt mijn Discord-account zelf berichten?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Omdat iemand anders het gebruikt, meestal met een script dat oplichting in al je servers plaatst. Wijzig meteen je wachtwoord: dat sluit zijn toegang af."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Hoelang heb ik om een wijziging van mijn e-mailadres ongedaan te maken?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 uur. De link staat in het bericht dat Discord op het moment van de wijziging naar je oude adres stuurt."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Moet je een lid met een gehackt account bannen?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Nee, een jail is beter: het account kan niets meer posten, en je geeft de persoon zijn toegang terug zodra hij het heeft teruggepakt. Heeft hij al in meerdere kanalen gespamd, dan wist een softban ook zijn recente berichten en kan hij terugkomen."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "De meest voorkomende Discord-oplichting"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Wat is een token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Je Discord-server beveiligen"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord-sancties uitgelegd"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Een geautomatiseerd account schrijft in het valkanaal: het wordt meteen gestraft."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Een nepgesprek herken je in één oogopslag: dezelfde bot heeft alles geschreven."
+  },
+  "learn.hub.search": {
+    "message": "Zoek een artikel"
+  },
+  "learn.hub.search.none": {
+    "message": "Geen enkel artikel komt overeen."
+  },
+  "learn.hub.search.site": {
+    "message": "“{query}” zoeken op de hele site"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Dezelfde rol Moderator, met Beheerder en daarna met alleen wat hij nodig heeft."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Je Discord-server beveiligen: de checklist in 10 punten"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Machtigingen, verificatieniveau, bots, captcha, logs, back-up: 10 instellingen om je Discord-server te beveiligen, om een voor een af te vinken."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Je Discord-server beveiligen"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Je Discord-server beveiligen in 10 punten"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Begin bij het beveiligen van een Discord-server met de accounts van het team: tweestapsverificatie en de machtiging Beheerder voor zo weinig mogelijk mensen. Stel daarna de toegang tot de server in en zorg dat je kunt herstellen als er iets misgaat."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "De checklist"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Vink af terwijl je bezig bent: je voortgang blijft op dit apparaat bewaard."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "De eerste drie punten beschermen tegen de ergste schade. Heb je maar tien minuten, begin dan daarmee."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Tweestapsverificatie aanzetten op je account"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Jouw account is de eigenaar van de server. Wordt het [gehackt](/learn/hacked-account), dan beschermt de rest niets meer."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Het eisen van het hele team"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "De servereigenaar kan tweestapsverificatie verplicht stellen voor iedereen die modereert."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Beheerder beperken tot heel weinig mensen"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Twee of drie accounts zijn genoeg. De anderen krijgen [alleen wat ze nodig hebben](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Gevoelige machtigingen van @everyone halen"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Iedereen vermelden, berichten beheren, webhooks maken: [de lijst met riskante machtigingen](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "De bots opruimen"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Verwijder de bots die je niet meer gebruikt, en haal Beheerder weg bij bots die het niet nodig hebben."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Een verificatieniveau Gemiddeld of hoger kiezen"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Het weert accounts die een paar minuten geleden zijn gemaakt, zonder de anderen te hinderen."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Nieuwe leden controleren"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Een [captcha](/learn/captcha-discord) stopt geautomatiseerde accounts voordat ze je kanalen zien."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Spam en oplichting filteren"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "De [antispam](/docs/features/anti-spam) en [ScamLens](/docs/features/scam-images) werken ook als niemand online is."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Logs aanzetten"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Zonder [logs](/docs/features/logs) is het onmogelijk te weten wie een kanaal heeft verwijderd of een rol heeft gewijzigd."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Een back-up bewaren"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Met een [back-up](/docs/features/backup) maak je een verwijderd kanaal of een verwijderde rol in een paar klikken opnieuw aan."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Welk verificatieniveau kies je?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Deze Discord-instelling bepaalt wie kan schrijven zodra hij binnenkomt. Je vindt haar in de serverinstellingen, bij de andere beveiligingsinstellingen."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Niveau"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Wat je nodig hebt om te schrijven"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Geen"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Niets"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Laag"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Een geverifieerd e-mailadres"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Gemiddeld"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Daarnaast een account dat langer dan 5 minuten bestaat"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Hoog"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Daarnaast langer dan 10 minuten lid van de server zijn"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Hoogst"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Een geverifieerd telefoonnummer"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Gemiddeld past bij de meeste servers.** Ga tijdens een [raid](/learn/discord-raid) naar Hoog. Het niveau Hoogst weert ook echte leden, die hun nummer niet willen geven."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Je server controleren met één commando"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "De [beveiligingsaudit](/docs/features/audit) van RaidProtect controleert een groot deel van deze lijst in jouw plaats. Typ `/audit`: je krijgt een score op 100, de lijst met zwakke plekken en een knop om de meeste te herstellen."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "De audit loopt je server door en stelt voor de meeste zwakke plekken met één klik te herstellen."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Wat doe je bij een aanval?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Tientallen accounts komen tegelijk binnen:** dat is een [raid](/learn/discord-raid). Sluit de uitnodigingen, de antiraidmodus van RaidProtect doet dat vanzelf."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanalen verdwijnen:** dat is een [nuke](/learn/discord-nuke). Haal meteen de rollen van het verantwoordelijke account weg en [herstel dan je server](/learn/discord-nuke#recover): dat kan zelfs als je RaidProtect pas na de aanval toevoegt."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Een lid post overal oplichting:** zijn account is [gehackt](/learn/hacked-account). Een jail stopt het zonder hem te straffen, en een softban wist ook zijn recente berichten."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Waar begin je met het beveiligen van een Discord-server?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Bij de accounts van het team. Zet tweestapsverificatie aan en haal dan de machtiging Beheerder weg bij iedereen die haar kan missen. De meeste vernietigde servers zijn geraakt via een account met te veel rechten."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Moet een kleine server ook beveiligd worden?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Ja, maar minder. Gehackte accounts posten hun oplichting overal, ongeacht de grootte van de server. De eerste vijf punten van de checklist zijn genoeg voor een server met vrienden."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Heb je een bot nodig om je Discord-server te beveiligen?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Machtigingen, tweestapsverificatie en verificatieniveau stel je in Discord in. Een bot voegt toe wat Discord niet doet: captcha, detectie van oplichtingsafbeeldingen, gedetailleerde logs en back-up."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Hoe vaak moet je deze instellingen nalopen?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Bij elke wijziging in het team of als je een bot toevoegt, en anders om de twee of drie maanden. Een vergeten rol is een van de meest voorkomende zwakke plekken."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "De riskante Discord-machtigingen"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Het principe van de minste rechten"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "De beveiligingsaudit"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Gehackt Discord-account: wat nu?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Een officiële bot toont een badge. Een selfbot lijkt op elk ander lid, tot hij begint te spammen."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Zonder de machtiging is het antwoord van een externe app alleen zichtbaar voor degene die haar gebruikt."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Een account stuurt steeds hetzelfde bericht. De antispam verwijdert alles en straft de afzender."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Het klassieke scenario: een bestand om te testen, en je account is niet meer van jou."
+  },
+  "learn.toc.title": {
+    "message": "Op deze pagina",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "aankondigingen"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "algemeen"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "hulp"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-vernietigd"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Beheerder"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Rollen beheren"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Kanalen beheren"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Webhooks beheren"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Leden verbannen"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Serverlogs"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "heeft #{channel} verwijderd"
+  },
+  "learn.visual.token.1": {
+    "message": "Je opent het bestand. Er lijkt niets te gebeuren."
+  },
+  "learn.visual.token.2": {
+    "message": "Het kopieert je token, die op je computer is opgeslagen."
+  },
+  "learn.visual.token.3": {
+    "message": "De aanvaller gebruikt je account, zonder wachtwoord."
+  },
+  "learn.visual.token.msg": {
+    "message": "hey! ik ben klaar met mijn spel, wil je het testen en zeggen wat je ervan vindt? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Join deze server, gratis Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Badge “APP” naast de naam"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Toegevoegd door een beheerder van de server"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Machtigingen die jij kiest"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Externe apps gebruiken"
+  },
+  "learn.visual.apps.role": {
+    "message": "Rol @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Join deze server, gratis Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Het hele kanaal ziet het bericht."
+  },
+  "learn.visual.apps.private": {
+    "message": "Alleen wie het commando heeft uitgevoerd ziet het bericht."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Aankondigingen"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "De nieuwe video staat online!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Gratis Nitro voor de eerste 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook van het kanaal #aankondigingen"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Verwijderd: zijn adres werkt niet meer, voor niemand."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Verwijderen"
+  },
+  "learn.visual.fake.1": {
+    "message": "hoi allemaal"
+  },
+  "learn.visual.fake.2": {
+    "message": "iemand zin om vanavond te gamen?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha zo waar"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Sfeerbot"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 berichten, 1 afzender, en het is een bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "In een bericht"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Het lid typt een code over of klikt op een knop."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Op een externe site"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Een knop opent een pagina in zijn browser."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "In een Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "De opdracht opent in Discord, als een spel."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "De site ziet zijn IP-adres"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Zijn IP-adres blijft verborgen"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Blijft op de server"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Leest de kanalen"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Schrijft in de kanalen"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Houdt zijn recente berichten"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Kan terugkomen met een uitnodiging"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Waarschuwing"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Er verandert niets voor hem, maar het blijft in zijn geschiedenis staan."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Time-out"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Maximaal 28 dagen. Hij kan ook niet meer reageren of praten in spraakkanalen."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Een rol neemt hem het recht om te schrijven af, zo lang als jij wilt."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Hij ziet nog maar één informatiekanaal. Handig bij een gehackt account: daarna krijgt hij zijn toegang terug."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Kick"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Hij gaat weg, maar zijn berichten blijven."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Hij gaat weg en zijn recente berichten verdwijnen. Beter als een gehackt account al overal heeft gespamd."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Ban"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Hij komt niet terug zolang de ban blijft. Hier zijn ook zijn recente berichten verwijderd."
+  },
+  "learn.visual.role.admin": {
+    "message": "Beheerder"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Time-out geven aan leden"
+  },
+  "learn.visual.role.messages": {
+    "message": "Berichten beheren"
+  },
+  "learn.visual.role.kick": {
+    "message": "Leden kicken"
+  },
+  "learn.visual.role.title": {
+    "message": "Rol Moderator"
+  },
+  "learn.visual.role.before": {
+    "message": "Gehackt account: het kan alle kanalen en alle rollen verwijderen."
+  },
+  "learn.visual.role.after": {
+    "message": "Gehackt account: de kanalen en rollen zijn buiten zijn bereik."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Alles doen, overal, ook in kanalen die voor hem gesloten zijn. Geen enkele kanaalinstelling houdt hem tegen."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Een handlanger de rollen onder de zijne geven, of ze bij je team weghalen."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Kanalen en hun berichten verwijderen, en dan nieuwe maken om te spammen."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Een webhook maken en van buitenaf posten, zelfs nadat hij zijn rol kwijt is."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Alle leden onder zijn rol bannen, met hun recente berichten."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "@everyone vermelden"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Een oplichtingslink sturen met een melding naar de hele server."
+  },
+  "learn.visual.perm.title": {
+    "message": "Een gehackt account kan:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Apparaten"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Frankrijk · dit apparaat"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Onbekende stad · 4 minuten geleden"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Alle apparaten uitloggen"
+  },
+  "learn.visual.devices.done": {
+    "message": "De onbekende is uitgelogd. Wijzig nu je wachtwoord."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Cadeautje! 1 jaar Nitro gratis, nog 10 minuten geldig 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Het adres bootst Discord na, met een “l” in plaats van een “i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "De aftelklok zet je aan om te klikken zonder na te denken."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Een vriend die nooit zo schrijft: zijn account is waarschijnlijk gehackt."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Alles zit in de afbeeldingen, om tekstfilters te ontlopen."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Een beroemdheid “geeft” geld weg op een casino- of cryptosite."
+  },
+  "learn.visual.scam.game": {
+    "message": "hey, kun je mijn spel testen? ik heb feedback nodig voor de release"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Een programma om te starten, verstuurd via privébericht."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Geen Steam- of itch.io-pagina, alleen een bestand of een onbekende site."
+  },
+  "learn.visual.scam.support": {
+    "message": "Je account is gemeld en wordt over 24 uur verwijderd. Scan deze code om je identiteit te bewijzen."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Het team van Discord vraagt je nooit om je wachtwoord, niet per e-mail en niet via privébericht."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Deze QR-code koppelt de oplichter aan je account."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Iedereen kan zichzelf “Discord Support” noemen."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} van de {total} punten"
+  },
+  "learn.visual.report.msg": {
+    "message": "ik weet waar je woont, ik ga je adres publiceren"
+  },
+  "learn.visual.report.title": {
+    "message": "Bericht melden"
+  },
+  "learn.visual.report.text": {
+    "message": "Kies de overtreding, vul die aan en verstuur."
+  },
+  "learn.visual.report.reply": {
+    "message": "Antwoorden"
+  },
+  "learn.visual.report.copy": {
+    "message": "Berichtlink kopiëren"
+  },
+  "inviteCard.cta": {
+    "message": "Bot toevoegen"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Taal van de bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Huidige taal: **De taal van Discord volgen**. Die geldt voor de antwoorden aan jou op alle servers en op het dashboard."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Kies de taal van de bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "De taal van Discord volgen"
   }
 }

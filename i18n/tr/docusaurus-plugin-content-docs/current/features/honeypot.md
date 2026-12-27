@@ -15,7 +15,7 @@ Ele geçirilmiş bir [hesap](/learn/token-grabber) ya da bir spam botu çoğu za
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Ne işe yarar:** bağlantı ya da metin spam'i yapan ele geçirilmiş hesapları ve botları yakalar.
+- <BotIcon name="HoneyPotWhite" />**Ne işe yarar:** bağlantı ya da metin spam'i yapan [ele geçirilmiş hesapları](/learn/hacked-account) ve botları yakalar.
 - <BotIcon name="Sanctions" />**Varsayılan:** etkinleştirildiğinde anında softban uygular.
 - <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Koruma', 'HoneyPot']} />
 

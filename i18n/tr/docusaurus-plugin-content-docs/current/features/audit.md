@@ -47,7 +47,7 @@ Rapor, her biri kendi puanına sahip üç kategoriye ayrılır: **Sunucu yapıla
 |---|---|---|
 | **Sunucu yapılandırması** | Doğrulama düzeyi, müstehcen içerik filtresi, moderasyon için iki aşamalı doğrulama (2FA), varsayılan bildirimler, baskın uyarıları | DM Lock (herkese açık sunucu), bot sayısı |
 | **Roller** | `@everyone` izinleri, kendiliğinden alınabilen roller, davetlerle verilen roller, yönetici rolleri | Yönetici botlar |
-| **Kanallar** | `@everyone` için kanal izinleri, gereksiz kanal izinleri | Ekip rollerinin ifade izinleri, eski webhook'lar |
+| **Kanallar** | `@everyone` için kanal izinleri, gereksiz kanal izinleri | Ekip rollerinin ifade izinleri, eski [webhook'lar](/learn/discord-webhook) |
 
 Bu denetimler hakkında bazı açıklamalar:
 
@@ -108,7 +108,7 @@ RaidProtect'in `/audit` komutunu çalıştırın. Sunucu yapılandırmasını, r
 
 ### Discord sunucusu nasıl güvenli hale getirilir?
 
-Denetimin kontrol ettiği noktalarla başlayın: “**Orta**” veya daha yüksek bir doğrulama düzeyi, tüm üyeler için etkin müstehcen içerik filtresi, moderasyon için zorunlu iki aşamalı doğrulama ve `@everyone` üzerinde hassas izin olmaması. Ardından yönetici rollerinizi [Authentication Manager](./authentication-manager.mdx) ile koruyun.
+Denetimin kısmen kontrol ettiği [temel ayarlarla](/learn/secure-discord-server) başlayın: “**Orta**” veya daha yüksek bir doğrulama düzeyi, tüm üyeler için etkin müstehcen içerik filtresi, moderasyon için zorunlu iki aşamalı doğrulama ve `@everyone` üzerinde hassas izin olmaması. Ardından yönetici rollerinizi [Authentication Manager](./authentication-manager.mdx) ile koruyun.
 
 ### Discord'da `@everyone` rolünden hangi izinler kaldırılmalı?
 

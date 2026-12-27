@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**За какво служи:** маха измамните изображения (крипто, фалшиви giveaway, фалшиви промоции на казина), преди някой член да се хване.
+- <BotIcon name="ScamLens" />**За какво служи:** маха [измамните изображения](/learn/discord-scams) (крипто, фалшиви giveaway, фалшиви промоции на казина), преди някой член да се хване.
 - <BotIcon name="Time" />**По подразбиране:** включен е веднага щом RaidProtect влезе в сървъра ти, без нищо да настройваш.
 - <BotIcon name="Settings" />**Къде се настройва:** <SettingsPath to={['Защита', 'Automod', 'Изображения']} />
 

@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Нюк в Discord это разрушение сервера изнутри через злоупотребление правами: удалённые каналы, массовые баны. Определение, отличие от рейда и профилактика.",
+    "message": "Нюк в Discord разрушает сервер изнутри: каналы удалены, массовые баны. Как его избежать и как вернуть сервер после атаки.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Турнир начнётся в ~~20:00~~ **__21:00__**, приходите!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ещё нет на вашем сервере?"
+  },
+  "inviteCard.text": {
+    "message": "Бесплатно, и уже более 400 000 серверов."
+  },
+  "notFound.snake.label": {
+    "message": "Мини-игра: антиспам-змейка"
+  },
+  "notFound.snake.score": {
+    "message": "Спама съедено: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Страницы здесь нет, зато спама ещё хватает."
+  },
+  "notFound.snake.again": {
+    "message": "Ещё раз"
+  },
+  "notFound.snake.play": {
+    "message": "Играть"
+  },
+  "notFound.snake.keys": {
+    "message": "Поворачивайте стрелками на клавиатуре"
+  },
+  "notFound.snake.swipe": {
+    "message": "Проведите пальцем, чтобы повернуть"
+  },
+  "notFound.snake.best": {
+    "message": "Рекорд: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Звук игры"
+  },
+  "learn.group.urgent": {
+    "message": "У вас проблема"
+  },
+  "learn.group.urgent.text": {
+    "message": "Взломанный аккаунт, рейд, спам: что делать прямо сейчас и как не допустить повтора."
+  },
+  "learn.group.protect": {
+    "message": "Защитите свой сервер"
+  },
+  "learn.group.protect.text": {
+    "message": "Настройки, которые лучше сделать заранее, пока они не понадобились."
+  },
+  "learn.group.spot": {
+    "message": "Распознавайте ловушки"
+  },
+  "learn.group.spot.text": {
+    "message": "Мошенничество, кража аккаунтов и распространённые заблуждения: как они выглядят."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Взломанный аккаунт Discord"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Аккаунт сам пишет сообщения, сменилась почта: как вернуть контроль и что делать, если взломали участника вашего сервера."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Вебхук Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Адрес, по которому можно писать в канал без аккаунта. Почему он утекает и как остановить спам."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Как защитить сервер Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Права, боты, проверка, логи: десять настроек, которые стоит отметить одну за другой, от самой важной до самой удобной."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Права в Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Администратор, Управлять ролями, Управлять вебхуками: что на самом деле разрешает каждое право и кому его давать."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Мошенничество в Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Фальшивый Nitro, казино, «протестируй мою игру», фальшивая поддержка: как они выглядят и по каким деталям их выдать."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Три способа проверить участника. Только один из них передаёт его IP-адрес сайту."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Взломан аккаунт из команды: все каналы исчезают меньше чем за минуту."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Это происходит почти мгновенно, а кнопки отмены в Discord нет: без [резервной копии](#recover) каналы, роли и права придётся восстанавливать вручную."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Как вернуть сервер после нюка"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Уничтоженный сервер не обязательно потерян. [Резервная копия RaidProtect](/docs/features/backup) умеет откатывать изменения: она заново создаёт удалённые каналы и роли вместе с правами и убирает то, что добавил злоумышленник."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Три удалённых канала, один клик, и они возвращаются со своими правами."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Не было RaidProtect во время атаки? Добавьте его сейчас.** Discord хранит запись о каждом изменении вместе с автором. RaidProtect читает её и возвращает сервер таким, каким он был до последних 2 дней, а с [Premium](/premium) до последних 30."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Сначала остановите злоумышленника.** Снимите с него роли или забаньте его и исключите добавленных им ботов, иначе он сможет повторить атаку прямо во время восстановления."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Откройте `/backup`**, затем «Автоматическая копия». По умолчанию восстанавливать может только владелец сервера."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Отфильтруйте по участнику:** всё, что изменил этот аккаунт, уже отмечено, а остальной сервер не затрагивается."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Проверьте предварительный просмотр** и подтвердите. До этого ничего не меняется."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Что не возвращается:** сообщения из удалённых каналов и забаненные участники, которых нужно разбанить и пригласить заново."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Не тяните:** чем старше атака, тем меньше можно откатить. А если сейчас всё хорошо, один раз откройте `/backup`: автоматическая резервная копия начнёт создаваться, и она останется, даже если злоумышленник исключит RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Да, в значительной мере. Командой /backup RaidProtect заново создаёт каналы, роли и их права, даже если вы добавили его уже после атаки: он откатывает на 2 дня, а с Premium на 30. Удалённые сообщения при этом потеряны, а забаненных участников придётся разбанить."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Права в Discord: какие из них опасны?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Администратор, Управлять ролями, Управлять вебхуками: что разрешает каждое право Discord, какие из них рискованны и кому их выдавать."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Права в Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Опасные права в Discord"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Право опасно, если одного взломанного аккаунта достаточно, чтобы уничтожить сервер или обмануть всех участников. Самые чувствительные: Администратор, Управлять сервером, Управлять ролями, Управлять каналами и Управлять вебхуками."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Что может сделать взломанный аккаунт"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Прежде чем выдать право, задайте себе вопрос: что будет, если этот аккаунт завтра [взломают](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Выберите право, чтобы увидеть, что оно даёт не тому человеку."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Права от самых рискованных до самых обычных"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Право"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Что оно разрешает"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Кому его давать"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Администратор"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Всё без исключений, в том числе в приватных каналах"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Владельцу и одному-двум людям"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Управлять сервером"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Менять настройки сервера и добавлять ботов"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Администраторам"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Управлять ролями"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Создавать, изменять и выдавать роли, расположенные ниже своей"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Администраторам"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Управлять каналами"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Создавать, изменять и удалять каналы"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Администраторам"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Управлять вебхуками"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Создавать [вебхуки](/learn/discord-webhook), которые пишут снаружи"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Администраторам"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Банить и выгонять участников"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Убирать участников с сервера"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Доверенным модераторам"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Упоминать @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Отправлять уведомление всему серверу"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Команде, которая делает объявления"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Управлять сообщениями"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Удалять чужие сообщения"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Модераторам"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Отправлять участников подумать о своём поведении"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Запрещать участнику писать, не больше 28 дней"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Всем модераторам"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Почему Администратор стоит особняком"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Это право включает все остальные и **игнорирует настройки каналов**. Роль с правом «Администратор» видит ваши приватные каналы, даже если вы закрыли ей доступ."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Его же многие боты просят просто для удобства. Большинству оно не нужно: попробуйте его снять и оставьте только то, что указано в документации бота."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Для команды [Authentication Manager](/docs/features/authentication-manager) от RaidProtect избавляет от необходимости держать эту роль постоянно: каждый подтверждает личность, когда это нужно, а по окончании сессии роль снимается."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Иерархия ролей"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Порядок ролей в настройках сервера определяет, кто на кого может влиять. Модератор или бот может наказать только тех участников, чья высшая роль находится **ниже его собственной**. Выдать роль, которая стоит выше, он тоже не может."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Поставьте RaidProtect в начало списка**, иначе он не сможет наказывать часть участников."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Декоративные роли поставьте внизу** и не давайте им никаких прав."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Если две роли противоречат друг другу в канале, побеждает разрешение.** Чтобы закрыть участнику доступ, снимите с него роль, которая его разрешает."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Наведите порядок в правах"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Начните с @everyone.** Эти права есть у всех участников: ни одно из них не должно служить для управления или модерации."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Откройте каждую роль команды** и уберите всё, чем не пользуются каждую неделю."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Проверьте роли ботов**, особенно те, у которых есть Администратор."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Проверьте результат** с помощью [аудита](/docs/features/audit) RaidProtect: он показывает рискованные права по каналам."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Какое право в Discord самое опасное?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Администратор. Оно даёт все остальные права и игнорирует ограничения каналов. Одного взломанного аккаунта с этим правом хватит, чтобы уничтожить сервер."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Нужно ли давать боту право «Администратор»?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Почти никогда. Скомпрометированный бот может всё удалить. Давайте ему только те права, которые нужны для используемых вами функций."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Почему модератор не может наказать участника?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Потому что высшая роль участника на одном уровне с ролью модератора или выше. Поднимите роль модератора выше в списке ролей."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Какие права оставить @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Читать и писать в публичных каналах, ставить реакции, говорить в голосовых. Ничего, что служит для управления, модерации или упоминания всего сервера."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Принцип минимальных привилегий"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Как защитить сервер Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Украденный вебхук Discord"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Что такое нюк в Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Волна аккаунтов приходит за несколько секунд. Антирейд-режим закрывает приглашения и исключает новичков."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Выберите санкцию, чтобы увидеть, что участник всё ещё может делать."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Мошенничество в Discord: как распознать и защититься"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Фальшивый Nitro, казино MrBeast, «протестируй мою игру», фальшивая поддержка и QR-код: самые частые мошенничества в Discord в картинках и как их заметить."
+  },
+  "learn.discord-scams.term": {
+    "message": "Мошенничество в Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Самые частые мошенничества в Discord"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Большинство мошенничеств в Discord нацелены на кражу вашего аккаунта, после чего его используют, чтобы обмануть ваших друзей. Они часто приходят со взломанного аккаунта знакомого человека: с подарком, срочным делом или просьбой об услуге."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Фальшивый бесплатный Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "В сообщении вам предлагают Nitro и просят быстро открыть ссылку. Страница копирует Discord и просит войти: ваш пароль уходит прямо мошеннику."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Фальшивый подарок Nitro. Прочитайте адрес по буквам: обман виден именно там."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Настоящий подарок открывается внутри Discord и никогда не просит войти заново."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Казино и криптовалюта в картинках"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Четыре скриншота и почти никакого текста: знаменитость вроде MrBeast якобы раздаёт деньги на сайте казино. Чтобы вывести «выигрыш», сначала нужно заплатить. Этих денег не существует."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Самое распространённое сейчас мошенничество: картинки, которые взломанный аккаунт рассылает во все каналы."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Именно против него работает [ScamLens](/docs/features/scam-images), по умолчанию включённый на серверах с RaidProtect: [260 000 удалённых изображений](/blog/scamlens-1-month-recap) только за первый месяц."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "«Можешь протестировать мою игру?»"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Друг или приветливый незнакомец просит оценить игру, которую он делает. В файле спрятан [токен-граббер](/learn/token-grabber), который крадёт аккаунт, даже не зная вашего пароля."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Файл открывается, ничего не происходит, а аккаунт уже украден."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Фальшивая поддержка Discord и QR-код"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Вам сообщают о жалобе, скором удалении аккаунта или обязательной проверке. Нужно отсканировать код, назвать пароль или написать «агенту»."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Имя и логотип ничего не доказывают: их может скопировать кто угодно."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Очень частый вариант: «я по ошибке пожаловался на твой аккаунт, напиши этому админу, чтобы отменить». Ни жалобы, ни админа не существует."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Привычки, которых почти всегда достаточно"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Проверьте другим способом.** Друг прислал необычную ссылку? Позвоните ему или напишите в другом месте, прежде чем нажимать."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Читайте адрес сайта целиком**, особенно конец, до первого «/»."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Не поддавайтесь спешке.** Настоящий подарок и настоящая поддержка подождут час."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Никогда не называйте** пароль, код из SMS или резервный код."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Уже нажали на ссылку? Выполните шаги с нашей страницы [взломанный аккаунт Discord](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Как защитить ваш сервер"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Фильтруйте мошеннические изображения** с помощью [ScamLens](/docs/features/scam-images): настраивать ничего не нужно."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Фильтруйте ссылки** с помощью [Автомодерации](/docs/features/automod#links) RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Закройте личные сообщения** между участниками с помощью [Закрытия ЛС](/docs/features/dm-lock): многие мошенничества идут именно оттуда."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Проверяйте новичков** [капчей](/docs/features/captcha), чтобы остановить автоматические аккаунты."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Предупредите участников.** Объявление с двумя примерами полезнее длинных правил."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Как понять, что подарок Nitro настоящий?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Настоящий подарок показывается и принимается прямо в Discord. Если вас отправляют на страницу, которая просит пароль, QR-код или банковскую карту, это мошенничество."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Почему друг присылает мне мошенничество?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Потому что его аккаунт взломан. Мошенник пишет всем его контактам, которые ему доверяют. Предупредите друга не через Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Я отсканировал QR-код в Discord, что делать?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Сразу смените пароль: это завершит сеансы на всех устройствах, включая устройство мошенника. Затем включите двухфакторную аутентификацию."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast правда раздаёт подарки в Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Не через скриншоты от незнакомца или друга и не на сайте казино. Эти картинки сфабрикованы."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Взломанный аккаунт Discord: что делать?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Что такое токен-граббер?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Мошеннические изображения и ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Пожаловаться на сообщение или аккаунт в Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Украденный или спамящий вебхук Discord: что делать?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Вебхук рассылает мошенничество на вашем сервере Discord? Как его удалить, найти источник утечки и не допустить повторения."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Вебхук Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Вебхук Discord: как остановить спам"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Вебхук это веб-адрес, который позволяет публиковать сообщения в канале Discord без аккаунта и бота. Писать может любой, у кого есть этот адрес. Если вебхук спамит, удалите его: адрес сразу перестанет работать."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Для чего нужен вебхук?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Он связывает внешний сервис с каналом: новое видео, обновление, продажа в магазине. Сервис отправляет сообщение на адрес вебхука, а Discord показывает его с выбранным вами именем и картинкой."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Этот адрес работает как пароль.** Discord не проверяет, кто им пользуется. Зато он позволяет только публиковать: доступа к участникам и другим сообщениям он не даёт."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Остановите спамящий вебхук"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Откройте настройки сервера**, затем «Интеграции» и «Вебхуки»."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Найдите тот, что пишет.** Не доверяйте имени на сообщениях: его можно менять при каждой отправке. Ориентируйтесь на канал."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Удалите его.** Менять имя или канал бесполезно: адрес останется рабочим."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Удалите сообщения** и попросите участников не нажимать на ссылки."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "После удаления вебхука украденный адрес больше ни на что не годится."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Бан здесь не поможет**, ведь за вебхуком нет аккаунта. АвтоМод Discord тоже не помогает: он не проверяет ни ботов, ни вебхуки."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Откуда утечка?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Адрес выложили в открытый доступ:** скриншот, сообщение, проект на GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Взломан связанный сервис**, или его настройки были видны."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Взломан аккаунт из команды**, и вебхук создал он сам. Это самый серьёзный случай: проверьте, [что он ещё изменил](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Чтобы узнать, кто создал вебхук, загляните в логи сервера: свои в Discord или логи [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Как не допустить повтора"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Оставьте право «Управлять вебхуками»** только администраторам: оно позволяет видеть адреса и создавать их. Это одно из [рискованных прав](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Создавайте по одному вебхуку на сервис** с понятным именем. При утечке удалять придётся только один."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Удаляйте ненужные.** [Аудит](/docs/features/audit) RaidProtect показывает старые вебхуки."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Никогда не публикуйте адрес вебхука**, даже в приватном канале."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Можно ли узнать, кто пользуется вебхуком?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Нет. Discord не показывает, кто отправил сообщение. Логи сервера показывают только, кто создал, изменил или удалил вебхук."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Может ли украденный вебхук взломать мой сервер?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Нет, он позволяет только писать в свой канал. Опасны мошеннические ссылки, которые он публикует: участники принимают их за официальное объявление."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Может ли вебхук упоминать @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Да, поэтому украденный вебхук так неприятен. Сначала удалите его, а потом чистите сообщения."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Как сменить адрес вебхука?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Создайте новый, подставьте его адрес в связанный сервис, а старый удалите."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Опасные права в Discord"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Взломанный аккаунт Discord: что делать?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Что такое спам в Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Как защитить сервер Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Взломанный аккаунт Discord: как его вернуть?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Аккаунт Discord взломан или сам отправляет сообщения? Как вернуть его, даже если сменили почту, и защитить свои серверы."
+  },
+  "learn.hacked-account.term": {
+    "message": "Взломанный аккаунт Discord"
+  },
+  "learn.hacked-account.title": {
+    "message": "Взломанный аккаунт Discord: что делать?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Если доступ к аккаунту ещё есть, смените пароль с надёжного устройства: это заодно выкинет взломщика. Если почту сменили, откройте письмо от Discord на старом адресе: ссылка в нём отменяет смену в течение 48 часов."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Как понять, что аккаунт взломан"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Чаще всего другие замечают это раньше вас. Верные признаки:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Сообщения, которые вы не писали**, обычно картинки про казино или криптовалюту, разосланные повсюду за несколько секунд."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Письмо от Discord** о смене адреса или пароля, которую вы не запрашивали."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Незнакомое устройство** в списке ваших сеансов."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Незнакомые серверы** или бан, причины которого вам непонятны."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Доступ к аккаунту ещё есть"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Действуйте в таком порядке, по возможности с другого устройства: если на прежнем ещё работает вредоносная программа, она украдёт и новые данные для входа."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Смените пароль.** Все текущие сеансы завершатся, в том числе сеанс взломщика, а украденный [токен](/learn/token-grabber) перестанет работать."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Проверьте устройства.** В настройках Discord страница «Устройства» показывает все входы в ваш аккаунт. Выйдите на всех, которые не узнаёте."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Включите двухфакторную аутентификацию** и храните резервные коды не в Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Удалите незнакомые приложения** на странице «Авторизованные приложения» в настройках."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Смените пароль и от почты**, особенно если он был таким же."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Почистите заражённый компьютер:** удалите подозрительный файл и запустите проверку антивирусом."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Страница «Устройства» показывает, кто вошёл в ваш аккаунт. Незнакомое устройство это взломщик."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Взломщик сменил вашу почту или пароль"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Найдите в **старой почте** письмо, которое Discord отправляет при каждой смене адреса, в том числе в спаме. В нём есть ссылка, которая отменяет смену и возвращает вам аккаунт."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Ссылка работает только 48 часов**, а Discord не может отправить её повторно. Если срок вышел, подайте заявку на [dis.gd/hackedaccount](https://dis.gd/hackedaccount), странице Discord для взломанных аккаунтов."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord никогда не ответит вам в личных сообщениях внутри приложения. Тот, кто предлагает «вернуть аккаунт» за деньги или код, это очередной мошенник."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Взломан участник вашего сервера"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Человек ни в чём не виноват, но его аккаунт опасен, пока он не вернул контроль. Цель: остановить ущерб, не наказывая его."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Закройте доступ с помощью [тюрьмы](/docs/features/moderation#jail).** Аккаунт перестаёт видеть ваши каналы и не может там ничего писать. Человек остаётся на сервере и возвращает доступ командой `/unjail`, как только вернёт аккаунт. Для этого должна быть настроена [роль тюрьмы](/docs/features/sanctions#jail). **Он уже разослал спам повсюду?** Лучше [софтбан](/docs/features/moderation#softban): его недавние сообщения исчезнут, а человек сможет вернуться по приглашению."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Если он из команды, сначала снимите с него роли.** Аккаунт с правами может за несколько секунд [устроить нюк на сервере](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Найдите, что он изменил**, в [логах](/docs/features/logs): каналы, роли, добавленные боты и [вебхуки](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Предупредите человека** не через Discord и пришлите ему эту страницу."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens замечает мошенническое изображение, удаляет его и наказывает взломанный аккаунт, пока участники не нажали на ссылку."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect берёт значительную часть на себя: [ScamLens](/docs/features/scam-images) удаляет мошеннические изображения, [антиспам](/docs/features/anti-spam) останавливает сообщения, отправленные очередью, а [резервная копия](/docs/features/backup#undo-member) позволяет отменить всё, что изменил взломанный участник."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Как не допустить повтора"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Не открывайте файлы из личных сообщений**, даже от друга: возможно, взломан его аккаунт."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Не сканируйте присланные QR-коды:** QR-код Discord нужен для входа с нового устройства в ваш аккаунт."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Используйте разные пароли** для Discord и для почты."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Научитесь узнавать** [самые частые мошенничества](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Как мой аккаунт взломали, несмотря на двухфакторную аутентификацию?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Двухфакторная аутентификация защищает вход. А вредоносная программа крадёт токен уже выполненного входа, и отсканированный QR-код подтверждает вход за вас. В обоих случаях код у взломщика не запрашивается."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Почему мой аккаунт Discord сам отправляет сообщения?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Потому что им пользуется кто-то другой, обычно скриптом, который рассылает мошенничество на все ваши серверы. Сразу смените пароль: это отрежет ему доступ."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Сколько у меня времени, чтобы отменить смену почты?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 часов. Ссылка находится в письме, которое Discord отправляет на ваш старый адрес в момент смены."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Нужно ли банить участника с взломанным аккаунтом?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Нет, лучше тюрьма: аккаунт больше ничего не опубликует, а когда человек вернёт его, вы вернёте ему доступ. Если он уже наспамил в нескольких каналах, софтбан заодно сотрёт его недавние сообщения и позволит вернуться."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Самые частые мошенничества в Discord"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Что такое токен-граббер?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Как защитить сервер Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Санкции Discord простыми словами"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Автоматический аккаунт пишет в канал-ловушку и сразу получает санкцию."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Фальшивый разговор видно сразу: всё написал один и тот же бот."
+  },
+  "learn.hub.search": {
+    "message": "Найти статью"
+  },
+  "learn.hub.search.none": {
+    "message": "Подходящих статей нет."
+  },
+  "learn.hub.search.site": {
+    "message": "Искать «{query}» по всему сайту"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Одна и та же роль Модератор: сначала с Администратором, потом только с нужными правами."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Защита сервера Discord: чек-лист из 10 пунктов"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Права, уровень проверки, боты, капча, логи, резервная копия: 10 настроек, которые защитят ваш сервер Discord. Отмечайте их по одной."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Как защитить сервер Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Защита сервера Discord в 10 пунктов"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Чтобы защитить сервер Discord, начните с аккаунтов команды: двухфакторная аутентификация и право «Администратор» у минимума людей. Затем настройте вход на сервер и подготовьте всё, чтобы быстро всё починить в случае беды."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Чек-лист"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Отмечайте пункты по мере выполнения: ваш прогресс сохраняется на этом устройстве."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Первые три пункта защищают от самого серьёзного ущерба. Если у вас всего десять минут, начните с них."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Включите двухфакторную аутентификацию на своём аккаунте"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Сервером владеет ваш аккаунт. Если его [взломают](/learn/hacked-account), остальное уже ничего не защитит."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Потребуйте её у всей команды"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Владелец сервера может обязать всех, кто модерирует, включить двухфакторную аутентификацию."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Оставьте Администратора у минимума людей"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Двух-трёх аккаунтов достаточно. Остальные получают [только то, что им нужно](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Уберите чувствительные права у @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Упоминание всех, управление сообщениями, создание вебхуков: [список рискованных прав](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Наведите порядок среди ботов"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Удалите ненужных и снимите Администратора у тех, кому он не нужен."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Выберите уровень проверки «Средний» или выше"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Он отсекает аккаунты, созданные несколько минут назад, и не мешает остальным."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Проверяйте новых участников"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Капча](/learn/captcha-discord) останавливает автоматические аккаунты, прежде чем они увидят ваши каналы."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Фильтруйте спам и мошенничество"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Антиспам](/docs/features/anti-spam) и [ScamLens](/docs/features/scam-images) работают, даже когда никого нет онлайн."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Включите логи"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Без [логов](/docs/features/logs) не узнать, кто удалил канал или изменил роль."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Храните резервную копию"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "С [резервной копией](/docs/features/backup) удалённый канал или роль восстанавливаются в несколько кликов."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Какой уровень проверки выбрать?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Эта настройка Discord определяет, кто может писать сразу после входа. Она находится в настройках сервера, среди остальных настроек безопасности."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Уровень"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Что нужно, чтобы писать"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Нет"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Ничего"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Низкий"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Подтверждённый адрес электронной почты"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Средний"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Плюс аккаунт старше 5 минут"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Высокий"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Плюс членство на сервере дольше 10 минут"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Самый высокий"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Подтверждённый номер телефона"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**«Средний» подходит большинству серверов.** Во время [рейда](/learn/discord-raid) поднимите до «Высокого». Уровень «Самый высокий» отсекает и настоящих участников, которые не хотят давать номер."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Проверьте сервер одной командой"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Аудит безопасности](/docs/features/audit) RaidProtect проверяет за вас большую часть этого списка. Введите `/audit`: вы получите оценку из 100, список уязвимостей и кнопку, которая исправляет большинство из них."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Аудит просматривает ваш сервер и предлагает исправить большинство уязвимостей одним кликом."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Что делать при атаке?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Десятки аккаунтов заходят разом:** это [рейд](/learn/discord-raid). Закройте приглашения: антирейд-режим RaidProtect делает это сам."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Исчезают каналы:** это [нюк](/learn/discord-nuke). Сразу снимите роли с виновного аккаунта, затем [восстановите сервер](/learn/discord-nuke#recover): это возможно, даже если вы добавили RaidProtect уже после атаки."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Участник рассылает мошенничество повсюду:** его аккаунт [взломан](/learn/hacked-account). Тюрьма остановит его, не наказывая, а софтбан заодно сотрёт его недавние сообщения."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "С чего начать защиту сервера Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "С аккаунтов команды. Включите двухфакторную аутентификацию, затем уберите право «Администратор» у всех, кому оно не нужно. Большинство уничтоженных серверов пострадали из-за аккаунта со слишком большими правами."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Нужна ли защита маленькому серверу?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Да, но не в такой степени. Взломанные аккаунты рассылают мошенничество повсюду, независимо от размера сервера. Для сервера с друзьями хватит первых пяти пунктов чек-листа."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Нужен ли бот, чтобы защитить сервер Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Права, двухфакторная аутентификация и уровень проверки настраиваются в самом Discord. Бот добавляет то, чего Discord не умеет: капчу, обнаружение мошеннических изображений, подробные логи и резервную копию."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Как часто пересматривать эти настройки?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "При каждой смене в команде или добавлении бота, а в остальное время раз в два-три месяца. Забытая роль это одна из самых частых уязвимостей."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Опасные права в Discord"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Принцип минимальных привилегий"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Аудит безопасности"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Взломанный аккаунт Discord: что делать?"
+  },
+  "learn.self-bot.fig": {
+    "message": "У официального бота есть значок. Селфбот выглядит как обычный участник, пока не начнёт спамить."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Без этого права ответ внешнего приложения виден только тому, кто его вызвал."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Аккаунт без конца отправляет одно и то же сообщение. Антиспам всё удаляет и наказывает автора."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Классический сценарий: файл «на тест», и ваш аккаунт вам больше не принадлежит."
+  },
+  "learn.toc.title": {
+    "message": "На этой странице",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "объявления"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "общий"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "помощь"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "медиа"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "сервер-уничтожен"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Администратор"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Управлять ролями"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Управлять каналами"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Управлять вебхуками"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Банить участников"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Логи сервера"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "удалил #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Вы открываете файл. Вроде бы ничего не происходит."
+  },
+  "learn.visual.token.2": {
+    "message": "Он копирует ваш токен, сохранённый на компьютере."
+  },
+  "learn.visual.token.3": {
+    "message": "Злоумышленник пользуется вашим аккаунтом без пароля."
+  },
+  "learn.visual.token.msg": {
+    "message": "привет! я доделал свою игру, можешь протестировать и сказать, что думаешь? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Заходи на этот сервер, там раздают Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Значок «APP» рядом с именем"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Добавлен админом сервера"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Права выбираете вы"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Использовать внешние приложения"
+  },
+  "learn.visual.apps.role": {
+    "message": "Роль @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Заходи на этот сервер, там раздают Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Сообщение видит весь канал."
+  },
+  "learn.visual.apps.private": {
+    "message": "Сообщение видит только тот, кто вызвал команду."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Объявления"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Новое видео уже вышло!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro для первых 100 человек:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Вебхук канала #объявления"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Удалён: его адрес больше ни у кого не работает."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Удалить"
+  },
+  "learn.visual.fake.1": {
+    "message": "всем привет"
+  },
+  "learn.visual.fake.2": {
+    "message": "кто-нибудь играет сегодня вечером?"
+  },
+  "learn.visual.fake.3": {
+    "message": "хахаха так и есть"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Бот для атмосферы"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 сообщения, 1 автор, и это бот."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "В сообщении"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Участник вводит код или нажимает на кнопку."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "На внешнем сайте"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Кнопка открывает страницу в браузере."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "В Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Задание открывается прямо в Discord, как игра."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Сайт видит его IP-адрес"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Его IP-адрес остаётся скрытым"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Остаётся на сервере"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Читает каналы"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Пишет в каналах"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Его недавние сообщения остаются"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Может вернуться по приглашению"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Предупреждение"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Для него ничего не меняется, но запись остаётся в его истории."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Тайм-аут"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Не больше 28 дней. Он также не может ставить реакции и говорить в голосовом канале."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Мьют"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Роль лишает его права писать на любой срок, какой вы захотите."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Тюрьма"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Он видит только информационный канал. Подходит для взломанного аккаунта: потом ему возвращают доступ."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Исключение"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Он уходит, а его сообщения остаются."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Софтбан"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Он уходит, а его недавние сообщения исчезают. Лучше всего, если взломанный аккаунт уже наспамил повсюду."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Бан"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Он не вернётся, пока действует бан. Здесь его недавние сообщения тоже удалены."
+  },
+  "learn.visual.role.admin": {
+    "message": "Администратор"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Отправлять участников подумать о своём поведении"
+  },
+  "learn.visual.role.messages": {
+    "message": "Управлять сообщениями"
+  },
+  "learn.visual.role.kick": {
+    "message": "Выгонять участников"
+  },
+  "learn.visual.role.title": {
+    "message": "Роль Модератор"
+  },
+  "learn.visual.role.before": {
+    "message": "Аккаунт взломан: он может удалить все каналы и все роли."
+  },
+  "learn.visual.role.after": {
+    "message": "Аккаунт взломан: каналы и роли ему недоступны."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Делать всё и везде, даже в закрытых для него каналах. Никакие настройки каналов его не остановят."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Выдать сообщнику роли ниже своей или отнять их у вашей команды."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Удалить каналы вместе с сообщениями, а потом создать другие для спама."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Создать вебхук и писать снаружи, даже после потери роли."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Забанить всех участников ниже своей роли вместе с их недавними сообщениями."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Упоминать @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Отправить мошенническую ссылку с уведомлением всему серверу."
+  },
+  "learn.visual.perm.title": {
+    "message": "Взломанный аккаунт может:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Устройства"
+  },
+  "learn.visual.devices.current": {
+    "message": "Лион, Франция · это устройство"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Неизвестный город · 4 минуты назад"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Выйти на всех устройствах"
+  },
+  "learn.visual.devices.done": {
+    "message": "Незнакомец вышел. Теперь смените пароль."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Подарок! Год Nitro бесплатно, действует ещё 10 минут 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Адрес подделывает Discord: вместо «i» стоит «l»."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Обратный отсчёт торопит нажать, не думая."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Друг, который никогда так не пишет: его аккаунт, скорее всего, взломан."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Всё в картинках, чтобы обойти текстовые фильтры."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Знаменитость «раздаёт» деньги на сайте казино или криптовалют."
+  },
+  "learn.visual.scam.game": {
+    "message": "привет, можешь протестировать мою игру? мне нужны отзывы перед выходом"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Программа для запуска, присланная в личные сообщения."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Ни страницы в Steam или itch.io, только файл или незнакомый сайт."
+  },
+  "learn.visual.scam.support": {
+    "message": "Ваш аккаунт попал под жалобу и будет удалён через 24 ч. Отсканируйте этот код, чтобы подтвердить личность."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Команда Discord никогда не спрашивает пароль, ни по почте, ни в личных сообщениях."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Этот QR-код подключает мошенника к вашему аккаунту."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "«Discord Support» может назваться кто угодно."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} из {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "я знаю, где ты живёшь, выложу твой адрес"
+  },
+  "learn.visual.report.title": {
+    "message": "Пожаловаться на сообщение"
+  },
+  "learn.visual.report.text": {
+    "message": "Выберите нарушение, уточните его и отправьте."
+  },
+  "learn.visual.report.reply": {
+    "message": "Ответить"
+  },
+  "learn.visual.report.copy": {
+    "message": "Копировать ссылку на сообщение"
+  },
+  "inviteCard.cta": {
+    "message": "Добавить бота"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Язык бота"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Текущий язык: **Использовать язык Discord**. Он применяется к ответам для вас на всех серверах и в панели управления."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Выберите язык бота"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Использовать язык Discord"
   }
 }

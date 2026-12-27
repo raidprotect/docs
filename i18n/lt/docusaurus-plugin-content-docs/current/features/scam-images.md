@@ -15,7 +15,7 @@ Jūsų Discord serverio narys staiga paskelbia netikrą giveaway ar kazino rekla
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Kam skirta:** pašalinti sukčiavimo vaizdus (kripto, netikri giveaway, netikros kazino akcijos), kol narys nepakliuvo į spąstus.
+- <BotIcon name="ScamLens" />**Kam skirta:** pašalinti [sukčiavimo](/learn/discord-scams) vaizdus (kripto, netikri giveaway, netikros kazino akcijos), kol narys nepakliuvo į spąstus.
 - <BotIcon name="Time" />**Pagal numatytuosius nustatymus:** veikia vos RaidProtect patenka į jūsų serverį, nieko nenustačius.
 - <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'Automod', 'Vaizdai']} />
 

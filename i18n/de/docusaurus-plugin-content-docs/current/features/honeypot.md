@@ -15,7 +15,7 @@ Ein [gehacktes Konto](/learn/token-grabber) oder ein Spam-Roboter postet oft die
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Wofür:** gehackte Konten und Roboter fangen, die Links oder Text spammen.
+- <BotIcon name="HoneyPotWhite" />**Wofür:** [gehackte Konten](/learn/hacked-account) und Roboter fangen, die Links oder Text spammen.
 - <BotIcon name="Sanctions" />**Standard:** Einmal aktiviert, verhängt er einen sofortigen Softban.
 - <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Schutz', 'HoneyPot']} />
 

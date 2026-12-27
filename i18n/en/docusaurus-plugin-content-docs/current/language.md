@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect speaks every language of Discord. You choose the one your members see in its public messages, or let it follow your server's language.
 
 - **Public messages** (logs, captcha, reports...): they are shown in the language chosen for the server.
-- **Private or temporary messages**: they stay in the language of the person using the bot.
+- **Private or temporary messages**: they are shown in the language of the person using the bot, which they can [choose themselves](#me).
 
 ## <BotIcon name="Settings" />Change the bot's language {#change}
 
@@ -25,6 +25,14 @@ The change is immediate and appears in the server's logs.
 ### Follow the server's language {#follow}
 
 The first option, "**Follow the server language**", uses the main language set in Discord's Community settings. This is the default setting.
+
+## <BotIcon name="User" />Choose the language of your replies {#me}
+
+<Command name="/me" />
+
+By default, RaidProtect replies to you in the language of your Discord app. To change it, run `/me` and pick a language from the list. It applies to your replies on every server, and changes nothing for other members.
+
+To go back to the default, choose "**Follow Discord's language**".
 
 ## <BotIcon name="Language" />Available languages {#supported}
 
@@ -45,4 +53,4 @@ In `/settings`, "**General**" tab, click "**Edit**" next to "**Language**", then
 
 ### Why does the bot answer me in a different language than the server's?
 
-Private or temporary replies are shown in the language of the person using the bot, not the server's. Only public messages follow the language chosen in `/settings`.
+Private or temporary replies are shown in the language of the person using the bot, not the server's. Only public messages follow the language chosen in `/settings`. To choose yours, run [`/me`](#me).

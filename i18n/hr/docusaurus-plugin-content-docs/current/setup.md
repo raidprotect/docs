@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalacija RaidProtecta na Discord poslužitelj","description":"Instalacija i podešavanje zaštitnog bota RaidProtect naredbama /setup i /settings.","step":[{"@type":"HowToStep","position":1,"name":"Pokrenite /setup","text":"Upišite /setup u kanal u kojem je bot aktivan da otvorite čarobnjak za instalaciju."},{"@type":"HowToStep","position":2,"name":"Odaberite zaštite","text":"Prođite odjeljke Općenito, Dolasci, Zaštita i Moderacija. Zaštite preporučene za vaš poslužitelj već su označene: prilagodite ih."},{"@type":"HowToStep","position":3,"name":"Potvrdite sažetak","text":"Bot prikazuje sažetak onoga što će izraditi, izmijeniti i podesiti. Kliknite „Instaliraj“ da ga primijenite."},{"@type":"HowToStep","position":4,"name":"Prilagodite pomoću /settings","text":"Upotrijebite /settings kad god želite: nadzorna ploča grupira postavke u pet kartica: Općenito, Dolasci, Zaštita, Moderacija i Alati."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Upravo ste dodali RaidProtect na svoj Discord poslužitelj? Za podešavanje su dovoljne dvije naredbe: [`/setup`](#install) odjednom instalira preporučene zaštite, a [`/settings`](#settings) omogućuje da potom sve podesite kad god želite. Bot još nije na vašem poslužitelju? Najprije ga [pozovite](https://raidprotect.bot/invite).
+Upravo ste dodali RaidProtect na svoj Discord poslužitelj? Za podešavanje su dovoljne dvije naredbe: [`/setup`](#install) odjednom instalira preporučene zaštite, a [`/settings`](#settings) omogućuje da potom sve podesite kad god želite.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Odakle krenuti {#etapes}
 
@@ -68,7 +70,7 @@ Samo nekoliko postavki traži Discordov [način rada Zajednica](./guides/communi
 Uz odabrane zaštite, instalacija:
 
 - **izrađuje kanal `#raidprotect-logs`** ako ne postoji, vidljiv administratorima i osobi koja je dodala bota;
-- **uklanja `@everyone` opasna dopuštenja**: Administrator, Zabrana članova, Izbacivanje članova, Upravljanje poslužiteljem, kanalima, ulogama, porukama, webhookovima i nitima, Spominjanje `@everyone`, Privremeno isključivanje.
+- **uklanja `@everyone` [opasna dopuštenja](/learn/discord-permissions)**: Administrator, Zabrana članova, Izbacivanje članova, Upravljanje poslužiteljem, kanalima, ulogama, porukama, webhookovima i nitima, Spominjanje `@everyone`, Privremeno isključivanje.
 
 Na kraju pregled [sigurnosne revizije](./features/audit.md) pokazuje što se još može poboljšati. Prečaci omogućuju testiranje captche, prilagodbu poruke dobrodošlice ili otvaranje svih postavki.
 
@@ -166,7 +168,7 @@ Prihvaćene slike su u formatu PNG, JPEG, GIF ili WebP, do 10 MB. Ako Premium is
 | [Raidovi](/learn/discord-raid): valovi računa koji odjednom upadnu | [Auto RaidMode](./features/raid-mode.md) blokira ili filtrira dolaske za vrijeme napada. [DISCON](./features/discon.md) omogućuje da jednim klikom pojačate zaštitu cijelog poslužitelja. |
 | [Spam](/learn/spam-discord), reklame, poveznice za prijevaru | [Anti-spam](./features/anti-spam.mdx) automatski sankcionira. [HoneyPot](./features/honeypot.md) hvata spam račune u zamku. |
 | [Botovi](/learn/self-bot) koji masovno ulaze | [Captcha](./features/captcha.md) traži od svakog pridošlice da dokaže da je čovjek. [Minimalna starost računa](./features/onboarding.md#minage) odbija račune stvorene jučer. |
-| Prijevare u obliku slika (lažne nagradne igre, phishing) | [Filtar slika](./features/scam-images.md) ih otkriva i briše. |
+| Prijevare u obliku slika ([lažne nagradne igre, phishing](/learn/discord-scams)) | [Filtar slika](./features/scam-images.md) ih otkriva i briše. |
 | Rizik od [nukea](/learn/discord-nuke) ili hakirani računi osoblja | Primijenite [načelo najmanjih ovlasti](/learn/least-privilege) i upotrijebite [Authentication Manager](./features/authentication-manager.mdx). |
 | Zajednica koja vam može pomoći u moderaciji | Uključite [prijave](./features/reports.md). |
 

@@ -53,7 +53,7 @@ Il Ruolo del Tag viene dato automaticamente a qualsiasi membro: rifiutiamo quind
 - **Un ruolo gestito** da un'applicazione o dal boost del server: Discord vieta di assegnarlo manualmente. Crea invece un ruolo normale.
 - **Un ruolo posizionato sopra il ruolo di RaidProtect**: trascina il ruolo di RaidProtect più in alto in **Impostazioni del server > Ruoli**.
 - **Un ruolo posizionato sopra il tuo ruolo più alto** (tranne per il proprietario del server).
-- **Un ruolo con permessi sensibili**: Amministratore, Bannare, Espellere, Gestire il server, i canali, i messaggi, i ruoli, i webhook, le espressioni, gli eventi o i thread. Il pulsante “**Rimuovi questi permessi**”, sotto l'errore, li toglie al posto tuo.
+- **Un ruolo con [permessi sensibili](/learn/discord-permissions)**: Amministratore, Bannare, Espellere, Gestire il server, i canali, i messaggi, i ruoli, i webhook, le espressioni, gli eventi o i thread. Il pulsante “**Rimuovi questi permessi**”, sotto l'errore, li toglie al posto tuo.
 
 ### Riquadri di avviso {#warnings}
 

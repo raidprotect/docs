@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"在 Discord 伺服器上安裝 RaidProtect","description":"使用 /setup 與 /settings 指令安裝並設定 RaidProtect 防護機器人。","step":[{"@type":"HowToStep","position":1,"name":"執行 /setup","text":"在機器人可用的頻道中輸入 /setup，開啟安裝精靈。"},{"@type":"HowToStep","position":2,"name":"選擇防護","text":"依序瀏覽一般、新成員加入、防護與管理各區段。為您的伺服器建議的防護已經勾選：請依需要調整。"},{"@type":"HowToStep","position":3,"name":"確認摘要","text":"機器人會顯示它將建立、修改與設定的項目摘要。點擊「安裝」即可套用。"},{"@type":"HowToStep","position":4,"name":"使用 /settings 調整","text":"隨時使用 /settings：儀表板將設定整理為五個分頁，一般、新成員加入、防護、管理與工具。"}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-剛把 RaidProtect 加入 Discord 伺服器嗎？只要兩個指令就能完成設定：[`/setup`](#install) 一次安裝建議的防護，之後隨時可以用 [`/settings`](#settings) 調整所有設定。機器人還沒加入您的伺服器？請先[邀請它](https://raidprotect.bot/invite)。
+剛把 RaidProtect 加入 Discord 伺服器嗎？只要兩個指令就能完成設定：[`/setup`](#install) 一次安裝建議的防護，之後隨時可以用 [`/settings`](#settings) 調整所有設定。
+
+<InviteCard />
 
 ## <BotIcon name="Info" />從哪裡開始 {#etapes}
 
@@ -68,7 +70,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 除了您選擇的防護，安裝還會：
 
 - **建立 `#raidprotect-logs` 頻道**（若不存在），僅管理員與新增機器人的人看得到；
-- **移除 `@everyone` 的危險權限**：管理員、停權成員、踢出成員、管理伺服器、管理頻道、管理角色、管理訊息、管理 Webhook 與討論串、提及 `@everyone`、暫時禁言成員。
+- **移除 `@everyone` 的[危險權限](/learn/discord-permissions)**：管理員、停權成員、踢出成員、管理伺服器、管理頻道、管理角色、管理訊息、管理 Webhook 與討論串、提及 `@everyone`、暫時禁言成員。
 
 最後，[安全稽核](./features/audit.md)的預覽會顯示還能改進的地方。捷徑可以讓您測試驗證碼、自訂歡迎訊息，或開啟所有設定。
 
@@ -166,7 +168,7 @@ RaidProtect 所有在固定時間發布的內容都用它，例如[透明度彙�
 | [突襲](/learn/discord-raid)：一大批帳號同時湧入 | [Auto RaidMode](./features/raid-mode.md) 會在攻擊期間封鎖或過濾新成員。[DISCON](./features/discon.md) 讓您一鍵強化整個伺服器。 |
 | [垃圾訊息](/learn/spam-discord)、廣告、詐騙連結 | [Antispam](./features/anti-spam.mdx) 會自動處罰。[HoneyPot](./features/honeypot.md) 能誘捕垃圾訊息帳號。 |
 | 大量加入的[機器人](/learn/self-bot) | [驗證碼](./features/captcha.md)要求每位新成員證明自己是真人。[帳號最短註冊時長](./features/onboarding.md#minage)會擋下前一天才建立的帳號。 |
-| 圖片詐騙（假抽獎、釣魚） | [圖片過濾](./features/scam-images.md)會偵測並刪除它們。 |
+| 圖片詐騙（[假抽獎、釣魚](/learn/discord-scams)） | [圖片過濾](./features/scam-images.md)會偵測並刪除它們。 |
 | [炸服](/learn/discord-nuke)風險，或管理團隊帳號被盜 | 套用[最小權限原則](/learn/least-privilege)，並使用 [Authentication Manager](./features/authentication-manager.mdx)。 |
 | 一個能協助您管理的社群 | 啟用[檢舉](./features/reports.md)。 |
 

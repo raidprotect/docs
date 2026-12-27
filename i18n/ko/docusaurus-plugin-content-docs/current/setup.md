@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Discord 서버에 RaidProtect 설치하기","description":"/setup 명령어와 /settings 명령어로 보호 봇 RaidProtect를 설치하고 설정해요.","step":[{"@type":"HowToStep","position":1,"name":"/setup 실행하기","text":"봇이 활성화된 채널에서 /setup을 입력해 설치 마법사를 열어요."},{"@type":"HowToStep","position":2,"name":"보호 기능 고르기","text":"일반, 입장, 보호, 관리 섹션을 차례로 살펴보세요. 서버에 권장하는 보호 기능은 이미 선택돼 있으니 필요에 맞게 조정하세요."},{"@type":"HowToStep","position":3,"name":"요약 확인하기","text":"봇이 만들고, 바꾸고, 설정할 내용을 요약해서 보여줘요. “설치”를 클릭하면 적용돼요."},{"@type":"HowToStep","position":4,"name":"/settings로 조정하기","text":"/settings는 언제든 쓸 수 있어요. 대시보드가 설정을 일반, 입장, 보호, 관리, 유틸리티 다섯 개 탭으로 모아 보여줘요."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect를 방금 Discord 서버에 추가하셨나요? 명령어 두 개면 설정이 끝나요. [`/setup`](#install)은 권장 보호 기능을 한 번에 설치하고, [`/settings`](#settings)로는 그 뒤에 원할 때 모든 것을 조정할 수 있어요. 아직 봇이 서버에 없다면 먼저 [초대](https://raidprotect.bot/invite)하세요.
+RaidProtect를 방금 Discord 서버에 추가하셨나요? 명령어 두 개면 설정이 끝나요. [`/setup`](#install)은 권장 보호 기능을 한 번에 설치하고, [`/settings`](#settings)로는 그 뒤에 원할 때 모든 것을 조정할 수 있어요.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />어디서부터 시작할까요 {#etapes}
 
@@ -68,7 +70,7 @@ RaidProtect를 방금 Discord 서버에 추가하셨나요? 명령어 두 개면
 선택한 보호 기능 외에도 설치하면 다음 작업을 해요.
 
 - **`#raidprotect-logs` 채널을 만들어요.** 채널이 없을 때만 만들고, 관리자와 봇을 추가한 사람에게만 보여요.
-- **`@everyone`의 위험한 권한을 제거해요.** 관리자, 멤버 차단, 멤버 추방, 서버 관리, 채널 관리, 역할 관리, 메시지 관리, 웹후크 관리, 스레드 관리, `@everyone` 멘션, 멤버 타임아웃이에요.
+- **`@everyone`의 [위험한 권한](/learn/discord-permissions)을 제거해요.** 관리자, 멤버 차단, 멤버 추방, 서버 관리, 채널 관리, 역할 관리, 메시지 관리, 웹후크 관리, 스레드 관리, `@everyone` 멘션, 멤버 타임아웃이에요.
 
 설치가 끝나면 [보안 점검](./features/audit.md) 미리보기에서 더 개선할 수 있는 부분을 보여줘요. 바로가기로 캡차를 시험해 보고, 환영 메시지를 꾸미고, 모든 설정을 열 수 있어요.
 
@@ -166,7 +168,7 @@ Discord에서는 봇이 자신의 최상위 역할보다 아래에 있는 역할
 | [레이드](/learn/discord-raid): 계정이 한꺼번에 몰려와요 | [Auto RaidMode](./features/raid-mode.md)가 공격이 이어지는 동안 입장을 막거나 걸러내요. [DISCON](./features/discon.md)으로 클릭 한 번에 서버 전체를 강화할 수도 있어요. |
 | [스팸](/learn/spam-discord), 광고, 사기 링크 | [스팸 방지](./features/anti-spam.mdx)가 자동으로 제재해요. [HoneyPot](./features/honeypot.md)은 스팸 계정을 함정에 빠뜨려요. |
 | 대량으로 들어오는 [봇](/learn/self-bot) | [캡차](./features/captcha.md)로 들어오는 모두에게 사람임을 증명하게 해요. [계정 최소 연령](./features/onboarding.md#minage)은 전날 만든 계정을 걸러내요. |
-| 이미지 사기(가짜 이벤트, 피싱) | [이미지 필터](./features/scam-images.md)가 탐지해서 삭제해요. |
+| 이미지 사기([가짜 이벤트, 피싱](/learn/discord-scams)) | [이미지 필터](./features/scam-images.md)가 탐지해서 삭제해요. |
 | [누크](/learn/discord-nuke) 위험이나 해킹된 운영진 계정 | [최소 권한 원칙](/learn/least-privilege)을 적용하고 [인증 매니저](./features/authentication-manager.mdx)를 쓰세요. |
 | 관리를 도와줄 수 있는 커뮤니티 | [신고](./features/reports.md)를 켜세요. |
 

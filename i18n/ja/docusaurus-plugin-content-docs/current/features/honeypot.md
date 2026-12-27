@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**用途**：リンクやテキストをスパムする、乗っ取られたアカウントやボットを捕まえます。
+- <BotIcon name="HoneyPotWhite" />**用途**：リンクやテキストをスパムする、[乗っ取られたアカウント](/learn/hacked-account)やボットを捕まえます。
 - <BotIcon name="Sanctions" />**初期設定**：有効にすると、すぐにソフトBAN を適用します。
 - <BotIcon name="Settings" />**設定場所**：<SettingsPath to={['保護', 'ハニーポット']} />
 

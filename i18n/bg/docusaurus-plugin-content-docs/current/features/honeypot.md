@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**За какво служи:** да хваща хакнати акаунти и ботове, които спамят връзки или текст.
+- <BotIcon name="HoneyPotWhite" />**За какво служи:** да хваща [хакнати акаунти](/learn/hacked-account) и ботове, които спамят връзки или текст.
 - <BotIcon name="Sanctions" />**По подразбиране:** щом е включен, прилага незабавен софтбан.
 - <BotIcon name="Settings" />**Къде се настройва:** <SettingsPath to={['Защита', 'HoneyPot']} />
 

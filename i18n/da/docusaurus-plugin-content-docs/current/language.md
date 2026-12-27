@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect taler alle Discords sprog. Du vælger det sprog, dine medlemmer ser i botens offentlige beskeder, eller lader botten følge din servers sprog.
 
 - **Offentlige beskeder** (logs, captcha, anmeldelser…): de vises på det sprog, der er valgt for serveren.
-- **Private eller midlertidige beskeder:** de forbliver på sproget hos den, der bruger botten.
+- **Private eller midlertidige beskeder:** de vises på sproget hos den, der bruger botten, og som kan [vælge det selv](#me).
 
 ## <BotIcon name="Settings" />Skift botens sprog {#change}
 
@@ -25,6 +25,14 @@ RaidProtect taler alle Discords sprog. Du vælger det sprog, dine medlemmer ser 
 ### Følg serverens sprog {#follow}
 
 Den første mulighed, »**Følg serverens sprog**«, bruger det primære sprog, der er angivet i Discords Community-indstillinger. Det er standardindstillingen.
+
+## <BotIcon name="User" />Vælg sproget for dine svar {#me}
+
+<Command name="/me" />
+
+Som standard svarer RaidProtect dig på sproget i din Discord-app. For at ændre det skal du bruge `/me` og vælge et sprog på listen. Det gælder dine svar på alle servere og ændrer intet for de andre medlemmer.
+
+For at vende tilbage til udgangspunktet skal du vælge »**Følg sproget i Discord**«.
 
 ## <BotIcon name="Language" />Tilgængelige sprog {#supported}
 
@@ -45,4 +53,4 @@ Klik på »**Rediger**« ud for »**Sprog**« under fanen »**Generelt**« i `/s
 
 ### Hvorfor svarer botten mig på et andet sprog end serverens?
 
-Private eller midlertidige svar vises på sproget hos den, der bruger botten, ikke på serverens. Kun de offentlige beskeder følger det sprog, der er valgt i `/settings`.
+Private eller midlertidige svar vises på sproget hos den, der bruger botten, ikke på serverens. Kun de offentlige beskeder følger det sprog, der er valgt i `/settings`. Hvis du vil vælge dit eget, så brug [`/me`](#me).

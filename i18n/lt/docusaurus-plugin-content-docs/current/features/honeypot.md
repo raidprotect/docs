@@ -15,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Kam skirta:** gaudyti nulaužtas paskyras ir botus, kurie siunčia nuorodų ar teksto spam.
+- <BotIcon name="HoneyPotWhite" />**Kam skirta:** gaudyti [nulaužtas paskyras](/learn/hacked-account) ir botus, kurie siunčia nuorodų ar teksto spam.
 - <BotIcon name="Sanctions" />**Pagal numatytuosius nustatymus:** įjungtas iškart taiko softban.
 - <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'HoneyPot']} />
 

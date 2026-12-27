@@ -9,7 +9,7 @@ keywords: ["backup", "restaurare server", "recuperare canal șters", "canale șt
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Un raid, un cont de staff compromis sau o greșeală de manevrare? Cu copiile de rezervă RaidProtect, readuci serverul tău Discord cum era, fără să refaci totul manual.
+Un raid, un [cont de staff compromis](/learn/hacked-account) sau o greșeală de manevrare? Cu copiile de rezervă RaidProtect, readuci serverul tău Discord cum era, fără să refaci totul manual.
 
 <BackupMockup />
 
@@ -23,7 +23,7 @@ Un raid, un cont de staff compromis sau o greșeală de manevrare? Cu copiile de
 
 | Situația ta | Ce ai de făcut |
 | --- | --- |
-| Un membru a stricat tot, sau un canal a fost șters din greșeală | [Revino la starea anterioară](#undo): sunt anulate doar modificările alese. |
+| Un membru a [stricat tot](/learn/discord-nuke), sau un canal a fost șters din greșeală | [Revino la starea anterioară](#undo): sunt anulate doar modificările alese. |
 | Tot serverul este afectat | [Restaurează o copie de rezervă](#restore): serverul revine la starea dintr-o zi precisă. |
 | Pregătești o schimbare mare | [Creează o copie de rezervă](#create) înainte să începi. |
 
@@ -118,7 +118,7 @@ O revenire la starea anterioară anulează **cel mult 500 de modificări**. Dinc
 | Boți, invitații, thread-uri și reguli AutoMod adăugate | |
 
 :::warning
-Un canal recreat revine **fără mesajele lui**. Un webhook recreat își schimbă adresa: înlocuiește-o pe cea veche peste tot unde o foloseai.
+Un canal recreat revine **fără mesajele lui**. Un [webhook](/learn/discord-webhook) recreat își schimbă adresa: înlocuiește-o pe cea veche peste tot unde o foloseai.
 :::
 
 <details>

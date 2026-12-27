@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Un nuke Discord distrugge un server dall'interno: canali eliminati, ban di massa. Come succede, la differenza con un raid e come prevenirlo.",
+    "message": "Un nuke Discord distrugge un server dall'interno: canali eliminati, ban di massa. Come evitarlo, e come recuperare il server dopo.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -11132,5 +11132,1260 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Il torneo inizia alle ~~20:00~~ **__21:00__**, non mancate!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect non è ancora sul tuo server?"
+  },
+  "inviteCard.text": {
+    "message": "Gratuito, e già su più di 400.000 server."
+  },
+  "notFound.snake.label": {
+    "message": "Mini-gioco: il serpente anti-spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spam mangiati: {score}"
+  },
+  "notFound.snake.title": {
+    "message": "Qui non c'è nessuna pagina, ma c'è ancora dello spam da mangiare."
+  },
+  "notFound.snake.again": {
+    "message": "Rigioca"
+  },
+  "notFound.snake.play": {
+    "message": "Gioca"
+  },
+  "notFound.snake.keys": {
+    "message": "Frecce della tastiera per girare"
+  },
+  "notFound.snake.swipe": {
+    "message": "Scorri il dito per girare"
+  },
+  "notFound.snake.best": {
+    "message": "Record: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Audio del gioco"
+  },
+  "learn.group.urgent": {
+    "message": "Hai un problema"
+  },
+  "learn.group.urgent.text": {
+    "message": "Account hackerato, raid, spam: cosa fare subito, e come evitare che si ripeta."
+  },
+  "learn.group.protect": {
+    "message": "Proteggere il tuo server"
+  },
+  "learn.group.protect.text": {
+    "message": "Le impostazioni da fare una volta per tutte, prima di averne bisogno."
+  },
+  "learn.group.spot": {
+    "message": "Riconoscere le trappole"
+  },
+  "learn.group.spot.text": {
+    "message": "Truffe, furti di account e idee sbagliate: che aspetto hanno."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Account Discord hackerato"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Un account che posta da solo, un'e-mail cambiata: come riprenderne il controllo, e cosa fare quando è un membro del tuo server."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Un indirizzo che permette di scrivere in un canale senza account. Perché trapela, e come fermare lo spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Permessi, bot, verifica, log: dieci impostazioni da spuntare una per una, dalla più importante alla più comoda."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Permessi Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Amministratore, Gestisci ruoli, Gestisci webhook: cosa permette davvero ciascuno, e a chi darlo."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Truffe Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Finto Nitro, casinò, “prova il mio gioco”, finto supporto: che aspetto hanno, e i dettagli che le tradiscono."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tre modi per verificare un membro. Solo uno dà il suo indirizzo IP a un sito."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Un account del team viene hackerato: tutti i canali spariscono in meno di un minuto."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "È quasi istantaneo, e Discord non ha un pulsante per annullare: senza un [backup](#recover), canali, ruoli e permessi vanno rifatti a mano."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Recuperare il server dopo un nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Un server distrutto non è per forza perso. Il [backup di RaidProtect](/docs/features/backup) sa tornare indietro: ricrea i canali e i ruoli eliminati, con i loro permessi, e rimuove ciò che l'attaccante ha aggiunto."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tre canali eliminati, un clic, e tornano con i loro permessi."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Non avevi RaidProtect al momento dell'attacco? Aggiungilo adesso.** Discord conserva la traccia di ogni modifica, con il suo autore. RaidProtect la rilegge e ritrova il server com'era negli ultimi 2 giorni, o negli ultimi 30 con il [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Ferma prima l'attaccante.** Togli i suoi ruoli o bandiscilo, ed espelli i bot che ha aggiunto, altrimenti può ricominciare durante il ripristino."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Apri `/backup`**, poi il “Backup automatico”. Per impostazione predefinita, solo il proprietario del server può ripristinare."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtra per membro**: tutto ciò che quell'account ha cambiato è già spuntato, e il resto del server non si tocca."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Controlla l'anteprima**, poi conferma. Prima di allora non viene modificato nulla."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Cosa non torna indietro:** i messaggi dei canali eliminati e i membri bannati, che vanno sbannati e poi invitati di nuovo."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Non aspettare troppo**: più l'attacco è vecchio, meno si può tornare indietro. E se oggi va tutto bene, apri `/backup` una volta: il backup automatico parte, e lo ritrovi anche se l'attaccante espelle RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Sì, in buona parte. Con il comando /backup, RaidProtect ricrea i canali, i ruoli e i loro permessi, anche se lo aggiungi dopo l'attacco: risale a 2 giorni fa, o a 30 con il Premium. I messaggi eliminati, invece, sono persi, e i membri bannati vanno sbannati."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Permessi Discord: quali sono pericolosi?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Amministratore, Gestisci ruoli, Gestisci webhook: cosa permette davvero ogni permesso Discord, quali sono a rischio e a chi darli."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Permessi Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Un permesso è pericoloso quando basta un solo account hackerato per distruggere il server o per tendere una trappola a tutti i suoi membri. I più delicati sono Amministratore, Gestisci server, Gestisci ruoli, Gestisci canali e Gestisci webhook."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Cosa può fare un account hackerato"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Prima di dare un permesso, chiediti: cosa succede se quell'account viene [hackerato](/learn/hacked-account) domani?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Scegli un permesso per vedere cosa permette alla persona sbagliata."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "I permessi, dal più rischioso al più comune"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Permesso"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Cosa permette"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "A chi darlo"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Amministratore"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Tutto, senza eccezioni, anche nei canali privati"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Il proprietario e una o due persone"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Gestisci server"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Cambiare le impostazioni del server e aggiungere bot"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Gestisci ruoli"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Creare, modificare e assegnare i ruoli posti sotto il proprio"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Gestisci canali"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Creare, modificare ed eliminare canali"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Gestisci webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Creare [webhook](/learn/discord-webhook), che pubblicano dall'esterno"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Bandisci, espelli"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Mandare via dei membri dal server"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "I moderatori di fiducia"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Menziona @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Mandare una notifica a tutto il server"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Il team che fa gli annunci"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Gestisci messaggi"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Eliminare i messaggi degli altri"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "I moderatori"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Timeout dei membri"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Impedire a un membro di scrivere, per 28 giorni al massimo"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Tutti i moderatori"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Perché Amministratore è un caso a parte"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Questo permesso dà tutti gli altri e **ignora le impostazioni dei canali**. Un ruolo Amministratore vede i tuoi canali privati, anche se gliene neghi l'accesso."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "È anche quello che molti bot chiedono, per comodità. La maggior parte non ne ha bisogno: prova a toglierlo e a lasciare solo ciò che chiede la loro documentazione."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Per il team, l'[Authentication Manager](/docs/features/authentication-manager) di RaidProtect evita di tenere quel ruolo in modo permanente: ognuno si autentica quando ne ha bisogno, e il ruolo viene tolto al termine della sessione."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "La gerarchia dei ruoli"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "L'ordine dei ruoli, nelle impostazioni del server, decide chi può agire su chi. Un moderatore o un bot può sanzionare solo i membri il cui ruolo più alto è **sotto il suo**. Non può nemmeno assegnare un ruolo posto più in alto."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Metti RaidProtect in cima all'elenco**, altrimenti non potrà sanzionare una parte dei membri."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Metti i ruoli decorativi in fondo**, senza alcun permesso."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Tra due ruoli in conflitto in un canale, vince l'autorizzazione.** Per bloccare un membro, togligli il ruolo che lo autorizza."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Fare ordine tra i tuoi permessi"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Parti da @everyone.** Tutti i membri hanno questi permessi: nessuno deve servire a gestire o moderare."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Apri ogni ruolo del team** e togli ciò che non serve ogni settimana."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Controlla i ruoli dei bot**, soprattutto quelli con Amministratore."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Controlla il risultato** con l'[audit](/docs/features/audit) di RaidProtect: segnala i permessi a rischio, canale per canale."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Qual è il permesso più pericoloso su Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Amministratore. Dà tutti gli altri permessi e ignora le restrizioni dei canali. Basta un solo account Amministratore hackerato per distruggere un server."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Bisogna dare Amministratore a un bot?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Quasi mai. Un bot compromesso potrebbe eliminare tutto. Dagli solo i permessi richiesti dalle funzioni che usi."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Perché un moderatore non può sanzionare un membro?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Perché il ruolo più alto del membro è allo stesso livello del suo, o sopra. Sposta in alto il ruolo del moderatore nell'elenco dei ruoli."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Quali permessi lasciare a @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Leggere e scrivere nei canali pubblici, reagire, parlare in vocale. Niente che serva a gestire, a moderare o a menzionare tutto il server."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Il principio del privilegio minimo"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Webhook Discord rubato"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Cos'è un nuke Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Un'ondata di account arriva in pochi secondi. La modalità anti-raid chiude gli inviti ed espelle i nuovi arrivati."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Scegli una sanzione per vedere cosa può ancora fare il membro."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Truffe Discord: riconoscerle e proteggere i tuoi membri"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Finto Nitro, casinò MrBeast, “prova il mio gioco”, finto supporto e QR code: le truffe Discord più comuni, con immagini, e come riconoscerle."
+  },
+  "learn.discord-scams.term": {
+    "message": "Truffe Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Le truffe Discord più comuni"
+  },
+  "learn.discord-scams.definition": {
+    "message": "La maggior parte delle truffe Discord cerca di rubare il tuo account, per poi usarlo contro i tuoi amici. Spesso arrivano dall'account hackerato di qualcuno che conosci, con un regalo, un'urgenza o un favore da fare."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Il finto Nitro gratis"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Un messaggio ti regala del Nitro, con un link da aprire in fretta. La pagina imita quella di Discord e ti chiede di accedere: la tua password finisce direttamente al truffatore."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Un finto regalo Nitro. Leggi l'indirizzo lettera per lettera: è lì che la truffa si vede."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Un vero regalo si apre dentro Discord e non ti chiede mai di accedere di nuovo."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Il casinò e le cripto, in immagini"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Quattro screenshot, quasi senza testo: una celebrità come MrBeast regalerebbe soldi su un sito di casinò. Per ritirare le tue “vincite” devi prima pagare. I soldi non esistono."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "La truffa più diffusa in questo momento: immagini, postate in tutti i canali da un account hackerato."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "È questa la truffa che prende di mira [ScamLens](/docs/features/scam-images), attivo di default sui server che usano RaidProtect: [260.000 immagini eliminate](/blog/scamlens-1-month-recap) solo nel suo primo mese."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Puoi provare il mio gioco?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Un amico, o uno sconosciuto simpatico, ti chiede un parere sul gioco che sta sviluppando. Il file contiene un [token grabber](/learn/token-grabber), che ruba il tuo account senza aver bisogno della tua password."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Il file si apre, non succede nulla, e il tuo account è già rubato."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Il finto supporto Discord e il QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Ti annunciano una segnalazione, un account che sta per essere eliminato o una verifica obbligatoria. Dovresti scansionare un codice, dare una password o parlare con un “operatore”."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Un nome e un logo non provano nulla: chiunque può copiarli."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Una variante molto diffusa: “ho segnalato il tuo account per errore, contatta questo admin per annullare”. Non c'è né una segnalazione né un admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "I riflessi che bastano quasi sempre"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Verifica in un altro modo.** Un amico ti manda un link insolito? Chiamalo o scrivigli altrove prima di cliccare."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Leggi per intero l'indirizzo del sito**, soprattutto la fine, subito prima del primo “/”."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Diffida dell'urgenza.** Un vero regalo e un vero supporto possono aspettare un'ora."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Non dare mai** una password, un codice ricevuto via SMS o un codice di backup."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Hai già cliccato? Segui i passaggi della nostra pagina [account Discord hackerato](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Come proteggere il tuo server"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtra le immagini di truffa** con [ScamLens](/docs/features/scam-images): non c'è nulla da impostare."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtra i link** con l'[Automod](/docs/features/automod#links) di RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Chiudi i messaggi privati** tra membri con la [Chiusura dei MP](/docs/features/dm-lock): molte truffe passano da lì."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Verifica i nuovi arrivati** con un [captcha](/docs/features/captcha), per fermare gli account automatizzati."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Avvisa i tuoi membri.** Un annuncio con due esempi vale più di un lungo regolamento."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Come capire se un regalo Nitro è vero?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Un vero regalo si vede e si accetta direttamente su Discord. Se ti mandano su una pagina che chiede la tua password, un QR code o una carta di credito, è una truffa."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Perché un amico mi manda una truffa?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Perché il suo account è stato hackerato. Il truffatore scrive a tutti i suoi contatti, che si fidano di lui. Avvisa il tuo amico in un altro modo che non sia Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Ho scansionato un QR code su Discord, cosa faccio?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Cambia subito la password: disconnette tutti i dispositivi, compreso quello del truffatore. Poi attiva l'autenticazione a due fattori."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast fa davvero regali su Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Non tramite screenshot postati da uno sconosciuto o da un amico, né su un sito di casinò. Quelle immagini sono dei fotomontaggi."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Cos'è un token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Le immagini di truffa e ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Segnalare un messaggio o un account a Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook Discord rubato o che fa spam: cosa fare?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Un webhook posta truffe sul tuo server Discord? Come eliminarlo, trovare da dove trapela e fare in modo che non si ripeta."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook Discord: fermarlo quando fa spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Un webhook è un indirizzo web che permette di pubblicare in un canale Discord senza account né bot. Chiunque abbia questo indirizzo può postare. Se fa spam, eliminalo: il suo indirizzo smette subito di funzionare."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "A cosa serve un webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Collega un servizio esterno a un canale: un nuovo video, un aggiornamento, una vendita nel negozio. Il servizio manda il suo messaggio all'indirizzo del webhook, e Discord lo mostra con il nome e l'immagine che preferisci."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Questo indirizzo è una password.** Discord non verifica chi lo usa. In compenso permette solo di pubblicare: non dà accesso né ai tuoi membri né agli altri messaggi."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Fermare un webhook che fa spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Apri le impostazioni del server**, poi “Integrazioni” e “Webhook”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Trova quello che sta postando.** Non fidarti del nome mostrato sui messaggi: può cambiare a ogni invio. Fidati del canale."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Eliminalo.** Cambiarne il nome o il canale non serve a nulla, l'indirizzo resterebbe valido."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Elimina i messaggi** e avvisa i tuoi membri di non cliccare."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Una volta eliminato il webhook, l'indirizzo rubato non serve più a niente."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Il ban non funziona**, perché dietro non c'è nessun account. Nemmeno l'AutoMod di Discord aiuta: non controlla né i bot né i webhook."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Da dove trapela?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**L'indirizzo è stato condiviso**: uno screenshot, un messaggio, un progetto pubblicato su GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Il servizio collegato è stato hackerato**, o la sua configurazione era visibile."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Un account del team è stato hackerato** e ha creato lui stesso il webhook. È il caso più grave: controlla [cos'altro ha cambiato](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Per sapere chi ha creato il webhook, guarda i log del server: i tuoi su Discord, o quelli di [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Evitare che si ripeta"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Riserva il permesso “Gestisci webhook”** agli amministratori: permette di vedere gli indirizzi e di crearne. È uno dei [permessi a rischio](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Crea un webhook per servizio**, con un nome chiaro. In caso di fuga, ne elimini uno solo."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Elimina quelli che non servono più.** L'[audit](/docs/features/audit) di RaidProtect segnala i webhook vecchi."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Non pubblicare mai l'indirizzo di un webhook**, nemmeno in un canale privato."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Si può sapere chi usa un webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "No. Discord non mostra chi invia il messaggio. I log del server mostrano solo chi ha creato, modificato o eliminato il webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Un webhook rubato può hackerare il mio server?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "No, permette solo di pubblicare nel suo canale. Il pericolo viene dai link di truffa che posta, perché i tuoi membri credono di leggere un annuncio ufficiale."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Un webhook può menzionare @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Sì, ed è ciò che rende un webhook rubato così fastidioso. Eliminalo per primo, prima di ripulire i messaggi."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Come cambiare l'indirizzo di un webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Creane uno nuovo, metti il suo nuovo indirizzo nel servizio collegato, poi elimina quello vecchio."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Cos'è lo spam su Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Account Discord hackerato: come recuperarlo?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Il tuo account Discord è stato hackerato o manda messaggi da solo? Come recuperarlo, anche se l'e-mail è stata cambiata, e proteggere i tuoi server."
+  },
+  "learn.hacked-account.term": {
+    "message": "Account Discord hackerato"
+  },
+  "learn.hacked-account.title": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Se hai ancora accesso al tuo account, cambia la password da un dispositivo sicuro: disconnette anche l'hacker. Se la tua e-mail è stata cambiata, apri il messaggio di Discord arrivato al tuo vecchio indirizzo: il suo link annulla la modifica per 48 ore."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Come capire se il tuo account è stato hackerato"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Quasi sempre sono gli altri ad accorgersene prima di te. I segnali che non ingannano:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Messaggi che non hai scritto**, spesso immagini di casinò o di cripto postate ovunque in pochi secondi."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Un'e-mail di Discord** che annuncia un cambio di indirizzo o di password che non hai richiesto."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Un dispositivo sconosciuto** nell'elenco dei tuoi accessi."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Server che non conosci**, o un ban che non capisci."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Hai ancora accesso al tuo account"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Fallo in quest'ordine, se possibile da un dispositivo diverso da quello che usavi: se un programma dannoso gira ancora lì, ruberebbe anche i tuoi nuovi accessi."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Cambia la password.** Tutte le sessioni in corso vengono chiuse, compresa quella dell'hacker, e il [token](/learn/token-grabber) rubato non funziona più."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Controlla i tuoi dispositivi.** Nelle impostazioni di Discord, la pagina “Dispositivi” elenca gli accessi al tuo account. Disconnetti tutto ciò che non riconosci."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Attiva l'autenticazione a due fattori**, e tieni i tuoi codici di backup in un posto diverso da Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Rimuovi le app sconosciute**, nella pagina “App autorizzate” delle tue impostazioni."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Cambia anche la password della tua casella e-mail**, soprattutto se era la stessa."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Pulisci il computer colpito**: elimina il file sospetto e avvia una scansione antivirus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "La pagina “Dispositivi” mostra chi è connesso al tuo account. Un dispositivo sconosciuto è l'hacker."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "L'hacker ha cambiato la tua e-mail o la tua password"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Cerca nella tua **vecchia casella e-mail** il messaggio che Discord invia a ogni cambio di indirizzo, anche nella posta indesiderata. Contiene un link che annulla la modifica e ti restituisce il tuo account."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Quel link funziona solo per 48 ore**, e Discord non può inviartene un altro. Se è scaduto, fai una richiesta su [dis.gd/hackedaccount](https://dis.gd/hackedaccount), la pagina di Discord per gli account hackerati."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord non ti risponderà mai con un messaggio privato nell'app. Chi ti propone di “recuperare il tuo account”, in cambio di soldi o di un codice, è un altro truffatore."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Un membro del tuo server è stato hackerato"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "La persona non ha colpe, ma il suo account è pericoloso finché non lo riprende. L'obiettivo: fermare i danni senza punirla."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Interrompi l'accesso con un [jail](/docs/features/moderation#jail).** L'account non vede più i tuoi canali e non può più scrivere nulla. La persona resta sul server e ritrova i suoi accessi con `/unjail`, una volta recuperato il suo account. Serve aver configurato il [ruolo Jail](/docs/features/sanctions#jail). **Ha già spammato ovunque?** Preferisci un [softban](/docs/features/moderation#softban): i suoi messaggi recenti spariscono, e la persona torna con un invito."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Se fa parte del team, togli prima i suoi ruoli.** Un account con dei permessi può fare un [nuke del server](/learn/discord-nuke) in pochi secondi."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Cerca cosa ha cambiato** nei [log](/docs/features/logs): canali, ruoli, bot aggiunti e [webhook](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Avvisa la persona** in un altro modo che non sia Discord, e mandale questa pagina."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens riconosce un'immagine di truffa, la elimina e sanziona l'account hackerato prima che i tuoi membri clicchino."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect se ne occupa in gran parte: [ScamLens](/docs/features/scam-images) elimina le immagini di truffa, l'[anti-spam](/docs/features/anti-spam) ferma i messaggi postati a raffica, e il [backup](/docs/features/backup#undo-member) permette di annullare tutto ciò che un membro hackerato ha cambiato."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Come evitare che si ripeta"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Non aprire i file ricevuti in messaggio privato**, nemmeno da un amico: forse è il suo account a essere hackerato."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Non scansionare i QR code** che ti mandano: quello di Discord serve a collegare un dispositivo al tuo account."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Usa una password diversa** per Discord e per la tua casella e-mail."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Impara a riconoscere** le [truffe più comuni](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Come mai il mio account è stato hackerato nonostante l'autenticazione a due fattori?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "L'autenticazione a due fattori protegge l'accesso. Un programma dannoso, invece, ruba il token di un account già connesso, e un QR code scansionato convalida l'accesso al posto tuo. In entrambi i casi, all'hacker non viene chiesto nessun codice."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Perché il mio account Discord manda messaggi da solo?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Perché qualcun altro lo sta usando, di solito con uno script che posta una truffa in tutti i tuoi server. Cambia subito la password: gli tagli l'accesso."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Quanto tempo ho per annullare un cambio di e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 ore. Il link si trova nel messaggio che Discord manda al tuo vecchio indirizzo al momento della modifica."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Bisogna bannare un membro il cui account è stato hackerato?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "No, meglio un jail: l'account non può più postare nulla, e restituisci i suoi accessi alla persona quando lo ha recuperato. Se ha già spammato in più canali, un softban cancella anche i suoi messaggi recenti e le permette di tornare."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Le truffe Discord più comuni"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Cos'è un token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Le sanzioni Discord spiegate"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Un account automatizzato scrive nel canale trappola: viene sanzionato subito."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Una finta conversazione si riconosce a colpo d'occhio: ha scritto tutto lo stesso bot."
+  },
+  "learn.hub.search": {
+    "message": "Cerca un articolo"
+  },
+  "learn.hub.search.none": {
+    "message": "Nessun articolo corrisponde."
+  },
+  "learn.hub.search.site": {
+    "message": "Cerca “{query}” in tutto il sito"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Lo stesso ruolo Moderatore, con Amministratore e poi con solo ciò che gli serve."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Proteggere il tuo server Discord: la checklist in 10 punti"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Permessi, livello di verifica, bot, captcha, log, backup: 10 impostazioni per proteggere il tuo server Discord, da spuntare una per una."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Proteggere il tuo server Discord in 10 punti"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Per proteggere un server Discord, parti dagli account del team: autenticazione a due fattori e permesso Amministratore limitato a pochissime persone. Poi imposta l'ingresso nel server, e prepara il necessario per riparare in caso di problemi."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "La checklist"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Spunta man mano: i tuoi progressi restano salvati su questo dispositivo."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "I primi tre punti proteggono dai danni peggiori. Se hai solo dieci minuti, parti da loro."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Attivare l'autenticazione a due fattori sul tuo account"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "È il tuo account a possedere il server. Se viene [hackerato](/learn/hacked-account), il resto non protegge più nulla."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Richiederla a tutto il team"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Il proprietario del server può imporre l'autenticazione a due fattori a tutti quelli che moderano."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Limitare Amministratore a pochissime persone"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Bastano due o tre account. Gli altri ricevono [solo ciò che serve loro](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Togliere i permessi delicati a @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Menzionare tutti, gestire i messaggi, creare webhook: [l'elenco dei permessi a rischio](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Fare ordine tra i bot"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Rimuovi quelli che non servono più, e togli Amministratore a quelli che non ne hanno bisogno."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Scegliere un livello di verifica Medio o superiore"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Scarta gli account creati da pochi minuti, senza dare fastidio agli altri."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Verificare i nuovi membri"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Un [captcha](/learn/captcha-discord) ferma gli account automatizzati prima che vedano i tuoi canali."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrare spam e truffe"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "L'[anti-spam](/docs/features/anti-spam) e [ScamLens](/docs/features/scam-images) agiscono anche quando nessuno è connesso."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Attivare i log"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Senza [log](/docs/features/logs), è impossibile sapere chi ha eliminato un canale o cambiato un ruolo."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Tenere un backup"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Con un [backup](/docs/features/backup), un canale o un ruolo eliminato si ricrea in pochi clic."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Quale livello di verifica scegliere?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Questa impostazione di Discord decide chi può scrivere appena arrivato. Si trova nelle impostazioni del server, insieme alle altre impostazioni di sicurezza."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Livello"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Cosa serve per scrivere"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Nessuno"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Niente"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Basso"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Un indirizzo e-mail verificato"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Medio"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "In più, un account creato da più di 5 minuti"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Alto"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "In più, essere membro del server da più di 10 minuti"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Massimo"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Un numero di telefono verificato"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Medio va bene per la maggior parte dei server.** Sali ad Alto durante un [raid](/learn/discord-raid). Il livello Massimo scarta anche dei veri membri, che non vogliono dare il loro numero."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Controllare il tuo server con un comando"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "L'[audit di sicurezza](/docs/features/audit) di RaidProtect controlla al posto tuo buona parte di questa lista. Scrivi `/audit`: ottieni un punteggio su 100, l'elenco delle falle e un pulsante per correggerne la maggior parte."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "L'audit passa in rassegna il tuo server e propone di correggere la maggior parte delle falle con un clic."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Cosa fare in caso di attacco?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Decine di account arrivano all'improvviso:** è un [raid](/learn/discord-raid). Chiudi gli inviti, la modalità anti-raid di RaidProtect lo fa da sola."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**I canali spariscono:** è un [nuke](/learn/discord-nuke). Togli subito i ruoli all'account responsabile, poi [recupera il tuo server](/learn/discord-nuke#recover): è possibile anche se aggiungi RaidProtect dopo l'attacco."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Un membro posta truffe ovunque:** il suo account è [hackerato](/learn/hacked-account). Un jail lo ferma senza punirlo, e un softban cancella anche i suoi messaggi recenti."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Da dove iniziare per proteggere un server Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Dagli account del team. Attiva l'autenticazione a due fattori, poi togli il permesso Amministratore a tutti quelli che possono farne a meno. La maggior parte dei server distrutti lo è stata da un account con troppi diritti."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Un piccolo server ha bisogno di essere protetto?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Sì, ma non tanto. Gli account hackerati postano le loro truffe ovunque, qualunque sia la dimensione del server. I primi cinque punti della checklist bastano per un server tra amici."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Serve un bot per proteggere il proprio server Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "I permessi, l'autenticazione a due fattori e il livello di verifica si impostano in Discord. Un bot aggiunge ciò che Discord non fa: captcha, rilevamento delle immagini di truffa, log dettagliati e backup."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Ogni quanto rivedere queste impostazioni?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "A ogni cambio nel team o aggiunta di un bot, e altrimenti ogni due o tre mesi. Un ruolo dimenticato è una delle falle più frequenti."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Il principio del privilegio minimo"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "L'audit di sicurezza"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Un bot ufficiale mostra un badge. Un self-bot sembra un membro qualunque, fino al momento in cui fa spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Senza il permesso, la risposta di un'app esterna è visibile solo a chi la usa."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Un account manda lo stesso messaggio in loop. L'anti-spam elimina tutto e sanziona l'autore."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Lo scenario classico: un file da provare, e il tuo account non è più tuo."
+  },
+  "learn.toc.title": {
+    "message": "In questa pagina",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "annunci"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "generale"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "aiuto"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-distrutto"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Amministratore"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Gestisci ruoli"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Gestisci canali"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Gestisci webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Bandisci membri"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Log del server"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "ha eliminato #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Apri il file. Sembra non succedere niente."
+  },
+  "learn.visual.token.2": {
+    "message": "Copia il tuo token, salvato sul tuo computer."
+  },
+  "learn.visual.token.3": {
+    "message": "L'attaccante usa il tuo account, senza password."
+  },
+  "learn.visual.token.msg": {
+    "message": "ciao! ho finito il mio gioco, puoi provarlo e dirmi che ne pensi? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Entra in questo server, Nitro gratis!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Badge “APP” accanto al nome"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Aggiunto da un admin del server"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Permessi scelti da te"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Usa app esterne"
+  },
+  "learn.visual.apps.role": {
+    "message": "Ruolo @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Entra in questo server, Nitro gratis!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Tutto il canale vede il messaggio."
+  },
+  "learn.visual.apps.private": {
+    "message": "Solo chi ha lanciato il comando vede il messaggio."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Annunci"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Il nuovo video è online!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro gratis per i primi 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook del canale #annunci"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Eliminato: il suo indirizzo non funziona più, per nessuno."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Elimina"
+  },
+  "learn.visual.fake.1": {
+    "message": "ciao a tutti"
+  },
+  "learn.visual.fake.2": {
+    "message": "qualcuno per giocare stasera?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha verissimo"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot atmosfera"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 messaggi, 1 solo autore, ed è un bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "In un messaggio"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Il membro ricopia un codice o clicca su un pulsante."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Su un sito esterno"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Un pulsante apre una pagina nel suo browser."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "In un'Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "La prova si apre dentro Discord, come un gioco."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Il sito vede il suo indirizzo IP"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Il suo indirizzo IP resta nascosto"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Resta sul server"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Legge i canali"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Scrive nei canali"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Conserva i messaggi recenti"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Può tornare con un invito"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Avvertimento"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Per lui non cambia nulla, ma la traccia resta nella sua cronologia."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "28 giorni al massimo. Non può più reagire né parlare in vocale."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Un ruolo gli toglie il diritto di scrivere, per tutto il tempo che vuoi."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Vede solo un canale informativo. Utile per un account hackerato: poi gli restituisci gli accessi."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Espulsione"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Esce, ma i suoi messaggi restano."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Esce e i suoi messaggi recenti spariscono. Da preferire se un account hackerato ha già spammato ovunque."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Bando"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Non torna finché il ban resta. Qui, anche i suoi messaggi recenti sono stati eliminati."
+  },
+  "learn.visual.role.admin": {
+    "message": "Amministratore"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Timeout dei membri"
+  },
+  "learn.visual.role.messages": {
+    "message": "Gestisci messaggi"
+  },
+  "learn.visual.role.kick": {
+    "message": "Espelli membri"
+  },
+  "learn.visual.role.title": {
+    "message": "Ruolo Moderatore"
+  },
+  "learn.visual.role.before": {
+    "message": "Account hackerato: può eliminare tutti i canali e tutti i ruoli."
+  },
+  "learn.visual.role.after": {
+    "message": "Account hackerato: i canali e i ruoli sono fuori dalla sua portata."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Fare tutto, ovunque, anche nei canali che gli sono chiusi. Nessuna impostazione dei canali lo ferma."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Dare a un complice i ruoli posti sotto il suo, o toglierli al tuo team."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Eliminare i canali e i loro messaggi, poi crearne altri per fare spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Creare un webhook e postare dall'esterno, anche dopo aver perso il suo ruolo."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Bandire tutti i membri posti sotto il suo ruolo, con i loro messaggi recenti."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Menziona @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Mandare un link di truffa con una notifica a tutto il server."
+  },
+  "learn.visual.perm.title": {
+    "message": "Un account hackerato può:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Dispositivi"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lione, Francia · questo dispositivo"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Città sconosciuta · 4 minuti fa"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Disconnetti tutti i dispositivi"
+  },
+  "learn.visual.devices.done": {
+    "message": "Lo sconosciuto è disconnesso. Cambia subito la password."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Regalo! 1 anno di Nitro gratis, valido ancora per 10 minuti 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "L'indirizzo imita Discord, con una “l” al posto della “i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Il conto alla rovescia ti spinge a cliccare senza pensare."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Un amico che non scrive mai così: il suo account è probabilmente hackerato."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Sta tutto nelle immagini, per sfuggire ai filtri di testo."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Una celebrità “regala” soldi su un sito di casinò o di cripto."
+  },
+  "learn.visual.scam.game": {
+    "message": "ehi, puoi provare il mio gioco? mi servono pareri prima di pubblicarlo"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Un programma da avviare, mandato in messaggio privato."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Nessuna pagina Steam o itch.io, solo un file o un sito sconosciuto."
+  },
+  "learn.visual.scam.support": {
+    "message": "Il tuo account è stato segnalato e verrà eliminato entro 24 ore. Scansiona questo codice per dimostrare la tua identità."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Il team di Discord non ti chiede mai la password, né via e-mail né in messaggio privato."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Questo QR code collega il truffatore al tuo account."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Chiunque può chiamarsi “Discord Support”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} punti su {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "so dove abiti, pubblicherò il tuo indirizzo"
+  },
+  "learn.visual.report.title": {
+    "message": "Segnala il messaggio"
+  },
+  "learn.visual.report.text": {
+    "message": "Scegli la violazione, precisala, poi invia."
+  },
+  "learn.visual.report.reply": {
+    "message": "Rispondi"
+  },
+  "learn.visual.report.copy": {
+    "message": "Copia il link del messaggio"
+  },
+  "inviteCard.cta": {
+    "message": "Aggiungi il bot"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Lingua del bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Lingua attuale: **Segui la lingua di Discord**. Vale per le tue risposte su tutti i server e sulla dashboard."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Scegli la lingua del bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Segui la lingua di Discord"
   }
 }

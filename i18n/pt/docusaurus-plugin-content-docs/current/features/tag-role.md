@@ -53,7 +53,7 @@ O Cargo de Tag é dado automaticamente a qualquer membro: por isso recusamos os 
 - **Um cargo gerenciado** por um aplicativo ou pelo boost do servidor: o Discord proíbe atribuí-lo manualmente. Crie um cargo normal no lugar.
 - **Um cargo posicionado acima do cargo do RaidProtect**: arraste o cargo do RaidProtect para cima dele em **Configurações do servidor > Cargos**.
 - **Um cargo posicionado acima do seu cargo mais alto** (exceto para o proprietário do servidor).
-- **Um cargo com permissões sensíveis**: Administrador, Banir, Expulsar, Gerenciar servidor, canais, mensagens, cargos, webhooks, expressões, eventos ou tópicos. O botão “**Remover essas permissões**”, abaixo do erro, as retira por você.
+- **Um cargo com [permissões sensíveis](/learn/discord-permissions)**: Administrador, Banir, Expulsar, Gerenciar servidor, canais, mensagens, cargos, webhooks, expressões, eventos ou tópicos. O botão “**Remover essas permissões**”, abaixo do erro, as retira por você.
 
 ### Quadros de alerta {#warnings}
 
