@@ -119,9 +119,7 @@
   object-fit: cover;
 }
 
-/* Pastille de statut « online » (vert plein), calque indépendant au-dessus des
-   deux avatars (z-index > .mockupAvatarPrev) pour ne jamais être masquée pendant
-   le crossfade. Position calée sur le bord bas-droit du cercle d'avatar
+/* Pastille de statut « online », au-dessus de l'avatar
    (avatar : top 68px, left 16px, 96px). */
 .mockupStatus {
   position: absolute;
@@ -136,10 +134,13 @@
 }
 
 .mockupBody {
-  padding: 3.4rem 1rem 1rem;
+  padding: 0 1rem 1rem;
 }
 
 .mockupNameRow {
+  position: absolute;
+  bottom: 0;
+  left: 1rem;
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -304,69 +305,47 @@
 
 /* ---- Bascule d'identité ---- */
 
-/* Crossfade des aplats (bannière + avatar) : le calque courant est déjà plein,
-   le calque sortant se fond de 1 → 0. Aucun clignotement. */
-.mockupFadeOut {
-  animation: mockFadeOut 0.85s ease forwards;
-  pointer-events: none;
+.mockupHeads {
+  position: relative;
+  height: 196px;
 }
 
-@keyframes mockFadeOut {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-.mockupBannerPrev {
+/* Opaque : la bannière et l'avatar peuvent être transparents, rien ne doit se voir au travers. */
+.mockupHead {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
+  z-index: 0;
+  background: var(--dc-card);
+}
+
+.mockupHeadPrev {
   z-index: 1;
 }
 
-.mockupAvatarPrev {
-  z-index: 3;
+.mockupHeadOn {
+  z-index: 2;
 }
 
-/* Nom : défilement vertical dans une fenêtre (pas de cross-fondu, qui
-   superposerait deux mots = effet fantôme). Le nouveau monte depuis le bas,
-   l'ancien sort par le haut. */
-.mockupNameWrap {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  padding-right: 0.16em;
+.mockupHeadIn {
+  animation: headWipe 0.8s cubic-bezier(0.65, 0, 0.2, 1);
 }
 
-.mockupNamePrev {
-  position: absolute;
-  top: 0;
-  left: 0;
+@keyframes headWipe {
+  from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); }
+  to   { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); }
 }
 
-.mockupNameIn {
-  animation: nameRollIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+.mockupMessageText {
+  animation: messageIn 0.4s 0.3s both;
 }
 
-.mockupNameOut {
-  animation: nameRollOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes nameRollIn {
-  from { transform: translateY(95%); opacity: 0; }
-  to   { transform: translateY(0);   opacity: 1; }
-}
-
-@keyframes nameRollOut {
-  from { transform: translateY(0);    opacity: 1; }
-  to   { transform: translateY(-95%); opacity: 0; }
+@keyframes messageIn {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mockupFadeOut,
-  .mockupNameIn,
-  .mockupNameOut { animation: none; }
-  .mockupFadeOut { opacity: 0; }
+  .mockupHeadIn,
+  .mockupMessageText { animation: none; }
 }
 
 /* ---- Overlay au survol : CTA "+ Customiser" ---- */

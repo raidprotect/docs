@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from '@docusaurus/Link'
 import Translate from '@docusaurus/Translate'
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import styles from './styles.module.css'
 
 /** Teinte du cercle d'avatar RaidProtect (rouge de marque), seul avatar rendu
@@ -27,21 +28,19 @@ const BANNER = (slug: string) => `/img/identity/${slug}-banner.webp`
 const AVATAR = (slug: string) => `/img/identity/${slug}-avatar.webp`
 const ICON = (file: string) => `/img/landing/${file}`
 
-// Jeu d'identités piloté par les assets. RaidProtect en ancrage (logo + rouge),
-// puis des communautés réelles ; chacune a son nom en SVG et sa bannière WebP.
-// L'avatar est, pour l'instant, l'icône du serveur (sauf RaidProtect).
-const IDENTITIES: Identity[] = [
-    { slug: 'raidprotect', avatar: { kind: 'mark' }, nameSrc: NAME('raidprotect'), bannerSrc: BANNER('raidprotect'), label: 'RaidProtect' },
-    { slug: 'cyrilmp4', avatar: { kind: 'img', src: ICON('iconCyrilmp4.webp') }, nameSrc: NAME('cyrilmp4'), bannerSrc: BANNER('cyrilmp4'), label: 'CYRILmp4' },
-    { slug: 'jobless', avatar: { kind: 'img', src: ICON('iconJobless.webp') }, nameSrc: NAME('jobless'), bannerSrc: BANNER('jobless'), label: 'Jobless' },
-    { slug: 'ligue1', avatar: { kind: 'img', src: ICON('iconLigue1.webp') }, nameSrc: NAME('ligue1'), bannerSrc: BANNER('ligue1'), label: 'Ligue 1' },
-    { slug: 'nationsglory', avatar: { kind: 'img', src: ICON('iconNationsGlory.webp') }, nameSrc: NAME('nationsglory'), bannerSrc: BANNER('nationsglory'), label: 'NG' },
-    { slug: 'slashfr', avatar: { kind: 'img', src: ICON('iconSlashFR.webp') }, nameSrc: NAME('slashfr'), bannerSrc: BANNER('slashfr'), label: 'Rooster' },
-    { slug: 'whiteoutsurvival', avatar: { kind: 'img', src: AVATAR('whiteoutsurvival') }, nameSrc: NAME('whiteoutsurvival'), bannerSrc: BANNER('whiteoutsurvival'), label: 'Ben' },
-]
-const COUNT = IDENTITIES.length
+const RAIDPROTECT: Identity = { slug: 'raidprotect', avatar: { kind: 'mark' }, nameSrc: NAME('raidprotect'), bannerSrc: BANNER('raidprotect'), label: 'RaidProtect' }
+const CYRIL: Identity = { slug: 'cyrilmp4', avatar: { kind: 'img', src: ICON('iconCyrilmp4.webp') }, nameSrc: NAME('cyrilmp4'), bannerSrc: BANNER('cyrilmp4'), label: 'CYRILmp4' }
+const LIGUE1: Identity = { slug: 'ligue1', avatar: { kind: 'img', src: ICON('iconLigue1.webp') }, nameSrc: NAME('ligue1'), bannerSrc: BANNER('ligue1'), label: 'Ligue 1' }
+const ROOSTER: Identity = { slug: 'slashfr', avatar: { kind: 'img', src: ICON('iconSlashFR.webp') }, nameSrc: NAME('slashfr'), bannerSrc: BANNER('slashfr'), label: 'Rooster' }
+const BEN: Identity = { slug: 'whiteoutsurvival', avatar: { kind: 'img', src: AVATAR('whiteoutsurvival') }, nameSrc: NAME('whiteoutsurvival'), bannerSrc: BANNER('whiteoutsurvival'), label: 'Ben' }
 
-const IDENTITY_FADE_MS = 850
+// Des serveurs connus dans la langue du visiteur.
+const BY_LOCALE: Record<string, Identity[]> = {
+    fr: [RAIDPROTECT, CYRIL, LIGUE1, BEN, ROOSTER],
+}
+const DEFAULT_IDENTITIES = [RAIDPROTECT, LIGUE1, BEN]
+
+const CYCLE_MS = 3200
 
 export type IdentityMockupProps = {
     /** Lien du bouton révélé au survol (paiement Founder par défaut).
@@ -57,38 +56,23 @@ export type IdentityMockupProps = {
  * Composant autonome, réutilisable ailleurs.
  */
 export default function IdentityMockup({ ctaHref = 'https://raidprotect.bot/founder' }: IdentityMockupProps = {}): React.ReactNode {
-    const [index, setIndex] = useState(0)
-    // Index de l'identité sortante : rendu en calque au-dessus, il se fond
-    // (crossfade) pour éviter tout clignotement pendant le changement.
-    const [prev, setPrev] = useState<number | null>(null)
-    const idxRef = useRef(0)
+    const { i18n } = useDocusaurusContext()
+    const identities = BY_LOCALE[i18n.currentLocale] ?? DEFAULT_IDENTITIES
+    const count = identities.length
+    const [{ index, prev }, setShown] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null })
 
     useEffect(() => {
-        if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-        const timer = setInterval(() => {
-            const cur = idxRef.current
-            const next = (cur + 1) % COUNT
-            idxRef.current = next
-            setPrev(cur)
-            setIndex(next)
-        }, 3200)
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const timer = setInterval(() => setShown(s => ({ index: (s.index + 1) % count, prev: s.index })), CYCLE_MS)
         return () => clearInterval(timer)
-    }, [])
+    }, [count])
 
-    // Retire le calque sortant une fois le fondu terminé.
-    useEffect(() => {
-        if (prev == null) return
-        const t = setTimeout(() => setPrev(null), IDENTITY_FADE_MS)
-        return () => clearTimeout(t)
-    }, [prev, index])
-
-    const id = IDENTITIES[index]
-    const old = prev != null ? IDENTITIES[prev] : null
+    const id = identities[index]
 
     const renderAvatarInner = (avatar: Avatar) =>
         avatar.kind === 'mark'
             ? <span className={styles.mockupAvatarMark} />
-            : <img className={styles.mockupAvatarImg} src={avatar.src} alt="" aria-hidden loading="lazy" />
+            : <img className={styles.mockupAvatarImg} src={avatar.src} alt="" aria-hidden />
 
     const avatarBg = (identity: Identity): React.CSSProperties | undefined =>
         identity.avatar.kind === 'mark' ? { background: RP_TINT } : undefined
@@ -98,36 +82,30 @@ export default function IdentityMockup({ ctaHref = 'https://raidprotect.bot/foun
             <div className={styles.tilt}>
                 <div className={styles.mockup}>
                     <button type="button" className={styles.mockupMenu} tabIndex={-1}>⋯</button>
-                    <div className={styles.mockupBanner} style={{ backgroundImage: `url(${id.bannerSrc})` }} />
-                    {old && (
-                        <div key={`banner-${prev}`} className={`${styles.mockupBanner} ${styles.mockupBannerPrev} ${styles.mockupFadeOut}`} style={{ backgroundImage: `url(${old.bannerSrc})` }} />
-                    )}
-                    <div className={styles.mockupAvatar} style={avatarBg(id)}>
-                        {renderAvatarInner(id.avatar)}
+                    {/* Toutes les identités sont empilées et déjà chargées : la nouvelle recouvre l'ancienne d'un seul balayage. */}
+                    <div className={styles.mockupHeads}>
+                        {identities.map((identity, i) => (
+                            <div
+                                key={identity.slug}
+                                className={[styles.mockupHead, i === index && styles.mockupHeadOn, i === index && prev !== null && styles.mockupHeadIn, i === prev && styles.mockupHeadPrev].filter(Boolean).join(' ')}>
+                                <div className={styles.mockupBanner} style={{ backgroundImage: `url(${identity.bannerSrc})` }} />
+                                <div className={styles.mockupAvatar} style={avatarBg(identity)}>
+                                    {renderAvatarInner(identity.avatar)}
+                                </div>
+                                <div className={styles.mockupNameRow}>
+                                    <img className={styles.mockupNameImg} src={identity.nameSrc} alt="" aria-hidden />
+                                    <span className={styles.mockupTag}>
+                                        <svg className={styles.mockupTagVerified} width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path fill="currentColor" fillRule="evenodd" clipRule="evenodd" d="M19.06 6.94a1.5 1.5 0 0 1 0 2.12l-8 8a1.5 1.5 0 0 1-2.12 0l-4-4a1.5 1.5 0 0 1 2.12-2.12L10 13.88l6.94-6.94a1.5 1.5 0 0 1 2.12 0Z" />
+                                        </svg>
+                                        <span className={styles.mockupTagText}>APP</span>
+                                    </span>
+                                </div>
+                            </div>
+                        ))}
                     </div>
-                    {old && (
-                        <div key={`avatar-${prev}`} className={`${styles.mockupAvatar} ${styles.mockupAvatarPrev} ${styles.mockupFadeOut}`} style={avatarBg(old)}>
-                            {renderAvatarInner(old.avatar)}
-                        </div>
-                    )}
-                    {/* Statut hors des avatars : calque au-dessus des deux, jamais masqué
-                        par le crossfade. */}
                     <span className={styles.mockupStatus} />
                     <div className={styles.mockupBody}>
-                        <div className={styles.mockupNameRow}>
-                            <span className={styles.mockupNameWrap}>
-                                <img key={`name-${index}`} className={`${styles.mockupNameImg} ${styles.mockupNameIn}`} src={id.nameSrc} alt="" aria-hidden />
-                                {old && (
-                                    <img key={`name-${prev}`} className={`${styles.mockupNameImg} ${styles.mockupNamePrev} ${styles.mockupNameOut}`} src={old.nameSrc} alt="" aria-hidden />
-                                )}
-                            </span>
-                            <span className={styles.mockupTag}>
-                                <svg className={styles.mockupTagVerified} width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path fill="currentColor" fillRule="evenodd" clipRule="evenodd" d="M19.06 6.94a1.5 1.5 0 0 1 0 2.12l-8 8a1.5 1.5 0 0 1-2.12 0l-4-4a1.5 1.5 0 0 1 2.12-2.12L10 13.88l6.94-6.94a1.5 1.5 0 0 1 2.12 0Z" />
-                                </svg>
-                                <span className={styles.mockupTagText}>APP</span>
-                            </span>
-                        </div>
                         <div className={styles.mockupUser}>
                             RaidProtect#0418
                             <img className={styles.mockupSlash} src="/img/icons/iconSupportsCommand.svg" alt="" aria-hidden />
@@ -162,9 +140,11 @@ export default function IdentityMockup({ ctaHref = 'https://raidprotect.bot/foun
                             <span className={styles.mockupActivityValue}>/settings</span>
                         </div>
                         <div className={styles.mockupMessage}>
-                            <Translate id="premium.mockup.message" values={{ name: id.label }}>
-                                {'Envoyer un message à @{name}'}
-                            </Translate>
+                            <span key={id.slug} className={styles.mockupMessageText}>
+                                <Translate id="premium.mockup.message" values={{ name: id.label }}>
+                                    {'Envoyer un message à @{name}'}
+                                </Translate>
+                            </span>
                             <span className={styles.mockupEmoji}>☺</span>
                         </div>
                     </div>
