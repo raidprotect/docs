@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Бан, софтбан, изгонване, timeout, mute, затвор, предупреждение: какво наистина прави всяка санкция в Discord, коя да избереш според ситуацията и най-честите грешки.",
+    "message": "Бан, софтбан, изгонване, timeout, mute, затвор, предупреждение: какво наистина прави всяка санкция в Discord, коя да избереш и най-честите грешки.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Най-малките привилегии означават да даваш на всеки член и бот само строго необходимите разрешения. Защо това е най-добрата ти защита срещу нюк и как да я приложиш.",
+    "message": "Давай на всеки член и бот само необходимите разрешения. Защо това е най-добрата ти защита срещу нюк и как да го приложиш.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Селфботът автоматизира потребителски акаунт в Discord през API, което Discord забранява. Какво представлява, как се използва за рейдове и спам и как да се пазиш от него.",
+    "message": "Селфботът автоматизира обикновен акаунт в Discord, което Discord забранява. Какво представлява, как служи за рейдове и спам и как да се пазиш от него.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Бот като Jalapeno показва „this server is raidable“? Съобщението сигнализира само, че външните приложения са разрешени. Какво наистина означава и как да защитиш сървъра си.",
+    "message": "Бот показва „this server is raidable“? Съобщението казва само, че външните приложения са разрешени. Какво означава наистина и какво да настроиш.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha в Discord, външна уеб страница или Activity: начините да проверяваш новите членове, какво събира всеки от тях и как да разпознаеш двойните акаунти без IP адрес.",
+    "message": "Captcha в Discord, на уеб страница или в Activity: как да проверяваш новите членове, какво събира всеки метод и как да разпознаеш двойни акаунти без IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

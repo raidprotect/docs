@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Un nuke Discord è la distruzione di un server dall'interno tramite abuso dei permessi: canali eliminati, bandi di massa. Definizione, differenza con un raid e prevenzione.",
+    "message": "Un nuke Discord distrugge un server dall'interno: canali eliminati, ban di massa. Come succede, la differenza con un raid e come prevenirlo.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, avvertimento: cosa fa davvero ogni sanzione Discord, quale scegliere a seconda della situazione, e gli errori più frequenti.",
+    "message": "Ban, softban, kick, timeout, mute, jail, avvertimento: cosa fa davvero ogni sanzione Discord, quale scegliere e gli errori più frequenti.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Un bot come Jalapeno mostra “this server is raidable”? Questo messaggio segnala solo che le applicazioni esterne sono autorizzate. Cosa significa davvero, e come proteggere il tuo server.",
+    "message": "Un bot mostra “this server is raidable”? Segnala solo che le applicazioni esterne sono autorizzate. Cosa significa davvero e cosa regolare.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -7983,7 +7983,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha in Discord, pagina web esterna o Activity: i modi di verificare i nuovi membri, cosa recupera ciascuno, e come individuare i doppi account senza indirizzo IP.",
+    "message": "Captcha in Discord, pagina web o Activity: come verificare i nuovi membri, cosa recupera ogni metodo e come individuare i doppi account senza IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

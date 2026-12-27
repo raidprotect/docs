@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Ένα nuke στο Discord είναι η καταστροφή ενός διακομιστή από μέσα μέσω κατάχρησης δικαιωμάτων: διαγραμμένα κανάλια, μαζικοί αποκλεισμοί. Ορισμός, διαφορά από το raid και πρόληψη.",
+    "message": "Ένα nuke στο Discord καταστρέφει έναν διακομιστή από μέσα: διαγραμμένα κανάλια, μαζικοί αποκλεισμοί. Πώς συμβαίνει, διαφορά από το raid και πρόληψη.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Ένα raid στο Discord είναι η συντονισμένη άφιξη δεκάδων λογαριασμών για να στείλουν spam και να κατακλύσουν έναν διακομιστή. Ορισμός, διαφορά από το nuke και πώς να το μπλοκάρετε.",
+    "message": "Ένα raid στο Discord είναι η συντονισμένη άφιξη δεκάδων λογαριασμών για spam σε έναν διακομιστή. Διαφορά από το nuke και πώς να το μπλοκάρετε.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, προειδοποίηση: τι κάνει πραγματικά κάθε κύρωση στο Discord, ποια να επιλέξετε ανάλογα με την περίσταση και τα πιο συχνά λάθη.",
+    "message": "Ban, softban, kick, timeout, mute, jail, προειδοποίηση: τι κάνει πραγματικά κάθε κύρωση στο Discord, ποια να επιλέξετε και τα πιο συχνά λάθη.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Το ελάχιστο προνόμιο σημαίνει να δίνετε σε κάθε μέλος και bot μόνο τα απολύτως απαραίτητα δικαιώματα. Γιατί είναι η καλύτερη άμυνά σας κατά των nuke και πώς να το εφαρμόσετε.",
+    "message": "Δώστε σε κάθε μέλος και bot μόνο τα απαραίτητα δικαιώματα. Γιατί είναι η καλύτερη άμυνά σας κατά των nuke και πώς να το εφαρμόσετε.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Ένα self-bot αυτοματοποιεί έναν λογαριασμό χρήστη του Discord μέσω του API, κάτι που το Discord απαγορεύει. Τι είναι, πώς χρησιμοποιείται σε raids και spam και πώς να προστατευτείτε.",
+    "message": "Ένα self-bot αυτοματοποιεί έναν απλό λογαριασμό Discord, κάτι που το Discord απαγορεύει. Τι είναι, πώς χρησιμεύει σε raids και spam και πώς προστατεύεστε.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Ένα bot όπως το Jalapeno εμφανίζει «this server is raidable»; Το μήνυμα δείχνει μόνο ότι επιτρέπονται οι εξωτερικές εφαρμογές. Τι σημαίνει πραγματικά και πώς να προστατεύσετε τον διακομιστή σας.",
+    "message": "Ένα bot εμφανίζει «this server is raidable»; Δείχνει μόνο ότι επιτρέπονται οι εξωτερικές εφαρμογές. Τι σημαίνει πραγματικά και τι να ρυθμίσετε.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2770,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Το spam στο Discord είναι η αποστολή ανεπιθύμητων και επαναλαμβανόμενων μηνυμάτων σε έναν διακομιστή ή ιδιωτικά. Οι μορφές του, γιατί είναι πρόβλημα και πώς να το σταματήσετε.",
+    "message": "Το spam στο Discord είναι ανεπιθύμητα, επαναλαμβανόμενα μηνύματα σε διακομιστή ή ιδιωτικά. Οι μορφές του, γιατί είναι πρόβλημα και πώς να το σταματήσετε.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -2950,7 +2950,7 @@
     "description": "Learn article meta title: token grabber"
   },
   "learn.token-grabber.metaDescription": {
-    "message": "Ένα token grabber είναι ένα κακόβουλο πρόγραμμα που κλέβει το token ενός λογαριασμού Discord για να τον παραβιάσει, χωρίς κωδικό πρόσβασης. Πώς λειτουργεί και πώς να προστατευτείτε.",
+    "message": "Ένα token grabber είναι κακόβουλο πρόγραμμα που κλέβει την πρόσβαση σε έναν λογαριασμό Discord, χωρίς κωδικό. Πώς λειτουργεί και πώς προστατεύεστε.",
     "description": "Learn article meta description: token grabber"
   },
   "learn.token-grabber.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha στο Discord, σε εξωτερική ιστοσελίδα ή σε Activity: οι τρόποι επαλήθευσης των νέων μελών, τι συλλέγει ο καθένας και πώς εντοπίζονται οι διπλοί λογαριασμοί χωρίς διεύθυνση IP.",
+    "message": "Captcha στο Discord, σε ιστοσελίδα ή σε Activity: πώς επαληθεύετε τα νέα μέλη, τι συλλέγει κάθε μέθοδος και πώς εντοπίζονται διπλοί λογαριασμοί χωρίς IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

@@ -3000,7 +3000,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Ein Discord-Nuke ist die Zerstörung eines Servers von innen durch Rechtemissbrauch: gelöschte Kanäle, Massenbans. Definition, Unterschied zum Raid und Vorbeugung.",
+    "message": "Ein Discord-Nuke zerstört einen Server von innen: gelöschte Kanäle, Massenbans. Wie es dazu kommt, der Unterschied zum Raid und wie man vorbeugt.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3212,7 +3212,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Ein Discord-Raid ist das koordinierte Eintreffen dutzender Konten, um einen Server zu spammen und zu überlasten. Definition, Unterschied zum Nuke und wie man ihn blockiert.",
+    "message": "Bei einem Discord-Raid kommen Dutzende Konten koordiniert auf einen Server, um ihn zu spammen. Ablauf, Unterschied zum Nuke und wie man ihn blockiert.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.title": {
@@ -3580,7 +3580,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Least Privilege bedeutet, jedem Mitglied und Bot nur die unbedingt nötigen Rechte zu geben. Warum das Ihre beste Anti-Nuke-Verteidigung ist und wie man es umsetzt.",
+    "message": "Geben Sie jedem Mitglied und jedem Bot nur die nötigen Rechte. Warum das Ihre beste Verteidigung gegen einen Nuke ist und wie Sie es umsetzen.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.title": {
@@ -3716,7 +3716,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Ein Self-Bot automatisiert ein Discord-Benutzerkonto über die API, was von Discord verboten ist. Was das ist, wie er bei Raids und Spam dient und wie man sich schützt.",
+    "message": "Ein Self-Bot automatisiert ein normales Discord-Konto, was Discord verbietet. Was das ist, wie er für Raids und Spam genutzt wird und wie man sich schützt.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.title": {
@@ -3908,7 +3908,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Ein Bot wie Jalapeno zeigt „this server is raidable“? Diese Meldung signalisiert nur, dass externe Anwendungen erlaubt sind. Was das wirklich bedeutet und wie Sie Ihren Server schützen.",
+    "message": "Ein Bot zeigt „this server is raidable“? Er meldet nur, dass externe Anwendungen erlaubt sind. Was das wirklich bedeutet und was Sie einstellen sollten.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -4028,7 +4028,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Discord-Spam ist das Versenden unerwünschter und sich wiederholender Nachrichten auf einem Server oder privat. Seine Formen, warum er ein Problem ist und wie man ihn stoppt.",
+    "message": "Discord-Spam sind unerwünschte, wiederholte Nachrichten auf einem Server oder privat. Seine Formen, warum er ein Problem ist und wie man ihn stoppt.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.title": {
@@ -4200,7 +4200,7 @@
     "description": "Learn article meta title: token grabber"
   },
   "learn.token-grabber.metaDescription": {
-    "message": "Ein Token Grabber ist ein Schadprogramm, das den Discord-Token eines Kontos stiehlt, um es ohne Passwort zu übernehmen. Wie es funktioniert und wie man sich schützt.",
+    "message": "Ein Token Grabber ist ein Schadprogramm, das den Zugang zu einem Discord-Konto stiehlt, ganz ohne Passwort. Wie es funktioniert und wie man sich schützt.",
     "description": "Learn article meta description: token grabber"
   },
   "learn.token-grabber.title": {
@@ -7939,7 +7939,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha in Discord, auf einer externen Webseite oder in einer Activity: die Möglichkeiten, neue Mitglieder zu verifizieren, was jede davon abruft und wie man Zweitkonten ohne IP-Adresse erkennt.",
+    "message": "Captcha in Discord, auf einer Webseite oder in einer Activity: neue Mitglieder verifizieren, was jede Methode abruft und wie man Zweitkonten ohne IP erkennt.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

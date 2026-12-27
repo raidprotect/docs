@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Бан, софтбан, исключение, тайм-аут, мьют, тюрьма, предупреждение: что на самом деле делает каждая санкция Discord, какую выбрать в зависимости от ситуации и самые частые ошибки.",
+    "message": "Бан, софтбан, исключение, тайм-аут, мьют, тюрьма, предупреждение: что на самом деле делает каждая санкция Discord, какую выбрать и частые ошибки.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Селфбот автоматизирует пользовательский аккаунт Discord через API, а Discord это запрещает. Что это такое, как селфботы используют для рейдов и спама и как от них защититься.",
+    "message": "Селфбот автоматизирует обычный аккаунт Discord, а Discord это запрещает. Что это такое, как его используют для рейдов и спама и как защититься.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Бот вроде Jalapeno пишет «this server is raidable»? Это сообщение лишь показывает, что внешние приложения разрешены. Что оно значит на самом деле и как защитить ваш сервер.",
+    "message": "Бот пишет «this server is raidable»? Это значит лишь, что внешние приложения разрешены. Что это значит на самом деле и что настроить.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Капча в Discord, на внешней веб-странице или в Activity: способы проверки новых участников, какие данные собирает каждый из них и как находить двойные аккаунты без IP-адреса.",
+    "message": "Капча в Discord, на веб-странице или в Activity: как проверять новых участников, что собирает каждый способ и как находить двойные аккаунты без IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

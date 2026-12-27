@@ -3000,7 +3000,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Um nuke no Discord é a destruição de um servidor por dentro, com abuso de permissões: canais apagados, banimentos em massa. Configuração, diferença para um raid e prevenção.",
+    "message": "Um nuke no Discord destrói um servidor por dentro: canais apagados, banimentos em massa. Como acontece, a diferença para um raid e como evitar.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3908,7 +3908,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Um bot como o Jalapeno exibe \"this server is raidable\"? Essa mensagem só sinaliza que as aplicações externas estão autorizadas. O que isso realmente significa, e como proteger seu servidor.",
+    "message": "Um bot exibe \"this server is raidable\"? Ele só sinaliza que os aplicativos externos estão autorizados. O que isso realmente significa e o que ajustar.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -7931,7 +7931,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha no Discord, página web externa ou Activity: as formas de verificar os novos membros, o que cada uma obtém e como detectar contas duplicadas sem endereço IP.",
+    "message": "Captcha no Discord, página web ou Activity: como verificar os novos membros, o que cada método obtém e como detectar contas duplicadas sem IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

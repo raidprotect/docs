@@ -3601,7 +3601,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Đặc quyền tối thiểu là chỉ cấp cho mỗi thành viên và bot những quyền thực sự cần thiết. Vì sao đó là hàng phòng thủ chống nuke tốt nhất của bạn, và cách áp dụng.",
+    "message": "Chỉ cấp cho mỗi thành viên và bot những quyền cần thiết. Vì sao đó là hàng phòng thủ tốt nhất của bạn trước nuke, và cách áp dụng.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.title": {
@@ -3929,7 +3929,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Một bot như Jalapeno hiển thị “this server is raidable”? Thông báo này chỉ cho biết các ứng dụng bên ngoài được cho phép. Nó thực sự có nghĩa gì, và cách bảo vệ máy chủ của bạn.",
+    "message": "Một bot hiển thị “this server is raidable”? Nó chỉ cho biết các ứng dụng bên ngoài được cho phép. Ý nghĩa thực sự là gì, và cần chỉnh gì.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -4049,7 +4049,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Spam Discord là việc gửi các tin nhắn không mong muốn và lặp đi lặp lại trên một máy chủ hoặc trong tin nhắn riêng. Các dạng của nó, vì sao là vấn đề, và cách ngăn chặn.",
+    "message": "Spam Discord là những tin nhắn không mong muốn, lặp đi lặp lại trên máy chủ hoặc tin nhắn riêng. Các dạng của nó, vì sao là vấn đề, và cách ngăn chặn.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.title": {
@@ -4497,7 +4497,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, cảnh cáo: mỗi hình phạt Discord thực sự làm gì, nên chọn hình phạt nào tùy tình huống, và những sai lầm thường gặp nhất.",
+    "message": "Ban, softban, kick, timeout, mute, jail, cảnh cáo: mỗi hình phạt Discord thực sự làm gì, nên chọn hình phạt nào, và những sai lầm thường gặp.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -7983,7 +7983,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha trong Discord, trang web bên ngoài hay Activity: các cách xác minh thành viên mới, mỗi cách lấy những gì, và cách phát hiện tài khoản phụ mà không cần địa chỉ IP.",
+    "message": "Captcha trong Discord, trang web hay Activity: cách xác minh thành viên mới, mỗi cách thu thập những gì, và cách phát hiện tài khoản phụ không cần IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

@@ -20,7 +20,7 @@ export default function DiscordRaidPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-raid.metaDescription',
       message:
-        "Un raid Discord, c'est l'arrivée coordonnée de dizaines de comptes pour spammer et saturer un serveur. Définition, différence avec un nuke, et comment le bloquer.",
+        "Un raid Discord, c'est l'arrivée coordonnée de dizaines de comptes pour spammer un serveur. Son déroulé, la différence avec un nuke, et comment le bloquer.",
       description: 'Learn article meta description: Discord raid',
     }),
     term: translate({

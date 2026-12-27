@@ -18,7 +18,7 @@ export default function SelfBotPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.self-bot.metaDescription',
       message:
-        "Un self-bot automatise un compte utilisateur Discord via l'API, ce qui est interdit par Discord. Ce que c'est, comment il sert aux raids et au spam, et comment s'en protéger.",
+        "Un self-bot automatise un compte Discord classique, ce que Discord interdit. Ce que c'est, comment il sert aux raids et au spam, et comment s'en protéger.",
       description: 'Learn article meta description: self-bot',
     }),
     term: translate({

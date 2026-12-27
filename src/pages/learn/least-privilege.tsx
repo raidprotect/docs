@@ -18,7 +18,7 @@ export default function MoindrePrivilegePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.least-privilege.metaDescription',
       message:
-        "Le moindre privilège, c'est ne donner à chaque membre et bot que les permissions strictement nécessaires. Pourquoi c'est votre meilleure défense anti-nuke, et comment l'appliquer.",
+        "Ne donner à chaque membre et à chaque bot que les permissions nécessaires : pourquoi c'est votre meilleure défense contre un nuke, et comment l'appliquer.",
       description: 'Learn article meta description: least privilege',
     }),
     term: translate({

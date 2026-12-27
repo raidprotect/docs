@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, izbacivanje, privremeno isključivanje, mute, jail, upozorenje: što svaka Discord sankcija zapravo radi, koju odabrati ovisno o situaciji i koje su najčešće pogreške.",
+    "message": "Ban, softban, izbacivanje, timeout, mute, jail, upozorenje: što svaka Discord sankcija zapravo radi, koju odabrati i koje su najčešće pogreške.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot poput Jalapeña prikazuje „this server is raidable“? Ta poruka samo upozorava da su vanjske aplikacije dopuštene. Što to zapravo znači i kako zaštititi svoj poslužitelj.",
+    "message": "Bot prikazuje „this server is raidable“? Samo upozorava da su vanjske aplikacije dopuštene. Što to zapravo znači i što treba podesiti.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha u Discordu, na vanjskoj web-stranici ili u Activityju: načini provjere novih članova, što svaki prikuplja i kako prepoznati duple račune bez IP adrese.",
+    "message": "Captcha u Discordu, na web-stranici ili u Activityju: kako provjeriti nove članove, što svaki način prikuplja i kako prepoznati duple račune bez IP adrese.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

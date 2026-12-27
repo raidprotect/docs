@@ -18,7 +18,7 @@ export default function TokenGrabberPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.token-grabber.metaDescription',
       message:
-        "Un token grabber est un programme malveillant qui vole le token Discord d'un compte pour le pirater, sans mot de passe. Comment ça marche et comment se protéger.",
+        "Un token grabber est un programme malveillant qui vole l'accès à un compte Discord, sans mot de passe. Comment ça marche, et comment s'en protéger.",
       description: 'Learn article meta description: token grabber',
     }),
     term: translate({

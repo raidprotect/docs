@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Een Discord-nuke is de vernietiging van een server van binnenuit door misbruik van machtigingen: verwijderde kanalen, massale bans. Definitie, verschil met een raid en preventie.",
+    "message": "Een Discord-nuke vernietigt een server van binnenuit: verwijderde kanalen, massale bans. Hoe het gebeurt, het verschil met een raid en hoe je het voorkomt.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Een Discord-raid is de gecoördineerde komst van tientallen accounts om een server te spammen en te overspoelen. Definitie, verschil met een nuke en hoe je het blokkeert.",
+    "message": "Bij een Discord-raid komen tientallen accounts gecoördineerd een server spammen. Hoe het verloopt, het verschil met een nuke en hoe je het blokkeert.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Minste rechten betekent dat je elk lid en elke bot alleen de strikt noodzakelijke machtigingen geeft. Waarom het je beste verdediging tegen nukes is en hoe je het toepast.",
+    "message": "Geef elk lid en elke bot alleen de machtigingen die nodig zijn. Waarom dat je beste verdediging tegen een nuke is en hoe je het toepast.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Een selfbot automatiseert een Discord-gebruikersaccount via de API, wat Discord verbiedt. Wat het is, hoe het wordt gebruikt voor raids en spam, en hoe je je ertegen beschermt.",
+    "message": "Een selfbot automatiseert een gewoon Discord-account, wat Discord verbiedt. Wat het is, hoe het dient voor raids en spam, en hoe je je beschermt.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Toont een bot zoals Jalapeno “this server is raidable”? Dat bericht geeft alleen aan dat externe apps zijn toegestaan. Wat het echt betekent en hoe je je server beschermt.",
+    "message": "Toont een bot “this server is raidable”? Dat betekent alleen dat externe apps zijn toegestaan. Wat het echt inhoudt en wat je moet instellen.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2770,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Discord-spam is het versturen van ongevraagde, herhaalde berichten op een server of in privéberichten. De vormen, waarom het een probleem is en hoe je het stopt.",
+    "message": "Discord-spam zijn ongevraagde, herhaalde berichten op een server of in privéberichten. De vormen, waarom het een probleem is en hoe je het stopt.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -2950,7 +2950,7 @@
     "description": "Learn article meta title: token grabber"
   },
   "learn.token-grabber.metaDescription": {
-    "message": "Een token grabber is een kwaadaardig programma dat het Discord-token van een account steelt om het te hacken, zonder wachtwoord. Hoe het werkt en hoe je je beschermt.",
+    "message": "Een token grabber is een kwaadaardig programma dat de toegang tot een Discord-account steelt, zonder wachtwoord. Hoe het werkt en hoe je je beschermt.",
     "description": "Learn article meta description: token grabber"
   },
   "learn.token-grabber.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha in Discord, op een externe webpagina of in een Activity: de manieren om nieuwe leden te verifiëren, wat elk ervan ophaalt, en hoe je dubbele accounts herkent zonder IP-adres.",
+    "message": "Captcha in Discord, op een webpagina of in een Activity: nieuwe leden verifiëren, wat elke methode ophaalt en hoe je dubbele accounts herkent zonder IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "A Discord nuke egy szerver belülről való tönkretétele jogosultságokkal visszaélve: törölt csatornák, tömeges kitiltások. Meghatározás, különbség a raidhez képest, és megelőzés.",
+    "message": "A Discord nuke belülről teszi tönkre a szervert: törölt csatornák, tömeges kitiltások. Hogyan történik, miben más, mint egy raid, és hogyan előzd meg.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "A Discord raid több tucat fiók összehangolt érkezése, hogy spameljenek és lebénítsanak egy szervert. Meghatározás, különbség a nuke-hoz képest, és hogyan blokkolhatod.",
+    "message": "A Discord raid során több tucat fiók érkezik összehangoltan, hogy spameljen egy szervert. Hogyan zajlik, miben más, mint a nuke, és hogyan blokkold.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Kitiltás, softban, kirúgás, időkorlát, mute, jail, figyelmeztetés: mit csinál valójában az egyes Discord-szankció, melyiket válaszd az adott helyzetben, és melyek a leggyakoribb hibák.",
+    "message": "Kitiltás, softban, kirúgás, időkorlát, mute, jail, figyelmeztetés: mit csinál valójában minden Discord-szankció, melyiket válaszd, és mik a gyakori hibák.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "A legkisebb jogosultság azt jelenti, hogy minden tagnak és botnak csak a szigorúan szükséges jogosultságokat adod meg. Miért ez a legjobb védekezésed a nuke ellen, és hogyan alkalmazd.",
+    "message": "Minden tagnak és botnak csak a szükséges jogosultságokat add meg. Miért ez a legjobb védekezésed a nuke ellen, és hogyan alkalmazd.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "A self-bot egy Discord-felhasználói fiókot automatizál az API-n keresztül, amit a Discord tilt. Mi ez, hogyan használják raidekhez és spamhez, és hogyan védekezhetsz ellene.",
+    "message": "A self-bot egy hagyományos Discord-fiókot automatizál, amit a Discord tilt. Mi ez, hogyan használják raidekhez és spamhez, és hogyan védekezz ellene.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Egy bot, például a Jalapeno, kiírja, hogy „this server is raidable”? Ez az üzenet csak azt jelzi, hogy a külső alkalmazások engedélyezettek. Mit jelent valójában, és hogyan védd meg a szerveredet.",
+    "message": "Egy bot kiírja, hogy „this server is raidable”? Csak azt jelzi, hogy a külső alkalmazások engedélyezettek. Mit jelent valójában, és mit állíts be.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha a Discordon belül, külső weboldalon vagy Activityben: az új tagok ellenőrzésének módjai, hogy mit gyűjt be mindegyik, és hogyan ismerhetők fel a többes fiókok IP-cím nélkül.",
+    "message": "Captcha a Discordon belül, weboldalon vagy Activityben: hogyan ellenőrizd az új tagokat, mit gyűjt be az egyes módszer, és hogyan szűrd ki a többes fiókokat.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

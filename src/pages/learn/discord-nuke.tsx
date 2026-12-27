@@ -18,7 +18,7 @@ export default function DiscordNukePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-nuke.metaDescription',
       message:
-        "Un nuke Discord, c'est la destruction d'un serveur de l'intérieur par abus de permissions : salons supprimés, bannissements de masse. Définition, différence avec un raid, et prévention.",
+        "Un nuke Discord détruit un serveur de l'intérieur : salons supprimés, bans en masse. Comment ça arrive, la différence avec un raid, et comment l'éviter.",
       description: 'Learn article meta description: Discord nuke',
     }),
     term: translate({

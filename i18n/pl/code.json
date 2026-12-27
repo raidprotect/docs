@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, wyrzucenie, timeout, mute, jail, ostrzeżenie: co naprawdę robi każda kara na Discordzie, którą wybrać w danej sytuacji i jakie błędy zdarzają się najczęściej.",
+    "message": "Ban, softban, wyrzucenie, timeout, mute, jail, ostrzeżenie: co naprawdę robi każda kara na Discordzie, którą wybrać i jakie błędy są najczęstsze.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Zasada najmniejszych uprawnień polega na tym, by każdemu członkowi i botowi dawać tylko niezbędne uprawnienia. Dlaczego to Twoja najlepsza obrona przed nuke'ami i jak ją stosować.",
+    "message": "Dawaj każdemu członkowi i botowi tylko niezbędne uprawnienia. Dlaczego to Twoja najlepsza obrona przed nukiem i jak to stosować.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Self-bot automatyzuje konto użytkownika Discorda przez API, co jest przez Discord zabronione. Czym jest, jak służy do raidów i spamu oraz jak się przed nim bronić.",
+    "message": "Self-bot automatyzuje zwykłe konto Discord, czego Discord zabrania. Czym jest, jak służy do raidów i spamu oraz jak się przed nim bronić.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot taki jak Jalapeno pokazuje „this server is raidable”? Ta wiadomość oznacza tylko, że zewnętrzne aplikacje są dozwolone. Co to naprawdę znaczy i jak chronić swój serwer.",
+    "message": "Bot pokazuje „this server is raidable”? To znaczy tylko, że zewnętrzne aplikacje są dozwolone. Co to naprawdę oznacza i co ustawić.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha w Discordzie, na zewnętrznej stronie lub w Activity: sposoby weryfikacji nowych członków, co każdy z nich zbiera i jak wykrywać podwójne konta bez adresu IP.",
+    "message": "Captcha w Discordzie, na stronie lub w Activity: jak weryfikować nowych członków, co zbiera każda metoda i jak wykrywać podwójne konta bez adresu IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

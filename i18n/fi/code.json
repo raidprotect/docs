@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord-nuke tarkoittaa palvelimen tuhoamista sisältäpäin oikeuksien väärinkäytöllä: kanavia poistetaan ja jäsenille annetaan massana porttikieltoja. Määritelmä, ero raidiin ja ehkäisy.",
+    "message": "Discord-nuke tuhoaa palvelimen sisältäpäin: poistettuja kanavia ja joukkoporttikieltoja. Miten se tapahtuu, ero raidiin ja miten se ehkäistään.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Porttikielto, softban, poisto palvelimelta, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä niistä sopii mihinkin tilanteeseen ja mitkä ovat yleisimmät virheet.",
+    "message": "Porttikielto, softban, poisto, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä valita ja yleisimmät virheet.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Vähimmän oikeuden periaate tarkoittaa, että jokaiselle jäsenelle ja botille annetaan vain ehdottoman tarpeelliset oikeudet. Miksi se on paras nuke-puolustuksesi ja miten sitä sovelletaan.",
+    "message": "Anna jokaiselle jäsenelle ja botille vain tarpeelliset oikeudet. Miksi se on paras puolustuksesi nukea vastaan ja miten sitä sovelletaan.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Selfbot automatisoi Discord-käyttäjätilin API:n kautta, mikä on Discordin kieltämää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
+    "message": "Selfbot automatisoi tavallisen Discord-tilin, minkä Discord kieltää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Näyttääkö Jalapeno-tyyppinen botti viestin ”this server is raidable”? Viesti kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja miten palvelimesi suojataan.",
+    "message": "Näyttääkö botti viestin ”this server is raidable”? Se kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja mitä säätää.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2770,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Discord-spämmi tarkoittaa ei-toivottujen ja toistuvien viestien lähettämistä palvelimelle tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
+    "message": "Discord-spämmi on ei-toivottuja, toistuvia viestejä palvelimella tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha Discordissa, ulkoisella verkkosivulla tai Activityssä: tavat vahvistaa uudet jäsenet, mitä kukin kerää ja miten kaksoistilit tunnistetaan ilman IP-osoitetta.",
+    "message": "Captcha Discordissa, verkkosivulla tai Activityssä: miten uudet jäsenet vahvistetaan, mitä kukin tapa kerää ja miten kaksoistilit tunnistetaan ilman IP:tä.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

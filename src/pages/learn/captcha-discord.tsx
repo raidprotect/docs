@@ -19,7 +19,7 @@ export default function CaptchaDiscordPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.captcha-discord.metaDescription',
       message:
-        "Captcha dans Discord, page web externe ou Activity : les façons de vérifier les nouveaux membres, ce que chacune récupère, et comment repérer les doubles comptes sans adresse IP.",
+        "Captcha dans Discord, page web ou Activity : les façons de vérifier un membre, ce que chacune récupère, et comment repérer les doubles comptes sans IP.",
       description: 'Learn article meta description: captcha-discord',
     }),
     term: translate({

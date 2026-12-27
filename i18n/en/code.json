@@ -3021,7 +3021,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "A Discord nuke is the destruction of a server from the inside through permission abuse: deleted channels, mass bans. Definition, how it differs from a raid, and prevention.",
+    "message": "A Discord nuke destroys a server from the inside: deleted channels, mass bans. How it happens, how it differs from a raid, and how to prevent it.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3929,7 +3929,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "A bot like Jalapeno shows \"this server is raidable\"? That message only flags that external apps are allowed. What it really means, and how to protect your server.",
+    "message": "A bot shows \"this server is raidable\"? It only flags that external apps are allowed. What it really means, and which settings to change.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {

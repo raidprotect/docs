@@ -20,7 +20,7 @@ export default function ServerRaidablePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.server-raidable.metaDescription',
       message:
-        "Un bot comme Jalapeno affiche « this server is raidable » ? Ce message signale seulement que les applications externes sont autorisées. Ce que ça veut vraiment dire, et comment protéger votre serveur.",
+        "Un bot affiche « this server is raidable » ? Il signale juste que les applications externes sont autorisées. Ce que ça veut dire, et quoi régler.",
       description: 'Learn explainer meta description: this server is raidable',
     }),
     term: translate({

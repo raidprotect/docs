@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "En Discord-nuke er ødelæggelsen af en server indefra ved misbrug af tilladelser: slettede kanaler, massebandlysninger. Definition, forskellen på et raid og forebyggelse.",
+    "message": "En Discord-nuke ødelægger en server indefra: slettede kanaler og massebandlysninger. Hvordan det sker, forskellen på et raid, og hvordan du forebygger det.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Et Discord-raid er den koordinerede ankomst af snesevis af konti for at spamme og overbelaste en server. Definition, forskellen på en nuke og hvordan du blokerer det.",
+    "message": "Et Discord-raid er, når snesevis af konti ankommer koordineret for at spamme en server. Forløbet, forskellen på en nuke, og hvordan du blokerer det.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Bandlysning, softban, udsmid, timeout, mute, jail, advarsel: hvad hver Discord-sanktion egentlig gør, hvilken du skal vælge afhængigt af situationen, og de hyppigste fejl.",
+    "message": "Bandlysning, softban, udsmid, timeout, mute, jail, advarsel: hvad hver Discord-sanktion egentlig gør, hvilken du skal vælge, og de hyppigste fejl.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Mindste privilegium vil sige kun at give hvert medlem og hver bot de tilladelser, der er strengt nødvendige. Hvorfor det er dit bedste forsvar mod nukes, og hvordan du anvender det.",
+    "message": "Giv kun hvert medlem og hver bot de tilladelser, de har brug for. Hvorfor det er dit bedste forsvar mod nukes, og hvordan du gør det.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "En selfbot automatiserer en Discord-brugerkonto via API'en, hvilket Discord forbyder. Hvad det er, hvordan den bruges til raids og spam, og hvordan du beskytter dig.",
+    "message": "En selfbot automatiserer en almindelig Discord-konto, hvilket Discord forbyder. Hvad det er, hvordan den bruges til raids og spam, og hvordan du undgår den.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Viser en bot som Jalapeno »this server is raidable«? Beskeden signalerer blot, at eksterne applikationer er tilladt. Hvad det egentlig betyder, og hvordan du beskytter din server.",
+    "message": "Viser en bot »this server is raidable«? Beskeden siger blot, at eksterne applikationer er tilladt. Hvad det egentlig betyder, og hvad du skal indstille.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2950,7 +2950,7 @@
     "description": "Learn article meta title: token grabber"
   },
   "learn.token-grabber.metaDescription": {
-    "message": "En token grabber er et ondsindet program, der stjæler en kontos Discord-token for at kapre den uden adgangskode. Hvordan det virker, og hvordan du beskytter dig.",
+    "message": "En token grabber er et ondsindet program, der stjæler adgangen til en Discord-konto uden adgangskode. Hvordan det virker, og hvordan du beskytter dig.",
     "description": "Learn article meta description: token grabber"
   },
   "learn.token-grabber.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha i Discord, på en ekstern webside eller i en Activity: måderne at verificere nye medlemmer på, hvad hver indsamler, og hvordan man opdager alternative konti uden IP-adresse.",
+    "message": "Captcha i Discord, på en webside eller i en Activity: sådan verificerer du nye medlemmer, hvad hver metode indsamler, og hvordan du opdager alternative konti.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

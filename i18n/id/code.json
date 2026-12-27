@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Nuke Discord adalah penghancuran server dari dalam lewat penyalahgunaan izin: kanal dihapus, ban massal. Definisi, perbedaannya dengan raid, dan pencegahannya.",
+    "message": "Nuke Discord menghancurkan server dari dalam: kanal dihapus, ban massal. Bagaimana itu terjadi, bedanya dengan raid, dan cara mencegahnya.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Raid Discord adalah kedatangan puluhan akun secara terkoordinasi untuk men-spam dan membanjiri server. Definisi, perbedaannya dengan nuke, dan cara memblokirnya.",
+    "message": "Raid Discord adalah kedatangan puluhan akun secara terkoordinasi untuk men-spam server. Bagaimana prosesnya, bedanya dengan nuke, dan cara memblokirnya.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, peringatan: apa yang sebenarnya dilakukan setiap sanksi Discord, mana yang dipilih sesuai situasi, dan kesalahan yang paling sering terjadi.",
+    "message": "Ban, softban, kick, timeout, mute, jail, peringatan: apa yang sebenarnya dilakukan tiap sanksi Discord, mana yang dipilih, dan kesalahan tersering.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Hak akses minimum berarti memberi setiap anggota dan bot hanya izin yang benar-benar diperlukan. Mengapa ini pertahanan anti-nuke terbaik kamu, dan cara menerapkannya.",
+    "message": "Beri setiap anggota dan bot hanya izin yang diperlukan. Mengapa ini pertahanan terbaik kamu melawan nuke, dan cara menerapkannya.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Self-bot mengotomatisasi akun pengguna Discord lewat API, dan hal ini dilarang oleh Discord. Apa itu self-bot, bagaimana ia dipakai untuk raid dan spam, dan cara melindungi diri.",
+    "message": "Self-bot mengotomatisasi akun Discord biasa, dan Discord melarangnya. Apa itu self-bot, bagaimana ia dipakai untuk raid dan spam, dan cara melindungi diri.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot seperti Jalapeno menampilkan \"this server is raidable\"? Pesan ini hanya menandakan bahwa aplikasi eksternal diizinkan. Arti sebenarnya, dan cara melindungi server kamu.",
+    "message": "Ada bot yang menampilkan \"this server is raidable\"? Itu hanya berarti aplikasi eksternal diizinkan. Arti sebenarnya, dan apa yang perlu diatur.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha di dalam Discord, halaman web eksternal, atau Activity: cara memverifikasi anggota baru, apa yang diambil oleh masing-masing, dan cara mengenali akun ganda tanpa alamat IP.",
+    "message": "Captcha di Discord, halaman web, atau Activity: cara memverifikasi anggota baru, apa yang diambil tiap metode, dan cara mengenali akun ganda tanpa IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "न्यूनतम विशेषाधिकार यानी हर मेंबर और बॉट को सिर्फ़ उतनी परमिशन देना जितनी बिल्कुल ज़रूरी है। यह आपकी एंटी-नूक की सबसे अच्छी रक्षा क्यों है और इसे कैसे लागू करें।",
+    "message": "हर मेंबर और बॉट को सिर्फ़ ज़रूरी परमिशन दें। नूक के ख़िलाफ़ यह आपकी सबसे अच्छी रक्षा क्यों है और इसे कैसे लागू करें।",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "सेल्फ़-बॉट API के ज़रिए किसी Discord यूज़र अकाउंट को ऑटोमेट करता है, जो Discord में मना है। यह क्या है, रेड और स्पैम में कैसे इस्तेमाल होता है और इससे कैसे बचें।",
+    "message": "सेल्फ़-बॉट किसी आम Discord अकाउंट को ऑटोमेट करता है, जो Discord में मना है। यह क्या है, रेड और स्पैम में कैसे इस्तेमाल होता है और इससे कैसे बचें।",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Jalapeno जैसा बॉट “this server is raidable” दिखा रहा है? यह मैसेज सिर्फ़ यह बताता है कि बाहरी ऐप्लिकेशन की अनुमति है। इसका असली मतलब क्या है और अपने सर्वर को कैसे सुरक्षित रखें।",
+    "message": "कोई बॉट “this server is raidable” दिखा रहा है? यह सिर्फ़ बताता है कि बाहरी ऐप्लिकेशन की अनुमति है। इसका असली मतलब क्या है और क्या सेट करें।",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Discord में कैप्चा, बाहरी वेब पेज या Activity: नए मेंबर को वेरिफ़ाई करने के तरीके, हर तरीका क्या जुटाता है, और IP एड्रेस के बिना डबल अकाउंट कैसे पहचाने जाते हैं।",
+    "message": "Discord में कैप्चा, वेब पेज या Activity: नए मेंबर को कैसे वेरिफ़ाई करें, हर तरीका क्या जुटाता है, और IP के बिना डबल अकाउंट कैसे पहचानें।",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

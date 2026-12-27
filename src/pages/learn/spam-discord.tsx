@@ -18,7 +18,7 @@ export default function SpamDiscordPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.spam-discord.metaDescription',
       message:
-        "Le spam Discord, c'est l'envoi de messages non sollicités et répétitifs sur un serveur ou en privé. Ses formes, pourquoi c'est un problème, et comment l'arrêter.",
+        "Le spam Discord, ce sont des messages non sollicités et répétés, sur un serveur ou en privé. Ses formes, pourquoi c'est un problème, et comment l'arrêter.",
       description: 'Learn article meta description: Discord spam',
     }),
     term: translate({

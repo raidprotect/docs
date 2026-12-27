@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Селф-бот автоматизує користувацький акаунт Discord через API, що заборонено Discord. Що це таке, як його використовують для рейдів і спаму та як від нього захиститися.",
+    "message": "Селф-бот автоматизує звичайний акаунт Discord, що заборонено Discord. Що це таке, як його використовують для рейдів і спаму та як захиститися.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Бот на кшталт Jalapeno показує «this server is raidable»? Це повідомлення лише сигналізує, що зовнішні застосунки дозволені. Що це означає насправді й як захистити сервер.",
+    "message": "Бот показує «this server is raidable»? Це означає лише, що зовнішні застосунки дозволені. Що це означає насправді й що налаштувати.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Капча в Discord, на зовнішній веб-сторінці чи в Activity: способи перевірити нових учасників, що збирає кожен із них і як виявляти подвійні акаунти без IP-адреси.",
+    "message": "Капча в Discord, на веб-сторінці чи в Activity: як перевіряти нових учасників, що збирає кожен спосіб і як виявляти подвійні акаунти без IP-адреси.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord nuke ataka yra serverio sunaikinimas iš vidaus piktnaudžiaujant leidimais: ištrinami kanalai, masiniai blokavimai. Apibrėžimas, skirtumas nuo raid atakos ir prevencija.",
+    "message": "Discord nuke ataka sunaikina serverį iš vidaus: ištrinami kanalai, masiškai blokuojami nariai. Kaip tai nutinka, kuo skiriasi nuo raid ir kaip išvengti.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Discord raid ataka yra koordinuotas dešimčių paskyrų antplūdis, siekiant šlamšti ir užgriozdinti serverį. Apibrėžimas, skirtumas nuo nuke atakos ir kaip ją sustabdyti.",
+    "message": "Discord raid ataka yra koordinuotas dešimčių paskyrų antplūdis, siekiant šlamštinti serverį. Kaip ji vyksta, kuo skiriasi nuo nuke ir kaip ją sustabdyti.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Mažiausių privilegijų principas reiškia suteikti kiekvienam nariui ir botui tik griežtai būtinus leidimus. Kodėl tai geriausia apsauga nuo nuke atakų ir kaip ją taikyti.",
+    "message": "Kiekvienam nariui ir botui suteikite tik būtinus leidimus. Kodėl tai geriausia apsauga nuo nuke atakų ir kaip tai pritaikyti.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Self-botas per API automatizuoja Discord naudotojo paskyrą, o tai Discord draudžia. Kas tai yra, kaip jis naudojamas raid atakoms ir šlamštui ir kaip nuo jo apsisaugoti.",
+    "message": "Self-botas automatizuoja įprastą Discord paskyrą, o tai Discord draudžia. Kas tai yra, kaip jis naudojamas raid atakoms ir šlamštui ir kaip apsisaugoti.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Botas, kaip Jalapeno, rodo „this server is raidable“? Šis pranešimas tik signalizuoja, kad leidžiamos išorinės programėlės. Ką tai iš tikrųjų reiškia ir kaip apsaugoti serverį.",
+    "message": "Botas rodo „this server is raidable“? Tai tik reiškia, kad leidžiamos išorinės programėlės. Ką tai iš tikrųjų reiškia ir ką nustatyti.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha Discord viduje, išoriniame tinklalapyje ar Activity: būdai patikrinti naujus narius, ką renka kiekvienas iš jų ir kaip atpažinti dvigubas paskyras be IP adreso.",
+    "message": "Captcha Discord viduje, tinklalapyje ar Activity: kaip patikrinti naujus narius, ką renka kiekvienas būdas ir kaip atpažinti dvigubas paskyras be IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

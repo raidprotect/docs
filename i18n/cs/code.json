@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Nejmenší oprávnění znamená dát každému členovi a botovi jen oprávnění, která jsou nezbytně nutná. Proč je to vaše nejlepší obrana proti nuku a jak ji uplatnit.",
+    "message": "Dávejte každému členovi a botovi jen oprávnění, která opravdu potřebuje. Proč je to vaše nejlepší obrana proti nuku a jak to uplatnit.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Bot jako Jalapeno zobrazuje „this server is raidable“? Ta zpráva jen signalizuje, že jsou povolené externí aplikace. Co to doopravdy znamená a jak server ochránit.",
+    "message": "Bot zobrazuje „this server is raidable“? Jen upozorňuje, že jsou povolené externí aplikace. Co to doopravdy znamená a co nastavit.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha v Discordu, na externí webové stránce nebo v Activity: způsoby ověřování nových členů, co každý z nich zjišťuje a jak odhalit duplicitní účty bez IP adresy.",
+    "message": "Captcha v Discordu, na webové stránce nebo v Activity: jak ověřovat nové členy, co každý způsob zjišťuje a jak odhalit duplicitní účty bez IP adresy.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

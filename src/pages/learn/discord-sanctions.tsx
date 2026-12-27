@@ -20,7 +20,7 @@ export default function DiscordSanctionsPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-sanctions.metaDescription',
       message:
-        "Ban, softban, kick, timeout, mute, jail, avertissement : ce que fait vraiment chaque sanction Discord, laquelle choisir selon la situation, et les erreurs les plus fréquentes.",
+        "Ban, softban, kick, timeout, mute, jail, avertissement : ce que fait vraiment chaque sanction Discord, laquelle choisir, et les erreurs les plus fréquentes.",
       description: 'Learn term meta description: discord sanctions',
     }),
     term: translate({

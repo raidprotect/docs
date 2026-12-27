@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "En Discord-nuke er ødeleggelse av en server innenfra ved misbruk av tillatelser: slettede kanaler, masseutestengelser. Definisjon, forskjellen fra et raid og forebygging.",
+    "message": "En Discord-nuke ødelegger en server innenfra: slettede kanaler og masseutestengelser. Hvordan det skjer, forskjellen fra et raid, og hvordan du forebygger.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Et Discord-raid er den koordinerte ankomsten av dusinvis av kontoer for å spamme og overbelaste en server. Definisjon, forskjellen fra en nuke og hvordan du stopper det.",
+    "message": "Et Discord-raid er når dusinvis av kontoer kommer koordinert for å spamme en server. Hvordan det foregår, forskjellen fra en nuke, og hvordan du stopper det.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Minste privilegium betyr å gi hvert medlem og hver bot bare de tillatelsene som er strengt nødvendige. Hvorfor det er det beste forsvaret mot nuke, og hvordan du bruker det.",
+    "message": "Gi hvert medlem og hver bot bare de tillatelsene de trenger. Hvorfor det er det beste forsvaret mot en nuke, og hvordan du gjør det.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Viser en bot som Jalapeno «this server is raidable»? Meldingen betyr bare at eksterne apper er tillatt. Hva det egentlig betyr, og hvordan du beskytter serveren din.",
+    "message": "Viser en bot «this server is raidable»? Det betyr bare at eksterne apper er tillatt. Hva det egentlig innebærer, og hva du bør stille inn.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha i Discord, på en ekstern nettside eller i en Activity: måtene å verifisere nye medlemmer på, hva hver av dem henter inn, og hvordan du oppdager doble kontoer uten IP-adresse.",
+    "message": "Captcha i Discord, på en nettside eller i en Activity: slik verifiserer du nye medlemmer, hva hver metode henter inn, og hvordan du oppdager doble kontoer.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

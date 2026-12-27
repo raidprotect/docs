@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "En Discord-nuke är när en server förstörs inifrån genom missbruk av behörigheter: raderade kanaler, massbanning. Definition, skillnaden mot en raid och förebyggande åtgärder.",
+    "message": "En Discord-nuke förstör en server inifrån: raderade kanaler, massbanning. Hur det går till, skillnaden mot en raid och hur du förebygger det.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1506,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "En Discord-raid är när dussintals konton anländer samordnat för att spamma och överbelasta en server. Definition, skillnaden mot en nuke och hur du stoppar den.",
+    "message": "En Discord-raid är när dussintals konton anländer samordnat för att spamma en server. Hur den går till, skillnaden mot en nuke och hur du stoppar den.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, varning: vad varje Discord-sanktion egentligen gör, vilken du ska välja i vilken situation och de vanligaste misstagen.",
+    "message": "Ban, softban, kick, timeout, mute, jail, varning: vad varje Discord-sanktion egentligen gör, vilken du ska välja och de vanligaste misstagen.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +2286,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Minsta möjliga behörighet innebär att ge varje medlem och bot bara de behörigheter som är absolut nödvändiga. Varför det är ditt bästa försvar mot nukes och hur du tillämpar det.",
+    "message": "Ge varje medlem och bot bara de behörigheter som behövs. Varför det är ditt bästa försvar mot en nuke och hur du tillämpar det.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2438,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "En self-bot automatiserar ett Discord-användarkonto via API:et, vilket Discord förbjuder. Vad det är, hur den används vid raids och spam, och hur du skyddar dig.",
+    "message": "En self-bot automatiserar ett vanligt Discord-konto, vilket Discord förbjuder. Vad det är, hur den används vid raids och spam, och hur du skyddar dig.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Visar en bot som Jalapeno ”this server is raidable”? Meddelandet visar bara att externa appar är tillåtna. Vad det egentligen betyder, och hur du skyddar din server.",
+    "message": "Visar en bot ”this server is raidable”? Det betyder bara att externa appar är tillåtna. Vad det egentligen innebär och vad du bör ställa in.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha i Discord, på en extern webbsida eller i en Activity: sätten att verifiera nya medlemmar, vad var och en samlar in, och hur du upptäcker dubbelkonton utan IP-adress.",
+    "message": "Captcha i Discord, på en webbsida eller i en Activity: så verifierar du nya medlemmar, vad varje metod samlar in och hur du upptäcker dubbelkonton utan IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

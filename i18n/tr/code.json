@@ -3021,7 +3021,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Bir Discord nuke'u, bir sunucunun izinlerin kötüye kullanılmasıyla içeriden yok edilmesidir: silinen kanallar, toplu yasaklamalar. Tanım, baskından farkı ve önleme.",
+    "message": "Discord nuke'u bir sunucuyu içeriden yok eder: silinen kanallar, toplu yasaklamalar. Nasıl olur, baskından farkı nedir ve nasıl önlenir.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3737,7 +3737,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Bir self-bot, bir Discord kullanıcı hesabını API üzerinden otomatikleştirir; bu Discord tarafından yasaktır. Nedir, baskınlarda ve spam'de nasıl kullanılır ve nasıl korunulur.",
+    "message": "Self-bot, normal bir Discord hesabını otomatikleştirir; Discord bunu yasaklar. Nedir, baskınlarda ve spam'de nasıl kullanılır ve nasıl korunulur.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.title": {
@@ -3929,7 +3929,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Jalapeno gibi bir bot “this server is raidable” mı gösteriyor? Bu mesaj yalnızca harici uygulamalara izin verildiğini bildirir. Gerçekte ne anlama geldiği ve sunucunuzu nasıl koruyacağınız.",
+    "message": "Bir bot “this server is raidable” mı gösteriyor? Bu yalnızca harici uygulamalara izin verildiğini bildirir. Gerçekte ne anlama gelir ve neyi ayarlamalı.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -7983,7 +7983,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Discord içinde captcha, harici web sayfası veya Activity: yeni üyeleri doğrulamanın yolları, her birinin ne topladığı ve çift hesapların IP adresi olmadan nasıl tespit edileceği.",
+    "message": "Discord içinde, web sayfasında veya Activity'de captcha: yeni üyeler nasıl doğrulanır, her yöntem ne toplar ve çift hesaplar IP olmadan nasıl bulunur.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {

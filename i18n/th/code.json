@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "บอทอย่าง Jalapeno แสดง “this server is raidable” ใช่หรือไม่ ข้อความนี้แค่บอกว่าอนุญาตให้ใช้แอปภายนอก หมายความว่าอย่างไรจริงๆ และปกป้องเซิร์ฟเวอร์ของคุณได้อย่างไร",
+    "message": "บอทแสดง “this server is raidable” ใช่หรือไม่ ข้อความนี้แค่บอกว่าอนุญาตให้ใช้แอปภายนอก จริงๆ แล้วหมายความว่าอย่างไร และควรตั้งค่าอะไร",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {

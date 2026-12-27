@@ -1286,7 +1286,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Un nuke Discord este distrugerea unui server din interior prin abuz de permisiuni: canale șterse, banuri în masă. Definiție, diferența față de un raid și prevenție.",
+    "message": "Un nuke Discord distruge un server din interior: canale șterse, banuri în masă. Cum se întâmplă, diferența față de un raid și cum îl previi.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1734,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, avertisment: ce face cu adevărat fiecare sancțiune Discord, pe care s-o alegi în funcție de situație și cele mai frecvente greșeli.",
+    "message": "Ban, softban, kick, timeout, mute, jail, avertisment: ce face cu adevărat fiecare sancțiune Discord, pe care s-o alegi și cele mai frecvente greșeli.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2638,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Un bot precum Jalapeno afișează „this server is raidable”? Mesajul arată doar că aplicațiile externe sunt permise. Ce înseamnă cu adevărat și cum îți protejezi serverul.",
+    "message": "Un bot afișează „this server is raidable”? Arată doar că aplicațiile externe sunt permise. Ce înseamnă cu adevărat și ce trebuie setat.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -8127,7 +8127,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha în Discord, pagină web externă sau Activity: modurile de a verifica membrii noi, ce colectează fiecare și cum depistezi conturile duble fără adresă IP.",
+    "message": "Captcha în Discord, pagină web sau Activity: cum verifici membrii noi, ce colectează fiecare metodă și cum depistezi conturile duble fără adresă IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
