@@ -443,18 +443,15 @@ function footerRow(t, base, {onDocs} = {}) {
   };
 }
 
-/* Carte de /recap : le calendrier, les chiffres du mois, puis le dashboard. */
-function recapCard(locale, base, image) {
+/* Carte de /recap : les chiffres du mois sont dans l'image. */
+function recapCard(locale, base) {
   const t = RECAP_TEXTS[locale] || RECAP_TEXTS.en;
   const teaser = RECAP_TEASERS[locale] || RECAP_TEASERS.en;
   const url = `${base}/recap`;
   const article = `${base}/blog/4.0.0-dashboard-update`;
   return [
-    gallery(image, t.introTitle),
-    textDisplay(
-      `# [${escapeMd(t.introTitle)}](${url})\n${t.introText}\n` +
-        [[24, t.statDays], ['+110', t.statFeatures], [24, t.statIdeas]].map(([n, label]) => `- **${n}** ${label}`).join('\n'),
-    ),
+    gallery(`${base}/img/og/recap.webp`, `${t.introTitle} : 24 ${t.statDays}, +110 ${t.statFeatures}, 24 ${t.statIdeas}`),
+    textDisplay(`## [${escapeMd(t.introTitle)}](${url})`),
     separator(),
     section(`### [${escapeMd(teaser.dayTitle)}](${article})\n${t.finalText}`, 'https://raidprotect.bot/img/advent/dashboard/overview.webp'),
     {
@@ -643,7 +640,7 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
     }
 
     if (p.rel === 'premium.html') components.splice(0, components.length, ...premiumCard(siteDir, locale, base, m.title, image));
-    else if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base, image));
+    else if (p.kind === 'recap') components.splice(0, components.length, ...recapCard(locale, base));
     else components.push(footerRow(t, base, {onDocs}));
 
     const tag = scriptTag(components);

@@ -161,14 +161,14 @@ const HIGHLIGHTS = {
   },
 };
 
-// Image dessinée par langue pour /premium (premium-card/render.js), et le logo de sa carte Discord.
-const PREMIUM_CARD_DIR = path.join(__dirname, 'premium-card');
+// Images dessinées par langue pour /premium et /recap (cards/render.js), et le logo de la carte Premium.
+const CARDS_DIR = path.join(__dirname, 'cards');
 
-function copyPremiumCard(outDir, locale) {
+function copyCards(outDir, locale) {
   const ogDir = path.join(outDir, 'img', 'og');
   fs.mkdirSync(ogDir, {recursive: true});
-  fs.copyFileSync(path.join(PREMIUM_CARD_DIR, `${locale}.webp`), path.join(ogDir, 'premium.webp'));
-  fs.copyFileSync(path.join(PREMIUM_CARD_DIR, 'logo.webp'), path.join(ogDir, 'premium-logo.webp'));
+  for (const card of ['premium', 'recap']) fs.copyFileSync(path.join(CARDS_DIR, card, `${locale}.webp`), path.join(ogDir, `${card}.webp`));
+  fs.copyFileSync(path.join(CARDS_DIR, 'logo.webp'), path.join(ogDir, 'premium-logo.webp'));
 }
 
 function injectImage(file, url, alt) {
@@ -240,7 +240,7 @@ module.exports = function socialPreviewPlugin(context) {
       if (UNSUPPORTED_GLYPH_LOCALES.includes(currentLocale)) {
         // Sans carte propre à la langue, on reprend la carte générique de la locale par défaut.
         const siteUrl = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '');
-        copyPremiumCard(outDir, currentLocale);
+        copyCards(outDir, currentLocale);
         const premium = path.join(outDir, 'premium.html');
         injectImage(premium, `${siteUrl}${localePrefix}/img/og/premium.webp`, extractTitle(fs.readFileSync(premium, 'utf8')));
         const fallback = injectFallbackImage(outDir, `${siteUrl}/img/og/default.png`);
@@ -317,7 +317,7 @@ module.exports = function socialPreviewPlugin(context) {
       const ogDir = path.join(outDir, 'img', 'og');
       fs.mkdirSync(ogDir, {recursive: true});
       fs.mkdirSync(cacheDir, {recursive: true});
-      copyPremiumCard(outDir, currentLocale);
+      copyCards(outDir, currentLocale);
       const base = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '') + localePrefix;
       let count = 0;
       const missing = new Map();
