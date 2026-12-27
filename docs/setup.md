@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Installer RaidProtect sur un serveur Discord","description":"Installer et configurer le bot de protection RaidProtect avec les commandes /setup et /settings.","step":[{"@type":"HowToStep","position":1,"name":"Lancer /setup","text":"Tapez /setup dans un salon où le bot est actif pour ouvrir l'assistant d'installation."},{"@type":"HowToStep","position":2,"name":"Choisir les protections","text":"Parcourez les sections Général, Arrivées, Protection et Modération. Les protections conseillées pour votre serveur sont déjà cochées : ajustez-les."},{"@type":"HowToStep","position":3,"name":"Valider le récapitulatif","text":"Le bot affiche un récapitulatif de ce qu'il va créer, modifier et régler. Cliquez sur « Installer » pour l'appliquer."},{"@type":"HowToStep","position":4,"name":"Ajuster avec /settings","text":"Utilisez /settings à tout moment : le tableau de bord regroupe les réglages en cinq onglets, Général, Arrivées, Protection, Modération et Utilitaires."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Vous venez d'ajouter RaidProtect à votre serveur Discord ? Deux commandes suffisent pour le configurer : [`/setup`](#install) installe en une fois les protections conseillées, et [`/settings`](#settings) vous permet de tout régler ensuite, quand vous le voulez. Le bot n'est pas encore sur votre serveur ? [Invitez-le](https://raidprotect.bot/invite) d'abord.
+Vous venez d'ajouter RaidProtect à votre serveur Discord ? Deux commandes suffisent pour le configurer : [`/setup`](#install) installe en une fois les protections conseillées, et [`/settings`](#settings) vous permet de tout régler ensuite, quand vous le voulez.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Par où commencer {#etapes}
 
