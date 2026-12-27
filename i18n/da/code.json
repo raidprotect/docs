@@ -3368,7 +3368,7 @@
     "message": "i dag kl. {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Sok er softbanned, og vedkommendes beskeder er slettet."
+    "message": "lucas4821 er softbanned, og vedkommendes beskeder er slettet."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Besked til #honeypot"

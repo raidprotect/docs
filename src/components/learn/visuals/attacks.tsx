@@ -38,9 +38,9 @@ export function NukeScene(): ReactNode {
         <div className={styles.rows}>
           {channels.map((channel, i) => (
             <div key={channel} className={clsx(styles.row, styles.reveal, step <= i && styles.hidden)}>
-              <img className={styles.icon} src="/img/avatar/chaussette.webp" alt="" style={{borderRadius: '50%'}} />
+              <img className={styles.icon} src={defaultAvatar(3)} alt="" style={{borderRadius: '50%'}} />
               <span className={styles.grow}>
-                <span className={styles.strong}>Chaussette</span>{' '}
+                <span className={styles.strong}>modo5190</span>{' '}
                 {translate({id: 'learn.visual.nuke.deleted', message: 'a supprimé #{channel}'}, {channel})}
               </span>
               <span className={styles.time}>03:12</span>

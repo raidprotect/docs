@@ -3,10 +3,10 @@ import { translate } from "@docusaurus/Translate";
 import concept from "./concept.module.css";
 
 /* Mockup animée de la Fermeture des MP : Zallom active la protection, puis
- * Chaussette lance une campagne de mass DM. Toute la liste des cibles
+ * un compte lance une campagne de mass DM. Toute la liste des cibles
  * apparaît avec un envoi en cours (spinner), et chaque envoi se résout un à
  * un : croix (bloqué), sauf un ami (l'exception native) qui passe au check.
- * Chaussette récolte l'erreur Discord "message non distribué". Boucle.
+ * Il récolte l'erreur Discord "message non distribué". Boucle.
  * Statique (campagne bloquée) si mouvement réduit.
  *
  * Étapes : 0 repos, 1 activation, 2 spam + liste en chargement,
@@ -64,10 +64,10 @@ export default function DmLockMockup() {
 
           {posted && (
             <div className={concept.chatMessage}>
-              <img className={concept.chatAvatar} src="/img/avatar/chaussette.webp" alt="" loading="lazy" />
+              <img className={concept.chatAvatar} src="https://cdn.discordapp.com/embed/avatars/4.png" alt="" loading="lazy" />
               <div className={concept.chatBody}>
                 <div className={concept.chatHeader}>
-                  <span className={concept.chatName}>Chaussette</span>
+                  <span className={concept.chatName}>user2847</span>
                   <span className={concept.chatTime}>
                     {translate({ id: "mockup.dmlockConcept.time", message: "aujourd'hui à 03:12" })}
                   </span>

@@ -235,7 +235,7 @@ export function ScamExample({kind}: {kind: 'nitro' | 'casino' | 'game' | 'suppor
   if (kind === 'casino') {
     return (
       <>
-        <Message name="Chaussette" avatar="/img/avatar/chaussette.webp" time="21:04">
+        <Message name="nathan7305" avatar={defaultAvatar(0)} time="21:04">
           bro
           <span className={styles.images}>
             {[1, 2, 3, 4].map((n) => <img key={n} src={`/img/mockup/scam${n}.png`} alt="" loading="lazy" />)}

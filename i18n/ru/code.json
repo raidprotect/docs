@@ -3368,7 +3368,7 @@
     "message": "сегодня в {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Носок получил софтбан, его сообщения удалены."
+    "message": "lucas4821 получил софтбан, его сообщения удалены."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Написать в #honeypot"

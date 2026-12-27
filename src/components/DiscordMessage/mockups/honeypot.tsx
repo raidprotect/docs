@@ -98,10 +98,10 @@ export default function HoneypotMockup() {
 
       {posted && (
         <div className={`${concept.chatMessage} ${removed ? concept.chatRemoved : ""}`}>
-          <img className={concept.chatAvatar} src="/img/avatar/chaussette.webp" alt="" loading="lazy" />
+          <img className={concept.chatAvatar} src="https://cdn.discordapp.com/embed/avatars/2.png" alt="" loading="lazy" />
           <div className={concept.chatBody}>
             <div className={concept.chatHeader}>
-              <span className={concept.chatName}>Chaussette</span>
+              <span className={concept.chatName}>lucas4821</span>
               <span className={concept.chatTime}>
                 {translate(
                   { id: "mockup.honeypot.now", message: "aujourd'hui à {time}" },
@@ -117,7 +117,7 @@ export default function HoneypotMockup() {
       {removed && (
         <div className={`${concept.systemLine} ${concept.systemLineDanger}`}>
           <img src="/img/icons/SanctionsSOFTBAN.svg" alt="" width={16} height={16} loading="lazy" />
-          {translate({ id: "mockup.honeypot.sanctioned", message: "Chaussette a été softban et ses messages supprimés." })}
+          {translate({ id: "mockup.honeypot.sanctioned", message: "lucas4821 a été softban et ses messages supprimés." })}
         </div>
       )}
 

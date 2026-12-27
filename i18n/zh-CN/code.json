@@ -3445,7 +3445,7 @@
     "message": "今天 {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette 已被软封禁，其消息已被删除。"
+    "message": "lucas4821 已被软封禁，其消息已被删除。"
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "发消息到 #honeypot"

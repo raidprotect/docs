@@ -1507,7 +1507,7 @@
     "message": "hoy a las {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette ha recibido un Softban y sus mensajes han sido eliminados."
+    "message": "lucas4821 ha recibido un Softban y sus mensajes han sido eliminados."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Mensaje #honeypot"

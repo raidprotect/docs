@@ -43,7 +43,7 @@ const SCENES: Record<string, () => ReactNode> = {
       <div className={styles.row}><Check /><span className={styles.grow}><b>Windows · Discord</b></span></div>
       <div className={clsx(styles.row, styles.alert)}><Check ok={false} /><span className={styles.grow}><b>Linux · Chrome</b></span><Icon name="iconWarning" /></div>
       <div className={styles.rule} />
-      <Msg name="Chaussette" avatar={CHAUSSETTE}><span className={styles.ping}>@everyone</span> <span className={styles.link}>nitro-offert.example</span></Msg>
+      <Msg name="lucas4821" avatar={defaultAvatar(2)}><span className={styles.ping}>@everyone</span> <span className={styles.link}>nitro-offert.example</span></Msg>
     </>
   ),
   'discord-nuke': () => {
@@ -114,7 +114,7 @@ const SCENES: Record<string, () => ReactNode> = {
     </div>
   ),
   'discord-scams': () => (
-    <Msg name="Chaussette" avatar={CHAUSSETTE}>
+    <Msg name="nathan7305" avatar={defaultAvatar(0)}>
       bro
       <span className={styles.images}>{[1, 2, 3, 4].map((n) => <img key={n} src={`/img/mockup/scam${n}.png`} alt="" loading="lazy" />)}</span>
     </Msg>

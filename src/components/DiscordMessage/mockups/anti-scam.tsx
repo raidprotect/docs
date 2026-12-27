@@ -45,10 +45,10 @@ export default function AntiScamMockup() {
             components: [
               {
                 type: 10,
-                content: "**@Chaussette** (`chaussette`)\n-# ![](/img/icons/iconID.svg) `582749300512348171`",
+                content: "**@nathan7305** (`nathan7305`)\n-# ![](/img/icons/iconID.svg) `582749300512348171`",
               },
             ],
-            accessory: { type: 11, media: { url: "/img/avatar/chaussette.webp" } },
+            accessory: { type: 11, media: { url: "https://cdn.discordapp.com/embed/avatars/0.png" } },
           },
           {
             type: 10,
@@ -88,10 +88,10 @@ export default function AntiScamMockup() {
 
       {posted && !removed && (
         <div className={concept.chatMessage}>
-          <img className={concept.chatAvatar} src="/img/avatar/chaussette.webp" alt="" loading="lazy" />
+          <img className={concept.chatAvatar} src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" loading="lazy" />
           <div className={concept.chatBody}>
             <div className={concept.chatHeader}>
-              <span className={concept.chatName}>Chaussette</span>
+              <span className={concept.chatName}>nathan7305</span>
               <span className={concept.chatTime}>
                 {translate({ id: "mockup.antiscam.time2", message: "aujourd'hui à 19:33" })}
               </span>
