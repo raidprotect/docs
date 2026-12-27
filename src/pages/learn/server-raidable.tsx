@@ -12,6 +12,7 @@ export default function ServerRaidablePage(): ReactNode {
   const content: LearnContent = {
     slug: 'server-raidable',
     kind: 'explainer',
+    published: '2026-08-31',
     metaTitle: translate({
       id: 'learn.server-raidable.metaTitle',
       message: '« This server is raidable » : ce que ça veut dire et comment corriger',

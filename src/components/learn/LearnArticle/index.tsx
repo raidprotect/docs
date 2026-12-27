@@ -3,10 +3,11 @@ import clsx from 'clsx';
 import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
+import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {localizedRedirectUrl} from '@site/src/utils/links';
+import defaultImageLocales from '@site/plugins/social-preview/unsupported-locales.json';
 import shared from '@site/src/components/landing/styles/shared.module.css';
 import styles from './styles.module.css';
 
@@ -40,6 +41,9 @@ export type LearnContent = {
   /** « term » = entrée de glossaire (schema DefinedTerm) ; « explainer » =
    *  article d'explication / mythe débunké (schema Article). Défaut : term. */
   kind?: 'term' | 'explainer';
+  /** Dates AAAA-MM-JJ d'un article « explainer » (schema Article). */
+  published?: string;
+  updated?: string;
   metaTitle: string;
   metaDescription: string;
   /** Terme défini ou sujet de la page, ex. « Raid Discord ». */
@@ -72,6 +76,16 @@ export default function LearnArticle({
   const prefix = currentLocale === defaultLocale ? '' : `/${currentLocale}`;
   const pageUrl = `${siteUrl}${prefix}${HUB_PATH}/${content.slug}`;
   const hubUrl = `${siteUrl}${prefix}${HUB_PATH}`;
+  // Image de partage générée au build par le plugin social-preview.
+  const imageUrl = defaultImageLocales.includes(currentLocale)
+    ? `${siteUrl}/img/og/default.png`
+    : `${siteUrl}${prefix}/img/og/learn-${content.slug}.png`;
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: 'RaidProtect',
+    url: `${siteUrl}/`,
+  };
   const inviteUrl = localizedRedirectUrl(
     siteUrl,
     currentLocale,
@@ -98,11 +112,11 @@ export default function LearnArticle({
             inLanguage: currentLocale,
             url: pageUrl,
             mainEntityOfPage: pageUrl,
-            publisher: {
-              '@type': 'Organization',
-              name: 'RaidProtect',
-              url: `${siteUrl}${prefix}/`,
-            },
+            image: imageUrl,
+            datePublished: content.published,
+            dateModified: content.updated ?? content.published,
+            author: organization,
+            publisher: organization,
           }
         : {
             '@type': 'DefinedTerm',
@@ -110,7 +124,11 @@ export default function LearnArticle({
             description: content.definitionText,
             inDefinedTermSet: {
               '@type': 'DefinedTermSet',
-              name: 'Glossaire de la sécurité Discord de RaidProtect',
+              name: translate({
+                id: 'learn.eyebrow',
+                message: 'Glossaire sécurité Discord',
+                description: 'Learn section eyebrow',
+              }),
               url: hubUrl,
             },
             url: pageUrl,

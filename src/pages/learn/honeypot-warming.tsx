@@ -12,6 +12,7 @@ export default function HoneypotActifPage(): ReactNode {
   const content: LearnContent = {
     slug: 'honeypot-warming',
     kind: 'explainer',
+    published: '2026-08-25',
     metaTitle: translate({
       id: 'learn.honeypot-warming.metaTitle',
       message: "Salon HoneyPot « actif » : faut-il un bot pour l'animer ?",
