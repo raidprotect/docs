@@ -55,8 +55,20 @@
     "message": "सीखें",
     "description": "The label of footer link with label=Learn linking to /learn"
   },
-  "link.item.label.Business": {
-    "message": "Business",
-    "description": "The label of footer link with label=Business linking to /business"
+  "link.title.Pour qui ?": {
+    "message": "किसके लिए?",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "गेमिंग सर्वर",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "स्ट्रीमर और क्रिएटर",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises": {
+    "message": "कंपनियाँ",
+    "description": "The label of footer link with label=Entreprises linking to /business"
   }
 }

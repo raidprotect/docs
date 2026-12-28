@@ -43,10 +43,6 @@
     "message": "배우기",
     "description": "The label of footer link with label=Learn linking to /learn"
   },
-  "link.item.label.Business": {
-    "message": "비즈니스",
-    "description": "The label of footer link with label=Business linking to /business"
-  },
   "link.item.label.Conditions d'utilisation": {
     "message": "이용약관",
     "description": "The label of footer link with label=Conditions d'utilisation linking to /terms"
@@ -58,5 +54,21 @@
   "link.item.label.Politique des cookies": {
     "message": "쿠키 정책",
     "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  },
+  "link.title.Pour qui ?": {
+    "message": "누구를 위한 봇인가요?",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "게임 서버",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "스트리머와 크리에이터",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises": {
+    "message": "기업",
+    "description": "The label of footer link with label=Entreprises linking to /business"
   }
 }

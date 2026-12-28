@@ -10,6 +10,8 @@ import React, {type ReactNode} from 'react';
 import {useThemeConfig} from '@docusaurus/theme-common';
 import FooterLogo from '@theme/Footer/Logo';
 import FooterCopyright from '@theme/Footer/Copyright';
+import LinkItem from '@theme/Footer/LinkItem';
+import type {Props} from '@theme/Footer/Links/MultiColumn';
 import { Column } from './Column';
 import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -27,7 +29,9 @@ function Footer(): ReactNode {
   if (!footer) {
     return null;
   }
-  const {copyright, links, logo, style} = footer;
+  const {copyright, logo, style} = footer;
+  const links = footer.links as Props['columns'];
+  const legal = links.find((column) => column.className === 'footer__legal');
 
   return (
     <footer
@@ -62,13 +66,20 @@ function Footer(): ReactNode {
             <SearchInput />
           </div>
         </div>
-        {links.map((column, i) => (
+        {links.filter((column) => column !== legal).map((column, i) => (
           <Column key={i} column={column} />
         ))}
       </div>
 
       {copyright && (
           <div className="footer__bottom">
+            {legal && (
+              <ul className="footer__legal container clean-list" aria-label={legal.title ?? undefined}>
+                {legal.items.map((item) => (
+                  <li key={item.to}><LinkItem item={item} /></li>
+                ))}
+              </ul>
+            )}
             <FooterCopyright copyright={copyright} />
           </div>
       )}
