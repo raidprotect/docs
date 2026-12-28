@@ -1023,6 +1023,10 @@
   color: #7d2f2f;
 }
 
+.leave {
+  margin-left: 0.5rem;
+}
+
 .navActions .join,
 .navActions .join:hover {
   background: var(--coral);
@@ -1485,6 +1489,9 @@ a.tilePremium {
     padding: 0.55rem 0.85rem;
     font-size: 0.85rem;
   }
+  .nav .leave {
+    margin: 0 0 0 auto;
+  }
   .start {
     padding: 0.9rem 1.3rem;
     font-size: 1rem;
@@ -1580,9 +1587,13 @@ a.tilePremium {
     gap: 0.6rem 0.4rem;
     padding: 0.75rem 1rem;
   }
-  /* « Lire l'article » est déjà dans la carte rouge. */
-  .preview .read {
+  /* « Lire l'article » et « Voir le récap » ont déjà leur carte au-dessus. */
+  .preview .read,
+  .toRecap {
     display: none;
+  }
+  .preview {
+    margin-left: 0;
   }
   .nav .round {
     width: 2.4rem;
