@@ -12169,7 +12169,7 @@
     "message": "参加のお知らせ"
   },
   "communities.live.scene.blocked": {
-    "message": "さんはキャプチャを通過できませんでした"
+    "message": "さんは認証に失敗しました"
   },
   "communities.live.scene.joined": {
     "message": "さんがサーバーに参加しました"

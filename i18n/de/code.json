@@ -12169,7 +12169,7 @@
     "message": "ankunft"
   },
   "communities.live.scene.blocked": {
-    "message": "hat das Captcha nicht bestanden"
+    "message": "ist am Captcha gescheitert"
   },
   "communities.live.scene.joined": {
     "message": "ist dem Server beigetreten"

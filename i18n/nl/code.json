@@ -12169,10 +12169,10 @@
     "message": "aankomst"
   },
   "communities.live.scene.blocked": {
-    "message": "heeft de captcha niet gehaald"
+    "message": "zakte voor de captcha"
   },
   "communities.live.scene.joined": {
-    "message": "is lid geworden van de server"
+    "message": "is lid geworden"
   },
   "communities.arcade.game.breakout": {
     "message": "Brick breaker"

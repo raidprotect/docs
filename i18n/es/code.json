@@ -12169,13 +12169,13 @@
     "message": "llegadas"
   },
   "communities.live.scene.blocked": {
-    "message": "no ha superado el captcha"
+    "message": "no superó el captcha"
   },
   "communities.live.scene.joined": {
     "message": "se ha unido al servidor"
   },
   "communities.arcade.game.breakout": {
-    "message": "Rompeladrillos"
+    "message": "Rompe­ladrillos"
   },
   "communities.arcade.game.invaders": {
     "message": "Invasores"
