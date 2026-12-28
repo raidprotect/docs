@@ -60,6 +60,7 @@ export default function SecureServerPage(): ReactNode {
               </tbody>
             </table>
             <p><Rich text={translate({id: 'learn.secure-discord-server.s2.3', message: "**Moyen convient à la plupart des serveurs.** Montez à Élevé pendant un [raid](/learn/discord-raid). Le niveau Maximum écarte aussi de vrais membres, qui ne veulent pas donner leur numéro."})} /></p>
+            <p><Rich text={translate({id: 'learn.secure-discord-server.s2.4', message: "Tous les serveurs n’attirent pas les mêmes ennuis : voyez ce qu’on conseille pour un [serveur gaming](/communities/games), pour le [Discord d’un créateur](/communities/creators) ou pour [celui d’une entreprise](/business)."})} /></p>
           </>
         ),
       },

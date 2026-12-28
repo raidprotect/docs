@@ -27,6 +27,7 @@ export type World = {
   storyTitle: string;
   storyText: string;
   story: {feature: string; /** Fichier de `static/img/icons`. */ icon: string; tone: string; title: string; text: string; Mockup: ComponentType}[];
+  faqTitle: string;
   faq: [question: string, answer: string][];
   finalTitle: string;
   finalText: string;
@@ -174,8 +175,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
               <li key={feature} style={{'--tone': tone, '--i': i, '--icon': `url(/img/icons/${icon}.svg)`} as CSSProperties}>
                 <div>
                   <i className={styles.token} aria-hidden="true" />
-                  <h3>{feature}</h3>
-                  <strong>{title}</strong>
+                  <h3>{feature}{' '}<span>{title}</span></h3>
                   <p><Rich text={text} /></p>
                 </div>
                 <div className={clsx(styles.stage, styles.window)} data-search-ignore><div><Mockup /></div></div>
@@ -194,7 +194,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
         </section>
 
         <section className={clsx(styles.container, styles.faq)} aria-labelledby="faq">
-          <h2 id="faq">{translate({id: 'communities.world.faq', message: 'Vos questions'})}</h2>
+          <h2 id="faq">{world.faqTitle}</h2>
           <div>
             {world.faq.map(([q, a]) => (
               <details key={q}>

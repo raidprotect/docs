@@ -15,11 +15,11 @@ export default function GamesCommunity(): ReactNode {
     Scene: Arcade,
     metaTitle: translate({id: 'communities.arcade.meta.title', message: 'Protection Discord pour serveur gaming'}),
     metaDescription: translate({id: 'communities.arcade.meta.description', message: 'Le bot Discord gratuit qui protège votre serveur de jeu : anti-raid, captcha, anti-spam et signalements. Pour FiveM, Minecraft, Roblox ou votre propre jeu.'}),
-    title: translate({id: 'communities.arcade.hero.title', message: 'Vos joueurs jouent. RaidProtect garde le Discord.'}),
-    text: translate({id: 'communities.arcade.hero.text', message: 'Raids, vendeurs de cheats, faux comptes : un serveur de jeu attire autant d’ennuis que de joueurs. RaidProtect est le bot Discord qui les arrête, gratuitement.'}),
-    serversTitle: translate({id: 'communities.arcade.servers.title', message: 'Des jeux et des communautés gaming déjà protégés'}),
+    title: translate({id: 'communities.arcade.hero.title', message: 'Vos joueurs jouent. RaidProtect protège votre Discord.'}),
+    text: translate({id: 'communities.arcade.hero.text', message: 'Raids, vendeurs de cheats, faux comptes : un serveur Discord gaming attire autant d’ennuis que de joueurs. RaidProtect est le bot Discord qui les arrête, gratuitement.'}),
+    serversTitle: translate({id: 'communities.arcade.servers.title', message: 'Ils protègent déjà leur Discord gaming avec RaidProtect'}),
     servers: GAMING_SERVERS,
-    storyTitle: translate({id: 'communities.arcade.features.title', message: 'Quatre protections, zéro temps mort'}),
+    storyTitle: translate({id: 'communities.arcade.features.title', message: 'Quatre protections pour votre Discord gaming'}),
     storyText: translate({id: 'communities.arcade.features.text', message: 'Elles sont gratuites et tournent toutes seules pendant que vos joueurs jouent.'}),
     story: [
       {
@@ -55,10 +55,15 @@ export default function GamesCommunity(): ReactNode {
         Mockup: ReportsMockup,
       },
     ],
+    faqTitle: translate({id: 'communities.arcade.faq.title', message: 'Protéger un Discord gaming : vos questions'}),
     faq: [
       [
-        translate({id: 'communities.arcade.faq.q1', message: 'Est-ce que ça marche avec un serveur Minecraft ou FiveM ?'}),
-        translate({id: 'communities.arcade.faq.a1', message: 'Oui : RaidProtect protège le Discord de votre serveur, quel que soit le jeu. Il n’y a rien à installer du côté du jeu, il suffit d’inviter le bot et de lancer [`/setup`](/docs/setup).'}),
+        translate({id: 'communities.arcade.faq.q5', message: 'Comment protéger un serveur Discord gaming ?'}),
+        translate({id: 'communities.arcade.faq.a5', message: 'Filtrez d’abord les arrivées avec le [captcha](/docs/features/captcha) et l’[anti-raid](/docs/features/raid-mode). Gardez ensuite la permission Administrateur pour deux ou trois personnes, et une [sauvegarde](/docs/features/backup) de vos salons et de vos rôles. Notre [checklist en 10 points](/learn/secure-discord-server) reprend tout dans l’ordre.'}),
+      ],
+      [
+        translate({id: 'communities.arcade.faq.q1', message: 'Quel bot pour protéger le Discord d’un serveur Minecraft ou FiveM ?'}),
+        translate({id: 'communities.arcade.faq.a1', message: 'RaidProtect convient aux deux : il protège votre Discord, quel que soit le jeu. Il n’y a rien à installer du côté du jeu, il suffit d’inviter le bot et de lancer [`/setup`](/docs/setup).'}),
       ],
       [
         translate({id: 'communities.arcade.faq.q2', message: 'RaidProtect est-il gratuit pour un serveur de jeu ?'}),

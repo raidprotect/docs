@@ -15,12 +15,12 @@ export default function CreatorsCommunity(): ReactNode {
     Scene: Live,
     metaTitle: translate({id: 'communities.live.meta.title', message: 'Protection Discord pour streamers et créateurs'}),
     metaDescription: translate({id: 'communities.live.meta.description', message: 'Le bot Discord gratuit qui protège votre communauté : captcha, anti-raid, anti-spam et Fermeture des MP. Pour les streamers Twitch et les créateurs YouTube.'}),
-    title: translate({id: 'communities.live.hero.title', message: 'Vous êtes en live. Votre Discord est gardé.'}),
-    text: translate({id: 'communities.live.hero.text', message: 'Une vidéo qui perce, et des centaines de personnes arrivent d’un coup, trolls et faux comptes compris. RaidProtect est le bot Discord qui fait le tri à l’entrée, gratuitement.'}),
-    serversTitle: translate({id: 'communities.live.servers.title', message: 'Des créateurs et leurs communautés déjà protégés'}),
+    title: translate({id: 'communities.live.hero.title', message: 'Vous êtes en live. Votre Discord est protégé.'}),
+    text: translate({id: 'communities.live.hero.text', message: 'Une vidéo qui perce, et des centaines de personnes arrivent d’un coup sur votre serveur Discord, trolls et faux comptes compris. RaidProtect est le bot qui fait le tri à l’entrée, gratuitement.'}),
+    serversTitle: translate({id: 'communities.live.servers.title', message: 'Ces créateurs protègent déjà leur Discord avec RaidProtect'}),
     servers: CREATOR_SERVERS,
-    storyTitle: translate({id: 'communities.live.features.title', message: 'Vous animez, RaidProtect surveille'}),
-    storyText: translate({id: 'communities.live.features.text', message: 'Quatre protections gratuites, pour ne plus modérer d’un œil pendant vos lives.'}),
+    storyTitle: translate({id: 'communities.live.features.title', message: 'Quatre protections pour votre Discord de créateur'}),
+    storyText: translate({id: 'communities.live.features.text', message: 'Vous animez, RaidProtect surveille : fini de modérer d’un œil pendant vos lives. Et c’est gratuit.'}),
     story: [
       {
         feature: translate({id: 'communities.world.feature.captcha', message: 'Captcha'}),
@@ -55,7 +55,12 @@ export default function CreatorsCommunity(): ReactNode {
         Mockup: AntiSpamMockup,
       },
     ],
+    faqTitle: translate({id: 'communities.live.faq.title', message: 'Protéger un Discord de streamer : vos questions'}),
     faq: [
+      [
+        translate({id: 'communities.live.faq.q5', message: 'Comment protéger son Discord quand on est streamer ?'}),
+        translate({id: 'communities.live.faq.a5', message: 'Avant de montrer votre invitation en live, activez le [captcha](/docs/features/captcha) et l’[anti-raid](/docs/features/raid-mode). [Fermez les MP](/docs/features/dm-lock) pour éviter les faux concours, et demandez la double authentification à vos modérateurs. Notre [checklist en 10 points](/learn/secure-discord-server) reprend tout dans l’ordre.'}),
+      ],
       [
         translate({id: 'communities.live.faq.q1', message: 'Un raid Twitch peut-il déclencher l’anti-raid ?'}),
         translate({id: 'communities.live.faq.a1', message: 'Pas à lui seul : l’anti-raid compte les arrivées sur votre serveur Discord, pas les spectateurs de votre live. Si vous montrez votre invitation à l’écran et que beaucoup de monde arrive en même temps, montez d’abord le [nombre d’arrivées](/docs/features/raid-mode#threshold) qui le déclenche.'}),
