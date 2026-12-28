@@ -2,13 +2,14 @@ import React, {type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useBlogPost, useBlogPostStructuredData} from '@docusaurus/plugin-content-blog/client';
+import BannerPreload from '@site/src/components/blog/BannerPreload';
 
 type Person = {image?: string};
 
 /** JSON-LD BlogPosting de Docusaurus, complété : langue, éditeur, date de mise à jour et image de repli. */
 export default function BlogPostStructuredData(): ReactNode {
   const base = useBlogPostStructuredData();
-  const {frontMatter} = useBlogPost();
+  const {frontMatter, assets} = useBlogPost();
   const {
     siteConfig: {url: siteUrl},
     i18n: {currentLocale},
@@ -29,8 +30,11 @@ export default function BlogPostStructuredData(): ReactNode {
   }).replace(/</g, '\\u003c');
 
   return (
-    <Head>
-      <script type="application/ld+json">{ld}</script>
-    </Head>
+    <>
+      <Head>
+        <script type="application/ld+json">{ld}</script>
+      </Head>
+      <BannerPreload image={assets.image} />
+    </>
   );
 }
