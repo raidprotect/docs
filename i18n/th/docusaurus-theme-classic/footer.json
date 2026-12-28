@@ -67,8 +67,8 @@
     "message": "สตรีมเมอร์และครีเอเตอร์",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
   },
-  "link.item.label.Entreprises": {
-    "message": "องค์กร",
-    "description": "The label of footer link with label=Entreprises linking to /business"
+  "link.item.label.Entreprises et professionnels": {
+    "message": "องค์กรและมืออาชีพ",
+    "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
   }
 }

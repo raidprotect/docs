@@ -928,7 +928,7 @@ export default async function createConfigAsync() {
                                 target: '_self'
                             },
                             {
-                                label: 'Entreprises',
+                                label: 'Entreprises et professionnels',
                                 to: '/business',
                                 target: '_self'
                             }
