@@ -21,6 +21,7 @@ import {useDialog} from './useDialog';
 import styles from './styles.module.css';
 
 type RecapModule = typeof import('./recap');
+type RecapStart = import('./recap').RecapStart;
 /* Gardé une fois chargé : le récap s'affiche alors dans le geste lui-même, sans attente. */
 let recapModule: RecapModule | null = null;
 const loadRecap = () => import('./recap').then((m) => (recapModule = m));
@@ -63,19 +64,21 @@ function rememberRecap() {
 const TEASER_ATTR = 'data-advent-teaser';
 const showTeaser = (on: boolean) => document.documentElement.toggleAttribute(TEASER_ATTR, on);
 
-function rememberOpen(locale: string | null) {
+function rememberOpen(locale: string | null, start: RecapStart = 'intro') {
   try {
-    if (locale) sessionStorage.setItem(OPEN_KEY, locale);
+    if (locale) sessionStorage.setItem(OPEN_KEY, `${locale} ${start}`);
     else sessionStorage.removeItem(OPEN_KEY);
   } catch {}
 }
 
-function openInOtherLocale(locale: string): boolean {
+/* L'écran à rouvrir si la langue vient de changer. */
+function openInOtherLocale(locale: string): RecapStart | null {
   try {
-    const open = sessionStorage.getItem(OPEN_KEY);
-    return open !== null && open !== locale;
+    const [open, start] = sessionStorage.getItem(OPEN_KEY)?.split(' ') ?? [];
+    if (!open || open === locale) return null;
+    return start === 'dashboard' ? 'dashboard' : 'intro';
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -112,7 +115,8 @@ export function AdventProvider({children}: {children: ReactNode}) {
   const [today, setToday] = useState<number | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [recap, setRecap] = useState<'closed' | 'loading' | 'teaser' | 'open' | 'playing'>('closed');
+  const [recap, setRecap] = useState<'closed' | 'loading' | 'teaser' | 'open'>('closed');
+  const [view, setView] = useState<{start: RecapStart; sound: boolean}>({start: 'intro', sound: false});
   /* Jusqu'au démarrage de React, la carte du téléphone reste dans la page. */
   const [mounted, setMounted] = useState(false);
   const {i18n: {currentLocale}} = useDocusaurusContext();
@@ -146,23 +150,23 @@ export function AdventProvider({children}: {children: ReactNode}) {
     document.body.classList.toggle('has-advent-launcher', showLauncher);
   }, [showLauncher]);
 
-  const startRecap = useCallback((play: boolean) => {
+  const show = useCallback((start: RecapStart, sound = false) => {
     rememberRecap();
     openDay(25);
-    rememberOpen(currentLocale);
+    rememberOpen(currentLocale, start);
+    setView({start, sound});
     showTeaser(false);
     setModalOpen(false);
-    const next = play ? 'playing' : 'open';
-    if (recapModule) return setRecap(next);
+    if (recapModule) return setRecap('open');
     setRecap('loading');
     loadRecap().then(
-      () => setRecap((r) => (r === 'loading' ? next : r)),
+      () => setRecap((r) => (r === 'loading' ? 'open' : r)),
       () => setRecap('closed'),
     );
   }, [openDay, currentLocale]);
-  const openRecap = useCallback(() => startRecap(false), [startRecap]);
-  /* Depuis la carte du téléphone, le récap part tout de suite. */
-  const playRecap = useCallback(() => startRecap(true), [startRecap]);
+  const openRecap = useCallback(() => show('intro'), [show]);
+  /* Depuis la carte du téléphone, la musique a le droit de partir. */
+  const openFromTeaser = useCallback(() => show('dashboard', true), [show]);
   const closeRecap = useCallback(() => {
     rememberRecap();
     rememberOpen(null);
@@ -180,19 +184,24 @@ export function AdventProvider({children}: {children: ReactNode}) {
 
   useEffect(() => {
     setMounted(true);
-    const early = window as Window & {adventEarly?: 'play' | 'ready'};
-    const play = early.adventEarly === 'play';
+    const early = window as Window & {adventEarly?: 'open' | 'ready'};
+    const asked = early.adventEarly === 'open';
     early.adventEarly = 'ready';
-    if (play) playRecap();
+    if (asked) openFromTeaser();
     else if (document.documentElement.hasAttribute(TEASER_ATTR)) setRecap('teaser');
     // Au démarrage seulement.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Une seule fois par visiteur, dès le 25. Sur téléphone, le calendrier dans une carte à la place du plein écran.
+  // Le dashboard, une seule fois par visiteur, dès le 25. Sur téléphone, il s'annonce dans une carte à la place du plein écran.
   useEffect(() => {
-    if (hash === '#recap' || openInOtherLocale(currentLocale)) {
+    if (hash === '#recap') {
       openRecap();
+      return undefined;
+    }
+    const reopen = openInOtherLocale(currentLocale);
+    if (reopen) {
+      show(reopen);
       return undefined;
     }
     if (today === null || today < 25 || recapSeen() || QUIET_PAGES.test(pathname)) return undefined;
@@ -202,9 +211,9 @@ export function AdventProvider({children}: {children: ReactNode}) {
       setRecap((r) => (r === 'closed' ? 'teaser' : r));
       return undefined;
     }
-    const timer = window.setTimeout(openRecap, 1200);
+    const timer = window.setTimeout(() => show('dashboard'), 1200);
     return () => window.clearTimeout(timer);
-  }, [today, pathname, hash, openRecap, currentLocale]);
+  }, [today, pathname, hash, show, openRecap, currentLocale]);
 
   const value = useMemo(
     () => ({today, opened, openModal, openRecap}),
@@ -223,8 +232,8 @@ export function AdventProvider({children}: {children: ReactNode}) {
         </>
       )}
       {recap === 'loading' && createPortal(<div data-recap className={styles.loading} onClick={closeRecap} />, document.body)}
-      {(!mounted || recap === 'teaser') && <TeaserCard active={recap === 'teaser'} onOpen={playRecap} onClose={closeRecap} />}
-      {recapModule && (recap === 'open' || recap === 'playing') && <recapModule.default playing={recap === 'playing'} onClose={closeRecap} />}
+      {(!mounted || recap === 'teaser') && <TeaserCard active={recap === 'teaser'} onOpen={openFromTeaser} onClose={closeRecap} />}
+      {recapModule && recap === 'open' && <recapModule.default start={view.start} sound={view.sound} onClose={closeRecap} />}
     </AdventContext.Provider>
   );
 }

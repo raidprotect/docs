@@ -1,7 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import remarkCommands from './plugins/remark-commands/index.js';
+import remarkCommands, {commandsPlugin} from './plugins/remark-commands/index.js';
 import remarkFaqSchema from './plugins/remark-faq-schema/index.js';
 import remarkTocIcons from './plugins/remark-toc-icons/index.js';
 import type {PluginOptions as SearchOptions} from 'docusaurus-plugin-enhanced-local-search';
@@ -353,6 +353,7 @@ export default async function createConfigAsync() {
         },
         clientModules: [require.resolve('./src/clientModules/featureBadges.ts')],
         plugins: [
+            commandsPlugin,
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
             require.resolve('./plugins/advent-teaser'),
@@ -907,11 +908,6 @@ export default async function createConfigAsync() {
                                 target: '_self'
                             },
                             {
-                                label: 'Business',
-                                to: '/business',
-                                target: '_self'
-                            },
-                            {
                                 label: 'Suggestions',
                                 to: 'https://suggestions.raidprotect.bot',
                                 target: '_self'
@@ -919,7 +915,28 @@ export default async function createConfigAsync() {
                         ],
                     },
                     {
+                        title: 'Pour qui ?',
+                        items: [
+                            {
+                                label: 'Serveurs gaming',
+                                to: '/communities/games',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Streamers et créateurs',
+                                to: '/communities/creators',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Entreprises',
+                                to: '/business',
+                                target: '_self'
+                            }
+                        ],
+                    },
+                    {
                         title: 'Information',
+                        className: 'footer__legal',
                         items: [
                             {
                                 label: 'Mentions légales',

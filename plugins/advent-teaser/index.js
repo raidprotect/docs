@@ -1,4 +1,4 @@
-/* Sur téléphone, affiche la carte du récap de l'Avent en même temps que la page, sans attendre React.
+/* Sur téléphone, affiche la carte du dashboard en même temps que la page, sans attendre React.
  * Mêmes règles que AdventProvider (src/components/AdventCalendar). À retirer avec le calendrier. */
 
 function early() {
@@ -14,7 +14,7 @@ function early() {
       if (window.adventEarly || !root.hasAttribute('data-advent-teaser')) return;
       var el = e.target.closest('[data-teaser]');
       var action = el && el.getAttribute('data-teaser');
-      if (action === 'open') window.adventEarly = 'play';
+      if (action === 'open') window.adventEarly = 'open';
       if (action === 'close') {
         localStorage.setItem('rp-recap-2026', 'seen');
         root.removeAttribute('data-advent-teaser');

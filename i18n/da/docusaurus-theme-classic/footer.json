@@ -50,5 +50,21 @@
   "link.item.label.Politique des cookies": {
     "message": "Cookiepolitik",
     "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  },
+  "link.title.Pour qui ?": {
+    "message": "For hvem?",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "Gamingservere",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "Streamere og skabere",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises": {
+    "message": "Virksomheder",
+    "description": "The label of footer link with label=Entreprises linking to /business"
   }
 }

@@ -5,7 +5,7 @@ import styles from './styles.module.css';
 const DAYS = Array.from({length: 25}, (_, i) => i + 1);
 
 /* Le même plateau que le calendrier du site : 7 colonnes, et la case 25 qui en prend quatre. Il suit la souris, ou le doigt. */
-export default function IntroCalendar({days, lazy}: {days: AdventLocale['days']; lazy?: boolean}) {
+export default function IntroCalendar({days}: {days: AdventLocale['days']}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function IntroCalendar({days, lazy}: {days: AdventLocale['days'];
       {DAYS.map((n) => (
         <span key={n} className={n === 25 ? styles.tile25 : styles.tile}>
           <span className={styles.tileNum}>{n}</span>
-          <img src={dayIcon(days, n)} alt="" loading={lazy ? 'lazy' : undefined} draggable={false} />
+          <img src={dayIcon(days, n)} alt="" draggable={false} />
         </span>
       ))}
     </div>

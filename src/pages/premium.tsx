@@ -55,7 +55,7 @@ const FALLBACK_STATS: Stats = {
     users: 68490000,
     captcha: 18601260,
     antispam: 1928009,
-    founder: 63,
+    founder: 68,
 }
 
 const FOUNDER_GOAL = 100
@@ -274,38 +274,41 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
 }
 
 // Mêmes communautés que la maquette « Le bot prend l'identité de votre serveur ».
-const CAPTCHA_SERVERS: { name: string; icon: string }[] = [
-    { name: 'CYRILmp4', icon: '/img/landing/iconCyrilmp4.webp' },
-    { name: 'Jobless', icon: '/img/landing/iconJobless.webp' },
+const CAPTCHA_SERVERS: { name: string; icon: string; locale?: string }[] = [
+    { name: 'LOUD', icon: '/img/identity/loud-avatar.webp', locale: 'pt' },
+    { name: 'WaZz', icon: '/img/communities/wazz.webp', locale: 'fr' },
+    { name: 'CYRILmp4', icon: '/img/landing/iconCyrilmp4.webp', locale: 'fr' },
     { name: 'Ligue 1', icon: '/img/landing/iconLigue1.webp' },
-    { name: 'NationsGlory', icon: '/img/landing/iconNationsGlory.webp' },
-    { name: 'Slash FR', icon: '/img/landing/iconSlashFR.webp' },
+    { name: 'Slash FR', icon: '/img/landing/iconSlashFR.webp', locale: 'fr' },
     { name: 'Whiteout Survival', icon: '/img/identity/whiteoutsurvival-avatar.webp' },
 ]
 
 const CAPTCHA_CYCLE_MS = 3200
 
 function CaptchaScene(): React.ReactNode {
+    const { i18n } = useDocusaurusContext()
+    const servers = CAPTCHA_SERVERS.filter(s => !s.locale || s.locale === i18n.currentLocale)
+    const count = servers.length
     const [index, setIndex] = useState(0)
     const [animated, setAnimated] = useState(false)
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         setAnimated(true)
-        const timer = window.setInterval(() => setIndex(i => (i + 1) % CAPTCHA_SERVERS.length), CAPTCHA_CYCLE_MS)
+        const timer = window.setInterval(() => setIndex(i => (i + 1) % count), CAPTCHA_CYCLE_MS)
         return () => window.clearInterval(timer)
-    }, [])
+    }, [count])
     // Les cases se remplissent une à une pendant le cycle, la dernière
     // juste avant le passage au serveur suivant.
     const steps = 4
     return (
         <div className={styles.sceneCaptcha}>
             <span className={styles.captchaIconStack}>
-                {CAPTCHA_SERVERS.map((server, i) => (
+                {servers.map((server, i) => (
                     <img key={server.icon} className={`${styles.captchaIcon} ${i === index ? styles.captchaActive : ''}`} src={server.icon} alt="" width={46} height={46} />
                 ))}
             </span>
             <span className={styles.captchaTitleStack}>
-                {CAPTCHA_SERVERS.map((server, i) => (
+                {servers.map((server, i) => (
                     <span key={server.name} className={`${styles.captchaTitle} ${i === index ? styles.captchaActive : ''}`}>
                         {translate({ id: 'premium.scene.captcha.title', message: 'Vérification de {server}' }, { server: server.name })}
                     </span>

@@ -2664,14 +2664,6 @@
     "message": "Yukarıdaki değeri kopyalayın ve RaidProtect sizden bir saat dilimi istediğinde yapıştırın (standart “Kıta/Şehir” biçimindedir, örneğin {code}).",
     "description": "Timezone tool: closing help paragraph; {code} renders an example zone in a <code> tag"
   },
-  "communities.games.meta.title": {
-    "message": "Oyun sunucuları için RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft veya patlayan bir oyun Discord'u: RaidProtect baskınları engeller, botları filtreler ve hile spam'ini otomatik olarak durdurur.",
-    "description": "Meta description for the games community landing page"
-  },
   "communities.games.hero.title": {
     "message": "{highlight} topluluğunuzu baskınlardan koruyun",
     "description": "Games landing: hero H1; {highlight} renders the accented word"
@@ -2684,166 +2676,6 @@
     "message": "FiveM, Roblox, Minecraft: büyüyen bir oyun sunucusu baskınları, botları ve hile satıcılarını çeker. RaidProtect, onları oyuncularınıza ulaşmadan engeller.",
     "description": "Games landing: hero subtitle"
   },
-  "communities.games.hero.secondaryCta": {
-    "message": "Korumayı keşfedin",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.threats.title": {
-    "message": "Sunucunuzu tehdit eden şeyler",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Popüler bir oyun sunucusu, baskınlar ve dolandırıcılar için sürekli bir hedeftir.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Baskınlar ve troll istilaları",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Bir oyun sunucusu büyüdüğü anda, toplu halde spam yapmaya ve troll'lemeye gelen tek kullanımlık hesap dalgalarını çeker.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botlar ve hesap çiftlikleri",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Hile satıcıları, boosting hizmetleri ve sahte hesaplar, topluluğunuzu kirletmek için toplu halde kaydolur.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“Free robux” dolandırıcılıkları ve hileler",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Dolandırıcılık bağlantısı spam'i, hesap satışları ve sahte promosyonlar sunucunuzun sohbetini saniyeler içinde boğar.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Büyük topluluklar için tasarlandı",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect'in korumaları, hiç uyumayan oyun sunucuları için ayarlanmıştır.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid ve kilitleme",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Bir hesap dalgası geldiği anda RaidProtect, baskın geçene kadar katılımları kapatır ve kanalları kilitler; Discord'un 24 saatlik sınırının çok ötesinde.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Baskın modunu keşfedin",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Otomatik anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Hile reklamları, hesap satışları ve dolandırıcılık bağlantıları, müdahale olmadan anında cezalandırılır.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Anti-spam'i yapılandır",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Girişte captcha",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Her oyuncu girmeden önce insan olduğunu kanıtlar. Bot çiftlikleri kapıda kalır.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Captcha'yı etkinleştir",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Topluluk bildirimleri",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Oyuncularınız şüpheli içerikleri ve hesapları tek tıkla bildirir: büyük bir sunucuda topluluk sizinle birlikte moderasyon yapar.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Bildirimleri keşfedin",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect ile oyun topluluklarını koruyorlar",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.stat.servers": {
-    "message": "korunan Discord sunucuları",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "engellenen görsel dolandırıcılıkları",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.members": {
-    "message": "korunan üyeler",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.stat.spam": {
-    "message": "engellenen spam'ler",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.premium.title": {
-    "message": "Hiç uyumayan oyun sunucuları için premium",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Ücretsiz sürüm zaten darbeye dayanır. Premium, büyük dalgalar için güçlü yanıtlar ekler.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Büyük troll dalgalarını defetmek için anti-raid'in atma modu",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Botlara karşı HoneyPot'un gelişmiş yaptırımları (atma, timeout, jail)",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Gizli moderasyon: yaptırımlar artık sohbette mesaj göstermez",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Avantajları keşfet",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "{highlight} sunucunuzu güvene almaya hazır mısınız?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "oyun",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "RaidProtect'i birkaç saniyede ekleyin ve oyuncularınızın oyuna odaklanmasına izin verin.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord'a ekle",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "İçerik üreticileri ve yayıncılar için RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Bir canlı yayın, viral bir short, bir shoutout: sunucunuz bir gecede ikiye katlanabilir, baskınlar ve botlar dahil. RaidProtect zirveleri emer ve istenmeyenleri filtreler.",
-    "description": "Meta description for the creators community landing page"
-  },
   "communities.creators.hero.title": {
     "message": "{highlight} için tasarlanmış Discord koruması",
     "description": "Creators landing: hero H1; {highlight} renders the accented word"
@@ -2855,154 +2687,6 @@
   "communities.creators.hero.description": {
     "message": "Bir canlı yayın, viral bir short, bir shoutout: sunucunuz bir gecede ikiye katlanabilir, baskınlar ve botlar dahil. RaidProtect zirveleri emer, istenmeyenleri filtreler ve topluluğunuzu rahat bırakır.",
     "description": "Creators landing: hero subtitle"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Korumayı keşfedin",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.threats.title": {
-    "message": "Viral olmanın diğer yüzü",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Kitleniz büyüdükçe sunucunuz, görmek istemediğiniz şeyleri de o kadar çeker.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Bir canlı yayın veya shoutout sonrası baskınlar",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Bir görünürlük zirvesi troll'leri de çeker: hesap dalgaları sohbetinizi spam'lemek ve bozmak için gelir.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botlar ve tek kullanımlık hesaplar",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot'lar, geri dönüştürülmüş hesaplar ve takipçi çiftlikleri, sunucunuz büyümeye başlar başlamaz onu kirletir.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam ve başıboş öz tanıtım",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Öz tanıtım bağlantıları, “free nitro” dolandırıcılıkları ve emoji flood'u, topluluğunuzun gerçek sohbetlerini boğar.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Zirveleri kaldıracak şekilde tasarlandı",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect'in korumaları, hızla büyüyen topluluklar için ayarlanmıştır.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Zirveler için tasarlanmış anti-raid",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Bir canlı yayın veya shoutout sonrası RaidProtect, zirve geçene kadar katılımları kapatır ve kanalları kilitler, ardından kendiliğinden yeniden açar.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Baskın modunu keşfedin",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Otomatik anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Siz parmağınızı bile kıpırdatmadan flood'u, öz tanıtımı ve “free nitro” bağlantılarını cezalandırır.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Anti-spam'i yapılandır",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM Kapatma",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Dolandırıcıların sizin adınıza konuşarak üyelerinizi özel mesajla taciz etmesini engelleyin.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM'leri koru",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Moderasyon şeffaflığı",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Herkese açık bir modlog ve düzenli özetler, kitlenize sağlıklı ve iyi yönetilen bir topluluk gösterir.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Şeffaflığı keşfedin",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect ile topluluklarını koruyan içerik üreticileri",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.stat.servers": {
-    "message": "korunan Discord sunucuları",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "engellenen görsel dolandırıcılıkları",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.members": {
-    "message": "korunan üyeler",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.stat.spam": {
-    "message": "engellenen spam'ler",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.premium.title": {
-    "message": "Büyümenize eşlik eden premium",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Ücretsiz sürüm topluluğunuzu zaten korur. Premium, huzurla büyümesi için onu donatır.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Paralel birden fazla şeffaflık özeti (biri herkese açık, biri ekip için)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Bildirimleri işlemeyi müdavimlerinize bırakmak için güven rolü",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Avantajları keşfet",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "{highlight} korumaya hazır mısınız?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "topluluğunuzu",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "RaidProtect'i birkaç saniyede ekleyin ve moderasyona değil, içeriğinize odaklanın.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord'a ekle",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
   },
   "cta.pro.label": {
     "message": "Profesyonel misiniz?",
@@ -8202,9 +7886,6 @@
   "mockup.captcha.panelButton": {
     "message": "Doğrula"
   },
-  "mockup.captcha.opening": {
-    "message": "Doğrulama Activity'si açılıyor…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Hoş geldiniz:"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Discord'un dilini kullan"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect'i ekle"
+  },
+  "communities.world.kind.game": {
+    "message": "Resmî oyun"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Oyun sunucusu"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft sunucusu"
+  },
+  "communities.world.kind.creator": {
+    "message": "İçerik üreticisi"
+  },
+  "communities.world.kind.esport": {
+    "message": "E-spor takımı"
+  },
+  "communities.world.kind.community": {
+    "message": "Oyuncu topluluğu"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord tarafından doğrulandı"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord iş ortağı"
+  },
+  "communities.world.more": {
+    "message": "Korumayı incele"
+  },
+  "communities.world.setup.title": {
+    "message": "Kurulumu burada deneyin"
+  },
+  "communities.world.setup.text": {
+    "message": "Bu, gerçek [`/setup`](/docs/setup) asistanı: üzerine tıklayıp deneyin. Sunucunuz için önerilen korumaları işaretler ve siz onaylamadan hiçbir şey oluşturmaz."
+  },
+  "communities.world.setup.cta": {
+    "message": "Kendi sunucumda kur"
+  },
+  "communities.world.premium": {
+    "message": "Premium'a göz at"
+  },
+  "communities.live.chat.books1": {
+    "message": "yüzüne bak ahahaha"
+  },
+  "communities.live.chat.books2": {
+    "message": "yerinden zıpladı"
+  },
+  "communities.live.chat.plant1": {
+    "message": "bu büyüdü mü ya?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "sula şunu"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipleyin bunu!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "gözlerim yandı"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "ortama bak"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "aynısından istiyorum"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "partiii"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg kupa geldi"
+  },
+  "communities.live.prop.books": {
+    "message": "Kitaplar"
+  },
+  "communities.live.prop.plant": {
+    "message": "Bitki"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fotoğraf makinesi"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lamba"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Kupa"
+  },
+  "communities.live.scene.studio": {
+    "message": "Yayın stüdyosu"
+  },
+  "communities.live.scene.onAir": {
+    "message": "CANLI"
+  },
+  "communities.live.scene.channel": {
+    "message": "yeni-gelenler"
+  },
+  "communities.live.scene.blocked": {
+    "message": "captcha'yı geçemedi"
+  },
+  "communities.live.scene.joined": {
+    "message": "sunucuya katıldı"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Tuğla Kırma"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Uzay İstilası"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Koşu"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Oklar, fare veya parmakla hareket et"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Oklarla hareket et, boşlukla ateş et"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Zıplamak için boşluk, tık veya dokunuş"
+  },
+  "communities.arcade.label": {
+    "message": "Atari makinesi"
+  },
+  "communities.arcade.choose": {
+    "message": "Bir oyun seçin"
+  },
+  "communities.arcade.score": {
+    "message": "{score} puan"
+  },
+  "communities.arcade.record": {
+    "message": "Yeni rekor!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekor: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Oyunu değiştir"
+  },
+  "communities.arcade.again": {
+    "message": "Tekrar oyna"
+  },
+  "communities.arcade.play": {
+    "message": "Oyna"
+  },
+  "communities.live.meta.title": {
+    "message": "Yayıncılar için Discord koruma botu"
+  },
+  "communities.live.meta.description": {
+    "message": "Topluluğunuzu koruyan ücretsiz Discord botu: captcha, anti-raid, anti-spam ve DM Kapatma. Twitch yayıncıları ve YouTube içerik üreticileri için."
+  },
+  "communities.live.hero.title": {
+    "message": "Siz yayındasınız. Discord'unuz koruma altında."
+  },
+  "communities.live.hero.text": {
+    "message": "Bir video patlar, Discord sunucunuza bir anda yüzlerce kişi gelir; aralarında troller ve sahte hesaplar da vardır. RaidProtect, gelenleri daha kapıda ücretsiz olarak ayıklayan bottur."
+  },
+  "communities.live.servers.title": {
+    "message": "Bu içerik üreticileri Discord'larını RaidProtect ile koruyor"
+  },
+  "communities.live.features.title": {
+    "message": "İçerik üreticisi Discord'unuz için dört koruma"
+  },
+  "communities.live.features.text": {
+    "message": "Siz yayına bakın, nöbet RaidProtect'te: yayın yaparken bir gözünüz artık moderasyonda kalmaz. Üstelik ücretsiz."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "İzleyicileriniz girer, botlar dışarıda kalır"
+  },
+  "communities.live.features.1.text": {
+    "message": "Discord bağlantınız yayıldıkça otomatik hesaplar da peşinden gelir. [Captcha](/docs/features/captcha), kanallarınızı açmadan önce küçük bir bulmaca çözdürür."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troller kapıda kalır"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) toplu katılım dalgasını fark eder, girişi kapatır, fazladan gelen hesapları atar ve sunucuyu kendiliğinden yeniden açar."
+  },
+  "communities.world.feature.dm": {
+    "message": "DM Kapatma"
+  },
+  "communities.live.features.3.title": {
+    "message": "Kimse sizin adınıza takipçilerinize yazamaz"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Çekilişi kazandın, buraya tıkla”: [DM Kapatma](/docs/features/dm-lock), sunucudaki yabancıların takipçilerinize özelden yazmasını engeller."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Kanallarınız okunur kalır"
+  },
+  "communities.live.features.4.text": {
+    "message": "Bir hesap sohbeti mesaja mı boğuyor? [Anti-spam](/docs/features/anti-spam) yayın bittikten sonra bile onu cezalandırır ve mesajlarını siler."
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch raid'i anti-raid'i tetikler mi?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Tek başına hayır: anti-raid, yayınınızın izleyicilerini değil, Discord sunucunuza katılanları sayar. Davetinizi ekranda gösteriyorsanız ve aynı anda çok kişi geliyorsa, önce anti-raid'i tetikleyen [katılım sayısını](/docs/features/raid-mode#threshold) yükseltin."
+  },
+  "communities.live.faq.q2": {
+    "message": "RaidProtect içerik üreticileri için ücretsiz mi?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Evet. Topluluğunuz ne kadar büyük olursa olsun captcha, anti-raid, anti-spam ve DM Kapatma ücretsizdir. [Premium](/premium) ise en çok botu kendi tarzınıza uydurmaya yarar."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect yayınımın sohbetini de yönetir mi?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Hayır, RaidProtect Discord sunucunuzu korur. Twitch veya YouTube sohbeti için platformun kendi araçlarını kullanmaya devam edin."
+  },
+  "communities.live.faq.q4": {
+    "message": "Sunucunun denetlendiğini topluluğuma nasıl gösteririm?"
+  },
+  "communities.live.faq.a4": {
+    "message": "[Şeffaflık](/docs/features/transparency) özelliğini etkinleştirin: RaidProtect, seçtiğiniz kanalda düzenli olarak yaptırımların özetini yayınlar."
+  },
+  "communities.live.final.title": {
+    "message": "Bir sonraki yayına hazırsınız"
+  },
+  "communities.live.final.text": {
+    "message": "Kurulum iki dakika sürer, sonra davetinizi gönül rahatlığıyla paylaşabilirsiniz."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Oyun sunucuları için Discord koruma botu"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Oyun sunucunuzu koruyan ücretsiz Discord botu: anti-raid, captcha, anti-spam ve bildirimler. FiveM, Minecraft, Roblox veya kendi oyununuz için."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Oyuncularınız oynar. RaidProtect Discord'unuzu korur."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Baskınlar, hile satıcıları, sahte hesaplar: bir oyun Discord sunucusu oyuncu kadar dert de çeker. RaidProtect, onları ücretsiz olarak durduran Discord botudur."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Oyun Discord'larını şimdiden RaidProtect ile koruyorlar"
+  },
+  "communities.arcade.features.title": {
+    "message": "Oyun Discord'unuz için dört koruma"
+  },
+  "communities.arcade.features.text": {
+    "message": "Hepsi ücretsizdir ve oyuncularınız oynarken kendi kendine çalışır."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Oyuncular girer, botlar dışarıda kalır"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Her yeni gelen, kanallarınızı görmeden önce küçük bir bulmaca çözer. [Captcha](/docs/features/captcha) otomatik hesapları durdurur."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Rakip ekip mi bastı? Giriş kapanır"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) toplu katılım dalgasını fark eder, girişi kapatır, fazladan gelen hesapları atar ve sunucuyu kendiliğinden yeniden açar."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Hile reklamlarına son"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Art arda mesajlar, sahte hediyeler, bitmeyen bahsetmeler: [anti-spam](/docs/features/anti-spam) flood'u tanır, hesabı cezalandırır ve mesajlarını siler."
+  },
+  "communities.world.feature.reports": {
+    "message": "Bildirimler"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Oyuncularınız sizi iki tıkla uyarır"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Şüpheli bir mesaj yine de araya mı kaçtı? Her üye onu [bildirebilir](/docs/features/reports). Moderatörleriniz uyarıyı mesajla birlikte alır."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft veya FiveM sunucusunun Discord'unu hangi bot korur?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect ikisine de uygundur: oyun ne olursa olsun Discord'unuzu korur. Oyun tarafına bir şey kurmanız gerekmez, botu davet edip [`/setup`](/docs/setup) komutunu çalıştırmanız yeterli."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "RaidProtect oyun sunucuları için ücretsiz mi?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Evet. Sunucu ne kadar büyük olursa olsun captcha, anti-raid, anti-spam ve bildirimler ücretsizdir. [Premium](/premium) ise en çok botu kendi tarzınıza uydurmaya yarar."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Oyunumdaki hilecileri engelleyebilir mi?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Hayır, RaidProtect Discord'da çalışır. Ama orada hile reklamı yapanları anti-spam ve [Automod](/docs/features/automod) ile durdurur."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Sesli sohbette işler çığırından çıkarsa ne yapmalı?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Üyeleriniz sesli sohbetteki bir davranışı [`/report`](/docs/features/reports#content) ile bildirebilir. Uyarı log kanalınıza düşer, kararı ekibiniz verir."
+  },
+  "communities.arcade.final.title": {
+    "message": "Bir sonraki maça hazırsınız"
+  },
+  "communities.arcade.final.text": {
+    "message": "Kurulum iki dakika sürer, sonra siz oynarken sunucunuz kendi başının çaresine bakar."
+  },
+  "communities.live.faq.title": {
+    "message": "Yayıncı Discord'unu korumak: sorularınız"
+  },
+  "communities.live.faq.q5": {
+    "message": "Yayıncılar Discord sunucusunu nasıl korur?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Davetinizi yayında göstermeden önce [captcha](/docs/features/captcha) ve [anti-raid](/docs/features/raid-mode) korumasını etkinleştirin. Sahte çekilişleri önlemek için [DM'leri kapatın](/docs/features/dm-lock) ve moderatörlerinizden iki faktörlü kimlik doğrulamayı açmalarını isteyin. [10 maddelik kontrol listemiz](/learn/secure-discord-server) hepsini sırasıyla anlatır."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Oyun Discord'unu korumak: sorularınız"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Oyun Discord sunucusu nasıl korunur?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Önce gelenleri [captcha](/docs/features/captcha) ve [anti-raid](/docs/features/raid-mode) ile süzün. Ardından “Yönetici” iznini iki üç kişiyle sınırlı tutun ve kanallarınızla rollerinizin bir [yedeğini](/docs/features/backup) bulundurun. [10 maddelik kontrol listemiz](/learn/secure-discord-server) hepsini sırasıyla anlatır."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "En çok göz önünde olan sunucular en çok risk altında olanlardır: büyük bir güncelleme günündeki bir [oyun topluluğu](/communities/games) ya da daveti yayında görünen bir [yayıncının](/communities/creators) Discord'u gibi."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Her sunucunun derdi aynı değildir: [oyun sunucusu](/communities/games), [içerik üreticisi Discord'u](/communities/creators) ve [şirket Discord'u](/business) için önerilerimize göz atın."
   }
 }

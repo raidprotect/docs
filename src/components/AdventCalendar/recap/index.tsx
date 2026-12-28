@@ -11,7 +11,7 @@ import Finale from './Finale';
 import {PremiumLinkCard} from '@site/src/components/PremiumPromo';
 import IntroCalendar from './Intro';
 import Note from './Note';
-import {ARTICLE_URL} from './teaser';
+import {ARTICLE_URL, getTeaser} from './teaser';
 import {RecapMusic, type Scene} from './music';
 import {getTexts, type ChapterId} from './texts';
 import styles from './styles.module.css';
@@ -102,12 +102,18 @@ function rememberLaunch() {
   }
 }
 
-export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; onClose: () => void}) {
+/* `dashboard` : la fenêtre s'ouvre sur le dashboard, et une case y propose le récap. `sound` : ouverte par un geste, elle peut jouer la musique. */
+export type RecapStart = 'intro' | 'dashboard';
+
+export default function Recap({start, sound, onClose}: {start: RecapStart; sound: boolean; onClose: () => void}) {
   const {i18n} = useDocusaurusContext();
   const t = getTexts(i18n.currentLocale);
+  const teaser = getTeaser(i18n.currentLocale);
   const {days} = getLocale(i18n.currentLocale);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(autoPlay ? 1 : 0);
+  const [step, setStep] = useState(start === 'dashboard' ? LAST : 0);
+  /* Le dashboard tant qu'on n'a pas lancé le récap. */
+  const [preview, setPreview] = useState(start === 'dashboard');
   const [paused, setPaused] = useState(false);
   const [again, setAgain] = useState(launchedBefore);
   const [speed, setSpeed] = useState(again ? 1 : 2);
@@ -136,13 +142,9 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
   const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
   /* L'accueil est silencieux : la musique part avec le récap, ou avec son bouton. */
-  const [started, setStarted] = useState(!!autoPlay);
+  const [started, setStarted] = useState(start === 'dashboard' && sound);
   const audible = playing && started;
   useDialog(dialogRef, onClose);
-
-  useEffect(() => {
-    if (autoPlay) rememberLaunch();
-  }, [autoPlay]);
 
   const go = useCallback((to: number) => setStep(Math.max(0, Math.min(LAST, to))), []);
 
@@ -164,7 +166,9 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
     setPanel(null);
     tookOver.current = nextCard.current !== null;
     nextCard.current = null;
-    settled.current = false;
+    if (!(preview && sound)) settled.current = false;
+    // Seul le changement de chapitre compte.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
   /* Changer la durée en CSS ferait sauter la barre : on change la vitesse de l'animation en cours. */
@@ -244,8 +248,9 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
   startedRef.current = started;
 
   useEffect(() => {
-    if (step > 0) setStarted(true);
-  }, [step]);
+    if (step !== LAST) setPreview(false);
+    if (step > 0 && !preview) setStarted(true);
+  }, [step, preview]);
 
   useEffect(() => {
     if (muted) return undefined;
@@ -264,10 +269,10 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
   }, [muted]);
 
   useEffect(() => {
-    if (!started && scene === 'intro') return;
+    if (!started && (scene === 'intro' || preview)) return;
     musicRef.current?.play(scene);
-    if (scene === 'finale' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) musicRef.current?.skipToOutro();
-  }, [scene, started]);
+    if (scene === 'finale' && (settled.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) musicRef.current?.skipToOutro();
+  }, [scene, started, preview]);
   useEffect(() => musicRef.current?.muffle(paused || detail !== null), [paused, detail, muted]);
 
   const onSettled = useCallback(() => {
@@ -316,6 +321,10 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
     setHovered(false);
     setDetail(null);
     setAuto(null);
+  };
+  const showRecap = () => {
+    setPreview(false);
+    go(0);
   };
   const text = chapter && t.chapters[chapter.id];
   const playState = paused || hovered || busy || detail !== null ? 'paused' : 'running';
@@ -383,7 +392,7 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
     <div data-recap className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-label={t.label} tabIndex={-1} onClick={release} onPointerDownCapture={wakeMusic} onKeyDownCapture={wakeMusic}>
         <header className={styles.top}>
-          <div className={styles.doors} hidden={step === 0}>
+          <div className={styles.doors} hidden={step === 0 || preview}>
             {DAYS.map((n) => {
               const at = STEP_OF[n];
               const emoji = n === 25 ? EMOJI.heart : days[n]?.emoji;
@@ -528,7 +537,7 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
             </Pace.Provider>
           )}
 
-          {step === LAST && <Finale t={t} actions={finalActions} premium={premium} onSettled={onSettled} />}
+          {step === LAST && <Finale t={t} actions={finalActions} premium={premium} onSettled={onSettled} still={preview && sound} onRecap={preview ? showRecap : undefined} />}
         </div>
 
         <footer
@@ -566,7 +575,13 @@ export default function Recap({playing: autoPlay, onClose}: {playing?: boolean; 
               </button>
             </>
           )}
-          {step === LAST && (
+          {step === LAST && preview && (
+            <>
+              <button type="button" className={styles.quiet} onClick={showRecap}>{teaser.cta}</button>
+              <div className={`${styles.navActions} ${styles.preview}`}>{finalActions}</div>
+            </>
+          )}
+          {step === LAST && !preview && (
             <>
               <button type="button" className={styles.quiet} aria-label={t.replay} onClick={replay}>
                 <span className={styles.replayText}>{t.replay}</span>

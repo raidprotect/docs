@@ -23,10 +23,6 @@
     "message": "學習",
     "description": "The label of footer link with label=Learn linking to /learn"
   },
-  "link.item.label.Business": {
-    "message": "企業",
-    "description": "The label of footer link with label=Business linking to /business"
-  },
   "link.item.label.Suggestions": {
     "message": "建議",
     "description": "The label of footer link with label=Suggestions linking to https://suggestions.raidprotect.bot"
@@ -54,5 +50,21 @@
   "logo.alt": {
     "message": "RaidProtect",
     "description": "The alt text of footer logo"
+  },
+  "link.title.Pour qui ?": {
+    "message": "適用對象",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "遊戲伺服器",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "實況主與創作者",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises": {
+    "message": "企業",
+    "description": "The label of footer link with label=Entreprises linking to /business"
   }
 }

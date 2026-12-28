@@ -945,322 +945,6 @@
     "message": "Pridėti į Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect kūrėjams ir streameriams",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Tiesioginė transliacija, virusinis trumpas vaizdo įrašas, paminėjimas: jūsų serverio narių skaičius gali padvigubėti per naktį, kartu su raid atakomis ir botais. RaidProtect sugeria šuolius ir išfiltruoja nepageidaujamus.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Susipažinti su apsauga",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Kūrėjai, saugantys savo bendruomenę su RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Virusiškumo kita pusė",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Kuo labiau auga jūsų auditorija, tuo labiau jūsų serveris pritraukia tai, ko ten nenorite matyti.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid atakos po transliacijos ar paminėjimo",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Matomumo šuolis pritraukia ir trolius: paskyrų bangos atplūsta šlamšti ir trikdyti jūsų pokalbių.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botai ir vienkartinės paskyros",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-botai, perdirbtos paskyros ir sekėjų fermos teršia jūsų serverį, vos jam pradėjus augti.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Šlamštas ir nevaldoma savireklama",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Savireklamos nuorodos, „free nitro“ sukčiavimai ir emoji flood paskandina tikrus jūsų bendruomenės pokalbius.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Sukurta atlaikyti šuolius",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect apsaugos, sureguliuotos greitai augančioms bendruomenėms.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid, sukurtas šuoliams",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Po transliacijos ar paminėjimo RaidProtect uždaro prisijungimus ir užrakina kanalus, kol šuolis praeis, o tada viską atidaro pats.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Susipažinti su raid režimu",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "PM užrakinimas",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Neleiskite sukčiams priekabiauti prie jūsų narių privačiose žinutėse apsimetant jumis.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Apsaugoti privačias žinutes",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatinis anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Baudžia už flood, savireklamą ir „free nitro“ nuorodas, jums nė piršto nepajudinus.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Nustatyti anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Moderavimo skaidrumas",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Viešas modlog ir reguliarios santraukos parodo jūsų auditorijai sveiką ir gerai prižiūrimą bendruomenę.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Susipažinti su skaidrumu",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "apsaugotų Discord serverių",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "užblokuotų sukčiavimų paveikslėliuose",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "užblokuoto šlamšto",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "apsaugotų narių",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium, lydintis jūsų augimą",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Nemokama versija jau apsaugo jūsų bendruomenę. Premium aprūpina ją įrankiais, kad augtų ramiai.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Kelios skaidrumo santraukos vienu metu (viena vieša, viena komandai)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Patikima rolė, kad nuolatiniai nariai galėtų tvarkyti pranešimus",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Atrasti privalumus",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Pasiruošę apsaugoti savo {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "bendruomenę",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Pridėkite RaidProtect per kelias sekundes ir susitelkite į savo turinį, o ne į moderavimą.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Pridėti į Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect žaidimų serveriams",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ar sėkmingas žaidimų Discord: RaidProtect blokuoja raid atakas, filtruoja botus ir automatiškai sustabdo cheat šlamštą.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Susipažinti su apsauga",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Jie saugo savo žaidimų bendruomenę su RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Kas kelia grėsmę jūsų serveriui",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Populiarus žaidimų serveris yra nuolatinis raid atakų ir sukčių taikinys.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid atakos ir trolių antplūdžiai",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Vos žaidimų serveriui išpopuliarėjus, jis pritraukia vienkartinių paskyrų bangas, kurios masiškai šlamšia ir trolina.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botai ir paskyrų fermos",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Cheat pardavėjai, boosting paslaugos ir netikros paskyros registruojasi masiškai, kad užterštų jūsų bendruomenę.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "„Free robux“ ir cheat sukčiavimai",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Sukčiavimo nuorodų šlamštas, paskyrų pardavimai ir netikros akcijos per kelias sekundes paskandina jūsų serverio pokalbius.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Sukurta didelėms bendruomenėms",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect apsaugos, sureguliuotos žaidimų serveriams, kurie niekada nemiega.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid ir užrakinimas",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Vos atplūdus paskyrų bangai, RaidProtect uždaro prisijungimus ir užrakina kanalus, kol raid ataka praeis, gerokai peržengdamas Discord 24 val. ribą.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Susipažinti su raid režimu",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha įėjimo metu",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Kiekvienas žaidėjas įrodo, kad yra žmogus, prieš įeidamas. Botų fermos lieka už durų.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Įjungti captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatinis anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Cheat reklama, paskyrų pardavimai ir sukčiavimo nuorodos baudžiami akimirksniu, be jokio įsikišimo.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Nustatyti anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Bendruomenės pranešimai",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Jūsų žaidėjai vienu spustelėjimu praneša apie įtartiną turinį ir paskyras: dideliame serveryje bendruomenė moderuoja kartu su jumis.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Susipažinti su pranešimais",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "apsaugotų Discord serverių",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "užblokuotų sukčiavimų paveikslėliuose",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "užblokuoto šlamšto",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "apsaugotų narių",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium žaidimų serveriams, kurie niekada nemiega",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Nemokama versija jau atlaiko smūgį. Premium prideda tvirtus atsakus didelėms bangoms.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Anti-raid pašalinimo režimas didelėms trolių bangoms išvalyti",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Pažangios HoneyPot sankcijos (pašalinimas, timeout, jail) botams",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Nepastebimas moderavimas: sankcijos nebeberodo žinutės pokalbyje",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Atrasti privalumus",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Pasiruošę apsaugoti savo {highlight} serverį?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "žaidimų",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Pridėkite RaidProtect per kelias sekundes ir leiskite savo žaidėjams susitelkti į žaidimą.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Pridėti į Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Išlikite visada {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "Patikrinti"
   },
-  "mockup.captcha.opening": {
-    "message": "Atsidaro patikros Activity…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Sveiki atvykę į"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Naudoti Discord kalbą"
+  },
+  "communities.world.add": {
+    "message": "Pridėti RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Oficialus žaidimas"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Žaidimo serveris"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft serveris"
+  },
+  "communities.world.kind.creator": {
+    "message": "Turinio kūrėjas"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esporto komanda"
+  },
+  "communities.world.kind.community": {
+    "message": "Žaidėjų bendruomenė"
+  },
+  "communities.world.badge.verified": {
+    "message": "Patvirtinta Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord partneris"
+  },
+  "communities.world.more": {
+    "message": "Žiūrėti apsaugą"
+  },
+  "communities.world.setup.title": {
+    "message": "Išbandykite diegimą čia"
+  },
+  "communities.world.setup.text": {
+    "message": "Tai tikras [`/setup`](/docs/setup) vedlys: drąsiai spauskite. Jis pažymi jūsų serveriui rekomenduojamas apsaugas ir nieko nesukuria be jūsų sutikimo."
+  },
+  "communities.world.setup.cta": {
+    "message": "Padaryti tai savo serveryje"
+  },
+  "communities.world.premium": {
+    "message": "Žiūrėti Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "haha tas veidas"
+  },
+  "communities.live.chat.books2": {
+    "message": "kaip pašoko xd"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ar ji ką tik paaugo?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "palaistyk ją"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipinkit šitą!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "mano akys"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "kokia atmosfera"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "noriu tokios pat"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "baliuuus"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg už trofėjų"
+  },
+  "communities.live.prop.books": {
+    "message": "Knygos"
+  },
+  "communities.live.prop.plant": {
+    "message": "Augalas"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fotoaparatas"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lempa"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofėjus"
+  },
+  "communities.live.scene.studio": {
+    "message": "Transliacijos studija"
+  },
+  "communities.live.scene.onAir": {
+    "message": "TIESIOGIAI"
+  },
+  "communities.live.scene.channel": {
+    "message": "atvykimai"
+  },
+  "communities.live.scene.blocked": {
+    "message": "neįveikė captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "prisijungė prie serverio"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Arkanoidas"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invazija"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Bėgimas"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Judėkite rodyklėmis, pele arba pirštu"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Rodyklės judėti, tarpas šaudyti"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Tarpas, spustelėjimas ar pirštas šokti"
+  },
+  "communities.arcade.label": {
+    "message": "Arkadinis automatas"
+  },
+  "communities.arcade.choose": {
+    "message": "Rinkitės žaidimą"
+  },
+  "communities.arcade.score": {
+    "message": "Taškai: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Naujas rekordas!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekordas: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Kitas žaidimas"
+  },
+  "communities.arcade.again": {
+    "message": "Žaisti dar kartą"
+  },
+  "communities.arcade.play": {
+    "message": "Žaisti"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord apsauga streameriams ir kūrėjams"
+  },
+  "communities.live.meta.description": {
+    "message": "Nemokamas Discord botas, saugantis jūsų bendruomenę: captcha, anti-raid, anti-spam ir PM užrakinimas. Twitch streameriams ir YouTube kūrėjams."
+  },
+  "communities.live.hero.title": {
+    "message": "Jūs eteryje. Jūsų Discord apsaugotas."
+  },
+  "communities.live.hero.text": {
+    "message": "Vienas vaizdo įrašas „iššauna“, ir į jūsų Discord serverį vienu metu atplūsta šimtai žmonių, o kartu troliai ir netikros paskyros. RaidProtect yra botas, kuris juos atsijoja prie įėjimo, ir tai nemokama."
+  },
+  "communities.live.servers.title": {
+    "message": "Šie kūrėjai savo Discord jau saugo su RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Keturios apsaugos jūsų kūrėjo Discord serveriui"
+  },
+  "communities.live.features.text": {
+    "message": "Jūs kuriate šou, RaidProtect budi: transliacijų metu nebereikia viena akimi moderuoti. Ir tai nemokama."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Žiūrovai užeina, botai lieka lauke"
+  },
+  "communities.live.features.1.text": {
+    "message": "Kai jūsų Discord nuoroda pasklinda, paskui ją atseka ir automatinės paskyros. [Captcha](/docs/features/captcha) paprašo išspręsti nedidelę dėlionę, ir tik tada atveria jūsų kanalus."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troliai randa užrakintas duris"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) pastebi atvykimų bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.world.feature.dm": {
+    "message": "PM užrakinimas"
+  },
+  "communities.live.features.3.title": {
+    "message": "Niekas nerašo jūsų sekėjams jūsų vardu"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Laimėjai konkursą, spausk čia“: [PM užrakinimas](/docs/features/dm-lock) neleidžia nepažįstamiesiems iš serverio rašyti jūsų sekėjams asmeniškai."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Jūsų kanaluose išlieka tvarka"
+  },
+  "communities.live.features.4.text": {
+    "message": "Kažkas užtvindė pokalbį? [Anti-spam](/docs/features/anti-spam) skiria tai paskyrai sankciją ir ištrina jos žinutes, net kai transliacija jau baigta."
+  },
+  "communities.live.faq.q1": {
+    "message": "Ar Twitch raid gali įjungti anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Pats savaime ne: anti-raid skaičiuoja prisijungimus prie jūsų Discord serverio, o ne transliacijos žiūrovus. Jei rodote kvietimą ekrane ir vienu metu prisijungia daug žmonių, pirmiausia padidinkite [atvykimų skaičių](/docs/features/raid-mode#threshold), nuo kurio jis įsijungia."
+  },
+  "communities.live.faq.q2": {
+    "message": "Ar RaidProtect nemokamas kūrėjams?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Taip. Captcha, anti-raid, anti-spam ir PM užrakinimas yra nemokami, kad ir kokio dydžio būtų jūsų bendruomenė. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių."
+  },
+  "communities.live.faq.q3": {
+    "message": "Ar RaidProtect moderuoja ir mano transliacijos pokalbį?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Ne, jis saugo jūsų Discord serverį. Twitch ar YouTube pokalbiui naudokite pačios platformos įrankius."
+  },
+  "communities.live.faq.q4": {
+    "message": "Kaip parodyti bendruomenei, kad serveris moderuojamas?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Įjunkite [Skaidrumą](/docs/features/transparency): RaidProtect jūsų pasirinktame kanale reguliariai skelbia sankcijų santrauką."
+  },
+  "communities.live.final.title": {
+    "message": "Viskas paruošta dar prieš kitą transliaciją"
+  },
+  "communities.live.final.text": {
+    "message": "Dvi minutės diegimo, ir galite ramiai dalytis savo kvietimu."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord apsauga žaidimų serveriams"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Nemokamas Discord botas, saugantis žaidimų serverį: anti-raid, captcha, anti-spam ir pranešimai. Tinka FiveM, Minecraft, Roblox ar jūsų pačių žaidimui."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Žaidėjai žaidžia. RaidProtect saugo jūsų Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Reidai, cheat pardavėjai, netikros paskyros: žaidimų Discord serveris pritraukia tiek pat bėdų, kiek ir žaidėjų. RaidProtect yra Discord botas, kuris jas sustabdo, ir tai nemokama."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Jie savo žaidimų Discord jau saugo su RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Keturios apsaugos jūsų žaidimų Discord serveriui"
+  },
+  "communities.arcade.features.text": {
+    "message": "Jos nemokamos ir veikia pačios, kol jūsų žaidėjai žaidžia."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Žaidėjai užeina, botai lieka lauke"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Kiekvienas naujokas išsprendžia nedidelę dėlionę ir tik tada pamato jūsų kanalus. [Captcha](/docs/features/captcha) sustabdo automatines paskyras."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Įsiveržė priešininkų komanda? Įėjimas užsidaro"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) pastebi atvykimų bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Viso gero, cheat reklamos"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Žinučių lavina, netikros dovanos, nesibaigiantys paminėjimai: [anti-spam](/docs/features/anti-spam) atpažįsta flood, skiria paskyrai sankciją ir ištrina jos žinutes."
+  },
+  "communities.world.feature.reports": {
+    "message": "Pranešimai"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Žaidėjai įspėja jus dviem spustelėjimais"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Įtartina žinutė vis tiek prasprūdo? Bet kuris narys gali apie ją [pranešti](/docs/features/reports). Moderatoriai gauna įspėjimą kartu su žinute."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Koks botas apsaugos Minecraft ar FiveM serverio Discord?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect tinka abiem: jis saugo jūsų Discord, kad ir koks būtų žaidimas. Pačiame žaidime nieko diegti nereikia, tiesiog pakvieskite botą ir paleiskite [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Ar RaidProtect nemokamas žaidimų serveriui?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Taip. Captcha, anti-raid, anti-spam ir pranešimai yra nemokami, kad ir kokio dydžio būtų serveris. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Ar jis gali blokuoti sukčiautojus mano žaidime?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Ne, jis veikia Discord platformoje. Tačiau jis sustabdo tuos, kurie ten reklamuoja savo cheat programas, naudodamas anti-spam ir [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Ką daryti, kai balso kanale situacija tampa nevaldoma?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Nariai gali pranešti apie netinkamą elgesį balso kanale su [`/report`](/docs/features/reports#content). Įspėjimas atkeliauja į jūsų žurnalus, o sprendžia jūsų komanda."
+  },
+  "communities.arcade.final.title": {
+    "message": "Pasiruošę kitam žaidimui"
+  },
+  "communities.arcade.final.text": {
+    "message": "Dvi minutės diegimo, ir jūsų serveris susitvarko pats, kol jūs žaidžiate."
+  },
+  "communities.live.faq.title": {
+    "message": "Kaip apsaugoti transliuotojo Discord: jūsų klausimai"
+  },
+  "communities.live.faq.q5": {
+    "message": "Kaip apsaugoti savo Discord, jei esate transliuotojas?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Prieš rodydami kvietimą eteryje, įjunkite [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). [Užrakinkite PM](/docs/features/dm-lock), kad išvengtumėte netikrų konkursų, ir paprašykite moderatorių įjungti dviejų veiksnių autentifikavimą. Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Kaip apsaugoti žaidimų Discord: jūsų klausimai"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Kaip apsaugoti žaidimų Discord serverį?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Pirmiausia filtruokite atvykstančiuosius su [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). Tada leidimą „Administratorius“ palikite tik dviem ar trims žmonėms ir turėkite savo kanalų bei rolių [atsarginę kopiją](/docs/features/backup). Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Labiausiai matomi serveriai rizikuoja daugiausia: [žaidėjų bendruomenė](/communities/games) didelio atnaujinimo dieną arba [transliuotojo](/communities/creators) Discord, kai kvietimas parodomas eteryje."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
   }
 }

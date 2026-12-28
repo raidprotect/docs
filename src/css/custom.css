@@ -32,6 +32,8 @@ html[data-theme='dark'] {
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  /* Le fichier contient un μ grec vide. */
+  unicode-range: U+0-3BB, U+3BD-10FFFF;
 }
 
 :root {
@@ -238,6 +240,23 @@ body.premium-page::before {
   padding-top: 30px;
   position: relative;
   font-size: 18px;
+}
+
+.footer__legal.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 14px;
+  padding-inline: var(--ifm-spacing-horizontal);
+}
+
+.footer__legal .footer__link-item {
+  color: #a9abb3;
+  font-size: 15px;
+}
+
+.footer__legal .footer__link-item:hover {
+  color: #fff;
 }
 
 .footer__description {

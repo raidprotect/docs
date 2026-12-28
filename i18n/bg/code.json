@@ -945,322 +945,6 @@
     "message": "Добави към Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect за създатели и стриймъри",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Стрийм, вирусно кратко видео, споменаване от голям профил: сървърът ти може да се удвои за една нощ, заедно с рейдове и ботове. RaidProtect поема пиковете и филтрира нежеланите.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Открий защитата",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Създатели, които защитават общността си с RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Обратната страна на вирусността",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Колкото повече расте аудиторията ти, толкова повече сървърът ти привлича това, което не искаш да виждаш в него.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Рейдове след стрийм или споменаване",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Пикът на видимост привлича и тролове: вълни от акаунти нахлуват, за да спамят и да смущават чата ти.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Ботове и еднократни акаунти",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Селфботове, рециклирани акаунти и ферми за последователи замърсяват сървъра ти, щом започне да расте.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Спам и дива самореклама",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Връзки със самореклама, измами с „free nitro“ и флууд от емотикони заглушават истинските разговори в общността ти.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Създаден да поема пиковете",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Защитите на RaidProtect, настроени за общности, които растат бързо.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Анти-рейд, създаден за пиковете",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "След стрийм или споменаване RaidProtect затваря присъединяванията и заключва каналите, докато пикът отмине, и после отваря всичко сам.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Открий режима срещу рейд",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Затваряне на ЛС",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Не позволявай на измамниците да тормозят членовете ти в лични съобщения, представяйки се за теб.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Защити ЛС",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Автоматичен анти-спам",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Санкционира флууд, саморекламата и връзките с „free nitro“, без да мръднеш пръст.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Настрой анти-спама",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Прозрачност на модерацията",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Публичен modlog и редовни обобщения показват на аудиторията ти здрава и добре поддържана общност.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Открий прозрачността",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "защитени Discord сървъра",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "блокирани измами в изображения",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "блокирани спам съобщения",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "защитени членове",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Премиумът, който придружава растежа ти",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Безплатната версия вече защитава общността ти. Премиумът я въоръжава, за да расте спокойно.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Няколко обобщения за прозрачност едновременно (едно публично, едно за екипа)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Доверена роля, чрез която редовните ти членове обработват сигналите",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Открий предимствата",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Готов ли си да защитиш своята {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "общност",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Добави RaidProtect за няколко секунди и се съсредоточи върху съдържанието си, а не върху модерацията.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Добави към Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect за гейминг сървъри",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft или гейминг Discord, който набира скорост: RaidProtect блокира рейдовете, филтрира ботовете и спира спама с чийтове автоматично.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Открий защитата",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Те защитават гейминг общността си с RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Какво заплашва сървъра ти",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Популярният гейминг сървър е постоянна мишена за рейдове и измамници.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Рейдове и нашествия на тролове",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Щом един гейминг сървър набере скорост, той привлича вълни от еднократни акаунти, които идват да спамят и да тролят масово.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Ботове и ферми за акаунти",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Продавачи на чийтове, услуги за boosting и фалшиви акаунти се регистрират масово, за да замърсят общността ти.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Измами с „free robux“ и чийтове",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Спам с измамни връзки, продажби на акаунти и фалшиви промоции заливат чата на сървъра ти за броени секунди.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Създаден за големи общности",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Защитите на RaidProtect, настроени за гейминг сървъри, които никога не спят.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Анти-рейд и заключване",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Щом нахлуе вълна от акаунти, RaidProtect затваря присъединяванията и заключва каналите, докато рейдът отмине, далеч отвъд лимита от 24 ч на Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Открий режима срещу рейд",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha при влизане",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Всеки играч доказва, че е човек, преди да влезе. Фермите от ботове остават пред вратата.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Включи captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Автоматичен анти-спам",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Реклами на чийтове, продажби на акаунти и измамни връзки се санкционират мигновено, без намеса.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Настрой анти-спама",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Сигнали от общността",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Играчите ти докладват подозрително съдържание и акаунти с едно щракване: на голям сървър общността модерира заедно с теб.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Открий сигналите",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "защитени Discord сървъра",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "блокирани измами в изображения",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "блокирани спам съобщения",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "защитени членове",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Премиумът за гейминг сървъри, които никога не спят",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Безплатната версия вече издържа натиска. Премиумът добавя решителните отговори за големите вълни.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Режим на изгонване на анти-рейда, за да разчистиш големите вълни от тролове",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Разширени санкции на HoneyPot (изгонване, timeout, затвор) срещу ботовете",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Дискретна модерация: санкциите вече не показват съобщение в чата",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Открий предимствата",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Готов ли си да защитиш своя {highlight} сървър?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "гейминг",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Добави RaidProtect за няколко секунди и остави играчите си да се съсредоточат върху играта.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Добави към Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Бъди винаги {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "Провери"
   },
-  "mockup.captcha.opening": {
-    "message": "Activity за проверка се отваря…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Добре дошли в"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Следвай езика на Discord"
+  },
+  "communities.world.add": {
+    "message": "Добави RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Официална игра"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Гейм сървър"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft сървър"
+  },
+  "communities.world.kind.creator": {
+    "message": "Създател на съдържание"
+  },
+  "communities.world.kind.esport": {
+    "message": "Еспорт отбор"
+  },
+  "communities.world.kind.community": {
+    "message": "Гейминг общност"
+  },
+  "communities.world.badge.verified": {
+    "message": "Потвърден от Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Партньор на Discord"
+  },
+  "communities.world.more": {
+    "message": "Виж защитата"
+  },
+  "communities.world.setup.title": {
+    "message": "Изпробвай инсталацията тук"
+  },
+  "communities.world.setup.text": {
+    "message": "Това е истинският помощник [`/setup`](/docs/setup): щракай смело. Той отмята препоръчаните защити за твоя сървър и не създава нищо, преди да потвърдиш."
+  },
+  "communities.world.setup.cta": {
+    "message": "Направи го на моя сървър"
+  },
+  "communities.world.premium": {
+    "message": "Виж Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "хаха каква физиономия"
+  },
+  "communities.live.chat.books2": {
+    "message": "как подскочи само"
+  },
+  "communities.live.chat.plant1": {
+    "message": "порасна ли или греша?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "полей я бе"
+  },
+  "communities.live.chat.camera1": {
+    "message": "клипнете това!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "очите ми"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "ей това е атмосфера"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "искам същата лампа"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "купооон"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "гг за трофея"
+  },
+  "communities.live.prop.books": {
+    "message": "Книги"
+  },
+  "communities.live.prop.plant": {
+    "message": "Растение"
+  },
+  "communities.live.prop.camera": {
+    "message": "Фотоапарат"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Лампа"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Трофей"
+  },
+  "communities.live.scene.studio": {
+    "message": "Стрийм студио"
+  },
+  "communities.live.scene.onAir": {
+    "message": "НА ЖИВО"
+  },
+  "communities.live.scene.channel": {
+    "message": "новодошли"
+  },
+  "communities.live.scene.blocked": {
+    "message": "не премина captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "се присъедини към сървъра"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Арканоид"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Нашест­веници"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Бягане"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Движи се със стрелките, мишката или пръст"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Стрелките движат, интервалът стреля"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Скачай с интервал, щракване или докосване"
+  },
+  "communities.arcade.label": {
+    "message": "Аркадна машина"
+  },
+  "communities.arcade.choose": {
+    "message": "Избери игра"
+  },
+  "communities.arcade.score": {
+    "message": "Точки: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Нов рекорд!"
+  },
+  "communities.arcade.best": {
+    "message": "Рекорд: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Друга игра"
+  },
+  "communities.arcade.again": {
+    "message": "Играй пак"
+  },
+  "communities.arcade.play": {
+    "message": "Играй"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord защита за стриймъри и създатели"
+  },
+  "communities.live.meta.description": {
+    "message": "Безплатен Discord бот, който пази общността ти: captcha, анти-рейд, анти-спам и Затваряне на ЛС. За стриймъри в Twitch и създатели в YouTube."
+  },
+  "communities.live.hero.title": {
+    "message": "Ти си на живо. Discord-ът ти е защитен."
+  },
+  "communities.live.hero.text": {
+    "message": "Едно видео гръмва и наведнъж в Discord сървъра ти пристигат стотици хора, а с тях тролове и фалшиви акаунти. RaidProtect е ботът, който ги пресява още на входа, при това безплатно."
+  },
+  "communities.live.servers.title": {
+    "message": "Тези създатели вече защитават своя Discord с RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Четири защити за твоя Discord на създател"
+  },
+  "communities.live.features.text": {
+    "message": "Ти правиш шоуто, RaidProtect пази: край на модерирането с едно око, докато стриймваш. И е безплатно."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Публиката ти влиза, ботовете остават отвън"
+  },
+  "communities.live.features.1.text": {
+    "message": "Щом линкът към твоя Discord тръгне из мрежата, след него идват и автоматични акаунти. [Captcha](/docs/features/captcha) иска решаването на малък пъзел, преди да отвори каналите ти."
+  },
+  "communities.world.feature.raid": {
+    "message": "Анти-рейд"
+  },
+  "communities.live.features.2.title": {
+    "message": "Троловете намират вратата затворена"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Анти-рейдът](/docs/features/raid-mode) засича вълната от присъединявания, затваря входа, изгонва излишните акаунти и после сам отваря сървъра отново."
+  },
+  "communities.world.feature.dm": {
+    "message": "Затваряне на ЛС"
+  },
+  "communities.live.features.3.title": {
+    "message": "Никой не пише на феновете ти от твое име"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Спечели играта, щракни тук“: [Затварянето на ЛС](/docs/features/dm-lock) не позволява на непознати от сървъра да пишат на последователите ти на лично."
+  },
+  "communities.world.feature.spam": {
+    "message": "Анти-спам"
+  },
+  "communities.live.features.4.title": {
+    "message": "Каналите ти остават четими"
+  },
+  "communities.live.features.4.text": {
+    "message": "Някой акаунт залива чата? [Анти-спамът](/docs/features/anti-spam) го санкционира и изтрива съобщенията му, дори когато стриймът е приключил."
+  },
+  "communities.live.faq.q1": {
+    "message": "Може ли raid в Twitch да задейства анти-рейда?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Сам по себе си не: анти-рейдът брои присъединяванията към Discord сървъра ти, а не зрителите на стрийма. Ако показваш поканата си на екрана и много хора влизат едновременно, първо увеличи [броя присъединявания](/docs/features/raid-mode#threshold), при който се включва."
+  },
+  "communities.live.faq.q2": {
+    "message": "Безплатен ли е RaidProtect за създатели?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Да. Captcha, анти-рейдът, анти-спамът и Затварянето на ЛС са безплатни, колкото и голяма да е общността ти. [Premium](/premium) служи най-вече да придадеш на бота собствен облик."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect модерира ли и чата на стрийма ми?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Не, той защитава Discord сървъра ти. За чата в Twitch или YouTube използвай инструментите на самата платформа."
+  },
+  "communities.live.faq.q4": {
+    "message": "Как да покажа на общността си, че сървърът се модерира?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Включи [Прозрачността](/docs/features/transparency): RaidProtect публикува редовно обобщение на санкциите в избран от теб канал."
+  },
+  "communities.live.final.title": {
+    "message": "Готов преди следващия стрийм"
+  },
+  "communities.live.final.text": {
+    "message": "Две минути за инсталиране и можеш спокойно да споделяш поканата си."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord защита за гейминг сървър"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Безплатен Discord бот, който пази гейминг сървъра ти: анти-рейд, captcha, анти-спам и сигнали. За FiveM, Minecraft, Roblox или твоя собствена игра."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Играчите играят. RaidProtect защитава твоя Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Рейдове, продавачи на чийтове, фалшиви акаунти: гейминг Discord сървърът привлича колкото играчи, толкова и неприятности. RaidProtect е Discord ботът, който ги спира, при това безплатно."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Те вече защитават своя гейминг Discord с RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Четири защити за твоя гейминг Discord"
+  },
+  "communities.arcade.features.text": {
+    "message": "Безплатни са и работят сами, докато играчите ти играят."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Играчите влизат, ботовете остават отвън"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Всеки новодошъл решава малък пъзел, преди да види каналите ти. [Captcha](/docs/features/captcha) спира автоматичните акаунти."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Нахлува вражески отбор? Входът се затваря"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Анти-рейдът](/docs/features/raid-mode) засича вълната от присъединявания, затваря входа, изгонва излишните акаунти и после сам отваря сървъра отново."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Край на рекламите за чийтове"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Съобщения едно след друго, фалшиви подаръци, безкрайни споменавания: [анти-спамът](/docs/features/anti-spam) разпознава флууда, санкционира акаунта и изтрива съобщенията му."
+  },
+  "communities.world.feature.reports": {
+    "message": "Сигнали"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Играчите те предупреждават с две щраквания"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Все пак се е промъкнало съмнително съобщение? Всеки член може да [подаде сигнал](/docs/features/reports). Модераторите ти получават известие заедно със съобщението."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Кой бот да защити Discord-а на Minecraft или FiveM сървър?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect е подходящ и за двете: защитава твоя Discord, независимо от играта. В самата игра не се инсталира нищо, достатъчно е да поканиш бота и да пуснеш [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Безплатен ли е RaidProtect за гейминг сървър?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Да. Captcha, анти-рейдът, анти-спамът и сигналите са безплатни, колкото и голям да е сървърът. [Premium](/premium) служи най-вече да придадеш на бота собствен облик."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Може ли да блокира читърите в играта ми?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Не, той действа в Discord. Затова пък спира онези, които рекламират чийтовете си там, с помощта на анти-спама и [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Какво да правя, ако нещата излязат извън контрол в гласов канал?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Членовете ти могат да сигнализират за поведение в гласов канал с [`/report`](/docs/features/reports#content). Сигналът пристига в логовете ти, а екипът ти решава."
+  },
+  "communities.arcade.final.title": {
+    "message": "Готов за следващата игра"
+  },
+  "communities.arcade.final.text": {
+    "message": "Две минути за инсталиране и сървърът ти се справя сам, докато играеш."
+  },
+  "communities.live.faq.title": {
+    "message": "Как да защитиш Discord на стриймър: вашите въпроси"
+  },
+  "communities.live.faq.q5": {
+    "message": "Как да защитиш своя Discord, ако си стриймър?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Преди да покажеш поканата си на живо, включи [captcha](/docs/features/captcha) и [анти-рейда](/docs/features/raid-mode). [Затвори ЛС](/docs/features/dm-lock), за да избегнеш фалшивите томболи, и поискай от модераторите си да ползват двуфакторно удостоверяване. Нашият [списък от 10 точки](/learn/secure-discord-server) обхваща всичко подред."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Как да защитиш гейминг Discord: вашите въпроси"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Как да защитиш гейминг Discord сървър?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Първо филтрирай новодошлите с [captcha](/docs/features/captcha) и [анти-рейда](/docs/features/raid-mode). После остави разрешението „Администратор“ само на двама или трима души и пази [резервно копие](/docs/features/backup) на каналите и ролите си. Нашият [списък от 10 точки](/learn/secure-discord-server) обхваща всичко подред."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Най-видимите сървъри са и най-изложени: [гейминг общност](/communities/games) в деня на голяма актуализация или Discord-ът на [стриймър](/communities/creators), чиято покана се показва на живо."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Не всички сървъри привличат едни и същи неприятности: виж какво съветваме за [гейминг сървър](/communities/games), за [Discord на създател](/communities/creators) или за [този на фирма](/business)."
   }
 }

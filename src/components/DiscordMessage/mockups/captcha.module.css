@@ -1,7 +1,38 @@
 /* Fenêtre de l'Activity de vérification, reprise de l'esthétique de
    raidprotect/captcha (fond sombre, accent rouge RaidProtect). */
 .stage {
+  position: relative;
   display: grid;
+}
+
+/* Souris fictive : la pointe est au coin en haut à gauche du dessin. */
+.cursor {
+  position: absolute;
+  z-index: 2;
+  left: 78%;
+  top: 92%;
+  width: 26px;
+  height: 26px;
+  margin: -2px 0 0 -4px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 45%));
+  transform-origin: 4px 2px;
+  transition: left 0.5s cubic-bezier(0.3, 0, 0.2, 1), top 0.5s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.2s, transform 0.12s;
+}
+
+.cursor[data-drag] {
+  transition-duration: 0.9s, 0.9s, 0.2s, 0.12s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.press {
+  transform: scale(0.82);
+}
+
+.clicked button {
+  filter: brightness(0.8);
+  transform: scale(0.96);
 }
 
 .sizer,
@@ -283,6 +314,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+
   .activity,
   .card {
     animation: none;

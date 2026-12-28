@@ -105,3 +105,16 @@ export default function remarkCommands() {
     walk(tree, false);
   };
 }
+
+/* Mêmes fiches pour les pages React (`Rich`) : seulement les commandes qu'elles citent. */
+const PAGE_COMMANDS = ['/audit', '/backup', '/report', '/setup', '/unjail'];
+
+export function commandsPlugin({i18n}) {
+  return {
+    name: 'commands',
+    contentLoaded({actions}) {
+      const registry = readRegistry(i18n.currentLocale);
+      actions.setGlobalData(Object.fromEntries(PAGE_COMMANDS.map((name) => [name, {...registry.get(name), name, args: ''}])));
+    },
+  };
+}

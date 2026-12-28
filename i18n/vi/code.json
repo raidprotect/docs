@@ -2664,14 +2664,6 @@
     "message": "Sao chép giá trị ở trên và dán vào RaidProtect khi được yêu cầu nhập múi giờ (giá trị có định dạng chuẩn “Châu lục/Thành phố”, ví dụ {code}).",
     "description": "Timezone tool: closing help paragraph; {code} renders an example zone in a <code> tag"
   },
-  "communities.games.meta.title": {
-    "message": "RaidProtect cho các máy chủ game",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft hay một Discord game đang hot: RaidProtect chặn raid, lọc bot và tự động dừng spam cheat.",
-    "description": "Meta description for the games community landing page"
-  },
   "communities.games.hero.title": {
     "message": "Bảo vệ cộng đồng {highlight} của bạn khỏi raid",
     "description": "Games landing: hero H1; {highlight} renders the accented word"
@@ -2684,166 +2676,6 @@
     "message": "FiveM, Roblox, Minecraft: một máy chủ game đang lớn dần sẽ thu hút raid, bot và những kẻ bán cheat. RaidProtect chặn họ trước khi họ chạm đến người chơi của bạn.",
     "description": "Games landing: hero subtitle"
   },
-  "communities.games.hero.secondaryCta": {
-    "message": "Khám phá biện pháp bảo vệ",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.threats.title": {
-    "message": "Những gì đe dọa máy chủ của bạn",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Một máy chủ game nổi tiếng là mục tiêu thường trực của raid và bọn lừa đảo.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid và các đợt troll xâm nhập",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Ngay khi một máy chủ game lớn mạnh, nó thu hút các đợt tài khoản dùng một lần đến spam và troll hàng loạt.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bot và trang trại tài khoản",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Người bán cheat, dịch vụ cày thuê và tài khoản giả đăng ký hàng loạt để làm ô nhiễm cộng đồng của bạn.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Lừa đảo “free robux” & cheat",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam liên kết lừa đảo, bán tài khoản và khuyến mãi giả nhấn chìm khung trò chuyện của máy chủ bạn trong vài giây.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Được thiết kế cho các cộng đồng lớn",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Các biện pháp bảo vệ của RaidProtect, được chỉnh cho những máy chủ game không bao giờ ngủ.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Chống raid & khóa",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Ngay khi một đợt tài khoản ùa vào, RaidProtect đóng lượt vào và khóa các kênh cho đến khi đợt raid qua đi, vượt xa giới hạn 24 giờ của Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Khám phá chế độ raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Chống spam tự động",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Quảng cáo cheat, bán tài khoản và liên kết lừa đảo bị xử phạt ngay lập tức, không cần can thiệp.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Cấu hình chống spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha khi vào",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Mỗi người chơi chứng minh mình là con người trước khi vào. Các trang trại bot bị chặn ngoài cửa.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Bật captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Báo cáo từ cộng đồng",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Người chơi của bạn báo nội dung và tài khoản đáng ngờ chỉ với một cú nhấp: trên một máy chủ lớn, cộng đồng cùng kiểm duyệt với bạn.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Khám phá báo cáo",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Họ bảo vệ cộng đồng game của mình với RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.stat.servers": {
-    "message": "máy chủ Discord được bảo vệ",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "hình ảnh lừa đảo bị chặn",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.members": {
-    "message": "thành viên được bảo vệ",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam bị chặn",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium dành cho các máy chủ game không bao giờ ngủ",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Phiên bản miễn phí đã chịu đựng được rồi. Premium bổ sung những phản ứng mạnh tay cho các đợt tấn công lớn.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Chế độ đuổi của chống raid để dọn các đợt troll lớn",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Hình phạt HoneyPot nâng cao (đuổi, timeout, jail) đối với bot",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Kiểm duyệt kín đáo: các hình phạt không còn hiển thị tin nhắn trong khung trò chuyện",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Khám phá các ưu đãi",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Sẵn sàng bảo mật máy chủ {highlight} của bạn?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "game",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Thêm RaidProtect trong vài giây và để người chơi của bạn tập trung vào trò chơi.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Thêm vào Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect cho các nhà sáng tạo & streamer",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Một buổi livestream, một short viral, một lời nhắc đến: máy chủ của bạn có thể tăng gấp đôi trong một đêm, kể cả raid và bot. RaidProtect hấp thụ các đợt tăng đột biến và lọc những kẻ không mong muốn.",
-    "description": "Meta description for the creators community landing page"
-  },
   "communities.creators.hero.title": {
     "message": "Bảo vệ Discord dành cho các {highlight}",
     "description": "Creators landing: hero H1; {highlight} renders the accented word"
@@ -2855,154 +2687,6 @@
   "communities.creators.hero.description": {
     "message": "Một buổi livestream, một short viral, một lời nhắc đến: máy chủ của bạn có thể tăng gấp đôi chỉ trong một đêm, kể cả raid và bot. RaidProtect hấp thụ các đợt tăng đột biến, lọc những kẻ không mong muốn và để cộng đồng của bạn yên ổn.",
     "description": "Creators landing: hero subtitle"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Khám phá biện pháp bảo vệ",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.threats.title": {
-    "message": "Mặt trái của sự viral",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Khán giả của bạn càng lớn, máy chủ của bạn càng thu hút những thứ bạn không muốn thấy ở đó.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid sau một buổi livestream hoặc một lời nhắc đến",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Một đợt tăng lượng hiển thị cũng thu hút bọn troll: các đợt tài khoản ùa vào để spam và phá rối khung trò chuyện của bạn.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bot và tài khoản dùng một lần",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot, tài khoản tái chế và các trang trại người theo dõi làm ô nhiễm máy chủ của bạn ngay khi nó bắt đầu lớn lên.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam và tự quảng bá bừa bãi",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Liên kết tự quảng bá, lừa đảo “free nitro” và flood emoji nhấn chìm các cuộc thảo luận thật của cộng đồng bạn.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Được thiết kế để chịu các đợt tăng đột biến",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Các biện pháp bảo vệ của RaidProtect, được chỉnh cho những cộng đồng lớn nhanh.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Chống raid được thiết kế cho các đợt tăng đột biến",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Sau một buổi livestream hoặc một lời nhắc đến, RaidProtect đóng lượt vào và khóa các kênh cho đến khi đợt tăng qua đi, rồi tự mở lại.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Khám phá chế độ raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Chống spam tự động",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Xử phạt flood, tự quảng bá và liên kết “free nitro” mà bạn không cần nhúc nhích ngón tay.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Cấu hình chống spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Đóng tin nhắn riêng",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Ngăn bọn lừa đảo quấy rối các thành viên của bạn qua tin nhắn riêng bằng cách giả danh bạn.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Bảo vệ tin nhắn riêng",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Minh bạch trong kiểm duyệt",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Một modlog công khai và các bản tóm tắt định kỳ cho khán giả của bạn thấy một cộng đồng lành mạnh và được quản lý tốt.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Khám phá tính minh bạch",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Những nhà sáng tạo bảo vệ cộng đồng của họ với RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.stat.servers": {
-    "message": "máy chủ Discord được bảo vệ",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "hình ảnh lừa đảo bị chặn",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.members": {
-    "message": "thành viên được bảo vệ",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam bị chặn",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium để đồng hành cùng sự phát triển của bạn",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Phiên bản miễn phí đã bảo vệ cộng đồng của bạn. Premium trang bị cho nó để lớn lên một cách yên tâm.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Nhiều bản tóm tắt minh bạch song song (một công khai, một cho đội ngũ)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Vai trò tin cậy để các thành viên quen thuộc của bạn xử lý báo cáo",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Khám phá các ưu đãi",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Sẵn sàng bảo vệ {highlight} của bạn?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "cộng đồng",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Thêm RaidProtect trong vài giây và tập trung vào nội dung của bạn, không phải vào kiểm duyệt.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Thêm vào Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
   },
   "cta.pro.label": {
     "message": "Chuyên nghiệp?",
@@ -8202,9 +7886,6 @@
   "mockup.captcha.panelButton": {
     "message": "Xác minh"
   },
-  "mockup.captcha.opening": {
-    "message": "Đang mở Activity xác minh…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Chào mừng đến với"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Theo ngôn ngữ của Discord"
+  },
+  "communities.world.add": {
+    "message": "Thêm RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Game chính thức"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Máy chủ game"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Máy chủ Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Nhà sáng tạo"
+  },
+  "communities.world.kind.esport": {
+    "message": "Đội esports"
+  },
+  "communities.world.kind.community": {
+    "message": "Cộng đồng game thủ"
+  },
+  "communities.world.badge.verified": {
+    "message": "Được Discord xác minh"
+  },
+  "communities.world.badge.partner": {
+    "message": "Đối tác của Discord"
+  },
+  "communities.world.more": {
+    "message": "Xem cách bảo vệ"
+  },
+  "communities.world.setup.title": {
+    "message": "Thử cài đặt ngay tại đây"
+  },
+  "communities.world.setup.text": {
+    "message": "Đây chính là trợ lý [`/setup`](/docs/setup) thật: cứ nhấp thử đi. Nó chọn sẵn các biện pháp bảo vệ phù hợp với máy chủ của bạn và không tạo gì khi bạn chưa đồng ý."
+  },
+  "communities.world.setup.cta": {
+    "message": "Làm trên máy chủ của tôi"
+  },
+  "communities.world.premium": {
+    "message": "Xem Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "nhìn mặt kìa =)))"
+  },
+  "communities.live.chat.books2": {
+    "message": "giật cả mình kìa"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ủa cây lớn hơn hả?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "tưới cây đi bạn ơi"
+  },
+  "communities.live.chat.camera1": {
+    "message": "clip lại lẹ!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "ui mắt tôi"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "chill quá"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "xin link đèn với"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "quẩy lên nàooo"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "cúp xịn, chúc mừng!"
+  },
+  "communities.live.prop.books": {
+    "message": "Sách"
+  },
+  "communities.live.prop.plant": {
+    "message": "Chậu cây"
+  },
+  "communities.live.prop.camera": {
+    "message": "Máy ảnh"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Đèn"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Cúp"
+  },
+  "communities.live.scene.studio": {
+    "message": "Phòng livestream"
+  },
+  "communities.live.scene.onAir": {
+    "message": "TRỰC TIẾP"
+  },
+  "communities.live.scene.channel": {
+    "message": "thành-viên-mới"
+  },
+  "communities.live.scene.blocked": {
+    "message": "chưa vượt qua captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "đã tham gia máy chủ"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Phá gạch"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Bắn ruồi"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Chạy nhảy"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Di chuyển bằng phím mũi tên, chuột hoặc tay"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Mũi tên để di chuyển, phím cách để bắn"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Phím cách, nhấp hoặc chạm để nhảy"
+  },
+  "communities.arcade.label": {
+    "message": "Máy chơi game thùng"
+  },
+  "communities.arcade.choose": {
+    "message": "Chọn một trò chơi"
+  },
+  "communities.arcade.score": {
+    "message": "{score} điểm"
+  },
+  "communities.arcade.record": {
+    "message": "Kỷ lục mới!"
+  },
+  "communities.arcade.best": {
+    "message": "Kỷ lục: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Đổi trò chơi"
+  },
+  "communities.arcade.again": {
+    "message": "Chơi lại"
+  },
+  "communities.arcade.play": {
+    "message": "Chơi"
+  },
+  "communities.live.meta.title": {
+    "message": "Bảo vệ Discord cho streamer và nhà sáng tạo"
+  },
+  "communities.live.meta.description": {
+    "message": "Bot Discord miễn phí bảo vệ cộng đồng của bạn: captcha, chống raid, chống spam và Đóng tin nhắn riêng. Dành cho streamer Twitch và YouTuber."
+  },
+  "communities.live.hero.title": {
+    "message": "Bạn đang live. Discord của bạn được bảo vệ."
+  },
+  "communities.live.hero.text": {
+    "message": "Một video lên xu hướng là hàng trăm người ùa vào máy chủ Discord của bạn cùng lúc, kèm cả troll và tài khoản giả. RaidProtect là bot sàng lọc ngay từ cửa, hoàn toàn miễn phí."
+  },
+  "communities.live.servers.title": {
+    "message": "Những nhà sáng tạo này đã bảo vệ Discord bằng RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord của nhà sáng tạo"
+  },
+  "communities.live.features.text": {
+    "message": "Bạn khuấy động, RaidProtect canh chừng: không còn phải vừa live vừa để mắt đến máy chủ. Và hoàn toàn miễn phí."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Khán giả vào, bot ở ngoài"
+  },
+  "communities.live.features.1.text": {
+    "message": "Khi link Discord của bạn lan đi, các tài khoản tự động cũng bám theo. [Captcha](/docs/features/captcha) yêu cầu giải một câu đố nhỏ trước khi mở các kênh của bạn."
+  },
+  "communities.world.feature.raid": {
+    "message": "Chống raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troll đến nơi thì cửa đã đóng"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Chống raid](/docs/features/raid-mode) phát hiện đợt tài khoản ồ ạt kéo vào, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.world.feature.dm": {
+    "message": "Đóng tin nhắn riêng"
+  },
+  "communities.live.features.3.title": {
+    "message": "Không ai mạo danh bạn để nhắn tin cho người theo dõi"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Bạn đã trúng giveaway, nhấp vào đây”: [Đóng tin nhắn riêng](/docs/features/dm-lock) ngăn người lạ trong máy chủ nhắn tin riêng cho người theo dõi của bạn."
+  },
+  "communities.world.feature.spam": {
+    "message": "Chống spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Các kênh luôn dễ đọc"
+  },
+  "communities.live.features.4.text": {
+    "message": "Có tài khoản làm ngập khung trò chuyện? [Chống spam](/docs/features/anti-spam) xử phạt tài khoản đó và xóa tin nhắn của nó, kể cả khi buổi live đã kết thúc."
+  },
+  "communities.live.faq.q1": {
+    "message": "Raid trên Twitch có kích hoạt chống raid không?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Bản thân nó thì không: chống raid đếm số người vào máy chủ Discord, không phải người xem buổi live của bạn. Nếu bạn đưa link mời lên màn hình và có nhiều người vào cùng lúc, hãy tăng trước [số người vào](/docs/features/raid-mode#threshold) kích hoạt tính năng này."
+  },
+  "communities.live.faq.q2": {
+    "message": "RaidProtect có miễn phí cho nhà sáng tạo không?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Có. Captcha, chống raid, chống spam và Đóng tin nhắn riêng đều miễn phí, dù cộng đồng của bạn lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect có kiểm duyệt cả khung chat buổi live của tôi không?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Không, nó bảo vệ máy chủ Discord của bạn. Với khung chat Twitch hoặc YouTube, hãy tiếp tục dùng công cụ của nền tảng."
+  },
+  "communities.live.faq.q4": {
+    "message": "Làm sao để cộng đồng biết máy chủ được kiểm duyệt?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Hãy bật [Minh bạch](/docs/features/transparency): RaidProtect sẽ đăng bản tóm tắt định kỳ về các hình phạt trong kênh bạn chọn."
+  },
+  "communities.live.final.title": {
+    "message": "Sẵn sàng trước buổi live tiếp theo"
+  },
+  "communities.live.final.text": {
+    "message": "Chỉ mất hai phút cài đặt là bạn có thể yên tâm chia sẻ link mời."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Bot bảo vệ Discord cho máy chủ game"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Bot Discord miễn phí bảo vệ máy chủ game của bạn: chống raid, captcha, chống spam và báo cáo. Cho FiveM, Minecraft, Roblox hoặc game của riêng bạn."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Người chơi cứ chơi. RaidProtect bảo vệ Discord của bạn."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raid, kẻ bán hack, tài khoản giả: máy chủ Discord gaming thu hút rắc rối chẳng kém gì người chơi. RaidProtect là bot Discord chặn đứng chúng, hoàn toàn miễn phí."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Họ đã bảo vệ Discord gaming của mình bằng RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord gaming của bạn"
+  },
+  "communities.arcade.features.text": {
+    "message": "Tất cả đều miễn phí và tự chạy trong lúc người chơi của bạn đang chơi."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Người chơi vào, bot ở ngoài"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Mỗi người mới đến giải một câu đố nhỏ trước khi thấy các kênh của bạn. [Captcha](/docs/features/captcha) chặn các tài khoản tự động."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Đội địch kéo đến? Cửa đóng lại ngay"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Chống raid](/docs/features/raid-mode) phát hiện đợt tài khoản ồ ạt kéo vào, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Hết cảnh quảng cáo hack"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Tin nhắn dồn dập, quà tặng giả, nhắc tên liên tục: [chống spam](/docs/features/anti-spam) nhận ra hành vi flood, xử phạt tài khoản và xóa tin nhắn của nó."
+  },
+  "communities.world.feature.reports": {
+    "message": "Báo cáo"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Người chơi báo cho bạn chỉ với hai cú nhấp"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Vẫn có tin nhắn đáng ngờ lọt qua? Thành viên nào cũng có thể [báo cáo](/docs/features/reports). Người kiểm duyệt sẽ nhận cảnh báo kèm tin nhắn đó."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Bot nào bảo vệ Discord của máy chủ Minecraft hoặc FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect phù hợp với cả hai: nó bảo vệ Discord của bạn, dù là game nào. Bạn không cần cài gì vào game, chỉ cần mời bot và chạy [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "RaidProtect có miễn phí cho máy chủ game không?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Có. Captcha, chống raid, chống spam và báo cáo đều miễn phí, dù máy chủ lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Nó có chặn được người gian lận trong game của tôi không?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Không, nó hoạt động trên Discord. Nhưng nó chặn những kẻ quảng cáo hack ở đó, bằng chống spam và [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Phải làm gì khi có chuyện trong kênh thoại?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Thành viên có thể báo cáo hành vi trong kênh thoại bằng [`/report`](/docs/features/reports#content). Cảnh báo được gửi vào nhật ký, và đội ngũ của bạn quyết định."
+  },
+  "communities.arcade.final.title": {
+    "message": "Sẵn sàng cho ván tiếp theo"
+  },
+  "communities.arcade.final.text": {
+    "message": "Chỉ mất hai phút cài đặt, và máy chủ của bạn tự đứng vững trong lúc bạn chơi."
+  },
+  "communities.live.faq.title": {
+    "message": "Bảo vệ Discord của streamer: câu hỏi thường gặp"
+  },
+  "communities.live.faq.q5": {
+    "message": "Streamer nên bảo vệ máy chủ Discord như thế nào?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Trước khi đưa link mời lên buổi live, hãy bật [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). [Đóng tin nhắn riêng](/docs/features/dm-lock) để tránh giveaway giả, và yêu cầu người kiểm duyệt bật xác thực hai yếu tố. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Bảo vệ Discord gaming: câu hỏi thường gặp"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Làm sao để bảo vệ máy chủ Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Trước tiên, hãy sàng lọc người mới vào bằng [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). Sau đó, chỉ giữ quyền “Quản trị viên” cho hai hoặc ba người, và luôn có [bản sao lưu](/docs/features/backup) các kênh và vai trò. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Máy chủ càng nổi bật thì càng dễ bị nhắm đến: một [cộng đồng gaming](/communities/games) vào ngày có bản cập nhật lớn, hay Discord của một [streamer](/communities/creators) có link mời xuất hiện trên buổi live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Mỗi máy chủ gặp những rắc rối khác nhau: hãy xem lời khuyên của chúng tôi cho [máy chủ gaming](/communities/games), [Discord của nhà sáng tạo](/communities/creators) hoặc [Discord của doanh nghiệp](/business)."
   }
 }

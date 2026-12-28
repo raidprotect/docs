@@ -945,322 +945,6 @@
     "message": "เพิ่มลงใน Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect สำหรับครีเอเตอร์และสตรีมเมอร์",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "ไลฟ์สด คลิปสั้นที่ไวรัล การแนะนำจากคนดัง: เซิร์ฟเวอร์ของคุณอาจมีสมาชิกเพิ่มเป็นสองเท่าในคืนเดียว รวมถึงเรดและบอทด้วย RaidProtect รับมือช่วงที่ผู้คนทะลักเข้ามาและกรองผู้ไม่พึงประสงค์",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "ทำความรู้จักการป้องกัน",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "ครีเอเตอร์ที่ปกป้องชุมชนของตนด้วย RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "อีกด้านของความไวรัล",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "ยิ่งผู้ชมเพิ่มขึ้น เซิร์ฟเวอร์ของคุณก็ยิ่งดึงดูดสิ่งที่คุณไม่อยากเห็น",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "เรดหลังไลฟ์สดหรือการแนะนำจากคนดัง",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "ช่วงที่มีคนเห็นมากก็ดึงดูดพวกก่อกวนด้วย บัญชีจำนวนมากทะลักเข้ามาเพื่อสแปมและรบกวนแชทของคุณ",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "บอทและบัญชีใช้แล้วทิ้ง",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot บัญชีรีไซเคิล และฟาร์มผู้ติดตามทำให้เซิร์ฟเวอร์ของคุณเสียหายทันทีที่เริ่มโตขึ้น",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "สแปมและการโปรโมตตัวเองแบบไร้การควบคุม",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "ลิงก์โปรโมตตัวเอง สแกม “free nitro” และการฟลัดอีโมจิท่วมบทสนทนาจริงของชุมชนคุณ",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "ออกแบบมาเพื่อรับมือช่วงที่คนทะลักเข้ามา",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "การป้องกันของ RaidProtect ที่ปรับให้เหมาะกับชุมชนที่เติบโตเร็ว",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "ป้องกันเรดที่ออกแบบมาเพื่อช่วงคนทะลัก",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "หลังไลฟ์สดหรือการแนะนำจากคนดัง RaidProtect จะปิดการเข้าร่วมและล็อกช่องไว้จนกว่าช่วงที่คนทะลักเข้ามาจะผ่านไป แล้วเปิดกลับเองโดยอัตโนมัติ",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "ทำความรู้จักโหมดเรด",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "ปิด DM",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "ไม่ให้มิจฉาชีพแอบอ้างเป็นคุณเพื่อรังควานสมาชิกในข้อความส่วนตัว",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "ปกป้อง DM",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "ป้องกันสแปมอัตโนมัติ",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "ลงโทษการฟลัด การโปรโมตตัวเอง และลิงก์ “free nitro” โดยที่คุณไม่ต้องขยับนิ้วเลย",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "ตั้งค่าระบบป้องกันสแปม",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "ความโปร่งใสของการดูแล",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Modlog สาธารณะและสรุปรายงานสม่ำเสมอแสดงให้ผู้ชมเห็นว่าชุมชนของคุณมีสุขภาพดีและได้รับการดูแลอย่างดี",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "ทำความรู้จักความโปร่งใส",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "เซิร์ฟเวอร์ Discord ที่ได้รับการปกป้อง",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "การหลอกลวงในรูปภาพที่ถูกบล็อก",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "สแปมที่ถูกบล็อก",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "สมาชิกที่ได้รับการปกป้อง",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "พรีเมียมเพื่อรองรับการเติบโตของคุณ",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "เวอร์ชันฟรีก็ปกป้องชุมชนของคุณได้แล้ว พรีเมียมเพิ่มเครื่องมือให้ชุมชนเติบโตได้อย่างสบายใจ",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "สรุปรายงานความโปร่งใสหลายรายการพร้อมกัน (หนึ่งรายการสาธารณะ อีกหนึ่งสำหรับทีมงาน)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "บทบาทที่ไว้วางใจ เพื่อให้สมาชิกประจำช่วยจัดการรายงาน",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "ดูสิทธิประโยชน์",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "พร้อมปกป้อง{highlight}ของคุณแล้วหรือยัง",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "ชุมชน",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "เพิ่ม RaidProtect ได้ในไม่กี่วินาที แล้วใช้เวลากับคอนเทนต์ของคุณ ไม่ใช่กับการดูแล",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "เพิ่มลงใน Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect สำหรับเซิร์ฟเวอร์เกมและเกมมิ่ง",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft หรือ Discord เกมที่กำลังมาแรง: RaidProtect บล็อกเรด กรองบอท และหยุดสแปมโปรโกงโดยอัตโนมัติ",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "ทำความรู้จักการป้องกัน",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "พวกเขาปกป้องชุมชนเกมมิ่งด้วย RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "สิ่งที่คุกคามเซิร์ฟเวอร์ของคุณ",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "เซิร์ฟเวอร์เกมที่ได้รับความนิยมเป็นเป้าหมายประจำของเรดและมิจฉาชีพ",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "เรดและการบุกของพวกก่อกวน",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "ทันทีที่เซิร์ฟเวอร์เกมโตขึ้น ก็จะดึงดูดบัญชีใช้แล้วทิ้งเป็นระลอกที่เข้ามาสแปมและก่อกวนเป็นจำนวนมาก",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "บอทและฟาร์มบัญชี",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "ผู้ขายโปรโกง บริการบูสต์ และบัญชีปลอมสมัครเข้ามาเป็นจำนวนมากเพื่อทำลายชุมชนของคุณ",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "สแกม “free robux” และโปรโกง",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "สแปมลิงก์หลอกลวง การขายบัญชี และโปรโมชันปลอมท่วมแชทของเซิร์ฟเวอร์คุณในไม่กี่วินาที",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "ออกแบบมาเพื่อชุมชนขนาดใหญ่",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "การป้องกันของ RaidProtect ที่ปรับให้เหมาะกับเซิร์ฟเวอร์เกมที่ไม่เคยหลับ",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "ป้องกันเรดและล็อก",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "ทันทีที่มีบัญชีทะลักเข้ามา RaidProtect จะปิดการเข้าร่วมและล็อกช่องไว้จนกว่าเรดจะผ่านไป นานกว่าขีดจำกัด 24 ชม. ของ Discord มาก",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "ทำความรู้จักโหมดเรด",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha เมื่อเข้าร่วม",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "ผู้เล่นทุกคนต้องพิสูจน์ว่าเป็นมนุษย์ก่อนเข้า ฟาร์มบอทจะติดอยู่หน้าประตู",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "เปิดใช้งาน Captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "ป้องกันสแปมอัตโนมัติ",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "โฆษณาโปรโกง การขายบัญชี และลิงก์หลอกลวงจะถูกลงโทษทันที โดยไม่ต้องมีใครลงมือ",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "ตั้งค่าระบบป้องกันสแปม",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "รายงานจากชุมชน",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "ผู้เล่นของคุณแจ้งเนื้อหาและบัญชีที่น่าสงสัยได้ในคลิกเดียว: ในเซิร์ฟเวอร์ใหญ่ ชุมชนช่วยคุณดูแลด้วย",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "ทำความรู้จักรายงาน",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "เซิร์ฟเวอร์ Discord ที่ได้รับการปกป้อง",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "การหลอกลวงในรูปภาพที่ถูกบล็อก",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "สแปมที่ถูกบล็อก",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "สมาชิกที่ได้รับการปกป้อง",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "พรีเมียมสำหรับเซิร์ฟเวอร์เกมที่ไม่เคยหลับ",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "เวอร์ชันฟรีก็รับมือได้อยู่แล้ว พรีเมียมเพิ่มมาตรการที่เด็ดขาดสำหรับคลื่นขนาดใหญ่",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "โหมดเตะของระบบป้องกันเรด เพื่อไล่คลื่นพวกก่อกวนขนาดใหญ่",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "บทลงโทษ HoneyPot ขั้นสูง (เตะ Timeout Jail) สำหรับบอท",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "การดูแลแบบไม่เปิดเผย: บทลงโทษจะไม่แสดงข้อความในแชทอีกต่อไป",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "ดูสิทธิประโยชน์",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "พร้อมปกป้องเซิร์ฟเวอร์{highlight}ของคุณแล้วหรือยัง",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "เกมมิ่ง",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "เพิ่ม RaidProtect ได้ในไม่กี่วินาที แล้วให้ผู้เล่นของคุณจดจ่อกับเกม",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "เพิ่มลงใน Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "ก้าวนำไป{highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "ยืนยัน"
   },
-  "mockup.captcha.opening": {
-    "message": "กำลังเปิด Activity สำหรับการยืนยัน…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "ยินดีต้อนรับสู่"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "ใช้ตามภาษาของ Discord"
+  },
+  "communities.world.add": {
+    "message": "เพิ่ม RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "เกมทางการ"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "เซิร์ฟเวอร์เกม"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "เซิร์ฟเวอร์ Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "ครีเอเตอร์"
+  },
+  "communities.world.kind.esport": {
+    "message": "ทีมอีสปอร์ต"
+  },
+  "communities.world.kind.community": {
+    "message": "ชุมชนผู้เล่น"
+  },
+  "communities.world.badge.verified": {
+    "message": "ยืนยันโดย Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "พาร์ตเนอร์ Discord"
+  },
+  "communities.world.more": {
+    "message": "ดูการป้องกัน"
+  },
+  "communities.world.setup.title": {
+    "message": "ลองติดตั้งได้ที่นี่"
+  },
+  "communities.world.setup.text": {
+    "message": "นี่คือตัวช่วย [`/setup`](/docs/setup) ของจริง ลองคลิกดูได้เลย ระบบจะเลือกการป้องกันที่แนะนำสำหรับเซิร์ฟเวอร์ของคุณ และจะไม่สร้างอะไรจนกว่าคุณจะตกลง"
+  },
+  "communities.world.setup.cta": {
+    "message": "ตั้งค่าในเซิร์ฟเวอร์ของฉัน"
+  },
+  "communities.world.premium": {
+    "message": "ดู Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "ดูหน้าดิ 5555"
+  },
+  "communities.live.chat.books2": {
+    "message": "สะดุ้งเลย 555"
+  },
+  "communities.live.chat.plant1": {
+    "message": "มันโตขึ้นปะ?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "รดน้ำหน่อย"
+  },
+  "communities.live.chat.camera1": {
+    "message": "คลิปไว้เร็ว!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "ตาจะบอด"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "บรรยากาศได้"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "อยากได้บ้าง"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "ปาร์ตี้!!"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg ได้ถ้วยแล้ว"
+  },
+  "communities.live.prop.books": {
+    "message": "หนังสือ"
+  },
+  "communities.live.prop.plant": {
+    "message": "ต้นไม้"
+  },
+  "communities.live.prop.camera": {
+    "message": "กล้องถ่ายรูป"
+  },
+  "communities.live.prop.lamp": {
+    "message": "โคมไฟ"
+  },
+  "communities.live.prop.plaque": {
+    "message": "ถ้วยรางวัล"
+  },
+  "communities.live.scene.studio": {
+    "message": "สตูดิโอไลฟ์"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ไลฟ์สด"
+  },
+  "communities.live.scene.channel": {
+    "message": "สมาชิกใหม่"
+  },
+  "communities.live.scene.blocked": {
+    "message": "ไม่ผ่าน Captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "เข้าร่วมเซิร์ฟเวอร์แล้ว"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "ทุบอิฐ"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "ยิงเอเลี่ยน"
+  },
+  "communities.arcade.game.runner": {
+    "message": "วิ่งกระโดด"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "ใช้ลูกศร เมาส์ หรือนิ้วเพื่อขยับ"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "ลูกศรเพื่อขยับ สเปซบาร์เพื่อยิง"
+  },
+  "communities.arcade.help.runner": {
+    "message": "สเปซบาร์ คลิก หรือแตะเพื่อกระโดด"
+  },
+  "communities.arcade.label": {
+    "message": "ตู้เกมอาร์เคด"
+  },
+  "communities.arcade.choose": {
+    "message": "เลือกเกม"
+  },
+  "communities.arcade.score": {
+    "message": "{score} คะแนน"
+  },
+  "communities.arcade.record": {
+    "message": "สถิติใหม่!"
+  },
+  "communities.arcade.best": {
+    "message": "สถิติ: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "เปลี่ยนเกม"
+  },
+  "communities.arcade.again": {
+    "message": "เล่นอีกครั้ง"
+  },
+  "communities.arcade.play": {
+    "message": "เล่น"
+  },
+  "communities.live.meta.title": {
+    "message": "บอทป้องกัน Discord สำหรับสตรีมเมอร์"
+  },
+  "communities.live.meta.description": {
+    "message": "บอท Discord ฟรีที่ปกป้องชุมชนของคุณ มี Captcha ป้องกันเรด ป้องกันสแปม และปิด DM สำหรับสตรีมเมอร์ Twitch และครีเอเตอร์ YouTube"
+  },
+  "communities.live.hero.title": {
+    "message": "คุณไลฟ์อยู่ Discord ของคุณก็ปลอดภัย"
+  },
+  "communities.live.hero.text": {
+    "message": "คลิปเดียวดังขึ้นมา คนหลายร้อยก็แห่เข้าเซิร์ฟเวอร์ Discord ของคุณพร้อมกัน รวมถึงพวกก่อกวนและบัญชีปลอม RaidProtect คือบอทที่คัดกรองตั้งแต่หน้าประตูให้ฟรี"
+  },
+  "communities.live.servers.title": {
+    "message": "ครีเอเตอร์เหล่านี้ใช้ RaidProtect ปกป้อง Discord อยู่แล้ว"
+  },
+  "communities.live.features.title": {
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord ของครีเอเตอร์"
+  },
+  "communities.live.features.text": {
+    "message": "คุณสร้างความสนุก RaidProtect คอยเฝ้าให้ ไม่ต้องไลฟ์ไปคอยเหลือบดูแลเซิร์ฟเวอร์ไปอีกแล้ว แถมยังฟรี"
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "ผู้ชมเข้าได้ บอทอยู่ข้างนอก"
+  },
+  "communities.live.features.1.text": {
+    "message": "พอลิงก์ Discord ของคุณถูกแชร์ออกไป บัญชีอัตโนมัติก็ตามมา [Captcha](/docs/features/captcha) จะให้แก้ปริศนาเล็กๆ ก่อนเปิดช่องของคุณให้เห็น"
+  },
+  "communities.world.feature.raid": {
+    "message": "ป้องกันเรด"
+  },
+  "communities.live.features.2.title": {
+    "message": "พวกก่อกวนเจอประตูปิด"
+  },
+  "communities.live.features.2.text": {
+    "message": "[ระบบป้องกันเรด](/docs/features/raid-mode)ตรวจจับคนที่ทะลักเข้ามาพร้อมกัน ปิดทางเข้า เตะบัญชีส่วนเกินออก แล้วเปิดเซิร์ฟเวอร์กลับให้เอง"
+  },
+  "communities.world.feature.dm": {
+    "message": "ปิด DM"
+  },
+  "communities.live.features.3.title": {
+    "message": "ไม่มีใครแอบอ้างเป็นคุณไปทักผู้ติดตามได้"
+  },
+  "communities.live.features.3.text": {
+    "message": "“คุณได้รับรางวัล คลิกที่นี่” ฟีเจอร์[ปิด DM](/docs/features/dm-lock) กันไม่ให้คนแปลกหน้าในเซิร์ฟเวอร์ส่งข้อความส่วนตัวหาผู้ติดตามของคุณ"
+  },
+  "communities.world.feature.spam": {
+    "message": "ป้องกันสแปม"
+  },
+  "communities.live.features.4.title": {
+    "message": "ช่องของคุณยังอ่านรู้เรื่อง"
+  },
+  "communities.live.features.4.text": {
+    "message": "มีบัญชีไหนส่งข้อความรัวจนท่วมแชท? [ระบบป้องกันสแปม](/docs/features/anti-spam)จะลงโทษและลบข้อความให้ แม้ไลฟ์จบไปแล้ว"
+  },
+  "communities.live.faq.q1": {
+    "message": "Raid ของ Twitch ทำให้ระบบป้องกันเรดทำงานไหม?"
+  },
+  "communities.live.faq.a1": {
+    "message": "ลำพัง Raid อย่างเดียวไม่ทำให้ทำงาน เพราะระบบนับคนที่เข้าเซิร์ฟเวอร์ Discord ของคุณ ไม่ใช่ผู้ชมไลฟ์ ถ้าคุณโชว์ลิงก์คำเชิญบนหน้าจอและมีคนเข้ามาพร้อมกันเยอะ ให้เพิ่ม[จำนวนสมาชิกที่เข้ามา](/docs/features/raid-mode#threshold)ซึ่งเป็นเกณฑ์ให้ระบบทำงานไว้ก่อน"
+  },
+  "communities.live.faq.q2": {
+    "message": "RaidProtect ฟรีสำหรับครีเอเตอร์ไหม?"
+  },
+  "communities.live.faq.a2": {
+    "message": "ฟรี ทั้ง Captcha ป้องกันเรด ป้องกันสแปม และปิด DM ไม่ว่าชุมชนของคุณจะใหญ่แค่ไหน ส่วน [Premium](/premium) มีไว้ปรับแต่งบอทให้เป็นสไตล์ของคุณเป็นหลัก"
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect ดูแลแชทในไลฟ์ของฉันด้วยไหม?"
+  },
+  "communities.live.faq.a3": {
+    "message": "ไม่ RaidProtect ปกป้องเซิร์ฟเวอร์ Discord ของคุณ ส่วนแชทของ Twitch หรือ YouTube ให้ใช้เครื่องมือของแพลตฟอร์มนั้นต่อไป"
+  },
+  "communities.live.faq.q4": {
+    "message": "จะแสดงให้ชุมชนเห็นได้อย่างไรว่าเซิร์ฟเวอร์มีคนดูแล?"
+  },
+  "communities.live.faq.a4": {
+    "message": "เปิดใช้งาน[ความโปร่งใส](/docs/features/transparency) แล้ว RaidProtect จะโพสต์สรุปบทลงโทษเป็นประจำในช่องที่คุณเลือก"
+  },
+  "communities.live.final.title": {
+    "message": "พร้อมก่อนไลฟ์ครั้งหน้า"
+  },
+  "communities.live.final.text": {
+    "message": "ติดตั้งแค่สองนาที แล้วแชร์ลิงก์คำเชิญได้อย่างสบายใจ"
+  },
+  "communities.arcade.meta.title": {
+    "message": "บอทป้องกัน Discord สำหรับเซิร์ฟเวอร์เกม"
+  },
+  "communities.arcade.meta.description": {
+    "message": "บอท Discord ฟรีที่ปกป้องเซิร์ฟเวอร์เกมของคุณ มีป้องกันเรด Captcha ป้องกันสแปม และรายงาน สำหรับ FiveM, Minecraft, Roblox หรือเกมของคุณเอง"
+  },
+  "communities.arcade.hero.title": {
+    "message": "ผู้เล่นสนุกกับเกม RaidProtect ปกป้อง Discord ของคุณ"
+  },
+  "communities.arcade.hero.text": {
+    "message": "เรด คนขายโปรโกง บัญชีปลอม เซิร์ฟเวอร์ Discord เกมมิ่งดึงดูดปัญหามากพอๆ กับผู้เล่น RaidProtect คือบอท Discord ที่หยุดปัญหาเหล่านี้ให้ฟรี"
+  },
+  "communities.arcade.servers.title": {
+    "message": "เซิร์ฟเวอร์เหล่านี้ใช้ RaidProtect ปกป้อง Discord เกมมิ่งอยู่แล้ว"
+  },
+  "communities.arcade.features.title": {
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord เกมมิ่งของคุณ"
+  },
+  "communities.arcade.features.text": {
+    "message": "ทั้งหมดฟรี และทำงานเองระหว่างที่ผู้เล่นของคุณกำลังเล่น"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "ผู้เล่นเข้าได้ บอทอยู่ข้างนอก"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "ทุกคนที่เข้ามาใหม่ต้องแก้ปริศนาเล็กๆ ก่อนจะเห็นช่องของคุณ [Captcha](/docs/features/captcha) หยุดบัญชีอัตโนมัติไว้ได้"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "ทีมคู่แข่งบุกมา? ทางเข้าปิดทันที"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[ระบบป้องกันเรด](/docs/features/raid-mode)ตรวจจับคนที่ทะลักเข้ามาพร้อมกัน ปิดทางเข้า เตะบัญชีส่วนเกินออก แล้วเปิดเซิร์ฟเวอร์กลับให้เอง"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "หมดปัญหาโฆษณาโปรโกง"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "ข้อความรัวๆ ของขวัญปลอม การกล่าวถึงซ้ำๆ [ระบบป้องกันสแปม](/docs/features/anti-spam)จับการฟลัดได้ ลงโทษบัญชีนั้น และลบข้อความให้"
+  },
+  "communities.world.feature.reports": {
+    "message": "รายงาน"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "ผู้เล่นแจ้งคุณได้ในสองคลิก"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "ยังมีข้อความน่าสงสัยหลุดมา? สมาชิกคนไหนก็[รายงาน](/docs/features/reports)ได้ ผู้ดูแลของคุณจะได้รับการแจ้งเตือนพร้อมข้อความนั้น"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "ใช้บอทไหนป้องกัน Discord ของเซิร์ฟเวอร์ Minecraft หรือ FiveM ดี?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect เหมาะกับทั้งสองแบบ เพราะปกป้อง Discord ของคุณไม่ว่าจะเป็นเกมอะไร ไม่ต้องติดตั้งอะไรฝั่งเกม แค่เชิญบอทแล้วใช้คำสั่ง [`/setup`](/docs/setup)"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "RaidProtect ฟรีสำหรับเซิร์ฟเวอร์เกมไหม?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "ฟรี ทั้ง Captcha ป้องกันเรด ป้องกันสแปม และรายงาน ไม่ว่าเซิร์ฟเวอร์จะใหญ่แค่ไหน ส่วน [Premium](/premium) มีไว้ปรับแต่งบอทให้เป็นสไตล์ของคุณเป็นหลัก"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "บล็อกคนโกงในเกมของฉันได้ไหม?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "ไม่ได้ เพราะ RaidProtect ทำงานบน Discord แต่จะหยุดคนที่มาโฆษณาโปรโกงในนั้นได้ ด้วยระบบป้องกันสแปมและ [Automod](/docs/features/automod)"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "ถ้าในห้องเสียงเริ่มวุ่นวายต้องทำอย่างไร?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "สมาชิกรายงานพฤติกรรมในห้องเสียงได้ด้วย [`/report`](/docs/features/reports#content) การแจ้งเตือนจะเข้าไปที่บันทึกของคุณ แล้วทีมงานเป็นคนตัดสินใจ"
+  },
+  "communities.arcade.final.title": {
+    "message": "พร้อมสำหรับเกมหน้า"
+  },
+  "communities.arcade.final.text": {
+    "message": "ติดตั้งแค่สองนาที แล้วเซิร์ฟเวอร์ก็ดูแลตัวเองได้ระหว่างที่คุณเล่น"
+  },
+  "communities.live.faq.title": {
+    "message": "ป้องกัน Discord ของสตรีมเมอร์: คำถามที่พบบ่อย"
+  },
+  "communities.live.faq.q5": {
+    "message": "สตรีมเมอร์ควรป้องกัน Discord ของตัวเองอย่างไร?"
+  },
+  "communities.live.faq.a5": {
+    "message": "ก่อนโชว์ลิงก์คำเชิญในไลฟ์ ให้เปิด [Captcha](/docs/features/captcha) และ[ระบบป้องกันเรด](/docs/features/raid-mode) [ปิด DM](/docs/features/dm-lock) เพื่อกันกิจกรรมแจกของปลอม และขอให้ผู้ดูแลเปิดการยืนยันตัวตนสองขั้นตอน [เช็กลิสต์ 10 ข้อ](/learn/secure-discord-server)ของเรารวมทุกอย่างไว้ตามลำดับ"
+  },
+  "communities.arcade.faq.title": {
+    "message": "ป้องกัน Discord เกมมิ่ง: คำถามที่พบบ่อย"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "ป้องกันเซิร์ฟเวอร์ Discord เกมมิ่งอย่างไร?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "เริ่มจากคัดกรองคนที่เข้ามาด้วย [Captcha](/docs/features/captcha) และ[ระบบป้องกันเรด](/docs/features/raid-mode) จากนั้นให้สิทธิ์ผู้ดูแลระบบกับคนแค่สองสามคน และเก็บ[การสำรองข้อมูล](/docs/features/backup)ของช่องและบทบาทไว้ [เช็กลิสต์ 10 ข้อ](/learn/secure-discord-server)ของเรารวมทุกอย่างไว้ตามลำดับ"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "เซิร์ฟเวอร์ที่คนเห็นมากที่สุดคือเซิร์ฟเวอร์ที่เสี่ยงที่สุด เช่น [ชุมชนเกมมิ่ง](/communities/games)ในวันที่มีอัปเดตใหญ่ หรือ Discord ของ[สตรีมเมอร์](/communities/creators)ที่ลิงก์คำเชิญโผล่ในไลฟ์"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "แต่ละเซิร์ฟเวอร์เจอปัญหาไม่เหมือนกัน ดูคำแนะนำของเราสำหรับ[เซิร์ฟเวอร์เกมมิ่ง](/communities/games) [Discord ของครีเอเตอร์](/communities/creators) หรือ [Discord ของธุรกิจ](/business)"
   }
 }

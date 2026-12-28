@@ -945,322 +945,6 @@
     "message": "Adaugă pe Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect pentru creatori și streameri",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Un live, un short viral, un shoutout: serverul tău își poate dubla numărul de membri peste noapte, cu raiduri și boți cu tot. RaidProtect absoarbe vârfurile și filtrează indezirabilii.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Descoperă protecția",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Creatori care își protejează comunitatea cu RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Reversul medaliei virale",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Cu cât audiența ta crește, cu atât serverul tău atrage ce nu vrei să vezi în el.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raiduri după un live sau un shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Un vârf de vizibilitate atrage și trollii: valuri de conturi sosesc pentru a-ți spama și a-ți perturba chatul.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Boți și conturi de unică folosință",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-boții, conturile reciclate și fermele de abonați îți poluează serverul de îndată ce începe să crească.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam și autopromovare haotică",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Linkurile de autopromovare, scam-urile „free nitro” și floodul de emoji îneacă discuțiile reale din comunitatea ta.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Gândit să reziste la vârfuri",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Protecțiile RaidProtect, reglate pentru comunitățile care cresc repede.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid gândit pentru vârfuri",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "După un live sau un shoutout, RaidProtect oprește sosirile și blochează canalele cât timp trece vârful, apoi redeschide totul singur.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Descoperă modul anti-raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Blocarea mesajelor private",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Împiedică escrocii să-ți hărțuiască membrii în mesaje private, dându-se drept tine.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Protejează mesajele private",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Anti-spam automat",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sancționează floodul, autopromovarea și linkurile „free nitro” fără să ridici un deget.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Configurează anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparența moderării",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Un modlog public și rezumate regulate le arată audienței tale o comunitate sănătoasă și bine administrată.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Descoperă transparența",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "servere Discord protejate",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "înșelătorii din imagini blocate",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spamuri blocate",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "membri protejați",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium pentru a-ți însoți creșterea",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Versiunea gratuită îți protejează deja comunitatea. Premium o echipează să crească în liniște.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Mai multe rezumate de transparență în paralel (unul public, unul pentru echipă)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Rol de încredere pentru a-i lăsa pe obișnuiți să trateze rapoartele",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Descoperă avantajele",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Gata să-ți protejezi {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "comunitatea",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Adaugă RaidProtect în câteva secunde și concentrează-te pe conținutul tău, nu pe moderare.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Adaugă pe Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect pentru serverele de jocuri și gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft sau un Discord de gaming care face furori: RaidProtect blochează raidurile, filtrează boții și oprește automat spamul cu cheaturi.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Descoperă protecția",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Își protejează comunitatea de gaming cu RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Ce îți amenință serverul",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Un server de gaming popular este o țintă permanentă pentru raiduri și escroci.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raiduri și invazii de trolli",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "De îndată ce un server de gaming ia amploare, atrage valuri de conturi de unică folosință care vin să spameze și să trollească în masă.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Boți și ferme de conturi",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Vânzătorii de cheaturi, serviciile de boosting și conturile false se înscriu în masă pentru a-ți polua comunitatea.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Înșelătorii „free robux” și cheaturi",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spamul cu linkuri de înșelătorie, vânzările de conturi și promoțiile false îneacă chatul serverului tău în câteva secunde.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Gândit pentru comunitățile mari",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Protecțiile RaidProtect, reglate pentru serverele de gaming care nu dorm niciodată.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid și blocare",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "De îndată ce sosește un val de conturi, RaidProtect oprește sosirile și blochează canalele cât timp trece raidul, cu mult peste limita de 24 h a Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Descoperă modul anti-raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha la intrare",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Fiecare jucător dovedește că este om înainte să intre. Fermele de boți rămân la ușă.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Activează captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Anti-spam automat",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Reclamele pentru cheaturi, vânzările de conturi și linkurile de înșelătorie sunt sancționate instantaneu, fără intervenție.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Configurează anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Rapoarte din partea comunității",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Jucătorii tăi semnalează dintr-un clic conținutul și conturile suspecte: pe un server mare, comunitatea moderează alături de tine.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Descoperă rapoartele",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "servere Discord protejate",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "înșelătorii din imagini blocate",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spamuri blocate",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "membri protejați",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium pentru serverele de gaming care nu dorm niciodată",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Versiunea gratuită rezistă deja șocului. Premium adaugă răspunsurile ferme pentru valurile mari.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Modul de excludere al anti-raid pentru a scăpa de valurile mari de trolli",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Sancțiuni avansate HoneyPot (excludere, timeout, jail) împotriva boților",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Moderare discretă: sancțiunile nu mai afișează un mesaj în chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Descoperă avantajele",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Gata să-ți securizezi serverul {highlight}?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Adaugă RaidProtect în câteva secunde și lasă-ți jucătorii să se concentreze pe joc.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Adaugă pe Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Rămâi mereu un pas {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verifică"
   },
-  "mockup.captcha.opening": {
-    "message": "Se deschide Activity-ul de verificare…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Bun venit pe"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Urmează limba din Discord"
+  },
+  "communities.world.add": {
+    "message": "Adaugă RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Joc oficial"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Server de joc"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Server Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Creator"
+  },
+  "communities.world.kind.esport": {
+    "message": "Echipă de e-sport"
+  },
+  "communities.world.kind.community": {
+    "message": "Comunitate de jucători"
+  },
+  "communities.world.badge.verified": {
+    "message": "Verificat de Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Partener Discord"
+  },
+  "communities.world.more": {
+    "message": "Vezi protecția"
+  },
+  "communities.world.setup.title": {
+    "message": "Încearcă instalarea aici"
+  },
+  "communities.world.setup.text": {
+    "message": "Este chiar asistentul [`/setup`](/docs/setup): dă clic în el. Bifează protecțiile recomandate pentru serverul tău și nu creează nimic până nu ești de acord."
+  },
+  "communities.world.setup.cta": {
+    "message": "Fă asta pe serverul meu"
+  },
+  "communities.world.premium": {
+    "message": "Vezi Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "haha ce față a făcut"
+  },
+  "communities.live.chat.books2": {
+    "message": "ce s-a speriat"
+  },
+  "communities.live.chat.plant1": {
+    "message": "a crescut sau ce?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "ud-o și tu"
+  },
+  "communities.live.chat.camera1": {
+    "message": "dați clip!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "ochii mei"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "ce atmosferă"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "vreau și eu una"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "petrecereee"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg pentru trofeu"
+  },
+  "communities.live.prop.books": {
+    "message": "Cărți"
+  },
+  "communities.live.prop.plant": {
+    "message": "Plantă"
+  },
+  "communities.live.prop.camera": {
+    "message": "Aparat foto"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampă"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofeu"
+  },
+  "communities.live.scene.studio": {
+    "message": "Studioul de live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ÎN DIRECT"
+  },
+  "communities.live.scene.channel": {
+    "message": "sosiri"
+  },
+  "communities.live.scene.blocked": {
+    "message": "nu a trecut de captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "a intrat pe server"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Sparge blocuri"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invazie"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Alergare"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Săgeți, mouse sau deget ca să te miști"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Săgeți pentru mișcare, spațiu pentru foc"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Spațiu, clic sau deget ca să sari"
+  },
+  "communities.arcade.label": {
+    "message": "Aparat arcade"
+  },
+  "communities.arcade.choose": {
+    "message": "Alege un joc"
+  },
+  "communities.arcade.score": {
+    "message": "{score} puncte"
+  },
+  "communities.arcade.record": {
+    "message": "Record nou!"
+  },
+  "communities.arcade.best": {
+    "message": "Record: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Schimbă jocul"
+  },
+  "communities.arcade.again": {
+    "message": "Joacă din nou"
+  },
+  "communities.arcade.play": {
+    "message": "Joacă"
+  },
+  "communities.live.meta.title": {
+    "message": "Protecție Discord pentru streameri și creatori"
+  },
+  "communities.live.meta.description": {
+    "message": "Botul Discord gratuit care îți protejează comunitatea: captcha, anti-raid, anti-spam și Blocarea mesajelor private. Pentru streameri Twitch și YouTuberi."
+  },
+  "communities.live.hero.title": {
+    "message": "Tu ești live. Discordul tău e protejat."
+  },
+  "communities.live.hero.text": {
+    "message": "Un videoclip prinde și sute de oameni vin deodată pe serverul tău Discord, cu tot cu troli și conturi false. RaidProtect este botul care îi triază la intrare, gratuit."
+  },
+  "communities.live.servers.title": {
+    "message": "Creatorii aceștia își protejează deja Discordul cu RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Patru protecții pentru Discordul tău de creator"
+  },
+  "communities.live.features.text": {
+    "message": "Tu faci spectacolul, RaidProtect stă de pază: gata cu moderarea cu coada ochiului în timpul live-urilor. Și e gratuit."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Publicul tău intră, boții rămân afară"
+  },
+  "communities.live.features.1.text": {
+    "message": "Când linkul tău de Discord circulă, conturile automate vin după el. [Captcha](/docs/features/captcha) cere rezolvarea unui mic puzzle înainte să deschidă canalele tale."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Trolii găsesc ușa închisă"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raidul](/docs/features/raid-mode) observă un val de sosiri, închide intrarea, dă afară conturile în plus, apoi redeschide singur serverul."
+  },
+  "communities.world.feature.dm": {
+    "message": "Blocarea mesajelor private"
+  },
+  "communities.live.features.3.title": {
+    "message": "Nimeni nu le scrie urmăritorilor în numele tău"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Ai câștigat concursul, dă clic aici”: [Blocarea mesajelor private](/docs/features/dm-lock) îi împiedică pe necunoscuții de pe server să le scrie în privat urmăritorilor tăi."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Canalele tale rămân ușor de citit"
+  },
+  "communities.live.features.4.text": {
+    "message": "Un cont inundă discuția? [Anti-spamul](/docs/features/anti-spam) îl sancționează și îi șterge mesajele, chiar și după ce s-a terminat live-ul."
+  },
+  "communities.live.faq.q1": {
+    "message": "Poate un raid de pe Twitch să declanșeze anti-raidul?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Nu de unul singur: anti-raidul numără sosirile pe serverul tău Discord, nu spectatorii live-ului. Dacă îți arăți invitația pe ecran și vine multă lume deodată, mărește mai întâi [numărul de sosiri](/docs/features/raid-mode#threshold) care îl declanșează."
+  },
+  "communities.live.faq.q2": {
+    "message": "Este RaidProtect gratuit pentru un creator?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Da. Captcha, anti-raidul, anti-spamul și Blocarea mesajelor private sunt gratuite, oricât de mare ar fi comunitatea ta. [Premium](/premium) servește mai ales la personalizarea botului după imaginea ta."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect moderează și chatul live-ului meu?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Nu, el îți protejează serverul Discord. Pentru chatul de pe Twitch sau YouTube, folosește în continuare instrumentele platformei."
+  },
+  "communities.live.faq.q4": {
+    "message": "Cum îi arăt comunității mele că serverul este moderat?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Activează [Transparența](/docs/features/transparency): RaidProtect publică periodic un rezumat al sancțiunilor în canalul ales de tine."
+  },
+  "communities.live.final.title": {
+    "message": "Totul e gata înainte de următorul live"
+  },
+  "communities.live.final.text": {
+    "message": "Două minute de instalare și îți poți distribui invitația fără griji."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Protecție Discord pentru servere de gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Botul Discord gratuit care îți protejează serverul de joc: anti-raid, captcha, anti-spam și raportări. Pentru FiveM, Minecraft, Roblox sau jocul tău."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Jucătorii tăi joacă. RaidProtect îți protejează Discordul."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raiduri, vânzători de cheaturi, conturi false: un server Discord de gaming atrage la fel de multe probleme câți jucători. RaidProtect este botul Discord care le oprește, gratuit."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Ei își protejează deja Discordul de gaming cu RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Patru protecții pentru Discordul tău de gaming"
+  },
+  "communities.arcade.features.text": {
+    "message": "Sunt gratuite și funcționează singure în timp ce jucătorii tăi joacă."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Jucătorii intră, boții rămân afară"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Fiecare nou-venit rezolvă un mic puzzle înainte să îți vadă canalele. [Captcha](/docs/features/captcha) oprește conturile automate."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Dă năvală o echipă adversă? Intrarea se închide"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raidul](/docs/features/raid-mode) observă un val de sosiri, închide intrarea, dă afară conturile în plus, apoi redeschide singur serverul."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Gata cu reclamele la cheaturi"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Mesaje în rafală, cadouri false, mențiuni repetate: [anti-spamul](/docs/features/anti-spam) recunoaște floodul, sancționează contul și îi șterge mesajele."
+  },
+  "communities.world.feature.reports": {
+    "message": "Raportări"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Jucătorii tăi te anunță din două clicuri"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Trece totuși un mesaj dubios? Orice membru îl poate [raporta](/docs/features/reports). Moderatorii tăi primesc alerta împreună cu mesajul."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Ce bot protejează Discordul unui server de Minecraft sau FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect se potrivește pentru amândouă: îți protejează Discordul, indiferent de joc. Nu ai nimic de instalat în joc, e de ajuns să inviți botul și să folosești [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Este RaidProtect gratuit pentru un server de joc?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Da. Captcha, anti-raidul, anti-spamul și raportările sunt gratuite, oricât de mare ar fi serverul. [Premium](/premium) servește mai ales la personalizarea botului după imaginea ta."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Poate bloca trișorii din jocul meu?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Nu, el acționează pe Discord. În schimb, îi oprește pe cei care își fac acolo reclamă la cheaturi, cu anti-spamul și [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Ce fac când lucrurile scapă de sub control pe voce?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Membrii tăi pot raporta un comportament de pe un canal vocal cu [`/report`](/docs/features/reports#content). Alerta ajunge în logurile tale, iar echipa ta decide."
+  },
+  "communities.arcade.final.title": {
+    "message": "Totul e gata pentru următoarea partidă"
+  },
+  "communities.arcade.final.text": {
+    "message": "Două minute de instalare și serverul tău se descurcă singur în timp ce tu joci."
+  },
+  "communities.live.faq.title": {
+    "message": "Cum protejezi Discordul unui streamer: întrebările voastre"
+  },
+  "communities.live.faq.q5": {
+    "message": "Cum îți protejezi Discordul când ești streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Înainte să-ți arăți invitația în live, activează [captcha](/docs/features/captcha) și [anti-raidul](/docs/features/raid-mode). [Blochează mesajele private](/docs/features/dm-lock) ca să eviți concursurile false și cere-le moderatorilor să folosească autentificarea în doi pași. [Lista noastră de 10 puncte](/learn/secure-discord-server) le ia pe toate în ordine."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Cum protejezi un Discord de gaming: întrebările voastre"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Cum protejezi un server Discord de gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Filtrează mai întâi sosirile cu [captcha](/docs/features/captcha) și [anti-raidul](/docs/features/raid-mode). Apoi păstrează permisiunea Administrator pentru două sau trei persoane și o [copie de rezervă](/docs/features/backup) a canalelor și a rolurilor tale. [Lista noastră de 10 puncte](/learn/secure-discord-server) le ia pe toate în ordine."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Serverele cele mai vizibile sunt și cele mai expuse: o [comunitate de gaming](/communities/games) în ziua unei actualizări importante sau Discordul unui [streamer](/communities/creators) a cărui invitație apare în live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Nu toate serverele atrag aceleași probleme: vezi ce recomandăm pentru un [server de gaming](/communities/games), pentru [Discordul unui creator](/communities/creators) sau pentru [cel al unei companii](/business)."
   }
 }

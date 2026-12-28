@@ -2643,14 +2643,6 @@
     "message": "Copie o valor acima e cole no RaidProtect quando for solicitado um fuso horário (usa o formato padrão “Continente/Cidade”, por exemplo {code}).",
     "description": "Timezone tool: closing help paragraph; {code} renders an example zone in a <code> tag"
   },
-  "communities.games.meta.title": {
-    "message": "RaidProtect para servidores de jogos e gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ou um Discord de jogo em alta: o RaidProtect bloqueia raids, filtra bots e trava o spam de cheats automaticamente.",
-    "description": "Meta description for the games community landing page"
-  },
   "communities.games.hero.title": {
     "message": "Proteja a sua comunidade {highlight} dos raids",
     "description": "Games landing: hero H1; {highlight} renders the accented word"
@@ -2663,166 +2655,6 @@
     "message": "FiveM, Roblox, Minecraft: um servidor de jogo em crescimento atrai raids, bots e vendedores de cheats. O RaidProtect os bloqueia antes que cheguem aos seus jogadores.",
     "description": "Games landing: hero subtitle"
   },
-  "communities.games.hero.secondaryCta": {
-    "message": "Descobrir a proteção",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.threats.title": {
-    "message": "O que ameaça o seu servidor",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Um servidor de jogo popular é um alvo permanente para raids e golpistas.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raids e invasões de trolls",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Assim que um servidor de jogo cresce, atrai ondas de contas descartáveis que chegam para spammar e trollar em massa.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bots e fábricas de contas",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Vendedores de cheats, serviços de boosting e contas falsas se inscrevem em massa para poluir a sua comunidade.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Golpes “free robux” e cheats",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "O spam de links de golpe, as vendas de contas e as falsas promoções inundam o chat do seu servidor em segundos.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Pensado para grandes comunidades",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "As proteções do RaidProtect, ajustadas para servidores de jogo que nunca dormem.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid e bloqueio",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Assim que chega uma onda de contas, o RaidProtect fecha as entradas e bloqueia os canais até o raid passar, muito além do limite de 24 h do Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Descobrir o modo raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Anti-spam automático",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Anúncios de cheats, vendas de contas e links de golpe são sancionados instantaneamente, sem intervenção.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Configurar o anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha na entrada",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Cada jogador prova que é humano antes de entrar. As fábricas de bots ficam à porta.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Ativar o captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Denúncias da comunidade",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Os seus jogadores denunciam conteúdos e contas suspeitas com um clique: em um servidor grande, a comunidade modera com você.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Descobrir as denúncias",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Eles protegem a sua comunidade gaming com o RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.stat.servers": {
-    "message": "servidores Discord protegidos",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "golpes em imagem bloqueados",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.members": {
-    "message": "membros protegidos",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.stat.spam": {
-    "message": "spams bloqueados",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.premium.title": {
-    "message": "O premium para servidores de jogo que nunca dormem",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "A versão gratuita já aguenta. O premium acrescenta as respostas robustas para as grandes ondas.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Modo de expulsão do anti-raid para limpar as grandes ondas de trolls",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Sanções avançadas do HoneyPot (expulsão, timeout, jail) contra os bots",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Moderação discreta: as sanções deixam de mostrar mensagem no chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Conhecer as vantagens",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Pronto para proteger o seu servidor {highlight}?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Adicione o RaidProtect em segundos e deixe os seus jogadores se concentrarem no jogo.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Adicionar ao Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect para criadores e streamers",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Uma live, um short viral, um shoutout: o seu servidor pode duplicar de um dia para o outro, raids e bots incluídos. O RaidProtect absorve os picos e filtra os indesejáveis.",
-    "description": "Meta description for the creators community landing page"
-  },
   "communities.creators.hero.title": {
     "message": "A proteção do Discord pensada para {highlight}",
     "description": "Creators landing: hero H1; {highlight} renders the accented word"
@@ -2834,154 +2666,6 @@
   "communities.creators.hero.description": {
     "message": "Uma live, um short viral, um shoutout: o seu servidor pode duplicar de um dia para o outro, raids e bots incluídos. O RaidProtect absorve os picos, filtra os indesejáveis e deixa a sua comunidade em paz.",
     "description": "Creators landing: hero subtitle"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Descobrir a proteção",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.threats.title": {
-    "message": "O reverso da viralidade",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Quanto mais a sua audiência cresce, mais o seu servidor atrai o que não quer ver nele.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raids após uma live ou um shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Um pico de visibilidade também atrai trolls: ondas de contas aparecem para spammar e perturbar o seu chat.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bots e contas descartáveis",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bots, contas recicladas e fábricas de seguidores poluem o seu servidor assim que começa a crescer.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam e autopromoção desenfreada",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Links de autopromoção, golpes “free nitro” e enxurradas de emojis afogam as conversas reais da sua comunidade.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Pensado para absorver os picos",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "As proteções do RaidProtect, ajustadas para comunidades que crescem depressa.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid pensado para os picos",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Após uma live ou um shoutout, o RaidProtect fecha as entradas e bloqueia os canais até o pico passar, e depois reabre sozinho.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Descobrir o modo raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Anti-spam automático",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sanciona o flood, a autopromoção e os links “free nitro” sem que você precise mexer um dedo.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Configurar o anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Bloqueio de DMs",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Impeça que os golpistas assediem os seus membros por mensagem privada se passando por você.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Proteger as DMs",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparência da moderação",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Um modlog público e resumos regulares mostram à sua audiência uma comunidade saudável e bem gerenciada.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Descobrir a transparência",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Criadores que protegem a sua comunidade com o RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.stat.servers": {
-    "message": "servidores Discord protegidos",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "golpes em imagem bloqueados",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.members": {
-    "message": "membros protegidos",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spams bloqueados",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.premium.title": {
-    "message": "O premium para acompanhar o seu crescimento",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "A versão gratuita já protege a sua comunidade. O premium a prepara para crescer com tranquilidade.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Vários resumos de transparência em paralelo (um público, um para a equipe)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Cargo de confiança para deixar os seus habituais tratarem das denúncias",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Conhecer as vantagens",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Pronto para proteger a sua {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "comunidade",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Adicione o RaidProtect em segundos e concentre-se no seu conteúdo, não na moderação.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Adicionar ao Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
   },
   "cta.pro.label": {
     "message": "Profissional?",
@@ -8158,9 +7842,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verificar"
   },
-  "mockup.captcha.opening": {
-    "message": "Abrindo a Activity de verificação…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Boas-vindas a"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Seguir o idioma do Discord"
+  },
+  "communities.world.add": {
+    "message": "Adicionar o RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Jogo oficial"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Servidor de jogo"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Servidor de Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Criador"
+  },
+  "communities.world.kind.esport": {
+    "message": "Equipe de e-sports"
+  },
+  "communities.world.kind.community": {
+    "message": "Comunidade de jogadores"
+  },
+  "communities.world.badge.verified": {
+    "message": "Verificado pelo Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Parceiro do Discord"
+  },
+  "communities.world.more": {
+    "message": "Ver a proteção"
+  },
+  "communities.world.setup.title": {
+    "message": "Teste a instalação aqui"
+  },
+  "communities.world.setup.text": {
+    "message": "É o assistente [`/setup`](/docs/setup) de verdade: clique nele. Ele marca as proteções recomendadas para o seu servidor e não cria nada antes de você confirmar."
+  },
+  "communities.world.setup.cta": {
+    "message": "Fazer no meu servidor"
+  },
+  "communities.world.premium": {
+    "message": "Ver o Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "KKKKK a cara dele"
+  },
+  "communities.live.chat.books2": {
+    "message": "que susto ele levou"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ela cresceu, não?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "rega ela aí"
+  },
+  "communities.live.chat.camera1": {
+    "message": "clipa isso!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "meus olhos"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "que clima"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "quero uma igual"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "festaaaa"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg pelo troféu"
+  },
+  "communities.live.prop.books": {
+    "message": "Livros"
+  },
+  "communities.live.prop.plant": {
+    "message": "Planta"
+  },
+  "communities.live.prop.camera": {
+    "message": "Câmera fotográfica"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Luminária"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Troféu"
+  },
+  "communities.live.scene.studio": {
+    "message": "Estúdio da live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "AO VIVO"
+  },
+  "communities.live.scene.channel": {
+    "message": "chegadas"
+  },
+  "communities.live.scene.blocked": {
+    "message": "não passou no captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "entrou no servidor"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Quebra-blocos"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invasores"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Corrida"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Setas, mouse ou dedo para mover"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Setas para mover, espaço para atirar"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Espaço, clique ou dedo para pular"
+  },
+  "communities.arcade.label": {
+    "message": "Fliperama"
+  },
+  "communities.arcade.choose": {
+    "message": "Escolha um jogo"
+  },
+  "communities.arcade.score": {
+    "message": "{score} pontos"
+  },
+  "communities.arcade.record": {
+    "message": "Novo recorde!"
+  },
+  "communities.arcade.best": {
+    "message": "Recorde: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Trocar de jogo"
+  },
+  "communities.arcade.again": {
+    "message": "Jogar de novo"
+  },
+  "communities.arcade.play": {
+    "message": "Jogar"
+  },
+  "communities.live.meta.title": {
+    "message": "Proteção de Discord para streamers e criadores"
+  },
+  "communities.live.meta.description": {
+    "message": "O bot de Discord gratuito que protege sua comunidade: captcha, anti-raid, anti-spam e Bloqueio de DMs. Para streamers da Twitch e criadores do YouTube."
+  },
+  "communities.live.hero.title": {
+    "message": "Você está ao vivo. Seu Discord está protegido."
+  },
+  "communities.live.hero.text": {
+    "message": "Um vídeo estoura e centenas de pessoas chegam de uma vez no seu servidor do Discord, com trolls e contas falsas no meio. O RaidProtect é o bot que faz a triagem na entrada, de graça."
+  },
+  "communities.live.servers.title": {
+    "message": "Estes criadores já protegem o Discord deles com o RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Quatro proteções para o seu Discord de criador"
+  },
+  "communities.live.features.text": {
+    "message": "Você faz o show, o RaidProtect fica de olho: chega de moderar de canto de olho durante as lives. E é de graça."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Seu público entra, os bots ficam de fora"
+  },
+  "communities.live.features.1.text": {
+    "message": "Quando o link do seu Discord circula, contas automáticas vão atrás. O [captcha](/docs/features/captcha) pede para resolver um pequeno quebra-cabeça antes de abrir os seus canais."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Os trolls dão de cara com a porta"
+  },
+  "communities.live.features.2.text": {
+    "message": "O [anti-raid](/docs/features/raid-mode) percebe uma onda de entradas, fecha o servidor, expulsa as contas que sobram e depois reabre tudo sozinho."
+  },
+  "communities.world.feature.dm": {
+    "message": "Bloqueio de DMs"
+  },
+  "communities.live.features.3.title": {
+    "message": "Ninguém fala com seus inscritos no seu lugar"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Você ganhou o sorteio, clique aqui”: o [Bloqueio de DMs](/docs/features/dm-lock) impede que desconhecidos do servidor escrevam para os seus inscritos no privado."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Seus canais continuam legíveis"
+  },
+  "communities.live.features.4.text": {
+    "message": "Uma conta está inundando o chat? O [anti-spam](/docs/features/anti-spam) aplica uma sanção e apaga as mensagens dela, mesmo depois que a live acaba."
+  },
+  "communities.live.faq.q1": {
+    "message": "Um raid da Twitch pode ativar o anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Sozinho, não: o anti-raid conta as entradas no seu servidor Discord, não os espectadores da sua live. Se você mostrar o convite na tela e muita gente entrar ao mesmo tempo, aumente antes o [número de entradas](/docs/features/raid-mode#threshold) que ativa a proteção."
+  },
+  "communities.live.faq.q2": {
+    "message": "O RaidProtect é gratuito para um criador?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Sim. O captcha, o anti-raid, o anti-spam e o Bloqueio de DMs são gratuitos, seja qual for o tamanho da sua comunidade. O [Premium](/premium) serve principalmente para deixar o bot com a sua cara."
+  },
+  "communities.live.faq.q3": {
+    "message": "O RaidProtect também modera o chat da minha live?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Não, ele protege o seu servidor Discord. Para o chat da Twitch ou do YouTube, continue usando as ferramentas da plataforma."
+  },
+  "communities.live.faq.q4": {
+    "message": "Como mostrar à minha comunidade que o servidor é moderado?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Ative a [Transparência](/docs/features/transparency): o RaidProtect publica um resumo regular das sanções no canal que você escolher."
+  },
+  "communities.live.final.title": {
+    "message": "Tudo pronto antes da próxima live"
+  },
+  "communities.live.final.text": {
+    "message": "Dois minutos de instalação e você já pode divulgar o seu convite com tranquilidade."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Proteção de Discord para servidores gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "O bot de Discord gratuito que protege seu servidor de jogo: anti-raid, captcha, anti-spam e denúncias. Para FiveM, Minecraft, Roblox ou o seu próprio jogo."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Seus jogadores jogam. O RaidProtect protege seu Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raids, vendedores de cheats, contas falsas: um servidor de Discord gaming atrai tantos problemas quanto jogadores. O RaidProtect é o bot de Discord que barra tudo isso, de graça."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Eles já protegem o Discord gaming deles com o RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Quatro proteções para o seu Discord gaming"
+  },
+  "communities.arcade.features.text": {
+    "message": "Elas são gratuitas e funcionam sozinhas enquanto os seus jogadores jogam."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Os jogadores entram, os bots ficam de fora"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Quem chega resolve um pequeno quebra-cabeça antes de ver os seus canais. O [captcha](/docs/features/captcha) barra as contas automáticas."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Um time rival apareceu? A entrada se fecha"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "O [anti-raid](/docs/features/raid-mode) percebe uma onda de entradas, fecha o servidor, expulsa as contas que sobram e depois reabre tudo sozinho."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Chega de propaganda de cheats"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Mensagens em rajada, presentes falsos, menções sem parar: o [anti-spam](/docs/features/anti-spam) reconhece o flood, aplica uma sanção à conta e apaga as mensagens dela."
+  },
+  "communities.world.feature.reports": {
+    "message": "Denúncias"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Seus jogadores avisam você em dois cliques"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Uma mensagem suspeita passou mesmo assim? Qualquer membro pode [denunciar](/docs/features/reports). Seus moderadores recebem o alerta junto com a mensagem."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Qual bot usar para proteger o Discord de um servidor de Minecraft ou FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "O RaidProtect serve para os dois: ele protege seu Discord, seja qual for o jogo. Não há nada para instalar no jogo, basta convidar o bot e usar o [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "O RaidProtect é gratuito para um servidor de jogo?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Sim. O captcha, o anti-raid, o anti-spam e as denúncias são gratuitos, seja qual for o tamanho do servidor. O [Premium](/premium) serve principalmente para deixar o bot com a sua cara."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Ele consegue bloquear quem trapaceia no meu jogo?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Não, ele atua no Discord. Mas barra quem faz propaganda de cheats por lá, com o anti-spam e o [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "O que fazer quando a situação sai do controle na call?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Seus membros podem denunciar um comportamento em um canal de voz com [`/report`](/docs/features/reports#content). O alerta chega nos seus logs e a sua equipe decide."
+  },
+  "communities.arcade.final.title": {
+    "message": "Tudo pronto para a próxima partida"
+  },
+  "communities.arcade.final.text": {
+    "message": "Dois minutos de instalação e o seu servidor se vira sozinho enquanto você joga."
+  },
+  "communities.live.faq.title": {
+    "message": "Proteger o Discord de um streamer: suas dúvidas"
+  },
+  "communities.live.faq.q5": {
+    "message": "Como proteger seu Discord quando você é streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Antes de mostrar seu convite ao vivo, ative o [captcha](/docs/features/captcha) e o [anti-raid](/docs/features/raid-mode). [Bloqueie as DMs](/docs/features/dm-lock) para evitar sorteios falsos e peça aos seus moderadores que ativem a autenticação em duas etapas. Nossa [checklist em 10 pontos](/learn/secure-discord-server) mostra tudo na ordem certa."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Proteger um Discord gaming: suas dúvidas"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Como proteger um servidor de Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Primeiro, filtre as entradas com o [captcha](/docs/features/captcha) e o [anti-raid](/docs/features/raid-mode). Depois, deixe a permissão de Administrador com apenas duas ou três pessoas e mantenha um [backup](/docs/features/backup) dos seus canais e cargos. Nossa [checklist em 10 pontos](/learn/secure-discord-server) mostra tudo na ordem certa."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Os servidores mais visíveis são os mais expostos: uma [comunidade gaming](/communities/games) no dia de uma grande atualização, ou o Discord de um [streamer](/communities/creators) que mostra o convite ao vivo."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Nem todos os servidores atraem os mesmos problemas: veja o que recomendamos para um [servidor gaming](/communities/games), para o [Discord de um criador](/communities/creators) ou para [o de uma empresa](/business)."
   }
 }

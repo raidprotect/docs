@@ -945,322 +945,6 @@
     "message": "Tambahkan ke Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect untuk kreator & streamer",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Satu live, satu short viral, satu shoutout: server kamu bisa berlipat ganda dalam semalam, lengkap dengan raid dan bot. RaidProtect menyerap lonjakan dan menyaring yang tidak diinginkan.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Kenali perlindungannya",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Kreator yang melindungi komunitas mereka dengan RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Sisi gelap viralitas",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Semakin besar audiens kamu, semakin server kamu menarik hal-hal yang tidak ingin kamu lihat di sana.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid setelah live atau shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Lonjakan visibilitas juga menarik troll: gelombang akun datang untuk men-spam dan mengganggu chat kamu.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bot dan akun sekali pakai",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot, akun daur ulang, dan farm pengikut mencemari server kamu begitu mulai berkembang.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam dan promosi diri sembarangan",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Tautan promosi diri, penipuan \"free nitro\", dan flood emoji menenggelamkan diskusi asli komunitas kamu.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Dirancang untuk menahan lonjakan",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Perlindungan RaidProtect, disetel untuk komunitas yang tumbuh cepat.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid untuk lonjakan",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Setelah live atau shoutout, RaidProtect menutup pintu masuk dan mengunci kanal sampai lonjakan berlalu, lalu membukanya kembali sendiri.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Kenali mode raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Penutupan DM",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Cegah penipu melecehkan anggota kamu lewat pesan langsung dengan menyamar sebagai kamu.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Lindungi DM",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Anti-spam otomatis",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Menyanksi flood, promosi diri, dan tautan \"free nitro\" tanpa kamu perlu mengangkat jari.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Atur anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparansi moderasi",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Modlog publik dan rekap rutin menunjukkan kepada audiens kamu komunitas yang sehat dan terawat.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Kenali transparansi",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "server Discord terlindungi",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "penipuan lewat gambar diblokir",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam diblokir",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "anggota terlindungi",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium untuk mendampingi pertumbuhan kamu",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Versi gratis sudah melindungi komunitas kamu. Premium melengkapinya agar bisa tumbuh dengan tenang.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Beberapa rekap transparansi sekaligus (satu publik, satu untuk tim)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Peran tepercaya agar anggota setia kamu bisa menangani laporan",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Lihat keuntungannya",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Siap melindungi {highlight} kamu?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "komunitas",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Tambahkan RaidProtect dalam hitungan detik dan fokuslah pada kontenmu, bukan pada moderasi.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Tambahkan ke Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect untuk server game & gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft, atau Discord game yang sedang ramai: RaidProtect memblokir raid, menyaring bot, dan menghentikan spam cheat secara otomatis.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Kenali perlindungannya",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Mereka melindungi komunitas gaming mereka dengan RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Yang mengancam server kamu",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Server game populer adalah target tetap bagi raid dan penipu.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid dan serbuan troll",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Begitu server game mulai besar, gelombang akun sekali pakai datang untuk men-spam dan men-troll secara massal.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bot dan farm akun",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Penjual cheat, jasa boosting, dan akun palsu mendaftar secara massal untuk mencemari komunitas kamu.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Penipuan \"free robux\" & cheat",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam tautan penipuan, jual-beli akun, dan promo palsu menenggelamkan chat server kamu dalam hitungan detik.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Dirancang untuk komunitas besar",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Perlindungan RaidProtect, disetel untuk server game yang tidak pernah tidur.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid & penguncian",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Begitu gelombang akun datang, RaidProtect menutup pintu masuk dan mengunci kanal sampai raid berlalu, jauh melampaui batas 24 jam dari Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Kenali mode raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha saat masuk",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Setiap pemain membuktikan bahwa ia manusia sebelum masuk. Farm bot tertahan di depan pintu.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Aktifkan captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Anti-spam otomatis",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Iklan cheat, jual-beli akun, dan tautan penipuan langsung disanksi, tanpa campur tangan.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Atur anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Laporan dari komunitas",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Pemain kamu melaporkan konten dan akun mencurigakan dengan satu klik: di server besar, komunitas ikut memoderasi bersama kamu.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Kenali laporan",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "server Discord terlindungi",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "penipuan lewat gambar diblokir",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam diblokir",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "anggota terlindungi",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium untuk server game yang tidak pernah tidur",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Versi gratis sudah tahan banting. Premium menambahkan respons tegas untuk gelombang besar.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Mode kick pada anti-raid untuk menyingkirkan gelombang besar troll",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Sanksi HoneyPot tingkat lanjut (kick, timeout, jail) terhadap bot",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Moderasi diam-diam: sanksi tidak lagi menampilkan pesan di chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Lihat keuntungannya",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Siap mengamankan server {highlight} kamu?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Tambahkan RaidProtect dalam hitungan detik dan biarkan pemain kamu fokus pada permainan.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Tambahkan ke Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Selalu selangkah {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verifikasi"
   },
-  "mockup.captcha.opening": {
-    "message": "Activity verifikasi sedang dibuka…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Selamat datang di"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Ikuti bahasa Discord"
+  },
+  "communities.world.add": {
+    "message": "Tambahkan RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Game resmi"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Server game"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Server Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Kreator"
+  },
+  "communities.world.kind.esport": {
+    "message": "Tim e-sport"
+  },
+  "communities.world.kind.community": {
+    "message": "Komunitas pemain"
+  },
+  "communities.world.badge.verified": {
+    "message": "Diverifikasi Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Partner Discord"
+  },
+  "communities.world.more": {
+    "message": "Lihat perlindungannya"
+  },
+  "communities.world.setup.title": {
+    "message": "Coba pemasangannya di sini"
+  },
+  "communities.world.setup.text": {
+    "message": "Ini asisten [`/setup`](/docs/setup) yang asli: klik saja isinya. Asisten ini mencentang perlindungan yang disarankan untuk server kamu dan tidak membuat apa pun sebelum kamu setuju."
+  },
+  "communities.world.setup.cta": {
+    "message": "Pasang di server saya"
+  },
+  "communities.world.premium": {
+    "message": "Lihat Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "wkwk mukanya"
+  },
+  "communities.live.chat.books2": {
+    "message": "kaget dia wkwk"
+  },
+  "communities.live.chat.plant1": {
+    "message": "kok makin gede ya?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "siram dong"
+  },
+  "communities.live.chat.camera1": {
+    "message": "clip woi clip!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "silau banget"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "vibes-nya dapet"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "mau lampunya juga"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "pestaaa"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg pialanya"
+  },
+  "communities.live.prop.books": {
+    "message": "Buku"
+  },
+  "communities.live.prop.plant": {
+    "message": "Tanaman"
+  },
+  "communities.live.prop.camera": {
+    "message": "Kamera"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampu"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Piala"
+  },
+  "communities.live.scene.studio": {
+    "message": "Studio live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "LIVE"
+  },
+  "communities.live.scene.channel": {
+    "message": "anggota-baru"
+  },
+  "communities.live.scene.blocked": {
+    "message": "tidak lolos captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "bergabung ke server"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Pecah Bata"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invasi Alien"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Lari"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Panah, mouse, atau jari untuk bergerak"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Panah untuk gerak, spasi untuk menembak"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Spasi, klik, atau sentuh untuk lompat"
+  },
+  "communities.arcade.label": {
+    "message": "Mesin arcade"
+  },
+  "communities.arcade.choose": {
+    "message": "Pilih game"
+  },
+  "communities.arcade.score": {
+    "message": "{score} poin"
+  },
+  "communities.arcade.record": {
+    "message": "Rekor baru!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekor: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Ganti game"
+  },
+  "communities.arcade.again": {
+    "message": "Main lagi"
+  },
+  "communities.arcade.play": {
+    "message": "Main"
+  },
+  "communities.live.meta.title": {
+    "message": "Bot keamanan Discord untuk streamer & kreator"
+  },
+  "communities.live.meta.description": {
+    "message": "Bot Discord gratis yang melindungi komunitas kamu: captcha, anti-raid, anti-spam, dan Penutupan DM. Untuk streamer Twitch dan kreator YouTube."
+  },
+  "communities.live.hero.title": {
+    "message": "Kamu sedang live. Discord kamu terlindungi."
+  },
+  "communities.live.hero.text": {
+    "message": "Satu video meledak, ratusan orang langsung menyerbu server Discord kamu, termasuk troll dan akun palsu. RaidProtect adalah bot yang menyaring mereka di pintu masuk, gratis."
+  },
+  "communities.live.servers.title": {
+    "message": "Para kreator ini sudah melindungi Discord mereka dengan RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Empat perlindungan untuk Discord kreator kamu"
+  },
+  "communities.live.features.text": {
+    "message": "Kamu yang tampil, RaidProtect yang jaga: tidak perlu lagi live sambil terus melirik moderasi. Dan semuanya gratis."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Penonton masuk, bot tertahan di luar"
+  },
+  "communities.live.features.1.text": {
+    "message": "Begitu tautan Discord kamu tersebar, akun otomatis ikut berdatangan. [Captcha](/docs/features/captcha) meminta mereka menyelesaikan puzzle kecil sebelum kanal kamu terbuka."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troll mentok di depan pintu"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) mengenali gelombang kedatangan, menutup pintu masuk, meng-kick akun yang berlebih, lalu membuka kembali server dengan sendirinya."
+  },
+  "communities.world.feature.dm": {
+    "message": "Penutupan DM"
+  },
+  "communities.live.features.3.title": {
+    "message": "Tidak ada yang bisa mengaku kamu ke para pengikutmu"
+  },
+  "communities.live.features.3.text": {
+    "message": "\"Kamu menang giveaway, klik di sini\": [Penutupan DM](/docs/features/dm-lock) mencegah orang asing di server mengirim pesan pribadi ke para pengikutmu."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Kanal kamu tetap enak dibaca"
+  },
+  "communities.live.features.4.text": {
+    "message": "Ada akun yang membanjiri obrolan? [Anti-spam](/docs/features/anti-spam) memberinya sanksi dan menghapus pesannya, bahkan setelah live selesai."
+  },
+  "communities.live.faq.q1": {
+    "message": "Apakah raid Twitch bisa memicu anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Tidak dengan sendirinya: anti-raid menghitung yang masuk ke server Discord kamu, bukan penonton live kamu. Kalau kamu menampilkan undangan di layar dan banyak orang masuk bersamaan, naikkan dulu [jumlah kedatangan](/docs/features/raid-mode#threshold) yang memicunya."
+  },
+  "communities.live.faq.q2": {
+    "message": "Apakah RaidProtect gratis untuk kreator?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ya. Captcha, anti-raid, anti-spam, dan Penutupan DM gratis, sebesar apa pun komunitas kamu. [Premium](/premium) terutama berguna untuk menyesuaikan tampilan bot dengan gayamu."
+  },
+  "communities.live.faq.q3": {
+    "message": "Apakah RaidProtect juga memoderasi chat live saya?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Tidak, RaidProtect melindungi server Discord kamu. Untuk chat Twitch atau YouTube, tetap pakai alat bawaan platformnya."
+  },
+  "communities.live.faq.q4": {
+    "message": "Bagaimana cara menunjukkan ke komunitas bahwa server dimoderasi?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Aktifkan [Transparansi](/docs/features/transparency): RaidProtect rutin memublikasikan rekap sanksi di kanal pilihanmu."
+  },
+  "communities.live.final.title": {
+    "message": "Siap sebelum live berikutnya"
+  },
+  "communities.live.final.text": {
+    "message": "Pasang dalam dua menit, lalu bagikan undangan kamu dengan tenang."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Bot keamanan Discord untuk server gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Bot Discord gratis yang melindungi server game kamu: anti-raid, captcha, anti-spam, dan laporan. Untuk FiveM, Minecraft, Roblox, atau game buatanmu."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Pemain kamu main. RaidProtect melindungi Discord kamu."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raid, penjual cheat, akun palsu: server Discord gaming menarik masalah sebanyak pemainnya. RaidProtect adalah bot Discord yang menghentikan mereka, gratis."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Mereka sudah melindungi Discord gaming mereka dengan RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Empat perlindungan untuk Discord gaming kamu"
+  },
+  "communities.arcade.features.text": {
+    "message": "Semuanya gratis dan berjalan sendiri selagi pemain kamu asyik main."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Pemain masuk, bot tertahan di luar"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Setiap pendatang menyelesaikan puzzle kecil sebelum melihat kanal kamu. [Captcha](/docs/features/captcha) menghentikan akun otomatis."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Tim lawan menyerbu? Pintu langsung ditutup"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) mengenali gelombang kedatangan, menutup pintu masuk, meng-kick akun yang berlebih, lalu membuka kembali server dengan sendirinya."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Tidak ada lagi iklan cheat"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Pesan beruntun, hadiah palsu, mention berulang: [anti-spam](/docs/features/anti-spam) mengenali flood, memberi sanksi pada akunnya, dan menghapus pesannya."
+  },
+  "communities.world.feature.reports": {
+    "message": "Laporan"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Pemain memberi tahu kamu dalam dua klik"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Masih ada pesan mencurigakan yang lolos? Anggota mana pun bisa [melaporkannya](/docs/features/reports). Moderator kamu menerima peringatan beserta pesannya."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Bot apa yang cocok untuk melindungi Discord server Minecraft atau FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect cocok untuk keduanya: bot ini melindungi Discord kamu, apa pun game-nya. Tidak ada yang perlu dipasang di sisi game, cukup undang bot lalu jalankan [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Apakah RaidProtect gratis untuk server game?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ya. Captcha, anti-raid, anti-spam, dan laporan gratis, sebesar apa pun servernya. [Premium](/premium) terutama berguna untuk menyesuaikan tampilan bot dengan gayamu."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Bisakah RaidProtect memblokir cheater di game saya?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Tidak, RaidProtect bekerja di Discord. Tapi yang mengiklankan cheat di sana tetap dihentikan, lewat anti-spam dan [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Apa yang harus dilakukan kalau voice chat jadi ricuh?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Anggota kamu bisa melaporkan perilaku di voice chat dengan [`/report`](/docs/features/reports#content). Peringatannya masuk ke log kamu, dan tim kamu yang memutuskan."
+  },
+  "communities.arcade.final.title": {
+    "message": "Siap untuk match berikutnya"
+  },
+  "communities.arcade.final.text": {
+    "message": "Pasang dalam dua menit, lalu server kamu terjaga sendiri selagi kamu main."
+  },
+  "communities.live.faq.title": {
+    "message": "Melindungi Discord streamer: pertanyaan kamu"
+  },
+  "communities.live.faq.q5": {
+    "message": "Bagaimana cara streamer melindungi server Discord?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Sebelum menampilkan undangan saat live, aktifkan [captcha](/docs/features/captcha) dan [anti-raid](/docs/features/raid-mode). [Tutup DM](/docs/features/dm-lock) untuk mencegah giveaway palsu, dan minta moderator kamu mengaktifkan autentikasi dua faktor. [Checklist 10 poin](/learn/secure-discord-server) kami merangkum semuanya secara berurutan."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Melindungi Discord gaming: pertanyaan kamu"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Bagaimana cara melindungi server Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Pertama, saring pendatang dengan [captcha](/docs/features/captcha) dan [anti-raid](/docs/features/raid-mode). Lalu, batasi izin \"Administrator\" untuk dua atau tiga orang saja, dan simpan [cadangan](/docs/features/backup) kanal serta peran kamu. [Checklist 10 poin](/learn/secure-discord-server) kami merangkum semuanya secara berurutan."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Server yang paling terlihat adalah yang paling berisiko: misalnya [komunitas gaming](/communities/games) di hari update besar, atau Discord seorang [streamer](/communities/creators) yang undangannya tampil saat live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Masalah tiap server tidak sama: lihat saran kami untuk [server gaming](/communities/games), [Discord kreator](/communities/creators), atau [Discord perusahaan](/business)."
   }
 }

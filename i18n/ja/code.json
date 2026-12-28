@@ -945,322 +945,6 @@
     "message": "Discord に追加",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "クリエイター・配信者向けの RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "ライブ配信、バズったショート動画、紹介の一言。サーバーは一晩で倍になることもあり、レイドやボットも含まれます。RaidProtect はピークを受け止め、望ましくないものをフィルターします。",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "保護機能を見る",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect でコミュニティを守っているクリエイター",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "バズることの裏側",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "視聴者が増えるほど、サーバーには見たくないものも集まってきます。",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "ライブ配信や紹介の後のレイド",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "注目が集まると荒らしも集まります。アカウントの波が押し寄せ、スパムでチャットを妨害します。",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "ボットと使い捨てアカウント",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "セルフボット、再利用されたアカウント、フォロワー水増しの業者が、サーバーが成長し始めたとたんに紛れ込みます。",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "スパムと無秩序な自己宣伝",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "自己宣伝のリンク、「free nitro」詐欺、絵文字のフラッドが、コミュニティの本当の会話を埋もれさせます。",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "ピークを受け止めるために",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "急成長するコミュニティに合わせて調整した、RaidProtect の保護機能です。",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "ピークに強いアンチレイド",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "ライブ配信や紹介の後、RaidProtect はピークが過ぎるまで参加を閉鎖してチャンネルをロックし、その後は自動で再開します。",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "レイドモードを見る",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM の遮断",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "あなたになりすました詐欺師が、DM でメンバーに嫌がらせをするのを防ぎます。",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM を守る",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "自動スパム対策",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "フラッド、自己宣伝、「free nitro」リンクを、あなたが何もしなくても処罰します。",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "スパム対策を設定する",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "モデレーションの透明性",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "公開モデレーションログと定期的なまとめで、健全でしっかり運営されたコミュニティであることを視聴者に示せます。",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "透明性を見る",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "保護された Discord サーバー",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "ブロックした画像詐欺",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "ブロックしたスパム",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "保護されたメンバー",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "成長を支える Premium",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "無料版でもすでにコミュニティを守れます。Premium は、安心して成長するための道具をそろえます。",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "複数の透明性のまとめを並行して運用（公開用とチーム用など）",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "常連メンバーに通報の処理を任せられる信頼ロール",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "特典を見る",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "{highlight}を守る準備はできましたか？",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "コミュニティ",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "数秒で RaidProtect を追加して、モデレーションではなくコンテンツに集中しましょう。",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord に追加",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "ゲームサーバー向けの RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM、Roblox、Minecraft、あるいは人気のゲーム Discord。RaidProtect はレイドをブロックし、ボットをフィルターし、チートのスパムを自動で止めます。",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "保護機能を見る",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect でゲームコミュニティを守っています",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "サーバーを脅かすもの",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "人気のゲームサーバーは、レイドや詐欺師の絶え間ない標的です。",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "レイドと荒らしの襲来",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "ゲームサーバーが大きくなると、使い捨てアカウントの波が押し寄せ、スパムや荒らしを大量に行います。",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "ボットとアカウント農場",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "チートの販売者、ブースティングサービス、偽アカウントが大量に登録し、コミュニティを汚染します。",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "「free robux」詐欺とチート",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "詐欺リンクのスパム、アカウント販売、偽のプロモーションが、数秒でサーバーのチャットを埋め尽くします。",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "大規模なコミュニティのために",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "眠らないゲームサーバーに合わせて調整した、RaidProtect の保護機能です。",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "アンチレイドとロックダウン",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "アカウントの波が押し寄せると、RaidProtect は参加を閉鎖してチャンネルをロックし、Discord の 24 時間という制限をはるかに超えて、レイドが過ぎるまで守ります。",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "レイドモードを見る",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "参加時のキャプチャ",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "プレイヤーは全員、入る前に人間であることを証明します。ボット農場は入口で締め出されます。",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "キャプチャを有効にする",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "自動スパム対策",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "チートの宣伝、アカウント販売、詐欺リンクを、介入なしで即座に処罰します。",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "スパム対策を設定する",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "コミュニティからの通報",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "プレイヤーが不審なコンテンツやアカウントをワンクリックで報告します。大きなサーバーでは、コミュニティがモデレーションを手伝います。",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "通報を見る",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "保護された Discord サーバー",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "ブロックした画像詐欺",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "ブロックしたスパム",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "保護されたメンバー",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "眠らないゲームサーバーのための Premium",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "無料版でもすでに十分に耐えられます。Premium では、大きな波に対する強力な対応を追加します。",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "荒らしの大きな波を一掃する、アンチレイドのキックモード",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "ボットに対する、ハニーポットの高度な処罰（キック、タイムアウト、Jail）",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "目立たないモデレーション：処罰でチャットにメッセージを表示しません",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "特典を見る",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "{highlight}サーバーを守る準備はできましたか？",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "ゲーミング",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "数秒で RaidProtect を追加して、プレイヤーがゲームに集中できるようにしましょう。",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord に追加",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "{highlight}を保ち続ける",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "認証する"
   },
-  "mockup.captcha.opening": {
-    "message": "認証アクティビティを開いています…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "ようこそ"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Discordの言語に従う"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect を追加"
+  },
+  "communities.world.kind.game": {
+    "message": "公式ゲーム"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "ゲームサーバー"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft サーバー"
+  },
+  "communities.world.kind.creator": {
+    "message": "クリエイター"
+  },
+  "communities.world.kind.esport": {
+    "message": "eスポーツチーム"
+  },
+  "communities.world.kind.community": {
+    "message": "プレイヤーコミュニティ"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord 認証済み"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord パートナー"
+  },
+  "communities.world.more": {
+    "message": "保護機能を見る"
+  },
+  "communities.world.setup.title": {
+    "message": "ここで導入を試せます"
+  },
+  "communities.world.setup.text": {
+    "message": "これは本物の [`/setup`](/docs/setup) アシスタントです。実際にクリックしてみてください。サーバーにおすすめの保護機能を選んでくれますが、あなたが同意するまで何も作成しません。"
+  },
+  "communities.world.setup.cta": {
+    "message": "自分のサーバーで設定する"
+  },
+  "communities.world.premium": {
+    "message": "Premium を見る"
+  },
+  "communities.live.chat.books1": {
+    "message": "顔wwwww"
+  },
+  "communities.live.chat.books2": {
+    "message": "今ビクッてなったw"
+  },
+  "communities.live.chat.plant1": {
+    "message": "なんか育ってない？"
+  },
+  "communities.live.chat.plant2": {
+    "message": "水あげてw"
+  },
+  "communities.live.chat.camera1": {
+    "message": "クリップはよ！！"
+  },
+  "communities.live.chat.camera2": {
+    "message": "目がぁぁ"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "雰囲気いいな"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "そのライト欲しい"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "うおおおお🎉"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "トロフィーおめ！"
+  },
+  "communities.live.prop.books": {
+    "message": "本"
+  },
+  "communities.live.prop.plant": {
+    "message": "観葉植物"
+  },
+  "communities.live.prop.camera": {
+    "message": "カメラ"
+  },
+  "communities.live.prop.lamp": {
+    "message": "ライト"
+  },
+  "communities.live.prop.plaque": {
+    "message": "トロフィー"
+  },
+  "communities.live.scene.studio": {
+    "message": "配信スタジオ"
+  },
+  "communities.live.scene.onAir": {
+    "message": "配信中"
+  },
+  "communities.live.scene.channel": {
+    "message": "参加のお知らせ"
+  },
+  "communities.live.scene.blocked": {
+    "message": "さんは認証に失敗しました"
+  },
+  "communities.live.scene.joined": {
+    "message": "さんがサーバーに参加しました"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "ブロック崩し"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "インベーダー"
+  },
+  "communities.arcade.game.runner": {
+    "message": "ランゲーム"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "矢印キー、マウス、指で移動"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "矢印キーで移動、スペースで発射"
+  },
+  "communities.arcade.help.runner": {
+    "message": "スペース、クリック、タップでジャンプ"
+  },
+  "communities.arcade.label": {
+    "message": "アーケード筐体"
+  },
+  "communities.arcade.choose": {
+    "message": "ゲームを選択"
+  },
+  "communities.arcade.score": {
+    "message": "{score} 点"
+  },
+  "communities.arcade.record": {
+    "message": "新記録！"
+  },
+  "communities.arcade.best": {
+    "message": "ベスト：{score}"
+  },
+  "communities.arcade.other": {
+    "message": "ゲームを変える"
+  },
+  "communities.arcade.again": {
+    "message": "もう一度"
+  },
+  "communities.arcade.play": {
+    "message": "プレイ"
+  },
+  "communities.live.meta.title": {
+    "message": "配信者・クリエイター向け Discord 保護"
+  },
+  "communities.live.meta.description": {
+    "message": "コミュニティを守る無料の Discord ボット。キャプチャ、荒らし・スパム対策、DM の遮断で、Twitch や YouTube の配信者を支えます。"
+  },
+  "communities.live.hero.title": {
+    "message": "あなたは配信中。あなたの Discord は守られています。"
+  },
+  "communities.live.hero.text": {
+    "message": "動画がバズると、何百人もの人が一気に Discord サーバーへ押し寄せます。荒らしや偽アカウントも一緒です。RaidProtect は、入口でそれを見分ける無料のボットです。"
+  },
+  "communities.live.servers.title": {
+    "message": "すでに RaidProtect で Discord を守っているクリエイター"
+  },
+  "communities.live.features.title": {
+    "message": "クリエイターの Discord を守る 4 つの機能"
+  },
+  "communities.live.features.text": {
+    "message": "盛り上げるのはあなた、見張るのは RaidProtect。配信しながらモデレーションを気にする必要はもうありません。しかも無料です。"
+  },
+  "communities.world.feature.captcha": {
+    "message": "キャプチャ"
+  },
+  "communities.live.features.1.title": {
+    "message": "視聴者は中へ、ボットは外へ"
+  },
+  "communities.live.features.1.text": {
+    "message": "Discord の招待リンクが広まると、自動アカウントもついてきます。[キャプチャ](/docs/features/captcha)は、チャンネルを開放する前に簡単なパズルを出します。"
+  },
+  "communities.world.feature.raid": {
+    "message": "アンチレイド"
+  },
+  "communities.live.features.2.title": {
+    "message": "荒らしは門前払い"
+  },
+  "communities.live.features.2.text": {
+    "message": "[アンチレイド](/docs/features/raid-mode)は、アカウントの大量参加を検知して入口を閉じ、押し寄せたアカウントをキックします。その後、サーバーは自動で再開します。"
+  },
+  "communities.world.feature.dm": {
+    "message": "DM の遮断"
+  },
+  "communities.live.features.3.title": {
+    "message": "あなたのふりをした DM を届かせない"
+  },
+  "communities.live.features.3.text": {
+    "message": "「プレゼントに当選しました。ここをクリック」。[DM の遮断](/docs/features/dm-lock)は、サーバー内の見知らぬ人がフォロワーに DM を送れないようにします。"
+  },
+  "communities.world.feature.spam": {
+    "message": "スパム対策"
+  },
+  "communities.live.features.4.title": {
+    "message": "チャンネルはいつも読みやすく"
+  },
+  "communities.live.features.4.text": {
+    "message": "チャットを埋め尽くすアカウントがいたら、[スパム対策](/docs/features/anti-spam)が処罰し、メッセージを削除します。配信が終わった後も同じです。"
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch のレイドでアンチレイドが作動することはありますか？"
+  },
+  "communities.live.faq.a1": {
+    "message": "Twitch のレイドだけでは作動しません。アンチレイドが数えるのは Discord サーバーへの参加者で、配信の視聴者ではないからです。配信画面に招待リンクを出して多くの人が同時に参加しそうなときは、事前に作動の基準となる[参加者数のしきい値](/docs/features/raid-mode#threshold)を上げておきましょう。"
+  },
+  "communities.live.faq.q2": {
+    "message": "クリエイターは RaidProtect を無料で使えますか？"
+  },
+  "communities.live.faq.a2": {
+    "message": "はい。キャプチャ、アンチレイド、スパム対策、DM の遮断は、コミュニティの規模にかかわらず無料です。[Premium](/premium) は主に、ボットを自分のブランドに合わせるためのものです。"
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect は配信のチャットもモデレーションしますか？"
+  },
+  "communities.live.faq.a3": {
+    "message": "いいえ、守るのは Discord サーバーです。Twitch や YouTube のチャットには、各プラットフォームのツールを使ってください。"
+  },
+  "communities.live.faq.q4": {
+    "message": "サーバーがきちんと管理されていることを、コミュニティにどう伝えればいいですか？"
+  },
+  "communities.live.faq.a4": {
+    "message": "[透明性](/docs/features/transparency)を有効にしてください。RaidProtect が、選んだチャンネルに処罰のまとめを定期的に投稿します。"
+  },
+  "communities.live.final.title": {
+    "message": "次の配信までに準備完了"
+  },
+  "communities.live.final.text": {
+    "message": "導入は 2 分。あとは安心して招待リンクを共有できます。"
+  },
+  "communities.arcade.meta.title": {
+    "message": "ゲーミングサーバー向け Discord 保護"
+  },
+  "communities.arcade.meta.description": {
+    "message": "ゲームサーバーを守る無料の Discord ボット。荒らし対策、キャプチャ、スパム対策、通報を搭載。FiveM、Minecraft、Roblox に。"
+  },
+  "communities.arcade.hero.title": {
+    "message": "プレイヤーはゲームに集中。あなたの Discord は RaidProtect が守る。"
+  },
+  "communities.arcade.hero.text": {
+    "message": "レイド、チート販売者、偽アカウント。ゲーミング Discord サーバーには、プレイヤーと同じくらいトラブルも集まります。RaidProtect は、それを食い止める無料の Discord ボットです。"
+  },
+  "communities.arcade.servers.title": {
+    "message": "すでに RaidProtect でゲーミング Discord を守っているサーバー"
+  },
+  "communities.arcade.features.title": {
+    "message": "ゲーミング Discord を守る 4 つの機能"
+  },
+  "communities.arcade.features.text": {
+    "message": "すべて無料。みんながプレイしている間も、自動で動き続けます。"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "プレイヤーは中へ、ボットは外へ"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "新しく参加した人は、チャンネルを見る前に簡単なパズルを解きます。[キャプチャ](/docs/features/captcha)が自動アカウントを止めます。"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "敵チームが襲来？入口を閉じます"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[アンチレイド](/docs/features/raid-mode)は、アカウントの大量参加を検知して入口を閉じ、押し寄せたアカウントをキックします。その後、サーバーは自動で再開します。"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "チートの宣伝とはもうお別れ"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "メッセージの連投、偽のプレゼント、繰り返しのメンション。[スパム対策](/docs/features/anti-spam)がフラッドを見抜き、アカウントを処罰してメッセージを削除します。"
+  },
+  "communities.world.feature.reports": {
+    "message": "通報"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "プレイヤーが 2 クリックで知らせてくれる"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "怪しいメッセージがすり抜けても、メンバーなら誰でも[通報](/docs/features/reports)できます。モデレーターには、そのメッセージ付きで通知が届きます。"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft や FiveM サーバーの Discord を守るには、どのボットがいい？"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect はどちらにも使えます。どのゲームでも、あなたの Discord を守ります。ゲーム側には何もインストールする必要がなく、ボットを招待して [`/setup`](/docs/setup) を実行するだけです。"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "ゲームサーバーは RaidProtect を無料で使えますか？"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "はい。キャプチャ、アンチレイド、スパム対策、通報は、サーバーの規模にかかわらず無料です。[Premium](/premium) は主に、ボットを自分のブランドに合わせるためのものです。"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "ゲーム内のチーターをブロックできますか？"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "いいえ、RaidProtect が動くのは Discord 上です。ただし、Discord でチートを宣伝する人は、スパム対策と [Automod](/docs/features/automod) で止められます。"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "ボイスチャットでトラブルが起きたら？"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "メンバーは [`/report`](/docs/features/reports#content) でボイスチャットでの行為を通報できます。通知はログに届き、対応はあなたのチームが決めます。"
+  },
+  "communities.arcade.final.title": {
+    "message": "次の試合の準備完了"
+  },
+  "communities.arcade.final.text": {
+    "message": "導入は 2 分。あなたがプレイしている間も、サーバーはしっかり守られます。"
+  },
+  "communities.live.faq.title": {
+    "message": "配信者の Discord を守る：よくある質問"
+  },
+  "communities.live.faq.q5": {
+    "message": "配信者が自分の Discord サーバーを守るには？"
+  },
+  "communities.live.faq.a5": {
+    "message": "配信で招待リンクを見せる前に、[キャプチャ](/docs/features/captcha)と[アンチレイド](/docs/features/raid-mode)を有効にしましょう。偽のプレゼント企画を防ぐために [DM を遮断](/docs/features/dm-lock)し、モデレーターには二段階認証を設定してもらってください。[10 項目チェックリスト](/learn/secure-discord-server)で、すべてを順番に確認できます。"
+  },
+  "communities.arcade.faq.title": {
+    "message": "ゲーミング Discord を守る：よくある質問"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "ゲーミング Discord サーバーを守るには？"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "まず[キャプチャ](/docs/features/captcha)と[アンチレイド](/docs/features/raid-mode)で、参加者をふるいにかけましょう。次に、管理者権限は 2、3 人だけに絞り、チャンネルとロールの[バックアップ](/docs/features/backup)を取っておきます。[10 項目チェックリスト](/learn/secure-discord-server)で、すべてを順番に確認できます。"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "特に狙われやすいのは、目立つサーバーです。大型アップデート当日の[ゲーミングコミュニティ](/communities/games)や、招待リンクが配信に映った[配信者](/communities/creators)の Discord がその例です。"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "サーバーによって、集まるトラブルは異なります。[ゲーミングサーバー](/communities/games)、[クリエイターの Discord](/communities/creators)、[企業の Discord](/business) 向けのアドバイスもご覧ください。"
   }
 }

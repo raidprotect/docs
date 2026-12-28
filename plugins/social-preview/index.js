@@ -116,49 +116,6 @@ const MARKETING = [
 
 // Pages commerciales : titre + points mis en avant (au lieu du simple titre).
 const HIGHLIGHTS = {
-  'premium.html': {
-    pill: 'Premium',
-    title: {
-      fr: 'Poussez RaidProtect plus loin',
-      en: 'Push RaidProtect further',
-      de: 'Holen Sie mehr aus RaidProtect',
-      es: 'Lleva RaidProtect más lejos',
-      pt: 'Leve o RaidProtect além',
-      it: 'Porta RaidProtect più in là',
-      tr: 'RaidProtect\'i bir adım öteye taşıyın',
-      id: 'Bawa RaidProtect lebih jauh',
-      cs: 'Posuňte RaidProtect dál',
-      da: 'Tag RaidProtect videre',
-      hr: 'Izvucite više iz RaidProtecta',
-      lt: 'Išnaudokite RaidProtect daugiau',
-      hu: 'Hozd ki a többet a RaidProtectből',
-      nl: 'Haal meer uit RaidProtect',
-      no: 'Ta RaidProtect videre',
-      pl: 'Wyciśnij więcej z RaidProtect',
-      fi: 'Vie RaidProtect pidemmälle',
-      sv: 'Ta RaidProtect längre',
-    },
-    points: {
-      fr: ['Sanctions à votre vocabulaire', 'Anti-raid en mode expulsion', 'Limites étendues sur vos modules', 'Accès anticipé aux nouveautés'],
-      en: ['Sanctions in your own words', 'Kick-mode anti-raid', 'Higher limits on your modules', 'Early access to new features'],
-      de: ['Sanktionen in Ihren Worten', 'Anti-Raid im Kick-Modus', 'Höhere Limits für Ihre Module', 'Früher Zugang zu Neuheiten'],
-      es: ['Sanciones a tu medida', 'Anti-raid en modo expulsión', 'Límites ampliados en tus módulos', 'Acceso anticipado a novedades'],
-      pt: ['Sanções no seu vocabulário', 'Anti-raid em modo expulsão', 'Limites ampliados nos seus módulos', 'Acesso antecipado às novidades'],
-      it: ['Sanzioni con il tuo lessico', 'Anti-raid in modalità espulsione', 'Limiti estesi sui tuoi moduli', 'Accesso anticipato alle novità'],
-      tr: ['Sizin diliniz ile yaptırımlar', 'Atma modlu anti-raid', 'Modüllerinizde genişletilmiş limitler', 'Yeniliklere erken erişim'],
-      id: ['Sanksi dengan kata-katamu sendiri', 'Anti-raid mode kick', 'Batas lebih tinggi untuk modulmu', 'Akses awal ke fitur baru'],
-      cs: ['Sankce vašimi slovy', 'Anti-raid v režimu vyhazování', 'Vyšší limity vašich modulů', 'Přednostní přístup k novinkám'],
-      da: ['Sanktioner med dine egne ord', 'Anti-raid med kick', 'Højere grænser for dine moduler', 'Tidlig adgang til nyheder'],
-      hr: ['Sankcije vašim riječima', 'Anti-raid s izbacivanjem', 'Veća ograničenja za vaše module', 'Rani pristup novostima'],
-      lt: ['Sankcijos jūsų žodžiais', 'Anti-raid su išmetimu', 'Didesni modulių limitai', 'Ankstyva prieiga prie naujovių'],
-      hu: ['Szankciók a saját szavaiddal', 'Anti-raid kirúgás módban', 'Magasabb korlátok a moduljaidon', 'Korai hozzáférés az újdonságokhoz'],
-      nl: ['Sancties in je eigen woorden', 'Anti-raid met kick', 'Hogere limieten voor je modules', 'Vroege toegang tot nieuwe functies'],
-      no: ['Sanksjoner med dine egne ord', 'Anti-raid med kick', 'Høyere grenser for modulene dine', 'Tidlig tilgang til nyheter'],
-      pl: ['Sankcje Twoimi słowami', 'Anti-raid w trybie wyrzucania', 'Wyższe limity modułów', 'Wcześniejszy dostęp do nowości'],
-      fi: ['Rangaistukset omin sanoin', 'Anti-raid potkutilassa', 'Korkeammat rajat moduuleihisi', 'Uutuudet ensimmäisten joukossa'],
-      sv: ['Sanktioner med dina egna ord', 'Anti-raid med kick', 'Högre gränser för dina moduler', 'Tidig tillgång till nyheter'],
-    },
-  },
   'business.html': {
     pill: 'Business',
     title: {
@@ -204,21 +161,34 @@ const HIGHLIGHTS = {
   },
 };
 
+// Images dessinées par langue pour /premium et /recap (cards/render.js), et le logo de la carte Premium.
+const CARDS_DIR = path.join(__dirname, 'cards');
+
+function copyCards(outDir, locale) {
+  const ogDir = path.join(outDir, 'img', 'og');
+  fs.mkdirSync(ogDir, {recursive: true});
+  for (const card of ['premium', 'recap']) fs.copyFileSync(path.join(CARDS_DIR, card, `${locale}.webp`), path.join(ogDir, `${card}.webp`));
+  fs.copyFileSync(path.join(CARDS_DIR, 'logo.webp'), path.join(ogDir, 'premium-logo.webp'));
+}
+
+function injectImage(file, url, alt) {
+  const tags =
+    `<meta property="og:image" content="${url}"/>` +
+    `<meta property="og:image:width" content="1200"/>` +
+    `<meta property="og:image:height" content="630"/>` +
+    `<meta property="og:image:alt" content="${alt.replace(/"/g, '&quot;')}"/>` +
+    `<meta name="twitter:image" content="${url}"/>` +
+    `<meta name="twitter:card" content="summary_large_image"/>`;
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('</head>', `${tags}</head>`));
+}
+
 function injectFallbackImage(outDir, defaultUrl) {
   let fallback = 0;
   for (const file of walk(outDir)) {
     const rel = path.relative(outDir, file).split(path.sep).join('/');
     if (LOCALES.includes(rel.split('/')[0])) continue;
-    const html = fs.readFileSync(file, 'utf8');
-    if (/<meta[^>]+property="og:image"/i.test(html)) continue;
-    const tags =
-      `<meta property="og:image" content="${defaultUrl}"/>` +
-      `<meta property="og:image:width" content="1200"/>` +
-      `<meta property="og:image:height" content="630"/>` +
-      `<meta property="og:image:alt" content="RaidProtect"/>` +
-      `<meta name="twitter:image" content="${defaultUrl}"/>` +
-      `<meta name="twitter:card" content="summary_large_image"/>`;
-    fs.writeFileSync(file, html.replace('</head>', `${tags}</head>`));
+    if (/<meta[^>]+property="og:image"/i.test(fs.readFileSync(file, 'utf8'))) continue;
+    injectImage(file, defaultUrl, 'RaidProtect');
     fallback++;
   }
   return fallback;
@@ -270,6 +240,9 @@ module.exports = function socialPreviewPlugin(context) {
       if (UNSUPPORTED_GLYPH_LOCALES.includes(currentLocale)) {
         // Sans carte propre à la langue, on reprend la carte générique de la locale par défaut.
         const siteUrl = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '');
+        copyCards(outDir, currentLocale);
+        const premium = path.join(outDir, 'premium.html');
+        injectImage(premium, `${siteUrl}${localePrefix}/img/og/premium.webp`, extractTitle(fs.readFileSync(premium, 'utf8')));
         const fallback = injectFallbackImage(outDir, `${siteUrl}/img/og/default.png`);
         const embeds = injectComponentEmbeds({
           siteDir: context.siteDir,
@@ -306,7 +279,7 @@ module.exports = function socialPreviewPlugin(context) {
         logoUri = null;
       }
 
-      // Coche rouge pour les points mis en avant (premium/business).
+      // Coche rouge pour les points mis en avant (business).
       const checkSvg =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#d35f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
       const checkUri = `data:image/png;base64,${Buffer.from(
@@ -344,6 +317,7 @@ module.exports = function socialPreviewPlugin(context) {
       const ogDir = path.join(outDir, 'img', 'og');
       fs.mkdirSync(ogDir, {recursive: true});
       fs.mkdirSync(cacheDir, {recursive: true});
+      copyCards(outDir, currentLocale);
       const base = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '') + localePrefix;
       let count = 0;
       const missing = new Map();
@@ -376,6 +350,7 @@ module.exports = function socialPreviewPlugin(context) {
         }
 
         // Pages commerciales : titre + points mis en avant.
+        const premium = p.rel === 'premium.html';
         const hl = p.kind === 'marketing' ? HIGHLIGHTS[p.rel] : null;
         const hlTitle = hl ? hl.title[currentLocale] || hl.title[defaultLocale] : null;
         const hlPoints = hl ? hl.points[currentLocale] || hl.points[defaultLocale] : null;
@@ -390,7 +365,7 @@ module.exports = function socialPreviewPlugin(context) {
           .digest('hex');
         const cachePath = path.join(cacheDir, `${key}.png`);
 
-        if (!fs.existsSync(cachePath) && !missing.has(cachePath)) {
+        if (!premium && !fs.existsSync(cachePath) && !missing.has(cachePath)) {
           const icon = iconFile ? iconDataUri(iconFile) : null;
           missing.set(
             cachePath,
@@ -475,8 +450,8 @@ module.exports = function socialPreviewPlugin(context) {
           );
         }
 
-        const name = (p.rel === 'index.html' ? 'home' : p.rel.replace(/\.html$/, '').replace(/\//g, '-')) + '.png';
-        copies.push([cachePath, path.join(ogDir, name)]);
+        const name = (p.rel === 'index.html' ? 'home' : p.rel.replace(/\.html$/, '').replace(/\//g, '-')) + (premium ? '.webp' : '.png');
+        if (!premium) copies.push([cachePath, path.join(ogDir, name)]);
 
         const url = `${base}/img/og/${name}`;
         const alt = title.replace(/"/g, '&quot;');

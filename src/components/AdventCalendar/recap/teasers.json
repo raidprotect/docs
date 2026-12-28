@@ -1,6 +1,7 @@
 {
   "fr": {
     "title": "Le calendrier de l'Avent en 30 secondes",
+    "dashboardCta": "Voir le dashboard",
     "cta": "Voir le récap",
     "later": "Plus tard",
     "embedText": "24 jours de nouveautés, avec les écrans du bot.",
@@ -13,6 +14,7 @@
   },
   "en": {
     "title": "The Advent calendar in 30 seconds",
+    "dashboardCta": "See the dashboard",
     "cta": "See the recap",
     "later": "Later",
     "embedText": "24 days of new features, with the bot's real screens.",
@@ -25,6 +27,7 @@
   },
   "de": {
     "title": "Der Adventskalender in 30 Sekunden",
+    "dashboardCta": "Dashboard ansehen",
     "cta": "Rückblick ansehen",
     "later": "Später",
     "embedText": "24 Tage voller Neuerungen, mit Bildschirmen des Bots.",
@@ -37,6 +40,7 @@
   },
   "es": {
     "title": "El calendario de Adviento en 30 segundos",
+    "dashboardCta": "Ver el dashboard",
     "cta": "Ver el resumen",
     "later": "Más tarde",
     "embedText": "24 días de novedades, con las pantallas del bot.",
@@ -49,6 +53,7 @@
   },
   "pt": {
     "title": "O calendário do Advento em 30 segundos",
+    "dashboardCta": "Ver o dashboard",
     "cta": "Ver o resumo",
     "later": "Mais tarde",
     "embedText": "24 dias de novidades, com as telas do bot.",
@@ -61,6 +66,7 @@
   },
   "it": {
     "title": "Il calendario dell'Avvento in 30 secondi",
+    "dashboardCta": "Vedi la dashboard",
     "cta": "Vedi il riepilogo",
     "later": "Più tardi",
     "embedText": "24 giorni di novità, con le schermate del bot.",
@@ -73,6 +79,7 @@
   },
   "tr": {
     "title": "30 saniyede Advent Takvimi",
+    "dashboardCta": "Dashboard’u gör",
     "cta": "Özeti gör",
     "later": "Sonra",
     "embedText": "24 günlük yenilik, botun ekranlarıyla.",
@@ -85,6 +92,7 @@
   },
   "vi": {
     "title": "Lịch Mùa Vọng trong 30 giây",
+    "dashboardCta": "Xem dashboard",
     "cta": "Xem tổng kết",
     "later": "Để sau",
     "embedText": "24 ngày tính năng mới, kèm màn hình của bot.",
@@ -97,6 +105,7 @@
   },
   "ja": {
     "title": "30 秒で見るアドベントカレンダー",
+    "dashboardCta": "ダッシュボードを見る",
     "cta": "まとめを見る",
     "later": "あとで",
     "embedText": "24 日分の新機能を、ボットの画面つきで。",
@@ -109,6 +118,7 @@
   },
   "zh-CN": {
     "title": "30 秒看完圣诞倒数日历",
+    "dashboardCta": "查看控制面板",
     "cta": "查看回顾",
     "later": "稍后",
     "embedText": "24 天的新功能，附机器人的实际界面。",
@@ -121,6 +131,7 @@
   },
   "zh-TW": {
     "title": "30 秒看完聖誕倒數月曆",
+    "dashboardCta": "查看控制面板",
     "cta": "查看回顧",
     "later": "稍後",
     "embedText": "24 天的新功能，附機器人的實際畫面。",
@@ -133,6 +144,7 @@
   },
   "bg": {
     "title": "Адвент календарът за 30 секунди",
+    "dashboardCta": "Виж дашборда",
     "cta": "Виж обобщението",
     "later": "По-късно",
     "embedText": "24 дни новости, с екраните на бота.",
@@ -145,6 +157,7 @@
   },
   "cs": {
     "title": "Adventní kalendář za 30 sekund",
+    "dashboardCta": "Zobrazit dashboard",
     "cta": "Zobrazit shrnutí",
     "later": "Později",
     "embedText": "24 dní novinek s obrazovkami bota.",
@@ -157,6 +170,7 @@
   },
   "da": {
     "title": "Julekalenderen på 30 sekunder",
+    "dashboardCta": "Se dashboardet",
     "cta": "Se oversigten",
     "later": "Senere",
     "embedText": "24 dage med nyheder, med skærmbilleder fra botten.",
@@ -169,6 +183,7 @@
   },
   "el": {
     "title": "Το ημερολόγιο του Advent σε 30 δευτερόλεπτα",
+    "dashboardCta": "Δείτε το dashboard",
     "cta": "Δείτε την ανασκόπηση",
     "later": "Αργότερα",
     "embedText": "24 ημέρες καινοτομιών, με τις οθόνες του bot.",
@@ -181,6 +196,7 @@
   },
   "fi": {
     "title": "Adventtikalenteri 30 sekunnissa",
+    "dashboardCta": "Katso hallintapaneeli",
     "cta": "Katso yhteenveto",
     "later": "Myöhemmin",
     "embedText": "24 päivää uutuuksia, botin näkymien kera.",
@@ -193,6 +209,7 @@
   },
   "hi": {
     "title": "एडवेंट कैलेंडर 30 सेकंड में",
+    "dashboardCta": "डैशबोर्ड देखें",
     "cta": "रीकैप देखें",
     "later": "बाद में",
     "embedText": "24 दिनों के नए फ़ीचर, बॉट की स्क्रीन के साथ।",
@@ -205,6 +222,7 @@
   },
   "hr": {
     "title": "Adventski kalendar u 30 sekundi",
+    "dashboardCta": "Pogledaj dashboard",
     "cta": "Pogledaj sažetak",
     "later": "Kasnije",
     "embedText": "24 dana novosti, sa zaslonima bota.",
@@ -217,6 +235,7 @@
   },
   "hu": {
     "title": "Az adventi naptár 30 másodpercben",
+    "dashboardCta": "Dashboard megtekintése",
     "cta": "Összefoglaló megtekintése",
     "later": "Később",
     "embedText": "24 nap újdonságai, a bot képernyőivel.",
@@ -229,6 +248,7 @@
   },
   "id": {
     "title": "Kalender Advent dalam 30 detik",
+    "dashboardCta": "Lihat dashboard",
     "cta": "Lihat rangkuman",
     "later": "Nanti saja",
     "embedText": "24 hari fitur baru, lengkap dengan layar bot.",
@@ -241,6 +261,7 @@
   },
   "ko": {
     "title": "30초 만에 보는 어드벤트 캘린더",
+    "dashboardCta": "대시보드 보기",
     "cta": "요약 보기",
     "later": "나중에",
     "embedText": "24일간의 새 기능을 봇 화면과 함께 만나 보세요.",
@@ -253,6 +274,7 @@
   },
   "lt": {
     "title": "Advento kalendorius per 30 sekundžių",
+    "dashboardCta": "Žiūrėti valdymo skydelį",
     "cta": "Žiūrėti apžvalgą",
     "later": "Vėliau",
     "embedText": "24 dienos naujovių su boto ekranais.",
@@ -265,6 +287,7 @@
   },
   "nl": {
     "title": "De adventskalender in 30 seconden",
+    "dashboardCta": "Bekijk het dashboard",
     "cta": "Bekijk het overzicht",
     "later": "Later",
     "embedText": "24 dagen vol nieuwigheden, met schermen van de bot.",
@@ -277,6 +300,7 @@
   },
   "no": {
     "title": "Julekalenderen på 30 sekunder",
+    "dashboardCta": "Se dashbordet",
     "cta": "Se oppsummeringen",
     "later": "Senere",
     "embedText": "24 dager med nyheter, med skjermbilder fra boten.",
@@ -289,6 +313,7 @@
   },
   "pl": {
     "title": "Kalendarz adwentowy w 30 sekund",
+    "dashboardCta": "Zobacz dashboard",
     "cta": "Zobacz podsumowanie",
     "later": "Później",
     "embedText": "24 dni nowości, z ekranami bota.",
@@ -301,6 +326,7 @@
   },
   "ro": {
     "title": "Calendarul Adventului în 30 de secunde",
+    "dashboardCta": "Vezi dashboardul",
     "cta": "Vezi rezumatul",
     "later": "Mai târziu",
     "embedText": "24 de zile de noutăți, cu ecranele botului.",
@@ -313,6 +339,7 @@
   },
   "ru": {
     "title": "Адвент-календарь за 30 секунд",
+    "dashboardCta": "Смотреть дашборд",
     "cta": "Смотреть итоги",
     "later": "Позже",
     "embedText": "24 дня новинок с экранами бота.",
@@ -325,6 +352,7 @@
   },
   "sv": {
     "title": "Adventskalendern på 30 sekunder",
+    "dashboardCta": "Se dashboarden",
     "cta": "Se sammanfattningen",
     "later": "Senare",
     "embedText": "24 dagar med nyheter, med skärmar från boten.",
@@ -337,6 +365,7 @@
   },
   "th": {
     "title": "ปฏิทินเทศกาลอดเวนต์ใน 30 วินาที",
+    "dashboardCta": "ดูแดชบอร์ด",
     "cta": "ดูสรุป",
     "later": "ไว้ทีหลัง",
     "embedText": "24 วันของฟีเจอร์ใหม่ พร้อมหน้าจอของบอท",
@@ -349,6 +378,7 @@
   },
   "uk": {
     "title": "Адвент-календар за 30 секунд",
+    "dashboardCta": "Дивитися дашборд",
     "cta": "Дивитися підсумки",
     "later": "Пізніше",
     "embedText": "24 дні новинок з екранами бота.",

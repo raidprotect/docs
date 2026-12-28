@@ -945,322 +945,6 @@
     "message": "Discord에 추가하기",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "크리에이터와 스트리머를 위한 RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "라이브 한 번, 화제의 쇼츠 하나, 언급 한 번이면 서버가 하룻밤에 두 배로 커질 수 있어요. 레이드와 봇도 함께요. RaidProtect는 급증한 인원을 받아내고 원치 않는 계정을 걸러내요.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "보호 기능 알아보기",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect로 커뮤니티를 지키는 크리에이터들",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "화제성의 이면",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "시청자가 늘어날수록 서버에는 원치 않는 것들도 더 많이 몰려와요.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "라이브나 언급 뒤에 오는 레이드",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "관심이 몰리면 트롤도 함께 와요. 계정이 떼로 들어와 채팅을 도배하고 방해해요.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "봇과 일회용 계정",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "셀프봇, 재활용된 계정, 구독자 농장은 서버가 커지기 시작하면 바로 서버를 어지럽혀요.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "스팸과 무분별한 자기 홍보",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "자기 홍보 링크, “free nitro” 사기, 이모지 도배가 커뮤니티의 진짜 대화를 뒤덮어요.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "급증하는 인원을 견디도록 설계했어요",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "빠르게 성장하는 커뮤니티에 맞춰 조정한 RaidProtect의 보호 기능이에요.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "급증하는 인원을 위한 레이드 방어",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "라이브나 언급 뒤에는 RaidProtect가 입장을 막고 채널을 잠가 급증이 지나갈 때까지 기다린 다음, 알아서 다시 열어요.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "레이드 모드 알아보기",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM 차단",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "사기꾼이 크리에이터를 사칭해서 멤버에게 DM으로 접근하지 못하게 막으세요.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM 보호하기",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "자동 스팸 방지",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "도배, 자기 홍보, “free nitro” 링크를 직접 손대지 않아도 알아서 제재해요.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "스팸 방지 설정하기",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "투명한 관리",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "공개 모드로그와 정기 요약으로 시청자에게 건강하고 잘 관리되는 커뮤니티를 보여줄 수 있어요.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "투명성 알아보기",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "보호 중인 Discord 서버",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "차단된 이미지 사기",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "차단된 스팸",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "보호 중인 멤버",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "성장을 뒷받침하는 프리미엄",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "무료 버전도 이미 커뮤니티를 보호해요. 프리미엄은 걱정 없이 성장하도록 더 든든한 도구를 쥐여줘요.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "투명성 요약을 여러 개 동시에 운영 (공개용 하나, 운영진용 하나)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "신뢰 역할로 단골 멤버에게 신고 처리를 맡길 수 있어요",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "혜택 알아보기",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "{highlight}를 지킬 준비가 됐나요?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "커뮤니티",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "몇 초면 RaidProtect를 추가할 수 있어요. 관리는 맡기고 콘텐츠에 집중하세요.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord에 추가하기",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "게임 및 게이밍 서버를 위한 RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft, 혹은 인기 있는 게임 Discord: RaidProtect는 레이드를 막고, 봇을 걸러내고, 치트 스팸을 자동으로 멈춰요.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "보호 기능 알아보기",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect로 게이밍 커뮤니티를 지키는 서버들",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "서버를 위협하는 것들",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "인기 있는 게임 서버는 레이드와 사기꾼의 끊임없는 표적이에요.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "레이드와 트롤의 침입",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "게임 서버가 커지면 일회용 계정이 떼로 몰려와서 스팸을 뿌리고 대량으로 트롤링해요.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "봇과 계정 농장",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "치트 판매자, 부스팅 서비스, 가짜 계정이 대량으로 가입해 커뮤니티를 어지럽혀요.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“free robux” 사기와 치트",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "사기 링크 스팸, 계정 판매, 가짜 프로모션이 몇 초 만에 서버 채팅을 뒤덮어요.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "대형 커뮤니티를 위해 설계했어요",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "잠들지 않는 게임 서버에 맞춰 조정한 RaidProtect의 보호 기능이에요.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "레이드 방어와 채널 잠금",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "계정이 떼로 몰려오면 RaidProtect가 입장을 막고 채널을 잠가 레이드가 지나갈 때까지 기다려요. Discord의 24시간 제한보다 훨씬 오래 유지돼요.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "레이드 모드 알아보기",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "입장 시 캡차",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "모든 플레이어가 입장 전에 사람임을 증명해요. 봇 농장은 문 앞에서 막혀요.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "캡차 활성화하기",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "자동 스팸 방지",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "치트 광고, 계정 판매, 사기 링크는 사람이 개입하지 않아도 즉시 제재돼요.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "스팸 방지 설정하기",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "커뮤니티 신고",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "플레이어가 의심스러운 콘텐츠와 계정을 클릭 한 번으로 알려요. 큰 서버에서는 커뮤니티가 함께 관리해요.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "신고 기능 알아보기",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "보호 중인 Discord 서버",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "차단된 이미지 사기",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "차단된 스팸",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "보호 중인 멤버",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "잠들지 않는 게임 서버를 위한 프리미엄",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "무료 버전도 이미 충분히 버텨요. 프리미엄은 대규모 공격에 대응하는 강력한 수단을 더해요.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "트롤 대군을 쓸어내는 레이드 방어의 추방 모드",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "봇에 대한 고급 HoneyPot 제재 (추방, 타임아웃, Jail)",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "조용한 관리: 제재가 더 이상 채팅에 메시지를 남기지 않아요",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "혜택 알아보기",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "{highlight} 서버를 안전하게 지킬 준비가 됐나요?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "게이밍",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "몇 초면 RaidProtect를 추가할 수 있어요. 플레이어는 게임에만 집중하게 해 주세요.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord에 추가하기",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "늘 {highlight} 앞서가세요",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "인증하기"
   },
-  "mockup.captcha.opening": {
-    "message": "인증 Activity를 여는 중이에요…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "환영합니다"
   },
@@ -12387,5 +12068,338 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Discord 언어 따르기"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect 추가하기"
+  },
+  "communities.world.kind.game": {
+    "message": "공식 게임"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "게임 서버"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft 서버"
+  },
+  "communities.world.kind.creator": {
+    "message": "크리에이터"
+  },
+  "communities.world.kind.esport": {
+    "message": "e스포츠 팀"
+  },
+  "communities.world.kind.community": {
+    "message": "게이머 커뮤니티"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord 인증"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord 파트너"
+  },
+  "communities.world.more": {
+    "message": "보호 기능 보기"
+  },
+  "communities.world.setup.title": {
+    "message": "여기서 설치를 체험해 보세요"
+  },
+  "communities.world.setup.text": {
+    "message": "진짜 [`/setup`](/docs/setup) 도우미예요. 직접 클릭해 보세요. 서버에 맞는 추천 보호 기능을 골라 주고, 동의하기 전에는 아무것도 만들지 않아요."
+  },
+  "communities.world.setup.cta": {
+    "message": "내 서버에서 해보기"
+  },
+  "communities.world.premium": {
+    "message": "Premium 보기"
+  },
+  "communities.live.chat.books1": {
+    "message": "표정 뭐야 ㅋㅋㅋㅋ"
+  },
+  "communities.live.chat.books2": {
+    "message": "방금 움찔함 ㅋㅋ"
+  },
+  "communities.live.chat.plant1": {
+    "message": "쟤 좀 자라지 않음?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "물 좀 줘요 ㅋㅋ"
+  },
+  "communities.live.chat.camera1": {
+    "message": "클립 따!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "아 내 눈"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "분위기 미쳤다"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "조명 정보 좀요"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "가즈아아아 🎉"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "트로피 ㅊㅋㅊㅋ"
+  },
+  "communities.live.prop.books": {
+    "message": "책"
+  },
+  "communities.live.prop.plant": {
+    "message": "화분"
+  },
+  "communities.live.prop.camera": {
+    "message": "카메라"
+  },
+  "communities.live.prop.lamp": {
+    "message": "조명"
+  },
+  "communities.live.prop.plaque": {
+    "message": "트로피"
+  },
+  "communities.live.scene.studio": {
+    "message": "방송 스튜디오"
+  },
+  "communities.live.scene.onAir": {
+    "message": "방송 중"
+  },
+  "communities.live.scene.channel": {
+    "message": "입장-알림"
+  },
+  "communities.live.scene.blocked": {
+    "message": "님이 캡차를 통과하지 못했어요"
+  },
+  "communities.live.scene.joined": {
+    "message": "님이 서버에 들어왔어요"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "벽돌깨기"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "인베이더"
+  },
+  "communities.arcade.game.runner": {
+    "message": "달리기"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "방향키, 마우스, 손가락으로 이동"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "방향키로 이동, 스페이스로 발사"
+  },
+  "communities.arcade.help.runner": {
+    "message": "스페이스, 클릭, 터치로 점프"
+  },
+  "communities.arcade.label": {
+    "message": "오락실 게임기"
+  },
+  "communities.arcade.choose": {
+    "message": "게임을 고르세요"
+  },
+  "communities.arcade.score": {
+    "message": "{score}점"
+  },
+  "communities.arcade.record": {
+    "message": "신기록!"
+  },
+  "communities.arcade.best": {
+    "message": "최고 기록: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "다른 게임 하기"
+  },
+  "communities.arcade.again": {
+    "message": "다시 하기"
+  },
+  "communities.arcade.play": {
+    "message": "플레이"
+  },
+  "communities.live.meta.title": {
+    "message": "스트리머·크리에이터 Discord 보호"
+  },
+  "communities.live.meta.description": {
+    "message": "커뮤니티를 지키는 무료 Discord 봇. 캡차, 레이드 방어, 스팸 방지, DM 차단. Twitch 스트리머와 YouTube 크리에이터용."
+  },
+  "communities.live.hero.title": {
+    "message": "지금은 방송 중. 당신의 Discord는 안전해요."
+  },
+  "communities.live.hero.text": {
+    "message": "영상 하나가 뜨면 수백 명이 한꺼번에 Discord 서버로 몰려와요. 트롤과 가짜 계정도 함께요. RaidProtect는 입구에서 이들을 걸러내는 무료 봇이에요."
+  },
+  "communities.live.servers.title": {
+    "message": "이미 RaidProtect로 Discord를 지키는 크리에이터들"
+  },
+  "communities.live.features.title": {
+    "message": "크리에이터 Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.live.features.text": {
+    "message": "방송은 당신이, 감시는 RaidProtect가 할게요. 이제 방송하면서 서버 관리까지 신경 쓰지 않아도 돼요. 게다가 무료예요."
+  },
+  "communities.world.feature.captcha": {
+    "message": "캡차"
+  },
+  "communities.live.features.1.title": {
+    "message": "시청자는 들어오고, 봇은 못 들어와요"
+  },
+  "communities.live.features.1.text": {
+    "message": "Discord 초대 링크가 퍼지면 자동 계정도 따라와요. [캡차](/docs/features/captcha)는 채널을 열어 주기 전에 간단한 퍼즐을 내요."
+  },
+  "communities.world.feature.raid": {
+    "message": "레이드 방어"
+  },
+  "communities.live.features.2.title": {
+    "message": "트롤은 문 앞에서 돌아가요"
+  },
+  "communities.live.features.2.text": {
+    "message": "[레이드 방어](/docs/features/raid-mode)는 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.world.feature.dm": {
+    "message": "DM 차단"
+  },
+  "communities.live.features.3.title": {
+    "message": "아무도 크리에이터인 척 DM을 보내지 못해요"
+  },
+  "communities.live.features.3.text": {
+    "message": "“이벤트에 당첨됐어요, 여기를 클릭하세요” 같은 DM, [DM 차단](/docs/features/dm-lock)이 막아요. 서버의 낯선 사람은 구독자에게 DM을 보낼 수 없어요."
+  },
+  "communities.world.feature.spam": {
+    "message": "스팸 방지"
+  },
+  "communities.live.features.4.title": {
+    "message": "채널은 언제나 읽기 편하게"
+  },
+  "communities.live.features.4.text": {
+    "message": "누군가 채팅을 도배하나요? [스팸 방지](/docs/features/anti-spam)가 계정을 제재하고 메시지를 지워요. 방송이 끝난 뒤에도요."
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch 레이드 때문에 레이드 방어가 작동할 수 있나요?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Twitch 레이드만으로는 작동하지 않아요. 레이드 방어는 방송 시청자가 아니라 Discord 서버에 들어오는 인원을 세거든요. 방송 화면에 초대 링크를 띄워 많은 사람이 동시에 들어올 것 같다면, 작동 기준이 되는 [입장 인원](/docs/features/raid-mode#threshold)을 먼저 늘려 두세요."
+  },
+  "communities.live.faq.q2": {
+    "message": "크리에이터도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.live.faq.a2": {
+    "message": "네. 캡차, 레이드 방어, 스팸 방지, DM 차단은 커뮤니티 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미는 데 쓰여요."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect가 방송 채팅도 관리해 주나요?"
+  },
+  "communities.live.faq.a3": {
+    "message": "아니요, RaidProtect는 Discord 서버를 보호해요. Twitch나 YouTube 채팅은 각 플랫폼의 도구를 사용하세요."
+  },
+  "communities.live.faq.q4": {
+    "message": "서버가 잘 관리되고 있다는 걸 커뮤니티에 어떻게 보여주나요?"
+  },
+  "communities.live.faq.a4": {
+    "message": "[투명성](/docs/features/transparency)을 켜세요. RaidProtect가 원하는 채널에 제재 요약을 정기적으로 올려요."
+  },
+  "communities.live.final.title": {
+    "message": "다음 방송 전에 준비 끝"
+  },
+  "communities.live.final.text": {
+    "message": "설치는 2분이면 충분해요. 이제 마음 놓고 초대 링크를 공유하세요."
+  },
+  "communities.arcade.meta.title": {
+    "message": "게임 서버를 위한 Discord 보호 봇"
+  },
+  "communities.arcade.meta.description": {
+    "message": "게임 서버를 지키는 무료 Discord 봇. 레이드 방어, 캡차, 스팸 방지, 신고 기능. FiveM, Minecraft, Roblox 지원."
+  },
+  "communities.arcade.hero.title": {
+    "message": "플레이어는 게임을 즐겨요. RaidProtect는 당신의 Discord를 지켜요."
+  },
+  "communities.arcade.hero.text": {
+    "message": "레이드, 핵 판매자, 가짜 계정까지, 게임 Discord 서버에는 플레이어만큼 골칫거리도 몰려들어요. RaidProtect는 이들을 막아 주는 무료 Discord 봇이에요."
+  },
+  "communities.arcade.servers.title": {
+    "message": "이미 RaidProtect로 게임 Discord를 지키는 서버들"
+  },
+  "communities.arcade.features.title": {
+    "message": "게임 Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.arcade.features.text": {
+    "message": "모두 무료이고, 플레이어들이 게임하는 동안 알아서 돌아가요."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "플레이어는 들어오고, 봇은 못 들어와요"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "새로 온 사람은 채널을 보기 전에 간단한 퍼즐을 풀어요. [캡차](/docs/features/captcha)가 자동 계정을 막아요."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "상대 팀이 쳐들어왔다? 입구를 닫아요"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[레이드 방어](/docs/features/raid-mode)는 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "핵 광고는 이제 그만"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "메시지 도배, 가짜 선물, 반복되는 멘션까지, [스팸 방지](/docs/features/anti-spam)가 도배를 알아채고 계정을 제재한 뒤 메시지를 지워요."
+  },
+  "communities.world.feature.reports": {
+    "message": "신고"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "플레이어가 클릭 두 번으로 알려줘요"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "수상한 메시지가 그래도 빠져나갔나요? 멤버라면 누구나 [신고](/docs/features/reports)할 수 있어요. 모더레이터는 해당 메시지가 담긴 알림을 받아요."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft나 FiveM 서버의 Discord를 보호하려면 어떤 봇이 좋나요?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect는 둘 다 잘 맞아요. 어떤 게임이든 당신의 Discord를 보호하거든요. 게임 쪽에는 설치할 것이 없고, 봇을 초대해서 [`/setup`](/docs/setup)만 실행하면 돼요."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "게임 서버도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "네. 캡차, 레이드 방어, 스팸 방지, 신고는 서버 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미는 데 쓰여요."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "게임 속 핵 유저도 막을 수 있나요?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "아니요, RaidProtect는 Discord에서 작동해요. 대신 Discord에서 핵을 광고하는 사람은 스팸 방지와 [Automod](/docs/features/automod)로 막아요."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "음성 채널에서 문제가 생기면 어떻게 하나요?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "멤버가 [`/report`](/docs/features/reports#content)로 음성 채널에서 일어난 행동을 신고할 수 있어요. 알림은 로그에 도착하고, 결정은 운영진이 내려요."
+  },
+  "communities.arcade.final.title": {
+    "message": "다음 판도 준비 완료"
+  },
+  "communities.arcade.final.text": {
+    "message": "설치는 2분이면 충분해요. 게임하는 동안에도 서버는 든든하게 지켜져요."
+  },
+  "communities.live.faq.title": {
+    "message": "스트리머 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.live.faq.q5": {
+    "message": "스트리머는 Discord 서버를 어떻게 보호하나요?"
+  },
+  "communities.live.faq.a5": {
+    "message": "방송에서 초대 링크를 보여주기 전에 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)를 켜세요. 가짜 이벤트를 막으려면 [DM을 차단](/docs/features/dm-lock)하고, 모더레이터에게 2단계 인증을 켜 달라고 하세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "communities.arcade.faq.title": {
+    "message": "게임 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "게임 Discord 서버는 어떻게 보호하나요?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "먼저 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)로 들어오는 사람을 걸러내세요. 그다음 관리자 권한은 두세 명에게만 주고, 채널과 역할은 [백업](/docs/features/backup)해 두세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "눈에 잘 띄는 서버일수록 더 위험해요. 대규모 업데이트 날의 [게임 커뮤니티](/communities/games)나, 초대 링크가 방송에 나간 [스트리머](/communities/creators)의 Discord가 그래요."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "서버마다 겪는 문제가 달라요. [게임 서버](/communities/games), [크리에이터의 Discord](/communities/creators), [기업 Discord](/business)에 맞는 조언을 확인해 보세요."
   }
 }
