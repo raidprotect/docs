@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Пройти перевірку"
   },
-  "mockup.captcha.opening": {
-    "message": "Activity перевірки відкривається…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Вітаємо на"
   },

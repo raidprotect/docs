@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "인증하기"
   },
-  "mockup.captcha.opening": {
-    "message": "인증 Activity를 여는 중이에요…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "환영합니다"
   },

@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verifikasi"
   },
-  "mockup.captcha.opening": {
-    "message": "Activity verifikasi sedang dibuka…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Selamat datang di"
   },

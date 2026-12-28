@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Zweryfikuj"
   },
-  "mockup.captcha.opening": {
-    "message": "Activity weryfikacji się otwiera…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Witamy na serwerze"
   },

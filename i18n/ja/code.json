@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "認証する"
   },
-  "mockup.captcha.opening": {
-    "message": "認証アクティビティを開いています…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "ようこそ"
   },

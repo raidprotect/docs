@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Ellenőrzés"
   },
-  "mockup.captcha.opening": {
-    "message": "Az ellenőrző Activity megnyílik…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Üdvözlünk itt:"
   },

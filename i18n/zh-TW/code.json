@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "驗證"
   },
-  "mockup.captcha.opening": {
-    "message": "正在開啟驗證 Activity…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "歡迎來到"
   },

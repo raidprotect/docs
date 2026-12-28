@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verifiera"
   },
-  "mockup.captcha.opening": {
-    "message": "Verifieringens Activity öppnas…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Välkommen till"
   },

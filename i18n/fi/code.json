@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "Vahvista"
   },
-  "mockup.captcha.opening": {
-    "message": "Vahvistus-Activity avautuu…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Tervetuloa palvelimelle"
   },

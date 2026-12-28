@@ -8346,9 +8346,6 @@
   "mockup.captcha.panelButton": {
     "message": "ยืนยัน"
   },
-  "mockup.captcha.opening": {
-    "message": "กำลังเปิด Activity สำหรับการยืนยัน…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "ยินดีต้อนรับสู่"
   },

@@ -8166,9 +8166,6 @@
   "mockup.captcha.panelButton": {
     "message": "验证"
   },
-  "mockup.captcha.opening": {
-    "message": "验证 Activity 正在打开…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "欢迎来到"
   },

@@ -8158,9 +8158,6 @@
   "mockup.captcha.panelButton": {
     "message": "Verificar"
   },
-  "mockup.captcha.opening": {
-    "message": "Se está abriendo la Activity de verificación…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "Bienvenido a"
   },
