@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Pasang di server saya"
   },
-  "communities.world.faq": {
-    "message": "Pertanyaan kamu"
-  },
   "communities.world.premium": {
     "message": "Lihat Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Bot Discord gratis yang melindungi komunitas kamu: captcha, anti-raid, anti-spam, dan Penutupan DM. Untuk streamer Twitch dan kreator YouTube."
   },
   "communities.live.hero.title": {
-    "message": "Kamu live. Discord kamu ada yang jaga."
+    "message": "Kamu sedang live. Discord kamu terlindungi."
   },
   "communities.live.hero.text": {
-    "message": "Satu video meledak, ratusan orang datang sekaligus, termasuk troll dan akun palsu. RaidProtect adalah bot Discord yang menyaring mereka di pintu masuk, gratis."
+    "message": "Satu video meledak, ratusan orang langsung menyerbu server Discord kamu, termasuk troll dan akun palsu. RaidProtect adalah bot yang menyaring mereka di pintu masuk, gratis."
   },
   "communities.live.servers.title": {
-    "message": "Kreator dan komunitas yang sudah terlindungi"
+    "message": "Para kreator ini sudah melindungi Discord mereka dengan RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Kamu yang tampil, RaidProtect yang jaga"
+    "message": "Empat perlindungan untuk Discord kreator kamu"
   },
   "communities.live.features.text": {
-    "message": "Empat perlindungan gratis, supaya kamu tidak perlu live sambil terus melirik moderasi."
+    "message": "Kamu yang tampil, RaidProtect yang jaga: tidak perlu lagi live sambil terus melirik moderasi. Dan semuanya gratis."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Bot Discord gratis yang melindungi server game kamu: anti-raid, captcha, anti-spam, dan laporan. Untuk FiveM, Minecraft, Roblox, atau game buatanmu."
   },
   "communities.arcade.hero.title": {
-    "message": "Pemain kamu main. RaidProtect jaga Discord-nya."
+    "message": "Pemain kamu main. RaidProtect melindungi Discord kamu."
   },
   "communities.arcade.hero.text": {
-    "message": "Raid, penjual cheat, akun palsu: server game menarik masalah sebanyak pemainnya. RaidProtect adalah bot Discord yang menghentikan mereka, gratis."
+    "message": "Raid, penjual cheat, akun palsu: server Discord gaming menarik masalah sebanyak pemainnya. RaidProtect adalah bot Discord yang menghentikan mereka, gratis."
   },
   "communities.arcade.servers.title": {
-    "message": "Game dan komunitas gaming yang sudah terlindungi"
+    "message": "Mereka sudah melindungi Discord gaming mereka dengan RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Empat perlindungan, tanpa jeda"
+    "message": "Empat perlindungan untuk Discord gaming kamu"
   },
   "communities.arcade.features.text": {
     "message": "Semuanya gratis dan berjalan sendiri selagi pemain kamu asyik main."
@@ -12352,10 +12349,10 @@
     "message": "Masih ada pesan mencurigakan yang lolos? Anggota mana pun bisa [melaporkannya](/docs/features/reports). Moderator kamu menerima peringatan beserta pesannya."
   },
   "communities.arcade.faq.q1": {
-    "message": "Apakah bisa dipakai untuk server Minecraft atau FiveM?"
+    "message": "Bot apa yang cocok untuk melindungi Discord server Minecraft atau FiveM?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Bisa: RaidProtect melindungi Discord server kamu, apa pun game-nya. Tidak ada yang perlu dipasang di sisi game, cukup undang bot lalu jalankan [`/setup`](/docs/setup)."
+    "message": "RaidProtect cocok untuk keduanya: bot ini melindungi Discord kamu, apa pun game-nya. Tidak ada yang perlu dipasang di sisi game, cukup undang bot lalu jalankan [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Apakah RaidProtect gratis untuk server game?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Pasang dalam dua menit, lalu server kamu terjaga sendiri selagi kamu main."
+  },
+  "communities.live.faq.title": {
+    "message": "Melindungi Discord streamer: pertanyaan kamu"
+  },
+  "communities.live.faq.q5": {
+    "message": "Bagaimana cara streamer melindungi server Discord?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Sebelum menampilkan undangan saat live, aktifkan [captcha](/docs/features/captcha) dan [anti-raid](/docs/features/raid-mode). [Tutup DM](/docs/features/dm-lock) untuk mencegah giveaway palsu, dan minta moderator kamu mengaktifkan autentikasi dua faktor. [Checklist 10 poin](/learn/secure-discord-server) kami merangkum semuanya secara berurutan."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Melindungi Discord gaming: pertanyaan kamu"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Bagaimana cara melindungi server Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Pertama, saring pendatang dengan [captcha](/docs/features/captcha) dan [anti-raid](/docs/features/raid-mode). Lalu, batasi izin \"Administrator\" untuk dua atau tiga orang saja, dan simpan [cadangan](/docs/features/backup) kanal serta peran kamu. [Checklist 10 poin](/learn/secure-discord-server) kami merangkum semuanya secara berurutan."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Server yang paling terlihat adalah yang paling berisiko: misalnya [komunitas gaming](/communities/games) di hari update besar, atau Discord seorang [streamer](/communities/creators) yang undangannya tampil saat live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Masalah tiap server tidak sama: lihat saran kami untuk [server gaming](/communities/games), [Discord kreator](/communities/creators), atau [Discord perusahaan](/business)."
   }
 }

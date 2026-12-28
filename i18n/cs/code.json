@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Nastavit na mém serveru"
   },
-  "communities.world.faq": {
-    "message": "Vaše otázky"
-  },
   "communities.world.premium": {
     "message": "Zobrazit Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Bezplatný Discord bot, který chrání vaši komunitu: captcha, anti-raid, anti-spam a uzavření soukromých zpráv. Pro streamery na Twitchi a tvůrce na YouTube."
   },
   "communities.live.hero.title": {
-    "message": "Vy vysíláte. Váš Discord je pod dohledem."
+    "message": "Vy vysíláte. Váš Discord je chráněný."
   },
   "communities.live.hero.text": {
-    "message": "Jedno video se chytne a najednou dorazí stovky lidí, včetně trollů a falešných účtů. RaidProtect je Discord bot, který je hned u vchodu protřídí, a to zdarma."
+    "message": "Jedno video se chytne a na váš Discord server najednou dorazí stovky lidí, včetně trollů a falešných účtů. RaidProtect je bot, který je hned u vchodu protřídí, a to zdarma."
   },
   "communities.live.servers.title": {
-    "message": "Tvůrci a jejich komunity, které už chráníme"
+    "message": "Tito tvůrci už svůj Discord chrání s RaidProtectem"
   },
   "communities.live.features.title": {
-    "message": "Vy bavíte publikum, RaidProtect hlídá"
+    "message": "Čtyři ochrany pro Discord tvůrce"
   },
   "communities.live.features.text": {
-    "message": "Čtyři bezplatné ochrany, abyste při streamu nemuseli jedním okem moderovat."
+    "message": "Vy bavíte publikum, RaidProtect hlídá: už žádné moderování jedním okem během streamu. A je to zdarma."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Bezplatný Discord bot, který chrání váš herní server: anti-raid, captcha, anti-spam a nahlášení. Pro FiveM, Minecraft, Roblox i vaši vlastní hru."
   },
   "communities.arcade.hero.title": {
-    "message": "Hráči hrají. RaidProtect hlídá Discord."
+    "message": "Vaši hráči hrají. RaidProtect chrání váš Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Raidy, prodejci cheatů, falešné účty: herní server přitahuje stejně potíží jako hráčů. RaidProtect je Discord bot, který je zastaví, a to zdarma."
+    "message": "Raidy, prodejci cheatů, falešné účty: herní Discord server přitahuje stejně potíží jako hráčů. RaidProtect je Discord bot, který je zastaví, a to zdarma."
   },
   "communities.arcade.servers.title": {
-    "message": "Hry a herní komunity, které už chráníme"
+    "message": "Ti už svůj herní Discord chrání s RaidProtectem"
   },
   "communities.arcade.features.title": {
-    "message": "Čtyři ochrany, žádné prostoje"
+    "message": "Čtyři ochrany pro váš herní Discord"
   },
   "communities.arcade.features.text": {
     "message": "Jsou zdarma a běží samy, zatímco vaši hráči hrají."
@@ -12352,10 +12349,10 @@
     "message": "Podezřelá zpráva přece jen proklouzla? Kterýkoli člen ji může [nahlásit](/docs/features/reports). Moderátoři dostanou upozornění i s danou zprávou."
   },
   "communities.arcade.faq.q1": {
-    "message": "Funguje to s Minecraft nebo FiveM serverem?"
+    "message": "Jaký bot ochrání Discord Minecraft nebo FiveM serveru?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Ano: RaidProtect chrání Discord vašeho serveru, ať jde o jakoukoli hru. Na straně hry není co instalovat, stačí pozvat bota a spustit [`/setup`](/docs/setup)."
+    "message": "RaidProtect se hodí pro oba: chrání váš Discord, ať jde o jakoukoli hru. Na straně hry není co instalovat, stačí pozvat bota a spustit [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Je RaidProtect pro herní server zdarma?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Dvě minuty instalace a váš server se o sebe postará, zatímco hrajete."
+  },
+  "communities.live.faq.title": {
+    "message": "Jak chránit Discord streamera: vaše otázky"
+  },
+  "communities.live.faq.q5": {
+    "message": "Jak zabezpečit Discord, když streamujete?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Než ukážete pozvánku ve streamu, zapněte [captchu](/docs/features/captcha) a [anti-raid](/docs/features/raid-mode). [Uzavřete soukromé zprávy](/docs/features/dm-lock), abyste předešli falešným soutěžím, a požádejte moderátory, aby si zapnuli dvoufázové ověření. Náš [checklist o 10 bodech](/learn/secure-discord-server) vás vším provede krok za krokem."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Jak chránit herní Discord: vaše otázky"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Jak zabezpečit herní Discord server?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Nejdřív filtrujte příchody pomocí [captchy](/docs/features/captcha) a [anti-raidu](/docs/features/raid-mode). Oprávnění Administrátor pak nechte jen dvěma nebo třem lidem a mějte [zálohu](/docs/features/backup) svých kanálů a rolí. Náš [checklist o 10 bodech](/learn/secure-discord-server) vás vším provede krok za krokem."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Nejviditelnější servery jsou nejvíc na ráně: [herní komunita](/communities/games) v den velké aktualizace nebo Discord [streamera](/communities/creators), který ukáže pozvánku ve streamu."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ne každý server přitahuje stejné potíže: podívejte se, co doporučujeme pro [herní server](/communities/games), pro [Discord tvůrce](/communities/creators) nebo pro [firemní Discord](/business)."
   }
 }

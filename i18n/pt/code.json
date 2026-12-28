@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Fazer no meu servidor"
   },
-  "communities.world.faq": {
-    "message": "Suas perguntas"
-  },
   "communities.world.premium": {
     "message": "Ver o Premium"
   },
@@ -12226,16 +12223,16 @@
     "message": "Você está ao vivo. Seu Discord está protegido."
   },
   "communities.live.hero.text": {
-    "message": "Um vídeo estoura e centenas de pessoas chegam de uma vez, com trolls e contas falsas no meio. O RaidProtect é o bot de Discord que faz a triagem na entrada, de graça."
+    "message": "Um vídeo estoura e centenas de pessoas chegam de uma vez no seu servidor do Discord, com trolls e contas falsas no meio. O RaidProtect é o bot que faz a triagem na entrada, de graça."
   },
   "communities.live.servers.title": {
-    "message": "Criadores e comunidades que já estão protegidos"
+    "message": "Estes criadores já protegem o Discord deles com o RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Você faz o show, o RaidProtect fica de olho"
+    "message": "Quatro proteções para o seu Discord de criador"
   },
   "communities.live.features.text": {
-    "message": "Quatro proteções gratuitas, para você não precisar mais moderar de canto de olho durante as lives."
+    "message": "Você faz o show, o RaidProtect fica de olho: chega de moderar de canto de olho durante as lives. E é de graça."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "O bot de Discord gratuito que protege seu servidor de jogo: anti-raid, captcha, anti-spam e denúncias. Para FiveM, Minecraft, Roblox ou o seu próprio jogo."
   },
   "communities.arcade.hero.title": {
-    "message": "Seus jogadores jogam. O RaidProtect cuida do Discord."
+    "message": "Seus jogadores jogam. O RaidProtect protege seu Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Raids, vendedores de cheats, contas falsas: um servidor de jogo atrai tantos problemas quanto jogadores. O RaidProtect é o bot de Discord que barra tudo isso, de graça."
+    "message": "Raids, vendedores de cheats, contas falsas: um servidor de Discord gaming atrai tantos problemas quanto jogadores. O RaidProtect é o bot de Discord que barra tudo isso, de graça."
   },
   "communities.arcade.servers.title": {
-    "message": "Jogos e comunidades gaming que já estão protegidos"
+    "message": "Eles já protegem o Discord gaming deles com o RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Quatro proteções, zero tempo perdido"
+    "message": "Quatro proteções para o seu Discord gaming"
   },
   "communities.arcade.features.text": {
     "message": "Elas são gratuitas e funcionam sozinhas enquanto os seus jogadores jogam."
@@ -12352,10 +12349,10 @@
     "message": "Uma mensagem suspeita passou mesmo assim? Qualquer membro pode [denunciar](/docs/features/reports). Seus moderadores recebem o alerta junto com a mensagem."
   },
   "communities.arcade.faq.q1": {
-    "message": "Funciona com um servidor de Minecraft ou FiveM?"
+    "message": "Qual bot usar para proteger o Discord de um servidor de Minecraft ou FiveM?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Sim: o RaidProtect protege o Discord do seu servidor, seja qual for o jogo. Não há nada para instalar no jogo, basta convidar o bot e usar o [`/setup`](/docs/setup)."
+    "message": "O RaidProtect serve para os dois: ele protege seu Discord, seja qual for o jogo. Não há nada para instalar no jogo, basta convidar o bot e usar o [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "O RaidProtect é gratuito para um servidor de jogo?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Dois minutos de instalação e o seu servidor se vira sozinho enquanto você joga."
+  },
+  "communities.live.faq.title": {
+    "message": "Proteger o Discord de um streamer: suas dúvidas"
+  },
+  "communities.live.faq.q5": {
+    "message": "Como proteger seu Discord quando você é streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Antes de mostrar seu convite ao vivo, ative o [captcha](/docs/features/captcha) e o [anti-raid](/docs/features/raid-mode). [Bloqueie as DMs](/docs/features/dm-lock) para evitar sorteios falsos e peça aos seus moderadores que ativem a autenticação em duas etapas. Nossa [checklist em 10 pontos](/learn/secure-discord-server) mostra tudo na ordem certa."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Proteger um Discord gaming: suas dúvidas"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Como proteger um servidor de Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Primeiro, filtre as entradas com o [captcha](/docs/features/captcha) e o [anti-raid](/docs/features/raid-mode). Depois, deixe a permissão de Administrador com apenas duas ou três pessoas e mantenha um [backup](/docs/features/backup) dos seus canais e cargos. Nossa [checklist em 10 pontos](/learn/secure-discord-server) mostra tudo na ordem certa."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Os servidores mais visíveis são os mais expostos: uma [comunidade gaming](/communities/games) no dia de uma grande atualização, ou o Discord de um [streamer](/communities/creators) que mostra o convite ao vivo."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Nem todos os servidores atraem os mesmos problemas: veja o que recomendamos para um [servidor gaming](/communities/games), para o [Discord de um criador](/communities/creators) ou para [o de uma empresa](/business)."
   }
 }

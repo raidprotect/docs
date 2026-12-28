@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Padaryti tai savo serveryje"
   },
-  "communities.world.faq": {
-    "message": "Jūsų klausimai"
-  },
   "communities.world.premium": {
     "message": "Žiūrėti Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Nemokamas Discord botas, saugantis jūsų bendruomenę: captcha, anti-raid, anti-spam ir PM užrakinimas. Twitch streameriams ir YouTube kūrėjams."
   },
   "communities.live.hero.title": {
-    "message": "Jūs eteryje. Jūsų Discord saugomas."
+    "message": "Jūs eteryje. Jūsų Discord apsaugotas."
   },
   "communities.live.hero.text": {
-    "message": "Vienas vaizdo įrašas „iššauna“, ir vienu metu atplūsta šimtai žmonių, o kartu troliai ir netikros paskyros. RaidProtect yra Discord botas, kuris juos atsijoja prie įėjimo, ir tai nemokama."
+    "message": "Vienas vaizdo įrašas „iššauna“, ir į jūsų Discord serverį vienu metu atplūsta šimtai žmonių, o kartu troliai ir netikros paskyros. RaidProtect yra botas, kuris juos atsijoja prie įėjimo, ir tai nemokama."
   },
   "communities.live.servers.title": {
-    "message": "Jau apsaugoti kūrėjai ir jų bendruomenės"
+    "message": "Šie kūrėjai savo Discord jau saugo su RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Jūs kuriate šou, RaidProtect budi"
+    "message": "Keturios apsaugos jūsų kūrėjo Discord serveriui"
   },
   "communities.live.features.text": {
-    "message": "Keturios nemokamos apsaugos, kad transliacijų metu nebereikėtų viena akimi moderuoti."
+    "message": "Jūs kuriate šou, RaidProtect budi: transliacijų metu nebereikia viena akimi moderuoti. Ir tai nemokama."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Nemokamas Discord botas, saugantis žaidimų serverį: anti-raid, captcha, anti-spam ir pranešimai. Tinka FiveM, Minecraft, Roblox ar jūsų pačių žaidimui."
   },
   "communities.arcade.hero.title": {
-    "message": "Žaidėjai žaidžia. RaidProtect saugo Discord."
+    "message": "Žaidėjai žaidžia. RaidProtect saugo jūsų Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Reidai, cheat pardavėjai, netikros paskyros: žaidimų serveris pritraukia tiek pat bėdų, kiek ir žaidėjų. RaidProtect yra Discord botas, kuris jas sustabdo, ir tai nemokama."
+    "message": "Reidai, cheat pardavėjai, netikros paskyros: žaidimų Discord serveris pritraukia tiek pat bėdų, kiek ir žaidėjų. RaidProtect yra Discord botas, kuris jas sustabdo, ir tai nemokama."
   },
   "communities.arcade.servers.title": {
-    "message": "Jau apsaugoti žaidimai ir žaidėjų bendruomenės"
+    "message": "Jie savo žaidimų Discord jau saugo su RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Keturios apsaugos, jokių pertraukų"
+    "message": "Keturios apsaugos jūsų žaidimų Discord serveriui"
   },
   "communities.arcade.features.text": {
     "message": "Jos nemokamos ir veikia pačios, kol jūsų žaidėjai žaidžia."
@@ -12352,10 +12349,10 @@
     "message": "Įtartina žinutė vis tiek prasprūdo? Bet kuris narys gali apie ją [pranešti](/docs/features/reports). Moderatoriai gauna įspėjimą kartu su žinute."
   },
   "communities.arcade.faq.q1": {
-    "message": "Ar tai veikia su Minecraft arba FiveM serveriu?"
+    "message": "Koks botas apsaugos Minecraft ar FiveM serverio Discord?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Taip: RaidProtect saugo jūsų serverio Discord, kad ir koks būtų žaidimas. Pačiame žaidime nieko diegti nereikia, tiesiog pakvieskite botą ir paleiskite [`/setup`](/docs/setup)."
+    "message": "RaidProtect tinka abiem: jis saugo jūsų Discord, kad ir koks būtų žaidimas. Pačiame žaidime nieko diegti nereikia, tiesiog pakvieskite botą ir paleiskite [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Ar RaidProtect nemokamas žaidimų serveriui?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Dvi minutės diegimo, ir jūsų serveris susitvarko pats, kol jūs žaidžiate."
+  },
+  "communities.live.faq.title": {
+    "message": "Kaip apsaugoti transliuotojo Discord: jūsų klausimai"
+  },
+  "communities.live.faq.q5": {
+    "message": "Kaip apsaugoti savo Discord, jei esate transliuotojas?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Prieš rodydami kvietimą eteryje, įjunkite [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). [Užrakinkite PM](/docs/features/dm-lock), kad išvengtumėte netikrų konkursų, ir paprašykite moderatorių įjungti dviejų veiksnių autentifikavimą. Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Kaip apsaugoti žaidimų Discord: jūsų klausimai"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Kaip apsaugoti žaidimų Discord serverį?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Pirmiausia filtruokite atvykstančiuosius su [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). Tada leidimą „Administratorius“ palikite tik dviem ar trims žmonėms ir turėkite savo kanalų bei rolių [atsarginę kopiją](/docs/features/backup). Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Labiausiai matomi serveriai rizikuoja daugiausia: [žaidėjų bendruomenė](/communities/games) didelio atnaujinimo dieną arba [transliuotojo](/communities/creators) Discord, kai kvietimas parodomas eteryje."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
   }
 }

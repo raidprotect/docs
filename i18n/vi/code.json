@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Làm trên máy chủ của tôi"
   },
-  "communities.world.faq": {
-    "message": "Câu hỏi thường gặp"
-  },
   "communities.world.premium": {
     "message": "Xem Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Bot Discord miễn phí bảo vệ cộng đồng của bạn: captcha, chống raid, chống spam và Đóng tin nhắn riêng. Dành cho streamer Twitch và YouTuber."
   },
   "communities.live.hero.title": {
-    "message": "Bạn cứ live. Discord đã có người canh."
+    "message": "Bạn đang live. Discord của bạn được bảo vệ."
   },
   "communities.live.hero.text": {
-    "message": "Một video lên xu hướng là hàng trăm người ùa vào cùng lúc, kèm cả troll và tài khoản giả. RaidProtect là bot Discord sàng lọc ngay từ cửa, hoàn toàn miễn phí."
+    "message": "Một video lên xu hướng là hàng trăm người ùa vào máy chủ Discord của bạn cùng lúc, kèm cả troll và tài khoản giả. RaidProtect là bot sàng lọc ngay từ cửa, hoàn toàn miễn phí."
   },
   "communities.live.servers.title": {
-    "message": "Những nhà sáng tạo và cộng đồng đã được bảo vệ"
+    "message": "Những nhà sáng tạo này đã bảo vệ Discord bằng RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Bạn khuấy động, RaidProtect canh chừng"
+    "message": "Bốn lớp bảo vệ cho Discord của nhà sáng tạo"
   },
   "communities.live.features.text": {
-    "message": "Bốn lớp bảo vệ miễn phí, để bạn không phải vừa live vừa để mắt đến máy chủ."
+    "message": "Bạn khuấy động, RaidProtect canh chừng: không còn phải vừa live vừa để mắt đến máy chủ. Và hoàn toàn miễn phí."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Bot Discord miễn phí bảo vệ máy chủ game của bạn: chống raid, captcha, chống spam và báo cáo. Cho FiveM, Minecraft, Roblox hoặc game của riêng bạn."
   },
   "communities.arcade.hero.title": {
-    "message": "Người chơi cứ chơi. Discord có RaidProtect lo."
+    "message": "Người chơi cứ chơi. RaidProtect bảo vệ Discord của bạn."
   },
   "communities.arcade.hero.text": {
-    "message": "Raid, kẻ bán hack, tài khoản giả: máy chủ game thu hút rắc rối chẳng kém gì người chơi. RaidProtect là bot Discord chặn đứng chúng, hoàn toàn miễn phí."
+    "message": "Raid, kẻ bán hack, tài khoản giả: máy chủ Discord gaming thu hút rắc rối chẳng kém gì người chơi. RaidProtect là bot Discord chặn đứng chúng, hoàn toàn miễn phí."
   },
   "communities.arcade.servers.title": {
-    "message": "Những game và cộng đồng game thủ đã được bảo vệ"
+    "message": "Họ đã bảo vệ Discord gaming của mình bằng RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Bốn lớp bảo vệ, không phút nghỉ"
+    "message": "Bốn lớp bảo vệ cho Discord gaming của bạn"
   },
   "communities.arcade.features.text": {
     "message": "Tất cả đều miễn phí và tự chạy trong lúc người chơi của bạn đang chơi."
@@ -12352,10 +12349,10 @@
     "message": "Vẫn có tin nhắn đáng ngờ lọt qua? Thành viên nào cũng có thể [báo cáo](/docs/features/reports). Người kiểm duyệt sẽ nhận cảnh báo kèm tin nhắn đó."
   },
   "communities.arcade.faq.q1": {
-    "message": "Có dùng được với máy chủ Minecraft hay FiveM không?"
+    "message": "Bot nào bảo vệ Discord của máy chủ Minecraft hoặc FiveM?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Có: RaidProtect bảo vệ Discord của máy chủ bạn, dù là game nào. Bạn không cần cài gì vào game, chỉ cần mời bot và chạy [`/setup`](/docs/setup)."
+    "message": "RaidProtect phù hợp với cả hai: nó bảo vệ Discord của bạn, dù là game nào. Bạn không cần cài gì vào game, chỉ cần mời bot và chạy [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "RaidProtect có miễn phí cho máy chủ game không?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Chỉ mất hai phút cài đặt, và máy chủ của bạn tự đứng vững trong lúc bạn chơi."
+  },
+  "communities.live.faq.title": {
+    "message": "Bảo vệ Discord của streamer: câu hỏi thường gặp"
+  },
+  "communities.live.faq.q5": {
+    "message": "Streamer nên bảo vệ máy chủ Discord như thế nào?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Trước khi đưa link mời lên buổi live, hãy bật [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). [Đóng tin nhắn riêng](/docs/features/dm-lock) để tránh giveaway giả, và yêu cầu người kiểm duyệt bật xác thực hai yếu tố. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Bảo vệ Discord gaming: câu hỏi thường gặp"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Làm sao để bảo vệ máy chủ Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Trước tiên, hãy sàng lọc người mới vào bằng [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). Sau đó, chỉ giữ quyền “Quản trị viên” cho hai hoặc ba người, và luôn có [bản sao lưu](/docs/features/backup) các kênh và vai trò. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Máy chủ càng nổi bật thì càng dễ bị nhắm đến: một [cộng đồng gaming](/communities/games) vào ngày có bản cập nhật lớn, hay Discord của một [streamer](/communities/creators) có link mời xuất hiện trên buổi live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Mỗi máy chủ gặp những rắc rối khác nhau: hãy xem lời khuyên của chúng tôi cho [máy chủ gaming](/communities/games), [Discord của nhà sáng tạo](/communities/creators) hoặc [Discord của doanh nghiệp](/business)."
   }
 }

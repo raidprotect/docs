@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "ตั้งค่าในเซิร์ฟเวอร์ของฉัน"
   },
-  "communities.world.faq": {
-    "message": "คำถามที่พบบ่อย"
-  },
   "communities.world.premium": {
     "message": "ดู Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "บอท Discord ฟรีที่ปกป้องชุมชนของคุณ มี Captcha ป้องกันเรด ป้องกันสแปม และปิด DM สำหรับสตรีมเมอร์ Twitch และครีเอเตอร์ YouTube"
   },
   "communities.live.hero.title": {
-    "message": "คุณไลฟ์ไป Discord มีคนเฝ้าให้"
+    "message": "คุณไลฟ์อยู่ Discord ของคุณก็ปลอดภัย"
   },
   "communities.live.hero.text": {
-    "message": "คลิปเดียวดังขึ้นมา คนหลายร้อยก็แห่เข้ามาพร้อมกัน รวมถึงพวกก่อกวนและบัญชีปลอม RaidProtect คือบอท Discord ที่คัดกรองตั้งแต่หน้าประตูให้ฟรี"
+    "message": "คลิปเดียวดังขึ้นมา คนหลายร้อยก็แห่เข้าเซิร์ฟเวอร์ Discord ของคุณพร้อมกัน รวมถึงพวกก่อกวนและบัญชีปลอม RaidProtect คือบอทที่คัดกรองตั้งแต่หน้าประตูให้ฟรี"
   },
   "communities.live.servers.title": {
-    "message": "ครีเอเตอร์และชุมชนที่เราปกป้องอยู่แล้ว"
+    "message": "ครีเอเตอร์เหล่านี้ใช้ RaidProtect ปกป้อง Discord อยู่แล้ว"
   },
   "communities.live.features.title": {
-    "message": "คุณสร้างความสนุก RaidProtect คอยเฝ้าให้"
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord ของครีเอเตอร์"
   },
   "communities.live.features.text": {
-    "message": "การป้องกันฟรี 4 อย่าง ให้คุณไลฟ์ได้โดยไม่ต้องคอยเหลือบดูแลเซิร์ฟเวอร์ไปด้วย"
+    "message": "คุณสร้างความสนุก RaidProtect คอยเฝ้าให้ ไม่ต้องไลฟ์ไปคอยเหลือบดูแลเซิร์ฟเวอร์ไปอีกแล้ว แถมยังฟรี"
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "บอท Discord ฟรีที่ปกป้องเซิร์ฟเวอร์เกมของคุณ มีป้องกันเรด Captcha ป้องกันสแปม และรายงาน สำหรับ FiveM, Minecraft, Roblox หรือเกมของคุณเอง"
   },
   "communities.arcade.hero.title": {
-    "message": "ผู้เล่นเล่นไป RaidProtect เฝ้า Discord ให้"
+    "message": "ผู้เล่นสนุกกับเกม RaidProtect ปกป้อง Discord ของคุณ"
   },
   "communities.arcade.hero.text": {
-    "message": "เรด คนขายโปรโกง บัญชีปลอม เซิร์ฟเวอร์เกมดึงดูดปัญหามากพอๆ กับผู้เล่น RaidProtect คือบอท Discord ที่หยุดปัญหาเหล่านี้ให้ฟรี"
+    "message": "เรด คนขายโปรโกง บัญชีปลอม เซิร์ฟเวอร์ Discord เกมมิ่งดึงดูดปัญหามากพอๆ กับผู้เล่น RaidProtect คือบอท Discord ที่หยุดปัญหาเหล่านี้ให้ฟรี"
   },
   "communities.arcade.servers.title": {
-    "message": "เกมและชุมชนเกมมิ่งที่เราปกป้องอยู่แล้ว"
+    "message": "เซิร์ฟเวอร์เหล่านี้ใช้ RaidProtect ปกป้อง Discord เกมมิ่งอยู่แล้ว"
   },
   "communities.arcade.features.title": {
-    "message": "การป้องกัน 4 อย่าง ไม่มีพัก"
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord เกมมิ่งของคุณ"
   },
   "communities.arcade.features.text": {
     "message": "ทั้งหมดฟรี และทำงานเองระหว่างที่ผู้เล่นของคุณกำลังเล่น"
@@ -12352,10 +12349,10 @@
     "message": "ยังมีข้อความน่าสงสัยหลุดมา? สมาชิกคนไหนก็[รายงาน](/docs/features/reports)ได้ ผู้ดูแลของคุณจะได้รับการแจ้งเตือนพร้อมข้อความนั้น"
   },
   "communities.arcade.faq.q1": {
-    "message": "ใช้กับเซิร์ฟเวอร์ Minecraft หรือ FiveM ได้ไหม?"
+    "message": "ใช้บอทไหนป้องกัน Discord ของเซิร์ฟเวอร์ Minecraft หรือ FiveM ดี?"
   },
   "communities.arcade.faq.a1": {
-    "message": "ได้ RaidProtect ปกป้อง Discord ของเซิร์ฟเวอร์คุณไม่ว่าจะเป็นเกมอะไร ไม่ต้องติดตั้งอะไรฝั่งเกม แค่เชิญบอทแล้วใช้คำสั่ง [`/setup`](/docs/setup)"
+    "message": "RaidProtect เหมาะกับทั้งสองแบบ เพราะปกป้อง Discord ของคุณไม่ว่าจะเป็นเกมอะไร ไม่ต้องติดตั้งอะไรฝั่งเกม แค่เชิญบอทแล้วใช้คำสั่ง [`/setup`](/docs/setup)"
   },
   "communities.arcade.faq.q2": {
     "message": "RaidProtect ฟรีสำหรับเซิร์ฟเวอร์เกมไหม?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "ติดตั้งแค่สองนาที แล้วเซิร์ฟเวอร์ก็ดูแลตัวเองได้ระหว่างที่คุณเล่น"
+  },
+  "communities.live.faq.title": {
+    "message": "ป้องกัน Discord ของสตรีมเมอร์: คำถามที่พบบ่อย"
+  },
+  "communities.live.faq.q5": {
+    "message": "สตรีมเมอร์ควรป้องกัน Discord ของตัวเองอย่างไร?"
+  },
+  "communities.live.faq.a5": {
+    "message": "ก่อนโชว์ลิงก์คำเชิญในไลฟ์ ให้เปิด [Captcha](/docs/features/captcha) และ[ระบบป้องกันเรด](/docs/features/raid-mode) [ปิด DM](/docs/features/dm-lock) เพื่อกันกิจกรรมแจกของปลอม และขอให้ผู้ดูแลเปิดการยืนยันตัวตนสองขั้นตอน [เช็กลิสต์ 10 ข้อ](/learn/secure-discord-server)ของเรารวมทุกอย่างไว้ตามลำดับ"
+  },
+  "communities.arcade.faq.title": {
+    "message": "ป้องกัน Discord เกมมิ่ง: คำถามที่พบบ่อย"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "ป้องกันเซิร์ฟเวอร์ Discord เกมมิ่งอย่างไร?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "เริ่มจากคัดกรองคนที่เข้ามาด้วย [Captcha](/docs/features/captcha) และ[ระบบป้องกันเรด](/docs/features/raid-mode) จากนั้นให้สิทธิ์ผู้ดูแลระบบกับคนแค่สองสามคน และเก็บ[การสำรองข้อมูล](/docs/features/backup)ของช่องและบทบาทไว้ [เช็กลิสต์ 10 ข้อ](/learn/secure-discord-server)ของเรารวมทุกอย่างไว้ตามลำดับ"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "เซิร์ฟเวอร์ที่คนเห็นมากที่สุดคือเซิร์ฟเวอร์ที่เสี่ยงที่สุด เช่น [ชุมชนเกมมิ่ง](/communities/games)ในวันที่มีอัปเดตใหญ่ หรือ Discord ของ[สตรีมเมอร์](/communities/creators)ที่ลิงก์คำเชิญโผล่ในไลฟ์"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "แต่ละเซิร์ฟเวอร์เจอปัญหาไม่เหมือนกัน ดูคำแนะนำของเราสำหรับ[เซิร์ฟเวอร์เกมมิ่ง](/communities/games) [Discord ของครีเอเตอร์](/communities/creators) หรือ [Discord ของธุรกิจ](/business)"
   }
 }

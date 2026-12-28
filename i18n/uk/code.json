@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Налаштувати на моєму сервері"
   },
-  "communities.world.faq": {
-    "message": "Ваші запитання"
-  },
   "communities.world.premium": {
     "message": "Переглянути Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Безкоштовний бот Discord, що захищає вашу спільноту: капча, антирейд, антиспам і закриття ПП. Для стримерів Twitch і авторів YouTube."
   },
   "communities.live.hero.title": {
-    "message": "Ви в ефірі. Ваш Discord під охороною."
+    "message": "Ви в ефірі. Ваш Discord під захистом."
   },
   "communities.live.hero.text": {
-    "message": "Одне відео вистрілює, і разом приходять сотні людей, а з ними тролі й фейкові акаунти. Бот Discord RaidProtect безкоштовно відсіює зайвих на вході."
+    "message": "Одне відео вистрілює, і на ваш сервер Discord разом приходять сотні людей, а з ними тролі й фейкові акаунти. RaidProtect це бот, який безкоштовно відсіює зайвих на вході."
   },
   "communities.live.servers.title": {
-    "message": "Автори та їхні спільноти, які вже під захистом"
+    "message": "Ці автори вже захищають свій Discord із RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Ви ведете стрім, RaidProtect пильнує"
+    "message": "Чотири захисти для Discord стримера чи автора"
   },
   "communities.live.features.text": {
-    "message": "Чотири безкоштовні засоби захисту, щоб під час стріму не модерувати одним оком."
+    "message": "Ви ведете ефір, RaidProtect пильнує: більше не треба модерувати одним оком під час стріму. І це безкоштовно."
   },
   "communities.world.feature.captcha": {
     "message": "Капча"
@@ -12310,16 +12307,16 @@
     "message": "Безкоштовний бот Discord, що захищає ваш ігровий сервер: антирейд, капча, антиспам і скарги. Для FiveM, Minecraft, Roblox або вашої власної гри."
   },
   "communities.arcade.hero.title": {
-    "message": "Гравці грають. RaidProtect охороняє Discord."
+    "message": "Ваші гравці грають. RaidProtect захищає ваш Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Рейди, продавці читів, фейкові акаунти: ігровий сервер притягує не менше клопоту, ніж гравців. Бот Discord RaidProtect зупиняє їх безкоштовно."
+    "message": "Рейди, продавці читів, фейкові акаунти: ігровий сервер Discord притягує не менше клопоту, ніж гравців. RaidProtect це бот для Discord, який зупиняє їх безкоштовно."
   },
   "communities.arcade.servers.title": {
-    "message": "Ігри та ігрові спільноти, які вже під захистом"
+    "message": "Вони вже захищають свій ігровий Discord із RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Чотири рівні захисту, жодних простоїв"
+    "message": "Чотири захисти для вашого ігрового сервера Discord"
   },
   "communities.arcade.features.text": {
     "message": "Вони безкоштовні й працюють самі, поки ваші гравці грають."
@@ -12352,10 +12349,10 @@
     "message": "Підозріле повідомлення все ж проскочило? Будь-який учасник може [поскаржитися](/docs/features/reports) на нього. Модератори отримають сповіщення разом із повідомленням."
   },
   "communities.arcade.faq.q1": {
-    "message": "Чи працює це із сервером Minecraft або FiveM?"
+    "message": "Який бот захистить Discord сервера Minecraft або FiveM?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Так: RaidProtect захищає Discord вашого сервера, хоч яка це гра. З боку гри нічого встановлювати не треба, досить запросити бота й запустити [`/setup`](/docs/setup)."
+    "message": "RaidProtect підходить для обох: він захищає ваш Discord, хоч яка це гра. З боку гри нічого встановлювати не треба, досить запросити бота й запустити [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Чи безкоштовний RaidProtect для ігрового сервера?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Дві хвилини на встановлення, і ваш сервер дає собі раду сам, поки ви граєте."
+  },
+  "communities.live.faq.title": {
+    "message": "Як захистити Discord стримера: ваші запитання"
+  },
+  "communities.live.faq.q5": {
+    "message": "Як стримеру захистити свій Discord?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Перш ніж показувати запрошення в ефірі, увімкніть [капчу](/docs/features/captcha) та [антирейд](/docs/features/raid-mode). [Закрийте ПП](/docs/features/dm-lock), щоб уникнути фейкових конкурсів, і попросіть модераторів увімкнути двофакторну автентифікацію. У нашому [чеклісті з 10 пунктів](/learn/secure-discord-server) усе розписано по порядку."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Як захистити ігровий Discord: ваші запитання"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Як захистити ігровий сервер Discord?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Спершу перевіряйте новачків за допомогою [капчі](/docs/features/captcha) та [антирейду](/docs/features/raid-mode). Потім залиште дозвіл «Адміністратор» лише двом-трьом людям і зберігайте [резервну копію](/docs/features/backup) каналів і ролей. У нашому [чеклісті з 10 пунктів](/learn/secure-discord-server) усе розписано по порядку."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Що помітніший сервер, то більший ризик: це й [ігрова спільнота](/communities/games) в день великого оновлення, і Discord [стримера](/communities/creators), чиє запрошення показали в ефірі."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Різні сервери стикаються з різними проблемами: подивіться, що ми радимо для [ігрового сервера](/communities/games), для [Discord стримера чи автора](/communities/creators) та для [Discord компанії](/business)."
   }
 }

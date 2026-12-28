@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "내 서버에서 해보기"
   },
-  "communities.world.faq": {
-    "message": "자주 묻는 질문"
-  },
   "communities.world.premium": {
     "message": "Premium 보기"
   },
@@ -12223,19 +12220,19 @@
     "message": "커뮤니티를 지키는 무료 Discord 봇. 캡차, 레이드 방어, 스팸 방지, DM 차단. Twitch 스트리머와 YouTube 크리에이터용."
   },
   "communities.live.hero.title": {
-    "message": "방송은 당신이, Discord는 우리가 지켜요."
+    "message": "지금은 방송 중. 당신의 Discord는 안전해요."
   },
   "communities.live.hero.text": {
-    "message": "영상 하나가 뜨면 수백 명이 한꺼번에 몰려와요. 트롤과 가짜 계정도 함께요. RaidProtect는 입구에서 이들을 걸러내는 무료 Discord 봇이에요."
+    "message": "영상 하나가 뜨면 수백 명이 한꺼번에 Discord 서버로 몰려와요. 트롤과 가짜 계정도 함께요. RaidProtect는 입구에서 이들을 걸러내는 무료 봇이에요."
   },
   "communities.live.servers.title": {
-    "message": "이미 보호받고 있는 크리에이터와 커뮤니티"
+    "message": "이미 RaidProtect로 Discord를 지키는 크리에이터들"
   },
   "communities.live.features.title": {
-    "message": "방송에만 집중하세요, 감시는 RaidProtect가 할게요"
+    "message": "크리에이터 Discord를 지키는 네 가지 보호 기능"
   },
   "communities.live.features.text": {
-    "message": "무료 보호 기능 네 가지로, 방송하면서 서버 관리까지 신경 쓸 필요가 없어요."
+    "message": "방송은 당신이, 감시는 RaidProtect가 할게요. 이제 방송하면서 서버 관리까지 신경 쓰지 않아도 돼요. 게다가 무료예요."
   },
   "communities.world.feature.captcha": {
     "message": "캡차"
@@ -12310,16 +12307,16 @@
     "message": "게임 서버를 지키는 무료 Discord 봇. 레이드 방어, 캡차, 스팸 방지, 신고 기능. FiveM, Minecraft, Roblox 지원."
   },
   "communities.arcade.hero.title": {
-    "message": "플레이어는 게임을, RaidProtect는 Discord를."
+    "message": "플레이어는 게임을 즐겨요. RaidProtect는 당신의 Discord를 지켜요."
   },
   "communities.arcade.hero.text": {
-    "message": "레이드, 핵 판매자, 가짜 계정까지, 게임 서버에는 플레이어만큼 골칫거리도 몰려들어요. RaidProtect는 이들을 막아 주는 무료 Discord 봇이에요."
+    "message": "레이드, 핵 판매자, 가짜 계정까지, 게임 Discord 서버에는 플레이어만큼 골칫거리도 몰려들어요. RaidProtect는 이들을 막아 주는 무료 Discord 봇이에요."
   },
   "communities.arcade.servers.title": {
-    "message": "이미 보호받고 있는 게임과 게이밍 커뮤니티"
+    "message": "이미 RaidProtect로 게임 Discord를 지키는 서버들"
   },
   "communities.arcade.features.title": {
-    "message": "네 가지 보호, 쉬는 시간 제로"
+    "message": "게임 Discord를 지키는 네 가지 보호 기능"
   },
   "communities.arcade.features.text": {
     "message": "모두 무료이고, 플레이어들이 게임하는 동안 알아서 돌아가요."
@@ -12352,10 +12349,10 @@
     "message": "수상한 메시지가 그래도 빠져나갔나요? 멤버라면 누구나 [신고](/docs/features/reports)할 수 있어요. 모더레이터는 해당 메시지가 담긴 알림을 받아요."
   },
   "communities.arcade.faq.q1": {
-    "message": "Minecraft나 FiveM 서버에서도 되나요?"
+    "message": "Minecraft나 FiveM 서버의 Discord를 보호하려면 어떤 봇이 좋나요?"
   },
   "communities.arcade.faq.a1": {
-    "message": "네, 어떤 게임이든 RaidProtect는 서버의 Discord를 보호해요. 게임 쪽에는 설치할 것이 없고, 봇을 초대해서 [`/setup`](/docs/setup)만 실행하면 돼요."
+    "message": "RaidProtect는 둘 다 잘 맞아요. 어떤 게임이든 당신의 Discord를 보호하거든요. 게임 쪽에는 설치할 것이 없고, 봇을 초대해서 [`/setup`](/docs/setup)만 실행하면 돼요."
   },
   "communities.arcade.faq.q2": {
     "message": "게임 서버도 RaidProtect를 무료로 쓸 수 있나요?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "설치는 2분이면 충분해요. 게임하는 동안에도 서버는 든든하게 지켜져요."
+  },
+  "communities.live.faq.title": {
+    "message": "스트리머 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.live.faq.q5": {
+    "message": "스트리머는 Discord 서버를 어떻게 보호하나요?"
+  },
+  "communities.live.faq.a5": {
+    "message": "방송에서 초대 링크를 보여주기 전에 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)를 켜세요. 가짜 이벤트를 막으려면 [DM을 차단](/docs/features/dm-lock)하고, 모더레이터에게 2단계 인증을 켜 달라고 하세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "communities.arcade.faq.title": {
+    "message": "게임 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "게임 Discord 서버는 어떻게 보호하나요?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "먼저 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)로 들어오는 사람을 걸러내세요. 그다음 관리자 권한은 두세 명에게만 주고, 채널과 역할은 [백업](/docs/features/backup)해 두세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "눈에 잘 띄는 서버일수록 더 위험해요. 대규모 업데이트 날의 [게임 커뮤니티](/communities/games)나, 초대 링크가 방송에 나간 [스트리머](/communities/creators)의 Discord가 그래요."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "서버마다 겪는 문제가 달라요. [게임 서버](/communities/games), [크리에이터의 Discord](/communities/creators), [기업 Discord](/business)에 맞는 조언을 확인해 보세요."
   }
 }

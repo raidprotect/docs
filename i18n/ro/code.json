@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Fă asta pe serverul meu"
   },
-  "communities.world.faq": {
-    "message": "Întrebările tale"
-  },
   "communities.world.premium": {
     "message": "Vezi Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Botul Discord gratuit care îți protejează comunitatea: captcha, anti-raid, anti-spam și Blocarea mesajelor private. Pentru streameri Twitch și YouTuberi."
   },
   "communities.live.hero.title": {
-    "message": "Tu ești live. Discordul tău e păzit."
+    "message": "Tu ești live. Discordul tău e protejat."
   },
   "communities.live.hero.text": {
-    "message": "Un videoclip prinde și sute de oameni vin deodată, cu tot cu troli și conturi false. RaidProtect este botul Discord care îi triază la intrare, gratuit."
+    "message": "Un videoclip prinde și sute de oameni vin deodată pe serverul tău Discord, cu tot cu troli și conturi false. RaidProtect este botul care îi triază la intrare, gratuit."
   },
   "communities.live.servers.title": {
-    "message": "Creatori și comunități deja protejate"
+    "message": "Creatorii aceștia își protejează deja Discordul cu RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Tu faci spectacolul, RaidProtect stă de pază"
+    "message": "Patru protecții pentru Discordul tău de creator"
   },
   "communities.live.features.text": {
-    "message": "Patru protecții gratuite, ca să nu mai moderezi cu coada ochiului în timpul live-urilor."
+    "message": "Tu faci spectacolul, RaidProtect stă de pază: gata cu moderarea cu coada ochiului în timpul live-urilor. Și e gratuit."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Botul Discord gratuit care îți protejează serverul de joc: anti-raid, captcha, anti-spam și raportări. Pentru FiveM, Minecraft, Roblox sau jocul tău."
   },
   "communities.arcade.hero.title": {
-    "message": "Jucătorii tăi joacă. RaidProtect păzește Discordul."
+    "message": "Jucătorii tăi joacă. RaidProtect îți protejează Discordul."
   },
   "communities.arcade.hero.text": {
-    "message": "Raiduri, vânzători de cheaturi, conturi false: un server de joc atrage la fel de multe probleme câți jucători. RaidProtect este botul Discord care le oprește, gratuit."
+    "message": "Raiduri, vânzători de cheaturi, conturi false: un server Discord de gaming atrage la fel de multe probleme câți jucători. RaidProtect este botul Discord care le oprește, gratuit."
   },
   "communities.arcade.servers.title": {
-    "message": "Jocuri și comunități de gaming deja protejate"
+    "message": "Ei își protejează deja Discordul de gaming cu RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Patru protecții, zero timpi morți"
+    "message": "Patru protecții pentru Discordul tău de gaming"
   },
   "communities.arcade.features.text": {
     "message": "Sunt gratuite și funcționează singure în timp ce jucătorii tăi joacă."
@@ -12352,10 +12349,10 @@
     "message": "Trece totuși un mesaj dubios? Orice membru îl poate [raporta](/docs/features/reports). Moderatorii tăi primesc alerta împreună cu mesajul."
   },
   "communities.arcade.faq.q1": {
-    "message": "Merge cu un server de Minecraft sau FiveM?"
+    "message": "Ce bot protejează Discordul unui server de Minecraft sau FiveM?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Da: RaidProtect protejează Discordul serverului tău, indiferent de joc. Nu ai nimic de instalat în joc, e de ajuns să inviți botul și să folosești [`/setup`](/docs/setup)."
+    "message": "RaidProtect se potrivește pentru amândouă: îți protejează Discordul, indiferent de joc. Nu ai nimic de instalat în joc, e de ajuns să inviți botul și să folosești [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Este RaidProtect gratuit pentru un server de joc?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Două minute de instalare și serverul tău se descurcă singur în timp ce tu joci."
+  },
+  "communities.live.faq.title": {
+    "message": "Cum protejezi Discordul unui streamer: întrebările voastre"
+  },
+  "communities.live.faq.q5": {
+    "message": "Cum îți protejezi Discordul când ești streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Înainte să-ți arăți invitația în live, activează [captcha](/docs/features/captcha) și [anti-raidul](/docs/features/raid-mode). [Blochează mesajele private](/docs/features/dm-lock) ca să eviți concursurile false și cere-le moderatorilor să folosească autentificarea în doi pași. [Lista noastră de 10 puncte](/learn/secure-discord-server) le ia pe toate în ordine."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Cum protejezi un Discord de gaming: întrebările voastre"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Cum protejezi un server Discord de gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Filtrează mai întâi sosirile cu [captcha](/docs/features/captcha) și [anti-raidul](/docs/features/raid-mode). Apoi păstrează permisiunea Administrator pentru două sau trei persoane și o [copie de rezervă](/docs/features/backup) a canalelor și a rolurilor tale. [Lista noastră de 10 puncte](/learn/secure-discord-server) le ia pe toate în ordine."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Serverele cele mai vizibile sunt și cele mai expuse: o [comunitate de gaming](/communities/games) în ziua unei actualizări importante sau Discordul unui [streamer](/communities/creators) a cărui invitație apare în live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Nu toate serverele atrag aceleași probleme: vezi ce recomandăm pentru un [server de gaming](/communities/games), pentru [Discordul unui creator](/communities/creators) sau pentru [cel al unei companii](/business)."
   }
 }

@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "मेरे सर्वर पर सेट करें"
   },
-  "communities.world.faq": {
-    "message": "आपके सवाल"
-  },
   "communities.world.premium": {
     "message": "Premium देखें"
   },
@@ -12226,16 +12223,16 @@
     "message": "आप लाइव हैं। आपका Discord सुरक्षित है।"
   },
   "communities.live.hero.text": {
-    "message": "एक वीडियो वायरल हुआ और सैकड़ों लोग एक साथ आ गए, ट्रोल और नकली अकाउंट समेत। RaidProtect वह Discord बॉट है जो उन्हें प्रवेश पर ही छाँट देता है, वह भी मुफ़्त।"
+    "message": "एक वीडियो वायरल हुआ और आपके Discord सर्वर पर सैकड़ों लोग एक साथ आ गए, ट्रोल और नकली अकाउंट समेत। RaidProtect वह बॉट है जो उन्हें प्रवेश पर ही छाँट देता है, वह भी मुफ़्त।"
   },
   "communities.live.servers.title": {
-    "message": "क्रिएटर और उनकी कम्युनिटी, जो पहले से सुरक्षित हैं"
+    "message": "ये क्रिएटर पहले से RaidProtect से अपना Discord सुरक्षित रखते हैं"
   },
   "communities.live.features.title": {
-    "message": "आप शो संभालें, नज़र RaidProtect रखेगा"
+    "message": "आपके क्रिएटर Discord के लिए चार सुरक्षाएँ"
   },
   "communities.live.features.text": {
-    "message": "चार मुफ़्त सुरक्षाएँ, ताकि लाइव के दौरान आपका आधा ध्यान मॉडरेशन पर न रहे।"
+    "message": "आप शो संभालें, नज़र RaidProtect रखेगा: अब लाइव के दौरान आधा ध्यान मॉडरेशन पर रखने की ज़रूरत नहीं। और यह मुफ़्त है।"
   },
   "communities.world.feature.captcha": {
     "message": "कैप्चा"
@@ -12310,16 +12307,16 @@
     "message": "आपके गेम सर्वर के लिए मुफ़्त Discord सुरक्षा बॉट: एंटी-रेड, कैप्चा, एंटी-स्पैम और रिपोर्ट। FiveM, Minecraft, Roblox या आपके अपने गेम के लिए।"
   },
   "communities.arcade.hero.title": {
-    "message": "खिलाड़ी खेलें। Discord को RaidProtect संभाले।"
+    "message": "आपके खिलाड़ी खेलें। RaidProtect आपका Discord सुरक्षित रखे।"
   },
   "communities.arcade.hero.text": {
-    "message": "रेड, चीट बेचने वाले, नकली अकाउंट: गेम सर्वर जितने खिलाड़ी खींचता है, उतनी ही मुसीबतें भी। RaidProtect वह Discord बॉट है जो उन्हें रोकता है, वह भी मुफ़्त।"
+    "message": "रेड, चीट बेचने वाले, नकली अकाउंट: गेमिंग Discord सर्वर जितने खिलाड़ी खींचता है, उतनी ही मुसीबतें भी। RaidProtect वह Discord बॉट है जो उन्हें रोकता है, वह भी मुफ़्त।"
   },
   "communities.arcade.servers.title": {
-    "message": "गेम और गेमिंग कम्युनिटी, जो पहले से सुरक्षित हैं"
+    "message": "ये पहले से RaidProtect से अपना गेमिंग Discord सुरक्षित रखते हैं"
   },
   "communities.arcade.features.title": {
-    "message": "चार सुरक्षाएँ, बिना किसी ब्रेक के"
+    "message": "आपके गेमिंग Discord के लिए चार सुरक्षाएँ"
   },
   "communities.arcade.features.text": {
     "message": "ये मुफ़्त हैं और आपके खिलाड़ियों के खेलते समय अपने आप चलती रहती हैं।"
@@ -12352,10 +12349,10 @@
     "message": "फिर भी कोई संदिग्ध मैसेज निकल गया? कोई भी मेंबर उसकी [रिपोर्ट कर सकता है](/docs/features/reports)। आपके मॉडरेटर को मैसेज के साथ अलर्ट मिलता है।"
   },
   "communities.arcade.faq.q1": {
-    "message": "क्या यह Minecraft या FiveM सर्वर के साथ काम करता है?"
+    "message": "Minecraft या FiveM सर्वर के Discord की सुरक्षा के लिए कौन सा बॉट चुनें?"
   },
   "communities.arcade.faq.a1": {
-    "message": "हाँ: गेम कोई भी हो, RaidProtect आपके सर्वर के Discord की सुरक्षा करता है। गेम में कुछ इंस्टॉल नहीं करना पड़ता, बस बॉट को इनवाइट करें और [`/setup`](/docs/setup) चलाएँ।"
+    "message": "RaidProtect दोनों के लिए सही है: गेम कोई भी हो, यह आपके Discord की सुरक्षा करता है। गेम में कुछ इंस्टॉल नहीं करना पड़ता, बस बॉट को इनवाइट करें और [`/setup`](/docs/setup) चलाएँ।"
   },
   "communities.arcade.faq.q2": {
     "message": "क्या RaidProtect गेम सर्वर के लिए मुफ़्त है?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "दो मिनट का सेटअप, फिर आप खेलते रहें और सर्वर की सुरक्षा अपने आप चलती रहेगी।"
+  },
+  "communities.live.faq.title": {
+    "message": "स्ट्रीमर का Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.live.faq.q5": {
+    "message": "स्ट्रीमर अपना Discord सर्वर कैसे सुरक्षित करें?"
+  },
+  "communities.live.faq.a5": {
+    "message": "लाइव में अपना इनवाइट दिखाने से पहले [कैप्चा](/docs/features/captcha) और [एंटी-रेड](/docs/features/raid-mode) चालू करें। नकली गिवअवे से बचने के लिए [DM बंद करें](/docs/features/dm-lock) और अपने मॉडरेटर से दो-चरणीय ऑथेंटिकेशन (2FA) चालू करने को कहें। हमारी [10 बिंदुओं की चेकलिस्ट](/learn/secure-discord-server) में सब कुछ क्रम से दिया गया है।"
+  },
+  "communities.arcade.faq.title": {
+    "message": "गेमिंग Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "गेमिंग Discord सर्वर कैसे सुरक्षित करें?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "सबसे पहले [कैप्चा](/docs/features/captcha) और [एंटी-रेड](/docs/features/raid-mode) से नए आने वालों को छाँटें। फिर “एडमिनिस्ट्रेटर” परमिशन सिर्फ़ दो-तीन लोगों के पास रखें और अपने चैनल और रोल का [बैकअप](/docs/features/backup) बनाकर रखें। हमारी [10 बिंदुओं की चेकलिस्ट](/learn/secure-discord-server) में सब कुछ क्रम से दिया गया है।"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "जो सर्वर सबसे ज़्यादा नज़र में रहते हैं, ख़तरा भी उन्हीं को सबसे ज़्यादा होता है: जैसे बड़े अपडेट के दिन कोई [गेमिंग कम्युनिटी](/communities/games), या किसी [स्ट्रीमर](/communities/creators) का Discord, जिसका इनवाइट लाइव में दिख जाए।"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "हर सर्वर की मुसीबतें एक जैसी नहीं होतीं: देखें कि हम [गेमिंग सर्वर](/communities/games), [क्रिएटर के Discord](/communities/creators) और [कंपनी के Discord](/business) के लिए क्या सलाह देते हैं।"
   }
 }

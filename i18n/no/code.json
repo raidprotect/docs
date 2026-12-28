@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Gjør det på serveren min"
   },
-  "communities.world.faq": {
-    "message": "Spørsmålene dine"
-  },
   "communities.world.premium": {
     "message": "Se Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Den gratis Discord-boten som beskytter fellesskapet ditt: captcha, anti-raid, anti-spam og Stengte DM. For Twitch-streamere og YouTube-skapere."
   },
   "communities.live.hero.title": {
-    "message": "Du er live. Discorden din blir passet på."
+    "message": "Du er live. Discorden din er beskyttet."
   },
   "communities.live.hero.text": {
-    "message": "Én video tar av, og hundrevis av folk strømmer inn på én gang, troll og falske kontoer inkludert. RaidProtect er Discord-boten som sorterer dem i døra, helt gratis."
+    "message": "Én video tar av, og hundrevis av folk strømmer inn på Discord-serveren din på én gang, troll og falske kontoer inkludert. RaidProtect er boten som sorterer dem i døra, helt gratis."
   },
   "communities.live.servers.title": {
-    "message": "Innholdsskapere og fellesskap som allerede er beskyttet"
+    "message": "Disse skaperne beskytter allerede Discorden sin med RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Du underholder, RaidProtect følger med"
+    "message": "Fire beskyttelser for Discorden din som skaper"
   },
   "communities.live.features.text": {
-    "message": "Fire gratis beskyttelser, så du slipper å moderere med et halvt øye mens du er live."
+    "message": "Du underholder, RaidProtect følger med: slutt på å moderere med et halvt øye mens du er live. Og det er gratis."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Den gratis Discord-boten som beskytter gamingserveren din: anti-raid, captcha, anti-spam og rapporter. For FiveM, Minecraft, Roblox eller ditt eget spill."
   },
   "communities.arcade.hero.title": {
-    "message": "Spillerne spiller. RaidProtect vokter Discorden."
+    "message": "Spillerne spiller. RaidProtect beskytter Discorden din."
   },
   "communities.arcade.hero.text": {
-    "message": "Raid, jukseselgere, falske kontoer: en gamingserver tiltrekker seg like mye trøbbel som spillere. RaidProtect er Discord-boten som stopper dem, helt gratis."
+    "message": "Raid, jukseselgere, falske kontoer: en Discord-server for gaming tiltrekker seg like mye trøbbel som spillere. RaidProtect er Discord-boten som stopper dem, helt gratis."
   },
   "communities.arcade.servers.title": {
-    "message": "Spill og gamingfellesskap som allerede er beskyttet"
+    "message": "De beskytter allerede gaming-Discorden sin med RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Fire beskyttelser, null dødtid"
+    "message": "Fire beskyttelser for gaming-Discorden din"
   },
   "communities.arcade.features.text": {
     "message": "De er gratis og går av seg selv mens spillerne dine spiller."
@@ -12352,10 +12349,10 @@
     "message": "Slipper en mistenkelig melding likevel gjennom? Alle medlemmer kan [rapportere den](/docs/features/reports). Moderatorene dine får varselet sammen med meldingen."
   },
   "communities.arcade.faq.q1": {
-    "message": "Fungerer det med en Minecraft- eller FiveM-server?"
+    "message": "Hvilken bot kan beskytte Discorden til en Minecraft- eller FiveM-server?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Ja: RaidProtect beskytter Discorden til serveren din, uansett spill. Du trenger ikke å installere noe i selve spillet, bare inviter boten og kjør [`/setup`](/docs/setup)."
+    "message": "RaidProtect passer for begge: den beskytter Discorden din, uansett spill. Du trenger ikke å installere noe i selve spillet, bare inviter boten og kjør [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Er RaidProtect gratis for en gamingserver?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "To minutters oppsett, og så klarer serveren seg selv mens du spiller."
+  },
+  "communities.live.faq.title": {
+    "message": "Beskytte Discorden til en streamer: spørsmålene dine"
+  },
+  "communities.live.faq.q5": {
+    "message": "Hvordan beskytter du Discorden din som streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Slå på [captcha](/docs/features/captcha) og [anti-raid](/docs/features/raid-mode) før du viser invitasjonen live. [Steng DM](/docs/features/dm-lock) for å unngå falske konkurranser, og be moderatorene dine om å bruke tofaktorautentisering. [Sjekklisten vår i 10 punkter](/learn/secure-discord-server) tar alt i rekkefølge."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Beskytte en gaming-Discord: spørsmålene dine"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Hvordan beskytter du en Discord-server for gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Begynn med å filtrere nye medlemmer med [captcha](/docs/features/captcha) og [anti-raid](/docs/features/raid-mode). Gi deretter tillatelsen Administrator til bare to eller tre personer, og ha en [sikkerhetskopi](/docs/features/backup) av kanalene og rollene dine. [Sjekklisten vår i 10 punkter](/learn/secure-discord-server) tar alt i rekkefølge."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "De mest synlige serverne er de mest utsatte: et [gamingfellesskap](/communities/games) den dagen det kommer en stor oppdatering, eller Discorden til en [streamer](/communities/creators) som viser invitasjonen live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ikke alle servere tiltrekker seg de samme problemene: se hva vi anbefaler for en [gamingserver](/communities/games), for [Discorden til en skaper](/communities/creators) eller for [Discorden til en bedrift](/business)."
   }
 }

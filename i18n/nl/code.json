@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Op mijn server instellen"
   },
-  "communities.world.faq": {
-    "message": "Jouw vragen"
-  },
   "communities.world.premium": {
     "message": "Bekijk Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "De gratis Discord-bot die je community beschermt: captcha, anti-raid, antispam en DM-vergrendeling. Voor Twitch-streamers en YouTube-creators."
   },
   "communities.live.hero.title": {
-    "message": "Jij bent live. Je Discord wordt bewaakt."
+    "message": "Jij bent live. Je Discord is beschermd."
   },
   "communities.live.hero.text": {
-    "message": "Eén video slaat aan en er komen honderden mensen tegelijk binnen, inclusief trollen en nepaccounts. RaidProtect is de Discord-bot die ze bij de ingang filtert, helemaal gratis."
+    "message": "Eén video slaat aan en er komen honderden mensen tegelijk je Discord-server binnen, inclusief trollen en nepaccounts. RaidProtect is de bot die ze bij de ingang filtert, helemaal gratis."
   },
   "communities.live.servers.title": {
-    "message": "Deze creators en community's zijn al beschermd"
+    "message": "Deze creators beschermen hun Discord al met RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Jij maakt de show, RaidProtect houdt de wacht"
+    "message": "Vier beveiligingen voor je Discord als creator"
   },
   "communities.live.features.text": {
-    "message": "Vier gratis beveiligingen, zodat je tijdens je streams niet meer half hoeft mee te modereren."
+    "message": "Jij maakt de show, RaidProtect houdt de wacht: nooit meer half meemodereren tijdens je streams. En het is gratis."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "De gratis Discord-bot die je gamingserver beschermt: anti-raid, captcha, antispam en meldingen. Voor FiveM, Minecraft, Roblox of je eigen game."
   },
   "communities.arcade.hero.title": {
-    "message": "Je spelers gamen. RaidProtect bewaakt de Discord."
+    "message": "Je spelers gamen. RaidProtect beschermt jouw Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Raids, cheatverkopers, nepaccounts: een gamingserver trekt net zoveel ellende als spelers aan. RaidProtect is de Discord-bot die ze tegenhoudt, helemaal gratis."
+    "message": "Raids, cheatverkopers, nepaccounts: een gaming-Discord-server trekt net zoveel ellende als spelers aan. RaidProtect is de Discord-bot die ze tegenhoudt, helemaal gratis."
   },
   "communities.arcade.servers.title": {
-    "message": "Deze games en gamingcommunity's zijn al beschermd"
+    "message": "Zij beschermen hun gaming-Discord al met RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Vier beveiligingen, nul downtime"
+    "message": "Vier beveiligingen voor je gaming-Discord"
   },
   "communities.arcade.features.text": {
     "message": "Ze zijn gratis en draaien vanzelf terwijl je spelers gamen."
@@ -12352,10 +12349,10 @@
     "message": "Glipt er toch een verdacht bericht doorheen? Elk lid kan het [melden](/docs/features/reports). Je moderators krijgen de melding met het bericht erbij."
   },
   "communities.arcade.faq.q1": {
-    "message": "Werkt het met een Minecraft- of FiveM-server?"
+    "message": "Welke bot beschermt de Discord van een Minecraft- of FiveM-server?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Ja: RaidProtect beschermt de Discord van je server, welke game het ook is. Je hoeft in de game niets te installeren, nodig gewoon de bot uit en start [`/setup`](/docs/setup)."
+    "message": "RaidProtect is geschikt voor allebei: het beschermt je Discord, welke game het ook is. Je hoeft in de game niets te installeren, nodig gewoon de bot uit en start [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Is RaidProtect gratis voor een gamingserver?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "In twee minuten ingesteld, en je server redt zich prima terwijl jij speelt."
+  },
+  "communities.live.faq.title": {
+    "message": "De Discord van een streamer beschermen: jouw vragen"
+  },
+  "communities.live.faq.q5": {
+    "message": "Hoe bescherm je je Discord als streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Zet de [captcha](/docs/features/captcha) en de [anti-raid](/docs/features/raid-mode) aan voordat je je uitnodiging in je stream laat zien. [Vergrendel de DM's](/docs/features/dm-lock) om nepwinacties te voorkomen en vraag je moderators om tweestapsverificatie aan te zetten. Onze [checklist in 10 punten](/learn/secure-discord-server) zet alles op een rij."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Een gaming-Discord beschermen: jouw vragen"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Hoe bescherm je een gaming-Discord-server?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Filter eerst wie er binnenkomt met de [captcha](/docs/features/captcha) en de [anti-raid](/docs/features/raid-mode). Geef daarna maar twee of drie mensen de machtiging Beheerder en zorg voor een [back-up](/docs/features/backup) van je kanalen en rollen. Onze [checklist in 10 punten](/learn/secure-discord-server) zet alles op een rij."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "De zichtbaarste servers lopen het meeste risico: een [gamingcommunity](/communities/games) op de dag van een grote update, of de Discord van een [streamer](/communities/creators) die de uitnodiging live in beeld brengt."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Niet elke server trekt dezelfde ellende aan: bekijk wat we aanraden voor een [gamingserver](/communities/games), voor de [Discord van een creator](/communities/creators) of voor [die van een bedrijf](/business)."
   }
 }

@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "在我的伺服器上設定"
   },
-  "communities.world.faq": {
-    "message": "常見問題"
-  },
   "communities.world.premium": {
     "message": "了解 Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "免費的 Discord 機器人，用驗證碼、防突襲、防垃圾訊息和私訊鎖定守護您的社群，適合 Twitch 實況主和 YouTube 創作者。"
   },
   "communities.live.hero.title": {
-    "message": "您專心開台，Discord 有人顧。"
+    "message": "您正在開台。您的 Discord 有人守護。"
   },
   "communities.live.hero.text": {
-    "message": "一支影片爆紅，幾百人會同時湧入，酸民和假帳號也混在其中。RaidProtect 是免費的 Discord 機器人，在入口就幫您過濾。"
+    "message": "一支影片爆紅，幾百人會同時湧入您的 Discord 伺服器，酸民和假帳號也混在其中。RaidProtect 是免費的機器人，在入口就幫您過濾。"
   },
   "communities.live.servers.title": {
-    "message": "已受保護的創作者與他們的社群"
+    "message": "這些創作者已經在用 RaidProtect 保護 Discord"
   },
   "communities.live.features.title": {
-    "message": "您負責開台，RaidProtect 負責看守"
+    "message": "創作者 Discord 的四項防護"
   },
   "communities.live.features.text": {
-    "message": "四項免費防護，直播時不必再分心管理伺服器。"
+    "message": "您負責開台，RaidProtect 負責看守，直播時不必再分心管理伺服器，而且是免費的。"
   },
   "communities.world.feature.captcha": {
     "message": "驗證碼"
@@ -12310,16 +12307,16 @@
     "message": "保護遊戲伺服器的免費 Discord 機器人：防突襲、驗證碼、防垃圾訊息和檢舉，適合 FiveM、Minecraft、Roblox 等遊戲。"
   },
   "communities.arcade.hero.title": {
-    "message": "玩家盡情玩，Discord 交給 RaidProtect。"
+    "message": "玩家盡情玩。RaidProtect 保護您的 Discord。"
   },
   "communities.arcade.hero.text": {
-    "message": "突襲、外掛販售者、假帳號：遊戲伺服器引來的麻煩不比玩家少。RaidProtect 是免費的 Discord 機器人，專門擋下他們。"
+    "message": "突襲、外掛販售者、假帳號：遊戲 Discord 伺服器引來的麻煩不比玩家少。RaidProtect 是免費的 Discord 機器人，專門擋下他們。"
   },
   "communities.arcade.servers.title": {
-    "message": "已受保護的遊戲與玩家社群"
+    "message": "他們已經在用 RaidProtect 保護遊戲 Discord"
   },
   "communities.arcade.features.title": {
-    "message": "四重防護，全程不斷線"
+    "message": "遊戲 Discord 的四項防護"
   },
   "communities.arcade.features.text": {
     "message": "全部免費，玩家玩遊戲的時候，它們自動運作。"
@@ -12352,10 +12349,10 @@
     "message": "還是有可疑訊息漏網？任何成員都可以[檢舉](/docs/features/reports)。管理人員會收到附上該訊息的警報。"
   },
   "communities.arcade.faq.q1": {
-    "message": "Minecraft 或 FiveM 伺服器也能用嗎？"
+    "message": "保護 Minecraft 或 FiveM 伺服器的 Discord，該用哪個機器人？"
   },
   "communities.arcade.faq.a1": {
-    "message": "可以：不管是什麼遊戲，RaidProtect 保護的都是您伺服器的 Discord。遊戲端不必安裝任何東西，只要邀請機器人並執行 [`/setup`](/docs/setup) 就好。"
+    "message": "RaidProtect 兩者都適用：不管是什麼遊戲，它都能保護您的 Discord。遊戲端不必安裝任何東西，只要邀請機器人並執行 [`/setup`](/docs/setup) 就好。"
   },
   "communities.arcade.faq.q2": {
     "message": "遊戲伺服器可以免費使用 RaidProtect 嗎？"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "安裝只要兩分鐘，您玩遊戲的時候，伺服器也能安然無恙。"
+  },
+  "communities.live.faq.title": {
+    "message": "保護實況主的 Discord：常見問題"
+  },
+  "communities.live.faq.q5": {
+    "message": "實況主該如何保護自己的 Discord 伺服器？"
+  },
+  "communities.live.faq.a5": {
+    "message": "在直播中秀出邀請連結之前，先開啟[驗證碼](/docs/features/captcha)和[防突襲](/docs/features/raid-mode)。[鎖定私訊](/docs/features/dm-lock)可以防範假抽獎，也請管理人員啟用雙重驗證。我們的 [10 項檢查清單](/learn/secure-discord-server)依序列出了所有步驟。"
+  },
+  "communities.arcade.faq.title": {
+    "message": "保護遊戲 Discord：常見問題"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "如何保護遊戲 Discord 伺服器？"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "先用[驗證碼](/docs/features/captcha)和[防突襲](/docs/features/raid-mode)過濾新加入的人。接著只把管理員權限交給兩三個人，並為頻道和身分組保留一份[備份](/docs/features/backup)。我們的 [10 項檢查清單](/learn/secure-discord-server)依序列出了所有步驟。"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "越顯眼的伺服器，風險越高：像是大型更新當天的[遊戲社群](/communities/games)，或是邀請連結出現在直播裡的[實況主](/communities/creators) Discord。"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "不同的伺服器會遇到不同的麻煩：看看我們給[遊戲伺服器](/communities/games)、[創作者的 Discord](/communities/creators) 和[企業 Discord](/business) 的建議。"
   }
 }

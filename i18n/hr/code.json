@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Postavi na mom poslužitelju"
   },
-  "communities.world.faq": {
-    "message": "Vaša pitanja"
-  },
   "communities.world.premium": {
     "message": "Pogledaj Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Besplatan Discord bot koji štiti vašu zajednicu: captcha, anti-raid, anti-spam i zatvaranje privatnih poruka. Za Twitch streamere i YouTube kreatore."
   },
   "communities.live.hero.title": {
-    "message": "Vi ste uživo. Vaš Discord je na sigurnom."
+    "message": "Vi ste uživo. Vaš Discord je zaštićen."
   },
   "communities.live.hero.text": {
-    "message": "Jedan video uspije i odjednom stignu stotine ljudi, a s njima i trollovi i lažni računi. RaidProtect je Discord bot koji ih probire na ulazu, besplatno."
+    "message": "Jedan video postane viralan i odjednom na vaš Discord poslužitelj stignu stotine ljudi, a s njima i trollovi i lažni računi. RaidProtect je bot koji ih probire na ulazu, besplatno."
   },
   "communities.live.servers.title": {
-    "message": "Kreatori i njihove zajednice koje već štitimo"
+    "message": "Ovi kreatori već štite svoj Discord uz RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Vi zabavljate, RaidProtect pazi"
+    "message": "Četiri zaštite za vaš kreatorski Discord"
   },
   "communities.live.features.text": {
-    "message": "Četiri besplatne zaštite, da tijekom streama ne morate jednim okom moderirati."
+    "message": "Vi zabavljate, RaidProtect pazi: tijekom streama više ne morate jednim okom moderirati. I to besplatno."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Besplatan Discord bot koji štiti vaš igraći poslužitelj: anti-raid, captcha, anti-spam i prijave. Za FiveM, Minecraft, Roblox ili vašu vlastitu igru."
   },
   "communities.arcade.hero.title": {
-    "message": "Igrači igraju. RaidProtect čuva Discord."
+    "message": "Igrači igraju. RaidProtect štiti vaš Discord."
   },
   "communities.arcade.hero.text": {
-    "message": "Raidovi, prodavači cheatova, lažni računi: igraći poslužitelj privlači jednako nevolja koliko i igrača. RaidProtect je Discord bot koji ih zaustavlja, besplatno."
+    "message": "Raidovi, prodavači cheatova, lažni računi: gaming Discord poslužitelj privlači jednako nevolja koliko i igrača. RaidProtect je Discord bot koji ih zaustavlja, besplatno."
   },
   "communities.arcade.servers.title": {
-    "message": "Igre i gaming zajednice koje već štitimo"
+    "message": "Oni već štite svoj gaming Discord uz RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Četiri zaštite, nula praznog hoda"
+    "message": "Četiri zaštite za vaš gaming Discord"
   },
   "communities.arcade.features.text": {
     "message": "Besplatne su i rade same dok vaši igrači igraju."
@@ -12352,10 +12349,10 @@
     "message": "Sumnjiva poruka ipak se provukla? Svaki je član može [prijaviti](/docs/features/reports). Moderatori dobivaju upozorenje zajedno s porukom."
   },
   "communities.arcade.faq.q1": {
-    "message": "Radi li to s Minecraft ili FiveM poslužiteljem?"
+    "message": "Koji bot odabrati za zaštitu Discorda Minecraft ili FiveM poslužitelja?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Da: RaidProtect štiti Discord vašeg poslužitelja, bez obzira na igru. Na strani igre ne treba ništa instalirati, dovoljno je pozvati bota i pokrenuti [`/setup`](/docs/setup)."
+    "message": "RaidProtect odgovara za oba: štiti vaš Discord, bez obzira na igru. Na strani igre ne treba ništa instalirati, dovoljno je pozvati bota i pokrenuti [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Je li RaidProtect besplatan za igraći poslužitelj?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Dvije minute postavljanja i vaš se poslužitelj brine sam za sebe dok vi igrate."
+  },
+  "communities.live.faq.title": {
+    "message": "Kako zaštititi Discord streamera: vaša pitanja"
+  },
+  "communities.live.faq.q5": {
+    "message": "Kako zaštititi svoj Discord ako ste streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Prije nego što pozivnicu pokažete uživo, uključite [captchu](/docs/features/captcha) i [anti-raid](/docs/features/raid-mode). [Zatvorite privatne poruke](/docs/features/dm-lock) kako biste spriječili lažne nagradne igre i zatražite od moderatora da uključe dvofaktorsku autentifikaciju. Naša [kontrolna lista u 10 točaka](/learn/secure-discord-server) vodi vas kroz sve, korak po korak."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Kako zaštititi gaming Discord: vaša pitanja"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Kako zaštititi gaming Discord poslužitelj?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Najprije filtrirajte dolaske uz [captchu](/docs/features/captcha) i [anti-raid](/docs/features/raid-mode). Zatim dopuštenje Administrator ostavite samo dvjema ili trima osobama i čuvajte [sigurnosnu kopiju](/docs/features/backup) svojih kanala i uloga. Naša [kontrolna lista u 10 točaka](/learn/secure-discord-server) vodi vas kroz sve, korak po korak."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Najizloženiji su najvidljiviji poslužitelji: [gaming zajednica](/communities/games) na dan velikog ažuriranja ili Discord [streamera](/communities/creators) čija se pozivnica prikazuje uživo."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ne privlače svi poslužitelji iste nevolje: pogledajte što savjetujemo za [gaming poslužitelj](/communities/games), za [Discord kreatora](/communities/creators) ili za [Discord tvrtke](/business)."
   }
 }

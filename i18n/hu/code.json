@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Megcsinálom a saját szerveremen"
   },
-  "communities.world.faq": {
-    "message": "Kérdéseid"
-  },
   "communities.world.premium": {
     "message": "A Premium megtekintése"
   },
@@ -12223,19 +12220,19 @@
     "message": "Ingyenes Discord bot a közösséged védelmére: captcha, anti-raid, anti-spam és Privát üzenetek zárolása. Twitch-streamereknek és YouTube-alkotóknak."
   },
   "communities.live.hero.title": {
-    "message": "Te élőben vagy. A Discordod őrzés alatt áll."
+    "message": "Te élőben vagy. A Discordod védve van."
   },
   "communities.live.hero.text": {
-    "message": "Berobban egy videód, és egyszerre több százan érkeznek, trollokkal és kamu fiókokkal együtt. A RaidProtect az a Discord bot, amely már a bejáratnál megszűri őket, ráadásul ingyen."
+    "message": "Berobban egy videód, és egyszerre több százan érkeznek a Discord-szerveredre, trollokkal és kamu fiókokkal együtt. A RaidProtect az a bot, amely már a bejáratnál megszűri őket, ráadásul ingyen."
   },
   "communities.live.servers.title": {
-    "message": "Alkotók és közösségeik, akik már védve vannak"
+    "message": "Ők már a RaidProtecttel védik a Discordjukat"
   },
   "communities.live.features.title": {
-    "message": "Te szórakoztatsz, a RaidProtect őrködik"
+    "message": "Négy védelem az alkotói Discordodnak"
   },
   "communities.live.features.text": {
-    "message": "Négy ingyenes védelem, hogy adás közben ne kelljen fél szemmel moderálnod."
+    "message": "Te szórakoztatsz, a RaidProtect őrködik: adás közben többé nem kell fél szemmel moderálnod. Ráadásul ingyenes."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Ingyenes Discord bot, amely megvédi a játékszervered: anti-raid, captcha, anti-spam és jelentések. FiveM-hez, Minecrafthoz, Robloxhoz vagy saját játékhoz."
   },
   "communities.arcade.hero.title": {
-    "message": "A játékosaid játszanak. A RaidProtect őrzi a Discordot."
+    "message": "A játékosaid játszanak. A RaidProtect védi a Discordodat."
   },
   "communities.arcade.hero.text": {
-    "message": "Raidek, csalóprogram-árusok, kamu fiókok: egy játékszerver ugyanannyi bajt vonz, mint játékost. A RaidProtect az a Discord bot, amely megállítja őket, ráadásul ingyen."
+    "message": "Raidek, csalóprogram-árusok, kamu fiókok: egy gaming Discord-szerver ugyanannyi bajt vonz, mint játékost. A RaidProtect az a Discord bot, amely megállítja őket, ráadásul ingyen."
   },
   "communities.arcade.servers.title": {
-    "message": "Játékok és gaming közösségek, amelyek már védve vannak"
+    "message": "Ők már a RaidProtecttel védik a gaming Discordjukat"
   },
   "communities.arcade.features.title": {
-    "message": "Négy védelem, nulla kiesés"
+    "message": "Négy védelem a gaming Discordodnak"
   },
   "communities.arcade.features.text": {
     "message": "Ingyenesek, és maguktól működnek, amíg a játékosaid játszanak."
@@ -12352,10 +12349,10 @@
     "message": "Mégis átcsúszott egy gyanús üzenet? Bármelyik tag [jelentheti](/docs/features/reports). A moderátoraid az üzenettel együtt kapják meg a riasztást."
   },
   "communities.arcade.faq.q1": {
-    "message": "Működik Minecraft- vagy FiveM-szerverrel?"
+    "message": "Melyik bot védi meg egy Minecraft- vagy FiveM-szerver Discordját?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Igen: a RaidProtect a szervered Discordját védi, bármi legyen is a játék. A játék oldalán semmit sem kell telepíteni, elég meghívni a botot és elindítani a [`/setup`](/docs/setup) parancsot."
+    "message": "A RaidProtect mindkettőhöz jó: a Discordodat védi, bármi legyen is a játék. A játék oldalán semmit sem kell telepíteni, elég meghívni a botot és elindítani a [`/setup`](/docs/setup) parancsot."
   },
   "communities.arcade.faq.q2": {
     "message": "Ingyenes a RaidProtect egy játékszervernek?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Két perc telepítés, és a szervered magától is megállja a helyét, amíg te játszol."
+  },
+  "communities.live.faq.title": {
+    "message": "Streamer Discord védelme: a kérdéseitek"
+  },
+  "communities.live.faq.q5": {
+    "message": "Hogyan védheted meg a Discordodat streamerként?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Mielőtt élőben megmutatod a meghívódat, kapcsold be a [captchát](/docs/features/captcha) és az [anti-raidet](/docs/features/raid-mode). [Zárold a privát üzeneteket](/docs/features/dm-lock) a kamu nyereményjátékok ellen, és kérd meg a moderátoraidat, hogy használjanak kétlépcsős azonosítást. A [10 pontos ellenőrzőlistánk](/learn/secure-discord-server) sorban végigvezet mindenen."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Gaming Discord védelme: a kérdéseitek"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Hogyan védhetsz meg egy gaming Discord-szervert?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Először szűrd meg az érkezőket a [captchával](/docs/features/captcha) és az [anti-raiddel](/docs/features/raid-mode). Ezután csak két-három embernek adj Adminisztrátor jogosultságot, és legyen [mentésed](/docs/features/backup) a csatornáidról és a szerepköreidről. A [10 pontos ellenőrzőlistánk](/learn/secure-discord-server) sorban végigvezet mindenen."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "A legismertebb szerverek vannak a legnagyobb veszélyben: egy [gaming közösség](/communities/games) egy nagy frissítés napján, vagy egy [streamer](/communities/creators) Discordja, amikor a meghívója élő adásba kerül."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Nem minden szerver vonzza ugyanazt a bajt: nézd meg, mit ajánlunk egy [gaming szervernek](/communities/games), egy [alkotó Discordjának](/communities/creators) vagy egy [cég Discordjának](/business)."
   }
 }

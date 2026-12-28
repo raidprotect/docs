@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Tee sama omalla palvelimellani"
   },
-  "communities.world.faq": {
-    "message": "Kysymyksiäsi"
-  },
   "communities.world.premium": {
     "message": "Katso Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Ilmainen Discord-botti suojaa yhteisösi: captcha, raidinesto, anti-spam ja yksityisviestien lukitus. Twitch-striimaajille ja YouTube-tubettajille."
   },
   "communities.live.hero.title": {
-    "message": "Sinä olet livenä. Discordisi on vartioitu."
+    "message": "Sinä olet livenä. Discordisi on suojattu."
   },
   "communities.live.hero.text": {
-    "message": "Video lähtee lentoon, ja satoja ihmisiä saapuu kerralla, trollit ja valetilit mukaan lukien. RaidProtect on Discord-botti, joka seuloo tulijat jo ovella, ilmaiseksi."
+    "message": "Video lähtee lentoon, ja satoja ihmisiä saapuu kerralla Discord-palvelimellesi, trollit ja valetilit mukaan lukien. RaidProtect on botti, joka seuloo tulijat jo ovella, ilmaiseksi."
   },
   "communities.live.servers.title": {
-    "message": "Sisällöntuottajia ja yhteisöjä, jotka on jo suojattu"
+    "message": "Nämä sisällöntuottajat suojaavat jo Discordinsa RaidProtectilla"
   },
   "communities.live.features.title": {
-    "message": "Sinä viihdytät, RaidProtect vahtii"
+    "message": "Neljä suojausta sisällöntuottajan Discordiin"
   },
   "communities.live.features.text": {
-    "message": "Neljä ilmaista suojausta, jotta sinun ei tarvitse moderoida toisella silmällä kesken liven."
+    "message": "Sinä viihdytät, RaidProtect vahtii: enää ei tarvitse moderoida toisella silmällä kesken liven. Ja se on ilmaista."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Ilmainen Discord-botti, joka suojaa peliyhteisösi: raidinesto, captcha, anti-spam ja ilmoitukset. FiveM, Minecraft, Roblox tai ihan oma pelisi."
   },
   "communities.arcade.hero.title": {
-    "message": "Pelaajasi pelaavat. RaidProtect vartioi Discordia."
+    "message": "Pelaajasi pelaavat. RaidProtect suojaa Discordisi."
   },
   "communities.arcade.hero.text": {
-    "message": "Raideja, cheatien myyjiä, valetilejä: pelipalvelin houkuttelee yhtä paljon harmia kuin pelaajia. RaidProtect on Discord-botti, joka pysäyttää ne, ilmaiseksi."
+    "message": "Raideja, cheatien myyjiä, valetilejä: pelaajien Discord-palvelin houkuttelee yhtä paljon harmia kuin pelaajia. RaidProtect on Discord-botti, joka pysäyttää ne, ilmaiseksi."
   },
   "communities.arcade.servers.title": {
-    "message": "Pelejä ja peliyhteisöjä, jotka on jo suojattu"
+    "message": "He suojaavat jo peliyhteisönsä Discordin RaidProtectilla"
   },
   "communities.arcade.features.title": {
-    "message": "Neljä suojausta, nolla katkosta"
+    "message": "Neljä suojausta peliyhteisösi Discordiin"
   },
   "communities.arcade.features.text": {
     "message": "Ne ovat ilmaisia ja toimivat itsestään sillä aikaa, kun pelaajasi pelaavat."
@@ -12352,10 +12349,10 @@
     "message": "Pääsikö epäilyttävä viesti silti läpi? Kuka tahansa jäsen voi [ilmoittaa siitä](/docs/features/reports). Moderaattorisi saavat hälytyksen, jossa viesti on mukana."
   },
   "communities.arcade.faq.q1": {
-    "message": "Toimiiko se Minecraft- tai FiveM-palvelimen kanssa?"
+    "message": "Mikä botti suojaa Minecraft- tai FiveM-palvelimen Discordin?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Kyllä: RaidProtect suojaa palvelimesi Discordia pelistä riippumatta. Itse peliin ei tarvitse asentaa mitään, riittää että kutsut botin ja suoritat komennon [`/setup`](/docs/setup)."
+    "message": "RaidProtect sopii molempiin: se suojaa Discordisi pelistä riippumatta. Itse peliin ei tarvitse asentaa mitään, riittää että kutsut botin ja suoritat komennon [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Onko RaidProtect ilmainen pelipalvelimelle?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Kahden minuutin asennus, ja palvelimesi pärjää itsekseen sillä aikaa, kun pelaat."
+  },
+  "communities.live.faq.title": {
+    "message": "Striimaajan Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.live.faq.q5": {
+    "message": "Miten striimaaja suojaa Discordinsa?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Ota [captcha](/docs/features/captcha) ja [raidinesto](/docs/features/raid-mode) käyttöön ennen kuin näytät kutsusi livessä. [Lukitse yksityisviestit](/docs/features/dm-lock), niin vältyt valearvonnoilta, ja pyydä moderaattoreitasi ottamaan kaksivaiheinen tunnistautuminen käyttöön. [10 kohdan tarkistuslistamme](/learn/secure-discord-server) käy kaiken läpi järjestyksessä."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Peliyhteisön Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Miten peliyhteisön Discord-palvelin suojataan?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Seulo ensin tulijat [captchalla](/docs/features/captcha) ja [raidinestolla](/docs/features/raid-mode). Anna sitten Ylläpitäjä-oikeus vain kahdelle tai kolmelle ihmiselle ja pidä kanavistasi ja rooleistasi [varmuuskopio](/docs/features/backup). [10 kohdan tarkistuslistamme](/learn/secure-discord-server) käy kaiken läpi järjestyksessä."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Näkyvimmät palvelimet ovat alttiimpia: [peliyhteisö](/communities/games) ison päivityksen julkaisupäivänä tai [striimaajan](/communities/creators) Discord, jonka kutsu näkyy livessä."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Kaikki palvelimet eivät houkuttele samoja ongelmia: katso, mitä suosittelemme [pelipalvelimelle](/communities/games), [sisällöntuottajan Discordille](/communities/creators) tai [yrityksen Discordille](/business)."
   }
 }

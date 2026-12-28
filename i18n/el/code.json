@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Να το κάνω στον διακομιστή μου"
   },
-  "communities.world.faq": {
-    "message": "Οι ερωτήσεις σας"
-  },
   "communities.world.premium": {
     "message": "Δείτε το Premium"
   },
@@ -12223,19 +12220,19 @@
     "message": "Δωρεάν bot Discord για την κοινότητά σας: captcha, anti-raid, anti-spam και Κλείδωμα ιδιωτικών μηνυμάτων. Για streamers στο Twitch και YouTubers."
   },
   "communities.live.hero.title": {
-    "message": "Είστε live. Το Discord σας φυλάσσεται."
+    "message": "Είστε live. Το Discord σας προστατεύεται."
   },
   "communities.live.hero.text": {
-    "message": "Ένα βίντεο γίνεται viral και εκατοντάδες άτομα καταφθάνουν μονομιάς, μαζί με trolls και ψεύτικους λογαριασμούς. Το RaidProtect είναι το bot του Discord που κάνει το ξεσκαρτάρισμα στην είσοδο, δωρεάν."
+    "message": "Ένα βίντεο γίνεται viral και εκατοντάδες άτομα καταφθάνουν μονομιάς στον διακομιστή σας στο Discord, μαζί με trolls και ψεύτικους λογαριασμούς. Το RaidProtect είναι το bot που κάνει το ξεσκαρτάρισμα στην είσοδο, δωρεάν."
   },
   "communities.live.servers.title": {
-    "message": "Δημιουργοί και κοινότητες που προστατεύονται ήδη"
+    "message": "Αυτοί οι δημιουργοί προστατεύουν ήδη το Discord τους με το RaidProtect"
   },
   "communities.live.features.title": {
-    "message": "Εσείς κάνετε το σόου, το RaidProtect προσέχει"
+    "message": "Τέσσερις προστασίες για το Discord σας ως δημιουργού"
   },
   "communities.live.features.text": {
-    "message": "Τέσσερις δωρεάν προστασίες, για να μην έχετε πια το ένα μάτι στον συντονισμό όσο κάνετε live."
+    "message": "Εσείς κάνετε το σόου, το RaidProtect προσέχει: τέλος το ένα μάτι στον συντονισμό όσο κάνετε live. Και είναι δωρεάν."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Δωρεάν bot Discord που προστατεύει τον gaming διακομιστή σας: anti-raid, captcha, anti-spam και αναφορές. Για FiveM, Minecraft, Roblox ή δικό σας παιχνίδι."
   },
   "communities.arcade.hero.title": {
-    "message": "Οι παίκτες παίζουν. Το RaidProtect φυλάει το Discord."
+    "message": "Οι παίκτες παίζουν. Το RaidProtect φυλάει το Discord σας."
   },
   "communities.arcade.hero.text": {
-    "message": "Raids, πωλητές cheats, ψεύτικοι λογαριασμοί: ένας διακομιστής παιχνιδιού τραβάει τόσους μπελάδες όσους και παίκτες. Το RaidProtect είναι το bot του Discord που τους σταματά, δωρεάν."
+    "message": "Raids, πωλητές cheats, ψεύτικοι λογαριασμοί: ένας διακομιστής gaming στο Discord τραβάει τόσους μπελάδες όσους και παίκτες. Το RaidProtect είναι το bot του Discord που τους σταματά, δωρεάν."
   },
   "communities.arcade.servers.title": {
-    "message": "Παιχνίδια και κοινότητες gaming που προστατεύονται ήδη"
+    "message": "Προστατεύουν ήδη το gaming Discord τους με το RaidProtect"
   },
   "communities.arcade.features.title": {
-    "message": "Τέσσερις προστασίες, καμία διακοπή"
+    "message": "Τέσσερις προστασίες για το gaming Discord σας"
   },
   "communities.arcade.features.text": {
     "message": "Είναι δωρεάν και δουλεύουν μόνες τους όσο οι παίκτες σας παίζουν."
@@ -12352,10 +12349,10 @@
     "message": "Πέρασε παρ’ όλα αυτά ένα ύποπτο μήνυμα; Οποιοδήποτε μέλος μπορεί να το [αναφέρει](/docs/features/reports). Οι συντονιστές σας λαμβάνουν την ειδοποίηση μαζί με το μήνυμα."
   },
   "communities.arcade.faq.q1": {
-    "message": "Λειτουργεί με διακομιστή Minecraft ή FiveM;"
+    "message": "Ποιο bot προστατεύει το Discord ενός διακομιστή Minecraft ή FiveM;"
   },
   "communities.arcade.faq.a1": {
-    "message": "Ναι: το RaidProtect προστατεύει το Discord του διακομιστή σας, όποιο κι αν είναι το παιχνίδι. Δεν εγκαθιστάτε τίποτα στο ίδιο το παιχνίδι, αρκεί να προσκαλέσετε το bot και να εκτελέσετε το [`/setup`](/docs/setup)."
+    "message": "Το RaidProtect κάνει και για τα δύο: προστατεύει το Discord σας, όποιο κι αν είναι το παιχνίδι. Δεν εγκαθιστάτε τίποτα στο ίδιο το παιχνίδι, αρκεί να προσκαλέσετε το bot και να εκτελέσετε το [`/setup`](/docs/setup)."
   },
   "communities.arcade.faq.q2": {
     "message": "Είναι δωρεάν το RaidProtect για διακομιστή παιχνιδιού;"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Δύο λεπτά εγκατάσταση και ο διακομιστής σας τα βγάζει πέρα μόνος του όσο παίζετε."
+  },
+  "communities.live.faq.title": {
+    "message": "Προστασία Discord για streamers: οι ερωτήσεις σας"
+  },
+  "communities.live.faq.q5": {
+    "message": "Πώς προστατεύετε το Discord σας όταν είστε streamer;"
+  },
+  "communities.live.faq.a5": {
+    "message": "Πριν δείξετε την πρόσκλησή σας στο live, ενεργοποιήστε το [captcha](/docs/features/captcha) και το [anti-raid](/docs/features/raid-mode). [Κλειδώστε τα ιδιωτικά μηνύματα](/docs/features/dm-lock) για να αποφύγετε τους ψεύτικους διαγωνισμούς και ζητήστε από τους συντονιστές σας να ενεργοποιήσουν τον έλεγχο ταυτότητας δύο παραγόντων. Η [λίστα ελέγχου μας σε 10 σημεία](/learn/secure-discord-server) τα περιλαμβάνει όλα με τη σειρά."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Προστασία για gaming Discord: οι ερωτήσεις σας"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Πώς προστατεύετε έναν διακομιστή gaming στο Discord;"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Φιλτράρετε πρώτα τις αφίξεις με το [captcha](/docs/features/captcha) και το [anti-raid](/docs/features/raid-mode). Έπειτα δώστε το δικαίωμα «Διαχειριστής» μόνο σε δύο ή τρία άτομα και κρατήστε ένα [αντίγραφο ασφαλείας](/docs/features/backup) των καναλιών και των ρόλων σας. Η [λίστα ελέγχου μας σε 10 σημεία](/learn/secure-discord-server) τα περιλαμβάνει όλα με τη σειρά."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Οι πιο προβεβλημένοι διακομιστές είναι και οι πιο εκτεθειμένοι: μια [κοινότητα gaming](/communities/games) τη μέρα μιας μεγάλης ενημέρωσης ή το Discord ενός [streamer](/communities/creators) που η πρόσκλησή του εμφανίζεται στο live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Δεν τραβούν όλοι οι διακομιστές τους ίδιους μπελάδες: δείτε τι προτείνουμε για έναν [διακομιστή gaming](/communities/games), για το [Discord ενός δημιουργού](/communities/creators) ή για [αυτό μιας επιχείρησης](/business)."
   }
 }

@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "自分のサーバーで設定する"
   },
-  "communities.world.faq": {
-    "message": "よくある質問"
-  },
   "communities.world.premium": {
     "message": "Premium を見る"
   },
@@ -12223,19 +12220,19 @@
     "message": "コミュニティを守る無料の Discord ボット。キャプチャ、荒らし・スパム対策、DM の遮断で、Twitch や YouTube の配信者を支えます。"
   },
   "communities.live.hero.title": {
-    "message": "あなたは配信中。Discord は守られています。"
+    "message": "あなたは配信中。あなたの Discord は守られています。"
   },
   "communities.live.hero.text": {
-    "message": "動画がバズると、何百人もの人が一気に押し寄せます。荒らしや偽アカウントも一緒です。RaidProtect は、入口でそれを見分ける無料の Discord ボットです。"
+    "message": "動画がバズると、何百人もの人が一気に Discord サーバーへ押し寄せます。荒らしや偽アカウントも一緒です。RaidProtect は、入口でそれを見分ける無料のボットです。"
   },
   "communities.live.servers.title": {
-    "message": "すでに守られているクリエイターとコミュニティ"
+    "message": "すでに RaidProtect で Discord を守っているクリエイター"
   },
   "communities.live.features.title": {
-    "message": "盛り上げるのはあなた、見張るのは RaidProtect"
+    "message": "クリエイターの Discord を守る 4 つの機能"
   },
   "communities.live.features.text": {
-    "message": "4 つの無料の保護機能で、配信しながらモデレーションを気にする必要はもうありません。"
+    "message": "盛り上げるのはあなた、見張るのは RaidProtect。配信しながらモデレーションを気にする必要はもうありません。しかも無料です。"
   },
   "communities.world.feature.captcha": {
     "message": "キャプチャ"
@@ -12310,16 +12307,16 @@
     "message": "ゲームサーバーを守る無料の Discord ボット。荒らし対策、キャプチャ、スパム対策、通報を搭載。FiveM、Minecraft、Roblox に。"
   },
   "communities.arcade.hero.title": {
-    "message": "プレイヤーはゲームに集中。Discord は RaidProtect が守る。"
+    "message": "プレイヤーはゲームに集中。あなたの Discord は RaidProtect が守る。"
   },
   "communities.arcade.hero.text": {
-    "message": "レイド、チート販売者、偽アカウント。ゲームサーバーには、プレイヤーと同じくらいトラブルも集まります。RaidProtect は、それを食い止める無料の Discord ボットです。"
+    "message": "レイド、チート販売者、偽アカウント。ゲーミング Discord サーバーには、プレイヤーと同じくらいトラブルも集まります。RaidProtect は、それを食い止める無料の Discord ボットです。"
   },
   "communities.arcade.servers.title": {
-    "message": "すでに守られているゲームとゲーミングコミュニティ"
+    "message": "すでに RaidProtect でゲーミング Discord を守っているサーバー"
   },
   "communities.arcade.features.title": {
-    "message": "4 つの保護、待ち時間ゼロ"
+    "message": "ゲーミング Discord を守る 4 つの機能"
   },
   "communities.arcade.features.text": {
     "message": "すべて無料。みんながプレイしている間も、自動で動き続けます。"
@@ -12352,10 +12349,10 @@
     "message": "怪しいメッセージがすり抜けても、メンバーなら誰でも[通報](/docs/features/reports)できます。モデレーターには、そのメッセージ付きで通知が届きます。"
   },
   "communities.arcade.faq.q1": {
-    "message": "Minecraft や FiveM のサーバーでも使えますか？"
+    "message": "Minecraft や FiveM サーバーの Discord を守るには、どのボットがいい？"
   },
   "communities.arcade.faq.a1": {
-    "message": "はい。どのゲームでも、RaidProtect はあなたのサーバーの Discord を守ります。ゲーム側には何もインストールする必要がなく、ボットを招待して [`/setup`](/docs/setup) を実行するだけです。"
+    "message": "RaidProtect はどちらにも使えます。どのゲームでも、あなたの Discord を守ります。ゲーム側には何もインストールする必要がなく、ボットを招待して [`/setup`](/docs/setup) を実行するだけです。"
   },
   "communities.arcade.faq.q2": {
     "message": "ゲームサーバーは RaidProtect を無料で使えますか？"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "導入は 2 分。あなたがプレイしている間も、サーバーはしっかり守られます。"
+  },
+  "communities.live.faq.title": {
+    "message": "配信者の Discord を守る：よくある質問"
+  },
+  "communities.live.faq.q5": {
+    "message": "配信者が自分の Discord サーバーを守るには？"
+  },
+  "communities.live.faq.a5": {
+    "message": "配信で招待リンクを見せる前に、[キャプチャ](/docs/features/captcha)と[アンチレイド](/docs/features/raid-mode)を有効にしましょう。偽のプレゼント企画を防ぐために [DM を遮断](/docs/features/dm-lock)し、モデレーターには二段階認証を設定してもらってください。[10 項目チェックリスト](/learn/secure-discord-server)で、すべてを順番に確認できます。"
+  },
+  "communities.arcade.faq.title": {
+    "message": "ゲーミング Discord を守る：よくある質問"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "ゲーミング Discord サーバーを守るには？"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "まず[キャプチャ](/docs/features/captcha)と[アンチレイド](/docs/features/raid-mode)で、参加者をふるいにかけましょう。次に、管理者権限は 2、3 人だけに絞り、チャンネルとロールの[バックアップ](/docs/features/backup)を取っておきます。[10 項目チェックリスト](/learn/secure-discord-server)で、すべてを順番に確認できます。"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "特に狙われやすいのは、目立つサーバーです。大型アップデート当日の[ゲーミングコミュニティ](/communities/games)や、招待リンクが配信に映った[配信者](/communities/creators)の Discord がその例です。"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "サーバーによって、集まるトラブルは異なります。[ゲーミングサーバー](/communities/games)、[クリエイターの Discord](/communities/creators)、[企業の Discord](/business) 向けのアドバイスもご覧ください。"
   }
 }

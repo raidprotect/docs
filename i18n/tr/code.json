@@ -12108,9 +12108,6 @@
   "communities.world.setup.cta": {
     "message": "Kendi sunucumda kur"
   },
-  "communities.world.faq": {
-    "message": "Sık sorulan sorular"
-  },
   "communities.world.premium": {
     "message": "Premium'a göz at"
   },
@@ -12223,19 +12220,19 @@
     "message": "Topluluğunuzu koruyan ücretsiz Discord botu: captcha, anti-raid, anti-spam ve DM Kapatma. Twitch yayıncıları ve YouTube içerik üreticileri için."
   },
   "communities.live.hero.title": {
-    "message": "Siz yayındasınız. Discord'unuz emin ellerde."
+    "message": "Siz yayındasınız. Discord'unuz koruma altında."
   },
   "communities.live.hero.text": {
-    "message": "Bir video patlar, bir anda yüzlerce kişi gelir; aralarında troller ve sahte hesaplar da vardır. RaidProtect, gelenleri daha kapıda ayıklayan ücretsiz Discord botudur."
+    "message": "Bir video patlar, Discord sunucunuza bir anda yüzlerce kişi gelir; aralarında troller ve sahte hesaplar da vardır. RaidProtect, gelenleri daha kapıda ücretsiz olarak ayıklayan bottur."
   },
   "communities.live.servers.title": {
-    "message": "Korumamız altındaki içerik üreticileri ve toplulukları"
+    "message": "Bu içerik üreticileri Discord'larını RaidProtect ile koruyor"
   },
   "communities.live.features.title": {
-    "message": "Siz yayına bakın, nöbet RaidProtect'te"
+    "message": "İçerik üreticisi Discord'unuz için dört koruma"
   },
   "communities.live.features.text": {
-    "message": "Dört ücretsiz koruma sayesinde yayın yaparken bir gözünüz moderasyonda kalmaz."
+    "message": "Siz yayına bakın, nöbet RaidProtect'te: yayın yaparken bir gözünüz artık moderasyonda kalmaz. Üstelik ücretsiz."
   },
   "communities.world.feature.captcha": {
     "message": "Captcha"
@@ -12310,16 +12307,16 @@
     "message": "Oyun sunucunuzu koruyan ücretsiz Discord botu: anti-raid, captcha, anti-spam ve bildirimler. FiveM, Minecraft, Roblox veya kendi oyununuz için."
   },
   "communities.arcade.hero.title": {
-    "message": "Oyuncularınız oynar. Discord'u RaidProtect korur."
+    "message": "Oyuncularınız oynar. RaidProtect Discord'unuzu korur."
   },
   "communities.arcade.hero.text": {
-    "message": "Baskınlar, hile satıcıları, sahte hesaplar: bir oyun sunucusu oyuncu kadar dert de çeker. RaidProtect, onları durduran ücretsiz Discord botudur."
+    "message": "Baskınlar, hile satıcıları, sahte hesaplar: bir oyun Discord sunucusu oyuncu kadar dert de çeker. RaidProtect, onları ücretsiz olarak durduran Discord botudur."
   },
   "communities.arcade.servers.title": {
-    "message": "Korumamız altındaki oyunlar ve oyun toplulukları"
+    "message": "Oyun Discord'larını şimdiden RaidProtect ile koruyorlar"
   },
   "communities.arcade.features.title": {
-    "message": "Dört koruma, sıfır mola"
+    "message": "Oyun Discord'unuz için dört koruma"
   },
   "communities.arcade.features.text": {
     "message": "Hepsi ücretsizdir ve oyuncularınız oynarken kendi kendine çalışır."
@@ -12352,10 +12349,10 @@
     "message": "Şüpheli bir mesaj yine de araya mı kaçtı? Her üye onu [bildirebilir](/docs/features/reports). Moderatörleriniz uyarıyı mesajla birlikte alır."
   },
   "communities.arcade.faq.q1": {
-    "message": "Minecraft veya FiveM sunucusuyla çalışır mı?"
+    "message": "Minecraft veya FiveM sunucusunun Discord'unu hangi bot korur?"
   },
   "communities.arcade.faq.a1": {
-    "message": "Evet: oyun ne olursa olsun RaidProtect, sunucunuzun Discord'unu korur. Oyun tarafına bir şey kurmanız gerekmez, botu davet edip [`/setup`](/docs/setup) komutunu çalıştırmanız yeterli."
+    "message": "RaidProtect ikisine de uygundur: oyun ne olursa olsun Discord'unuzu korur. Oyun tarafına bir şey kurmanız gerekmez, botu davet edip [`/setup`](/docs/setup) komutunu çalıştırmanız yeterli."
   },
   "communities.arcade.faq.q2": {
     "message": "RaidProtect oyun sunucuları için ücretsiz mi?"
@@ -12380,5 +12377,29 @@
   },
   "communities.arcade.final.text": {
     "message": "Kurulum iki dakika sürer, sonra siz oynarken sunucunuz kendi başının çaresine bakar."
+  },
+  "communities.live.faq.title": {
+    "message": "Yayıncı Discord'unu korumak: sorularınız"
+  },
+  "communities.live.faq.q5": {
+    "message": "Yayıncılar Discord sunucusunu nasıl korur?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Davetinizi yayında göstermeden önce [captcha](/docs/features/captcha) ve [anti-raid](/docs/features/raid-mode) korumasını etkinleştirin. Sahte çekilişleri önlemek için [DM'leri kapatın](/docs/features/dm-lock) ve moderatörlerinizden iki faktörlü kimlik doğrulamayı açmalarını isteyin. [10 maddelik kontrol listemiz](/learn/secure-discord-server) hepsini sırasıyla anlatır."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Oyun Discord'unu korumak: sorularınız"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Oyun Discord sunucusu nasıl korunur?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Önce gelenleri [captcha](/docs/features/captcha) ve [anti-raid](/docs/features/raid-mode) ile süzün. Ardından “Yönetici” iznini iki üç kişiyle sınırlı tutun ve kanallarınızla rollerinizin bir [yedeğini](/docs/features/backup) bulundurun. [10 maddelik kontrol listemiz](/learn/secure-discord-server) hepsini sırasıyla anlatır."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "En çok göz önünde olan sunucular en çok risk altında olanlardır: büyük bir güncelleme günündeki bir [oyun topluluğu](/communities/games) ya da daveti yayında görünen bir [yayıncının](/communities/creators) Discord'u gibi."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Her sunucunun derdi aynı değildir: [oyun sunucusu](/communities/games), [içerik üreticisi Discord'u](/communities/creators) ve [şirket Discord'u](/business) için önerilerimize göz atın."
   }
 }
