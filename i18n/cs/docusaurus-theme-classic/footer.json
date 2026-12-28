@@ -63,8 +63,8 @@
     "message": "Streameři a tvůrci",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
   },
-  "link.item.label.Entreprises": {
-    "message": "Firmy",
-    "description": "The label of footer link with label=Entreprises linking to /business"
+  "link.item.label.Entreprises et professionnels": {
+    "message": "Firmy a profesionálové",
+    "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
   }
 }

@@ -67,8 +67,8 @@
     "message": "Streameri i kreatori",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
   },
-  "link.item.label.Entreprises": {
-    "message": "Tvrtke",
-    "description": "The label of footer link with label=Entreprises linking to /business"
+  "link.item.label.Entreprises et professionnels": {
+    "message": "Tvrtke i profesionalci",
+    "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
   }
 }
