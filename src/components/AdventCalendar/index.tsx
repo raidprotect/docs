@@ -33,6 +33,9 @@ const OPEN_KEY = `${RECAP_KEY}-open`;
 /* Pages où le récap ne s'ouvre jamais de lui-même. */
 const QUIET_PAGES = /\/(thank-you|legal|premium|business)(\/|$)/;
 
+/* Page où le bouton du calendrier gênerait. */
+const NO_LAUNCHER = /\/premium(\/|$)/;
+
 /* Jour courant à l'heure de Paris : 0 avant décembre, 25+ après Noël,
  * null hors de la période d'affichage (jusqu'au 6 janvier). */
 function currentAdventDay(): number | null {
@@ -225,7 +228,7 @@ export function AdventProvider({children}: {children: ReactNode}) {
       {children}
       {today !== null && (
         <>
-          <Launcher today={today} opened={opened} onClick={openModal} hidden={modalOpen || recap === 'teaser'} />
+          <Launcher today={today} opened={opened} onClick={openModal} hidden={modalOpen || recap === 'teaser' || NO_LAUNCHER.test(pathname)} />
           {modalOpen && (
             <CalendarModal today={today} opened={opened} onOpenDay={openDay} onRecap={openRecap} onClose={closeModal} />
           )}

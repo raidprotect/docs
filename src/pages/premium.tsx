@@ -664,6 +664,19 @@ export default function PremiumPage(): React.ReactNode {
     // Comparatif replié sur ses premières catégories, déplié à la demande.
     const [showAll, setShowAll] = useState(false)
 
+    /* Sur téléphone, le comparatif s'ouvre sur Founder, entre les deux autres offres. */
+    const stackRef = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        const stack = stackRef.current
+        const card = stack?.children[TIERS.findIndex((tier) => tier.highlight)]
+        if (!stack?.clientWidth || !card) return
+        const s = stack.getBoundingClientRect()
+        const c = card.getBoundingClientRect()
+        stack.scrollLeft += c.left + c.width / 2 - (s.left + s.width / 2)
+        // Au démarrage seulement.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
     // Navbar : transparente en haut de page, dépolie (blur) dès qu'on scrolle.
     // On bascule une classe sur <body> que custom.css cible.
     useEffect(() => {
@@ -1164,7 +1177,7 @@ export default function PremiumPage(): React.ReactNode {
                         </div>
 
                         {/* ----- Mobile : cards empilées par offre ----- */}
-                        <div className={styles.compareStack}>
+                        <div ref={stackRef} className={styles.compareStack}>
                             {TIERS.map((tier, tierIndex) => (
                                 <div
                                     key={tier.id}
