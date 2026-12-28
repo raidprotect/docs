@@ -945,322 +945,6 @@
     "message": "Discord में जोड़ें",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "क्रिएटर और स्ट्रीमर के लिए RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "एक लाइव, एक वायरल शॉर्ट, एक शाउटआउट: आपका सर्वर एक रात में दोगुना हो सकता है, रेड और बॉट समेत। RaidProtect उछाल को संभालता है और अनचाहे लोगों को छाँट देता है।",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "सुरक्षा को जानें",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect से अपनी कम्युनिटी को सुरक्षित रखने वाले क्रिएटर",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "वायरल होने का दूसरा पहलू",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "आपकी ऑडियंस जितनी बढ़ती है, आपका सर्वर उतना ही उन चीज़ों को खींचता है जिन्हें आप वहाँ नहीं देखना चाहते।",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "लाइव या शाउटआउट के बाद रेड",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "ज़्यादा लोगों की नज़र में आना ट्रोल को भी खींचता है: अकाउंटों की लहरें स्पैम करने और आपकी चैट बिगाड़ने आ जाती हैं।",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "बॉट और फ़ालतू अकाउंट",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "सेल्फ़-बॉट, दोबारा इस्तेमाल हुए अकाउंट और नकली फ़ॉलोअर फ़ार्म आपके सर्वर के बढ़ना शुरू करते ही उसे गंदा कर देते हैं।",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "स्पैम और बेलगाम सेल्फ़-प्रमोशन",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "खुद के प्रमोशन के लिंक, “free nitro” स्कैम और इमोजी की बाढ़ आपकी कम्युनिटी की असली बातचीत को दबा देते हैं।",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "उछाल झेलने के लिए बना",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect की सुरक्षाएँ, तेज़ी से बढ़ती कम्युनिटी के हिसाब से सेट की गई।",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "उछाल के लिए बना एंटी-रेड",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "लाइव या शाउटआउट के बाद RaidProtect नए आने वालों को रोक देता है और उछाल गुज़रने तक चैनल लॉक कर देता है, फिर अपने आप सब दोबारा खोल देता है।",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "रेडमोड को जानें",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM लॉक",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "ठगों को आपका रूप धरकर आपके मेंबर को प्राइवेट मैसेज में परेशान करने से रोकें।",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM सुरक्षित करें",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "अपने आप चलने वाला एंटी-स्पैम",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "फ़्लड, खुद के प्रमोशन और “free nitro” लिंक पर सज़ा देता है, आपको उँगली तक हिलानी नहीं पड़ती।",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "एंटी-स्पैम सेट करें",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "मॉडरेशन में पारदर्शिता",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "सार्वजनिक मॉडलॉग और नियमित सारांश आपकी ऑडियंस को दिखाते हैं कि कम्युनिटी स्वस्थ और अच्छी तरह संभाली जा रही है।",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "पारदर्शिता को जानें",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "सुरक्षित Discord सर्वर",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "इमेज वाले स्कैम रोके गए",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "रोके गए स्पैम",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "सुरक्षित मेंबर",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "आपकी बढ़त के साथ चलने वाला प्रीमियम",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "मुफ़्त वर्शन पहले से आपकी कम्युनिटी को सुरक्षित रखता है। प्रीमियम उसे बेफ़िक्र होकर बढ़ने के साधन देता है।",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "पारदर्शिता के कई सारांश एक साथ (एक सार्वजनिक, एक टीम के लिए)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "भरोसेमंद रोल, ताकि आपके नियमित मेंबर रिपोर्ट संभाल सकें",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "फ़ायदे देखें",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "अपनी {highlight} को सुरक्षित करने के लिए तैयार?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "कम्युनिटी",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "कुछ ही सेकंड में RaidProtect जोड़ें और मॉडरेशन पर नहीं, अपने कंटेंट पर ध्यान दें।",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord में जोड़ें",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "गेम और गेमिंग सर्वर के लिए RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft या कोई भी हिट गेमिंग Discord: RaidProtect रेड रोकता है, बॉट छाँटता है और चीट के स्पैम को अपने आप बंद करता है।",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "सुरक्षा को जानें",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect से अपनी गेमिंग कम्युनिटी की रक्षा करने वाले",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "आपके सर्वर को क्या खतरा है",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "मशहूर गेम सर्वर रेड और ठगों का हमेशा का निशाना होता है।",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "रेड और ट्रोल की घुसपैठ",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "जैसे ही कोई गेम सर्वर बड़ा होता है, फ़ालतू अकाउंटों की लहरें आकर बड़े पैमाने पर स्पैम और ट्रोलिंग करती हैं।",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "बॉट और अकाउंट फ़ार्म",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "चीट बेचने वाले, बूस्टिंग सर्विस और नकली अकाउंट बड़ी संख्या में जुड़कर आपकी कम्युनिटी को गंदा करते हैं।",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“free robux” स्कैम और चीट",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "स्कैम लिंक का स्पैम, अकाउंट की बिक्री और नकली प्रमोशन कुछ ही सेकंड में आपके सर्वर की चैट भर देते हैं।",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "बड़ी कम्युनिटी के लिए बना",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect की सुरक्षाएँ, कभी न सोने वाले गेम सर्वर के हिसाब से सेट की गई।",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "एंटी-रेड और लॉक",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "अकाउंटों की लहर आते ही RaidProtect नए आने वालों को रोक देता है और रेड गुज़रने तक चैनल लॉक कर देता है, Discord की 24 घंटे की सीमा से कहीं आगे तक।",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "रेडमोड को जानें",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "प्रवेश पर कैप्चा",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "हर खिलाड़ी अंदर आने से पहले साबित करता है कि वह इंसान है। बॉट फ़ार्म दरवाज़े पर ही रुक जाते हैं।",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "कैप्चा चालू करें",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "अपने आप चलने वाला एंटी-स्पैम",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "चीट के विज्ञापन, अकाउंट की बिक्री और स्कैम लिंक पर तुरंत सज़ा मिलती है, किसी दखल के बिना।",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "एंटी-स्पैम सेट करें",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "कम्युनिटी रिपोर्ट",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "आपके खिलाड़ी एक क्लिक में संदिग्ध कंटेंट और अकाउंट बता देते हैं: बड़े सर्वर पर कम्युनिटी आपके साथ मॉडरेशन करती है।",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "रिपोर्ट को जानें",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "सुरक्षित Discord सर्वर",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "इमेज वाले स्कैम रोके गए",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "रोके गए स्पैम",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "सुरक्षित मेंबर",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "कभी न सोने वाले गेम सर्वर के लिए प्रीमियम",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "मुफ़्त वर्शन पहले से ही मज़बूती से टिकता है। प्रीमियम बड़ी लहरों के लिए कड़े जवाब जोड़ता है।",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "ट्रोल की बड़ी लहरों को बाहर निकालने के लिए एंटी-रेड का किक मोड",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "बॉट के खिलाफ़ HoneyPot की उन्नत सज़ाएँ (किक, टाइमआउट, जेल)",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "चुपचाप मॉडरेशन: सज़ाओं के मैसेज अब चैट में नहीं दिखते",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "फ़ायदे देखें",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "अपने {highlight} सर्वर को सुरक्षित करने के लिए तैयार?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "गेमिंग",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "कुछ ही सेकंड में RaidProtect जोड़ें और अपने खिलाड़ियों को खेल पर ध्यान देने दें।",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord में जोड़ें",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "हमेशा एक कदम {highlight} रहें",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Discord की भाषा अपनाएँ"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect जोड़ें"
+  },
+  "communities.world.kind.game": {
+    "message": "आधिकारिक गेम"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "गेम सर्वर"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft सर्वर"
+  },
+  "communities.world.kind.creator": {
+    "message": "क्रिएटर"
+  },
+  "communities.world.kind.esport": {
+    "message": "ई-स्पोर्ट्स टीम"
+  },
+  "communities.world.kind.community": {
+    "message": "गेमर कम्युनिटी"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord से वेरिफ़ाइड"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord पार्टनर"
+  },
+  "communities.world.more": {
+    "message": "सुरक्षा देखें"
+  },
+  "communities.world.setup.title": {
+    "message": "सेटअप यहीं आज़माएँ"
+  },
+  "communities.world.setup.text": {
+    "message": "यह असली [`/setup`](/docs/setup) असिस्टेंट है: इस पर क्लिक करके देखें। यह आपके सर्वर के लिए सुझाई गई सुरक्षाएँ चुन देता है और आपकी मंज़ूरी के बिना कुछ नहीं बनाता।"
+  },
+  "communities.world.setup.cta": {
+    "message": "मेरे सर्वर पर सेट करें"
+  },
+  "communities.world.faq": {
+    "message": "आपके सवाल"
+  },
+  "communities.world.premium": {
+    "message": "Premium देखें"
+  },
+  "communities.live.chat.books1": {
+    "message": "lol चेहरा देखो"
+  },
+  "communities.live.chat.books2": {
+    "message": "भाई डर गया lol"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ये बड़ा हो गया क्या?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "पानी दो इसे"
+  },
+  "communities.live.chat.camera1": {
+    "message": "क्लिप करो कोई!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "मेरी आँखें"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "क्या माहौल है"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "मुझे भी चाहिए ये"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "पार्टी टाइम!!"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg ट्रॉफ़ी"
+  },
+  "communities.live.prop.books": {
+    "message": "किताबें"
+  },
+  "communities.live.prop.plant": {
+    "message": "पौधा"
+  },
+  "communities.live.prop.camera": {
+    "message": "कैमरा"
+  },
+  "communities.live.prop.lamp": {
+    "message": "लैंप"
+  },
+  "communities.live.prop.plaque": {
+    "message": "ट्रॉफ़ी"
+  },
+  "communities.live.scene.studio": {
+    "message": "लाइव स्टूडियो"
+  },
+  "communities.live.scene.onAir": {
+    "message": "लाइव"
+  },
+  "communities.live.scene.channel": {
+    "message": "नए-मेंबर"
+  },
+  "communities.live.scene.blocked": {
+    "message": "से कैप्चा पास नहीं हुआ"
+  },
+  "communities.live.scene.joined": {
+    "message": "ने सर्वर जॉइन किया"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "ब्रिक ब्रेकर"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "एलियन हमला"
+  },
+  "communities.arcade.game.runner": {
+    "message": "दौड़"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "तीर, माउस या उँगली से हिलाएँ"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "तीर से हिलें, स्पेस से फ़ायर करें"
+  },
+  "communities.arcade.help.runner": {
+    "message": "स्पेस, क्लिक या टैप से कूदें"
+  },
+  "communities.arcade.label": {
+    "message": "आर्केड मशीन"
+  },
+  "communities.arcade.choose": {
+    "message": "गेम चुनें"
+  },
+  "communities.arcade.score": {
+    "message": "{score} पॉइंट"
+  },
+  "communities.arcade.record": {
+    "message": "नया रिकॉर्ड!"
+  },
+  "communities.arcade.best": {
+    "message": "रिकॉर्ड: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "गेम बदलें"
+  },
+  "communities.arcade.again": {
+    "message": "फिर से खेलें"
+  },
+  "communities.arcade.play": {
+    "message": "खेलें"
+  },
+  "communities.live.meta.title": {
+    "message": "स्ट्रीमर और क्रिएटर के लिए Discord सुरक्षा"
+  },
+  "communities.live.meta.description": {
+    "message": "आपकी कम्युनिटी के लिए मुफ़्त Discord सुरक्षा बॉट: कैप्चा, एंटी-रेड, एंटी-स्पैम और DM बंद करना। Twitch स्ट्रीमर और YouTube क्रिएटर के लिए।"
+  },
+  "communities.live.hero.title": {
+    "message": "आप लाइव हैं। आपका Discord सुरक्षित है।"
+  },
+  "communities.live.hero.text": {
+    "message": "एक वीडियो वायरल हुआ और सैकड़ों लोग एक साथ आ गए, ट्रोल और नकली अकाउंट समेत। RaidProtect वह Discord बॉट है जो उन्हें प्रवेश पर ही छाँट देता है, वह भी मुफ़्त।"
+  },
+  "communities.live.servers.title": {
+    "message": "क्रिएटर और उनकी कम्युनिटी, जो पहले से सुरक्षित हैं"
+  },
+  "communities.live.features.title": {
+    "message": "आप शो संभालें, नज़र RaidProtect रखेगा"
+  },
+  "communities.live.features.text": {
+    "message": "चार मुफ़्त सुरक्षाएँ, ताकि लाइव के दौरान आपका आधा ध्यान मॉडरेशन पर न रहे।"
+  },
+  "communities.world.feature.captcha": {
+    "message": "कैप्चा"
+  },
+  "communities.live.features.1.title": {
+    "message": "आपके दर्शक अंदर, बॉट बाहर"
+  },
+  "communities.live.features.1.text": {
+    "message": "आपका Discord लिंक फैलते ही ऑटोमैटिक अकाउंट भी पीछे-पीछे आ जाते हैं। [कैप्चा](/docs/features/captcha) आपके चैनल खोलने से पहले एक छोटी पहेली हल करवाता है।"
+  },
+  "communities.world.feature.raid": {
+    "message": "एंटी-रेड"
+  },
+  "communities.live.features.2.title": {
+    "message": "ट्रोल को दरवाज़ा बंद मिलता है"
+  },
+  "communities.live.features.2.text": {
+    "message": "[एंटी-रेड](/docs/features/raid-mode) एक साथ आने वालों की लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.world.feature.dm": {
+    "message": "DM बंद करना"
+  },
+  "communities.live.features.3.title": {
+    "message": "आपके नाम पर कोई आपके फ़ॉलोअर को मैसेज नहीं करेगा"
+  },
+  "communities.live.features.3.text": {
+    "message": "“आप गिवअवे जीत गए, यहाँ क्लिक करें”: [DM बंद करना](/docs/features/dm-lock) सर्वर के अनजान लोगों को आपके फ़ॉलोअर को निजी मैसेज भेजने से रोकता है।"
+  },
+  "communities.world.feature.spam": {
+    "message": "एंटी-स्पैम"
+  },
+  "communities.live.features.4.title": {
+    "message": "आपके चैनल साफ़-सुथरे रहते हैं"
+  },
+  "communities.live.features.4.text": {
+    "message": "कोई अकाउंट चैट में मैसेज की बाढ़ ला रहा है? [एंटी-स्पैम](/docs/features/anti-spam) उसे सज़ा देता है और उसके मैसेज हटा देता है, लाइव ख़त्म होने के बाद भी।"
+  },
+  "communities.live.faq.q1": {
+    "message": "क्या Twitch रेड से एंटी-रेड चालू हो सकता है?"
+  },
+  "communities.live.faq.a1": {
+    "message": "सिर्फ़ उससे नहीं: एंटी-रेड आपके Discord सर्वर पर आने वालों को गिनता है, लाइव के दर्शकों को नहीं। अगर आप स्क्रीन पर अपना इनवाइट दिखाते हैं और बहुत लोग एक साथ आते हैं, तो पहले [नए आने वालों की संख्या](/docs/features/raid-mode#threshold) बढ़ा दें, जिस पर यह चालू होता है।"
+  },
+  "communities.live.faq.q2": {
+    "message": "क्या RaidProtect क्रिएटर के लिए मुफ़्त है?"
+  },
+  "communities.live.faq.a2": {
+    "message": "हाँ। कैप्चा, एंटी-रेड, एंटी-स्पैम और DM बंद करना मुफ़्त हैं, आपकी कम्युनिटी चाहे जितनी बड़ी हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने के लिए है।"
+  },
+  "communities.live.faq.q3": {
+    "message": "क्या RaidProtect मेरे लाइव की चैट भी मॉडरेट करता है?"
+  },
+  "communities.live.faq.a3": {
+    "message": "नहीं, यह आपके Discord सर्वर की सुरक्षा करता है। Twitch या YouTube की चैट के लिए उसी प्लेटफ़ॉर्म के टूल इस्तेमाल करते रहें।"
+  },
+  "communities.live.faq.q4": {
+    "message": "अपनी कम्युनिटी को कैसे दिखाऊँ कि सर्वर मॉडरेट होता है?"
+  },
+  "communities.live.faq.a4": {
+    "message": "[पारदर्शिता](/docs/features/transparency) चालू करें: RaidProtect आपके चुने हुए चैनल में सज़ाओं का नियमित सारांश पोस्ट करता है।"
+  },
+  "communities.live.final.title": {
+    "message": "अगले लाइव से पहले तैयार"
+  },
+  "communities.live.final.text": {
+    "message": "दो मिनट का सेटअप, फिर बेफ़िक्र होकर अपना इनवाइट शेयर करें।"
+  },
+  "communities.arcade.meta.title": {
+    "message": "गेमिंग सर्वर के लिए Discord सुरक्षा बॉट"
+  },
+  "communities.arcade.meta.description": {
+    "message": "आपके गेम सर्वर के लिए मुफ़्त Discord सुरक्षा बॉट: एंटी-रेड, कैप्चा, एंटी-स्पैम और रिपोर्ट। FiveM, Minecraft, Roblox या आपके अपने गेम के लिए।"
+  },
+  "communities.arcade.hero.title": {
+    "message": "खिलाड़ी खेलें। Discord को RaidProtect संभाले।"
+  },
+  "communities.arcade.hero.text": {
+    "message": "रेड, चीट बेचने वाले, नकली अकाउंट: गेम सर्वर जितने खिलाड़ी खींचता है, उतनी ही मुसीबतें भी। RaidProtect वह Discord बॉट है जो उन्हें रोकता है, वह भी मुफ़्त।"
+  },
+  "communities.arcade.servers.title": {
+    "message": "गेम और गेमिंग कम्युनिटी, जो पहले से सुरक्षित हैं"
+  },
+  "communities.arcade.features.title": {
+    "message": "चार सुरक्षाएँ, बिना किसी ब्रेक के"
+  },
+  "communities.arcade.features.text": {
+    "message": "ये मुफ़्त हैं और आपके खिलाड़ियों के खेलते समय अपने आप चलती रहती हैं।"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "खिलाड़ी अंदर, बॉट बाहर"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "हर नया मेंबर आपके चैनल देखने से पहले एक छोटी पहेली हल करता है। [कैप्चा](/docs/features/captcha) ऑटोमैटिक अकाउंट को रोक देता है।"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "विरोधी टीम ने धावा बोला? प्रवेश बंद"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[एंटी-रेड](/docs/features/raid-mode) एक साथ आने वालों की लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "चीट के विज्ञापनों से छुटकारा"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "धड़ाधड़ मैसेज, नकली गिफ़्ट, बार-बार मेंशन: [एंटी-स्पैम](/docs/features/anti-spam) फ़्लड पहचानता है, अकाउंट को सज़ा देता है और उसके मैसेज हटा देता है।"
+  },
+  "communities.world.feature.reports": {
+    "message": "रिपोर्ट"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "आपके खिलाड़ी दो क्लिक में आपको बता देते हैं"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "फिर भी कोई संदिग्ध मैसेज निकल गया? कोई भी मेंबर उसकी [रिपोर्ट कर सकता है](/docs/features/reports)। आपके मॉडरेटर को मैसेज के साथ अलर्ट मिलता है।"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "क्या यह Minecraft या FiveM सर्वर के साथ काम करता है?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "हाँ: गेम कोई भी हो, RaidProtect आपके सर्वर के Discord की सुरक्षा करता है। गेम में कुछ इंस्टॉल नहीं करना पड़ता, बस बॉट को इनवाइट करें और [`/setup`](/docs/setup) चलाएँ।"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "क्या RaidProtect गेम सर्वर के लिए मुफ़्त है?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "हाँ। कैप्चा, एंटी-रेड, एंटी-स्पैम और रिपोर्ट मुफ़्त हैं, सर्वर चाहे जितना बड़ा हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने के लिए है।"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "क्या यह मेरे गेम में चीटर को रोक सकता है?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "नहीं, यह Discord पर काम करता है। लेकिन वहाँ चीट का विज्ञापन करने वालों को यह एंटी-स्पैम और [Automod](/docs/features/automod) से रोकता है।"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "वॉइस चैट में बात बिगड़ जाए तो क्या करें?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "आपके मेंबर वॉइस चैट में हुए बर्ताव की रिपोर्ट [`/report`](/docs/features/reports#content) से कर सकते हैं। अलर्ट आपके लॉग में आता है और फ़ैसला आपकी टीम करती है।"
+  },
+  "communities.arcade.final.title": {
+    "message": "अगले मैच के लिए तैयार"
+  },
+  "communities.arcade.final.text": {
+    "message": "दो मिनट का सेटअप, फिर आप खेलते रहें और सर्वर की सुरक्षा अपने आप चलती रहेगी।"
   }
 }

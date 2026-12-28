@@ -945,322 +945,6 @@
     "message": "Dodaj na Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect za kreatore i streamere",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Prijenos uživo, viralni short, shoutout: vaš se poslužitelj može udvostručiti preko noći, zajedno s raidovima i botovima. RaidProtect upija vrhunce i filtrira neželjene.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Upoznajte zaštitu",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Kreatori koji štite svoju zajednicu uz RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Druga strana viralnosti",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Što vam publika više raste, to vaš poslužitelj više privlači ono što ne želite na njemu vidjeti.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raidovi nakon prijenosa uživo ili shoutouta",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Vrhunac vidljivosti privlači i trollove: valovi računa stižu da spamaju i ometaju vaš chat.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botovi i jednokratni računi",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-botovi, reciklirani računi i farme pratitelja zagađuju vaš poslužitelj čim počne rasti.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam i divlja samopromocija",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Poveznice za samopromociju, prijevare „free nitro“ i flood emojijima guše prave razgovore vaše zajednice.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Osmišljeno da izdrži vrhunce",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtectove zaštite, podešene za zajednice koje brzo rastu.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid osmišljen za vrhunce",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Nakon prijenosa uživo ili shoutouta RaidProtect zatvara dolaske i zaključava kanale dok vrhunac ne prođe, a zatim sve sam ponovno otvara.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Upoznajte RaidMode",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Zatvaranje privatnih poruka",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Spriječite prevarante da uznemiravaju vaše članove u privatnim porukama lažno se predstavljajući kao vi.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Zaštiti privatne poruke",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatski anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sankcionira flood, samopromociju i poveznice „free nitro“ bez da prstom maknete.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Postavi anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparentnost moderacije",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Javni modlog i redoviti sažeci pokazuju vašoj publici zdravu zajednicu u kojoj vlada red.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Upoznajte transparentnost",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "zaštićenih Discord poslužitelja",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "blokiranih prijevara u slikama",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "blokiranih spamova",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "zaštićenih članova",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium za podršku vašem rastu",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Besplatna verzija već štiti vašu zajednicu. Premium je opskrbljuje da raste mirno.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Više sažetaka transparentnosti istodobno (javni i jedan za tim)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Uloga od povjerenja kojom svoje stalne članove ovlašćujete da obrađuju prijave",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Otkrij prednosti",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Spremni zaštititi svoju {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "zajednicu",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Dodajte RaidProtect za nekoliko sekundi i usredotočite se na svoj sadržaj, a ne na moderaciju.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Dodaj na Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect za igraće i gaming poslužitelje",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ili igraći Discord koji buja: RaidProtect blokira raidove, filtrira botove i automatski zaustavlja spam cheatovima.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Upoznajte zaštitu",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Štite svoju gaming zajednicu uz RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Što prijeti vašem poslužitelju",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Popularan igraći poslužitelj stalna je meta raidova i prevaranata.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raidovi i invazije trollova",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Čim igraći poslužitelj naraste, privlači valove jednokratnih računa koji dolaze masovno spamati i trollati.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botovi i farme računa",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Prodavači cheatova, usluge boostanja i lažni računi masovno se registriraju da zagade vašu zajednicu.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Prijevare „free robux“ i cheatovi",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam prijevarnim poveznicama, prodaja računa i lažne promocije u nekoliko sekundi preplave chat vašeg poslužitelja.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Osmišljeno za velike zajednice",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtectove zaštite, podešene za igraće poslužitelje koji nikad ne spavaju.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid i zaključavanje",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Čim stigne val računa, RaidProtect zatvara dolaske i zaključava kanale dok raid ne prođe, daleko izvan Discordova ograničenja od 24 h.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Upoznajte RaidMode",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha pri dolasku",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Svaki igrač dokazuje da je čovjek prije ulaska. Farme botova ostaju pred vratima.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Uključi captchu",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatski anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Reklame za cheatove, prodaja računa i prijevarne poveznice sankcioniraju se trenutačno, bez ikakve intervencije.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Postavi anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Prijave zajednice",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Vaši igrači jednim klikom prijavljuju sumnjiv sadržaj i račune: na velikom poslužitelju zajednica moderira s vama.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Upoznajte prijave",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "zaštićenih Discord poslužitelja",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "blokiranih prijevara u slikama",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "blokiranih spamova",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "zaštićenih članova",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium za igraće poslužitelje koji nikad ne spavaju",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Besplatna verzija već izdržava udarac. Premium dodaje snažne odgovore za velike valove.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Način izbacivanja u anti-raidu za čišćenje velikih valova trollova",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Napredne sankcije HoneyPota (izbacivanje, privremeno isključivanje, jail) protiv botova",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Diskretna moderacija: sankcije više ne prikazuju poruku u chatu",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Otkrij prednosti",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Spremni osigurati svoj {highlight} poslužitelj?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Dodajte RaidProtect za nekoliko sekundi i pustite svoje igrače da se usredotoče na igru.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Dodaj na Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Uvijek korak {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Prati jezik Discorda"
+  },
+  "communities.world.add": {
+    "message": "Dodaj RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Službena igra"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Igraći poslužitelj"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft poslužitelj"
+  },
+  "communities.world.kind.creator": {
+    "message": "Kreator"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esport tim"
+  },
+  "communities.world.kind.community": {
+    "message": "Zajednica igrača"
+  },
+  "communities.world.badge.verified": {
+    "message": "Potvrdio Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discordov partner"
+  },
+  "communities.world.more": {
+    "message": "Pogledaj zaštitu"
+  },
+  "communities.world.setup.title": {
+    "message": "Isprobajte postavljanje ovdje"
+  },
+  "communities.world.setup.text": {
+    "message": "Ovo je pravi čarobnjak [`/setup`](/docs/setup): slobodno klikajte. Označava zaštite preporučene za vaš poslužitelj i ništa ne stvara bez vašeg pristanka."
+  },
+  "communities.world.setup.cta": {
+    "message": "Postavi na mom poslužitelju"
+  },
+  "communities.world.faq": {
+    "message": "Vaša pitanja"
+  },
+  "communities.world.premium": {
+    "message": "Pogledaj Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "hahaha koja faca"
+  },
+  "communities.live.chat.books2": {
+    "message": "kako se trznuo"
+  },
+  "communities.live.chat.plant1": {
+    "message": "narasla je, ne?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "zalij je"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipajte ovo!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "moje oči"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "kakav ugođaj"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "hoću i ja takvu"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "tulummm"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg za trofej"
+  },
+  "communities.live.prop.books": {
+    "message": "Knjige"
+  },
+  "communities.live.prop.plant": {
+    "message": "Biljka"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fotoaparat"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampa"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofej"
+  },
+  "communities.live.scene.studio": {
+    "message": "Studio za stream"
+  },
+  "communities.live.scene.onAir": {
+    "message": "UŽIVO"
+  },
+  "communities.live.scene.channel": {
+    "message": "dolasci"
+  },
+  "communities.live.scene.blocked": {
+    "message": "ne prolazi captchu"
+  },
+  "communities.live.scene.joined": {
+    "message": "ulazi na poslužitelj"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Razbij cigle"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invazija"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Trčanje"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Kretanje: strelice, miš ili prst"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Strelice: kretanje, razmaknica: pucanje"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Skok: razmaknica, klik ili prst"
+  },
+  "communities.arcade.label": {
+    "message": "Arkadni automat"
+  },
+  "communities.arcade.choose": {
+    "message": "Odaberite igru"
+  },
+  "communities.arcade.score": {
+    "message": "Bodovi: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Novi rekord!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekord: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Promijeni igru"
+  },
+  "communities.arcade.again": {
+    "message": "Igraj ponovno"
+  },
+  "communities.arcade.play": {
+    "message": "Igraj"
+  },
+  "communities.live.meta.title": {
+    "message": "Zaštita Discorda za streamere i kreatore"
+  },
+  "communities.live.meta.description": {
+    "message": "Besplatan Discord bot koji štiti vašu zajednicu: captcha, anti-raid, anti-spam i zatvaranje privatnih poruka. Za Twitch streamere i YouTube kreatore."
+  },
+  "communities.live.hero.title": {
+    "message": "Vi ste uživo. Vaš Discord je na sigurnom."
+  },
+  "communities.live.hero.text": {
+    "message": "Jedan video uspije i odjednom stignu stotine ljudi, a s njima i trollovi i lažni računi. RaidProtect je Discord bot koji ih probire na ulazu, besplatno."
+  },
+  "communities.live.servers.title": {
+    "message": "Kreatori i njihove zajednice koje već štitimo"
+  },
+  "communities.live.features.title": {
+    "message": "Vi zabavljate, RaidProtect pazi"
+  },
+  "communities.live.features.text": {
+    "message": "Četiri besplatne zaštite, da tijekom streama ne morate jednim okom moderirati."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Publika prolazi, botovi ostaju vani"
+  },
+  "communities.live.features.1.text": {
+    "message": "Kad se vaša Discord poveznica proširi, za njom krenu i automatizirani računi. [Captcha](/docs/features/captcha) traži da se riješi mala slagalica prije nego što otvori vaše kanale."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Trollove dočekaju zatvorena vrata"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) prepoznaje val dolazaka, zatvara ulaz, izbacuje suvišne račune, a zatim sam ponovno otvara poslužitelj."
+  },
+  "communities.world.feature.dm": {
+    "message": "Zatvaranje privatnih poruka"
+  },
+  "communities.live.features.3.title": {
+    "message": "Nitko ne piše vašim pratiteljima umjesto vas"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Osvojili ste nagradu, kliknite ovdje“: [Zatvaranje privatnih poruka](/docs/features/dm-lock) sprječava nepoznate osobe s poslužitelja da privatno pišu vašim pratiteljima."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Vaši kanali ostaju pregledni"
+  },
+  "communities.live.features.4.text": {
+    "message": "Netko zatrpava chat? [Anti-spam](/docs/features/anti-spam) sankcionira taj račun i briše njegove poruke, čak i kad je stream već gotov."
+  },
+  "communities.live.faq.q1": {
+    "message": "Može li Twitch raid pokrenuti anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Ne sam po sebi: anti-raid broji dolaske na vaš Discord poslužitelj, a ne gledatelje streama. Ako pozivnicu pokazujete na ekranu i mnogo ljudi stiže odjednom, prije toga povećajte [broj dolazaka](/docs/features/raid-mode#threshold) koji ga pokreće."
+  },
+  "communities.live.faq.q2": {
+    "message": "Je li RaidProtect besplatan za kreatore?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Da. Captcha, anti-raid, anti-spam i Zatvaranje privatnih poruka besplatni su bez obzira na veličinu vaše zajednice. [Premium](/premium) ponajprije služi tome da bota prilagodite svojem stilu."
+  },
+  "communities.live.faq.q3": {
+    "message": "Moderira li RaidProtect i chat mog streama?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Ne, on štiti vaš Discord poslužitelj. Za chat na Twitchu ili YouTubeu i dalje koristite alate same platforme."
+  },
+  "communities.live.faq.q4": {
+    "message": "Kako zajednici pokazati da se poslužitelj moderira?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Uključite [Transparentnost](/docs/features/transparency): RaidProtect redovito objavljuje sažetak sankcija u kanalu koji odaberete."
+  },
+  "communities.live.final.title": {
+    "message": "Spremni prije sljedećeg streama"
+  },
+  "communities.live.final.text": {
+    "message": "Dvije minute postavljanja i pozivnicu možete dijeliti bez brige."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Zaštita Discorda za gaming poslužitelje"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Besplatan Discord bot koji štiti vaš igraći poslužitelj: anti-raid, captcha, anti-spam i prijave. Za FiveM, Minecraft, Roblox ili vašu vlastitu igru."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Igrači igraju. RaidProtect čuva Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raidovi, prodavači cheatova, lažni računi: igraći poslužitelj privlači jednako nevolja koliko i igrača. RaidProtect je Discord bot koji ih zaustavlja, besplatno."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Igre i gaming zajednice koje već štitimo"
+  },
+  "communities.arcade.features.title": {
+    "message": "Četiri zaštite, nula praznog hoda"
+  },
+  "communities.arcade.features.text": {
+    "message": "Besplatne su i rade same dok vaši igrači igraju."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Igrači ulaze, botovi ostaju vani"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Svaki novi član rješava malu slagalicu prije nego što vidi vaše kanale. [Captcha](/docs/features/captcha) zaustavlja automatizirane račune."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Upada protivnička ekipa? Ulaz se zatvara"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) prepoznaje val dolazaka, zatvara ulaz, izbacuje suvišne račune, a zatim sam ponovno otvara poslužitelj."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Dosta je reklama za cheatove"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Rafali poruka, lažni darovi, stalna spominjanja: [anti-spam](/docs/features/anti-spam) prepoznaje flood, sankcionira račun i briše njegove poruke."
+  },
+  "communities.world.feature.reports": {
+    "message": "Prijave"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Igrači vas upozore u dva klika"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Sumnjiva poruka ipak se provukla? Svaki je član može [prijaviti](/docs/features/reports). Moderatori dobivaju upozorenje zajedno s porukom."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Radi li to s Minecraft ili FiveM poslužiteljem?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Da: RaidProtect štiti Discord vašeg poslužitelja, bez obzira na igru. Na strani igre ne treba ništa instalirati, dovoljno je pozvati bota i pokrenuti [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Je li RaidProtect besplatan za igraći poslužitelj?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Da. Captcha, anti-raid, anti-spam i prijave besplatni su bez obzira na veličinu poslužitelja. [Premium](/premium) ponajprije služi tome da bota prilagodite svojem stilu."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Može li blokirati varalice u mojoj igri?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Ne, on djeluje na Discordu. No zaustavlja one koji ondje reklamiraju svoje cheatove, uz pomoć anti-spama i značajke [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Što učiniti kad stvari izmaknu kontroli u glasovnom kanalu?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Članovi mogu prijaviti ponašanje u glasovnom kanalu naredbom [`/report`](/docs/features/reports#content). Upozorenje stiže u vaše zapise, a odlučuje vaš tim."
+  },
+  "communities.arcade.final.title": {
+    "message": "Spremni za sljedeću partiju"
+  },
+  "communities.arcade.final.text": {
+    "message": "Dvije minute postavljanja i vaš se poslužitelj brine sam za sebe dok vi igrate."
   }
 }

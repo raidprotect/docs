@@ -1034,322 +1034,6 @@
     "message": "新增至 Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "適用於創作者與實況主的 RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "一場直播、一支爆紅短片、一次推薦：您的伺服器可能一夜之間人數倍增，連同突襲與機器人一起湧入。RaidProtect 吸收流量高峰並過濾不速之客。",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "了解防護",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "使用 RaidProtect 保護社群的創作者",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "爆紅的另一面",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "您的觀眾越多，您的伺服器就越會吸引到您不想看到的東西。",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "直播或推薦之後的突襲",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "能見度的高峰也會吸引酸民：一波波帳號湧入，在您的聊天室洗版並搗亂。",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "機器人與拋棄式帳號",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "一旦您的伺服器開始成長，selfbot、回收帳號和灌水的追蹤者就會污染它。",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "垃圾訊息與亂打自我宣傳",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "自我宣傳連結、「free nitro」詐騙和表情符號洗版，淹沒了您社群真正的討論。",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "專為承受流量高峰而設計",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect 的各項防護，針對快速成長的社群調校。",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "專為流量高峰設計的防突襲",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "直播或推薦之後，RaidProtect 會在高峰期間關閉新成員加入並鎖定頻道，待高峰過後自動重新開放。",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "了解突襲模式",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "私訊鎖定",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "防止詐騙者冒充您，透過私人訊息騷擾您的成員。",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "保護私訊",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "自動 Antispam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "自動處罰洗版、自我宣傳和「free nitro」連結，您完全不用費心。",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "設定 Antispam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "管理透明度",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "公開的管理紀錄與定期彙總，向您的觀眾展現健康且管理良好的社群。",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "了解透明度",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "受保護的 Discord 伺服器",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "被攔截的圖片詐騙",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "被攔截的垃圾訊息",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "受保護的成員",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium：陪伴您的成長",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "免費版已能保護您的社群。Premium 讓它具備更完備的工具，安心成長。",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "同時設定多個透明度彙總（一個公開、一個給團隊）",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "信任角色，讓您的常客協助處理檢舉",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "了解權益",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "準備好保護您的{highlight}了嗎？",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "社群",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "幾秒鐘就能新增 RaidProtect，讓您專注於內容，而不是管理。",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "新增至 Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "適用於遊戲伺服器的 RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM、Roblox、Minecraft，或任何大受歡迎的遊戲 Discord：RaidProtect 自動擋下突襲、過濾機器人，並制止外掛垃圾訊息。",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "了解防護",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "他們用 RaidProtect 保護自己的遊戲社群",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "威脅您伺服器的因素",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "熱門的遊戲伺服器是突襲與詐騙者的長期目標。",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "突襲與酸民入侵",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "一旦遊戲伺服器的規模變大，就會吸引一波波拋棄式帳號，大量前來洗版和搗亂。",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "機器人與帳號農場",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "外掛販售者、代打服務與假帳號大量註冊，污染您的社群。",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "「free robux」詐騙與外掛",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "詐騙連結垃圾訊息、帳號買賣與假促銷，在幾秒內淹沒您伺服器的聊天室。",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "專為大型社群設計",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect 的各項防護，針對永不休息的遊戲伺服器調校。",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "防突襲與鎖定",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "一旦有一波帳號湧入，RaidProtect 會在突襲期間關閉新成員加入並鎖定頻道，遠遠超出 Discord 24 小時的限制。",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "了解突襲模式",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "入口驗證碼",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "每位玩家在進入前都要證明自己是人類。機器人農場只能被擋在門外。",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "啟用驗證碼",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "自動 Antispam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "外掛廣告、帳號買賣與詐騙連結會被立即處罰，完全不需人工介入。",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "設定 Antispam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "社群檢舉",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "您的玩家只需一鍵就能回報可疑的內容與帳號：在大型伺服器上，社群會與您一起管理。",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "了解檢舉",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "受保護的 Discord 伺服器",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "被攔截的圖片詐騙",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "被攔截的垃圾訊息",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "受保護的成員",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium：為永不休息的遊戲伺服器而設",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "免費版已能撐住場面。Premium 則為大規模的人潮加上強而有力的應對方式。",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "防突襲的踢出模式，用來清除大批酸民",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "針對機器人的進階 HoneyPot 處罰（踢出、超時、監禁）",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "低調的管理：處罰不再於聊天室顯示訊息",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "了解權益",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "準備好保護您的{highlight}伺服器了嗎？",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "遊戲",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "幾秒鐘就能新增 RaidProtect，讓您的玩家專心玩遊戲。",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "新增至 Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "learn.discord-nuke.metaTitle": {
     "message": "Discord nuke：是什麼？如何保護您的伺服器？",
     "description": "Learn article meta title: Discord nuke"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "跟隨 Discord 的語言"
+  },
+  "communities.world.add": {
+    "message": "新增 RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "官方遊戲"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "遊戲伺服器"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft 伺服器"
+  },
+  "communities.world.kind.creator": {
+    "message": "創作者"
+  },
+  "communities.world.kind.esport": {
+    "message": "電競戰隊"
+  },
+  "communities.world.kind.community": {
+    "message": "玩家社群"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord 已驗證"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord 合作夥伴"
+  },
+  "communities.world.more": {
+    "message": "查看防護"
+  },
+  "communities.world.setup.title": {
+    "message": "在這裡試試安裝流程"
+  },
+  "communities.world.setup.text": {
+    "message": "這就是真正的 [`/setup`](/docs/setup) 助手，直接點點看。它會為您的伺服器勾選建議的防護，在您同意之前不會建立任何東西。"
+  },
+  "communities.world.setup.cta": {
+    "message": "在我的伺服器上設定"
+  },
+  "communities.world.faq": {
+    "message": "常見問題"
+  },
+  "communities.world.premium": {
+    "message": "了解 Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "笑死那個表情"
+  },
+  "communities.live.chat.books2": {
+    "message": "他嚇到了啦www"
+  },
+  "communities.live.chat.plant1": {
+    "message": "它是不是長大了？"
+  },
+  "communities.live.chat.plant2": {
+    "message": "快幫它澆水"
+  },
+  "communities.live.chat.camera1": {
+    "message": "快剪起來！！"
+  },
+  "communities.live.chat.camera2": {
+    "message": "我的眼睛啊"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "這氣氛讚"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "求同款燈"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "灑花灑花🎉"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "恭喜拿獎盃！"
+  },
+  "communities.live.prop.books": {
+    "message": "書"
+  },
+  "communities.live.prop.plant": {
+    "message": "盆栽"
+  },
+  "communities.live.prop.camera": {
+    "message": "相機"
+  },
+  "communities.live.prop.lamp": {
+    "message": "檯燈"
+  },
+  "communities.live.prop.plaque": {
+    "message": "獎盃"
+  },
+  "communities.live.scene.studio": {
+    "message": "直播間"
+  },
+  "communities.live.scene.onAir": {
+    "message": "直播中"
+  },
+  "communities.live.scene.channel": {
+    "message": "新人報到"
+  },
+  "communities.live.scene.blocked": {
+    "message": "未通過驗證碼"
+  },
+  "communities.live.scene.joined": {
+    "message": "加入了伺服器"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "打磚塊"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "太空侵略者"
+  },
+  "communities.arcade.game.runner": {
+    "message": "跑酷"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "用方向鍵、滑鼠或手指移動"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "方向鍵移動，空白鍵射擊"
+  },
+  "communities.arcade.help.runner": {
+    "message": "按空白鍵、點擊或輕觸跳躍"
+  },
+  "communities.arcade.label": {
+    "message": "街機"
+  },
+  "communities.arcade.choose": {
+    "message": "選擇一款遊戲"
+  },
+  "communities.arcade.score": {
+    "message": "{score} 分"
+  },
+  "communities.arcade.record": {
+    "message": "新紀錄！"
+  },
+  "communities.arcade.best": {
+    "message": "最高分：{score}"
+  },
+  "communities.arcade.other": {
+    "message": "換個遊戲"
+  },
+  "communities.arcade.again": {
+    "message": "再玩一次"
+  },
+  "communities.arcade.play": {
+    "message": "開始"
+  },
+  "communities.live.meta.title": {
+    "message": "實況主與創作者的 Discord 防護"
+  },
+  "communities.live.meta.description": {
+    "message": "免費的 Discord 機器人，用驗證碼、防突襲、防垃圾訊息和私訊鎖定守護您的社群，適合 Twitch 實況主和 YouTube 創作者。"
+  },
+  "communities.live.hero.title": {
+    "message": "您專心開台，Discord 有人顧。"
+  },
+  "communities.live.hero.text": {
+    "message": "一支影片爆紅，幾百人會同時湧入，酸民和假帳號也混在其中。RaidProtect 是免費的 Discord 機器人，在入口就幫您過濾。"
+  },
+  "communities.live.servers.title": {
+    "message": "已受保護的創作者與他們的社群"
+  },
+  "communities.live.features.title": {
+    "message": "您負責開台，RaidProtect 負責看守"
+  },
+  "communities.live.features.text": {
+    "message": "四項免費防護，直播時不必再分心管理伺服器。"
+  },
+  "communities.world.feature.captcha": {
+    "message": "驗證碼"
+  },
+  "communities.live.features.1.title": {
+    "message": "觀眾進得來，機器人進不來"
+  },
+  "communities.live.features.1.text": {
+    "message": "您的 Discord 連結一傳開，自動化帳號就會跟著來。[驗證碼](/docs/features/captcha)會先請對方完成一個小拼圖，再開放您的頻道。"
+  },
+  "communities.world.feature.raid": {
+    "message": "防突襲"
+  },
+  "communities.live.features.2.title": {
+    "message": "搗亂的人只能吃閉門羹"
+  },
+  "communities.live.features.2.text": {
+    "message": "[防突襲](/docs/features/raid-mode)會偵測大批湧入的帳號，關閉入口，踢出多餘的帳號，然後自動重新開放伺服器。"
+  },
+  "communities.world.feature.dm": {
+    "message": "私訊鎖定"
+  },
+  "communities.live.features.3.title": {
+    "message": "沒人能冒充您私訊粉絲"
+  },
+  "communities.live.features.3.text": {
+    "message": "「恭喜您中獎了，點這裡」：[私訊鎖定](/docs/features/dm-lock)會阻止伺服器裡的陌生人私訊您的粉絲。"
+  },
+  "communities.world.feature.spam": {
+    "message": "Antispam"
+  },
+  "communities.live.features.4.title": {
+    "message": "頻道始終清爽好讀"
+  },
+  "communities.live.features.4.text": {
+    "message": "有帳號在洗版？[Antispam](/docs/features/anti-spam) 會處罰它並刪除它的訊息，關台之後也一樣。"
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch 的揪團（Raid）會觸發防突襲嗎？"
+  },
+  "communities.live.faq.a1": {
+    "message": "光是這樣不會：防突襲計算的是加入您 Discord 伺服器的人數，而不是直播的觀眾。如果您要在直播畫面上秀出邀請連結，預期會有很多人同時加入，請先調高觸發防突襲的[加入人數](/docs/features/raid-mode#threshold)。"
+  },
+  "communities.live.faq.q2": {
+    "message": "創作者可以免費使用 RaidProtect 嗎？"
+  },
+  "communities.live.faq.a2": {
+    "message": "可以。無論社群規模多大，驗證碼、防突襲、Antispam 和私訊鎖定都是免費的。[Premium](/premium) 主要用來讓機器人換上您的專屬形象。"
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect 也會管理我直播的聊天室嗎？"
+  },
+  "communities.live.faq.a3": {
+    "message": "不會，它保護的是您的 Discord 伺服器。Twitch 或 YouTube 的聊天室，請繼續使用平台內建的工具。"
+  },
+  "communities.live.faq.q4": {
+    "message": "怎麼讓社群知道伺服器有人管理？"
+  },
+  "communities.live.faq.a4": {
+    "message": "開啟[透明度](/docs/features/transparency)：RaidProtect 會在您選擇的頻道定期發布處罰彙總。"
+  },
+  "communities.live.final.title": {
+    "message": "下次開台前就能準備好"
+  },
+  "communities.live.final.text": {
+    "message": "安裝只要兩分鐘，之後就能放心分享您的邀請連結。"
+  },
+  "communities.arcade.meta.title": {
+    "message": "遊戲伺服器的 Discord 防護機器人"
+  },
+  "communities.arcade.meta.description": {
+    "message": "保護遊戲伺服器的免費 Discord 機器人：防突襲、驗證碼、防垃圾訊息和檢舉，適合 FiveM、Minecraft、Roblox 等遊戲。"
+  },
+  "communities.arcade.hero.title": {
+    "message": "玩家盡情玩，Discord 交給 RaidProtect。"
+  },
+  "communities.arcade.hero.text": {
+    "message": "突襲、外掛販售者、假帳號：遊戲伺服器引來的麻煩不比玩家少。RaidProtect 是免費的 Discord 機器人，專門擋下他們。"
+  },
+  "communities.arcade.servers.title": {
+    "message": "已受保護的遊戲與玩家社群"
+  },
+  "communities.arcade.features.title": {
+    "message": "四重防護，全程不斷線"
+  },
+  "communities.arcade.features.text": {
+    "message": "全部免費，玩家玩遊戲的時候，它們自動運作。"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "玩家進得來，機器人進不來"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "每位新成員都要先完成一個小拼圖，才能看到您的頻道。[驗證碼](/docs/features/captcha)會擋下自動化帳號。"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "敵隊來襲？入口立刻關閉"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[防突襲](/docs/features/raid-mode)會偵測大批湧入的帳號，關閉入口，踢出多餘的帳號，然後自動重新開放伺服器。"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "告別外掛廣告"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "連續洗訊息、假禮物、反覆提及：[Antispam](/docs/features/anti-spam) 能辨識洗版，處罰帳號並刪除它的訊息。"
+  },
+  "communities.world.feature.reports": {
+    "message": "檢舉"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "玩家點兩下就能通知您"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "還是有可疑訊息漏網？任何成員都可以[檢舉](/docs/features/reports)。管理人員會收到附上該訊息的警報。"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft 或 FiveM 伺服器也能用嗎？"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "可以：不管是什麼遊戲，RaidProtect 保護的都是您伺服器的 Discord。遊戲端不必安裝任何東西，只要邀請機器人並執行 [`/setup`](/docs/setup) 就好。"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "遊戲伺服器可以免費使用 RaidProtect 嗎？"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "可以。無論伺服器規模多大，驗證碼、防突襲、Antispam 和檢舉都是免費的。[Premium](/premium) 主要用來讓機器人換上您的專屬形象。"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "它能封鎖遊戲裡的作弊玩家嗎？"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "不能，它只在 Discord 上運作。不過，在 Discord 上打外掛廣告的人，會被 Antispam 和 [Automod](/docs/features/automod) 擋下。"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "語音頻道裡出狀況怎麼辦？"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "成員可以用 [`/report`](/docs/features/reports#content) 檢舉語音中的不當行為。警報會傳到您的紀錄頻道，由您的團隊決定如何處理。"
+  },
+  "communities.arcade.final.title": {
+    "message": "下一場，準備就緒"
+  },
+  "communities.arcade.final.text": {
+    "message": "安裝只要兩分鐘，您玩遊戲的時候，伺服器也能安然無恙。"
   }
 }

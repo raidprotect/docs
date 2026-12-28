@@ -945,322 +945,6 @@
     "message": "Toevoegen aan Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect voor creators en streamers",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Een livestream, een virale short, een shoutout: je server kan in één nacht verdubbelen, raids en bots inbegrepen. RaidProtect vangt de pieken op en filtert ongewenste accounts.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "De beveiliging ontdekken",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Creators die hun community beschermen met RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "De keerzijde van viraliteit",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Hoe meer je publiek groeit, hoe meer je server aantrekt wat je er niet wilt zien.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raids na een livestream of shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Een piek in zichtbaarheid trekt ook trollen aan: golven van accounts komen binnen om te spammen en je chat te verstoren.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bots en wegwerpaccounts",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Selfbots, hergebruikte accounts en volgersfarms vervuilen je server zodra die begint te groeien.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam en wilde zelfpromotie",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Links voor zelfpromotie, “free nitro”-scams en emoji-flood overspoelen de echte gesprekken van je community.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Gemaakt om pieken op te vangen",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "De beveiliging van RaidProtect, afgestemd op communities die snel groeien.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid gemaakt voor pieken",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Na een livestream of shoutout sluit RaidProtect de toegang en vergrendelt de kanalen terwijl de piek voorbijgaat, en opent daarna alles weer vanzelf.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "De raidmodus ontdekken",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM's sluiten",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Voorkom dat oplichters je leden lastigvallen in privéberichten door zich als jou voor te doen.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM's beschermen",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatische antispam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sanctioneert flood, zelfpromotie en “free nitro”-links zonder dat jij een vinger hoeft uit te steken.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "De antispam instellen",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparantie van de moderatie",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Een openbaar modlog en regelmatige samenvattingen tonen je publiek een gezonde en goed beheerde community.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Transparantie ontdekken",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "beschermde Discord-servers",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "oplichtingsafbeeldingen geblokkeerd",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spamberichten geblokkeerd",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "beschermde leden",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium om je groei te begeleiden",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "De gratis versie beschermt je community al. Premium rust haar uit om rustig te groeien.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Meerdere transparantiesamenvattingen tegelijk (een openbare, een voor het team)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Vertrouwde rol waarmee je vaste leden meldingen laat afhandelen",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Ontdek de voordelen",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Klaar om je {highlight} te beschermen?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "community",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Voeg RaidProtect in een paar seconden toe en focus op je content, niet op moderatie.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Toevoegen aan Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect voor gameservers en gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft of een Discord voor games die goed draait: RaidProtect blokkeert raids, filtert bots en stopt cheatspam automatisch.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "De beveiliging ontdekken",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Zij beschermen hun gamingcommunity met RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Wat je server bedreigt",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Een populaire gameserver is een permanent doelwit voor raids en oplichters.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raids en trollinvasies",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Zodra een gameserver groter wordt, trekt hij golven van wegwerpaccounts aan die massaal komen spammen en trollen.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bots en accountfarms",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Verkopers van cheats, boostingdiensten en nepaccounts melden zich massaal aan om je community te vervuilen.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“Free robux”-scams en cheats",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam met oplichtingslinks, accountverkoop en nepaanbiedingen overspoelt de chat van je server in een paar seconden.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Gemaakt voor grote communities",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "De beveiliging van RaidProtect, afgestemd op gameservers die nooit slapen.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid en vergrendeling",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Zodra een golf accounts binnenkomt, sluit RaidProtect de toegang en vergrendelt de kanalen terwijl de raid voorbijgaat, ruim voorbij de limiet van 24 uur van Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "De raidmodus ontdekken",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha bij de ingang",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Elke speler bewijst dat hij een mens is voordat hij binnenkomt. Botfarms blijven buiten de deur.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "De captcha activeren",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatische antispam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Reclame voor cheats, accountverkoop en oplichtingslinks worden direct gesanctioneerd, zonder ingreep.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "De antispam instellen",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Meldingen door de community",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Je spelers melden verdachte inhoud en accounts met één klik: op een grote server modereert de community met je mee.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Meldingen ontdekken",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "beschermde Discord-servers",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "oplichtingsafbeeldingen geblokkeerd",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spamberichten geblokkeerd",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "beschermde leden",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium voor gameservers die nooit slapen",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "De gratis versie houdt al stand. Premium voegt de krachtige antwoorden toe voor de grote golven.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Kickmodus van de anti-raid om grote golven trollen weg te vegen",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Geavanceerde HoneyPot-sancties (kick, time-out, jail) tegen bots",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Discrete moderatie: sancties tonen geen bericht meer in de chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Ontdek de voordelen",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Klaar om je {highlight}-server te beveiligen?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Voeg RaidProtect in een paar seconden toe en laat je spelers zich op het spel concentreren.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Toevoegen aan Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Altijd een {highlight} voorblijven",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "De taal van Discord volgen"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect toevoegen"
+  },
+  "communities.world.kind.game": {
+    "message": "Officiële game"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Gameserver"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft-server"
+  },
+  "communities.world.kind.creator": {
+    "message": "Creator"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esportsteam"
+  },
+  "communities.world.kind.community": {
+    "message": "Gamingcommunity"
+  },
+  "communities.world.badge.verified": {
+    "message": "Geverifieerd door Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord-partner"
+  },
+  "communities.world.more": {
+    "message": "Bekijk de beveiliging"
+  },
+  "communities.world.setup.title": {
+    "message": "Probeer de installatie hier uit"
+  },
+  "communities.world.setup.text": {
+    "message": "Dit is de echte [`/setup`](/docs/setup)-assistent: klik gerust rond. Hij vinkt de aanbevolen beveiliging voor je server aan en maakt niets aan zonder jouw akkoord."
+  },
+  "communities.world.setup.cta": {
+    "message": "Op mijn server instellen"
+  },
+  "communities.world.faq": {
+    "message": "Jouw vragen"
+  },
+  "communities.world.premium": {
+    "message": "Bekijk Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "HAHA dat gezicht"
+  },
+  "communities.live.chat.books2": {
+    "message": "schrok zich kapot"
+  },
+  "communities.live.chat.plant1": {
+    "message": "is ie nou gegroeid??"
+  },
+  "communities.live.chat.plant2": {
+    "message": "geef m water"
+  },
+  "communities.live.chat.camera1": {
+    "message": "CLIP DIT"
+  },
+  "communities.live.chat.camera2": {
+    "message": "mijn ogen"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "die sfeer dan"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "wil ook zo'n lamp"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "FEESTJEEE"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg met de award"
+  },
+  "communities.live.prop.books": {
+    "message": "Boeken"
+  },
+  "communities.live.prop.plant": {
+    "message": "Plant"
+  },
+  "communities.live.prop.camera": {
+    "message": "Camera"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lamp"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofee"
+  },
+  "communities.live.scene.studio": {
+    "message": "Livestreamstudio"
+  },
+  "communities.live.scene.onAir": {
+    "message": "LIVE"
+  },
+  "communities.live.scene.channel": {
+    "message": "aankomst"
+  },
+  "communities.live.scene.blocked": {
+    "message": "heeft de captcha niet gehaald"
+  },
+  "communities.live.scene.joined": {
+    "message": "is lid geworden van de server"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Brick breaker"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invasie"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Runner"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Pijltjes, muis of vinger om te bewegen"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Pijltjes om te bewegen, spatie om te schieten"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Spatie, klik of tik om te springen"
+  },
+  "communities.arcade.label": {
+    "message": "Arcadekast"
+  },
+  "communities.arcade.choose": {
+    "message": "Kies een game"
+  },
+  "communities.arcade.score": {
+    "message": "{score} punten"
+  },
+  "communities.arcade.record": {
+    "message": "Nieuw record!"
+  },
+  "communities.arcade.best": {
+    "message": "Record: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Andere game"
+  },
+  "communities.arcade.again": {
+    "message": "Opnieuw spelen"
+  },
+  "communities.arcade.play": {
+    "message": "Spelen"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord-beveiliging voor streamers en creators"
+  },
+  "communities.live.meta.description": {
+    "message": "De gratis Discord-bot die je community beschermt: captcha, anti-raid, antispam en DM-vergrendeling. Voor Twitch-streamers en YouTube-creators."
+  },
+  "communities.live.hero.title": {
+    "message": "Jij bent live. Je Discord wordt bewaakt."
+  },
+  "communities.live.hero.text": {
+    "message": "Eén video slaat aan en er komen honderden mensen tegelijk binnen, inclusief trollen en nepaccounts. RaidProtect is de Discord-bot die ze bij de ingang filtert, helemaal gratis."
+  },
+  "communities.live.servers.title": {
+    "message": "Deze creators en community's zijn al beschermd"
+  },
+  "communities.live.features.title": {
+    "message": "Jij maakt de show, RaidProtect houdt de wacht"
+  },
+  "communities.live.features.text": {
+    "message": "Vier gratis beveiligingen, zodat je tijdens je streams niet meer half hoeft mee te modereren."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Je publiek komt binnen, bots blijven buiten"
+  },
+  "communities.live.features.1.text": {
+    "message": "Als je Discord-link rondgaat, komen er ook automatische accounts op af. De [captcha](/docs/features/captcha) vraagt om een kleine puzzel voordat je kanalen opengaan."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Trollen staan voor een dichte deur"
+  },
+  "communities.live.features.2.text": {
+    "message": "De [anti-raid](/docs/features/raid-mode) herkent een golf nieuwe leden, sluit de ingang, kickt de overtollige accounts en opent de server daarna vanzelf weer."
+  },
+  "communities.world.feature.dm": {
+    "message": "DM-vergrendeling"
+  },
+  "communities.live.features.3.title": {
+    "message": "Niemand stuurt je volgers berichten uit jouw naam"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Je hebt de winactie gewonnen, klik hier”: de [DM-vergrendeling](/docs/features/dm-lock) voorkomt dat onbekenden op de server je volgers privé berichten sturen."
+  },
+  "communities.world.feature.spam": {
+    "message": "Antispam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Je kanalen blijven leesbaar"
+  },
+  "communities.live.features.4.text": {
+    "message": "Spamt een account de chat vol? De [antispam](/docs/features/anti-spam) geeft het een sanctie en verwijdert de berichten, ook als de stream al voorbij is."
+  },
+  "communities.live.faq.q1": {
+    "message": "Kan een Twitch-raid de anti-raid activeren?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Niet zomaar: de anti-raid telt wie er op je Discord-server binnenkomt, niet de kijkers van je stream. Laat je je uitnodiging in beeld zien en komen er veel mensen tegelijk? Verhoog dan vooraf het [aantal nieuwe leden](/docs/features/raid-mode#threshold) waarbij hij ingrijpt."
+  },
+  "communities.live.faq.q2": {
+    "message": "Is RaidProtect gratis voor creators?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ja. De captcha, anti-raid, antispam en DM-vergrendeling zijn gratis, hoe groot je community ook is. [Premium](/premium) is er vooral om de bot je eigen stijl te geven."
+  },
+  "communities.live.faq.q3": {
+    "message": "Modereert RaidProtect ook de chat van mijn stream?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Nee, het beschermt je Discord-server. Gebruik voor de chat van Twitch of YouTube de tools van het platform zelf."
+  },
+  "communities.live.faq.q4": {
+    "message": "Hoe laat ik mijn community zien dat de server gemodereerd wordt?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Zet [Transparantie](/docs/features/transparency) aan: RaidProtect plaatst regelmatig een overzicht van de sancties in een kanaal naar keuze."
+  },
+  "communities.live.final.title": {
+    "message": "Klaar voor je volgende stream"
+  },
+  "communities.live.final.text": {
+    "message": "In twee minuten ingesteld, en je kunt je uitnodiging met een gerust hart delen."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord-beveiliging voor gamingservers"
+  },
+  "communities.arcade.meta.description": {
+    "message": "De gratis Discord-bot die je gamingserver beschermt: anti-raid, captcha, antispam en meldingen. Voor FiveM, Minecraft, Roblox of je eigen game."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Je spelers gamen. RaidProtect bewaakt de Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raids, cheatverkopers, nepaccounts: een gamingserver trekt net zoveel ellende als spelers aan. RaidProtect is de Discord-bot die ze tegenhoudt, helemaal gratis."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Deze games en gamingcommunity's zijn al beschermd"
+  },
+  "communities.arcade.features.title": {
+    "message": "Vier beveiligingen, nul downtime"
+  },
+  "communities.arcade.features.text": {
+    "message": "Ze zijn gratis en draaien vanzelf terwijl je spelers gamen."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Spelers komen binnen, bots blijven buiten"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Elke nieuwkomer lost een kleine puzzel op voordat je kanalen zichtbaar worden. De [captcha](/docs/features/captcha) houdt automatische accounts tegen."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Valt er een vijandig team binnen? De deur gaat dicht"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "De [anti-raid](/docs/features/raid-mode) herkent een golf nieuwe leden, sluit de ingang, kickt de overtollige accounts en opent de server daarna vanzelf weer."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Geen reclame voor cheats meer"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Berichten in sneltreinvaart, nepcadeaus, eindeloze vermeldingen: de [antispam](/docs/features/anti-spam) herkent flood, geeft het account een sanctie en verwijdert de berichten."
+  },
+  "communities.world.feature.reports": {
+    "message": "Meldingen"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Je spelers waarschuwen je in twee klikken"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Glipt er toch een verdacht bericht doorheen? Elk lid kan het [melden](/docs/features/reports). Je moderators krijgen de melding met het bericht erbij."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Werkt het met een Minecraft- of FiveM-server?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Ja: RaidProtect beschermt de Discord van je server, welke game het ook is. Je hoeft in de game niets te installeren, nodig gewoon de bot uit en start [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Is RaidProtect gratis voor een gamingserver?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ja. De captcha, anti-raid, antispam en meldingen zijn gratis, hoe groot de server ook is. [Premium](/premium) is er vooral om de bot je eigen stijl te geven."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Kan het cheaters in mijn game blokkeren?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Nee, het werkt op Discord. Daar stopt het wel iedereen die reclame maakt voor cheats, met de antispam en [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Wat als het uit de hand loopt in een spraakkanaal?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Je leden kunnen wangedrag in een spraakkanaal melden met [`/report`](/docs/features/reports#content). De melding komt in je logs terecht en je team beslist."
+  },
+  "communities.arcade.final.title": {
+    "message": "Klaar voor de volgende pot"
+  },
+  "communities.arcade.final.text": {
+    "message": "In twee minuten ingesteld, en je server redt zich prima terwijl jij speelt."
   }
 }

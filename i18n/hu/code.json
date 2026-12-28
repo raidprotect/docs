@@ -945,322 +945,6 @@
     "message": "Hozzáadás a Discordhoz",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect alkotóknak és streamereknek",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Egy élő adás, egy felkapott short, egy shoutout: a szervered egyetlen éjszaka alatt megduplázódhat, raidekkel és botokkal együtt. A RaidProtect felfogja a csúcsokat, és kiszűri a nemkívánatos fiókokat.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "A védelem megismerése",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Alkotók, akik a RaidProtect-tel védik a közösségüket",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "A népszerűség árnyoldala",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Minél nagyobb a közönséged, annál inkább vonzza a szervered azt, amit nem szeretnél látni benne.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raidek egy élő adás vagy shoutout után",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "A láthatóság csúcsa a trollokat is odavonzza: fiókok hullámai érkeznek, hogy spameljenek és megzavarják a chatedet.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botok és eldobható fiókok",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-botok, újrahasznosított fiókok és követőfarmok szennyezik a szervered, amint növekedni kezd.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam és vad önreklám",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Önreklám-linkek, „free nitro” átverések és emojiflood fojtják el a közösséged valódi beszélgetéseit.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "A csúcsok elviselésére tervezve",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "A RaidProtect védelmei a gyorsan növekvő közösségekre hangolva.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "A csúcsokra tervezett raid elleni védelem",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Egy élő adás vagy shoutout után a RaidProtect lezárja az érkezéseket és zárolja a csatornákat, amíg a csúcs el nem múlik, majd magától mindent újra megnyit.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "A RaidMode megismerése",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Privát üzenetek zárolása",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Akadályozd meg, hogy a csalók privát üzenetben zaklassák a tagjaidat, miközben a nevedben lépnek fel.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "A privát üzenetek védelme",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatikus anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Szankcionálja a floodot, az önreklámot és a „free nitro” linkeket anélkül, hogy egy ujjadat is megmozdítanád.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Az anti-spam beállítása",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "A moderálás átláthatósága",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "A nyilvános modlog és a rendszeres összefoglalók egészséges, jól vezetett közösséget mutatnak a közönségednek.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Az átláthatóság megismerése",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "védett Discord-szerver",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "blokkolt képes átverés",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "blokkolt spam",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "védett tag",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "A Prémium a növekedésed támogatására",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Az ingyenes verzió már így is védi a közösségedet. A Prémium felszereli, hogy nyugodtan növekedhessen.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Több átláthatósági összefoglaló egyszerre (egy nyilvános, egy a csapatnak)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Megbízható szerepkör, hogy a törzstagjaid kezelhessék a jelentéseket",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Az előnyök felfedezése",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Készen állsz a {highlight} védelmére?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "közösséged",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Add hozzá a RaidProtect-et néhány másodperc alatt, és a tartalmadra figyelj, ne a moderálásra.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Hozzáadás a Discordhoz",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect a játék- és gamingszervereknek",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft vagy egy sikeres játék-Discord: a RaidProtect blokkolja a raideket, kiszűri a botokat, és automatikusan megállítja a csalóprogramos spamet.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "A védelem megismerése",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Ők védik a gaming közösségüket a RaidProtect-tel",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Ami a szerveredet fenyegeti",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Egy népszerű játékszerver állandó célpont a raidek és a csalók számára.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raidek és trollinvázió",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Amint egy játékszerver növekedni kezd, eldobható fiókok hullámait vonzza, amelyek tömegesen spamelnek és trollkodnak.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botok és fiókfarmok",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Csalóprogram-árusok, boosting-szolgáltatások és hamis fiókok tömegesen regisztrálnak, hogy szennyezzék a közösségedet.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "„Free robux” és csalóprogramos átverések",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Átverős linkek spamje, fiókeladások és hamis akciók másodpercek alatt elárasztják a szervered chatjét.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Nagy közösségekre tervezve",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "A RaidProtect védelmei az olyan játékszerverekre hangolva, amelyek soha nem alszanak.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Raid elleni védelem és zárolás",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Amint fiókok hulláma érkezik, a RaidProtect lezárja az érkezéseket és zárolja a csatornákat, amíg a raid el nem múlik, jóval a Discord 24 órás korlátján túl is.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "A RaidMode megismerése",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha belépéskor",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Minden játékos belépés előtt bebizonyítja, hogy ember. A botfarmok kint maradnak.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "A captcha bekapcsolása",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatikus anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "A csalóprogram-reklámokat, fiókeladásokat és átverős linkeket azonnal szankcionálja, beavatkozás nélkül.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Az anti-spam beállítása",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Közösségi jelentések",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "A játékosaid egy kattintással jelentik a gyanús tartalmakat és fiókokat: egy nagy szerveren a közösség veled együtt moderál.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "A jelentések megismerése",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "védett Discord-szerver",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "blokkolt képes átverés",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "blokkolt spam",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "védett tag",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "A Prémium a soha nem alvó játékszervereknek",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Az ingyenes verzió már így is kibírja a terhelést. A Prémium hozzáadja a határozott válaszokat a nagy hullámokra.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "A raid elleni védelem kirúgás módja, hogy elsöpörd a trollok nagy hullámait",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Speciális HoneyPot-szankciók (kirúgás, időkorlát, jail) a botok ellen",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Diszkrét moderálás: a szankciók már nem jelenítenek meg üzenetet a chatben",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Az előnyök felfedezése",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Készen állsz a {highlight} szervered védelmére?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Add hozzá a RaidProtect-et néhány másodperc alatt, és hagyd, hogy a játékosaid a játékra figyeljenek.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Hozzáadás a Discordhoz",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Maradj egy lépéssel {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "A Discord nyelvének követése"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect hozzáadása"
+  },
+  "communities.world.kind.game": {
+    "message": "Hivatalos játék"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Játékszerver"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft-szerver"
+  },
+  "communities.world.kind.creator": {
+    "message": "Tartalomgyártó"
+  },
+  "communities.world.kind.esport": {
+    "message": "E-sport csapat"
+  },
+  "communities.world.kind.community": {
+    "message": "Játékosközösség"
+  },
+  "communities.world.badge.verified": {
+    "message": "A Discord által hitelesítve"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord-partner"
+  },
+  "communities.world.more": {
+    "message": "A védelem megtekintése"
+  },
+  "communities.world.setup.title": {
+    "message": "Próbáld ki itt a telepítést"
+  },
+  "communities.world.setup.text": {
+    "message": "Ez az igazi [`/setup`](/docs/setup) varázsló: kattints bele bátran. Bejelöli a szerveredhez ajánlott védelmeket, és semmit sem hoz létre a jóváhagyásod nélkül."
+  },
+  "communities.world.setup.cta": {
+    "message": "Megcsinálom a saját szerveremen"
+  },
+  "communities.world.faq": {
+    "message": "Kérdéseid"
+  },
+  "communities.world.premium": {
+    "message": "A Premium megtekintése"
+  },
+  "communities.live.chat.books1": {
+    "message": "lol az az arc"
+  },
+  "communities.live.chat.books2": {
+    "message": "de megijedt xd"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ez most megnőtt?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "locsold meg"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klippeljétek ki!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "a szemem"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "micsoda hangulat"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "nekem is kell ilyen"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "buliiii"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg a trófeához"
+  },
+  "communities.live.prop.books": {
+    "message": "Könyvek"
+  },
+  "communities.live.prop.plant": {
+    "message": "Növény"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fényképezőgép"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lámpa"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trófea"
+  },
+  "communities.live.scene.studio": {
+    "message": "Streamstúdió"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ÉLŐ"
+  },
+  "communities.live.scene.channel": {
+    "message": "érkezések"
+  },
+  "communities.live.scene.blocked": {
+    "message": "elbukott a captchán"
+  },
+  "communities.live.scene.joined": {
+    "message": "csatlakozott a szerverhez"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Téglatörő"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Űrinvázió"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Futás"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Mozgás: nyilak, egér vagy ujj"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Mozgás: nyilak, lövés: szóköz"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Ugrás: szóköz, kattintás vagy érintés"
+  },
+  "communities.arcade.label": {
+    "message": "Játékgép"
+  },
+  "communities.arcade.choose": {
+    "message": "Válassz játékot"
+  },
+  "communities.arcade.score": {
+    "message": "{score} pont"
+  },
+  "communities.arcade.record": {
+    "message": "Új rekord!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekord: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Másik játék"
+  },
+  "communities.arcade.again": {
+    "message": "Újra"
+  },
+  "communities.arcade.play": {
+    "message": "Játék"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord-védelem streamereknek és alkotóknak"
+  },
+  "communities.live.meta.description": {
+    "message": "Ingyenes Discord bot a közösséged védelmére: captcha, anti-raid, anti-spam és Privát üzenetek zárolása. Twitch-streamereknek és YouTube-alkotóknak."
+  },
+  "communities.live.hero.title": {
+    "message": "Te élőben vagy. A Discordod őrzés alatt áll."
+  },
+  "communities.live.hero.text": {
+    "message": "Berobban egy videód, és egyszerre több százan érkeznek, trollokkal és kamu fiókokkal együtt. A RaidProtect az a Discord bot, amely már a bejáratnál megszűri őket, ráadásul ingyen."
+  },
+  "communities.live.servers.title": {
+    "message": "Alkotók és közösségeik, akik már védve vannak"
+  },
+  "communities.live.features.title": {
+    "message": "Te szórakoztatsz, a RaidProtect őrködik"
+  },
+  "communities.live.features.text": {
+    "message": "Négy ingyenes védelem, hogy adás közben ne kelljen fél szemmel moderálnod."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "A közönséged bejut, a botok kint maradnak"
+  },
+  "communities.live.features.1.text": {
+    "message": "Amikor a Discord-linked körbejár, automatizált fiókok is követik. A [captcha](/docs/features/captcha) egy kis feladványt ad, mielőtt megnyitná a csatornáidat."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "A trollok zárt ajtót találnak"
+  },
+  "communities.live.features.2.text": {
+    "message": "Az [anti-raid](/docs/features/raid-mode) észreveszi az érkezési hullámot, lezárja a bejáratot, kirúgja a felesleges fiókokat, majd magától újra megnyitja a szervert."
+  },
+  "communities.world.feature.dm": {
+    "message": "Privát üzenetek zárolása"
+  },
+  "communities.live.features.3.title": {
+    "message": "Senki sem ír a követőidnek a nevedben"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Megnyerted a játékot, kattints ide”: a [Privát üzenetek zárolása](/docs/features/dm-lock) megakadályozza, hogy a szerveren lévő idegenek privátban írjanak a követőidnek."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "A csatornáid átláthatók maradnak"
+  },
+  "communities.live.features.4.text": {
+    "message": "Valaki elárasztja a beszélgetést? Az [anti-spam](/docs/features/anti-spam) szankcionálja a fiókot és törli az üzeneteit, akkor is, ha már vége az adásnak."
+  },
+  "communities.live.faq.q1": {
+    "message": "Bekapcsolhatja az anti-raidet egy Twitch-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Önmagában nem: az anti-raid a Discord-szerveredre érkezőket számolja, nem az adásod nézőit. Ha a képernyőn mutatod a meghívódat, és sokan jönnek egyszerre, előbb emeld meg az [érkezések számát](/docs/features/raid-mode#threshold), amelynél bekapcsol."
+  },
+  "communities.live.faq.q2": {
+    "message": "Ingyenes a RaidProtect az alkotóknak?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Igen. A captcha, az anti-raid, az anti-spam és a Privát üzenetek zárolása ingyenes, bármekkora is a közösséged. A [Premium](/premium) főleg arra való, hogy a botot a saját arculatodra szabd."
+  },
+  "communities.live.faq.q3": {
+    "message": "A RaidProtect az adásom chatjét is moderálja?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Nem, a Discord-szerveredet védi. A Twitch vagy a YouTube chatjéhez használd továbbra is a platform saját eszközeit."
+  },
+  "communities.live.faq.q4": {
+    "message": "Hogyan mutathatom meg a közösségemnek, hogy a szervert moderálják?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Kapcsold be az [Átláthatóságot](/docs/features/transparency): a RaidProtect rendszeres összefoglalót tesz közzé a szankciókról az általad választott csatornában."
+  },
+  "communities.live.final.title": {
+    "message": "Készen a következő adás előtt"
+  },
+  "communities.live.final.text": {
+    "message": "Két perc telepítés, és nyugodt szívvel megoszthatod a meghívódat."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord-védelem gaming szervereknek"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Ingyenes Discord bot, amely megvédi a játékszervered: anti-raid, captcha, anti-spam és jelentések. FiveM-hez, Minecrafthoz, Robloxhoz vagy saját játékhoz."
+  },
+  "communities.arcade.hero.title": {
+    "message": "A játékosaid játszanak. A RaidProtect őrzi a Discordot."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raidek, csalóprogram-árusok, kamu fiókok: egy játékszerver ugyanannyi bajt vonz, mint játékost. A RaidProtect az a Discord bot, amely megállítja őket, ráadásul ingyen."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Játékok és gaming közösségek, amelyek már védve vannak"
+  },
+  "communities.arcade.features.title": {
+    "message": "Négy védelem, nulla kiesés"
+  },
+  "communities.arcade.features.text": {
+    "message": "Ingyenesek, és maguktól működnek, amíg a játékosaid játszanak."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "A játékosok bejutnak, a botok kint maradnak"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Minden érkező megold egy kis feladványt, mielőtt látná a csatornáidat. A [captcha](/docs/features/captcha) megállítja az automatizált fiókokat."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Betör egy ellenséges csapat? A bejárat bezárul"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "Az [anti-raid](/docs/features/raid-mode) észreveszi az érkezési hullámot, lezárja a bejáratot, kirúgja a felesleges fiókokat, majd magától újra megnyitja a szervert."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Vége a csalóprogramok reklámjainak"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Üzenetáradat, kamu ajándékok, folyamatos megemlítések: az [anti-spam](/docs/features/anti-spam) felismeri a floodot, szankcionálja a fiókot, és törli az üzeneteit."
+  },
+  "communities.world.feature.reports": {
+    "message": "Jelentések"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "A játékosaid két kattintással szólnak"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Mégis átcsúszott egy gyanús üzenet? Bármelyik tag [jelentheti](/docs/features/reports). A moderátoraid az üzenettel együtt kapják meg a riasztást."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Működik Minecraft- vagy FiveM-szerverrel?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Igen: a RaidProtect a szervered Discordját védi, bármi legyen is a játék. A játék oldalán semmit sem kell telepíteni, elég meghívni a botot és elindítani a [`/setup`](/docs/setup) parancsot."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Ingyenes a RaidProtect egy játékszervernek?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Igen. A captcha, az anti-raid, az anti-spam és a jelentések ingyenesek, bármekkora is a szerver. A [Premium](/premium) főleg arra való, hogy a botot a saját arculatodra szabd."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Le tudja tiltani a csalókat a játékomban?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Nem, a Discordon működik. Azokat viszont megállítja, akik ott reklámozzák a csalóprogramjaikat, az anti-spam és az [Automod](/docs/features/automod) segítségével."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Mit tegyek, ha elszabadulnak az indulatok egy hangcsatornában?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "A tagjaid a [`/report`](/docs/features/reports#content) paranccsal jelenthetik, ha valaki rosszul viselkedik a hangcsatornában. A riasztás a naplóidba érkezik, és a csapatod dönt."
+  },
+  "communities.arcade.final.title": {
+    "message": "Készen a következő meccsre"
+  },
+  "communities.arcade.final.text": {
+    "message": "Két perc telepítés, és a szervered magától is megállja a helyét, amíg te játszol."
   }
 }

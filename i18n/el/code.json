@@ -945,322 +945,6 @@
     "message": "Προσθήκη στο Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect για δημιουργούς και streamers",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Ένα live, ένα viral short, ένα shoutout: ο διακομιστής σας μπορεί να διπλασιαστεί μέσα σε μία νύχτα, μαζί με raids και bots. Το RaidProtect απορροφά τις αιχμές και φιλτράρει τους ανεπιθύμητους.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Ανακαλύψτε την προστασία",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Δημιουργοί που προστατεύουν την κοινότητά τους με το RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Η άλλη όψη της viral δημοφιλίας",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Όσο μεγαλώνει το κοινό σας, τόσο ο διακομιστής σας προσελκύει ό,τι δεν θέλετε να δείτε εκεί.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raids μετά από ένα live ή ένα shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Μια αιχμή προβολής προσελκύει και τους trolls: κύματα λογαριασμών καταφθάνουν για να στέλνουν spam και να διαταράξουν το chat σας.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bots και λογαριασμοί μιας χρήσης",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bots, ανακυκλωμένοι λογαριασμοί και farms ακολούθων μολύνουν τον διακομιστή σας μόλις αρχίσει να μεγαλώνει.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam και άναρχη αυτοπροβολή",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Σύνδεσμοι αυτοπροβολής, scams «free nitro» και flood από emoji πνίγουν τις πραγματικές συζητήσεις της κοινότητάς σας.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Σχεδιασμένο να αντέχει τις αιχμές",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Οι προστασίες του RaidProtect, ρυθμισμένες για κοινότητες που μεγαλώνουν γρήγορα.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid σχεδιασμένο για τις αιχμές",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Μετά από ένα live ή ένα shoutout, το RaidProtect κλείνει τις εισόδους και κλειδώνει τα κανάλια μέχρι να περάσει η αιχμή και μετά ανοίγει ξανά μόνο του.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Ανακαλύψτε το RaidMode",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Κλείδωμα ιδιωτικών μηνυμάτων",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Εμποδίστε τους απατεώνες να παρενοχλούν τα μέλη σας στα ιδιωτικά μηνύματα, παριστάνοντας εσάς.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Προστατέψτε τα ιδιωτικά μηνύματα",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Αυτόματο anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Τιμωρεί το flood, την αυτοπροβολή και τους συνδέσμους «free nitro» χωρίς να κουνήσετε το δάχτυλό σας.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Ρυθμίστε το anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Διαφάνεια του συντονισμού",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Ένα δημόσιο modlog και τακτικές συνόψεις δείχνουν στο κοινό σας μια υγιή και καλά οργανωμένη κοινότητα.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Ανακαλύψτε τη διαφάνεια",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "διακομιστές Discord υπό προστασία",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "απάτες σε εικόνες μπλοκαρισμένες",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam μπλοκαρισμένα",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "μέλη υπό προστασία",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Το premium για να συνοδεύσει την ανάπτυξή σας",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Η δωρεάν έκδοση προστατεύει ήδη την κοινότητά σας. Το premium την εξοπλίζει για να μεγαλώσει ήρεμα.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Πολλές σύνοψεις διαφάνειας παράλληλα (μία δημόσια, μία για την ομάδα)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Ρόλος εμπιστοσύνης για να αφήνετε τους τακτικούς σας να χειρίζονται τις αναφορές",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Ανακαλύψτε τα πλεονεκτήματα",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Έτοιμοι να προστατέψετε την {highlight} σας;",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "κοινότητα",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Προσθέστε το RaidProtect σε λίγα δευτερόλεπτα και συγκεντρωθείτε στο περιεχόμενό σας, όχι στον συντονισμό.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Προσθήκη στο Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect για διακομιστές παιχνιδιών και gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ή ένα Discord παιχνιδιού που σημειώνει επιτυχία: το RaidProtect μπλοκάρει τα raids, φιλτράρει τα bots και σταματά αυτόματα το spam με cheats.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Ανακαλύψτε την προστασία",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Προστατεύουν την κοινότητά τους στο gaming με το RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Τι απειλεί τον διακομιστή σας",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Ένας δημοφιλής διακομιστής παιχνιδιού είναι μόνιμος στόχος για raids και απατεώνες.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raids και εισβολές από trolls",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Μόλις ένας διακομιστής παιχνιδιού μεγαλώσει, προσελκύει κύματα λογαριασμών μιας χρήσης που έρχονται να στείλουν spam και να κάνουν troll μαζικά.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bots και farms λογαριασμών",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Πωλητές cheats, υπηρεσίες boosting και ψεύτικοι λογαριασμοί εγγράφονται μαζικά για να μολύνουν την κοινότητά σας.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Απάτες «free robux» και cheats",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam με συνδέσμους απάτης, πωλήσεις λογαριασμών και ψεύτικες προσφορές πνίγουν το chat του διακομιστή σας μέσα σε λίγα δευτερόλεπτα.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Σχεδιασμένο για μεγάλες κοινότητες",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Οι προστασίες του RaidProtect, ρυθμισμένες για διακομιστές παιχνιδιών που δεν κοιμούνται ποτέ.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid και κλείδωμα",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Μόλις καταφθάσει ένα κύμα λογαριασμών, το RaidProtect κλείνει τις εισόδους και κλειδώνει τα κανάλια μέχρι να περάσει το raid, πολύ πέρα από το όριο των 24 ωρών του Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Ανακαλύψτε το RaidMode",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha κατά την είσοδο",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Κάθε παίκτης αποδεικνύει ότι είναι άνθρωπος πριν μπει. Τα farms bots μένουν έξω από την πόρτα.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Ενεργοποιήστε το captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Αυτόματο anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Οι διαφημίσεις cheats, οι πωλήσεις λογαριασμών και οι σύνδεσμοι απάτης τιμωρούνται άμεσα, χωρίς παρέμβαση.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Ρυθμίστε το anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Αναφορές από την κοινότητα",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Οι παίκτες σας αναφέρουν ύποπτο περιεχόμενο και λογαριασμούς με ένα κλικ: σε έναν μεγάλο διακομιστή, η κοινότητα συντονίζει μαζί σας.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Ανακαλύψτε τις αναφορές",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "διακομιστές Discord υπό προστασία",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "απάτες σε εικόνες μπλοκαρισμένες",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam μπλοκαρισμένα",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "μέλη υπό προστασία",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Το premium για διακομιστές παιχνιδιών που δεν κοιμούνται ποτέ",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Η δωρεάν έκδοση αντέχει ήδη το χτύπημα. Το premium προσθέτει τις δυναμικές απαντήσεις για τα μεγάλα κύματα.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Λειτουργία αποβολής του anti-raid για να απομακρύνετε τα μεγάλα κύματα από trolls",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Προηγμένες κυρώσεις του HoneyPot (αποβολή, χρονικό όριο, jail) κατά των bots",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Διακριτικός συντονισμός: οι κυρώσεις δεν εμφανίζουν πια μήνυμα στο chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Ανακαλύψτε τα πλεονεκτήματα",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Έτοιμοι να ασφαλίσετε τον διακομιστή σας {highlight};",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Προσθέστε το RaidProtect σε λίγα δευτερόλεπτα και αφήστε τους παίκτες σας να συγκεντρωθούν στο παιχνίδι.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Προσθήκη στο Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Μείνετε μια {highlight} μπροστά",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Ακολούθηση της γλώσσας του Discord"
+  },
+  "communities.world.add": {
+    "message": "Προσθήκη του RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Επίσημο παιχνίδι"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Διακομιστής παιχνιδιού"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Διακομιστής Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Δημιουργός"
+  },
+  "communities.world.kind.esport": {
+    "message": "Ομάδα esports"
+  },
+  "communities.world.kind.community": {
+    "message": "Κοινότητα παικτών"
+  },
+  "communities.world.badge.verified": {
+    "message": "Επαληθευμένος από το Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Συνεργάτης του Discord"
+  },
+  "communities.world.more": {
+    "message": "Δείτε την προστασία"
+  },
+  "communities.world.setup.title": {
+    "message": "Δοκιμάστε την εγκατάσταση εδώ"
+  },
+  "communities.world.setup.text": {
+    "message": "Αυτός είναι ο πραγματικός οδηγός [`/setup`](/docs/setup): κάντε κλικ ελεύθερα. Επιλέγει τις προτεινόμενες προστασίες για τον διακομιστή σας και δεν δημιουργεί τίποτα χωρίς την έγκρισή σας."
+  },
+  "communities.world.setup.cta": {
+    "message": "Να το κάνω στον διακομιστή μου"
+  },
+  "communities.world.faq": {
+    "message": "Οι ερωτήσεις σας"
+  },
+  "communities.world.premium": {
+    "message": "Δείτε το Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "χαχα η φάτσα"
+  },
+  "communities.live.chat.books2": {
+    "message": "τι τρομάρα ήταν αυτή"
+  },
+  "communities.live.chat.plant1": {
+    "message": "μεγάλωσε ή όχι;"
+  },
+  "communities.live.chat.plant2": {
+    "message": "πότισέ το ρε"
+  },
+  "communities.live.chat.camera1": {
+    "message": "κλιπάρετέ το!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "τα μάτια μου"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "τι ατμόσφαιρα"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "θέλω κι εγώ τέτοια"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "πάρτιιι"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg για το τρόπαιο"
+  },
+  "communities.live.prop.books": {
+    "message": "Βιβλία"
+  },
+  "communities.live.prop.plant": {
+    "message": "Φυτό"
+  },
+  "communities.live.prop.camera": {
+    "message": "Φωτογραφική μηχανή"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Λάμπα"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Τρόπαιο"
+  },
+  "communities.live.scene.studio": {
+    "message": "Στούντιο του live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ΖΩΝΤΑΝΑ"
+  },
+  "communities.live.scene.channel": {
+    "message": "αφίξεις"
+  },
+  "communities.live.scene.blocked": {
+    "message": "δεν πέρασε το captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "μπήκε στον διακομιστή"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Τουβλάκια"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Εισβολείς"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Τρέξιμο"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Βελάκια, ποντίκι ή δάχτυλο για κίνηση"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Βελάκια για κίνηση, διάστημα για βολή"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Διάστημα, κλικ ή άγγιγμα για άλμα"
+  },
+  "communities.arcade.label": {
+    "message": "Καμπίνα arcade"
+  },
+  "communities.arcade.choose": {
+    "message": "Επιλέξτε παιχνίδι"
+  },
+  "communities.arcade.score": {
+    "message": "Πόντοι: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Νέο ρεκόρ!"
+  },
+  "communities.arcade.best": {
+    "message": "Ρεκόρ: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Άλλο παιχνίδι"
+  },
+  "communities.arcade.again": {
+    "message": "Παίξτε ξανά"
+  },
+  "communities.arcade.play": {
+    "message": "Παίξτε"
+  },
+  "communities.live.meta.title": {
+    "message": "Προστασία Discord για streamers και δημιουργούς"
+  },
+  "communities.live.meta.description": {
+    "message": "Δωρεάν bot Discord για την κοινότητά σας: captcha, anti-raid, anti-spam και Κλείδωμα ιδιωτικών μηνυμάτων. Για streamers στο Twitch και YouTubers."
+  },
+  "communities.live.hero.title": {
+    "message": "Είστε live. Το Discord σας φυλάσσεται."
+  },
+  "communities.live.hero.text": {
+    "message": "Ένα βίντεο γίνεται viral και εκατοντάδες άτομα καταφθάνουν μονομιάς, μαζί με trolls και ψεύτικους λογαριασμούς. Το RaidProtect είναι το bot του Discord που κάνει το ξεσκαρτάρισμα στην είσοδο, δωρεάν."
+  },
+  "communities.live.servers.title": {
+    "message": "Δημιουργοί και κοινότητες που προστατεύονται ήδη"
+  },
+  "communities.live.features.title": {
+    "message": "Εσείς κάνετε το σόου, το RaidProtect προσέχει"
+  },
+  "communities.live.features.text": {
+    "message": "Τέσσερις δωρεάν προστασίες, για να μην έχετε πια το ένα μάτι στον συντονισμό όσο κάνετε live."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Το κοινό σας περνά, τα bots μένουν έξω"
+  },
+  "communities.live.features.1.text": {
+    "message": "Όταν κυκλοφορεί ο σύνδεσμος του Discord σας, τον ακολουθούν και αυτοματοποιημένοι λογαριασμοί. Το [captcha](/docs/features/captcha) ζητά τη λύση ενός μικρού παζλ πριν ανοίξει τα κανάλια σας."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Τα trolls βρίσκουν την πόρτα κλειστή"
+  },
+  "communities.live.features.2.text": {
+    "message": "Το [anti-raid](/docs/features/raid-mode) εντοπίζει ένα κύμα αφίξεων, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.world.feature.dm": {
+    "message": "Κλείδωμα ιδιωτικών μηνυμάτων"
+  },
+  "communities.live.features.3.title": {
+    "message": "Κανείς δεν γράφει στους ακολούθους σας στη θέση σας"
+  },
+  "communities.live.features.3.text": {
+    "message": "«Κέρδισες στον διαγωνισμό, κάνε κλικ εδώ»: το [Κλείδωμα ιδιωτικών μηνυμάτων](/docs/features/dm-lock) εμποδίζει τους αγνώστους του διακομιστή να στέλνουν προσωπικά μηνύματα στους ακολούθους σας."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Τα κανάλια σας μένουν ευανάγνωστα"
+  },
+  "communities.live.features.4.text": {
+    "message": "Ένας λογαριασμός πλημμυρίζει τη συζήτηση; Το [anti-spam](/docs/features/anti-spam) του επιβάλλει κύρωση και διαγράφει τα μηνύματά του, ακόμη κι όταν το live έχει τελειώσει."
+  },
+  "communities.live.faq.q1": {
+    "message": "Μπορεί ένα raid του Twitch να ενεργοποιήσει το anti-raid;"
+  },
+  "communities.live.faq.a1": {
+    "message": "Όχι από μόνο του: το anti-raid μετρά τις αφίξεις στον διακομιστή σας στο Discord, όχι τους θεατές του live. Αν δείχνετε την πρόσκλησή σας στην οθόνη και μπαίνει πολύς κόσμος ταυτόχρονα, αυξήστε πρώτα τον [αριθμό αφίξεων](/docs/features/raid-mode#threshold) που το ενεργοποιεί."
+  },
+  "communities.live.faq.q2": {
+    "message": "Είναι δωρεάν το RaidProtect για δημιουργούς;"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ναι. Το captcha, το anti-raid, το anti-spam και το Κλείδωμα ιδιωτικών μηνυμάτων είναι δωρεάν, όσο μεγάλη κι αν είναι η κοινότητά σας. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα."
+  },
+  "communities.live.faq.q3": {
+    "message": "Το RaidProtect συντονίζει και το chat του live μου;"
+  },
+  "communities.live.faq.a3": {
+    "message": "Όχι, προστατεύει τον διακομιστή σας στο Discord. Για το chat του Twitch ή του YouTube, κρατήστε τα εργαλεία της πλατφόρμας."
+  },
+  "communities.live.faq.q4": {
+    "message": "Πώς δείχνω στην κοινότητά μου ότι ο διακομιστής συντονίζεται;"
+  },
+  "communities.live.faq.a4": {
+    "message": "Ενεργοποιήστε τη [Διαφάνεια](/docs/features/transparency): το RaidProtect δημοσιεύει τακτικά μια σύνοψη των κυρώσεων στο κανάλι που επιλέγετε."
+  },
+  "communities.live.final.title": {
+    "message": "Έτοιμοι πριν από το επόμενο live"
+  },
+  "communities.live.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και μοιράζεστε την πρόσκλησή σας με το κεφάλι σας ήσυχο."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Προστασία Discord για διακομιστές gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Δωρεάν bot Discord που προστατεύει τον gaming διακομιστή σας: anti-raid, captcha, anti-spam και αναφορές. Για FiveM, Minecraft, Roblox ή δικό σας παιχνίδι."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Οι παίκτες παίζουν. Το RaidProtect φυλάει το Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raids, πωλητές cheats, ψεύτικοι λογαριασμοί: ένας διακομιστής παιχνιδιού τραβάει τόσους μπελάδες όσους και παίκτες. Το RaidProtect είναι το bot του Discord που τους σταματά, δωρεάν."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Παιχνίδια και κοινότητες gaming που προστατεύονται ήδη"
+  },
+  "communities.arcade.features.title": {
+    "message": "Τέσσερις προστασίες, καμία διακοπή"
+  },
+  "communities.arcade.features.text": {
+    "message": "Είναι δωρεάν και δουλεύουν μόνες τους όσο οι παίκτες σας παίζουν."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Οι παίκτες μπαίνουν, τα bots μένουν έξω"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Κάθε νέο μέλος λύνει ένα μικρό παζλ πριν δει τα κανάλια σας. Το [captcha](/docs/features/captcha) σταματά τους αυτοματοποιημένους λογαριασμούς."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Εισβάλλει αντίπαλη ομάδα; Η είσοδος κλείνει"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "Το [anti-raid](/docs/features/raid-mode) εντοπίζει ένα κύμα αφίξεων, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Τέλος οι διαφημίσεις για cheats"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Μηνύματα το ένα πίσω από το άλλο, ψεύτικα δώρα, συνεχείς αναφορές χρηστών: το [anti-spam](/docs/features/anti-spam) αναγνωρίζει το flood, επιβάλλει κύρωση στον λογαριασμό και διαγράφει τα μηνύματά του."
+  },
+  "communities.world.feature.reports": {
+    "message": "Αναφορές"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Οι παίκτες σας ειδοποιούν με δύο κλικ"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Πέρασε παρ’ όλα αυτά ένα ύποπτο μήνυμα; Οποιοδήποτε μέλος μπορεί να το [αναφέρει](/docs/features/reports). Οι συντονιστές σας λαμβάνουν την ειδοποίηση μαζί με το μήνυμα."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Λειτουργεί με διακομιστή Minecraft ή FiveM;"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Ναι: το RaidProtect προστατεύει το Discord του διακομιστή σας, όποιο κι αν είναι το παιχνίδι. Δεν εγκαθιστάτε τίποτα στο ίδιο το παιχνίδι, αρκεί να προσκαλέσετε το bot και να εκτελέσετε το [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Είναι δωρεάν το RaidProtect για διακομιστή παιχνιδιού;"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ναι. Το captcha, το anti-raid, το anti-spam και οι αναφορές είναι δωρεάν, όσο μεγάλος κι αν είναι ο διακομιστής. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Μπορεί να μπλοκάρει τους cheaters μέσα στο παιχνίδι μου;"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Όχι, δρα στο Discord. Σταματά όμως όσους διαφημίζουν εκεί τα cheats τους, με το anti-spam και το [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Τι κάνω όταν ξεφεύγει η κατάσταση σε φωνητικό κανάλι;"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Τα μέλη σας μπορούν να αναφέρουν μια συμπεριφορά σε φωνητικό κανάλι με το [`/report`](/docs/features/reports#content). Η ειδοποίηση φτάνει στα logs σας και η ομάδα σας αποφασίζει."
+  },
+  "communities.arcade.final.title": {
+    "message": "Έτοιμοι για το επόμενο παιχνίδι"
+  },
+  "communities.arcade.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και ο διακομιστής σας τα βγάζει πέρα μόνος του όσο παίζετε."
   }
 }

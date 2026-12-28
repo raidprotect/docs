@@ -945,322 +945,6 @@
     "message": "Přidat na Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect pro tvůrce a streamery",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Živý přenos, virální short, shoutout: váš server může za jedinou noc zdvojnásobit velikost, včetně raidů a botů. RaidProtect zvládne nápor a odfiltruje nežádoucí.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Objevit ochranu",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Tvůrci, kteří s RaidProtectem chrání svou komunitu",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Odvrácená strana virality",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Čím víc roste vaše publikum, tím víc váš server přitahuje to, co na něm vidět nechcete.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raidy po živém přenosu nebo shoutoutu",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Špička viditelnosti přitahuje i trolly: vlny účtů přijdou spamovat a rušit váš chat.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Boti a jednorázové účty",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-boti, recyklované účty a farmy odběratelů znečišťují váš server, jakmile začne růst.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam a divoká autopropagace",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Odkazy s autopropagací, podvody „free nitro“ a záplava emoji přehlušují skutečné diskuse vaší komunity.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Vytvořeno, aby zvládlo nápor",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Ochrany RaidProtectu nastavené pro rychle rostoucí komunity.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid vytvořený pro nápory",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Po živém přenosu nebo shoutoutu RaidProtect uzavře příchody a zamkne kanály, dokud nápor neodezní, a pak vše samo znovu otevře.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Objevit režim raidu",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Uzavření soukromých zpráv",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Zabraňte podvodníkům, aby vaše členy obtěžovali v soukromých zprávách a vydávali se za vás.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Chránit soukromé zprávy",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatický anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sankcionuje flood, autopropagaci a odkazy „free nitro“, aniž byste pohnuli prstem.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Nastavit anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Transparentnost moderování",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Veřejný modlog a pravidelné přehledy ukazují vašemu publiku zdravou a dobře spravovanou komunitu.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Objevit transparentnost",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "chráněných serverů na Discordu",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "zablokovaných podvodů v obrázcích",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "zablokovaného spamu",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "chráněných členů",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium, které doprovází váš růst",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Bezplatná verze už vaši komunitu chrání. Premium ji vybaví, aby mohla v klidu růst.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Více přehledů o transparentnosti současně (jeden veřejný, jeden pro tým)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Důvěryhodná role, díky které mohou vaši stálí členové vyřizovat nahlášení",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Objevit výhody",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Chcete ochránit svou {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "komunitu",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Přidejte RaidProtect během pár sekund a soustřeďte se na svůj obsah, ne na moderování.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Přidat na Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect pro herní servery a gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft nebo herní Discord, který boduje: RaidProtect automaticky blokuje raidy, filtruje boty a zastavuje spam s cheaty.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Objevit ochranu",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "S RaidProtectem chrání svou herní komunitu",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Co ohrožuje váš server",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Oblíbený herní server je trvalým terčem raidů a podvodníků.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raidy a invaze trollů",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Jakmile herní server naroste, přitáhne vlny jednorázových účtů, které přijdou hromadně spamovat a trollit.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Boti a farmy účtů",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Prodejci cheatů, boosting služby a falešné účty se registrují hromadně, aby znečistily vaši komunitu.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Podvody „free robux“ a cheaty",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam podvodných odkazů, prodej účtů a falešné akce během pár sekund zahltí chat vašeho serveru.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Vytvořeno pro velké komunity",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Ochrany RaidProtectu nastavené pro herní servery, které nikdy nespí.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid a zamykání",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Jakmile dorazí vlna účtů, RaidProtect uzavře příchody a zamkne kanály, dokud raid neodezní, a to i daleko za 24hodinovým limitem Discordu.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Objevit režim raidu",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha při vstupu",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Každý hráč před vstupem prokáže, že je člověk. Farmy botů zůstanou za dveřmi.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Zapnout captchu",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatický anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Reklamy na cheaty, prodej účtů a podvodné odkazy jsou sankcionovány okamžitě, bez zásahu.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Nastavit anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Nahlášení od komunity",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Vaši hráči nahlásí podezřelý obsah a účty jedním kliknutím: na velkém serveru moderuje komunita s vámi.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Objevit nahlášení",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "chráněných serverů na Discordu",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "zablokovaných podvodů v obrázcích",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "zablokovaného spamu",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "chráněných členů",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium pro herní servery, které nikdy nespí",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Bezplatná verze už nápor vydrží. Premium přidává důraznější odpovědi na velké vlny.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Režim vyhazování anti-raidu, který smete velké vlny trollů",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Pokročilé sankce HoneyPotu (vyhození, timeout, jail) proti botům",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Nenápadné moderování: sankce už nezobrazují zprávu v chatu",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Objevit výhody",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Chcete zabezpečit svůj {highlight} server?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "herní",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Přidejte RaidProtect během pár sekund a nechte své hráče soustředit se na hru.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Přidat na Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Buďte o krok {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Podle jazyka Discordu"
+  },
+  "communities.world.add": {
+    "message": "Přidat RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Oficiální hra"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Herní server"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft server"
+  },
+  "communities.world.kind.creator": {
+    "message": "Tvůrce"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esportový tým"
+  },
+  "communities.world.kind.community": {
+    "message": "Komunita hráčů"
+  },
+  "communities.world.badge.verified": {
+    "message": "Ověřeno Discordem"
+  },
+  "communities.world.badge.partner": {
+    "message": "Partner Discordu"
+  },
+  "communities.world.more": {
+    "message": "Zobrazit ochranu"
+  },
+  "communities.world.setup.title": {
+    "message": "Vyzkoušejte si instalaci přímo tady"
+  },
+  "communities.world.setup.text": {
+    "message": "Tohle je skutečný průvodce [`/setup`](/docs/setup): klidně si ho proklikejte. Zaškrtne ochrany doporučené pro váš server a bez vašeho souhlasu nic nevytvoří."
+  },
+  "communities.world.setup.cta": {
+    "message": "Nastavit na mém serveru"
+  },
+  "communities.world.faq": {
+    "message": "Vaše otázky"
+  },
+  "communities.world.premium": {
+    "message": "Zobrazit Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "lol ten jeho výraz"
+  },
+  "communities.live.chat.books2": {
+    "message": "úplně nadskočil"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ona vyrostla, ne?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "zalij ji"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipněte to!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "moje oči"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "ta atmoška"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "chci taky takovou"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "pártyyy"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg za trofej"
+  },
+  "communities.live.prop.books": {
+    "message": "Knihy"
+  },
+  "communities.live.prop.plant": {
+    "message": "Rostlina"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fotoaparát"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampa"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofej"
+  },
+  "communities.live.scene.studio": {
+    "message": "Streamovací studio"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ŽIVĚ"
+  },
+  "communities.live.scene.channel": {
+    "message": "příchody"
+  },
+  "communities.live.scene.blocked": {
+    "message": "neprochází captchou"
+  },
+  "communities.live.scene.joined": {
+    "message": "se připojuje k serveru"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Arkanoid"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invaze"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Běh"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Pohyb: šipky, myš nebo prst"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Šipky: pohyb, mezerník: střelba"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Skok: mezerník, kliknutí nebo prst"
+  },
+  "communities.arcade.label": {
+    "message": "Herní automat"
+  },
+  "communities.arcade.choose": {
+    "message": "Vyberte si hru"
+  },
+  "communities.arcade.score": {
+    "message": "Body: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Nový rekord!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekord: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Změnit hru"
+  },
+  "communities.arcade.again": {
+    "message": "Hrát znovu"
+  },
+  "communities.arcade.play": {
+    "message": "Hrát"
+  },
+  "communities.live.meta.title": {
+    "message": "Ochrana Discordu pro streamery a tvůrce"
+  },
+  "communities.live.meta.description": {
+    "message": "Bezplatný Discord bot, který chrání vaši komunitu: captcha, anti-raid, anti-spam a uzavření soukromých zpráv. Pro streamery na Twitchi a tvůrce na YouTube."
+  },
+  "communities.live.hero.title": {
+    "message": "Vy vysíláte. Váš Discord je pod dohledem."
+  },
+  "communities.live.hero.text": {
+    "message": "Jedno video se chytne a najednou dorazí stovky lidí, včetně trollů a falešných účtů. RaidProtect je Discord bot, který je hned u vchodu protřídí, a to zdarma."
+  },
+  "communities.live.servers.title": {
+    "message": "Tvůrci a jejich komunity, které už chráníme"
+  },
+  "communities.live.features.title": {
+    "message": "Vy bavíte publikum, RaidProtect hlídá"
+  },
+  "communities.live.features.text": {
+    "message": "Čtyři bezplatné ochrany, abyste při streamu nemuseli jedním okem moderovat."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Diváci projdou, boti zůstanou venku"
+  },
+  "communities.live.features.1.text": {
+    "message": "Jakmile se váš odkaz na Discord rozšíří, najdou si ho i automatické účty. [Captcha](/docs/features/captcha) chce před otevřením vašich kanálů vyřešit malé puzzle."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Trollové narazí na zavřené dveře"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) rozpozná vlnu příchodů, zavře vstup, vyhodí přebytečné účty a pak server sám znovu otevře."
+  },
+  "communities.world.feature.dm": {
+    "message": "Uzavření soukromých zpráv"
+  },
+  "communities.live.features.3.title": {
+    "message": "Nikdo nepíše vašim fanouškům vaším jménem"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Vyhráli jste soutěž, klikněte sem“: [Uzavření soukromých zpráv](/docs/features/dm-lock) nedovolí cizím lidem ze serveru psát vašim fanouškům soukromě."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Ve vašich kanálech zůstane přehled"
+  },
+  "communities.live.features.4.text": {
+    "message": "Někdo zahlcuje chat? [Anti-spam](/docs/features/anti-spam) mu udělí sankci a smaže jeho zprávy, i když už stream dávno skončil."
+  },
+  "communities.live.faq.q1": {
+    "message": "Může raid na Twitchi spustit anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Sám o sobě ne: anti-raid počítá příchody na váš Discord server, ne diváky streamu. Pokud ukážete pozvánku na obrazovce a připojí se hodně lidí najednou, zvyšte předem [počet příchodů](/docs/features/raid-mode#threshold), který ho spouští."
+  },
+  "communities.live.faq.q2": {
+    "message": "Je RaidProtect pro tvůrce zdarma?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ano. Captcha, anti-raid, anti-spam i Uzavření soukromých zpráv jsou zdarma bez ohledu na velikost komunity. [Premium](/premium) slouží hlavně k tomu, abyste si bota přizpůsobili svému stylu."
+  },
+  "communities.live.faq.q3": {
+    "message": "Moderuje RaidProtect i chat mého streamu?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Ne, chrání váš Discord server. Na chat na Twitchi nebo YouTube dál používejte nástroje dané platformy."
+  },
+  "communities.live.faq.q4": {
+    "message": "Jak komunitě ukázat, že se server moderuje?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Zapněte [Transparentnost](/docs/features/transparency): RaidProtect bude ve vybraném kanálu pravidelně zveřejňovat přehled sankcí."
+  },
+  "communities.live.final.title": {
+    "message": "Připraveno na další stream"
+  },
+  "communities.live.final.text": {
+    "message": "Dvě minuty instalace a pozvánku můžete sdílet s klidnou hlavou."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Ochrana Discordu pro herní servery"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Bezplatný Discord bot, který chrání váš herní server: anti-raid, captcha, anti-spam a nahlášení. Pro FiveM, Minecraft, Roblox i vaši vlastní hru."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Hráči hrají. RaidProtect hlídá Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raidy, prodejci cheatů, falešné účty: herní server přitahuje stejně potíží jako hráčů. RaidProtect je Discord bot, který je zastaví, a to zdarma."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Hry a herní komunity, které už chráníme"
+  },
+  "communities.arcade.features.title": {
+    "message": "Čtyři ochrany, žádné prostoje"
+  },
+  "communities.arcade.features.text": {
+    "message": "Jsou zdarma a běží samy, zatímco vaši hráči hrají."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Hráči vejdou, boti zůstanou venku"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Každý nově příchozí vyřeší malé puzzle, než uvidí vaše kanály. [Captcha](/docs/features/captcha) zastaví automatické účty."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Vtrhne k vám cizí parta? Vchod se zavře"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) rozpozná vlnu příchodů, zavře vstup, vyhodí přebytečné účty a pak server sám znovu otevře."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Konec reklam na cheaty"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Salvy zpráv, falešné dárky, neustálé zmínky: [anti-spam](/docs/features/anti-spam) rozpozná flood, účet potrestá a jeho zprávy smaže."
+  },
+  "communities.world.feature.reports": {
+    "message": "Nahlášení"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Hráči vás upozorní na dvě kliknutí"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Podezřelá zpráva přece jen proklouzla? Kterýkoli člen ji může [nahlásit](/docs/features/reports). Moderátoři dostanou upozornění i s danou zprávou."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Funguje to s Minecraft nebo FiveM serverem?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Ano: RaidProtect chrání Discord vašeho serveru, ať jde o jakoukoli hru. Na straně hry není co instalovat, stačí pozvat bota a spustit [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Je RaidProtect pro herní server zdarma?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ano. Captcha, anti-raid, anti-spam i nahlášení jsou zdarma bez ohledu na velikost serveru. [Premium](/premium) slouží hlavně k tomu, abyste si bota přizpůsobili svému stylu."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Dokáže blokovat cheatery v mé hře?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Ne, působí na Discordu. Zastaví ale ty, kdo tam na své cheaty dělají reklamu, a to pomocí anti-spamu a funkce [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Co dělat, když se to zvrtne v hlasovém kanálu?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Členové mohou nahlásit chování v hlasovém kanálu pomocí [`/report`](/docs/features/reports#content). Upozornění dorazí do vašich logů a rozhodne váš tým."
+  },
+  "communities.arcade.final.title": {
+    "message": "Připraveno na další hru"
+  },
+  "communities.arcade.final.text": {
+    "message": "Dvě minuty instalace a váš server se o sebe postará, zatímco hrajete."
   }
 }

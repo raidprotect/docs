@@ -945,322 +945,6 @@
     "message": "Tilføj til Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
   },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect til skabere og streamere",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "En livestream, en viral short, et shoutout: din server kan fordobles på én nat, raids og bots inklusive. RaidProtect absorberer toppene og filtrerer de uønskede fra.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Opdag beskyttelsen",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Skabere, der beskytter deres community med RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Bagsiden af at gå viralt",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Jo mere dit publikum vokser, desto mere tiltrækker din server det, du ikke vil se der.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raids efter en livestream eller et shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "En top i synlighed tiltrækker også trolls: bølger af konti dukker op for at spamme og forstyrre din chat.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bots og engangskonti",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Selfbots, genbrugte konti og følgerfarme forurener din server, så snart den begynder at vokse.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam og vild selvpromovering",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Links til selvpromovering, »free nitro«-svindel og emoji-flood drukner de rigtige samtaler i dit community.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Skabt til at klare toppene",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtects beskyttelser, indstillet til communities, der vokser hurtigt.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid skabt til toppene",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Efter en livestream eller et shoutout lukker RaidProtect for nye medlemmer og låser kanalerne, mens toppen går over, og åbner så igen af sig selv.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Opdag raidtilstand",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Lukning af DM",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Forhindr svindlere i at chikanere dine medlemmer i direkte beskeder ved at udgive sig for at være dig.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Beskyt DM'er",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatisk anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sanktionerer flood, selvpromovering og »free nitro«-links, uden at du løfter en finger.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Indstil anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Gennemsigtig moderation",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Et offentligt modlog og regelmæssige oversigter viser dit publikum et sundt og velstyret community.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Opdag gennemsigtighed",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "Discord-servere beskyttet",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "svindelbilleder blokeret",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spambeskeder blokeret",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "medlemmer beskyttet",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium til at følge din vækst",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Den gratis version beskytter allerede dit community. Premium udstyrer det til at vokse i ro og mag.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Flere gennemsigtighedsoversigter parallelt (en offentlig, en til teamet)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Tillidsrolle, så dine faste medlemmer kan behandle anmeldelser",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Se fordelene",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Klar til at beskytte dit {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "community",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Tilføj RaidProtect på få sekunder, og fokuser på dit indhold, ikke på moderation.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Tilføj til Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect til spilservere og gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft eller en Discord til et spil, der buldrer frem: RaidProtect blokerer raids, filtrerer bots fra og stopper spam med cheats automatisk.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Opdag beskyttelsen",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "De beskytter deres gamingcommunity med RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Det, der truer din server",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "En populær spilserver er et permanent mål for raids og svindlere.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raids og troll-invasioner",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Så snart en spilserver vokser, tiltrækker den bølger af engangskonti, der kommer for at spamme og trolle i massevis.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bots og kontofarme",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Sælgere af cheats, boosting-tjenester og falske konti tilmelder sig i massevis for at forurene dit community.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "»Free robux«-svindel og cheats",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam med svindellinks, salg af konti og falske tilbud drukner din servers chat på få sekunder.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Skabt til store communities",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtects beskyttelser, indstillet til spilservere, der aldrig sover.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid og låsning",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Så snart en bølge af konti dukker op, lukker RaidProtect for nye medlemmer og låser kanalerne, mens raidet går over, langt ud over Discords grænse på 24 timer.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Opdag raidtilstand",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha ved ankomst",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Hver spiller beviser, at vedkommende er et menneske, før adgang. Botfarmene bliver stående ved døren.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Aktivér captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatisk anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Reklamer for cheats, salg af konti og svindellinks sanktioneres øjeblikkeligt, uden indgreb.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Indstil anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Anmeldelser fra communityet",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Dine spillere melder mistænkeligt indhold og mistænkelige konti med ét klik: på en stor server modererer communityet sammen med dig.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Opdag anmeldelser",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "Discord-servere beskyttet",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "svindelbilleder blokeret",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spambeskeder blokeret",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "medlemmer beskyttet",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium til spilservere, der aldrig sover",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Den gratis version klarer sig allerede godt. Premium tilføjer de kraftige svar til de store bølger.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Anti-raidens udsmidstilstand til at feje de store bølger af trolls væk",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Avancerede HoneyPot-sanktioner (udsmid, timeout, jail) mod bots",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Diskret moderation: sanktioner viser ikke længere en besked i chatten",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Se fordelene",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Klar til at sikre din {highlight}-server?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Tilføj RaidProtect på få sekunder, og lad dine spillere koncentrere sig om spillet.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Tilføj til Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
   "frame.cta.title": {
     "message": "Hold dig et skridt {highlight}",
     "description": "Frame CTA title; {highlight} renders the gradient-highlighted word"
@@ -12384,5 +12068,317 @@
   },
   "mockup.v2.profile.langFollow": {
     "message": "Følg sproget i Discord"
+  },
+  "communities.world.add": {
+    "message": "Tilføj RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Officielt spil"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Spilserver"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft-server"
+  },
+  "communities.world.kind.creator": {
+    "message": "Skaber"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esportshold"
+  },
+  "communities.world.kind.community": {
+    "message": "Gamingcommunity"
+  },
+  "communities.world.badge.verified": {
+    "message": "Verificeret af Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord-partner"
+  },
+  "communities.world.more": {
+    "message": "Se beskyttelsen"
+  },
+  "communities.world.setup.title": {
+    "message": "Prøv opsætningen her"
+  },
+  "communities.world.setup.text": {
+    "message": "Det er den rigtige [`/setup`](/docs/setup)-guide, så klik dig bare frem. Den sætter flueben ved de anbefalede beskyttelser til din server og opretter intet, før du siger ja."
+  },
+  "communities.world.setup.cta": {
+    "message": "Gør det på min server"
+  },
+  "communities.world.faq": {
+    "message": "Dine spørgsmål"
+  },
+  "communities.world.premium": {
+    "message": "Se Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "haha det ansigt"
+  },
+  "communities.live.chat.books2": {
+    "message": "fik et kæmpe chok"
+  },
+  "communities.live.chat.plant1": {
+    "message": "er den vokset??"
+  },
+  "communities.live.chat.plant2": {
+    "message": "giv den nu vand"
+  },
+  "communities.live.chat.camera1": {
+    "message": "CLIP DET DER"
+  },
+  "communities.live.chat.camera2": {
+    "message": "mine øjne"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "sikke en stemning"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "vil have sådan en"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "FEEEST"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg med trofæet"
+  },
+  "communities.live.prop.books": {
+    "message": "Bøger"
+  },
+  "communities.live.prop.plant": {
+    "message": "Plante"
+  },
+  "communities.live.prop.camera": {
+    "message": "Kamera"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampe"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofæ"
+  },
+  "communities.live.scene.studio": {
+    "message": "Livestudie"
+  },
+  "communities.live.scene.onAir": {
+    "message": "LIVE"
+  },
+  "communities.live.scene.channel": {
+    "message": "ankomster"
+  },
+  "communities.live.scene.blocked": {
+    "message": "klarede ikke captchaen"
+  },
+  "communities.live.scene.joined": {
+    "message": "er kommet med på serveren"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Brick Breaker"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invasion"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Løbespil"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Piletaster, mus eller finger for at flytte"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Piletaster flytter, mellemrum skyder"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Mellemrum, klik eller tryk for at hoppe"
+  },
+  "communities.arcade.label": {
+    "message": "Arkademaskine"
+  },
+  "communities.arcade.choose": {
+    "message": "Vælg et spil"
+  },
+  "communities.arcade.score": {
+    "message": "{score} point"
+  },
+  "communities.arcade.record": {
+    "message": "Ny rekord!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekord: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Skift spil"
+  },
+  "communities.arcade.again": {
+    "message": "Spil igen"
+  },
+  "communities.arcade.play": {
+    "message": "Spil"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord-beskyttelse til streamere og skabere"
+  },
+  "communities.live.meta.description": {
+    "message": "Den gratis Discord-bot, der beskytter dit community: captcha, anti-raid, anti-spam og Lukning af DM. Til Twitch-streamere og YouTube-skabere."
+  },
+  "communities.live.hero.title": {
+    "message": "Du er live. Din Discord er bevogtet."
+  },
+  "communities.live.hero.text": {
+    "message": "Én video går viralt, og hundredvis af mennesker vælter ind på én gang, også trolde og falske konti. RaidProtect er Discord-botten, der sorterer dem ved døren, helt gratis."
+  },
+  "communities.live.servers.title": {
+    "message": "Skabere og communities, der allerede er beskyttet"
+  },
+  "communities.live.features.title": {
+    "message": "Du underholder, RaidProtect holder øje"
+  },
+  "communities.live.features.text": {
+    "message": "Fire gratis beskyttelser, så du slipper for at moderere med et halvt øje, mens du er live."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Dit publikum kommer ind, botterne bliver ude"
+  },
+  "communities.live.features.1.text": {
+    "message": "Når dit Discord-link bliver delt, følger automatiske konti med. Vores [captcha](/docs/features/captcha) kræver et lille puslespil, før dine kanaler åbner."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troldene møder en lukket dør"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) opdager en bølge af nye medlemmer, lukker indgangen, smider de overskydende konti ud og åbner så serveren igen helt af sig selv."
+  },
+  "communities.world.feature.dm": {
+    "message": "Lukning af DM"
+  },
+  "communities.live.features.3.title": {
+    "message": "Ingen skriver til dine følgere i dit navn"
+  },
+  "communities.live.features.3.text": {
+    "message": "»Du har vundet konkurrencen, klik her«: [Lukning af DM](/docs/features/dm-lock) forhindrer fremmede på serveren i at skrive privat til dine følgere."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Dine kanaler forbliver læsbare"
+  },
+  "communities.live.features.4.text": {
+    "message": "Oversvømmer en konto chatten? [Anti-spam](/docs/features/anti-spam) sanktionerer den og sletter dens beskeder, også når din stream er slut."
+  },
+  "communities.live.faq.q1": {
+    "message": "Kan et Twitch-raid udløse anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Ikke i sig selv: anti-raid tæller dem, der kommer ind på din Discord-server, ikke seerne på din stream. Hvis du viser din invitation på skærmen, og mange kommer på én gang, så hæv først det [antal nye medlemmer](/docs/features/raid-mode#threshold), der udløser det."
+  },
+  "communities.live.faq.q2": {
+    "message": "Er RaidProtect gratis for skabere?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ja. Captcha, anti-raid, anti-spam og Lukning af DM er gratis, uanset hvor stort dit community er. [Premium](/premium) handler mest om at give botten dit eget udtryk."
+  },
+  "communities.live.faq.q3": {
+    "message": "Modererer RaidProtect også chatten på min stream?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Nej, den beskytter din Discord-server. Til chatten på Twitch eller YouTube skal du bruge platformens egne værktøjer."
+  },
+  "communities.live.faq.q4": {
+    "message": "Hvordan viser jeg mit community, at serveren bliver modereret?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Slå [Gennemsigtighed](/docs/features/transparency) til: RaidProtect udgiver en regelmæssig oversigt over sanktionerne i den kanal, du vælger."
+  },
+  "communities.live.final.title": {
+    "message": "Klar til din næste stream"
+  },
+  "communities.live.final.text": {
+    "message": "To minutters opsætning, og så kan du dele din invitation med ro i sindet."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord-beskyttelse til gamingservere"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Den gratis Discord-bot, der beskytter din gamingserver: anti-raid, captcha, anti-spam og anmeldelser. Til FiveM, Minecraft, Roblox eller dit eget spil."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Dine spillere spiller. RaidProtect vogter din Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raids, cheatsælgere, falske konti: en gamingserver tiltrækker lige så meget ballade som spillere. RaidProtect er Discord-botten, der stopper dem, helt gratis."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Spil og gamingcommunities, der allerede er beskyttet"
+  },
+  "communities.arcade.features.title": {
+    "message": "Fire beskyttelser, nul dødtid"
+  },
+  "communities.arcade.features.text": {
+    "message": "De er gratis og kører af sig selv, mens dine spillere spiller."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Spillerne kommer ind, botterne bliver ude"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Alle nye løser et lille puslespil, før de ser dine kanaler. Vores [captcha](/docs/features/captcha) stopper de automatiske konti."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Rykker modstanderholdet ind? Døren lukker"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) opdager en bølge af nye medlemmer, lukker indgangen, smider de overskydende konti ud og åbner så serveren igen helt af sig selv."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Slut med reklamer for cheats"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Beskeder på stribe, falske gaver, konstante omtaler: [anti-spam](/docs/features/anti-spam) genkender flood, sanktionerer kontoen og sletter dens beskeder."
+  },
+  "communities.world.feature.reports": {
+    "message": "Anmeldelser"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Dine spillere advarer dig med to klik"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Slipper en mistænkelig besked alligevel igennem? Alle medlemmer kan [anmelde den](/docs/features/reports). Dine moderatorer får alarmen sammen med beskeden."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Virker det med en Minecraft- eller FiveM-server?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Ja: RaidProtect beskytter din servers Discord, uanset spillet. Du skal ikke installere noget i selve spillet, bare inviter botten og kør [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Er RaidProtect gratis til en gamingserver?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ja. Captcha, anti-raid, anti-spam og anmeldelser er gratis, uanset hvor stor serveren er. [Premium](/premium) handler mest om at give botten dit eget udtryk."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Kan den blokere snydere i mit spil?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Nej, den virker på Discord. Til gengæld stopper den dem, der reklamerer for deres cheats der, med anti-spam og [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Hvad gør jeg, når det går over gevind i en talekanal?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Dine medlemmer kan anmelde opførsel i en talekanal med [`/report`](/docs/features/reports#content). Alarmen lander i dine logs, og dit team beslutter."
+  },
+  "communities.arcade.final.title": {
+    "message": "Klar til næste runde"
+  },
+  "communities.arcade.final.text": {
+    "message": "To minutters opsætning, og så klarer din server sig selv, mens du spiller."
   }
 }
