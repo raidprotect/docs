@@ -169,6 +169,8 @@ function copyCards(outDir, locale) {
   fs.mkdirSync(ogDir, {recursive: true});
   for (const card of ['premium', 'recap']) fs.copyFileSync(path.join(CARDS_DIR, card, `${locale}.webp`), path.join(ogDir, `${card}.webp`));
   fs.copyFileSync(path.join(CARDS_DIR, 'logo.webp'), path.join(ogDir, 'premium-logo.webp'));
+  // Les cartes en éventail du haut de /learn : sans texte à traduire, la même image sert à toutes les langues.
+  fs.copyFileSync(path.join(CARDS_DIR, 'learn.webp'), path.join(ogDir, 'learn.webp'));
 }
 
 function injectImage(file, url, alt) {
@@ -243,6 +245,8 @@ module.exports = function socialPreviewPlugin(context) {
         copyCards(outDir, currentLocale);
         const premium = path.join(outDir, 'premium.html');
         injectImage(premium, `${siteUrl}${localePrefix}/img/og/premium.webp`, extractTitle(fs.readFileSync(premium, 'utf8')));
+        const learn = path.join(outDir, 'learn.html');
+        if (fs.existsSync(learn)) injectImage(learn, `${siteUrl}${localePrefix}/img/og/learn.webp`, extractTitle(fs.readFileSync(learn, 'utf8')));
         const fallback = injectFallbackImage(outDir, `${siteUrl}/img/og/default.png`);
         const embeds = injectComponentEmbeds({
           siteDir: context.siteDir,
@@ -489,6 +493,8 @@ module.exports = function socialPreviewPlugin(context) {
        * une og:image sont laissées telles quelles : c'est le cas des articles
        * de blog, dont l'image vient de leur frontmatter via react-helmet. Une
        * page, un seul acteur qui écrit la balise. */
+      const learn = path.join(outDir, 'learn.html');
+      if (fs.existsSync(learn)) injectImage(learn, `${base}/img/og/learn.webp`, extractTitle(fs.readFileSync(learn, 'utf8')));
       const fallback = injectFallbackImage(outDir, `${base}/img/og/default.png`);
 
       console.log(`[social-preview] (${currentLocale}) ${count} images OG + ${fallback} pages sur la carte générique.`);

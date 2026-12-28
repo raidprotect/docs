@@ -577,8 +577,9 @@ export default function Recap({start, sound, onClose}: {start: RecapStart; sound
           )}
           {step === LAST && preview && (
             <>
-              <button type="button" className={styles.quiet} onClick={showRecap}>{teaser.cta}</button>
+              <button type="button" className={`${styles.quiet} ${styles.toRecap}`} onClick={showRecap}>{teaser.cta}</button>
               <div className={`${styles.navActions} ${styles.preview}`}>{finalActions}</div>
+              <button type="button" className={`${styles.quiet} ${styles.leave}`} onClick={onClose}>{t.skip}</button>
             </>
           )}
           {step === LAST && !preview && (
