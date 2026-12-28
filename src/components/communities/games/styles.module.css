@@ -119,6 +119,7 @@
   justify-content: center;
   gap: 6px;
   height: calc(var(--c) * 0.21);
+  text-wrap: balance;
   padding: 0 2px;
   background: #232a6b;
   font-size: calc(var(--c) * 0.036);
