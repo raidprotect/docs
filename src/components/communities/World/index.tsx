@@ -13,10 +13,12 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import styles from './styles.module.css';
 
 export type World = {
-  /** Id de l'onglet. */
+  /** Fin de l'adresse de la page. */
   id: string;
+  /** Onglet allumé, pour une page qui n'a pas le sien. */
+  tab?: string;
   /** Habillage : forme des boutons, des cartes et des panneaux. */
-  look: 'video' | 'pixel';
+  look: 'video' | 'pixel' | 'toy' | 'block';
   Scene: ComponentType<{small?: boolean}>;
   metaTitle: string;
   metaDescription: string;
@@ -31,6 +33,10 @@ export type World = {
   faq: [question: string, answer: string][];
   finalTitle: string;
   finalText: string;
+  /** Pages plus précises, présentées avant les questions. */
+  games?: {title: string; list: {to: string; look: 'toy' | 'block'; Scene: World['Scene']; name: string; text: string}[]};
+  /** Mention légale, sous le dernier bloc. */
+  note?: string;
 };
 
 /** Assez de copies pour couvrir un très grand écran pendant la boucle. */
@@ -78,6 +84,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
     creator: translate({id: 'communities.world.kind.creator', message: 'Créateur'}),
     esport: translate({id: 'communities.world.kind.esport', message: 'Équipe e-sport'}),
     community: translate({id: 'communities.world.kind.community', message: 'Communauté de joueurs'}),
+    tool: translate({id: 'communities.world.kind.tool', message: 'Outil pour créer des jeux'}),
   };
   const badges = {
     verified: translate({id: 'communities.world.badge.verified', message: 'Vérifié par Discord'}),
@@ -111,7 +118,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
       <main className={clsx(styles.page, styles[world.look])}>
         <section className={clsx(styles.container, styles.hero)}>
           <div>
-            <CommunityTabs activeId={world.id} className={styles.tabs} />
+            <CommunityTabs activeId={world.tab ?? world.id} className={styles.tabs} />
             <h1>{world.title}</h1>
             <p>{world.text}</p>
             <div className={styles.actions}>
@@ -193,6 +200,21 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
           <div className={styles.stage} data-search-ignore><Settings start="setup:0" /></div>
         </section>
 
+        {world.games && (
+          <section className={styles.container}>
+            <h2>{world.games.title}</h2>
+            <div className={styles.games}>
+              {world.games.list.map(({to, look, Scene: Preview, name, text}) => (
+                <Link key={to} to={to} className={clsx(styles.game, styles[look])}>
+                  <div><Preview small /></div>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className={clsx(styles.container, styles.faq)} aria-labelledby="faq">
           <h2 id="faq">{world.faqTitle}</h2>
           <div>
@@ -217,6 +239,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
             </div>
             <Scene small />
           </div>
+          {world.note && <p className={styles.note}>{world.note}</p>}
         </section>
       </main>
     </Layout>

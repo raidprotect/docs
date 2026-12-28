@@ -1,0 +1,272 @@
+.game {
+  user-select: none;
+}
+
+.small {
+  pointer-events: none;
+}
+
+.view {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #14161f;
+  border-radius: 26px;
+  box-shadow: 0 0 0 4px #3f4456;
+}
+
+.view svg {
+  display: block;
+  width: 100%;
+}
+
+/* Liste des joueurs, en haut à droite comme en jeu. */
+.board {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  width: 104px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgb(18 18 21 / 72%);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.board > * {
+  padding: 6px 10px;
+}
+
+.board b {
+  background: rgb(18 18 21 / 55%);
+}
+
+.small .board {
+  display: none;
+}
+
+/* Notification de badge, une fois par tour. */
+.badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 10px;
+  background: rgb(18 18 21 / 82%);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  animation: award 12.5s infinite;
+}
+
+.badge b {
+  display: block;
+}
+
+.badge img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 5px;
+  background: #fff;
+}
+
+.small .badge {
+  display: none;
+}
+
+@keyframes award {
+  0%,
+  62%,
+  96%,
+  100% {
+    transform: translateY(150%);
+  }
+  66%,
+  92% {
+    transform: none;
+  }
+}
+
+.obby {
+  animation: hover 3s ease-in-out infinite alternate;
+}
+
+@keyframes hover {
+  to {
+    transform: translateY(6px);
+  }
+}
+
+.clouds {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(60px);
+  }
+}
+
+.field {
+  animation: field 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes field {
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* Arrivées : un cycle de 12,5 s, l'arche est atteinte vers 60 %. */
+.walker {
+  --delay: calc(var(--i) * -2.5s);
+  animation: enter 12.5s var(--delay) linear infinite;
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(-50px);
+  }
+  62.2% {
+    transform: translateX(432px);
+  }
+  to {
+    transform: translateX(726px);
+  }
+}
+
+.walker.bot {
+  animation-name: thrown;
+}
+
+@keyframes thrown {
+  0% {
+    transform: translateX(-50px);
+  }
+  57%,
+  71% {
+    transform: translateX(392px);
+    opacity: 1;
+  }
+  74%,
+  100% {
+    transform: translateX(392px);
+    opacity: 0;
+  }
+}
+
+.bot .part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scatter 12.5s calc(var(--i) * -2.5s) infinite;
+}
+
+@keyframes scatter {
+  0%,
+  57% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+  }
+  60% {
+    transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.2 - 46px)) rotate(calc(var(--r) * 0.45));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  64%,
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+}
+
+.walker .legL,
+.walker .legR,
+.walker .armL,
+.walker .armR {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+  animation: swing 0.38s ease-in-out infinite alternate;
+}
+
+.walker .legR,
+.walker .armL {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+.pop {
+  fill: #5dff7f;
+  stroke: #14161f;
+  stroke-width: 9px;
+  paint-order: stroke;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 38px;
+  font-weight: 800;
+  opacity: 0;
+  animation: pop 12.5s calc(var(--i) * -2.5s) infinite;
+}
+
+.out {
+  fill: #ff4d5e;
+}
+
+@keyframes pop {
+  0%,
+  57% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  60%,
+  67% {
+    opacity: 1;
+    transform: none;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+/* Le personnage du premier plan */
+.hero .top {
+  animation: breathe 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(3px);
+  }
+}
+
+@media (max-width: 996px) {
+  .board {
+    display: none;
+  }
+
+  .game {
+    margin: 36px 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game * {
+    animation: none;
+  }
+
+  .walker {
+    transform: translateX(calc(var(--i) * 76px + 20px));
+  }
+}

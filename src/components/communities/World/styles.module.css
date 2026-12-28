@@ -420,6 +420,59 @@
   margin: 20px 0 30px;
 }
 
+/* Pages par jeu */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.game,
+.game:hover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 30px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+}
+
+.game > div:first-child {
+  display: flex;
+  align-items: flex-end;
+  height: 230px;
+  margin: 0 0 26px;
+  overflow: hidden;
+  -webkit-text-stroke: 0;
+}
+
+.game > div:first-child > div {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+a.block > div:first-child {
+  z-index: 2;
+}
+
+.page .game h3 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.page .game p {
+  max-width: 26em;
+  margin-top: 12px;
+}
+
 /* Questions */
 .faq {
   display: grid;
@@ -485,6 +538,12 @@
   color: #f3eefb;
 }
 
+.page .note {
+  margin-top: 22px;
+  color: #8f8ca0;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 996px) {
   .container {
     padding-inline: 20px;
@@ -522,6 +581,291 @@
   .hero .actions .button {
     flex: 1 1 100%;
   }
+}
+
+/* Roblox : l'interface des jeux à succès, boutons brillants et contours épais. */
+.toy {
+  --world: #335fff;
+  --line: #14161f;
+}
+
+.toy .button {
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 26px 16px;
+  background: linear-gradient(color-mix(in srgb, var(--tone) 72%, #fff), var(--tone) 55%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 45%), inset 0 -5px 0 rgb(0 0 0 / 22%), 0 0 0 3px color-mix(in srgb, var(--tone) 45%, #fff);
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px var(--line);
+}
+
+.toy .button:hover {
+  transform: scale(1.04);
+}
+
+.toy .button:active {
+  transform: scale(0.96) translateY(3px);
+}
+
+.toy .button:not(.dark, .light, .gold) {
+  --tone: #2fbf4c;
+}
+
+.toy .dark {
+  --tone: #3a7bff;
+}
+
+.toy .light {
+  --tone: #2fbf4c;
+}
+
+.toy .gold {
+  --tone: #ffb01f;
+}
+
+.toy .tabs {
+  background: #1e2029;
+}
+
+.toy .servers li > * {
+  --card: #1e2029;
+  border-radius: 20px;
+}
+
+a.toy {
+  --fill: #3a6df0;
+}
+
+a.toy,
+.toy .story > li,
+.toy .final {
+  border: 4px solid var(--line);
+  background: linear-gradient(color-mix(in srgb, var(--fill) 84%, #fff), var(--fill) 45%);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--fill) 70%, #fff), 0 -12px 40px rgb(8 9 12 / 45%);
+}
+
+a.toy h3 > span,
+.toy .story h3 > span:not(:where(.stage *)) {
+  -webkit-text-stroke: 0;
+}
+
+/* Plots de brique, sur le bord haut de chaque carte. */
+a.toy::before {
+  display: none;
+}
+
+.toy .story > li::before,
+.toy .final::before {
+  content: '';
+  position: absolute;
+  inset: 4px 24px auto;
+  height: 30px;
+  background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--fill) 74%, #fff) 0 8px, color-mix(in srgb, var(--fill) 60%, #000) 9px 10px, transparent 11px) 0 0 / 30px 30px repeat-x;
+  pointer-events: none;
+}
+
+.toy .final {
+  position: relative;
+}
+
+@media (min-width: 997px) {
+  .toy .story > li::before {
+    right: 57%;
+  }
+}
+
+a.toy {
+  border-radius: 28px;
+}
+
+a.toy h3,
+.toy .story h3:not(:where(.stage *)),
+.toy .final h2 {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 9px var(--line);
+}
+
+/* Minecraft : boutons et cases de l'interface, blocs de quatre mondes pour les cartes. */
+.block {
+  --world: #4f8a3a;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1H1zM6 0h1v2H6zM10 2h3v1h-3zM3 4h1v2H3zM8 5h2v1H8zM13 6h2v1h-2zM0 8h2v1H0zM5 8h1v2H5zM10 9h2v1h-2zM2 12h3v1H2zM8 12h1v2H8zM12 13h2v1h-2zM6 15h2v1H6z' opacity='.1'/%3E%3Cpath d='M4 2h1v1H4zM9 0h1v1H9zM14 4h1v1h-1zM6 6h1v1H6zM1 6h1v1H1zM11 7h1v1h-1zM7 10h2v1H7zM14 10h1v2h-1zM0 14h1v1H0zM10 15h1v1h-1z' fill='%23fff' opacity='.07'/%3E%3C/svg%3E");
+  --turf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h32v3h-1v1h-2v-1h-1v2h-1v1h-2v-2h-2v-1h-2v2h-3v-1h-1v-1h-2v3h-1v-1h-2v-2h-2v1h-3v1h-1v-2h-2v1h-2v1H0z'/%3E%3C/svg%3E");
+}
+
+.block .hero h1,
+.block .head h2,
+.block .final h2,
+.block .story h3:not(:where(.stage *)) {
+  text-shadow: 0.055em 0.055em 0 rgb(0 0 0 / 55%);
+}
+
+.block .button {
+  border: 3px solid #000;
+  border-radius: 0;
+  padding: 14px 24px 17px;
+  background: var(--noise) 0 0 / 64px, var(--tone);
+  box-shadow: inset 3px 3px 0 rgb(255 255 255 / 38%), inset -3px -6px 0 rgb(0 0 0 / 32%);
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 45%);
+  image-rendering: pixelated;
+}
+
+.block .button:hover {
+  --tone: #7f8bc4;
+  color: #ffffa0;
+  border-color: #fff;
+  transform: none;
+}
+
+.block .button:active {
+  box-shadow: inset 3px 6px 0 rgb(0 0 0 / 32%), inset -3px -3px 0 rgb(255 255 255 / 25%);
+  transform: translateY(2px);
+}
+
+.block .dark {
+  --tone: #727272;
+}
+
+.block .light {
+  --tone: var(--world);
+  color: #fff;
+}
+
+/* Reflet d'un objet enchanté. */
+.block .gold {
+  --tone: #e0a92c;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.block .gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 26px, rgb(190 90 255 / 60%) 40px, transparent 54px 80px);
+  background-size: 200% 100%;
+  mix-blend-mode: screen;
+  animation: enchant 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes enchant {
+  to {
+    background-position: -176.5px 0;
+  }
+}
+
+.block .tabs,
+.block .tabs a {
+  border-radius: 0;
+}
+
+.block .servers li > *,
+.block .story > li,
+.block .final {
+  border: 4px solid #000;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+.block .servers li > * {
+  --card: #29221d;
+  padding: 0 16px 16px;
+  background: var(--noise) 0 0 / 64px, var(--card);
+  box-shadow: inset 3px 3px 0 rgb(255 255 255 / 16%), inset -3px -3px 0 rgb(0 0 0 / 40%);
+}
+
+.block .servers a:hover {
+  border-color: #fff;
+  transform: none;
+}
+
+.block .thumb {
+  margin: 0 -16px;
+  image-rendering: auto;
+}
+
+/* Barres de connexion, comme dans la liste des serveurs. */
+.block .servers li > *::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: 20px;
+  width: 30px;
+  height: 21px;
+  background: #35e03a;
+  clip-path: polygon(0 71%, 13% 71%, 13% 100%, 0 100%, 0 57%, 20% 57%, 20% 57%, 33% 57%, 33% 100%, 20% 100%, 20% 43%, 40% 43%, 53% 43%, 53% 100%, 40% 100%, 40% 28%, 60% 28%, 73% 28%, 73% 100%, 60% 100%, 60% 0, 80% 0, 100% 0, 100% 100%, 80% 100%, 80% 0);
+}
+
+.block .icon,
+.block .icon img {
+  border-radius: 0;
+}
+
+a.block {
+  --fill: #6a4a31;
+  --turf-tone: #4f9a2f;
+  border: 4px solid #000;
+  background: var(--noise) 0 0 / 128px, var(--fill);
+  image-rendering: pixelated;
+}
+
+.block .story > li,
+.block .final {
+  background: var(--noise) 0 0 / 128px, var(--fill);
+}
+
+.block .story > li > div:first-child {
+  padding-top: clamp(64px, 6vw, 84px);
+}
+
+a.block::before,
+.block .story > li::before,
+.block .final::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 48px;
+  background: var(--noise) 0 0 / 128px, color-mix(in srgb, var(--turf-tone, var(--tone)) 88%, #fff);
+  mask: var(--turf) 0 0 / 256px 48px repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.block .story > li:first-child,
+.block .final {
+  --fill: #6a4a31;
+  --turf-tone: #4f9a2f;
+}
+
+.block .final {
+  position: relative;
+  padding-top: clamp(76px, 7vw, 110px);
+}
+
+/* Case d'inventaire. */
+.block .token {
+  border: 4px solid #000;
+  border-radius: 0;
+  background: #8b8b8b;
+  box-shadow: inset 4px 4px 0 #373737, inset -4px -4px 0 #fff;
+}
+
+.block .token::before {
+  background: #fff;
+}
+
+.block .window {
+  background: var(--noise) 0 0 / 128px, color-mix(in srgb, var(--tone) 24%, #0b0a10);
+}
+
+.block .window > div {
+  image-rendering: auto;
 }
 
 /* Créateurs : miniatures de vidéos, et barre de lecture au bas des panneaux. */
@@ -682,6 +1026,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .block .gold::after {
+    animation: none;
+  }
+
   .button,
   .thumb,
   .servers li > * {

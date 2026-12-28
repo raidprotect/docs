@@ -3,6 +3,8 @@ import {translate} from '@docusaurus/Translate';
 import {GAMING_SERVERS} from '@site/src/data/servers';
 import CommunityWorld, {type World} from '@site/src/components/communities/World';
 import Arcade from '@site/src/components/communities/games/Arcade';
+import Mine from '@site/src/components/communities/minecraft/Mine';
+import Experience from '@site/src/components/communities/roblox/Experience';
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -55,6 +57,13 @@ export default function GamesCommunity(): ReactNode {
         Mockup: ReportsMockup,
       },
     ],
+    games: {
+      title: translate({id: 'communities.arcade.games.title', message: 'Votre jeu a peut-être sa page'}),
+      list: [
+        {to: '/communities/minecraft', look: 'block', Scene: Mine, name: 'Minecraft', text: translate({id: 'communities.arcade.games.minecraft', message: 'Les pubs pour d’autres serveurs, les factions rivales et les modérateurs qui cassent tout.'})},
+        {to: '/communities/roblox', look: 'toy', Scene: Experience, name: 'Roblox', text: translate({id: 'communities.arcade.games.roblox', message: 'Les faux Robux, les comptes volés et les jours de grosse mise à jour.'})},
+      ],
+    },
     faqTitle: translate({id: 'communities.arcade.faq.title', message: 'Protéger un Discord gaming : vos questions'}),
     faq: [
       [

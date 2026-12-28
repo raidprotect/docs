@@ -12,7 +12,7 @@ export type Server = {
   members: number;
   badge: Badge;
   /** Pages des communautés. `game` : seulement le serveur officiel d'un jeu. */
-  kind?: 'game' | 'gameServer' | 'minecraft' | 'creator' | 'esport' | 'community';
+  kind?: 'game' | 'gameServer' | 'minecraft' | 'creator' | 'esport' | 'community' | 'tool';
   /** Où le créateur publie, pour la couleur du contour de son icône. */
   platforms?: 'youtube' | 'twitch' | 'both';
   /** Couleur de la carte, reprise de l'icône. */
@@ -539,6 +539,17 @@ const S = {
     kind: 'community',
     tone: '#c8a020',
   },
+  bloxFruitsTrading: {
+    name: 'Blox Fruits Trading',
+    icon: '/img/communities/blox-fruits-trading.webp',
+    banner: '/img/communities/banners/blox-fruits-trading.webp',
+    alt: 'Blox Fruits Trading Discord server icon',
+    href: 'https://discord.com/invite/tradings',
+    members: 827500,
+    badge: null,
+    kind: 'community',
+    tone: '#9333c9',
+  },
   nakama: {
     name: 'Nakama',
     icon: '/img/communities/nakama.webp',
@@ -550,6 +561,28 @@ const S = {
     kind: 'creator',
     platforms: 'youtube',
     tone: '#c23f2e',
+  },
+  brainrotTrading: {
+    name: 'Steal a Brainrot Trading',
+    icon: '/img/communities/steal-a-brainrot-trading.webp',
+    banner: '/img/communities/banners/brainrot-trading.webp',
+    alt: 'Steal a Brainrot Trading Discord server icon',
+    href: 'https://discord.com/invite/stealarot',
+    members: 323000,
+    badge: null,
+    kind: 'community',
+    tone: '#d9822b',
+  },
+  grimworks: {
+    name: 'GRIMWORKS',
+    icon: '/img/communities/grimworks.webp',
+    banner: '/img/communities/banners/grimworks.webp',
+    alt: 'GRIMWORKS Discord server icon',
+    href: 'https://discord.com/invite/grimworks',
+    members: 69500,
+    badge: null,
+    kind: 'game',
+    tone: '#3f8f5a',
   },
   jeanfils: {
     name: 'Jeanfils',
@@ -653,6 +686,17 @@ const S = {
     kind: 'game',
     tone: '#c4622a',
   },
+  lemonade: {
+    name: 'Lemonade',
+    icon: '/img/communities/lemonade.webp',
+    banner: '/img/communities/banners/lemonade.webp',
+    alt: 'Lemonade Discord server icon',
+    href: 'https://discord.com/invite/lemonade',
+    members: 203000,
+    badge: null,
+    kind: 'tool',
+    tone: '#9fb52a',
+  },
 } satisfies Record<string, Server>;
 
 type Lists = {default: Server[]} & Record<string, Server[]>;
@@ -746,5 +790,18 @@ export const CREATOR_SERVERS: Lists = {
   fr: [
     S.unchained, S.jeanfils, S.beone, S.wankil, S.zetfar, S.cyril, S.wazz,
     S.revenja, S.julienSong, S.youyou, S.mastu, S.jobless,
+  ],
+};
+
+export const MINECRAFT_SERVERS: Lists = {
+  default: [
+    S.nationsGlory, S.minecraftFr, S.battlebit, S.idleSwordMaster, S.flashFa, S.driveBeyond, S.venge, S.revolutionRp,
+  ],
+};
+
+export const ROBLOX_SERVERS: Lists = {
+  default: [
+    S.gelato, S.bloxFruitsTrading, S.unchained, S.nakama, S.brainrotTrading,
+    S.lemonade, S.theForge, S.beone, S.bloxFruitsFr, S.grimworks,
   ],
 };
