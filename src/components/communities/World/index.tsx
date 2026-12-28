@@ -41,6 +41,8 @@ export type World = {
 
 /** Assez de copies pour couvrir un très grand écran pendant la boucle. */
 const COPIES = 3;
+/** En dessous, les cartes restent en place : la boucle montrerait plusieurs fois la même. */
+const LOOP_FROM = 6;
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
 
 /** Chaque carte recule et s'assombrit à mesure que la suivante la recouvre. */
@@ -77,6 +79,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
   const invite = localizedRedirectUrl(url, currentLocale, defaultLocale, '/invite');
   const add = translate({id: 'communities.world.add', message: 'Ajouter RaidProtect'});
   const servers = forLocale(world.servers, currentLocale);
+  const loop = servers.length >= LOOP_FROM;
   const kinds: Record<NonNullable<Server['kind']>, string> = {
     game: translate({id: 'communities.world.kind.game', message: 'Jeu officiel'}),
     gameServer: translate({id: 'communities.world.kind.gameServer', message: 'Serveur de jeu'}),
@@ -133,8 +136,8 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
           <div className={styles.container}>
             <h2 id="servers" className={styles.small}>{world.serversTitle}</h2>
           </div>
-          <div className={styles.track} style={{'--time': `${servers.length * 5}s`, '--shift': `${-100 / COPIES}%`} as CSSProperties}>
-            {Array.from({length: COPIES}, (_, copy) => (
+          <div className={clsx(styles.track, !loop && styles.still)} style={{'--time': `${servers.length * 5}s`, '--shift': `${-100 / COPIES}%`} as CSSProperties}>
+            {Array.from({length: loop ? COPIES : 1}, (_, copy) => (
               <ul key={copy} aria-hidden={copy > 0 || undefined} data-search-ignore={copy > 0 || undefined}>
                 {servers.map((server, i) => {
                   const body = (

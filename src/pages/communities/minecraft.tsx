@@ -20,7 +20,7 @@ export default function MinecraftCommunity(): ReactNode {
     metaDescription: translate({id: 'communities.minecraft.meta.description', message: 'Protégez gratuitement le Discord de votre serveur Minecraft : captcha à l’entrée, anti-raid, filtre des pubs pour d’autres serveurs et sauvegarde.'}),
     title: translate({id: 'communities.minecraft.hero.title', message: 'Vous construisez. RaidProtect protège votre Discord.'}),
     text: translate({id: 'communities.minecraft.hero.text', message: 'Raids, faux comptes, pubs pour d’autres serveurs : le Discord d’un serveur Minecraft attire autant de creepers que la map. RaidProtect est le bot qui les arrête à la porte, gratuitement.'}),
-    serversTitle: translate({id: 'communities.minecraft.servers.title', message: 'NationsGlory, Minecraft.fr et d’autres communautés de jeu déjà protégées'}),
+    serversTitle: translate({id: 'communities.minecraft.servers.title', message: 'Ils protègent déjà leur Discord Minecraft avec RaidProtect'}),
     servers: MINECRAFT_SERVERS,
     storyTitle: translate({id: 'communities.minecraft.features.title', message: 'Quatre protections pour votre Discord Minecraft'}),
     storyText: translate({id: 'communities.minecraft.features.text', message: 'Gratuites, et prêtes avant la tombée de la nuit.'}),

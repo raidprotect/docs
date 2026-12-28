@@ -793,10 +793,9 @@ export const CREATOR_SERVERS: Lists = {
   ],
 };
 
+/* Seulement des serveurs ou des créateurs Minecraft. */
 export const MINECRAFT_SERVERS: Lists = {
-  default: [
-    S.nationsGlory, S.minecraftFr, S.battlebit, S.idleSwordMaster, S.flashFa, S.driveBeyond, S.venge, S.revolutionRp,
-  ],
+  default: [S.nationsGlory, S.minecraftFr],
 };
 
 export const ROBLOX_SERVERS: Lists = {

@@ -154,6 +154,19 @@
   animation-play-state: paused;
 }
 
+.still {
+  width: auto;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-inline: 30px;
+  animation: none;
+}
+
+.still ul {
+  flex-wrap: wrap;
+  row-gap: 18px;
+}
+
 @keyframes loop {
   to {
     transform: translateX(var(--shift));
@@ -561,6 +574,10 @@ a.block > div:first-child {
     gap: 8px;
     min-height: 0;
     padding-top: 28px;
+  }
+
+  .still {
+    padding-inline: 20px;
   }
 
   .servers li {
