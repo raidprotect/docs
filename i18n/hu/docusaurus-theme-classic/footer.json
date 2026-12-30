@@ -7,17 +7,9 @@
     "message": "RaidProtect",
     "description": "The alt text of footer logo"
   },
-  "link.title.Navigation": {
-    "message": "Navigáció",
-    "description": "The title of the footer links column with title=Navigation in the footer"
-  },
   "link.title.Information": {
     "message": "Információ",
     "description": "The title of the footer links column with title=Information in the footer"
-  },
-  "link.item.label.Accueil": {
-    "message": "Kezdőlap",
-    "description": "The label of footer link with label=Accueil linking to main"
   },
   "link.item.label.Documentation": {
     "message": "Dokumentáció",
@@ -33,7 +25,7 @@
   },
   "link.item.label.Statuts des services": {
     "message": "Szolgáltatások állapota",
-    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+    "description": "The label of footer link with label=Statuts des services linking to /status"
   },
   "link.item.label.Blog": {
     "message": "Blog",
@@ -70,5 +62,33 @@
   "link.item.label.Entreprises et professionnels": {
     "message": "Cégek és szakemberek",
     "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
+  },
+  "link.title.RaidProtect": {
+    "message": "RaidProtect",
+    "description": "The title of the footer links column with title=RaidProtect in the footer"
+  },
+  "link.title.Ressources": {
+    "message": "Források",
+    "description": "The title of the footer links column with title=Ressources in the footer"
+  },
+  "link.item.label.Fonctionnalités": {
+    "message": "Funkciók",
+    "description": "The label of footer link with label=Fonctionnalités linking to /docs/features"
+  },
+  "link.item.label.Commandes": {
+    "message": "Parancsok",
+    "description": "The label of footer link with label=Commandes linking to /commands"
+  },
+  "link.item.label.Premium": {
+    "message": "Premium",
+    "description": "The label of footer link with label=Premium linking to /premium"
+  },
+  "link.item.label.FAQ": {
+    "message": "FAQ",
+    "description": "The label of footer link with label=FAQ linking to /faq"
+  },
+  "link.item.label.RaidProtect en bref": {
+    "message": "A RaidProtect röviden",
+    "description": "The label of footer link with label=RaidProtect en bref linking to /facts"
   }
 }

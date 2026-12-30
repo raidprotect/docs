@@ -28,7 +28,7 @@ Vermijd een prefix dat al door een andere bot op je server wordt gebruikt: hun c
 
 ## <BotIcon name="SupportsCommand" />Beschikbare commando's met een prefix {#activated}
 
-De tabel gebruikt het prefix `?`: vervang het door het jouwe. De [schrijfregels](../commands.mdx#prefix) (volgorde van de opties, duur, reden) staan in de lijst met commando's.
+De tabel gebruikt het prefix `?`: vervang het door het jouwe. De [schrijfregels](/commands#prefix) (volgorde van de opties, duur, reden) staan in de lijst met commando's.
 
 | Commando | Andere namen |
 |---|---|

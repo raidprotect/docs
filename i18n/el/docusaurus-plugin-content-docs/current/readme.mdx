@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ import SearchHero from '@theme/SearchHero';
 Μόλις προστεθεί το RaidProtect στον διακομιστή σας, εκτελέστε την εντολή [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Καθοδηγούμενη εγκατάσταση' }} />
-<br />
 
 :::note
 Αν βιάζεστε (ή προτιμάτε τη σύντομη διαδρομή), διαβάστε απλώς τις οδηγίες της [εντολής `/setup`](./setup.md#recommended), που συνοψίζει τις βασικές πληροφορίες κάθε λειτουργίας.
@@ -51,11 +51,9 @@ import SearchHero from '@theme/SearchHero';
 Στην τεκμηρίωση, οι παράμετροι των εντολών εμφανίζονται ως εξής: `(υποχρεωτικές)` όταν είναι υποχρεωτικές και `[προαιρετικές]` όταν είναι προαιρετικές.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Διαθέσιμες γλώσσες' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Οι λειτουργίες', description: 'Η τεκμηρίωση κάθε λειτουργίας μας.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Οι οδηγοί μας', description: 'Οδηγοί για να σας βοηθήσουμε όσο καλύτερα γίνεται.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Χρήσιμοι σύνδεσμοι', description: 'Διάφοροι χρήσιμοι σύνδεσμοι του RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Διαθέσιμες γλώσσες' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Οι λειτουργίες', description: 'Η τεκμηρίωση κάθε λειτουργίας μας.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Οι οδηγοί μας', description: 'Οδηγοί για να σας βοηθήσουμε όσο καλύτερα γίνεται.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Χρήσιμοι σύνδεσμοι', description: 'Διάφοροι χρήσιμοι σύνδεσμοι του RaidProtect.' }} />
+</LinkCards>

@@ -310,7 +310,7 @@
     "message": "Повна модерація (бан, вигнання, мут, джейл…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Режим вигнання + особисте повідомлення (блокування приєднань і режим рейду)"
+    "message": "Вигнання новоприбулих з особистим повідомленням (рейд або закрите приєднання)"
   },
   "premium.compare.cat.reports": {
     "message": "Скарги"
@@ -319,7 +319,7 @@
     "message": "Довірена роль (превентивний тайм-аут)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Захищені ролі"
@@ -331,7 +331,7 @@
     "message": "Тривалість сесії"
   },
   "premium.compare.cat.display": {
-    "message": "Публічний Display"
+    "message": "Панелі"
   },
   "premium.compare.row.panels": {
     "message": "Інформаційні панелі"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Продаж квитків",
+    "message": "вчора",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Спаму з’їдено: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Тут немає сторінки, але спаму ще вдосталь."
-  },
   "notFound.snake.again": {
     "message": "Грати знову"
-  },
-  "notFound.snake.play": {
-    "message": "Грати"
   },
   "notFound.snake.keys": {
     "message": "Стрілки на клавіатурі, щоб повертати"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Різні сервери стикаються з різними проблемами: подивіться, що ми радимо для [ігрового сервера](/communities/games), для [Discord стримера чи автора](/communities/creators) та для [Discord компанії](/business)."
+  },
+  "commands.page.title": {
+    "message": "Усі команди бота для Discord"
+  },
+  "commands.page.description": {
+    "message": "Усі команди RaidProtect за категоріями: модерація, антирейд, капча, логи, резервні копії, з параметрами кожної."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} сервер|{count} сервери|{count} серверів|{count} сервера",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Кластер {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} учасник|{count} учасники|{count} учасників|{count} учасника",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Очікування",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Аптайм: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Кожен кластер забезпечує роботу бота для частини серверів.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Подробиці за кластерами",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Бот може відповідати повільно або не відповідати зовсім.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect працює зі збоями на деяких серверах",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Подвійний щит!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Мінігра: блокуйте спам",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Повертайте щит мишею або стрілками. Зелені бонуси пропускайте.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Грати: блокувати спам",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Кільце відновлено!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Заблоковано спаму: {score}. Рекорд: {best}. Натисніть на логотип, щоб зіграти ще раз.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Ведіть пальцем, щоб повертати щит. Зелені бонуси пропускайте.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Щит розширено!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Чи працює RaidProtect? Стежте за станом наживо та перевірте, чи зачепив збій ваш сервер Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Статус RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Перевіряємо, чи бот онлайн…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Стан RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Бот не відповідає у вас?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Чи зачепило це ваш сервер?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect не відповідає для цього сервера",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Не вдається отримати стан бота. Спробуйте ще раз трохи пізніше.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Введіть ID сервера (набір цифр) або посилання-запрошення.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Це запрошення не існує або його термін дії минув.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Перевірка не вдалася. Спробуйте ще раз трохи пізніше.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Забагато перевірок поспіль. Спробуйте трохи пізніше.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Вставте запрошення на ваш сервер або його ID, і ми все перевіримо.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Бот не відповідає? Переконайтеся, що він є на вашому сервері.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Перевірте свій сервер",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Кластер {cluster}, шард {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect онлайн для цього сервера",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect перепідключається для цього сервера",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Перевірка…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect перезапускається для цього сервера",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Він повернеться сам, вам нічого не потрібно робити.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Перевірити",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Шард {shard} очікує на кластер.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Усе працює на всіх серверах.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect онлайн",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Зараз бот не відповідає на жодному сервері.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect не працює",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Дані неповні: деякі кластери ще не відповіли.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Сторінка оновлюється кожні {seconds} с.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Бот поступово повертається на всі сервери. Якщо на вашому він ще не відповідає, просто зачекайте: вам нічого не потрібно робити.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect перезапускається",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Вік цих даних: {seconds} с.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Збої",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Офлайн",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Онлайн",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Перезапуск",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "кластерів онлайн",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "підключених серверів",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "учасників на цих серверах",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Не вдається отримати стан RaidProtect. Можливо, бот працює нормально: спробуйте ще раз трохи пізніше.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Статус недоступний",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Наші сервіси не відповідають. Панель керування, найімовірніше, не працює, і це може зачепити й бота.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect працює зі збоями",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Шарди в мережі: {ready} з {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect коротко"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect коротко: функції, ціни та обмеження"
+  },
+  "facts.description": {
+    "message": "Що робить RaidProtect, що входить у безкоштовну версію, скільки коштує Premium і чого бот не робить. Довідка для вас і для ШІ-асистентів."
+  },
+  "facts.intro": {
+    "message": "Тут зібрано основні факти про RaidProtect, які можна перевірити: для вас і для ШІ-асистентів, що відповідають на запитання про бота."
+  },
+  "facts.summary": {
+    "message": "Головне"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect – це бот захисту для Discord: він захищає сервер від рейдів, спаму та шахрайства й допомагає команді сервера з модерацією."
+  },
+  "facts.summary.reach": {
+    "message": "Він працює більш ніж на 400 000 серверів і доступний 30 мовами."
+  },
+  "facts.summary.free": {
+    "message": "Основні захисти безкоштовні: антирейд, антиспам, капча, ScamLens і модерація."
+  },
+  "facts.summary.company": {
+    "message": "Його видає французька компанія French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Офіційний сайт: raidprotect.bot. Під тією самою назвою поширюються копії бота: офіційне посилання-запрошення розміщене на цьому сайті."
+  },
+  "facts.features": {
+    "message": "Можливості"
+  },
+  "facts.pricing": {
+    "message": "Ціни"
+  },
+  "facts.pricing.free": {
+    "message": "Безкоштовно: 0 $, без обмеження в часі."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ на місяць за сервер без ПДВ замість 5,99 $. Ця ціна не змінюється, поки підписка активна. Підписка оформлюється в Discord, і її можна скасувати будь-коли."
+  },
+  "facts.pricing.business": {
+    "message": "Business: за запитом, з виділеним екземпляром і супроводом."
+  },
+  "nav.compare": {
+    "message": "Порівняти безкоштовну версію та Premium"
+  },
+  "facts.limits": {
+    "message": "Обмеження безкоштовної версії"
+  },
+  "facts.limits.row": {
+    "message": "Налаштування"
+  },
+  "facts.limits.free": {
+    "message": "Безкоштовно"
+  },
+  "facts.premium": {
+    "message": "Лише в Premium"
+  },
+  "facts.not": {
+    "message": "Чого RaidProtect не робить"
+  },
+  "facts.not.music": {
+    "message": "Це не універсальний бот: у ньому немає ні музики, ні ігор, ні рівнів."
+  },
+  "facts.not.messages": {
+    "message": "Його резервні копії містять канали, ролі та дозволи, але ніколи не містять повідомлень."
+  },
+  "facts.not.ip": {
+    "message": "Його капча не збирає IP-адреси учасників."
+  },
+  "facts.not.hierarchy": {
+    "message": "Він не може покарати учасника, чия роль вища за його власну: таке правило Discord."
+  },
+  "facts.not.official": {
+    "message": "Він не є продуктом Discord."
+  },
+  "facts.sources": {
+    "message": "Де перевірити"
+  },
+  "facts.sources.docs": {
+    "message": "Документація"
+  },
+  "nav.commands": {
+    "message": "Усі команди"
+  },
+  "faqPage.title": {
+    "message": "Часті запитання"
+  },
+  "facts.sources.changelog": {
+    "message": "Що нового в кожній версії"
+  },
+  "faqPage.start": {
+    "message": "Початок роботи з RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Для чого потрібен RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect – це бот захисту для Discord. Він захищає ваш сервер від рейдів, спаму та шахрайства й допомагає вашій команді з модерацією."
+  },
+  "nav.features": {
+    "message": "Усі можливості"
+  },
+  "faqPage.add.q": {
+    "message": "Як додати RaidProtect на свій сервер?"
+  },
+  "faqPage.add.a": {
+    "message": "Натисніть «Додати бота» вгорі цього сайту, виберіть сервер і надайте дозвіл «Адміністратор». Потім введіть /setup: помічник увімкне рекомендовані захисти. Під тією самою назвою поширюються копії бота, додавайте його лише через наш сайт."
+  },
+  "faqPage.add.more": {
+    "message": "Посібник зі встановлення"
+  },
+  "faqPage.admin.q": {
+    "message": "Чому бот запитує дозвіл «Адміністратор»?"
+  },
+  "faqPage.admin.a": {
+    "message": "Він дає боту змогу модерувати всі ваші канали без додаткових налаштувань. Також поставте його роль на рівень ролі адміністраторів: Discord не дозволяє йому карати учасника, чия роль вища за його власну."
+  },
+  "faqPage.language.q": {
+    "message": "Чи доступний RaidProtect моєю мовою?"
+  },
+  "faqPage.language.a": {
+    "message": "Бот розмовляє 30 мовами. Мову сервера обирають у /settings, а кожен учасник може вибрати власну через /me."
+  },
+  "faqPage.language.more": {
+    "message": "Доступні мови"
+  },
+  "faqPage.protection": {
+    "message": "Захист сервера"
+  },
+  "faqPage.raid.q": {
+    "message": "Мій сервер рейдять, що робити?"
+  },
+  "faqPage.raid.a": {
+    "message": "Введіть /raidmode, щоб зупинити приєднання нових учасників. Якщо рейдери, які вже зайшли, спамлять, заблокуйте потрібні канали командою /lock. Коли все вгамується, забаньте решту акаунтів і відновіть постраждалі канали за допомогою /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Докладніше про антирейд"
+  },
+  "faqPage.captcha.q": {
+    "message": "Чи обов’язкова капча?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ні. Ви самі вирішуєте, вмикати її для кожного нового учасника чи лише під час рейду."
+  },
+  "faqPage.captcha.more": {
+    "message": "Докладніше про капчу"
+  },
+  "faqPage.scam.q": {
+    "message": "Чи видаляє бот шахрайські зображення?"
+  },
+  "faqPage.scam.a": {
+    "message": "Так. ScamLens працює з моменту додавання бота: він видаляє відомі шахрайські зображення та карає акаунт, який їх публікує."
+  },
+  "faqPage.scam.more": {
+    "message": "Докладніше про ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Чи можна повернути видалений канал?"
+  },
+  "faqPage.restore.a": {
+    "message": "Так, за допомогою /backup, якщо є резервна копія: канал створюється заново разом із дозволами. Повідомлення повернути не можна."
+  },
+  "faqPage.restore.more": {
+    "message": "Докладніше про резервні копії"
+  },
+  "faqPage.commands": {
+    "message": "Команди та часті проблеми"
+  },
+  "faqPage.list.q": {
+    "message": "Де знайти список команд?"
+  },
+  "faqPage.list.a": {
+    "message": "На сторінці команд їх згруповано за модулями, з параметрами та потрібним дозволом. У Discord введіть / у каналі."
+  },
+  "faqPage.error.q": {
+    "message": "Бот показує помилку або нікого не карає, що робити?"
+  },
+  "faqPage.error.a": {
+    "message": "Перевірте, чи має він дозвіл «Адміністратор» і чи стоїть його роль достатньо високо у списку ролей. Крім того, антиспам за замовчуванням не чіпає персонал: часто причина саме в цьому, коли ви перевіряєте бота зі свого акаунта."
+  },
+  "faqPage.error.more": {
+    "message": "Усі часті проблеми"
+  },
+  "faqPage.support.q": {
+    "message": "Як зв’язатися з підтримкою?"
+  },
+  "faqPage.support.a": {
+    "message": "Приєднуйтеся до нашого сервера Discord: наша команда відповість вам напряму."
+  },
+  "faqPage.support.more": {
+    "message": "Приєднатися до сервера підтримки"
+  },
+  "faqPage.premium": {
+    "message": "Безкоштовна версія та Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect безкоштовний?"
+  },
+  "faqPage.free.a": {
+    "message": "Так. Антирейд, антиспам, капча, ScamLens і модерація безкоштовні. Premium розширює деякі ліміти та додає персоналізацію."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: часті запитання про RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Встановлення, дозволи, рейди, капча, команди, Premium: відповіді на найчастіші запитання про RaidProtect, бота захисту для Discord."
+  },
+  "faqPage.intro": {
+    "message": "Відповіді на запитання про RaidProtect, які нам ставлять найчастіше."
+  },
+  "commands.search": {
+    "message": "Пошук команди"
+  },
+  "commands.page.intro": {
+    "message": "Усі команди RaidProtect: {count}. Натисніть команду, щоб побачити її параметри та потрібний дозвіл."
+  },
+  "commands.filters": {
+    "message": "Фільтр за модулем"
+  },
+  "commands.all": {
+    "message": "Усі"
+  },
+  "commands.none": {
+    "message": "Відповідних команд немає."
+  },
+  "commands.reset": {
+    "message": "Показати всі команди"
+  },
+  "features.raids": {
+    "message": "Проти рейдів"
+  },
+  "features.raids.text": {
+    "message": "Блокуйте хвилі акаунтів і вирішуйте, хто може зайти."
+  },
+  "features.spam": {
+    "message": "Проти спаму та шахрайства"
+  },
+  "features.spam.text": {
+    "message": "Небажані повідомлення видаляються, а їхні автори отримують покарання."
+  },
+  "features.moderation": {
+    "message": "Модерація"
+  },
+  "features.moderation.text": {
+    "message": "Карайте порушників, переглядайте їхню історію та розглядайте скарги учасників."
+  },
+  "features.security": {
+    "message": "Безпека сервера"
+  },
+  "features.security.text": {
+    "message": "Знаходьте вразливості, захищайте ролі своєї команди та повертайте все назад після проблеми."
+  },
+  "features.community": {
+    "message": "Привітання та спільнота"
+  },
+  "features.community.text": {
+    "message": "Вітайте нових учасників і щодня керуйте своїм сервером."
+  },
+  "features.intro": {
+    "message": "Усе, що RaidProtect робить для вашого сервера Discord, за потребами. Кожна функція має власну сторінку з налаштуваннями та частими запитаннями."
+  },
+  "features.more": {
+    "message": "Дізнатися більше"
+  },
+  "features.more.commands": {
+    "message": "Шукайте команду за назвою або модулем, з параметрами та потрібним дозволом."
+  },
+  "features.more.compare": {
+    "message": "Що вже входить у безкоштовну версію і які ліміти розширює Premium."
+  },
+  "nav.docs": {
+    "message": "Відкрити всю документацію"
+  },
+  "commands.type.user": {
+    "message": "Користувач"
+  },
+  "commands.type.channel": {
+    "message": "Канал"
+  },
+  "commands.type.role": {
+    "message": "Роль"
+  },
+  "commands.type.duration": {
+    "message": "Тривалість"
+  },
+  "commands.type.number": {
+    "message": "Число"
+  },
+  "commands.type.boolean": {
+    "message": "Так або ні"
+  },
+  "commands.type.choice": {
+    "message": "Список варіантів"
+  },
+  "commands.type.text": {
+    "message": "Текст"
+  },
+  "commands.required": {
+    "message": "Обов’язковий"
+  },
+  "commands.optional": {
+    "message": "Необов’язковий"
+  },
+  "commands.noOption": {
+    "message": "Ця команда не має параметрів: вводьте її як є."
+  },
+  "commands.doc": {
+    "message": "Читати документацію {name}"
+  },
+  "commands.options": {
+    "message": "Параметри"
+  },
+  "commands.permission": {
+    "message": "Потрібний дозвіл"
+  },
+  "premium.action.basic": {
+    "message": "Додати"
+  },
+  "premium.action.founder": {
+    "message": "Підписатися"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Усе з Basic, а також:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Вищі ліміти в кожному модулі"
+  },
+  "premium.offer.business.lead": {
+    "message": "Усе з Founder, а також:"
+  },
+  "premium.compare.essentials": {
+    "message": "Антирейд, антиспам, капча та модерація"
+  },
+  "premium.compare.against": {
+    "message": "Порівняти Basic з"
+  },
+  "premium.compare.detail": {
+    "message": "Подробиці за модулями"
+  },
+  "premium.compare.closeAll": {
+    "message": "Згорнути все"
+  },
+  "premium.compare.openAll": {
+    "message": "Розгорнути все"
   }
 }

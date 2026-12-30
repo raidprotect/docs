@@ -3,12 +3,13 @@ import Layout from '@theme/Layout'
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
 import Translate, { translate } from '@docusaurus/Translate'
+import useBrokenLinks from '@docusaurus/useBrokenLinks'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 
-import { localizedRedirectUrl } from '@site/src/utils/links'
 import Servers from '@site/src/components/landing/Servers'
+import Offers from '@site/src/components/Offers'
 import IdentityMockup from '@site/src/components/IdentityMockup'
-import TierBadge, { type Tier as BadgeTier } from '@site/src/components/TierBadge'
+import TierBadge from '@site/src/components/TierBadge'
 import styles from './premium.module.css'
 
 /** Type de mise en scène CSS associée à chaque avantage (aucune image). */
@@ -26,22 +27,6 @@ type Feature = {
     docsHref?: string
 }
 
-type Tier = {
-    id: string
-    name: string
-    tagline: string
-    price: string
-    priceUnit?: string
-    /* Prix futur (hors offre Founder), affiché barré avant le prix actuel. */
-    priceStrike?: string
-    cta: { label: string; href: string; primary?: boolean; internal?: boolean }
-    highlight?: boolean
-}
-
-type Row =
-    | { type: 'category'; label: string }
-    | { type: 'feature'; label: string; values: [React.ReactNode, React.ReactNode, React.ReactNode]; small?: boolean }
-
 type Stats = {
     servers: number
     users: number
@@ -55,7 +40,7 @@ const FALLBACK_STATS: Stats = {
     users: 68490000,
     captcha: 18601260,
     antispam: 1928009,
-    founder: 68,
+    founder: 73,
 }
 
 const FOUNDER_GOAL = 100
@@ -642,28 +627,9 @@ function FeatureScene({ kind }: { kind: SceneKind }): React.ReactNode {
 }
 
 export default function PremiumPage(): React.ReactNode {
+    useBrokenLinks().collectAnchor('compare')
     useSpotlight(`.${styles.featureCard}`)
     const stats = useStats()
-    const {
-        siteConfig: { url: siteUrl },
-        i18n: { currentLocale, defaultLocale },
-    } = useDocusaurusContext()
-
-    // Les chemins relatifs (/invite, /appointment) sont des redirections du
-    // domaine, localisées comme sur la home ; les URL absolues passent telles
-    // quelles.
-    const ctaHref = (href: string): string =>
-        href.startsWith('/')
-            ? localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, href)
-            : href
-
-    // Catégories repliées du comparatif (clé = libellé de catégorie).
-    const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-    const toggleCategory = (label: string) =>
-        setCollapsed(c => ({ ...c, [label]: !c[label] }))
-    // Comparatif replié sur ses premières catégories, déplié à la demande.
-    const [showAll, setShowAll] = useState(false)
-
     // Navbar : transparente en haut de page, dépolie (blur) dès qu'on scrolle.
     // On bascule une classe sur <body> que custom.css cible.
     useEffect(() => {
@@ -742,134 +708,6 @@ export default function PremiumPage(): React.ReactNode {
             docsHref: '/docs/features/logs',
         },
     ]
-
-    // Badge d'abonnement de chaque offre payante.
-    const BADGES: Partial<Record<Tier['id'], BadgeTier>> = { premium: 'founder', enterprise: 'business' }
-    const tierName = (tier: Tier) => (
-        <div className={styles.tierName}>
-            {BADGES[tier.id] && <TierBadge tier={BADGES[tier.id]} className={styles.tierBadge} />}
-            {tier.name}
-        </div>
-    )
-
-    const TIERS: Tier[] = [
-        {
-            id: 'free',
-            name: translate({ id: 'premium.tier.free.name', message: 'Basic' }),
-            tagline: translate({ id: 'premium.tier.free.tagline', message: 'La sécurité essentielle, gratuite pour toujours.' }),
-            price: translate({ id: 'premium.tier.free.price', message: 'Gratuit' }),
-            cta: { label: translate({ id: 'premium.tier.free.cta', message: 'Ajouter à Discord' }), href: '/invite' },
-        },
-        {
-            id: 'premium',
-            name: translate({ id: 'premium.tier.founder.name', message: 'Founder' }),
-            tagline: translate({ id: 'premium.tier.founder.tagline', message: 'Offre de lancement réservée aux premiers abonnés.' }),
-            price: translate({ id: 'premium.tier.founder.price', message: '2,99 $' }),
-            priceStrike: translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' }),
-            priceUnit: translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' }),
-            cta: { label: translate({ id: 'premium.tier.founder.cta', message: 'S\'abonner via Discord' }), href: 'https://raidprotect.bot/founder', primary: true },
-            highlight: true,
-        },
-        {
-            id: 'enterprise',
-            name: translate({ id: 'premium.tier.business.name', message: 'Business' }),
-            tagline: translate({ id: 'premium.tier.business.tagline', message: 'Pour les projets aux exigences de sécurité élevées.' }),
-            price: translate({ id: 'premium.tier.business.price', message: 'Sur demande' }),
-            cta: { label: translate({ id: 'premium.tier.business.cta', message: 'En savoir plus' }), href: '/business', internal: true },
-        },
-    ]
-
-    const yes = <span className={styles.checkYes} aria-label={translate({ id: 'premium.compare.included', message: 'Inclus' })}>✓</span>
-    const no  = <span className={styles.checkNo} aria-label={translate({ id: 'premium.compare.notIncluded', message: 'Non inclus' })}>✗</span>
-    const custom = translate({ id: 'premium.compare.custom', message: 'Custom' })
-
-    const COMPARE_ROWS: Row[] = [
-        { type: 'category', label: translate({ id: 'premium.compare.cat.essential', message: 'Protection & modération' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antispam', message: 'Anti-spam adaptatif' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.captcha', message: 'Captcha & vérification' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antiraid', message: 'Anti-raid automatique' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antiscam', message: 'Anti-Scam & ScamLens' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.moderation', message: 'Modération complète (ban, kick, mute, jail…)' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.kickMode', message: 'Mode expulsion + DM (Fermeture des Jointures & Mode raid)' }), values: [no, yes, yes], small: true },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.preventiveSlowmode', message: 'Slowmode préventif (jusqu\'à 6 salons)' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.disconVoice', message: 'Salon vocal de statut du DISCON' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.autoDeleteInvites', message: 'Suppression automatique des invitations d\'un membre sanctionné' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.inviteAutoLimit', message: 'Limite automatique des invitations (999, 990 ou 950)' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.automod', message: 'Automod' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.imageCatalog', message: 'Catalogue personnalisé d\'images ScamLens (listes)' }), values: [no, '2', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.imageListSanction', message: 'Sanction propre à chaque liste d\'images ScamLens' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkDomains', message: 'Domaines autorisés (écran Liens)' }), values: ['25', '100', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkThemes', message: 'Suppression des liens raccourcis et des sites de jeux d\'argent, de rencontres ou de piratage' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkActions', message: 'Action propre à chaque type de lien' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.serverLists', message: 'Serveurs par liste (filtre Autres serveurs)' }), values: ['25', '50', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.serverListThresholds', message: 'Seuils de membres des listes de serveurs personnalisés' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.fileRules', message: 'Règles d\'extensions de fichiers par salon' }), values: ['1', '20', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.fileCategories', message: 'Règles d\'extensions par catégorie' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.privateInvites', message: 'Invitations d\'ami et de groupe réglées à part' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.arrivals', message: 'Arrivées' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.autoroles', message: 'Rôles automatiques' }), values: ['3', '10', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.botRoles', message: 'Rôles des bots' }), values: ['1', '15', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeButtons', message: 'Boutons du message de bienvenue' }), values: ['2', '4', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeColor', message: 'Couleur du message de bienvenue' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeTexts', message: 'Textes de bienvenue tirés au hasard' }), values: ['2', '4', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeCardColor', message: 'Fond de la carte de bienvenue à votre couleur' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.captchaIcon', message: 'Captcha à l\'image de votre serveur' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.reports', message: 'Signalements' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.trustedRole', message: 'Rôle de confiance (timeout préventif)' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.authManager', message: 'Authentification Manager' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.protectedRoles', message: 'Rôles protégés' }), values: ['3', '10', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.authorizedUsers', message: 'Utilisateurs autorisés' }), values: ['20', '50', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.sessionDuration', message: 'Durée de session' }), values: ['8 h', '24 h', custom] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.display', message: 'Display public' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.panels', message: 'Panneaux d\'information' }), values: [
-            translate({ id: 'premium.compare.row.panels.free', message: '2 + 1 Jail' }),
-            translate({ id: 'premium.compare.row.panels.founder', message: '4 + 1 Jail' }),
-            custom,
-        ] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.staffPanels', message: 'Panneaux /display staff' }), values: [
-            translate({ id: 'premium.compare.row.staffPanels.free', message: '1 + DISCON' }),
-            translate({ id: 'premium.compare.row.staffPanels.founder', message: '4 + DISCON' }),
-            custom,
-        ] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.honeypot', message: 'HoneyPot' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.banSoftban', message: 'Bannissement & softban' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.kickTimeout', message: 'Kick, Timeout, Jail, Mute' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.transparency', message: 'Transparence' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.recapCount', message: 'Récapitulatifs simultanés' }), values: ['1', '5', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.recapWindow', message: 'Fenêtre de publication des récaps' }), values: [
-            translate({ id: 'premium.compare.row.recapWindow.free', message: '12 h' }),
-            translate({ id: 'premium.compare.row.recapWindow.premium', message: '≈ 2 h' }),
-            translate({ id: 'premium.compare.row.recapWindow.business', message: '≈ 1 min' }),
-        ] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.customization', message: 'Personnalisation' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.botIdentity', message: 'Pseudo, avatar et bannière du bot' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.publicMessage', message: 'Message public de sanction masquable' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.nameStyle', message: 'Style d\'écriture du nom (8 polices, 4 effets)' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.customSanctions', message: 'Noms de sanctions personnalisés' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.bio', message: 'Bio personnalisable' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.dedicatedInstance', message: 'Instance dédiée et isolée' }), values: [no, no, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.support', message: 'Accompagnement' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.communitySupport', message: 'Support communautaire' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.betaAccess', message: 'Accès aux fonctionnalités en bêta publique' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.exclusiveRole', message: 'Rôle exclusif sur le serveur RaidProtect' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.prioritySupport', message: 'Support prioritaire' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.audit', message: 'Audit initial du serveur' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.customIntegration', message: 'Intégration sur mesure' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.expertFollowup', message: 'Suivi régulier avec un expert' }), values: [no, no, yes] },
-    ]
-
-    const firstHidden = COMPARE_ROWS.findIndex((row, i) => row.type === 'category' && COMPARE_ROWS.slice(0, i).filter(r => r.type === 'category').length === 4)
-    const visibleRows = showAll || firstHidden < 0 ? COMPARE_ROWS : COMPARE_ROWS.slice(0, firstHidden)
-    const hiddenCount = COMPARE_ROWS.length - visibleRows.length - COMPARE_ROWS.slice(visibleRows.length).filter(r => r.type === 'category').length
 
     const FAQ_ITEMS: { q: string; a: string }[] = [
         {
@@ -1075,170 +913,7 @@ export default function PremiumPage(): React.ReactNode {
                             </p>
                         </div>
 
-                        {/* ----- Desktop : tableau ----- */}
-                        <div className={styles.compareWrap}>
-                            <table className={styles.compareTable}>
-                                {/* Largeurs figées : Basic couvre les colonnes 1+2 (libellés +
-                                    valeurs Basic), Founder et Business une colonne chacune. */}
-                                <colgroup>
-                                    <col style={{ width: '36%' }} />
-                                    <col style={{ width: '8%' }} />
-                                    <col style={{ width: '28%' }} />
-                                    <col style={{ width: '28%' }} />
-                                </colgroup>
-                                <thead>
-                                    <tr>
-                                        {TIERS.map((tier, index) => (
-                                            <th
-                                                key={tier.id}
-                                                colSpan={index === 0 ? 2 : 1}
-                                                className={styles.tierHeadCell}
-                                            >
-                                                <div
-                                                    className={`${styles.tierCard} ${tier.highlight ? styles.tierCardHighlight : ''}`}
-                                                    data-tier-hover
-                                                >
-                                                    {tierName(tier)}
-                                                    <div className={styles.tierTagline}>{tier.tagline}</div>
-                                                    <div className={styles.tierPrice}>
-                                                        {tier.priceStrike && (
-                                                            <span className={styles.tierPriceStrike}>{tier.priceStrike}</span>
-                                                        )}
-                                                        {tier.price}
-                                                        {tier.priceUnit && (
-                                                            <span className={styles.tierPriceUnit}>{tier.priceUnit}</span>
-                                                        )}
-                                                    </div>
-                                                    <Link
-                                                        to={tier.cta.internal ? tier.cta.href : ctaHref(tier.cta.href)}
-                                                        className={`${styles.tierCta} ${tier.cta.primary ? styles.tierCtaPrimary : ''}`}
-                                                    >
-                                                        {tier.cta.label}
-                                                    </Link>
-                                                </div>
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {(() => {
-                                        let cat = ''
-                                        return visibleRows.map((row, i) => {
-                                            if (row.type === 'category') {
-                                                cat = row.label
-                                                const isCollapsed = !!collapsed[row.label]
-                                                return (
-                                                    <tr key={`cat-${i}`} className={styles.compareCategory}>
-                                                        <td colSpan={4}>
-                                                            <button
-                                                                type="button"
-                                                                className={styles.categoryToggle}
-                                                                onClick={() => toggleCategory(row.label)}
-                                                                aria-expanded={!isCollapsed}
-                                                            >
-                                                                {row.label}
-                                                                <span
-                                                                    className={`${styles.categoryChevron} ${isCollapsed ? styles.categoryChevronCollapsed : ''}`}
-                                                                    aria-hidden
-                                                                >
-                                                                    ▾
-                                                                </span>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                )
-                                            }
-                                            if (collapsed[cat]) return null
-                                            return (
-                                                <tr key={`row-${i}`}>
-                                                    <td className={row.small ? styles.compareLabelSmall : undefined}>{row.label}</td>
-                                                    <td className={styles.compareValue}>{row.values[0]}</td>
-                                                    <td className={styles.compareValue}>{row.values[1]}</td>
-                                                    <td className={styles.compareValue}>{row.values[2]}</td>
-                                                </tr>
-                                            )
-                                        })
-                                    })()}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        {/* ----- Mobile : cards empilées par offre ----- */}
-                        <div className={styles.compareStack}>
-                            {TIERS.map((tier, tierIndex) => (
-                                <div
-                                    key={tier.id}
-                                    className={`${styles.stackCard} ${tier.highlight ? styles.stackCardHighlight : ''}`}
-                                    data-tier-hover
-                                >
-                                    <div className={styles.stackHead}>
-                                        {tierName(tier)}
-                                        <div className={styles.tierTagline}>{tier.tagline}</div>
-                                        <div className={styles.tierPrice}>
-                                            {tier.priceStrike && (
-                                                <span className={styles.tierPriceStrike}>{tier.priceStrike}</span>
-                                            )}
-                                            {tier.price}
-                                            {tier.priceUnit && (
-                                                <span className={styles.tierPriceUnit}>{tier.priceUnit}</span>
-                                            )}
-                                        </div>
-                                        <Link
-                                            to={tier.cta.internal ? tier.cta.href : ctaHref(tier.cta.href)}
-                                            className={`${styles.tierCta} ${tier.cta.primary ? styles.tierCtaPrimary : ''}`}
-                                        >
-                                            {tier.cta.label}
-                                        </Link>
-                                    </div>
-
-                                    <dl className={styles.stackList}>
-                                        {(() => {
-                                            let cat = ''
-                                            return visibleRows.map((row, i) => {
-                                                if (row.type === 'category') {
-                                                    cat = row.label
-                                                    const isCollapsed = !!collapsed[row.label]
-                                                    return (
-                                                        <button
-                                                            type="button"
-                                                            key={`mcat-${i}`}
-                                                            className={`${styles.stackCategory} ${styles.categoryToggle}`}
-                                                            onClick={() => toggleCategory(row.label)}
-                                                            aria-expanded={!isCollapsed}
-                                                        >
-                                                            {row.label}
-                                                            <span
-                                                                className={`${styles.categoryChevron} ${isCollapsed ? styles.categoryChevronCollapsed : ''}`}
-                                                                aria-hidden
-                                                            >
-                                                                ▾
-                                                            </span>
-                                                        </button>
-                                                    )
-                                                }
-                                                if (collapsed[cat]) return null
-                                                return (
-                                                    <div key={`mrow-${i}-${tierIndex}`} className={styles.stackRow}>
-                                                        <dt className={`${styles.stackRowLabel} ${row.small ? styles.compareLabelSmall : ''}`}>{row.label}</dt>
-                                                        <dd className={styles.stackRowValue}>{row.values[tierIndex]}</dd>
-                                                    </div>
-                                                )
-                                            })
-                                        })()}
-                                    </dl>
-                                </div>
-                            ))}
-                        </div>
-
-                        {hiddenCount > 0 && (
-                            <div className={styles.compareMore}>
-                                <button type="button" className={styles.ctaSecondary} onClick={() => setShowAll(v => !v)} aria-expanded={showAll}>
-                                    {showAll
-                                        ? translate({ id: 'premium.compare.showLess', message: 'Replier le comparatif' })
-                                        : translate({ id: 'premium.compare.showAll', message: 'Voir les {count} autres lignes' }, { count: hiddenCount })}
-                                </button>
-                            </div>
-                        )}
+                        <Offers />
                     </div>
                 </section>
 

@@ -18,7 +18,7 @@ function useSyntheticTitle() {
   if (!shouldRender) return null;
   /* `heading` : le titre affiché sur la page. Sans lui, ces pages prennent le nom du menu. `title` sert à l'onglet et aux moteurs de recherche. */
   const {heading} = frontMatter as {heading?: string};
-  const menuName = /^(features\/|commands$|changelog$)/.test(metadata.id) ? frontMatter.sidebar_label : undefined;
+  const menuName = /^(features\/|changelog$)/.test(metadata.id) ? frontMatter.sidebar_label : undefined;
   return heading ?? menuName ?? metadata.title;
 }
 

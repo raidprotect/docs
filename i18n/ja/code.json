@@ -310,7 +310,7 @@
     "message": "完全なモデレーション（BAN、キック、ミュート、Jail など）"
   },
   "premium.compare.row.kickMode": {
-    "message": "キックモード + DM（参加ロックとレイドモード）"
+    "message": "新規参加者を DM 付きでキック（レイド中または参加ロック中）"
   },
   "premium.compare.cat.reports": {
     "message": "通報"
@@ -319,7 +319,7 @@
     "message": "信頼ロール（予防的なタイムアウト）"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "保護されたロール"
@@ -331,7 +331,7 @@
     "message": "セッション時間"
   },
   "premium.compare.cat.display": {
-    "message": "公開パネル"
+    "message": "パネル"
   },
   "premium.compare.row.panels": {
     "message": "情報パネル"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "チケット販売",
+    "message": "昨日",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "食べたスパム：{score}"
   },
-  "notFound.snake.title": {
-    "message": "ページはありませんが、食べきれないスパムが残っています。"
-  },
   "notFound.snake.again": {
     "message": "もう一度"
-  },
-  "notFound.snake.play": {
-    "message": "プレイ"
   },
   "notFound.snake.keys": {
     "message": "矢印キーで曲がります"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "サーバーによって、集まるトラブルは異なります。[ゲーミングサーバー](/communities/games)、[クリエイターの Discord](/communities/creators)、[企業の Discord](/business) 向けのアドバイスもご覧ください。"
+  },
+  "commands.page.title": {
+    "message": "Discord ボットのコマンド一覧"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect の全コマンドをカテゴリー別に紹介。モデレーション、レイド対策、キャプチャ、ログ、バックアップなど。"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} サーバー",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "クラスター {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "メンバー {count} 人",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "待機中",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "稼働時間：{duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "各クラスターが、一部のサーバー向けにボットを動かしています。",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "クラスターごとの詳細",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "ボットの応答が遅くなったり、まったく応答しなくなったりする可能性があります。",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "一部のサーバーで RaidProtect に障害が発生しています",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "ダブルシールド！",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "ミニゲーム：スパムをブロック",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "マウスか矢印キーでシールドを回してください。緑のボーナスは通してください。",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "スパムブロックで遊ぶ",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "リングを修復しました！",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "ブロックしたスパム：{score}。最高記録：{best}。ロゴをクリックするともう一度遊べます。",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "指をスライドして回してください。緑のボーナスは通してください。",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "シールドが大きくなりました！",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect はオンラインですか？稼働状況をリアルタイムで確認し、お使いの Discord サーバーが障害の影響を受けているか調べられます。",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect の稼働状況",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "ボットがオンラインか確認しています…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect の稼働状況",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "お使いのサーバーでボットが応答しませんか？",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "お使いのサーバーは影響を受けていますか？",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "このサーバーでは RaidProtect が応答していません",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "ボットの状態を取得できません。しばらくしてからもう一度お試しください。",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "サーバー ID（数字の並び）か招待リンクを入力してください。",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "この招待は存在しないか、期限が切れています。",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "確認できませんでした。しばらくしてからもう一度お試しください。",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "確認の回数が多すぎます。しばらくしてからもう一度お試しください。",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "サーバーの招待リンクか ID を貼り付けると、状況を確認します。",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "ボットが応答しませんか？サーバーに追加されているか確認してください。",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "サーバーを確認",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "クラスター {cluster}、シャード {shard}。",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "このサーバー向けの RaidProtect はオンラインです",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "このサーバー向けの RaidProtect は再接続中です",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "確認中…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "このサーバー向けの RaidProtect は再起動中です",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "自動で復帰するので、何もする必要はありません。",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "確認する",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "シャード {shard}、クラスターの割り当て待ちです。",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "すべてのサーバーで、すべて正常に動作しています。",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect はオンラインです",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "現在、ボットはどのサーバーでも応答していません。",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect は停止しています",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "一部の情報のみ表示中：まだ応答していないクラスターがあります。",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "このページは {seconds} 秒ごとに更新されます。",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "ボットはすべてのサーバーで順次復帰しています。お使いのサーバーでまだ応答しない場合は、そのままお待ちください。何もする必要はありません。",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect は再起動中です",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "{seconds} 秒前のデータです。",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "障害あり",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "オフライン",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "オンライン",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "再起動中",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "オンラインのクラスター",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "接続中のサーバー",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "そのサーバーのメンバー",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect の状態を取得できません。ボットは正常に動作している可能性があります。しばらくしてからもう一度お試しください。",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "状況を取得できません",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "当社のサービスが応答していません。ダッシュボードはおそらく利用できず、ボットにも影響が出ている可能性があります。",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect に障害が発生しています",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "オンラインのシャード：{ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "ひと目でわかる RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "ひと目でわかる RaidProtect：機能、料金、制限"
+  },
+  "facts.description": {
+    "message": "RaidProtect の機能、無料版の内容、Premium の料金、そしてボットがしないこと。皆さんと AI アシスタントのための概要ページです。"
+  },
+  "facts.intro": {
+    "message": "このページは、確認できるいくつかの事実で RaidProtect をまとめたものです。皆さんはもちろん、ボットに関する質問に答える AI アシスタントに向けたページでもあります。"
+  },
+  "facts.summary": {
+    "message": "要点"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect は Discord 向けの保護ボットです。レイド、スパム、詐欺からサーバーを守り、運営チームのモデレーションを支援します。"
+  },
+  "facts.summary.reach": {
+    "message": "400,000 以上のサーバーに導入されていて、30 言語に対応しています。"
+  },
+  "facts.summary.free": {
+    "message": "主な保護機能は無料です。アンチレイド、スパム対策、キャプチャ、ScamLens、モデレーションが使えます。"
+  },
+  "facts.summary.company": {
+    "message": "フランスの企業 French Community Agency (SAS) が提供しています。"
+  },
+  "facts.summary.official": {
+    "message": "公式サイトは raidprotect.bot です。同じ名前を使うコピーボットが出回っています。公式の招待リンクは、このサイトにあるものです。"
+  },
+  "facts.features": {
+    "message": "機能"
+  },
+  "facts.pricing": {
+    "message": "料金"
+  },
+  "facts.pricing.free": {
+    "message": "無料：$0、期間の制限はありません。"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder：1 サーバーあたり月額 $2.99（税別）、通常は $5.99。購読が有効な限り、この価格は変わりません。Discord 内で購入でき、いつでも解約できます。"
+  },
+  "facts.pricing.business": {
+    "message": "Business：お問い合わせに応じて提供。専用インスタンスと個別サポートが付きます。"
+  },
+  "nav.compare": {
+    "message": "無料版と Premium を比較"
+  },
+  "facts.limits": {
+    "message": "無料版の制限"
+  },
+  "facts.limits.row": {
+    "message": "設定"
+  },
+  "facts.limits.free": {
+    "message": "無料"
+  },
+  "facts.premium": {
+    "message": "Premium 限定"
+  },
+  "facts.not": {
+    "message": "RaidProtect がしないこと"
+  },
+  "facts.not.music": {
+    "message": "多目的ボットではありません。音楽、ゲーム、レベルの機能はありません。"
+  },
+  "facts.not.messages": {
+    "message": "バックアップに含まれるのはチャンネル、ロール、権限です。メッセージは一切含まれません。"
+  },
+  "facts.not.ip": {
+    "message": "キャプチャがメンバーの IP アドレスを取得することはありません。"
+  },
+  "facts.not.hierarchy": {
+    "message": "自分より上のロールを持つメンバーは処罰できません。これは Discord のルールです。"
+  },
+  "facts.not.official": {
+    "message": "Discord が提供するボットではありません。"
+  },
+  "facts.sources": {
+    "message": "確認先"
+  },
+  "facts.sources.docs": {
+    "message": "ドキュメント"
+  },
+  "nav.commands": {
+    "message": "すべてのコマンド"
+  },
+  "faqPage.title": {
+    "message": "よくある質問"
+  },
+  "facts.sources.changelog": {
+    "message": "各バージョンの新機能"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect を始める"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect は何をするボットですか？"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect は Discord 向けの保護ボットです。レイド、スパム、詐欺からサーバーを守り、運営チームのモデレーションを支援します。"
+  },
+  "nav.features": {
+    "message": "すべての機能"
+  },
+  "faqPage.add.q": {
+    "message": "RaidProtect をサーバーに追加するには？"
+  },
+  "faqPage.add.a": {
+    "message": "このサイト上部の「ボットを追加」をクリックし、サーバーを選んで管理者権限を付与してください。次に /setup と入力すると、セットアップ画面からおすすめの保護が有効になります。同じ名前のコピーボットが出回っているため、必ず当サイトから招待してください。"
+  },
+  "faqPage.add.more": {
+    "message": "導入ガイド"
+  },
+  "faqPage.admin.q": {
+    "message": "なぜボットは管理者権限を求めるのですか？"
+  },
+  "faqPage.admin.a": {
+    "message": "追加の設定なしで、すべてのチャンネルをモデレーションできるようにするためです。ボットのロールは管理者ロールと同じ高さに置いてください。Discord では、自分より上のロールを持つメンバーを処罰できません。"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect は自分の言語に対応していますか？"
+  },
+  "faqPage.language.a": {
+    "message": "ボットは 30 言語に対応しています。サーバーの言語は /settings で選び、各メンバーは /me で自分の言語を選べます。"
+  },
+  "faqPage.language.more": {
+    "message": "対応言語"
+  },
+  "faqPage.protection": {
+    "message": "サーバーを守る"
+  },
+  "faqPage.raid.q": {
+    "message": "サーバーがレイドを受けています。どうすればいいですか？"
+  },
+  "faqPage.raid.a": {
+    "message": "/raidmode と入力して新規参加を止めます。すでに参加した荒らしがスパムしている場合は、/lock で狙われたチャンネルをロックします。落ち着いたら、残ったアカウントを BAN し、/backup で被害を受けたチャンネルを修復してください。"
+  },
+  "faqPage.raid.more": {
+    "message": "アンチレイドの詳細"
+  },
+  "faqPage.captcha.q": {
+    "message": "キャプチャは必須ですか？"
+  },
+  "faqPage.captcha.a": {
+    "message": "いいえ。新しいメンバー全員に有効にするか、レイド中だけにするかを選べます。"
+  },
+  "faqPage.captcha.more": {
+    "message": "キャプチャの詳細"
+  },
+  "faqPage.scam.q": {
+    "message": "ボットは詐欺画像を削除しますか？"
+  },
+  "faqPage.scam.a": {
+    "message": "はい。ScamLens はボットの参加直後から有効です。既知の詐欺画像を削除し、投稿したアカウントを処罰します。"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens の詳細"
+  },
+  "faqPage.restore.q": {
+    "message": "削除されたチャンネルは復元できますか？"
+  },
+  "faqPage.restore.a": {
+    "message": "はい、バックアップがあれば /backup で復元できます。チャンネルは権限も含めて再作成されます。ただし、メッセージは復元できません。"
+  },
+  "faqPage.restore.more": {
+    "message": "バックアップの詳細"
+  },
+  "faqPage.commands": {
+    "message": "コマンドとよくあるトラブル"
+  },
+  "faqPage.list.q": {
+    "message": "コマンド一覧はどこにありますか？"
+  },
+  "faqPage.list.a": {
+    "message": "コマンドページでは、モジュールごとにオプションと必要な権限を確認できます。Discord では、チャンネルで / と入力してください。"
+  },
+  "faqPage.error.q": {
+    "message": "ボットがエラーを表示する、または処罰しない場合は？"
+  },
+  "faqPage.error.a": {
+    "message": "ボットに管理者権限があること、ロール一覧でボットのロールが十分に上にあることを確認してください。また、スパム対策は初期設定でスタッフを対象外にします。自分のアカウントで試しているときは、これが原因であることがよくあります。"
+  },
+  "faqPage.error.more": {
+    "message": "よくあるトラブル一覧"
+  },
+  "faqPage.support.q": {
+    "message": "サポートに連絡するには？"
+  },
+  "faqPage.support.a": {
+    "message": "当社の Discord サーバーに参加してください。チームが直接お答えします。"
+  },
+  "faqPage.support.more": {
+    "message": "サポートサーバーに参加"
+  },
+  "faqPage.premium": {
+    "message": "無料版と Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect は無料ですか？"
+  },
+  "faqPage.free.a": {
+    "message": "はい。アンチレイド、スパム対策、キャプチャ、ScamLens、モデレーションは無料です。Premium では一部の上限が広がり、カスタマイズが追加されます。"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ：RaidProtect のよくある質問"
+  },
+  "faqPage.description": {
+    "message": "導入、権限、レイド、キャプチャ、コマンド、Premium。Discord の保護ボット RaidProtect について、よくある質問にお答えします。"
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect についてよく寄せられる質問にお答えします。"
+  },
+  "commands.search": {
+    "message": "コマンドを検索"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect の全 {count} コマンドです。コマンドをクリックすると、オプションと必要な権限が表示されます。"
+  },
+  "commands.filters": {
+    "message": "モジュールで絞り込む"
+  },
+  "commands.all": {
+    "message": "すべて"
+  },
+  "commands.none": {
+    "message": "一致するコマンドはありません。"
+  },
+  "commands.reset": {
+    "message": "すべてのコマンドを表示"
+  },
+  "features.raids": {
+    "message": "レイド対策"
+  },
+  "features.raids.text": {
+    "message": "アカウントの大量参加を防ぎ、誰が参加できるかを決められます。"
+  },
+  "features.spam": {
+    "message": "スパム・詐欺対策"
+  },
+  "features.spam.text": {
+    "message": "迷惑なメッセージは削除され、投稿者は処罰されます。"
+  },
+  "features.moderation": {
+    "message": "モデレーション"
+  },
+  "features.moderation.text": {
+    "message": "メンバーを処罰し、履歴を確認し、メンバーからの通報に対応できます。"
+  },
+  "features.security": {
+    "message": "サーバーのセキュリティ"
+  },
+  "features.security.text": {
+    "message": "弱点を見つけ、スタッフのロールを守り、問題が起きたら元に戻せます。"
+  },
+  "features.community": {
+    "message": "歓迎とコミュニティ"
+  },
+  "features.community.text": {
+    "message": "新しいメンバーを迎え、日々のサーバー運営を行えます。"
+  },
+  "features.intro": {
+    "message": "RaidProtect が Discord サーバーのためにできることを、目的別にまとめました。各機能には、設定とよくある質問を載せた専用ページがあります。"
+  },
+  "features.more": {
+    "message": "さらに詳しく"
+  },
+  "features.more.commands": {
+    "message": "名前やモジュールでコマンドを探し、オプションと必要な権限を確認できます。"
+  },
+  "features.more.compare": {
+    "message": "無料版に含まれる内容と、Premium で広がる上限をご覧ください。"
+  },
+  "nav.docs": {
+    "message": "ドキュメント全体を見る"
+  },
+  "commands.type.user": {
+    "message": "ユーザー"
+  },
+  "commands.type.channel": {
+    "message": "チャンネル"
+  },
+  "commands.type.role": {
+    "message": "ロール"
+  },
+  "commands.type.duration": {
+    "message": "期間"
+  },
+  "commands.type.number": {
+    "message": "数値"
+  },
+  "commands.type.boolean": {
+    "message": "はい・いいえ"
+  },
+  "commands.type.choice": {
+    "message": "選択肢"
+  },
+  "commands.type.text": {
+    "message": "テキスト"
+  },
+  "commands.required": {
+    "message": "必須"
+  },
+  "commands.optional": {
+    "message": "任意"
+  },
+  "commands.noOption": {
+    "message": "このコマンドにオプションはありません。そのまま入力してください。"
+  },
+  "commands.doc": {
+    "message": "{name} のドキュメントを読む"
+  },
+  "commands.options": {
+    "message": "オプション"
+  },
+  "commands.permission": {
+    "message": "必要な権限"
+  },
+  "premium.action.basic": {
+    "message": "追加"
+  },
+  "premium.action.founder": {
+    "message": "登録"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic のすべてに加えて："
+  },
+  "premium.offer.founder.limits": {
+    "message": "すべてのモジュールで上限が拡大"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder のすべてに加えて："
+  },
+  "premium.compare.essentials": {
+    "message": "アンチレイド、スパム対策、キャプチャ、モデレーション"
+  },
+  "premium.compare.against": {
+    "message": "Basic と比較"
+  },
+  "premium.compare.detail": {
+    "message": "モジュールごとの詳細"
+  },
+  "premium.compare.closeAll": {
+    "message": "すべて閉じる"
+  },
+  "premium.compare.openAll": {
+    "message": "すべて開く"
   }
 }

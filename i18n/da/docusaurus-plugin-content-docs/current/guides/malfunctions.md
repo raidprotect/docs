@@ -18,7 +18,7 @@ Hvis dit problem ikke står på denne side, eller hvis løsningen ikke er nok, k
 Fejlmeddelelsen siger ofte, hvad der er galt, men den kan også være mere generel. Prøv i denne rækkefølge:
 
 1. **Følg det, der står.** Hvis botten beder dig om at gøre noget, så gør det.
-2. **Tjek kommandoens parametre.** Se i [kommandolisten](../commands.mdx), hvordan den skrives. Kantede parenteser (`[]`) skal ikke skrives.
+2. **Tjek kommandoens parametre.** Se i [kommandolisten](/commands), hvordan den skrives. Kantede parenteser (`[]`) skal ikke skrives.
 3. **Tjek botens tilladelser:** tilladelsen **Administrator** og en rolle på samme niveau som administratorernes.
 4. **Prøv kommandoen igen.** Problemet kan være midlertidigt.
 

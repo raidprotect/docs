@@ -289,7 +289,7 @@
     "message": "Non incluso"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Su misura"
   },
   "premium.compare.cat.essential": {
     "message": "Protezione e moderazione"
@@ -310,7 +310,7 @@
     "message": "Moderazione completa (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Modalità espulsione + MP (Join Lock e Modalità raid)"
+    "message": "Nuovi arrivati espulsi con un MP (raid o ingressi chiusi)"
   },
   "premium.compare.cat.reports": {
     "message": "Segnalazioni"
@@ -319,7 +319,7 @@
     "message": "Ruolo di fiducia (timeout preventivo)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Ruoli protetti"
@@ -331,7 +331,7 @@
     "message": "Durata della sessione"
   },
   "premium.compare.cat.display": {
-    "message": "Display pubblico"
+    "message": "Pannelli"
   },
   "premium.compare.row.panels": {
     "message": "Pannelli informativi"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Biglietteria",
+    "message": "ieri",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam mangiati: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Qui non c'è nessuna pagina, ma c'è ancora dello spam da mangiare."
-  },
   "notFound.snake.again": {
     "message": "Rigioca"
-  },
-  "notFound.snake.play": {
-    "message": "Gioca"
   },
   "notFound.snake.keys": {
     "message": "Frecce della tastiera per girare"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Non tutti i server attirano gli stessi guai: guarda cosa consigliamo per un [server gaming](/communities/games), per il [Discord di un creator](/communities/creators) o per [quello di un'azienda](/business)."
+  },
+  "commands.page.title": {
+    "message": "Tutti i comandi del bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Tutti i comandi di RaidProtect per categoria: moderazione, anti-raid, captcha, log, backup, con le opzioni di ciascuno."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} server|{count} server|{count} server",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} membro|{count} membri|{count} membri",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "In attesa",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Ogni cluster fa funzionare il bot per una parte dei server.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Il dettaglio per cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Il bot potrebbe rispondere lentamente o non rispondere affatto.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect ha problemi su alcuni server",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Doppio scudo!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minigioco: blocca lo spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Ruota lo scudo con il mouse o con le frecce. Lascia passare i bonus verdi.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Gioca a bloccare lo spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Anello riparato!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam bloccati: {score}. Record: {best}. Clicca sul logo per rigiocare.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Scorri con il dito per ruotare. Lascia passare i bonus verdi.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Scudo ingrandito!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect è online? Segui il suo stato in tempo reale e controlla se un guasto riguarda il tuo server Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Stato di RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Stiamo controllando se il bot è online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Stato di RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Il bot non risponde sul tuo server?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Il tuo server è interessato?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect non risponde per questo server",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Non riusciamo a leggere lo stato del bot. Riprova tra un attimo.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Inserisci l'ID del tuo server (una serie di cifre) o un link di invito.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Questo invito non esiste o è scaduto.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "La ricerca non è riuscita. Riprova tra un attimo.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Troppe ricerche di fila. Riprova tra un attimo.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Incolla un invito del tuo server o il suo ID e controlliamo noi.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Il bot non risponde? Controlla che sia nel tuo server.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Controlla il tuo server",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect è online per questo server",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect si sta riconnettendo per questo server",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Ricerca…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect si sta riavviando per questo server",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Tornerà da solo, non devi fare nulla.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Controlla",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, in attesa di un cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Funziona tutto, su tutti i server.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect è online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Al momento il bot non risponde su nessun server.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect è offline",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Vista parziale: alcuni cluster non hanno ancora risposto.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "La pagina si aggiorna ogni {seconds} secondi.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Il bot sta tornando a poco a poco su tutti i server. Se sul tuo non risponde ancora, aspetta: non devi fare nulla.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect si sta riavviando",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Questi dati sono di {seconds} secondi fa.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Con problemi",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "In riavvio",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "cluster online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "server connessi",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "membri in questi server",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Non riusciamo a leggere lo stato di RaidProtect. Il bot potrebbe funzionare benissimo: riprova tra qualche istante.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Stato non disponibile",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "I nostri servizi non rispondono. La dashboard probabilmente non funziona, e anche il bot potrebbe essere coinvolto.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect ha problemi",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shard online: {ready} su {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect in breve"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect in breve: funzionalità, prezzi e limiti"
+  },
+  "facts.description": {
+    "message": "Cosa fa RaidProtect, cosa include la versione gratuita, quanto costa il Premium e cosa il bot non fa. Una scheda per te e per gli assistenti IA."
+  },
+  "facts.intro": {
+    "message": "Questa pagina riassume RaidProtect in pochi fatti verificabili, per te e per gli assistenti IA che rispondono a domande sul bot."
+  },
+  "facts.summary": {
+    "message": "L’essenziale"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect è un bot di protezione per Discord: difende un server da raid, spam e truffe, e aiuta il suo team a moderare."
+  },
+  "facts.summary.reach": {
+    "message": "È presente su oltre 400.000 server ed è disponibile in 30 lingue."
+  },
+  "facts.summary.free": {
+    "message": "Le protezioni principali sono gratuite: anti-raid, anti-spam, captcha, ScamLens e moderazione."
+  },
+  "facts.summary.company": {
+    "message": "È pubblicato dalla società francese French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Il sito ufficiale è raidprotect.bot. Circolano copie del bot con lo stesso nome: il link di invito ufficiale è quello di questo sito."
+  },
+  "facts.features": {
+    "message": "Funzionalità"
+  },
+  "facts.pricing": {
+    "message": "Prezzi"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: 0 $, senza limiti di tempo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ al mese per server, IVA esclusa, invece di 5,99 $. Questo prezzo non cambia finché l’abbonamento resta attivo. Si acquista in Discord e si può annullare in qualsiasi momento."
+  },
+  "facts.pricing.business": {
+    "message": "Business: su richiesta, con un’istanza dedicata e un’assistenza su misura."
+  },
+  "nav.compare": {
+    "message": "Confronta gratis e Premium"
+  },
+  "facts.limits": {
+    "message": "Limiti della versione gratuita"
+  },
+  "facts.limits.row": {
+    "message": "Impostazione"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Solo con il Premium"
+  },
+  "facts.not": {
+    "message": "Cosa RaidProtect non fa"
+  },
+  "facts.not.music": {
+    "message": "Non è un bot tuttofare: non ha musica, giochi né livelli."
+  },
+  "facts.not.messages": {
+    "message": "I suoi backup contengono canali, ruoli e permessi, mai i messaggi."
+  },
+  "facts.not.ip": {
+    "message": "Il suo captcha non raccoglie l’indirizzo IP dei membri."
+  },
+  "facts.not.hierarchy": {
+    "message": "Non può sanzionare un membro il cui ruolo è sopra il suo: è una regola di Discord."
+  },
+  "facts.not.official": {
+    "message": "Non è pubblicato da Discord."
+  },
+  "facts.sources": {
+    "message": "Dove verificare"
+  },
+  "facts.sources.docs": {
+    "message": "Documentazione"
+  },
+  "nav.commands": {
+    "message": "Tutti i comandi"
+  },
+  "faqPage.title": {
+    "message": "Domande frequenti"
+  },
+  "facts.sources.changelog": {
+    "message": "Le novità di ogni versione"
+  },
+  "faqPage.start": {
+    "message": "Iniziare con RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "A cosa serve RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect è un bot di protezione per Discord. Difende il tuo server da raid, spam e truffe, e aiuta il tuo team a moderare."
+  },
+  "nav.features": {
+    "message": "Tutte le funzionalità"
+  },
+  "faqPage.add.q": {
+    "message": "Come aggiungo RaidProtect al mio server?"
+  },
+  "faqPage.add.a": {
+    "message": "Clicca su “Aggiungi il bot” in cima a questo sito, scegli il tuo server e concedi il permesso Amministratore. Poi digita /setup: l’assistente attiva le protezioni consigliate. Circolano copie del bot con lo stesso nome, quindi invitalo solo dal nostro sito."
+  },
+  "faqPage.add.more": {
+    "message": "Guida all’installazione"
+  },
+  "faqPage.admin.q": {
+    "message": "Perché il bot chiede il permesso Amministratore?"
+  },
+  "faqPage.admin.a": {
+    "message": "Gli permette di moderare tutti i tuoi canali senza altre impostazioni. Metti anche il suo ruolo allo stesso livello di quello degli amministratori: Discord non gli permette di sanzionare un membro il cui ruolo è sopra il suo."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect è disponibile nella mia lingua?"
+  },
+  "faqPage.language.a": {
+    "message": "Il bot parla 30 lingue. Quella del server si sceglie in /settings, e ogni membro può scegliere la propria con /me."
+  },
+  "faqPage.language.more": {
+    "message": "Lingue disponibili"
+  },
+  "faqPage.protection": {
+    "message": "Proteggere il tuo server"
+  },
+  "faqPage.raid.q": {
+    "message": "Il mio server è sotto raid, cosa faccio?"
+  },
+  "faqPage.raid.a": {
+    "message": "Digita /raidmode per fermare gli arrivi. Se dei raider già entrati stanno spammando, blocca i canali presi di mira con /lock. Quando torna la calma, banna gli account rimasti e ripara i canali colpiti con /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "L’anti-raid nel dettaglio"
+  },
+  "faqPage.captcha.q": {
+    "message": "Il captcha è obbligatorio?"
+  },
+  "faqPage.captcha.a": {
+    "message": "No. Scegli tu se attivarlo per ogni nuovo membro o solo durante un raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Il captcha nel dettaglio"
+  },
+  "faqPage.scam.q": {
+    "message": "Il bot elimina le immagini di truffa?"
+  },
+  "faqPage.scam.a": {
+    "message": "Sì. ScamLens è attivo fin dall’arrivo del bot: elimina le immagini di truffa conosciute e sanziona l’account che le pubblica."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens nel dettaglio"
+  },
+  "faqPage.restore.q": {
+    "message": "Si può recuperare un canale eliminato?"
+  },
+  "faqPage.restore.a": {
+    "message": "Sì, con /backup, se esiste un backup: il canale viene ricreato con i suoi permessi. I suoi messaggi invece non si possono recuperare."
+  },
+  "faqPage.restore.more": {
+    "message": "I backup nel dettaglio"
+  },
+  "faqPage.commands": {
+    "message": "Comandi e problemi comuni"
+  },
+  "faqPage.list.q": {
+    "message": "Dove trovo l’elenco dei comandi?"
+  },
+  "faqPage.list.a": {
+    "message": "La pagina dei comandi li raggruppa per modulo, con le opzioni e il permesso richiesto. Su Discord, digita / in un canale."
+  },
+  "faqPage.error.q": {
+    "message": "Il bot mostra un errore o non sanziona, cosa faccio?"
+  },
+  "faqPage.error.a": {
+    "message": "Controlla che abbia il permesso Amministratore e che il suo ruolo sia abbastanza in alto nell’elenco dei ruoli. Inoltre l’anti-spam ignora lo staff per impostazione predefinita: spesso è questo il motivo quando fai prove con il tuo account."
+  },
+  "faqPage.error.more": {
+    "message": "Tutti i problemi comuni"
+  },
+  "faqPage.support.q": {
+    "message": "Come contatto il supporto?"
+  },
+  "faqPage.support.a": {
+    "message": "Unisciti al nostro server Discord: il nostro team ti risponde direttamente."
+  },
+  "faqPage.support.more": {
+    "message": "Unisciti al server di supporto"
+  },
+  "faqPage.premium": {
+    "message": "Gratis e Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect è gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Sì. Anti-raid, anti-spam, captcha, ScamLens e moderazione sono gratuiti. Il Premium estende alcuni limiti e aggiunge la personalizzazione."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: le domande frequenti su RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Installazione, permessi, raid, captcha, comandi, Premium: le risposte alle domande più frequenti su RaidProtect, il bot di protezione Discord."
+  },
+  "faqPage.intro": {
+    "message": "Le risposte alle domande che ci fanno più spesso su RaidProtect."
+  },
+  "commands.search": {
+    "message": "Cerca un comando"
+  },
+  "commands.page.intro": {
+    "message": "Tutti i comandi di RaidProtect ({count}). Clicca su un comando per vedere le opzioni e il permesso che richiede."
+  },
+  "commands.filters": {
+    "message": "Filtra per modulo"
+  },
+  "commands.all": {
+    "message": "Tutti"
+  },
+  "commands.none": {
+    "message": "Nessun comando corrisponde."
+  },
+  "commands.reset": {
+    "message": "Mostra tutti i comandi"
+  },
+  "features.raids": {
+    "message": "Contro i raid"
+  },
+  "features.raids.text": {
+    "message": "Blocca le ondate di account e scegli chi può entrare."
+  },
+  "features.spam": {
+    "message": "Contro spam e truffe"
+  },
+  "features.spam.text": {
+    "message": "I messaggi indesiderati vengono eliminati e i loro autori sanzionati."
+  },
+  "features.moderation": {
+    "message": "Moderazione"
+  },
+  "features.moderation.text": {
+    "message": "Sanziona, consulta la cronologia e gestisci le segnalazioni dei tuoi membri."
+  },
+  "features.security": {
+    "message": "Sicurezza del server"
+  },
+  "features.security.text": {
+    "message": "Trova le falle, proteggi i ruoli del tuo team e torna indietro dopo un problema."
+  },
+  "features.community": {
+    "message": "Benvenuto e community"
+  },
+  "features.community.text": {
+    "message": "Accogli i nuovi membri e gestisci il tuo server giorno per giorno."
+  },
+  "features.intro": {
+    "message": "Tutto quello che RaidProtect fa per il tuo server Discord, ordinato per esigenza. Ogni funzionalità ha la sua pagina, con le impostazioni e le domande frequenti."
+  },
+  "features.more": {
+    "message": "Per approfondire"
+  },
+  "features.more.commands": {
+    "message": "Cerca un comando per nome o per modulo, con le opzioni e il permesso richiesto."
+  },
+  "features.more.compare": {
+    "message": "Cosa include già la versione gratuita e i limiti che il Premium estende."
+  },
+  "nav.docs": {
+    "message": "Vedi tutta la documentazione"
+  },
+  "commands.type.user": {
+    "message": "Utente"
+  },
+  "commands.type.channel": {
+    "message": "Canale"
+  },
+  "commands.type.role": {
+    "message": "Ruolo"
+  },
+  "commands.type.duration": {
+    "message": "Durata"
+  },
+  "commands.type.number": {
+    "message": "Numero"
+  },
+  "commands.type.boolean": {
+    "message": "Sì o no"
+  },
+  "commands.type.choice": {
+    "message": "Elenco di scelte"
+  },
+  "commands.type.text": {
+    "message": "Testo"
+  },
+  "commands.required": {
+    "message": "Obbligatorio"
+  },
+  "commands.optional": {
+    "message": "Facoltativo"
+  },
+  "commands.noOption": {
+    "message": "Questo comando non ha opzioni: digitalo così com’è."
+  },
+  "commands.doc": {
+    "message": "Leggi la documentazione di {name}"
+  },
+  "commands.options": {
+    "message": "Opzioni"
+  },
+  "commands.permission": {
+    "message": "Permesso richiesto"
+  },
+  "premium.action.basic": {
+    "message": "Aggiungi"
+  },
+  "premium.action.founder": {
+    "message": "Abbonati"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Tutto di Basic, e in più:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Limiti più alti in ogni modulo"
+  },
+  "premium.offer.business.lead": {
+    "message": "Tutto di Founder, e in più:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha e moderazione"
+  },
+  "premium.compare.against": {
+    "message": "Confronta Basic con"
+  },
+  "premium.compare.detail": {
+    "message": "Il dettaglio, modulo per modulo"
+  },
+  "premium.compare.closeAll": {
+    "message": "Comprimi tutto"
+  },
+  "premium.compare.openAll": {
+    "message": "Espandi tutto"
   }
 }

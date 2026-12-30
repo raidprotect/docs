@@ -310,7 +310,7 @@
     "message": "Kompletní moderování (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Režim vyhazování + DM (Uzavření připojení a Režim raidu)"
+    "message": "Nově příchozí vyhozeni se soukromou zprávou (raid nebo uzavřené příchody)"
   },
   "premium.compare.cat.reports": {
     "message": "Nahlášení"
@@ -331,7 +331,7 @@
     "message": "Délka relace"
   },
   "premium.compare.cat.display": {
-    "message": "Veřejný display"
+    "message": "Panely"
   },
   "premium.compare.row.panels": {
     "message": "Informační panely"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Prodej vstupenek",
+    "message": "včera",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Snězený spam: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Tady žádná stránka není, ale spamu k snězení je dost."
-  },
   "notFound.snake.again": {
     "message": "Hrát znovu"
-  },
-  "notFound.snake.play": {
-    "message": "Hrát"
   },
   "notFound.snake.keys": {
     "message": "Zatáčejte šipkami na klávesnici"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne každý server přitahuje stejné potíže: podívejte se, co doporučujeme pro [herní server](/communities/games), pro [Discord tvůrce](/communities/creators) nebo pro [firemní Discord](/business)."
+  },
+  "commands.page.title": {
+    "message": "Všechny příkazy bota pro Discord"
+  },
+  "commands.page.description": {
+    "message": "Všechny příkazy RaidProtectu podle kategorií: moderace, anti-raid, captcha, logy, zálohy, s možnostmi každého z nich."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} server|{count} servery|{count} serveru|{count} serverů",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} člen|{count} členové|{count} člena|{count} členů",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Čeká",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Doba běhu: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Každý cluster provozuje bota pro část serverů.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Podrobnosti podle clusterů",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Bot může odpovídat pomalu, nebo vůbec.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect má na některých serverech potíže",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Dvojitý štít!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minihra: blokujte spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Otáčejte štítem pomocí myši nebo šipek. Zelené bonusy propouštějte.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Zahrát si blokování spamu",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Prstenec opraven!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Zablokovaný spam: {score}. Rekord: {best}. Kliknutím na logo si zahrajete znovu.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Otáčejte tažením prstu. Zelené bonusy propouštějte.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Širší štít!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Je RaidProtect online? Sledujte jeho stav živě a zjistěte, jestli se výpadek týká vašeho serveru na Discordu.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Stav RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Ověřujeme, jestli je bot online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Stav RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Bot vám neodpovídá?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Týká se to vašeho serveru?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect na tomto serveru neodpovídá",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nedaří se nám načíst stav bota. Zkuste to za chvíli znovu.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Zadejte ID svého serveru (řadu číslic) nebo odkaz na pozvánku.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Tato pozvánka neexistuje nebo vypršela.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Ověření se nezdařilo. Zkuste to za chvíli znovu.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Příliš mnoho ověření po sobě. Zkuste to za chvíli znovu.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Vložte pozvánku na svůj server nebo jeho ID a my to ověříme.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Bot neodpovídá? Zkontrolujte, že je na vašem serveru.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Ověřte svůj server",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect je pro tento server online",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect se pro tento server znovu připojuje",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Ověřování…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect se pro tento server restartuje",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Vrátí se sám, nemusíte nic dělat.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Ověřit",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, čeká na cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Vše funguje na všech serverech.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect je online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Bot momentálně neodpovídá na žádném serveru.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect má výpadek",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Neúplný přehled: některé clustery ještě neodpověděly.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Stránka se aktualizuje každých {seconds} s.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Bot se postupně vrací na všechny servery. Pokud na tom vašem ještě neodpovídá, vyčkejte: nemusíte nic dělat.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect se restartuje",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Tato data jsou stará {seconds} s.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Potíže",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Restartuje se",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "clusterů online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "připojených serverů",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "členů na těchto serverech",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nedaří se nám načíst stav RaidProtect. Bot může fungovat úplně normálně: zkuste to za chvíli znovu.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Stav není dostupný",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Naše služby neodpovídají. Dashboard nejspíš nefunguje a problém se může týkat i bota.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect má potíže",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shardy online: {ready} z {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect ve zkratce"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect ve zkratce: funkce, ceny a limity"
+  },
+  "facts.description": {
+    "message": "Co RaidProtect dělá, co obsahuje bezplatná verze, kolik stojí Premium a co bot nedělá. Přehled pro vás i pro AI asistenty."
+  },
+  "facts.intro": {
+    "message": "Tato stránka shrnuje RaidProtect do několika ověřitelných faktů, pro vás i pro AI asistenty, kteří odpovídají na otázky o botovi."
+  },
+  "facts.summary": {
+    "message": "To hlavní"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect je ochranný bot pro Discord: brání server před raidy, spamem a podvody a pomáhá jeho týmu s moderováním."
+  },
+  "facts.summary.reach": {
+    "message": "Je na více než 400 000 serverech a dostupný ve 30 jazycích."
+  },
+  "facts.summary.free": {
+    "message": "Hlavní ochrany jsou zdarma: anti-raid, anti-spam, captcha, ScamLens a moderování."
+  },
+  "facts.summary.company": {
+    "message": "Vydává ho francouzská společnost French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Oficiální web je raidprotect.bot. Pod stejným názvem kolují kopie bota: oficiální zvací odkaz je ten na tomto webu."
+  },
+  "facts.features": {
+    "message": "Funkce"
+  },
+  "facts.pricing": {
+    "message": "Ceny"
+  },
+  "facts.pricing.free": {
+    "message": "Zdarma: 0 $, bez časového omezení."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ měsíčně za server, bez DPH, místo 5,99 $. Tato cena se nemění, dokud je předplatné aktivní. Kupuje se přímo na Discordu a lze ho kdykoli zrušit."
+  },
+  "facts.pricing.business": {
+    "message": "Business: na vyžádání, s vyhrazenou instancí a osobní podporou."
+  },
+  "nav.compare": {
+    "message": "Porovnat verzi zdarma a Premium"
+  },
+  "facts.limits": {
+    "message": "Limity bezplatné verze"
+  },
+  "facts.limits.row": {
+    "message": "Nastavení"
+  },
+  "facts.limits.free": {
+    "message": "Zdarma"
+  },
+  "facts.premium": {
+    "message": "Jen v Premium"
+  },
+  "facts.not": {
+    "message": "Co RaidProtect nedělá"
+  },
+  "facts.not.music": {
+    "message": "Není to univerzální bot: nemá hudbu, hry ani úrovně."
+  },
+  "facts.not.messages": {
+    "message": "Jeho zálohy obsahují kanály, role a oprávnění, nikdy zprávy."
+  },
+  "facts.not.ip": {
+    "message": "Jeho captcha nesbírá IP adresy členů."
+  },
+  "facts.not.hierarchy": {
+    "message": "Nemůže sankcionovat člena, jehož role je výš než jeho vlastní: to je pravidlo Discordu."
+  },
+  "facts.not.official": {
+    "message": "Nevydává ho Discord."
+  },
+  "facts.sources": {
+    "message": "Kde si to ověřit"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentace"
+  },
+  "nav.commands": {
+    "message": "Všechny příkazy"
+  },
+  "faqPage.title": {
+    "message": "Často kladené otázky"
+  },
+  "facts.sources.changelog": {
+    "message": "Novinky v každé verzi"
+  },
+  "faqPage.start": {
+    "message": "Začínáme s RaidProtectem"
+  },
+  "faqPage.what.q": {
+    "message": "K čemu slouží RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect je ochranný bot pro Discord. Brání váš server před raidy, spamem a podvody a pomáhá vašemu týmu s moderováním."
+  },
+  "nav.features": {
+    "message": "Všechny funkce"
+  },
+  "faqPage.add.q": {
+    "message": "Jak přidám RaidProtect na svůj server?"
+  },
+  "faqPage.add.a": {
+    "message": "Klikněte nahoře na tomto webu na „Přidat bota“, vyberte svůj server a udělte oprávnění Administrátor. Potom napište /setup: průvodce zapne doporučené ochrany. Pod stejným názvem kolují kopie bota, proto ho přidávejte jen z našeho webu."
+  },
+  "faqPage.add.more": {
+    "message": "Průvodce instalací"
+  },
+  "faqPage.admin.q": {
+    "message": "Proč bot žádá o oprávnění Administrátor?"
+  },
+  "faqPage.admin.a": {
+    "message": "Díky němu může moderovat všechny vaše kanály bez dalšího nastavování. Jeho roli také umístěte na úroveň role administrátorů: Discord mu nedovolí sankcionovat člena, jehož role je výš než jeho vlastní."
+  },
+  "faqPage.language.q": {
+    "message": "Je RaidProtect dostupný v mém jazyce?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot mluví 30 jazyky. Jazyk serveru se volí v /settings a každý člen si může vybrat vlastní pomocí /me."
+  },
+  "faqPage.language.more": {
+    "message": "Dostupné jazyky"
+  },
+  "faqPage.protection": {
+    "message": "Ochrana serveru"
+  },
+  "faqPage.raid.q": {
+    "message": "Na můj server probíhá raid, co mám dělat?"
+  },
+  "faqPage.raid.a": {
+    "message": "Napište /raidmode, abyste zastavili nové příchody. Pokud raideři, kteří už jsou uvnitř, spamují, zamkněte zasažené kanály pomocí /lock. Až se situace uklidní, zabanujte zbývající účty a poškozené kanály opravte pomocí /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid podrobně"
+  },
+  "faqPage.captcha.q": {
+    "message": "Je captcha povinná?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ne. Sami si zvolíte, jestli ji zapnete pro každého nového člena, nebo jen během raidu."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha podrobně"
+  },
+  "faqPage.scam.q": {
+    "message": "Maže bot podvodné obrázky?"
+  },
+  "faqPage.scam.a": {
+    "message": "Ano. ScamLens je aktivní od chvíle, kdy se bot připojí: maže známé podvodné obrázky a sankcionuje účet, který je posílá."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens podrobně"
+  },
+  "faqPage.restore.q": {
+    "message": "Dá se obnovit smazaný kanál?"
+  },
+  "faqPage.restore.a": {
+    "message": "Ano, pomocí /backup, pokud existuje záloha: kanál se znovu vytvoří se svými oprávněními. Jeho zprávy ale obnovit nelze."
+  },
+  "faqPage.restore.more": {
+    "message": "Zálohy podrobně"
+  },
+  "faqPage.commands": {
+    "message": "Příkazy a časté problémy"
+  },
+  "faqPage.list.q": {
+    "message": "Kde najdu seznam příkazů?"
+  },
+  "faqPage.list.a": {
+    "message": "Stránka s příkazy je řadí podle modulů, spolu s jejich volbami a potřebným oprávněním. Na Discordu napište / do kanálu."
+  },
+  "faqPage.error.q": {
+    "message": "Bot hlásí chybu nebo nikoho nesankcionuje, co mám dělat?"
+  },
+  "faqPage.error.a": {
+    "message": "Zkontrolujte, že má oprávnění Administrátor a že je jeho role v seznamu rolí dost vysoko. Anti-spam také ve výchozím nastavení ignoruje staff: často je to důvod, když testujete vlastním účtem."
+  },
+  "faqPage.error.more": {
+    "message": "Všechny časté problémy"
+  },
+  "faqPage.support.q": {
+    "message": "Jak kontaktovat podporu?"
+  },
+  "faqPage.support.a": {
+    "message": "Připojte se na náš Discord server: náš tým vám odpoví přímo."
+  },
+  "faqPage.support.more": {
+    "message": "Připojit se na server podpory"
+  },
+  "faqPage.premium": {
+    "message": "Zdarma a Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Je RaidProtect zdarma?"
+  },
+  "faqPage.free.a": {
+    "message": "Ano. Anti-raid, anti-spam, captcha, ScamLens a moderování jsou zdarma. Premium navyšuje některé limity a přidává přizpůsobení."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: časté otázky o RaidProtectu"
+  },
+  "faqPage.description": {
+    "message": "Instalace, oprávnění, raidy, captcha, příkazy, Premium: odpovědi na nejčastější otázky o RaidProtect, ochranném botovi pro Discord."
+  },
+  "faqPage.intro": {
+    "message": "Odpovědi na otázky, které o RaidProtectu dostáváme nejčastěji."
+  },
+  "commands.search": {
+    "message": "Hledat příkaz"
+  },
+  "commands.page.intro": {
+    "message": "Všechny příkazy RaidProtect ({count}). Kliknutím na příkaz zobrazíte jeho volby a potřebné oprávnění."
+  },
+  "commands.filters": {
+    "message": "Filtrovat podle modulu"
+  },
+  "commands.all": {
+    "message": "Všechny"
+  },
+  "commands.none": {
+    "message": "Žádný příkaz neodpovídá."
+  },
+  "commands.reset": {
+    "message": "Zobrazit všechny příkazy"
+  },
+  "features.raids": {
+    "message": "Proti raidům"
+  },
+  "features.raids.text": {
+    "message": "Zastavte vlny účtů a určete, kdo může dovnitř."
+  },
+  "features.spam": {
+    "message": "Proti spamu a podvodům"
+  },
+  "features.spam.text": {
+    "message": "Nežádoucí zprávy se mažou a jejich autoři dostanou sankci."
+  },
+  "features.moderation": {
+    "message": "Moderace"
+  },
+  "features.moderation.text": {
+    "message": "Udělujte sankce, dohledejte historii a řešte nahlášení od svých členů."
+  },
+  "features.security": {
+    "message": "Zabezpečení serveru"
+  },
+  "features.security.text": {
+    "message": "Najděte slabá místa, chraňte role svého týmu a po problému vraťte změny zpět."
+  },
+  "features.community": {
+    "message": "Uvítání a komunita"
+  },
+  "features.community.text": {
+    "message": "Vítejte nové členy a spravujte svůj server den za dnem."
+  },
+  "features.intro": {
+    "message": "Vše, co RaidProtect dělá pro váš Discord server, seřazené podle potřeby. Každá funkce má vlastní stránku s nastavením a častými otázkami."
+  },
+  "features.more": {
+    "message": "Více informací"
+  },
+  "features.more.commands": {
+    "message": "Vyhledejte příkaz podle názvu nebo modulu, spolu s jeho volbami a potřebným oprávněním."
+  },
+  "features.more.compare": {
+    "message": "Co už obsahuje bezplatná verze a které limity Premium navyšuje."
+  },
+  "nav.docs": {
+    "message": "Zobrazit celou dokumentaci"
+  },
+  "commands.type.user": {
+    "message": "Uživatel"
+  },
+  "commands.type.channel": {
+    "message": "Kanál"
+  },
+  "commands.type.role": {
+    "message": "Role"
+  },
+  "commands.type.duration": {
+    "message": "Doba"
+  },
+  "commands.type.number": {
+    "message": "Číslo"
+  },
+  "commands.type.boolean": {
+    "message": "Ano nebo ne"
+  },
+  "commands.type.choice": {
+    "message": "Výběr ze seznamu"
+  },
+  "commands.type.text": {
+    "message": "Text"
+  },
+  "commands.required": {
+    "message": "Povinné"
+  },
+  "commands.optional": {
+    "message": "Volitelné"
+  },
+  "commands.noOption": {
+    "message": "Tento příkaz nemá žádné volby: napište ho tak, jak je."
+  },
+  "commands.doc": {
+    "message": "Přečíst dokumentaci: {name}"
+  },
+  "commands.options": {
+    "message": "Volby"
+  },
+  "commands.permission": {
+    "message": "Potřebné oprávnění"
+  },
+  "premium.action.basic": {
+    "message": "Přidat"
+  },
+  "premium.action.founder": {
+    "message": "Předplatit"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Vše z Basic a navíc:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Vyšší limity v každém modulu"
+  },
+  "premium.offer.business.lead": {
+    "message": "Vše z Founder a navíc:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha a moderování"
+  },
+  "premium.compare.against": {
+    "message": "Porovnat Basic s"
+  },
+  "premium.compare.detail": {
+    "message": "Podrobnosti modul po modulu"
+  },
+  "premium.compare.closeAll": {
+    "message": "Sbalit vše"
+  },
+  "premium.compare.openAll": {
+    "message": "Rozbalit vše"
   }
 }

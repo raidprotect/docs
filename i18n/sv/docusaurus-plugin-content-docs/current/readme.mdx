@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ För att RaidProtect ska fungera som det ska:
 När RaidProtect har lagts till på din server kör du kommandot [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Guidad installation' }} />
-<br />
 
 :::note
 Om du är lite mer försiktig av dig (eller har bråttom) kan du bara läsa anvisningarna i [kommandot `/setup`](./setup.md#recommended), som sammanfattar de viktigaste uppgifterna om varje funktion.
@@ -51,11 +51,9 @@ Titta igenom de olika avsnitten i den här dokumentationen för att upptäcka al
 I dokumentationen visas kommandoparametrar på det här sättet: `(obligatoriska)` och `[valfria]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Tillgängliga språk' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktioner', description: 'Dokumentationen för var och en av våra funktioner.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Våra guider', description: 'Guider som hjälper dig på bästa sätt.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Användbara länkar', description: 'RaidProtects olika användbara länkar.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Tillgängliga språk' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktioner', description: 'Dokumentationen för var och en av våra funktioner.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Våra guider', description: 'Guider som hjälper dig på bästa sätt.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Användbara länkar', description: 'RaidProtects olika användbara länkar.' }} />
+</LinkCards>

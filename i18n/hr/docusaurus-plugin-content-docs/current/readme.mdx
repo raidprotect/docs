@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ Kako bi RaidProtect ispravno radio:
 Kad dodate RaidProtect na svoj poslužitelj, pokrenite naredbu [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Vođena instalacija' }} />
-<br />
 
 :::note
 Za one manje strpljive (ili one u žurbi) dovoljno je pročitati upute [naredbe `/setup`](./setup.md#recommended), koja sažima glavne informacije o svakoj značajki.
@@ -51,11 +51,9 @@ Pogledajte različite odjeljke ove dokumentacije kako biste otkrili sve značajk
 U ovoj se dokumentaciji parametri naredbi prikazuju ovako: `(obavezni)` i `[neobavezni]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupni jezici' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Značajke', description: 'Dokumentacija svake od naših značajki.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naši vodiči', description: 'Vodiči koji će vam pomoći na najbolji mogući način.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Korisne poveznice', description: 'Razne korisne poveznice RaidProtecta.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupni jezici' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Značajke', description: 'Dokumentacija svake od naših značajki.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naši vodiči', description: 'Vodiči koji će vam pomoći na najbolji mogući način.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Korisne poveznice', description: 'Razne korisne poveznice RaidProtecta.' }} />
+</LinkCards>

@@ -57,9 +57,9 @@ function extractDescription(html) {
 }
 
 /** Texte lisible du corps d'article (pour llms-full.txt). */
-function extractArticleText(html) {
-  const start = html.indexOf('<article');
-  const end = html.lastIndexOf('</article>');
+function extractArticleText(html, tag = 'article') {
+  const start = html.indexOf(`<${tag}`);
+  const end = html.lastIndexOf(`</${tag}>`);
   if (start === -1 || end === -1 || end <= start) return '';
   let body = html.slice(start, end);
   body = body
@@ -156,6 +156,22 @@ function collect(base, outDir, sub, {skipVersions = false} = {}) {
   return pages;
 }
 
+/** Pages clés hors de la doc, dans l'ordre où les lire. */
+function collectPages(base, outDir) {
+  return ['facts', 'commands', 'faq', 'premium']
+    .map((name) => path.join(outDir, `${name}.html`))
+    .filter((file) => fs.existsSync(file))
+    .map((file) => {
+      const html = fs.readFileSync(file, 'utf8');
+      return {
+        url: toUrl(base, outDir, file),
+        title: extractTitle(html),
+        description: extractDescription(html),
+        text: extractArticleText(html, 'main'),
+      };
+    });
+}
+
 module.exports = function llmsTxtPlugin(context) {
   const i18n = (context && context.i18n) || {};
   const currentLocale = i18n.currentLocale || 'fr';
@@ -184,6 +200,7 @@ module.exports = function llmsTxtPlugin(context) {
         /* home absente : on garde la tagline */
       }
 
+      const pages = collectPages(base, outDir);
       const docs = collect(base, outDir, 'docs', {skipVersions: true});
       const learn = collect(base, outDir, 'learn', {skipVersions: false});
 
@@ -194,6 +211,7 @@ module.exports = function llmsTxtPlugin(context) {
 
       // ---- llms.txt (index) ----
       const indexParts = [header];
+      if (pages.length) indexParts.push(`## RaidProtect\n\n${pages.map(line).join('\n')}\n`);
       if (docs.length)
         indexParts.push(`## ${L.docs}\n\n${docs.map(line).join('\n')}\n`);
       if (learn.length)
@@ -206,7 +224,7 @@ module.exports = function llmsTxtPlugin(context) {
 
       // ---- llms-full.txt (index + contenu) ----
       const fullParts = [header];
-      const withText = [...docs, ...learn].filter((p) => p.text);
+      const withText = [...pages, ...docs, ...learn].filter((p) => p.text);
       for (const p of withText)
         fullParts.push(
           `\n\n---\n\n# ${p.title}\n${L.source} ${p.url}\n\n${p.text}`,

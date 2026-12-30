@@ -30,5 +30,9 @@
   "sidebar.sidebar.link.suggest": {
     "message": "Suggerisci una funzionalità",
     "description": "The label for link 'suggest' in sidebar 'sidebar', linking to 'https://suggestions.raidprotect.bot'"
+  },
+  "sidebar.sidebar.link.commands": {
+    "message": "Elenco dei comandi",
+    "description": "The label for link 'commands' in sidebar 'sidebar', linking to '/commands'"
   }
 }

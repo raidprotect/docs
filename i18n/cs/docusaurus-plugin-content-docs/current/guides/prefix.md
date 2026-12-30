@@ -28,7 +28,7 @@ Nepoužívejte prefix, který už používá jiný bot na vašem serveru: jejich
 
 ## <BotIcon name="SupportsCommand" />Příkazy dostupné s prefixem {#activated}
 
-Tabulka používá prefix `?`: nahraďte ho svým. [Pravidla zápisu](../commands.mdx#prefix) (pořadí možností, doba, důvod) najdete v seznamu příkazů.
+Tabulka používá prefix `?`: nahraďte ho svým. [Pravidla zápisu](/commands#prefix) (pořadí možností, doba, důvod) najdete v seznamu příkazů.
 
 | Příkaz | Další názvy |
 |---|---|

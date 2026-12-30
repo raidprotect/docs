@@ -36,6 +36,29 @@ html[data-theme='dark'] {
   unicode-range: U+0-3BB, U+3BD-10FFFF;
 }
 
+/* Arial aux dimensions de nos polices, le temps qu'elles arrivent : la page ne bouge pas.
+ * Limité à leurs caractères, pour ne pas agrandir les autres alphabets. */
+@font-face {
+  font-family: 'Objectivity Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 114%;
+  ascent-override: 64.4%;
+  descent-override: 20.2%;
+  line-gap-override: 5.1%;
+  unicode-range: U+0, U+D, U+20-7E, U+A1-A5, U+A7-A9, U+AB-AC, U+AE-B1, U+B4, U+B6-B8, U+BB, U+BF-CF, U+D1-DD, U+DF-EF, U+F1-FD, U+FF-123, U+128-12B, U+12E-133, U+136-137, U+139-13E, U+141-148, U+14C-165, U+168-17E, U+1FA-1FF, U+218-219, U+2C6-2C7, U+2D8-2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20A4, U+20AC, U+2122, U+2212, U+2248, U+2260, U+2264-2265, U+F6C3;
+}
+
+@font-face {
+  font-family: 'Nohemi Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 900;
+  size-adjust: 100.9%;
+  ascent-override: 73.4%;
+  descent-override: 18.8%;
+  line-gap-override: 7.4%;
+  unicode-range: U+20-7E, U+A1-AC, U+AE-B4, U+B6-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2C6-2C7, U+2D8-2DD, U+1E80-1E85, U+1EF2-1EF3, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+2074, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
 :root {
   --ifm-color-primary: #D35F5F;
   --ifm-color-primary-dark: #ce5c5c;
@@ -56,8 +79,8 @@ html[data-theme='dark'] {
   --ifm-footer-title-color: white;
   --ifm-menu-color: var(--ifm-color-content);
   --ifm-navbar-height: 53px;
-  --ifm-font-family-base: 'Objectivity', 'Arial', sans-serif;
-  --ifm-heading-font-family: 'Nohemi VF', 'Arial', sans-serif;
+  --ifm-font-family-base: 'Objectivity', 'Objectivity Fallback', 'Arial', sans-serif;
+  --ifm-heading-font-family: 'Nohemi VF', 'Nohemi Fallback', 'Arial', sans-serif;
 }
 
 body {
@@ -225,7 +248,7 @@ body.premium-page::before {
 .footer {
   z-index: 2;
   border-top: 1px solid #252332;
-  padding: 100px 0 30px 0;
+  padding: 72px 0 30px 0;
   position: relative;
   overflow: hidden;
 }
@@ -250,6 +273,13 @@ body.premium-page::before {
   padding-inline: var(--ifm-spacing-horizontal);
 }
 
+/* « RaidProtect en bref », à droite des liens légaux. */
+@media (min-width: 997px) {
+  .footer__legal li:last-child {
+    margin-left: auto;
+  }
+}
+
 .footer__legal .footer__link-item {
   color: #a9abb3;
   font-size: 15px;
@@ -259,8 +289,10 @@ body.premium-page::before {
   color: #fff;
 }
 
-.footer__description {
-  padding-right: 70px;
+/* Le texte et la barre de recherche ont la même largeur. */
+.footer__description,
+.footer__search {
+  max-width: 440px;
 }
 
 .footer__description p {
@@ -306,8 +338,12 @@ body.premium-page::before {
 }
 
 .footer__search {
-  margin-top: 20px;
-  --lsearch-bar-width: 16rem;
+  margin-top: 24px;
+  --lsearch-bar-width: 100%;
+}
+
+.footer__search > * {
+  width: 100%;
 }
 
 /* Réglages de la recherche, posés sur body : la fenêtre ⌘K et les barres en
@@ -325,7 +361,10 @@ body {
    transform: translateY(-3px);
 }
 
+/* La marge négative agrandit la zone à toucher sans écarter les icônes. */
 .social-link {
+  margin: -7px;
+  padding: 7px;
   transition: transform .3s ease-in-out;
   display: flex;
 }
@@ -338,18 +377,32 @@ body {
 .footer__col {
   grid-column-gap: 8px;
   grid-row-gap: 8px;
+  margin-bottom: 0;
   padding: 0;
 }
 
+/* Sur téléphone, les colonnes de liens vont par deux. */
+@media screen and (max-width: 766px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column-gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .footer__details {
+    grid-column: 1 / -1;
+  }
+}
+
 .footer__title {
-  font-size: 24px;
+  font-size: 19px;
   font-family: var(--ifm-heading-font-family);
   font-weight: 700;
   line-height: 1.2em;
 }
 
 .footer__item {
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .footer__item:last-child {
@@ -357,7 +410,8 @@ body {
 }
 
 .footer__link-item {
-  font-size: 18px;
+  color: #cfcdda;
+  font-size: 16px;
   line-height: 1.4em;
   font-weight: 400;
   transition: color .3s ease-in-out;
@@ -488,10 +542,10 @@ body:not(.editor-page) [class*="expandButton"] {
 
   .footer__grid {
     grid-template-rows: auto;
-    grid-template-columns: 1.75fr 1fr 1fr;
-    margin-bottom: 90px;
+    grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+    margin-bottom: 64px;
     grid-row-gap: 16px;
-    grid-column-gap: 16px;
+    grid-column-gap: 40px;
   }
 
   .footer__details {
@@ -973,4 +1027,16 @@ a[rel='tag'] span {
 .theme-doc-markdown {
   --ifm-h2-vertical-rhythm-top: 2.9;
   --ifm-h3-vertical-rhythm-top: 2.1;
+}
+
+/* Réseaux des auteurs du blog : même taille à l'œil, plus faciles à toucher. */
+[class*='authorSocialLink_'] {
+  position: relative;
+  margin-right: 0.6rem;
+}
+
+[class*='authorSocialLink_']::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
 }

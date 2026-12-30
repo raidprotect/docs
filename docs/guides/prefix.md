@@ -28,7 +28,7 @@ Pour couper les commandes par messages, choisissez “**Désactivé**” dans la
 
 ## <BotIcon name="SupportsCommand" />Commandes disponibles avec un préfixe {#activated}
 
-Le tableau utilise le préfixe `?` : remplacez-le par le vôtre. Les [règles d'écriture](../commands.mdx#prefix) (ordre des options, durée, raison) sont dans la liste des commandes.
+Le tableau utilise le préfixe `?` : remplacez-le par le vôtre. Les [règles d'écriture](/commands#prefix) (ordre des options, durée, raison) sont dans la liste des commandes.
 
 | Commande | Autres noms |
 |---|---|

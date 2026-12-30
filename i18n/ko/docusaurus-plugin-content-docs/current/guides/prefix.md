@@ -28,7 +28,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## <BotIcon name="SupportsCommand" />접두사로 쓸 수 있는 명령어 {#activated}
 
-표는 `?` 접두사를 기준으로 해요. 직접 정한 접두사로 바꿔서 쓰세요. [입력 규칙](../commands.mdx#prefix)(옵션 순서, 기간, 사유)은 명령어 목록에 있어요.
+표는 `?` 접두사를 기준으로 해요. 직접 정한 접두사로 바꿔서 쓰세요. [입력 규칙](/commands#prefix)(옵션 순서, 기간, 사유)은 명령어 목록에 있어요.
 
 | 명령어 | 다른 이름 |
 |---|---|

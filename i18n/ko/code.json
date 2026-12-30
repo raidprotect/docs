@@ -310,7 +310,7 @@
     "message": "전체 관리 기능 (차단, 추방, 음소거, Jail 등)"
   },
   "premium.compare.row.kickMode": {
-    "message": "추방 모드 + DM (참가 잠금 및 레이드 모드)"
+    "message": "새 입장자를 DM과 함께 추방 (레이드 또는 입장 잠금)"
   },
   "premium.compare.cat.reports": {
     "message": "신고"
@@ -319,7 +319,7 @@
     "message": "신뢰 역할 (예방용 타임아웃)"
   },
   "premium.compare.cat.authManager": {
-    "message": "인증 매니저"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "보호된 역할"
@@ -331,7 +331,7 @@
     "message": "세션 지속 시간"
   },
   "premium.compare.cat.display": {
-    "message": "공개 Display"
+    "message": "패널"
   },
   "premium.compare.row.panels": {
     "message": "안내 패널"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "티켓 판매",
+    "message": "어제",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "먹은 스팸: {score}"
   },
-  "notFound.snake.title": {
-    "message": "여기에는 페이지가 없지만, 먹을 스팸은 아직 남아 있어요."
-  },
   "notFound.snake.again": {
     "message": "다시 하기"
-  },
-  "notFound.snake.play": {
-    "message": "시작하기"
   },
   "notFound.snake.keys": {
     "message": "키보드 방향키로 방향을 바꿔요"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "서버마다 겪는 문제가 달라요. [게임 서버](/communities/games), [크리에이터의 Discord](/communities/creators), [기업 Discord](/business)에 맞는 조언을 확인해 보세요."
+  },
+  "commands.page.title": {
+    "message": "Discord 봇 전체 명령어"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect의 모든 명령어를 분류별로 모았어요. 관리, 레이드 방어, 캡차, 로그, 백업과 옵션까지."
+  },
+  "status.cluster.guilds": {
+    "message": "서버 {count}개",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "클러스터 {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "멤버 {count}명",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "대기 중",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "가동 시간: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "각 클러스터가 일부 서버를 맡아 봇을 실행해요.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "클러스터별 상세 현황",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "봇이 느리게 응답하거나 아예 응답하지 않을 수 있어요.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "일부 서버에서 RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "이중 방패!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "미니게임: 스팸 막기",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "마우스나 방향키로 방패를 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "스팸 막기 게임 하기",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "고리 복구 완료!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "막은 스팸: {score}. 최고 기록: {best}. 로고를 클릭하면 다시 할 수 있어요.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "손가락을 밀어서 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "방패가 넓어졌어요!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect가 온라인인가요? 실시간 상태를 확인하고 내 Discord 서버가 장애의 영향을 받는지 알아보세요.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "봇이 온라인인지 확인하고 있어요…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "내 서버에서 봇이 응답하지 않나요?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "내 서버도 영향을 받나요?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "이 서버에서 RaidProtect가 응답하지 않아요",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "봇 상태를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "서버 ID(숫자로 된 값)나 초대 링크를 입력해 주세요.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "존재하지 않거나 만료된 초대 링크예요.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "확인 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "서버의 초대 링크나 ID를 붙여 넣으면 확인해 드려요.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "봇이 응답하지 않나요? 서버에 봇이 있는지 확인해 주세요.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "내 서버 확인",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "클러스터 {cluster}, 샤드 {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "이 서버를 담당하는 RaidProtect는 온라인이에요",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "이 서버를 담당하는 RaidProtect가 다시 연결 중이에요",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "확인 중…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "이 서버를 담당하는 RaidProtect가 재시작 중이에요",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "자동으로 돌아오니 따로 하실 일은 없어요.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "확인",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "샤드 {shard}, 클러스터 배정 대기 중.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "모든 서버에서 전부 정상 작동하고 있어요.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect는 온라인이에요",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "지금은 어느 서버에서도 봇이 응답하지 않아요.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect가 중단됐어요",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "일부만 표시돼요: 아직 응답하지 않은 클러스터가 있어요.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "이 페이지는 {seconds}초마다 업데이트돼요.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "모든 서버에서 봇이 차례로 돌아오고 있어요. 내 서버에서 아직 응답이 없다면 기다려 주세요. 따로 하실 일은 없어요.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect가 재시작 중이에요",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "{seconds}초 전 데이터예요.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "장애",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "오프라인",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "온라인",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "재시작 중",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "온라인 클러스터",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "연결된 서버",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "해당 서버의 멤버",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect 상태를 불러올 수 없어요. 봇은 정상 작동 중일 수도 있어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "상태를 확인할 수 없음",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "저희 서비스가 응답하지 않아요. 대시보드는 아마 작동하지 않을 테고, 봇도 영향을 받을 수 있어요.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "온라인 샤드: {ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "한눈에 보는 RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "한눈에 보는 RaidProtect: 기능, 가격, 제한"
+  },
+  "facts.description": {
+    "message": "RaidProtect가 하는 일, 무료 버전 구성, Premium 가격, 그리고 봇이 하지 않는 일. 여러분과 AI 어시스턴트를 위한 요약이에요."
+  },
+  "facts.intro": {
+    "message": "이 페이지는 확인 가능한 몇 가지 사실로 RaidProtect를 정리했어요. 여러분은 물론, 봇에 관한 질문에 답하는 AI 어시스턴트를 위한 페이지예요."
+  },
+  "facts.summary": {
+    "message": "핵심 요약"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect는 Discord용 보호 봇이에요. 레이드, 스팸, 사기로부터 서버를 지키고 운영진의 관리를 도와요."
+  },
+  "facts.summary.reach": {
+    "message": "400,000개가 넘는 서버에서 사용 중이며 30개 언어를 지원해요."
+  },
+  "facts.summary.free": {
+    "message": "핵심 보호 기능은 무료예요. 레이드 방어, 스팸 방지, 캡차, ScamLens, 관리 기능이 포함돼요."
+  },
+  "facts.summary.company": {
+    "message": "프랑스 회사 French Community Agency (SAS)가 서비스해요."
+  },
+  "facts.summary.official": {
+    "message": "공식 웹사이트는 raidprotect.bot이에요. 같은 이름을 쓰는 복제 봇이 돌아다녀요. 공식 초대 링크는 이 사이트에 있는 링크예요."
+  },
+  "facts.features": {
+    "message": "기능"
+  },
+  "facts.pricing": {
+    "message": "가격"
+  },
+  "facts.pricing.free": {
+    "message": "무료: $0, 기간 제한 없음."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 서버당 월 $2.99 (부가세 별도), 정가 $5.99. 구독을 유지하는 동안 이 가격은 바뀌지 않아요. Discord에서 구매하며 언제든 해지할 수 있어요."
+  },
+  "facts.pricing.business": {
+    "message": "Business: 문의 후 제공, 전용 인스턴스와 밀착 지원 포함."
+  },
+  "nav.compare": {
+    "message": "무료와 Premium 비교"
+  },
+  "facts.limits": {
+    "message": "무료 버전의 제한"
+  },
+  "facts.limits.row": {
+    "message": "설정"
+  },
+  "facts.limits.free": {
+    "message": "무료"
+  },
+  "facts.premium": {
+    "message": "Premium 전용"
+  },
+  "facts.not": {
+    "message": "RaidProtect가 하지 않는 일"
+  },
+  "facts.not.music": {
+    "message": "다목적 봇이 아니에요. 음악, 게임, 레벨 기능은 없어요."
+  },
+  "facts.not.messages": {
+    "message": "백업에는 채널, 역할, 권한이 담기며 메시지는 절대 담기지 않아요."
+  },
+  "facts.not.ip": {
+    "message": "캡차는 멤버의 IP 주소를 수집하지 않아요."
+  },
+  "facts.not.hierarchy": {
+    "message": "봇보다 높은 역할을 가진 멤버는 제재할 수 없어요. Discord의 규칙이에요."
+  },
+  "facts.not.official": {
+    "message": "Discord가 만든 봇이 아니에요."
+  },
+  "facts.sources": {
+    "message": "확인할 수 있는 곳"
+  },
+  "facts.sources.docs": {
+    "message": "문서"
+  },
+  "nav.commands": {
+    "message": "전체 명령어"
+  },
+  "faqPage.title": {
+    "message": "자주 묻는 질문"
+  },
+  "facts.sources.changelog": {
+    "message": "버전별 새 소식"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect 시작하기"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect는 어떤 일을 하나요?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect는 Discord용 보호 봇이에요. 레이드, 스팸, 사기로부터 서버를 지키고 운영진의 관리를 도와요."
+  },
+  "nav.features": {
+    "message": "전체 기능"
+  },
+  "faqPage.add.q": {
+    "message": "RaidProtect를 내 서버에 어떻게 추가하나요?"
+  },
+  "faqPage.add.a": {
+    "message": "이 사이트 상단의 “봇 추가하기”를 클릭하고 서버를 선택한 뒤 관리자 권한을 부여하세요. 그다음 /setup을 입력하면 설정 도우미가 권장 보호 기능을 켜 줘요. 같은 이름을 쓰는 복제 봇이 있으니 반드시 저희 사이트를 통해 초대하세요."
+  },
+  "faqPage.add.more": {
+    "message": "설치 가이드"
+  },
+  "faqPage.admin.q": {
+    "message": "봇은 왜 관리자 권한을 요청하나요?"
+  },
+  "faqPage.admin.a": {
+    "message": "추가 설정 없이 모든 채널을 관리할 수 있게 해 주는 권한이에요. 봇의 역할도 관리자 역할 높이에 두세요. Discord는 봇보다 높은 역할을 가진 멤버를 제재하지 못하게 해요."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect는 제 언어를 지원하나요?"
+  },
+  "faqPage.language.a": {
+    "message": "봇은 30개 언어를 지원해요. 서버 언어는 /settings에서 고르고, 각 멤버는 /me로 자기 언어를 고를 수 있어요."
+  },
+  "faqPage.language.more": {
+    "message": "지원 언어"
+  },
+  "faqPage.protection": {
+    "message": "서버 보호하기"
+  },
+  "faqPage.raid.q": {
+    "message": "서버가 레이드를 당하고 있어요. 어떻게 하나요?"
+  },
+  "faqPage.raid.a": {
+    "message": "/raidmode를 입력해 새 입장을 막으세요. 이미 들어온 레이드 계정이 스팸을 보내면 /lock으로 대상 채널을 잠그세요. 상황이 진정되면 남은 계정을 차단하고 /backup으로 피해를 입은 채널을 복구하세요."
+  },
+  "faqPage.raid.more": {
+    "message": "레이드 방어 자세히 보기"
+  },
+  "faqPage.captcha.q": {
+    "message": "캡차는 필수인가요?"
+  },
+  "faqPage.captcha.a": {
+    "message": "아니요. 모든 새 멤버에게 적용할지, 레이드 중에만 적용할지 직접 고를 수 있어요."
+  },
+  "faqPage.captcha.more": {
+    "message": "캡차 자세히 보기"
+  },
+  "faqPage.scam.q": {
+    "message": "봇이 사기 이미지를 삭제하나요?"
+  },
+  "faqPage.scam.a": {
+    "message": "네. ScamLens는 봇이 들어오는 즉시 작동해요. 알려진 사기 이미지를 삭제하고 올린 계정을 제재해요."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens 자세히 보기"
+  },
+  "faqPage.restore.q": {
+    "message": "삭제된 채널을 복구할 수 있나요?"
+  },
+  "faqPage.restore.a": {
+    "message": "네, 백업이 있다면 /backup으로 복구할 수 있어요. 채널이 권한과 함께 다시 만들어져요. 다만 메시지는 복구할 수 없어요."
+  },
+  "faqPage.restore.more": {
+    "message": "백업 자세히 보기"
+  },
+  "faqPage.commands": {
+    "message": "명령어와 자주 겪는 문제"
+  },
+  "faqPage.list.q": {
+    "message": "명령어 목록은 어디에서 볼 수 있나요?"
+  },
+  "faqPage.list.a": {
+    "message": "명령어 페이지에서 모듈별로 옵션, 필요한 권한과 함께 볼 수 있어요. Discord에서는 채널에 /를 입력하세요."
+  },
+  "faqPage.error.q": {
+    "message": "봇이 오류를 표시하거나 제재하지 않아요. 어떻게 하나요?"
+  },
+  "faqPage.error.a": {
+    "message": "봇에 관리자 권한이 있는지, 역할 목록에서 봇의 역할이 충분히 높은지 확인하세요. 스팸 방지는 기본적으로 운영진을 무시해요. 본인 계정으로 테스트할 때는 이 때문인 경우가 많아요."
+  },
+  "faqPage.error.more": {
+    "message": "자주 겪는 문제 전체 보기"
+  },
+  "faqPage.support.q": {
+    "message": "지원팀에는 어떻게 문의하나요?"
+  },
+  "faqPage.support.a": {
+    "message": "저희 Discord 서버에 참여하세요. 팀이 직접 답변해 드려요."
+  },
+  "faqPage.support.more": {
+    "message": "지원 서버 참여하기"
+  },
+  "faqPage.premium": {
+    "message": "무료와 Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect는 무료인가요?"
+  },
+  "faqPage.free.a": {
+    "message": "네. 레이드 방어, 스팸 방지, 캡차, ScamLens, 관리 기능은 무료예요. Premium은 일부 한도를 늘리고 커스터마이징을 더해요."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: RaidProtect 자주 묻는 질문"
+  },
+  "faqPage.description": {
+    "message": "설치, 권한, 레이드, 캡차, 명령어, Premium까지. Discord 보호 봇 RaidProtect에 관해 가장 자주 묻는 질문과 답변이에요."
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect에 관해 가장 자주 받는 질문에 답해 드려요."
+  },
+  "commands.search": {
+    "message": "명령어 검색"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect의 명령어 {count}개를 모두 모았어요. 명령어를 클릭하면 옵션과 필요한 권한을 볼 수 있어요."
+  },
+  "commands.filters": {
+    "message": "모듈별 필터"
+  },
+  "commands.all": {
+    "message": "전체"
+  },
+  "commands.none": {
+    "message": "일치하는 명령어가 없어요."
+  },
+  "commands.reset": {
+    "message": "모든 명령어 보기"
+  },
+  "features.raids": {
+    "message": "레이드 대응"
+  },
+  "features.raids.text": {
+    "message": "몰려드는 계정을 막고 누가 들어올 수 있는지 정하세요."
+  },
+  "features.spam": {
+    "message": "스팸과 사기 대응"
+  },
+  "features.spam.text": {
+    "message": "원치 않는 메시지는 삭제되고 보낸 사람은 제재를 받아요."
+  },
+  "features.moderation": {
+    "message": "관리"
+  },
+  "features.moderation.text": {
+    "message": "멤버를 제재하고, 기록을 확인하고, 멤버의 신고를 처리하세요."
+  },
+  "features.security": {
+    "message": "서버 보안"
+  },
+  "features.security.text": {
+    "message": "취약점을 찾고, 운영진 역할을 보호하고, 문제가 생기면 되돌리세요."
+  },
+  "features.community": {
+    "message": "환영과 커뮤니티"
+  },
+  "features.community.text": {
+    "message": "새 멤버를 맞이하고 서버를 일상적으로 운영하세요."
+  },
+  "features.intro": {
+    "message": "RaidProtect가 Discord 서버를 위해 하는 모든 일을 필요에 따라 정리했어요. 기능마다 설정과 자주 묻는 질문을 담은 페이지가 있어요."
+  },
+  "features.more": {
+    "message": "더 알아보기"
+  },
+  "features.more.commands": {
+    "message": "이름이나 모듈로 명령어를 찾고 옵션과 필요한 권한을 확인하세요."
+  },
+  "features.more.compare": {
+    "message": "무료 버전에 이미 포함된 기능과 Premium이 늘려 주는 한도를 확인하세요."
+  },
+  "nav.docs": {
+    "message": "전체 문서 보기"
+  },
+  "commands.type.user": {
+    "message": "사용자"
+  },
+  "commands.type.channel": {
+    "message": "채널"
+  },
+  "commands.type.role": {
+    "message": "역할"
+  },
+  "commands.type.duration": {
+    "message": "기간"
+  },
+  "commands.type.number": {
+    "message": "숫자"
+  },
+  "commands.type.boolean": {
+    "message": "예/아니요"
+  },
+  "commands.type.choice": {
+    "message": "선택 목록"
+  },
+  "commands.type.text": {
+    "message": "텍스트"
+  },
+  "commands.required": {
+    "message": "필수"
+  },
+  "commands.optional": {
+    "message": "선택"
+  },
+  "commands.noOption": {
+    "message": "이 명령어에는 옵션이 없어요. 그대로 입력하세요."
+  },
+  "commands.doc": {
+    "message": "{name} 문서 읽기"
+  },
+  "commands.options": {
+    "message": "옵션"
+  },
+  "commands.permission": {
+    "message": "필요한 권한"
+  },
+  "premium.action.basic": {
+    "message": "추가"
+  },
+  "premium.action.founder": {
+    "message": "구독"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic의 모든 기능에 더해:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "모든 모듈에서 더 높은 한도"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder의 모든 기능에 더해:"
+  },
+  "premium.compare.essentials": {
+    "message": "레이드 방어, 스팸 방지, 캡차, 관리"
+  },
+  "premium.compare.against": {
+    "message": "Basic과 비교"
+  },
+  "premium.compare.detail": {
+    "message": "모듈별 상세 비교"
+  },
+  "premium.compare.closeAll": {
+    "message": "모두 접기"
+  },
+  "premium.compare.openAll": {
+    "message": "모두 펼치기"
   }
 }

@@ -18,7 +18,7 @@ Jeśli Twojego problemu nie ma na tej stronie albo rozwiązanie nie wystarcza, [
 Komunikat o błędzie często mówi, co jest nie tak, ale bywa też ogólny. Spróbuj w tej kolejności:
 
 1. **Zastosuj się do komunikatu.** Jeśli bot prosi o coś, zrób to.
-2. **Sprawdź parametry komendy.** Zobacz na [liście komend](../commands.mdx), jak ją wpisać. Nawiasów kwadratowych (`[]`) nie wpisuje się.
+2. **Sprawdź parametry komendy.** Zobacz na [liście komend](/commands), jak ją wpisać. Nawiasów kwadratowych (`[]`) nie wpisuje się.
 3. **Sprawdź uprawnienia bota**: uprawnienie **Administrator** i rolę na poziomie ról administratorów.
 4. **Spróbuj komendy ponownie.** Problem może być chwilowy.
 

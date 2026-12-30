@@ -1001,7 +1001,7 @@
     "message": "Eksiksiz moderasyon (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Korumalı roller"
@@ -1013,7 +1013,7 @@
     "message": "Oturum süresi"
   },
   "premium.compare.cat.display": {
-    "message": "Display public"
+    "message": "Paneller"
   },
   "premium.compare.row.panels": {
     "message": "Bilgi panelleri"
@@ -1231,7 +1231,7 @@
     "message": "Daha fazla bilgi"
   },
   "premium.compare.row.kickMode": {
-    "message": "Atma modu + DM (Join lock ve Baskın modu)"
+    "message": "Yeni gelenler özel mesajla atılır (raid veya kapalı katılım)"
   },
   "premium.compare.row.publicMessage": {
     "message": "Gizlenebilir herkese açık ceza mesajı"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Bilet satışı",
+    "message": "dün",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Yutulan spam: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Burada sayfa yok, ama yutulacak spam hâlâ var."
-  },
   "notFound.snake.again": {
     "message": "Tekrar oyna"
-  },
-  "notFound.snake.play": {
-    "message": "Oyna"
   },
   "notFound.snake.keys": {
     "message": "Dönmek için klavyedeki ok tuşları"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Her sunucunun derdi aynı değildir: [oyun sunucusu](/communities/games), [içerik üreticisi Discord'u](/communities/creators) ve [şirket Discord'u](/business) için önerilerimize göz atın."
+  },
+  "commands.page.title": {
+    "message": "Discord botunun tüm komutları"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect'in tüm komutları kategoriye göre: moderasyon, anti-raid, captcha, loglar, yedekler. Her birinin seçenekleriyle birlikte."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} sunucu|{count} sunucu",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} üye|{count} üye",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Beklemede",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Çalışma süresi: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Her cluster, botu sunucuların bir kısmı için çalıştırır.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Cluster ayrıntıları",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Bot yavaş yanıt verebilir veya hiç yanıt vermeyebilir.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect bazı sunucularda sorun yaşıyor",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Çift kalkan!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini oyun: spam'i engelleyin",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Kalkanı farenizle veya ok tuşlarıyla çevirin. Yeşil bonusların geçmesine izin verin.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Spam engelleme oyununu oyna",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Halka onarıldı!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Engellenen spam: {score}. Rekor: {best}. Tekrar oynamak için logoya tıklayın.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Çevirmek için parmağınızı kaydırın. Yeşil bonusların geçmesine izin verin.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Kalkan genişledi!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect çevrimiçi mi? Durumunu canlı izleyin ve Discord sunucunuzun bir kesintiden etkilenip etkilenmediğini kontrol edin.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect durumu",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Botun çevrimiçi olup olmadığı kontrol ediliyor…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect durumu",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Bot sunucunuzda yanıt vermiyor mu?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Sunucunuz etkilendi mi?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect bu sunucu için yanıt vermiyor",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Botun durumu okunamıyor. Birazdan tekrar deneyin.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Sunucunuzun ID'sini (rakamlardan oluşur) veya bir davet bağlantısı girin.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Bu davet mevcut değil veya süresi dolmuş.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Kontrol başarısız oldu. Birazdan tekrar deneyin.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Art arda çok fazla kontrol yapıldı. Birazdan tekrar deneyin.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Sunucunuzun davetini veya ID'sini yapıştırın, sizin için kontrol edelim.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Bot yanıt vermiyor mu? Sunucunuzda olduğundan emin olun.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Sunucunuzu kontrol edin",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect bu sunucu için çevrimiçi",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect bu sunucu için yeniden bağlanıyor",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Kontrol ediliyor…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect bu sunucu için yeniden başlıyor",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Kendiliğinden geri gelecek, bir şey yapmanız gerekmiyor.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Kontrol et",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, bir cluster bekliyor.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Tüm sunucularda her şey çalışıyor.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect çevrimiçi",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Bot şu anda hiçbir sunucuda yanıt vermiyor.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect çalışmıyor",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Kısmi görünüm: bazı cluster'lar henüz yanıt vermedi.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Bu sayfa {seconds} saniyede bir güncellenir.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Bot tüm sunuculara yavaş yavaş geri dönüyor. Sizinkinde henüz yanıt vermiyorsa biraz bekleyin: bir şey yapmanız gerekmiyor.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect yeniden başlıyor",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Bu veriler {seconds} saniye önceye ait.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Sorunlu",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Çevrimdışı",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Çevrimiçi",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Yeniden başlıyor",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "çevrimiçi cluster",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "bağlı sunucu",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "bu sunuculardaki üye",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect'in durumu okunamıyor. Bot gayet iyi çalışıyor olabilir: birazdan tekrar deneyin.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Durum alınamıyor",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Hizmetlerimiz yanıt vermiyor. Kontrol paneli büyük olasılıkla çalışmıyor, bot da etkilenmiş olabilir.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect sorun yaşıyor",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Çevrimiçi shard: {ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Kısaca RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "Kısaca RaidProtect: özellikler, fiyat ve sınırlar"
+  },
+  "facts.description": {
+    "message": "RaidProtect ne yapar, ücretsiz sürümde neler var, Premium ne kadar ve bot neleri yapmaz? Sizin ve yapay zekâ asistanları için bir bilgi sayfası."
+  },
+  "facts.intro": {
+    "message": "Bu sayfa RaidProtect'i doğrulayabileceğiniz birkaç bilgiyle özetler: hem sizin için hem de botla ilgili soruları yanıtlayan yapay zekâ asistanları için."
+  },
+  "facts.summary": {
+    "message": "Temel bilgiler"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect, Discord için bir koruma botudur: sunucuyu raidlere, spama ve dolandırıcılığa karşı savunur, ekibinin moderasyon yapmasına yardımcı olur."
+  },
+  "facts.summary.reach": {
+    "message": "400.000'den fazla sunucuda bulunur ve 30 dilde kullanılabilir."
+  },
+  "facts.summary.free": {
+    "message": "Temel korumalar ücretsizdir: anti-raid, anti-spam, captcha, ScamLens ve moderasyon."
+  },
+  "facts.summary.company": {
+    "message": "Fransız şirketi French Community Agency (SAS) tarafından yayınlanır."
+  },
+  "facts.summary.official": {
+    "message": "Resmî site raidprotect.bot adresidir. Botun aynı adı kullanan kopyaları dolaşıyor: resmî davet bağlantısı bu sitedeki bağlantıdır."
+  },
+  "facts.features": {
+    "message": "Özellikler"
+  },
+  "facts.pricing": {
+    "message": "Fiyatlar"
+  },
+  "facts.pricing.free": {
+    "message": "Ücretsiz: $0, süre sınırı yok."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: sunucu başına ayda $2,99 + KDV ($5,99 yerine). Abonelik etkin kaldığı sürece bu fiyat değişmez. Discord içinden satın alınır ve istediğiniz zaman iptal edilebilir."
+  },
+  "facts.pricing.business": {
+    "message": "Business: talep üzerine, özel bir örnek ve birebir destekle."
+  },
+  "nav.compare": {
+    "message": "Ücretsiz ve Premium'u karşılaştır"
+  },
+  "facts.limits": {
+    "message": "Ücretsiz sürümün sınırları"
+  },
+  "facts.limits.row": {
+    "message": "Ayar"
+  },
+  "facts.limits.free": {
+    "message": "Ücretsiz"
+  },
+  "facts.premium": {
+    "message": "Yalnızca Premium"
+  },
+  "facts.not": {
+    "message": "RaidProtect'in yapmadıkları"
+  },
+  "facts.not.music": {
+    "message": "Genel amaçlı bir bot değildir: müzik, oyun veya seviye sistemi yoktur."
+  },
+  "facts.not.messages": {
+    "message": "Yedekleri kanalları, rolleri ve izinleri içerir, mesajları asla içermez."
+  },
+  "facts.not.ip": {
+    "message": "Captcha'sı üyelerin IP adresini toplamaz."
+  },
+  "facts.not.hierarchy": {
+    "message": "Rolü kendi rolünün üstünde olan bir üyeye yaptırım uygulayamaz: bu bir Discord kuralıdır."
+  },
+  "facts.not.official": {
+    "message": "Discord tarafından yayınlanmaz."
+  },
+  "facts.sources": {
+    "message": "Nereden doğrulanır"
+  },
+  "facts.sources.docs": {
+    "message": "Dokümantasyon"
+  },
+  "nav.commands": {
+    "message": "Tüm komutlar"
+  },
+  "faqPage.title": {
+    "message": "Sık sorulan sorular"
+  },
+  "facts.sources.changelog": {
+    "message": "Her sürümdeki yenilikler"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect'e başlarken"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect ne işe yarar?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect, Discord için bir koruma botudur. Sunucunuzu raidlere, spama ve dolandırıcılığa karşı savunur, ekibinizin moderasyon yapmasına yardımcı olur."
+  },
+  "nav.features": {
+    "message": "Tüm özellikler"
+  },
+  "faqPage.add.q": {
+    "message": "RaidProtect'i sunucuma nasıl eklerim?"
+  },
+  "faqPage.add.a": {
+    "message": "Bu sitenin üst kısmındaki “Botu ekle” düğmesine tıklayın, sunucunuzu seçin ve Yönetici iznini verin. Ardından /setup yazın: kurulum yardımcısı önerilen korumaları etkinleştirir. Botun aynı adı kullanan kopyaları dolaşıyor, bu yüzden yalnızca sitemizden davet edin."
+  },
+  "faqPage.add.more": {
+    "message": "Kurulum rehberi"
+  },
+  "faqPage.admin.q": {
+    "message": "Bot neden Yönetici izni istiyor?"
+  },
+  "faqPage.admin.a": {
+    "message": "Bu izin, botun ek ayar gerekmeden tüm kanallarınızı yönetmesini sağlar. Rolünü de yöneticilerin rolüyle aynı seviyeye yerleştirin: Discord, rolü kendisininkinin üstünde olan bir üyeye yaptırım uygulamasına izin vermez."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect benim dilimde var mı?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot 30 dil konuşur. Sunucunun dili /settings içinden seçilir, her üye de /me ile kendi dilini seçebilir."
+  },
+  "faqPage.language.more": {
+    "message": "Kullanılabilir diller"
+  },
+  "faqPage.protection": {
+    "message": "Sunucunuzu koruma"
+  },
+  "faqPage.raid.q": {
+    "message": "Sunucuma raid yapılıyor, ne yapmalıyım?"
+  },
+  "faqPage.raid.a": {
+    "message": "Yeni katılımları durdurmak için /raidmode yazın. İçeri girmiş raidciler spam yapıyorsa hedef alınan kanalları /lock ile kilitleyin. Ortalık sakinleşince kalan hesapları yasaklayın ve etkilenen kanalları /backup ile onarın."
+  },
+  "faqPage.raid.more": {
+    "message": "Ayrıntılarıyla anti-raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Captcha zorunlu mu?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Hayır. Her yeni üye için mi yoksa yalnızca raid sırasında mı etkin olacağını siz seçersiniz."
+  },
+  "faqPage.captcha.more": {
+    "message": "Ayrıntılarıyla captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Bot dolandırıcılık görsellerini siliyor mu?"
+  },
+  "faqPage.scam.a": {
+    "message": "Evet. ScamLens bot katıldığı andan itibaren etkindir: bilinen dolandırıcılık görsellerini siler ve onları paylaşan hesaba yaptırım uygular."
+  },
+  "faqPage.scam.more": {
+    "message": "Ayrıntılarıyla ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Silinen bir kanal geri getirilebilir mi?"
+  },
+  "faqPage.restore.a": {
+    "message": "Evet, yedek varsa /backup ile: kanal izinleriyle birlikte yeniden oluşturulur. Mesajları ise geri getirilemez."
+  },
+  "faqPage.restore.more": {
+    "message": "Ayrıntılarıyla yedekler"
+  },
+  "faqPage.commands": {
+    "message": "Komutlar ve sık karşılaşılan sorunlar"
+  },
+  "faqPage.list.q": {
+    "message": "Komut listesini nerede bulabilirim?"
+  },
+  "faqPage.list.a": {
+    "message": "Komutlar sayfası onları seçenekleri ve gerektirdikleri izinle birlikte modüllere göre gruplar. Discord'da bir kanala / yazın."
+  },
+  "faqPage.error.q": {
+    "message": "Bot hata veriyor veya yaptırım uygulamıyor, ne yapmalıyım?"
+  },
+  "faqPage.error.a": {
+    "message": "Yönetici iznine sahip olduğunu ve rolünün rol listesinde yeterince yukarıda olduğunu kontrol edin. Ayrıca anti-spam varsayılan olarak ekibi yok sayar: kendi hesabınızla test ettiğinizde neden çoğu zaman budur."
+  },
+  "faqPage.error.more": {
+    "message": "Tüm yaygın sorunlar"
+  },
+  "faqPage.support.q": {
+    "message": "Destek ekibine nasıl ulaşırım?"
+  },
+  "faqPage.support.a": {
+    "message": "Discord sunucumuza katılın: ekibimiz size doğrudan yanıt verir."
+  },
+  "faqPage.support.more": {
+    "message": "Destek sunucusuna katıl"
+  },
+  "faqPage.premium": {
+    "message": "Ücretsiz ve Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect ücretsiz mi?"
+  },
+  "faqPage.free.a": {
+    "message": "Evet. Anti-raid, anti-spam, captcha, ScamLens ve moderasyon ücretsizdir. Premium bazı sınırları genişletir ve özelleştirme ekler."
+  },
+  "faqPage.metaTitle": {
+    "message": "SSS: RaidProtect hakkında sık sorulanlar"
+  },
+  "faqPage.description": {
+    "message": "Kurulum, izinler, raidler, captcha, komutlar, Premium: Discord koruma botu RaidProtect hakkında en sık sorulan soruların yanıtları."
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect hakkında bize en sık sorulan soruların yanıtları."
+  },
+  "commands.search": {
+    "message": "Komut ara"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect'in {count} komutunun tümü. Seçeneklerini ve gerektirdiği izni görmek için bir komuta tıklayın."
+  },
+  "commands.filters": {
+    "message": "Modüle göre filtrele"
+  },
+  "commands.all": {
+    "message": "Tümü"
+  },
+  "commands.none": {
+    "message": "Eşleşen komut yok."
+  },
+  "commands.reset": {
+    "message": "Tüm komutları göster"
+  },
+  "features.raids": {
+    "message": "Raidlere karşı"
+  },
+  "features.raids.text": {
+    "message": "Hesap dalgalarını engelleyin ve kimlerin katılabileceğini seçin."
+  },
+  "features.spam": {
+    "message": "Spam ve dolandırıcılığa karşı"
+  },
+  "features.spam.text": {
+    "message": "İstenmeyen mesajlar silinir, gönderenlere yaptırım uygulanır."
+  },
+  "features.moderation": {
+    "message": "Moderasyon"
+  },
+  "features.moderation.text": {
+    "message": "Yaptırım uygulayın, geçmişe bakın ve üyelerinizin bildirimlerini işleyin."
+  },
+  "features.security": {
+    "message": "Sunucu güvenliği"
+  },
+  "features.security.text": {
+    "message": "Açıkları bulun, ekibinizin rollerini koruyun ve bir sorundan sonra değişiklikleri geri alın."
+  },
+  "features.community": {
+    "message": "Karşılama ve topluluk"
+  },
+  "features.community.text": {
+    "message": "Yeni üyelerinizi karşılayın ve sunucunuzun günlük işlerini yürütün."
+  },
+  "features.intro": {
+    "message": "RaidProtect'in Discord sunucunuz için yaptığı her şey, ihtiyaca göre sınıflandırılmış. Her özelliğin ayarlarını ve sık sorulan soruları içeren kendi sayfası var."
+  },
+  "features.more": {
+    "message": "Daha fazlası"
+  },
+  "features.more.commands": {
+    "message": "Komutları ada veya modüle göre arayın; seçenekleri ve gerekli izinle birlikte."
+  },
+  "features.more.compare": {
+    "message": "Ücretsiz sürümde neler olduğu ve Premium'un hangi sınırları genişlettiği."
+  },
+  "nav.docs": {
+    "message": "Tüm dokümantasyonu gör"
+  },
+  "commands.type.user": {
+    "message": "Kullanıcı"
+  },
+  "commands.type.channel": {
+    "message": "Kanal"
+  },
+  "commands.type.role": {
+    "message": "Rol"
+  },
+  "commands.type.duration": {
+    "message": "Süre"
+  },
+  "commands.type.number": {
+    "message": "Sayı"
+  },
+  "commands.type.boolean": {
+    "message": "Evet veya hayır"
+  },
+  "commands.type.choice": {
+    "message": "Seçim listesi"
+  },
+  "commands.type.text": {
+    "message": "Metin"
+  },
+  "commands.required": {
+    "message": "Zorunlu"
+  },
+  "commands.optional": {
+    "message": "İsteğe bağlı"
+  },
+  "commands.noOption": {
+    "message": "Bu komutun seçeneği yok: olduğu gibi yazın."
+  },
+  "commands.doc": {
+    "message": "{name} dokümantasyonunu oku"
+  },
+  "commands.options": {
+    "message": "Seçenekler"
+  },
+  "commands.permission": {
+    "message": "Gerekli izin"
+  },
+  "premium.action.basic": {
+    "message": "Ekle"
+  },
+  "premium.action.founder": {
+    "message": "Abone ol"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic'teki her şey, ayrıca:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Her modülde daha yüksek sınırlar"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder'daki her şey, ayrıca:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha ve moderasyon"
+  },
+  "premium.compare.against": {
+    "message": "Basic'i şununla karşılaştır:"
+  },
+  "premium.compare.detail": {
+    "message": "Modül modül ayrıntılar"
+  },
+  "premium.compare.closeAll": {
+    "message": "Tümünü daralt"
+  },
+  "premium.compare.openAll": {
+    "message": "Tümünü genişlet"
   }
 }

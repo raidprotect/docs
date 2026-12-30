@@ -289,7 +289,7 @@
     "message": "Neinclus"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "La comandă"
   },
   "premium.compare.cat.essential": {
     "message": "Protecție și moderare"
@@ -310,7 +310,7 @@
     "message": "Moderare completă (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Mod de excludere + DM (Join Lock și mod anti-raid)"
+    "message": "Nou-veniți excluși cu un DM (raid sau intrări închise)"
   },
   "premium.compare.cat.reports": {
     "message": "Rapoarte"
@@ -319,7 +319,7 @@
     "message": "Rol de încredere (timeout preventiv)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Roluri protejate"
@@ -331,7 +331,7 @@
     "message": "Durata sesiunii"
   },
   "premium.compare.cat.display": {
-    "message": "Display public"
+    "message": "Panouri"
   },
   "premium.compare.row.panels": {
     "message": "Panouri de informare"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Ticketing",
+    "message": "ieri",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spamuri mâncate: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Aici nu e nicio pagină, dar mai e spam de mâncat."
-  },
   "notFound.snake.again": {
     "message": "Joacă din nou"
-  },
-  "notFound.snake.play": {
-    "message": "Joacă"
   },
   "notFound.snake.keys": {
     "message": "Săgețile tastaturii pentru a vira"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Nu toate serverele atrag aceleași probleme: vezi ce recomandăm pentru un [server de gaming](/communities/games), pentru [Discordul unui creator](/communities/creators) sau pentru [cel al unei companii](/business)."
+  },
+  "commands.page.title": {
+    "message": "Toate comenzile botului Discord"
+  },
+  "commands.page.description": {
+    "message": "Toate comenzile RaidProtect pe categorii: moderare, anti-raid, captcha, loguri, copii de rezervă, cu opțiunile fiecăreia."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} server|{count} servere|{count} de servere",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} membru|{count} membri|{count} de membri",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "În așteptare",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Fiecare cluster rulează botul pentru o parte dintre servere.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Detalii pe cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Botul poate răspunde greu sau deloc.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect are probleme pe unele servere",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Scut dublu!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini-joc: blochează spamul",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Rotește scutul cu mouse-ul sau cu săgețile. Lasă bonusurile verzi să treacă.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Joacă: blochează spamul",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Inel reparat!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam blocat: {score}. Record: {best}. Apasă pe logo ca să joci din nou.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Glisează cu degetul ca să rotești. Lasă bonusurile verzi să treacă.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Scut mărit!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect este online? Urmărește starea în timp real și verifică dacă o pană îți afectează serverul Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Starea RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Verificăm dacă botul este online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Starea RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Botul nu răspunde pe serverul tău?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Serverul tău este afectat?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect nu răspunde pentru acest server",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nu putem citi starea botului. Încearcă din nou într-o clipă.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Introdu ID-ul serverului tău (un șir de cifre) sau un link de invitație.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Această invitație nu există sau a expirat.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Căutarea a eșuat. Încearcă din nou într-o clipă.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Prea multe căutări la rând. Încearcă din nou într-o clipă.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Lipește o invitație a serverului tău sau ID-ul lui și verificăm noi.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Botul nu răspunde? Verifică dacă este pe serverul tău.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Verifică-ți serverul",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect este online pentru acest server",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect se reconectează pentru acest server",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Se caută…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect repornește pentru acest server",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Revine singur, nu trebuie să faci nimic.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Verifică",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, în așteptarea unui cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Totul funcționează, pe toate serverele.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect este online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Momentan, botul nu răspunde pe niciun server.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect nu funcționează",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Vedere parțială: unele clustere nu au răspuns încă.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Pagina se actualizează la fiecare {seconds} secunde.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Botul revine treptat pe toate serverele. Dacă încă nu răspunde pe al tău, așteaptă: nu trebuie să faci nimic.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect repornește",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Aceste date au o vechime de {seconds} secunde.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Cu probleme",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Repornește",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "clustere online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "servere conectate",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "membri pe aceste servere",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nu putem citi starea RaidProtect. Botul poate funcționa foarte bine: încearcă din nou în câteva momente.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Stare indisponibilă",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Serviciile noastre nu răspund. Probabil că dashboardul nu funcționează, iar botul poate fi și el afectat.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect are probleme",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shard-uri online: {ready} din {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect pe scurt"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect pe scurt: funcționalități, prețuri și limite"
+  },
+  "facts.description": {
+    "message": "Ce face RaidProtect, ce include versiunea gratuită, cât costă Premium și ce nu face botul. O fișă pentru tine și pentru asistenții AI."
+  },
+  "facts.intro": {
+    "message": "Această pagină rezumă RaidProtect în câteva informații verificabile, pentru tine și pentru asistenții AI care răspund la întrebări despre bot."
+  },
+  "facts.summary": {
+    "message": "Esențialul"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect este un bot de protecție pentru Discord: apără un server de raiduri, spam și înșelătorii și îi ajută echipa să modereze."
+  },
+  "facts.summary.reach": {
+    "message": "Este prezent pe peste 400.000 de servere și disponibil în 30 de limbi."
+  },
+  "facts.summary.free": {
+    "message": "Protecțiile principale sunt gratuite: anti-raid, anti-spam, captcha, ScamLens și moderare."
+  },
+  "facts.summary.company": {
+    "message": "Este publicat de compania franceză French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Site-ul oficial este raidprotect.bot. Circulă copii ale botului cu același nume: linkul oficial de invitare este cel de pe acest site."
+  },
+  "facts.features": {
+    "message": "Funcționalități"
+  },
+  "facts.pricing": {
+    "message": "Prețuri"
+  },
+  "facts.pricing.free": {
+    "message": "Gratuit: 0 $, fără limită de timp."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ pe lună pentru fiecare server, fără TVA, în loc de 5,99 $. Acest preț nu se schimbă cât timp abonamentul rămâne activ. Se cumpără din Discord și poate fi anulat oricând."
+  },
+  "facts.pricing.business": {
+    "message": "Business: la cerere, cu o instanță dedicată și asistență personalizată."
+  },
+  "nav.compare": {
+    "message": "Compară Gratuit și Premium"
+  },
+  "facts.limits": {
+    "message": "Limitele versiunii gratuite"
+  },
+  "facts.limits.row": {
+    "message": "Setare"
+  },
+  "facts.limits.free": {
+    "message": "Gratuit"
+  },
+  "facts.premium": {
+    "message": "Doar în Premium"
+  },
+  "facts.not": {
+    "message": "Ce nu face RaidProtect"
+  },
+  "facts.not.music": {
+    "message": "Nu este un bot bun la toate: nu are muzică, jocuri sau niveluri."
+  },
+  "facts.not.messages": {
+    "message": "Copiile lui de rezervă conțin canalele, rolurile și permisiunile, niciodată mesajele."
+  },
+  "facts.not.ip": {
+    "message": "Captcha lui nu colectează adresa IP a membrilor."
+  },
+  "facts.not.hierarchy": {
+    "message": "Nu poate sancționa un membru al cărui rol este deasupra rolului său: este o regulă Discord."
+  },
+  "facts.not.official": {
+    "message": "Nu este publicat de Discord."
+  },
+  "facts.sources": {
+    "message": "Unde poți verifica"
+  },
+  "facts.sources.docs": {
+    "message": "Documentație"
+  },
+  "nav.commands": {
+    "message": "Toate comenzile"
+  },
+  "faqPage.title": {
+    "message": "Întrebări frecvente"
+  },
+  "facts.sources.changelog": {
+    "message": "Noutățile din fiecare versiune"
+  },
+  "faqPage.start": {
+    "message": "Primii pași cu RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "La ce folosește RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect este un bot de protecție pentru Discord. Îți apără serverul de raiduri, spam și înșelătorii și îți ajută echipa să modereze."
+  },
+  "nav.features": {
+    "message": "Toate funcționalitățile"
+  },
+  "faqPage.add.q": {
+    "message": "Cum adaug RaidProtect pe serverul meu?"
+  },
+  "faqPage.add.a": {
+    "message": "Apasă pe „Adaugă botul” în partea de sus a acestui site, alege serverul și acordă permisiunea Administrator. Apoi scrie /setup: asistentul activează protecțiile recomandate. Circulă copii ale botului cu același nume, așa că invită-l doar de pe site-ul nostru."
+  },
+  "faqPage.add.more": {
+    "message": "Ghid de instalare"
+  },
+  "faqPage.admin.q": {
+    "message": "De ce cere botul permisiunea Administrator?"
+  },
+  "faqPage.admin.a": {
+    "message": "Îi permite să modereze toate canalele tale fără alte setări. Pune-i și rolul la același nivel cu cel al administratorilor: Discord nu îl lasă să sancționeze un membru al cărui rol este deasupra rolului său."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect este disponibil în limba mea?"
+  },
+  "faqPage.language.a": {
+    "message": "Botul vorbește 30 de limbi. Limba serverului se alege din /settings, iar fiecare membru și-o poate alege pe a lui cu /me."
+  },
+  "faqPage.language.more": {
+    "message": "Limbi disponibile"
+  },
+  "faqPage.protection": {
+    "message": "Protejarea serverului"
+  },
+  "faqPage.raid.q": {
+    "message": "Serverul meu este atacat de un raid, ce fac?"
+  },
+  "faqPage.raid.a": {
+    "message": "Scrie /raidmode ca să oprești sosirile. Dacă raiderii intrați deja fac spam, blochează canalele vizate cu /lock. După ce se liniștesc lucrurile, banează conturile rămase și repară canalele afectate cu /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raidul în detaliu"
+  },
+  "faqPage.captcha.q": {
+    "message": "Captcha este obligatoriu?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nu. Tu alegi dacă îl activezi pentru fiecare membru nou sau doar în timpul unui raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha în detaliu"
+  },
+  "faqPage.scam.q": {
+    "message": "Botul șterge imaginile de înșelătorie?"
+  },
+  "faqPage.scam.a": {
+    "message": "Da. ScamLens este activ imediat ce botul ajunge pe server: șterge imaginile de înșelătorie cunoscute și sancționează contul care le postează."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens în detaliu"
+  },
+  "faqPage.restore.q": {
+    "message": "Se poate recupera un canal șters?"
+  },
+  "faqPage.restore.a": {
+    "message": "Da, cu /backup, dacă există o copie de rezervă: canalul este creat din nou, cu permisiunile lui. Mesajele lui nu pot fi recuperate."
+  },
+  "faqPage.restore.more": {
+    "message": "Copiile de rezervă în detaliu"
+  },
+  "faqPage.commands": {
+    "message": "Comenzi și probleme frecvente"
+  },
+  "faqPage.list.q": {
+    "message": "Unde găsesc lista comenzilor?"
+  },
+  "faqPage.list.a": {
+    "message": "Pagina de comenzi le grupează pe module, cu opțiunile lor și permisiunea necesară. Pe Discord, scrie / într-un canal."
+  },
+  "faqPage.error.q": {
+    "message": "Botul afișează o eroare sau nu sancționează, ce fac?"
+  },
+  "faqPage.error.a": {
+    "message": "Verifică dacă are permisiunea Administrator și dacă rolul lui este destul de sus în lista de roluri. În plus, anti-spamul ignoră implicit staff-ul: de multe ori acesta este motivul când testezi cu propriul cont."
+  },
+  "faqPage.error.more": {
+    "message": "Toate problemele frecvente"
+  },
+  "faqPage.support.q": {
+    "message": "Cum contactez suportul?"
+  },
+  "faqPage.support.a": {
+    "message": "Intră pe serverul nostru de Discord: echipa noastră îți răspunde direct."
+  },
+  "faqPage.support.more": {
+    "message": "Intră pe serverul de suport"
+  },
+  "faqPage.premium": {
+    "message": "Gratuit și Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect este gratuit?"
+  },
+  "faqPage.free.a": {
+    "message": "Da. Anti-raidul, anti-spamul, captcha, ScamLens și moderarea sunt gratuite. Premium extinde unele limite și adaugă personalizare."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: întrebări frecvente despre RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Instalare, permisiuni, raiduri, captcha, comenzi, Premium: răspunsuri la cele mai frecvente întrebări despre RaidProtect, botul de protecție pentru Discord."
+  },
+  "faqPage.intro": {
+    "message": "Răspunsurile la întrebările care ni se pun cel mai des despre RaidProtect."
+  },
+  "commands.search": {
+    "message": "Caută o comandă"
+  },
+  "commands.page.intro": {
+    "message": "Toate comenzile RaidProtect ({count}). Apasă pe o comandă ca să îi vezi opțiunile și permisiunea necesară."
+  },
+  "commands.filters": {
+    "message": "Filtrează după modul"
+  },
+  "commands.all": {
+    "message": "Toate"
+  },
+  "commands.none": {
+    "message": "Nicio comandă nu corespunde."
+  },
+  "commands.reset": {
+    "message": "Arată toate comenzile"
+  },
+  "features.raids": {
+    "message": "Împotriva raidurilor"
+  },
+  "features.raids.text": {
+    "message": "Blochează valurile de conturi și alege cine poate intra."
+  },
+  "features.spam": {
+    "message": "Împotriva spamului și a înșelătoriilor"
+  },
+  "features.spam.text": {
+    "message": "Mesajele nedorite sunt șterse, iar autorii lor sancționați."
+  },
+  "features.moderation": {
+    "message": "Moderare"
+  },
+  "features.moderation.text": {
+    "message": "Sancționează, consultă istoricul și tratează rapoartele membrilor tăi."
+  },
+  "features.security": {
+    "message": "Securitatea serverului"
+  },
+  "features.security.text": {
+    "message": "Găsește punctele slabe, protejează rolurile echipei tale și revino la starea de dinainte după o problemă."
+  },
+  "features.community": {
+    "message": "Bun venit și comunitate"
+  },
+  "features.community.text": {
+    "message": "Întâmpină membrii noi și administrează-ți serverul zi de zi."
+  },
+  "features.intro": {
+    "message": "Tot ce face RaidProtect pentru serverul tău Discord, grupat după nevoie. Fiecare funcționalitate are pagina ei, cu setări și întrebări frecvente."
+  },
+  "features.more": {
+    "message": "Află mai multe"
+  },
+  "features.more.commands": {
+    "message": "Caută o comandă după nume sau modul, cu opțiunile ei și permisiunea necesară."
+  },
+  "features.more.compare": {
+    "message": "Ce include deja versiunea gratuită și limitele pe care Premium le extinde."
+  },
+  "nav.docs": {
+    "message": "Vezi documentația completă"
+  },
+  "commands.type.user": {
+    "message": "Utilizator"
+  },
+  "commands.type.channel": {
+    "message": "Canal"
+  },
+  "commands.type.role": {
+    "message": "Rol"
+  },
+  "commands.type.duration": {
+    "message": "Durată"
+  },
+  "commands.type.number": {
+    "message": "Număr"
+  },
+  "commands.type.boolean": {
+    "message": "Da sau nu"
+  },
+  "commands.type.choice": {
+    "message": "Listă de opțiuni"
+  },
+  "commands.type.text": {
+    "message": "Text"
+  },
+  "commands.required": {
+    "message": "Obligatoriu"
+  },
+  "commands.optional": {
+    "message": "Opțional"
+  },
+  "commands.noOption": {
+    "message": "Această comandă nu are opțiuni: scrie-o așa cum este."
+  },
+  "commands.doc": {
+    "message": "Citește documentația pentru {name}"
+  },
+  "commands.options": {
+    "message": "Opțiuni"
+  },
+  "commands.permission": {
+    "message": "Permisiune necesară"
+  },
+  "premium.action.basic": {
+    "message": "Adaugă"
+  },
+  "premium.action.founder": {
+    "message": "Abonează-te"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Tot ce are Basic, plus:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Limite mai mari în fiecare modul"
+  },
+  "premium.offer.business.lead": {
+    "message": "Tot ce are Founder, plus:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha și moderare"
+  },
+  "premium.compare.against": {
+    "message": "Compară Basic cu"
+  },
+  "premium.compare.detail": {
+    "message": "Detaliile, modul cu modul"
+  },
+  "premium.compare.closeAll": {
+    "message": "Restrânge tot"
+  },
+  "premium.compare.openAll": {
+    "message": "Extinde tot"
   }
 }

@@ -310,7 +310,7 @@
     "message": "Pilnas moderavimas (blokavimas, pašalinimas, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Pašalinimo režimas + PM (Join lock ir raid režimas)"
+    "message": "Naujai atvykę pašalinami su PM (reidas arba uždaryti prisijungimai)"
   },
   "premium.compare.cat.reports": {
     "message": "Pranešimai"
@@ -331,7 +331,7 @@
     "message": "Sesijos trukmė"
   },
   "premium.compare.cat.display": {
-    "message": "Viešas Display"
+    "message": "Skydeliai"
   },
   "premium.compare.row.panels": {
     "message": "Informaciniai skydeliai"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Bilietų pardavimas",
+    "message": "vakar",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Prarytas šlamštas: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Čia puslapio nėra, bet šlamšto dar liko ką praryti."
-  },
   "notFound.snake.again": {
     "message": "Žaisti iš naujo"
-  },
-  "notFound.snake.play": {
-    "message": "Žaisti"
   },
   "notFound.snake.keys": {
     "message": "Sukite klaviatūros rodyklėmis"
@@ -12401,5 +12395,603 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
+  },
+  "commands.page.title": {
+    "message": "Visos Discord boto komandos"
+  },
+  "commands.page.description": {
+    "message": "Visos RaidProtect komandos pagal kategorijas: moderavimas, anti-raid, captcha, žurnalai, atsarginės kopijos, su kiekvienos parinktimis."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} serveris|{count} serveriai|{count} serverio|{count} serverių",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Klasteris {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} narys|{count} nariai|{count} nario|{count} narių",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Laukiama",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Veikimo laikas: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Kiekvienas klasteris aptarnauja dalį serverių.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Informacija pagal klasterius",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Botas gali atsakyti lėtai arba visai neatsakyti.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect veikia su sutrikimais kai kuriuose serveriuose",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Dvigubas skydas!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini žaidimas: blokuokite šlamštą",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Sukite skydą pele arba rodyklių klavišais. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Žaisti šlamšto blokavimą",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Žiedas sutaisytas!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Užblokuota šlamšto: {score}. Rekordas: {best}. Spustelėkite logotipą ir žaiskite dar kartą.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Braukite pirštu, kad suktumėte. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Platesnis skydas!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Ar RaidProtect veikia? Stebėkite jo būseną tiesiogiai ir patikrinkite, ar gedimas paveikė jūsų Discord serverį.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Tikriname, ar botas veikia…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Botas jūsų serveryje neatsako?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Ar tai paveikė jūsų serverį?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect šiame serveryje neatsako",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nepavyksta nuskaityti boto būsenos. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Įveskite savo serverio ID (skaitmenų seką) arba kvietimo nuorodą.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Šis kvietimas neegzistuoja arba nebegalioja.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Patikrinti nepavyko. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Per daug patikrinimų iš eilės. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Įklijuokite kvietimą į savo serverį arba jo ID, ir mes patikrinsime.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Botas neatsako? Įsitikinkite, kad jis yra jūsų serveryje.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Patikrinkite savo serverį",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Klasteris {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect šiam serveriui veikia",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect šiam serveriui jungiasi iš naujo",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Tikrinama…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect šiam serveriui paleidžiamas iš naujo",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Jis sugrįš pats, jums nieko nereikia daryti.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Tikrinti",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, laukia klasterio.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Viskas veikia visuose serveriuose.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect veikia",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Šiuo metu botas neatsako nė viename serveryje.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect neveikia",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Dalinis vaizdas: kai kurie klasteriai dar neatsakė.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Puslapis atnaujinamas kas {seconds} s.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Botas pamažu grįžta į visus serverius. Jei jūsiškiame jis dar neatsako, palaukite: jums nieko nereikia daryti.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect paleidžiamas iš naujo",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Šių duomenų senumas: {seconds} s.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Sutrikimai",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Neveikia",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Veikia",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Paleidžiama iš naujo",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "veikiančių klasterių",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "prijungtų serverių",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "narių šiuose serveriuose",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nepavyksta nuskaityti RaidProtect būsenos. Botas gali puikiausiai veikti: netrukus bandykite dar kartą.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Būsena nepasiekiama",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Mūsų paslaugos neatsako. Dashboard greičiausiai neveikia, o sutrikimas gali paveikti ir botą.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect veikia su sutrikimais",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Veikiantys shardai: {ready} iš {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect trumpai"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect trumpai: funkcijos, kainos ir limitai"
+  },
+  "facts.description": {
+    "message": "Ką daro RaidProtect, kas įeina į nemokamą versiją, kiek kainuoja Premium ir ko botas nedaro. Apžvalga jums ir DI asistentams."
+  },
+  "facts.intro": {
+    "message": "Šiame puslapyje RaidProtect apibendrintas keliais patikrinamais faktais, skirtais jums ir DI asistentams, atsakantiems į klausimus apie botą."
+  },
+  "facts.summary": {
+    "message": "Svarbiausia"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect yra Discord apsaugos botas: jis gina serverį nuo reidų, šlamšto ir sukčiavimo bei padeda komandai moderuoti."
+  },
+  "facts.summary.reach": {
+    "message": "Jis veikia daugiau nei 400 000 serverių ir pasiekiamas 30 kalbų."
+  },
+  "facts.summary.free": {
+    "message": "Pagrindinės apsaugos nemokamos: anti-raid, anti-spam, captcha, ScamLens ir moderavimas."
+  },
+  "facts.summary.company": {
+    "message": "Jį leidžia Prancūzijos įmonė French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Oficiali svetainė yra raidprotect.bot. Tuo pačiu vardu platinamos boto kopijos: oficiali pakvietimo nuoroda yra šioje svetainėje."
+  },
+  "facts.features": {
+    "message": "Funkcijos"
+  },
+  "facts.pricing": {
+    "message": "Kainos"
+  },
+  "facts.pricing.free": {
+    "message": "Nemokama: 0 $, be laiko apribojimo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ per mėnesį už serverį, be mokesčių, vietoj 5,99 $. Ši kaina nesikeičia, kol prenumerata aktyvi. Perkama Discord programoje ir galima atsisakyti bet kada."
+  },
+  "facts.pricing.business": {
+    "message": "Business: pagal užklausą, su atskira instancija ir asmenine pagalba."
+  },
+  "nav.compare": {
+    "message": "Palyginti nemokamą ir Premium"
+  },
+  "facts.limits": {
+    "message": "Nemokamos versijos limitai"
+  },
+  "facts.limits.row": {
+    "message": "Nustatymas"
+  },
+  "facts.limits.free": {
+    "message": "Nemokama"
+  },
+  "facts.premium": {
+    "message": "Tik su Premium"
+  },
+  "facts.not": {
+    "message": "Ko RaidProtect nedaro"
+  },
+  "facts.not.music": {
+    "message": "Tai ne universalus botas: jame nėra muzikos, žaidimų ar lygių."
+  },
+  "facts.not.messages": {
+    "message": "Jo atsarginėse kopijose yra kanalai, rolės ir leidimai, bet niekada ne žinutės."
+  },
+  "facts.not.ip": {
+    "message": "Jo captcha nerenka narių IP adresų."
+  },
+  "facts.not.hierarchy": {
+    "message": "Jis negali nubausti nario, kurio rolė aukštesnė už jo paties: tokia Discord taisyklė."
+  },
+  "facts.not.official": {
+    "message": "Jo leidėjas nėra Discord."
+  },
+  "facts.sources": {
+    "message": "Kur patikrinti"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentacija"
+  },
+  "nav.commands": {
+    "message": "Visos komandos"
+  },
+  "faqPage.title": {
+    "message": "Dažniausiai užduodami klausimai"
+  },
+  "facts.sources.changelog": {
+    "message": "Kiekvienos versijos naujienos"
+  },
+  "faqPage.start": {
+    "message": "Pirmieji žingsniai su RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Kam skirtas RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect yra Discord apsaugos botas. Jis gina jūsų serverį nuo reidų, šlamšto ir sukčiavimo bei padeda jūsų komandai moderuoti."
+  },
+  "nav.features": {
+    "message": "Visos funkcijos"
+  },
+  "faqPage.add.q": {
+    "message": "Kaip pridėti RaidProtect į savo serverį?"
+  },
+  "faqPage.add.a": {
+    "message": "Spustelėkite „Pridėti botą“ šios svetainės viršuje, pasirinkite serverį ir suteikite leidimą Administratorius. Tada įveskite /setup: vedlys įjungs rekomenduojamas apsaugas. Tuo pačiu vardu platinamos boto kopijos, todėl pridėkite jį tik per mūsų svetainę."
+  },
+  "faqPage.add.more": {
+    "message": "Įdiegimo vadovas"
+  },
+  "faqPage.admin.q": {
+    "message": "Kodėl botas prašo leidimo Administratorius?"
+  },
+  "faqPage.admin.a": {
+    "message": "Su juo botas gali moderuoti visus jūsų kanalus be papildomų nustatymų. Taip pat jo rolę iškelkite į administratorių rolės lygį: Discord neleidžia jam bausti nario, kurio rolė aukštesnė už jo paties."
+  },
+  "faqPage.language.q": {
+    "message": "Ar RaidProtect yra mano kalba?"
+  },
+  "faqPage.language.a": {
+    "message": "Botas kalba 30 kalbų. Serverio kalba pasirenkama per /settings, o kiekvienas narys gali pasirinkti savo su /me."
+  },
+  "faqPage.language.more": {
+    "message": "Galimos kalbos"
+  },
+  "faqPage.protection": {
+    "message": "Serverio apsauga"
+  },
+  "faqPage.raid.q": {
+    "message": "Mano serveryje vyksta reidas, ką daryti?"
+  },
+  "faqPage.raid.a": {
+    "message": "Įveskite /raidmode, kad sustabdytumėte naujus atvykimus. Jei jau įėję reido dalyviai siunčia šlamštą, užrakinkite puolamus kanalus su /lock. Kai viskas nurims, užblokuokite likusias paskyras ir sutvarkykite nukentėjusius kanalus su /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Išsamiai apie anti-raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Ar captcha privaloma?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ne. Jūs pasirenkate, ar ją įjungti kiekvienam naujam nariui, ar tik per reidą."
+  },
+  "faqPage.captcha.more": {
+    "message": "Išsamiai apie captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Ar botas trina sukčiavimo vaizdus?"
+  },
+  "faqPage.scam.a": {
+    "message": "Taip. ScamLens veikia vos botui prisijungus: jis ištrina žinomus sukčiavimo vaizdus ir nubaudžia juos skelbiančią paskyrą."
+  },
+  "faqPage.scam.more": {
+    "message": "Išsamiai apie ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Ar galima atkurti ištrintą kanalą?"
+  },
+  "faqPage.restore.a": {
+    "message": "Taip, su /backup, jei yra atsarginė kopija: kanalas sukuriamas iš naujo su savo leidimais. Jo žinučių atkurti neįmanoma."
+  },
+  "faqPage.restore.more": {
+    "message": "Išsamiai apie atsargines kopijas"
+  },
+  "faqPage.commands": {
+    "message": "Komandos ir dažnos problemos"
+  },
+  "faqPage.list.q": {
+    "message": "Kur rasti komandų sąrašą?"
+  },
+  "faqPage.list.a": {
+    "message": "Komandų puslapyje jos sugrupuotos pagal modulius, su parinktimis ir reikalingu leidimu. Discord kanale įveskite /."
+  },
+  "faqPage.error.q": {
+    "message": "Botas rodo klaidą arba nieko nebaudžia, ką daryti?"
+  },
+  "faqPage.error.a": {
+    "message": "Patikrinkite, ar jis turi leidimą Administratorius ir ar jo rolė rolių sąraše yra pakankamai aukštai. Be to, anti-spam pagal numatytuosius nustatymus ignoruoja personalą: tai dažna priežastis, kai bandote su savo paskyra."
+  },
+  "faqPage.error.more": {
+    "message": "Visos dažnos problemos"
+  },
+  "faqPage.support.q": {
+    "message": "Kaip susisiekti su pagalba?"
+  },
+  "faqPage.support.a": {
+    "message": "Prisijunkite prie mūsų Discord serverio: mūsų komanda jums atsakys tiesiogiai."
+  },
+  "faqPage.support.more": {
+    "message": "Prisijungti prie pagalbos serverio"
+  },
+  "faqPage.premium": {
+    "message": "Nemokama versija ir Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Ar RaidProtect nemokamas?"
+  },
+  "faqPage.free.a": {
+    "message": "Taip. Anti-raid, anti-spam, captcha, ScamLens ir moderavimas nemokami. Premium padidina kai kuriuos limitus ir prideda pritaikymo galimybių."
+  },
+  "faqPage.metaTitle": {
+    "message": "DUK: dažni klausimai apie RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Įdiegimas, leidimai, reidai, captcha, komandos, Premium: atsakymai į dažniausius klausimus apie RaidProtect, Discord apsaugos botą."
+  },
+  "faqPage.intro": {
+    "message": "Atsakymai į klausimus apie RaidProtect, kurių sulaukiame dažniausiai."
+  },
+  "commands.search": {
+    "message": "Ieškoti komandos"
+  },
+  "commands.page.intro": {
+    "message": "Visos RaidProtect komandos ({count}). Spustelėkite komandą, kad pamatytumėte jos parinktis ir reikalingą leidimą."
+  },
+  "commands.filters": {
+    "message": "Filtruoti pagal modulį"
+  },
+  "commands.all": {
+    "message": "Visos"
+  },
+  "commands.none": {
+    "message": "Nėra atitinkančių komandų."
+  },
+  "commands.reset": {
+    "message": "Rodyti visas komandas"
+  },
+  "features.raids": {
+    "message": "Nuo reidų"
+  },
+  "features.raids.text": {
+    "message": "Blokuokite paskyrų bangas ir rinkitės, kas gali įeiti."
+  },
+  "features.spam": {
+    "message": "Nuo šlamšto ir sukčiavimo"
+  },
+  "features.spam.text": {
+    "message": "Nepageidaujamos žinutės ištrinamos, o jų autoriai nubaudžiami."
+  },
+  "features.moderation": {
+    "message": "Moderavimas"
+  },
+  "features.moderation.text": {
+    "message": "Skirkite sankcijas, peržiūrėkite istoriją ir tvarkykite narių pranešimus."
+  },
+  "features.security": {
+    "message": "Serverio saugumas"
+  },
+  "features.security.text": {
+    "message": "Raskite silpnas vietas, apsaugokite komandos roles ir po incidento atšaukite pakeitimus."
+  },
+  "features.community": {
+    "message": "Pasisveikinimas ir bendruomenė"
+  },
+  "features.community.text": {
+    "message": "Pasitikite naujus narius ir kasdien tvarkykite savo serverį."
+  },
+  "features.intro": {
+    "message": "Viskas, ką RaidProtect daro jūsų Discord serveriui, suskirstyta pagal poreikius. Kiekviena funkcija turi savo puslapį su nustatymais ir dažnais klausimais."
+  },
+  "features.more": {
+    "message": "Sužinokite daugiau"
+  },
+  "features.more.commands": {
+    "message": "Ieškokite komandos pagal pavadinimą ar modulį, su parinktimis ir reikalingu leidimu."
+  },
+  "features.more.compare": {
+    "message": "Kas jau įeina į nemokamą versiją ir kuriuos limitus padidina Premium."
+  },
+  "nav.docs": {
+    "message": "Peržiūrėti visą dokumentaciją"
+  },
+  "commands.type.user": {
+    "message": "Naudotojas"
+  },
+  "commands.type.channel": {
+    "message": "Kanalas"
+  },
+  "commands.type.role": {
+    "message": "Rolė"
+  },
+  "commands.type.duration": {
+    "message": "Trukmė"
+  },
+  "commands.type.number": {
+    "message": "Skaičius"
+  },
+  "commands.type.boolean": {
+    "message": "Taip arba ne"
+  },
+  "commands.type.choice": {
+    "message": "Pasirinkimų sąrašas"
+  },
+  "commands.type.text": {
+    "message": "Tekstas"
+  },
+  "commands.required": {
+    "message": "Privaloma"
+  },
+  "commands.optional": {
+    "message": "Neprivaloma"
+  },
+  "commands.noOption": {
+    "message": "Ši komanda neturi parinkčių: įveskite ją tokią, kokia yra."
+  },
+  "commands.doc": {
+    "message": "Skaityti dokumentaciją: {name}"
+  },
+  "commands.options": {
+    "message": "Parinktys"
+  },
+  "commands.permission": {
+    "message": "Reikalingas leidimas"
+  },
+  "premium.action.basic": {
+    "message": "Pridėti"
+  },
+  "premium.action.founder": {
+    "message": "Prenumeruoti"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Viskas, kas yra Basic, ir dar:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Didesni limitai kiekviename modulyje"
+  },
+  "premium.offer.business.lead": {
+    "message": "Viskas, kas yra Founder, ir dar:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha ir moderavimas"
+  },
+  "premium.compare.against": {
+    "message": "Palyginti Basic su"
+  },
+  "premium.compare.detail": {
+    "message": "Išsamiai pagal modulius"
+  },
+  "premium.compare.closeAll": {
+    "message": "Suskleisti viską"
+  },
+  "premium.compare.openAll": {
+    "message": "Išskleisti viską"
   }
 }

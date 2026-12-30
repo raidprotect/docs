@@ -184,6 +184,8 @@ export default async function createConfigAsync() {
         },
         trailingSlash: false,
         customFields: {
+            // Lue par la page /status. STATUS_API_URL permet de viser une autre adresse en local.
+            statusApiUrl: (process.env.STATUS_API_URL?.trim() || 'https://dash.raidprotect.bot').replace(/\/+$/, ''),
             urls: {
                 main: {
                     fr: '/',
@@ -354,31 +356,39 @@ export default async function createConfigAsync() {
         clientModules: [require.resolve('./src/clientModules/featureBadges.ts')],
         plugins: [
             commandsPlugin,
+            require.resolve('./plugins/feature-catalog'),
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
             require.resolve('./plugins/advent-teaser'),
             [
                 '@docusaurus/plugin-client-redirects',
                 {
-                    // L'ancienne doc bêta : chaque adresse mène à la même page de la doc.
-                    createRedirects: (path: string) => /^\/docs(\/|$)/.test(path) ? [path.replace('/docs', '/docs/beta')] : undefined,
+                    // La liste des commandes a quitté la doc. Et l'ancienne doc bêta : chaque adresse mène à la même page de la doc.
+                    createRedirects: (path: string) => path === '/commands'
+                        ? ['/docs/commands', '/docs/beta/commands']
+                        : /^\/docs(\/|$)/.test(path) ? [path.replace('/docs', '/docs/beta')] : undefined,
                 },
             ],
             [
                 'docusaurus-plugin-enhanced-local-search',
                 {
-                    // Documentation, glossaire, blog et offres (Premium, Business) : les
+                    // Documentation, commandes, FAQ, glossaire, blog et offres (Premium, Business) : les
                     // autres pages marketing et les pages légales ne sont pas indexées.
-                    ignorePatterns: ['^/(?!(docs|learn|blog|premium|business)(/|$))'],
+                    ignorePatterns: ['^/(?!(docs|commands|faq|facts|learn|blog|premium|business)(/|$))'],
                     // Ordre par défaut : documentation, glossaire, offres, blog. La catégorie de
                     // la page où l'on ouvre la recherche passe devant (contextualPriority).
                     categories: [
-                        {id: 'docs', match: '^/docs(/|$)', label: {fr: 'Documentation', en: 'Documentation', de: 'Dokumentation', es: 'Documentación', pt: 'Documentação', it: 'Documentazione', tr: 'Dokümantasyon', vi: 'Tài liệu', ja: 'ドキュメント', 'zh-CN': '文档', 'zh-TW': '文件', id: 'Dokumentasi', cs: 'Dokumentace', da: 'Dokumentation', hr: 'Dokumentacija', lt: 'Dokumentacija', hu: 'Dokumentáció', nl: 'Documentatie', no: 'Dokumentasjon', pl: 'Dokumentacja', ro: 'Documentație', fi: 'Dokumentaatio', sv: 'Dokumentation', ko: '문서', ru: 'Документация', uk: 'Документація', bg: 'Документация', el: 'Τεκμηρίωση', hi: 'दस्तावेज़ीकरण', th: 'เอกสาร'}, priority: 3},
+                        {id: 'docs', match: '^/(docs|commands|faq|facts)(/|$)', label: {fr: 'Documentation', en: 'Documentation', de: 'Dokumentation', es: 'Documentación', pt: 'Documentação', it: 'Documentazione', tr: 'Dokümantasyon', vi: 'Tài liệu', ja: 'ドキュメント', 'zh-CN': '文档', 'zh-TW': '文件', id: 'Dokumentasi', cs: 'Dokumentace', da: 'Dokumentation', hr: 'Dokumentacija', lt: 'Dokumentacija', hu: 'Dokumentáció', nl: 'Documentatie', no: 'Dokumentasjon', pl: 'Dokumentacja', ro: 'Documentație', fi: 'Dokumentaatio', sv: 'Dokumentation', ko: '문서', ru: 'Документация', uk: 'Документація', bg: 'Документация', el: 'Τεκμηρίωση', hi: 'दस्तावेज़ीकरण', th: 'เอกสาร'}, priority: 3},
                         {id: 'glossary', match: '^/learn(/|$)', label: {fr: 'Glossaire', en: 'Glossary', de: 'Glossar', es: 'Glosario', pt: 'Glossário', it: 'Glossario', tr: 'Sözlük', vi: 'Thuật ngữ', ja: '用語集', 'zh-CN': '术语表', 'zh-TW': '術語表', id: 'Glosarium', cs: 'Slovník', da: 'Ordliste', hr: 'Rječnik', lt: 'Žodynėlis', hu: 'Szószedet', nl: 'Woordenboek', no: 'Ordliste', pl: 'Słownik', ro: 'Glosar', fi: 'Sanasto', sv: 'Ordlista', ko: '용어집', ru: 'Глоссарий', uk: 'Глосарій', bg: 'Речник', el: 'Γλωσσάρι', hi: 'शब्दावली', th: 'อภิธานศัพท์'}, priority: 2},
                         {id: 'offers', match: '^/(premium|business)(/|$)', label: {fr: 'Offres', en: 'Plans', de: 'Angebote', es: 'Planes', pt: 'Planos', it: 'Piani', tr: 'Planlar', vi: 'Gói', ja: 'プラン', 'zh-CN': '方案', 'zh-TW': '方案', id: 'Penawaran', cs: 'Nabídky', da: 'Tilbud', hr: 'Ponude', lt: 'Pasiūlymai', hu: 'Ajánlatok', nl: 'Aanbiedingen', no: 'Tilbud', pl: 'Oferty', ro: 'Oferte', fi: 'Tarjoukset', sv: 'Erbjudanden', ko: '플랜', ru: 'Предложения', uk: 'Пропозиції', bg: 'Оферти', el: 'Προσφορές', hi: 'ऑफ़र', th: 'แพ็กเกจ'}, priority: 1},
                         {id: 'blog', match: '^/blog(/|$)', label: 'Blog', priority: 0},
                         // Sans match : regroupe les entrées manuelles, toujours en tête.
                         {id: 'quick', label: quickLinks, priority: 10},
+                    ],
+                    // Le changelog et la liste des commandes citent tout : la page du sujet passe devant.
+                    pageBoosts: [
+                        {match: '^/docs/changelog', boost: 0.5},
+                        {match: '^/commands', boost: 0.8},
                     ],
                     // Une seule liste pour toutes les langues : un terme absent d'une
                     // langue n'y a simplement aucun effet.
@@ -534,36 +544,36 @@ export default async function createConfigAsync() {
                                 th: 'ปรับแต่งบอทให้เข้ากับเอกลักษณ์ของเซิร์ฟเวอร์ และปลดล็อกฟีเจอร์ขั้นสูง',
                             },
                             keywords: {
-                                fr: ['abonnement', 'payant', 'prix', 'tarif', 'personnaliser', 'customiser', 'custom', 'avatar', 'bannière', 'pseudo'],
-                                en: ['subscription', 'paid', 'price', 'pricing', 'customize', 'custom', 'avatar', 'banner', 'nickname'],
-                                de: ['abonnement', 'abo', 'preis', 'anpassen', 'custom', 'avatar', 'banner'],
-                                es: ['suscripción', 'pago', 'precio', 'personalizar', 'custom', 'avatar', 'banner'],
-                                pt: ['assinatura', 'pago', 'preço', 'personalizar', 'custom', 'avatar', 'banner'],
-                                it: ['abbonamento', 'a pagamento', 'prezzo', 'prezzi', 'personalizza', 'custom', 'avatar', 'banner', 'nickname'],
-                                tr: ['abonelik', 'ücretli', 'fiyat', 'fiyatlandırma', 'özelleştir', 'özel', 'avatar', 'banner', 'takma ad'],
-                                vi: ['đăng ký', 'trả phí', 'giá', 'bảng giá', 'tùy chỉnh', 'custom', 'avatar', 'banner', 'biệt danh'],
-                                ja: ['サブスクリプション', '有料', '価格', '料金', 'カスタマイズ', 'カスタム', 'アバター', 'バナー', 'ニックネーム'],
-                                'zh-CN': ['订阅', '付费', '价格', '定价', '自定义', '定制', '头像', '横幅', '昵称'],
-                                'zh-TW': ['訂閱', '付費', '價格', '定價', '自訂', '客製', '頭像', '橫幅', '暱稱'],
-                                id: ['langganan', 'berbayar', 'harga', 'tarif', 'kustomisasi', 'custom', 'avatar', 'banner', 'nama panggilan'],
-                                cs: ['předplatné', 'placený', 'cena', 'tarif', 'přizpůsobit', 'úprava', 'custom', 'avatar', 'banner', 'přezdívka'],
-                                da: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'custom', 'avatar', 'banner', 'kaldenavn'],
-                                hr: ['pretplata', 'plaćeno', 'cijena', 'cjenik', 'prilagodba', 'prilagoditi', 'avatar', 'baner', 'nadimak'],
-                                lt: ['prenumerata', 'mokama', 'kaina', 'kainos', 'pritaikyti', 'avataras', 'reklamjuostė', 'slapyvardis'],
-                                hu: ['előfizetés', 'fizetős', 'ár', 'árazás', 'testreszabás', 'avatar', 'banner', 'becenév'],
-                                nl: ['abonnement', 'betaald', 'prijs', 'tarief', 'aanpassen', 'avatar', 'banner', 'bijnaam'],
-                                no: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'avatar', 'banner', 'kallenavn'],
-                                pl: ['subskrypcja', 'płatny', 'cena', 'cennik', 'personalizacja', 'dostosuj', 'awatar', 'baner', 'pseudonim'],
-                                ro: ['abonament','preț','personalizare','custom','avatar','banner'],
-                                fi: ['tilaus', 'maksullinen', 'hinta', 'mukauttaa', 'avatar', 'banneri'],
-                                sv: ['abonnemang', 'betald', 'pris', 'prislista', 'anpassa', 'custom', 'avatar', 'banner', 'smeknamn'],
-                                ko: ['구독', '유료', '가격', '요금', '커스터마이징', '커스텀', '아바타', '배너', '닉네임'],
-                                ru: ['подписка', 'платный', 'цена', 'тариф', 'настроить', 'кастомизация', 'аватар', 'баннер', 'ник'],
-                                uk: ['підписка', 'платний', 'ціна', 'тариф', 'персоналізація', 'кастомізація', 'аватар', 'банер', 'нікнейм'],
-                                bg: ['абонамент', 'платен', 'цена', 'персонализиране', 'аватар', 'банер', 'прякор'],
-                                el: ['συνδρομή', 'επί πληρωμή', 'τιμή', 'τιμολόγηση', 'προσαρμογή', 'custom', 'avatar', 'banner', 'ψευδώνυμο'],
-                                hi: ['सब्सक्रिप्शन', 'पेड', 'कीमत', 'प्राइसिंग', 'कस्टमाइज़', 'कस्टम', 'अवतार', 'बैनर', 'निकनेम'],
-                                th: ['สมัครสมาชิก', 'เสียเงิน', 'ราคา', 'ปรับแต่ง', 'อวตาร', 'แบนเนอร์', 'ชื่อเล่น'],
+                                fr: ['abonnement', 'payant', 'prix', 'tarif', 'personnaliser', 'customiser', 'custom', 'avatar', 'bannière', 'pseudo', 'combien ça coûte', 'coûter', 'gratuit'],
+                                en: ['subscription', 'paid', 'price', 'pricing', 'customize', 'custom', 'avatar', 'banner', 'nickname', 'how much does it cost', 'costs', 'free'],
+                                de: ['abonnement', 'abo', 'preis', 'anpassen', 'custom', 'avatar', 'banner', 'wie viel kostet', 'Kosten', 'kostenlos'],
+                                es: ['suscripción', 'pago', 'precio', 'personalizar', 'custom', 'avatar', 'banner', 'cuánto cuesta', 'coste', 'gratis'],
+                                pt: ['assinatura', 'pago', 'preço', 'personalizar', 'custom', 'avatar', 'banner', 'quanto custa', 'custo', 'grátis'],
+                                it: ['abbonamento', 'a pagamento', 'prezzo', 'prezzi', 'personalizza', 'custom', 'avatar', 'banner', 'nickname', 'quanto costa', 'costo', 'gratis'],
+                                tr: ['abonelik', 'ücretli', 'fiyat', 'fiyatlandırma', 'özelleştir', 'özel', 'avatar', 'banner', 'takma ad', 'ne kadar', 'ücret', 'ücretsiz'],
+                                vi: ['đăng ký', 'trả phí', 'giá', 'bảng giá', 'tùy chỉnh', 'custom', 'avatar', 'banner', 'biệt danh', 'giá bao nhiêu', 'bao nhiêu tiền', 'miễn phí'],
+                                ja: ['サブスクリプション', '有料', '価格', '料金', 'カスタマイズ', 'カスタム', 'アバター', 'バナー', 'ニックネーム', 'いくら', '値段', '無料'],
+                                'zh-CN': ['订阅', '付费', '价格', '定价', '自定义', '定制', '头像', '横幅', '昵称', '多少钱', '费用', '免费'],
+                                'zh-TW': ['訂閱', '付費', '價格', '定價', '自訂', '客製', '頭像', '橫幅', '暱稱', '多少錢', '費用', '免費'],
+                                id: ['langganan', 'berbayar', 'harga', 'tarif', 'kustomisasi', 'custom', 'avatar', 'banner', 'nama panggilan', 'berapa harga', 'biaya', 'gratis'],
+                                cs: ['předplatné', 'placený', 'cena', 'tarif', 'přizpůsobit', 'úprava', 'custom', 'avatar', 'banner', 'přezdívka', 'kolik stojí', 'náklady', 'zdarma'],
+                                da: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'custom', 'avatar', 'banner', 'kaldenavn', 'hvad koster', 'koster', 'gratis'],
+                                hr: ['pretplata', 'plaćeno', 'cijena', 'cjenik', 'prilagodba', 'prilagoditi', 'avatar', 'baner', 'nadimak', 'koliko košta', 'trošak', 'besplatno'],
+                                lt: ['prenumerata', 'mokama', 'kaina', 'kainos', 'pritaikyti', 'avataras', 'reklamjuostė', 'slapyvardis', 'kiek kainuoja', 'mokestis', 'nemokamai'],
+                                hu: ['előfizetés', 'fizetős', 'ár', 'árazás', 'testreszabás', 'avatar', 'banner', 'becenév', 'mennyibe kerül', 'költség', 'ingyenes'],
+                                nl: ['abonnement', 'betaald', 'prijs', 'tarief', 'aanpassen', 'avatar', 'banner', 'bijnaam', 'hoeveel kost', 'kosten', 'gratis'],
+                                no: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'avatar', 'banner', 'kallenavn', 'hva koster', 'koster', 'gratis'],
+                                pl: ['subskrypcja', 'płatny', 'cena', 'cennik', 'personalizacja', 'dostosuj', 'awatar', 'baner', 'pseudonim', 'ile kosztuje', 'koszt', 'za darmo'],
+                                ro: ['abonament','preț','personalizare','custom','avatar','banner', 'cât costă', 'cost', 'gratuit'],
+                                fi: ['tilaus', 'maksullinen', 'hinta', 'mukauttaa', 'avatar', 'banneri', 'paljonko maksaa', 'maksaa', 'ilmainen'],
+                                sv: ['abonnemang', 'betald', 'pris', 'prislista', 'anpassa', 'custom', 'avatar', 'banner', 'smeknamn', 'vad kostar', 'kostar', 'gratis'],
+                                ko: ['구독', '유료', '가격', '요금', '커스터마이징', '커스텀', '아바타', '배너', '닉네임', '가격이 얼마', '비용', '무료'],
+                                ru: ['подписка', 'платный', 'цена', 'тариф', 'настроить', 'кастомизация', 'аватар', 'баннер', 'ник', 'премиум', 'сколько стоит', 'стоимость', 'бесплатно'],
+                                uk: ['підписка', 'платний', 'ціна', 'тариф', 'персоналізація', 'кастомізація', 'аватар', 'банер', 'нікнейм', 'преміум', 'скільки коштує', 'вартість', 'безкоштовно'],
+                                bg: ['абонамент', 'платен', 'цена', 'персонализиране', 'аватар', 'банер', 'прякор', 'премиум', 'колко струва', 'разходи', 'безплатно'],
+                                el: ['συνδρομή', 'επί πληρωμή', 'τιμή', 'τιμολόγηση', 'προσαρμογή', 'custom', 'avatar', 'banner', 'ψευδώνυμο', 'πόσο κοστίζει', 'κόστος', 'δωρεάν'],
+                                hi: ['सब्सक्रिप्शन', 'पेड', 'कीमत', 'प्राइसिंग', 'कस्टमाइज़', 'कस्टम', 'अवतार', 'बैनर', 'निकनेम', 'प्रीमियम', 'कीमत कितनी', 'कितने का', 'मुफ़्त'],
+                                th: ['สมัครสมาชิก', 'เสียเงิน', 'ราคา', 'ปรับแต่ง', 'อวตาร', 'แบนเนอร์', 'ชื่อเล่น', 'พรีเมียม', 'ราคาเท่าไหร่', 'กี่บาท', 'ฟรี'],
                             },
                             category: quickLinks,
                             standalone: true,
@@ -682,7 +692,7 @@ export default async function createConfigAsync() {
                         {label: 'Captcha', href: '/docs/features/captcha'},
                         {label: {fr: 'Anti-spam', en: 'Anti-spam', de: 'Anti-Spam', es: 'Anti-spam', pt: 'Anti-spam', it: 'Anti-spam', tr: 'Anti-spam', vi: 'Chống spam', ja: 'スパム対策', 'zh-CN': '反垃圾信息', 'zh-TW': '防垃圾訊息', id: 'Anti-spam', cs: 'Anti-spam', da: 'Anti-spam', hr: 'Anti-spam', lt: 'Anti-spam', hu: 'Anti-spam', nl: 'Antispam', no: 'Anti-spam', pl: 'Anti-spam', ro: 'Anti-spam', fi: 'Anti-spam', sv: 'Antispam', ko: '스팸 방지', ru: 'Антиспам', uk: 'Антиспам', bg: 'Анти-спам', el: 'Anti-spam', hi: 'एंटी-स्पैम', th: 'ป้องกันสแปม'}, href: '/docs/features/anti-spam'},
                         {label: {fr: 'Mode raid', en: 'Raid mode', de: 'Raid-Modus', es: 'Modo raid', pt: 'Modo raid', it: 'Modalità raid', tr: 'Raid modu', vi: 'Chế độ raid', ja: 'レイドモード', 'zh-CN': '突袭模式', 'zh-TW': '突襲模式', id: 'Mode raid', cs: 'Režim raidu', da: 'Raid-tilstand', hr: 'RaidMode', lt: 'Raid režimas', hu: 'Raid mód', nl: 'Raidmodus', no: 'Raidmodus', pl: 'RaidMode', ro: 'Mod anti-raid', fi: 'RaidMode', sv: 'Raidläge', ko: '레이드 모드', ru: 'Режим рейда', uk: 'Режим рейду', bg: 'Режим срещу рейд', el: 'RaidMode', hi: 'रेडमोड', th: 'โหมดป้องกันเรด'}, href: '/docs/features/raid-mode'},
-                        {label: {fr: 'Liste des commandes', en: 'Command list', de: 'Befehlsliste', es: 'Lista de comandos', pt: 'Lista de comandos', it: 'Elenco dei comandi', tr: 'Komut listesi', vi: 'Danh sách lệnh', ja: 'コマンド一覧', 'zh-CN': '命令列表', 'zh-TW': '指令列表', id: 'Daftar perintah', cs: 'Seznam příkazů', da: 'Liste over kommandoer', hr: 'Popis naredbi', lt: 'Komandų sąrašas', hu: 'Parancslista', nl: 'Lijst met commando’s', no: 'Kommandoliste', pl: 'Lista komend', ro: 'Lista comenzilor', fi: 'Komentoluettelo', sv: 'Kommandolista', ko: '명령어 목록', ru: 'Список команд', uk: 'Список команд', bg: 'Списък на командите', el: 'Λίστα εντολών', hi: 'कमांड की सूची', th: 'รายการคำสั่ง'}, href: '/docs/commands'},
+                        {label: {fr: 'Liste des commandes', en: 'Command list', de: 'Befehlsliste', es: 'Lista de comandos', pt: 'Lista de comandos', it: 'Elenco dei comandi', tr: 'Komut listesi', vi: 'Danh sách lệnh', ja: 'コマンド一覧', 'zh-CN': '命令列表', 'zh-TW': '指令列表', id: 'Daftar perintah', cs: 'Seznam příkazů', da: 'Liste over kommandoer', hr: 'Popis naredbi', lt: 'Komandų sąrašas', hu: 'Parancslista', nl: 'Lijst met commando’s', no: 'Kommandoliste', pl: 'Lista komend', ro: 'Lista comenzilor', fi: 'Komentoluettelo', sv: 'Kommandolista', ko: '명령어 목록', ru: 'Список команд', uk: 'Список команд', bg: 'Списък на командите', el: 'Λίστα εντολών', hi: 'कमांड की सूची', th: 'รายการคำสั่ง'}, href: '/commands'},
                     ],
                     searchPagePath: 'search',
                 } satisfies Partial<SearchOptions>,
@@ -709,7 +719,7 @@ export default async function createConfigAsync() {
                         showLastUpdateTime: true,
                     },
                     blog: {
-                        blogTitle: 'Blog',
+                        blogTitle: 'Mises à jour et actualités de RaidProtect',
                         blogSidebarCount: 10,
                         blogSidebarTitle: 'Blog',
                         routeBasePath: '/blog'
@@ -833,8 +843,8 @@ export default async function createConfigAsync() {
                         target: '_self'
                     },
                     {
-                        type: 'docSidebar',
-                        sidebarId: 'sidebar',
+                        // Panneau des fonctionnalités : src/theme/NavbarItem/FeaturesMenu.
+                        type: 'custom-featuresMenu',
                         position: 'left',
                         label: 'Documentation',
                     },
@@ -885,16 +895,41 @@ export default async function createConfigAsync() {
                 },
                 links: [
                     {
-                        title: 'Navigation',
+                        title: 'RaidProtect',
                         items: [
                             {
-                                label: 'Accueil',
-                                to: 'main',
+                                label: 'Fonctionnalités',
+                                to: '/docs/features',
                                 target: '_self'
                             },
                             {
+                                label: 'Commandes',
+                                to: '/commands',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Premium',
+                                to: '/premium',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Statuts des services',
+                                to: '/status',
+                                target: '_self'
+                            }
+                        ],
+                    },
+                    {
+                        title: 'Ressources',
+                        items: [
+                            {
                                 label: 'Documentation',
                                 to: '/docs',
+                                target: '_self'
+                            },
+                            {
+                                label: 'FAQ',
+                                to: '/faq',
                                 target: '_self'
                             },
                             {
@@ -956,6 +991,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Politique des cookies',
                                 to: '/cookies',
+                                target: '_self'
+                            },
+                            {
+                                label: 'RaidProtect en bref',
+                                to: '/facts',
                                 target: '_self'
                             }
                         ],

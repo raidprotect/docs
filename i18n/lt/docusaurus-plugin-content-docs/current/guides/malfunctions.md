@@ -18,7 +18,7 @@ Jei Jūsų problemos šiame puslapyje nėra arba sprendimas nepadeda, [kreipkit�
 Klaidos žinutė dažnai nurodo, kas negerai, bet gali būti ir bendresnė. Išbandykite šia tvarka:
 
 1. **Padarykite tai, kas nurodyta.** Jei botas prašo ką nors padaryti, tai padarykite.
-2. **Patikrinkite komandos parametrus.** [Komandų sąraše](../commands.mdx) pažiūrėkite, kaip ją rašyti. Laužtinių skliaustų (`[]`) rašyti nereikia.
+2. **Patikrinkite komandos parametrus.** [Komandų sąraše](/commands) pažiūrėkite, kaip ją rašyti. Laužtinių skliaustų (`[]`) rašyti nereikia.
 3. **Patikrinkite boto leidimus**: leidimą **Administratorius** ir rolę administratorių lygyje.
 4. **Pakartokite komandą.** Problema gali būti laikina.
 

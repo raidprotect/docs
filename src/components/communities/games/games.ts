@@ -1,10 +1,12 @@
 /* Trois petits jeux en pixels. Sans joueur (`auto`), ils se jouent tout seuls et ne se perdent pas. */
 export const W = 160;
 export const H = 128;
+/** Finesse de la toile : les dessins gardent leurs gros pixels, mais se déplacent par quarts de pixel. */
+export const SCALE = 4;
 
 type Ctx = CanvasRenderingContext2D;
 export type Input = {left: boolean; right: boolean; action: boolean; /** Souris ou doigt, en pixels du jeu. */ x: number | null};
-export type Game = {step: (ctx: Ctx, input: Input) => void; score: number; lives: number; /** Sans joueur : déplacement et bouton du moment, pour animer la manette. */ demo: {dx: number; action: boolean}};
+export type Game = {/** Pas de calcul par seconde. */ rate: number; step: (ctx: Ctx, input: Input) => void; score: number; lives: number; /** Sans joueur : déplacement et bouton du moment, pour animer la manette. */ demo: {dx: number; action: boolean}};
 
 const BOT = ['..#..#..', '...##...', '.######.', '##.##.##', '########', '#.####.#', '#.#..#.#', '..#..#..'];
 const SHIELD = ['####.####', '#########', '####.####', '###...###', '####.####', '.#######.', '..#####..', '....#....'];
@@ -15,25 +17,27 @@ const ROWS = ['#ff6b6b', '#ffab22', '#5fd38a', '#5fb8ff', '#c77dff'];
 
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 
+const snap = (n: number) => Math.round(n * SCALE) / SCALE;
+
 const rect = (ctx: Ctx, color: string, x: number, y: number, w: number, h: number) => {
   ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  ctx.fillRect(snap(x), snap(y), w, h);
 };
 
 const sprite = (ctx: Ctx, rows: string[], x: number, y: number, color: string) => {
   ctx.fillStyle = color;
-  rows.forEach((row, j) => [...row].forEach((c, i) => c === '#' && ctx.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1)));
+  rows.forEach((row, j) => [...row].forEach((c, i) => c === '#' && ctx.fillRect(snap(x) + i, snap(y) + j, 1, 1)));
 };
 
-const sparks = () => {
+const sparks = (pace = 1) => {
   let list: {x: number; y: number; dx: number; dy: number; life: number; color: string}[] = [];
   return {
     add: (x: number, y: number, color: string) => {
       for (let i = 0; i < 8; i++) list.push({x, y, dx: Math.cos(i * 0.785) * 0.6, dy: Math.sin(i * 0.785) * 0.6, life: 24, color});
     },
     draw: (ctx: Ctx) => {
-      list = list.filter((p) => p.life-- > 0);
-      for (const p of list) rect(ctx, p.color, (p.x += p.dx), (p.y += p.dy), 2, 2);
+      list = list.filter((p) => (p.life -= pace) > 0);
+      for (const p of list) rect(ctx, p.color, (p.x += p.dx * pace), (p.y += p.dy * pace), 2, 2);
     },
   };
 };
@@ -45,32 +49,44 @@ const move = (from: number, input: Input, size: number, speed: number) => {
   return clamp(to, 0, W - size);
 };
 
+/** Le casse-briques tourne à 120 pas par seconde : les vitesses, données pour 60, sont divisées par deux. */
 export const breakout = (auto: boolean): Game => {
+  const PACE = 0.5;
   const wall = () => Array.from({length: 40}, (_, i) => ({x: 6 + (i % 8) * 19, y: 16 + Math.floor(i / 8) * 8, c: ROWS[Math.floor(i / 8)]}));
   let bricks = wall();
-  const boom = sparks();
+  const boom = sparks(PACE);
   let [paddle, speed, wait] = [66, 1.35, 40];
+  let push = 0;
   let ball = {x: 80, y: 90, dx: 0.6, dy: -1.2};
   const aim = (dx: number) => {
     ball.dx = clamp(dx, -speed * 0.85, speed * 0.85);
     ball.dy = -Math.sqrt(speed ** 2 - ball.dx ** 2);
   };
   const game: Game = {
+    rate: 120,
     score: 0,
     lives: 3,
     demo: {dx: 0, action: false},
     step: (ctx, input) => {
       const before = paddle;
-      paddle = auto ? clamp(paddle + clamp(ball.x - 14 + Math.sin(ball.y / 9) * 8 - paddle, -2, 2), 0, W - 28) : move(paddle, input, 28, 2.1);
-      game.demo = {dx: paddle - before, action: wait > 0 && wait < 14};
+      if (auto) paddle += clamp(ball.x - 14 + Math.sin(ball.y / 9) * 8 - paddle, -2 * PACE, 2 * PACE);
+      else if (input.x !== null) paddle = input.x - 14;
+      else {
+        // Aux flèches, un départ doux permet les petits ajustements.
+        const way = Number(input.right) - Number(input.left);
+        push = way && way * push >= 0 ? clamp(push + way * 0.25, -2.8, 2.8) : way * 0.9;
+        paddle += push * PACE;
+      }
+      paddle = clamp(paddle, 0, W - 28);
+      game.demo = {dx: (paddle - before) / PACE, action: wait > 0 && wait < 14};
       if (wait > 0) {
-        wait--;
+        wait -= PACE;
         ball.x = paddle + 13;
         ball.y = H - 14;
         if (wait === 0) aim(speed * (Math.random() - 0.5));
       } else {
-        ball.x += ball.dx;
-        ball.y += ball.dy;
+        ball.x += ball.dx * PACE;
+        ball.y += ball.dy * PACE;
       }
       if (ball.x < 0) ball.dx = Math.abs(ball.dx);
       if (ball.x > W - 3) ball.dx = -Math.abs(ball.dx);
@@ -112,6 +128,7 @@ export const invaders = (auto: boolean): Game => {
   let shots: {x: number; y: number}[] = [];
   let bombs: {x: number; y: number}[] = [];
   const game: Game = {
+    rate: 60,
     score: 0,
     lives: 3,
     demo: {dx: 0, action: false},
@@ -186,6 +203,7 @@ export const runner = (auto: boolean): Game => {
   let coins: {x: number; y: number}[] = [{x: 250, y: 30}];
   let [y, dy, t, dist, safe, held] = [0, 0, 0, 0, 0, false];
   const game: Game = {
+    rate: 60,
     score: 0,
     lives: 3,
     demo: {dx: 0, action: false},

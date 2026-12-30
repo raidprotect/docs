@@ -28,7 +28,7 @@ Sunucunuzdaki başka bir botun kullandığı ön eki seçmeyin: komutları çak�
 
 ## <BotIcon name="SupportsCommand" />Ön ekle kullanılabilen komutlar {#activated}
 
-Tablo `?` ön ekini kullanır: yerine kendinizinkini yazın. [Yazım kuralları](../commands.mdx#prefix) (seçeneklerin sırası, süre, sebep) komut listesindedir.
+Tablo `?` ön ekini kullanır: yerine kendinizinkini yazın. [Yazım kuralları](/commands#prefix) (seçeneklerin sırası, süre, sebep) komut listesindedir.
 
 | Komut | Diğer adlar |
 |---|---|
