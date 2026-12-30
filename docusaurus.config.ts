@@ -715,7 +715,7 @@ export default async function createConfigAsync() {
                         showLastUpdateTime: true,
                     },
                     blog: {
-                        blogTitle: 'Blog',
+                        blogTitle: 'Mises à jour et actualités de RaidProtect',
                         blogSidebarCount: 10,
                         blogSidebarTitle: 'Blog',
                         routeBasePath: '/blog'
