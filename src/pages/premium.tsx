@@ -57,7 +57,7 @@ const FALLBACK_STATS: Stats = {
     users: 68490000,
     captcha: 18601260,
     antispam: 1928009,
-    founder: 68,
+    founder: 73,
 }
 
 const FOUNDER_GOAL = 100
