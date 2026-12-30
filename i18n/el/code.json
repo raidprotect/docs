@@ -289,7 +289,7 @@
     "message": "Δεν περιλαμβάνεται"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Στα μέτρα σας"
   },
   "premium.compare.cat.essential": {
     "message": "Προστασία και συντονισμός"
@@ -310,7 +310,7 @@
     "message": "Πλήρης συντονισμός (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Λειτουργία αποβολής + ιδιωτικό μήνυμα (Join lock και RaidMode)"
+    "message": "Αποβολή νεοαφιχθέντων με ιδιωτικό μήνυμα (raid ή κλειστές αφίξεις)"
   },
   "premium.compare.cat.reports": {
     "message": "Αναφορές"
@@ -319,7 +319,7 @@
     "message": "Ρόλος εμπιστοσύνης (προληπτικό χρονικό όριο)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Προστατευμένοι ρόλοι"
@@ -331,7 +331,7 @@
     "message": "Διάρκεια συνεδρίας"
   },
   "premium.compare.cat.display": {
-    "message": "Δημόσιο display"
+    "message": "Πίνακες"
   },
   "premium.compare.row.panels": {
     "message": "Πίνακες πληροφοριών"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shards σε λειτουργία: {ready} από {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Το RaidProtect με μια ματιά"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect με μια ματιά: λειτουργίες, τιμές και όρια"
+  },
+  "facts.description": {
+    "message": "Τι κάνει το RaidProtect, τι περιλαμβάνει η δωρεάν έκδοση, πόσο κοστίζει το Premium και τι δεν κάνει το bot. Ένα δελτίο για εσάς και τους βοηθούς AI."
+  },
+  "facts.intro": {
+    "message": "Αυτή η σελίδα συνοψίζει το RaidProtect σε λίγα στοιχεία που μπορείτε να ελέγξετε, για εσάς και για τους βοηθούς AI που απαντούν σε ερωτήσεις για το bot."
+  },
+  "facts.summary": {
+    "message": "Τα βασικά"
+  },
+  "facts.summary.what": {
+    "message": "Το RaidProtect είναι ένα bot προστασίας για το Discord: προστατεύει έναν διακομιστή από raids, spam και απάτες και βοηθά την ομάδα του στον συντονισμό."
+  },
+  "facts.summary.reach": {
+    "message": "Βρίσκεται σε πάνω από 400.000 διακομιστές και είναι διαθέσιμο σε 30 γλώσσες."
+  },
+  "facts.summary.free": {
+    "message": "Οι κύριες προστασίες είναι δωρεάν: anti-raid, anti-spam, captcha, ScamLens και συντονισμός."
+  },
+  "facts.summary.company": {
+    "message": "Εκδίδεται από τη γαλλική εταιρεία French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Ο επίσημος ιστότοπος είναι το raidprotect.bot. Κυκλοφορούν αντίγραφα του bot με το ίδιο όνομα: ο επίσημος σύνδεσμος πρόσκλησης είναι αυτός αυτού του ιστότοπου."
+  },
+  "facts.features": {
+    "message": "Λειτουργίες"
+  },
+  "facts.pricing": {
+    "message": "Τιμές"
+  },
+  "facts.pricing.free": {
+    "message": "Δωρεάν: 0 $, χωρίς χρονικό περιορισμό."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ τον μήνα ανά διακομιστή, χωρίς ΦΠΑ, αντί για 5,99 $. Η τιμή αυτή δεν αλλάζει όσο η συνδρομή παραμένει ενεργή. Η αγορά γίνεται στο Discord και μπορείτε να ακυρώσετε οποτεδήποτε."
+  },
+  "facts.pricing.business": {
+    "message": "Business: κατόπιν αιτήματος, με αποκλειστική υποδομή και υποστήριξη."
+  },
+  "nav.compare": {
+    "message": "Σύγκριση δωρεάν και Premium"
+  },
+  "facts.limits": {
+    "message": "Όρια της δωρεάν έκδοσης"
+  },
+  "facts.limits.row": {
+    "message": "Ρύθμιση"
+  },
+  "facts.limits.free": {
+    "message": "Δωρεάν"
+  },
+  "facts.premium": {
+    "message": "Μόνο με Premium"
+  },
+  "facts.not": {
+    "message": "Τι δεν κάνει το RaidProtect"
+  },
+  "facts.not.music": {
+    "message": "Δεν είναι bot γενικής χρήσης: δεν έχει μουσική, παιχνίδια ή επίπεδα."
+  },
+  "facts.not.messages": {
+    "message": "Τα αντίγραφα ασφαλείας του περιέχουν κανάλια, ρόλους και δικαιώματα, ποτέ μηνύματα."
+  },
+  "facts.not.ip": {
+    "message": "Το captcha του δεν συλλέγει τις διευθύνσεις IP των μελών."
+  },
+  "facts.not.hierarchy": {
+    "message": "Δεν μπορεί να επιβάλει κύρωση σε μέλος με ρόλο πάνω από τον δικό του: είναι κανόνας του Discord."
+  },
+  "facts.not.official": {
+    "message": "Δεν είναι προϊόν του Discord."
+  },
+  "facts.sources": {
+    "message": "Πού να το ελέγξετε"
+  },
+  "facts.sources.docs": {
+    "message": "Τεκμηρίωση"
+  },
+  "nav.commands": {
+    "message": "Όλες οι εντολές"
+  },
+  "faqPage.title": {
+    "message": "Συχνές ερωτήσεις"
+  },
+  "facts.sources.changelog": {
+    "message": "Τι νέο υπάρχει σε κάθε έκδοση"
+  },
+  "faqPage.start": {
+    "message": "Πρώτα βήματα με το RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Σε τι χρησιμεύει το RaidProtect;"
+  },
+  "faqPage.what.a": {
+    "message": "Το RaidProtect είναι ένα bot προστασίας για το Discord. Προστατεύει τον διακομιστή σας από raids, spam και απάτες και βοηθά την ομάδα σας στον συντονισμό."
+  },
+  "nav.features": {
+    "message": "Όλες οι λειτουργίες"
+  },
+  "faqPage.add.q": {
+    "message": "Πώς προσθέτω το RaidProtect στον διακομιστή μου;"
+  },
+  "faqPage.add.a": {
+    "message": "Πατήστε «Προσθήκη του bot» στο επάνω μέρος αυτού του ιστότοπου, επιλέξτε τον διακομιστή σας και δώστε το δικαίωμα «Διαχειριστής». Έπειτα πληκτρολογήστε /setup: ο βοηθός ενεργοποιεί τις προτεινόμενες προστασίες. Κυκλοφορούν αντίγραφα του bot με το ίδιο όνομα, γι’ αυτό προσθέστε το μόνο από τον ιστότοπό μας."
+  },
+  "faqPage.add.more": {
+    "message": "Οδηγός εγκατάστασης"
+  },
+  "faqPage.admin.q": {
+    "message": "Γιατί το bot ζητά το δικαίωμα «Διαχειριστής»;"
+  },
+  "faqPage.admin.a": {
+    "message": "Του επιτρέπει να συντονίζει όλα τα κανάλια σας χωρίς επιπλέον ρύθμιση. Τοποθετήστε επίσης τον ρόλο του στο ίδιο επίπεδο με τον ρόλο των διαχειριστών: το Discord δεν του επιτρέπει να επιβάλει κύρωση σε μέλος με ρόλο πάνω από τον δικό του."
+  },
+  "faqPage.language.q": {
+    "message": "Είναι το RaidProtect διαθέσιμο στη γλώσσα μου;"
+  },
+  "faqPage.language.a": {
+    "message": "Το bot μιλά 30 γλώσσες. Η γλώσσα του διακομιστή επιλέγεται στο /settings και κάθε μέλος μπορεί να διαλέξει τη δική του με το /me."
+  },
+  "faqPage.language.more": {
+    "message": "Διαθέσιμες γλώσσες"
+  },
+  "faqPage.protection": {
+    "message": "Προστασία του διακομιστή σας"
+  },
+  "faqPage.raid.q": {
+    "message": "Ο διακομιστής μου δέχεται raid, τι να κάνω;"
+  },
+  "faqPage.raid.a": {
+    "message": "Πληκτρολογήστε /raidmode για να σταματήσουν οι νέες αφίξεις. Αν όσοι έχουν ήδη μπει κάνουν spam, κλειδώστε τα κανάλια που στοχεύουν με το /lock. Όταν ηρεμήσουν τα πράγματα, αποκλείστε τους υπόλοιπους λογαριασμούς και επιδιορθώστε τα κανάλια που επηρεάστηκαν με το /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Το anti-raid αναλυτικά"
+  },
+  "faqPage.captcha.q": {
+    "message": "Είναι υποχρεωτικό το captcha;"
+  },
+  "faqPage.captcha.a": {
+    "message": "Όχι. Εσείς επιλέγετε αν θα ενεργοποιείται για κάθε νέο μέλος ή μόνο κατά τη διάρκεια ενός raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Το captcha αναλυτικά"
+  },
+  "faqPage.scam.q": {
+    "message": "Διαγράφει το bot τις εικόνες απάτης;"
+  },
+  "faqPage.scam.a": {
+    "message": "Ναι. Το ScamLens είναι ενεργό από τη στιγμή που θα μπει το bot: διαγράφει τις γνωστές εικόνες απάτης και επιβάλλει κύρωση στον λογαριασμό που τις δημοσιεύει."
+  },
+  "faqPage.scam.more": {
+    "message": "Το ScamLens αναλυτικά"
+  },
+  "faqPage.restore.q": {
+    "message": "Μπορώ να ανακτήσω ένα διαγραμμένο κανάλι;"
+  },
+  "faqPage.restore.a": {
+    "message": "Ναι, με το /backup, αν υπάρχει αντίγραφο ασφαλείας: το κανάλι δημιουργείται ξανά με τα δικαιώματά του. Τα μηνύματά του δεν μπορούν να ανακτηθούν."
+  },
+  "faqPage.restore.more": {
+    "message": "Τα αντίγραφα ασφαλείας αναλυτικά"
+  },
+  "faqPage.commands": {
+    "message": "Εντολές και συνηθισμένα προβλήματα"
+  },
+  "faqPage.list.q": {
+    "message": "Πού βρίσκω τη λίστα των εντολών;"
+  },
+  "faqPage.list.a": {
+    "message": "Η σελίδα εντολών τις ομαδοποιεί ανά ενότητα, με τις επιλογές τους και το δικαίωμα που απαιτούν. Στο Discord, πληκτρολογήστε / σε ένα κανάλι."
+  },
+  "faqPage.error.q": {
+    "message": "Το bot εμφανίζει σφάλμα ή δεν επιβάλλει κυρώσεις, τι να κάνω;"
+  },
+  "faqPage.error.a": {
+    "message": "Ελέγξτε ότι έχει το δικαίωμα «Διαχειριστής» και ότι ο ρόλος του είναι αρκετά ψηλά στη λίστα ρόλων. Επίσης, το anti-spam αγνοεί από προεπιλογή την ομάδα: συχνά αυτή είναι η αιτία όταν κάνετε δοκιμές με τον δικό σας λογαριασμό."
+  },
+  "faqPage.error.more": {
+    "message": "Όλα τα συνηθισμένα προβλήματα"
+  },
+  "faqPage.support.q": {
+    "message": "Πώς επικοινωνώ με την υποστήριξη;"
+  },
+  "faqPage.support.a": {
+    "message": "Μπείτε στον διακομιστή μας στο Discord: η ομάδα μας σας απαντά απευθείας."
+  },
+  "faqPage.support.more": {
+    "message": "Μετάβαση στον διακομιστή υποστήριξης"
+  },
+  "faqPage.premium": {
+    "message": "Δωρεάν και Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Είναι δωρεάν το RaidProtect;"
+  },
+  "faqPage.free.a": {
+    "message": "Ναι. Το anti-raid, το anti-spam, το captcha, το ScamLens και ο συντονισμός είναι δωρεάν. Το Premium επεκτείνει ορισμένα όρια και προσθέτει δυνατότητες προσαρμογής."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: συχνές ερωτήσεις για το RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Εγκατάσταση, δικαιώματα, raids, captcha, εντολές, Premium: απαντήσεις στις πιο συχνές ερωτήσεις για το RaidProtect, το bot προστασίας του Discord."
+  },
+  "faqPage.intro": {
+    "message": "Απαντήσεις στις ερωτήσεις που μας κάνουν πιο συχνά για το RaidProtect."
+  },
+  "commands.search": {
+    "message": "Αναζήτηση εντολής"
+  },
+  "commands.page.intro": {
+    "message": "Όλες οι εντολές του RaidProtect: {count}. Πατήστε σε μια εντολή για να δείτε τις επιλογές της και το δικαίωμα που απαιτεί."
+  },
+  "commands.filters": {
+    "message": "Φιλτράρισμα ανά ενότητα"
+  },
+  "commands.all": {
+    "message": "Όλες"
+  },
+  "commands.none": {
+    "message": "Καμία εντολή δεν ταιριάζει."
+  },
+  "commands.reset": {
+    "message": "Εμφάνιση όλων των εντολών"
+  },
+  "features.raids": {
+    "message": "Ενάντια στα raids"
+  },
+  "features.raids.text": {
+    "message": "Μπλοκάρετε κύματα λογαριασμών και διαλέξτε ποιος μπορεί να μπει."
+  },
+  "features.spam": {
+    "message": "Ενάντια στο spam και τις απάτες"
+  },
+  "features.spam.text": {
+    "message": "Τα ανεπιθύμητα μηνύματα διαγράφονται και όσοι τα στέλνουν τιμωρούνται."
+  },
+  "features.moderation": {
+    "message": "Συντονισμός"
+  },
+  "features.moderation.text": {
+    "message": "Επιβάλετε κυρώσεις, δείτε το ιστορικό και διαχειριστείτε τις αναφορές των μελών σας."
+  },
+  "features.security": {
+    "message": "Ασφάλεια διακομιστή"
+  },
+  "features.security.text": {
+    "message": "Βρείτε τα αδύνατα σημεία, προστατέψτε τους ρόλους της ομάδας σας και αναιρέστε αλλαγές μετά από ένα πρόβλημα."
+  },
+  "features.community": {
+    "message": "Υποδοχή και κοινότητα"
+  },
+  "features.community.text": {
+    "message": "Καλωσορίστε τα νέα μέλη σας και διαχειριστείτε τον διακομιστή σας καθημερινά."
+  },
+  "features.intro": {
+    "message": "Όλα όσα κάνει το RaidProtect για τον διακομιστή σας στο Discord, ανά ανάγκη. Κάθε λειτουργία έχει τη δική της σελίδα, με τις ρυθμίσεις και τις συχνές ερωτήσεις."
+  },
+  "features.more": {
+    "message": "Μάθετε περισσότερα"
+  },
+  "features.more.commands": {
+    "message": "Αναζητήστε μια εντολή με το όνομα ή την ενότητα, με τις επιλογές της και το δικαίωμα που απαιτεί."
+  },
+  "features.more.compare": {
+    "message": "Τι περιλαμβάνει ήδη η δωρεάν έκδοση και ποια όρια επεκτείνει το Premium."
+  },
+  "nav.docs": {
+    "message": "Δείτε όλη την τεκμηρίωση"
+  },
+  "commands.type.user": {
+    "message": "Χρήστης"
+  },
+  "commands.type.channel": {
+    "message": "Κανάλι"
+  },
+  "commands.type.role": {
+    "message": "Ρόλος"
+  },
+  "commands.type.duration": {
+    "message": "Διάρκεια"
+  },
+  "commands.type.number": {
+    "message": "Αριθμός"
+  },
+  "commands.type.boolean": {
+    "message": "Ναι ή όχι"
+  },
+  "commands.type.choice": {
+    "message": "Λίστα επιλογών"
+  },
+  "commands.type.text": {
+    "message": "Κείμενο"
+  },
+  "commands.required": {
+    "message": "Υποχρεωτικό"
+  },
+  "commands.optional": {
+    "message": "Προαιρετικό"
+  },
+  "commands.noOption": {
+    "message": "Αυτή η εντολή δεν έχει επιλογές: πληκτρολογήστε την ως έχει."
+  },
+  "commands.doc": {
+    "message": "Διαβάστε την τεκμηρίωση του {name}"
+  },
+  "commands.options": {
+    "message": "Επιλογές"
+  },
+  "commands.permission": {
+    "message": "Απαιτούμενο δικαίωμα"
+  },
+  "premium.action.basic": {
+    "message": "Προσθήκη"
+  },
+  "premium.action.founder": {
+    "message": "Συνδρομή"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Όλα του Basic και επιπλέον:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Υψηλότερα όρια σε κάθε ενότητα"
+  },
+  "premium.offer.business.lead": {
+    "message": "Όλα του Founder και επιπλέον:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha και συντονισμός"
+  },
+  "premium.compare.against": {
+    "message": "Σύγκριση Basic με"
+  },
+  "premium.compare.detail": {
+    "message": "Αναλυτικά, ανά ενότητα"
+  },
+  "premium.compare.closeAll": {
+    "message": "Σύμπτυξη όλων"
+  },
+  "premium.compare.openAll": {
+    "message": "Ανάπτυξη όλων"
   }
 }

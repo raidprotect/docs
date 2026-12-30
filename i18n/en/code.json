@@ -1001,7 +1001,7 @@
     "message": "Full moderation (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Protected roles"
@@ -1013,7 +1013,7 @@
     "message": "Session duration"
   },
   "premium.compare.cat.display": {
-    "message": "Public display"
+    "message": "Panels"
   },
   "premium.compare.row.panels": {
     "message": "Information panels"
@@ -1231,7 +1231,7 @@
     "message": "Learn more"
   },
   "premium.compare.row.kickMode": {
-    "message": "Kick mode + DM (Join Lock & Raid Mode)"
+    "message": "New arrivals kicked with a DM (raid or closed joins)"
   },
   "premium.compare.row.publicMessage": {
     "message": "Hideable public sanction message"
@@ -12963,5 +12963,35 @@
   "status.unreachable.title": {
     "message": "RaidProtect is disrupted",
     "description": "Status page: main heading, our API does not answer"
+  },
+  "premium.action.basic": {
+    "message": "Add"
+  },
+  "premium.action.founder": {
+    "message": "Subscribe"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Everything in Basic, plus:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Higher limits in every module"
+  },
+  "premium.offer.business.lead": {
+    "message": "Everything in Founder, plus:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha and moderation"
+  },
+  "premium.compare.against": {
+    "message": "Compare Basic with"
+  },
+  "premium.compare.detail": {
+    "message": "The details, module by module"
+  },
+  "premium.compare.closeAll": {
+    "message": "Collapse all"
+  },
+  "premium.compare.openAll": {
+    "message": "Expand all"
   }
 }

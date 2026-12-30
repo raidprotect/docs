@@ -310,7 +310,7 @@
     "message": "पूरी मॉडरेशन (बैन, किक, म्यूट, जेल…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "किक मोड + DM (जॉइन लॉक और रेडमोड)"
+    "message": "नए आने वालों को DM के साथ किक (रेड या जॉइन लॉक के दौरान)"
   },
   "premium.compare.cat.reports": {
     "message": "रिपोर्ट"
@@ -319,7 +319,7 @@
     "message": "भरोसेमंद रोल (पहले से टाइमआउट)"
   },
   "premium.compare.cat.authManager": {
-    "message": "ऑथेंटिकेशन मैनेजर"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "सुरक्षित रोल"
@@ -331,7 +331,7 @@
     "message": "सेशन अवधि"
   },
   "premium.compare.cat.display": {
-    "message": "पब्लिक डिस्प्ले"
+    "message": "पैनल"
   },
   "premium.compare.row.panels": {
     "message": "जानकारी पैनल"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "ऑनलाइन शार्ड: {total} में से {ready}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect एक नज़र में"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect एक नज़र में: सुविधाएँ, दाम और सीमाएँ"
+  },
+  "facts.description": {
+    "message": "RaidProtect क्या करता है, मुफ़्त वर्ज़न में क्या है, Premium का दाम और बॉट क्या नहीं करता। आपके और AI सहायकों के लिए सारांश।"
+  },
+  "facts.intro": {
+    "message": "यह पेज RaidProtect को कुछ जाँचने लायक तथ्यों में बताता है, आपके लिए और बॉट के बारे में सवालों के जवाब देने वाले AI सहायकों के लिए।"
+  },
+  "facts.summary": {
+    "message": "मुख्य बातें"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect Discord के लिए एक सुरक्षा बॉट है: यह सर्वर को रेड, स्पैम और स्कैम से बचाता है, और उसकी टीम को मॉडरेशन में मदद करता है।"
+  },
+  "facts.summary.reach": {
+    "message": "यह 4,00,000 से ज़्यादा सर्वर पर है और 30 भाषाओं में उपलब्ध है।"
+  },
+  "facts.summary.free": {
+    "message": "मुख्य सुरक्षा सुविधाएँ मुफ़्त हैं: एंटी-रेड, एंटी-स्पैम, कैप्चा, ScamLens और मॉडरेशन।"
+  },
+  "facts.summary.company": {
+    "message": "इसे फ़्रांसीसी कंपनी French Community Agency (SAS) प्रकाशित करती है।"
+  },
+  "facts.summary.official": {
+    "message": "आधिकारिक वेबसाइट raidprotect.bot है। बॉट की नकलें इसी नाम से घूमती हैं: आधिकारिक इनवाइट लिंक वही है जो इस साइट पर है।"
+  },
+  "facts.features": {
+    "message": "सुविधाएँ"
+  },
+  "facts.pricing": {
+    "message": "दाम"
+  },
+  "facts.pricing.free": {
+    "message": "मुफ़्त: $0, बिना किसी समय सीमा के।"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2.99 प्रति माह प्रति सर्वर, कर अतिरिक्त, $5.99 की जगह। जब तक सब्सक्रिप्शन चालू रहता है, यह दाम नहीं बदलता। इसे Discord में खरीदा जाता है और कभी भी रद्द किया जा सकता है।"
+  },
+  "facts.pricing.business": {
+    "message": "Business: अनुरोध पर, समर्पित इंस्टेंस और सहायता के साथ।"
+  },
+  "nav.compare": {
+    "message": "मुफ़्त और Premium की तुलना"
+  },
+  "facts.limits": {
+    "message": "मुफ़्त वर्ज़न की सीमाएँ"
+  },
+  "facts.limits.row": {
+    "message": "सेटिंग"
+  },
+  "facts.limits.free": {
+    "message": "मुफ़्त"
+  },
+  "facts.premium": {
+    "message": "सिर्फ़ Premium में"
+  },
+  "facts.not": {
+    "message": "RaidProtect क्या नहीं करता"
+  },
+  "facts.not.music": {
+    "message": "यह हर काम वाला बॉट नहीं है: इसमें न संगीत है, न गेम, न लेवल।"
+  },
+  "facts.not.messages": {
+    "message": "इसके बैकअप में चैनल, रोल और परमिशन होती हैं, मैसेज कभी नहीं।"
+  },
+  "facts.not.ip": {
+    "message": "इसका कैप्चा मेंबर का IP पता नहीं लेता।"
+  },
+  "facts.not.hierarchy": {
+    "message": "यह उस मेंबर को सज़ा नहीं दे सकता जिसका रोल इसके रोल से ऊपर है: यह Discord का नियम है।"
+  },
+  "facts.not.official": {
+    "message": "इसे Discord प्रकाशित नहीं करता।"
+  },
+  "facts.sources": {
+    "message": "कहाँ जाँचें"
+  },
+  "facts.sources.docs": {
+    "message": "दस्तावेज़ीकरण"
+  },
+  "nav.commands": {
+    "message": "सभी कमांड"
+  },
+  "faqPage.title": {
+    "message": "अक्सर पूछे जाने वाले सवाल"
+  },
+  "facts.sources.changelog": {
+    "message": "हर वर्ज़न में नया क्या है"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect के साथ शुरुआत"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect किस काम आता है?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect Discord के लिए एक सुरक्षा बॉट है। यह आपके सर्वर को रेड, स्पैम और स्कैम से बचाता है, और आपकी टीम को मॉडरेशन में मदद करता है।"
+  },
+  "nav.features": {
+    "message": "सभी सुविधाएँ"
+  },
+  "faqPage.add.q": {
+    "message": "मैं RaidProtect को अपने सर्वर में कैसे जोड़ूँ?"
+  },
+  "faqPage.add.a": {
+    "message": "इस साइट के ऊपर “बॉट जोड़ें” पर क्लिक करें, अपना सर्वर चुनें और एडमिनिस्ट्रेटर परमिशन दें। फिर /setup टाइप करें: सहायक सुझाई गई सुरक्षा चालू कर देता है। बॉट की नकलें इसी नाम से घूमती हैं, इसलिए सिर्फ़ हमारी साइट से ही जोड़ें।"
+  },
+  "faqPage.add.more": {
+    "message": "इंस्टॉलेशन गाइड"
+  },
+  "faqPage.admin.q": {
+    "message": "बॉट एडमिनिस्ट्रेटर परमिशन क्यों माँगता है?"
+  },
+  "faqPage.admin.a": {
+    "message": "इससे वह बिना किसी अतिरिक्त सेटिंग के आपके सभी चैनल मॉडरेट कर पाता है। उसके रोल को एडमिनिस्ट्रेटर के रोल के स्तर पर भी रखें: Discord उसे ऐसे मेंबर को सज़ा नहीं देने देता जिसका रोल उसके रोल से ऊपर हो।"
+  },
+  "faqPage.language.q": {
+    "message": "क्या RaidProtect मेरी भाषा में उपलब्ध है?"
+  },
+  "faqPage.language.a": {
+    "message": "बॉट 30 भाषाएँ बोलता है। सर्वर की भाषा /settings में चुनी जाती है, और हर मेंबर /me से अपनी भाषा चुन सकता है।"
+  },
+  "faqPage.language.more": {
+    "message": "उपलब्ध भाषाएँ"
+  },
+  "faqPage.protection": {
+    "message": "सर्वर की सुरक्षा"
+  },
+  "faqPage.raid.q": {
+    "message": "मेरे सर्वर पर रेड हो रही है, क्या करूँ?"
+  },
+  "faqPage.raid.a": {
+    "message": "नए लोगों का आना रोकने के लिए /raidmode टाइप करें। अगर पहले से घुस चुके रेडर स्पैम कर रहे हैं, तो निशाने वाले चैनल /lock से लॉक करें। शांति होने पर बचे हुए अकाउंट बैन करें और प्रभावित चैनल /backup से ठीक करें।"
+  },
+  "faqPage.raid.more": {
+    "message": "एंटी-रेड विस्तार से"
+  },
+  "faqPage.captcha.q": {
+    "message": "क्या कैप्चा ज़रूरी है?"
+  },
+  "faqPage.captcha.a": {
+    "message": "नहीं। आप तय करते हैं कि इसे हर नए मेंबर के लिए चालू करना है, या सिर्फ़ रेड के दौरान।"
+  },
+  "faqPage.captcha.more": {
+    "message": "कैप्चा विस्तार से"
+  },
+  "faqPage.scam.q": {
+    "message": "क्या बॉट स्कैम वाली इमेज हटाता है?"
+  },
+  "faqPage.scam.a": {
+    "message": "हाँ। ScamLens बॉट के जुड़ते ही चालू होता है: यह पहचानी गई स्कैम इमेज हटाता है और उन्हें पोस्ट करने वाले अकाउंट को सज़ा देता है।"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens विस्तार से"
+  },
+  "faqPage.restore.q": {
+    "message": "क्या हटाया गया चैनल वापस मिल सकता है?"
+  },
+  "faqPage.restore.a": {
+    "message": "हाँ, /backup से, अगर बैकअप मौजूद हो: चैनल अपनी परमिशन के साथ फिर से बनता है। उसके मैसेज वापस नहीं मिल सकते।"
+  },
+  "faqPage.restore.more": {
+    "message": "बैकअप विस्तार से"
+  },
+  "faqPage.commands": {
+    "message": "कमांड और आम समस्याएँ"
+  },
+  "faqPage.list.q": {
+    "message": "कमांड की सूची कहाँ मिलेगी?"
+  },
+  "faqPage.list.a": {
+    "message": "कमांड पेज उन्हें मॉड्यूल के हिसाब से, उनके विकल्पों और ज़रूरी परमिशन के साथ दिखाता है। Discord पर किसी चैनल में / टाइप करें।"
+  },
+  "faqPage.error.q": {
+    "message": "बॉट एरर दिखाता है या सज़ा नहीं देता, क्या करूँ?"
+  },
+  "faqPage.error.a": {
+    "message": "जाँचें कि उसके पास एडमिनिस्ट्रेटर परमिशन है और रोल सूची में उसका रोल काफ़ी ऊपर है। एंटी-स्पैम डिफ़ॉल्ट रूप से स्टाफ़ को भी नज़रअंदाज़ करता है: अपने अकाउंट से टेस्ट करते समय अक्सर यही वजह होती है।"
+  },
+  "faqPage.error.more": {
+    "message": "सभी आम समस्याएँ"
+  },
+  "faqPage.support.q": {
+    "message": "सपोर्ट से संपर्क कैसे करें?"
+  },
+  "faqPage.support.a": {
+    "message": "हमारे Discord सर्वर से जुड़ें: हमारी टीम आपको सीधे जवाब देती है।"
+  },
+  "faqPage.support.more": {
+    "message": "सपोर्ट सर्वर से जुड़ें"
+  },
+  "faqPage.premium": {
+    "message": "मुफ़्त और Premium"
+  },
+  "faqPage.free.q": {
+    "message": "क्या RaidProtect मुफ़्त है?"
+  },
+  "faqPage.free.a": {
+    "message": "हाँ। एंटी-रेड, एंटी-स्पैम, कैप्चा, ScamLens और मॉडरेशन मुफ़्त हैं। Premium कुछ सीमाएँ बढ़ाता है और कस्टमाइज़ेशन जोड़ता है।"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: RaidProtect के बारे में आम सवाल"
+  },
+  "faqPage.description": {
+    "message": "इंस्टॉलेशन, परमिशन, रेड, कैप्चा, कमांड, Premium: Discord सुरक्षा बॉट RaidProtect के बारे में सबसे आम सवालों के जवाब।"
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect के बारे में हमसे सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब।"
+  },
+  "commands.search": {
+    "message": "कमांड खोजें"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect की सभी {count} कमांड। किसी कमांड के विकल्प और ज़रूरी परमिशन देखने के लिए उस पर क्लिक करें।"
+  },
+  "commands.filters": {
+    "message": "मॉड्यूल से फ़िल्टर करें"
+  },
+  "commands.all": {
+    "message": "सभी"
+  },
+  "commands.none": {
+    "message": "कोई कमांड मेल नहीं खाती।"
+  },
+  "commands.reset": {
+    "message": "सभी कमांड दिखाएँ"
+  },
+  "features.raids": {
+    "message": "रेड से बचाव"
+  },
+  "features.raids.text": {
+    "message": "अकाउंट की बाढ़ रोकें और तय करें कि कौन जुड़ सकता है।"
+  },
+  "features.spam": {
+    "message": "स्पैम और स्कैम से बचाव"
+  },
+  "features.spam.text": {
+    "message": "अनचाहे मैसेज हटा दिए जाते हैं और भेजने वालों को सज़ा मिलती है।"
+  },
+  "features.moderation": {
+    "message": "मॉडरेशन"
+  },
+  "features.moderation.text": {
+    "message": "सज़ा दें, इतिहास देखें और मेंबर की रिपोर्ट संभालें।"
+  },
+  "features.security": {
+    "message": "सर्वर की सुरक्षा"
+  },
+  "features.security.text": {
+    "message": "कमज़ोरियाँ ढूँढें, टीम के रोल सुरक्षित रखें और समस्या के बाद बदलाव पलटें।"
+  },
+  "features.community": {
+    "message": "स्वागत और कम्युनिटी"
+  },
+  "features.community.text": {
+    "message": "नए मेंबर का स्वागत करें और अपना सर्वर रोज़ संभालें।"
+  },
+  "features.intro": {
+    "message": "RaidProtect आपके Discord सर्वर के लिए जो कुछ करता है, ज़रूरत के हिसाब से। हर सुविधा का अपना पेज है, उसकी सेटिंग और आम सवालों के साथ।"
+  },
+  "features.more": {
+    "message": "और जानें"
+  },
+  "features.more.commands": {
+    "message": "नाम या मॉड्यूल से कमांड खोजें, उसके विकल्पों और ज़रूरी परमिशन के साथ।"
+  },
+  "features.more.compare": {
+    "message": "मुफ़्त वर्ज़न में पहले से क्या है, और Premium कौन-सी सीमाएँ बढ़ाता है।"
+  },
+  "nav.docs": {
+    "message": "पूरा दस्तावेज़ीकरण देखें"
+  },
+  "commands.type.user": {
+    "message": "यूज़र"
+  },
+  "commands.type.channel": {
+    "message": "चैनल"
+  },
+  "commands.type.role": {
+    "message": "रोल"
+  },
+  "commands.type.duration": {
+    "message": "अवधि"
+  },
+  "commands.type.number": {
+    "message": "संख्या"
+  },
+  "commands.type.boolean": {
+    "message": "हाँ या नहीं"
+  },
+  "commands.type.choice": {
+    "message": "विकल्प सूची"
+  },
+  "commands.type.text": {
+    "message": "टेक्स्ट"
+  },
+  "commands.required": {
+    "message": "ज़रूरी"
+  },
+  "commands.optional": {
+    "message": "वैकल्पिक"
+  },
+  "commands.noOption": {
+    "message": "इस कमांड में कोई विकल्प नहीं है: इसे वैसे ही टाइप करें।"
+  },
+  "commands.doc": {
+    "message": "{name} का दस्तावेज़ पढ़ें"
+  },
+  "commands.options": {
+    "message": "विकल्प"
+  },
+  "commands.permission": {
+    "message": "ज़रूरी परमिशन"
+  },
+  "premium.action.basic": {
+    "message": "जोड़ें"
+  },
+  "premium.action.founder": {
+    "message": "सब्सक्राइब"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic की हर चीज़, साथ में:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "हर मॉड्यूल में ऊँची सीमाएँ"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder की हर चीज़, साथ में:"
+  },
+  "premium.compare.essentials": {
+    "message": "एंटी-रेड, एंटी-स्पैम, कैप्चा और मॉडरेशन"
+  },
+  "premium.compare.against": {
+    "message": "Basic की तुलना इससे करें:"
+  },
+  "premium.compare.detail": {
+    "message": "हर मॉड्यूल का ब्योरा"
+  },
+  "premium.compare.closeAll": {
+    "message": "सब बंद करें"
+  },
+  "premium.compare.openAll": {
+    "message": "सब खोलें"
   }
 }

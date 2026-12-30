@@ -3138,5 +3138,35 @@
   "status.unreachable.title": {
     "message": "RaidProtect est perturbé",
     "description": "Status page: main heading, our API does not answer"
+  },
+  "premium.action.basic": {
+    "message": "Ajouter"
+  },
+  "premium.action.founder": {
+    "message": "S'abonner"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Tout Basic, et en plus :"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Des limites plus hautes dans chaque module"
+  },
+  "premium.offer.business.lead": {
+    "message": "Tout Founder, et en plus :"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha et modération"
+  },
+  "premium.compare.against": {
+    "message": "Comparer Basic à"
+  },
+  "premium.compare.detail": {
+    "message": "Le détail, module par module"
+  },
+  "premium.compare.closeAll": {
+    "message": "Tout replier"
+  },
+  "premium.compare.openAll": {
+    "message": "Tout déplier"
   }
 }

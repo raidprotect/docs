@@ -310,7 +310,7 @@
     "message": "Kompletní moderování (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Režim vyhazování + DM (Uzavření připojení a Režim raidu)"
+    "message": "Nově příchozí vyhozeni se soukromou zprávou (raid nebo uzavřené příchody)"
   },
   "premium.compare.cat.reports": {
     "message": "Nahlášení"
@@ -331,7 +331,7 @@
     "message": "Délka relace"
   },
   "premium.compare.cat.display": {
-    "message": "Veřejný display"
+    "message": "Panely"
   },
   "premium.compare.row.panels": {
     "message": "Informační panely"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shardy online: {ready} z {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect ve zkratce"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect ve zkratce: funkce, ceny a limity"
+  },
+  "facts.description": {
+    "message": "Co RaidProtect dělá, co obsahuje bezplatná verze, kolik stojí Premium a co bot nedělá. Přehled pro vás i pro AI asistenty."
+  },
+  "facts.intro": {
+    "message": "Tato stránka shrnuje RaidProtect do několika ověřitelných faktů, pro vás i pro AI asistenty, kteří odpovídají na otázky o botovi."
+  },
+  "facts.summary": {
+    "message": "To hlavní"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect je ochranný bot pro Discord: brání server před raidy, spamem a podvody a pomáhá jeho týmu s moderováním."
+  },
+  "facts.summary.reach": {
+    "message": "Je na více než 400 000 serverech a dostupný ve 30 jazycích."
+  },
+  "facts.summary.free": {
+    "message": "Hlavní ochrany jsou zdarma: anti-raid, anti-spam, captcha, ScamLens a moderování."
+  },
+  "facts.summary.company": {
+    "message": "Vydává ho francouzská společnost French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Oficiální web je raidprotect.bot. Pod stejným názvem kolují kopie bota: oficiální zvací odkaz je ten na tomto webu."
+  },
+  "facts.features": {
+    "message": "Funkce"
+  },
+  "facts.pricing": {
+    "message": "Ceny"
+  },
+  "facts.pricing.free": {
+    "message": "Zdarma: 0 $, bez časového omezení."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ měsíčně za server, bez DPH, místo 5,99 $. Tato cena se nemění, dokud je předplatné aktivní. Kupuje se přímo na Discordu a lze ho kdykoli zrušit."
+  },
+  "facts.pricing.business": {
+    "message": "Business: na vyžádání, s vyhrazenou instancí a osobní podporou."
+  },
+  "nav.compare": {
+    "message": "Porovnat verzi zdarma a Premium"
+  },
+  "facts.limits": {
+    "message": "Limity bezplatné verze"
+  },
+  "facts.limits.row": {
+    "message": "Nastavení"
+  },
+  "facts.limits.free": {
+    "message": "Zdarma"
+  },
+  "facts.premium": {
+    "message": "Jen v Premium"
+  },
+  "facts.not": {
+    "message": "Co RaidProtect nedělá"
+  },
+  "facts.not.music": {
+    "message": "Není to univerzální bot: nemá hudbu, hry ani úrovně."
+  },
+  "facts.not.messages": {
+    "message": "Jeho zálohy obsahují kanály, role a oprávnění, nikdy zprávy."
+  },
+  "facts.not.ip": {
+    "message": "Jeho captcha nesbírá IP adresy členů."
+  },
+  "facts.not.hierarchy": {
+    "message": "Nemůže sankcionovat člena, jehož role je výš než jeho vlastní: to je pravidlo Discordu."
+  },
+  "facts.not.official": {
+    "message": "Nevydává ho Discord."
+  },
+  "facts.sources": {
+    "message": "Kde si to ověřit"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentace"
+  },
+  "nav.commands": {
+    "message": "Všechny příkazy"
+  },
+  "faqPage.title": {
+    "message": "Často kladené otázky"
+  },
+  "facts.sources.changelog": {
+    "message": "Novinky v každé verzi"
+  },
+  "faqPage.start": {
+    "message": "Začínáme s RaidProtectem"
+  },
+  "faqPage.what.q": {
+    "message": "K čemu slouží RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect je ochranný bot pro Discord. Brání váš server před raidy, spamem a podvody a pomáhá vašemu týmu s moderováním."
+  },
+  "nav.features": {
+    "message": "Všechny funkce"
+  },
+  "faqPage.add.q": {
+    "message": "Jak přidám RaidProtect na svůj server?"
+  },
+  "faqPage.add.a": {
+    "message": "Klikněte nahoře na tomto webu na „Přidat bota“, vyberte svůj server a udělte oprávnění Administrátor. Potom napište /setup: průvodce zapne doporučené ochrany. Pod stejným názvem kolují kopie bota, proto ho přidávejte jen z našeho webu."
+  },
+  "faqPage.add.more": {
+    "message": "Průvodce instalací"
+  },
+  "faqPage.admin.q": {
+    "message": "Proč bot žádá o oprávnění Administrátor?"
+  },
+  "faqPage.admin.a": {
+    "message": "Díky němu může moderovat všechny vaše kanály bez dalšího nastavování. Jeho roli také umístěte na úroveň role administrátorů: Discord mu nedovolí sankcionovat člena, jehož role je výš než jeho vlastní."
+  },
+  "faqPage.language.q": {
+    "message": "Je RaidProtect dostupný v mém jazyce?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot mluví 30 jazyky. Jazyk serveru se volí v /settings a každý člen si může vybrat vlastní pomocí /me."
+  },
+  "faqPage.language.more": {
+    "message": "Dostupné jazyky"
+  },
+  "faqPage.protection": {
+    "message": "Ochrana serveru"
+  },
+  "faqPage.raid.q": {
+    "message": "Na můj server probíhá raid, co mám dělat?"
+  },
+  "faqPage.raid.a": {
+    "message": "Napište /raidmode, abyste zastavili nové příchody. Pokud raideři, kteří už jsou uvnitř, spamují, zamkněte zasažené kanály pomocí /lock. Až se situace uklidní, zabanujte zbývající účty a poškozené kanály opravte pomocí /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid podrobně"
+  },
+  "faqPage.captcha.q": {
+    "message": "Je captcha povinná?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ne. Sami si zvolíte, jestli ji zapnete pro každého nového člena, nebo jen během raidu."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha podrobně"
+  },
+  "faqPage.scam.q": {
+    "message": "Maže bot podvodné obrázky?"
+  },
+  "faqPage.scam.a": {
+    "message": "Ano. ScamLens je aktivní od chvíle, kdy se bot připojí: maže známé podvodné obrázky a sankcionuje účet, který je posílá."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens podrobně"
+  },
+  "faqPage.restore.q": {
+    "message": "Dá se obnovit smazaný kanál?"
+  },
+  "faqPage.restore.a": {
+    "message": "Ano, pomocí /backup, pokud existuje záloha: kanál se znovu vytvoří se svými oprávněními. Jeho zprávy ale obnovit nelze."
+  },
+  "faqPage.restore.more": {
+    "message": "Zálohy podrobně"
+  },
+  "faqPage.commands": {
+    "message": "Příkazy a časté problémy"
+  },
+  "faqPage.list.q": {
+    "message": "Kde najdu seznam příkazů?"
+  },
+  "faqPage.list.a": {
+    "message": "Stránka s příkazy je řadí podle modulů, spolu s jejich volbami a potřebným oprávněním. Na Discordu napište / do kanálu."
+  },
+  "faqPage.error.q": {
+    "message": "Bot hlásí chybu nebo nikoho nesankcionuje, co mám dělat?"
+  },
+  "faqPage.error.a": {
+    "message": "Zkontrolujte, že má oprávnění Administrátor a že je jeho role v seznamu rolí dost vysoko. Anti-spam také ve výchozím nastavení ignoruje staff: často je to důvod, když testujete vlastním účtem."
+  },
+  "faqPage.error.more": {
+    "message": "Všechny časté problémy"
+  },
+  "faqPage.support.q": {
+    "message": "Jak kontaktovat podporu?"
+  },
+  "faqPage.support.a": {
+    "message": "Připojte se na náš Discord server: náš tým vám odpoví přímo."
+  },
+  "faqPage.support.more": {
+    "message": "Připojit se na server podpory"
+  },
+  "faqPage.premium": {
+    "message": "Zdarma a Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Je RaidProtect zdarma?"
+  },
+  "faqPage.free.a": {
+    "message": "Ano. Anti-raid, anti-spam, captcha, ScamLens a moderování jsou zdarma. Premium navyšuje některé limity a přidává přizpůsobení."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: časté otázky o RaidProtectu"
+  },
+  "faqPage.description": {
+    "message": "Instalace, oprávnění, raidy, captcha, příkazy, Premium: odpovědi na nejčastější otázky o RaidProtect, ochranném botovi pro Discord."
+  },
+  "faqPage.intro": {
+    "message": "Odpovědi na otázky, které o RaidProtectu dostáváme nejčastěji."
+  },
+  "commands.search": {
+    "message": "Hledat příkaz"
+  },
+  "commands.page.intro": {
+    "message": "Všechny příkazy RaidProtect ({count}). Kliknutím na příkaz zobrazíte jeho volby a potřebné oprávnění."
+  },
+  "commands.filters": {
+    "message": "Filtrovat podle modulu"
+  },
+  "commands.all": {
+    "message": "Všechny"
+  },
+  "commands.none": {
+    "message": "Žádný příkaz neodpovídá."
+  },
+  "commands.reset": {
+    "message": "Zobrazit všechny příkazy"
+  },
+  "features.raids": {
+    "message": "Proti raidům"
+  },
+  "features.raids.text": {
+    "message": "Zastavte vlny účtů a určete, kdo může dovnitř."
+  },
+  "features.spam": {
+    "message": "Proti spamu a podvodům"
+  },
+  "features.spam.text": {
+    "message": "Nežádoucí zprávy se mažou a jejich autoři dostanou sankci."
+  },
+  "features.moderation": {
+    "message": "Moderace"
+  },
+  "features.moderation.text": {
+    "message": "Udělujte sankce, dohledejte historii a řešte nahlášení od svých členů."
+  },
+  "features.security": {
+    "message": "Zabezpečení serveru"
+  },
+  "features.security.text": {
+    "message": "Najděte slabá místa, chraňte role svého týmu a po problému vraťte změny zpět."
+  },
+  "features.community": {
+    "message": "Uvítání a komunita"
+  },
+  "features.community.text": {
+    "message": "Vítejte nové členy a spravujte svůj server den za dnem."
+  },
+  "features.intro": {
+    "message": "Vše, co RaidProtect dělá pro váš Discord server, seřazené podle potřeby. Každá funkce má vlastní stránku s nastavením a častými otázkami."
+  },
+  "features.more": {
+    "message": "Více informací"
+  },
+  "features.more.commands": {
+    "message": "Vyhledejte příkaz podle názvu nebo modulu, spolu s jeho volbami a potřebným oprávněním."
+  },
+  "features.more.compare": {
+    "message": "Co už obsahuje bezplatná verze a které limity Premium navyšuje."
+  },
+  "nav.docs": {
+    "message": "Zobrazit celou dokumentaci"
+  },
+  "commands.type.user": {
+    "message": "Uživatel"
+  },
+  "commands.type.channel": {
+    "message": "Kanál"
+  },
+  "commands.type.role": {
+    "message": "Role"
+  },
+  "commands.type.duration": {
+    "message": "Doba"
+  },
+  "commands.type.number": {
+    "message": "Číslo"
+  },
+  "commands.type.boolean": {
+    "message": "Ano nebo ne"
+  },
+  "commands.type.choice": {
+    "message": "Výběr ze seznamu"
+  },
+  "commands.type.text": {
+    "message": "Text"
+  },
+  "commands.required": {
+    "message": "Povinné"
+  },
+  "commands.optional": {
+    "message": "Volitelné"
+  },
+  "commands.noOption": {
+    "message": "Tento příkaz nemá žádné volby: napište ho tak, jak je."
+  },
+  "commands.doc": {
+    "message": "Přečíst dokumentaci: {name}"
+  },
+  "commands.options": {
+    "message": "Volby"
+  },
+  "commands.permission": {
+    "message": "Potřebné oprávnění"
+  },
+  "premium.action.basic": {
+    "message": "Přidat"
+  },
+  "premium.action.founder": {
+    "message": "Předplatit"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Vše z Basic a navíc:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Vyšší limity v každém modulu"
+  },
+  "premium.offer.business.lead": {
+    "message": "Vše z Founder a navíc:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha a moderování"
+  },
+  "premium.compare.against": {
+    "message": "Porovnat Basic s"
+  },
+  "premium.compare.detail": {
+    "message": "Podrobnosti modul po modulu"
+  },
+  "premium.compare.closeAll": {
+    "message": "Sbalit vše"
+  },
+  "premium.compare.openAll": {
+    "message": "Rozbalit vše"
   }
 }

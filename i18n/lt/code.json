@@ -310,7 +310,7 @@
     "message": "Pilnas moderavimas (blokavimas, pašalinimas, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Pašalinimo režimas + PM (Join lock ir raid režimas)"
+    "message": "Naujai atvykę pašalinami su PM (reidas arba uždaryti prisijungimai)"
   },
   "premium.compare.cat.reports": {
     "message": "Pranešimai"
@@ -331,7 +331,7 @@
     "message": "Sesijos trukmė"
   },
   "premium.compare.cat.display": {
-    "message": "Viešas Display"
+    "message": "Skydeliai"
   },
   "premium.compare.row.panels": {
     "message": "Informaciniai skydeliai"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Veikiantys shardai: {ready} iš {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect trumpai"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect trumpai: funkcijos, kainos ir limitai"
+  },
+  "facts.description": {
+    "message": "Ką daro RaidProtect, kas įeina į nemokamą versiją, kiek kainuoja Premium ir ko botas nedaro. Apžvalga jums ir DI asistentams."
+  },
+  "facts.intro": {
+    "message": "Šiame puslapyje RaidProtect apibendrintas keliais patikrinamais faktais, skirtais jums ir DI asistentams, atsakantiems į klausimus apie botą."
+  },
+  "facts.summary": {
+    "message": "Svarbiausia"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect yra Discord apsaugos botas: jis gina serverį nuo reidų, šlamšto ir sukčiavimo bei padeda komandai moderuoti."
+  },
+  "facts.summary.reach": {
+    "message": "Jis veikia daugiau nei 400 000 serverių ir pasiekiamas 30 kalbų."
+  },
+  "facts.summary.free": {
+    "message": "Pagrindinės apsaugos nemokamos: anti-raid, anti-spam, captcha, ScamLens ir moderavimas."
+  },
+  "facts.summary.company": {
+    "message": "Jį leidžia Prancūzijos įmonė French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Oficiali svetainė yra raidprotect.bot. Tuo pačiu vardu platinamos boto kopijos: oficiali pakvietimo nuoroda yra šioje svetainėje."
+  },
+  "facts.features": {
+    "message": "Funkcijos"
+  },
+  "facts.pricing": {
+    "message": "Kainos"
+  },
+  "facts.pricing.free": {
+    "message": "Nemokama: 0 $, be laiko apribojimo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ per mėnesį už serverį, be mokesčių, vietoj 5,99 $. Ši kaina nesikeičia, kol prenumerata aktyvi. Perkama Discord programoje ir galima atsisakyti bet kada."
+  },
+  "facts.pricing.business": {
+    "message": "Business: pagal užklausą, su atskira instancija ir asmenine pagalba."
+  },
+  "nav.compare": {
+    "message": "Palyginti nemokamą ir Premium"
+  },
+  "facts.limits": {
+    "message": "Nemokamos versijos limitai"
+  },
+  "facts.limits.row": {
+    "message": "Nustatymas"
+  },
+  "facts.limits.free": {
+    "message": "Nemokama"
+  },
+  "facts.premium": {
+    "message": "Tik su Premium"
+  },
+  "facts.not": {
+    "message": "Ko RaidProtect nedaro"
+  },
+  "facts.not.music": {
+    "message": "Tai ne universalus botas: jame nėra muzikos, žaidimų ar lygių."
+  },
+  "facts.not.messages": {
+    "message": "Jo atsarginėse kopijose yra kanalai, rolės ir leidimai, bet niekada ne žinutės."
+  },
+  "facts.not.ip": {
+    "message": "Jo captcha nerenka narių IP adresų."
+  },
+  "facts.not.hierarchy": {
+    "message": "Jis negali nubausti nario, kurio rolė aukštesnė už jo paties: tokia Discord taisyklė."
+  },
+  "facts.not.official": {
+    "message": "Jo leidėjas nėra Discord."
+  },
+  "facts.sources": {
+    "message": "Kur patikrinti"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentacija"
+  },
+  "nav.commands": {
+    "message": "Visos komandos"
+  },
+  "faqPage.title": {
+    "message": "Dažniausiai užduodami klausimai"
+  },
+  "facts.sources.changelog": {
+    "message": "Kiekvienos versijos naujienos"
+  },
+  "faqPage.start": {
+    "message": "Pirmieji žingsniai su RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Kam skirtas RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect yra Discord apsaugos botas. Jis gina jūsų serverį nuo reidų, šlamšto ir sukčiavimo bei padeda jūsų komandai moderuoti."
+  },
+  "nav.features": {
+    "message": "Visos funkcijos"
+  },
+  "faqPage.add.q": {
+    "message": "Kaip pridėti RaidProtect į savo serverį?"
+  },
+  "faqPage.add.a": {
+    "message": "Spustelėkite „Pridėti botą“ šios svetainės viršuje, pasirinkite serverį ir suteikite leidimą Administratorius. Tada įveskite /setup: vedlys įjungs rekomenduojamas apsaugas. Tuo pačiu vardu platinamos boto kopijos, todėl pridėkite jį tik per mūsų svetainę."
+  },
+  "faqPage.add.more": {
+    "message": "Įdiegimo vadovas"
+  },
+  "faqPage.admin.q": {
+    "message": "Kodėl botas prašo leidimo Administratorius?"
+  },
+  "faqPage.admin.a": {
+    "message": "Su juo botas gali moderuoti visus jūsų kanalus be papildomų nustatymų. Taip pat jo rolę iškelkite į administratorių rolės lygį: Discord neleidžia jam bausti nario, kurio rolė aukštesnė už jo paties."
+  },
+  "faqPage.language.q": {
+    "message": "Ar RaidProtect yra mano kalba?"
+  },
+  "faqPage.language.a": {
+    "message": "Botas kalba 30 kalbų. Serverio kalba pasirenkama per /settings, o kiekvienas narys gali pasirinkti savo su /me."
+  },
+  "faqPage.language.more": {
+    "message": "Galimos kalbos"
+  },
+  "faqPage.protection": {
+    "message": "Serverio apsauga"
+  },
+  "faqPage.raid.q": {
+    "message": "Mano serveryje vyksta reidas, ką daryti?"
+  },
+  "faqPage.raid.a": {
+    "message": "Įveskite /raidmode, kad sustabdytumėte naujus atvykimus. Jei jau įėję reido dalyviai siunčia šlamštą, užrakinkite puolamus kanalus su /lock. Kai viskas nurims, užblokuokite likusias paskyras ir sutvarkykite nukentėjusius kanalus su /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Išsamiai apie anti-raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Ar captcha privaloma?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ne. Jūs pasirenkate, ar ją įjungti kiekvienam naujam nariui, ar tik per reidą."
+  },
+  "faqPage.captcha.more": {
+    "message": "Išsamiai apie captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Ar botas trina sukčiavimo vaizdus?"
+  },
+  "faqPage.scam.a": {
+    "message": "Taip. ScamLens veikia vos botui prisijungus: jis ištrina žinomus sukčiavimo vaizdus ir nubaudžia juos skelbiančią paskyrą."
+  },
+  "faqPage.scam.more": {
+    "message": "Išsamiai apie ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Ar galima atkurti ištrintą kanalą?"
+  },
+  "faqPage.restore.a": {
+    "message": "Taip, su /backup, jei yra atsarginė kopija: kanalas sukuriamas iš naujo su savo leidimais. Jo žinučių atkurti neįmanoma."
+  },
+  "faqPage.restore.more": {
+    "message": "Išsamiai apie atsargines kopijas"
+  },
+  "faqPage.commands": {
+    "message": "Komandos ir dažnos problemos"
+  },
+  "faqPage.list.q": {
+    "message": "Kur rasti komandų sąrašą?"
+  },
+  "faqPage.list.a": {
+    "message": "Komandų puslapyje jos sugrupuotos pagal modulius, su parinktimis ir reikalingu leidimu. Discord kanale įveskite /."
+  },
+  "faqPage.error.q": {
+    "message": "Botas rodo klaidą arba nieko nebaudžia, ką daryti?"
+  },
+  "faqPage.error.a": {
+    "message": "Patikrinkite, ar jis turi leidimą Administratorius ir ar jo rolė rolių sąraše yra pakankamai aukštai. Be to, anti-spam pagal numatytuosius nustatymus ignoruoja personalą: tai dažna priežastis, kai bandote su savo paskyra."
+  },
+  "faqPage.error.more": {
+    "message": "Visos dažnos problemos"
+  },
+  "faqPage.support.q": {
+    "message": "Kaip susisiekti su pagalba?"
+  },
+  "faqPage.support.a": {
+    "message": "Prisijunkite prie mūsų Discord serverio: mūsų komanda jums atsakys tiesiogiai."
+  },
+  "faqPage.support.more": {
+    "message": "Prisijungti prie pagalbos serverio"
+  },
+  "faqPage.premium": {
+    "message": "Nemokama versija ir Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Ar RaidProtect nemokamas?"
+  },
+  "faqPage.free.a": {
+    "message": "Taip. Anti-raid, anti-spam, captcha, ScamLens ir moderavimas nemokami. Premium padidina kai kuriuos limitus ir prideda pritaikymo galimybių."
+  },
+  "faqPage.metaTitle": {
+    "message": "DUK: dažni klausimai apie RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Įdiegimas, leidimai, reidai, captcha, komandos, Premium: atsakymai į dažniausius klausimus apie RaidProtect, Discord apsaugos botą."
+  },
+  "faqPage.intro": {
+    "message": "Atsakymai į klausimus apie RaidProtect, kurių sulaukiame dažniausiai."
+  },
+  "commands.search": {
+    "message": "Ieškoti komandos"
+  },
+  "commands.page.intro": {
+    "message": "Visos RaidProtect komandos ({count}). Spustelėkite komandą, kad pamatytumėte jos parinktis ir reikalingą leidimą."
+  },
+  "commands.filters": {
+    "message": "Filtruoti pagal modulį"
+  },
+  "commands.all": {
+    "message": "Visos"
+  },
+  "commands.none": {
+    "message": "Nėra atitinkančių komandų."
+  },
+  "commands.reset": {
+    "message": "Rodyti visas komandas"
+  },
+  "features.raids": {
+    "message": "Nuo reidų"
+  },
+  "features.raids.text": {
+    "message": "Blokuokite paskyrų bangas ir rinkitės, kas gali įeiti."
+  },
+  "features.spam": {
+    "message": "Nuo šlamšto ir sukčiavimo"
+  },
+  "features.spam.text": {
+    "message": "Nepageidaujamos žinutės ištrinamos, o jų autoriai nubaudžiami."
+  },
+  "features.moderation": {
+    "message": "Moderavimas"
+  },
+  "features.moderation.text": {
+    "message": "Skirkite sankcijas, peržiūrėkite istoriją ir tvarkykite narių pranešimus."
+  },
+  "features.security": {
+    "message": "Serverio saugumas"
+  },
+  "features.security.text": {
+    "message": "Raskite silpnas vietas, apsaugokite komandos roles ir po incidento atšaukite pakeitimus."
+  },
+  "features.community": {
+    "message": "Pasisveikinimas ir bendruomenė"
+  },
+  "features.community.text": {
+    "message": "Pasitikite naujus narius ir kasdien tvarkykite savo serverį."
+  },
+  "features.intro": {
+    "message": "Viskas, ką RaidProtect daro jūsų Discord serveriui, suskirstyta pagal poreikius. Kiekviena funkcija turi savo puslapį su nustatymais ir dažnais klausimais."
+  },
+  "features.more": {
+    "message": "Sužinokite daugiau"
+  },
+  "features.more.commands": {
+    "message": "Ieškokite komandos pagal pavadinimą ar modulį, su parinktimis ir reikalingu leidimu."
+  },
+  "features.more.compare": {
+    "message": "Kas jau įeina į nemokamą versiją ir kuriuos limitus padidina Premium."
+  },
+  "nav.docs": {
+    "message": "Peržiūrėti visą dokumentaciją"
+  },
+  "commands.type.user": {
+    "message": "Naudotojas"
+  },
+  "commands.type.channel": {
+    "message": "Kanalas"
+  },
+  "commands.type.role": {
+    "message": "Rolė"
+  },
+  "commands.type.duration": {
+    "message": "Trukmė"
+  },
+  "commands.type.number": {
+    "message": "Skaičius"
+  },
+  "commands.type.boolean": {
+    "message": "Taip arba ne"
+  },
+  "commands.type.choice": {
+    "message": "Pasirinkimų sąrašas"
+  },
+  "commands.type.text": {
+    "message": "Tekstas"
+  },
+  "commands.required": {
+    "message": "Privaloma"
+  },
+  "commands.optional": {
+    "message": "Neprivaloma"
+  },
+  "commands.noOption": {
+    "message": "Ši komanda neturi parinkčių: įveskite ją tokią, kokia yra."
+  },
+  "commands.doc": {
+    "message": "Skaityti dokumentaciją: {name}"
+  },
+  "commands.options": {
+    "message": "Parinktys"
+  },
+  "commands.permission": {
+    "message": "Reikalingas leidimas"
+  },
+  "premium.action.basic": {
+    "message": "Pridėti"
+  },
+  "premium.action.founder": {
+    "message": "Prenumeruoti"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Viskas, kas yra Basic, ir dar:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Didesni limitai kiekviename modulyje"
+  },
+  "premium.offer.business.lead": {
+    "message": "Viskas, kas yra Founder, ir dar:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha ir moderavimas"
+  },
+  "premium.compare.against": {
+    "message": "Palyginti Basic su"
+  },
+  "premium.compare.detail": {
+    "message": "Išsamiai pagal modulius"
+  },
+  "premium.compare.closeAll": {
+    "message": "Suskleisti viską"
+  },
+  "premium.compare.openAll": {
+    "message": "Išskleisti viską"
   }
 }

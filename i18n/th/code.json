@@ -310,7 +310,7 @@
     "message": "การดูแลครบวงจร (แบน เตะ Mute Jail ฯลฯ)"
   },
   "premium.compare.row.kickMode": {
-    "message": "โหมดเตะ + DM (ปิด Join และโหมดเรด)"
+    "message": "เตะสมาชิกใหม่พร้อมส่ง DM (เมื่อเกิดเรดหรือปิดการเข้าร่วม)"
   },
   "premium.compare.cat.reports": {
     "message": "รายงาน"
@@ -319,7 +319,7 @@
     "message": "บทบาทที่ไว้วางใจ (Timeout เชิงป้องกัน)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "บทบาทที่ได้รับการป้องกัน"
@@ -331,7 +331,7 @@
     "message": "ระยะเวลาเซสชัน"
   },
   "premium.compare.cat.display": {
-    "message": "Display สาธารณะ"
+    "message": "แผงข้อมูล"
   },
   "premium.compare.row.panels": {
     "message": "แผงข้อมูล"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "ชาร์ดที่ออนไลน์: {ready} จาก {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect โดยสรุป"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect โดยสรุป: ฟีเจอร์ ราคา และขีดจำกัด"
+  },
+  "facts.description": {
+    "message": "RaidProtect ทำอะไรได้ เวอร์ชันฟรีมีอะไร Premium ราคาเท่าไร และบอทไม่ทำอะไร สรุปสำหรับคุณและผู้ช่วย AI"
+  },
+  "facts.intro": {
+    "message": "หน้านี้สรุป RaidProtect เป็นข้อเท็จจริงไม่กี่ข้อที่ตรวจสอบได้ สำหรับคุณและผู้ช่วย AI ที่ตอบคำถามเกี่ยวกับบอท"
+  },
+  "facts.summary": {
+    "message": "ประเด็นสำคัญ"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect คือบอทป้องกันสำหรับ Discord ช่วยปกป้องเซิร์ฟเวอร์จากเรด สแปม และการหลอกลวง และช่วยทีมงานดูแลเซิร์ฟเวอร์"
+  },
+  "facts.summary.reach": {
+    "message": "บอทอยู่ในเซิร์ฟเวอร์มากกว่า 400,000 แห่ง และรองรับ 30 ภาษา"
+  },
+  "facts.summary.free": {
+    "message": "การป้องกันหลักใช้ได้ฟรี: ป้องกันเรด ป้องกันสแปม Captcha ScamLens และการดูแล"
+  },
+  "facts.summary.company": {
+    "message": "บอทเผยแพร่โดยบริษัทฝรั่งเศส French Community Agency (SAS)"
+  },
+  "facts.summary.official": {
+    "message": "เว็บไซต์ทางการคือ raidprotect.bot มีบอทเลียนแบบที่ใช้ชื่อเดียวกัน ลิงก์เชิญทางการคือลิงก์บนเว็บไซต์นี้"
+  },
+  "facts.features": {
+    "message": "ฟีเจอร์"
+  },
+  "facts.pricing": {
+    "message": "ราคา"
+  },
+  "facts.pricing.free": {
+    "message": "ฟรี: $0 ไม่จำกัดระยะเวลา"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2.99 ต่อเดือนต่อเซิร์ฟเวอร์ ไม่รวมภาษี จากปกติ $5.99 ราคานี้ไม่เปลี่ยนตราบเท่าที่การสมัครยังใช้งานอยู่ ซื้อได้ใน Discord และยกเลิกได้ทุกเมื่อ"
+  },
+  "facts.pricing.business": {
+    "message": "Business: ตามที่ร้องขอ พร้อมอินสแตนซ์เฉพาะและการดูแลช่วยเหลือ"
+  },
+  "nav.compare": {
+    "message": "เปรียบเทียบฟรีกับ Premium"
+  },
+  "facts.limits": {
+    "message": "ขีดจำกัดของเวอร์ชันฟรี"
+  },
+  "facts.limits.row": {
+    "message": "การตั้งค่า"
+  },
+  "facts.limits.free": {
+    "message": "ฟรี"
+  },
+  "facts.premium": {
+    "message": "เฉพาะ Premium"
+  },
+  "facts.not": {
+    "message": "สิ่งที่ RaidProtect ไม่ทำ"
+  },
+  "facts.not.music": {
+    "message": "นี่ไม่ใช่บอทอเนกประสงค์ ไม่มีเพลง เกม หรือระบบเลเวล"
+  },
+  "facts.not.messages": {
+    "message": "ข้อมูลสำรองประกอบด้วยช่อง บทบาท และสิทธิ์ ไม่มีข้อความเลย"
+  },
+  "facts.not.ip": {
+    "message": "Captcha ของบอทไม่เก็บที่อยู่ IP ของสมาชิก"
+  },
+  "facts.not.hierarchy": {
+    "message": "บอทลงโทษสมาชิกที่มีบทบาทสูงกว่าบทบาทของบอทไม่ได้ เป็นกฎของ Discord"
+  },
+  "facts.not.official": {
+    "message": "บอทนี้ไม่ได้เผยแพร่โดย Discord"
+  },
+  "facts.sources": {
+    "message": "ตรวจสอบได้ที่"
+  },
+  "facts.sources.docs": {
+    "message": "เอกสาร"
+  },
+  "nav.commands": {
+    "message": "คำสั่งทั้งหมด"
+  },
+  "faqPage.title": {
+    "message": "คำถามที่พบบ่อย"
+  },
+  "facts.sources.changelog": {
+    "message": "สิ่งใหม่ในแต่ละเวอร์ชัน"
+  },
+  "faqPage.start": {
+    "message": "เริ่มต้นใช้ RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect ใช้ทำอะไร?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect คือบอทป้องกันสำหรับ Discord ช่วยปกป้องเซิร์ฟเวอร์ของคุณจากเรด สแปม และการหลอกลวง และช่วยทีมงานของคุณดูแลเซิร์ฟเวอร์"
+  },
+  "nav.features": {
+    "message": "ฟีเจอร์ทั้งหมด"
+  },
+  "faqPage.add.q": {
+    "message": "เพิ่ม RaidProtect ลงในเซิร์ฟเวอร์ของฉันได้อย่างไร?"
+  },
+  "faqPage.add.a": {
+    "message": "คลิก “เพิ่มบอท” ที่ด้านบนของเว็บไซต์ เลือกเซิร์ฟเวอร์ของคุณ และให้สิทธิ์ผู้ดูแลระบบ จากนั้นพิมพ์ /setup ผู้ช่วยจะเปิดการป้องกันที่แนะนำให้ มีบอทเลียนแบบที่ใช้ชื่อเดียวกัน โปรดเชิญบอทจากเว็บไซต์ของเราเท่านั้น"
+  },
+  "faqPage.add.more": {
+    "message": "คู่มือการติดตั้ง"
+  },
+  "faqPage.admin.q": {
+    "message": "ทำไมบอทจึงขอสิทธิ์ผู้ดูแลระบบ?"
+  },
+  "faqPage.admin.a": {
+    "message": "สิทธิ์นี้ทำให้บอทดูแลทุกช่องของคุณได้โดยไม่ต้องตั้งค่าเพิ่ม และควรวางบทบาทของบอทไว้ระดับเดียวกับบทบาทของผู้ดูแลระบบ เพราะ Discord ไม่ให้บอทลงโทษสมาชิกที่มีบทบาทสูงกว่าบทบาทของบอท"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect รองรับภาษาของฉันไหม?"
+  },
+  "faqPage.language.a": {
+    "message": "บอทรองรับ 30 ภาษา เลือกภาษาของเซิร์ฟเวอร์ได้ใน /settings และสมาชิกแต่ละคนเลือกภาษาของตัวเองได้ด้วย /me"
+  },
+  "faqPage.language.more": {
+    "message": "ภาษาที่รองรับ"
+  },
+  "faqPage.protection": {
+    "message": "ปกป้องเซิร์ฟเวอร์"
+  },
+  "faqPage.raid.q": {
+    "message": "เซิร์ฟเวอร์ของฉันกำลังถูกเรด ต้องทำอย่างไร?"
+  },
+  "faqPage.raid.a": {
+    "message": "พิมพ์ /raidmode เพื่อหยุดไม่ให้คนใหม่เข้ามา หากผู้เรดที่เข้ามาแล้วกำลังสแปม ให้ล็อกช่องที่ถูกโจมตีด้วย /lock เมื่อสถานการณ์สงบ ให้แบนบัญชีที่เหลือและซ่อมช่องที่เสียหายด้วย /backup"
+  },
+  "faqPage.raid.more": {
+    "message": "การป้องกันเรดโดยละเอียด"
+  },
+  "faqPage.captcha.q": {
+    "message": "จำเป็นต้องใช้ Captcha ไหม?"
+  },
+  "faqPage.captcha.a": {
+    "message": "ไม่จำเป็น คุณเลือกได้ว่าจะเปิดให้สมาชิกใหม่ทุกคน หรือเปิดเฉพาะระหว่างเรด"
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha โดยละเอียด"
+  },
+  "faqPage.scam.q": {
+    "message": "บอทลบรูปภาพหลอกลวงไหม?"
+  },
+  "faqPage.scam.a": {
+    "message": "ลบ ScamLens ทำงานทันทีที่บอทเข้าเซิร์ฟเวอร์ โดยลบรูปภาพหลอกลวงที่รู้จักและลงโทษบัญชีที่โพสต์"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens โดยละเอียด"
+  },
+  "faqPage.restore.q": {
+    "message": "กู้คืนช่องที่ถูกลบได้ไหม?"
+  },
+  "faqPage.restore.a": {
+    "message": "ได้ ด้วย /backup หากมีข้อมูลสำรอง ช่องจะถูกสร้างใหม่พร้อมสิทธิ์เดิม ส่วนข้อความในช่องกู้คืนไม่ได้"
+  },
+  "faqPage.restore.more": {
+    "message": "การสำรองข้อมูลโดยละเอียด"
+  },
+  "faqPage.commands": {
+    "message": "คำสั่งและปัญหาที่พบบ่อย"
+  },
+  "faqPage.list.q": {
+    "message": "ดูรายการคำสั่งได้ที่ไหน?"
+  },
+  "faqPage.list.a": {
+    "message": "หน้าคำสั่งจัดกลุ่มตามโมดูล พร้อมตัวเลือกและสิทธิ์ที่ต้องใช้ ใน Discord ให้พิมพ์ / ในช่องใดก็ได้"
+  },
+  "faqPage.error.q": {
+    "message": "บอทแจ้งข้อผิดพลาดหรือไม่ลงโทษ ต้องทำอย่างไร?"
+  },
+  "faqPage.error.a": {
+    "message": "ตรวจสอบว่าบอทมีสิทธิ์ผู้ดูแลระบบ และบทบาทของบอทอยู่สูงพอในรายการบทบาท นอกจากนี้ระบบป้องกันสแปมจะข้ามทีมงานเป็นค่าเริ่มต้น ซึ่งมักเป็นสาเหตุเมื่อคุณทดสอบด้วยบัญชีของตัวเอง"
+  },
+  "faqPage.error.more": {
+    "message": "ปัญหาที่พบบ่อยทั้งหมด"
+  },
+  "faqPage.support.q": {
+    "message": "ติดต่อฝ่ายสนับสนุนได้อย่างไร?"
+  },
+  "faqPage.support.a": {
+    "message": "เข้าร่วมเซิร์ฟเวอร์ Discord ของเรา ทีมงานจะตอบคุณโดยตรง"
+  },
+  "faqPage.support.more": {
+    "message": "เข้าเซิร์ฟเวอร์สนับสนุน"
+  },
+  "faqPage.premium": {
+    "message": "ฟรีและ Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect ใช้ฟรีไหม?"
+  },
+  "faqPage.free.a": {
+    "message": "ฟรี การป้องกันเรด ป้องกันสแปม Captcha ScamLens และการดูแลใช้ได้ฟรี Premium ขยายขีดจำกัดบางอย่างและเพิ่มการปรับแต่ง"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: คำถามที่พบบ่อยเกี่ยวกับ RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "การติดตั้ง สิทธิ์ เรด Captcha คำสั่ง Premium: คำตอบสำหรับคำถามที่พบบ่อยที่สุดเกี่ยวกับ RaidProtect บอทป้องกันสำหรับ Discord"
+  },
+  "faqPage.intro": {
+    "message": "คำตอบสำหรับคำถามที่เราได้รับบ่อยที่สุดเกี่ยวกับ RaidProtect"
+  },
+  "commands.search": {
+    "message": "ค้นหาคำสั่ง"
+  },
+  "commands.page.intro": {
+    "message": "คำสั่งทั้งหมด {count} คำสั่งของ RaidProtect คลิกที่คำสั่งเพื่อดูตัวเลือกและสิทธิ์ที่ต้องใช้"
+  },
+  "commands.filters": {
+    "message": "กรองตามโมดูล"
+  },
+  "commands.all": {
+    "message": "ทั้งหมด"
+  },
+  "commands.none": {
+    "message": "ไม่พบคำสั่งที่ตรงกัน"
+  },
+  "commands.reset": {
+    "message": "แสดงคำสั่งทั้งหมด"
+  },
+  "features.raids": {
+    "message": "ต้านเรด"
+  },
+  "features.raids.text": {
+    "message": "บล็อกบัญชีที่เข้ามาเป็นระลอก และเลือกว่าใครเข้าร่วมได้"
+  },
+  "features.spam": {
+    "message": "ต้านสแปมและการหลอกลวง"
+  },
+  "features.spam.text": {
+    "message": "ข้อความที่ไม่ต้องการจะถูกลบ และผู้ส่งจะถูกลงโทษ"
+  },
+  "features.moderation": {
+    "message": "การดูแล"
+  },
+  "features.moderation.text": {
+    "message": "ลงโทษสมาชิก ดูประวัติ และจัดการรายงานจากสมาชิก"
+  },
+  "features.security": {
+    "message": "ความปลอดภัยของเซิร์ฟเวอร์"
+  },
+  "features.security.text": {
+    "message": "ค้นหาจุดอ่อน ปกป้องบทบาทของทีมงาน และย้อนกลับหลังเกิดปัญหา"
+  },
+  "features.community": {
+    "message": "การต้อนรับและชุมชน"
+  },
+  "features.community.text": {
+    "message": "ต้อนรับสมาชิกใหม่และจัดการเซิร์ฟเวอร์ในทุกวัน"
+  },
+  "features.intro": {
+    "message": "ทุกอย่างที่ RaidProtect ทำให้เซิร์ฟเวอร์ Discord ของคุณ จัดตามความต้องการ แต่ละฟีเจอร์มีหน้าของตัวเอง พร้อมการตั้งค่าและคำถามที่พบบ่อย"
+  },
+  "features.more": {
+    "message": "ศึกษาเพิ่มเติม"
+  },
+  "features.more.commands": {
+    "message": "ค้นหาคำสั่งตามชื่อหรือโมดูล พร้อมตัวเลือกและสิทธิ์ที่ต้องใช้"
+  },
+  "features.more.compare": {
+    "message": "เวอร์ชันฟรีมีอะไรอยู่แล้ว และ Premium ขยายขีดจำกัดใดบ้าง"
+  },
+  "nav.docs": {
+    "message": "ดูเอกสารทั้งหมด"
+  },
+  "commands.type.user": {
+    "message": "ผู้ใช้"
+  },
+  "commands.type.channel": {
+    "message": "ช่อง"
+  },
+  "commands.type.role": {
+    "message": "บทบาท"
+  },
+  "commands.type.duration": {
+    "message": "ระยะเวลา"
+  },
+  "commands.type.number": {
+    "message": "ตัวเลข"
+  },
+  "commands.type.boolean": {
+    "message": "ใช่หรือไม่"
+  },
+  "commands.type.choice": {
+    "message": "รายการตัวเลือก"
+  },
+  "commands.type.text": {
+    "message": "ข้อความ"
+  },
+  "commands.required": {
+    "message": "จำเป็น"
+  },
+  "commands.optional": {
+    "message": "ไม่บังคับ"
+  },
+  "commands.noOption": {
+    "message": "คำสั่งนี้ไม่มีตัวเลือก พิมพ์ได้เลย"
+  },
+  "commands.doc": {
+    "message": "อ่านเอกสารเรื่อง {name}"
+  },
+  "commands.options": {
+    "message": "ตัวเลือก"
+  },
+  "commands.permission": {
+    "message": "สิทธิ์ที่ต้องใช้"
+  },
+  "premium.action.basic": {
+    "message": "เพิ่ม"
+  },
+  "premium.action.founder": {
+    "message": "สมัคร"
+  },
+  "premium.offer.founder.lead": {
+    "message": "ทุกอย่างใน Basic และเพิ่ม:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "ขีดจำกัดสูงขึ้นในทุกโมดูล"
+  },
+  "premium.offer.business.lead": {
+    "message": "ทุกอย่างใน Founder และเพิ่ม:"
+  },
+  "premium.compare.essentials": {
+    "message": "ป้องกันเรด ป้องกันสแปม Captcha และการดูแล"
+  },
+  "premium.compare.against": {
+    "message": "เปรียบเทียบ Basic กับ"
+  },
+  "premium.compare.detail": {
+    "message": "รายละเอียดแยกตามโมดูล"
+  },
+  "premium.compare.closeAll": {
+    "message": "ย่อทั้งหมด"
+  },
+  "premium.compare.openAll": {
+    "message": "ขยายทั้งหมด"
   }
 }

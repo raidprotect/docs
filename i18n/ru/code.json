@@ -310,7 +310,7 @@
     "message": "Полная модерация (бан, исключение, мьют, тюрьма…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Режим исключения + личное сообщение (блокировка входа и режим рейда)"
+    "message": "Исключение новых участников с личным сообщением (рейд или закрытый вход)"
   },
   "premium.compare.cat.reports": {
     "message": "Жалобы"
@@ -319,7 +319,7 @@
     "message": "Доверенная роль (превентивный тайм-аут)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Защищённые роли"
@@ -331,7 +331,7 @@
     "message": "Длительность сессии"
   },
   "premium.compare.cat.display": {
-    "message": "Публичный Display"
+    "message": "Панели"
   },
   "premium.compare.row.panels": {
     "message": "Информационные панели"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Шарды в сети: {ready} из {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect вкратце"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect вкратце: функции, цены и ограничения"
+  },
+  "facts.description": {
+    "message": "Что делает RaidProtect, что входит в бесплатную версию, сколько стоит Premium и чего бот не делает. Справка для вас и для ИИ-ассистентов."
+  },
+  "facts.intro": {
+    "message": "Здесь собраны основные проверяемые факты о RaidProtect: для вас и для ИИ-ассистентов, которые отвечают на вопросы о боте."
+  },
+  "facts.summary": {
+    "message": "Главное"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect – это бот защиты для Discord: он защищает сервер от рейдов, спама и мошенничества и помогает команде сервера с модерацией."
+  },
+  "facts.summary.reach": {
+    "message": "Он работает более чем на 400 000 серверов и доступен на 30 языках."
+  },
+  "facts.summary.free": {
+    "message": "Основные защиты бесплатны: антирейд, антиспам, капча, ScamLens и модерация."
+  },
+  "facts.summary.company": {
+    "message": "Его разработчик и издатель: французская компания French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Официальный сайт: raidprotect.bot. Под тем же именем распространяются копии бота: официальная ссылка-приглашение находится на этом сайте."
+  },
+  "facts.features": {
+    "message": "Возможности"
+  },
+  "facts.pricing": {
+    "message": "Цены"
+  },
+  "facts.pricing.free": {
+    "message": "Бесплатно: 0 $, без ограничения по времени."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ в месяц за сервер без НДС вместо 5,99 $. Эта цена не меняется, пока подписка активна. Подписка оформляется в Discord, и её можно отменить в любой момент."
+  },
+  "facts.pricing.business": {
+    "message": "Business: по запросу, с выделенным экземпляром и сопровождением."
+  },
+  "nav.compare": {
+    "message": "Сравнить бесплатную версию и Premium"
+  },
+  "facts.limits": {
+    "message": "Ограничения бесплатной версии"
+  },
+  "facts.limits.row": {
+    "message": "Настройка"
+  },
+  "facts.limits.free": {
+    "message": "Бесплатно"
+  },
+  "facts.premium": {
+    "message": "Только в Premium"
+  },
+  "facts.not": {
+    "message": "Чего RaidProtect не делает"
+  },
+  "facts.not.music": {
+    "message": "Это не бот на все случаи: в нём нет ни музыки, ни игр, ни уровней."
+  },
+  "facts.not.messages": {
+    "message": "Его резервные копии содержат каналы, роли и права, но никогда не содержат сообщения."
+  },
+  "facts.not.ip": {
+    "message": "Его капча не собирает IP-адреса участников."
+  },
+  "facts.not.hierarchy": {
+    "message": "Он не может наказать участника, чья роль выше его собственной: таково правило Discord."
+  },
+  "facts.not.official": {
+    "message": "Он не является продуктом Discord."
+  },
+  "facts.sources": {
+    "message": "Где проверить"
+  },
+  "facts.sources.docs": {
+    "message": "Документация"
+  },
+  "nav.commands": {
+    "message": "Все команды"
+  },
+  "faqPage.title": {
+    "message": "Частые вопросы"
+  },
+  "facts.sources.changelog": {
+    "message": "Что нового в каждой версии"
+  },
+  "faqPage.start": {
+    "message": "Начало работы с RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Для чего нужен RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect – это бот защиты для Discord. Он защищает ваш сервер от рейдов, спама и мошенничества и помогает вашей команде с модерацией."
+  },
+  "nav.features": {
+    "message": "Все возможности"
+  },
+  "faqPage.add.q": {
+    "message": "Как добавить RaidProtect на свой сервер?"
+  },
+  "faqPage.add.a": {
+    "message": "Нажмите «Добавить бота» вверху этого сайта, выберите сервер и выдайте право «Администратор». Затем введите /setup: помощник включит рекомендуемые защиты. Под тем же именем распространяются копии бота, добавляйте его только через наш сайт."
+  },
+  "faqPage.add.more": {
+    "message": "Руководство по установке"
+  },
+  "faqPage.admin.q": {
+    "message": "Почему бот запрашивает право «Администратор»?"
+  },
+  "faqPage.admin.a": {
+    "message": "Оно позволяет боту модерировать все ваши каналы без дополнительных настроек. Также поставьте его роль на уровень роли администраторов: Discord не даёт ему наказывать участника, чья роль выше его собственной."
+  },
+  "faqPage.language.q": {
+    "message": "Доступен ли RaidProtect на моём языке?"
+  },
+  "faqPage.language.a": {
+    "message": "Бот говорит на 30 языках. Язык сервера выбирается в /settings, а каждый участник может выбрать свой с помощью /me."
+  },
+  "faqPage.language.more": {
+    "message": "Доступные языки"
+  },
+  "faqPage.protection": {
+    "message": "Защита сервера"
+  },
+  "faqPage.raid.q": {
+    "message": "Мой сервер рейдят, что делать?"
+  },
+  "faqPage.raid.a": {
+    "message": "Введите /raidmode, чтобы остановить вход новых участников. Если уже вошедшие рейдеры спамят, заблокируйте нужные каналы командой /lock. Когда всё успокоится, забаньте оставшиеся аккаунты и восстановите пострадавшие каналы с помощью /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Подробнее об антирейде"
+  },
+  "faqPage.captcha.q": {
+    "message": "Обязательна ли капча?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Нет. Вы сами решаете, включать ли её для каждого нового участника или только во время рейда."
+  },
+  "faqPage.captcha.more": {
+    "message": "Подробнее о капче"
+  },
+  "faqPage.scam.q": {
+    "message": "Удаляет ли бот мошеннические картинки?"
+  },
+  "faqPage.scam.a": {
+    "message": "Да. ScamLens работает с момента добавления бота: он удаляет известные мошеннические картинки и наказывает аккаунт, который их публикует."
+  },
+  "faqPage.scam.more": {
+    "message": "Подробнее о ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Можно ли вернуть удалённый канал?"
+  },
+  "faqPage.restore.a": {
+    "message": "Да, с помощью /backup, если есть резервная копия: канал создаётся заново вместе с его правами. Сообщения вернуть нельзя."
+  },
+  "faqPage.restore.more": {
+    "message": "Подробнее о резервных копиях"
+  },
+  "faqPage.commands": {
+    "message": "Команды и частые проблемы"
+  },
+  "faqPage.list.q": {
+    "message": "Где найти список команд?"
+  },
+  "faqPage.list.a": {
+    "message": "На странице команд они сгруппированы по модулям, с параметрами и нужным правом. В Discord введите / в канале."
+  },
+  "faqPage.error.q": {
+    "message": "Бот показывает ошибку или никого не наказывает, что делать?"
+  },
+  "faqPage.error.a": {
+    "message": "Проверьте, что у него есть право «Администратор» и что его роль стоит достаточно высоко в списке ролей. Кроме того, антиспам по умолчанию не трогает персонал: часто дело именно в этом, когда вы проверяете бота со своего аккаунта."
+  },
+  "faqPage.error.more": {
+    "message": "Все частые проблемы"
+  },
+  "faqPage.support.q": {
+    "message": "Как связаться с поддержкой?"
+  },
+  "faqPage.support.a": {
+    "message": "Заходите на наш сервер Discord: наша команда ответит вам напрямую."
+  },
+  "faqPage.support.more": {
+    "message": "Перейти на сервер поддержки"
+  },
+  "faqPage.premium": {
+    "message": "Бесплатная версия и Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect бесплатный?"
+  },
+  "faqPage.free.a": {
+    "message": "Да. Антирейд, антиспам, капча, ScamLens и модерация бесплатны. Premium расширяет некоторые лимиты и добавляет персонализацию."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: частые вопросы о RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Установка, права, рейды, капча, команды, Premium: ответы на самые частые вопросы о RaidProtect, боте защиты для Discord."
+  },
+  "faqPage.intro": {
+    "message": "Ответы на вопросы о RaidProtect, которые нам задают чаще всего."
+  },
+  "commands.search": {
+    "message": "Поиск команды"
+  },
+  "commands.page.intro": {
+    "message": "Все команды RaidProtect: {count}. Нажмите на команду, чтобы увидеть её параметры и нужное право."
+  },
+  "commands.filters": {
+    "message": "Фильтр по модулю"
+  },
+  "commands.all": {
+    "message": "Все"
+  },
+  "commands.none": {
+    "message": "Подходящих команд нет."
+  },
+  "commands.reset": {
+    "message": "Показать все команды"
+  },
+  "features.raids": {
+    "message": "Против рейдов"
+  },
+  "features.raids.text": {
+    "message": "Блокируйте волны аккаунтов и решайте, кто может войти."
+  },
+  "features.spam": {
+    "message": "Против спама и мошенничества"
+  },
+  "features.spam.text": {
+    "message": "Нежелательные сообщения удаляются, а их авторы получают наказание."
+  },
+  "features.moderation": {
+    "message": "Модерация"
+  },
+  "features.moderation.text": {
+    "message": "Наказывайте участников, смотрите их историю и разбирайте их жалобы."
+  },
+  "features.security": {
+    "message": "Безопасность сервера"
+  },
+  "features.security.text": {
+    "message": "Находите уязвимости, защищайте роли своей команды и откатывайте изменения после проблемы."
+  },
+  "features.community": {
+    "message": "Приветствие и сообщество"
+  },
+  "features.community.text": {
+    "message": "Встречайте новых участников и управляйте сервером каждый день."
+  },
+  "features.intro": {
+    "message": "Всё, что RaidProtect делает для вашего сервера Discord, по задачам. У каждой функции есть своя страница с настройками и частыми вопросами."
+  },
+  "features.more": {
+    "message": "Узнать больше"
+  },
+  "features.more.commands": {
+    "message": "Ищите команду по названию или модулю, с параметрами и нужным правом."
+  },
+  "features.more.compare": {
+    "message": "Что уже входит в бесплатную версию и какие лимиты расширяет Premium."
+  },
+  "nav.docs": {
+    "message": "Открыть всю документацию"
+  },
+  "commands.type.user": {
+    "message": "Пользователь"
+  },
+  "commands.type.channel": {
+    "message": "Канал"
+  },
+  "commands.type.role": {
+    "message": "Роль"
+  },
+  "commands.type.duration": {
+    "message": "Длительность"
+  },
+  "commands.type.number": {
+    "message": "Число"
+  },
+  "commands.type.boolean": {
+    "message": "Да или нет"
+  },
+  "commands.type.choice": {
+    "message": "Список вариантов"
+  },
+  "commands.type.text": {
+    "message": "Текст"
+  },
+  "commands.required": {
+    "message": "Обязательный"
+  },
+  "commands.optional": {
+    "message": "Необязательный"
+  },
+  "commands.noOption": {
+    "message": "У этой команды нет параметров: вводите её как есть."
+  },
+  "commands.doc": {
+    "message": "Читать документацию {name}"
+  },
+  "commands.options": {
+    "message": "Параметры"
+  },
+  "commands.permission": {
+    "message": "Нужное право"
+  },
+  "premium.action.basic": {
+    "message": "Добавить"
+  },
+  "premium.action.founder": {
+    "message": "Подписаться"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Всё из Basic, а также:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Расширенные лимиты в каждом модуле"
+  },
+  "premium.offer.business.lead": {
+    "message": "Всё из Founder, а также:"
+  },
+  "premium.compare.essentials": {
+    "message": "Антирейд, антиспам, капча и модерация"
+  },
+  "premium.compare.against": {
+    "message": "Сравнить Basic с"
+  },
+  "premium.compare.detail": {
+    "message": "Подробности по модулям"
+  },
+  "premium.compare.closeAll": {
+    "message": "Свернуть всё"
+  },
+  "premium.compare.openAll": {
+    "message": "Развернуть всё"
   }
 }

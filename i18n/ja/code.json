@@ -310,7 +310,7 @@
     "message": "完全なモデレーション（BAN、キック、ミュート、Jail など）"
   },
   "premium.compare.row.kickMode": {
-    "message": "キックモード + DM（参加ロックとレイドモード）"
+    "message": "新規参加者を DM 付きでキック（レイド中または参加ロック中）"
   },
   "premium.compare.cat.reports": {
     "message": "通報"
@@ -319,7 +319,7 @@
     "message": "信頼ロール（予防的なタイムアウト）"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "保護されたロール"
@@ -331,7 +331,7 @@
     "message": "セッション時間"
   },
   "premium.compare.cat.display": {
-    "message": "公開パネル"
+    "message": "パネル"
   },
   "premium.compare.row.panels": {
     "message": "情報パネル"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "オンラインのシャード：{ready} / {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "ひと目でわかる RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "ひと目でわかる RaidProtect：機能、料金、制限"
+  },
+  "facts.description": {
+    "message": "RaidProtect の機能、無料版の内容、Premium の料金、そしてボットがしないこと。皆さんと AI アシスタントのための概要ページです。"
+  },
+  "facts.intro": {
+    "message": "このページは、確認できるいくつかの事実で RaidProtect をまとめたものです。皆さんはもちろん、ボットに関する質問に答える AI アシスタントに向けたページでもあります。"
+  },
+  "facts.summary": {
+    "message": "要点"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect は Discord 向けの保護ボットです。レイド、スパム、詐欺からサーバーを守り、運営チームのモデレーションを支援します。"
+  },
+  "facts.summary.reach": {
+    "message": "400,000 以上のサーバーに導入されていて、30 言語に対応しています。"
+  },
+  "facts.summary.free": {
+    "message": "主な保護機能は無料です。アンチレイド、スパム対策、キャプチャ、ScamLens、モデレーションが使えます。"
+  },
+  "facts.summary.company": {
+    "message": "フランスの企業 French Community Agency (SAS) が提供しています。"
+  },
+  "facts.summary.official": {
+    "message": "公式サイトは raidprotect.bot です。同じ名前を使うコピーボットが出回っています。公式の招待リンクは、このサイトにあるものです。"
+  },
+  "facts.features": {
+    "message": "機能"
+  },
+  "facts.pricing": {
+    "message": "料金"
+  },
+  "facts.pricing.free": {
+    "message": "無料：$0、期間の制限はありません。"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder：1 サーバーあたり月額 $2.99（税別）、通常は $5.99。購読が有効な限り、この価格は変わりません。Discord 内で購入でき、いつでも解約できます。"
+  },
+  "facts.pricing.business": {
+    "message": "Business：お問い合わせに応じて提供。専用インスタンスと個別サポートが付きます。"
+  },
+  "nav.compare": {
+    "message": "無料版と Premium を比較"
+  },
+  "facts.limits": {
+    "message": "無料版の制限"
+  },
+  "facts.limits.row": {
+    "message": "設定"
+  },
+  "facts.limits.free": {
+    "message": "無料"
+  },
+  "facts.premium": {
+    "message": "Premium 限定"
+  },
+  "facts.not": {
+    "message": "RaidProtect がしないこと"
+  },
+  "facts.not.music": {
+    "message": "多目的ボットではありません。音楽、ゲーム、レベルの機能はありません。"
+  },
+  "facts.not.messages": {
+    "message": "バックアップに含まれるのはチャンネル、ロール、権限です。メッセージは一切含まれません。"
+  },
+  "facts.not.ip": {
+    "message": "キャプチャがメンバーの IP アドレスを取得することはありません。"
+  },
+  "facts.not.hierarchy": {
+    "message": "自分より上のロールを持つメンバーは処罰できません。これは Discord のルールです。"
+  },
+  "facts.not.official": {
+    "message": "Discord が提供するボットではありません。"
+  },
+  "facts.sources": {
+    "message": "確認先"
+  },
+  "facts.sources.docs": {
+    "message": "ドキュメント"
+  },
+  "nav.commands": {
+    "message": "すべてのコマンド"
+  },
+  "faqPage.title": {
+    "message": "よくある質問"
+  },
+  "facts.sources.changelog": {
+    "message": "各バージョンの新機能"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect を始める"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect は何をするボットですか？"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect は Discord 向けの保護ボットです。レイド、スパム、詐欺からサーバーを守り、運営チームのモデレーションを支援します。"
+  },
+  "nav.features": {
+    "message": "すべての機能"
+  },
+  "faqPage.add.q": {
+    "message": "RaidProtect をサーバーに追加するには？"
+  },
+  "faqPage.add.a": {
+    "message": "このサイト上部の「ボットを追加」をクリックし、サーバーを選んで管理者権限を付与してください。次に /setup と入力すると、セットアップ画面からおすすめの保護が有効になります。同じ名前のコピーボットが出回っているため、必ず当サイトから招待してください。"
+  },
+  "faqPage.add.more": {
+    "message": "導入ガイド"
+  },
+  "faqPage.admin.q": {
+    "message": "なぜボットは管理者権限を求めるのですか？"
+  },
+  "faqPage.admin.a": {
+    "message": "追加の設定なしで、すべてのチャンネルをモデレーションできるようにするためです。ボットのロールは管理者ロールと同じ高さに置いてください。Discord では、自分より上のロールを持つメンバーを処罰できません。"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect は自分の言語に対応していますか？"
+  },
+  "faqPage.language.a": {
+    "message": "ボットは 30 言語に対応しています。サーバーの言語は /settings で選び、各メンバーは /me で自分の言語を選べます。"
+  },
+  "faqPage.language.more": {
+    "message": "対応言語"
+  },
+  "faqPage.protection": {
+    "message": "サーバーを守る"
+  },
+  "faqPage.raid.q": {
+    "message": "サーバーがレイドを受けています。どうすればいいですか？"
+  },
+  "faqPage.raid.a": {
+    "message": "/raidmode と入力して新規参加を止めます。すでに参加した荒らしがスパムしている場合は、/lock で狙われたチャンネルをロックします。落ち着いたら、残ったアカウントを BAN し、/backup で被害を受けたチャンネルを修復してください。"
+  },
+  "faqPage.raid.more": {
+    "message": "アンチレイドの詳細"
+  },
+  "faqPage.captcha.q": {
+    "message": "キャプチャは必須ですか？"
+  },
+  "faqPage.captcha.a": {
+    "message": "いいえ。新しいメンバー全員に有効にするか、レイド中だけにするかを選べます。"
+  },
+  "faqPage.captcha.more": {
+    "message": "キャプチャの詳細"
+  },
+  "faqPage.scam.q": {
+    "message": "ボットは詐欺画像を削除しますか？"
+  },
+  "faqPage.scam.a": {
+    "message": "はい。ScamLens はボットの参加直後から有効です。既知の詐欺画像を削除し、投稿したアカウントを処罰します。"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens の詳細"
+  },
+  "faqPage.restore.q": {
+    "message": "削除されたチャンネルは復元できますか？"
+  },
+  "faqPage.restore.a": {
+    "message": "はい、バックアップがあれば /backup で復元できます。チャンネルは権限も含めて再作成されます。ただし、メッセージは復元できません。"
+  },
+  "faqPage.restore.more": {
+    "message": "バックアップの詳細"
+  },
+  "faqPage.commands": {
+    "message": "コマンドとよくあるトラブル"
+  },
+  "faqPage.list.q": {
+    "message": "コマンド一覧はどこにありますか？"
+  },
+  "faqPage.list.a": {
+    "message": "コマンドページでは、モジュールごとにオプションと必要な権限を確認できます。Discord では、チャンネルで / と入力してください。"
+  },
+  "faqPage.error.q": {
+    "message": "ボットがエラーを表示する、または処罰しない場合は？"
+  },
+  "faqPage.error.a": {
+    "message": "ボットに管理者権限があること、ロール一覧でボットのロールが十分に上にあることを確認してください。また、スパム対策は初期設定でスタッフを対象外にします。自分のアカウントで試しているときは、これが原因であることがよくあります。"
+  },
+  "faqPage.error.more": {
+    "message": "よくあるトラブル一覧"
+  },
+  "faqPage.support.q": {
+    "message": "サポートに連絡するには？"
+  },
+  "faqPage.support.a": {
+    "message": "当社の Discord サーバーに参加してください。チームが直接お答えします。"
+  },
+  "faqPage.support.more": {
+    "message": "サポートサーバーに参加"
+  },
+  "faqPage.premium": {
+    "message": "無料版と Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect は無料ですか？"
+  },
+  "faqPage.free.a": {
+    "message": "はい。アンチレイド、スパム対策、キャプチャ、ScamLens、モデレーションは無料です。Premium では一部の上限が広がり、カスタマイズが追加されます。"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ：RaidProtect のよくある質問"
+  },
+  "faqPage.description": {
+    "message": "導入、権限、レイド、キャプチャ、コマンド、Premium。Discord の保護ボット RaidProtect について、よくある質問にお答えします。"
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect についてよく寄せられる質問にお答えします。"
+  },
+  "commands.search": {
+    "message": "コマンドを検索"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect の全 {count} コマンドです。コマンドをクリックすると、オプションと必要な権限が表示されます。"
+  },
+  "commands.filters": {
+    "message": "モジュールで絞り込む"
+  },
+  "commands.all": {
+    "message": "すべて"
+  },
+  "commands.none": {
+    "message": "一致するコマンドはありません。"
+  },
+  "commands.reset": {
+    "message": "すべてのコマンドを表示"
+  },
+  "features.raids": {
+    "message": "レイド対策"
+  },
+  "features.raids.text": {
+    "message": "アカウントの大量参加を防ぎ、誰が参加できるかを決められます。"
+  },
+  "features.spam": {
+    "message": "スパム・詐欺対策"
+  },
+  "features.spam.text": {
+    "message": "迷惑なメッセージは削除され、投稿者は処罰されます。"
+  },
+  "features.moderation": {
+    "message": "モデレーション"
+  },
+  "features.moderation.text": {
+    "message": "メンバーを処罰し、履歴を確認し、メンバーからの通報に対応できます。"
+  },
+  "features.security": {
+    "message": "サーバーのセキュリティ"
+  },
+  "features.security.text": {
+    "message": "弱点を見つけ、スタッフのロールを守り、問題が起きたら元に戻せます。"
+  },
+  "features.community": {
+    "message": "歓迎とコミュニティ"
+  },
+  "features.community.text": {
+    "message": "新しいメンバーを迎え、日々のサーバー運営を行えます。"
+  },
+  "features.intro": {
+    "message": "RaidProtect が Discord サーバーのためにできることを、目的別にまとめました。各機能には、設定とよくある質問を載せた専用ページがあります。"
+  },
+  "features.more": {
+    "message": "さらに詳しく"
+  },
+  "features.more.commands": {
+    "message": "名前やモジュールでコマンドを探し、オプションと必要な権限を確認できます。"
+  },
+  "features.more.compare": {
+    "message": "無料版に含まれる内容と、Premium で広がる上限をご覧ください。"
+  },
+  "nav.docs": {
+    "message": "ドキュメント全体を見る"
+  },
+  "commands.type.user": {
+    "message": "ユーザー"
+  },
+  "commands.type.channel": {
+    "message": "チャンネル"
+  },
+  "commands.type.role": {
+    "message": "ロール"
+  },
+  "commands.type.duration": {
+    "message": "期間"
+  },
+  "commands.type.number": {
+    "message": "数値"
+  },
+  "commands.type.boolean": {
+    "message": "はい・いいえ"
+  },
+  "commands.type.choice": {
+    "message": "選択肢"
+  },
+  "commands.type.text": {
+    "message": "テキスト"
+  },
+  "commands.required": {
+    "message": "必須"
+  },
+  "commands.optional": {
+    "message": "任意"
+  },
+  "commands.noOption": {
+    "message": "このコマンドにオプションはありません。そのまま入力してください。"
+  },
+  "commands.doc": {
+    "message": "{name} のドキュメントを読む"
+  },
+  "commands.options": {
+    "message": "オプション"
+  },
+  "commands.permission": {
+    "message": "必要な権限"
+  },
+  "premium.action.basic": {
+    "message": "追加"
+  },
+  "premium.action.founder": {
+    "message": "登録"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic のすべてに加えて："
+  },
+  "premium.offer.founder.limits": {
+    "message": "すべてのモジュールで上限が拡大"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder のすべてに加えて："
+  },
+  "premium.compare.essentials": {
+    "message": "アンチレイド、スパム対策、キャプチャ、モデレーション"
+  },
+  "premium.compare.against": {
+    "message": "Basic と比較"
+  },
+  "premium.compare.detail": {
+    "message": "モジュールごとの詳細"
+  },
+  "premium.compare.closeAll": {
+    "message": "すべて閉じる"
+  },
+  "premium.compare.openAll": {
+    "message": "すべて開く"
   }
 }

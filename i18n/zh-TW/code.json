@@ -310,7 +310,7 @@
     "message": "完整管理（停權、踢出、禁言、監禁……）"
   },
   "premium.compare.row.kickMode": {
-    "message": "踢出模式 + 私訊（加入鎖定與突襲模式）"
+    "message": "踢出新加入者並傳送私訊（突襲或加入鎖定時）"
   },
   "premium.compare.cat.reports": {
     "message": "檢舉"
@@ -319,7 +319,7 @@
     "message": "信任角色（預防性超時）"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "受保護的角色"
@@ -331,7 +331,7 @@
     "message": "會話時長"
   },
   "premium.compare.cat.display": {
-    "message": "公開面板"
+    "message": "面板"
   },
   "premium.compare.row.panels": {
     "message": "資訊面板"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "線上分片：{ready} / {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect 快速了解"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect 快速了解：功能、價格與限制"
+  },
+  "facts.description": {
+    "message": "RaidProtect 能做什麼、免費版包含什麼、Premium 多少錢，以及這個機器人不做什麼。一份寫給您和 AI 助理的說明。"
+  },
+  "facts.intro": {
+    "message": "本頁用幾項可查證的事實概述 RaidProtect，寫給您，也寫給回答機器人相關問題的 AI 助理。"
+  },
+  "facts.summary": {
+    "message": "重點"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect 是一款 Discord 防護機器人：它幫伺服器抵禦突襲、垃圾訊息與詐騙，並協助團隊進行管理。"
+  },
+  "facts.summary.reach": {
+    "message": "它已進駐超過 400,000 個伺服器，支援 30 種語言。"
+  },
+  "facts.summary.free": {
+    "message": "主要防護功能免費：防突襲、防垃圾訊息、驗證碼、ScamLens 與管理。"
+  },
+  "facts.summary.company": {
+    "message": "它由法國公司 French Community Agency (SAS) 發行。"
+  },
+  "facts.summary.official": {
+    "message": "官方網站是 raidprotect.bot。市面上有同名的仿冒機器人：官方邀請連結就是本網站上的連結。"
+  },
+  "facts.features": {
+    "message": "功能"
+  },
+  "facts.pricing": {
+    "message": "價格"
+  },
+  "facts.pricing.free": {
+    "message": "免費版：$0，沒有時間限制。"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder：每個伺服器每月 $2.99（未稅），原價 $5.99。只要訂閱持續有效，這個價格就不會改變。在 Discord 內購買，可隨時取消。"
+  },
+  "facts.pricing.business": {
+    "message": "Business：依需求提供，含專屬執行個體與真人陪伴。"
+  },
+  "nav.compare": {
+    "message": "比較免費版與 Premium"
+  },
+  "facts.limits": {
+    "message": "免費版的限制"
+  },
+  "facts.limits.row": {
+    "message": "設定項目"
+  },
+  "facts.limits.free": {
+    "message": "免費版"
+  },
+  "facts.premium": {
+    "message": "Premium 專屬"
+  },
+  "facts.not": {
+    "message": "RaidProtect 不做什麼"
+  },
+  "facts.not.music": {
+    "message": "它不是全功能型機器人：沒有音樂、遊戲或等級功能。"
+  },
+  "facts.not.messages": {
+    "message": "它的備份包含頻道、身分組和權限，從不包含訊息。"
+  },
+  "facts.not.ip": {
+    "message": "它的驗證碼不會收集成員的 IP 位址。"
+  },
+  "facts.not.hierarchy": {
+    "message": "它無法處罰身分組高於自己的成員：這是 Discord 的規則。"
+  },
+  "facts.not.official": {
+    "message": "它並非由 Discord 發行。"
+  },
+  "facts.sources": {
+    "message": "查證來源"
+  },
+  "facts.sources.docs": {
+    "message": "文件"
+  },
+  "nav.commands": {
+    "message": "所有指令"
+  },
+  "faqPage.title": {
+    "message": "常見問題"
+  },
+  "facts.sources.changelog": {
+    "message": "各版本的更新內容"
+  },
+  "faqPage.start": {
+    "message": "開始使用 RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect 有什麼用途？"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect 是一款 Discord 防護機器人。它幫您的伺服器抵禦突襲、垃圾訊息與詐騙，並協助您的團隊進行管理。"
+  },
+  "nav.features": {
+    "message": "所有功能"
+  },
+  "faqPage.add.q": {
+    "message": "如何將 RaidProtect 新增到我的伺服器？"
+  },
+  "faqPage.add.a": {
+    "message": "點擊本網站上方的「新增機器人」，選擇您的伺服器並授予管理員權限。接著輸入 /setup：設定精靈會啟用建議的防護。市面上有同名的仿冒機器人，請只透過本網站邀請。"
+  },
+  "faqPage.add.more": {
+    "message": "安裝指南"
+  },
+  "faqPage.admin.q": {
+    "message": "為什麼機器人要求管理員權限？"
+  },
+  "faqPage.admin.a": {
+    "message": "有了這項權限，它不需額外設定就能管理您的所有頻道。另外，請將它的身分組放在與管理員身分組同一層級：Discord 不允許它處罰身分組高於自己的成員。"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect 支援我的語言嗎？"
+  },
+  "faqPage.language.a": {
+    "message": "機器人支援 30 種語言。伺服器語言在 /settings 中選擇，每位成員也可以用 /me 選擇自己的語言。"
+  },
+  "faqPage.language.more": {
+    "message": "支援的語言"
+  },
+  "faqPage.protection": {
+    "message": "保護您的伺服器"
+  },
+  "faqPage.raid.q": {
+    "message": "我的伺服器正遭到突襲，該怎麼辦？"
+  },
+  "faqPage.raid.a": {
+    "message": "輸入 /raidmode 阻止新成員加入。如果已經進來的突襲者在洗版，用 /lock 鎖定受攻擊的頻道。情況平息後，將剩下的帳號停權，並用 /backup 修復受損的頻道。"
+  },
+  "faqPage.raid.more": {
+    "message": "防突襲詳細說明"
+  },
+  "faqPage.captcha.q": {
+    "message": "驗證碼是強制的嗎？"
+  },
+  "faqPage.captcha.a": {
+    "message": "不是。由您決定要對每位新成員啟用，還是只在突襲期間啟用。"
+  },
+  "faqPage.captcha.more": {
+    "message": "驗證碼詳細說明"
+  },
+  "faqPage.scam.q": {
+    "message": "機器人會刪除詐騙圖片嗎？"
+  },
+  "faqPage.scam.a": {
+    "message": "會。機器人一加入，ScamLens 就已啟用：它會刪除已知的詐騙圖片，並處罰張貼圖片的帳號。"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens 詳細說明"
+  },
+  "faqPage.restore.q": {
+    "message": "刪除的頻道能救回來嗎？"
+  },
+  "faqPage.restore.a": {
+    "message": "可以，只要有備份，使用 /backup 即可：頻道會連同權限一起重新建立。但其中的訊息無法復原。"
+  },
+  "faqPage.restore.more": {
+    "message": "備份詳細說明"
+  },
+  "faqPage.commands": {
+    "message": "指令與常見問題"
+  },
+  "faqPage.list.q": {
+    "message": "在哪裡可以找到指令清單？"
+  },
+  "faqPage.list.a": {
+    "message": "指令頁面依模組列出所有指令，並註明選項與所需權限。在 Discord 上，於頻道中輸入 / 即可。"
+  },
+  "faqPage.error.q": {
+    "message": "機器人顯示錯誤或不執行處罰，該怎麼辦？"
+  },
+  "faqPage.error.a": {
+    "message": "請確認它擁有管理員權限，且它的身分組在身分組清單中夠高。另外，防垃圾訊息預設會忽略管理團隊：用您自己的帳號測試時，原因往往就在這裡。"
+  },
+  "faqPage.error.more": {
+    "message": "所有常見問題"
+  },
+  "faqPage.support.q": {
+    "message": "如何聯絡支援團隊？"
+  },
+  "faqPage.support.a": {
+    "message": "加入我們的 Discord 伺服器：我們的團隊會直接回覆您。"
+  },
+  "faqPage.support.more": {
+    "message": "加入支援伺服器"
+  },
+  "faqPage.premium": {
+    "message": "免費版與 Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect 是免費的嗎？"
+  },
+  "faqPage.free.a": {
+    "message": "是的。防突襲、防垃圾訊息、驗證碼、ScamLens 與管理功能都免費。Premium 提高部分上限，並增加自訂功能。"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ：RaidProtect 常見問題"
+  },
+  "faqPage.description": {
+    "message": "安裝、權限、突襲、驗證碼、指令、Premium：關於 Discord 防護機器人 RaidProtect 最常見問題的解答。"
+  },
+  "faqPage.intro": {
+    "message": "大家最常問我們的 RaidProtect 問題，解答都在這裡。"
+  },
+  "commands.search": {
+    "message": "搜尋指令"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect 的全部 {count} 個指令。點擊指令即可查看其選項與所需權限。"
+  },
+  "commands.filters": {
+    "message": "依模組篩選"
+  },
+  "commands.all": {
+    "message": "全部"
+  },
+  "commands.none": {
+    "message": "沒有符合的指令。"
+  },
+  "commands.reset": {
+    "message": "顯示所有指令"
+  },
+  "features.raids": {
+    "message": "對抗突襲"
+  },
+  "features.raids.text": {
+    "message": "擋下成批湧入的帳號，決定誰可以加入。"
+  },
+  "features.spam": {
+    "message": "對抗垃圾訊息與詐騙"
+  },
+  "features.spam.text": {
+    "message": "刪除垃圾訊息，並處罰發送者。"
+  },
+  "features.moderation": {
+    "message": "管理"
+  },
+  "features.moderation.text": {
+    "message": "處罰成員、查閱處罰紀錄、處理成員的檢舉。"
+  },
+  "features.security": {
+    "message": "伺服器安全"
+  },
+  "features.security.text": {
+    "message": "找出漏洞，保護團隊的身分組，出問題後還能回退。"
+  },
+  "features.community": {
+    "message": "歡迎與社群"
+  },
+  "features.community.text": {
+    "message": "迎接新成員，打理伺服器的日常事務。"
+  },
+  "features.intro": {
+    "message": "RaidProtect 能為您的 Discord 伺服器做的一切，依需求分類。每項功能都有專屬頁面，介紹設定與常見問題。"
+  },
+  "features.more": {
+    "message": "深入了解"
+  },
+  "features.more.commands": {
+    "message": "依名稱或模組搜尋指令，查看選項與所需權限。"
+  },
+  "features.more.compare": {
+    "message": "免費版已包含哪些功能，Premium 提高哪些上限。"
+  },
+  "nav.docs": {
+    "message": "查看完整文件"
+  },
+  "commands.type.user": {
+    "message": "使用者"
+  },
+  "commands.type.channel": {
+    "message": "頻道"
+  },
+  "commands.type.role": {
+    "message": "身分組"
+  },
+  "commands.type.duration": {
+    "message": "時長"
+  },
+  "commands.type.number": {
+    "message": "數字"
+  },
+  "commands.type.boolean": {
+    "message": "是或否"
+  },
+  "commands.type.choice": {
+    "message": "選項清單"
+  },
+  "commands.type.text": {
+    "message": "文字"
+  },
+  "commands.required": {
+    "message": "必填"
+  },
+  "commands.optional": {
+    "message": "選填"
+  },
+  "commands.noOption": {
+    "message": "此指令沒有選項：直接輸入即可。"
+  },
+  "commands.doc": {
+    "message": "閱讀 {name} 的文件"
+  },
+  "commands.options": {
+    "message": "選項"
+  },
+  "commands.permission": {
+    "message": "所需權限"
+  },
+  "premium.action.basic": {
+    "message": "新增"
+  },
+  "premium.action.founder": {
+    "message": "訂閱"
+  },
+  "premium.offer.founder.lead": {
+    "message": "包含 Basic 的所有功能，另有："
+  },
+  "premium.offer.founder.limits": {
+    "message": "每個模組的上限更高"
+  },
+  "premium.offer.business.lead": {
+    "message": "包含 Founder 的所有功能，另有："
+  },
+  "premium.compare.essentials": {
+    "message": "防突襲、防垃圾訊息、驗證碼與管理"
+  },
+  "premium.compare.against": {
+    "message": "Basic 對比"
+  },
+  "premium.compare.detail": {
+    "message": "各模組詳細比較"
+  },
+  "premium.compare.closeAll": {
+    "message": "全部收合"
+  },
+  "premium.compare.openAll": {
+    "message": "全部展開"
   }
 }

@@ -310,7 +310,7 @@
     "message": "Volledige moderatie (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Kickmodus + DM (joinlock en raidmodus)"
+    "message": "Nieuwkomers gekickt met een DM (raid of joinlock)"
   },
   "premium.compare.cat.reports": {
     "message": "Meldingen"
@@ -319,7 +319,7 @@
     "message": "Vertrouwde rol (preventieve time-out)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Beveiligde rollen"
@@ -331,7 +331,7 @@
     "message": "Sessieduur"
   },
   "premium.compare.cat.display": {
-    "message": "Openbaar display"
+    "message": "Panelen"
   },
   "premium.compare.row.panels": {
     "message": "Infopanelen"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shards online: {ready} van {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect in het kort"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect in het kort: functies, prijzen en limieten"
+  },
+  "facts.description": {
+    "message": "Wat RaidProtect doet, wat de gratis versie bevat, wat Premium kost en wat de bot niet doet. Een overzicht voor jou en voor AI-assistenten."
+  },
+  "facts.intro": {
+    "message": "Deze pagina vat RaidProtect samen in een paar controleerbare feiten, voor jou en voor de AI-assistenten die vragen over de bot beantwoorden."
+  },
+  "facts.summary": {
+    "message": "De kern"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect is een beschermingsbot voor Discord: hij verdedigt een server tegen raids, spam en oplichting en helpt het team met modereren."
+  },
+  "facts.summary.reach": {
+    "message": "Hij staat op meer dan 400.000 servers en is beschikbaar in 30 talen."
+  },
+  "facts.summary.free": {
+    "message": "De belangrijkste beschermingen zijn gratis: antiraid, antispam, captcha, ScamLens en moderatie."
+  },
+  "facts.summary.company": {
+    "message": "Hij wordt uitgegeven door het Franse bedrijf French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "De officiële website is raidprotect.bot. Er circuleren kopieën van de bot onder dezelfde naam: de officiële uitnodigingslink is die op deze website."
+  },
+  "facts.features": {
+    "message": "Functies"
+  },
+  "facts.pricing": {
+    "message": "Prijzen"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: $0, zonder tijdslimiet."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2,99 per maand en per server, excl. btw, in plaats van $5,99. Dit tarief verandert niet zolang het abonnement actief blijft. Je koopt het in Discord en kunt op elk moment opzeggen."
+  },
+  "facts.pricing.business": {
+    "message": "Business: op aanvraag, met een eigen instantie en persoonlijke begeleiding."
+  },
+  "nav.compare": {
+    "message": "Gratis en Premium vergelijken"
+  },
+  "facts.limits": {
+    "message": "Limieten van de gratis versie"
+  },
+  "facts.limits.row": {
+    "message": "Instelling"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Alleen met Premium"
+  },
+  "facts.not": {
+    "message": "Wat RaidProtect niet doet"
+  },
+  "facts.not.music": {
+    "message": "Het is geen allround bot: hij heeft geen muziek, spellen of levels."
+  },
+  "facts.not.messages": {
+    "message": "De back-ups bevatten de kanalen, rollen en machtigingen, nooit de berichten."
+  },
+  "facts.not.ip": {
+    "message": "De captcha verzamelt geen IP-adressen van leden."
+  },
+  "facts.not.hierarchy": {
+    "message": "Hij kan geen lid sanctioneren met een rol die boven de zijne staat: dat is een regel van Discord."
+  },
+  "facts.not.official": {
+    "message": "Hij is niet van Discord."
+  },
+  "facts.sources": {
+    "message": "Zelf controleren"
+  },
+  "facts.sources.docs": {
+    "message": "Documentatie"
+  },
+  "nav.commands": {
+    "message": "Alle commando’s"
+  },
+  "faqPage.title": {
+    "message": "Veelgestelde vragen"
+  },
+  "facts.sources.changelog": {
+    "message": "Nieuw in elke versie"
+  },
+  "faqPage.start": {
+    "message": "Aan de slag met RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Wat doet RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect is een beschermingsbot voor Discord. Hij verdedigt je server tegen raids, spam en oplichting en helpt je team met modereren."
+  },
+  "nav.features": {
+    "message": "Alle functies"
+  },
+  "faqPage.add.q": {
+    "message": "Hoe voeg ik RaidProtect toe aan mijn server?"
+  },
+  "faqPage.add.a": {
+    "message": "Klik bovenaan deze website op “Bot toevoegen”, kies je server en geef de machtiging Beheerder. Typ daarna /setup: de assistent schakelt de aanbevolen beschermingen in. Er circuleren kopieën van de bot onder dezelfde naam, dus nodig hem alleen via onze website uit."
+  },
+  "faqPage.add.more": {
+    "message": "Installatiegids"
+  },
+  "faqPage.admin.q": {
+    "message": "Waarom vraagt de bot de machtiging Beheerder?"
+  },
+  "faqPage.admin.a": {
+    "message": "Daarmee kan hij al je kanalen modereren zonder extra instellingen. Zet zijn rol ook op hetzelfde niveau als die van de beheerders: Discord laat hem geen lid sanctioneren met een rol die boven de zijne staat."
+  },
+  "faqPage.language.q": {
+    "message": "Is RaidProtect beschikbaar in mijn taal?"
+  },
+  "faqPage.language.a": {
+    "message": "De bot spreekt 30 talen. De taal van de server kies je in /settings, en elk lid kan met /me een eigen taal kiezen."
+  },
+  "faqPage.language.more": {
+    "message": "Beschikbare talen"
+  },
+  "faqPage.protection": {
+    "message": "Je server beschermen"
+  },
+  "faqPage.raid.q": {
+    "message": "Mijn server wordt geraid, wat moet ik doen?"
+  },
+  "faqPage.raid.a": {
+    "message": "Typ /raidmode om nieuwe aankomsten tegen te houden. Spammen er raiders die al binnen zijn, vergrendel dan de getroffen kanalen met /lock. Als de rust is teruggekeerd, ban je de overgebleven accounts en herstel je de getroffen kanalen met /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Antiraid in detail"
+  },
+  "faqPage.captcha.q": {
+    "message": "Is de captcha verplicht?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nee. Je kiest zelf of je hem voor elk nieuw lid inschakelt, of alleen tijdens een raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "De captcha in detail"
+  },
+  "faqPage.scam.q": {
+    "message": "Verwijdert de bot oplichtingsafbeeldingen?"
+  },
+  "faqPage.scam.a": {
+    "message": "Ja. ScamLens staat aan zodra de bot op je server komt: het verwijdert bekende oplichtingsafbeeldingen en sanctioneert het account dat ze plaatst."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens in detail"
+  },
+  "faqPage.restore.q": {
+    "message": "Kan ik een verwijderd kanaal terughalen?"
+  },
+  "faqPage.restore.a": {
+    "message": "Ja, met /backup, als er een back-up is: het kanaal wordt opnieuw aangemaakt met zijn machtigingen. De berichten kunnen niet worden teruggehaald."
+  },
+  "faqPage.restore.more": {
+    "message": "Back-ups in detail"
+  },
+  "faqPage.commands": {
+    "message": "Commando’s en veelvoorkomende problemen"
+  },
+  "faqPage.list.q": {
+    "message": "Waar vind ik de lijst met commando’s?"
+  },
+  "faqPage.list.a": {
+    "message": "De commandopagina groepeert ze per module, met hun opties en de benodigde machtiging. Typ in Discord / in een kanaal."
+  },
+  "faqPage.error.q": {
+    "message": "De bot geeft een fout of sanctioneert niet, wat nu?"
+  },
+  "faqPage.error.a": {
+    "message": "Controleer of hij de machtiging Beheerder heeft en of zijn rol hoog genoeg in de rollenlijst staat. De antispam negeert bovendien standaard de staff: dat is vaak de oorzaak als je met je eigen account test."
+  },
+  "faqPage.error.more": {
+    "message": "Alle veelvoorkomende problemen"
+  },
+  "faqPage.support.q": {
+    "message": "Hoe neem ik contact op met support?"
+  },
+  "faqPage.support.a": {
+    "message": "Join onze Discord-server: ons team antwoordt je rechtstreeks."
+  },
+  "faqPage.support.more": {
+    "message": "Naar de supportserver"
+  },
+  "faqPage.premium": {
+    "message": "Gratis en Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Is RaidProtect gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Ja. Antiraid, antispam, captcha, ScamLens en moderatie zijn gratis. Premium verruimt sommige limieten en voegt personalisatie toe."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: veelgestelde vragen over RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Installatie, machtigingen, raids, captcha, commando’s, Premium: antwoorden op de meestgestelde vragen over RaidProtect, de Discord-beschermingsbot."
+  },
+  "faqPage.intro": {
+    "message": "Antwoorden op de vragen die we het vaakst krijgen over RaidProtect."
+  },
+  "commands.search": {
+    "message": "Zoek een commando"
+  },
+  "commands.page.intro": {
+    "message": "Alle {count} commando’s van RaidProtect. Klik op een commando om de opties en de benodigde machtiging te zien."
+  },
+  "commands.filters": {
+    "message": "Filteren op module"
+  },
+  "commands.all": {
+    "message": "Alle"
+  },
+  "commands.none": {
+    "message": "Geen commando gevonden."
+  },
+  "commands.reset": {
+    "message": "Alle commando’s tonen"
+  },
+  "features.raids": {
+    "message": "Tegen raids"
+  },
+  "features.raids.text": {
+    "message": "Blokkeer golven van accounts en bepaal wie er mag joinen."
+  },
+  "features.spam": {
+    "message": "Tegen spam en oplichting"
+  },
+  "features.spam.text": {
+    "message": "Ongewenste berichten worden verwijderd en de afzenders gesanctioneerd."
+  },
+  "features.moderation": {
+    "message": "Moderatie"
+  },
+  "features.moderation.text": {
+    "message": "Sanctioneer leden, bekijk hun geschiedenis en behandel hun meldingen."
+  },
+  "features.security": {
+    "message": "Serverbeveiliging"
+  },
+  "features.security.text": {
+    "message": "Vind zwakke plekken, bescherm de rollen van je team en draai de schade na een probleem terug."
+  },
+  "features.community": {
+    "message": "Onthaal en community"
+  },
+  "features.community.text": {
+    "message": "Heet nieuwe leden welkom en beheer je server van dag tot dag."
+  },
+  "features.intro": {
+    "message": "Alles wat RaidProtect voor je Discord-server doet, gerangschikt per behoefte. Elke functie heeft een eigen pagina met instellingen en veelgestelde vragen."
+  },
+  "features.more": {
+    "message": "Verder kijken"
+  },
+  "features.more.commands": {
+    "message": "Zoek een commando op naam of module, met de opties en de benodigde machtiging."
+  },
+  "features.more.compare": {
+    "message": "Wat de gratis versie al bevat en welke limieten Premium verruimt."
+  },
+  "nav.docs": {
+    "message": "Bekijk de volledige documentatie"
+  },
+  "commands.type.user": {
+    "message": "Gebruiker"
+  },
+  "commands.type.channel": {
+    "message": "Kanaal"
+  },
+  "commands.type.role": {
+    "message": "Rol"
+  },
+  "commands.type.duration": {
+    "message": "Duur"
+  },
+  "commands.type.number": {
+    "message": "Getal"
+  },
+  "commands.type.boolean": {
+    "message": "Ja of nee"
+  },
+  "commands.type.choice": {
+    "message": "Keuzelijst"
+  },
+  "commands.type.text": {
+    "message": "Tekst"
+  },
+  "commands.required": {
+    "message": "Verplicht"
+  },
+  "commands.optional": {
+    "message": "Optioneel"
+  },
+  "commands.noOption": {
+    "message": "Dit commando heeft geen opties: typ het zoals het is."
+  },
+  "commands.doc": {
+    "message": "Lees de documentatie van {name}"
+  },
+  "commands.options": {
+    "message": "Opties"
+  },
+  "commands.permission": {
+    "message": "Benodigde machtiging"
+  },
+  "premium.action.basic": {
+    "message": "Toevoegen"
+  },
+  "premium.action.founder": {
+    "message": "Abonneren"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Alles van Basic, plus:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Hogere limieten in elke module"
+  },
+  "premium.offer.business.lead": {
+    "message": "Alles van Founder, plus:"
+  },
+  "premium.compare.essentials": {
+    "message": "Antiraid, antispam, captcha en moderatie"
+  },
+  "premium.compare.against": {
+    "message": "Vergelijk Basic met"
+  },
+  "premium.compare.detail": {
+    "message": "De details, module per module"
+  },
+  "premium.compare.closeAll": {
+    "message": "Alles inklappen"
+  },
+  "premium.compare.openAll": {
+    "message": "Alles uitklappen"
   }
 }

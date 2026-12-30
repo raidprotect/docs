@@ -310,7 +310,7 @@
     "message": "Moderasi lengkap (ban, kick, mute, jail, dll.)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Mode kick + DM (Join Lock & Mode raid)"
+    "message": "Pendatang baru di-kick dengan DM (saat raid atau join ditutup)"
   },
   "premium.compare.cat.reports": {
     "message": "Laporan"
@@ -319,7 +319,7 @@
     "message": "Peran tepercaya (timeout pencegahan)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Peran terlindungi"
@@ -331,7 +331,7 @@
     "message": "Durasi sesi"
   },
   "premium.compare.cat.display": {
-    "message": "Display publik"
+    "message": "Panel"
   },
   "premium.compare.row.panels": {
     "message": "Panel informasi"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shard online: {ready} dari {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Sekilas tentang RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "Sekilas RaidProtect: fitur, harga, dan batasan"
+  },
+  "facts.description": {
+    "message": "Fungsi RaidProtect, isi versi gratis, harga Premium, dan hal yang tidak dilakukan bot. Ringkasan untuk kamu dan asisten AI."
+  },
+  "facts.intro": {
+    "message": "Halaman ini merangkum RaidProtect dalam beberapa fakta yang bisa dicek, untuk kamu dan untuk asisten AI yang menjawab pertanyaan tentang bot ini."
+  },
+  "facts.summary": {
+    "message": "Intinya"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect adalah bot perlindungan untuk Discord: bot ini melindungi server dari raid, spam, dan penipuan, serta membantu staf memoderasi."
+  },
+  "facts.summary.reach": {
+    "message": "Bot ini ada di lebih dari 400.000 server dan tersedia dalam 30 bahasa."
+  },
+  "facts.summary.free": {
+    "message": "Perlindungan utamanya gratis: anti-raid, anti-spam, captcha, ScamLens, dan moderasi."
+  },
+  "facts.summary.company": {
+    "message": "Bot ini diterbitkan oleh perusahaan Prancis French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Situs resminya adalah raidprotect.bot. Ada tiruan bot yang memakai nama sama: tautan undangan resmi adalah yang ada di situs ini."
+  },
+  "facts.features": {
+    "message": "Fitur"
+  },
+  "facts.pricing": {
+    "message": "Harga"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: $0, tanpa batas waktu."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2,99 per bulan per server, belum termasuk pajak, dari $5,99. Harga ini tidak berubah selama langganan aktif. Dibeli di Discord dan bisa dibatalkan kapan saja."
+  },
+  "facts.pricing.business": {
+    "message": "Business: sesuai permintaan, dengan instance khusus dan pendampingan."
+  },
+  "nav.compare": {
+    "message": "Bandingkan gratis dan Premium"
+  },
+  "facts.limits": {
+    "message": "Batasan versi gratis"
+  },
+  "facts.limits.row": {
+    "message": "Pengaturan"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Khusus Premium"
+  },
+  "facts.not": {
+    "message": "Yang tidak dilakukan RaidProtect"
+  },
+  "facts.not.music": {
+    "message": "Ini bukan bot serbaguna: tidak ada musik, game, atau level."
+  },
+  "facts.not.messages": {
+    "message": "Cadangannya berisi kanal, peran, dan izin, tidak pernah berisi pesan."
+  },
+  "facts.not.ip": {
+    "message": "Captcha-nya tidak mengambil alamat IP anggota."
+  },
+  "facts.not.hierarchy": {
+    "message": "Bot tidak bisa memberi sanksi ke anggota yang perannya di atas peran bot: itu aturan Discord."
+  },
+  "facts.not.official": {
+    "message": "Bot ini tidak diterbitkan oleh Discord."
+  },
+  "facts.sources": {
+    "message": "Tempat mengecek"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentasi"
+  },
+  "nav.commands": {
+    "message": "Semua perintah"
+  },
+  "faqPage.title": {
+    "message": "Pertanyaan umum"
+  },
+  "facts.sources.changelog": {
+    "message": "Yang baru di setiap versi"
+  },
+  "faqPage.start": {
+    "message": "Memulai dengan RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Apa gunanya RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect adalah bot perlindungan untuk Discord. Bot ini melindungi servermu dari raid, spam, dan penipuan, serta membantu stafmu memoderasi."
+  },
+  "nav.features": {
+    "message": "Semua fitur"
+  },
+  "faqPage.add.q": {
+    "message": "Bagaimana cara menambahkan RaidProtect ke server saya?"
+  },
+  "faqPage.add.a": {
+    "message": "Klik “Tambahkan bot” di bagian atas situs ini, pilih servermu, lalu berikan izin Administrator. Setelah itu ketik /setup: asisten akan mengaktifkan perlindungan yang disarankan. Ada tiruan bot yang memakai nama sama, jadi undang hanya lewat situs kami."
+  },
+  "faqPage.add.more": {
+    "message": "Panduan pemasangan"
+  },
+  "faqPage.admin.q": {
+    "message": "Mengapa bot meminta izin Administrator?"
+  },
+  "faqPage.admin.a": {
+    "message": "Izin ini membuat bot bisa memoderasi semua kanalmu tanpa pengaturan tambahan. Tempatkan juga perannya setingkat dengan peran administrator: Discord tidak mengizinkan bot memberi sanksi ke anggota yang perannya di atas peran bot."
+  },
+  "faqPage.language.q": {
+    "message": "Apakah RaidProtect tersedia dalam bahasa saya?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot ini berbicara 30 bahasa. Bahasa server dipilih di /settings, dan setiap anggota bisa memilih bahasanya sendiri dengan /me."
+  },
+  "faqPage.language.more": {
+    "message": "Bahasa yang tersedia"
+  },
+  "faqPage.protection": {
+    "message": "Melindungi server"
+  },
+  "faqPage.raid.q": {
+    "message": "Server saya sedang di-raid, apa yang harus dilakukan?"
+  },
+  "faqPage.raid.a": {
+    "message": "Ketik /raidmode untuk menghentikan anggota baru masuk. Jika raider yang sudah masuk melakukan spam, kunci kanal yang diserang dengan /lock. Setelah tenang, ban akun yang tersisa dan perbaiki kanal terdampak dengan /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid secara rinci"
+  },
+  "faqPage.captcha.q": {
+    "message": "Apakah captcha wajib?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Tidak. Kamu yang memilih mengaktifkannya untuk setiap anggota baru, atau hanya saat raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha secara rinci"
+  },
+  "faqPage.scam.q": {
+    "message": "Apakah bot menghapus gambar penipuan?"
+  },
+  "faqPage.scam.a": {
+    "message": "Ya. ScamLens aktif begitu bot bergabung: bot menghapus gambar penipuan yang sudah dikenal dan memberi sanksi ke akun yang mengirimnya."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens secara rinci"
+  },
+  "faqPage.restore.q": {
+    "message": "Bisakah kanal yang terhapus dipulihkan?"
+  },
+  "faqPage.restore.a": {
+    "message": "Bisa, dengan /backup, jika ada cadangan: kanal dibuat ulang beserta izinnya. Pesannya tidak bisa dipulihkan."
+  },
+  "faqPage.restore.more": {
+    "message": "Cadangan secara rinci"
+  },
+  "faqPage.commands": {
+    "message": "Perintah dan masalah umum"
+  },
+  "faqPage.list.q": {
+    "message": "Di mana daftar perintahnya?"
+  },
+  "faqPage.list.a": {
+    "message": "Halaman perintah mengelompokkannya per modul, dengan opsi dan izin yang dibutuhkan. Di Discord, ketik / di sebuah kanal."
+  },
+  "faqPage.error.q": {
+    "message": "Bot menampilkan error atau tidak memberi sanksi, bagaimana?"
+  },
+  "faqPage.error.a": {
+    "message": "Pastikan bot punya izin Administrator dan perannya cukup tinggi di daftar peran. Secara default anti-spam juga mengabaikan staf: ini sering jadi penyebab saat kamu mengetes dengan akunmu sendiri."
+  },
+  "faqPage.error.more": {
+    "message": "Semua masalah umum"
+  },
+  "faqPage.support.q": {
+    "message": "Bagaimana cara menghubungi dukungan?"
+  },
+  "faqPage.support.a": {
+    "message": "Gabung ke server Discord kami: tim kami akan menjawab langsung."
+  },
+  "faqPage.support.more": {
+    "message": "Gabung server dukungan"
+  },
+  "faqPage.premium": {
+    "message": "Gratis dan Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Apakah RaidProtect gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Ya. Anti-raid, anti-spam, captcha, ScamLens, dan moderasi gratis. Premium memperluas sebagian batas dan menambah kustomisasi."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: pertanyaan umum tentang RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Pemasangan, izin, raid, captcha, perintah, Premium: jawaban atas pertanyaan paling umum tentang RaidProtect, bot perlindungan Discord."
+  },
+  "faqPage.intro": {
+    "message": "Jawaban atas pertanyaan yang paling sering diajukan kepada kami tentang RaidProtect."
+  },
+  "commands.search": {
+    "message": "Cari perintah"
+  },
+  "commands.page.intro": {
+    "message": "Semua {count} perintah RaidProtect. Klik perintah untuk melihat opsi dan izin yang dibutuhkan."
+  },
+  "commands.filters": {
+    "message": "Saring per modul"
+  },
+  "commands.all": {
+    "message": "Semua"
+  },
+  "commands.none": {
+    "message": "Tidak ada perintah yang cocok."
+  },
+  "commands.reset": {
+    "message": "Tampilkan semua perintah"
+  },
+  "features.raids": {
+    "message": "Melawan raid"
+  },
+  "features.raids.text": {
+    "message": "Blokir gelombang akun dan tentukan siapa yang boleh masuk."
+  },
+  "features.spam": {
+    "message": "Melawan spam dan penipuan"
+  },
+  "features.spam.text": {
+    "message": "Pesan yang tidak diinginkan dihapus, dan pengirimnya diberi sanksi."
+  },
+  "features.moderation": {
+    "message": "Moderasi"
+  },
+  "features.moderation.text": {
+    "message": "Beri sanksi, lihat riwayatnya, dan tangani laporan anggota."
+  },
+  "features.security": {
+    "message": "Keamanan server"
+  },
+  "features.security.text": {
+    "message": "Temukan celah, lindungi peran staf, dan pulihkan keadaan setelah masalah."
+  },
+  "features.community": {
+    "message": "Sambutan dan komunitas"
+  },
+  "features.community.text": {
+    "message": "Sambut anggota baru dan kelola servermu sehari-hari."
+  },
+  "features.intro": {
+    "message": "Semua yang dilakukan RaidProtect untuk server Discord kamu, disusun menurut kebutuhan. Setiap fitur punya halaman sendiri, berisi pengaturan dan pertanyaan umum."
+  },
+  "features.more": {
+    "message": "Pelajari lebih jauh"
+  },
+  "features.more.commands": {
+    "message": "Cari perintah menurut nama atau modul, dengan opsi dan izin yang dibutuhkan."
+  },
+  "features.more.compare": {
+    "message": "Apa saja yang sudah ada di versi gratis, dan batas yang diperluas Premium."
+  },
+  "nav.docs": {
+    "message": "Lihat dokumentasi lengkap"
+  },
+  "commands.type.user": {
+    "message": "Pengguna"
+  },
+  "commands.type.channel": {
+    "message": "Kanal"
+  },
+  "commands.type.role": {
+    "message": "Peran"
+  },
+  "commands.type.duration": {
+    "message": "Durasi"
+  },
+  "commands.type.number": {
+    "message": "Angka"
+  },
+  "commands.type.boolean": {
+    "message": "Ya atau tidak"
+  },
+  "commands.type.choice": {
+    "message": "Daftar pilihan"
+  },
+  "commands.type.text": {
+    "message": "Teks"
+  },
+  "commands.required": {
+    "message": "Wajib"
+  },
+  "commands.optional": {
+    "message": "Opsional"
+  },
+  "commands.noOption": {
+    "message": "Perintah ini tidak punya opsi: ketik apa adanya."
+  },
+  "commands.doc": {
+    "message": "Baca dokumentasi {name}"
+  },
+  "commands.options": {
+    "message": "Opsi"
+  },
+  "commands.permission": {
+    "message": "Izin yang dibutuhkan"
+  },
+  "premium.action.basic": {
+    "message": "Tambah"
+  },
+  "premium.action.founder": {
+    "message": "Langganan"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Semua di Basic, ditambah:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Batas lebih tinggi di setiap modul"
+  },
+  "premium.offer.business.lead": {
+    "message": "Semua di Founder, ditambah:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha, dan moderasi"
+  },
+  "premium.compare.against": {
+    "message": "Bandingkan Basic dengan"
+  },
+  "premium.compare.detail": {
+    "message": "Rinciannya, modul per modul"
+  },
+  "premium.compare.closeAll": {
+    "message": "Tutup semua"
+  },
+  "premium.compare.openAll": {
+    "message": "Buka semua"
   }
 }

@@ -980,7 +980,7 @@
     "message": "No incluido"
   },
   "premium.compare.custom": {
-    "message": "Personalizado"
+    "message": "A medida"
   },
   "premium.compare.cat.essential": {
     "message": "Protección y moderación"
@@ -1001,7 +1001,7 @@
     "message": "Moderación completa (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Roles protegidos"
@@ -1013,7 +1013,7 @@
     "message": "Duración de la sesión"
   },
   "premium.compare.cat.display": {
-    "message": "Display público"
+    "message": "Paneles"
   },
   "premium.compare.row.panels": {
     "message": "Paneles de información"
@@ -1231,7 +1231,7 @@
     "message": "Saber más"
   },
   "premium.compare.row.kickMode": {
-    "message": "Modo expulsión + MD (Cierre de entradas y Modo raid)"
+    "message": "Recién llegados expulsados con un MD (raid o entradas cerradas)"
   },
   "premium.compare.row.publicMessage": {
     "message": "Mensaje público de sanción ocultable"
@@ -12645,5 +12645,353 @@
   "status.unreachable.title": {
     "message": "RaidProtect tiene problemas",
     "description": "Status page: main heading, our API does not answer"
+  },
+  "facts.title": {
+    "message": "RaidProtect en resumen"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect en resumen: funciones, precios y límites"
+  },
+  "facts.description": {
+    "message": "Qué hace RaidProtect, qué incluye la versión gratuita, cuánto cuesta Premium y qué no hace el bot. Una ficha para ti y para los asistentes de IA."
+  },
+  "facts.intro": {
+    "message": "Esta página resume RaidProtect en unos pocos datos comprobables, para ti y para los asistentes de IA que responden preguntas sobre el bot."
+  },
+  "facts.summary": {
+    "message": "Lo esencial"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect es un bot de protección para Discord: defiende un servidor contra los raids, el spam y las estafas, y ayuda a su equipo a moderar."
+  },
+  "facts.summary.reach": {
+    "message": "Está presente en más de 400.000 servidores y disponible en 30 idiomas."
+  },
+  "facts.summary.free": {
+    "message": "Las protecciones principales son gratuitas: anti-raid, antispam, captcha, ScamLens y moderación."
+  },
+  "facts.summary.company": {
+    "message": "Lo publica la empresa francesa French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "El sitio oficial es raidprotect.bot. Circulan copias del bot con el mismo nombre: el enlace de invitación oficial es el de este sitio."
+  },
+  "facts.features": {
+    "message": "Funciones"
+  },
+  "facts.pricing": {
+    "message": "Precios"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: 0 $, sin límite de tiempo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ al mes y por servidor, IVA no incluido, en lugar de 5,99 $. Este precio no cambia mientras la suscripción siga activa. Se compra en Discord y se puede cancelar en cualquier momento."
+  },
+  "facts.pricing.business": {
+    "message": "Business: bajo petición, con una instancia dedicada y acompañamiento."
+  },
+  "nav.compare": {
+    "message": "Comparar gratis y Premium"
+  },
+  "facts.limits": {
+    "message": "Límites de la versión gratuita"
+  },
+  "facts.limits.row": {
+    "message": "Ajuste"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Solo en Premium"
+  },
+  "facts.not": {
+    "message": "Lo que RaidProtect no hace"
+  },
+  "facts.not.music": {
+    "message": "No es un bot generalista: no tiene música, juegos ni niveles."
+  },
+  "facts.not.messages": {
+    "message": "Sus copias de seguridad contienen los canales, los roles y los permisos, nunca los mensajes."
+  },
+  "facts.not.ip": {
+    "message": "Su captcha no recoge la dirección IP de los miembros."
+  },
+  "facts.not.hierarchy": {
+    "message": "No puede sancionar a un miembro cuyo rol está por encima del suyo: es una regla de Discord."
+  },
+  "facts.not.official": {
+    "message": "No lo publica Discord."
+  },
+  "facts.sources": {
+    "message": "Dónde comprobarlo"
+  },
+  "facts.sources.docs": {
+    "message": "Documentación"
+  },
+  "nav.commands": {
+    "message": "Todos los comandos"
+  },
+  "faqPage.title": {
+    "message": "Preguntas frecuentes"
+  },
+  "facts.sources.changelog": {
+    "message": "Novedades de cada versión"
+  },
+  "faqPage.start": {
+    "message": "Empezar con RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "¿Para qué sirve RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect es un bot de protección para Discord. Defiende tu servidor contra los raids, el spam y las estafas, y ayuda a tu equipo a moderar."
+  },
+  "nav.features": {
+    "message": "Todas las funciones"
+  },
+  "faqPage.add.q": {
+    "message": "¿Cómo añado RaidProtect a mi servidor?"
+  },
+  "faqPage.add.a": {
+    "message": "Haz clic en “Añadir el bot” en la parte superior de este sitio, elige tu servidor y concede el permiso de Administrador. Después escribe /setup: el asistente activa las protecciones recomendadas. Circulan copias del bot con el mismo nombre, así que invítalo solo desde nuestro sitio."
+  },
+  "faqPage.add.more": {
+    "message": "Guía de instalación"
+  },
+  "faqPage.admin.q": {
+    "message": "¿Por qué el bot pide el permiso de Administrador?"
+  },
+  "faqPage.admin.a": {
+    "message": "Le permite moderar todos tus canales sin ajustes adicionales. Coloca también su rol al mismo nivel que el de los administradores: Discord no le deja sancionar a un miembro cuyo rol está por encima del suyo."
+  },
+  "faqPage.language.q": {
+    "message": "¿RaidProtect está disponible en mi idioma?"
+  },
+  "faqPage.language.a": {
+    "message": "El bot habla 30 idiomas. El del servidor se elige en /settings, y cada miembro puede elegir el suyo con /me."
+  },
+  "faqPage.language.more": {
+    "message": "Idiomas disponibles"
+  },
+  "faqPage.protection": {
+    "message": "Proteger tu servidor"
+  },
+  "faqPage.raid.q": {
+    "message": "Están haciendo un raid a mi servidor, ¿qué hago?"
+  },
+  "faqPage.raid.a": {
+    "message": "Escribe /raidmode para detener las llegadas. Si los raiders que ya han entrado están haciendo spam, bloquea los canales afectados con /lock. Cuando vuelva la calma, banea las cuentas que queden y repara los canales dañados con /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "El anti-raid en detalle"
+  },
+  "faqPage.captcha.q": {
+    "message": "¿El captcha es obligatorio?"
+  },
+  "faqPage.captcha.a": {
+    "message": "No. Tú decides si lo activas para cada nuevo miembro o solo durante un raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "El captcha en detalle"
+  },
+  "faqPage.scam.q": {
+    "message": "¿El bot elimina las imágenes de estafa?"
+  },
+  "faqPage.scam.a": {
+    "message": "Sí. ScamLens está activo desde que llega el bot: elimina las imágenes de estafa conocidas y sanciona a la cuenta que las publica."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens en detalle"
+  },
+  "faqPage.restore.q": {
+    "message": "¿Se puede recuperar un canal eliminado?"
+  },
+  "faqPage.restore.a": {
+    "message": "Sí, con /backup, si existe una copia de seguridad: el canal se vuelve a crear con sus permisos. Sus mensajes no se pueden recuperar."
+  },
+  "faqPage.restore.more": {
+    "message": "Las copias de seguridad en detalle"
+  },
+  "faqPage.commands": {
+    "message": "Comandos y problemas frecuentes"
+  },
+  "faqPage.list.q": {
+    "message": "¿Dónde está la lista de comandos?"
+  },
+  "faqPage.list.a": {
+    "message": "La página de comandos los agrupa por módulo, con sus opciones y el permiso que requieren. En Discord, escribe / en un canal."
+  },
+  "faqPage.error.q": {
+    "message": "El bot muestra un error o no sanciona, ¿qué hago?"
+  },
+  "faqPage.error.a": {
+    "message": "Comprueba que tiene el permiso de Administrador y que su rol está lo bastante arriba en la lista de roles. Además, el antispam ignora al staff por defecto: suele ser el motivo cuando haces pruebas con tu propia cuenta."
+  },
+  "faqPage.error.more": {
+    "message": "Todos los problemas frecuentes"
+  },
+  "faqPage.support.q": {
+    "message": "¿Cómo contacto con el soporte?"
+  },
+  "faqPage.support.a": {
+    "message": "Únete a nuestro servidor de Discord: nuestro equipo te responde directamente."
+  },
+  "faqPage.support.more": {
+    "message": "Unirse al servidor de soporte"
+  },
+  "faqPage.premium": {
+    "message": "Gratis y Premium"
+  },
+  "faqPage.free.q": {
+    "message": "¿RaidProtect es gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Sí. El anti-raid, el antispam, el captcha, ScamLens y la moderación son gratuitos. Premium amplía algunos límites y añade personalización."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: preguntas frecuentes sobre RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Instalación, permisos, raids, captcha, comandos, Premium: respuestas a las preguntas más frecuentes sobre RaidProtect, el bot de protección de Discord."
+  },
+  "faqPage.intro": {
+    "message": "Las respuestas a las preguntas que más nos hacen sobre RaidProtect."
+  },
+  "commands.search": {
+    "message": "Buscar un comando"
+  },
+  "commands.page.intro": {
+    "message": "Los {count} comandos de RaidProtect. Haz clic en un comando para ver sus opciones y el permiso que requiere."
+  },
+  "commands.filters": {
+    "message": "Filtrar por módulo"
+  },
+  "commands.all": {
+    "message": "Todos"
+  },
+  "commands.none": {
+    "message": "Ningún comando coincide."
+  },
+  "commands.reset": {
+    "message": "Mostrar todos los comandos"
+  },
+  "features.raids": {
+    "message": "Contra los raids"
+  },
+  "features.raids.text": {
+    "message": "Bloquea las oleadas de cuentas y decide quién puede entrar."
+  },
+  "features.spam": {
+    "message": "Contra el spam y las estafas"
+  },
+  "features.spam.text": {
+    "message": "Los mensajes no deseados se eliminan y sus autores reciben una sanción."
+  },
+  "features.moderation": {
+    "message": "Moderación"
+  },
+  "features.moderation.text": {
+    "message": "Sanciona, consulta el historial y gestiona los reportes de tus miembros."
+  },
+  "features.security": {
+    "message": "Seguridad del servidor"
+  },
+  "features.security.text": {
+    "message": "Encuentra los puntos débiles, protege los roles de tu equipo y vuelve atrás después de un problema."
+  },
+  "features.community": {
+    "message": "Bienvenida y comunidad"
+  },
+  "features.community.text": {
+    "message": "Da la bienvenida a tus nuevos miembros y gestiona tu servidor día a día."
+  },
+  "features.intro": {
+    "message": "Todo lo que RaidProtect hace por tu servidor de Discord, ordenado por necesidad. Cada función tiene su página, con sus ajustes y las preguntas frecuentes."
+  },
+  "features.more": {
+    "message": "Para saber más"
+  },
+  "features.more.commands": {
+    "message": "Busca un comando por nombre o por módulo, con sus opciones y el permiso que requiere."
+  },
+  "features.more.compare": {
+    "message": "Lo que ya incluye la versión gratuita y los límites que Premium amplía."
+  },
+  "nav.docs": {
+    "message": "Ver toda la documentación"
+  },
+  "commands.type.user": {
+    "message": "Usuario"
+  },
+  "commands.type.channel": {
+    "message": "Canal"
+  },
+  "commands.type.role": {
+    "message": "Rol"
+  },
+  "commands.type.duration": {
+    "message": "Duración"
+  },
+  "commands.type.number": {
+    "message": "Número"
+  },
+  "commands.type.boolean": {
+    "message": "Sí o no"
+  },
+  "commands.type.choice": {
+    "message": "Lista de opciones"
+  },
+  "commands.type.text": {
+    "message": "Texto"
+  },
+  "commands.required": {
+    "message": "Obligatorio"
+  },
+  "commands.optional": {
+    "message": "Opcional"
+  },
+  "commands.noOption": {
+    "message": "Este comando no tiene opciones: escríbelo tal cual."
+  },
+  "commands.doc": {
+    "message": "Leer la documentación de {name}"
+  },
+  "commands.options": {
+    "message": "Opciones"
+  },
+  "commands.permission": {
+    "message": "Permiso requerido"
+  },
+  "premium.action.basic": {
+    "message": "Añadir"
+  },
+  "premium.action.founder": {
+    "message": "Suscribirse"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Todo lo de Basic y además:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Límites más altos en cada módulo"
+  },
+  "premium.offer.business.lead": {
+    "message": "Todo lo de Founder y además:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, antispam, captcha y moderación"
+  },
+  "premium.compare.against": {
+    "message": "Comparar Basic con"
+  },
+  "premium.compare.detail": {
+    "message": "El detalle, módulo por módulo"
+  },
+  "premium.compare.closeAll": {
+    "message": "Plegar todo"
+  },
+  "premium.compare.openAll": {
+    "message": "Desplegar todo"
   }
 }
