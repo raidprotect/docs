@@ -201,6 +201,11 @@
     list-style: none;
 }
 
+/* « クラスター 10 » ne tient pas sur une ligne à 150px. */
+:where(:lang(ja)) .clusters {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+
 .cluster {
     position: relative;
     display: flex;
