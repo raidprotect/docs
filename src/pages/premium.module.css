@@ -1232,6 +1232,9 @@
 }
 
 @media (max-width: 720px) {
+  /* Visible dès l'arrivée : c'est le plus gros texte de l'écran. */
+  .heroTitle { animation: none; }
+
   .compareWrap { display: none; }
 
   /* Carrousel horizontal : une offre à la fois, avec un aperçu des cartes

@@ -3,6 +3,7 @@
 }
 
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -21,6 +22,12 @@
 .cell:hover .button,
 .button:focus-visible {
   opacity: 1;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
 }
 
 .button:hover {
