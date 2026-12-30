@@ -239,8 +239,12 @@
   background: rgb(211 95 95 / 8%);
 }
 
+/* Trois boutons de même hauteur, même si un libellé passe sur deux lignes. */
 .actions .cta {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   margin: 0;
   padding: 12px 10px 11px;
   font-size: 0.97rem;
@@ -444,6 +448,11 @@
   .table td {
     padding: 13px 6px;
     font-size: 0.94rem;
+  }
+
+  .table tbody td {
+    padding: 13px 2px;
+    overflow-wrap: normal;
   }
 
   .table thead .name {

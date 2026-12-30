@@ -54,6 +54,12 @@
   padding: 26px 24px 22px;
 }
 
+/* Les mots longs (suédois, danois, norvégien) se coupent au lieu de dépasser. */
+.category {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .category ul {
   margin: 10px 0 0;
   padding: 0;
