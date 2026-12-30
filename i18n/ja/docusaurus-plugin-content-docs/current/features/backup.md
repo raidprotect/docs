@@ -1,5 +1,6 @@
 ---
 title: "Discord サーバーのバックアップと復元"
+heading: "バックアップ：問題後にサーバーを復元"
 sidebar_label: バックアップ
 description: "Discord サーバーのバックアップと復元。レイドや誤操作のあとも、数クリックで元に戻せます。"
 keywords: ["バックアップ", "復元", "削除されたチャンネルを戻す", "チャンネル全消し", "nuke", "サーバー破壊", "モデレーターの裏切り", "サーバーコピー", "元に戻す"]
@@ -8,7 +9,7 @@ keywords: ["バックアップ", "復元", "削除されたチャンネルを戻
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-レイド、乗っ取られた運営アカウント、操作ミス。RaidProtect のバックアップがあれば、手作業で作り直さなくても、Discord サーバーを元の状態に戻せます。
+レイド、[乗っ取られた運営アカウント](/learn/hacked-account)、操作ミス。RaidProtect のバックアップがあれば、手作業で作り直さなくても、Discord サーバーを元の状態に戻せます。
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
 | こんなとき | すること |
 | --- | --- |
-| メンバーに荒らされた、またはチャンネルを誤って削除した | [巻き戻す](#undo)：選んだ変更だけが元に戻ります。 |
+| メンバーに[荒らされた](/learn/discord-nuke)、またはチャンネルを誤って削除した | [巻き戻す](#undo)：選んだ変更だけが元に戻ります。 |
 | サーバー全体が被害を受けた | [バックアップを復元する](#restore)：サーバーが、ある日の状態に戻ります。 |
 | 大きな変更を予定している | 始める前に[バックアップを作成する](#create)。 |
 
@@ -117,7 +118,7 @@ RaidProtect は、次の 2 つを保存します。
 | 追加されたボット、招待、スレッド、AutoMod ルール | |
 
 :::warning
-再作成されたチャンネルは、**メッセージなし**で戻ります。再作成された Webhook は URL が変わるので、使っていた場所すべてで新しい URL に置き換えてください。
+再作成されたチャンネルは、**メッセージなし**で戻ります。再作成された [Webhook](/learn/discord-webhook) は URL が変わるので、使っていた場所すべてで新しい URL に置き換えてください。
 :::
 
 <details>

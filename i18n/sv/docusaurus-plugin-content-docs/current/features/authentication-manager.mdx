@@ -1,5 +1,6 @@
 ---
 title: "Skydda adminroller på Discord: tvåfaktorsautentisering"
+heading: "Authentication Manager: skydda känsliga roller"
 sidebar_label: Authentication Manager
 description: "Skydda adminrollerna på din Discord-server: dina moderatorer autentiserar sig med passkey, 2FA-kod eller PIN, och rollen tas bort efter sessionen."
 keywords: ["2FA", "tvåfaktorsautentisering", "hackat konto", "kapat konto", "skydda admins", "hack", "lösenord", "PIN-kod"]
@@ -29,7 +30,7 @@ Om en administratörs Discord-konto hackas får hackaren alla hens rättigheter 
 Authentication Manager bygger på **skyddade roller** och **tillfälliga sessioner**. När en administratör skyddar en roll:
 
 1. Discord-rollen tilldelas inte längre permanent: man måste autentisera sig för att få den.
-2. Varje behörig medlem skapar en gång sin **autentiseringsprofil** med `/auth-profile`. Utan profil kan hen inte autentisera sig.
+2. Varje behörig medlem skapar en gång sin **autentiseringsprofil** med `/me`. Utan profil kan hen inte autentisera sig.
 3. När hen behöver rollen autentiserar hen sig med kommandot `/auth`, eller med knappen ”**Ta en roll**” på en [staffpanel](./display.mdx#staff).
 4. En **tillfällig session** börjar, med den längd som är inställd på rollen.
 5. När sessionen löper ut tar vi automatiskt bort rollen.
@@ -87,11 +88,11 @@ När du använder en passkey öppnas en extern länk i din webbläsare, på samm
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Autentiseringsprofil (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Autentiseringsprofil (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Det här kommandot hanterar din personliga autentiseringsprofil. Det fungerar på vilken server som helst och i DM, och din profil är densamma överallt.
+Det här kommandot, som hette `/auth-profile` före version 4.0.0, hanterar din personliga autentiseringsprofil. Det fungerar på vilken server som helst och i DM, och din profil är densamma överallt.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Dina aktiva sessioner och när de löper ut visas i panelen för kommandot [`/au
 ### Granskningslogg {#profile-audit}
 
 Din profil visar de 3 senaste åtgärderna på ditt konto. Knappen ”**Visa alla loggar**” öppnar hela loggen, uppdelad på sidor, med den berörda servern.
+
+### Botens språk {#profile-language}
+
+Menyn ”**Välj botens språk**” avgör vilket språk RaidProtect svarar dig på, på alla servrar. Mer om det på sidan [Språk](../language.md#me).
 
 ### Återställa kontot {#reset}
 
@@ -201,7 +206,7 @@ Klicka på ”**Redigera**” bredvid ”**Serverkonfiguration**” för att öp
 - **Standardlängd för session**: längden som föreslås för nya roller, i formatet `30m`, `2h` eller `1d`. Upp till 8 timmar i den gratis versionen, 24 timmar på en <PremiumTag />-server. Standard: 10 minuter.
 - **Lägsta standardnivå**: den nivå som föreslås för nya roller. Standard: A.
 - **Lägsta nivå för managers**: den nivå en manager måste uppnå för att öppna panelen. Standard: A.
-- **Webhook-URL (tomt för att ta bort)**: Discord-webhook som tar emot AM:s loggar (valfritt). Bara webhook-URL:er från Discord godkänns.
+- **Webhook-URL (tomt för att ta bort)**: [Discord-webhook](/learn/discord-webhook) som tar emot AM:s loggar (valfritt). Bara webhook-URL:er från Discord godkänns.
 
 Managers kan inte ändra de här inställningarna.
 
@@ -221,7 +226,7 @@ Fliken Roller listar dina skyddade roller med deras nivå, sessionslängd och an
 6. Välj en **strategi för tillägget** (se nedan).
 7. Vi hittar de medlemmar som redan har rollen: justera urvalet och klicka sedan på ”**Skicka inbjudningar**” (eller ”**Hoppa över**”).
 
-Varje vald medlem kopplas till rollen med statusen **Aktiv** om nivån räcker, annars **Inbjuden**: hen får då ett DM som ber hen ställa in `/auth-profile`.
+Varje vald medlem kopplas till rollen med statusen **Aktiv** om nivån räcker, annars **Inbjuden**: hen får då ett DM som ber hen ställa in `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Lägg till dem i Authentication Manager: rollen tilldelas inte längre permanent
 
 ### Hur hindrar man ett hackat adminkonto från att förstöra servern?
 
-Låt inga känsliga behörigheter vara permanent tilldelade. Med en skyddad roll måste en hackare som tar över Discord-kontot ändå klara medlemmens passkey, 2FA-kod eller PIN för att få rollen. Efter 5 misslyckade försök spärras profilen i 1 timme, och efter 10 misslyckade försök återkallas all åtkomst.
+Låt inga känsliga behörigheter vara permanent tilldelade. Med en skyddad roll måste en hackare som [tar över Discord-kontot](/learn/hacked-account) ändå klara medlemmens passkey, 2FA-kod eller PIN för att få rollen. Efter 5 misslyckade försök spärras profilen i 1 timme, och efter 10 misslyckade försök återkallas all åtkomst.
 
 ### Är Authentication Manager gratis?
 
@@ -321,7 +326,7 @@ Ja, för 3 skyddade roller och 20 användare, med sessioner på högst 8 timmar.
 
 ### Måste man autentisera sig på varje server?
 
-Du skapar bara din profil en gång: `/auth-profile` är gemensam för alla servrar. Sessionerna öppnas däremot med `/auth` på servern där rollen finns.
+Du skapar bara din profil en gång: `/me` är gemensam för alla servrar. Sessionerna öppnas däremot med `/auth` på servern där rollen finns.
 
 ### Vilka autentiseringsmetoder finns?
 
@@ -337,7 +342,7 @@ Vi tar automatiskt bort den skyddade rollen från medlemmen. Hen måste autentis
 
 ### Vad gör jag om jag glömmer mina autentiseringsmetoder?
 
-Från din profil `/auth-profile` återställer knappen ”**Jag har glömt mina autentiseringar**” hela ditt konto: alla dina metoder tas bort och din åtkomst återkallas. Åtgärden kan inte ångras och kräver en fullständig ny konfiguration.
+Från din profil `/me` återställer knappen ”**Jag har glömt mina autentiseringar**” hela ditt konto: alla dina metoder tas bort och din åtkomst återkallas. Åtgärden kan inte ångras och kräver en fullständig ny konfiguration.
 
 ### Hur många roller kan man skydda med Authentication Manager?
 

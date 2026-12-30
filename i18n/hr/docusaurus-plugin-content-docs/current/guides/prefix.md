@@ -28,7 +28,7 @@ Izbjegavajte prefiks koji već koristi neki drugi bot na vašem poslužitelju: n
 
 ## <BotIcon name="SupportsCommand" />Naredbe dostupne s prefiksom {#activated}
 
-Tablica koristi prefiks `?`: zamijenite ga svojim. [Pravila pisanja](../commands.mdx#prefix) (redoslijed opcija, trajanje, razlog) nalaze se u popisu naredbi.
+Tablica koristi prefiks `?`: zamijenite ga svojim. [Pravila pisanja](/commands#prefix) (redoslijed opcija, trajanje, razlog) nalaze se u popisu naredbi.
 
 | Naredba | Ostali nazivi |
 |---|---|

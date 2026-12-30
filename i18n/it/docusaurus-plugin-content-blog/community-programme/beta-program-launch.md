@@ -1,5 +1,6 @@
 ---
 title: 'Apertura del Programma Beta'
+description: "Prova le novità di RaidProtect prima di tutti e aiutaci a migliorarle: il programma beta è aperto, ecco come unirti."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

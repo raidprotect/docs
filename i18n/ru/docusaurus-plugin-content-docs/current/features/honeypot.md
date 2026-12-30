@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: канал-ловушка для спамеров"
+heading: "HoneyPot: канал-ловушка для спамеров"
 sidebar_label: HoneyPot
 description: "Создайте канал-ловушку на сервере Discord: взломанные аккаунты и спам-боты, которые в него пишут, получают санкцию, а их сообщения удаляются."
 keywords: ["канал-ловушка", "ловушка для ботов", "приманка", "горшочек мёда"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Для чего это нужно:** ловить взломанные аккаунты и ботов, которые спамят ссылками или текстом.
+- <BotIcon name="HoneyPotWhite" />**Для чего это нужно:** ловить [взломанные аккаунты](/learn/hacked-account) и ботов, которые спамят ссылками или текстом.
 - <BotIcon name="Sanctions" />**По умолчанию:** после включения сразу применяется софтбан.
 - <BotIcon name="Settings" />**Где настроить:** <SettingsPath to={['Защита', 'HoneyPot']} />
 

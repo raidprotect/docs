@@ -1,5 +1,6 @@
 ---
 title: 'Lansarea programului beta'
+description: "Testează noutățile RaidProtect înaintea tuturor și ajută-ne să le îmbunătățim: programul beta este deschis, iată cum te alături."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

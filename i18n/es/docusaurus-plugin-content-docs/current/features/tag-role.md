@@ -1,5 +1,6 @@
 ---
 title: "Rol de etiqueta en Discord: premia a quien la lleva"
+heading: "Rol de etiqueta: premiar a quien lleva tu etiqueta"
 sidebar_label: Rol de Etiqueta
 description: "Da automáticamente un rol a los miembros que llevan la etiqueta de tu servidor de Discord, y otros roles a quienes la mantienen mucho tiempo."
 keywords: ["etiqueta del servidor", "tag del servidor", "rol por tag", "llevar la etiqueta", "recompensa"]
@@ -52,7 +53,7 @@ El Rol de Etiqueta se da automáticamente a cualquier miembro: rechazamos por ta
 - **Un rol gestionado** por una aplicación o por el boost del servidor: Discord prohíbe asignarlo manualmente. Crea un rol normal en su lugar.
 - **Un rol situado por encima del rol de RaidProtect**: arrastra el rol de RaidProtect por encima en **Ajustes del servidor > Roles**.
 - **Un rol situado por encima de tu rol más alto** (salvo para el propietario del servidor).
-- **Un rol con permisos sensibles**: Administrador, Banear, Expulsar, Gestionar servidor, canales, mensajes, roles, webhooks, expresiones, eventos o hilos. El botón “**Quitar estos permisos**”, bajo el error, los quita por ti.
+- **Un rol con [permisos sensibles](/learn/discord-permissions)**: Administrador, Banear, Expulsar, Gestionar servidor, canales, mensajes, roles, webhooks, expresiones, eventos o hilos. El botón “**Quitar estos permisos**”, bajo el error, los quita por ti.
 
 ### Recuadros de alerta {#warnings}
 

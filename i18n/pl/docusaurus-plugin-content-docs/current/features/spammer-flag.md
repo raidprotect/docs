@@ -1,5 +1,6 @@
 ---
 title: "Konta spamerskie na Discordzie: blokada przy dołączeniu"
+heading: "Blokuj konta oznaczone przez Discord"
 sidebar_label: Konta oznaczone przez Discord
 description: "Izoluj, wyrzucaj albo banuj konta, które Discord oznacza jako spamerskie, gdy tylko dołączą do Twojego serwera Discord."
 keywords: ["podejrzane konto", "spamer", "oznaczenie spamera", "zgłoszone konto"]

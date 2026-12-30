@@ -1,5 +1,6 @@
 ---
 title: "Spameri na Discordu: blokirajte ih pri dolasku"
+heading: "Blokiranje računa koje je označio Discord"
 sidebar_label: Računi koje je označio Discord
 description: "Stavite u karantenu, izbacite ili banujte račune koje Discord označava kao spamere, čim se pridruže vašem Discord poslužitelju."
 keywords: ["sumnjiv račun", "spamer", "oznaka spamera", "prijavljen račun"]

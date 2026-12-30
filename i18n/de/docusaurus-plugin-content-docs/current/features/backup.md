@@ -1,5 +1,6 @@
 ---
 title: "Discord-Server-Backup: erstellen und wiederherstellen"
+heading: "Backups: Ihren Server nach einem Problem wiederherstellen"
 sidebar_label: Backups
 description: "Sichern Sie Ihren Discord-Server mit RaidProtect, stellen Sie ihn nach einem Raid wieder her und machen Sie Änderungen eines Mitglieds rückgängig."
 keywords: ["Backup", "Server wiederherstellen", "gelöschten Kanal wiederherstellen", "gelöschte Kanäle", "Nuke", "Server zerstört", "böser Mod", "Server kopieren", "rückgängig machen"]
@@ -8,7 +9,7 @@ keywords: ["Backup", "Server wiederherstellen", "gelöschten Kanal wiederherstel
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Ein Raid, ein gehacktes Teamkonto oder ein Fehlgriff? Mit dem Backup von RaidProtect setzen Sie Ihren Discord-Server wieder auf den alten Stand, ohne alles von Hand neu zu machen.
+Ein Raid, ein [gehacktes Teamkonto](/learn/hacked-account) oder ein Fehlgriff? Mit dem Backup von RaidProtect setzen Sie Ihren Discord-Server wieder auf den alten Stand, ohne alles von Hand neu zu machen.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Ein Raid, ein gehacktes Teamkonto oder ein Fehlgriff? Mit dem Backup von RaidPro
 
 | Ihre Situation | Was zu tun ist |
 | --- | --- |
-| Ein Mitglied hat alles kaputt gemacht, oder ein Kanal wurde versehentlich gelöscht | [Rückgängig machen](#undo): Nur die gewählten Änderungen werden zurückgenommen. |
+| Ein Mitglied hat [alles kaputt gemacht](/learn/discord-nuke), oder ein Kanal wurde versehentlich gelöscht | [Rückgängig machen](#undo): Nur die gewählten Änderungen werden zurückgenommen. |
 | Der ganze Server ist betroffen | [Ein Backup wiederherstellen](#restore): Der Server kehrt zum Zustand eines bestimmten Tages zurück. |
 | Sie planen eine große Änderung | [Ein Backup erstellen](#create), bevor Sie anfangen. |
 
@@ -117,7 +118,7 @@ Ein Rückgängigmachen nimmt **höchstens 500 Änderungen** zurück. Darüber hi
 | Hinzugefügte Bots, Einladungen, Threads und AutoMod-Regeln | |
 
 :::warning
-Ein neu erstellter Kanal kommt **ohne seine Nachrichten** zurück. Ein neu erstellter Webhook ändert seine Adresse: Ersetzen Sie die alte überall, wo Sie sie verwendet haben.
+Ein neu erstellter Kanal kommt **ohne seine Nachrichten** zurück. Ein neu erstellter [Webhook](/learn/discord-webhook) ändert seine Adresse: Ersetzen Sie die alte überall, wo Sie sie verwendet haben.
 :::
 
 <details>

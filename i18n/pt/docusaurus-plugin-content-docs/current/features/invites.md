@@ -1,5 +1,6 @@
 ---
 title: "Convites do Discord: acompanhamento, limite e limpeza"
+heading: "Convites: acompanhá-los, criá-los e fazer a triagem"
 sidebar_label: Convites
 description: "Veja quem convida no seu servidor Discord, crie convites sob medida e fique abaixo do limite de 1.000 com o comando /invites."
 keywords: ["quem convidou quem", "links de convite", "criador do convite", "contador de convites", "invite tracker", "apagar convites"]
@@ -63,7 +64,7 @@ Você precisa da permissão **Criar convite** no canal escolhido, e o RaidProtec
 Depois que o convite é criado, o RaidProtect resume as configurações dele: canal, expiração, usos, cargos e lista de usuários.
 
 :::warning Cargos recusados
-Um convite nunca dá um cargo que tenha uma permissão sensível (administrador, gerenciamento, moderação…), mesmo que seja o dono quem o cria: a [auditoria de segurança](./audit.md) sinalizaria imediatamente um convite assim. O editor recusa o cargo e nomeia as permissões em questão.
+Um convite nunca dá um cargo que tenha uma [permissão sensível](/learn/discord-permissions) (administrador, gerenciamento, moderação…), mesmo que seja o dono quem o cria: a [auditoria de segurança](./audit.md) sinalizaria imediatamente um convite assim. O editor recusa o cargo e nomeia as permissões em questão.
 :::
 
 ## <BotIcon name="Filter" />Limite automático <span className="badge-premium">Premium</span> {#auto-limit}

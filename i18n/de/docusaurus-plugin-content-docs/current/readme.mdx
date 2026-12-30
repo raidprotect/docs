@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'Raid-Modus', 'Anti-Spam', 'Sanktionen']} />
 </div>
 
-RaidProtect ist ein Schutzbot für Discord: Er verteidigt Ihren Server gegen Raids, Spam und Betrug und hilft Ihrem Team beim Moderieren. Diese Dokumentation erklärt, wofür jede Funktion da ist, wie sie funktioniert und wie Sie sie einstellen.
+RaidProtect ist ein Schutzbot für Discord: Er verteidigt Ihren Server gegen [Raids](/learn/discord-raid), [Spam](/learn/spam-discord) und [Betrug](/learn/discord-scams) und hilft Ihrem Team beim Moderieren. Diese Dokumentation erklärt, wofür jede Funktion da ist, wie sie funktioniert und wie Sie sie einstellen.
 
 Eine Frage oder eine Anmerkung zur Dokumentation? [Treten Sie unserem Discord-Server bei](https://raidprotect.bot/discord): Unser Support-Team antwortet Ihnen, und Sie verfolgen dort die Neuigkeiten zum Bot.
 
 ## <BotIcon name="Invite" />Mit RaidProtect starten {#start}
 
-Um RaidProtect zu verwenden, laden Sie ihn einfach mit folgendem Link auf Ihren Server ein.
+Laden Sie zum Start RaidProtect auf Ihren Server ein.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'RaidProtect einladen' }} />
-<br />
+<InviteCard title="Fügen Sie RaidProtect zu Ihrem Server hinzu" />
 
 :::danger
 Achtung, **Kopien des Bots** sind im Umlauf, die **den Namen RaidProtect verwenden**. Laden Sie ihn nur über unsere offizielle Website ein.
@@ -38,7 +38,6 @@ Um das ordnungsgemäße Funktionieren von RaidProtect sicherzustellen:
 Sobald RaidProtect zu Ihrem Server hinzugefügt wurde, führen Sie den Befehl [`/setup`](./setup.md#install) aus.
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Geführte Installation' }} />
-<br />
 
 :::note
 Für alle, die es lieber kurz mögen (oder es eilig haben): Lesen Sie einfach die Hinweise des [Befehls `/setup`](./setup.md#recommended), der die wichtigsten Informationen zu jeder Funktion zusammenfasst.
@@ -52,11 +51,9 @@ Sehen Sie sich die verschiedenen Abschnitte dieser Dokumentation an, um alle Fun
 In der Dokumentation werden Befehlsparameter auf diese Weise angezeigt, wenn sie `(obligatorisch)` und wenn sie `[optional]` sind.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Verfügbare Sprachen' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktionen', description: 'Dokumentation für jede unserer Funktionen.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Unsere Anleitungen', description: 'Anleitungen, die Ihnen bestmöglich helfen.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Nützliche Links', description: 'Verschiedene nützliche Links zu RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Verfügbare Sprachen' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktionen', description: 'Dokumentation für jede unserer Funktionen.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Unsere Anleitungen', description: 'Anleitungen, die Ihnen bestmöglich helfen.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Nützliche Links', description: 'Verschiedene nützliche Links zu RaidProtect.' }} />
+</LinkCards>

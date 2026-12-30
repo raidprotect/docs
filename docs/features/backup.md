@@ -1,5 +1,6 @@
 ---
 title: "Sauvegarde de serveur Discord : créer et restaurer"
+heading: "Sauvegardes : restaurer votre serveur après un problème"
 sidebar_label: Sauvegardes
 description: "Sauvegardez votre serveur Discord avec RaidProtect : restaurez salons, rôles et permissions après un raid, ou défaites les changements d'un membre."
 keywords: ["backup", "restaurer", "récupérer un salon supprimé", "salons supprimés", "nuke", "serveur détruit", "modérateur pirate", "copie du serveur", "annuler"]
@@ -8,7 +9,7 @@ keywords: ["backup", "restaurer", "récupérer un salon supprimé", "salons supp
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Un raid, un compte de staff piraté ou une fausse manipulation ? Avec la sauvegarde de RaidProtect, vous remettez votre serveur Discord comme avant, sans tout refaire à la main.
+Un raid, un [compte de staff piraté](/learn/hacked-account) ou une fausse manipulation ? Avec la sauvegarde de RaidProtect, vous remettez votre serveur Discord comme avant, sans tout refaire à la main.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Un raid, un compte de staff piraté ou une fausse manipulation ? Avec la sauveg
 
 | Votre situation | Ce qu'il faut faire |
 | --- | --- |
-| Un membre a tout cassé, ou un salon a été supprimé par erreur | [Revenir en arrière](#undo) : seuls les changements choisis sont défaits. |
+| Un membre a [tout cassé](/learn/discord-nuke), ou un salon a été supprimé par erreur | [Revenir en arrière](#undo) : seuls les changements choisis sont défaits. |
 | Tout le serveur est touché | [Restaurer une sauvegarde](#restore) : le serveur reprend l'état d'un jour précis. |
 | Vous préparez un gros changement | [Créer une sauvegarde](#create) avant de commencer. |
 
@@ -117,7 +118,7 @@ Un retour en arrière défait **500 changements au plus**. Au-delà, lancez-en u
 | Bots, invitations, fils et règles AutoMod ajoutés | |
 
 :::warning
-Un salon recréé revient **sans ses messages**. Un webhook recréé change d'adresse : remplacez l'ancienne partout où vous l'utilisiez.
+Un salon recréé revient **sans ses messages**. Un [webhook](/learn/discord-webhook) recréé change d'adresse : remplacez l'ancienne partout où vous l'utilisiez.
 :::
 
 <details>

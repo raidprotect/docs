@@ -1,11 +1,31 @@
 ---
-title: Novinky
+title: "Novinky a aktualizace bota"
+sidebar_label: Novinky
+description: "Všechny novinky RaidProtectu po verzích: přidané funkce, nastavení, jazyky a opravy ochranného bota pro Discord."
 keywords: ["changelog", "aktualizace", "co je nového", "verze"]
 ---
 
 import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
+
+## 4.0.0 Dashboard Update (25/12/2026) {#4-0-0}
+
+V posledním okénku adventního kalendáře přichází dashboard RaidProtectu do veřejné bety.
+
+- [Dashboard](/blog/4.0.0-dashboard-update): nastavujte RaidProtect z prohlížeče, na počítači i na telefonu. Zatím se testuje a je přístupný jen členům bety.
+- [Připojit se k betě](/blog/4.0.0-dashboard-update#join): přihláška se podává na Discordu.
+- Nastavení jsou stejná jako v `/settings`: volba změněná na jednom místě se změní i na druhém.
+- [`/me`](./features/authentication-manager.mdx#auth-profile) nahrazuje `/auth-profile`: příkaz stále spravuje váš profil ověření a nově také umožňuje vybrat [jazyk, ve kterém vám bot odpovídá](./language.md#me), na všech serverech.
+
+Velká část bota byla také přepsána:
+
+- Přepsání systému vypršení (sankce, captcha, zamknutí soukromých zpráv, shrnutí).
+- Přepsání front pro hromadné akce.
+- Přepsání historie logů.
+- Přepsání mezipaměti nastavení a pravidel AutoModu.
+- Nový systém komunikace mezi botem a dashboardem.
+- Stovky oprav a optimalizací.
 
 ## 3.18.0 Eskalace sankcí (24. 12. 2026) {#3-18-0}
 

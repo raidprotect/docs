@@ -1,5 +1,6 @@
 ---
 title: "Logy na Discordu: kdo co na serveru udělal"
+heading: "Logy: kdo co udělal na vašem serveru"
 sidebar_label: Logy serveru
 description: "Zjistěte, kdo smazal zprávu, vytvořil kanál nebo změnil roli na vašem Discord serveru: logy RaidProtectu zapisují každou akci i jejího autora."
 keywords: ["historie zpráv", "smazaná zpráva", "upravená zpráva", "záznamy", "kdo smazal", "sledování", "hlasový kanál"]

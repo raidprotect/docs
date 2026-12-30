@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot na Discordu: kanál-past proti spammerům"
+heading: "HoneyPot: kanál-past na spammery"
 sidebar_label: HoneyPot
 description: "Vytvořte na Discord serveru kanál-past: napadené účty a spamovací boty, kteří do něj napíšou, jsou sankcionováni a jejich zprávy smazány."
 keywords: ["kanál past", "past na boty", "návnada", "hrnec medu"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**K čemu to je:** chytat napadené účty a boty, které spamují odkazy nebo text.
+- <BotIcon name="HoneyPotWhite" />**K čemu to je:** chytat [napadené účty](/learn/hacked-account) a boty, které spamují odkazy nebo text.
 - <BotIcon name="Sanctions" />**Ve výchozím stavu:** po zapnutí uplatní okamžitý softban.
 - <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'HoneyPot']} />
 

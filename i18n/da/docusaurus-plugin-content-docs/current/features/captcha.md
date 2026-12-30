@@ -1,5 +1,6 @@
 ---
 title: "Discord-captcha: verificér nye medlemmer"
+heading: "Captcha: verificér nye medlemmer"
 sidebar_label: Captcha (verificering)
 description: "Sæt en captcha ved indgangen til din Discord-server: hvert nyt medlem beviser, at det er et menneske, og raids og selfbots holdes ude."
 keywords: ["verificering", "verificér medlemmer", "menneske eller bot", "bots der joiner", "selfbots", "anti-bot"]

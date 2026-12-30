@@ -1,5 +1,6 @@
 ---
 title: "Lindungi peran admin Discord: autentikasi dua langkah"
+heading: "Authentication Manager: lindungi peran sensitif"
 sidebar_label: Authentication Manager
 description: "Lindungi peran admin server Discord kamu: moderator mengautentikasi diri dengan passkey, kode 2FA, atau PIN, dan perannya dilepas setelah sesi berakhir."
 keywords: ["2FA", "verifikasi dua langkah", "akun dibajak", "hack", "akun kena hack", "lindungi admin", "kata sandi", "kode PIN"]
@@ -29,7 +30,7 @@ Jika akun Discord seorang administrator diretas, peretas mendapatkan semua hakny
 Authentication Manager bertumpu pada **peran yang dilindungi** dan **sesi sementara**. Saat administrator melindungi sebuah peran:
 
 1. Peran Discord itu tidak lagi diberikan secara permanen: untuk mendapatkannya, kamu harus mengautentikasi diri.
-2. Setiap anggota yang diizinkan membuat **profil autentikasi** sekali saja dengan `/auth-profile`. Tanpa profil, dia tidak bisa mengautentikasi diri.
+2. Setiap anggota yang diizinkan membuat **profil autentikasi** sekali saja dengan `/me`. Tanpa profil, dia tidak bisa mengautentikasi diri.
 3. Saat membutuhkan peran, dia mengautentikasi diri dengan perintah `/auth`, atau dengan tombol "**Ambil peran**" di [panel staf](./display.mdx#staff).
 4. Sebuah **sesi sementara** dimulai, selama durasi yang ditetapkan pada peran.
 5. Saat sesi berakhir, kami melepas peran secara otomatis.
@@ -87,11 +88,11 @@ Saat kamu memakai passkey, sebuah tautan eksternal terbuka di browsermu, dalam b
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil autentikasi (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil autentikasi (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Perintah ini mengelola profil autentikasi pribadimu. Perintah ini berfungsi di server mana pun dan di pesan pribadi, dan profilmu sama di mana-mana.
+Perintah ini, yang bernama `/auth-profile` sebelum versi 4.0.0, mengelola profil autentikasi pribadimu. Perintah ini berfungsi di server mana pun dan di pesan pribadi, dan profilmu sama di mana-mana.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Sesi aktifmu, beserta waktu kedaluwarsanya, tampil di panel perintah [`/auth`](#
 ### Log audit {#profile-audit}
 
 Profilmu menampilkan 3 tindakan terakhir yang dilakukan pada akunmu. Tombol "**Lihat semua log**" membuka log lengkap yang dibagi per halaman, beserta server yang bersangkutan.
+
+### Bahasa bot {#profile-language}
+
+Menu "**Pilih bahasa bot**" menentukan bahasa yang dipakai RaidProtect untuk membalasmu, di semua server. Penjelasan lengkapnya ada di halaman [Bahasa](../language.md#me).
 
 ### Reset akun {#reset}
 
@@ -201,7 +206,7 @@ Klik "**Ubah**" di samping "**Konfigurasi server**" untuk membuka jendela "**Kon
 - **Durasi sesi default**: durasi yang ditawarkan untuk peran baru, dalam format `30m`, `2h`, atau `1d`. Hingga 8 jam di versi gratis, 24 jam di server <PremiumTag />. Default: 10 menit.
 - **Tingkat minimum bawaan**: tingkat yang ditawarkan untuk peran baru. Default: A.
 - **Tingkat minimum manajer**: tingkat yang harus dicapai manajer untuk membuka panel. Default: A.
-- **URL Webhook (kosongkan untuk menghapus)**: webhook Discord yang menerima log AM (opsional). Hanya URL webhook Discord yang diterima.
+- **URL Webhook (kosongkan untuk menghapus)**: [webhook Discord](/learn/discord-webhook) yang menerima log AM (opsional). Hanya URL webhook Discord yang diterima.
 
 Manajer tidak bisa mengubah pengaturan ini.
 
@@ -221,7 +226,7 @@ Tab Peran mendaftar peran yang dilindungi beserta tingkat, durasi sesi, dan juml
 6. Pilih **strategi integrasi** (lihat di bawah).
 7. Kami mendeteksi anggota yang sudah memiliki peran itu: sesuaikan pilihannya, lalu klik "**Kirim undangan**" (atau "**Lewati**").
 
-Setiap anggota yang dipilih dikaitkan ke peran dengan status **Aktif** jika tingkatnya cukup, jika tidak dengan status **Diundang**: ia lalu menerima DM yang mengajaknya mengatur `/auth-profile`.
+Setiap anggota yang dipilih dikaitkan ke peran dengan status **Aktif** jika tingkatnya cukup, jika tidak dengan status **Diundang**: ia lalu menerima DM yang mengajaknya mengatur `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Tambahkan ke Authentication Manager: peran tidak lagi diberikan secara permanen,
 
 ### Bagaimana cara mencegah akun admin yang diretas merusak server?
 
-Jangan biarkan izin sensitif diberikan secara permanen. Dengan peran yang dilindungi, peretas yang mengambil alih akun Discord masih harus melewati passkey, kode 2FA, atau PIN milik anggota untuk mendapatkan peran. Setelah 5 kegagalan, profil dikunci selama 1 jam, dan setelah 10 kegagalan semua aksesnya dicabut.
+Jangan biarkan izin sensitif diberikan secara permanen. Dengan peran yang dilindungi, peretas yang [mengambil alih akun Discord](/learn/hacked-account) masih harus melewati passkey, kode 2FA, atau PIN milik anggota untuk mendapatkan peran. Setelah 5 kegagalan, profil dikunci selama 1 jam, dan setelah 10 kegagalan semua aksesnya dicabut.
 
 ### Apakah Authentication Manager gratis?
 
@@ -321,7 +326,7 @@ Ya, untuk 3 peran yang dilindungi dan 20 pengguna, dengan sesi paling lama 8 jam
 
 ### Apakah harus mengautentikasi diri di setiap server?
 
-Kamu hanya membuat profil sekali: `/auth-profile` berlaku di semua server. Sesi dibuka dengan `/auth` di server tempat peran itu berada.
+Kamu hanya membuat profil sekali: `/me` berlaku di semua server. Sesi dibuka dengan `/auth` di server tempat peran itu berada.
 
 ### Metode autentikasi apa saja yang tersedia?
 
@@ -337,7 +342,7 @@ Kami otomatis mencabut peran yang dilindungi dari anggota. Ia harus mengautentik
 
 ### Apa yang harus dilakukan jika lupa autentikasi?
 
-Dari profil `/auth-profile`, tombol "**Saya lupa autentikasi saya**" mereset seluruh akunmu: semua metodemu dihapus dan aksesmu dicabut. Tindakan ini tidak bisa dibatalkan dan memerlukan konfigurasi ulang lengkap.
+Dari profil `/me`, tombol "**Saya lupa autentikasi saya**" mereset seluruh akunmu: semua metodemu dihapus dan aksesmu dicabut. Tindakan ini tidak bisa dibatalkan dan memerlukan konfigurasi ulang lengkap.
 
 ### Berapa banyak peran yang bisa dilindungi dengan Authentication Manager?
 

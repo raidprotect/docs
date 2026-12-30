@@ -1,5 +1,6 @@
 ---
 title: "AutoMod do Discord: filtre links, palavras e imagens"
+heading: "AutoMod: filtrar links, palavras e imagens"
 sidebar_label: Automod
 description: "Bloqueie links, palavras proibidas, convites e imagens de golpe no seu servidor Discord, com o AutoMod configurado a partir do RaidProtect."
 keywords: ["xingamentos", "palavrões", "palavras proibidas", "filtro de palavras", "bloquear palavra", "bloquear links", "anti link", "convites do Discord", "divulgação"]
@@ -7,7 +8,7 @@ keywords: ["xingamentos", "palavrões", "palavras proibidas", "filtro de palavra
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Um link de golpe, um insulto ou um convite para outro servidor pode ser postado a qualquer hora, mesmo sem nenhum moderador por perto. O **Automod** do RaidProtect retira esses conteúdos sozinho, com os filtros dele e os do **AutoMod do Discord**, reunidos em uma única tela. Cada filtro tem a sua própria sanção para o autor da mensagem.
+Um link de [golpe](/learn/discord-scams), um insulto ou um convite para outro servidor pode ser postado a qualquer hora, mesmo sem nenhum moderador por perto. O **Automod** do RaidProtect retira esses conteúdos sozinho, com os filtros dele e os do **AutoMod do Discord**, reunidos em uma única tela. Cada filtro tem a sua própria sanção para o autor da mensagem.
 
 <InBrief>
 

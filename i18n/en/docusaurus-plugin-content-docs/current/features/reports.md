@@ -1,5 +1,6 @@
 ---
 title: "Discord report system: let your members raise alerts"
+heading: "Reports: let your members alert you"
 sidebar_label: Reports
 description: "Let your members report a message or a profile on your Discord server. Your moderators get an alert and handle it from a single channel."
 keywords: ["complaint", "report a member", "report a message", "ping mods", "report command", "alert moderators"]

@@ -1,5 +1,6 @@
 ---
 title: "Kunci kanal Discord: /lock dan /unlock"
+heading: "Kunci kanal atau kategori"
 sidebar_label: Penguncian kanal
 description: "Kunci kanal Discord atau satu kategori penuh dengan /lock: tak ada yang bisa menulis, selama durasi pilihanmu atau sampai /unlock."
 keywords: ["larang ngetik", "kunci channel", "tutup channel", "lock", "unlock", "kunci chat"]

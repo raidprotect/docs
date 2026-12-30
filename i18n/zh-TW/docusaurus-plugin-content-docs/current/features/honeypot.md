@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot：用陷阱頻道擋下垃圾訊息帳號"
+heading: "HoneyPot：對付垃圾訊息的陷阱頻道"
 sidebar_label: HoneyPot
 description: "在 Discord 伺服器建立陷阱頻道：被盜帳號與垃圾訊息機器人一發文就會被處罰，訊息也會被刪除。"
 keywords: ["陷阱頻道", "抓機器人", "誘餌", "蜜罐"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**用途**：抓住發送連結或文字垃圾訊息的被盜帳號與機器人。
+- <BotIcon name="HoneyPotWhite" />**用途**：抓住發送連結或文字垃圾訊息的[被盜帳號](/learn/hacked-account)與機器人。
 - <BotIcon name="Sanctions" />**預設值**：啟用後，立即施加軟停權。
 - <BotIcon name="Settings" />**設定位置**：<SettingsPath to={['防護', 'HoneyPot']} />
 

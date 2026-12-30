@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "サーバーのすべてのログ",
       items: [
         "新しい[サーバーログ](/docs/features/logs)がすべてのサーバーで使えます。5つのカテゴリを、それぞれ専用のチャンネルに。",
         "各ログは[誰が行ったか](/docs/features/logs#families)を示し、変更の前と後を表示します。",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[リンクスキャン](/docs/features/automod#links-scan)は、すべてのリンクを最終的なリンク先までたどり、悪質なサイトのリストと照合します。",
         "危険なリンク、不審なリンク、アダルトサイト、過激なサイト：[削除、運営チームへのアラート、処罰](/docs/features/automod#links-action)から選べます。",
         "迷ったら、[リンクをテスト](/docs/features/automod#links-test)にリンクを貼り付けてください。RaidProtect がどう扱うかがわかります。",
+        "[詐欺画像](/docs/features/scam-images)は、アニメーション付きでも WebP まで検査します。",
         "[`/display`](/docs/features/display#plain) のパネルをコンテナなしで表示し、チャンネルになじませることができます。",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "処罰が一段ずつ重くなる",
+      title: "処罰のエスカレーション",
       items: [
         "[処罰のエスカレーション](/docs/features/sanctions#escalation)が次の処罰を代わりに適用します。例：警告 3 回で 1 時間のタイムアウト、5 回で 1 日のタイムアウト。",
         "[段階ごと](/docs/features/sanctions#escalation-steps)に、数える処罰、達する回数、その後の処罰を設定できます。3 段階まで、Premium なら 10 段階です。",

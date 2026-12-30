@@ -1,5 +1,6 @@
 ---
 title: 'Mở Chương trình Beta'
+description: "Thử tính năng mới của RaidProtect trước mọi người và giúp chúng tôi cải thiện: chương trình beta đã mở, đây là cách tham gia."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

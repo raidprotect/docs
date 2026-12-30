@@ -1,5 +1,6 @@
 ---
 title: "Conturi spammer pe Discord: blochează-le la intrare"
+heading: "Blochează conturile marcate de Discord"
 sidebar_label: Conturi marcate de Discord
 description: "Pune în carantină, exclude sau interzice accesul conturilor marcate de Discord ca spammeri, de îndată ce intră pe serverul tău Discord."
 keywords: ["cont suspect", "spammer", "insignă spammer", "cont semnalat"]

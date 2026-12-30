@@ -1,5 +1,6 @@
 ---
 title: "Discord-logs: følg alt, hvad der sker på serveren"
+heading: "Logs: se, hvem der har gjort hvad på din server"
 sidebar_label: Serverlogs
 description: "Find ud af, hvem der slettede en besked, oprettede en kanal eller ændrede en rolle på din Discord-server: RaidProtects logs noterer hver handling og dens ophavsmand."
 keywords: ["beskedhistorik", "slettet besked", "redigeret besked", "logbog", "hvem slettede", "overvåg", "talekanal"]

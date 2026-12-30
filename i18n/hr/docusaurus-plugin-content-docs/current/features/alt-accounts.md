@@ -1,5 +1,6 @@
 ---
 title: "Dupli računi na Discordu: otkrivanje i sankcioniranje"
+heading: "Dupli računi: kako ih otkriti i sankcionirati"
 sidebar_label: Dupli računi
 description: "Otkrijte dupli račune na svom Discord poslužitelju, povežite ih naredbom /alt i spriječite banirana člana da se vrati s drugim računom."
 keywords: ["multiračun", "drugi račun", "alt račun", "više računa", "zaobilaženje bana", "banani se vraća", "izbjegavanje bana"]

@@ -1,5 +1,6 @@
 ---
 title: "Audit keamanan Discord: cek keamanan server"
+heading: "Audit keamanan: temukan celah di server kamu"
 sidebar_label: Audit keamanan
 description: "Periksa keamanan server Discord kamu dengan /audit: skor dari 100, daftar celah, dan tombol untuk memperbaiki sebagian besarnya."
 keywords: ["keamanan server", "cek keamanan", "permission berbahaya", "celah keamanan", "diagnosa server"]
@@ -46,7 +47,7 @@ Pemeriksaan **indikatif** muncul di laporan, tetapi tidak memengaruhi skor.
 |---|---|---|
 | **Konfigurasi server** | Tingkat verifikasi, filter konten eksplisit, autentikasi dua faktor (2FA) untuk moderasi, notifikasi default, peringatan raid | DM Lock (server publik), jumlah bot |
 | **Peran** | Izin `@everyone`, peran yang bisa diambil sendiri, peran yang diberikan lewat undangan, peran administrator | Bot administrator |
-| **Kanal** | Izin kanal untuk `@everyone`, izin kanal yang berlebihan | Izin bicara peran tim, webhook lama |
+| **Kanal** | Izin kanal untuk `@everyone`, izin kanal yang berlebihan | Izin bicara peran tim, [webhook](/learn/discord-webhook) lama |
 
 Beberapa penjelasan tentang pemeriksaan ini:
 
@@ -107,7 +108,7 @@ Jalankan perintah `/audit` RaidProtect. Perintah ini memeriksa konfigurasi serve
 
 ### Bagaimana cara mengamankan server Discord?
 
-Mulailah dari hal yang diperiksa audit: tingkat verifikasi “**Sedang**” atau lebih tinggi, filter konten eksplisit aktif untuk semua anggota, autentikasi dua faktor diwajibkan untuk moderasi, dan tidak ada izin sensitif pada `@everyone`. Lalu lindungi peran administratormu dengan [Authentication Manager](./authentication-manager.mdx).
+Mulailah dari [pengaturan terpenting](/learn/secure-discord-server) yang sebagian diperiksa audit: tingkat verifikasi “**Sedang**” atau lebih tinggi, filter konten eksplisit aktif untuk semua anggota, autentikasi dua faktor diwajibkan untuk moderasi, dan tidak ada izin sensitif pada `@everyone`. Lalu lindungi peran administratormu dengan [Authentication Manager](./authentication-manager.mdx).
 
 ### Izin apa saja yang perlu dicabut dari `@everyone` di Discord?
 

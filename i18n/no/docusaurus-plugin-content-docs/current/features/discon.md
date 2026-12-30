@@ -1,5 +1,6 @@
 ---
 title: "DISCON: varselnivået til Discord-serveren din"
+heading: "DISCON: varslingsnivået til serveren din"
 sidebar_label: DISCON
 description: "Still inn faregraden på Discord-serveren din med ett klikk: DISCON har 5 nivåer som skjerper beskyttelsen under et raid og fjerner den igjen etterpå."
 keywords: ["varselnivå", "nødstilfelle", "server under angrep", "panikkmodus", "fare", "DEFCON"]

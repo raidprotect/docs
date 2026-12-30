@@ -18,7 +18,7 @@ Se il tuo problema non è in questa pagina, o se la soluzione non basta, [contat
 Il messaggio di errore indica spesso cosa non va, ma può anche essere più generico. Prova in quest'ordine:
 
 1. **Segui quanto indicato.** Se il bot ti chiede di fare qualcosa, fallo.
-2. **Verifica i parametri del comando.** Guarda nell'[elenco dei comandi](../commands.mdx) come scriverlo. Le parentesi quadre (`[]`) non vanno digitate.
+2. **Verifica i parametri del comando.** Guarda nell'[elenco dei comandi](/commands) come scriverlo. Le parentesi quadre (`[]`) non vanno digitate.
 3. **Verifica i permessi del bot**: il permesso **Amministratore** e un ruolo allo stesso livello di quello degli amministratori.
 4. **Riprova il comando.** Il problema può essere passeggero.
 

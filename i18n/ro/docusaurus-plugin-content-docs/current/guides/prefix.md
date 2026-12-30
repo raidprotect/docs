@@ -28,7 +28,7 @@ Evită un prefix deja folosit de alt bot de pe serverul tău: comenzile lor ar i
 
 ## <BotIcon name="SupportsCommand" />Comenzi disponibile cu un prefix {#activated}
 
-Tabelul folosește prefixul `?`: înlocuiește-l cu al tău. [Regulile de scriere](../commands.mdx#prefix) (ordinea opțiunilor, durata, motivul) se găsesc în lista comenzilor.
+Tabelul folosește prefixul `?`: înlocuiește-l cu al tău. [Regulile de scriere](/commands#prefix) (ordinea opțiunilor, durata, motivul) se găsesc în lista comenzilor.
 
 | Comandă | Alte nume |
 |---|---|

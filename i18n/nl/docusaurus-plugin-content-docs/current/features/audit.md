@@ -1,5 +1,6 @@
 ---
 title: "Discord-beveiligingsaudit: controleer je server"
+heading: "Beveiligingsaudit: de zwakke plekken van je server vinden"
 sidebar_label: Beveiligingsaudit
 description: "Controleer de beveiliging van je Discord-server met /audit: een score op 100, de lijst met zwakke plekken en een knop om de meeste te herstellen."
 keywords: ["server veilig", "beveiliging controleren", "gevaarlijke rechten", "kwetsbaarheden", "veiligheidscheck", "diagnose"]
@@ -46,7 +47,7 @@ Het rapport is opgedeeld in drie categorieën, elk met een eigen score: **Server
 |---|---|---|
 | **Serverconfiguratie** | Verificatieniveau, filter voor expliciete inhoud, tweestapsverificatie (2FA) voor moderatie, standaardmeldingen, raidwaarschuwingen | DM Lock (openbare server), aantal bots |
 | **Rollen** | Machtigingen van `@everyone`, zelf toe te kennen rollen, rollen die door uitnodigingen worden toegekend, beheerdersrollen | Beheerdersbots |
-| **Kanalen** | Kanaalmachtigingen voor `@everyone`, overbodige kanaalmachtigingen | Spraakrechten van teamrollen, oude webhooks |
+| **Kanalen** | Kanaalmachtigingen voor `@everyone`, overbodige kanaalmachtigingen | Spraakrechten van teamrollen, oude [webhooks](/learn/discord-webhook) |
 
 Enkele toelichtingen bij deze controles:
 
@@ -107,7 +108,7 @@ Start het commando `/audit` van RaidProtect. Het controleert de serverconfigurat
 
 ### Hoe beveilig ik mijn Discord-server?
 
-Begin met de punten die de audit controleert: een verificatieniveau “**Gemiddeld**” of hoger, het filter voor expliciete inhoud actief voor alle leden, tweestapsverificatie vereist voor moderatie en geen gevoelige machtigingen voor `@everyone`. Bescherm daarna je beheerdersrollen met de [Authentication Manager](./authentication-manager.mdx).
+Begin met [de essentiële instellingen](/learn/secure-discord-server), die de audit gedeeltelijk controleert: een verificatieniveau “**Gemiddeld**” of hoger, het filter voor expliciete inhoud actief voor alle leden, tweestapsverificatie vereist voor moderatie en geen gevoelige machtigingen voor `@everyone`. Bescherm daarna je beheerdersrollen met de [Authentication Manager](./authentication-manager.mdx).
 
 ### Welke machtigingen haal ik bij `@everyone` weg op Discord?
 

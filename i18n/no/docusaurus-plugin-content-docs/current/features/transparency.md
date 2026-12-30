@@ -1,5 +1,6 @@
 ---
 title: "Åpenhet i modereringen på Discord"
+heading: "Åpenhet: vis medlemmene moderasjonen din"
 sidebar_label: Åpenhet
 description: "Vis medlemmene hvordan Discord-serveren din modereres: jevnlige oppsummeringer, sanksjoner publisert i en kanal og kommandoen /transparency."
 keywords: ["offentlige sanksjoner", "kunngjøre bans", "vise straffer", "offentlig modlogg", "åpenhet"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: valkanaal tegen spammers"
+heading: "HoneyPot: een valkanaal tegen spammers"
 sidebar_label: HoneyPot
 description: "Maak een valkanaal op je Discord-server: gehackte accounts en spambots die erin schrijven worden gesanctioneerd en hun berichten verwijderd."
 keywords: ["valkanaal", "bot-val", "lokaaskanaal", "honingpot", "spambots vangen"]
@@ -14,7 +15,7 @@ Een [gehackt account](/learn/token-grabber) of een spambot plaatst vaak hetzelfd
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Waarvoor:** gehackte accounts en bots vangen die links of tekst spammen.
+- <BotIcon name="HoneyPotWhite" />**Waarvoor:** [gehackte accounts](/learn/hacked-account) en bots vangen die links of tekst spammen.
 - <BotIcon name="Sanctions" />**Standaard:** eenmaal ingeschakeld past hij direct een softban toe.
 - <BotIcon name="Settings" />**Waar je het instelt:** <SettingsPath to={['Bescherming', 'HoneyPot']} />
 

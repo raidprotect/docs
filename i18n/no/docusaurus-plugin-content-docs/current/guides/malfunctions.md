@@ -18,7 +18,7 @@ Hvis problemet ditt ikke står på denne siden, eller løsningen ikke er nok, [k
 Feilmeldingen sier ofte hva som er galt, men den kan også være mer generell. Prøv i denne rekkefølgen:
 
 1. **Følg det som står.** Hvis boten ber deg gjøre noe, gjør det.
-2. **Sjekk parameterne til kommandoen.** Se i [kommandolisten](../commands.mdx) hvordan den skrives. Hakeparentesene (`[]`) skal ikke skrives.
+2. **Sjekk parameterne til kommandoen.** Se i [kommandolisten](/commands) hvordan den skrives. Hakeparentesene (`[]`) skal ikke skrives.
 3. **Sjekk tillatelsene til boten**: tillatelsen **Administrator**, og en rolle på samme nivå som administratorene.
 4. **Prøv kommandoen på nytt.** Problemet kan være midlertidig.
 

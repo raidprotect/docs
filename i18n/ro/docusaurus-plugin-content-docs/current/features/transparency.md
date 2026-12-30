@@ -1,5 +1,6 @@
 ---
 title: "Transparența moderării pe Discord"
+heading: "Transparență: arată-ți moderarea membrilor"
 sidebar_label: Transparență
 description: "Arată-le membrilor cum este moderat serverul tău Discord: rezumate periodice, sancțiuni publicate într-un canal și comanda /transparency."
 keywords: ["sancțiuni publice", "anunțare banuri", "afișare sancțiuni", "banuri publice"]

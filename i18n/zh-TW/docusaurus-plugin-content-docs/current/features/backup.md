@@ -1,5 +1,6 @@
 ---
 title: "Discord 伺服器備份：建立與還原"
+heading: "備份：出問題後還原伺服器"
 sidebar_label: 備份
 description: "用 RaidProtect 備份您的 Discord 伺服器（頻道、身分組、權限、設定、表情符號），遭遇突襲後即可還原，還能只需幾次點擊就復原某位成員做出的變更。"
 keywords: ["備份", "還原伺服器", "救回刪除的頻道", "頻道被刪", "炸群", "伺服器被毀", "管理員叛變", "複製伺服器", "復原"]
@@ -8,7 +9,7 @@ keywords: ["備份", "還原伺服器", "救回刪除的頻道", "頻道被刪",
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-突襲、管理員帳號被盜，或是一次誤操作？有了 RaidProtect 的備份，您不必手動重做一切，就能讓 Discord 伺服器恢復原樣。
+突襲、[管理員帳號被盜](/learn/hacked-account)，或是一次誤操作？有了 RaidProtect 的備份，您不必手動重做一切，就能讓 Discord 伺服器恢復原樣。
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
 | 您的情況 | 該怎麼做 |
 | --- | --- |
-| 某位成員搞砸了一切，或頻道被誤刪 | [回溯變更](#undo)：只會復原您選擇的變更。 |
+| 某位成員[搞砸了一切](/learn/discord-nuke)，或頻道被誤刪 | [回溯變更](#undo)：只會復原您選擇的變更。 |
 | 整個伺服器都受影響 | [還原備份](#restore)：伺服器會回到特定某天的狀態。 |
 | 您準備做一次大改動 | 開始前先[建立備份](#create)。 |
 
@@ -117,7 +118,7 @@ RaidProtect 會為您保留兩樣東西：
 | 被加入的機器人、邀請、討論串與 AutoMod 規則 | |
 
 :::warning
-重新建立的頻道**不會有原本的訊息**。重新建立的 Webhook 網址會改變：請在所有用到舊網址的地方換成新的。
+重新建立的頻道**不會有原本的訊息**。重新建立的 [Webhook](/learn/discord-webhook) 網址會改變：請在所有用到舊網址的地方換成新的。
 :::
 
 <details>

@@ -1,5 +1,6 @@
 ---
 title: "Sveikinimo žinutė Discord ir automatinės rolės"
+heading: "Atvykimai: pasveikinkite ir filtruokite naujus narius"
 sidebar_label: Atvykimai
 description: "Pasveikinkite naujus Discord serverio narius žinute ir kortele, suteikite jiems automatinę rolę ir atfiltruokite per naujas paskyras."
 keywords: ["pasisveikinimas", "sveikinimo žinutė", "atsisveikinimas", "automatinė rolė", "autorole", "paskyros amžius", "naujos paskyros", "profilio nuotrauka"]

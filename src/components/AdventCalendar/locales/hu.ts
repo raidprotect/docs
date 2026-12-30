@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "A szervered összes naplója",
       items: [
         'Az új [szervernaplók](/docs/features/logs) minden szerveren megérkeznek: öt család, mindegyik a saját csatornájában.',
         'Minden napló megmondja, [ki hajtotta végre a műveletet](/docs/features/logs#families), és megmutatja a módosítás előtti és utáni állapotot.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "A [hivatkozások elemzése](/docs/features/automod#links-scan) minden hivatkozást követ a céljáig, és összeveti a rosszindulatú oldalak listáival.",
         "Veszélyes, gyanús, felnőtteknek szóló vagy sokkoló hivatkozások: [töröld, riaszd a csapatodat, vagy szankcionálj](/docs/features/automod#links-action).",
         "Bizonytalan vagy? Illessz be egy hivatkozást a [Hivatkozás tesztelése](/docs/features/automod#links-test) ablakba, és megtudod, mit tenne vele a RaidProtect.",
+        "A [csalós képeket](/docs/features/scam-images) WebP formátumban is ellenőrizzük, még animáltan is.",
         "Egy [`/display`](/docs/features/display#plain) panel tároló nélkül is megjeleníthető, hogy beleolvadjon a csatornádba.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Egyre szigorodó szankciók",
+      title: "Szankciók eszkalációja",
       items: [
         "A [szankciók eszkalációja](/docs/features/sanctions#escalation) helyetted alkalmazza a következőt. Példa: 3 figyelmeztetés, egyórás időkorlát, majd 5 figyelmeztetés, egynapos időkorlát.",
         "Állítsd be [mindegyik fokozatot](/docs/features/sanctions#escalation-steps): a számolt szankciót, az elérendő darabszámot és azt, ami utána történik. 3 fokozat, Prémiummal 10.",

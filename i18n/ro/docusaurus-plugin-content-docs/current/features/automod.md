@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: blochează linkuri, cuvinte și imagini"
+heading: "AutoMod: filtrează linkuri, cuvinte și imagini"
 sidebar_label: Automod
 description: "Blochează linkurile, cuvintele interzise, invitațiile și imaginile de înșelătorie de pe serverul tău Discord, cu AutoMod reglat din RaidProtect."
 keywords: ["înjurături", "cuvinte urâte", "cuvinte interzise", "filtru", "blocare cuvânt", "blocare linkuri", "reclame", "invitații Discord", "anti-link"]
@@ -7,7 +8,7 @@ keywords: ["înjurături", "cuvinte urâte", "cuvinte interzise", "filtru", "blo
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Un link de înșelătorie, o insultă sau o invitație către alt server pot fi postate la orice oră, chiar și când niciun moderator nu e de față. **Automod** din RaidProtect șterge singur aceste conținuturi, cu filtrele lui și cu cele din **AutoMod-ul Discord**, adunate pe același ecran. Fiecare filtru are propria sancțiune pentru autorul mesajului.
+Un link de [înșelătorie](/learn/discord-scams), o insultă sau o invitație către alt server pot fi postate la orice oră, chiar și când niciun moderator nu e de față. **Automod** din RaidProtect șterge singur aceste conținuturi, cu filtrele lui și cu cele din **AutoMod-ul Discord**, adunate pe același ecran. Fiecare filtru are propria sancțiune pentru autorul mesajului.
 
 <InBrief>
 

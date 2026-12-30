@@ -1,5 +1,6 @@
 ---
 title: "Discord server tag role: reward members who wear your tag"
+heading: "Tag role: reward those who wear your tag"
 sidebar_label: Tag Role
 description: "Automatically give a role to members who wear your Discord server's tag, then more roles to those who keep it for a long time."
 keywords: ["server tag", "clan tag", "tag role", "wear the tag", "reward"]
@@ -52,7 +53,7 @@ The Tag Role is given automatically to any member: we therefore refuse roles tha
 - **A role managed** by an application or by server boosts: Discord forbids assigning it manually. Create a normal role instead.
 - **A role placed above RaidProtect's role**: drag RaidProtect's role above it in **Server Settings > Roles**.
 - **A role placed above your highest role** (except for the server owner).
-- **A role with sensitive permissions**: Administrator, Ban, Kick, Manage Server, Channels, Messages, Roles, Webhooks, Expressions, Events or Threads. The "**Remove these permissions**" button, under the error, removes them for you.
+- **A role with [sensitive permissions](/learn/discord-permissions)**: Administrator, Ban, Kick, Manage Server, Channels, Messages, Roles, Webhooks, Expressions, Events or Threads. The "**Remove these permissions**" button, under the error, removes them for you.
 
 ### Warning boxes {#warnings}
 

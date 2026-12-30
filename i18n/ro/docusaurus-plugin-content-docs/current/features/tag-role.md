@@ -1,5 +1,6 @@
 ---
 title: "Rol de tag Discord: recompensează cine poartă tagul"
+heading: "Rol de tag: recompensează cine poartă tagul tău"
 sidebar_label: Rol de Tag
 description: "Dă automat un rol membrilor care poartă tagul serverului tău Discord, apoi alte roluri celor care îl păstrează mult timp."
 keywords: ["tag de server", "insigna serverului", "purtare tag", "recompensă"]
@@ -52,7 +53,7 @@ Rolul de Tag este dat automat oricărui membru, așa că refuzăm rolurile care 
 - **Un rol gestionat** de o aplicație sau de boostul serverului: Discord interzice atribuirea lui manuală. Creează în schimb un rol obișnuit.
 - **Un rol plasat deasupra rolului RaidProtect**: trage rolul RaidProtect deasupra în **Setări server > Roluri**.
 - **Un rol plasat deasupra celui mai înalt rol al tău** (cu excepția proprietarului serverului).
-- **Un rol cu permisiuni sensibile**: Administrator, Ban, Kick, Gestionează serverul, canalele, mesajele, rolurile, webhook-urile, expresiile, evenimentele sau thread-urile. Butonul „**Retrage aceste permisiuni**”, sub eroare, le retrage în locul tău.
+- **Un rol cu [permisiuni sensibile](/learn/discord-permissions)**: Administrator, Ban, Kick, Gestionează serverul, canalele, mesajele, rolurile, webhook-urile, expresiile, evenimentele sau thread-urile. Butonul „**Retrage aceste permisiuni**”, sub eroare, le retrage în locul tău.
 
 ### Chenare de avertizare {#warnings}
 

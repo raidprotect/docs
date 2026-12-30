@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot：专抓垃圾信息机器人的陷阱频道"
+heading: "HoneyPot：对付垃圾信息的陷阱频道"
 sidebar_label: HoneyPot
 description: "在 Discord 服务器中设一个陷阱频道：在里面发言的被盗账号和垃圾信息机器人会被处罚，消息也会被删除。"
 keywords: ["陷阱频道", "抓机器人", "诱饵", "蜜罐"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**用途：** 抓住发布链接或文字刷屏的被盗账号和机器人。
+- <BotIcon name="HoneyPotWhite" />**用途：** 抓住发布链接或文字刷屏的[被盗账号](/learn/hacked-account)和机器人。
 - <BotIcon name="Sanctions" />**默认设置：** 启用后会立即执行软封禁。
 - <BotIcon name="Settings" />**设置位置：** <SettingsPath to={['防护', 'HoneyPot']} />
 

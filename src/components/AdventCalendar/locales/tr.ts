@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "Sunucunuzun tüm logları",
       items: [
         "Yeni [sunucu logları](/docs/features/logs) tüm sunuculara geliyor: her biri kendi kanalında beş aile.",
         "Her log [işlemi kimin yaptığını](/docs/features/logs#families) söyler ve bir değişikliğin öncesini ve sonrasını gösterir.",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Bağlantı taraması](/docs/features/automod#links-scan) her bağlantıyı gittiği yere kadar izler ve kötü amaçlı site listeleriyle karşılaştırır.",
         "Tehlikeli, şüpheli, yetişkinlere yönelik ya da rahatsız edici bağlantılar: [silin, ekibinizi uyarın ya da yaptırım uygulayın](/docs/features/automod#links-action).",
         "Emin değil misiniz? RaidProtect'in ona ne yapacağını öğrenmek için [Bağlantı test et](/docs/features/automod#links-test) bölümüne bir bağlantı yapıştırın.",
+        "[Dolandırıcılık görselleri](/docs/features/scam-images) artık WebP olarak da, animasyonlu olsalar bile kontrol ediliyor.",
         "Bir [`/display`](/docs/features/display#plain) paneli, kanalınıza karışması için kapsayıcı olmadan gösterilebilir.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Bir üst kademeye çıkan yaptırımlar",
+      title: "Kademeli yaptırım",
       items: [
         "[Kademeli yaptırım](/docs/features/sanctions#escalation) bir sonraki yaptırımı sizin yerinize uygular. Örnek: 3 uyarıda bir saatlik timeout, 5 uyarıda bir günlük timeout.",
         "[Her kademeyi](/docs/features/sanctions#escalation-steps) ayarlayın: sayılacak yaptırım, ulaşılacak sayı ve sonrasında ne olacağı. 3 kademe, Premium ile 10.",

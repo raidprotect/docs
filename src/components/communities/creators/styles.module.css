@@ -1,0 +1,520 @@
+.live {
+  position: relative;
+  padding-bottom: 150px;
+  user-select: none;
+}
+
+.back,
+.front {
+  transform: translate(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -3px));
+  transition: transform 0.25s ease-out;
+}
+
+.front {
+  transform: translate(calc(var(--px, 0) * 4px), 0);
+}
+
+/* Les objets du décor, en relief comme les boutons : ils s'enfoncent au clic. */
+.prop {
+  filter: drop-shadow(0 7px 0 #1f0f38);
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.prop[role] {
+  cursor: pointer;
+  outline: none;
+}
+
+.prop[role]:hover {
+  filter: drop-shadow(0 4px 0 #1f0f38) brightness(1.12);
+  transform: translateY(3px);
+}
+
+.prop[role]:active {
+  filter: drop-shadow(0 0 0 #1f0f38);
+  transform: translateY(7px);
+}
+
+.prop:focus-visible {
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff);
+}
+
+.prop g,
+.book,
+.leaf {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.plaque {
+  animation: invite 5s 1.5s ease-in-out infinite;
+}
+
+@keyframes invite {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  91%,
+  97% {
+    transform: rotate(-3deg);
+  }
+  94% {
+    transform: rotate(3deg) scale(1.05);
+  }
+}
+
+.poked .book {
+  animation: topple 1.1s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.poked .book:nth-child(2) {
+  animation-delay: 0.09s;
+}
+
+.poked .book:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+@keyframes topple {
+  30% {
+    transform: translateY(-24px) rotate(-16deg);
+  }
+  60% {
+    transform: rotate(9deg);
+  }
+}
+
+.poked .leaf {
+  animation: grow 1.2s ease-in-out;
+}
+
+@keyframes grow {
+  25% {
+    transform: scale(1.35) rotate(-10deg);
+  }
+  50% {
+    transform: scale(1.35) rotate(12deg);
+  }
+  75% {
+    transform: scale(1.2) rotate(-6deg);
+  }
+}
+
+.camera.poked {
+  animation: click 0.4s ease-out;
+}
+
+@keyframes click {
+  40% {
+    transform: scale(1.15, 0.9);
+  }
+}
+
+.lamp.poked {
+  animation: sway 0.8s ease-in-out;
+}
+
+@keyframes sway {
+  30% {
+    transform: rotate(-9deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+
+.plaque.poked {
+  transform-origin: 50% 50%;
+  animation: win 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes win {
+  35% {
+    transform: scale(1.18) rotate(-5deg);
+  }
+  65% {
+    transform: scale(1.08) rotate(4deg);
+  }
+}
+
+.plaque .shine {
+  transform-origin: 0 0;
+}
+
+.poked .shine {
+  animation: shine 0.8s ease-out;
+}
+
+@keyframes shine {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(130px);
+  }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.6s ease-out;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.9;
+  }
+}
+
+.studio > rect:nth-of-type(2),
+.shade {
+  transition: fill 0.4s;
+}
+
+.night .studio > rect:nth-of-type(2) {
+  fill: #1c1140;
+}
+
+.night .shade {
+  fill: #ffe9a8;
+  filter: drop-shadow(0 0 14px #ffcf6b);
+}
+
+.player {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #3a1f5e;
+  box-shadow: 0 8px 0 #1b0f33;
+}
+
+.studio {
+  display: block;
+  width: 100%;
+}
+
+.led {
+  animation: led 5s ease-in-out infinite alternate;
+}
+
+@keyframes led {
+  to {
+    fill: #5f8bff;
+  }
+}
+
+.host {
+  transform-origin: 50% 100%;
+  animation: talk 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes talk {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(2deg) translateY(-3px);
+  }
+}
+
+.eyes {
+  transform-origin: 320px 200px;
+  animation: blink 4.4s infinite;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Les surprises */
+.scare .host {
+  animation: jump 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes jump {
+  30% {
+    transform: translateY(-46px) scale(1.05);
+  }
+  50%,
+  70% {
+    transform: translate(5px, 0);
+  }
+  60%,
+  80% {
+    transform: translate(-5px, 0);
+  }
+}
+
+.scare .eyes {
+  animation: none;
+  transform: scale(1.06, 1.7);
+}
+
+.scare .studio {
+  animation: dark 0.7s ease-out;
+}
+
+@keyframes dark {
+  0%,
+  25% {
+    filter: brightness(0.3);
+  }
+}
+
+.gain {
+  position: absolute;
+  top: 25px;
+  right: 128px;
+  color: #7df0a6;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-shadow: 0 2px 0 #120a24;
+  animation: gain 1.9s ease-out both;
+}
+
+@keyframes gain {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.6);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.pieces i {
+  position: absolute;
+  top: -16px;
+  left: var(--x);
+  width: 9px;
+  height: 15px;
+  opacity: 0;
+  animation: fall 1.4s var(--d) ease-in;
+}
+
+@keyframes fall {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(460px) rotate(calc(var(--r) + 400deg));
+  }
+}
+
+.live .chat {
+  position: absolute;
+  bottom: 22px;
+  left: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live .chat li {
+  width: max-content;
+  margin: 6px 0 0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgb(12 6 26 / 78%);
+  color: #fff;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  animation: gain 0.3s ease-out;
+}
+
+.onAir,
+.viewers {
+  position: absolute;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.onAir {
+  left: 18px;
+  background: #e0243a;
+}
+
+.viewers {
+  right: 18px;
+  background: rgb(12 6 26 / 78%);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: #ff3b4e;
+}
+
+.discord {
+  position: absolute;
+  right: -10px;
+  bottom: 6px;
+  width: min(380px, 64%);
+  transform: translate(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 8px));
+  transition: transform 0.25s ease-out;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #2b2d31;
+  box-shadow: 0 6px 0 #17181b;
+  color: #dbdee1;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.discord > b {
+  color: #fff;
+}
+
+.discord ul {
+  height: 160px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.discord li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin: 0;
+  white-space: nowrap;
+  animation: join 0.35s ease-out;
+}
+
+@keyframes join {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.discord li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.discord li span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discord strong {
+  color: #fff;
+}
+
+.bot,
+.bot strong {
+  color: #fa777c;
+}
+
+.small {
+  pointer-events: none;
+}
+
+.live.small {
+  padding-bottom: 0;
+}
+
+.small .discord {
+  display: none;
+}
+
+@media (min-width: 997px) and (max-width: 1260px) {
+  .discord {
+    padding-inline: 12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 996px) {
+  .live {
+    margin-top: 32px;
+  }
+
+  .small {
+    margin-top: 32px;
+  }
+
+  .live {
+    padding-bottom: 0;
+  }
+
+  .live .chat {
+    bottom: 44px;
+  }
+
+  .live .chat li:not(:last-child) {
+    display: none;
+  }
+
+  .discord {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 24px);
+    max-width: 400px;
+    margin: -34px 0 6px auto;
+    padding-inline: 14px;
+    font-size: 0.78rem;
+    transform: none;
+  }
+
+  .discord ul {
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaque,
+  .prop *,
+  .flash,
+  .led,
+  .host,
+  .eyes,
+  .discord li,
+  .scare .host,
+  .scare .studio {
+    animation: none;
+  }
+}

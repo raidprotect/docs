@@ -1,5 +1,6 @@
 ---
 title: "Discord Server-Logs: wer hat was geändert oder gelöscht?"
+heading: "Logs: wissen, wer was auf Ihrem Server getan hat"
 sidebar_label: Server-Logs
 description: "Erfahren Sie, wer eine Nachricht gelöscht, einen Kanal erstellt oder eine Rolle geändert hat: Die Logs von RaidProtect halten jede Aktion und ihren Urheber fest."
 keywords: ["Nachrichtenverlauf", "gelöschte Nachricht", "bearbeitete Nachricht", "Protokoll", "wer hat gelöscht", "überwachen", "Sprachkanal"]

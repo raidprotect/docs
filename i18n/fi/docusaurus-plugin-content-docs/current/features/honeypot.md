@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: houkutuskanava spämmääjiä vastaan"
+heading: "HoneyPot: houkutuskanava spämmääjiä vastaan"
 sidebar_label: HoneyPot
 description: "Luo Discord-palvelimellesi houkutuskanava: sinne kirjoittavat kaapatut tilit ja spämmibotit saavat rangaistuksen ja niiden viestit poistetaan."
 keywords: ["ansakanava", "bottiansa", "syöttikanava", "hunajapurkki", "spämmibotit kiinni"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Mihin sitä käytetään:** kaapattujen tilien ja botien pyydystämiseen, jotka spämmäävät linkkejä tai tekstiä.
+- <BotIcon name="HoneyPotWhite" />**Mihin sitä käytetään:** [kaapattujen tilien](/learn/hacked-account) ja botien pyydystämiseen, jotka spämmäävät linkkejä tai tekstiä.
 - <BotIcon name="Sanctions" />**Oletus:** käyttöön otettuna se antaa heti softbanin.
 - <BotIcon name="Settings" />**Mistä asetetaan:** <SettingsPath to={['Suojaus', 'HoneyPot']} />
 

@@ -1,5 +1,6 @@
 ---
 title: "Zaštita Discord admin uloga: dvofaktorska autentifikacija"
+heading: "Authentication Manager: zaštita osjetljivih uloga"
 sidebar_label: Authentication Manager
 description: "Zaštitite admin uloge Discord poslužitelja: moderatori se autentificiraju passkeyem, 2FA kodom ili PIN-om, a uloga se nakon sesije uklanja."
 keywords: ["2FA", "provjera u dva koraka", "hakiran račun", "ukraden račun", "hakiranje", "zaštita admina", "lozinka", "PIN kod"]
@@ -29,7 +30,7 @@ Ako se hakira Discord račun administratora, napadač preuzima sva njegova prava
 Authentication Manager temelji se na **zaštićenim ulogama** i **privremenim sesijama**. Kad administrator zaštiti ulogu:
 
 1. Discord uloga više se ne dodjeljuje trajno: za njezino dobivanje potrebna je autentifikacija.
-2. Svaki ovlašteni član jednom izrađuje svoj **profil autentifikacije** naredbom `/auth-profile`. Bez profila se ne može autentificirati.
+2. Svaki ovlašteni član jednom izrađuje svoj **profil autentifikacije** naredbom `/me`. Bez profila se ne može autentificirati.
 3. Kad mu uloga zatreba, autentificira se naredbom `/auth` ili gumbom „**Preuzmi ulogu**“ na [ploči za osoblje](./display.mdx#staff).
 4. Počinje **privremena sesija** na trajanje određeno za ulogu.
 5. Kad sesija istekne, ulogu automatski uklanjamo.
@@ -87,11 +88,11 @@ Kad upotrijebite passkey, vanjska poveznica otvara se u vašem pregledniku, na 
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil autentifikacije (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil autentifikacije (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Ova naredba upravlja vašim osobnim profilom autentifikacije. Radi na bilo kojem poslužitelju i u privatnoj poruci, a vaš je profil svugdje isti.
+Ova naredba, koja se do verzije 4.0.0 zvala `/auth-profile`, upravlja vašim osobnim profilom autentifikacije. Radi na bilo kojem poslužitelju i u privatnoj poruci, a vaš je profil svugdje isti.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Vaše aktivne sesije, s vremenom isteka, prikazuju se na ploči naredbe [`/auth
 ### Revizijski zapisnik {#profile-audit}
 
 Vaš profil prikazuje zadnje 3 radnje izvršene na vašem računu. Gumb „**Prikaži sve zapisnike**“ otvara cjelovit zapisnik, podijeljen na stranice, s pripadajućim poslužiteljem.
+
+### Jezik bota {#profile-language}
+
+Izbornik „**Odaberite jezik bota**“ određuje na kojem vam jeziku RaidProtect odgovara, na svim poslužiteljima. Pojedinosti su na stranici [Jezik](../language.md#me).
 
 ### Poništavanje računa {#reset}
 
@@ -201,7 +206,7 @@ Kliknite „**Uredi**“ pored „**Postavke poslužitelja**“ da otvorite proz
 - **Zadano trajanje sesije**: trajanje predloženo za nove uloge, u obliku `30m`, `2h` ili `1d`. Do 8 sati u besplatnoj verziji, 24 sata na <PremiumTag /> poslužitelju. Zadano: 10 minuta.
 - **Zadani najniži razred**: razred predložen za nove uloge. Zadano: A.
 - **Najniži razred upravitelja**: razred koji upravitelj mora postići da bi otvorio ploču. Zadano: A.
-- **URL webhooka (ostavite prazno za brisanje)**: Discord webhook koji prima zapisnike AM-a (neobavezno). Prihvaćaju se samo URL-ovi Discord webhookova.
+- **URL webhooka (ostavite prazno za brisanje)**: [Discord webhook](/learn/discord-webhook) koji prima zapisnike AM-a (neobavezno). Prihvaćaju se samo URL-ovi Discord webhookova.
 
 Upravitelji ne mogu mijenjati ove postavke.
 
@@ -221,7 +226,7 @@ Kartica Uloge popisuje vaše zaštićene uloge s njihovim razredom, trajanjem se
 6. Odaberite **strategiju uključivanja** (vidi dolje).
 7. Otkrivamo članove koji već imaju tu ulogu: prilagodite odabir pa kliknite „**Pošalji pozivnice**“ (ili „**Preskoči**“).
 
-Svaki odabrani član povezuje se s ulogom sa statusom **Aktivno** ako mu razred dostaje, a inače **Pozvan**: tada dobiva privatnu poruku koja ga poziva da postavi `/auth-profile`.
+Svaki odabrani član povezuje se s ulogom sa statusom **Aktivno** ako mu razred dostaje, a inače **Pozvan**: tada dobiva privatnu poruku koja ga poziva da postavi `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Dodajte ih u Authentication Manager: uloga se više ne dodjeljuje trajno, a svak
 
 ### Kako spriječiti da hakirani admin račun uništi poslužitelj?
 
-Ne ostavljajte osjetljiva dopuštenja trajno dodijeljenima. Uz zaštićenu ulogu napadač koji preuzme Discord račun i dalje mora proći passkey, 2FA kod ili PIN člana da bi dobio ulogu. Nakon 5 neuspjeha profil se zaključava na 1 sat, a nakon 10 neuspjeha svi njegovi pristupi se opozivaju.
+Ne ostavljajte osjetljiva dopuštenja trajno dodijeljenima. Uz zaštićenu ulogu napadač koji [preuzme Discord račun](/learn/hacked-account) i dalje mora proći passkey, 2FA kod ili PIN člana da bi dobio ulogu. Nakon 5 neuspjeha profil se zaključava na 1 sat, a nakon 10 neuspjeha svi njegovi pristupi se opozivaju.
 
 ### Je li Authentication Manager besplatan?
 
@@ -321,7 +326,7 @@ Da, za 3 zaštićene uloge i 20 korisnika, sa sesijama do najviše 8 sati. [Prem
 
 ### Moram li se autentificirati na svakom poslužitelju?
 
-Profil izrađujete samo jednom: `/auth-profile` zajednički je za sve poslužitelje. Sesije se otvaraju naredbom `/auth` na poslužitelju na kojem se uloga nalazi.
+Profil izrađujete samo jednom: `/me` zajednički je za sve poslužitelje. Sesije se otvaraju naredbom `/auth` na poslužitelju na kojem se uloga nalazi.
 
 ### Koje su metode autentifikacije dostupne?
 
@@ -337,7 +342,7 @@ Zaštićenu ulogu članu automatski uklanjamo. Mora se ponovno autentificirati n
 
 ### Što učiniti ako zaboravim svoje autentifikacije?
 
-U svom profilu `/auth-profile` gumb „**Zaboravio/la sam svoje autentifikacije**“ potpuno poništava vaš račun: sve vaše metode se brišu, a pristupi opozivaju. Ta je radnja nepovratna i traži potpuno ponovno podešavanje.
+U svom profilu `/me` gumb „**Zaboravio/la sam svoje autentifikacije**“ potpuno poništava vaš račun: sve vaše metode se brišu, a pristupi opozivaju. Ta je radnja nepovratna i traži potpuno ponovno podešavanje.
 
 ### Koliko se uloga može zaštititi Authentication Managerom?
 

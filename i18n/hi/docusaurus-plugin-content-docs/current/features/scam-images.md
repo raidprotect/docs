@@ -1,5 +1,6 @@
 ---
 title: "Discord एंटी-स्कैम: स्कैम इमेज ब्लॉक करें"
+heading: "ScamLens से स्कैम इमेज ब्लॉक करें"
 sidebar_label: स्कैम इमेज
 description: "RaidProtect का एंटी-स्कैम ScamLens आपके Discord सर्वर से स्कैम इमेज हटाता है और हैक हुए अकाउंट को सज़ा देता है। डिफ़ॉल्ट रूप से चालू।"
 keywords: ["धोखाधड़ी", "scam", "फर्जी इमेज", "fake giveaway", "MrBeast", "crypto", "casino", "phishing", "फोटो"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**किसलिए:** किसी मेंबर के फँसने से पहले स्कैम इमेज (क्रिप्टो, नकली गिवअवे, कैसीनो के नकली प्रमोशन) हटाना।
+- <BotIcon name="ScamLens" />**किसलिए:** किसी मेंबर के फँसने से पहले [स्कैम](/learn/discord-scams) इमेज (क्रिप्टो, नकली गिवअवे, कैसीनो के नकली प्रमोशन) हटाना।
 - <BotIcon name="Time" />**डिफ़ॉल्ट रूप से:** RaidProtect के आपके सर्वर में आते ही चालू, कुछ सेट किए बिना।
 - <BotIcon name="Settings" />**कहाँ सेट करें:** <SettingsPath to={['सुरक्षा', 'Automod', 'इमेज']} />
 

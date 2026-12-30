@@ -1,7 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import remarkCommands from './plugins/remark-commands/index.js';
+import remarkCommands, {commandsPlugin} from './plugins/remark-commands/index.js';
 import remarkFaqSchema from './plugins/remark-faq-schema/index.js';
 import remarkTocIcons from './plugins/remark-toc-icons/index.js';
 import type {PluginOptions as SearchOptions} from 'docusaurus-plugin-enhanced-local-search';
@@ -184,6 +184,8 @@ export default async function createConfigAsync() {
         },
         trailingSlash: false,
         customFields: {
+            // Lue par la page /status. STATUS_API_URL permet de viser une autre adresse en local.
+            statusApiUrl: (process.env.STATUS_API_URL?.trim() || 'https://dash.raidprotect.bot').replace(/\/+$/, ''),
             urls: {
                 main: {
                     fr: '/',
@@ -318,60 +320,65 @@ export default async function createConfigAsync() {
                     th: 'RaidProtect เป็นบอท Discord ที่ปกป้องเซิร์ฟเวอร์ของคุณจากผู้ใช้ที่ประสงค์ร้ายด้วยระบบป้องกันสแปมและ Captcha <strong>และตรงนั้น มีเจอเรเนียมต้นน้อยๆ ด้วย&nbsp;</strong>'
                 },
                 announcementBar: {
-                    fr: '<strong>🎄 Le <a href="https://raidprotect.bot/blog/3.7-advent-calendar" data-advent-open>calendrier de l’Avent</a> est ouvert : une nouveauté par jour jusqu’à Noël !</strong>',
-                    en: '<strong>🎄 The <a href="https://raidprotect.bot/en/blog/3.7-advent-calendar" data-advent-open>Advent calendar</a> is open: a new feature every day until Christmas!</strong>',
-                    de: '<strong>🎄 Der <a href="https://raidprotect.bot/de/blog/3.7-advent-calendar" data-advent-open>Adventskalender</a> ist geöffnet: jeden Tag eine Neuerung bis Weihnachten!</strong>',
-                    es: '<strong>🎄 ¡El <a href="https://raidprotect.bot/es/blog/3.7-advent-calendar" data-advent-open>calendario de Adviento</a> está abierto: una novedad cada día hasta Navidad!</strong>',
-                    pt: '<strong>🎄 O <a href="https://raidprotect.bot/pt/blog/3.7-advent-calendar" data-advent-open>calendário do Advento</a> está aberto: uma novidade por dia até o Natal!</strong>',
-                    it: '<strong>🎄 Il <a href="https://raidprotect.bot/it/blog/3.7-advent-calendar" data-advent-open>calendario dell’Avvento</a> è aperto: una novità al giorno fino a Natale!</strong>',
-                    tr: '<strong>🎄 <a href="https://raidprotect.bot/tr/blog/3.7-advent-calendar" data-advent-open>Advent takvimi</a> açıldı: Noel’e kadar her gün yeni bir özellik!</strong>',
-                    vi: '<strong>🎄 <a href="https://raidprotect.bot/vi/blog/3.7-advent-calendar" data-advent-open>Lịch Mùa Vọng</a> đã mở: mỗi ngày một tính năng mới đến Giáng sinh!</strong>',
-                    ja: '<strong>🎄 <a href="https://raidprotect.bot/ja/blog/3.7-advent-calendar" data-advent-open>アドベントカレンダー</a>公開中：クリスマスまで毎日ひとつ新機能！</strong>',
-                    'zh-CN': '<strong>🎄 <a href="https://raidprotect.bot/zh-CN/blog/3.7-advent-calendar" data-advent-open>圣诞倒数日历</a>已开启：圣诞节前每天一项新功能！</strong>',
-                    'zh-TW': '<strong>🎄 <a href="https://raidprotect.bot/zh-TW/blog/3.7-advent-calendar" data-advent-open>聖誕倒數月曆</a>已開啟：聖誕節前每天一項新功能！</strong>',
-                    id: '<strong>🎄 <a href="https://raidprotect.bot/id/blog/3.7-advent-calendar" data-advent-open>Kalender Advent</a> sudah dibuka: satu fitur baru setiap hari sampai Natal!</strong>',
-                    cs: '<strong>🎄 <a href="https://raidprotect.bot/cs/blog/3.7-advent-calendar" data-advent-open>Adventní kalendář</a> je otevřen: každý den jedna novinka až do Vánoc!</strong>',
-                    da: '<strong>🎄 <a href="https://raidprotect.bot/da/blog/3.7-advent-calendar" data-advent-open>Julekalenderen</a> er åben: en nyhed om dagen indtil jul!</strong>',
-                    hr: '<strong>🎄 <a href="https://raidprotect.bot/hr/blog/3.7-advent-calendar" data-advent-open>Adventski kalendar</a> je otvoren: jedna novost dnevno do Božića!</strong>',
-                    lt: '<strong>🎄 <a href="https://raidprotect.bot/lt/blog/3.7-advent-calendar" data-advent-open>Advento kalendorius</a> atidarytas: viena naujovė per dieną iki pat Kalėdų!</strong>',
-                    hu: '<strong>🎄 Megnyílt az <a href="https://raidprotect.bot/hu/blog/3.7-advent-calendar" data-advent-open>adventi naptár</a>: naponta egy újdonság karácsonyig!</strong>',
-                    nl: '<strong>🎄 De <a href="https://raidprotect.bot/nl/blog/3.7-advent-calendar" data-advent-open>adventskalender</a> is open: elke dag iets nieuws tot Kerstmis!</strong>',
-                    no: '<strong>🎄 <a href="https://raidprotect.bot/no/blog/3.7-advent-calendar" data-advent-open>Julekalenderen</a> er åpen: en nyhet om dagen helt til jul!</strong>',
-                    pl: '<strong>🎄 <a href="https://raidprotect.bot/pl/blog/3.7-advent-calendar" data-advent-open>Kalendarz adwentowy</a> jest otwarty: jedna nowość dziennie aż do Bożego Narodzenia!</strong>',
-                    ro: '<strong>🎄 <a href="https://raidprotect.bot/ro/blog/3.7-advent-calendar" data-advent-open>Calendarul Adventului</a> este deschis: o noutate pe zi până la Crăciun!</strong>',
-                    fi: '<strong>🎄 <a href="https://raidprotect.bot/fi/blog/3.7-advent-calendar" data-advent-open>Adventtikalenteri</a> on avattu: uusi ominaisuus joka päivä jouluun asti!</strong>',
-                    sv: '<strong>🎄 <a href="https://raidprotect.bot/sv/blog/3.7-advent-calendar" data-advent-open>Adventskalendern</a> är öppen: en nyhet om dagen fram till jul!</strong>',
-                    ko: '<strong>🎄 <a href="https://raidprotect.bot/ko/blog/3.7-advent-calendar" data-advent-open>어드벤트 캘린더</a>가 열렸어요: 크리스마스까지 매일 하나씩 새로운 기능을 만나 보세요!</strong>',
-                    ru: '<strong>🎄 <a href="https://raidprotect.bot/ru/blog/3.7-advent-calendar" data-advent-open>Адвент-календарь</a> открыт: по новинке каждый день до Рождества!</strong>',
-                    uk: '<strong>🎄 <a href="https://raidprotect.bot/uk/blog/3.7-advent-calendar" data-advent-open>Адвент-календар</a> відкрито: щодня нова функція аж до Різдва!</strong>',
-                    bg: '<strong>🎄 <a href="https://raidprotect.bot/bg/blog/3.7-advent-calendar" data-advent-open>Адвент календарът</a> е отворен: по една новост на ден до Коледа!</strong>',
-                    el: '<strong>🎄 Το <a href="https://raidprotect.bot/el/blog/3.7-advent-calendar" data-advent-open>ημερολόγιο του Advent</a> άνοιξε: μία καινοτομία την ημέρα μέχρι τα Χριστούγεννα!</strong>',
-                    hi: '<strong>🎄 <a href="https://raidprotect.bot/hi/blog/3.7-advent-calendar" data-advent-open>एडवेंट कैलेंडर</a> खुल गया है: क्रिसमस तक हर दिन एक नया फ़ीचर!</strong>',
-                    th: '<strong>🎄 <a href="https://raidprotect.bot/th/blog/3.7-advent-calendar" data-advent-open>ปฏิทินเทศกาลอดเวนต์</a>เปิดแล้ว: ฟีเจอร์ใหม่วันละอย่างจนถึงวันคริสต์มาส</strong>'
+                    fr: '<strong>🎄 Dernière case du calendrier : <a href="https://raidprotect.bot/blog/4.0.0-dashboard-update">le dashboard arrive en bêta publique</a> !</strong>',
+                    en: '<strong>🎄 The calendar’s last door: <a href="https://raidprotect.bot/en/blog/4.0.0-dashboard-update">the dashboard is now in public beta</a>!</strong>',
+                    de: '<strong>🎄 Letztes Türchen des Kalenders: <a href="https://raidprotect.bot/de/blog/4.0.0-dashboard-update">Das Dashboard startet als öffentliche Beta</a>!</strong>',
+                    es: '<strong>🎄 Última casilla del calendario: <a href="https://raidprotect.bot/es/blog/4.0.0-dashboard-update">el dashboard llega en beta pública</a>.</strong>',
+                    pt: '<strong>🎄 Última casa do calendário: <a href="https://raidprotect.bot/pt/blog/4.0.0-dashboard-update">o dashboard chega em beta pública</a>!</strong>',
+                    it: '<strong>🎄 Ultima casella del calendario: <a href="https://raidprotect.bot/it/blog/4.0.0-dashboard-update">la dashboard arriva in beta pubblica</a>!</strong>',
+                    tr: '<strong>🎄 Takvimin son kutusu: <a href="https://raidprotect.bot/tr/blog/4.0.0-dashboard-update">dashboard herkese açık betada</a>!</strong>',
+                    vi: '<strong>🎄 Ô cuối của lịch: <a href="https://raidprotect.bot/vi/blog/4.0.0-dashboard-update">dashboard ra mắt bản beta công khai</a>!</strong>',
+                    ja: '<strong>🎄 カレンダー最後の扉：<a href="https://raidprotect.bot/ja/blog/4.0.0-dashboard-update">ダッシュボードが公開ベータで登場</a>！</strong>',
+                    'zh-CN': '<strong>🎄 日历的最后一格：<a href="https://raidprotect.bot/zh-CN/blog/4.0.0-dashboard-update">控制面板开启公开测试</a>！</strong>',
+                    'zh-TW': '<strong>🎄 月曆的最後一格：<a href="https://raidprotect.bot/zh-TW/blog/4.0.0-dashboard-update">控制面板開啟公開測試</a>！</strong>',
+                    id: '<strong>🎄 Kotak terakhir kalender: <a href="https://raidprotect.bot/id/blog/4.0.0-dashboard-update">dashboard hadir dalam beta publik</a>!</strong>',
+                    cs: '<strong>🎄 Poslední okénko kalendáře: <a href="https://raidprotect.bot/cs/blog/4.0.0-dashboard-update">dashboard přichází do veřejné bety</a>!</strong>',
+                    da: '<strong>🎄 Kalenderens sidste låge: <a href="https://raidprotect.bot/da/blog/4.0.0-dashboard-update">dashboardet kommer i offentlig beta</a>!</strong>',
+                    hr: '<strong>🎄 Posljednji prozorčić kalendara: <a href="https://raidprotect.bot/hr/blog/4.0.0-dashboard-update">dashboard stiže u javnu betu</a>!</strong>',
+                    lt: '<strong>🎄 Paskutinis kalendoriaus langelis: <a href="https://raidprotect.bot/lt/blog/4.0.0-dashboard-update">valdymo skydelis pasirodo viešoje beta versijoje</a>!</strong>',
+                    hu: '<strong>🎄 A naptár utolsó ablaka: <a href="https://raidprotect.bot/hu/blog/4.0.0-dashboard-update">a dashboard nyilvános bétába érkezik</a>!</strong>',
+                    nl: '<strong>🎄 Laatste vakje van de kalender: <a href="https://raidprotect.bot/nl/blog/4.0.0-dashboard-update">het dashboard komt in publieke bèta</a>!</strong>',
+                    no: '<strong>🎄 Kalenderens siste luke: <a href="https://raidprotect.bot/no/blog/4.0.0-dashboard-update">dashbordet kommer i åpen beta</a>!</strong>',
+                    pl: '<strong>🎄 Ostatnie okienko kalendarza: <a href="https://raidprotect.bot/pl/blog/4.0.0-dashboard-update">dashboard trafia do publicznej bety</a>!</strong>',
+                    ro: '<strong>🎄 Ultima căsuță a calendarului: <a href="https://raidprotect.bot/ro/blog/4.0.0-dashboard-update">dashboardul ajunge în beta publică</a>!</strong>',
+                    fi: '<strong>🎄 Kalenterin viimeinen luukku: <a href="https://raidprotect.bot/fi/blog/4.0.0-dashboard-update">hallintapaneeli tulee julkiseen betaan</a>!</strong>',
+                    sv: '<strong>🎄 Kalenderns sista lucka: <a href="https://raidprotect.bot/sv/blog/4.0.0-dashboard-update">dashboarden kommer i öppen beta</a>!</strong>',
+                    ko: '<strong>🎄 캘린더의 마지막 칸: <a href="https://raidprotect.bot/ko/blog/4.0.0-dashboard-update">대시보드가 공개 베타로 찾아와요</a>!</strong>',
+                    ru: '<strong>🎄 Последнее окошко календаря: <a href="https://raidprotect.bot/ru/blog/4.0.0-dashboard-update">дашборд выходит в публичную бету</a>!</strong>',
+                    uk: '<strong>🎄 Останнє віконце календаря: <a href="https://raidprotect.bot/uk/blog/4.0.0-dashboard-update">дашборд виходить у публічну бету</a>!</strong>',
+                    bg: '<strong>🎄 Последното прозорче на календара: <a href="https://raidprotect.bot/bg/blog/4.0.0-dashboard-update">дашбордът идва в публична бета</a>!</strong>',
+                    el: '<strong>🎄 Το τελευταίο παράθυρο του ημερολογίου: <a href="https://raidprotect.bot/el/blog/4.0.0-dashboard-update">το dashboard έρχεται σε δημόσιο beta</a>!</strong>',
+                    hi: '<strong>🎄 कैलेंडर का आख़िरी खाना: <a href="https://raidprotect.bot/hi/blog/4.0.0-dashboard-update">डैशबोर्ड पब्लिक बीटा में आ रहा है</a>!</strong>',
+                    th: '<strong>🎄 ช่องสุดท้ายของปฏิทิน: <a href="https://raidprotect.bot/th/blog/4.0.0-dashboard-update">แดชบอร์ดมาแล้วในเบต้าสาธารณะ</a>!</strong>'
                 }
             }
         },
         clientModules: [require.resolve('./src/clientModules/featureBadges.ts')],
         plugins: [
+            commandsPlugin,
+            require.resolve('./plugins/feature-catalog'),
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
+            require.resolve('./plugins/advent-teaser'),
             [
                 '@docusaurus/plugin-client-redirects',
                 {
-                    // L'ancienne doc bêta : chaque adresse mène à la même page de la doc.
-                    createRedirects: (path: string) => /^\/docs(\/|$)/.test(path) ? [path.replace('/docs', '/docs/beta')] : undefined,
+                    // La liste des commandes a quitté la doc. Et l'ancienne doc bêta : chaque adresse mène à la même page de la doc.
+                    createRedirects: (path: string) => path === '/commands'
+                        ? ['/docs/commands', '/docs/beta/commands']
+                        : /^\/docs(\/|$)/.test(path) ? [path.replace('/docs', '/docs/beta')] : undefined,
                 },
             ],
             [
                 'docusaurus-plugin-enhanced-local-search',
                 {
-                    // Documentation, glossaire, blog et offres (Premium, Business) : les
+                    // Documentation, commandes, FAQ, glossaire, blog et offres (Premium, Business) : les
                     // autres pages marketing et les pages légales ne sont pas indexées.
-                    ignorePatterns: ['^/(?!(docs|learn|blog|premium|business)(/|$))'],
+                    ignorePatterns: ['^/(?!(docs|commands|faq|facts|learn|blog|premium|business)(/|$))'],
                     // Ordre par défaut : documentation, glossaire, offres, blog. La catégorie de
                     // la page où l'on ouvre la recherche passe devant (contextualPriority).
                     categories: [
-                        {id: 'docs', match: '^/docs(/|$)', label: {fr: 'Documentation', en: 'Documentation', de: 'Dokumentation', es: 'Documentación', pt: 'Documentação', it: 'Documentazione', tr: 'Dokümantasyon', vi: 'Tài liệu', ja: 'ドキュメント', 'zh-CN': '文档', 'zh-TW': '文件', id: 'Dokumentasi', cs: 'Dokumentace', da: 'Dokumentation', hr: 'Dokumentacija', lt: 'Dokumentacija', hu: 'Dokumentáció', nl: 'Documentatie', no: 'Dokumentasjon', pl: 'Dokumentacja', ro: 'Documentație', fi: 'Dokumentaatio', sv: 'Dokumentation', ko: '문서', ru: 'Документация', uk: 'Документація', bg: 'Документация', el: 'Τεκμηρίωση', hi: 'दस्तावेज़ीकरण', th: 'เอกสาร'}, priority: 3},
+                        {id: 'docs', match: '^/(docs|commands|faq|facts)(/|$)', label: {fr: 'Documentation', en: 'Documentation', de: 'Dokumentation', es: 'Documentación', pt: 'Documentação', it: 'Documentazione', tr: 'Dokümantasyon', vi: 'Tài liệu', ja: 'ドキュメント', 'zh-CN': '文档', 'zh-TW': '文件', id: 'Dokumentasi', cs: 'Dokumentace', da: 'Dokumentation', hr: 'Dokumentacija', lt: 'Dokumentacija', hu: 'Dokumentáció', nl: 'Documentatie', no: 'Dokumentasjon', pl: 'Dokumentacja', ro: 'Documentație', fi: 'Dokumentaatio', sv: 'Dokumentation', ko: '문서', ru: 'Документация', uk: 'Документація', bg: 'Документация', el: 'Τεκμηρίωση', hi: 'दस्तावेज़ीकरण', th: 'เอกสาร'}, priority: 3},
                         {id: 'glossary', match: '^/learn(/|$)', label: {fr: 'Glossaire', en: 'Glossary', de: 'Glossar', es: 'Glosario', pt: 'Glossário', it: 'Glossario', tr: 'Sözlük', vi: 'Thuật ngữ', ja: '用語集', 'zh-CN': '术语表', 'zh-TW': '術語表', id: 'Glosarium', cs: 'Slovník', da: 'Ordliste', hr: 'Rječnik', lt: 'Žodynėlis', hu: 'Szószedet', nl: 'Woordenboek', no: 'Ordliste', pl: 'Słownik', ro: 'Glosar', fi: 'Sanasto', sv: 'Ordlista', ko: '용어집', ru: 'Глоссарий', uk: 'Глосарій', bg: 'Речник', el: 'Γλωσσάρι', hi: 'शब्दावली', th: 'อภิธานศัพท์'}, priority: 2},
                         {id: 'offers', match: '^/(premium|business)(/|$)', label: {fr: 'Offres', en: 'Plans', de: 'Angebote', es: 'Planes', pt: 'Planos', it: 'Piani', tr: 'Planlar', vi: 'Gói', ja: 'プラン', 'zh-CN': '方案', 'zh-TW': '方案', id: 'Penawaran', cs: 'Nabídky', da: 'Tilbud', hr: 'Ponude', lt: 'Pasiūlymai', hu: 'Ajánlatok', nl: 'Aanbiedingen', no: 'Tilbud', pl: 'Oferty', ro: 'Oferte', fi: 'Tarjoukset', sv: 'Erbjudanden', ko: '플랜', ru: 'Предложения', uk: 'Пропозиції', bg: 'Оферти', el: 'Προσφορές', hi: 'ऑफ़र', th: 'แพ็กเกจ'}, priority: 1},
                         {id: 'blog', match: '^/blog(/|$)', label: 'Blog', priority: 0},
@@ -685,7 +692,7 @@ export default async function createConfigAsync() {
                         {label: 'Captcha', href: '/docs/features/captcha'},
                         {label: {fr: 'Anti-spam', en: 'Anti-spam', de: 'Anti-Spam', es: 'Anti-spam', pt: 'Anti-spam', it: 'Anti-spam', tr: 'Anti-spam', vi: 'Chống spam', ja: 'スパム対策', 'zh-CN': '反垃圾信息', 'zh-TW': '防垃圾訊息', id: 'Anti-spam', cs: 'Anti-spam', da: 'Anti-spam', hr: 'Anti-spam', lt: 'Anti-spam', hu: 'Anti-spam', nl: 'Antispam', no: 'Anti-spam', pl: 'Anti-spam', ro: 'Anti-spam', fi: 'Anti-spam', sv: 'Antispam', ko: '스팸 방지', ru: 'Антиспам', uk: 'Антиспам', bg: 'Анти-спам', el: 'Anti-spam', hi: 'एंटी-स्पैम', th: 'ป้องกันสแปม'}, href: '/docs/features/anti-spam'},
                         {label: {fr: 'Mode raid', en: 'Raid mode', de: 'Raid-Modus', es: 'Modo raid', pt: 'Modo raid', it: 'Modalità raid', tr: 'Raid modu', vi: 'Chế độ raid', ja: 'レイドモード', 'zh-CN': '突袭模式', 'zh-TW': '突襲模式', id: 'Mode raid', cs: 'Režim raidu', da: 'Raid-tilstand', hr: 'RaidMode', lt: 'Raid režimas', hu: 'Raid mód', nl: 'Raidmodus', no: 'Raidmodus', pl: 'RaidMode', ro: 'Mod anti-raid', fi: 'RaidMode', sv: 'Raidläge', ko: '레이드 모드', ru: 'Режим рейда', uk: 'Режим рейду', bg: 'Режим срещу рейд', el: 'RaidMode', hi: 'रेडमोड', th: 'โหมดป้องกันเรด'}, href: '/docs/features/raid-mode'},
-                        {label: {fr: 'Liste des commandes', en: 'Command list', de: 'Befehlsliste', es: 'Lista de comandos', pt: 'Lista de comandos', it: 'Elenco dei comandi', tr: 'Komut listesi', vi: 'Danh sách lệnh', ja: 'コマンド一覧', 'zh-CN': '命令列表', 'zh-TW': '指令列表', id: 'Daftar perintah', cs: 'Seznam příkazů', da: 'Liste over kommandoer', hr: 'Popis naredbi', lt: 'Komandų sąrašas', hu: 'Parancslista', nl: 'Lijst met commando’s', no: 'Kommandoliste', pl: 'Lista komend', ro: 'Lista comenzilor', fi: 'Komentoluettelo', sv: 'Kommandolista', ko: '명령어 목록', ru: 'Список команд', uk: 'Список команд', bg: 'Списък на командите', el: 'Λίστα εντολών', hi: 'कमांड की सूची', th: 'รายการคำสั่ง'}, href: '/docs/commands'},
+                        {label: {fr: 'Liste des commandes', en: 'Command list', de: 'Befehlsliste', es: 'Lista de comandos', pt: 'Lista de comandos', it: 'Elenco dei comandi', tr: 'Komut listesi', vi: 'Danh sách lệnh', ja: 'コマンド一覧', 'zh-CN': '命令列表', 'zh-TW': '指令列表', id: 'Daftar perintah', cs: 'Seznam příkazů', da: 'Liste over kommandoer', hr: 'Popis naredbi', lt: 'Komandų sąrašas', hu: 'Parancslista', nl: 'Lijst met commando’s', no: 'Kommandoliste', pl: 'Lista komend', ro: 'Lista comenzilor', fi: 'Komentoluettelo', sv: 'Kommandolista', ko: '명령어 목록', ru: 'Список команд', uk: 'Список команд', bg: 'Списък на командите', el: 'Λίστα εντολών', hi: 'कमांड की सूची', th: 'รายการคำสั่ง'}, href: '/commands'},
                     ],
                     searchPagePath: 'search',
                 } satisfies Partial<SearchOptions>,
@@ -712,7 +719,7 @@ export default async function createConfigAsync() {
                         showLastUpdateTime: true,
                     },
                     blog: {
-                        blogTitle: 'Blog',
+                        blogTitle: 'Mises à jour et actualités de RaidProtect',
                         blogSidebarCount: 10,
                         blogSidebarTitle: 'Blog',
                         routeBasePath: '/blog'
@@ -808,7 +815,7 @@ export default async function createConfigAsync() {
             },
             announcementBar: {
                 id: 'advent-2026',
-                content: '<strong>🎄 The <a href="https://raidprotect.bot/en/blog/3.7-advent-calendar" data-advent-open>Advent calendar</a> is open: a new feature every day until Christmas!</strong>',
+                content: '<strong>🎄 The calendar’s last door: <a href="https://raidprotect.bot/en/blog/4.0.0-dashboard-update">the dashboard is now in public beta</a>!</strong>',
                 backgroundColor: '#BD5454',
                 textColor: '#FFFFFF',
                 isCloseable: false
@@ -836,8 +843,8 @@ export default async function createConfigAsync() {
                         target: '_self'
                     },
                     {
-                        type: 'docSidebar',
-                        sidebarId: 'sidebar',
+                        // Panneau des fonctionnalités : src/theme/NavbarItem/FeaturesMenu.
+                        type: 'custom-featuresMenu',
                         position: 'left',
                         label: 'Documentation',
                     },
@@ -888,16 +895,41 @@ export default async function createConfigAsync() {
                 },
                 links: [
                     {
-                        title: 'Navigation',
+                        title: 'RaidProtect',
                         items: [
                             {
-                                label: 'Accueil',
-                                to: 'main',
+                                label: 'Fonctionnalités',
+                                to: '/docs/features',
                                 target: '_self'
                             },
                             {
+                                label: 'Commandes',
+                                to: '/commands',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Premium',
+                                to: '/premium',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Statuts des services',
+                                to: '/status',
+                                target: '_self'
+                            }
+                        ],
+                    },
+                    {
+                        title: 'Ressources',
+                        items: [
+                            {
                                 label: 'Documentation',
                                 to: '/docs',
+                                target: '_self'
+                            },
+                            {
+                                label: 'FAQ',
+                                to: '/faq',
                                 target: '_self'
                             },
                             {
@@ -911,11 +943,6 @@ export default async function createConfigAsync() {
                                 target: '_self'
                             },
                             {
-                                label: 'Business',
-                                to: '/business',
-                                target: '_self'
-                            },
-                            {
                                 label: 'Suggestions',
                                 to: 'https://suggestions.raidprotect.bot',
                                 target: '_self'
@@ -923,7 +950,28 @@ export default async function createConfigAsync() {
                         ],
                     },
                     {
+                        title: 'Pour qui ?',
+                        items: [
+                            {
+                                label: 'Serveurs gaming',
+                                to: '/communities/games',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Streamers et créateurs',
+                                to: '/communities/creators',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Entreprises et professionnels',
+                                to: '/business',
+                                target: '_self'
+                            }
+                        ],
+                    },
+                    {
                         title: 'Information',
+                        className: 'footer__legal',
                         items: [
                             {
                                 label: 'Mentions légales',
@@ -943,6 +991,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Politique des cookies',
                                 to: '/cookies',
+                                target: '_self'
+                            },
+                            {
+                                label: 'RaidProtect en bref',
+                                to: '/facts',
                                 target: '_self'
                             }
                         ],

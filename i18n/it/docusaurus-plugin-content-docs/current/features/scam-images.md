@@ -1,5 +1,6 @@
 ---
 title: "Anti-truffa Discord: bloccare le immagini di truffa"
+heading: "Bloccare le immagini di truffa con ScamLens"
 sidebar_label: Immagini di truffa
 description: "ScamLens, l'anti-truffa di RaidProtect, elimina le immagini di truffa dal tuo server Discord e sanziona gli account hackerati. Attivo per impostazione predefinita."
 keywords: ["truffa", "scam", "immagine falsa", "giveaway falso", "MrBeast", "crypto", "casinò", "phishing", "screenshot"]
@@ -14,7 +15,7 @@ Un membro del tuo server Discord pubblica all'improvviso un finto giveaway o la 
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**A cosa serve:** rimuovere le immagini di truffa (crypto, finti giveaway, false promozioni di casinò) prima che un membro ci caschi.
+- <BotIcon name="ScamLens" />**A cosa serve:** rimuovere le immagini di [truffa](/learn/discord-scams) (crypto, finti giveaway, false promozioni di casinò) prima che un membro ci caschi.
 - <BotIcon name="Time" />**Per impostazione predefinita:** attivo non appena RaidProtect arriva sul tuo server, senza configurare nulla.
 - <BotIcon name="Settings" />**Dove si regola:** <SettingsPath to={['Protezione', 'Automod', 'Immagini']} />
 

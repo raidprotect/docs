@@ -1,5 +1,6 @@
 ---
 title: "AutoMod på Discord: filtrer lenker, ord og bilder"
+heading: "AutoMod: filtrer lenker, ord og bilder"
 sidebar_label: Automod
 description: "Blokker lenker, forbudte ord, invitasjoner og svindelbilder på Discord-serveren din, med AutoMod stilt inn fra RaidProtect."
 keywords: ["banneord", "skjellsord", "forbudte ord", "ordfilter", "blokkere et ord", "blokkere lenker", "anti-lenke", "Discord-invitasjoner", "reklame"]
@@ -7,7 +8,7 @@ keywords: ["banneord", "skjellsord", "forbudte ord", "ordfilter", "blokkere et o
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-En svindellenke, en fornærmelse eller en invitasjon til en annen server kan legges ut når som helst, selv når ingen moderator er til stede. **Automod** i RaidProtect fjerner slikt innhold av seg selv, med egne filtre og filtrene i **Discords AutoMod**, samlet på én skjerm. Hvert filter har sin egen sanksjon for den som skrev meldingen.
+En [svindellenke](/learn/discord-scams), en fornærmelse eller en invitasjon til en annen server kan legges ut når som helst, selv når ingen moderator er til stede. **Automod** i RaidProtect fjerner slikt innhold av seg selv, med egne filtre og filtrene i **Discords AutoMod**, samlet på én skjerm. Hvert filter har sin egen sanksjon for den som skrev meldingen.
 
 <InBrief>
 

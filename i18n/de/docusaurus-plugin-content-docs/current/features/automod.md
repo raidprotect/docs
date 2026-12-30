@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: Links, Wörter und Bilder filtern"
+heading: "AutoMod: Links, Wörter und Bilder filtern"
 sidebar_label: Automod
 description: "Blockieren Sie Links, verbotene Wörter, Einladungen und Betrugsbilder auf Ihrem Discord-Server mit dem AutoMod, eingestellt über RaidProtect."
 keywords: ["Beleidigungen", "Schimpfwörter", "verbotene Wörter", "Wortfilter", "Wort blockieren", "Links blockieren", "Anti-Link", "Discord-Einladungen", "Werbung"]
@@ -7,7 +8,7 @@ keywords: ["Beleidigungen", "Schimpfwörter", "verbotene Wörter", "Wortfilter",
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Ein Betrugslink, eine Beleidigung oder eine Einladung zu einem anderen Server kann zu jeder Zeit gepostet werden, auch wenn kein Moderator da ist. Der **Automod** von RaidProtect entfernt solche Inhalte von selbst, mit eigenen Filtern und denen des **AutoMod von Discord**, vereint auf einem Bildschirm. Jeder Filter hat seine eigene Sanktion für den Verfasser der Nachricht.
+Ein [Betrugslink](/learn/discord-scams), eine Beleidigung oder eine Einladung zu einem anderen Server kann zu jeder Zeit gepostet werden, auch wenn kein Moderator da ist. Der **Automod** von RaidProtect entfernt solche Inhalte von selbst, mit eigenen Filtern und denen des **AutoMod von Discord**, vereint auf einem Bildschirm. Jeder Filter hat seine eigene Sanktion für den Verfasser der Nachricht.
 
 <InBrief>
 

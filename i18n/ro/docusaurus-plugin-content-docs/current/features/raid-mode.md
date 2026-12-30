@@ -1,5 +1,6 @@
 ---
 title: "Bot anti-raid Discord: protejează-ți serverul"
+heading: "Anti-raid: blochează sosirile în masă"
 sidebar_label: Anti-raid
 description: "Anti-raidul RaidProtect detectează valurile de conturi de pe serverul tău Discord și le blochează automat. Setări, comenzi și întrebări frecvente."
 keywords: ["atac", "raid", "intrări în masă", "server atacat", "protecție anti-raid"]

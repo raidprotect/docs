@@ -1,5 +1,6 @@
 ---
 title: "Discord admin szerepkörök védelme: kétlépcsős hitelesítés"
+heading: "Authentication Manager: a kényes szerepkörök védelme"
 sidebar_label: Authentication Manager
 description: "Védd a Discord admin szerepköreit: a moderátoraid passkey-jel, 2FA-kóddal vagy PIN-nel hitelesítenek, a szerepkört pedig a munkamenet végén elvesszük."
 keywords: ["2FA", "kétlépcsős azonosítás", "feltört fiók", "ellopott fiók", "hack", "adminok védelme", "jelszó", "PIN-kód"]
@@ -29,7 +30,7 @@ Ha egy adminisztrátor Discord-fiókját feltörik, a támadó megkapja az össz
 Az Authentication Manager **védett szerepkörökön** és **ideiglenes munkameneteken** alapul. Amikor egy adminisztrátor megvéd egy szerepkört:
 
 1. A Discord-szerepkör már nem kerül hozzárendelésre véglegesen: a megszerzéséhez hitelesíteni kell magad.
-2. Minden jogosult tag egyszer létrehozza a **hitelesítési profilját** az `/auth-profile` paranccsal. Profil nélkül nem tud hitelesíteni.
+2. Minden jogosult tag egyszer létrehozza a **hitelesítési profilját** az `/me` paranccsal. Profil nélkül nem tud hitelesíteni.
 3. Amikor szüksége van a szerepkörre, az `/auth` paranccsal hitelesíti magát, vagy egy [staffpanel](./display.mdx#staff) „**Szerepkör felvétele**” gombjával.
 4. Elindul egy **ideiglenes munkamenet**, a szerepkörhöz megadott időtartamra.
 5. A munkamenet lejártakor automatikusan elvesszük a szerepkört.
@@ -87,11 +88,11 @@ Passkey használatakor egy külső link nyílik meg a böngésződben, a Discord
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Hitelesítési profil (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Hitelesítési profil (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Ez a parancs a személyes hitelesítési profilodat kezeli. Bármelyik szerveren és privát üzenetben is működik, a profilod mindenhol ugyanaz.
+Ez a parancs, amelynek a neve a 4.0.0-s verzió előtt `/auth-profile` volt, a személyes hitelesítési profilodat kezeli. Bármelyik szerveren és privát üzenetben is működik, a profilod mindenhol ugyanaz.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Az aktív munkameneteid a lejáratukkal együtt az egyes szervereken a [`/auth`]
 ### Auditnapló {#profile-audit}
 
 A profilod megmutatja a fiókodon végrehajtott utolsó 3 műveletet. Az „**Összes napló megtekintése**” gomb megnyitja a teljes, oldalakra bontott naplót az érintett szerverrel.
+
+### A bot nyelve {#profile-language}
+
+A „**Válaszd ki a bot nyelvét**” menü dönti el, milyen nyelven válaszol neked a RaidProtect, minden szerveren. A részletek a [Nyelv](../language.md#me) oldalon vannak.
 
 ### A fiók visszaállítása {#reset}
 
@@ -201,7 +206,7 @@ Kattints a „**Szerkesztés**” gombra a „**A szerver beállításai**” me
 - **Alapértelmezett munkamenet-hossz**: az új szerepköröknél javasolt időtartam, `30m`, `2h` vagy `1d` formában. Ingyenes verzióban legfeljebb 8 óra, <PremiumTag /> szerveren 24 óra. Alapértelmezés: 10 perc.
 - **Alapértelmezett minimális fokozat**: az új szerepkörökhöz javasolt fokozat. Alapértelmezés: A.
 - **A kezelők minimális fokozata**: az a fokozat, amelyet egy kezelőnek el kell érnie a panel megnyitásához. Alapértelmezés: A.
-- **Webhook URL (üresen törlődik)**: az AM naplóit fogadó Discord-webhook (nem kötelező). Csak Discord-webhookok URL-jei fogadhatók el.
+- **Webhook URL (üresen törlődik)**: az AM naplóit fogadó [Discord-webhook](/learn/discord-webhook) (nem kötelező). Csak Discord-webhookok URL-jei fogadhatók el.
 
 A kezelők nem módosíthatják ezeket a beállításokat.
 
@@ -221,7 +226,7 @@ A Szerepkörök lap felsorolja a védett szerepköreidet a fokozatukkal, a munka
 6. Válassz egy **felvételi stratégiát** (lásd lent).
 7. Felismerjük azokat a tagokat, akik már rendelkeznek ezzel a szerepkörrel: igazítsd a kijelölést, majd kattints a „**Meghívók küldése**” (vagy a „**Kihagyás**”) gombra.
 
-Minden kiválasztott tag **Aktív** állapottal kerül a szerepkörhöz, ha a fokozata elég, különben **Meghívva** állapottal: ilyenkor privát üzenetet kap, amely arra kéri, hogy állítsa be a `/auth-profile` parancsot.
+Minden kiválasztott tag **Aktív** állapottal kerül a szerepkörhöz, ha a fokozata elég, különben **Meghívva** állapottal: ilyenkor privát üzenetet kap, amely arra kéri, hogy állítsa be a `/me` parancsot.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Add hozzá őket az Authentication Managerhez: a szerepkör már nem állandóan
 
 ### Hogyan akadályozhatom meg, hogy egy feltört admin fiók tönkretegye a szervert?
 
-Ne hagyj állandóan kiosztott érzékeny jogosultságokat. Védett szerepkörnél a Discord-fiókot átvevő támadónak a szerepkör megszerzéséhez még a tag passkey-én, 2FA-kódján vagy PIN-jén is túl kell jutnia. 5 sikertelen kísérlet után a profil 1 órára zárolódik, 10 után pedig az összes hozzáférése visszavonásra kerül.
+Ne hagyj állandóan kiosztott érzékeny jogosultságokat. Védett szerepkörnél a [Discord-fiókot átvevő](/learn/hacked-account) támadónak a szerepkör megszerzéséhez még a tag passkey-én, 2FA-kódján vagy PIN-jén is túl kell jutnia. 5 sikertelen kísérlet után a profil 1 órára zárolódik, 10 után pedig az összes hozzáférése visszavonásra kerül.
 
 ### Ingyenes az Authentication Manager?
 
@@ -321,7 +326,7 @@ Igen, 3 védett szerepkörre és 20 felhasználóra, legfeljebb 8 órás munkame
 
 ### Minden szerveren hitelesíteni kell?
 
-A profilodat csak egyszer hozod létre: az `/auth-profile` minden szerveren közös. A munkamenetek az `/auth` paranccsal nyílnak meg azon a szerveren, ahol a szerepkör található.
+A profilodat csak egyszer hozod létre: az `/me` minden szerveren közös. A munkamenetek az `/auth` paranccsal nyílnak meg azon a szerveren, ahol a szerepkör található.
 
 ### Milyen hitelesítési módszerek érhetők el?
 
@@ -337,7 +342,7 @@ Automatikusan elvesszük a tagtól a védett szerepkört. A megszerzéséhez új
 
 ### Mit tegyek, ha elfelejtem a hitelesítéseimet?
 
-Az `/auth-profile` profilodban az „**Elfelejtettem a hitelesítéseimet**” gomb teljesen visszaállítja a fiókodat: az összes módszered törlődik, a hozzáféréseid visszavonásra kerülnek. Ez a művelet visszafordíthatatlan, és teljes újrabeállítást igényel.
+Az `/me` profilodban az „**Elfelejtettem a hitelesítéseimet**” gomb teljesen visszaállítja a fiókodat: az összes módszered törlődik, a hozzáféréseid visszavonásra kerülnek. Ez a művelet visszafordíthatatlan, és teljes újrabeállítást igényel.
 
 ### Hány szerepkört védhetek az Authentication Managerrel?
 

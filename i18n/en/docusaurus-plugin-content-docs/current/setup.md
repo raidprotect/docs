@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Install RaidProtect on a Discord server","description":"Install and configure the RaidProtect protection bot with the /setup and /settings commands.","step":[{"@type":"HowToStep","position":1,"name":"Run /setup","text":"Type /setup in a channel where the bot is active to open the installation wizard."},{"@type":"HowToStep","position":2,"name":"Choose the protections","text":"Go through the General, Arrivals, Protection and Moderation sections. The protections recommended for your server are already checked: adjust them."},{"@type":"HowToStep","position":3,"name":"Confirm the summary","text":"The bot shows a summary of what it will create, change and set. Click \"Install\" to apply it."},{"@type":"HowToStep","position":4,"name":"Adjust with /settings","text":"Use /settings at any time: the dashboard groups the settings into five tabs, General, Arrivals, Protection, Moderation and Utilities."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Did you just add RaidProtect to your Discord server? Two commands are enough to set it up: [`/setup`](#install) installs the recommended protections in one go, and [`/settings`](#settings) lets you adjust everything afterwards, whenever you want. The bot isn't on your server yet? [Invite it](https://raidprotect.bot/invite) first.
+Did you just add RaidProtect to your Discord server? Two commands are enough to set it up: [`/setup`](#install) installs the recommended protections in one go, and [`/settings`](#settings) lets you adjust everything afterwards, whenever you want.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Where to start {#etapes}
 
@@ -68,7 +70,7 @@ The [DISCON](./features/discon.md) is also explained in the wizard: it is always
 On top of the protections you chose, the installation:
 
 - **creates the `#raidprotect-logs` channel** if it doesn't exist, visible to administrators and to the person who added the bot;
-- **removes dangerous permissions from `@everyone`**: Administrator, Ban, Kick, Manage Server, Channels, Roles, Messages, Webhooks and Threads, Mention `@everyone`, Timeout.
+- **removes [dangerous permissions](/learn/discord-permissions) from `@everyone`**: Administrator, Ban, Kick, Manage Server, Channels, Roles, Messages, Webhooks and Threads, Mention `@everyone`, Timeout.
 
 At the end, a preview of the [security audit](./features/audit.md) shows you what can still be improved. Shortcuts let you test the captcha, customize the welcome message or open all the settings.
 
@@ -166,7 +168,7 @@ The `/setup` wizard already covers the essentials. To go further, or to prepare 
 | [Raids](/learn/discord-raid): waves of accounts joining all at once | [Auto RaidMode](./features/raid-mode.md) blocks or filters arrivals for the duration of the attack. The [DISCON](./features/discon.md) lets you harden the whole server in one click. |
 | [Spam](/learn/spam-discord), ads, scam links | The [anti-spam](./features/anti-spam.mdx) sanctions automatically. The [HoneyPot](./features/honeypot.md) traps spam accounts. |
 | [Bots](/learn/self-bot) joining in bulk | The [captcha](./features/captcha.md) makes every newcomer prove they are human. The [minimum account age](./features/onboarding.md#minage) keeps out accounts created the day before. |
-| Image scams (fake giveaways, phishing) | The [image filter](./features/scam-images.md) detects and deletes them. |
+| Image scams ([fake giveaways, phishing](/learn/discord-scams)) | The [image filter](./features/scam-images.md) detects and deletes them. |
 | A risk of a [nuke](/learn/discord-nuke) or hijacked staff accounts | Apply [least privilege](/learn/least-privilege) and use the [Authentication Manager](./features/authentication-manager.mdx). |
 | A community that can help you moderate | Enable [reports](./features/reports.md). |
 

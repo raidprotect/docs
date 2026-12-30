@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'Raid mode', 'Anti-spam', 'Sanctions']} />
 </div>
 
-RaidProtect is a protection bot for Discord: it defends your server against raids, spam and scams, and helps your team moderate. This documentation explains what each feature is for, how it works and how to set it up.
+RaidProtect is a protection bot for Discord: it defends your server against [raids](/learn/discord-raid), [spam](/learn/spam-discord) and [scams](/learn/discord-scams), and helps your team moderate. This documentation explains what each feature is for, how it works and how to set it up.
 
 Have a question, or a comment about the documentation? [Join our Discord server](https://raidprotect.bot/discord): our support team answers you, and you follow the bot's news there.
 
 ## <BotIcon name="Invite" />Get started with RaidProtect {#start}
 
-To start using RaidProtect, simply invite it to your server using the following link.
+To get started, invite RaidProtect to your server.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Invite RaidProtect' }} />
-<br />
+<InviteCard title="Add RaidProtect to your server" />
 
 :::danger
 Warning: **copies of the bot** are circulating **under the RaidProtect name**. Only invite it from our official website.
@@ -38,7 +38,6 @@ To ensure the proper functioning of RaidProtect:
 Once RaidProtect is added to your server, run the [`/setup`](./setup.md#install) command.
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Guided installation' }} />
-<br />
 
 :::note
 For the less daring (or the more hurried), you can simply read the notes of the [`/setup` command](./setup.md#recommended), which sums up the main information about each feature.
@@ -52,11 +51,9 @@ Check out the different sections of this documentation to discover all the featu
 In the documentation, command parameters are displayed this way when they are `(mandatory)` and when they are `[optional]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Available Languages' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Features', description: 'Documentation for each of our features.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Our Guides', description: 'Guides to help you the best way possible.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Useful Links', description: 'Various useful links for RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Available Languages' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Features', description: 'Documentation for each of our features.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Our Guides', description: 'Guides to help you the best way possible.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Useful Links', description: 'Various useful links for RaidProtect.' }} />
+</LinkCards>

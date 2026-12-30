@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord : filtrer liens, mots et images"
+heading: "AutoMod : filtrer les liens, les mots et les images"
 sidebar_label: Automod
 description: "Bloquez les liens, les mots interdits, les invitations et les images d'arnaque sur votre serveur Discord, avec l'AutoMod réglé depuis RaidProtect."
 keywords: ["insultes", "gros mots", "mots interdits", "injures", "filtre", "bloquer un mot", "bloquer les liens", "pub", "invitations Discord", "anti-lien"]
@@ -7,7 +8,7 @@ keywords: ["insultes", "gros mots", "mots interdits", "injures", "filtre", "bloq
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Un lien d'arnaque, une insulte ou une invitation vers un autre serveur peut être posté à toute heure, même quand aucun modérateur n'est là. L'**Automod** de RaidProtect retire ces contenus tout seul, avec ses propres filtres et ceux de l'**AutoMod de Discord**, réunis sur un même écran. Chaque filtre a sa propre sanction pour l'auteur du message.
+Un lien d'[arnaque](/learn/discord-scams), une insulte ou une invitation vers un autre serveur peut être posté à toute heure, même quand aucun modérateur n'est là. L'**Automod** de RaidProtect retire ces contenus tout seul, avec ses propres filtres et ceux de l'**AutoMod de Discord**, réunis sur un même écran. Chaque filtre a sa propre sanction pour l'auteur du message.
 
 <InBrief>
 

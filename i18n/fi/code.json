@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect on ranskalainen Discord-botti, jonka tehtävä on suojata palvelimesi helposti haittaa tahtovilta käyttäjiltä.",
+    "message": "Suojaa Discord-palvelimesi raideilta, spämmiltä ja huijauksilta: captcha, raidinesto, anti-spam ja moderointi ilmaiseksi ja 30 kielellä.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -289,7 +289,7 @@
     "message": "Ei sisälly"
   },
   "premium.compare.custom": {
-    "message": "Räätälöitävissä"
+    "message": "Räätälöity"
   },
   "premium.compare.cat.essential": {
     "message": "Suojaus ja moderointi"
@@ -310,7 +310,7 @@
     "message": "Täysi moderointi (porttikielto, poisto palvelimelta, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Poistotila + yksityisviesti (Join lock ja RaidMode)"
+    "message": "Saapujat poistetaan yksityisviestin kera (raid tai suljetut liittymiset)"
   },
   "premium.compare.cat.reports": {
     "message": "Ilmoitukset"
@@ -319,7 +319,7 @@
     "message": "Luotettu rooli (ennakoiva aikakatkaisu)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Suojatut roolit"
@@ -331,7 +331,7 @@
     "message": "Istunnon kesto"
   },
   "premium.compare.cat.display": {
-    "message": "Julkinen Display"
+    "message": "Paneelit"
   },
   "premium.compare.row.panels": {
     "message": "Tietopaneelit"
@@ -445,7 +445,7 @@
     "message": "Founder avaa botin mukautuksen ja laajennetut rajat kaikkiin moduuleihin. Business lisää oman eristetyn instanssin sekä ihmisen antaman ohjauksen (auditointi, räätälöity integraatio, asiantuntijan seuranta), pyynnöstä."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: edut ja hinnat"
   },
   "premium.layout.description": {
     "message": "Tutustu RaidProtect Premiumiin: botin mukautus, laajennettu Authentification Manager, edistyneet HoneyPot-rangaistukset ja pääsy julkisen betan ominaisuuksiin."
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Tutustu premiumiin",
+    "message": "Tutustu etuihin",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Lisää Discordiin",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect sisällöntuottajille ja striimaajille",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Livelähetys, viraali short, shoutout: palvelimesi voi kaksinkertaistua yhdessä yössä, raidit ja botit mukaan lukien. RaidProtect imee huiput ja suodattaa ei-toivotut.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Tutustu suojaukseen",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Sisällöntuottajat, jotka suojaavat yhteisönsä RaidProtectilla",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Viraalisuuden kääntöpuoli",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Mitä enemmän yleisösi kasvaa, sitä enemmän palvelimesi houkuttelee sitä, mitä et halua sinne.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raidit livelähetyksen tai shoutoutin jälkeen",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Näkyvyyspiikki houkuttelee myös trollit: tilien aaltoja saapuu spämmäämään ja häiritsemään chattiasi.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botit ja kertakäyttötilit",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Selfbotit, kierrätetyt tilit ja seuraajatehtaat saastuttavat palvelimesi heti, kun se alkaa kasvaa.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spämmi ja holtiton itsemainonta",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Itsemainoslinkit, ”free nitro” -huijaukset ja emojitulva hukuttavat yhteisösi oikeat keskustelut.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Tehty kestämään piikit",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtectin suojaukset, säädettynä nopeasti kasvaville yhteisöille.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Piikkeihin suunniteltu anti-raid",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Livelähetyksen tai shoutoutin jälkeen RaidProtect sulkee liittymiset ja lukitsee kanavat piikin ajaksi ja avaa kaiken itse uudelleen.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Tutustu RaidModeen",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Yksityisviestien lukitus",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Estä huijareita häiritsemästä jäseniäsi yksityisviesteillä esiintymällä sinuna.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Suojaa yksityisviestit",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automaattinen anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Rankaisee floodin, itsemainonnan ja ”free nitro” -linkit, ilman että sinun tarvitsee nostaa sormeakaan.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Määritä anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Moderoinnin läpinäkyvyys",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Julkinen modlog ja säännölliset yhteenvedot osoittavat yleisöllesi terveen ja hyvin hoidetun yhteisön.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Tutustu läpinäkyvyyteen",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "suojattua Discord-palvelinta",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "estettyä kuvahuijausta",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "estettyä spämmiä",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "suojattua jäsentä",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium kasvusi tueksi",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Ilmainen versio suojaa jo yhteisöäsi. Premium antaa sille työkalut kasvaa rauhassa.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Useita läpinäkyvyysyhteenvetoja rinnakkain (yksi julkinen, yksi tiimille)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Luotettu rooli, jolla vakiojäsenesi voivat käsitellä ilmoituksia",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Tutustu premiumiin",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Valmis suojaamaan {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "yhteisösi",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Lisää RaidProtect muutamassa sekunnissa ja keskity sisältöösi, älä moderointiin.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Lisää Discordiin",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect pelipalvelimille",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft tai menestyvä pelien Discord: RaidProtect estää raidit, suodattaa botit ja pysäyttää cheat-spämmin automaattisesti.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Tutustu suojaukseen",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "He suojaavat gaming-yhteisönsä RaidProtectilla",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Mikä uhkaa palvelintasi",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Suosittu pelipalvelin on jatkuva kohde raideille ja huijareille.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raidit ja trollihyökkäykset",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Heti kun pelipalvelin kasvaa, se houkuttelee kertakäyttötilien aaltoja, jotka tulevat spämmäämään ja trollaamaan massana.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botit ja tilitehtaat",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Cheatien myyjät, boostauspalvelut ja väärät tilit rekisteröityvät joukoittain saastuttamaan yhteisösi.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "”Free robux” -huijaukset ja cheatit",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Huijauslinkkien spämmi, tilien myynti ja väärät tarjoukset hukuttavat palvelimesi chatin muutamassa sekunnissa.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Tehty isoille yhteisöille",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtectin suojaukset, säädettynä pelipalvelimille, jotka eivät koskaan nuku.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid ja lukitus",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Heti kun tilien aalto saapuu, RaidProtect sulkee liittymiset ja lukitsee kanavat raidin ajaksi, selvästi pidempään kuin Discordin 24 tunnin raja.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Tutustu RaidModeen",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha sisäänkäynnillä",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Jokainen pelaaja todistaa olevansa ihminen ennen sisäänpääsyä. Bottitehtaat jäävät ovelle.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Ota captcha käyttöön",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automaattinen anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Cheat-mainokset, tilien myynti ja huijauslinkit rangaistaan heti, ilman toimenpiteitä.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Määritä anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Yhteisön ilmoitukset",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Pelaajasi ilmoittavat epäilyttävät sisällöt ja tilit yhdellä klikkauksella: isolla palvelimella yhteisö moderoi kanssasi.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Tutustu ilmoituksiin",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "suojattua Discord-palvelinta",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "estettyä kuvahuijausta",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "estettyä spämmiä",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "suojattua jäsentä",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium pelipalvelimille, jotka eivät koskaan nuku",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Ilmainen versio kestää jo paineen. Premium lisää tehokkaat vastaukset isoihin aaltoihin.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Anti-raidin poistotila trollien isojen aaltojen raivaamiseen",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "HoneyPotin edistyneet rangaistukset (poisto palvelimelta, aikakatkaisu, jail) botteja vastaan",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Huomaamaton moderointi: rangaistukset eivät enää näytä viestiä chatissa",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Tutustu premiumiin",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Valmis turvaamaan {highlight}-palvelimesi?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Lisää RaidProtect muutamassa sekunnissa ja anna pelaajiesi keskittyä peliin.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Lisää Discordiin",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "Pysy aina {highlight}",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord-nuke tarkoittaa palvelimen tuhoamista sisältäpäin oikeuksien väärinkäytöllä: kanavia poistetaan ja jäsenille annetaan massana porttikieltoja. Määritelmä, ero raidiin ja ehkäisy.",
+    "message": "Discord-nuke tuhoaa palvelimen sisältäpäin: poistettuja kanavia ja joukkoporttikieltoja. Miten sen välttää ja miten palvelimen saa palautettua.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1418,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Porttikielto, softban, poisto palvelimelta, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä niistä sopii mihinkin tilanteeseen ja mitkä ovat yleisimmät virheet.",
+    "message": "Porttikielto, softban, poisto, aikakatkaisu, mute, jail, varoitus: mitä kukin Discord-rangaistus oikeasti tekee, mikä valita ja yleisimmät virheet.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +1970,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Vähimmän oikeuden periaate tarkoittaa, että jokaiselle jäsenelle ja botille annetaan vain ehdottoman tarpeelliset oikeudet. Miksi se on paras nuke-puolustuksesi ja miten sitä sovelletaan.",
+    "message": "Anna jokaiselle jäsenelle ja botille vain tarpeelliset oikeudet. Miksi se on paras puolustuksesi nukea vastaan ja miten sitä sovelletaan.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2122,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Selfbot automatisoi Discord-käyttäjätilin API:n kautta, mikä on Discordin kieltämää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
+    "message": "Selfbot automatisoi tavallisen Discord-tilin, minkä Discord kieltää. Mikä se on, miten sitä käytetään raideihin ja spämmiin ja miten siltä suojaudutaan.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2322,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Näyttääkö Jalapeno-tyyppinen botti viestin ”this server is raidable”? Viesti kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja miten palvelimesi suojataan.",
+    "message": "Näyttääkö botti viestin ”this server is raidable”? Se kertoo vain, että ulkoiset sovellukset on sallittu. Mitä se oikeasti tarkoittaa ja mitä säätää.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2454,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Discord-spämmi tarkoittaa ei-toivottujen ja toistuvien viestien lähettämistä palvelimelle tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
+    "message": "Discord-spämmi on ei-toivottuja, toistuvia viestejä palvelimella tai yksityisesti. Sen muodot, miksi se on ongelma ja miten sen pysäyttää.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -3368,7 +3052,7 @@
     "message": "tänään klo {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Sukka sai softbanin ja hänen viestinsä poistettiin."
+    "message": "lucas4821 sai softbanin ja hänen viestinsä poistettiin."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Viesti kanavalle #honeypot"
@@ -8127,7 +7811,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha Discordissa, ulkoisella verkkosivulla tai Activityssä: tavat vahvistaa uudet jäsenet, mitä kukin kerää ja miten kaksoistilit tunnistetaan ilman IP-osoitetta.",
+    "message": "Captcha Discordissa, verkkosivulla tai Activityssä: miten uudet jäsenet vahvistetaan, mitä kukin tapa kerää ja miten kaksoistilit tunnistetaan ilman IP:tä.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8345,9 +8029,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "Vahvista"
-  },
-  "mockup.captcha.opening": {
-    "message": "Vahvistus-Activity avautuu…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "Tervetuloa palvelimelle"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Lipunmyynti",
+    "message": "eilen",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Enemmän Premiumilla"
   },
   "premiumPromo.cta": {
-    "message": "Tutustu Premiumiin"
+    "message": "Tutustu etuihin"
   },
   "premiumPromo.only": {
     "message": "Vain Premium-palvelimille"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnaus alkaa klo ~~20~~ **__21__**, tulkaa paikalle!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect ei ole vielä palvelimellasi?"
+  },
+  "inviteCard.text": {
+    "message": "Ilmainen, ja jo yli 400 000 palvelimella."
+  },
+  "notFound.snake.label": {
+    "message": "Minipeli: anti-spam-käärme"
+  },
+  "notFound.snake.score": {
+    "message": "Spämmiä syöty: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "Pelaa uudelleen"
+  },
+  "notFound.snake.keys": {
+    "message": "Käänny nuolinäppäimillä"
+  },
+  "notFound.snake.swipe": {
+    "message": "Käänny pyyhkäisemällä sormella"
+  },
+  "notFound.snake.best": {
+    "message": "Ennätys: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Pelin äänet"
+  },
+  "learn.group.urgent": {
+    "message": "Sinulla on ongelma"
+  },
+  "learn.group.urgent.text": {
+    "message": "Kaapattu tili, raid, spämmi: mitä tehdä heti ja miten estät sen toistumisen."
+  },
+  "learn.group.protect": {
+    "message": "Suojaa palvelimesi"
+  },
+  "learn.group.protect.text": {
+    "message": "Asetukset, jotka kannattaa tehdä kerralla ennen kuin niitä tarvitaan."
+  },
+  "learn.group.spot": {
+    "message": "Tunnista ansat"
+  },
+  "learn.group.spot.text": {
+    "message": "Huijaukset, tilivarkaudet ja virheelliset uskomukset: miltä ne näyttävät."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Kaapattu Discord-tili"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Tili, joka postaa itsekseen, vaihdettu sähköpostiosoite: miten saat tilin takaisin ja mitä teet, kun kyse on palvelimesi jäsenestä."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Osoite, jolla kanavalle voi postata ilman tiliä. Miksi se vuotaa ja miten saat spämmin loppumaan."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Oikeudet, botit, vahvistus, lokit: kymmenen asetusta, jotka rastitaan yksi kerrallaan tärkeimmästä mukavuusasetuksiin."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord-oikeudet"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Ylläpitäjä, Hallinnoi rooleja, Hallinnoi webhookeja: mitä kukin oikeus todella sallii ja kenelle se kannattaa antaa."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord-huijaukset"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Väärä Nitro, kasino, ”testaa pelini”, väärä tuki: miltä ne näyttävät ja mitkä yksityiskohdat paljastavat ne."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Kolme tapaa vahvistaa jäsen. Vain yksi antaa jäsenen IP-osoitteen verkkosivustolle."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Tiimin tili kaapataan: kaikki kanavat katoavat alle minuutissa."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Se tapahtuu lähes hetkessä, eikä Discordissa ole peruutuspainiketta: ilman [varmuuskopiota](#recover) kanavat, roolit ja oikeudet pitää tehdä käsin uudelleen."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Palvelimen palauttaminen nuken jälkeen"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Tuhottu palvelin ei välttämättä ole menetetty. [RaidProtectin varmuuskopio](/docs/features/backup) osaa palata ajassa taaksepäin: se luo poistetut kanavat ja roolit uudelleen oikeuksineen ja poistaa sen, minkä hyökkääjä lisäsi."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Kolme poistettua kanavaa, yksi napsautus, ja ne palaavat oikeuksineen."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Eikö RaidProtect ollut käytössä hyökkäyksen aikana? Lisää se nyt.** Discord säilyttää jäljen jokaisesta muutoksesta tekijöineen. RaidProtect lukee sen uudelleen ja palauttaa palvelimen sellaiseksi, millainen se oli enintään 2 päivää sitten, tai 30 päivää [Premiumilla](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Pysäytä ensin hyökkääjä.** Poista hänen roolinsa tai anna hänelle porttikielto ja poista hänen lisäämänsä botit, muuten hän voi aloittaa uudelleen korjauksen aikana."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Avaa `/backup`** ja valitse ”Automaattinen varmuuskopio”. Oletuksena vain palvelimen omistaja voi palauttaa."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Suodata jäsenen mukaan**: kaikki, mitä kyseinen tili on muuttanut, on valmiiksi valittu, eikä muu palvelin muutu."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Tarkista esikatselu** ja vahvista sitten. Mitään ei muuteta ennen sitä."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Mikä ei palaa:** poistettujen kanavien viestit ja porttikiellon saaneet jäsenet, joiden porttikielto pitää ensin poistaa ja jotka pitää sitten kutsua uudelleen."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Älä odota liian kauan**: mitä vanhempi hyökkäys on, sitä vähemmän voi palata taaksepäin. Ja jos kaikki on tänään kunnossa, avaa `/backup` kerran: automaattinen varmuuskopio käynnistyy, ja löydät sen, vaikka hyökkääjä poistaisi RaidProtectin."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Kyllä, suurelta osin. /backup-komennolla RaidProtect luo kanavat, roolit ja niiden oikeudet uudelleen, vaikka lisäisit sen vasta hyökkäyksen jälkeen: se voi palata 2 päivää taaksepäin tai 30 päivää Premiumilla. Poistetut viestit sen sijaan menetetään, ja porttikiellon saaneiden jäsenten porttikielto pitää poistaa."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord-oikeudet: mitkä ovat vaarallisia?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Ylläpitäjä, Hallinnoi rooleja, Hallinnoi webhookeja: mitä kukin Discord-oikeus todella sallii, mitkä ovat riskialttiita ja kenelle ne kannattaa antaa."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord-oikeudet"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Oikeus on vaarallinen, kun yksi kaapattu tili riittää tuhoamaan palvelimen tai jäämään kaikkien jäsenten ansaksi. Arkaluonteisimmat ovat Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi rooleja, Hallinnoi kanavia ja Hallinnoi webhookeja."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Mitä kaapattu tili voi tehdä"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Kysy itseltäsi ennen oikeuden antamista: mitä tapahtuu, jos kyseinen tili [kaapataan](/learn/hacked-account) huomenna?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Valitse oikeus nähdäksesi, mitä se sallii väärälle henkilölle."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Oikeudet riskialttiimmasta yleisimpään"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Oikeus"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Mitä se sallii"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kenelle se kannattaa antaa"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Kaiken poikkeuksetta, myös yksityisillä kanavilla"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Omistajalle ja yhdelle tai kahdelle muulle"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Hallinnoi palvelinta"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Muuttaa palvelimen asetuksia ja lisätä botteja"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Hallinnoi rooleja"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Luoda, muokata ja antaa omansa alapuolella olevia rooleja"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Hallinnoi kanavia"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Luoda, muokata ja poistaa kanavia"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Hallinnoi webhookeja"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Luoda [webhookeja](/learn/discord-webhook), jotka postaavat ulkopuolelta"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Ylläpitäjille"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Anna jäsenille porttikielto, poista jäseniä palvelimelta"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Poistaa jäseniä palvelimelta"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Luotettaville moderaattoreille"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Mainitse @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Lähettää ilmoituksen koko palvelimelle"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Tiedotuksista vastaavalle tiimille"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Hallinnoi viestejä"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Poistaa muiden viestejä"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderaattoreille"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Aseta jäsenille aikakatkaisu"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Estää jäsentä kirjoittamasta, enintään 28 päivää"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Kaikille moderaattoreille"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Miksi Ylläpitäjä on erikoistapaus"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Tämä oikeus antaa kaikki muut ja **ohittaa kanava-asetukset**. Ylläpitäjä-rooli näkee yksityiset kanavasi, vaikka estäisit sen pääsyn."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Sitä pyytävät myös monet botit mukavuussyistä. Useimmat eivät tarvitse sitä: yritä poistaa se ja jätä vain se, mitä niiden dokumentaatio vaatii."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Tiimille RaidProtectin [Authentication Manager](/docs/features/authentication-manager) välttää tämän roolin pysyvän käytön: jokainen tunnistautuu tarvittaessa, ja rooli poistetaan istunnon jälkeen."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Roolihierarkia"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Roolien järjestys palvelimen asetuksissa ratkaisee, kuka voi toimia keneenkin nähden. Moderaattori tai botti voi rangaista vain jäseniä, joiden korkein rooli on **hänen omansa alapuolella**. Hän ei myöskään voi antaa itseään ylempänä olevaa roolia."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Aseta RaidProtect luettelon kärkeen**, muuten se ei voi rangaista osaa jäsenistä."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Aseta koristeroolit alimmaiseksi**, ilman mitään oikeuksia."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Kun kaksi roolia on ristiriidassa kanavalla, sallivuus voittaa.** Estääksesi jäsenen poista häneltä rooli, joka sallii."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Oikeuksien siivous"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Aloita @everyone-roolista.** Kaikilla jäsenillä on nämä oikeudet: yhtäkään ei saa voida käyttää hallintaan tai moderointiin."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Avaa jokainen tiimin rooli** ja poista se, mitä ei tarvita joka viikko."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Tarkista bottien roolit**, erityisesti ne, joilla on Ylläpitäjä."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Tarkista lopputulos** RaidProtectin [tarkastuksella](/docs/features/audit): se huomauttaa riskialttiista oikeuksista kanava kerrallaan."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Mikä on Discordin vaarallisin oikeus?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Ylläpitäjä. Se antaa kaikki muut oikeudet ja ohittaa kanavien rajoitukset. Yksi kaapattu Ylläpitäjä-tili riittää tuhoamaan palvelimen."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Pitääkö botille antaa Ylläpitäjä?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Lähes ei koskaan. Vaarantunut botti voisi poistaa kaiken. Anna sille vain ne oikeudet, joita käyttämäsi toiminnot vaativat."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Miksi moderaattori ei voi rangaista jäsentä?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Koska jäsenen korkein rooli on samalla tasolla kuin moderaattorin tai sen yläpuolella. Nosta moderaattorin roolia roolilistassa."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Mitkä oikeudet @everyone-roolille kannattaa jättää?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Julkisten kanavien lukeminen ja kirjoittaminen, reagointi, puhuminen puhekanavilla. Ei mitään, mitä käytetään hallintaan, moderointiin tai koko palvelimen mainitsemiseen."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Vähimmän oikeuden periaate"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Varastettu Discord-webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Mikä on Discord-nuke?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Tilien aalto saapuu muutamassa sekunnissa. Anti-raid-tila sulkee kutsut ja poistaa tulijat palvelimelta."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Valitse rangaistus nähdäksesi, mitä jäsen voi vielä tehdä."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord-huijaukset: tunnista ne ja suojaa jäsenesi"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Väärä Nitro, MrBeast-kasino, ”testaa pelini”, väärä tuki ja QR-koodi: yleisimmät Discord-huijaukset kuvina ja miten tunnistat ne."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord-huijaukset"
+  },
+  "learn.discord-scams.title": {
+    "message": "Yleisimmät Discord-huijaukset"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Useimmat Discord-huijaukset yrittävät varastaa tilisi ja käyttää sitä sitten ystäviesi höynäyttämiseen. Ne tulevat usein jonkun tuntemasi ihmisen kaapatulta tililtä, ja mukana on lahja, kiire tai palvelus."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Väärä ilmainen Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Viesti tarjoaa sinulle Nitroa, ja linkki pitää avata nopeasti. Sivu jäljittelee Discordia ja pyytää sinua kirjautumaan: salasanasi menee suoraan huijarille."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Väärä Nitro-lahja. Lue osoite kirjain kirjaimelta: huijaus paljastuu siitä."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Oikea lahja avautuu Discordissa, eikä se koskaan pyydä sinua kirjautumaan uudelleen."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kasino ja krypto kuvina"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Neljä kuvakaappausta, lähes ei tekstiä: MrBeastin kaltainen julkkis muka jakaa rahaa kasinosivustolla. ”Voittojesi” nostamiseksi pitää ensin maksaa. Rahaa ei ole olemassa."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Tällä hetkellä yleisin huijaus: kaapattu tili postaa kuvia kaikille kanaville."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Juuri tätä huijausta vastaan on [ScamLens](/docs/features/scam-images), joka on oletuksena käytössä RaidProtectia käyttävillä palvelimilla: [260 000 kuvaa poistettu](/blog/scamlens-1-month-recap) pelkästään ensimmäisen kuukauden aikana."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "”Voitko testata pelini?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Ystävä tai ystävällinen tuntematon pyytää mielipidettäsi kehittämästään pelistä. Tiedosto sisältää [token grabberin](/learn/token-grabber), joka varastaa tilisi tarvitsematta salasanaasi."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Tiedosto aukeaa, mitään ei tapahdu, ja tilisi on jo varastettu."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Väärä Discord-tuki ja QR-koodi"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Sinulle kerrotaan ilmoituksesta, tilin pian tapahtuvasta poistosta tai pakollisesta vahvistuksesta. Pitäisi skannata koodi, antaa salasana tai jutella ”agentin” kanssa."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Nimi ja logo eivät todista mitään: kuka tahansa voi kopioida ne."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Hyvin yleinen muunnelma: ”ilmoitin tilisi vahingossa, ota yhteyttä tähän ylläpitäjään peruaksesi sen”. Ilmoitusta ei ole, eikä ylläpitäjää."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Refleksit, jotka riittävät lähes aina"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Tarkista toista kautta.** Lähettääkö ystävä epätavallisen linkin? Soita hänelle tai kirjoita muualla ennen kuin napsautat."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Lue sivuston osoite kokonaan**, erityisesti loppuosa juuri ennen ensimmäistä ”/”-merkkiä."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Varo kiirettä.** Oikea lahja ja oikea tuki voivat odottaa tunnin."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Älä koskaan anna** salasanaa, tekstiviestillä saatua koodia tai varakoodia."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Oletko jo napsauttanut? Noudata sivumme [kaapattu Discord-tili](/learn/hacked-account) ohjeita."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Näin suojaat palvelimesi"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Suodata huijauskuvat** [ScamLensillä](/docs/features/scam-images): mitään ei tarvitse säätää."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Suodata linkit** RaidProtectin [Automodilla](/docs/features/automod#links)."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Sulje jäsenten väliset yksityisviestit** [yksityisviestien lukituksella](/docs/features/dm-lock): moni huijaus kulkee sitä kautta."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Vahvista tulijat** [captchalla](/docs/features/captcha) automatisoitujen tilien pysäyttämiseksi."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Varoita jäseniäsi.** Tiedote ja kaksi esimerkkiä ovat parempi kuin pitkä sääntökokoelma."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Mistä tiedän, onko Nitro-lahja aito?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Oikea lahja näkyy ja hyväksytään suoraan Discordissa. Jos sinut ohjataan sivulle, joka pyytää salasanaasi, QR-koodia tai pankkikorttia, se on huijaus."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Miksi ystävä lähettää minulle huijauksen?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Koska hänen tilinsä on kaapattu. Huijari kirjoittaa kaikille tilin yhteystiedoille, jotka luottavat häneen. Varoita ystävääsi muualla kuin Discordissa."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Skannasin QR-koodin Discordissa, mitä teen?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Vaihda salasanasi heti: se kirjaa ulos kaikki laitteet, myös huijarin laitteen. Ota sitten kaksivaiheinen tunnistautuminen käyttöön."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Jakaako MrBeast oikeasti lahjoja Discordissa?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ei tuntemattoman tai ystävän postaamilla kuvakaappauksilla eikä kasinosivustolla. Nämä kuvat ovat kuvamanipulaatioita."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Mikä on token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Huijauskuvat ja ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Viestin tai tilin ilmoittaminen Discordille"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Varastettu tai spämmäävä Discord-webhook: mitä tehdä?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Postaako webhook huijauksia Discord-palvelimellesi? Näin poistat sen, löydät vuodon lähteen ja estät sen toistumisen."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord-webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord-webhook: pysäytä se, kun se spämmää"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook on verkko-osoite, jolla voi julkaista Discord-kanavalla ilman tiliä tai bottia. Kuka tahansa, jolla on osoite, voi postata. Jos se spämmää, poista se: sen osoite lakkaa heti toimimasta."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Mihin webhookia käytetään?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Se yhdistää ulkoisen palvelun kanavaan: uusi video, päivitys, myynti verkkokaupassa. Palvelu lähettää viestinsä webhookin osoitteeseen, ja Discord näyttää sen valitsemallasi nimellä ja kuvalla."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Tämä osoite on salasana.** Discord ei tarkista, kuka sitä käyttää. Toisaalta se sallii vain julkaisemisen: se ei anna pääsyä jäseniisi eikä muihin viesteihin."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Spämmäävän webhookin pysäyttäminen"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Avaa palvelimen asetukset**, sitten ”Integraatiot” ja ”Webhookit”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Etsi se, joka postaa.** Älä luota viestien nimeen: se voidaan vaihtaa jokaisella lähetyksellä. Luota kanavaan."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Poista se.** Sen nimen tai kanavan vaihtamisesta ei ole hyötyä, osoite pysyisi voimassa."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Poista viestit** ja pyydä jäseniä olemaan napsauttamatta."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Kun webhook on poistettu, varastetusta osoitteesta ei ole enää hyötyä."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Porttikielto ei toimi**, koska takana ei ole tiliä. Discordin AutoModkaan ei auta: se ei valvo botteja eikä webhookeja."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Mistä vuoto tuli?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Osoite jaettiin**: kuvakaappaus, viesti, GitHubiin julkaistu projekti."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Yhdistetty palvelu kaapattiin**, tai sen asetukset olivat näkyvissä."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Tiimin tili on kaapattu** ja se loi webhookin itse. Tämä on vakavin tapaus: tarkista, [mitä muuta se on muuttanut](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Saat selville, kuka loi webhookin, palvelimen lokeista: omistasi Discordissa tai [RaidProtectin](/docs/features/logs) lokeista."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Estä toistuminen"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Varaa ”Hallinnoi webhookeja” -oikeus** ylläpitäjille: se sallii osoitteiden näkemisen ja uusien luomisen. Se on yksi [riskialttiista oikeuksista](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Luo yksi webhook palvelua kohti**, selkeällä nimellä. Vuodon sattuessa poistat vain yhden."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Poista käyttämättömät.** RaidProtectin [tarkastus](/docs/features/audit) huomauttaa vanhoista webhookeista."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Älä koskaan julkaise webhookin osoitetta**, ei edes yksityisellä kanavalla."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Voiko webhookin käyttäjän selvittää?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ei. Discord ei näytä, kuka viestin lähettää. Palvelimen lokit näyttävät vain, kuka loi, muokkasi tai poisti webhookin."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Voiko varastettu webhook kaapata palvelimeni?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ei, se voi vain postata omalle kanavalleen. Vaara tulee sen postaamista huijauslinkeistä, koska jäsenesi luulevat lukevansa virallista tiedotetta."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Voiko webhook mainita @everyonen?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Kyllä, juuri siksi varastettu webhook on niin hankala. Poista se ensin ja siivoa viestit vasta sen jälkeen."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Miten webhookin osoitteen vaihtaa?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Luo uusi, aseta sen uusi osoite yhdistettyyn palveluun ja poista sitten vanha."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Mitä on Discord-spämmi?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Kaapattu Discord-tili: miten saat sen takaisin?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Onko Discord-tilisi kaapattu tai lähettääkö se viestejä itsekseen? Näin saat sen takaisin, vaikka sähköpostiosoite olisi vaihdettu, ja suojaat palvelimesi."
+  },
+  "learn.hacked-account.term": {
+    "message": "Kaapattu Discord-tili"
+  },
+  "learn.hacked-account.title": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Jos sinulla on vielä pääsy tiliisi, vaihda salasanasi turvalliselta laitteelta: se kirjaa ulos myös kaappaajan. Jos sähköpostiosoitteesi on vaihdettu, avaa Discordin viesti vanhassa osoitteessasi: sen linkki peruu muutoksen 48 tunnin ajan."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Mistä tiedät, että tilisi on kaapattu"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Useimmiten muut huomaavat sen ennen sinua. Merkit, jotka eivät petä:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Viestejä, joita et ole kirjoittanut**, usein kasino- tai kryptokuvia, joita postataan joka paikkaan muutamassa sekunnissa."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discordin sähköposti**, jossa kerrotaan osoitteen tai salasanan vaihdosta, jota et ole pyytänyt."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Tuntematon laite** kirjautumisluettelossasi."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Palvelimia, joita et tunne**, tai porttikielto, jota et ymmärrä."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Sinulla on vielä pääsy tiliisi"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Tee nämä tässä järjestyksessä, mieluiten toisella laitteella kuin sillä, jota käytit: jos haittaohjelma pyörii siinä yhä, se varastaisi myös uudet tunnuksesi."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Vaihda salasanasi.** Kaikki käynnissä olevat yhteydet katkeavat, kaappaajan yhteys mukaan lukien, ja varastettu [token](/learn/token-grabber) lakkaa toimimasta."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Tarkista laitteesi.** Discordin asetuksissa ”Laitteet”-sivu luettelee tilisi yhteydet. Kirjaa ulos kaikki, joita et tunnista."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Ota kaksivaiheinen tunnistautuminen käyttöön** ja säilytä varakoodit muualla kuin Discordissa."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Poista tuntemattomat sovellukset** asetusten ”Valtuutetut sovellukset” -sivulla."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Vaihda myös sähköpostisi salasana**, varsinkin jos se oli sama."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Puhdista vaurioitunut tietokone**: poista epäilyttävä tiedosto ja suorita virustarkistus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "”Laitteet”-sivu näyttää, kuka on kirjautunut tilillesi. Tuntematon laite on kaappaaja."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Kaappaaja on vaihtanut sähköpostisi tai salasanasi"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Etsi **vanhasta sähköpostilaatikostasi** viesti, jonka Discord lähettää jokaisen osoitteenvaihdon yhteydessä, myös roskapostista. Siinä on linkki, joka peruu muutoksen ja palauttaa tilisi."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Tämä linkki toimii vain 48 tuntia**, eikä Discord voi lähettää sinulle uutta. Jos se on vanhentunut, tee pyyntö osoitteessa [dis.gd/hackedaccount](https://dis.gd/hackedaccount), joka on Discordin sivu kaapatuille tileille."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord ei koskaan vastaa sinulle yksityisviestillä sovelluksessa. Joku, joka tarjoutuu ”palauttamaan tilisi” rahaa tai koodia vastaan, on toinen huijari."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Palvelimesi jäsen on kaapattu"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Henkilö ei ole syyllinen, mutta hänen tilinsä on vaarallinen, kunnes hän saa sen takaisin. Tavoite: pysäyttää vahingot rankaisematta häntä."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Katkaise pääsy [jailillä](/docs/features/moderation#jail).** Tili ei enää näe kanaviasi eikä voi postata niille mitään. Henkilö pysyy palvelimella ja saa pääsynsä takaisin komennolla `/unjail`, kun tili on palautettu. [Jail-rooli](/docs/features/sanctions#jail) pitää olla määritetty. **Onko tili jo spämmännyt joka paikkaan?** Valitse mieluummin [softban](/docs/features/moderation#softban): viimeaikaiset viestit katoavat, ja henkilö palaa kutsulla."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Jos tili kuuluu tiimiin, poista siltä ensin roolit.** Tili, jolla on oikeuksia, voi [nukettaa palvelimen](/learn/discord-nuke) muutamassa sekunnissa."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Etsi, mitä tili on muuttanut**, [lokeista](/docs/features/logs): kanavat, roolit, lisätyt botit ja [webhookit](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Varoita henkilöä** muualla kuin Discordissa ja lähetä hänelle tämä sivu."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens tunnistaa huijauskuvan, poistaa sen ja rankaisee kaapattua tiliä, ennen kuin jäsenesi ehtivät napsauttaa."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect hoitaa suurimman osan: [ScamLens](/docs/features/scam-images) poistaa huijauskuvat, [anti-spam](/docs/features/anti-spam) pysäyttää purskeena postatut viestit, ja [varmuuskopio](/docs/features/backup#undo-member) mahdollistaa kaiken sen peruuttamisen, mitä kaapattu jäsen on muuttanut."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Estä toistuminen"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Älä avaa yksityisviestinä saatuja tiedostoja**, ei edes ystävältä: hänen tilinsä on ehkä kaapattu."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Älä skannaa QR-koodeja**, joita sinulle lähetetään: Discordin QR-koodilla yhdistetään laite tiliisi."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Käytä eri salasanaa** Discordissa ja sähköpostissasi."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Opi tunnistamaan** [yleisimmät huijaukset](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Miten tilini kaapattiin kaksivaiheisesta tunnistautumisesta huolimatta?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Kaksivaiheinen tunnistautuminen suojaa kirjautumista. Haittaohjelma sen sijaan varastaa jo kirjautuneen tilin tokenin, ja skannattu QR-koodi vahvistaa yhteyden puolestasi. Kummassakaan tapauksessa kaappaajalta ei kysytä koodia."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Miksi Discord-tilini lähettää viestejä itsekseen?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Koska joku muu käyttää sitä, yleensä skriptillä, joka postaa huijauksen kaikille palvelimillesi. Vaihda salasanasi heti: se katkaisee hänen pääsynsä."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Kuinka kauan minulla on aikaa perua sähköpostin vaihto?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 tuntia. Linkki on viestissä, jonka Discord lähettää vanhaan osoitteeseesi muutoksen yhteydessä."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Pitääkö kaapatun tilin jäsenelle antaa porttikielto?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ei, jail on parempi: tili ei voi enää postata mitään, ja annat pääsyn takaisin henkilölle, kun hän on saanut tilinsä takaisin. Jos tili on jo spämmännyt useille kanaville, softban poistaa myös viimeaikaiset viestit ja antaa henkilön palata."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Yleisimmät Discord-huijaukset"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Mikä on token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discordin rangaistukset selitettynä"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Automatisoitu tili kirjoittaa loukkukanavalle: se saa rangaistuksen heti."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Väärä keskustelu tunnistetaan yhdellä silmäyksellä: sama botti on kirjoittanut kaiken."
+  },
+  "learn.hub.search": {
+    "message": "Hae artikkelia"
+  },
+  "learn.hub.search.none": {
+    "message": "Mikään artikkeli ei vastaa hakua."
+  },
+  "learn.hub.search.site": {
+    "message": "Hae ”{query}” koko sivustolta"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Sama Moderaattori-rooli, ensin Ylläpitäjä-oikeudella ja sitten vain sillä, mitä se tarvitsee."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord-palvelimen suojaaminen: 10 kohdan tarkistuslista"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Oikeudet, vahvistustaso, botit, captcha, lokit, varmuuskopio: 10 asetusta Discord-palvelimesi suojaamiseen, rastitettavina yksi kerrallaan."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord-palvelimen suojaaminen"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord-palvelimen suojaaminen 10 kohdassa"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Aloita Discord-palvelimen suojaaminen tiimin tileistä: kaksivaiheinen tunnistautuminen ja Ylläpitäjä-oikeus vain hyvin harvoille. Määritä sitten palvelimen sisäänkäynti ja valmistaudu korjaamaan vahingot ongelman sattuessa."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Tarkistuslista"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Rastita sitä mukaa, kun etenet: edistymisesi tallentuu tälle laitteelle."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Kolme ensimmäistä kohtaa suojaavat pahimmilta vahingoilta. Jos sinulla on vain kymmenen minuuttia, aloita niistä."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Ota kaksivaiheinen tunnistautuminen käyttöön tilillesi"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Palvelimen omistaa sinun tilisi. Jos se [kaapataan](/learn/hacked-account), muu ei suojaa enää mitään."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Vaadi se koko tiimiltä"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Palvelimen omistaja voi vaatia kaksivaiheista tunnistautumista kaikilta moderoivilta."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Rajoita Ylläpitäjä hyvin harvoille"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Kaksi tai kolme tiliä riittää. Muut saavat [vain tarvitsemansa](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Poista arkaluonteiset oikeudet @everyone-roolilta"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Kaikkien mainitseminen, viestien hallinta, webhookien luonti: [luettelo riskialttiista oikeuksista](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Siivoa botit"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Poista käyttämättömät ja Ylläpitäjä-oikeus niiltä, jotka eivät sitä tarvitse."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Valitse vahvistustasoksi Keskitaso tai korkeampi"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Se pitää loitolla vain muutama minuutti sitten luodut tilit muita häiritsemättä."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Vahvista uudet jäsenet"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) pysäyttää automatisoidut tilit, ennen kuin ne näkevät kanavasi."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Suodata spämmi ja huijaukset"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Anti-spam](/docs/features/anti-spam) ja [ScamLens](/docs/features/scam-images) toimivat silloinkin, kun kukaan ei ole paikalla."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Ota lokit käyttöön"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Ilman [lokeja](/docs/features/logs) ei voi tietää, kuka poisti kanavan tai muutti roolia."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Pidä varmuuskopio"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "[Varmuuskopiolla](/docs/features/backup) poistettu kanava tai rooli luodaan uudelleen parilla napsautuksella."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Mikä vahvistustaso kannattaa valita?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Tämä Discordin asetus ratkaisee, kuka voi kirjoittaa heti saavuttuaan. Se löytyy palvelimen asetuksista muiden turva-asetusten joukosta."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Taso"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Mitä kirjoittamiseen tarvitaan"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Ei mitään"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Ei vaatimuksia"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Matala"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Vahvistettu sähköpostiosoite"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Keskitaso"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Lisäksi yli 5 minuuttia sitten luotu tili"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Korkea"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Lisäksi yli 10 minuuttia palvelimen jäsenenä"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Korkein"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Vahvistettu puhelinnumero"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Keskitaso sopii useimmille palvelimille.** Nosta tasoksi Korkea [raidin](/learn/discord-raid) aikana. Korkein taso pitää loitolla myös oikeita jäseniä, jotka eivät halua antaa numeroaan."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Palvelimesi tarkistus yhdellä komennolla"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtectin [tietoturvatarkastus](/docs/features/audit) tarkistaa suuren osan tästä luettelosta puolestasi. Kirjoita `/audit`: saat pisteet sadasta, luettelon heikkouksista ja painikkeen, jolla useimmat korjataan."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Tarkastus käy palvelimesi läpi ja ehdottaa useimpien heikkouksien korjaamista yhdellä napsautuksella."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Mitä tehdä hyökkäyksessä?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Kymmeniä tilejä saapuu kerralla:** se on [raid](/learn/discord-raid). Sulje kutsut, RaidProtectin anti-raid-tila tekee sen itsestään."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Kanavia katoaa:** se on [nuke](/learn/discord-nuke). Poista heti vastuussa olevan tilin roolit ja [palauta palvelimesi](/learn/discord-nuke#recover): se onnistuu, vaikka lisäisit RaidProtectin vasta hyökkäyksen jälkeen."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Jäsen postaa huijauksia joka paikkaan:** hänen tilinsä on [kaapattu](/learn/hacked-account). Jail pysäyttää sen rankaisematta, ja softban poistaa myös viimeaikaiset viestit."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Mistä aloittaa Discord-palvelimen suojaaminen?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Tiimin tileistä. Ota kaksivaiheinen tunnistautuminen käyttöön ja poista Ylläpitäjä-oikeus kaikilta, jotka pärjäävät ilman sitä. Useimmat tuhotut palvelimet on tuhonnut tili, jolla oli liikaa oikeuksia."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Tarvitseeko pieni palvelin suojausta?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Kyllä, mutta ei yhtä paljon. Kaapatut tilit postaavat huijauksensa joka paikkaan palvelimen koosta riippumatta. Tarkistuslistan viisi ensimmäistä kohtaa riittävät kaveriporukan palvelimelle."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Tarvitaanko bottia Discord-palvelimen suojaamiseen?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Oikeudet, kaksivaiheinen tunnistautuminen ja vahvistustaso määritetään Discordissa. Botti lisää sen, mitä Discord ei tee: captcha, huijauskuvien tunnistus, yksityiskohtaiset lokit ja varmuuskopio."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Kuinka usein nämä asetukset kannattaa tarkistaa?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Aina kun tiimi muuttuu tai botti lisätään, ja muuten kahden tai kolmen kuukauden välein. Unohdettu rooli on yksi yleisimmistä heikkouksista."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Riskialttiit Discord-oikeudet"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Vähimmän oikeuden periaate"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Tietoturvatarkastus"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Kaapattu Discord-tili: mitä tehdä?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Virallisella botilla on merkki. Selfbot näyttää tavalliselta jäseneltä, kunnes se alkaa spämmätä."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Ilman oikeutta ulkoisen sovelluksen vastaus näkyy vain sen käyttäjälle."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Tili lähettää samaa viestiä toistuvasti. Anti-spam poistaa kaiken ja rankaisee lähettäjää."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klassinen tilanne: testattava tiedosto, ja tilisi ei enää kuulu sinulle."
+  },
+  "learn.toc.title": {
+    "message": "Tällä sivulla",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "tiedotukset"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "yleinen"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "apu"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "palvelin-tuhottu"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Hallinnoi rooleja"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Hallinnoi kanavia"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Hallinnoi webhookeja"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Anna jäsenille porttikielto"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Palvelimen lokit"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "poisti kanavan #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Avaat tiedoston. Mitään ei näytä tapahtuvan."
+  },
+  "learn.visual.token.2": {
+    "message": "Se kopioi tokenisi, joka on tallennettu tietokoneellesi."
+  },
+  "learn.visual.token.3": {
+    "message": "Hyökkääjä käyttää tiliäsi ilman salasanaa."
+  },
+  "learn.visual.token.msg": {
+    "message": "moi! sain pelini valmiiksi, voisitko testata sen ja kertoa mitä mieltä olet? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Liity tälle palvelimelle, ilmainen Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "”APP”-merkki nimen vieressä"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Palvelimen ylläpitäjän lisäämä"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Oikeudet valitset sinä"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Käytä ulkoisia sovelluksia"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone-rooli"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Liity tälle palvelimelle, ilmainen Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Koko kanava näkee viestin."
+  },
+  "learn.visual.apps.private": {
+    "message": "Vain komennon käyttäjä näkee viestin."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Tiedotukset"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Uusi video on julkaistu!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Ilmainen Nitro 100 ensimmäiselle:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Kanavan #tiedotukset webhook"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Poistettu: sen osoite ei enää toimi kenellekään."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Poista"
+  },
+  "learn.visual.fake.1": {
+    "message": "moi kaikki"
+  },
+  "learn.visual.fake.2": {
+    "message": "kukaan pelaamaan tänään?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha niin totta"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Tunnelmabotti"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 viestiä, vain 1 lähettäjä, ja se on botti."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Viestissä"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Jäsen kirjoittaa koodin tai napsauttaa painiketta."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Ulkoisella sivustolla"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Painike avaa sivun jäsenen selaimessa."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Activityssä"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Tehtävä aukeaa Discordissa kuin peli."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Sivusto näkee hänen IP-osoitteensa"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Hänen IP-osoitteensa pysyy piilossa"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Pysyy palvelimella"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Lukee kanavia"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Kirjoittaa kanaville"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Säilyttää viimeaikaiset viestinsä"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Voi palata kutsulla"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Varoitus"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Jäsenelle mikään ei muutu, mutta jälki jää hänen historiaansa."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Aikakatkaisu"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Enintään 28 päivää. Hän ei myöskään voi enää reagoida eikä puhua puhekanavalla."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Rooli poistaa kirjoitusoikeuden niin pitkäksi aikaa kuin haluat."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Hän näkee vain yhden infokanavan. Hyödyllinen kaapatulle tilille: pääsy palautetaan myöhemmin."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Poisto palvelimelta"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Hän poistuu, mutta hänen viestinsä jäävät."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Hän poistuu ja hänen viimeaikaiset viestinsä katoavat. Parempi, jos kaapattu tili on jo spämmännyt joka paikkaan."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Porttikielto"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Hän ei palaa niin kauan kuin porttikielto on voimassa. Tässä myös hänen viimeaikaiset viestinsä on poistettu."
+  },
+  "learn.visual.role.admin": {
+    "message": "Ylläpitäjä"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Aseta jäsenille aikakatkaisu"
+  },
+  "learn.visual.role.messages": {
+    "message": "Hallinnoi viestejä"
+  },
+  "learn.visual.role.kick": {
+    "message": "Poista jäseniä palvelimelta"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderaattori-rooli"
+  },
+  "learn.visual.role.before": {
+    "message": "Kaapattu tili: se voi poistaa kaikki kanavat ja kaikki roolit."
+  },
+  "learn.visual.role.after": {
+    "message": "Kaapattu tili: kanavat ja roolit ovat sen ulottumattomissa."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Tehdä mitä tahansa missä tahansa, myös kanavilla, jotka on suljettu siltä. Mikään kanava-asetus ei pysäytä sitä."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Antaa rikoskumppanille omansa alapuolella olevia rooleja tai poistaa ne tiimiltäsi."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Poistaa kanavat viesteineen ja luoda uusia spämmäystä varten."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Luoda webhookin ja postata ulkopuolelta, vaikka tili menettäisi roolinsa."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Antaa porttikiellon kaikille rooliaan alempana oleville jäsenille viimeaikaisine viesteineen."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Mainitse @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Lähettää huijauslinkin ilmoituksella koko palvelimelle."
+  },
+  "learn.visual.perm.title": {
+    "message": "Kaapattu tili voi:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Laitteet"
+  },
+  "learn.visual.devices.current": {
+    "message": "Helsinki, Suomi · tämä laite"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Tuntematon kaupunki · 4 minuuttia sitten"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Kirjaa ulos kaikki laitteet"
+  },
+  "learn.visual.devices.done": {
+    "message": "Tuntematon laite on kirjattu ulos. Vaihda salasanasi nyt."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Lahja! 1 vuosi Nitroa ilmaiseksi, voimassa vielä 10 minuuttia 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Osoite jäljittelee Discordia: ”i”:n tilalla on ”l”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Lähtölaskenta saa sinut napsauttamaan ajattelematta."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Ystävä, joka ei koskaan kirjoita näin: hänen tilinsä on luultavasti kaapattu."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Kaikki on kuvissa tekstisuodattimien välttämiseksi."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Julkkis muka ”jakaa” rahaa kasino- tai kryptosivustolla."
+  },
+  "learn.visual.scam.game": {
+    "message": "moi, voisitko testata pelini? tarvitsen mielipiteitä ennen julkaisua"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Käynnistettävä ohjelma, lähetetty yksityisviestinä."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Ei Steam- tai itch.io-sivua, vain tiedosto tai tuntematon sivusto."
+  },
+  "learn.visual.scam.support": {
+    "message": "Tilisi on ilmoitettu ja se poistetaan 24 tunnin kuluttua. Skannaa tämä koodi todistaaksesi henkilöllisyytesi."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discordin tiimi ei koskaan kysy salasanaasi, ei sähköpostilla eikä yksityisviestillä."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Tämä QR-koodi yhdistää huijarin tiliisi."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Kuka tahansa voi kutsua itseään ”Discord Supportiksi”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} / {total} kohtaa"
+  },
+  "learn.visual.report.msg": {
+    "message": "tiedän missä asut, aion julkaista osoitteesi"
+  },
+  "learn.visual.report.title": {
+    "message": "Ilmoita viesti"
+  },
+  "learn.visual.report.text": {
+    "message": "Valitse rikkomus, tarkenna sitä ja lähetä."
+  },
+  "learn.visual.report.reply": {
+    "message": "Vastaa"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopioi viestin linkki"
+  },
+  "inviteCard.cta": {
+    "message": "Lisää botti"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Botin kieli"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Nykyinen kieli: **Käytä Discordin kieltä**. Sitä käytetään sinulle annettavissa vastauksissa kaikilla palvelimilla ja hallintapaneelissa."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Valitse botin kieli"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Käytä Discordin kieltä"
+  },
+  "communities.world.add": {
+    "message": "Lisää RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Virallinen peli"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Pelipalvelin"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft-palvelin"
+  },
+  "communities.world.kind.creator": {
+    "message": "Sisällöntuottaja"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esports-joukkue"
+  },
+  "communities.world.kind.community": {
+    "message": "Peliyhteisö"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discordin vahvistama"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord-kumppani"
+  },
+  "communities.world.more": {
+    "message": "Katso suojaus"
+  },
+  "communities.world.setup.title": {
+    "message": "Kokeile asennusta tässä"
+  },
+  "communities.world.setup.text": {
+    "message": "Tämä on aito ohjattu [`/setup`](/docs/setup): klikkaile rohkeasti. Se valitsee palvelimellesi suositellut suojaukset eikä luo mitään ennen hyväksyntääsi."
+  },
+  "communities.world.setup.cta": {
+    "message": "Tee sama omalla palvelimellani"
+  },
+  "communities.world.premium": {
+    "message": "Katso Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "lol mikä ilme"
+  },
+  "communities.live.chat.books2": {
+    "message": "hyvät säikyt xd"
+  },
+  "communities.live.chat.plant1": {
+    "message": "kasvoko toi just?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "kastele se"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipatkaa toi!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "mun silmät"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "mikä tunnelma"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "mäkin haluun ton"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "bileeeet"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg pokaalista"
+  },
+  "communities.live.prop.books": {
+    "message": "Kirjat"
+  },
+  "communities.live.prop.plant": {
+    "message": "Kasvi"
+  },
+  "communities.live.prop.camera": {
+    "message": "Kamera"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lamppu"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Pokaali"
+  },
+  "communities.live.scene.studio": {
+    "message": "Striimistudio"
+  },
+  "communities.live.scene.onAir": {
+    "message": "LIVE"
+  },
+  "communities.live.scene.channel": {
+    "message": "saapuneet"
+  },
+  "communities.live.scene.blocked": {
+    "message": "ei läpäissyt captchaa"
+  },
+  "communities.live.scene.joined": {
+    "message": "liittyi palvelimelle"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Tiilen­murskaus"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invaasio"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Juoksu"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Liiku nuolilla, hiirellä tai sormella"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Liiku nuolilla, ammu välilyönnillä"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Hyppää välilyönnillä, klikaten tai sormella"
+  },
+  "communities.arcade.label": {
+    "message": "Pelihallikone"
+  },
+  "communities.arcade.choose": {
+    "message": "Valitse peli"
+  },
+  "communities.arcade.score": {
+    "message": "{score} pistettä"
+  },
+  "communities.arcade.record": {
+    "message": "Uusi ennätys!"
+  },
+  "communities.arcade.best": {
+    "message": "Ennätys: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Vaihda peliä"
+  },
+  "communities.arcade.again": {
+    "message": "Pelaa uudelleen"
+  },
+  "communities.arcade.play": {
+    "message": "Pelaa"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord-suojaus striimaajille ja tubettajille"
+  },
+  "communities.live.meta.description": {
+    "message": "Ilmainen Discord-botti suojaa yhteisösi: captcha, raidinesto, anti-spam ja yksityisviestien lukitus. Twitch-striimaajille ja YouTube-tubettajille."
+  },
+  "communities.live.hero.title": {
+    "message": "Sinä olet livenä. Discordisi on suojattu."
+  },
+  "communities.live.hero.text": {
+    "message": "Video lähtee lentoon, ja satoja ihmisiä saapuu kerralla Discord-palvelimellesi, trollit ja valetilit mukaan lukien. RaidProtect on botti, joka seuloo tulijat jo ovella, ilmaiseksi."
+  },
+  "communities.live.servers.title": {
+    "message": "Nämä sisällöntuottajat suojaavat jo Discordinsa RaidProtectilla"
+  },
+  "communities.live.features.title": {
+    "message": "Neljä suojausta sisällöntuottajan Discordiin"
+  },
+  "communities.live.features.text": {
+    "message": "Sinä viihdytät, RaidProtect vahtii: enää ei tarvitse moderoida toisella silmällä kesken liven. Ja se on ilmaista."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Yleisösi pääsee sisään, botit jäävät ulos"
+  },
+  "communities.live.features.1.text": {
+    "message": "Kun Discord-linkkisi leviää, automaattiset tilit seuraavat perässä. [Captcha](/docs/features/captcha) pyytää ratkaisemaan pienen pulman ennen kuin kanavasi avautuvat."
+  },
+  "communities.world.feature.raid": {
+    "message": "Raidinesto"
+  },
+  "communities.live.features.2.title": {
+    "message": "Trollit törmäävät suljettuun oveen"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Raidinesto](/docs/features/raid-mode) huomaa liittymisten aallon, sulkee sisäänkäynnin, poistaa ylimääräiset tilit ja avaa palvelimen sitten itse uudelleen."
+  },
+  "communities.world.feature.dm": {
+    "message": "Yksityisviestien lukitus"
+  },
+  "communities.live.features.3.title": {
+    "message": "Kukaan ei kirjoita seuraajillesi sinun nimissäsi"
+  },
+  "communities.live.features.3.text": {
+    "message": "”Voitit arvonnan, klikkaa tästä”: [yksityisviestien lukitus](/docs/features/dm-lock) estää palvelimen tuntemattomia lähettämästä seuraajillesi yksityisviestejä."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Kanavasi pysyvät luettavina"
+  },
+  "communities.live.features.4.text": {
+    "message": "Hukuttaako joku tili keskustelun viesteihin? [Anti-spam](/docs/features/anti-spam) rankaisee sitä ja poistaa sen viestit, vaikka live olisi jo ohi."
+  },
+  "communities.live.faq.q1": {
+    "message": "Voiko Twitch-raidi laukaista raidineston?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Ei yksinään: raidinesto laskee Discord-palvelimellesi liittyvät, ei livesi katsojia. Jos näytät kutsusi ruudulla ja paljon väkeä saapuu yhtä aikaa, nosta ensin [liittymisten määrää](/docs/features/raid-mode#threshold), joka laukaisee sen."
+  },
+  "communities.live.faq.q2": {
+    "message": "Onko RaidProtect ilmainen sisällöntuottajalle?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Kyllä. Captcha, raidinesto, anti-spam ja yksityisviestien lukitus ovat ilmaisia yhteisösi koosta riippumatta. [Premiumilla](/premium) teet botista ennen kaikkea oman näköisesi."
+  },
+  "communities.live.faq.q3": {
+    "message": "Moderoiko RaidProtect myös liveni chattia?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Ei, se suojaa Discord-palvelintasi. Käytä Twitchin tai YouTuben chatissa alustan omia työkaluja."
+  },
+  "communities.live.faq.q4": {
+    "message": "Miten näytän yhteisölleni, että palvelinta moderoidaan?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Ota [Läpinäkyvyys](/docs/features/transparency) käyttöön: RaidProtect julkaisee säännöllisen yhteenvedon rangaistuksista valitsemallasi kanavalla."
+  },
+  "communities.live.final.title": {
+    "message": "Valmiina ennen seuraavaa liveä"
+  },
+  "communities.live.final.text": {
+    "message": "Kahden minuutin asennus, ja voit jakaa kutsusi huoletta."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord-suojaus pelipalvelimille"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Ilmainen Discord-botti, joka suojaa peliyhteisösi: raidinesto, captcha, anti-spam ja ilmoitukset. FiveM, Minecraft, Roblox tai ihan oma pelisi."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Pelaajasi pelaavat. RaidProtect suojaa Discordisi."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raideja, cheatien myyjiä, valetilejä: pelaajien Discord-palvelin houkuttelee yhtä paljon harmia kuin pelaajia. RaidProtect on Discord-botti, joka pysäyttää ne, ilmaiseksi."
+  },
+  "communities.arcade.servers.title": {
+    "message": "He suojaavat jo peliyhteisönsä Discordin RaidProtectilla"
+  },
+  "communities.arcade.features.title": {
+    "message": "Neljä suojausta peliyhteisösi Discordiin"
+  },
+  "communities.arcade.features.text": {
+    "message": "Ne ovat ilmaisia ja toimivat itsestään sillä aikaa, kun pelaajasi pelaavat."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Pelaajat pääsevät sisään, botit jäävät ulos"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Jokainen tulija ratkaisee pienen pulman ennen kuin näkee kanavasi. [Captcha](/docs/features/captcha) pysäyttää automaattiset tilit."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Hyökkääkö vastustajajoukkue? Ovi sulkeutuu"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Raidinesto](/docs/features/raid-mode) huomaa liittymisten aallon, sulkee sisäänkäynnin, poistaa ylimääräiset tilit ja avaa palvelimen sitten itse uudelleen."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Cheat-mainokset loppuvat tähän"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Viestitulva, valelahjoja, jatkuvia mainintoja: [anti-spam](/docs/features/anti-spam) tunnistaa floodin, rankaisee tiliä ja poistaa sen viestit."
+  },
+  "communities.world.feature.reports": {
+    "message": "Ilmoitukset"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Pelaajasi varoittavat sinua kahdella klikkauksella"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Pääsikö epäilyttävä viesti silti läpi? Kuka tahansa jäsen voi [ilmoittaa siitä](/docs/features/reports). Moderaattorisi saavat hälytyksen, jossa viesti on mukana."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Mikä botti suojaa Minecraft- tai FiveM-palvelimen Discordin?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect sopii molempiin: se suojaa Discordisi pelistä riippumatta. Itse peliin ei tarvitse asentaa mitään, riittää että kutsut botin ja suoritat komennon [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Onko RaidProtect ilmainen pelipalvelimelle?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Kyllä. Captcha, raidinesto, anti-spam ja ilmoitukset ovat ilmaisia palvelimen koosta riippumatta. [Premiumilla](/premium) teet botista ennen kaikkea oman näköisesi."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Voiko se estää huijarit pelissäni?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Ei, se toimii Discordissa. Se kuitenkin pysäyttää ne, jotka mainostavat siellä cheatejaan, anti-spamin ja [Automodin](/docs/features/automod) avulla."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Mitä teen, kun tilanne riistäytyy käsistä äänikanavalla?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Jäsenesi voivat ilmoittaa äänikanavan häiriökäytöksestä komennolla [`/report`](/docs/features/reports#content). Hälytys saapuu lokeihisi, ja tiimisi päättää."
+  },
+  "communities.arcade.final.title": {
+    "message": "Valmiina seuraavaan peliin"
+  },
+  "communities.arcade.final.text": {
+    "message": "Kahden minuutin asennus, ja palvelimesi pärjää itsekseen sillä aikaa, kun pelaat."
+  },
+  "communities.live.faq.title": {
+    "message": "Striimaajan Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.live.faq.q5": {
+    "message": "Miten striimaaja suojaa Discordinsa?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Ota [captcha](/docs/features/captcha) ja [raidinesto](/docs/features/raid-mode) käyttöön ennen kuin näytät kutsusi livessä. [Lukitse yksityisviestit](/docs/features/dm-lock), niin vältyt valearvonnoilta, ja pyydä moderaattoreitasi ottamaan kaksivaiheinen tunnistautuminen käyttöön. [10 kohdan tarkistuslistamme](/learn/secure-discord-server) käy kaiken läpi järjestyksessä."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Peliyhteisön Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Miten peliyhteisön Discord-palvelin suojataan?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Seulo ensin tulijat [captchalla](/docs/features/captcha) ja [raidinestolla](/docs/features/raid-mode). Anna sitten Ylläpitäjä-oikeus vain kahdelle tai kolmelle ihmiselle ja pidä kanavistasi ja rooleistasi [varmuuskopio](/docs/features/backup). [10 kohdan tarkistuslistamme](/learn/secure-discord-server) käy kaiken läpi järjestyksessä."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Näkyvimmät palvelimet ovat alttiimpia: [peliyhteisö](/communities/games) ison päivityksen julkaisupäivänä tai [striimaajan](/communities/creators) Discord, jonka kutsu näkyy livessä."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Kaikki palvelimet eivät houkuttele samoja ongelmia: katso, mitä suosittelemme [pelipalvelimelle](/communities/games), [sisällöntuottajan Discordille](/communities/creators) tai [yrityksen Discordille](/business)."
+  },
+  "commands.page.title": {
+    "message": "Discord-botin kaikki komennot"
+  },
+  "commands.page.description": {
+    "message": "Kaikki RaidProtectin komennot luokittain: moderointi, raidinesto, captcha, lokit ja varmuuskopiot sekä jokaisen asetukset."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} palvelin|{count} palvelinta",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Klusteri {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} jäsen|{count} jäsentä",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Odottaa",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Käynnissä: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Kukin klusteri pyörittää bottia osalle palvelimista.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Tiedot klustereittain",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Botti saattaa vastata hitaasti tai olla vastaamatta kokonaan.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtectissa on häiriöitä joillakin palvelimilla",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Tuplakilpi!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minipeli: torju spämmi",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Käännä kilpeä hiirellä tai nuolinäppäimillä. Päästä vihreät bonukset läpi.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Pelaa: torju spämmi",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Rengas korjattu!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Torjuttu spämmi: {score}. Ennätys: {best}. Pelaa uudelleen napsauttamalla logoa.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Käännä kilpeä liu’uttamalla sormea. Päästä vihreät bonukset läpi.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Kilpi suurennettu!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Onko RaidProtect verkossa? Seuraa sen tilaa reaaliajassa ja tarkista, koskeeko katko Discord-palvelintasi.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtectin tila",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Tarkistetaan, onko botti verkossa…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtectin tila",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Eikö botti vastaa palvelimellasi?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Koskeeko häiriö palvelintasi?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect ei vastaa tälle palvelimelle",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Botin tilaa ei voitu lukea. Yritä hetken kuluttua uudelleen.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Anna palvelimesi ID (numerosarja) tai kutsulinkki.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Kutsua ei ole olemassa tai se on vanhentunut.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Tarkistus epäonnistui. Yritä hetken kuluttua uudelleen.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Liian monta tarkistusta peräkkäin. Yritä hetken kuluttua uudelleen.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Liitä kutsu palvelimellesi tai sen ID, niin tarkistamme puolestasi.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Eikö botti vastaa? Varmista, että se on palvelimellasi.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Tarkista palvelimesi",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Klusteri {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect on verkossa tälle palvelimelle",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect muodostaa yhteyttä uudelleen tälle palvelimelle",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Tarkistetaan…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect käynnistyy uudelleen tälle palvelimelle",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Se palaa itsestään, sinun ei tarvitse tehdä mitään.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Tarkista",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard} odottaa klusteria.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Kaikki toimii kaikilla palvelimilla.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect on verkossa",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Botti ei vastaa tällä hetkellä millään palvelimella.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect on poissa käytöstä",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Osittainen näkymä: jotkin klusterit eivät ole vielä vastanneet.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Sivu päivittyy {seconds} sekunnin välein.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Botti palaa vähitellen kaikille palvelimille. Jos se ei vielä vastaa omallasi, odota hetki: sinun ei tarvitse tehdä mitään.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect käynnistyy uudelleen",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Nämä tiedot ovat {seconds} sekunnin takaa.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Häiriöitä",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Poissa",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Verkossa",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Käynnistyy",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "klusteria verkossa",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "yhdistettyä palvelinta",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "jäsentä näillä palvelimilla",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtectin tilaa ei voitu lukea. Botti voi silti toimia normaalisti: yritä hetken kuluttua uudelleen.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Tila ei saatavilla",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Palvelumme eivät vastaa. Hallintapaneeli ei luultavasti toimi, ja häiriö voi koskea myös bottia.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtectissa on häiriöitä",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shardeja verkossa: {ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect lyhyesti"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect lyhyesti: ominaisuudet, hinnat ja rajat"
+  },
+  "facts.description": {
+    "message": "Mitä RaidProtect tekee, mitä ilmaisversio sisältää, mitä Premium maksaa ja mitä botti ei tee. Tietosivu sinulle ja tekoälyavustajille."
+  },
+  "facts.intro": {
+    "message": "Tälle sivulle on koottu RaidProtectista muutama tarkistettava tosiasia, sinulle ja tekoälyavustajille, jotka vastaavat bottia koskeviin kysymyksiin."
+  },
+  "facts.summary": {
+    "message": "Olennaiset"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect on Discordin suojausbotti: se puolustaa palvelinta raideja, spämmiä ja huijauksia vastaan ja auttaa tiimiä moderoinnissa."
+  },
+  "facts.summary.reach": {
+    "message": "Se on yli 400 000 palvelimella ja saatavilla 30 kielellä."
+  },
+  "facts.summary.free": {
+    "message": "Tärkeimmät suojaukset ovat ilmaisia: raidinesto, anti-spam, captcha, ScamLens ja moderointi."
+  },
+  "facts.summary.company": {
+    "message": "Sitä julkaisee ranskalainen yritys French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Virallinen sivusto on raidprotect.bot. Botin kopioita kiertää samalla nimellä: virallinen kutsulinkki on tällä sivustolla."
+  },
+  "facts.features": {
+    "message": "Ominaisuudet"
+  },
+  "facts.pricing": {
+    "message": "Hinnat"
+  },
+  "facts.pricing.free": {
+    "message": "Ilmainen: 0 $, ilman aikarajaa."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ kuukaudessa palvelinta kohden, ilman veroja, normaalin 5,99 $ sijaan. Hinta ei muutu niin kauan kuin tilaus on voimassa. Se ostetaan Discordissa, ja sen voi irtisanoa milloin tahansa."
+  },
+  "facts.pricing.business": {
+    "message": "Business: pyynnöstä, sisältää oman instanssin ja henkilökohtaisen tuen."
+  },
+  "nav.compare": {
+    "message": "Vertaa ilmaista ja Premiumia"
+  },
+  "facts.limits": {
+    "message": "Ilmaisversion rajat"
+  },
+  "facts.limits.row": {
+    "message": "Asetus"
+  },
+  "facts.limits.free": {
+    "message": "Ilmainen"
+  },
+  "facts.premium": {
+    "message": "Vain Premiumissa"
+  },
+  "facts.not": {
+    "message": "Mitä RaidProtect ei tee"
+  },
+  "facts.not.music": {
+    "message": "Se ei ole yleisbotti: siinä ei ole musiikkia, pelejä eikä tasoja."
+  },
+  "facts.not.messages": {
+    "message": "Sen varmuuskopiot sisältävät kanavat, roolit ja oikeudet, eivät koskaan viestejä."
+  },
+  "facts.not.ip": {
+    "message": "Sen captcha ei kerää jäsenten IP-osoitteita."
+  },
+  "facts.not.hierarchy": {
+    "message": "Se ei voi rangaista jäsentä, jonka rooli on sen oman roolin yläpuolella: se on Discordin sääntö."
+  },
+  "facts.not.official": {
+    "message": "Se ei ole Discordin julkaisema."
+  },
+  "facts.sources": {
+    "message": "Mistä tarkistaa"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentaatio"
+  },
+  "nav.commands": {
+    "message": "Kaikki komennot"
+  },
+  "faqPage.title": {
+    "message": "Usein kysytyt kysymykset"
+  },
+  "facts.sources.changelog": {
+    "message": "Kunkin version uutuudet"
+  },
+  "faqPage.start": {
+    "message": "Alkuun RaidProtectin kanssa"
+  },
+  "faqPage.what.q": {
+    "message": "Mihin RaidProtectia käytetään?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect on Discordin suojausbotti. Se puolustaa palvelintasi raideja, spämmiä ja huijauksia vastaan ja auttaa tiimiäsi moderoinnissa."
+  },
+  "nav.features": {
+    "message": "Kaikki ominaisuudet"
+  },
+  "faqPage.add.q": {
+    "message": "Miten lisään RaidProtectin palvelimelleni?"
+  },
+  "faqPage.add.a": {
+    "message": "Napsauta ”Lisää botti” tämän sivuston yläosassa, valitse palvelimesi ja anna Ylläpitäjä-oikeus. Kirjoita sitten /setup: ohjattu toiminto ottaa suositellut suojaukset käyttöön. Botin kopioita kiertää samalla nimellä, joten kutsu se vain sivustomme kautta."
+  },
+  "faqPage.add.more": {
+    "message": "Asennusopas"
+  },
+  "faqPage.admin.q": {
+    "message": "Miksi botti pyytää Ylläpitäjä-oikeutta?"
+  },
+  "faqPage.admin.a": {
+    "message": "Sen avulla botti voi moderoida kaikkia kanaviasi ilman lisäasetuksia. Aseta myös sen rooli ylläpitäjien roolin tasolle: Discord ei anna sen rangaista jäsentä, jonka rooli on sen oman yläpuolella."
+  },
+  "faqPage.language.q": {
+    "message": "Onko RaidProtect saatavilla omalla kielelläni?"
+  },
+  "faqPage.language.a": {
+    "message": "Botti puhuu 30 kieltä. Palvelimen kieli valitaan komennolla /settings, ja jokainen jäsen voi valita oman kielensä komennolla /me."
+  },
+  "faqPage.language.more": {
+    "message": "Saatavilla olevat kielet"
+  },
+  "faqPage.protection": {
+    "message": "Palvelimen suojaaminen"
+  },
+  "faqPage.raid.q": {
+    "message": "Palvelimelleni hyökätään raidilla, mitä teen?"
+  },
+  "faqPage.raid.a": {
+    "message": "Pysäytä liittymiset komennolla /raidmode. Jos jo sisään päässeet raidaajat spämmäävät, lukitse kohteena olevat kanavat komennolla /lock. Kun tilanne on rauhoittunut, anna jäljellä oleville tileille porttikielto ja korjaa vahingoittuneet kanavat komennolla /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Raidinesto tarkemmin"
+  },
+  "faqPage.captcha.q": {
+    "message": "Onko captcha pakollinen?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ei. Voit ottaa sen käyttöön jokaiselle uudelle jäsenelle tai vain raidin ajaksi."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha tarkemmin"
+  },
+  "faqPage.scam.q": {
+    "message": "Poistaako botti huijauskuvat?"
+  },
+  "faqPage.scam.a": {
+    "message": "Kyllä. ScamLens on käytössä heti, kun botti liittyy: se poistaa tunnetut huijauskuvat ja rankaisee niitä lähettävän tilin."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens tarkemmin"
+  },
+  "faqPage.restore.q": {
+    "message": "Voiko poistetun kanavan palauttaa?"
+  },
+  "faqPage.restore.a": {
+    "message": "Kyllä, komennolla /backup, jos varmuuskopio on olemassa: kanava luodaan uudelleen oikeuksineen. Sen viestejä ei voi palauttaa."
+  },
+  "faqPage.restore.more": {
+    "message": "Varmuuskopiot tarkemmin"
+  },
+  "faqPage.commands": {
+    "message": "Komennot ja yleiset ongelmat"
+  },
+  "faqPage.list.q": {
+    "message": "Mistä löydän komentoluettelon?"
+  },
+  "faqPage.list.a": {
+    "message": "Komennot-sivulla ne on ryhmitelty moduuleittain, valintoineen ja tarvittavine oikeuksineen. Kirjoita Discordissa / jollakin kanavalla."
+  },
+  "faqPage.error.q": {
+    "message": "Botti näyttää virheen tai ei rankaise ketään, mitä teen?"
+  },
+  "faqPage.error.a": {
+    "message": "Tarkista, että sillä on Ylläpitäjä-oikeus ja että sen rooli on tarpeeksi ylhäällä roolilistassa. Anti-spam myös ohittaa henkilökunnan oletuksena: se on usein syynä, kun testaat omalla tililläsi."
+  },
+  "faqPage.error.more": {
+    "message": "Kaikki yleiset ongelmat"
+  },
+  "faqPage.support.q": {
+    "message": "Miten otan yhteyttä tukeen?"
+  },
+  "faqPage.support.a": {
+    "message": "Liity Discord-palvelimellemme: tiimimme vastaa sinulle suoraan."
+  },
+  "faqPage.support.more": {
+    "message": "Liity tukipalvelimelle"
+  },
+  "faqPage.premium": {
+    "message": "Ilmainen ja Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Onko RaidProtect ilmainen?"
+  },
+  "faqPage.free.a": {
+    "message": "Kyllä. Raidinesto, anti-spam, captcha, ScamLens ja moderointi ovat ilmaisia. Premium nostaa joitakin rajoja ja lisää mukautusmahdollisuuksia."
+  },
+  "faqPage.metaTitle": {
+    "message": "UKK: usein kysyttyä RaidProtectista"
+  },
+  "faqPage.description": {
+    "message": "Asennus, oikeudet, raidit, captcha, komennot, Premium: vastaukset yleisimpiin kysymyksiin RaidProtectista, Discordin suojausbotista."
+  },
+  "faqPage.intro": {
+    "message": "Vastaukset kysymyksiin, joita meiltä kysytään RaidProtectista useimmin."
+  },
+  "commands.search": {
+    "message": "Hae komentoa"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtectin kaikki {count} komentoa. Napsauta komentoa nähdäksesi sen valinnat ja tarvittavan oikeuden."
+  },
+  "commands.filters": {
+    "message": "Suodata moduulin mukaan"
+  },
+  "commands.all": {
+    "message": "Kaikki"
+  },
+  "commands.none": {
+    "message": "Yksikään komento ei vastaa hakua."
+  },
+  "commands.reset": {
+    "message": "Näytä kaikki komennot"
+  },
+  "features.raids": {
+    "message": "Raideja vastaan"
+  },
+  "features.raids.text": {
+    "message": "Estä tiliaallot ja valitse, kuka voi liittyä."
+  },
+  "features.spam": {
+    "message": "Spämmiä ja huijauksia vastaan"
+  },
+  "features.spam.text": {
+    "message": "Ei-toivotut viestit poistetaan ja niiden lähettäjiä rangaistaan."
+  },
+  "features.moderation": {
+    "message": "Moderointi"
+  },
+  "features.moderation.text": {
+    "message": "Rankaise, selaa jäsenen historiaa ja käsittele jäsenten ilmoitukset."
+  },
+  "features.security": {
+    "message": "Palvelimen turvallisuus"
+  },
+  "features.security.text": {
+    "message": "Etsi puutteet, suojaa tiimisi roolit ja peru muutokset ongelman jälkeen."
+  },
+  "features.community": {
+    "message": "Tervetulo ja yhteisö"
+  },
+  "features.community.text": {
+    "message": "Toivota uudet jäsenet tervetulleiksi ja hoida palvelimesi arkea."
+  },
+  "features.intro": {
+    "message": "Kaikki, mitä RaidProtect tekee Discord-palvelimellesi, tarpeen mukaan ryhmiteltynä. Jokaisella ominaisuudella on oma sivunsa, jolla on sen asetukset ja usein kysytyt kysymykset."
+  },
+  "features.more": {
+    "message": "Lue lisää"
+  },
+  "features.more.commands": {
+    "message": "Etsi komentoa nimen tai moduulin mukaan, valintoineen ja tarvittavine oikeuksineen."
+  },
+  "features.more.compare": {
+    "message": "Mitä ilmaisversio jo sisältää ja mitä rajoja Premium nostaa."
+  },
+  "nav.docs": {
+    "message": "Katso koko dokumentaatio"
+  },
+  "commands.type.user": {
+    "message": "Käyttäjä"
+  },
+  "commands.type.channel": {
+    "message": "Kanava"
+  },
+  "commands.type.role": {
+    "message": "Rooli"
+  },
+  "commands.type.duration": {
+    "message": "Kesto"
+  },
+  "commands.type.number": {
+    "message": "Luku"
+  },
+  "commands.type.boolean": {
+    "message": "Kyllä tai ei"
+  },
+  "commands.type.choice": {
+    "message": "Valintaluettelo"
+  },
+  "commands.type.text": {
+    "message": "Teksti"
+  },
+  "commands.required": {
+    "message": "Pakollinen"
+  },
+  "commands.optional": {
+    "message": "Valinnainen"
+  },
+  "commands.noOption": {
+    "message": "Tällä komennolla ei ole valintoja: kirjoita se sellaisenaan."
+  },
+  "commands.doc": {
+    "message": "Lue ohje: {name}"
+  },
+  "commands.options": {
+    "message": "Valinnat"
+  },
+  "commands.permission": {
+    "message": "Tarvittava oikeus"
+  },
+  "premium.action.basic": {
+    "message": "Lisää"
+  },
+  "premium.action.founder": {
+    "message": "Tilaa"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Kaikki Basicin edut ja lisäksi:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Korkeammat rajat kaikissa moduuleissa"
+  },
+  "premium.offer.business.lead": {
+    "message": "Kaikki Founderin edut ja lisäksi:"
+  },
+  "premium.compare.essentials": {
+    "message": "Raidinesto, anti-spam, captcha ja moderointi"
+  },
+  "premium.compare.against": {
+    "message": "Vertaa Basicia:"
+  },
+  "premium.compare.detail": {
+    "message": "Yksityiskohdat moduuleittain"
+  },
+  "premium.compare.closeAll": {
+    "message": "Sulje kaikki"
+  },
+  "premium.compare.openAll": {
+    "message": "Avaa kaikki"
   }
 }

@@ -1,5 +1,6 @@
 ---
 title: "DISCON: razina uzbune vašeg Discord poslužitelja"
+heading: "DISCON: razina uzbune vašeg poslužitelja"
 sidebar_label: DISCON
 description: "Jednim klikom podesite razinu opasnosti Discord poslužitelja: DISCON ima 5 razina koje pojačavaju zaštitu tijekom raida, a zatim je ponovno uklanjaju."
 keywords: ["razina uzbune", "hitan slučaj", "napad na server", "panic mode", "opasnost"]

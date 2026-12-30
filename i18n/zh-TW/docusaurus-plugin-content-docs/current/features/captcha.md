@@ -1,5 +1,6 @@
 ---
 title: "Discord 驗證碼機器人：驗證新成員"
+heading: "驗證碼：驗證新成員"
 sidebar_label: 驗證碼（驗證）
 description: "在 Discord 伺服器入口加上驗證碼：新成員須證明自己是真人，擋下突襲與 selfbot。"
 keywords: ["驗證", "驗證碼", "真人驗證", "機器人加入", "成員驗證", "自用機器人"]

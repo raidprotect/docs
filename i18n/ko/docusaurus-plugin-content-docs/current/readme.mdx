@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['캡차', '레이드 모드', '스팸 방지', '제재']} />
 </div>
 
-RaidProtect는 Discord용 보호 봇이에요. 레이드, 스팸, 사기로부터 서버를 지키고 운영진의 모더레이션을 도와줘요. 이 문서에서는 각 기능이 무엇에 쓰이는지, 어떻게 작동하는지, 어떻게 설정하는지 알려 드려요.
+RaidProtect는 Discord용 보호 봇이에요. [레이드](/learn/discord-raid), [스팸](/learn/spam-discord), [사기](/learn/discord-scams)로부터 서버를 지키고 운영진의 모더레이션을 도와줘요. 이 문서에서는 각 기능이 무엇에 쓰이는지, 어떻게 작동하는지, 어떻게 설정하는지 알려 드려요.
 
 질문이나 문서에 대한 의견이 있으신가요? [Discord 서버에 참여하세요](https://raidprotect.bot/discord). 지원팀이 답변해 드리고, 봇의 새 소식도 그곳에서 확인할 수 있어요.
 
 ## <BotIcon name="Invite" />RaidProtect 시작하기 {#start}
 
-RaidProtect를 사용하려면 아래 링크로 서버에 초대하기만 하면 돼요.
+먼저 RaidProtect를 서버에 초대하세요.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'RaidProtect 초대' }} />
-<br />
+<InviteCard title="RaidProtect를 서버에 추가하세요" />
 
 :::danger
 주의하세요. RaidProtect라는 이름을 사용하는 **봇 복제본**이 돌아다니고 있어요. 초대는 반드시 **공식 사이트**에서만 하세요.
@@ -38,7 +38,6 @@ RaidProtect가 제대로 작동하려면 다음을 해 주세요.
 RaidProtect를 서버에 추가했다면 [`/setup`](./setup.md#install) 명령어를 실행하세요.
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: '안내에 따라 설치하기' }} />
-<br />
 
 :::note
 서둘러 시작하고 싶다면 [`/setup` 명령어](./setup.md#recommended)의 안내만 읽어도 돼요. 각 기능의 핵심 정보가 요약되어 있어요.
@@ -52,11 +51,9 @@ RaidProtect를 서버에 추가했다면 [`/setup`](./setup.md#install) 명령�
 이 문서에서 명령어 매개변수는 `(필수)`이면 이렇게, `[선택]`이면 이렇게 표시해요.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: '지원 언어' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: '기능', description: '각 기능에 대한 문서예요.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: '가이드', description: '도움이 되는 가이드 모음이에요.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: '유용한 링크', description: 'RaidProtect의 여러 유용한 링크예요.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: '지원 언어' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: '기능', description: '각 기능에 대한 문서예요.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: '가이드', description: '도움이 되는 가이드 모음이에요.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: '유용한 링크', description: 'RaidProtect의 여러 유용한 링크예요.' }} />
+</LinkCards>

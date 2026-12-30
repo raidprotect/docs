@@ -28,7 +28,7 @@ Tránh dùng tiền tố đã được bot khác trong máy chủ sử dụng: l
 
 ## <BotIcon name="SupportsCommand" />Các lệnh dùng được với tiền tố {#activated}
 
-Bảng dùng tiền tố `?`: hãy thay bằng tiền tố của bạn. [Quy tắc viết lệnh](../commands.mdx#prefix) (thứ tự tùy chọn, thời hạn, lý do) nằm trong danh sách lệnh.
+Bảng dùng tiền tố `?`: hãy thay bằng tiền tố của bạn. [Quy tắc viết lệnh](/commands#prefix) (thứ tự tùy chọn, thời hạn, lý do) nằm trong danh sách lệnh.
 
 | Lệnh | Tên khác |
 |---|---|

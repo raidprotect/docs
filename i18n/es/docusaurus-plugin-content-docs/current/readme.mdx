@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'Modo raid', 'Anti-spam', 'Sanciones']} />
 </div>
 
-RaidProtect es un bot de protección para Discord: defiende tu servidor contra los raids, el spam y las estafas, y ayuda a tu equipo a moderar. Esta documentación te explica para qué sirve cada función, cómo funciona y cómo ajustarla.
+RaidProtect es un bot de protección para Discord: defiende tu servidor contra los [raids](/learn/discord-raid), el [spam](/learn/spam-discord) y las [estafas](/learn/discord-scams), y ayuda a tu equipo a moderar. Esta documentación te explica para qué sirve cada función, cómo funciona y cómo ajustarla.
 
 ¿Tienes una pregunta o un comentario sobre la documentación? [Únete a nuestro servidor de Discord](https://raidprotect.bot/discord): nuestro equipo de soporte te responde, y allí sigues las novedades del bot.
 
 ## <BotIcon name="Invite" />Empezar con RaidProtect {#start}
 
-Para empezar a usar RaidProtect, simplemente invítalo a tu servidor usando el siguiente enlace.
+Para empezar, invita a RaidProtect a tu servidor.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Invitar a RaidProtect' }} />
-<br />
+<InviteCard title="Añade RaidProtect a tu servidor" />
 
 :::danger
 Atención: circulan **copias del bot** que **usan el nombre de RaidProtect**; invítalo solo desde nuestro sitio web oficial.
@@ -38,7 +38,6 @@ Para asegurar el correcto funcionamiento de RaidProtect:
 Una vez añadido RaidProtect a tu servidor, ejecuta el comando [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Instalación guiada' }} />
-<br />
 
 :::note
 Para los menos atrevidos (o los más apresurados), puedes limitarte a leer las indicaciones del [comando `/setup`](./setup.md#recommended), que resume la información principal de cada función.
@@ -52,11 +51,9 @@ Consulta las diferentes secciones de esta documentación para descubrir todas la
 En la documentación, los parámetros de los comandos se muestran de esta manera cuando son `(obligatorios)` y cuando son `[opcionales]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Idiomas disponibles' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funciones', description: 'Documentación de cada una de nuestras funciones.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Nuestras guías', description: 'Guías para ayudarte de la mejor manera posible.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Enlaces útiles', description: 'Diversos enlaces útiles para RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Idiomas disponibles' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funciones', description: 'Documentación de cada una de nuestras funciones.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Nuestras guías', description: 'Guías para ayudarte de la mejor manera posible.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Enlaces útiles', description: 'Diversos enlaces útiles para RaidProtect.' }} />
+</LinkCards>

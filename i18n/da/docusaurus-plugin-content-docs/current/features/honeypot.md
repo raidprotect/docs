@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot til Discord: fældekanalen mod spammere"
+heading: "HoneyPot: en fældekanal mod spammere"
 sidebar_label: HoneyPot
 description: "Opret en fældekanal på din Discord-server: hackede konti og spambots, der skriver i den, bliver sanktioneret, og deres beskeder slettet."
 keywords: ["fældekanal", "botfælde", "lokkekanal", "honningkrukke", "fang spambots"]
@@ -14,7 +15,7 @@ En [hacket konto](/learn/token-grabber) eller en spambot sender ofte den samme b
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Hvad den bruges til:** fange hackede konti og bots, der spammer links eller tekst.
+- <BotIcon name="HoneyPotWhite" />**Hvad den bruges til:** fange [hackede konti](/learn/hacked-account) og bots, der spammer links eller tekst.
 - <BotIcon name="Sanctions" />**Som standard:** når den er aktiveret, giver den en softban med det samme.
 - <BotIcon name="Settings" />**Hvor du indstiller den:** <SettingsPath to={['Beskyttelse', 'HoneyPot']} />
 

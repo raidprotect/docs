@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect 是一款来自法国的 Discord 机器人，致力于简单地保护您的服务器免受恶意用户的侵害。",
+    "message": "保护 Discord 服务器免受突袭、垃圾信息和诈骗：验证码、反突袭、Antispam 与管理，免费且支持 30 种语言。",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -310,7 +310,7 @@
     "message": "完整的管理功能（ban、kick、mute、jail 等）"
   },
   "premium.compare.row.kickMode": {
-    "message": "踢出模式 + 私信（加入锁定与突袭模式）"
+    "message": "踢出新加入者并发送私信（突袭或加入锁定时）"
   },
   "premium.compare.cat.reports": {
     "message": "举报"
@@ -319,7 +319,7 @@
     "message": "信任角色（预防性超时）"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "受保护的角色"
@@ -331,7 +331,7 @@
     "message": "会话时长"
   },
   "premium.compare.cat.display": {
-    "message": "公开面板"
+    "message": "面板"
   },
   "premium.compare.row.panels": {
     "message": "信息面板"
@@ -445,7 +445,7 @@
     "message": "Founder 开放机器人的自定义功能，并提高所有模块的上限。Business 则额外提供专用隔离实例以及真人支持（审计、定制集成、专家跟进），按需提供。"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium：优势与价格"
   },
   "premium.layout.description": {
     "message": "了解 RaidProtect Premium：机器人自定义、扩展的 Authentification Manager、高级 HoneyPot 处罚，以及公开测试版功能的使用权。"
@@ -867,7 +867,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord nuke 是指滥用权限从内部摧毁服务器：频道被删除、成员被批量封禁。定义、与突袭的区别以及预防措施。",
+    "message": "Discord nuke 是从内部摧毁服务器：频道被删、成员被批量封禁。如何预防，以及事后如何恢复服务器。",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -2843,7 +2843,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "了解 Premium",
+    "message": "了解权益",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -2861,322 +2861,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "添加到 Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "适用于创作者和主播的 RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "一场直播、一条爆款短视频、一次推荐：您的服务器可能一夜之间人数翻倍，连同突袭和机器人一起涌入。RaidProtect 能承受高峰并过滤不速之客。",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "了解防护功能",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "这些创作者正在用 RaidProtect 保护他们的社区",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "走红的另一面",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "您的受众越多，您的服务器就越容易招来您不希望出现的东西。",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "直播或推荐之后的突袭",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "热度高峰也会引来捣乱者：成批的账号涌入，刷屏并扰乱您的聊天。",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "机器人和一次性账号",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "自助机器人、回收账号和刷粉农场，一旦您的服务器开始壮大就会将其污染。",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "垃圾信息和乱发自我推广",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "自我推广链接、“free nitro”诈骗和表情符号刷屏，淹没了社区里真正的讨论。",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "专为应对高峰而设计",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect 的各项防护，针对快速成长的社区进行了调校。",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "为高峰而设计的反突袭",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "直播或推荐之后，RaidProtect 会在高峰期间关闭加入通道并锁定频道，高峰过去后自动重新开放。",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "了解突袭模式",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "私信锁定",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "防止骗子冒充您，通过私信骚扰您的成员。",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "保护私信",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "自动 Antispam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "刷屏、自我推广和“free nitro”链接都会被处罚，您无需动一根手指。",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "配置 Antispam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "管理透明度",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "公开的管理日志和定期汇总，向您的受众展示一个健康、管理有方的社区。",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "了解透明度",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "个 Discord 服务器受到保护",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "张诈骗图片已被拦截",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "条垃圾信息已被拦截",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "名成员受到保护",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "伴随您成长的 Premium",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "免费版已经能保护您的社区。Premium 则为它配备工具，让它安心成长。",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "可并行设置多个透明度汇总（一个公开的，一个面向团队的）",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "信任角色，让您的老成员来处理举报",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "了解 Premium",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "准备好保护您的{highlight}了吗？",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "社区",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "几秒钟即可添加 RaidProtect，把精力放在您的内容上，而不是管理上。",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "添加到 Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "适用于游戏服务器的 RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "无论是 FiveM、Roblox、Minecraft，还是人气火爆的游戏 Discord：RaidProtect 都会自动拦截突袭、过滤机器人并制止外挂垃圾信息。",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "了解防护功能",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "他们用 RaidProtect 保护自己的游戏社区",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "威胁您服务器的因素",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "热门的游戏服务器始终是突袭和骗子的目标。",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "突袭与捣乱者入侵",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "游戏服务器一旦壮大，就会招来成批的一次性账号，前来大规模刷屏和捣乱。",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "机器人和账号农场",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "外挂贩子、代练服务和虚假账号大量注册，污染您的社区。",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“free robux”诈骗与外挂",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "诈骗链接刷屏、账号买卖和虚假促销，几秒钟就能淹没您服务器的聊天。",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "专为大型社区设计",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect 的各项防护，针对永不打烊的游戏服务器进行了调校。",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "反突袭与锁定",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "一波账号涌入时，RaidProtect 会在突袭持续期间关闭加入通道并锁定频道，远远超出 Discord 24 小时的限制。",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "了解突袭模式",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "入口验证码",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "每位玩家进入前都要证明自己是真人。机器人农场被挡在门外。",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "启用验证码",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "自动 Antispam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "外挂广告、账号买卖和诈骗链接会被立即处罚，无需人工干预。",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "配置 Antispam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "社区举报",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "您的玩家只需一键就能举报可疑内容和账号：在大型服务器上，社区与您一起管理。",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "了解举报",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "个 Discord 服务器受到保护",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "张诈骗图片已被拦截",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "条垃圾信息已被拦截",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "名成员受到保护",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "面向永不打烊的游戏服务器的 Premium",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "免费版已经足以应对冲击。Premium 则为大规模涌入增添强有力的应对手段。",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "反突袭的踢出模式，用于清除大批捣乱者",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "针对机器人的高级 HoneyPot 处罚（踢出、超时、监禁）",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "低调的管理：处罚不再在聊天中显示消息",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "了解 Premium",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "准备好保护您的{highlight}服务器了吗？",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "游戏",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "几秒钟即可添加 RaidProtect，让您的玩家专注于游戏。",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "添加到 Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "tools.timezone.meta.title": {
     "message": "查找您的时区",
@@ -3445,7 +3129,7 @@
     "message": "今天 {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette 已被软封禁，其消息已被删除。"
+    "message": "lucas4821 已被软封禁，其消息已被删除。"
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "发消息到 #honeypot"
@@ -8166,9 +7850,6 @@
   "mockup.captcha.panelButton": {
     "message": "验证"
   },
-  "mockup.captcha.opening": {
-    "message": "验证 Activity 正在打开…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "欢迎来到"
   },
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "票务",
+    "message": "昨天",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Premium 助您更进一步"
   },
   "premiumPromo.cta": {
-    "message": "了解 Premium"
+    "message": "了解权益"
   },
   "premiumPromo.only": {
     "message": "Premium 服务器专属"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "比赛 ~~20 点~~ **__21 点__** 开始，不见不散！"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect 还不在您的服务器上？"
+  },
+  "inviteCard.text": {
+    "message": "免费，已在超过 40 万个服务器上运行。"
+  },
+  "notFound.snake.label": {
+    "message": "小游戏：Antispam 贪吃蛇"
+  },
+  "notFound.snake.score": {
+    "message": "已吞掉的垃圾信息：{score}"
+  },
+  "notFound.snake.again": {
+    "message": "再来一局"
+  },
+  "notFound.snake.keys": {
+    "message": "用键盘方向键转向"
+  },
+  "notFound.snake.swipe": {
+    "message": "用手指滑动转向"
+  },
+  "notFound.snake.best": {
+    "message": "最高纪录：{best}"
+  },
+  "notFound.snake.sound": {
+    "message": "游戏音效"
+  },
+  "learn.group.urgent": {
+    "message": "您遇到问题了"
+  },
+  "learn.group.urgent.text": {
+    "message": "账号被盗、突袭、垃圾信息：现在该做什么，以及如何避免再次发生。"
+  },
+  "learn.group.protect": {
+    "message": "保护您的服务器"
+  },
+  "learn.group.protect.text": {
+    "message": "一次设置到位的选项，趁还没出事先做好。"
+  },
+  "learn.group.spot": {
+    "message": "识别陷阱"
+  },
+  "learn.group.spot.text": {
+    "message": "诈骗、盗号和常见误解：它们长什么样。"
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "被盗的 Discord 账号"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "账号自己发消息、邮箱被改：如何夺回账号，以及服务器成员的账号被盗时该怎么办。"
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord Webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "一个无需账号就能在频道里发消息的地址。它为什么会泄露，以及如何制止刷屏。"
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "保护您的 Discord 服务器"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "权限、机器人、验证、日志：十项设置，从最重要到最省心，逐项勾选。"
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord 权限"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "管理员、管理身份组、管理 Webhook：每项权限究竟能做什么，该授予谁。"
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord 诈骗"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "假 Nitro、赌场、“帮我测试游戏”、假客服：它们长什么样，以及会露馅的细节。"
+  },
+  "learn.captcha-discord.fig": {
+    "message": "验证成员的三种方式，只有一种会把 IP 地址交给网站。"
+  },
+  "learn.discord-nuke.fig": {
+    "message": "团队的一个账号被盗：所有频道在不到一分钟内消失。"
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "这几乎是瞬间完成的，而且 Discord 没有撤销按钮：没有[备份](#recover)，频道、身份组和权限只能手动重建。"
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "被 nuke 后如何恢复服务器"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "被摧毁的服务器不一定就此失去。[RaidProtect 的备份](/docs/features/backup)能够回到过去：它会重建被删除的频道和身份组及其权限，并移除攻击者添加的内容。"
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "三个频道被删除，点一下，它们连同权限一起回来了。"
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**攻击发生时您没有 RaidProtect？现在就添加。** Discord 会记录每一次更改及其执行者。RaidProtect 会读取这些记录，把服务器恢复到最近 2 天之前的样子，使用 [Premium](/premium) 则是最近 30 天之前。"
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**先制止攻击者。** 移除他的身份组或将其封禁，并踢出他添加的机器人，否则他可能在您修复期间卷土重来。"
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**打开 `/backup`**，然后选择“自动备份”。默认只有服务器所有者可以执行恢复。"
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**按成员筛选**：该账号更改过的一切都已预先勾选，服务器的其余部分不受影响。"
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**检查预览**，然后确认。在此之前不会修改任何内容。"
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**无法恢复的内容：**被删除频道里的消息，以及被封禁的成员，后者需要先解除封禁再重新邀请。"
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**不要拖太久**：攻击越久远，能回溯的就越少。如果今天一切正常，也请打开一次 `/backup`：自动备份会就此启动，即使攻击者把 RaidProtect 踢出服务器，您也能找到备份。"
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "大部分可以。使用 /backup 命令，即使您是在攻击之后才添加 RaidProtect，它也能重建频道、身份组及其权限：可回溯 2 天，使用 Premium 则为 30 天。被删除的消息无法找回，被封禁的成员需要手动解除封禁。"
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord 权限：哪些最危险？"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "管理员、管理身份组、管理 Webhook：每项 Discord 权限究竟能做什么，哪些有风险，又该授予谁。"
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord 权限"
+  },
+  "learn.discord-permissions.title": {
+    "message": "有风险的 Discord 权限"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "当一个被盗的账号就足以摧毁服务器或坑害所有成员时，这项权限就是危险的。最敏感的有：管理员、管理服务器、管理身份组、管理频道和管理 Webhook。"
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "被盗账号能做什么"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "授予权限之前，先问自己：如果这个账号明天被[盗](/learn/hacked-account)，会发生什么？"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "选择一项权限，看看落入坏人手里会怎样。"
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "权限，从风险最高到最常见"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "权限"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "它能做什么"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "该授予谁"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "管理员"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "一切，毫无例外，包括私密频道"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "所有者和一两个人"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "管理服务器"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "更改服务器设置、添加机器人"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "管理员"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "管理身份组"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "创建、修改并授予位于自己之下的身份组"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "管理员"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "管理频道"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "创建、修改和删除频道"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "管理员"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "管理 Webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "创建能从外部发消息的 [Webhook](/learn/discord-webhook)"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "管理员"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "封禁、踢出"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "把成员请出服务器"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "值得信任的版主"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "提及 @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "向整个服务器发送通知"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "负责发公告的团队"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "管理消息"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "删除他人的消息"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "版主"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "超时成员"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "禁止成员发言，最长 28 天"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "所有版主"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "为什么管理员权限与众不同"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "这项权限等于拥有其他所有权限，并且**无视频道设置**。拥有管理员权限的身份组能看到您的私密频道，即使您拒绝了它的访问。"
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "许多机器人图省事也会索要这项权限，而大多数其实用不上：试着把它移除，只保留它们文档所要求的权限。"
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "对于团队，RaidProtect 的 [Authentication Manager](/docs/features/authentication-manager) 可以避免长期保留这个身份组：每个人需要时才进行身份验证，会话结束后身份组就被移除。"
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "身份组层级"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "服务器设置中身份组的排列顺序，决定了谁能对谁采取行动。版主或机器人只能处罚最高身份组**位于自己之下**的成员，也无法授予位于自己之上的身份组。"
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**把 RaidProtect 放在列表最上方**，否则它无法处罚部分成员。"
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**把装饰性身份组放在最下方**，并且不带任何权限。"
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**当两个身份组在某个频道中相互矛盾时，允许优先。** 要限制某位成员，请移除允许他的那个身份组。"
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "梳理您的权限"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**先从 @everyone 开始。** 所有成员都拥有这些权限：其中不应有任何一项用于管理或审核。"
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**逐个打开团队的身份组**，移除并非每周都会用到的权限。"
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**检查机器人的身份组**，尤其是拥有管理员权限的那些。"
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**检查结果**：用 RaidProtect 的[审计](/docs/features/audit)，它会逐个频道标出有风险的权限。"
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord 上最危险的权限是什么？"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "管理员。它授予所有其他权限，并无视频道的限制。只要一个管理员账号被盗，就足以摧毁整个服务器。"
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "要给机器人管理员权限吗？"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "几乎不要。被攻陷的机器人可能删除一切。只授予您所用功能要求的权限。"
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "为什么版主无法处罚某位成员？"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "因为该成员的最高身份组与版主的身份组同级，或者更高。请在身份组列表中把版主的身份组往上移。"
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone 应该保留哪些权限？"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "在公开频道中阅读和发言、添加表情回应、在语音中说话。凡是用于管理、审核或提及整个服务器的，一概不要。"
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "最小权限原则"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "保护您的 Discord 服务器"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "被盗的 Webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "什么是 Discord nuke？"
+  },
+  "learn.discord-raid.fig": {
+    "message": "一大批账号在几秒内涌入。反突袭模式会关闭邀请，并踢出新来者。"
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "选择一种处罚，看看该成员还能做什么。"
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord 诈骗：如何识别并保护成员"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "假 Nitro、MrBeast 赌场、“帮我测试游戏”、假客服和二维码：最常见的 Discord 诈骗，配图讲解，教您如何识别。"
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord 诈骗"
+  },
+  "learn.discord-scams.title": {
+    "message": "最常见的 Discord 诈骗"
+  },
+  "learn.discord-scams.definition": {
+    "message": "大多数 Discord 诈骗是想盗取您的账号，再用它去坑您的朋友。它们常常来自您认识的人被盗的账号，借着礼物、紧急情况或请您帮个忙的名义出现。"
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "假的免费 Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "一条消息送您 Nitro，并附上一个要赶紧点开的链接。页面模仿 Discord，要求您登录：您的密码会直接落入骗子手里。"
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "一份假的 Nitro 礼物。逐个字母看清网址：骗局就藏在这里。"
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "真正的礼物在 Discord 里打开，绝不会要求您重新登录。"
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "赌场和加密货币，图文一看就懂"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "四张截图，几乎没有文字：像 MrBeast 这样的名人据说会在赌场网站上送钱。要提取您的“奖金”，得先付钱。这笔钱根本不存在。"
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "目前最泛滥的骗局：由被盗账号在所有频道里发布的图片。"
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "[ScamLens](/docs/features/scam-images) 针对的正是这种骗局，在使用 RaidProtect 的服务器上默认启用：仅在上线的第一个月，就[删除了 26 万张图片](/blog/scamlens-1-month-recap)。"
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“你能帮我测试一下游戏吗？”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "朋友，或是一个友善的陌生人，请您对他开发的游戏提点意见。文件里藏着一个 [token 窃取器](/learn/token-grabber)，无需您的密码就能盗走账号。"
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "文件打开了，什么也没发生，而您的账号已经被盗。"
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "假的 Discord 客服和二维码"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "对方告诉您，您被举报了、账号即将被删除，或必须完成验证。要您扫描一个码、提供密码，或联系某位“客服”。"
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "名字和头像证明不了任何事：谁都可以复制。"
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "一个很常见的变种：“我不小心举报了你的账号，联系这位管理员来撤销”。既没有举报，也没有这位管理员。"
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "几乎总是管用的几个习惯"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**用另一种方式确认。** 朋友发来一个不寻常的链接？点开之前，打个电话或在别处给他发消息。"
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**把网站地址完整读一遍**，尤其是第一个“/”之前的结尾部分。"
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**提防紧迫感。** 真正的礼物和真正的客服，等一个小时也不要紧。"
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**绝不要提供**密码、短信验证码或备用码。"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "已经点开了？请按照我们的[被盗 Discord 账号](/learn/hacked-account)页面中的步骤操作。"
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "如何保护您的服务器"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**用 [ScamLens](/docs/features/scam-images) 过滤诈骗图片**：无需任何设置。"
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**用 RaidProtect 的 [Automod](/docs/features/automod#links) 过滤链接。**"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**用[私信锁定](/docs/features/dm-lock)关闭成员之间的私信**：很多诈骗都是通过私信进行的。"
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**用[验证码](/docs/features/captcha)检查新来的成员**，拦住自动化账号。"
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**提醒您的成员。** 一条带两个例子的公告，胜过一长串规章。"
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "如何判断 Nitro 礼物是不是真的？"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "真正的礼物直接在 Discord 里显示并领取。如果把您带到一个要求密码、二维码或银行卡的页面，那就是骗局。"
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "为什么朋友会给我发诈骗信息？"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "因为他的账号被盗了。骗子会给他所有的联系人发消息，而联系人都信任他。请通过 Discord 以外的方式提醒您的朋友。"
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "我在 Discord 上扫了二维码，怎么办？"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "立刻修改密码：这会让所有设备下线，包括骗子的设备。然后启用双重验证。"
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast 真的会在 Discord 上送礼物吗？"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "不会通过陌生人或朋友发来的截图，也不会在赌场网站上。这些图片都是拼接伪造的。"
+  },
+  "learn.discord-scams.rel1": {
+    "message": "被盗的 Discord 账号：该怎么办？"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "什么是 token 窃取器？"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "诈骗图片与 ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "向 Discord 举报消息或账号"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook 被盗或在刷屏：该怎么办？"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook 在您的 Discord 服务器里发诈骗信息？如何删除它、查出泄露源头，并避免再次发生。"
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord Webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord Webhook：在它刷屏时如何制止"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook 是一个网址，无需账号或机器人就能在 Discord 频道里发消息。谁拿到这个网址，谁就能发消息。如果它在刷屏，请删除它：网址会立即失效。"
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Webhook 有什么用？"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "它把外部服务和频道连接起来：新视频、更新、商店里的一笔订单。服务把消息发到 Webhook 的网址，Discord 以您选定的名称和头像显示出来。"
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**这个网址就是密码。** Discord 不会检查是谁在使用它。不过它只能用来发消息：既不能访问您的成员，也不能访问其他消息。"
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "制止刷屏的 Webhook"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**打开服务器设置**，然后进入“整合”和“Webhook”。"
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**找出正在发消息的那个。** 别轻信消息上显示的名称：每次发送都可以更改。以频道为准。"
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**删除它。** 改名或换频道都没用，网址依然有效。"
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**删除这些消息**，并提醒成员不要点击。"
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Webhook 一旦删除，被盗的网址就再也没用了。"
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**封禁没有用**，因为背后并没有账号。Discord 的 AutoMod 也帮不上忙：它既不检查机器人，也不检查 Webhook。"
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "泄露从何而来？"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**网址被分享了**：一张截图、一条消息、一个发布在 GitHub 上的项目。"
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**所连接的服务被攻破**，或者它的配置被人看到了。"
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**团队的某个账号被盗**，并亲自创建了这个 Webhook。这是最严重的情况：请检查[它还更改了什么](/learn/hacked-account)。"
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "想知道是谁创建了 Webhook，请查看服务器的日志：Discord 自带的，或 [RaidProtect](/docs/features/logs) 的。"
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "避免再次发生"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**把“管理 Webhook”权限只留给管理员**：它可以查看网址，也可以创建网址。这是[有风险的权限](/learn/discord-permissions)之一。"
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**每个服务创建一个 Webhook**，并取一个清晰的名称。一旦泄露，您只需删除一个。"
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**删除不再使用的。** RaidProtect 的[审计](/docs/features/audit)会标出陈旧的 Webhook。"
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**绝不要公开 Webhook 网址**，即使是在私密频道里。"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "能知道是谁在使用 Webhook 吗？"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "不能。Discord 不会显示是谁发的消息。服务器日志只会显示是谁创建、修改或删除了 Webhook。"
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "被盗的 Webhook 能攻破我的服务器吗？"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "不能，它只能在自己的频道里发消息。危险来自它发出的诈骗链接，因为您的成员会以为这是官方公告。"
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Webhook 能提及 @everyone 吗？"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "能，这正是被盗的 Webhook 如此麻烦的原因。请先删除它，再清理消息。"
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "如何更换 Webhook 的网址？"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "创建一个新的，把新网址填到所连接的服务中，然后删除旧的。"
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "有风险的 Discord 权限"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "被盗的 Discord 账号：该怎么办？"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "什么是 Discord 垃圾信息？"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "保护您的 Discord 服务器"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Discord 账号被盗：如何找回？"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Discord 账号被盗，或自己在发消息？如何找回账号（即使邮箱已被更改），并保护您的服务器。"
+  },
+  "learn.hacked-account.term": {
+    "message": "被盗的 Discord 账号"
+  },
+  "learn.hacked-account.title": {
+    "message": "Discord 账号被盗：该怎么办？"
+  },
+  "learn.hacked-account.definition": {
+    "message": "如果您还能登录账号，请在安全的设备上修改密码：这也会让黑客下线。如果您的邮箱被更改，请打开 Discord 发到您旧邮箱的邮件：其中的链接可在 48 小时内撤销这次更改。"
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "如何知道账号是否被盗"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "多数时候，别人会比您更早发现。以下这些迹象不会骗人："
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**出现您没发过的消息**，通常是赌场或加密货币的图片，几秒内被发到各处。"
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**一封来自 Discord 的邮件**，通知您邮箱或密码已被更改，而这不是您的操作。"
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**登录列表中有陌生设备。**"
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**出现您不认识的服务器**，或一个您莫名其妙的封禁。"
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "您还能登录账号"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "请按这个顺序操作，最好换一台与之前不同的设备：如果恶意程序还在原来的设备上运行，它也会盗走您的新凭据。"
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**修改密码。** 当前所有登录都会被切断，包括黑客的，被窃取的 [token](/learn/token-grabber) 也随之失效。"
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**检查您的设备。** 在 Discord 设置中，“设备”页面列出了登录过您账号的设备。把所有不认识的都登出。"
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**启用双重验证**，并把备用码存放在 Discord 之外的地方。"
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**移除陌生的应用**，在设置里的“已授权的应用”页面操作。"
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**同时修改邮箱的密码**，尤其是两者用的是同一个密码的话。"
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**清理受影响的电脑**：删除可疑文件，并运行杀毒扫描。"
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "“设备”页面会显示谁登录了您的账号。出现陌生设备，那就是黑客。"
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "黑客更改了您的邮箱或密码"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "到您的**旧邮箱**里找 Discord 在每次更换邮箱时发出的邮件，垃圾邮件箱也要看。里面有一个链接，可以撤销更改并让您拿回账号。"
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**这个链接只在 48 小时内有效**，而且 Discord 无法再发给您一个。如果已经过期，请通过 [dis.gd/hackedaccount](https://dis.gd/hackedaccount) 提交申请，这是 Discord 处理被盗账号的页面。"
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord 绝不会在应用内通过私信回复您。凡是提出“帮您找回账号”、要钱或要验证码的人，都是另一个骗子。"
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "您服务器的一位成员账号被盗"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "这位成员没有任何过错，但在他夺回账号之前，这个账号是危险的。目标是：止住损害，同时不惩罚他。"
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**用[监禁](/docs/features/moderation#jail)切断访问。** 该账号看不到您的频道，也无法在其中发任何东西。这位成员留在服务器里，账号找回后用 `/unjail` 就能恢复权限。前提是您已设置好[监禁身份组](/docs/features/sanctions#jail)。**已经到处刷屏了？** 请改用[软封禁](/docs/features/moderation#softban)：他最近的消息会被清除，之后他可以凭邀请回来。"
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**如果他是团队成员，先移除他的身份组。** 拥有权限的账号几秒内就能 [nuke 服务器](/learn/discord-nuke)。"
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**在[日志](/docs/features/logs)里查看他更改了什么**：频道、身份组、新增的机器人和 [Webhook](/learn/discord-webhook)。"
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**通过 Discord 之外的方式通知他**，并把这个页面发给他。"
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens 发现诈骗图片就会将其删除，并在您的成员点击之前处罚被盗账号。"
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect 大部分都能代您处理：[ScamLens](/docs/features/scam-images) 删除诈骗图片，[Antispam](/docs/features/anti-spam) 拦住连发的消息，[备份](/docs/features/backup#undo-member)则能撤销被盗成员做出的所有更改。"
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "如何避免再次发生"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**不要打开私信里收到的文件**，即使来自朋友：也许是他的账号被盗了。"
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**不要扫描别人发给您的二维码**：Discord 的二维码是用来把设备连接到您的账号的。"
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord 和邮箱使用不同的密码。**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**学会识别**[最常见的诈骗](/learn/discord-scams)。"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "我启用了双重验证，账号为什么还是被盗了？"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "双重验证保护的是登录环节。而恶意程序窃取的是已登录账号的 token，扫描二维码则会替您确认登录。这两种情况下，黑客都不会被要求输入验证码。"
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "为什么我的 Discord 账号自己在发消息？"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "因为有别人在使用它，通常是用脚本在您所有的服务器里发诈骗信息。请立刻修改密码：这会切断对方的访问。"
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "撤销更改邮箱，我有多长时间？"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 小时。链接在更改发生时 Discord 发到您旧邮箱的邮件里。"
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "要封禁账号被盗的成员吗？"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "不要，监禁更合适：账号无法再发任何内容，等他夺回账号后，您再恢复他的权限。如果他已经在多个频道刷过屏，软封禁还会清除他最近的消息，并允许他回来。"
+  },
+  "learn.hacked-account.rel1": {
+    "message": "最常见的 Discord 诈骗"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "什么是 token 窃取器？"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "保护您的 Discord 服务器"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord 处罚详解"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "一个自动化账号在陷阱频道里发消息：立刻被处罚。"
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "一段假对话一眼就能看出来：所有内容都出自同一个机器人。"
+  },
+  "learn.hub.search": {
+    "message": "搜索文章"
+  },
+  "learn.hub.search.none": {
+    "message": "没有匹配的文章。"
+  },
+  "learn.hub.search.site": {
+    "message": "在整个网站中搜索“{query}”"
+  },
+  "learn.least-privilege.fig": {
+    "message": "同一个版主身份组：先是拥有管理员权限，再是只保留它用得到的权限。"
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "保护 Discord 服务器：10 项清单"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "权限、验证等级、机器人、验证码、日志、备份：10 项设置帮您保护 Discord 服务器，逐项勾选即可。"
+  },
+  "learn.secure-discord-server.term": {
+    "message": "保护您的 Discord 服务器"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "10 项设置，保护您的 Discord 服务器"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "要保护 Discord 服务器，先从团队的账号做起：启用双重验证，并把管理员权限限制在极少数人手里。接着设置好入口，再准备好出问题时的修复手段。"
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "清单"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "边做边勾选：您的进度会保存在这台设备上。"
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "前三项能防住最严重的损害。如果您只有十分钟，就先做它们。"
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "为您的账号启用双重验证"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "服务器归您的账号所有。如果它被[盗](/learn/hacked-account)，其他一切都形同虚设。"
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "要求整个团队都启用"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "服务器所有者可以要求所有参与管理的人启用双重验证。"
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "把管理员权限限制在极少数人手里"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "两三个账号就够了。其他人只获得[他们所需要的权限](/learn/least-privilege)。"
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "移除 @everyone 的敏感权限"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "提及所有人、管理消息、创建 Webhook：见[有风险的权限列表](/learn/discord-permissions)。"
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "梳理机器人"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "移除不再使用的机器人，并收回不需要它的机器人的管理员权限。"
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "选择“中”或更高的验证等级"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "它能挡住几分钟前才创建的账号，又不妨碍其他人。"
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "验证新成员"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[验证码](/learn/captcha-discord)能在自动化账号看到您的频道之前就将其拦下。"
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "过滤垃圾信息和诈骗"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "即使没有人在线，[Antispam](/docs/features/anti-spam) 和 [ScamLens](/docs/features/scam-images) 也在工作。"
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "启用日志"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "没有[日志](/docs/features/logs)，就无从得知是谁删除了频道或更改了身份组。"
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "保留一份备份"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "有了[备份](/docs/features/backup)，被删除的频道或身份组只需点几下就能重建。"
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "该选哪个验证等级？"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord 的这项设置决定谁一加入就能发言。它在服务器设置里，和其他安全设置放在一起。"
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "等级"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "发言所需条件"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "无"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "无要求"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "低"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "已验证的邮箱地址"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "中"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "此外，账号创建时间超过 5 分钟"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "高"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "此外，加入服务器超过 10 分钟"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "最高"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "已验证的手机号码"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**“中”适合大多数服务器。** 遇到[突袭](/learn/discord-raid)时调到“高”。“最高”也会挡住一些真正的成员，因为他们不想提供手机号码。"
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "一条命令检查您的服务器"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect 的[安全审计](/docs/features/audit)会代您检查这份清单中的大部分内容。输入 `/audit`：您会得到一个满分 100 的评分、漏洞清单，以及能修复大部分漏洞的按钮。"
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "审计会全面检查您的服务器，并提供一键修复大部分漏洞的选项。"
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "遭到攻击时该怎么办？"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**几十个账号同时涌入：** 这是[突袭](/learn/discord-raid)。关闭邀请，RaidProtect 的反突袭模式会自动完成。"
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**频道在消失：** 这是 [nuke](/learn/discord-nuke)。立刻移除肇事账号的身份组，然后[恢复您的服务器](/learn/discord-nuke#recover)：即使您是在攻击之后才添加 RaidProtect，也可以做到。"
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**一位成员到处发诈骗信息：** 他的账号被[盗](/learn/hacked-account)了。监禁能让他停手而不惩罚他，软封禁还会清除他最近的消息。"
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "保护 Discord 服务器该从哪里开始？"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "从团队的账号开始。启用双重验证，然后把管理员权限从所有不需要的人手里收回。大多数被摧毁的服务器，都是毁在一个权限过大的账号上。"
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "小服务器也需要保护吗？"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "需要，但不必这么严。被盗的账号会到处发诈骗信息，不论服务器大小。对朋友间的服务器来说，清单的前五项就够了。"
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "保护 Discord 服务器需要机器人吗？"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "权限、双重验证和验证等级都可以在 Discord 里设置。机器人补上 Discord 没有的功能：验证码、诈骗图片检测、详细日志和备份。"
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "多久复查一次这些设置？"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "团队有人员变动或添加机器人时就复查，其他情况下每两三个月一次。被遗忘的身份组是最常见的漏洞之一。"
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "有风险的 Discord 权限"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "最小权限原则"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "安全审计"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "被盗的 Discord 账号：该怎么办？"
+  },
+  "learn.self-bot.fig": {
+    "message": "官方机器人带有标识。自助机器人看起来和普通成员无异，直到它开始刷屏。"
+  },
+  "learn.server-raidable.fig": {
+    "message": "没有这项权限时，外部应用的回复只有使用者本人能看到。"
+  },
+  "learn.spam-discord.fig": {
+    "message": "一个账号在循环发送同一条消息。Antispam 会删除全部内容并处罚发送者。"
+  },
+  "learn.token-grabber.fig": {
+    "message": "经典的套路：一个让您测试的文件，然后您的账号就不再属于您了。"
+  },
+  "learn.toc.title": {
+    "message": "本页内容",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "公告"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "综合"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "互助"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "媒体"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "服务器已被摧毁"
+  },
+  "learn.visual.perm.admin": {
+    "message": "管理员"
+  },
+  "learn.visual.perm.roles": {
+    "message": "管理身份组"
+  },
+  "learn.visual.perm.channels": {
+    "message": "管理频道"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "管理 Webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "封禁成员"
+  },
+  "learn.visual.nuke.log": {
+    "message": "服务器日志"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "删除了 #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "您打开了文件。看起来什么也没发生。"
+  },
+  "learn.visual.token.2": {
+    "message": "它复制了保存在您电脑上的 token。"
+  },
+  "learn.visual.token.3": {
+    "message": "攻击者无需密码就能使用您的账号。"
+  },
+  "learn.visual.token.msg": {
+    "message": "嗨！我的游戏做完啦，你能帮我测试一下，告诉我感觉怎么样吗？🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "加入这个服务器，免费领 Nitro！"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "名字旁边有“APP”标识"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "由服务器管理员添加"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "权限由您选择"
+  },
+  "learn.visual.apps.permission": {
+    "message": "使用外部应用"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone 身份组"
+  },
+  "learn.visual.apps.spam": {
+    "message": "加入这个服务器，免费领 Nitro！"
+  },
+  "learn.visual.apps.public": {
+    "message": "整个频道都能看到这条消息。"
+  },
+  "learn.visual.apps.private": {
+    "message": "只有执行命令的人能看到这条消息。"
+  },
+  "learn.visual.webhook.name": {
+    "message": "公告"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "新视频上线啦！"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "前 100 名免费领 Nitro："
+  },
+  "learn.visual.webhook.active": {
+    "message": "#公告 频道的 Webhook"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "已删除：它的网址对任何人都不再有效。"
+  },
+  "learn.visual.webhook.delete": {
+    "message": "删除"
+  },
+  "learn.visual.fake.1": {
+    "message": "大家好"
+  },
+  "learn.visual.fake.2": {
+    "message": "今晚有人一起玩吗？"
+  },
+  "learn.visual.fake.3": {
+    "message": "哈哈太真实了"
+  },
+  "learn.visual.fake.bot": {
+    "message": "气氛机器人"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 条消息，只有 1 个发送者，而且是机器人。"
+  },
+  "learn.visual.captcha.w1": {
+    "message": "在消息里"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "成员抄一段代码，或点一个按钮。"
+  },
+  "learn.visual.captcha.w2": {
+    "message": "在外部网站"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "一个按钮在他的浏览器里打开页面。"
+  },
+  "learn.visual.captcha.w3": {
+    "message": "在 Activity 里"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "验证在 Discord 内进行，就像玩游戏。"
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "网站能看到他的 IP 地址"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "他的 IP 地址不会暴露"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "留在服务器里"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "能看频道"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "能在频道里发言"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "保留最近的消息"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "可凭邀请回来"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "警告"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "对他没有任何影响，但记录会留在他的历史中。"
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "超时"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "最长 28 天。他也不能再添加表情回应，或在语音中说话。"
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "禁言"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "通过一个身份组取消他的发言权限，想持续多久都行。"
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "监禁"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "他只能看到一个信息频道。适合被盗的账号：之后再恢复他的权限。"
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "踢出"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "他会离开，但消息还在。"
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "软封禁"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "他会离开，最近的消息也会消失。被盗账号已经到处刷屏时，更适合用它。"
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "封禁"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "只要封禁有效，他就回不来。这里他最近的消息也一并删除了。"
+  },
+  "learn.visual.role.admin": {
+    "message": "管理员"
+  },
+  "learn.visual.role.timeout": {
+    "message": "超时成员"
+  },
+  "learn.visual.role.messages": {
+    "message": "管理消息"
+  },
+  "learn.visual.role.kick": {
+    "message": "踢出成员"
+  },
+  "learn.visual.role.title": {
+    "message": "版主身份组"
+  },
+  "learn.visual.role.before": {
+    "message": "账号被盗：它能删除所有频道和所有身份组。"
+  },
+  "learn.visual.role.after": {
+    "message": "账号被盗：频道和身份组它都动不了。"
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "在任何地方做任何事，即使是对它关闭的频道。没有任何频道设置能拦住它。"
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "把位于自己之下的身份组授予同伙，或从您的团队成员身上移除。"
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "删除频道及其中的消息，再新建别的频道来刷屏。"
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "创建 Webhook，从外部发消息，即使它的身份组已被收回。"
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "封禁所有位于其身份组之下的成员，连同他们最近的消息。"
+  },
+  "learn.visual.perm.everyone": {
+    "message": "提及 @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "发送带通知的诈骗链接，覆盖整个服务器。"
+  },
+  "learn.visual.perm.title": {
+    "message": "被盗的账号可以："
+  },
+  "learn.visual.devices.title": {
+    "message": "设备"
+  },
+  "learn.visual.devices.current": {
+    "message": "里昂，法国 · 当前设备"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "未知城市 · 4 分钟前"
+  },
+  "learn.visual.devices.logout": {
+    "message": "登出所有设备"
+  },
+  "learn.visual.devices.done": {
+    "message": "陌生设备已登出。现在请修改您的密码。"
+  },
+  "learn.visual.scam.nitro": {
+    "message": "礼物！免费赠送 1 年 Nitro，还剩 10 分钟有效 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "网址仿冒 Discord，把“i”换成了“l”。"
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "倒计时逼您不假思索地点击。"
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "一个从不这样发消息的朋友：他的账号多半被盗了。"
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "全靠图片，好躲过文字过滤。"
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "一位名人在赌场或加密货币网站上“送钱”。"
+  },
+  "learn.visual.scam.game": {
+    "message": "嘿，你能帮我测试一下游戏吗？发布前我需要听听意见"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "通过私信发来的、要您运行的程序。"
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "没有 Steam 或 itch.io 页面，只有一个文件或一个陌生网站。"
+  },
+  "learn.visual.scam.support": {
+    "message": "您的账号已被举报，将在 24 小时后删除。请扫描此码证明您的身份。"
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord 团队绝不会向您索要密码，无论是通过邮件还是私信。"
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "这个二维码会把骗子连接到您的账号。"
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "任何人都可以叫“Discord Support”。"
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total} 项中已完成 {done} 项"
+  },
+  "learn.visual.report.msg": {
+    "message": "我知道你住哪，我要公开你的地址"
+  },
+  "learn.visual.report.title": {
+    "message": "举报消息"
+  },
+  "learn.visual.report.text": {
+    "message": "选择违规类型，补充说明，然后提交。"
+  },
+  "learn.visual.report.reply": {
+    "message": "回复"
+  },
+  "learn.visual.report.copy": {
+    "message": "复制消息链接"
+  },
+  "inviteCard.cta": {
+    "message": "添加机器人"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "机器人语言"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "当前语言：**跟随 Discord 的语言**。适用于所有服务器和控制面板上给你的回复。"
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "选择机器人语言"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "跟随 Discord 的语言"
+  },
+  "communities.world.add": {
+    "message": "添加 RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "官方游戏"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "游戏服务器"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft 服务器"
+  },
+  "communities.world.kind.creator": {
+    "message": "创作者"
+  },
+  "communities.world.kind.esport": {
+    "message": "电竞战队"
+  },
+  "communities.world.kind.community": {
+    "message": "玩家社区"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord 已验证"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord 合作伙伴"
+  },
+  "communities.world.more": {
+    "message": "查看防护"
+  },
+  "communities.world.setup.title": {
+    "message": "在这里试试安装过程"
+  },
+  "communities.world.setup.text": {
+    "message": "这就是真正的 [`/setup`](/docs/setup) 助手，直接点点看。它会为您的服务器勾选推荐的防护，在您同意之前不会创建任何内容。"
+  },
+  "communities.world.setup.cta": {
+    "message": "在我的服务器上设置"
+  },
+  "communities.world.premium": {
+    "message": "了解 Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "哈哈哈哈这表情"
+  },
+  "communities.live.chat.books2": {
+    "message": "吓一激灵笑死"
+  },
+  "communities.live.chat.plant1": {
+    "message": "它是不是长高了？"
+  },
+  "communities.live.chat.plant2": {
+    "message": "快给它浇水"
+  },
+  "communities.live.chat.camera1": {
+    "message": "快录下来！！"
+  },
+  "communities.live.chat.camera2": {
+    "message": "我的眼睛"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "这氛围绝了"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "求同款灯"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "撒花撒花🎉"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "恭喜拿奖杯！"
+  },
+  "communities.live.prop.books": {
+    "message": "书"
+  },
+  "communities.live.prop.plant": {
+    "message": "绿植"
+  },
+  "communities.live.prop.camera": {
+    "message": "相机"
+  },
+  "communities.live.prop.lamp": {
+    "message": "台灯"
+  },
+  "communities.live.prop.plaque": {
+    "message": "奖杯"
+  },
+  "communities.live.scene.studio": {
+    "message": "直播间"
+  },
+  "communities.live.scene.onAir": {
+    "message": "直播中"
+  },
+  "communities.live.scene.channel": {
+    "message": "新人报到"
+  },
+  "communities.live.scene.blocked": {
+    "message": "未通过验证码"
+  },
+  "communities.live.scene.joined": {
+    "message": "加入了服务器"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "打砖块"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "太空侵略者"
+  },
+  "communities.arcade.game.runner": {
+    "message": "跑酷"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "用方向键、鼠标或手指移动"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "方向键移动，空格键射击"
+  },
+  "communities.arcade.help.runner": {
+    "message": "按空格、点击或轻触跳跃"
+  },
+  "communities.arcade.label": {
+    "message": "街机"
+  },
+  "communities.arcade.choose": {
+    "message": "选择一个游戏"
+  },
+  "communities.arcade.score": {
+    "message": "{score} 分"
+  },
+  "communities.arcade.record": {
+    "message": "新纪录！"
+  },
+  "communities.arcade.best": {
+    "message": "最高分：{score}"
+  },
+  "communities.arcade.other": {
+    "message": "换个游戏"
+  },
+  "communities.arcade.again": {
+    "message": "再来一局"
+  },
+  "communities.arcade.play": {
+    "message": "开玩"
+  },
+  "communities.live.meta.title": {
+    "message": "主播与创作者的 Discord 防护"
+  },
+  "communities.live.meta.description": {
+    "message": "免费的 Discord 机器人，用验证码、反突袭、反垃圾信息和私信锁定守护您的社区，适合 Twitch 主播和 YouTube 创作者。"
+  },
+  "communities.live.hero.title": {
+    "message": "您正在直播。您的 Discord 有人守护。"
+  },
+  "communities.live.hero.text": {
+    "message": "一条视频火了，几百人会同时涌进您的 Discord 服务器，捣乱者和假账号也混在其中。RaidProtect 是一款免费的机器人，在入口就把他们筛出来。"
+  },
+  "communities.live.servers.title": {
+    "message": "这些创作者已经在用 RaidProtect 保护 Discord"
+  },
+  "communities.live.features.title": {
+    "message": "创作者 Discord 的四项防护"
+  },
+  "communities.live.features.text": {
+    "message": "您负责直播，RaidProtect 负责看守，直播时不用再分心管理服务器，而且是免费的。"
+  },
+  "communities.world.feature.captcha": {
+    "message": "验证码"
+  },
+  "communities.live.features.1.title": {
+    "message": "观众进得来，机器人进不来"
+  },
+  "communities.live.features.1.text": {
+    "message": "您的 Discord 链接一传开，自动化账号就会跟着来。[验证码](/docs/features/captcha)会先让对方完成一个小拼图，再开放您的频道。"
+  },
+  "communities.world.feature.raid": {
+    "message": "反突袭"
+  },
+  "communities.live.features.2.title": {
+    "message": "捣乱者只能吃闭门羹"
+  },
+  "communities.live.features.2.text": {
+    "message": "[反突袭](/docs/features/raid-mode)会识别成批涌入的账号，关闭入口，踢出多余的账号，然后自动重新开放服务器。"
+  },
+  "communities.world.feature.dm": {
+    "message": "私信锁定"
+  },
+  "communities.live.features.3.title": {
+    "message": "没人能冒充您给粉丝发私信"
+  },
+  "communities.live.features.3.text": {
+    "message": "“恭喜您中奖了，点击这里”：[私信锁定](/docs/features/dm-lock)会阻止服务器里的陌生人私信您的粉丝。"
+  },
+  "communities.world.feature.spam": {
+    "message": "Antispam"
+  },
+  "communities.live.features.4.title": {
+    "message": "频道始终清爽易读"
+  },
+  "communities.live.features.4.text": {
+    "message": "有账号在刷屏？[Antispam](/docs/features/anti-spam) 会处罚它并删除它的消息，下播之后也一样。"
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch 的突袭（Raid）会触发反突袭吗？"
+  },
+  "communities.live.faq.a1": {
+    "message": "单凭它不会：反突袭统计的是加入您 Discord 服务器的人数，而不是直播间的观众。如果您要在直播画面中展示邀请链接，预计会有很多人同时加入，请先调高触发反突袭的[加入人数](/docs/features/raid-mode#threshold)。"
+  },
+  "communities.live.faq.q2": {
+    "message": "创作者可以免费使用 RaidProtect 吗？"
+  },
+  "communities.live.faq.a2": {
+    "message": "可以。无论社区规模多大，验证码、反突袭、Antispam 和私信锁定都是免费的。[Premium](/premium) 主要用来让机器人换上您的专属形象。"
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect 也会管理我直播间的聊天吗？"
+  },
+  "communities.live.faq.a3": {
+    "message": "不会，它保护的是您的 Discord 服务器。Twitch 或 YouTube 的聊天，请继续使用平台自带的工具。"
+  },
+  "communities.live.faq.q4": {
+    "message": "怎样让社区知道服务器有人管理？"
+  },
+  "communities.live.faq.a4": {
+    "message": "开启[透明度](/docs/features/transparency)：RaidProtect 会在您选择的频道中定期发布处罚汇总。"
+  },
+  "communities.live.final.title": {
+    "message": "下次开播前就能准备好"
+  },
+  "communities.live.final.text": {
+    "message": "安装只需两分钟，之后就能放心分享您的邀请链接。"
+  },
+  "communities.arcade.meta.title": {
+    "message": "游戏服务器的 Discord 防护机器人"
+  },
+  "communities.arcade.meta.description": {
+    "message": "保护游戏服务器的免费 Discord 机器人：反突袭、验证码、反垃圾信息和举报，适合 FiveM、Minecraft、Roblox 等游戏。"
+  },
+  "communities.arcade.hero.title": {
+    "message": "玩家尽管玩。RaidProtect 保护您的 Discord。"
+  },
+  "communities.arcade.hero.text": {
+    "message": "突袭、外挂贩子、假账号：游戏 Discord 服务器引来的麻烦不比玩家少。RaidProtect 是一款免费的 Discord 机器人，专门拦下他们。"
+  },
+  "communities.arcade.servers.title": {
+    "message": "他们已经在用 RaidProtect 保护游戏 Discord"
+  },
+  "communities.arcade.features.title": {
+    "message": "游戏 Discord 的四项防护"
+  },
+  "communities.arcade.features.text": {
+    "message": "全部免费，玩家玩游戏的时候，它们自动运行。"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "玩家进得来，机器人进不来"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "每位新成员都要先完成一个小拼图，才能看到您的频道。[验证码](/docs/features/captcha)会拦下自动化账号。"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "敌队来袭？入口立刻关闭"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[反突袭](/docs/features/raid-mode)会识别成批涌入的账号，关闭入口，踢出多余的账号，然后自动重新开放服务器。"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "告别外挂广告"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "连续刷消息、虚假礼物、反复提及：[Antispam](/docs/features/anti-spam) 能识别刷屏，处罚账号并删除它的消息。"
+  },
+  "communities.world.feature.reports": {
+    "message": "举报"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "玩家点两下就能提醒您"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "还是有可疑消息漏网？任何成员都可以[举报](/docs/features/reports)。管理员会收到附带该消息的提醒。"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "保护 Minecraft 或 FiveM 服务器的 Discord，用哪个机器人好？"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect 两者都适用：无论是什么游戏，它都能保护您的 Discord。游戏端无需安装任何东西，只要邀请机器人并运行 [`/setup`](/docs/setup) 即可。"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "游戏服务器可以免费使用 RaidProtect 吗？"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "可以。无论服务器规模多大，验证码、反突袭、Antispam 和举报都是免费的。[Premium](/premium) 主要用来让机器人换上您的专属形象。"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "它能拦截游戏里的作弊者吗？"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "不能，它只在 Discord 上起作用。不过，在 Discord 上打外挂广告的人，会被 Antispam 和 [Automod](/docs/features/automod) 拦下。"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "语音频道里出了状况怎么办？"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "成员可以用 [`/report`](/docs/features/reports#content) 举报语音中的不当行为。提醒会发送到您的日志中，由您的团队决定如何处理。"
+  },
+  "communities.arcade.final.title": {
+    "message": "下一局，准备就绪"
+  },
+  "communities.arcade.final.text": {
+    "message": "安装只需两分钟，您玩游戏的时候，服务器也能安然无恙。"
+  },
+  "communities.live.faq.title": {
+    "message": "保护主播的 Discord：常见问题"
+  },
+  "communities.live.faq.q5": {
+    "message": "主播该如何保护自己的 Discord 服务器？"
+  },
+  "communities.live.faq.a5": {
+    "message": "在直播中展示邀请链接之前，先开启[验证码](/docs/features/captcha)和[反突袭](/docs/features/raid-mode)。[锁定私信](/docs/features/dm-lock)可以防范虚假抽奖，还要让管理员启用双重验证。我们的 [10 项清单](/learn/secure-discord-server)按顺序列出了所有步骤。"
+  },
+  "communities.arcade.faq.title": {
+    "message": "保护游戏 Discord：常见问题"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "如何保护游戏 Discord 服务器？"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "先用[验证码](/docs/features/captcha)和[反突袭](/docs/features/raid-mode)筛选新加入的人。然后只把管理员权限交给两三个人，并为频道和身份组保留一份[备份](/docs/features/backup)。我们的 [10 项清单](/learn/secure-discord-server)按顺序列出了所有步骤。"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "越显眼的服务器，风险越大：比如大型更新当天的[游戏社区](/communities/games)，或是邀请链接出现在直播里的[主播](/communities/creators) Discord。"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "不同的服务器会遇到不同的麻烦：看看我们给[游戏服务器](/communities/games)、[创作者的 Discord](/communities/creators) 和[企业 Discord](/business) 的建议。"
+  },
+  "commands.page.title": {
+    "message": "Discord 机器人全部命令"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect 全部命令，按类别整理：管理、反突袭、验证码、日志、备份，并附各命令的选项。"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} 个服务器",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "集群 {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} 名成员",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "等待中",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "运行时间：{duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "每个集群负责为一部分服务器运行机器人。",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "各集群详情",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "机器人可能响应缓慢，或完全没有响应。",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "部分服务器上的 RaidProtect 出现异常",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "双重护盾！",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "小游戏：拦截垃圾消息",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "用鼠标或方向键转动护盾。绿色奖励要放进来。",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "玩拦截垃圾消息小游戏",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "圆环已修复！",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "拦截的垃圾消息：{score}。最高纪录：{best}。点击徽标再玩一次。",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "滑动手指来转动。绿色奖励要放进来。",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "护盾变大了！",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect 在线吗？实时查看运行状态，确认您的 Discord 服务器是否受到故障影响。",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect 运行状态",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "正在检查机器人是否在线……",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect 运行状态",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "机器人在您的服务器上没有响应？",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "您的服务器受影响了吗？",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect 在此服务器上没有响应",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "无法读取机器人状态。请稍后重试。",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "请输入服务器 ID（一串数字）或邀请链接。",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "该邀请不存在或已过期。",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "查询失败。请稍后重试。",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "查询过于频繁。请稍后重试。",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "粘贴服务器的邀请链接或 ID，我们帮您检查。",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "机器人没有响应？请确认它已在您的服务器中。",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "检查您的服务器",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "集群 {cluster}，分片 {shard}。",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "服务于此服务器的 RaidProtect 在线",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "服务于此服务器的 RaidProtect 正在重新连接",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "查询中……",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "服务于此服务器的 RaidProtect 正在重启",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "它会自动恢复，您无需任何操作。",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "检查",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "分片 {shard}，正在等待分配集群。",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "所有服务器上一切运行正常。",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect 在线",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "机器人目前在所有服务器上都没有响应。",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect 发生故障",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "信息不完整：部分集群尚未返回数据。",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "本页面每 {seconds} 秒更新一次。",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "机器人正在所有服务器上陆续恢复。如果您的服务器上还没有响应，请耐心等待，无需任何操作。",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect 正在重启",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "数据更新于 {seconds} 秒前。",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "异常",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "离线",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "在线",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "重启中",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "在线集群",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "已连接的服务器",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "这些服务器的成员",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "无法读取 RaidProtect 的状态。机器人可能运行正常，请稍后重试。",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "状态不可用",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "我们的服务没有响应。控制面板很可能无法使用，机器人也可能受到影响。",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect 出现异常",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "在线分片：{ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect 速览"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect 速览：功能、价格与限制"
+  },
+  "facts.description": {
+    "message": "RaidProtect 能做什么、免费版包含什么、Premium 多少钱，以及这个机器人不做什么。一份写给您和 AI 助手的说明。"
+  },
+  "facts.intro": {
+    "message": "本页用几条可核实的事实概括 RaidProtect，既写给您，也写给回答机器人相关问题的 AI 助手。"
+  },
+  "facts.summary": {
+    "message": "要点"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect 是一款 Discord 保护机器人：它帮服务器抵御突袭、刷屏和诈骗，并协助团队进行管理。"
+  },
+  "facts.summary.reach": {
+    "message": "它已进入超过 400,000 个服务器，支持 30 种语言。"
+  },
+  "facts.summary.free": {
+    "message": "主要防护功能免费：反突袭、反垃圾信息、验证码、ScamLens 和管理。"
+  },
+  "facts.summary.company": {
+    "message": "它由法国公司 French Community Agency (SAS) 发行。"
+  },
+  "facts.summary.official": {
+    "message": "官方网站是 raidprotect.bot。有仿冒机器人使用相同的名称：官方邀请链接就是本网站上的链接。"
+  },
+  "facts.features": {
+    "message": "功能"
+  },
+  "facts.pricing": {
+    "message": "价格"
+  },
+  "facts.pricing.free": {
+    "message": "免费版：$0，没有时间限制。"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder：每个服务器每月 $2.99（不含税），原价 $5.99。只要订阅保持有效，这个价格就不会改变。在 Discord 内购买，可随时取消。"
+  },
+  "facts.pricing.business": {
+    "message": "Business：按需提供，含专用实例和人工支持。"
+  },
+  "nav.compare": {
+    "message": "比较免费版与 Premium"
+  },
+  "facts.limits": {
+    "message": "免费版的限制"
+  },
+  "facts.limits.row": {
+    "message": "设置项"
+  },
+  "facts.limits.free": {
+    "message": "免费版"
+  },
+  "facts.premium": {
+    "message": "Premium 专属"
+  },
+  "facts.not": {
+    "message": "RaidProtect 不做什么"
+  },
+  "facts.not.music": {
+    "message": "它不是全能型机器人：没有音乐、游戏或等级功能。"
+  },
+  "facts.not.messages": {
+    "message": "它的备份包含频道、身份组和权限，从不包含消息。"
+  },
+  "facts.not.ip": {
+    "message": "它的验证码不会收集成员的 IP 地址。"
+  },
+  "facts.not.hierarchy": {
+    "message": "它无法处罚身份组高于自己的成员：这是 Discord 的规则。"
+  },
+  "facts.not.official": {
+    "message": "它并非由 Discord 发行。"
+  },
+  "facts.sources": {
+    "message": "在哪里核实"
+  },
+  "facts.sources.docs": {
+    "message": "文档"
+  },
+  "nav.commands": {
+    "message": "全部命令"
+  },
+  "faqPage.title": {
+    "message": "常见问题"
+  },
+  "facts.sources.changelog": {
+    "message": "各版本的更新内容"
+  },
+  "faqPage.start": {
+    "message": "开始使用 RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect 有什么用？"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect 是一款 Discord 保护机器人。它帮您的服务器抵御突袭、刷屏和诈骗，并协助您的团队进行管理。"
+  },
+  "nav.features": {
+    "message": "全部功能"
+  },
+  "faqPage.add.q": {
+    "message": "如何把 RaidProtect 添加到我的服务器？"
+  },
+  "faqPage.add.a": {
+    "message": "点击本网站顶部的“添加机器人”，选择您的服务器并授予管理员权限。然后输入 /setup：设置向导会启用推荐的防护。有仿冒机器人使用相同的名称，请只通过本网站邀请。"
+  },
+  "faqPage.add.more": {
+    "message": "安装指南"
+  },
+  "faqPage.admin.q": {
+    "message": "为什么机器人要求管理员权限？"
+  },
+  "faqPage.admin.a": {
+    "message": "有了这项权限，它无需额外设置就能管理您的所有频道。另外，请把它的身份组放到与管理员身份组同一级：Discord 不允许它处罚身份组高于自己的成员。"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect 支持我的语言吗？"
+  },
+  "faqPage.language.a": {
+    "message": "机器人支持 30 种语言。服务器语言在 /settings 中选择，每位成员也可以用 /me 选择自己的语言。"
+  },
+  "faqPage.language.more": {
+    "message": "支持的语言"
+  },
+  "faqPage.protection": {
+    "message": "保护您的服务器"
+  },
+  "faqPage.raid.q": {
+    "message": "我的服务器正在被突袭，该怎么办？"
+  },
+  "faqPage.raid.a": {
+    "message": "输入 /raidmode 阻止新成员加入。如果已经进来的突袭者在刷屏，用 /lock 锁定被攻击的频道。局面平息后，封禁剩下的账号，并用 /backup 修复受损的频道。"
+  },
+  "faqPage.raid.more": {
+    "message": "反突袭详解"
+  },
+  "faqPage.captcha.q": {
+    "message": "验证码是强制的吗？"
+  },
+  "faqPage.captcha.a": {
+    "message": "不是。由您决定是对每位新成员启用，还是只在突袭期间启用。"
+  },
+  "faqPage.captcha.more": {
+    "message": "验证码详解"
+  },
+  "faqPage.scam.q": {
+    "message": "机器人会删除诈骗图片吗？"
+  },
+  "faqPage.scam.a": {
+    "message": "会。机器人一加入，ScamLens 就已启用：它会删除已知的诈骗图片，并处罚发布图片的账号。"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens 详解"
+  },
+  "faqPage.restore.q": {
+    "message": "删除的频道能找回吗？"
+  },
+  "faqPage.restore.a": {
+    "message": "可以，只要有备份，用 /backup 即可：频道会连同权限一起重新创建。但其中的消息无法找回。"
+  },
+  "faqPage.restore.more": {
+    "message": "备份详解"
+  },
+  "faqPage.commands": {
+    "message": "命令与常见问题"
+  },
+  "faqPage.list.q": {
+    "message": "在哪里能找到命令列表？"
+  },
+  "faqPage.list.a": {
+    "message": "命令页面按模块列出所有命令，并注明选项和所需权限。在 Discord 上，在频道中输入 / 即可。"
+  },
+  "faqPage.error.q": {
+    "message": "机器人报错或不执行处罚，该怎么办？"
+  },
+  "faqPage.error.a": {
+    "message": "请确认它拥有管理员权限，且它的身份组在身份组列表中足够靠前。另外，反垃圾信息默认忽略工作人员：您用自己的账号测试时，往往就是这个原因。"
+  },
+  "faqPage.error.more": {
+    "message": "全部常见问题"
+  },
+  "faqPage.support.q": {
+    "message": "如何联系支持团队？"
+  },
+  "faqPage.support.a": {
+    "message": "加入我们的 Discord 服务器：我们的团队会直接回复您。"
+  },
+  "faqPage.support.more": {
+    "message": "加入支持服务器"
+  },
+  "faqPage.premium": {
+    "message": "免费版与 Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect 是免费的吗？"
+  },
+  "faqPage.free.a": {
+    "message": "是的。反突袭、反垃圾信息、验证码、ScamLens 和管理功能都免费。Premium 提高部分上限，并增加自定义功能。"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ：RaidProtect 常见问题"
+  },
+  "faqPage.description": {
+    "message": "安装、权限、突袭、验证码、命令、Premium：关于 Discord 保护机器人 RaidProtect 最常见问题的解答。"
+  },
+  "faqPage.intro": {
+    "message": "大家最常问我们的 RaidProtect 问题，答案都在这里。"
+  },
+  "commands.search": {
+    "message": "搜索命令"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect 的全部 {count} 个命令。点击命令即可查看它的选项和所需权限。"
+  },
+  "commands.filters": {
+    "message": "按模块筛选"
+  },
+  "commands.all": {
+    "message": "全部"
+  },
+  "commands.none": {
+    "message": "没有匹配的命令。"
+  },
+  "commands.reset": {
+    "message": "显示全部命令"
+  },
+  "features.raids": {
+    "message": "应对突袭"
+  },
+  "features.raids.text": {
+    "message": "拦住成批涌入的账号，决定谁可以加入。"
+  },
+  "features.spam": {
+    "message": "应对刷屏与诈骗"
+  },
+  "features.spam.text": {
+    "message": "删除垃圾消息，并处罚发送者。"
+  },
+  "features.moderation": {
+    "message": "管理"
+  },
+  "features.moderation.text": {
+    "message": "处罚成员、查看处罚记录、处理成员的举报。"
+  },
+  "features.security": {
+    "message": "服务器安全"
+  },
+  "features.security.text": {
+    "message": "找出漏洞，保护团队的身份组，出问题后还能回退。"
+  },
+  "features.community": {
+    "message": "欢迎与社区"
+  },
+  "features.community.text": {
+    "message": "欢迎新成员，打理服务器的日常事务。"
+  },
+  "features.intro": {
+    "message": "RaidProtect 能为您的 Discord 服务器做的一切，按需求分类。每项功能都有专属页面，介绍设置和常见问题。"
+  },
+  "features.more": {
+    "message": "进一步了解"
+  },
+  "features.more.commands": {
+    "message": "按名称或模块查找命令，查看选项和所需权限。"
+  },
+  "features.more.compare": {
+    "message": "免费版已经包含什么，Premium 提高哪些上限。"
+  },
+  "nav.docs": {
+    "message": "查看完整文档"
+  },
+  "commands.type.user": {
+    "message": "用户"
+  },
+  "commands.type.channel": {
+    "message": "频道"
+  },
+  "commands.type.role": {
+    "message": "身份组"
+  },
+  "commands.type.duration": {
+    "message": "时长"
+  },
+  "commands.type.number": {
+    "message": "数字"
+  },
+  "commands.type.boolean": {
+    "message": "是或否"
+  },
+  "commands.type.choice": {
+    "message": "选项列表"
+  },
+  "commands.type.text": {
+    "message": "文本"
+  },
+  "commands.required": {
+    "message": "必填"
+  },
+  "commands.optional": {
+    "message": "可选"
+  },
+  "commands.noOption": {
+    "message": "此命令没有选项：直接输入即可。"
+  },
+  "commands.doc": {
+    "message": "阅读 {name} 的文档"
+  },
+  "commands.options": {
+    "message": "选项"
+  },
+  "commands.permission": {
+    "message": "所需权限"
+  },
+  "premium.action.basic": {
+    "message": "添加"
+  },
+  "premium.action.founder": {
+    "message": "订阅"
+  },
+  "premium.offer.founder.lead": {
+    "message": "包含 Basic 的全部功能，另有："
+  },
+  "premium.offer.founder.limits": {
+    "message": "每个模块的上限更高"
+  },
+  "premium.offer.business.lead": {
+    "message": "包含 Founder 的全部功能，另有："
+  },
+  "premium.compare.essentials": {
+    "message": "反突袭、反垃圾信息、验证码和管理"
+  },
+  "premium.compare.against": {
+    "message": "Basic 对比"
+  },
+  "premium.compare.detail": {
+    "message": "各模块详细对比"
+  },
+  "premium.compare.closeAll": {
+    "message": "全部收起"
+  },
+  "premium.compare.openAll": {
+    "message": "全部展开"
   }
 }

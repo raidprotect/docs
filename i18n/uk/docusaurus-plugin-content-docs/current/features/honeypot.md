@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: канал-пастка проти спамерів"
+heading: "HoneyPot: канал-пастка для спамерів"
 sidebar_label: HoneyPot
 description: "Створіть на сервері Discord канал-пастку: зламані акаунти й спам-боти, що пишуть у ньому, отримують санкцію, а їхні повідомлення видаляються."
 keywords: ["канал-пастка", "пастка для ботів", "приманка", "горщик меду"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Навіщо він потрібен:** ловити зламані акаунти й ботів, що розсилають посилання чи текст.
+- <BotIcon name="HoneyPotWhite" />**Навіщо він потрібен:** ловити [зламані акаунти](/learn/hacked-account) й ботів, що розсилають посилання чи текст.
 - <BotIcon name="Sanctions" />**За замовчуванням:** після ввімкнення одразу застосовує софтбан.
 - <BotIcon name="Settings" />**Де налаштувати:** <SettingsPath to={['Захист', 'HoneyPot']} />
 

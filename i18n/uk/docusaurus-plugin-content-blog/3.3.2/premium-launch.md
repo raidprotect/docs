@@ -1,5 +1,6 @@
 ---
 title: 'Запуск Преміуму в RaidProtect'
+description: "RaidProtect лишається безкоштовним. Premium дає вищі ліміти та ранній доступ до новинок і допомагає розвивати проєкт."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

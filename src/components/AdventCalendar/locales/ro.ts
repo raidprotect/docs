@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Toate logurile serverului tău",
       items: [
         'Noile [loguri ale serverului](/docs/features/logs) ajung pe toate serverele: cinci familii, fiecare în canalul ei.',
         'Fiecare log spune [cine a acționat](/docs/features/logs#families) și arată starea dinainte și de după a unei modificări.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Analiza linkurilor](/docs/features/automod#links-scan) urmărește fiecare link până la destinație și îl compară cu liste de site-uri rău intenționate.",
         "Linkuri periculoase, suspecte, pentru adulți sau șocante: [șterge, alertează-ți echipa sau sancționează](/docs/features/automod#links-action).",
         "Ai o îndoială? Lipește un link în [Testează un link](/docs/features/automod#links-test) ca să afli ce ar face RaidProtect cu el.",
+        "[Imaginile de înșelătorie](/docs/features/scam-images) sunt verificate și în WebP, chiar și animate.",
         "Un panou [`/display`](/docs/features/display#plain) poate fi afișat fără container, ca să se integreze în canalul tău.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sancțiuni care urcă o treaptă",
+      title: "Escaladarea sancțiunilor",
       items: [
         "[Escaladarea sancțiunilor](/docs/features/sanctions#escalation) o aplică pe următoarea în locul tău. Exemplu: 3 avertismente, timeout de o oră, apoi 5 avertismente, timeout de o zi.",
         "Configurează [fiecare treaptă](/docs/features/sanctions#escalation-steps): sancțiunea de numărat, numărul de atins și ce se întâmplă apoi. 3 trepte sau 10 cu Premium.",

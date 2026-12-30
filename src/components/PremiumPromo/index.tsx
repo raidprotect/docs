@@ -14,6 +14,28 @@ export function PremiumTag({children}: {children?: ReactNode}): ReactNode {
   );
 }
 
+function FounderPrice(): ReactNode {
+  return (
+    <span className={styles.price}>
+      <s>{translate({id: 'premium.tier.founder.priceStrike', message: '5,99 $'})}</s>
+      <strong>{translate({id: 'premium.tier.founder.price', message: '2,99 $'})}</strong>
+      {translate({id: 'premium.tier.founder.priceUnit', message: '/ mois HT'})}
+    </span>
+  );
+}
+
+/** Carte Premium entièrement cliquable, sans bouton. */
+export function PremiumLinkCard({title, className, onClick, children}: {title: string; className?: string; onClick?: () => void; children: ReactNode}): ReactNode {
+  return (
+    <Link to="/premium" className={[styles.card, styles.linkCard, className].filter(Boolean).join(' ')} data-tier-hover onClick={onClick}>
+      <TierBadge tier="founder" className={styles.watermark} />
+      <strong className={styles.title}>{title}</strong>
+      <span>{children}</span>
+      <FounderPrice />
+    </Link>
+  );
+}
+
 /** Encart Premium pleine largeur. Le contenu (une liste d'avantages) s'écrit en Markdown entre les balises. `only` : réservé au Premium. `compact` : version discrète, pour une section au milieu d'une page. */
 export function PremiumCard({title, only, compact, children}: {title?: string; only?: boolean; compact?: boolean; children?: ReactNode}): ReactNode {
   const defaultTitle = only
@@ -30,13 +52,9 @@ export function PremiumCard({title, only, compact, children}: {title?: string; o
       {children && <div className={styles.body}>{children}</div>}
       <div className={styles.foot}>
         <Link to="/premium" className={styles.cta}>
-          {translate({id: 'premiumPromo.cta', message: 'Découvrir le Premium'})}
+          {translate({id: 'premiumPromo.cta', message: 'Découvrir les avantages'})}
         </Link>
-        <span className={styles.price}>
-          <s>{translate({id: 'premium.tier.founder.priceStrike', message: '5,99 $'})}</s>
-          <strong>{translate({id: 'premium.tier.founder.price', message: '2,99 $'})}</strong>
-          {translate({id: 'premium.tier.founder.priceUnit', message: '/ mois HT'})}
-        </span>
+        <FounderPrice />
       </div>
     </aside>
   );

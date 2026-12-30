@@ -1,5 +1,6 @@
 ---
 title: "Discord चैनल लॉक करें: /lock और /unlock"
+heading: "चैनल या कैटेगरी लॉक करें"
 sidebar_label: चैनल लॉक
 description: "/lock से Discord चैनल या पूरी कैटेगरी लॉक करें: आपकी चुनी अवधि तक या /unlock तक कोई वहाँ नहीं लिख पाता।"
 keywords: ["लिखना बंद करना", "चैनल लॉक", "चैनल बंद करना", "lock", "unlock", "chat लॉक"]

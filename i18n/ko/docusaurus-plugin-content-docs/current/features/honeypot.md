@@ -1,5 +1,6 @@
 ---
 title: "Discord 허니팟: 스패머를 잡는 함정 채널"
+heading: "허니팟: 스패머를 잡는 함정 채널"
 sidebar_label: 허니팟
 description: "서버에 함정 채널을 만드세요. 탈취된 계정과 스팸 봇이 글을 쓰면 바로 제재하고 메시지도 삭제해요."
 keywords: ["함정 채널", "봇 낚기", "미끼", "허니팟"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**용도:** 링크나 텍스트를 뿌리는 탈취된 계정과 봇을 잡아요.
+- <BotIcon name="HoneyPotWhite" />**용도:** 링크나 텍스트를 뿌리는 [탈취된 계정](/learn/hacked-account)과 봇을 잡아요.
 - <BotIcon name="Sanctions" />**기본값:** 켜면 즉시 소프트밴을 적용해요.
 - <BotIcon name="Settings" />**설정 위치:** <SettingsPath to={['보호', '허니팟']} />
 

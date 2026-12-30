@@ -1,5 +1,6 @@
 ---
 title: "Discord-Spammer-Konten beim Beitritt blockieren"
+heading: "Von Discord markierte Konten blockieren"
 sidebar_label: Von Discord markierte Konten
 description: "Setzen Sie Konten, die Discord als Spammer markiert, in Quarantäne, kicken oder bannen Sie sie, sobald sie Ihrem Discord-Server beitreten."
 keywords: ["verdächtiges Konto", "Spammer", "Spammer-Markierung", "gemeldeter Account", "Spam-Konto"]

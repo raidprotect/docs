@@ -1,5 +1,6 @@
 ---
 title: 'A Premium indulása a RaidProtecten'
+description: "A RaidProtect ingyenes marad. A Premium magasabb korlátokat és korai hozzáférést ad az újdonságokhoz, és a projekt jövőjét támogatja."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

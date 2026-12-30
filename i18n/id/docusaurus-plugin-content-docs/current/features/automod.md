@@ -1,5 +1,6 @@
 ---
 title: "Bot AutoMod Discord: blokir tautan, kata, dan gambar"
+heading: "AutoMod: saring tautan, kata, dan gambar"
 sidebar_label: Automod
 description: "Blokir tautan, kata terlarang, undangan, dan gambar penipuan di server Discord kamu lewat AutoMod yang diatur dari RaidProtect."
 keywords: ["kata kasar", "toxic", "kata terlarang", "filter", "blokir kata", "blokir link", "promosi", "link invite Discord", "anti link"]
@@ -7,7 +8,7 @@ keywords: ["kata kasar", "toxic", "kata terlarang", "filter", "blokir kata", "bl
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Tautan penipuan, hinaan, atau undangan ke server lain bisa diposting kapan saja, bahkan saat tidak ada moderator yang berjaga. **Automod** RaidProtect menghapus konten seperti itu secara otomatis, lewat filternya sendiri dan filter **AutoMod Discord**, semuanya di satu layar. Setiap filter punya sanksi sendiri untuk pengirim pesan.
+[Tautan penipuan](/learn/discord-scams), hinaan, atau undangan ke server lain bisa diposting kapan saja, bahkan saat tidak ada moderator yang berjaga. **Automod** RaidProtect menghapus konten seperti itu secara otomatis, lewat filternya sendiri dan filter **AutoMod Discord**, semuanya di satu layar. Setiap filter punya sanksi sendiri untuk pengirim pesan.
 
 <InBrief>
 

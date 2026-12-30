@@ -1,5 +1,6 @@
 ---
 title: "Discord Server Sicherheitsaudit: Server prüfen mit /audit"
+heading: "Sicherheitsaudit: Schwachstellen Ihres Servers finden"
 sidebar_label: Sicherheitsaudit
 description: "Prüfen Sie die Sicherheit Ihres Discord-Servers mit /audit: Score bis 100, Liste der Lücken und ein Button, der die meisten davon behebt."
 keywords: ["Server sicher", "Sicherheit prüfen", "gefährliche Berechtigungen", "Sicherheitslücken", "Sicherheitscheck", "Diagnose"]
@@ -46,7 +47,7 @@ Der Bericht ist in drei Kategorien unterteilt, jede mit ihrem eigenen Score: **S
 |---|---|---|
 | **Serverkonfiguration** | Verifizierungsstufe, Filter für anstößige Inhalte, Zwei-Faktor-Authentifizierung (2FA) für die Moderation, Standard-Benachrichtigungen, Raid-Warnungen | DM Lock (öffentlicher Server), Anzahl der Bots |
 | **Rollen** | Berechtigungen von `@everyone`, automatisch vergebene Rollen, durch Einladungen gewährte Rollen, Administrator-Rollen | Administrator-Bots |
-| **Kanäle** | Kanalberechtigungen für `@everyone`, redundante Kanalberechtigungen | Ausdrucksfreigaben der Team-Rollen, alte Webhooks |
+| **Kanäle** | Kanalberechtigungen für `@everyone`, redundante Kanalberechtigungen | Ausdrucksfreigaben der Team-Rollen, alte [Webhooks](/learn/discord-webhook) |
 
 Einige Präzisierungen zu diesen Prüfungen:
 
@@ -107,7 +108,7 @@ Starten Sie den Befehl `/audit` von RaidProtect. Er prüft die Serverkonfigurati
 
 ### Wie sichere ich meinen Discord-Server ab?
 
-Beginnen Sie mit den Punkten, die das Audit prüft: eine Verifizierungsstufe „**Mittel**“ oder höher, der Filter für anstößige Inhalte für alle Mitglieder, die für die Moderation verlangte Zwei-Faktor-Authentifizierung und keine sensible Berechtigung für `@everyone`. Schützen Sie danach Ihre Administrator-Rollen mit dem [Authentication Manager](./authentication-manager.mdx).
+Beginnen Sie mit [den wichtigsten Einstellungen](/learn/secure-discord-server), die das Audit zum Teil prüft: eine Verifizierungsstufe „**Mittel**“ oder höher, der Filter für anstößige Inhalte für alle Mitglieder, die für die Moderation verlangte Zwei-Faktor-Authentifizierung und keine sensible Berechtigung für `@everyone`. Schützen Sie danach Ihre Administrator-Rollen mit dem [Authentication Manager](./authentication-manager.mdx).
 
 ### Welche Berechtigungen sollte ich `@everyone` auf Discord entziehen?
 

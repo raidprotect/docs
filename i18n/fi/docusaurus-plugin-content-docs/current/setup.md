@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtectin asentaminen Discord-palvelimelle","description":"Asenna ja määritä RaidProtect-suojabotti komennoilla /setup ja /settings.","step":[{"@type":"HowToStep","position":1,"name":"Suorita /setup","text":"Kirjoita /setup kanavalle, jolla botti on käytössä, ja avaa asennusohjattu toiminto."},{"@type":"HowToStep","position":2,"name":"Valitse suojaukset","text":"Käy läpi osiot Yleiset, Saapujat, Suojaus ja Moderointi. Palvelimellesi suositellut suojaukset on jo valittu: muokkaa niitä tarpeen mukaan."},{"@type":"HowToStep","position":3,"name":"Vahvista yhteenveto","text":"Botti näyttää yhteenvedon siitä, mitä se luo, muuttaa ja määrittää. Napsauta ”Asenna”, niin muutokset otetaan käyttöön."},{"@type":"HowToStep","position":4,"name":"Hienosäädä /settings-komennolla","text":"Voit käyttää /settings-komentoa milloin tahansa: hallintapaneelissa asetukset on jaettu viiteen välilehteen, joita ovat Yleiset, Saapuvat, Suojaus, Moderointi ja Työkalut."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Lisäsitkö juuri RaidProtectin Discord-palvelimellesi? Kaksi komentoa riittää sen määrittämiseen: [`/setup`](#install) asentaa suositellut suojaukset kerralla, ja [`/settings`](#settings) antaa sinun säätää kaiken sen jälkeen, milloin haluat. Eikö botti ole vielä palvelimellasi? [Kutsu se](https://raidprotect.bot/invite) ensin.
+Lisäsitkö juuri RaidProtectin Discord-palvelimellesi? Kaksi komentoa riittää sen määrittämiseen: [`/setup`](#install) asentaa suositellut suojaukset kerralla, ja [`/settings`](#settings) antaa sinun säätää kaiken sen jälkeen, milloin haluat.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Mistä aloittaa {#etapes}
 
@@ -68,7 +70,7 @@ Ohjattu toiminto valitsee jo palvelimellesi suositellut suojaukset sen koon muka
 Valittujen suojausten lisäksi asennus:
 
 - **luo kanavan `#raidprotect-logs`**, jos sitä ei ole, ja se näkyy ylläpitäjille ja botin lisänneelle henkilölle;
-- **poistaa `@everyone`-roolilta vaaralliset oikeudet**: Ylläpitäjä, Anna jäsenille porttikielto, Poista jäseniä palvelimelta, Hallinnoi palvelinta, kanavia, rooleja, viestejä, webhookeja ja ketjuja, Mainitse `@everyone` sekä Aseta jäsenille aikakatkaisu.
+- **poistaa `@everyone`-roolilta [vaaralliset oikeudet](/learn/discord-permissions)**: Ylläpitäjä, Anna jäsenille porttikielto, Poista jäseniä palvelimelta, Hallinnoi palvelinta, kanavia, rooleja, viestejä, webhookeja ja ketjuja, Mainitse `@everyone` sekä Aseta jäsenille aikakatkaisu.
 
 Lopuksi [tietoturvatarkastuksen](./features/audit.md) esikatselu näyttää, mitä voisi vielä parantaa. Pikakuvakkeilla voit testata captchan, mukauttaa tervetuloviestin tai avata kaikki asetukset.
 
@@ -166,7 +168,7 @@ Hyväksytyt kuvat ovat PNG-, JPEG-, GIF- tai WebP-muodossa, enintään 10 Mt. Jo
 | [Raidit](/learn/discord-raid): tilien aallot, jotka saapuvat kerralla | [Auto RaidMode](./features/raid-mode.md) estää tai suodattaa saapuvat hyökkäyksen ajaksi. [DISCONin](./features/discon.md) avulla kiristät koko palvelimen yhdellä napsautuksella. |
 | [Spämmi](/learn/spam-discord), mainokset, huijauslinkit | [Anti-spam](./features/anti-spam.mdx) rankaisee automaattisesti. [HoneyPot](./features/honeypot.md) kaappaa spämmitilit ansaan. |
 | [Botit](/learn/self-bot), jotka liittyvät joukolla | [Captcha](./features/captcha.md) saa jokaisen saapujan todistamaan olevansa ihminen. [Tilin vähimmäisikä](./features/onboarding.md#minage) torjuu edellisenä päivänä luodut tilit. |
-| Kuvahuijaukset (väärät arvonnat, tietojenkalastelu) | [Kuvasuodatin](./features/scam-images.md) tunnistaa ja poistaa ne. |
+| Kuvahuijaukset ([väärät arvonnat, tietojenkalastelu](/learn/discord-scams)) | [Kuvasuodatin](./features/scam-images.md) tunnistaa ja poistaa ne. |
 | [Nuken](/learn/discord-nuke) riski tai kaapatut tiimitilit | Noudata [vähimpien oikeuksien periaatetta](/learn/least-privilege) ja käytä [Authentication Manageria](./features/authentication-manager.mdx). |
 | Yhteisö, joka voi auttaa moderoinnissa | Ota [ilmoitukset](./features/reports.md) käyttöön. |
 

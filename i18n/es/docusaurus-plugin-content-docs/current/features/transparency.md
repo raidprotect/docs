@@ -1,5 +1,6 @@
 ---
 title: "Transparencia de la moderación en Discord"
+heading: "Transparencia: mostrar tu moderación a tus miembros"
 sidebar_label: Transparencia
 description: "Muestra a tus miembros cómo se modera tu servidor de Discord: resúmenes periódicos, sanciones publicadas en un canal y el comando /transparency."
 keywords: ["sanciones públicas", "anunciar bans", "mostrar sanciones", "registro público", "transparencia"]

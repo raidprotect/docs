@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Visi jūsų serverio žurnalai",
       items: [
         'Visuose serveriuose atkeliauja nauji [serverio žurnalai](/docs/features/logs): penkios šeimos, kiekviena savo kanale.',
         'Kiekvienas žurnalas nurodo, [kas veikė](/docs/features/logs#families), ir parodo pakeitimo būseną prieš ir po.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Nuorodų analizė](/docs/features/automod#links-scan) seka kiekvieną nuorodą iki galutinio adreso ir palygina ją su kenkėjiškų svetainių sąrašais.",
         "Pavojingos, įtartinos, suaugusiųjų ar šokiruojančios nuorodos: [ištrinkite, perspėkite savo komandą arba nubauskite](/docs/features/automod#links-action).",
         "Abejojate? Įklijuokite nuorodą į [Išbandyti nuorodą](/docs/features/automod#links-test) ir sužinokite, ką RaidProtect su ja darytų.",
+        "[Sukčiavimo vaizdai](/docs/features/scam-images) tikrinami ir WebP formatu, net animuoti.",
         "[`/display`](/docs/features/display#plain) skydelis gali būti rodomas be konteinerio, kad įsilietų į jūsų kanalą.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sankcijos pakopa aukščiau",
+      title: "Sankcijų eskalacija",
       items: [
         "[Sankcijų eskalacija](/docs/features/sanctions#escalation) už jus pritaiko kitą. Pavyzdys: 3 įspėjimai reiškia valandos timeout, o 5 įspėjimai paros timeout.",
         "Nustatykite [kiekvieną pakopą](/docs/features/sanctions#escalation-steps): skaičiuojamą sankciją, kiekį, kurį reikia pasiekti, ir kas vyksta toliau. 3 pakopos, o su Premium 10.",

@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "Το RaidProtect είναι ένα γαλλικό bot για το Discord που έχει ως αποστολή να προστατεύει απλά τον διακομιστή σας από κακόβουλους χρήστες.",
+    "message": "Προστατέψτε τον διακομιστή σας στο Discord από raids, spam και απάτες: captcha, anti-raid, anti-spam και εποπτεία, δωρεάν και σε 30 γλώσσες.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -289,7 +289,7 @@
     "message": "Δεν περιλαμβάνεται"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Στα μέτρα σας"
   },
   "premium.compare.cat.essential": {
     "message": "Προστασία και συντονισμός"
@@ -310,7 +310,7 @@
     "message": "Πλήρης συντονισμός (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Λειτουργία αποβολής + ιδιωτικό μήνυμα (Join lock και RaidMode)"
+    "message": "Αποβολή νεοαφιχθέντων με ιδιωτικό μήνυμα (raid ή κλειστές αφίξεις)"
   },
   "premium.compare.cat.reports": {
     "message": "Αναφορές"
@@ -319,7 +319,7 @@
     "message": "Ρόλος εμπιστοσύνης (προληπτικό χρονικό όριο)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Προστατευμένοι ρόλοι"
@@ -331,7 +331,7 @@
     "message": "Διάρκεια συνεδρίας"
   },
   "premium.compare.cat.display": {
-    "message": "Δημόσιο display"
+    "message": "Πίνακες"
   },
   "premium.compare.row.panels": {
     "message": "Πίνακες πληροφοριών"
@@ -445,7 +445,7 @@
     "message": "Το Founder ανοίγει την προσαρμογή του bot και τα εκτεταμένα όρια σε όλες τις ενότητες. Το Business προσθέτει μια αποκλειστική και απομονωμένη υποδομή, καθώς και ανθρώπινη υποστήριξη (έλεγχος, ενσωμάτωση στα μέτρα σας, παρακολούθηση από ειδικό), κατόπιν αιτήματος."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: πλεονεκτήματα και τιμές"
   },
   "premium.layout.description": {
     "message": "Ανακαλύψτε το RaidProtect Premium: προσαρμογή του bot, εκτεταμένο Authentification Manager, προηγμένες κυρώσεις HoneyPot, πρόσβαση στις λειτουργίες της δημόσιας beta."
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Ανακαλύψτε το premium",
+    "message": "Ανακαλύψτε τα πλεονεκτήματα",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Προσθήκη στο Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect για δημιουργούς και streamers",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Ένα live, ένα viral short, ένα shoutout: ο διακομιστής σας μπορεί να διπλασιαστεί μέσα σε μία νύχτα, μαζί με raids και bots. Το RaidProtect απορροφά τις αιχμές και φιλτράρει τους ανεπιθύμητους.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Ανακαλύψτε την προστασία",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Δημιουργοί που προστατεύουν την κοινότητά τους με το RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Η άλλη όψη της viral δημοφιλίας",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Όσο μεγαλώνει το κοινό σας, τόσο ο διακομιστής σας προσελκύει ό,τι δεν θέλετε να δείτε εκεί.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raids μετά από ένα live ή ένα shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Μια αιχμή προβολής προσελκύει και τους trolls: κύματα λογαριασμών καταφθάνουν για να στέλνουν spam και να διαταράξουν το chat σας.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bots και λογαριασμοί μιας χρήσης",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bots, ανακυκλωμένοι λογαριασμοί και farms ακολούθων μολύνουν τον διακομιστή σας μόλις αρχίσει να μεγαλώνει.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam και άναρχη αυτοπροβολή",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Σύνδεσμοι αυτοπροβολής, scams «free nitro» και flood από emoji πνίγουν τις πραγματικές συζητήσεις της κοινότητάς σας.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Σχεδιασμένο να αντέχει τις αιχμές",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Οι προστασίες του RaidProtect, ρυθμισμένες για κοινότητες που μεγαλώνουν γρήγορα.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid σχεδιασμένο για τις αιχμές",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Μετά από ένα live ή ένα shoutout, το RaidProtect κλείνει τις εισόδους και κλειδώνει τα κανάλια μέχρι να περάσει η αιχμή και μετά ανοίγει ξανά μόνο του.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Ανακαλύψτε το RaidMode",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Κλείδωμα ιδιωτικών μηνυμάτων",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Εμποδίστε τους απατεώνες να παρενοχλούν τα μέλη σας στα ιδιωτικά μηνύματα, παριστάνοντας εσάς.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Προστατέψτε τα ιδιωτικά μηνύματα",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Αυτόματο anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Τιμωρεί το flood, την αυτοπροβολή και τους συνδέσμους «free nitro» χωρίς να κουνήσετε το δάχτυλό σας.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Ρυθμίστε το anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Διαφάνεια του συντονισμού",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Ένα δημόσιο modlog και τακτικές συνόψεις δείχνουν στο κοινό σας μια υγιή και καλά οργανωμένη κοινότητα.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Ανακαλύψτε τη διαφάνεια",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "διακομιστές Discord υπό προστασία",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "απάτες σε εικόνες μπλοκαρισμένες",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam μπλοκαρισμένα",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "μέλη υπό προστασία",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Το premium για να συνοδεύσει την ανάπτυξή σας",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Η δωρεάν έκδοση προστατεύει ήδη την κοινότητά σας. Το premium την εξοπλίζει για να μεγαλώσει ήρεμα.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Πολλές σύνοψεις διαφάνειας παράλληλα (μία δημόσια, μία για την ομάδα)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Ρόλος εμπιστοσύνης για να αφήνετε τους τακτικούς σας να χειρίζονται τις αναφορές",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Ανακαλύψτε το premium",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Έτοιμοι να προστατέψετε την {highlight} σας;",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "κοινότητα",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Προσθέστε το RaidProtect σε λίγα δευτερόλεπτα και συγκεντρωθείτε στο περιεχόμενό σας, όχι στον συντονισμό.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Προσθήκη στο Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect για διακομιστές παιχνιδιών και gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ή ένα Discord παιχνιδιού που σημειώνει επιτυχία: το RaidProtect μπλοκάρει τα raids, φιλτράρει τα bots και σταματά αυτόματα το spam με cheats.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Ανακαλύψτε την προστασία",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Προστατεύουν την κοινότητά τους στο gaming με το RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Τι απειλεί τον διακομιστή σας",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Ένας δημοφιλής διακομιστής παιχνιδιού είναι μόνιμος στόχος για raids και απατεώνες.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raids και εισβολές από trolls",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Μόλις ένας διακομιστής παιχνιδιού μεγαλώσει, προσελκύει κύματα λογαριασμών μιας χρήσης που έρχονται να στείλουν spam και να κάνουν troll μαζικά.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bots και farms λογαριασμών",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Πωλητές cheats, υπηρεσίες boosting και ψεύτικοι λογαριασμοί εγγράφονται μαζικά για να μολύνουν την κοινότητά σας.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Απάτες «free robux» και cheats",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam με συνδέσμους απάτης, πωλήσεις λογαριασμών και ψεύτικες προσφορές πνίγουν το chat του διακομιστή σας μέσα σε λίγα δευτερόλεπτα.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Σχεδιασμένο για μεγάλες κοινότητες",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Οι προστασίες του RaidProtect, ρυθμισμένες για διακομιστές παιχνιδιών που δεν κοιμούνται ποτέ.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid και κλείδωμα",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Μόλις καταφθάσει ένα κύμα λογαριασμών, το RaidProtect κλείνει τις εισόδους και κλειδώνει τα κανάλια μέχρι να περάσει το raid, πολύ πέρα από το όριο των 24 ωρών του Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Ανακαλύψτε το RaidMode",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha κατά την είσοδο",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Κάθε παίκτης αποδεικνύει ότι είναι άνθρωπος πριν μπει. Τα farms bots μένουν έξω από την πόρτα.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Ενεργοποιήστε το captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Αυτόματο anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Οι διαφημίσεις cheats, οι πωλήσεις λογαριασμών και οι σύνδεσμοι απάτης τιμωρούνται άμεσα, χωρίς παρέμβαση.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Ρυθμίστε το anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Αναφορές από την κοινότητα",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Οι παίκτες σας αναφέρουν ύποπτο περιεχόμενο και λογαριασμούς με ένα κλικ: σε έναν μεγάλο διακομιστή, η κοινότητα συντονίζει μαζί σας.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Ανακαλύψτε τις αναφορές",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "διακομιστές Discord υπό προστασία",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "απάτες σε εικόνες μπλοκαρισμένες",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam μπλοκαρισμένα",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "μέλη υπό προστασία",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Το premium για διακομιστές παιχνιδιών που δεν κοιμούνται ποτέ",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Η δωρεάν έκδοση αντέχει ήδη το χτύπημα. Το premium προσθέτει τις δυναμικές απαντήσεις για τα μεγάλα κύματα.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Λειτουργία αποβολής του anti-raid για να απομακρύνετε τα μεγάλα κύματα από trolls",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Προηγμένες κυρώσεις του HoneyPot (αποβολή, χρονικό όριο, jail) κατά των bots",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Διακριτικός συντονισμός: οι κυρώσεις δεν εμφανίζουν πια μήνυμα στο chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Ανακαλύψτε το premium",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Έτοιμοι να ασφαλίσετε τον διακομιστή σας {highlight};",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Προσθέστε το RaidProtect σε λίγα δευτερόλεπτα και αφήστε τους παίκτες σας να συγκεντρωθούν στο παιχνίδι.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Προσθήκη στο Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "Μείνετε μια {highlight} μπροστά",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Ένα nuke στο Discord είναι η καταστροφή ενός διακομιστή από μέσα μέσω κατάχρησης δικαιωμάτων: διαγραμμένα κανάλια, μαζικοί αποκλεισμοί. Ορισμός, διαφορά από το raid και πρόληψη.",
+    "message": "Ένα nuke στο Discord καταστρέφει έναν διακομιστή από μέσα: διαγραμμένα κανάλια, μαζικοί αποκλεισμοί. Πώς να το αποφύγετε και να ανακτήσετε τον διακομιστή.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1190,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Ένα raid στο Discord είναι η συντονισμένη άφιξη δεκάδων λογαριασμών για να στείλουν spam και να κατακλύσουν έναν διακομιστή. Ορισμός, διαφορά από το nuke και πώς να το μπλοκάρετε.",
+    "message": "Ένα raid στο Discord είναι η συντονισμένη άφιξη δεκάδων λογαριασμών για spam σε έναν διακομιστή. Διαφορά από το nuke και πώς να το μπλοκάρετε.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -1734,7 +1418,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, προειδοποίηση: τι κάνει πραγματικά κάθε κύρωση στο Discord, ποια να επιλέξετε ανάλογα με την περίσταση και τα πιο συχνά λάθη.",
+    "message": "Ban, softban, kick, timeout, mute, jail, προειδοποίηση: τι κάνει πραγματικά κάθε κύρωση στο Discord, ποια να επιλέξετε και τα πιο συχνά λάθη.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2286,7 +1970,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Το ελάχιστο προνόμιο σημαίνει να δίνετε σε κάθε μέλος και bot μόνο τα απολύτως απαραίτητα δικαιώματα. Γιατί είναι η καλύτερη άμυνά σας κατά των nuke και πώς να το εφαρμόσετε.",
+    "message": "Δώστε σε κάθε μέλος και bot μόνο τα απαραίτητα δικαιώματα. Γιατί είναι η καλύτερη άμυνά σας κατά των nuke και πώς να το εφαρμόσετε.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2122,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Ένα self-bot αυτοματοποιεί έναν λογαριασμό χρήστη του Discord μέσω του API, κάτι που το Discord απαγορεύει. Τι είναι, πώς χρησιμοποιείται σε raids και spam και πώς να προστατευτείτε.",
+    "message": "Ένα self-bot αυτοματοποιεί έναν απλό λογαριασμό Discord, κάτι που το Discord απαγορεύει. Τι είναι, πώς χρησιμεύει σε raids και spam και πώς προστατεύεστε.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2322,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Ένα bot όπως το Jalapeno εμφανίζει «this server is raidable»; Το μήνυμα δείχνει μόνο ότι επιτρέπονται οι εξωτερικές εφαρμογές. Τι σημαίνει πραγματικά και πώς να προστατεύσετε τον διακομιστή σας.",
+    "message": "Ένα bot εμφανίζει «this server is raidable»; Δείχνει μόνο ότι επιτρέπονται οι εξωτερικές εφαρμογές. Τι σημαίνει πραγματικά και τι να ρυθμίσετε.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -2770,7 +2454,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Το spam στο Discord είναι η αποστολή ανεπιθύμητων και επαναλαμβανόμενων μηνυμάτων σε έναν διακομιστή ή ιδιωτικά. Οι μορφές του, γιατί είναι πρόβλημα και πώς να το σταματήσετε.",
+    "message": "Το spam στο Discord είναι ανεπιθύμητα, επαναλαμβανόμενα μηνύματα σε διακομιστή ή ιδιωτικά. Οι μορφές του, γιατί είναι πρόβλημα και πώς να το σταματήσετε.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.term": {
@@ -2950,7 +2634,7 @@
     "description": "Learn article meta title: token grabber"
   },
   "learn.token-grabber.metaDescription": {
-    "message": "Ένα token grabber είναι ένα κακόβουλο πρόγραμμα που κλέβει το token ενός λογαριασμού Discord για να τον παραβιάσει, χωρίς κωδικό πρόσβασης. Πώς λειτουργεί και πώς να προστατευτείτε.",
+    "message": "Ένα token grabber είναι κακόβουλο πρόγραμμα που κλέβει την πρόσβαση σε έναν λογαριασμό Discord, χωρίς κωδικό. Πώς λειτουργεί και πώς προστατεύεστε.",
     "description": "Learn article meta description: token grabber"
   },
   "learn.token-grabber.term": {
@@ -3368,7 +3052,7 @@
     "message": "σήμερα στις {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Ο Chaussette έλαβε softban και τα μηνύματά του διαγράφηκαν."
+    "message": "Ο lucas4821 έλαβε softban και τα μηνύματά του διαγράφηκαν."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Μήνυμα #honeypot"
@@ -8127,7 +7811,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha στο Discord, σε εξωτερική ιστοσελίδα ή σε Activity: οι τρόποι επαλήθευσης των νέων μελών, τι συλλέγει ο καθένας και πώς εντοπίζονται οι διπλοί λογαριασμοί χωρίς διεύθυνση IP.",
+    "message": "Captcha στο Discord, σε ιστοσελίδα ή σε Activity: πώς επαληθεύετε τα νέα μέλη, τι συλλέγει κάθε μέθοδος και πώς εντοπίζονται διπλοί λογαριασμοί χωρίς IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8345,9 +8029,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "Επαλήθευση"
-  },
-  "mockup.captcha.opening": {
-    "message": "Το Activity επαλήθευσης ανοίγει…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "Καλώς ήρθατε στην"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Έκδοση εισιτηρίων",
+    "message": "χθες",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Περισσότερες δυνατότητες με το Premium"
   },
   "premiumPromo.cta": {
-    "message": "Ανακαλύψτε το Premium"
+    "message": "Ανακαλύψτε τα πλεονεκτήματα"
   },
   "premiumPromo.only": {
     "message": "Αποκλειστικά για διακομιστές Premium"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Το τουρνουά ξεκινά στις ~~20:00~~ **__21:00__**, να είστε εκεί!"
+  },
+  "inviteCard.title": {
+    "message": "Το RaidProtect δεν είναι ακόμη στον διακομιστή σας;"
+  },
+  "inviteCard.text": {
+    "message": "Δωρεάν, και ήδη σε περισσότερους από 400.000 διακομιστές."
+  },
+  "notFound.snake.label": {
+    "message": "Μίνι παιχνίδι: το φιδάκι anti-spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spam που καταβροχθίστηκαν: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "Παίξτε ξανά"
+  },
+  "notFound.snake.keys": {
+    "message": "Χρησιμοποιήστε τα βέλη του πληκτρολογίου για να στρίψετε"
+  },
+  "notFound.snake.swipe": {
+    "message": "Σύρετε το δάχτυλο για να στρίψετε"
+  },
+  "notFound.snake.best": {
+    "message": "Ρεκόρ: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Ήχος του παιχνιδιού"
+  },
+  "learn.group.urgent": {
+    "message": "Έχετε πρόβλημα"
+  },
+  "learn.group.urgent.text": {
+    "message": "Παραβιασμένος λογαριασμός, raid, spam: τι να κάνετε αμέσως και πώς να αποφύγετε να ξανασυμβεί."
+  },
+  "learn.group.protect": {
+    "message": "Προστατέψτε τον διακομιστή σας"
+  },
+  "learn.group.protect.text": {
+    "message": "Οι ρυθμίσεις που κάνετε μία φορά, πριν τις χρειαστείτε."
+  },
+  "learn.group.spot": {
+    "message": "Αναγνωρίστε τις παγίδες"
+  },
+  "learn.group.spot.text": {
+    "message": "Απάτες, κλοπές λογαριασμών και διαδεδομένοι μύθοι: πώς μοιάζουν."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Παραβιασμένος λογαριασμός Discord"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Ένας λογαριασμός που δημοσιεύει μόνος του, ένα email που άλλαξε: πώς να ξαναπάρετε τον έλεγχο και τι να κάνετε όταν πρόκειται για μέλος του διακομιστή σας."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook του Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Μια διεύθυνση που επιτρέπει τη δημοσίευση σε ένα κανάλι χωρίς λογαριασμό. Γιατί διαρρέει και πώς να σταματήσετε το spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Ασφάλεια ενός διακομιστή Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Δικαιώματα, bots, επαλήθευση, logs: δέκα ρυθμίσεις να τις τσεκάρετε μία μία, από την πιο σημαντική στην πιο βολική."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Δικαιώματα του Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Διαχειριστής, Διαχείριση ρόλων, Διαχείριση webhooks: τι επιτρέπει πραγματικά το καθένα και σε ποιον να το δώσετε."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Απάτες στο Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Fake Nitro, καζίνο, «δοκίμασε το παιχνίδι μου», fake υποστήριξη: πώς μοιάζουν και οι λεπτομέρειες που τις προδίδουν."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Τρεις τρόποι να επαληθεύσετε ένα μέλος. Μόνο ο ένας δίνει τη διεύθυνση IP του σε έναν ιστότοπο."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Ένας λογαριασμός της ομάδας παραβιάζεται: όλα τα κανάλια εξαφανίζονται σε λιγότερο από ένα λεπτό."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Γίνεται σχεδόν στιγμιαία και το Discord δεν έχει κουμπί ακύρωσης: χωρίς [αντίγραφο ασφαλείας](#recover), τα κανάλια, οι ρόλοι και τα δικαιώματα πρέπει να ξαναφτιαχτούν με το χέρι."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Πώς να ανακτήσετε τον διακομιστή σας μετά από ένα nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Ένας διακομιστής που καταστράφηκε δεν είναι απαραίτητα χαμένος. Το [αντίγραφο ασφαλείας του RaidProtect](/docs/features/backup) μπορεί να γυρίσει πίσω: ξαναδημιουργεί τα κανάλια και τους ρόλους που διαγράφηκαν, με τα δικαιώματά τους, και αφαιρεί ό,τι πρόσθεσε ο επιτιθέμενος."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Τρία κανάλια διαγράφονται, ένα κλικ, και επιστρέφουν με τα δικαιώματά τους."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Δεν είχατε το RaidProtect τη στιγμή της επίθεσης; Προσθέστε το τώρα.** Το Discord κρατά ιστορικό κάθε αλλαγής, με τον συντάκτη της. Το RaidProtect το διαβάζει και βρίσκει τον διακομιστή όπως ήταν πριν από τις 2 τελευταίες ημέρες, ή τις 30 τελευταίες με το [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Σταματήστε πρώτα τον επιτιθέμενο.** Αφαιρέστε τους ρόλους του ή αποκλείστε τον, και αποβάλετε τα bots που πρόσθεσε, αλλιώς μπορεί να ξαναρχίσει όσο γίνεται η επισκευή."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Ανοίξτε το `/backup`**, και μετά το «Αυτόματο αντίγραφο ασφαλείας». Από προεπιλογή, μόνο ο ιδιοκτήτης του διακομιστή μπορεί να κάνει επαναφορά."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Φιλτράρετε ανά μέλος**: ό,τι άλλαξε αυτός ο λογαριασμός είναι ήδη επιλεγμένο και το υπόλοιπο του διακομιστή δεν αγγίζεται."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Ελέγξτε την προεπισκόπηση** και μετά επιβεβαιώστε. Τίποτα δεν αλλάζει πριν από αυτό."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Τι δεν επιστρέφει:** τα μηνύματα των διαγραμμένων καναλιών και τα μέλη που αποκλείστηκαν, για τα οποία πρέπει να άρετε τον αποκλεισμό και να τα προσκαλέσετε ξανά."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Μην περιμένετε πολύ**: όσο παλαιότερη είναι η επίθεση, τόσο λιγότερο μπορεί να γυρίσει πίσω. Και αν σήμερα όλα πάνε καλά, ανοίξτε μία φορά το `/backup`: το αυτόματο αντίγραφο ασφαλείας ξεκινά και θα το βρείτε ακόμη κι αν ο επιτιθέμενος διώξει το RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Ναι, σε μεγάλο βαθμό. Με την εντολή /backup, το RaidProtect ξαναδημιουργεί τα κανάλια, τους ρόλους και τα δικαιώματά τους, ακόμη κι αν το προσθέσετε μετά την επίθεση: γυρίζει πίσω 2 ημέρες, ή 30 με το Premium. Τα διαγραμμένα μηνύματα χάνονται και στα μέλη που αποκλείστηκαν πρέπει να άρετε τον αποκλεισμό."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Δικαιώματα Discord: ποια είναι επικίνδυνα;"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Διαχειριστής, Διαχείριση ρόλων, Διαχείριση webhooks: τι επιτρέπει πραγματικά κάθε δικαίωμα του Discord, ποια ενέχουν κίνδυνο και σε ποιον να τα δώσετε."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Δικαιώματα του Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Τα επικίνδυνα δικαιώματα του Discord"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Ένα δικαίωμα είναι επικίνδυνο όταν ένας μόνο παραβιασμένος λογαριασμός αρκεί για να καταστρέψει τον διακομιστή ή να παγιδέψει όλα τα μέλη του. Τα πιο ευαίσθητα είναι Διαχειριστής, Διαχείριση διακομιστή, Διαχείριση ρόλων, Διαχείριση καναλιών και Διαχείριση webhooks."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Τι μπορεί να κάνει ένας παραβιασμένος λογαριασμός"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Πριν δώσετε ένα δικαίωμα, ρωτήστε τον εαυτό σας: τι θα γίνει αν αυτός ο λογαριασμός [παραβιαστεί](/learn/hacked-account) αύριο;"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Διαλέξτε ένα δικαίωμα για να δείτε τι επιτρέπει σε λάθος άνθρωπο."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Τα δικαιώματα, από το πιο επικίνδυνο στο πιο συνηθισμένο"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Δικαίωμα"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Τι επιτρέπει"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Σε ποιον να το δώσετε"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Διαχειριστής"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Τα πάντα, χωρίς εξαίρεση, ακόμη και στα ιδιωτικά κανάλια"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Στον ιδιοκτήτη και σε ένα ή δύο άτομα"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Διαχείριση διακομιστή"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Αλλαγή των ρυθμίσεων του διακομιστή και προσθήκη bots"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Στους διαχειριστές"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Διαχείριση ρόλων"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Δημιουργία, επεξεργασία και απόδοση των ρόλων που βρίσκονται κάτω από τον δικό του"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Στους διαχειριστές"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Διαχείριση καναλιών"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Δημιουργία, επεξεργασία και διαγραφή καναλιών"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Στους διαχειριστές"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Διαχείριση webhooks"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Δημιουργία [webhooks](/learn/discord-webhook), που δημοσιεύουν απ' έξω"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Στους διαχειριστές"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Αποκλεισμός και αποβολή μελών"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Αφαίρεση μελών από τον διακομιστή"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Στους έμπιστους συντονιστές"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Αναφορά του @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Αποστολή ειδοποίησης σε ολόκληρο τον διακομιστή"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Στην ομάδα που κάνει τις ανακοινώσεις"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Διαχείριση μηνυμάτων"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Διαγραφή των μηνυμάτων των άλλων"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Στους συντονιστές"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Χρονικό όριο μελών"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Αποκλεισμός της δυνατότητας γραφής ενός μέλους, για 28 ημέρες το πολύ"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Σε όλους τους συντονιστές"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Γιατί το Διαχειριστής ξεχωρίζει"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Αυτό το δικαίωμα δίνει όλα τα υπόλοιπα και **αγνοεί τις ρυθμίσεις των καναλιών**. Ένας ρόλος Διαχειριστής βλέπει τα ιδιωτικά σας κανάλια, ακόμη κι αν του αρνηθείτε την πρόσβαση."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Είναι και αυτό που ζητούν πολλά bots, για ευκολία. Τα περισσότερα δεν το χρειάζονται: δοκιμάστε να το αφαιρέσετε και να αφήσετε μόνο όσα ζητά η τεκμηρίωσή τους."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Για την ομάδα σας, ο [Authentication Manager](/docs/features/authentication-manager) του RaidProtect σάς γλιτώνει από το να αφήνετε αυτόν τον ρόλο μόνιμα: ο καθένας ταυτοποιείται όταν τον χρειάζεται και ο ρόλος αφαιρείται μετά τη συνεδρία."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Η ιεραρχία των ρόλων"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Η σειρά των ρόλων, στις ρυθμίσεις του διακομιστή, καθορίζει ποιος μπορεί να ενεργεί σε ποιον. Ένας συντονιστής ή ένα bot μπορεί να τιμωρήσει μόνο τα μέλη των οποίων ο ψηλότερος ρόλος είναι **κάτω από τον δικό του**. Δεν μπορεί επίσης να δώσει έναν ρόλο που βρίσκεται πιο πάνω."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Τοποθετήστε το RaidProtect στην κορυφή της λίστας**, αλλιώς δεν θα μπορεί να τιμωρήσει ορισμένα μέλη."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Τοποθετήστε τους διακοσμητικούς ρόλους στο τέλος**, χωρίς κανένα δικαίωμα."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Όταν δύο ρόλοι αντιφάσκουν σε ένα κανάλι, κερδίζει η άδεια.** Για να αποκλείσετε ένα μέλος, αφαιρέστε του τον ρόλο που του την επιτρέπει."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Κάντε ταξινόμηση στα δικαιώματά σας"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Ξεκινήστε από το @everyone.** Όλα τα μέλη έχουν αυτά τα δικαιώματα: κανένα δεν πρέπει να χρησιμεύει για διαχείριση ή συντονισμό."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Ανοίξτε κάθε ρόλο της ομάδας** και αφαιρέστε ό,τι δεν χρησιμοποιείται κάθε εβδομάδα."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Ελέγξτε τους ρόλους των bots**, ιδίως όσους έχουν Διαχειριστής."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Ελέγξτε το αποτέλεσμα** με τον [έλεγχο ασφαλείας](/docs/features/audit) του RaidProtect: επισημαίνει τα επικίνδυνα δικαιώματα, κανάλι προς κανάλι."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Ποιο είναι το πιο επικίνδυνο δικαίωμα στο Discord;"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Το Διαχειριστής. Δίνει όλα τα άλλα δικαιώματα και αγνοεί τους περιορισμούς των καναλιών. Ένας μόνο παραβιασμένος λογαριασμός Διαχειριστή αρκεί για να καταστρέψει έναν διακομιστή."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Πρέπει να δώσω Διαχειριστής σε ένα bot;"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Σχεδόν ποτέ. Ένα bot που έχει παραβιαστεί θα μπορούσε να διαγράψει τα πάντα. Δώστε του μόνο τα δικαιώματα που χρειάζονται οι λειτουργίες που χρησιμοποιείτε."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Γιατί ένας συντονιστής δεν μπορεί να τιμωρήσει ένα μέλος;"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Επειδή ο ψηλότερος ρόλος του μέλους βρίσκεται στο ίδιο επίπεδο με τον δικό του ή πιο πάνω. Ανεβάστε τον ρόλο του συντονιστή στη λίστα των ρόλων."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Ποια δικαιώματα να αφήσω στο @everyone;"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Ανάγνωση και γραφή στα δημόσια κανάλια, αντιδράσεις, ομιλία σε φωνητικό κανάλι. Τίποτα που να χρησιμεύει για διαχείριση, συντονισμό ή αναφορά σε ολόκληρο τον διακομιστή."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Η αρχή του ελάχιστου προνομίου"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Ασφάλεια ενός διακομιστή Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Κλεμμένο webhook του Discord"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Τι είναι ένα nuke στο Discord;"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Ένα κύμα λογαριασμών φτάνει μέσα σε λίγα δευτερόλεπτα. Η λειτουργία anti-raid κλείνει τις προσκλήσεις και αποβάλλει τους νεοφερμένους."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Διαλέξτε μια κύρωση για να δείτε τι μπορεί ακόμη να κάνει το μέλος."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Απάτες στο Discord: πώς να τις αναγνωρίζετε"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Fake Nitro, καζίνο MrBeast, «δοκίμασε το παιχνίδι μου», fake υποστήριξη, QR code: οι συνηθισμένες απάτες στο Discord, με εικόνες, και πώς να τις εντοπίζετε."
+  },
+  "learn.discord-scams.term": {
+    "message": "Απάτες στο Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Οι πιο συνηθισμένες απάτες στο Discord"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Οι περισσότερες απάτες στο Discord επιδιώκουν να κλέψουν τον λογαριασμό σας και μετά τον χρησιμοποιούν για να παγιδέψουν τους φίλους σας. Συχνά έρχονται από τον παραβιασμένο λογαριασμό κάποιου που γνωρίζετε, με ένα δώρο, μια επείγουσα ανάγκη ή μια χάρη."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Το fake δωρεάν Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Ένα μήνυμα σάς προσφέρει Nitro, με έναν σύνδεσμο που πρέπει να ανοίξετε γρήγορα. Η σελίδα μιμείται αυτή του Discord και σας ζητά να συνδεθείτε: ο κωδικός σας πηγαίνει κατευθείαν στον απατεώνα."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Ένα fake δώρο Nitro. Διαβάστε τη διεύθυνση γράμμα γράμμα: εκεί φαίνεται η απάτη."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Ένα πραγματικό δώρο ανοίγει μέσα στο Discord και δεν σας ζητά ποτέ να συνδεθείτε ξανά."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Το καζίνο και τα κρυπτονομίσματα, σε εικόνες"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Τέσσερα στιγμιότυπα οθόνης, σχεδόν χωρίς κείμενο: μια διασημότητα όπως ο MrBeast φέρεται να χαρίζει χρήματα σε έναν ιστότοπο καζίνο. Για να πάρετε τα «κέρδη» σας, πρέπει πρώτα να πληρώσετε. Τα χρήματα δεν υπάρχουν."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Η πιο διαδεδομένη απάτη αυτή την περίοδο: εικόνες, που δημοσιεύονται σε όλα τα κανάλια από έναν παραβιασμένο λογαριασμό."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Αυτή την απάτη στοχεύει το [ScamLens](/docs/features/scam-images), ενεργό από προεπιλογή στους διακομιστές που χρησιμοποιούν το RaidProtect: [260.000 εικόνες διαγράφηκαν](/blog/scamlens-1-month-recap) μόνο τον πρώτο μήνα."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "«Μπορείς να δοκιμάσεις το παιχνίδι μου;»"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Ένας φίλος, ή ένας συμπαθητικός άγνωστος, σας ζητά τη γνώμη σας για το παιχνίδι που φτιάχνει. Το αρχείο περιέχει ένα [token grabber](/learn/token-grabber), που κλέβει τον λογαριασμό σας χωρίς να χρειάζεται τον κωδικό σας."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Το αρχείο ανοίγει, δεν γίνεται τίποτα, και ο λογαριασμός σας έχει ήδη κλαπεί."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Η fake υποστήριξη του Discord και το QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Σας ανακοινώνουν μια αναφορά, έναν λογαριασμό που σύντομα θα διαγραφεί ή μια υποχρεωτική επαλήθευση. Θα πρέπει να σαρώσετε έναν κωδικό, να δώσετε έναν κωδικό πρόσβασης ή να μιλήσετε σε έναν «πράκτορα»."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Ένα όνομα και ένα λογότυπο δεν αποδεικνύουν τίποτα: ο καθένας μπορεί να τα αντιγράψει."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Μια πολύ διαδεδομένη παραλλαγή: «ανέφερα τον λογαριασμό σου κατά λάθος, επικοινώνησε με αυτόν τον admin για να το ακυρώσεις». Δεν υπάρχει ούτε αναφορά ούτε admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Τα αντανακλαστικά που σχεδόν πάντα αρκούν"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Επαληθεύστε με άλλον τρόπο.** Ένας φίλος σάς στέλνει έναν ασυνήθιστο σύνδεσμο; Τηλεφωνήστε του ή γράψτε του αλλού πριν κάνετε κλικ."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Διαβάστε ολόκληρη τη διεύθυνση του ιστότοπου**, ιδίως το τέλος, ακριβώς πριν από την πρώτη «/»."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Να δυσπιστείτε στην προθεσμία.** Ένα πραγματικό δώρο και μια πραγματική υποστήριξη μπορούν να περιμένουν μία ώρα."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Μην δίνετε ποτέ** κωδικό πρόσβασης, κωδικό που λάβατε με SMS ή εφεδρικό κωδικό."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Έχετε ήδη κάνει κλικ; Ακολουθήστε τα βήματα της σελίδας μας για τον [παραβιασμένο λογαριασμό Discord](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Πώς να προστατέψετε τον διακομιστή σας"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Φιλτράρετε τις εικόνες απάτης** με το [ScamLens](/docs/features/scam-images): δεν χρειάζεται καμία ρύθμιση."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Φιλτράρετε τους συνδέσμους** με το [Automod](/docs/features/automod#links) του RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Κλείστε τα ιδιωτικά μηνύματα** μεταξύ μελών με τον [Αποκλεισμό ΠΜ](/docs/features/dm-lock): πολλές απάτες περνούν από εκεί."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Επαληθεύστε τους νεοφερμένους** με ένα [captcha](/docs/features/captcha), για να σταματήσετε τους αυτοματοποιημένους λογαριασμούς."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Ενημερώστε τα μέλη σας.** Μια ανακοίνωση με δύο παραδείγματα αξίζει περισσότερο από έναν μακρύ κανονισμό."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Πώς καταλαβαίνω αν ένα δώρο Nitro είναι αληθινό;"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Ένα αληθινό δώρο εμφανίζεται και γίνεται δεκτό απευθείας μέσα στο Discord. Αν σας στείλουν σε μια σελίδα που ζητά τον κωδικό σας, ένα QR code ή μια τραπεζική κάρτα, είναι απάτη."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Γιατί ένας φίλος μου στέλνει μια απάτη;"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Επειδή ο λογαριασμός του έχει παραβιαστεί. Ο απατεώνας γράφει σε όλες τις επαφές του, που τον εμπιστεύονται. Ειδοποιήστε τον φίλο σας με άλλον τρόπο εκτός Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Σάρωσα ένα QR code στο Discord, τι να κάνω;"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Αλλάξτε αμέσως τον κωδικό σας: αποσυνδέει όλες τις συσκευές, ακόμη και αυτή του απατεώνα. Ενεργοποιήστε μετά τον έλεγχο ταυτότητας δύο παραγόντων."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Κάνει πραγματικά δώρα ο MrBeast στο Discord;"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Όχι μέσω στιγμιοτύπων οθόνης που δημοσιεύει ένας άγνωστος ή ένας φίλος, ούτε σε έναν ιστότοπο καζίνο. Αυτές οι εικόνες είναι μοντάζ."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Παραβιασμένος λογαριασμός Discord: τι να κάνετε;"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Τι είναι ένα token grabber;"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Οι εικόνες απάτης και το ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Αναφορά ενός μηνύματος ή ενός λογαριασμού στο Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook στο Discord που κάνει spam: τι να κάνετε;"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Ένα webhook δημοσιεύει απάτες στον διακομιστή σας; Πώς να το διαγράψετε, να βρείτε από πού διέρρευσε και να αποφύγετε να ξανασυμβεί."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook του Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook του Discord: πώς να το σταματήσετε όταν κάνει spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Ένα webhook είναι μια διεύθυνση ιστού που επιτρέπει τη δημοσίευση σε ένα κανάλι του Discord χωρίς λογαριασμό ή bot. Όποιος έχει αυτή τη διεύθυνση μπορεί να δημοσιεύει. Αν κάνει spam, διαγράψτε το: η διεύθυνσή του παύει αμέσως να λειτουργεί."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Σε τι χρησιμεύει ένα webhook;"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Συνδέει μια εξωτερική υπηρεσία με ένα κανάλι: ένα νέο βίντεο, μια ενημέρωση, μια πώληση στο κατάστημα. Η υπηρεσία στέλνει το μήνυμά της στη διεύθυνση του webhook και το Discord το εμφανίζει με το όνομα και την εικόνα της επιλογής σας."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Αυτή η διεύθυνση είναι σαν κωδικός πρόσβασης.** Το Discord δεν ελέγχει ποιος τη χρησιμοποιεί. Από την άλλη, επιτρέπει μόνο δημοσίευση: δεν δίνει πρόσβαση ούτε στα μέλη σας ούτε στα άλλα μηνύματα."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Σταματήστε ένα webhook που κάνει spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Ανοίξτε τις ρυθμίσεις του διακομιστή**, και μετά «Ενσωματώσεις» και «Webhooks»."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Βρείτε αυτό που δημοσιεύει.** Μην εμπιστεύεστε το όνομα που εμφανίζεται στα μηνύματα: μπορεί να αλλάζει σε κάθε αποστολή. Βασιστείτε στο κανάλι."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Διαγράψτε το.** Η αλλαγή του ονόματος ή του καναλιού του δεν χρησιμεύει σε τίποτα, η διεύθυνση θα εξακολουθούσε να ισχύει."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Διαγράψτε τα μηνύματα** και ζητήστε από τα μέλη σας να μην κάνουν κλικ."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Μόλις διαγραφεί το webhook, η κλεμμένη διεύθυνση δεν είναι πια χρήσιμη."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Ο αποκλεισμός δεν δουλεύει**, αφού δεν υπάρχει λογαριασμός από πίσω. Το AutoMod του Discord δεν βοηθά ούτε αυτό: δεν ελέγχει ούτε τα bots ούτε τα webhooks."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Από πού διέρρευσε;"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Η διεύθυνση κοινοποιήθηκε**: ένα στιγμιότυπο οθόνης, ένα μήνυμα, ένα έργο δημοσιευμένο στο GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Η συνδεδεμένη υπηρεσία παραβιάστηκε**, ή η διαμόρφωσή της ήταν ορατή."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Ένας λογαριασμός της ομάδας είναι παραβιασμένος** και δημιούργησε ο ίδιος το webhook. Είναι η πιο σοβαρή περίπτωση: ελέγξτε [τι άλλο άλλαξε](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Για να μάθετε ποιος δημιούργησε το webhook, δείτε τα logs του διακομιστή: τα δικά σας στο Discord, ή αυτά του [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Αποφύγετε να ξανασυμβεί"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Επιφυλάξτε το δικαίωμα «Διαχείριση webhooks»** για τους διαχειριστές: επιτρέπει να βλέπετε τις διευθύνσεις και να δημιουργείτε νέες. Είναι ένα από τα [επικίνδυνα δικαιώματα](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Δημιουργήστε ένα webhook ανά υπηρεσία**, με ευανάγνωστο όνομα. Αν γίνει διαρροή, διαγράφετε μόνο ένα."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Διαγράψτε όσα δεν χρησιμεύουν πια.** Ο [έλεγχος ασφαλείας](/docs/features/audit) του RaidProtect επισημαίνει τα παλιά webhooks."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Μη δημοσιεύετε ποτέ τη διεύθυνση ενός webhook**, ούτε σε ιδιωτικό κανάλι."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Μπορούμε να μάθουμε ποιος χρησιμοποιεί ένα webhook;"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Όχι. Το Discord δεν εμφανίζει ποιος στέλνει το μήνυμα. Τα logs του διακομιστή δείχνουν μόνο ποιος δημιούργησε, τροποποίησε ή διέγραψε το webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Μπορεί ένα κλεμμένο webhook να παραβιάσει τον διακομιστή μου;"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Όχι, επιτρέπει μόνο δημοσίευση στο κανάλι του. Ο κίνδυνος προέρχεται από τους συνδέσμους απάτης που δημοσιεύει, επειδή τα μέλη σας νομίζουν ότι διαβάζουν μια επίσημη ανακοίνωση."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Μπορεί ένα webhook να αναφέρει το @everyone;"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Ναι, γι' αυτό ένα κλεμμένο webhook είναι τόσο ενοχλητικό. Διαγράψτε το πρώτο, πριν καθαρίσετε τα μηνύματα."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Πώς αλλάζω τη διεύθυνση ενός webhook;"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Δημιουργήστε ένα νέο, βάλτε τη νέα του διεύθυνση στη συνδεδεμένη υπηρεσία και μετά διαγράψτε το παλιό."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Τα επικίνδυνα δικαιώματα του Discord"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Παραβιασμένος λογαριασμός Discord: τι να κάνετε;"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Τι είναι το spam στο Discord;"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Ασφάλεια ενός διακομιστή Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Παραβιασμένος λογαριασμός Discord: πώς να τον ανακτήσετε;"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Παραβιάστηκε ο λογαριασμός σας στο Discord ή στέλνει μηνύματα μόνος του; Πώς να τον ανακτήσετε, ακόμη κι αν άλλαξε το email, και να προστατευτείτε."
+  },
+  "learn.hacked-account.term": {
+    "message": "Παραβιασμένος λογαριασμός Discord"
+  },
+  "learn.hacked-account.title": {
+    "message": "Παραβιασμένος λογαριασμός Discord: τι να κάνετε;"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Αν έχετε ακόμη πρόσβαση στον λογαριασμό σας, αλλάξτε τον κωδικό σας από μια ασφαλή συσκευή: αποσυνδέει και τον χάκερ. Αν το email σας άλλαξε, ανοίξτε το μήνυμα του Discord που λάβατε στην παλιά σας διεύθυνση: ο σύνδεσμός του ακυρώνει την αλλαγή για 48 ώρες."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Πώς καταλαβαίνετε ότι ο λογαριασμός σας έχει παραβιαστεί"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Τις περισσότερες φορές, το καταλαβαίνουν οι άλλοι πριν από εσάς. Τα σημάδια που δεν ξεγελούν:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Μηνύματα που δεν γράψατε**, συχνά εικόνες καζίνο ή κρυπτονομισμάτων που δημοσιεύονται παντού μέσα σε λίγα δευτερόλεπτα."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Ένα email από το Discord** που ανακοινώνει μια αλλαγή διεύθυνσης ή κωδικού που δεν ζητήσατε."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Μια άγνωστη συσκευή** στη λίστα των συνδέσεών σας."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Διακομιστές που δεν γνωρίζετε**, ή έναν αποκλεισμό που δεν καταλαβαίνετε."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Έχετε ακόμη πρόσβαση στον λογαριασμό σας"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Κάντε τα με αυτή τη σειρά, αν γίνεται από άλλη συσκευή από αυτή που χρησιμοποιούσατε: αν εκεί τρέχει ακόμη κάποιο κακόβουλο πρόγραμμα, θα έκλεβε και τις νέες σας προσβάσεις."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Αλλάξτε τον κωδικό σας.** Όλες οι τρέχουσες συνδέσεις διακόπτονται, και αυτή του χάκερ, και το κλεμμένο [token](/learn/token-grabber) παύει να λειτουργεί."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Ελέγξτε τις συσκευές σας.** Στις ρυθμίσεις του Discord, η σελίδα «Συσκευές» δείχνει τις συνδέσεις στον λογαριασμό σας. Αποσυνδέστε ό,τι δεν αναγνωρίζετε."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων** και κρατήστε τους εφεδρικούς κωδικούς σας κάπου αλλού εκτός Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Αφαιρέστε τις άγνωστες εφαρμογές**, από τη σελίδα «Εξουσιοδοτημένες εφαρμογές» των ρυθμίσεών σας."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Αλλάξτε και τον κωδικό του ηλεκτρονικού σας ταχυδρομείου**, ιδίως αν ήταν ο ίδιος."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Καθαρίστε τον υπολογιστή που επηρεάστηκε**: διαγράψτε το ύποπτο αρχείο και εκτελέστε σάρωση με antivirus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Η σελίδα «Συσκευές» δείχνει ποιος είναι συνδεδεμένος στον λογαριασμό σας. Μια άγνωστη συσκευή είναι ο χάκερ."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Ο χάκερ άλλαξε το email ή τον κωδικό σας"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Ψάξτε στο **παλιό σας γραμματοκιβώτιο** για το μήνυμα που στέλνει το Discord σε κάθε αλλαγή διεύθυνσης, ακόμη και στα ανεπιθύμητα. Περιέχει έναν σύνδεσμο που ακυρώνει την αλλαγή και σας επιστρέφει τον λογαριασμό."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Αυτός ο σύνδεσμος ισχύει μόνο 48 ώρες**, και το Discord δεν μπορεί να σας στείλει άλλον. Αν έχει λήξει, υποβάλετε αίτημα στο [dis.gd/hackedaccount](https://dis.gd/hackedaccount), τη σελίδα του Discord για τους παραβιασμένους λογαριασμούς."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Το Discord δεν θα σας απαντήσει ποτέ με ιδιωτικό μήνυμα μέσα στην εφαρμογή. Κάποιος που σας προτείνει να «ανακτήσει τον λογαριασμό σας», με αντάλλαγμα χρήματα ή έναν κωδικό, είναι άλλος απατεώνας."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Ένα μέλος του διακομιστή σας είναι παραβιασμένο"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Το άτομο δεν φταίει, αλλά ο λογαριασμός του είναι επικίνδυνος όσο δεν τον έχει ξαναπάρει. Στόχος: να σταματήσουν οι ζημιές χωρίς να τιμωρηθεί."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Διακόψτε την πρόσβαση με ένα [jail](/docs/features/moderation#jail).** Ο λογαριασμός δεν βλέπει πια τα κανάλια σας και δεν μπορεί να δημοσιεύσει τίποτα εκεί. Το άτομο μένει στον διακομιστή και ξαναβρίσκει τις προσβάσεις του με `/unjail`, μόλις ανακτήσει τον λογαριασμό του. Πρέπει να έχετε ρυθμίσει τον [ρόλο Jail](/docs/features/sanctions#jail). **Έχει ήδη κάνει spam παντού;** Προτιμήστε ένα [softban](/docs/features/moderation#softban): τα πρόσφατα μηνύματά του εξαφανίζονται και το άτομο επιστρέφει με μια πρόσκληση."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Αν ανήκει στην ομάδα, αφαιρέστε πρώτα τους ρόλους του.** Ένας λογαριασμός με δικαιώματα μπορεί να κάνει [nuke στον διακομιστή](/learn/discord-nuke) μέσα σε λίγα δευτερόλεπτα."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Αναζητήστε τι άλλαξε** στα [logs](/docs/features/logs): κανάλια, ρόλοι, bots που προστέθηκαν και [webhooks](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Ειδοποιήστε το άτομο** με άλλον τρόπο εκτός Discord και στείλτε του αυτή τη σελίδα."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "Το ScamLens εντοπίζει μια εικόνα απάτης, τη διαγράφει και τιμωρεί τον παραβιασμένο λογαριασμό πριν κάνουν κλικ τα μέλη σας."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "Το RaidProtect αναλαμβάνει σε μεγάλο βαθμό τη δουλειά: το [ScamLens](/docs/features/scam-images) διαγράφει τις εικόνες απάτης, το [anti-spam](/docs/features/anti-spam) σταματά τα μηνύματα που δημοσιεύονται σε ριπή και το [αντίγραφο ασφαλείας](/docs/features/backup#undo-member) επιτρέπει να αναιρέσετε ό,τι άλλαξε ένα παραβιασμένο μέλος."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Πώς να αποφύγετε να ξανασυμβεί"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Μην ανοίγετε αρχεία που λαμβάνετε με ιδιωτικό μήνυμα**, ακόμη και από φίλο: ίσως είναι ο λογαριασμός του που έχει παραβιαστεί."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Μη σαρώνετε QR code** που σας στέλνουν: αυτό του Discord χρησιμεύει για να συνδέσετε μια συσκευή στον λογαριασμό σας."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Χρησιμοποιήστε διαφορετικό κωδικό** για το Discord και για το ηλεκτρονικό σας ταχυδρομείο."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Μάθετε να αναγνωρίζετε** τις [πιο συνηθισμένες απάτες](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Πώς παραβιάστηκε ο λογαριασμός μου παρά τον έλεγχο ταυτότητας δύο παραγόντων;"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Ο έλεγχος ταυτότητας δύο παραγόντων προστατεύει τη σύνδεση. Ένα κακόβουλο πρόγραμμα, όμως, κλέβει το token ενός λογαριασμού που είναι ήδη συνδεδεμένος, και ένα QR code που σαρώθηκε επικυρώνει τη σύνδεση στη θέση σας. Και στις δύο περιπτώσεις, στον χάκερ δεν ζητείται κανένας κωδικός."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Γιατί ο λογαριασμός μου στο Discord στέλνει μηνύματα μόνος του;"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Επειδή κάποιος άλλος τον χρησιμοποιεί, συνήθως με ένα script που δημοσιεύει μια απάτη σε όλους τους διακομιστές σας. Αλλάξτε αμέσως τον κωδικό σας: διακόπτει την πρόσβασή του."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Πόσο χρόνο έχω για να ακυρώσω μια αλλαγή email;"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 ώρες. Ο σύνδεσμος βρίσκεται στο μήνυμα που στέλνει το Discord στην παλιά σας διεύθυνση τη στιγμή της αλλαγής."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Πρέπει να αποκλείσω ένα μέλος του οποίου ο λογαριασμός έχει παραβιαστεί;"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Όχι, καλύτερα ένα jail: ο λογαριασμός δεν μπορεί να δημοσιεύσει τίποτα και επιστρέφετε τις προσβάσεις στο άτομο όταν τον ανακτήσει. Αν έχει ήδη κάνει spam σε πολλά κανάλια, ένα softban σβήνει και τα πρόσφατα μηνύματά του και το αφήνει να επιστρέψει."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Οι πιο συνηθισμένες απάτες στο Discord"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Τι είναι ένα token grabber;"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Ασφάλεια ενός διακομιστή Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Οι κυρώσεις του Discord εξηγημένες"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Ένας αυτοματοποιημένος λογαριασμός γράφει στο κανάλι-παγίδα: τιμωρείται αμέσως."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Μια ψεύτικη συζήτηση φαίνεται με μια ματιά: το ίδιο bot τα έγραψε όλα."
+  },
+  "learn.hub.search": {
+    "message": "Αναζήτηση άρθρου"
+  },
+  "learn.hub.search.none": {
+    "message": "Κανένα άρθρο δεν ταιριάζει."
+  },
+  "learn.hub.search.site": {
+    "message": "Αναζήτηση του «{query}» σε όλον τον ιστότοπο"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Ο ίδιος ρόλος Συντονιστής, με Διαχειριστής και μετά μόνο με όσα του χρειάζονται."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Ασφάλεια διακομιστή Discord: η λίστα ελέγχου σε 10 σημεία"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Δικαιώματα, επίπεδο επαλήθευσης, bots, captcha, logs, αντίγραφο ασφαλείας: 10 ρυθμίσεις για να ασφαλίσετε τον διακομιστή σας στο Discord, μία μία."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Ασφάλεια ενός διακομιστή Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Ασφαλίστε τον διακομιστή σας στο Discord σε 10 σημεία"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Για να ασφαλίσετε έναν διακομιστή Discord, ξεκινήστε από τους λογαριασμούς της ομάδας: έλεγχος ταυτότητας δύο παραγόντων και δικαίωμα Διαχειριστής περιορισμένο σε ελάχιστα άτομα. Ρυθμίστε μετά την είσοδο στον διακομιστή και ετοιμάστε τα μέσα για να τον επισκευάσετε αν προκύψει πρόβλημα."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Η λίστα ελέγχου"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Τσεκάρετε καθώς προχωράτε: η πρόοδός σας αποθηκεύεται σε αυτή τη συσκευή."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Τα τρία πρώτα σημεία προστατεύουν από τις χειρότερες ζημιές. Αν έχετε μόνο δέκα λεπτά, ξεκινήστε από αυτά."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων στον λογαριασμό σας"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Ο λογαριασμός σας είναι αυτός που κατέχει τον διακομιστή. Αν [παραβιαστεί](/learn/hacked-account), τα υπόλοιπα δεν προστατεύουν πια τίποτα."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Απαιτήστε τον από όλη την ομάδα"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Ο ιδιοκτήτης του διακομιστή μπορεί να επιβάλει τον έλεγχο ταυτότητας δύο παραγόντων σε όσους συντονίζουν."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Περιορίστε το Διαχειριστής σε ελάχιστα άτομα"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Αρκούν δύο ή τρεις λογαριασμοί. Οι υπόλοιποι παίρνουν [μόνο όσα χρειάζονται](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Αφαιρέστε τα ευαίσθητα δικαιώματα από το @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Αναφορά σε όλους, διαχείριση μηνυμάτων, δημιουργία webhooks: [η λίστα των επικίνδυνων δικαιωμάτων](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Κάντε ταξινόμηση στα bots"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Αφαιρέστε όσα δεν χρησιμεύουν πια, και το Διαχειριστής από όσα δεν το χρειάζονται."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Επιλέξτε επίπεδο επαλήθευσης Μεσαίο ή υψηλότερο"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Αποκλείει τους λογαριασμούς που δημιουργήθηκαν πριν από λίγα λεπτά, χωρίς να ενοχλεί τους υπόλοιπους."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Επαληθεύστε τα νέα μέλη"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Ένα [captcha](/learn/captcha-discord) σταματά τους αυτοματοποιημένους λογαριασμούς προτού δουν τα κανάλια σας."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Φιλτράρετε το spam και τις απάτες"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "Το [anti-spam](/docs/features/anti-spam) και το [ScamLens](/docs/features/scam-images) δουλεύουν ακόμη κι όταν δεν είναι κανείς συνδεδεμένος."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Ενεργοποιήστε τα logs"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Χωρίς [logs](/docs/features/logs), είναι αδύνατο να μάθετε ποιος διέγραψε ένα κανάλι ή άλλαξε έναν ρόλο."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Κρατήστε ένα αντίγραφο ασφαλείας"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Με ένα [αντίγραφο ασφαλείας](/docs/features/backup), ένα κανάλι ή ένας ρόλος που διαγράφηκε ξαναδημιουργείται με λίγα κλικ."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Ποιο επίπεδο επαλήθευσης να επιλέξετε;"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Αυτή η ρύθμιση του Discord καθορίζει ποιος μπορεί να γράψει μόλις φτάσει. Βρίσκεται στις ρυθμίσεις του διακομιστή, μαζί με τις άλλες ρυθμίσεις ασφαλείας."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Επίπεδο"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Τι χρειάζεται για να γράψετε"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Κανένα"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Τίποτα"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Χαμηλό"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Μια επαληθευμένη διεύθυνση email"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Μεσαίο"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Επιπλέον, ένας λογαριασμός που δημιουργήθηκε πριν από περισσότερα από 5 λεπτά"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Υψηλό"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Επιπλέον, να είστε μέλος του διακομιστή για περισσότερα από 10 λεπτά"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Υψηλότατο"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Ένας επαληθευμένος αριθμός τηλεφώνου"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Το Μεσαίο ταιριάζει στους περισσότερους διακομιστές.** Ανεβάστε το επίπεδο στο Υψηλό κατά τη διάρκεια ενός [raid](/learn/discord-raid). Το επίπεδο Υψηλότατο αποκλείει και πραγματικά μέλη, που δεν θέλουν να δώσουν τον αριθμό τους."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Ελέγξτε τον διακομιστή σας με μία εντολή"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "Ο [έλεγχος ασφαλείας](/docs/features/audit) του RaidProtect ελέγχει για λογαριασμό σας ένα μεγάλο μέρος αυτής της λίστας. Πληκτρολογήστε `/audit`: παίρνετε μια βαθμολογία στα 100, τη λίστα των αδυναμιών και ένα κουμπί για να διορθώσετε τις περισσότερες."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Ο έλεγχος περνά τον διακομιστή σας από κόσκινο και προτείνει να διορθώσετε τις περισσότερες αδυναμίες με ένα κλικ."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Τι να κάνετε σε περίπτωση επίθεσης;"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Δεκάδες λογαριασμοί φτάνουν ξαφνικά:** είναι ένα [raid](/learn/discord-raid). Κλείστε τις προσκλήσεις, η λειτουργία anti-raid του RaidProtect το κάνει μόνη της."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Κανάλια εξαφανίζονται:** είναι ένα [nuke](/learn/discord-nuke). Αφαιρέστε αμέσως τους ρόλους του υπεύθυνου λογαριασμού και μετά [ανακτήστε τον διακομιστή σας](/learn/discord-nuke#recover): είναι δυνατό ακόμη κι αν προσθέσετε το RaidProtect μετά την επίθεση."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Ένα μέλος δημοσιεύει απάτες παντού:** ο λογαριασμός του είναι [παραβιασμένος](/learn/hacked-account). Ένα jail τον σταματά χωρίς να τον τιμωρεί, και ένα softban σβήνει και τα πρόσφατα μηνύματά του."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Από πού να ξεκινήσω για να ασφαλίσω έναν διακομιστή Discord;"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Από τους λογαριασμούς της ομάδας. Ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων και μετά αφαιρέστε το δικαίωμα Διαχειριστής από όλους όσους μπορούν χωρίς αυτό. Οι περισσότεροι διακομιστές που καταστράφηκαν έπεσαν θύμα ενός λογαριασμού με υπερβολικά δικαιώματα."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Χρειάζεται ένας μικρός διακομιστής ασφάλεια;"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Ναι, αλλά όχι τόσο πολύ. Οι παραβιασμένοι λογαριασμοί δημοσιεύουν τις απάτες τους παντού, όποιο κι αν είναι το μέγεθος του διακομιστή. Τα πέντε πρώτα σημεία της λίστας αρκούν για έναν διακομιστή φίλων."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Χρειάζεται bot για να ασφαλίσω τον διακομιστή μου στο Discord;"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Τα δικαιώματα, ο έλεγχος ταυτότητας δύο παραγόντων και το επίπεδο επαλήθευσης ρυθμίζονται μέσα στο Discord. Ένα bot προσθέτει όσα δεν κάνει το Discord: captcha, εντοπισμό εικόνων απάτης, αναλυτικά logs και αντίγραφο ασφαλείας."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Πόσο συχνά να ξαναελέγχω αυτές τις ρυθμίσεις;"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Σε κάθε αλλαγή στην ομάδα ή προσθήκη bot, και αλλιώς κάθε δύο ή τρεις μήνες. Ένας ξεχασμένος ρόλος είναι από τις πιο συχνές αδυναμίες."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Τα επικίνδυνα δικαιώματα του Discord"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Η αρχή του ελάχιστου προνομίου"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Ο έλεγχος ασφαλείας"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Παραβιασμένος λογαριασμός Discord: τι να κάνετε;"
+  },
+  "learn.self-bot.fig": {
+    "message": "Ένα επίσημο bot εμφανίζει ένα σήμα. Ένα self-bot μοιάζει με οποιοδήποτε μέλος, μέχρι τη στιγμή που κάνει spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Χωρίς το δικαίωμα, η απάντηση μιας εξωτερικής εφαρμογής είναι ορατή μόνο σε αυτόν που τη χρησιμοποιεί."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Ένας λογαριασμός στέλνει το ίδιο μήνυμα ξανά και ξανά. Το anti-spam διαγράφει τα πάντα και τιμωρεί τον συντάκτη του."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Το κλασικό σενάριο: ένα αρχείο για δοκιμή, και ο λογαριασμός σας δεν σας ανήκει πια."
+  },
+  "learn.toc.title": {
+    "message": "Σε αυτή τη σελίδα",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "ανακοινώσεις"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "γενικά"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "βοήθεια"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "πολυμέσα"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "διακομιστής-κατεστραμμένος"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Διαχειριστής"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Διαχείριση ρόλων"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Διαχείριση καναλιών"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Διαχείριση webhooks"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Αποκλεισμός μελών"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Logs του διακομιστή"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "διέγραψε #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Ανοίγετε το αρχείο. Φαίνεται ότι δεν γίνεται τίποτα."
+  },
+  "learn.visual.token.2": {
+    "message": "Αντιγράφει το token σας, που είναι αποθηκευμένο στον υπολογιστή σας."
+  },
+  "learn.visual.token.3": {
+    "message": "Ο επιτιθέμενος χρησιμοποιεί τον λογαριασμό σας, χωρίς κωδικό."
+  },
+  "learn.visual.token.msg": {
+    "message": "γεια! τελείωσα το παιχνίδι μου, μπορείς να το δοκιμάσεις και να μου πεις τι γνώμη έχεις; 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Μπες σε αυτόν τον διακομιστή, δωρεάν Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Σήμα APP δίπλα στο όνομα"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Προστέθηκε από έναν διαχειριστή του διακομιστή"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Δικαιώματα που επιλέγετε εσείς"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Χρήση εξωτερικών εφαρμογών"
+  },
+  "learn.visual.apps.role": {
+    "message": "Ρόλος @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Μπες σε αυτόν τον διακομιστή, δωρεάν Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Όλο το κανάλι βλέπει το μήνυμα."
+  },
+  "learn.visual.apps.private": {
+    "message": "Μόνο όποιος εκτέλεσε την εντολή βλέπει το μήνυμα."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Ανακοινώσεις"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Το νέο βίντεο είναι online!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Δωρεάν Nitro στους πρώτους 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook του καναλιού #ανακοινώσεις"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Διαγράφηκε: η διεύθυνσή του δεν λειτουργεί πια, για κανέναν."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Διαγραφή"
+  },
+  "learn.visual.fake.1": {
+    "message": "γεια σε όλους"
+  },
+  "learn.visual.fake.2": {
+    "message": "κανείς για παιχνίδι απόψε;"
+  },
+  "learn.visual.fake.3": {
+    "message": "χαχα τόσο αλήθεια"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot ατμόσφαιρας"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 μηνύματα, 1 μόνο συντάκτης, και είναι bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Μέσα σε ένα μήνυμα"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Το μέλος αντιγράφει έναν κωδικό ή πατά ένα κουμπί."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Σε εξωτερικό ιστότοπο"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Ένα κουμπί ανοίγει μια σελίδα στον περιηγητή του."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Σε ένα Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Η δοκιμασία ανοίγει μέσα στο Discord, σαν παιχνίδι."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Ο ιστότοπος βλέπει τη διεύθυνση IP του"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Η διεύθυνση IP του μένει κρυφή"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Μένει στον διακομιστή"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Διαβάζει τα κανάλια"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Γράφει στα κανάλια"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Κρατά τα πρόσφατα μηνύματά του"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Μπορεί να επιστρέψει με πρόσκληση"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Προειδοποίηση"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Τίποτα δεν αλλάζει για το μέλος, αλλά το ίχνος μένει στο ιστορικό του."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "28 ημέρες το πολύ. Δεν μπορεί ούτε να αντιδρά ούτε να μιλά σε φωνητικό κανάλι."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Ένας ρόλος του αφαιρεί το δικαίωμα γραφής, για όσο διάστημα θέλετε."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Βλέπει μόνο ένα κανάλι πληροφοριών. Χρήσιμο για έναν παραβιασμένο λογαριασμό: του επιστρέφετε τις προσβάσεις αργότερα."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Αποβολή"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Φεύγει, αλλά τα μηνύματά του μένουν."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Φεύγει και τα πρόσφατα μηνύματά του εξαφανίζονται. Προτιμήστε το αν ένας παραβιασμένος λογαριασμός έχει ήδη κάνει spam παντού."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Αποκλεισμός"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Δεν επιστρέφει όσο ισχύει ο αποκλεισμός. Εδώ, διαγράφηκαν και τα πρόσφατα μηνύματά του."
+  },
+  "learn.visual.role.admin": {
+    "message": "Διαχειριστής"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Χρονικό όριο μελών"
+  },
+  "learn.visual.role.messages": {
+    "message": "Διαχείριση μηνυμάτων"
+  },
+  "learn.visual.role.kick": {
+    "message": "Αποβολή μελών"
+  },
+  "learn.visual.role.title": {
+    "message": "Ρόλος Συντονιστής"
+  },
+  "learn.visual.role.before": {
+    "message": "Παραβιασμένος λογαριασμός: μπορεί να διαγράψει όλα τα κανάλια και όλους τους ρόλους."
+  },
+  "learn.visual.role.after": {
+    "message": "Παραβιασμένος λογαριασμός: τα κανάλια και οι ρόλοι είναι εκτός εμβέλειάς του."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Κάνει τα πάντα, παντού, ακόμη και στα κανάλια που του είναι κλειστά. Καμία ρύθμιση καναλιού δεν τον σταματά."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Δίνει σε έναν συνεργό τους ρόλους που βρίσκονται κάτω από τον δικό του, ή τους αφαιρεί από την ομάδα σας."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Διαγράφει τα κανάλια και τα μηνύματά τους, και μετά δημιουργεί άλλα για να κάνει spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Δημιουργεί ένα webhook και δημοσιεύει απ' έξω, ακόμη και αφού χάσει τον ρόλο του."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Αποκλείει όλα τα μέλη που βρίσκονται κάτω από τον ρόλο του, μαζί με τα πρόσφατα μηνύματά τους."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Αναφορά του @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Στέλνει έναν σύνδεσμο απάτης με ειδοποίηση σε ολόκληρο τον διακομιστή."
+  },
+  "learn.visual.perm.title": {
+    "message": "Ένας παραβιασμένος λογαριασμός μπορεί να:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Συσκευές"
+  },
+  "learn.visual.devices.current": {
+    "message": "Λυών, Γαλλία · αυτή η συσκευή"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Άγνωστη πόλη · πριν από 4 λεπτά"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Αποσύνδεση όλων των συσκευών"
+  },
+  "learn.visual.devices.done": {
+    "message": "Ο άγνωστος αποσυνδέθηκε. Αλλάξτε τώρα τον κωδικό σας."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Δώρο! 1 χρόνος Nitro δωρεάν, ισχύει για άλλα 10 λεπτά 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Η διεύθυνση μιμείται το Discord, με ένα «l» στη θέση του «i»."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Η αντίστροφη μέτρηση σάς πιέζει να κάνετε κλικ χωρίς να σκεφτείτε."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Ένας φίλος που δεν γράφει ποτέ έτσι: ο λογαριασμός του μάλλον έχει παραβιαστεί."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Όλα είναι σε εικόνες, για να ξεφύγουν από τα φίλτρα κειμένου."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Μια διασημότητα «χαρίζει» χρήματα σε έναν ιστότοπο καζίνο ή κρυπτονομισμάτων."
+  },
+  "learn.visual.scam.game": {
+    "message": "γεια, μπορείς να δοκιμάσεις το παιχνίδι μου; χρειάζομαι γνώμες πριν το βγάλω"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Ένα πρόγραμμα για εκτέλεση, που στάλθηκε με ιδιωτικό μήνυμα."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Καμία σελίδα Steam ή itch.io, μόνο ένα αρχείο ή ένας άγνωστος ιστότοπος."
+  },
+  "learn.visual.scam.support": {
+    "message": "Ο λογαριασμός σας έχει αναφερθεί και θα διαγραφεί σε 24 ώρες. Σαρώστε αυτόν τον κωδικό για να αποδείξετε την ταυτότητά σας."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Η ομάδα του Discord δεν σας ζητά ποτέ τον κωδικό σας, ούτε με email ούτε με ιδιωτικό μήνυμα."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Αυτό το QR code συνδέει τον απατεώνα στον λογαριασμό σας."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Ο καθένας μπορεί να ονομαστεί «Discord Support»."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} σημεία από {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "ξέρω πού μένεις, θα δημοσιεύσω τη διεύθυνσή σου"
+  },
+  "learn.visual.report.title": {
+    "message": "Αναφορά μηνύματος"
+  },
+  "learn.visual.report.text": {
+    "message": "Επιλέξτε την παράβαση, δώστε λεπτομέρειες και στείλτε."
+  },
+  "learn.visual.report.reply": {
+    "message": "Απάντηση"
+  },
+  "learn.visual.report.copy": {
+    "message": "Αντιγραφή συνδέσμου μηνύματος"
+  },
+  "inviteCard.cta": {
+    "message": "Προσθήκη του bot"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Γλώσσα του bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Τρέχουσα γλώσσα: **Ακολούθηση της γλώσσας του Discord**. Ισχύει για τις απαντήσεις προς εσάς σε όλους τους διακομιστές και στον πίνακα ελέγχου."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Επιλέξτε τη γλώσσα του bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Ακολούθηση της γλώσσας του Discord"
+  },
+  "communities.world.add": {
+    "message": "Προσθήκη του RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Επίσημο παιχνίδι"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Διακομιστής παιχνιδιού"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Διακομιστής Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Δημιουργός"
+  },
+  "communities.world.kind.esport": {
+    "message": "Ομάδα esports"
+  },
+  "communities.world.kind.community": {
+    "message": "Κοινότητα παικτών"
+  },
+  "communities.world.badge.verified": {
+    "message": "Επαληθευμένος από το Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Συνεργάτης του Discord"
+  },
+  "communities.world.more": {
+    "message": "Δείτε την προστασία"
+  },
+  "communities.world.setup.title": {
+    "message": "Δοκιμάστε την εγκατάσταση εδώ"
+  },
+  "communities.world.setup.text": {
+    "message": "Αυτός είναι ο πραγματικός οδηγός [`/setup`](/docs/setup): κάντε κλικ ελεύθερα. Επιλέγει τις προτεινόμενες προστασίες για τον διακομιστή σας και δεν δημιουργεί τίποτα χωρίς την έγκρισή σας."
+  },
+  "communities.world.setup.cta": {
+    "message": "Να το κάνω στον διακομιστή μου"
+  },
+  "communities.world.premium": {
+    "message": "Δείτε το Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "χαχα η φάτσα"
+  },
+  "communities.live.chat.books2": {
+    "message": "τι τρομάρα ήταν αυτή"
+  },
+  "communities.live.chat.plant1": {
+    "message": "μεγάλωσε ή όχι;"
+  },
+  "communities.live.chat.plant2": {
+    "message": "πότισέ το ρε"
+  },
+  "communities.live.chat.camera1": {
+    "message": "κλιπάρετέ το!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "τα μάτια μου"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "τι ατμόσφαιρα"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "θέλω κι εγώ τέτοια"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "πάρτιιι"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg για το τρόπαιο"
+  },
+  "communities.live.prop.books": {
+    "message": "Βιβλία"
+  },
+  "communities.live.prop.plant": {
+    "message": "Φυτό"
+  },
+  "communities.live.prop.camera": {
+    "message": "Φωτογραφική μηχανή"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Λάμπα"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Τρόπαιο"
+  },
+  "communities.live.scene.studio": {
+    "message": "Στούντιο του live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "ΖΩΝΤΑΝΑ"
+  },
+  "communities.live.scene.channel": {
+    "message": "αφίξεις"
+  },
+  "communities.live.scene.blocked": {
+    "message": "δεν πέρασε το captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "μπήκε στον διακομιστή"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Τουβλάκια"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Εισβολείς"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Τρέξιμο"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Βελάκια, ποντίκι ή δάχτυλο για κίνηση"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Βελάκια για κίνηση, διάστημα για βολή"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Διάστημα, κλικ ή άγγιγμα για άλμα"
+  },
+  "communities.arcade.label": {
+    "message": "Καμπίνα arcade"
+  },
+  "communities.arcade.choose": {
+    "message": "Επιλέξτε παιχνίδι"
+  },
+  "communities.arcade.score": {
+    "message": "Πόντοι: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Νέο ρεκόρ!"
+  },
+  "communities.arcade.best": {
+    "message": "Ρεκόρ: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Άλλο παιχνίδι"
+  },
+  "communities.arcade.again": {
+    "message": "Παίξτε ξανά"
+  },
+  "communities.arcade.play": {
+    "message": "Παίξτε"
+  },
+  "communities.live.meta.title": {
+    "message": "Προστασία Discord για streamers και δημιουργούς"
+  },
+  "communities.live.meta.description": {
+    "message": "Δωρεάν bot Discord για την κοινότητά σας: captcha, anti-raid, anti-spam και Κλείδωμα ιδιωτικών μηνυμάτων. Για streamers στο Twitch και YouTubers."
+  },
+  "communities.live.hero.title": {
+    "message": "Είστε live. Το Discord σας προστατεύεται."
+  },
+  "communities.live.hero.text": {
+    "message": "Ένα βίντεο γίνεται viral και εκατοντάδες άτομα καταφθάνουν μονομιάς στον διακομιστή σας στο Discord, μαζί με trolls και ψεύτικους λογαριασμούς. Το RaidProtect είναι το bot που κάνει το ξεσκαρτάρισμα στην είσοδο, δωρεάν."
+  },
+  "communities.live.servers.title": {
+    "message": "Αυτοί οι δημιουργοί προστατεύουν ήδη το Discord τους με το RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Τέσσερις προστασίες για το Discord σας ως δημιουργού"
+  },
+  "communities.live.features.text": {
+    "message": "Εσείς κάνετε το σόου, το RaidProtect προσέχει: τέλος το ένα μάτι στον συντονισμό όσο κάνετε live. Και είναι δωρεάν."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Το κοινό σας περνά, τα bots μένουν έξω"
+  },
+  "communities.live.features.1.text": {
+    "message": "Όταν κυκλοφορεί ο σύνδεσμος του Discord σας, τον ακολουθούν και αυτοματοποιημένοι λογαριασμοί. Το [captcha](/docs/features/captcha) ζητά τη λύση ενός μικρού παζλ πριν ανοίξει τα κανάλια σας."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Τα trolls βρίσκουν την πόρτα κλειστή"
+  },
+  "communities.live.features.2.text": {
+    "message": "Το [anti-raid](/docs/features/raid-mode) εντοπίζει ένα κύμα αφίξεων, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.world.feature.dm": {
+    "message": "Κλείδωμα ιδιωτικών μηνυμάτων"
+  },
+  "communities.live.features.3.title": {
+    "message": "Κανείς δεν γράφει στους ακολούθους σας στη θέση σας"
+  },
+  "communities.live.features.3.text": {
+    "message": "«Κέρδισες στον διαγωνισμό, κάνε κλικ εδώ»: το [Κλείδωμα ιδιωτικών μηνυμάτων](/docs/features/dm-lock) εμποδίζει τους αγνώστους του διακομιστή να στέλνουν προσωπικά μηνύματα στους ακολούθους σας."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Τα κανάλια σας μένουν ευανάγνωστα"
+  },
+  "communities.live.features.4.text": {
+    "message": "Ένας λογαριασμός πλημμυρίζει τη συζήτηση; Το [anti-spam](/docs/features/anti-spam) του επιβάλλει κύρωση και διαγράφει τα μηνύματά του, ακόμη κι όταν το live έχει τελειώσει."
+  },
+  "communities.live.faq.q1": {
+    "message": "Μπορεί ένα raid του Twitch να ενεργοποιήσει το anti-raid;"
+  },
+  "communities.live.faq.a1": {
+    "message": "Όχι από μόνο του: το anti-raid μετρά τις αφίξεις στον διακομιστή σας στο Discord, όχι τους θεατές του live. Αν δείχνετε την πρόσκλησή σας στην οθόνη και μπαίνει πολύς κόσμος ταυτόχρονα, αυξήστε πρώτα τον [αριθμό αφίξεων](/docs/features/raid-mode#threshold) που το ενεργοποιεί."
+  },
+  "communities.live.faq.q2": {
+    "message": "Είναι δωρεάν το RaidProtect για δημιουργούς;"
+  },
+  "communities.live.faq.a2": {
+    "message": "Ναι. Το captcha, το anti-raid, το anti-spam και το Κλείδωμα ιδιωτικών μηνυμάτων είναι δωρεάν, όσο μεγάλη κι αν είναι η κοινότητά σας. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα."
+  },
+  "communities.live.faq.q3": {
+    "message": "Το RaidProtect συντονίζει και το chat του live μου;"
+  },
+  "communities.live.faq.a3": {
+    "message": "Όχι, προστατεύει τον διακομιστή σας στο Discord. Για το chat του Twitch ή του YouTube, κρατήστε τα εργαλεία της πλατφόρμας."
+  },
+  "communities.live.faq.q4": {
+    "message": "Πώς δείχνω στην κοινότητά μου ότι ο διακομιστής συντονίζεται;"
+  },
+  "communities.live.faq.a4": {
+    "message": "Ενεργοποιήστε τη [Διαφάνεια](/docs/features/transparency): το RaidProtect δημοσιεύει τακτικά μια σύνοψη των κυρώσεων στο κανάλι που επιλέγετε."
+  },
+  "communities.live.final.title": {
+    "message": "Έτοιμοι πριν από το επόμενο live"
+  },
+  "communities.live.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και μοιράζεστε την πρόσκλησή σας με το κεφάλι σας ήσυχο."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Προστασία Discord για διακομιστές gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Δωρεάν bot Discord που προστατεύει τον gaming διακομιστή σας: anti-raid, captcha, anti-spam και αναφορές. Για FiveM, Minecraft, Roblox ή δικό σας παιχνίδι."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Οι παίκτες παίζουν. Το RaidProtect φυλάει το Discord σας."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raids, πωλητές cheats, ψεύτικοι λογαριασμοί: ένας διακομιστής gaming στο Discord τραβάει τόσους μπελάδες όσους και παίκτες. Το RaidProtect είναι το bot του Discord που τους σταματά, δωρεάν."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Προστατεύουν ήδη το gaming Discord τους με το RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Τέσσερις προστασίες για το gaming Discord σας"
+  },
+  "communities.arcade.features.text": {
+    "message": "Είναι δωρεάν και δουλεύουν μόνες τους όσο οι παίκτες σας παίζουν."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Οι παίκτες μπαίνουν, τα bots μένουν έξω"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Κάθε νέο μέλος λύνει ένα μικρό παζλ πριν δει τα κανάλια σας. Το [captcha](/docs/features/captcha) σταματά τους αυτοματοποιημένους λογαριασμούς."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Εισβάλλει αντίπαλη ομάδα; Η είσοδος κλείνει"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "Το [anti-raid](/docs/features/raid-mode) εντοπίζει ένα κύμα αφίξεων, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Τέλος οι διαφημίσεις για cheats"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Μηνύματα το ένα πίσω από το άλλο, ψεύτικα δώρα, συνεχείς αναφορές χρηστών: το [anti-spam](/docs/features/anti-spam) αναγνωρίζει το flood, επιβάλλει κύρωση στον λογαριασμό και διαγράφει τα μηνύματά του."
+  },
+  "communities.world.feature.reports": {
+    "message": "Αναφορές"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Οι παίκτες σας ειδοποιούν με δύο κλικ"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Πέρασε παρ’ όλα αυτά ένα ύποπτο μήνυμα; Οποιοδήποτε μέλος μπορεί να το [αναφέρει](/docs/features/reports). Οι συντονιστές σας λαμβάνουν την ειδοποίηση μαζί με το μήνυμα."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Ποιο bot προστατεύει το Discord ενός διακομιστή Minecraft ή FiveM;"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "Το RaidProtect κάνει και για τα δύο: προστατεύει το Discord σας, όποιο κι αν είναι το παιχνίδι. Δεν εγκαθιστάτε τίποτα στο ίδιο το παιχνίδι, αρκεί να προσκαλέσετε το bot και να εκτελέσετε το [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Είναι δωρεάν το RaidProtect για διακομιστή παιχνιδιού;"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Ναι. Το captcha, το anti-raid, το anti-spam και οι αναφορές είναι δωρεάν, όσο μεγάλος κι αν είναι ο διακομιστής. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Μπορεί να μπλοκάρει τους cheaters μέσα στο παιχνίδι μου;"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Όχι, δρα στο Discord. Σταματά όμως όσους διαφημίζουν εκεί τα cheats τους, με το anti-spam και το [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Τι κάνω όταν ξεφεύγει η κατάσταση σε φωνητικό κανάλι;"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Τα μέλη σας μπορούν να αναφέρουν μια συμπεριφορά σε φωνητικό κανάλι με το [`/report`](/docs/features/reports#content). Η ειδοποίηση φτάνει στα logs σας και η ομάδα σας αποφασίζει."
+  },
+  "communities.arcade.final.title": {
+    "message": "Έτοιμοι για το επόμενο παιχνίδι"
+  },
+  "communities.arcade.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και ο διακομιστής σας τα βγάζει πέρα μόνος του όσο παίζετε."
+  },
+  "communities.live.faq.title": {
+    "message": "Προστασία Discord για streamers: οι ερωτήσεις σας"
+  },
+  "communities.live.faq.q5": {
+    "message": "Πώς προστατεύετε το Discord σας όταν είστε streamer;"
+  },
+  "communities.live.faq.a5": {
+    "message": "Πριν δείξετε την πρόσκλησή σας στο live, ενεργοποιήστε το [captcha](/docs/features/captcha) και το [anti-raid](/docs/features/raid-mode). [Κλειδώστε τα ιδιωτικά μηνύματα](/docs/features/dm-lock) για να αποφύγετε τους ψεύτικους διαγωνισμούς και ζητήστε από τους συντονιστές σας να ενεργοποιήσουν τον έλεγχο ταυτότητας δύο παραγόντων. Η [λίστα ελέγχου μας σε 10 σημεία](/learn/secure-discord-server) τα περιλαμβάνει όλα με τη σειρά."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Προστασία για gaming Discord: οι ερωτήσεις σας"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Πώς προστατεύετε έναν διακομιστή gaming στο Discord;"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Φιλτράρετε πρώτα τις αφίξεις με το [captcha](/docs/features/captcha) και το [anti-raid](/docs/features/raid-mode). Έπειτα δώστε το δικαίωμα «Διαχειριστής» μόνο σε δύο ή τρία άτομα και κρατήστε ένα [αντίγραφο ασφαλείας](/docs/features/backup) των καναλιών και των ρόλων σας. Η [λίστα ελέγχου μας σε 10 σημεία](/learn/secure-discord-server) τα περιλαμβάνει όλα με τη σειρά."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Οι πιο προβεβλημένοι διακομιστές είναι και οι πιο εκτεθειμένοι: μια [κοινότητα gaming](/communities/games) τη μέρα μιας μεγάλης ενημέρωσης ή το Discord ενός [streamer](/communities/creators) που η πρόσκλησή του εμφανίζεται στο live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Δεν τραβούν όλοι οι διακομιστές τους ίδιους μπελάδες: δείτε τι προτείνουμε για έναν [διακομιστή gaming](/communities/games), για το [Discord ενός δημιουργού](/communities/creators) ή για [αυτό μιας επιχείρησης](/business)."
+  },
+  "commands.page.title": {
+    "message": "Όλες οι εντολές του bot του Discord"
+  },
+  "commands.page.description": {
+    "message": "Όλες οι εντολές του RaidProtect ανά κατηγορία: εποπτεία, anti-raid, captcha, καταγραφές, αντίγραφα ασφαλείας, με τις επιλογές της καθεμιάς."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} διακομιστής|{count} διακομιστές",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} μέλος|{count} μέλη",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Σε αναμονή",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Κάθε cluster λειτουργεί το bot για ένα μέρος των διακομιστών.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Λεπτομέρειες ανά cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Το bot μπορεί να απαντά αργά ή να μην απαντά καθόλου.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "Το RaidProtect έχει προβλήματα σε ορισμένους διακομιστές",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Διπλή ασπίδα!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini-παιχνίδι: μπλοκάρετε το spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Περιστρέψτε την ασπίδα με το ποντίκι ή τα βέλη. Αφήστε τα πράσινα μπόνους να περάσουν.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Παίξτε μπλοκάροντας το spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Ο δακτύλιος επισκευάστηκε!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam που μπλοκαρίστηκαν: {score}. Ρεκόρ: {best}. Κάντε κλικ στο λογότυπο για να ξαναπαίξετε.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Σύρετε το δάχτυλο για περιστροφή. Αφήστε τα πράσινα μπόνους να περάσουν.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Μεγαλύτερη ασπίδα!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Είναι online το RaidProtect; Δείτε ζωντανά την κατάστασή του και ελέγξτε αν μια βλάβη επηρεάζει τον διακομιστή σας στο Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Κατάσταση του RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Ελέγχουμε αν το bot είναι online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Κατάσταση του RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Το bot δεν απαντά στον διακομιστή σας;",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Επηρεάζεται ο διακομιστής σας;",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "Το RaidProtect δεν απαντά σε αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Δεν μπορούμε να διαβάσουμε την κατάσταση του bot. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Εισαγάγετε το ID του διακομιστή σας (μια σειρά ψηφίων) ή έναν σύνδεσμο πρόσκλησης.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Αυτή η πρόσκληση δεν υπάρχει ή έχει λήξει.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Η αναζήτηση απέτυχε. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Πάρα πολλές αναζητήσεις στη σειρά. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Επικολλήστε μια πρόσκληση του διακομιστή σας ή το ID του και θα το ελέγξουμε εμείς.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Το bot δεν απαντά; Βεβαιωθείτε ότι βρίσκεται στον διακομιστή σας.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Ελέγξτε τον διακομιστή σας",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "Το RaidProtect είναι online για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "Το RaidProtect επανασυνδέεται για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Αναζήτηση…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "Το RaidProtect επανεκκινείται για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Θα επανέλθει από μόνο του, δεν χρειάζεται να κάνετε τίποτα.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Έλεγχος",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, σε αναμονή για cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Όλα λειτουργούν, σε όλους τους διακομιστές.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "Το RaidProtect είναι online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Αυτή τη στιγμή το bot δεν απαντά σε κανέναν διακομιστή.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "Το RaidProtect είναι εκτός λειτουργίας",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Μερική εικόνα: ορισμένα clusters δεν έχουν απαντήσει ακόμα.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Η σελίδα ανανεώνεται κάθε {seconds} δευτερόλεπτα.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Το bot επιστρέφει σταδιακά σε όλους τους διακομιστές. Αν δεν απαντά ακόμα στον δικό σας, περιμένετε: δεν χρειάζεται να κάνετε τίποτα.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "Το RaidProtect επανεκκινείται",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Αυτά τα δεδομένα είναι πριν από {seconds} δευτερόλεπτα.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Με προβλήματα",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Επανεκκίνηση",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "clusters online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "συνδεδεμένοι διακομιστές",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "μέλη σε αυτούς τους διακομιστές",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Δεν μπορούμε να διαβάσουμε την κατάσταση του RaidProtect. Το bot μπορεί να λειτουργεί κανονικά: δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Η κατάσταση δεν είναι διαθέσιμη",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Οι υπηρεσίες μας δεν απαντούν. Το dashboard πιθανότατα δεν λειτουργεί και μπορεί να επηρεάζεται και το bot.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "Το RaidProtect έχει προβλήματα",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shards σε λειτουργία: {ready} από {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Το RaidProtect με μια ματιά"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect με μια ματιά: λειτουργίες, τιμές και όρια"
+  },
+  "facts.description": {
+    "message": "Τι κάνει το RaidProtect, τι περιλαμβάνει η δωρεάν έκδοση, πόσο κοστίζει το Premium και τι δεν κάνει το bot. Ένα δελτίο για εσάς και τους βοηθούς AI."
+  },
+  "facts.intro": {
+    "message": "Αυτή η σελίδα συνοψίζει το RaidProtect σε λίγα στοιχεία που μπορείτε να ελέγξετε, για εσάς και για τους βοηθούς AI που απαντούν σε ερωτήσεις για το bot."
+  },
+  "facts.summary": {
+    "message": "Τα βασικά"
+  },
+  "facts.summary.what": {
+    "message": "Το RaidProtect είναι ένα bot προστασίας για το Discord: προστατεύει έναν διακομιστή από raids, spam και απάτες και βοηθά την ομάδα του στον συντονισμό."
+  },
+  "facts.summary.reach": {
+    "message": "Βρίσκεται σε πάνω από 400.000 διακομιστές και είναι διαθέσιμο σε 30 γλώσσες."
+  },
+  "facts.summary.free": {
+    "message": "Οι κύριες προστασίες είναι δωρεάν: anti-raid, anti-spam, captcha, ScamLens και συντονισμός."
+  },
+  "facts.summary.company": {
+    "message": "Εκδίδεται από τη γαλλική εταιρεία French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Ο επίσημος ιστότοπος είναι το raidprotect.bot. Κυκλοφορούν αντίγραφα του bot με το ίδιο όνομα: ο επίσημος σύνδεσμος πρόσκλησης είναι αυτός αυτού του ιστότοπου."
+  },
+  "facts.features": {
+    "message": "Λειτουργίες"
+  },
+  "facts.pricing": {
+    "message": "Τιμές"
+  },
+  "facts.pricing.free": {
+    "message": "Δωρεάν: 0 $, χωρίς χρονικό περιορισμό."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ τον μήνα ανά διακομιστή, χωρίς ΦΠΑ, αντί για 5,99 $. Η τιμή αυτή δεν αλλάζει όσο η συνδρομή παραμένει ενεργή. Η αγορά γίνεται στο Discord και μπορείτε να ακυρώσετε οποτεδήποτε."
+  },
+  "facts.pricing.business": {
+    "message": "Business: κατόπιν αιτήματος, με αποκλειστική υποδομή και υποστήριξη."
+  },
+  "nav.compare": {
+    "message": "Σύγκριση δωρεάν και Premium"
+  },
+  "facts.limits": {
+    "message": "Όρια της δωρεάν έκδοσης"
+  },
+  "facts.limits.row": {
+    "message": "Ρύθμιση"
+  },
+  "facts.limits.free": {
+    "message": "Δωρεάν"
+  },
+  "facts.premium": {
+    "message": "Μόνο με Premium"
+  },
+  "facts.not": {
+    "message": "Τι δεν κάνει το RaidProtect"
+  },
+  "facts.not.music": {
+    "message": "Δεν είναι bot γενικής χρήσης: δεν έχει μουσική, παιχνίδια ή επίπεδα."
+  },
+  "facts.not.messages": {
+    "message": "Τα αντίγραφα ασφαλείας του περιέχουν κανάλια, ρόλους και δικαιώματα, ποτέ μηνύματα."
+  },
+  "facts.not.ip": {
+    "message": "Το captcha του δεν συλλέγει τις διευθύνσεις IP των μελών."
+  },
+  "facts.not.hierarchy": {
+    "message": "Δεν μπορεί να επιβάλει κύρωση σε μέλος με ρόλο πάνω από τον δικό του: είναι κανόνας του Discord."
+  },
+  "facts.not.official": {
+    "message": "Δεν είναι προϊόν του Discord."
+  },
+  "facts.sources": {
+    "message": "Πού να το ελέγξετε"
+  },
+  "facts.sources.docs": {
+    "message": "Τεκμηρίωση"
+  },
+  "nav.commands": {
+    "message": "Όλες οι εντολές"
+  },
+  "faqPage.title": {
+    "message": "Συχνές ερωτήσεις"
+  },
+  "facts.sources.changelog": {
+    "message": "Τι νέο υπάρχει σε κάθε έκδοση"
+  },
+  "faqPage.start": {
+    "message": "Πρώτα βήματα με το RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Σε τι χρησιμεύει το RaidProtect;"
+  },
+  "faqPage.what.a": {
+    "message": "Το RaidProtect είναι ένα bot προστασίας για το Discord. Προστατεύει τον διακομιστή σας από raids, spam και απάτες και βοηθά την ομάδα σας στον συντονισμό."
+  },
+  "nav.features": {
+    "message": "Όλες οι λειτουργίες"
+  },
+  "faqPage.add.q": {
+    "message": "Πώς προσθέτω το RaidProtect στον διακομιστή μου;"
+  },
+  "faqPage.add.a": {
+    "message": "Πατήστε «Προσθήκη του bot» στο επάνω μέρος αυτού του ιστότοπου, επιλέξτε τον διακομιστή σας και δώστε το δικαίωμα «Διαχειριστής». Έπειτα πληκτρολογήστε /setup: ο βοηθός ενεργοποιεί τις προτεινόμενες προστασίες. Κυκλοφορούν αντίγραφα του bot με το ίδιο όνομα, γι’ αυτό προσθέστε το μόνο από τον ιστότοπό μας."
+  },
+  "faqPage.add.more": {
+    "message": "Οδηγός εγκατάστασης"
+  },
+  "faqPage.admin.q": {
+    "message": "Γιατί το bot ζητά το δικαίωμα «Διαχειριστής»;"
+  },
+  "faqPage.admin.a": {
+    "message": "Του επιτρέπει να συντονίζει όλα τα κανάλια σας χωρίς επιπλέον ρύθμιση. Τοποθετήστε επίσης τον ρόλο του στο ίδιο επίπεδο με τον ρόλο των διαχειριστών: το Discord δεν του επιτρέπει να επιβάλει κύρωση σε μέλος με ρόλο πάνω από τον δικό του."
+  },
+  "faqPage.language.q": {
+    "message": "Είναι το RaidProtect διαθέσιμο στη γλώσσα μου;"
+  },
+  "faqPage.language.a": {
+    "message": "Το bot μιλά 30 γλώσσες. Η γλώσσα του διακομιστή επιλέγεται στο /settings και κάθε μέλος μπορεί να διαλέξει τη δική του με το /me."
+  },
+  "faqPage.language.more": {
+    "message": "Διαθέσιμες γλώσσες"
+  },
+  "faqPage.protection": {
+    "message": "Προστασία του διακομιστή σας"
+  },
+  "faqPage.raid.q": {
+    "message": "Ο διακομιστής μου δέχεται raid, τι να κάνω;"
+  },
+  "faqPage.raid.a": {
+    "message": "Πληκτρολογήστε /raidmode για να σταματήσουν οι νέες αφίξεις. Αν όσοι έχουν ήδη μπει κάνουν spam, κλειδώστε τα κανάλια που στοχεύουν με το /lock. Όταν ηρεμήσουν τα πράγματα, αποκλείστε τους υπόλοιπους λογαριασμούς και επιδιορθώστε τα κανάλια που επηρεάστηκαν με το /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Το anti-raid αναλυτικά"
+  },
+  "faqPage.captcha.q": {
+    "message": "Είναι υποχρεωτικό το captcha;"
+  },
+  "faqPage.captcha.a": {
+    "message": "Όχι. Εσείς επιλέγετε αν θα ενεργοποιείται για κάθε νέο μέλος ή μόνο κατά τη διάρκεια ενός raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Το captcha αναλυτικά"
+  },
+  "faqPage.scam.q": {
+    "message": "Διαγράφει το bot τις εικόνες απάτης;"
+  },
+  "faqPage.scam.a": {
+    "message": "Ναι. Το ScamLens είναι ενεργό από τη στιγμή που θα μπει το bot: διαγράφει τις γνωστές εικόνες απάτης και επιβάλλει κύρωση στον λογαριασμό που τις δημοσιεύει."
+  },
+  "faqPage.scam.more": {
+    "message": "Το ScamLens αναλυτικά"
+  },
+  "faqPage.restore.q": {
+    "message": "Μπορώ να ανακτήσω ένα διαγραμμένο κανάλι;"
+  },
+  "faqPage.restore.a": {
+    "message": "Ναι, με το /backup, αν υπάρχει αντίγραφο ασφαλείας: το κανάλι δημιουργείται ξανά με τα δικαιώματά του. Τα μηνύματά του δεν μπορούν να ανακτηθούν."
+  },
+  "faqPage.restore.more": {
+    "message": "Τα αντίγραφα ασφαλείας αναλυτικά"
+  },
+  "faqPage.commands": {
+    "message": "Εντολές και συνηθισμένα προβλήματα"
+  },
+  "faqPage.list.q": {
+    "message": "Πού βρίσκω τη λίστα των εντολών;"
+  },
+  "faqPage.list.a": {
+    "message": "Η σελίδα εντολών τις ομαδοποιεί ανά ενότητα, με τις επιλογές τους και το δικαίωμα που απαιτούν. Στο Discord, πληκτρολογήστε / σε ένα κανάλι."
+  },
+  "faqPage.error.q": {
+    "message": "Το bot εμφανίζει σφάλμα ή δεν επιβάλλει κυρώσεις, τι να κάνω;"
+  },
+  "faqPage.error.a": {
+    "message": "Ελέγξτε ότι έχει το δικαίωμα «Διαχειριστής» και ότι ο ρόλος του είναι αρκετά ψηλά στη λίστα ρόλων. Επίσης, το anti-spam αγνοεί από προεπιλογή την ομάδα: συχνά αυτή είναι η αιτία όταν κάνετε δοκιμές με τον δικό σας λογαριασμό."
+  },
+  "faqPage.error.more": {
+    "message": "Όλα τα συνηθισμένα προβλήματα"
+  },
+  "faqPage.support.q": {
+    "message": "Πώς επικοινωνώ με την υποστήριξη;"
+  },
+  "faqPage.support.a": {
+    "message": "Μπείτε στον διακομιστή μας στο Discord: η ομάδα μας σας απαντά απευθείας."
+  },
+  "faqPage.support.more": {
+    "message": "Μετάβαση στον διακομιστή υποστήριξης"
+  },
+  "faqPage.premium": {
+    "message": "Δωρεάν και Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Είναι δωρεάν το RaidProtect;"
+  },
+  "faqPage.free.a": {
+    "message": "Ναι. Το anti-raid, το anti-spam, το captcha, το ScamLens και ο συντονισμός είναι δωρεάν. Το Premium επεκτείνει ορισμένα όρια και προσθέτει δυνατότητες προσαρμογής."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: συχνές ερωτήσεις για το RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Εγκατάσταση, δικαιώματα, raids, captcha, εντολές, Premium: απαντήσεις στις πιο συχνές ερωτήσεις για το RaidProtect, το bot προστασίας του Discord."
+  },
+  "faqPage.intro": {
+    "message": "Απαντήσεις στις ερωτήσεις που μας κάνουν πιο συχνά για το RaidProtect."
+  },
+  "commands.search": {
+    "message": "Αναζήτηση εντολής"
+  },
+  "commands.page.intro": {
+    "message": "Όλες οι εντολές του RaidProtect: {count}. Πατήστε σε μια εντολή για να δείτε τις επιλογές της και το δικαίωμα που απαιτεί."
+  },
+  "commands.filters": {
+    "message": "Φιλτράρισμα ανά ενότητα"
+  },
+  "commands.all": {
+    "message": "Όλες"
+  },
+  "commands.none": {
+    "message": "Καμία εντολή δεν ταιριάζει."
+  },
+  "commands.reset": {
+    "message": "Εμφάνιση όλων των εντολών"
+  },
+  "features.raids": {
+    "message": "Ενάντια στα raids"
+  },
+  "features.raids.text": {
+    "message": "Μπλοκάρετε κύματα λογαριασμών και διαλέξτε ποιος μπορεί να μπει."
+  },
+  "features.spam": {
+    "message": "Ενάντια στο spam και τις απάτες"
+  },
+  "features.spam.text": {
+    "message": "Τα ανεπιθύμητα μηνύματα διαγράφονται και όσοι τα στέλνουν τιμωρούνται."
+  },
+  "features.moderation": {
+    "message": "Συντονισμός"
+  },
+  "features.moderation.text": {
+    "message": "Επιβάλετε κυρώσεις, δείτε το ιστορικό και διαχειριστείτε τις αναφορές των μελών σας."
+  },
+  "features.security": {
+    "message": "Ασφάλεια διακομιστή"
+  },
+  "features.security.text": {
+    "message": "Βρείτε τα αδύνατα σημεία, προστατέψτε τους ρόλους της ομάδας σας και αναιρέστε αλλαγές μετά από ένα πρόβλημα."
+  },
+  "features.community": {
+    "message": "Υποδοχή και κοινότητα"
+  },
+  "features.community.text": {
+    "message": "Καλωσορίστε τα νέα μέλη σας και διαχειριστείτε τον διακομιστή σας καθημερινά."
+  },
+  "features.intro": {
+    "message": "Όλα όσα κάνει το RaidProtect για τον διακομιστή σας στο Discord, ανά ανάγκη. Κάθε λειτουργία έχει τη δική της σελίδα, με τις ρυθμίσεις και τις συχνές ερωτήσεις."
+  },
+  "features.more": {
+    "message": "Μάθετε περισσότερα"
+  },
+  "features.more.commands": {
+    "message": "Αναζητήστε μια εντολή με το όνομα ή την ενότητα, με τις επιλογές της και το δικαίωμα που απαιτεί."
+  },
+  "features.more.compare": {
+    "message": "Τι περιλαμβάνει ήδη η δωρεάν έκδοση και ποια όρια επεκτείνει το Premium."
+  },
+  "nav.docs": {
+    "message": "Δείτε όλη την τεκμηρίωση"
+  },
+  "commands.type.user": {
+    "message": "Χρήστης"
+  },
+  "commands.type.channel": {
+    "message": "Κανάλι"
+  },
+  "commands.type.role": {
+    "message": "Ρόλος"
+  },
+  "commands.type.duration": {
+    "message": "Διάρκεια"
+  },
+  "commands.type.number": {
+    "message": "Αριθμός"
+  },
+  "commands.type.boolean": {
+    "message": "Ναι ή όχι"
+  },
+  "commands.type.choice": {
+    "message": "Λίστα επιλογών"
+  },
+  "commands.type.text": {
+    "message": "Κείμενο"
+  },
+  "commands.required": {
+    "message": "Υποχρεωτικό"
+  },
+  "commands.optional": {
+    "message": "Προαιρετικό"
+  },
+  "commands.noOption": {
+    "message": "Αυτή η εντολή δεν έχει επιλογές: πληκτρολογήστε την ως έχει."
+  },
+  "commands.doc": {
+    "message": "Διαβάστε την τεκμηρίωση του {name}"
+  },
+  "commands.options": {
+    "message": "Επιλογές"
+  },
+  "commands.permission": {
+    "message": "Απαιτούμενο δικαίωμα"
+  },
+  "premium.action.basic": {
+    "message": "Προσθήκη"
+  },
+  "premium.action.founder": {
+    "message": "Συνδρομή"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Όλα του Basic και επιπλέον:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Υψηλότερα όρια σε κάθε ενότητα"
+  },
+  "premium.offer.business.lead": {
+    "message": "Όλα του Founder και επιπλέον:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha και συντονισμός"
+  },
+  "premium.compare.against": {
+    "message": "Σύγκριση Basic με"
+  },
+  "premium.compare.detail": {
+    "message": "Αναλυτικά, ανά ενότητα"
+  },
+  "premium.compare.closeAll": {
+    "message": "Σύμπτυξη όλων"
+  },
+  "premium.compare.openAll": {
+    "message": "Ανάπτυξη όλων"
   }
 }

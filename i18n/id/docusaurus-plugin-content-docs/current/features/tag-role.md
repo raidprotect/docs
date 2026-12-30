@@ -1,5 +1,6 @@
 ---
 title: "Peran tag Discord: beri hadiah bagi pemakai tag server"
+heading: "Peran tag: beri hadiah bagi pemakai tag kamu"
 sidebar_label: Peran Tag
 description: "Beri peran otomatis kepada anggota yang memakai tag server Discord kamu, lalu peran lain bagi yang memakainya dalam waktu lama."
 keywords: ["tag server", "lencana server", "pakai tag", "role tag", "hadiah"]
@@ -52,7 +53,7 @@ Peran Tag diberikan otomatis kepada anggota mana pun: karena itu kami menolak pe
 - **Peran terkelola** oleh sebuah aplikasi atau oleh boost server: Discord melarang pemberiannya secara manual. Buat peran biasa sebagai gantinya.
 - **Peran yang berada di atas peran RaidProtect**: seret peran RaidProtect ke atasnya di **Pengaturan Server > Peran**.
 - **Peran yang berada di atas peran tertinggimu** (kecuali untuk pemilik server).
-- **Peran dengan izin sensitif**: Administrator, Ban, Kick, Kelola Server, kanal, pesan, peran, webhook, ekspresi, acara, atau utas. Tombol “**Cabut izin ini**”, di bawah pesan kesalahan, mencabutnya untuk kamu.
+- **Peran dengan [izin sensitif](/learn/discord-permissions)**: Administrator, Ban, Kick, Kelola Server, kanal, pesan, peran, webhook, ekspresi, acara, atau utas. Tombol “**Cabut izin ini**”, di bawah pesan kesalahan, mencabutnya untuk kamu.
 
 ### Kotak peringatan {#warnings}
 

@@ -189,7 +189,7 @@ export default function Home(): ReactNode {
   const layoutDescription = translate({
     id: 'landing.layout.description',
     message:
-      'RaidProtect est un bot Discord français ayant pour mission de protéger simplement votre serveur des utilisateurs malintentionnés.',
+      'Protégez votre serveur Discord des raids, du spam et des arnaques : captcha, anti-raid, anti-spam et modération, gratuits et en 30 langues.',
     description: 'Meta description for the landing page',
   });
   const aboutCurveAriaLabel = translate({

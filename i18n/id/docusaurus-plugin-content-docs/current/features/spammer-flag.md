@@ -1,5 +1,6 @@
 ---
 title: "Akun spammer Discord: blokir saat bergabung"
+heading: "Blokir akun yang ditandai Discord"
 sidebar_label: Akun yang ditandai Discord
 description: "Karantina, kick, atau ban akun yang ditandai Discord sebagai spammer, begitu mereka bergabung ke server Discord kamu."
 keywords: ["akun mencurigakan", "spammer", "lencana spammer", "akun ditandai"]

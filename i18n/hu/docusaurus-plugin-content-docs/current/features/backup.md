@@ -1,5 +1,6 @@
 ---
 title: "Discord-szerver mentése: létrehozás és visszaállítás"
+heading: "Mentések: állítsd vissza a szervered probléma után"
 sidebar_label: Mentések
 description: "Készíts mentést a Discord-szerveredről, állítsd vissza egy raid után, és vond vissza egy tag módosításait néhány kattintással."
 keywords: ["backup", "szerver visszaállítása", "törölt csatorna visszaállítása", "törölt csatornák", "nuke", "tönkretett szerver", "rosszindulatú moderátor", "szervermásolat", "visszavonás"]
@@ -8,7 +9,7 @@ keywords: ["backup", "szerver visszaállítása", "törölt csatorna visszaáll�
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, meghackelt staff-fiók vagy elrontott művelet? A RaidProtect mentésével úgy állíthatod vissza a Discord-szervered, ahogy előtte volt, anélkül, hogy mindent kézzel újra kellene csinálnod.
+Raid, [meghackelt staff-fiók](/learn/hacked-account) vagy elrontott művelet? A RaidProtect mentésével úgy állíthatod vissza a Discord-szervered, ahogy előtte volt, anélkül, hogy mindent kézzel újra kellene csinálnod.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Raid, meghackelt staff-fiók vagy elrontott művelet? A RaidProtect mentésével
 
 | A helyzeted | Mit tegyél |
 | --- | --- |
-| Egy tag mindent elrontott, vagy egy csatornát tévedésből töröltek | [Visszavonás](#undo): csak a kiválasztott módosítások vonódnak vissza. |
+| Egy tag [mindent elrontott](/learn/discord-nuke), vagy egy csatornát tévedésből töröltek | [Visszavonás](#undo): csak a kiválasztott módosítások vonódnak vissza. |
 | Az egész szervert érte kár | [Mentés visszaállítása](#restore): a szerver egy adott nap állapotát kapja vissza. |
 | Nagy változtatásra készülsz | [Készíts mentést](#create), mielőtt belekezdesz. |
 
@@ -117,7 +118,7 @@ Egy visszavonás **legfeljebb 500 módosítást** von vissza. Ennél többhöz i
 | Hozzáadott botok, meghívók, szálak és AutoMod-szabályok | |
 
 :::warning
-Az újra létrehozott csatorna **az üzenetei nélkül** tér vissza. Az újra létrehozott webhook címe megváltozik: cseréld le a régit mindenhol, ahol használtad.
+Az újra létrehozott csatorna **az üzenetei nélkül** tér vissza. Az újra létrehozott [webhook](/learn/discord-webhook) címe megváltozik: cseréld le a régit mindenhol, ahol használtad.
 :::
 
 <details>

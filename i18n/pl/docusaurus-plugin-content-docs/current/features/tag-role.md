@@ -1,5 +1,6 @@
 ---
 title: "Rola tagu na Discordzie: nagradzaj noszących tag"
+heading: "Rola tagu: nagradzaj osoby noszące Twój tag"
 sidebar_label: Rola Tagu
 description: "Automatycznie nadawaj rolę członkom, którzy noszą tag Twojego serwera Discord, a kolejne role tym, którzy noszą go długo."
 keywords: ["tag serwera", "odznaka serwera", "noszenie tagu", "nagroda"]
@@ -52,7 +53,7 @@ Rola Tagu jest nadawana automatycznie każdemu członkowi, dlatego odrzucamy rol
 - **Rola zarządzana** przez aplikację lub przez boost serwera: Discord zabrania nadawania jej ręcznie. Utwórz zamiast niej zwykłą rolę.
 - **Rola umieszczona wyżej niż rola RaidProtect**: przeciągnij rolę RaidProtect wyżej w **Ustawienia serwera > Role**.
 - **Rola umieszczona wyżej niż Twoja najwyższa rola** (poza właścicielem serwera).
-- **Rola z wrażliwymi uprawnieniami**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, wiadomościami, rolami, webhookami, wyrażeniami, wydarzeniami lub wątkami. Przycisk „**Usuń te uprawnienia**” pod błędem usuwa je za Ciebie.
+- **Rola z [wrażliwymi uprawnieniami](/learn/discord-permissions)**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, wiadomościami, rolami, webhookami, wyrażeniami, wydarzeniami lub wątkami. Przycisk „**Usuń te uprawnienia**” pod błędem usuwa je za Ciebie.
 
 ### Ramki z alertami {#warnings}
 

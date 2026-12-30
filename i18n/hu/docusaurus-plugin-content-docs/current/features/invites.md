@@ -1,5 +1,6 @@
 ---
 title: "Discord meghívók: követés, korlát és takarítás"
+heading: "Meghívók: követés, létrehozás és rendrakás"
 sidebar_label: Meghívók
 description: "Nézd meg, ki hív embereket a Discord szerveredre, készíts egyedi meghívókat, és maradj az 1000-es korlát alatt a /invites paranccsal."
 keywords: ["ki hívta meg", "meghívólinkek", "meghívó készítője", "meghívószámláló"]
@@ -63,7 +64,7 @@ Szükséged van a **Meghívó létrehozása** jogosultságra a kiválasztott csa
 A meghívó létrehozása után a RaidProtect összefoglalja a beállításait: csatorna, lejárat, felhasználások, szerepkörök és felhasználói lista.
 
 :::warning Elutasított szerepkörök
-A meghívó sosem ad érzékeny jogosultsággal (adminisztrátori, kezelési, moderációs…) rendelkező szerepkört, még akkor sem, ha a tulajdonos hozza létre: a [biztonsági audit](./audit.md) azonnal jelezné az ilyen meghívót. A szerkesztő elutasítja a szerepkört, és megnevezi az érintett jogosultságokat.
+A meghívó sosem ad [érzékeny jogosultsággal](/learn/discord-permissions) (adminisztrátori, kezelési, moderációs…) rendelkező szerepkört, még akkor sem, ha a tulajdonos hozza létre: a [biztonsági audit](./audit.md) azonnal jelezné az ilyen meghívót. A szerkesztő elutasítja a szerepkört, és megnevezi az érintett jogosultságokat.
 :::
 
 ## <BotIcon name="Filter" />Automatikus korlát <span className="badge-premium">Premium</span> {#auto-limit}

@@ -1,5 +1,6 @@
 ---
 title: "Sikkerhedsaudit af Discord: tjek din server"
+heading: "Sikkerhedsaudit: find svaghederne på din server"
 sidebar_label: Sikkerhedsaudit
 description: "Tjek din Discord-servers sikkerhed med /audit: en score ud af 100, listen over sårbarheder og en knap, der retter de fleste."
 keywords: ["er serveren sikker", "sikkerhedstjek", "farlige tilladelser", "sikkerhedshuller", "scan server", "diagnose"]
@@ -46,7 +47,7 @@ De **vejledende** kontroller vises i rapporten, men påvirker ikke scoren.
 |---|---|---|
 | **Serverkonfiguration** | Verifikationsniveau, filter for eksplicit indhold, tofaktorgodkendelse (2FA) for moderation, standardnotifikationer, raidadvarsler | DM Lock (offentlig server), antal bots |
 | **Roller** | Tilladelser for `@everyone`, roller, man kan tildele sig selv, roller givet via invitationer, administratorroller | Administratorbots |
-| **Kanaler** | Kanaltilladelser for `@everyone`, overflødige kanaltilladelser | Udtrykstilladelser for teamroller, gamle webhooks |
+| **Kanaler** | Kanaltilladelser for `@everyone`, overflødige kanaltilladelser | Udtrykstilladelser for teamroller, gamle [webhooks](/learn/discord-webhook) |
 
 Nogle præciseringer om disse kontroller:
 
@@ -107,7 +108,7 @@ Kør RaidProtects kommando `/audit`. Den kontrollerer serverens konfiguration, r
 
 ### Hvordan sikrer jeg min Discord-server?
 
-Start med de punkter, auditten kontrollerer: et verifikationsniveau på »**Middel**« eller højere, filteret for eksplicit indhold aktivt for alle medlemmer, tofaktorgodkendelse krævet for moderation og ingen følsomme tilladelser på `@everyone`. Beskyt derefter dine administratorroller med [Authentication Manager](./authentication-manager.mdx).
+Start med [de væsentlige indstillinger](/learn/secure-discord-server), som auditten delvist kontrollerer: et verifikationsniveau på »**Middel**« eller højere, filteret for eksplicit indhold aktivt for alle medlemmer, tofaktorgodkendelse krævet for moderation og ingen følsomme tilladelser på `@everyone`. Beskyt derefter dine administratorroller med [Authentication Manager](./authentication-manager.mdx).
 
 ### Hvilke tilladelser skal jeg fjerne fra `@everyone` på Discord?
 

@@ -31,7 +31,7 @@ export const checkField = (label: string, options: Array<{ label: string; descri
   input: { kind: "checkbox", options },
 });
 
-const LANGS: Array<[string, Opt["emoji"]]> = [
+export const LANGS: Array<[string, Opt["emoji"]]> = [
   ["English", "iconLanguageEN"],
   ["Français", "iconLanguageFR"],
   ["Español", "iconLanguageES"],

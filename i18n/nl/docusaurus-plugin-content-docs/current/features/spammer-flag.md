@@ -1,5 +1,6 @@
 ---
 title: "Spammeraccounts op Discord blokkeren bij binnenkomst"
+heading: "Door Discord gemarkeerde accounts blokkeren"
 sidebar_label: Door Discord gemarkeerde accounts
 description: "Zet accounts die Discord als spammer markeert in quarantaine, kick of ban ze zodra ze je Discord-server joinen."
 keywords: ["verdacht account", "spammer", "spammerlabel", "gemarkeerd account", "spamaccount"]

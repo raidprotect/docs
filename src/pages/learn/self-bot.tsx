@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {SelfBotScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +20,7 @@ export default function SelfBotPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.self-bot.metaDescription',
       message:
-        "Un self-bot automatise un compte utilisateur Discord via l'API, ce qui est interdit par Discord. Ce que c'est, comment il sert aux raids et au spam, et comment s'en protéger.",
+        "Un self-bot automatise un compte Discord classique, ce que Discord interdit. Ce que c'est, comment il sert aux raids et au spam, et comment s'en protéger.",
       description: 'Learn article meta description: self-bot',
     }),
     term: translate({
@@ -136,6 +138,9 @@ export default function SelfBotPage(): ReactNode {
                 </tr>
               </tbody>
             </table>
+            <Figure caption={translate({id: 'learn.self-bot.fig', message: "Un bot officiel affiche un badge. Un self-bot ressemble à n’importe quel membre, jusqu’au moment où il spamme."})}>
+              <SelfBotScene />
+            </Figure>
           </>
         ),
       },

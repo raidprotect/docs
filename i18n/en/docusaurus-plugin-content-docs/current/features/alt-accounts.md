@@ -1,5 +1,6 @@
 ---
 title: "Alt accounts on Discord: spot and sanction them"
+heading: "Alt accounts: spot and sanction them"
 sidebar_label: Alt Accounts
 description: "Spot alt accounts on your Discord server, link them with /alt and stop a banned member from coming back with a second account."
 keywords: ["alt account", "second account", "multiple accounts", "ban evasion", "bypass a ban", "banned user came back", "alts"]

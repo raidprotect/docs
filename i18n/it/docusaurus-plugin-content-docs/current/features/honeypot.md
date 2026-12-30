@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: il canale trappola contro gli spammer"
+heading: "HoneyPot: un canale trappola contro gli spammer"
 sidebar_label: HoneyPot
 description: "Crea un canale trappola sul tuo server Discord: gli account hackerati e i robot di spam che ci scrivono vengono sanzionati e i loro messaggi eliminati."
 keywords: ["canale trappola", "trappola per bot", "canale esca", "barattolo di miele", "catturare spambot"]
@@ -14,7 +15,7 @@ Un [account hackerato](/learn/token-grabber) o un robot di spam pubblica spesso 
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**A cosa serve:** catturare gli account hackerati e i robot che inviano spam di link o di testo.
+- <BotIcon name="HoneyPotWhite" />**A cosa serve:** catturare gli [account hackerati](/learn/hacked-account) e i robot che inviano spam di link o di testo.
 - <BotIcon name="Sanctions" />**Per impostazione predefinita:** una volta attivato, applica un softban immediato.
 - <BotIcon name="Settings" />**Dove si regola:** <SettingsPath to={['Protezione', 'HoneyPot']} />
 

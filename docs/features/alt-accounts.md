@@ -1,5 +1,6 @@
 ---
 title: "Doubles comptes Discord : repérer et sanctionner"
+heading: "Doubles comptes : les repérer et les sanctionner"
 sidebar_label: Doubles comptes
 description: "Repérez les doubles comptes sur votre serveur Discord, liez-les avec /alt et empêchez un membre banni de revenir avec un second compte."
 keywords: ["multi-compte", "second compte", "autre compte", "compte secondaire", "contourner un ban", "banni revient", "évasion de ban"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord-ilmoitus: anna jäsenten hälyttää"
+heading: "Ilmoitukset: anna jäsentesi hälyttää sinua"
 sidebar_label: Ilmoitukset
 description: "Anna jäsentesi ilmoittaa viestistä tai profiilista Discord-palvelimellasi. Moderaattorisi saavat hälytyksen ja käsittelevät sen yhdeltä kanavalta."
 keywords: ["valitus", "ilmianna jäsen", "ilmoita viestistä", "pingaa modit", "hälytä moderaattorit", "report"]

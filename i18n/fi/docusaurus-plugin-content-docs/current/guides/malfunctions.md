@@ -18,7 +18,7 @@ Jos ongelmasi ei ole tällä sivulla tai ratkaisu ei riitä, [ota yhteyttä tuke
 Virheilmoitus kertoo usein, mikä on vialla, mutta se voi olla myös yleisluontoinen. Kokeile tässä järjestyksessä:
 
 1. **Noudata annettuja ohjeita.** Jos botti pyytää tekemään jotain, tee se.
-2. **Tarkista komennon parametrit.** Katso [komentoluettelosta](../commands.mdx), miten komento kirjoitetaan. Hakasulkeita (`[]`) ei kirjoiteta.
+2. **Tarkista komennon parametrit.** Katso [komentoluettelosta](/commands), miten komento kirjoitetaan. Hakasulkeita (`[]`) ei kirjoiteta.
 3. **Tarkista botin oikeudet**: oikeus **Ylläpitäjä** ja rooli ylläpitäjien tasolla.
 4. **Yritä komentoa uudelleen.** Ongelma voi olla ohimenevä.
 

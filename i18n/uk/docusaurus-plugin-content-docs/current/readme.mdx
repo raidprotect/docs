@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Капча', 'Режим рейду', 'Антиспам', 'Санкції']} />
 </div>
 
-RaidProtect: це бот для захисту Discord-серверів: він оберігає ваш сервер від рейдів, спаму й шахрайства та допомагає команді модерувати. Ця документація пояснює, для чого потрібна кожна функція, як вона працює і як її налаштувати.
+RaidProtect: це бот для захисту Discord-серверів: він оберігає ваш сервер від [рейдів](/learn/discord-raid), [спаму](/learn/spam-discord) й [шахрайства](/learn/discord-scams) та допомагає команді модерувати. Ця документація пояснює, для чого потрібна кожна функція, як вона працює і як її налаштувати.
 
 Є питання чи зауваження до документації? [Приєднуйтесь до нашого сервера Discord](https://raidprotect.bot/discord): команда підтримки вам відповість, а також там можна стежити за новинами бота.
 
 ## <BotIcon name="Invite" />Початок роботи з RaidProtect {#start}
 
-Щоб почати користуватися RaidProtect, достатньо запросити його на свій сервер за наведеним нижче посиланням.
+Щоб почати, запросіть RaidProtect на свій сервер.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Запросити RaidProtect' }} />
-<br />
+<InviteCard title="Додайте RaidProtect на свій сервер" />
 
 :::danger
 Увага: **копії бота** поширюються **під назвою RaidProtect**. Запрошуйте його лише з нашого офіційного сайту.
@@ -38,7 +38,6 @@ RaidProtect: це бот для захисту Discord-серверів: він 
 Коли RaidProtect додано на ваш сервер, виконайте команду [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Покрокове встановлення' }} />
-<br />
 
 :::note
 Якщо ви нетерплячі (або поспішаєте), просто прочитайте підказки [команди `/setup`](./setup.md#recommended): вона підсумовує головне про кожну функцію.
@@ -52,11 +51,9 @@ RaidProtect: це бот для захисту Discord-серверів: він 
 У документації параметри команд позначено так: `(обов’язкові)` і `[необов’язкові]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Доступні мови' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Функції', description: 'Документація кожної з наших функцій.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Наші посібники', description: 'Посібники, які допоможуть вам якнайкраще.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Корисні посилання', description: 'Різні корисні посилання RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Доступні мови' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Функції', description: 'Документація кожної з наших функцій.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Наші посібники', description: 'Посібники, які допоможуть вам якнайкраще.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Корисні посилання', description: 'Різні корисні посилання RaidProtect.' }} />
+</LinkCards>

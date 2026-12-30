@@ -1,5 +1,6 @@
 ---
 title: "Anti-raid voor Discord: bescherm je server"
+heading: "Anti-raid: massale aankomsten blokkeren"
 sidebar_label: Anti-raid
 description: "De anti-raid van RaidProtect herkent golven van accounts op je Discord-server en blokkeert ze automatisch. Instellingen, commando's en veelgestelde vragen."
 keywords: ["aanval", "raid", "massale joins", "botraid", "server aangevallen", "raidbeveiliging", "anti-raid"]

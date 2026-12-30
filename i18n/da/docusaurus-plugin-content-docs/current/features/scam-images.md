@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam til Discord: bloker svindelbilleder"
+heading: "Bloker svindelbilleder med ScamLens"
 sidebar_label: Svindelbilleder
 description: "ScamLens, RaidProtects anti-scam, sletter svindelbilleder på din Discord-server og sanktionerer hackede konti. Aktivt som standard."
 keywords: ["svindel", "scam", "falsk billede", "falsk giveaway", "MrBeast", "krypto", "casino", "phishing", "skærmbillede"]
@@ -14,7 +15,7 @@ Et medlem af din Discord-server poster pludselig en falsk giveaway eller en casi
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Hvad det bruges til:** at fjerne svindelbilleder (krypto, falske giveaways, falske casinoreklamer), før et medlem går i fælden.
+- <BotIcon name="ScamLens" />**Hvad det bruges til:** at fjerne [svindelbilleder](/learn/discord-scams) (krypto, falske giveaways, falske casinoreklamer), før et medlem går i fælden.
 - <BotIcon name="Time" />**Som standard:** aktivt, så snart RaidProtect kommer til din server, uden at du indstiller noget.
 - <BotIcon name="Settings" />**Hvor du indstiller det:** <SettingsPath to={['Beskyttelse', 'Automod', 'Billeder']} />
 

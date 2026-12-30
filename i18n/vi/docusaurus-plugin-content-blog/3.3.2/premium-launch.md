@@ -1,5 +1,6 @@
 ---
 title: 'Ra mắt Premium trên RaidProtect'
+description: "RaidProtect vẫn miễn phí. Premium thêm giới hạn cao hơn, quyền dùng thử tính năng mới sớm và góp phần tài trợ cho dự án."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

@@ -1,11 +1,31 @@
 ---
-title: Nyheder
+title: "Nyheder og opdateringer til botten"
+sidebar_label: Nyheder
+description: "Alle opdateringer af RaidProtect, version for version: nye funktioner, indstillinger, sprog og rettelser til Discord-beskyttelsesbotten."
 keywords: ["changelog", "opdateringer", "nyheder", "versioner"]
 ---
 
 import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
+
+## 4.0.0 Dashboard Update (25/12/2026) {#4-0-0}
+
+På kalenderens sidste låge kommer RaidProtects dashboard i offentlig beta.
+
+- [Dashboard](/blog/4.0.0-dashboard-update): indstil RaidProtect fra din browser, på computer og telefon. Det er stadig under test og kun tilgængeligt for betaens medlemmer.
+- [Deltag i betaen](/blog/4.0.0-dashboard-update#join): du ansøger på Discord.
+- Indstillingerne er de samme som i `/settings`: en indstilling, der ændres det ene sted, ændres også det andet.
+- [`/me`](./features/authentication-manager.mdx#auth-profile) erstatter `/auth-profile`: kommandoen administrerer stadig din autentificeringsprofil og gør det nu også muligt at vælge [det sprog, botten svarer dig på](./language.md#me), på alle servere.
+
+En stor del af botten er også blevet omskrevet:
+
+- Omskrivning af udløbssystemet (sanktioner, captcha, lukning af DM, oversigter).
+- Omskrivning af køerne til masse-handlinger.
+- Omskrivning af loghistorikken.
+- Omskrivning af cachen til indstillinger og AutoMod-regler.
+- Nyt kommunikationssystem mellem botten og dashboardet.
+- Hundredvis af rettelser og optimeringer.
 
 ## 3.18.0 Eskalering af sanktioner (24. december 2026) {#3-18-0}
 

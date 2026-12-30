@@ -1,5 +1,6 @@
 ---
 title: "Captcha no Discord: verificar os novos membros"
+heading: "Captcha: verificar os novos membros"
 sidebar_label: Captcha (Verificação)
 description: "Adicione um captcha à entrada do seu servidor Discord: cada novo membro prova que é humano, e raids e selfbots ficam de fora."
 keywords: ["verificação", "verificar membros", "humano ou robô", "bots entrando", "selfbots", "anti bot"]

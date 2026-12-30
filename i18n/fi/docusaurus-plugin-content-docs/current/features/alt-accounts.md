@@ -1,5 +1,6 @@
 ---
 title: "Kaksoistilit Discordissa: tunnista ja rankaise"
+heading: "Kaksoistilit: tunnista ja rankaise"
 sidebar_label: Kaksoistilit
 description: "Tunnista kaksoistilit Discord-palvelimellasi, linkitä ne komennolla /alt ja estä porttikiellon saanutta jäsentä palaamasta toisella tilillä."
 keywords: ["alt-tili", "toinen tili", "kakkostili", "kaksoistili", "bannin kiertäminen", "bannattu palasi", "porttikiellon kierto"]

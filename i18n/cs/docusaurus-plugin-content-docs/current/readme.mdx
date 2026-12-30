@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'Režim raidu', 'Anti-spam', 'Sankce']} />
 </div>
 
-RaidProtect je ochranný bot pro Discord: brání váš server proti raidům, spamu a podvodům a pomáhá vašemu týmu s moderací. Tato dokumentace vysvětluje, k čemu každá funkce slouží, jak funguje a jak ji nastavit.
+RaidProtect je ochranný bot pro Discord: brání váš server proti [raidům](/learn/discord-raid), [spamu](/learn/spam-discord) a [podvodům](/learn/discord-scams) a pomáhá vašemu týmu s moderací. Tato dokumentace vysvětluje, k čemu každá funkce slouží, jak funguje a jak ji nastavit.
 
 Máte otázku nebo připomínku k dokumentaci? [Připojte se na náš server Discord](https://raidprotect.bot/discord): odpoví vám náš tým podpory a najdete tam i novinky o botovi.
 
 ## <BotIcon name="Invite" />Začínáme s RaidProtectem {#start}
 
-Chcete-li RaidProtect začít používat, stačí ho pozvat na svůj server pomocí následujícího odkazu.
+Pro začátek pozvěte RaidProtect na svůj server.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Pozvat RaidProtect' }} />
-<br />
+<InviteCard title="Přidejte RaidProtect na svůj server" />
 
 :::danger
 Pozor, objevují se **kopie bota**, které **používají jméno RaidProtect**. Pozvěte ho pouze z našeho oficiálního webu.
@@ -38,7 +38,6 @@ Aby RaidProtect fungoval správně:
 Jakmile RaidProtect přidáte na svůj server, spusťte příkaz [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Řízená instalace' }} />
-<br />
 
 :::note
 Pro méně odvážné (nebo ty, kteří spěchají) stačí přečíst si údaje u [příkazu `/setup`](./setup.md#recommended), který shrnuje hlavní informace o každé funkci.
@@ -52,11 +51,9 @@ Prohlédněte si jednotlivé části této dokumentace a zjistěte, jaké všec
 V dokumentaci se parametry příkazů zobrazují takto, jsou-li `(povinné)`, a takto, jsou-li `[volitelné]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupné jazyky' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupné jazyky' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
+</LinkCards>

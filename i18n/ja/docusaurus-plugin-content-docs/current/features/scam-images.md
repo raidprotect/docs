@@ -1,5 +1,6 @@
 ---
 title: "Discord の詐欺対策：詐欺画像を自動ブロック"
+heading: "ScamLens で詐欺画像をブロック"
 sidebar_label: 詐欺画像
 description: "RaidProtect の詐欺対策 ScamLens が、詐欺画像を削除し乗っ取られたアカウントを処罰。既定で有効です。"
 keywords: ["詐欺", "scam", "偽画像", "偽プレゼント企画", "MrBeast", "仮想通貨", "カジノ", "フィッシング", "写真"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**用途**：メンバーが騙される前に、詐欺画像（仮想通貨、偽のプレゼント企画、偽のカジノ宣伝）を取り除きます。
+- <BotIcon name="ScamLens" />**用途**：メンバーが騙される前に、[詐欺](/learn/discord-scams)画像（仮想通貨、偽のプレゼント企画、偽のカジノ宣伝）を取り除きます。
 - <BotIcon name="Time" />**既定**：RaidProtect がサーバーに参加した時点で有効になり、設定は不要です。
 - <BotIcon name="Settings" />**設定場所**：<SettingsPath to={['保護', 'Automod', '画像']} />
 

@@ -1,5 +1,6 @@
 ---
 title: "Discord server backup: create and restore"
+heading: "Backups: restore your server after a problem"
 sidebar_label: Backups
 description: "Back up your Discord server with RaidProtect (channels, roles, permissions, settings, emojis), restore it after a raid and undo a member's changes in a few clicks."
 keywords: ["backup", "restore server", "recover deleted channel", "deleted channels", "nuke", "server nuked", "rogue mod", "copy a server", "undo"]
@@ -8,7 +9,7 @@ keywords: ["backup", "restore server", "recover deleted channel", "deleted chann
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-A raid, a hacked staff account or a wrong click? With RaidProtect's backup, you put your Discord server back as it was, without rebuilding everything by hand.
+A raid, a [hacked staff account](/learn/hacked-account) or a wrong click? With RaidProtect's backup, you put your Discord server back as it was, without rebuilding everything by hand.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ A raid, a hacked staff account or a wrong click? With RaidProtect's backup, you 
 
 | Your situation | What to do |
 | --- | --- |
-| A member broke everything, or a channel was deleted by mistake | [Roll back](#undo): only the changes you choose are undone. |
+| A member [broke everything](/learn/discord-nuke), or a channel was deleted by mistake | [Roll back](#undo): only the changes you choose are undone. |
 | The whole server is affected | [Restore a backup](#restore): the server goes back to the state of a given day. |
 | You are preparing a big change | [Create a backup](#create) before you start. |
 
@@ -117,7 +118,7 @@ A rollback undoes **500 changes at most**. Beyond that, run a second one, or [re
 | Bots, invites, threads and AutoMod rules added | |
 
 :::warning
-A recreated channel comes back **without its messages**. A recreated webhook changes its address: replace the old one everywhere you used it.
+A recreated channel comes back **without its messages**. A recreated [webhook](/learn/discord-webhook) changes its address: replace the old one everywhere you used it.
 :::
 
 <details>

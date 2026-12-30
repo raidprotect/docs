@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: 링크·단어·이미지 차단"
+heading: "AutoMod: 링크, 단어, 이미지 필터"
 sidebar_label: Automod
 description: "링크, 금지 단어, 초대 링크, 사기 이미지를 RaidProtect에서 설정하는 AutoMod로 자동 차단해요."
 keywords: ["욕설", "비속어", "금지어", "필터", "단어 차단", "링크 차단", "홍보 차단", "초대 링크 차단", "링크 방지"]
@@ -7,7 +8,7 @@ keywords: ["욕설", "비속어", "금지어", "필터", "단어 차단", "링�
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-사기 링크, 욕설, 다른 서버 초대 링크는 모더레이터가 없는 시간에도 올라올 수 있어요. RaidProtect의 **Automod**는 자체 필터와 **Discord AutoMod** 필터를 한 화면에 모아 이런 콘텐츠를 알아서 지워요. 필터마다 메시지 작성자에게 적용할 제재를 따로 정할 수 있어요.
+[사기](/learn/discord-scams) 링크, 욕설, 다른 서버 초대 링크는 모더레이터가 없는 시간에도 올라올 수 있어요. RaidProtect의 **Automod**는 자체 필터와 **Discord AutoMod** 필터를 한 화면에 모아 이런 콘텐츠를 알아서 지워요. 필터마다 메시지 작성자에게 적용할 제재를 따로 정할 수 있어요.
 
 <InBrief>
 

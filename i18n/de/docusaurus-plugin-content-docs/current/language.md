@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect spricht alle Sprachen von Discord. Sie wählen, welche Ihre Mitglieder in den öffentlichen Nachrichten sehen, oder lassen den Bot der Sprache Ihres Servers folgen.
 
 - **Öffentliche Nachrichten** (Logs, Captcha, Meldungen …): Sie erscheinen in der für den Server gewählten Sprache.
-- **Private oder temporäre Nachrichten**: Sie bleiben in der Sprache der Person, die den Bot verwendet.
+- **Private oder temporäre Nachrichten**: Sie erscheinen in der Sprache der Person, die den Bot verwendet. Diese kann sie [selbst wählen](#me).
 
 ## <BotIcon name="Settings" />Sprache des Bots ändern {#change}
 
@@ -25,6 +25,14 @@ Die Änderung wird sofort wirksam und erscheint in den Logs des Servers.
 ### Der Sprache des Servers folgen {#follow}
 
 Die erste Option, „**Sprache des Servers übernehmen**“, übernimmt die Hauptsprache, die in den Community-Einstellungen von Discord festgelegt ist. Das ist die Standardeinstellung.
+
+## <BotIcon name="User" />Die Sprache Ihrer Antworten wählen {#me}
+
+<Command name="/me" />
+
+Standardmäßig antwortet Ihnen RaidProtect in der Sprache Ihrer Discord-App. Um sie zu ändern, führen Sie `/me` aus und wählen eine Sprache aus der Liste. Sie gilt für Ihre Antworten auf allen Servern und ändert nichts für die anderen Mitglieder.
+
+Um zur Ausgangseinstellung zurückzukehren, wählen Sie „**Sprache von Discord übernehmen**“.
 
 ## <BotIcon name="Language" />Verfügbare Sprachen {#supported}
 
@@ -45,4 +53,4 @@ Klicken Sie in `/settings` im Tab „**Allgemein**“ neben „**Sprache**“ au
 
 ### Warum antwortet mir der Bot in einer anderen Sprache als der des Servers?
 
-Private oder temporäre Antworten erscheinen in der Sprache der Person, die den Bot verwendet, nicht in der des Servers. Nur öffentliche Nachrichten folgen der in `/settings` gewählten Sprache.
+Private oder temporäre Antworten erscheinen in der Sprache der Person, die den Bot verwendet, nicht in der des Servers. Nur öffentliche Nachrichten folgen der in `/settings` gewählten Sprache. Um Ihre eigene zu wählen, führen Sie [`/me`](#me) aus.

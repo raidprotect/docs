@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: filtrare link, parole e immagini"
+heading: "AutoMod: filtrare link, parole e immagini"
 sidebar_label: Automod
 description: "Blocca link, parole vietate, inviti e immagini truffa sul tuo server Discord con l'AutoMod impostato da RaidProtect."
 keywords: ["insulti", "parolacce", "parole vietate", "filtro parole", "bloccare una parola", "bloccare i link", "anti link", "inviti Discord", "pubblicità"]
@@ -7,7 +8,7 @@ keywords: ["insulti", "parolacce", "parole vietate", "filtro parole", "bloccare 
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Un link truffa, un insulto o un invito a un altro server può essere pubblicato a qualsiasi ora, anche quando nessun moderatore è presente. L'**Automod** di RaidProtect elimina questi contenuti da solo, con i suoi filtri e quelli dell'**AutoMod di Discord**, riuniti in un'unica schermata. Ogni filtro ha la sua sanzione per l'autore del messaggio.
+Un link [truffa](/learn/discord-scams), un insulto o un invito a un altro server può essere pubblicato a qualsiasi ora, anche quando nessun moderatore è presente. L'**Automod** di RaidProtect elimina questi contenuti da solo, con i suoi filtri e quelli dell'**AutoMod di Discord**, riuniti in un'unica schermata. Ogni filtro ha la sua sanzione per l'autore del messaggio.
 
 <InBrief>
 

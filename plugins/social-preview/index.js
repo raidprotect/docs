@@ -7,7 +7,8 @@
  * puis injecte og:image / twitter:image / og:type / og:image:alt et le payload
  * discord:component-embed (carte enrichie quand le lien est collé dans Discord).
  * Rendu via Satori (HTML/CSS -> SVG) + resvg (SVG -> PNG) + sharp (compression).
- * Tourne par locale (titres localisés). Cache persistant pour des rebuilds rapides.
+ * Tourne par locale (titres localisés). Cache persistant pour des rebuilds rapides,
+ * et rendu réparti sur les cœurs de la machine (render-pool.js).
  *
  * Build-time only : les polices TTF/OTF vivent dans ce dossier (non servies). */
 
@@ -15,6 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const injectComponentEmbeds = require('./component-embed');
+const renderCards = require('./render-pool');
 
 const TEMPLATE_VERSION = '3'; // bump pour invalider le cache
 const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
@@ -23,7 +25,7 @@ const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW
 // empilés) et le CJK n'y sont pas couverts, les cartes de partage de ces langues retombent sur
 // l'image par défaut du site plutôt que d'afficher des carrés. Même repli pour le cyrillique, le grec,
 // le coréen, le devanagari, le thaï et le roumain (ț absent d'Objectivity).
-const UNSUPPORTED_GLYPH_LOCALES = ['vi', 'ja', 'zh-CN', 'zh-TW', 'ro', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
+const UNSUPPORTED_GLYPH_LOCALES = require('./unsupported-locales.json');
 
 const FEATURE_ICON = {
   'raid-mode': 'iconAntiraidWhite.svg',
@@ -106,6 +108,9 @@ const STAT = {
 
 // Pages marketing (chemins relatifs à l'outDir de la locale).
 const MARKETING = [
+  'commands.html',
+  'faq.html',
+  'facts.html',
   'premium.html',
   'business.html',
   'communities/games.html',
@@ -114,49 +119,6 @@ const MARKETING = [
 
 // Pages commerciales : titre + points mis en avant (au lieu du simple titre).
 const HIGHLIGHTS = {
-  'premium.html': {
-    pill: 'Premium',
-    title: {
-      fr: 'Poussez RaidProtect plus loin',
-      en: 'Push RaidProtect further',
-      de: 'Holen Sie mehr aus RaidProtect',
-      es: 'Lleva RaidProtect más lejos',
-      pt: 'Leve o RaidProtect além',
-      it: 'Porta RaidProtect più in là',
-      tr: 'RaidProtect\'i bir adım öteye taşıyın',
-      id: 'Bawa RaidProtect lebih jauh',
-      cs: 'Posuňte RaidProtect dál',
-      da: 'Tag RaidProtect videre',
-      hr: 'Izvucite više iz RaidProtecta',
-      lt: 'Išnaudokite RaidProtect daugiau',
-      hu: 'Hozd ki a többet a RaidProtectből',
-      nl: 'Haal meer uit RaidProtect',
-      no: 'Ta RaidProtect videre',
-      pl: 'Wyciśnij więcej z RaidProtect',
-      fi: 'Vie RaidProtect pidemmälle',
-      sv: 'Ta RaidProtect längre',
-    },
-    points: {
-      fr: ['Sanctions à votre vocabulaire', 'Anti-raid en mode expulsion', 'Limites étendues sur vos modules', 'Accès anticipé aux nouveautés'],
-      en: ['Sanctions in your own words', 'Kick-mode anti-raid', 'Higher limits on your modules', 'Early access to new features'],
-      de: ['Sanktionen in Ihren Worten', 'Anti-Raid im Kick-Modus', 'Höhere Limits für Ihre Module', 'Früher Zugang zu Neuheiten'],
-      es: ['Sanciones a tu medida', 'Anti-raid en modo expulsión', 'Límites ampliados en tus módulos', 'Acceso anticipado a novedades'],
-      pt: ['Sanções no seu vocabulário', 'Anti-raid em modo expulsão', 'Limites ampliados nos seus módulos', 'Acesso antecipado às novidades'],
-      it: ['Sanzioni con il tuo lessico', 'Anti-raid in modalità espulsione', 'Limiti estesi sui tuoi moduli', 'Accesso anticipato alle novità'],
-      tr: ['Sizin diliniz ile yaptırımlar', 'Atma modlu anti-raid', 'Modüllerinizde genişletilmiş limitler', 'Yeniliklere erken erişim'],
-      id: ['Sanksi dengan kata-katamu sendiri', 'Anti-raid mode kick', 'Batas lebih tinggi untuk modulmu', 'Akses awal ke fitur baru'],
-      cs: ['Sankce vašimi slovy', 'Anti-raid v režimu vyhazování', 'Vyšší limity vašich modulů', 'Přednostní přístup k novinkám'],
-      da: ['Sanktioner med dine egne ord', 'Anti-raid med kick', 'Højere grænser for dine moduler', 'Tidlig adgang til nyheder'],
-      hr: ['Sankcije vašim riječima', 'Anti-raid s izbacivanjem', 'Veća ograničenja za vaše module', 'Rani pristup novostima'],
-      lt: ['Sankcijos jūsų žodžiais', 'Anti-raid su išmetimu', 'Didesni modulių limitai', 'Ankstyva prieiga prie naujovių'],
-      hu: ['Szankciók a saját szavaiddal', 'Anti-raid kirúgás módban', 'Magasabb korlátok a moduljaidon', 'Korai hozzáférés az újdonságokhoz'],
-      nl: ['Sancties in je eigen woorden', 'Anti-raid met kick', 'Hogere limieten voor je modules', 'Vroege toegang tot nieuwe functies'],
-      no: ['Sanksjoner med dine egne ord', 'Anti-raid med kick', 'Høyere grenser for modulene dine', 'Tidlig tilgang til nyheter'],
-      pl: ['Sankcje Twoimi słowami', 'Anti-raid w trybie wyrzucania', 'Wyższe limity modułów', 'Wcześniejszy dostęp do nowości'],
-      fi: ['Rangaistukset omin sanoin', 'Anti-raid potkutilassa', 'Korkeammat rajat moduuleihisi', 'Uutuudet ensimmäisten joukossa'],
-      sv: ['Sanktioner med dina egna ord', 'Anti-raid med kick', 'Högre gränser för dina moduler', 'Tidig tillgång till nyheter'],
-    },
-  },
   'business.html': {
     pill: 'Business',
     title: {
@@ -202,21 +164,36 @@ const HIGHLIGHTS = {
   },
 };
 
+// Images dessinées par langue pour /premium et /recap (cards/render.js), et le logo de la carte Premium.
+const CARDS_DIR = path.join(__dirname, 'cards');
+
+function copyCards(outDir, locale) {
+  const ogDir = path.join(outDir, 'img', 'og');
+  fs.mkdirSync(ogDir, {recursive: true});
+  for (const card of ['premium', 'recap']) fs.copyFileSync(path.join(CARDS_DIR, card, `${locale}.webp`), path.join(ogDir, `${card}.webp`));
+  fs.copyFileSync(path.join(CARDS_DIR, 'logo.webp'), path.join(ogDir, 'premium-logo.webp'));
+  // Les cartes en éventail du haut de /learn : sans texte à traduire, la même image sert à toutes les langues.
+  fs.copyFileSync(path.join(CARDS_DIR, 'learn.webp'), path.join(ogDir, 'learn.webp'));
+}
+
+function injectImage(file, url, alt) {
+  const tags =
+    `<meta property="og:image" content="${url}"/>` +
+    `<meta property="og:image:width" content="1200"/>` +
+    `<meta property="og:image:height" content="630"/>` +
+    `<meta property="og:image:alt" content="${alt.replace(/"/g, '&quot;')}"/>` +
+    `<meta name="twitter:image" content="${url}"/>` +
+    `<meta name="twitter:card" content="summary_large_image"/>`;
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('</head>', `${tags}</head>`));
+}
+
 function injectFallbackImage(outDir, defaultUrl) {
   let fallback = 0;
   for (const file of walk(outDir)) {
     const rel = path.relative(outDir, file).split(path.sep).join('/');
     if (LOCALES.includes(rel.split('/')[0])) continue;
-    const html = fs.readFileSync(file, 'utf8');
-    if (/<meta[^>]+property="og:image"/i.test(html)) continue;
-    const tags =
-      `<meta property="og:image" content="${defaultUrl}"/>` +
-      `<meta property="og:image:width" content="1200"/>` +
-      `<meta property="og:image:height" content="630"/>` +
-      `<meta property="og:image:alt" content="RaidProtect"/>` +
-      `<meta name="twitter:image" content="${defaultUrl}"/>` +
-      `<meta name="twitter:card" content="summary_large_image"/>`;
-    fs.writeFileSync(file, html.replace('</head>', `${tags}</head>`));
+    if (/<meta[^>]+property="og:image"/i.test(fs.readFileSync(file, 'utf8'))) continue;
+    injectImage(file, defaultUrl, 'RaidProtect');
     fallback++;
   }
   return fallback;
@@ -268,18 +245,23 @@ module.exports = function socialPreviewPlugin(context) {
       if (UNSUPPORTED_GLYPH_LOCALES.includes(currentLocale)) {
         // Sans carte propre à la langue, on reprend la carte générique de la locale par défaut.
         const siteUrl = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '');
+        copyCards(outDir, currentLocale);
+        const premium = path.join(outDir, 'premium.html');
+        injectImage(premium, `${siteUrl}${localePrefix}/img/og/premium.webp`, extractTitle(fs.readFileSync(premium, 'utf8')));
+        const learn = path.join(outDir, 'learn.html');
+        if (fs.existsSync(learn)) injectImage(learn, `${siteUrl}${localePrefix}/img/og/learn.webp`, extractTitle(fs.readFileSync(learn, 'utf8')));
         const fallback = injectFallbackImage(outDir, `${siteUrl}/img/og/default.png`);
-        console.log(`[social-preview] (${currentLocale}) ${fallback} pages sur la carte générique.`);
+        const embeds = injectComponentEmbeds({
+          siteDir: context.siteDir,
+          outDir,
+          base: `${siteUrl}${localePrefix}`,
+          locale: currentLocale,
+          marketing: MARKETING,
+        });
+        console.log(`[social-preview] (${currentLocale}) ${fallback} pages sur la carte générique, ${embeds} cartes Discord.`);
         return;
       }
-      const satori = (await import('satori')).default;
       const {Resvg} = require('@resvg/resvg-js');
-      const sharp = require('sharp');
-
-      const fonts = [
-        {name: 'Nohemi', data: fs.readFileSync(path.join(__dirname, 'fonts/nohemi-700.ttf')), weight: 700, style: 'normal'},
-        {name: 'Objectivity', data: fs.readFileSync(path.join(__dirname, 'fonts/objectivity-regular.otf')), weight: 400, style: 'normal'},
-      ];
 
       const iconCache = {};
       const iconDataUri = (file) => {
@@ -304,7 +286,7 @@ module.exports = function socialPreviewPlugin(context) {
         logoUri = null;
       }
 
-      // Coche rouge pour les points mis en avant (premium/business).
+      // Coche rouge pour les points mis en avant (business).
       const checkSvg =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#d35f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
       const checkUri = `data:image/png;base64,${Buffer.from(
@@ -342,8 +324,11 @@ module.exports = function socialPreviewPlugin(context) {
       const ogDir = path.join(outDir, 'img', 'og');
       fs.mkdirSync(ogDir, {recursive: true});
       fs.mkdirSync(cacheDir, {recursive: true});
+      copyCards(outDir, currentLocale);
       const base = (siteConfig.url || 'https://raidprotect.bot').replace(/\/$/, '') + localePrefix;
       let count = 0;
+      const missing = new Map();
+      const copies = [];
 
       for (const p of pages) {
         if (!fs.existsSync(p.file)) continue;
@@ -372,6 +357,7 @@ module.exports = function socialPreviewPlugin(context) {
         }
 
         // Pages commerciales : titre + points mis en avant.
+        const premium = p.rel === 'premium.html';
         const hl = p.kind === 'marketing' ? HIGHLIGHTS[p.rel] : null;
         const hlTitle = hl ? hl.title[currentLocale] || hl.title[defaultLocale] : null;
         const hlPoints = hl ? hl.points[currentLocale] || hl.points[defaultLocale] : null;
@@ -386,99 +372,93 @@ module.exports = function socialPreviewPlugin(context) {
           .digest('hex');
         const cachePath = path.join(cacheDir, `${key}.png`);
 
-        let png;
-        if (fs.existsSync(cachePath)) {
-          png = fs.readFileSync(cachePath);
-        } else {
+        if (!premium && !fs.existsSync(cachePath) && !missing.has(cachePath)) {
           const icon = iconFile ? iconDataUri(iconFile) : null;
-          const svg = await satori(
+          missing.set(
+            cachePath,
             el('div', {
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              width: '100%',
-              height: '100%',
-              padding: 72,
-              backgroundColor: '#111019',
-              backgroundImage: 'radial-gradient(1200px 630px at 100% 0%, rgba(211,95,95,0.28), rgba(17,16,25,0) 60%)',
-              color: '#ffffff',
-              fontFamily: 'Objectivity',
-            }, [
-              el('div', {display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between'}, [
-                el('div', {display: 'flex', flexDirection: 'column'}, [
-                  logoUri
-                    ? {type: 'img', props: {src: logoUri, width: 330, height: 42, style: {width: 330, height: 42}}}
-                    : el('div', {display: 'flex', fontFamily: 'Nohemi', fontSize: 34, fontWeight: 700}, 'RaidProtect'),
-                  el('div', {display: 'flex', fontSize: 23, color: '#8f8ea0', marginTop: 16}, tagline),
-                ]),
-                ...(category
-                  ? [el('div', {
-                      display: 'flex',
-                      fontSize: 22,
-                      padding: '8px 20px',
-                      borderRadius: 999,
-                      color: '#cbcad6',
-                      border: '1px solid rgba(255,255,255,0.22)',
-                    }, category)]
-                  : []),
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            width: '100%',
+            height: '100%',
+            padding: 72,
+            backgroundColor: '#111019',
+            backgroundImage: 'radial-gradient(1200px 630px at 100% 0%, rgba(211,95,95,0.28), rgba(17,16,25,0) 60%)',
+            color: '#ffffff',
+            fontFamily: 'Objectivity',
+          }, [
+            el('div', {display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between'}, [
+              el('div', {display: 'flex', flexDirection: 'column'}, [
+                logoUri
+                  ? {type: 'img', props: {src: logoUri, width: 330, height: 42, style: {width: 330, height: 42}}}
+                  : el('div', {display: 'flex', fontFamily: 'Nohemi', fontSize: 34, fontWeight: 700}, 'RaidProtect'),
+                el('div', {display: 'flex', fontSize: 23, color: '#8f8ea0', marginTop: 16}, tagline),
               ]),
-              el(
-                'div',
-                {display: 'flex', flexDirection: 'column'},
-                hlTitle
-                  ? [
-                      el('div', {
-                        display: 'flex',
-                        fontFamily: 'Nohemi',
-                        fontSize: 50,
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        marginBottom: 30,
-                        maxWidth: 1000,
-                      }, hlTitle),
-                      el('div', {display: 'flex', flexDirection: 'column'},
-                        hlPoints.map((pt) =>
-                          el('div', {display: 'flex', alignItems: 'center', marginTop: 16, fontSize: 29, color: '#e1e0e9'}, [
-                            {type: 'img', props: {src: checkUri, width: 30, height: 30, style: {width: 30, height: 30, marginRight: 18}}},
-                            pt,
-                          ]),
-                        ),
-                      ),
-                    ]
-                  : [
-                      ...(icon
-                        ? [el('div', {
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: 116,
-                            height: 116,
-                            borderRadius: 26,
-                            backgroundColor: 'rgba(255,255,255,0.08)',
-                            marginBottom: 30,
-                          }, [{type: 'img', props: {src: icon, width: 68, height: 68, style: {width: 68, height: 68}}}])]
-                        : []),
-                      el('div', {
-                        display: 'flex',
-                        fontFamily: 'Nohemi',
-                        fontSize: title.length > 48 ? 56 : 68,
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        maxWidth: 1000,
-                      }, title),
-                    ],
-              ),
-              el('div', {display: 'flex', fontSize: 26, color: '#8f8ea0'}, footer),
+              ...(category
+                ? [el('div', {
+                    display: 'flex',
+                    fontSize: 22,
+                    padding: '8px 20px',
+                    borderRadius: 999,
+                    color: '#cbcad6',
+                    border: '1px solid rgba(255,255,255,0.22)',
+                  }, category)]
+                : []),
             ]),
-            {width: 1200, height: 630, fonts},
+            el(
+              'div',
+              {display: 'flex', flexDirection: 'column'},
+              hlTitle
+                ? [
+                    el('div', {
+                      display: 'flex',
+                      fontFamily: 'Nohemi',
+                      fontSize: 50,
+                      fontWeight: 700,
+                      lineHeight: 1.1,
+                      marginBottom: 30,
+                      maxWidth: 1000,
+                    }, hlTitle),
+                    el('div', {display: 'flex', flexDirection: 'column'},
+                      hlPoints.map((pt) =>
+                        el('div', {display: 'flex', alignItems: 'center', marginTop: 16, fontSize: 29, color: '#e1e0e9'}, [
+                          {type: 'img', props: {src: checkUri, width: 30, height: 30, style: {width: 30, height: 30, marginRight: 18}}},
+                          pt,
+                        ]),
+                      ),
+                    ),
+                  ]
+                : [
+                    ...(icon
+                      ? [el('div', {
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: 116,
+                          height: 116,
+                          borderRadius: 26,
+                          backgroundColor: 'rgba(255,255,255,0.08)',
+                          marginBottom: 30,
+                        }, [{type: 'img', props: {src: icon, width: 68, height: 68, style: {width: 68, height: 68}}}])]
+                      : []),
+                    el('div', {
+                      display: 'flex',
+                      fontFamily: 'Nohemi',
+                      fontSize: title.length > 48 ? 56 : 68,
+                      fontWeight: 700,
+                      lineHeight: 1.1,
+                      maxWidth: 1000,
+                    }, title),
+                  ],
+            ),
+            el('div', {display: 'flex', fontSize: 26, color: '#8f8ea0'}, footer),
+          ]),
           );
-          const raw = new Resvg(svg).render().asPng();
-          png = await sharp(raw).png({palette: true, compressionLevel: 9, effort: 8}).toBuffer();
-          fs.writeFileSync(cachePath, png);
         }
 
-        const name = (p.rel === 'index.html' ? 'home' : p.rel.replace(/\.html$/, '').replace(/\//g, '-')) + '.png';
-        fs.writeFileSync(path.join(ogDir, name), png);
+        const name = (p.rel === 'index.html' ? 'home' : p.rel.replace(/\.html$/, '').replace(/\//g, '-')) + (premium ? '.webp' : '.png');
+        if (!premium) copies.push([cachePath, path.join(ogDir, name)]);
 
         const url = `${base}/img/og/${name}`;
         const alt = title.replace(/"/g, '&quot;');
@@ -501,6 +481,9 @@ module.exports = function socialPreviewPlugin(context) {
         count++;
       }
 
+      await renderCards(missing);
+      for (const [from, to] of copies) fs.copyFileSync(from, to);
+
       /* La carte de l'accueil (logo, accroche, chiffre clé) fait une carte
        * générique parfaitement valable : on la duplique plutôt que d'en
        * composer une seconde qui dirait la même chose. */
@@ -513,6 +496,8 @@ module.exports = function socialPreviewPlugin(context) {
        * une og:image sont laissées telles quelles : c'est le cas des articles
        * de blog, dont l'image vient de leur frontmatter via react-helmet. Une
        * page, un seul acteur qui écrit la balise. */
+      const learn = path.join(outDir, 'learn.html');
+      if (fs.existsSync(learn)) injectImage(learn, `${base}/img/og/learn.webp`, extractTitle(fs.readFileSync(learn, 'utf8')));
       const fallback = injectFallbackImage(outDir, `${base}/img/og/default.png`);
 
       console.log(`[social-preview] (${currentLocale}) ${count} images OG + ${fallback} pages sur la carte générique.`);

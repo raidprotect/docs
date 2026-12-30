@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {RoleScene} from '@site/src/components/learn/visuals/defence';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +20,7 @@ export default function MoindrePrivilegePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.least-privilege.metaDescription',
       message:
-        "Le moindre privilège, c'est ne donner à chaque membre et bot que les permissions strictement nécessaires. Pourquoi c'est votre meilleure défense anti-nuke, et comment l'appliquer.",
+        "Ne donner à chaque membre et à chaque bot que les permissions nécessaires : pourquoi c'est votre meilleure défense contre un nuke, et comment l'appliquer.",
       description: 'Learn article meta description: least privilege',
     }),
     term: translate({
@@ -52,6 +54,7 @@ export default function MoindrePrivilegePage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <p>
             <Translate
               id="learn.least-privilege.s1.p1"
@@ -72,6 +75,10 @@ export default function MoindrePrivilegePage(): ReactNode {
               }
             </Translate>
           </p>
+            <Figure caption={translate({id: 'learn.least-privilege.fig', message: "Le même rôle Modérateur, avec Administrateur puis avec seulement ce qui lui sert."})}>
+              <RoleScene />
+            </Figure>
+          </>
         ),
       },
       {

@@ -1,5 +1,6 @@
 ---
 title: "Audyt bezpieczeństwa Discord: sprawdź swój serwer"
+heading: "Audyt bezpieczeństwa: znajdź luki na swoim serwerze"
 sidebar_label: Audyt bezpieczeństwa
 description: "Sprawdź bezpieczeństwo serwera Discord komendą /audit: wynik na 100, lista luk i przycisk, który naprawia większość z nich."
 keywords: ["czy serwer bezpieczny", "sprawdzić zabezpieczenia", "niebezpieczne uprawnienia", "luki", "diagnostyka"]
@@ -46,7 +47,7 @@ Weryfikacje **informacyjne** pojawiają się w raporcie, ale nie wpływają na w
 |---|---|---|
 | **Konfiguracja serwera** | Poziom weryfikacji, filtr treści dla dorosłych, uwierzytelnianie dwuskładnikowe (2FA) dla moderacji, domyślne powiadomienia, alerty o rajdach | DM Lock (serwer publiczny), liczba botów |
 | **Role** | Uprawnienia `@everyone`, role nadawane samodzielnie, role nadawane przez zaproszenia, role administratorów | Boty administratorzy |
-| **Kanały** | Uprawnienia kanałów dla `@everyone`, zbędne uprawnienia kanałów | Uprawnienia do wypowiedzi ról zespołu, stare webhooki |
+| **Kanały** | Uprawnienia kanałów dla `@everyone`, zbędne uprawnienia kanałów | Uprawnienia do wypowiedzi ról zespołu, stare [webhooki](/learn/discord-webhook) |
 
 Kilka wyjaśnień do tych weryfikacji:
 
@@ -107,7 +108,7 @@ Uruchom komendę `/audit` RaidProtect. Sprawdza konfigurację serwera, role i ka
 
 ### Jak zabezpieczyć serwer Discord?
 
-Zacznij od punktów, które sprawdza audyt: poziom weryfikacji „**Średni**” lub wyższy, filtr treści dla dorosłych włączony dla wszystkich członków, uwierzytelnianie dwuskładnikowe wymagane do moderacji i brak wrażliwych uprawnień dla `@everyone`. Potem zabezpiecz role administratorów przez [Authentication Manager](./authentication-manager.mdx).
+Zacznij od [punktów](/learn/secure-discord-server), które sprawdza audyt: poziom weryfikacji „**Średni**” lub wyższy, filtr treści dla dorosłych włączony dla wszystkich członków, uwierzytelnianie dwuskładnikowe wymagane do moderacji i brak wrażliwych uprawnień dla `@everyone`. Potem zabezpiecz role administratorów przez [Authentication Manager](./authentication-manager.mdx).
 
 ### Jakie uprawnienia odebrać `@everyone` na Discordzie?
 

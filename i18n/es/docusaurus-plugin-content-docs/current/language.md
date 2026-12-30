@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect habla todos los idiomas de Discord. Tú eliges el que ven tus miembros en sus mensajes públicos, o dejas que siga el idioma de tu servidor.
 
 - **Mensajes públicos** (logs, captcha, reportes…): se muestran en el idioma elegido para el servidor.
-- **Mensajes privados o temporales**: se quedan en el idioma de la persona que usa el bot.
+- **Mensajes privados o temporales**: se muestran en el idioma de la persona que usa el bot, que puede [elegirlo ella misma](#me).
 
 ## <BotIcon name="Settings" />Cambiar el idioma del bot {#change}
 
@@ -25,6 +25,14 @@ El cambio es inmediato y aparece en los logs del servidor.
 ### Seguir el idioma del servidor {#follow}
 
 La primera opción, “**Seguir el idioma del servidor**”, recupera el idioma principal definido en los ajustes de Comunidad de Discord. Es el ajuste por defecto.
+
+## <BotIcon name="User" />Elegir el idioma de tus respuestas {#me}
+
+<Command name="/me" />
+
+Por defecto, RaidProtect te responde en el idioma de tu aplicación de Discord. Para cambiarlo, ejecuta `/me` y elige un idioma de la lista. Se aplica a tus respuestas en todos los servidores y no cambia nada para los demás miembros.
+
+Para volver al ajuste inicial, elige “**Seguir el idioma de Discord**”.
 
 ## <BotIcon name="Language" />Idiomas disponibles {#supported}
 
@@ -45,4 +53,4 @@ En `/settings`, pestaña “**General**”, haz clic en “**Editar**” junto a
 
 ### ¿Por qué el bot me responde en un idioma distinto al del servidor?
 
-Las respuestas privadas o temporales se muestran en el idioma de la persona que usa el bot, no en el del servidor. Solo los mensajes públicos siguen el idioma elegido en `/settings`.
+Las respuestas privadas o temporales se muestran en el idioma de la persona que usa el bot, no en el del servidor. Solo los mensajes públicos siguen el idioma elegido en `/settings`. Para elegir el tuyo, ejecuta [`/me`](#me).

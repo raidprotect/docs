@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +20,7 @@ export default function SpamDiscordPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.spam-discord.metaDescription',
       message:
-        "Le spam Discord, c'est l'envoi de messages non sollicités et répétitifs sur un serveur ou en privé. Ses formes, pourquoi c'est un problème, et comment l'arrêter.",
+        "Le spam Discord, ce sont des messages non sollicités et répétés, sur un serveur ou en privé. Ses formes, pourquoi c'est un problème, et comment l'arrêter.",
       description: 'Learn article meta description: Discord spam',
     }),
     term: translate({
@@ -52,6 +54,7 @@ export default function SpamDiscordPage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <ul>
             <li>
               <Translate id="learn.spam-discord.s1.i1" description="li">
@@ -78,6 +81,10 @@ export default function SpamDiscordPage(): ReactNode {
               </Translate>
             </li>
           </ul>
+            <Figure plain caption={translate({id: 'learn.spam-discord.fig', message: "Un compte envoie le même message en boucle. L’anti-spam supprime tout et sanctionne son auteur."})}>
+              <AntiSpamMockup />
+            </Figure>
+          </>
         ),
       },
       {

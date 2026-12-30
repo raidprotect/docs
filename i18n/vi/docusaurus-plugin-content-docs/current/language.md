@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect nói mọi ngôn ngữ của Discord. Bạn chọn ngôn ngữ mà thành viên thấy trong các tin nhắn công khai của bot, hoặc để bot theo ngôn ngữ của máy chủ.
 
 - **Tin nhắn công khai** (nhật ký, captcha, báo cáo…): hiển thị bằng ngôn ngữ đã chọn cho máy chủ.
-- **Tin nhắn riêng hoặc tạm thời**: giữ nguyên ngôn ngữ của người dùng bot.
+- **Tin nhắn riêng hoặc tạm thời**: hiển thị bằng ngôn ngữ của người dùng bot, người này có thể [tự chọn](#me).
 
 ## <BotIcon name="Settings" />Đổi ngôn ngữ của bot {#change}
 
@@ -25,6 +25,14 @@ Thay đổi có hiệu lực ngay lập tức và xuất hiện trong nhật ký
 ### Theo ngôn ngữ của máy chủ {#follow}
 
 Tùy chọn đầu tiên, “**Theo ngôn ngữ máy chủ**”, lấy ngôn ngữ chính được đặt trong cài đặt Cộng đồng của Discord. Đây là thiết lập mặc định.
+
+## <BotIcon name="User" />Chọn ngôn ngữ phản hồi dành cho bạn {#me}
+
+<Command name="/me" />
+
+Mặc định, RaidProtect trả lời bạn bằng ngôn ngữ của ứng dụng Discord. Để đổi, dùng `/me` và chọn một ngôn ngữ trong danh sách. Ngôn ngữ này áp dụng cho các phản hồi gửi bạn trên mọi máy chủ và không ảnh hưởng đến các thành viên khác.
+
+Để quay về thiết lập ban đầu, chọn “**Theo ngôn ngữ của Discord**”.
 
 ## <BotIcon name="Language" />Các ngôn ngữ hiện có {#supported}
 
@@ -45,4 +53,4 @@ Trong `/settings`, thẻ “**Chung**”, nhấp “**Chỉnh sửa**” bên c�
 
 ### Vì sao bot trả lời tôi bằng ngôn ngữ khác với máy chủ?
 
-Các phản hồi riêng hoặc tạm thời hiển thị bằng ngôn ngữ của người dùng bot, không phải của máy chủ. Chỉ các tin nhắn công khai theo ngôn ngữ đã chọn trong `/settings`.
+Các phản hồi riêng hoặc tạm thời hiển thị bằng ngôn ngữ của người dùng bot, không phải của máy chủ. Chỉ các tin nhắn công khai theo ngôn ngữ đã chọn trong `/settings`. Để chọn ngôn ngữ của riêng bạn, dùng [`/me`](#me).

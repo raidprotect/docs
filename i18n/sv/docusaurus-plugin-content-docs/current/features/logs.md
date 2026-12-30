@@ -1,5 +1,6 @@
 ---
 title: "Discord-loggar: följ allt som händer på servern"
+heading: "Loggar: se vem som gjorde vad på din server"
 sidebar_label: Serverloggar
 description: "Se vem som raderade ett meddelande, skapade en kanal eller ändrade en roll på din Discord-server: RaidProtects loggar noterar varje åtgärd och dess utförare."
 keywords: ["meddelandehistorik", "raderat meddelande", "redigerat meddelande", "logg", "vem raderade", "övervaka", "röstkanal"]

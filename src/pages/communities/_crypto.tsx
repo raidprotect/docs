@@ -363,7 +363,7 @@ export default function CryptoCommunity(): ReactNode {
         <Translate
           id="communities.crypto.premium.cta"
           description="Crypto premium CTA label">
-          Découvrir le premium
+          Découvrir les avantages
         </Translate>
       ),
     },

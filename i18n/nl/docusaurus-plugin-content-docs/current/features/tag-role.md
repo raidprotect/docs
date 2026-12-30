@@ -1,5 +1,6 @@
 ---
 title: "Tagrol Discord: beloon wie je servertag draagt"
+heading: "Tagrol: beloon wie je tag draagt"
 sidebar_label: Tagrol
 description: "Geef automatisch een rol aan leden die de tag van je Discord-server dragen, en daarna andere rollen aan wie hem lang blijft dragen."
 keywords: ["servertag", "clantag", "tagrol", "tag dragen", "beloning"]
@@ -52,7 +53,7 @@ De Tagrol wordt automatisch aan elk lid gegeven. Daarom weigeren we rollen die p
 - **Een beheerde rol** van een app of van de serverboost: Discord verbiedt het om die handmatig toe te wijzen. Maak in plaats daarvan een gewone rol.
 - **Een rol boven de rol van RaidProtect**: sleep de rol van RaidProtect erboven in **Serverinstellingen > Rollen**.
 - **Een rol boven je hoogste rol** (behalve voor de servereigenaar).
-- **Een rol met gevoelige machtigingen**: Beheerder, Bannen, Kicken, Server beheren, kanalen, berichten, rollen, webhooks, expressies, evenementen of threads. De knop “**Deze rechten verwijderen**” onder de foutmelding haalt ze voor je weg.
+- **Een rol met [gevoelige machtigingen](/learn/discord-permissions)**: Beheerder, Bannen, Kicken, Server beheren, kanalen, berichten, rollen, webhooks, expressies, evenementen of threads. De knop “**Deze rechten verwijderen**” onder de foutmelding haalt ze voor je weg.
 
 ### Waarschuwingskaders {#warnings}
 

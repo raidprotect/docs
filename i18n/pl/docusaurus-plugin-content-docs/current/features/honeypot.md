@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: kanał-pułapka na spamerów"
+heading: "HoneyPot: kanał-pułapka na spamerów"
 sidebar_label: HoneyPot
 description: "Utwórz kanał-pułapkę na serwerze Discord: przejęte konta i boty spamujące, które tam napiszą, dostają karę, a ich wiadomości są usuwane."
 keywords: ["kanał pułapka", "pułapka na boty", "wabik", "garnek miodu"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Do czego służy:** łapanie przejętych kont i botów, które spamują linkami lub tekstem.
+- <BotIcon name="HoneyPotWhite" />**Do czego służy:** łapanie [przejętych kont](/learn/hacked-account) i botów, które spamują linkami lub tekstem.
 - <BotIcon name="Sanctions" />**Domyślnie:** po włączeniu stosuje natychmiastowy softban.
 - <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Ochrona', 'HoneyPot']} />
 

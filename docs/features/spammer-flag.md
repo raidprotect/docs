@@ -1,5 +1,6 @@
 ---
 title: "Comptes spammeurs Discord : les bloquer à l'arrivée"
+heading: "Bloquer les comptes signalés par Discord"
 sidebar_label: Comptes signalés par Discord
 description: "Mettez en quarantaine, expulsez ou bannissez les comptes que Discord signale comme spammeurs, dès qu'ils rejoignent votre serveur Discord."
 keywords: ["compte suspect", "spammeur", "badge spammeur", "compte signalé"]

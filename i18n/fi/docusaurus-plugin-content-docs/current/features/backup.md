@@ -1,5 +1,6 @@
 ---
 title: "Discord-palvelimen varmuuskopio: luo ja palauta"
+heading: "Varmuuskopiot: palauta palvelimesi ongelman jälkeen"
 sidebar_label: Varmuuskopiot
 description: "Varmuuskopioi Discord-palvelimesi RaidProtectilla ja palauta se raidin jälkeen tai peruuta jäsenen tekemät muutokset muutamalla napsautuksella."
 keywords: ["backup", "palvelimen palautus", "poistetun kanavan palautus", "poistetut kanavat", "nuke", "tuhottu palvelin", "petturimoderaattori", "kopioi palvelin", "kumoa"]
@@ -8,7 +9,7 @@ keywords: ["backup", "palvelimen palautus", "poistetun kanavan palautus", "poist
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raidi, kaapattu tiimitili vai vahinko? RaidProtectin varmuuskopiolla palautat Discord-palvelimesi ennalleen ilman, että kaikkea tarvitsee tehdä käsin uudelleen.
+Raidi, [kaapattu tiimitili](/learn/hacked-account) vai vahinko? RaidProtectin varmuuskopiolla palautat Discord-palvelimesi ennalleen ilman, että kaikkea tarvitsee tehdä käsin uudelleen.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Raidi, kaapattu tiimitili vai vahinko? RaidProtectin varmuuskopiolla palautat Di
 
 | Tilanteesi | Mitä tehdä |
 | --- | --- |
-| Jäsen rikkoi kaiken, tai kanava poistettiin vahingossa | [Palaa taaksepäin](#undo): vain valitut muutokset perutaan. |
+| Jäsen [rikkoi kaiken](/learn/discord-nuke), tai kanava poistettiin vahingossa | [Palaa taaksepäin](#undo): vain valitut muutokset perutaan. |
 | Koko palvelin on kärsinyt | [Palauta varmuuskopio](#restore): palvelin palaa tietyn päivän tilaan. |
 | Valmistelet suurta muutosta | [Luo varmuuskopio](#create) ennen aloittamista. |
 
@@ -117,7 +118,7 @@ Yksi taaksepäin palaaminen peruu **enintään 500 muutosta**. Jos niitä on ene
 | Lisätyt botit, kutsut, ketjut ja AutoMod-säännöt | |
 
 :::warning
-Uudelleen luotu kanava palaa **ilman viestejään**. Uudelleen luodun webhookin osoite muuttuu: korvaa vanha osoite kaikkialla, missä sitä käytit.
+Uudelleen luotu kanava palaa **ilman viestejään**. Uudelleen luodun [webhookin](/learn/discord-webhook) osoite muuttuu: korvaa vanha osoite kaikkialla, missä sitä käytit.
 :::
 
 <details>

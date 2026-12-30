@@ -1,5 +1,6 @@
 ---
 title: "Discord のチャンネルをロック：/lock と /unlock"
+heading: "チャンネルやカテゴリーをロックする"
 sidebar_label: チャンネルのロック
 description: "/lock で Discord のチャンネルやカテゴリーをロックし、書き込みを止めます。時間指定か /unlock で解除。"
 keywords: ["書き込み禁止", "チャンネルロック", "チャンネルを閉じる", "lock", "unlock", "発言制限"]

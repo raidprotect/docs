@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect installeren op een Discord-server","description":"Het beveiligingsbot RaidProtect installeren en configureren met de commando's /setup en /settings.","step":[{"@type":"HowToStep","position":1,"name":"/setup uitvoeren","text":"Typ /setup in een kanaal waar de bot actief is om de installatieassistent te openen."},{"@type":"HowToStep","position":2,"name":"De beveiliging kiezen","text":"Loop de onderdelen Algemeen, Nieuwe leden, Bescherming en Moderatie door. De aanbevolen beveiliging voor je server is al aangevinkt: pas ze naar wens aan."},{"@type":"HowToStep","position":3,"name":"Het overzicht bevestigen","text":"De bot toont een overzicht van wat hij gaat aanmaken, wijzigen en instellen. Klik op “Installeren” om het toe te passen."},{"@type":"HowToStep","position":4,"name":"Bijstellen met /settings","text":"Gebruik /settings wanneer je wilt: het dashboard groepeert de instellingen in vijf tabbladen: Algemeen, Aankomsten, Bescherming, Moderatie en Hulpmiddelen."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Heb je RaidProtect net aan je Discord-server toegevoegd? Twee commando's volstaan om het in te stellen: [`/setup`](#install) installeert in één keer de aanbevolen beveiliging, en met [`/settings`](#settings) pas je daarna alles aan wanneer je wilt. Zit de bot nog niet op je server? [Nodig hem](https://raidprotect.bot/invite) eerst uit.
+Heb je RaidProtect net aan je Discord-server toegevoegd? Twee commando's volstaan om het in te stellen: [`/setup`](#install) installeert in één keer de aanbevolen beveiliging, en met [`/settings`](#settings) pas je daarna alles aan wanneer je wilt.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Waar begin je? {#etapes}
 
@@ -68,7 +70,7 @@ De assistent vinkt de aanbevolen beveiliging voor je server al aan, op basis van
 Naast de gekozen beveiliging doet de installatie het volgende:
 
 - **maakt het kanaal `#raidprotect-logs` aan** als het nog niet bestaat, zichtbaar voor de beheerders en de persoon die de bot heeft toegevoegd;
-- **haalt gevaarlijke machtigingen weg bij `@everyone`**: Beheerder, Leden bannen, Leden kicken, Server beheren, Kanalen, Rollen, Berichten, Webhooks en Threads beheren, `@everyone` vermelden, Leden tijdelijk uitsluiten.
+- **haalt [gevaarlijke machtigingen](/learn/discord-permissions) weg bij `@everyone`**: Beheerder, Leden bannen, Leden kicken, Server beheren, Kanalen, Rollen, Berichten, Webhooks en Threads beheren, `@everyone` vermelden, Leden tijdelijk uitsluiten.
 
 Aan het eind toont een voorproefje van de [beveiligingsaudit](./features/audit.md) wat nog beter kan. Met snelkoppelingen test je de captcha, pas je het welkomstbericht aan of open je alle instellingen.
 
@@ -166,7 +168,7 @@ De assistent `/setup` dekt de basis al. Wil je verder gaan, of je installatie me
 | [Raids](/learn/discord-raid): golven accounts die plots binnenkomen | De [Auto RaidMode](./features/raid-mode.md) blokkeert of filtert nieuwe leden tijdens de aanval. Met [DISCON](./features/discon.md) maak je de hele server met één klik strenger. |
 | [Spam](/learn/spam-discord), reclame, oplichtingslinks | De [antispam](./features/anti-spam.mdx) sanctioneert automatisch. De [HoneyPot](./features/honeypot.md) vangt spamaccounts in de val. |
 | [Bots](/learn/self-bot) die massaal joinen | De [captcha](./features/captcha.md) laat elke nieuweling bewijzen dat hij een mens is. De [minimale accountleeftijd](./features/onboarding.md#minage) weert accounts die gisteren zijn aangemaakt. |
-| Oplichting in afbeeldingen (nep-giveaways, phishing) | Het [afbeeldingsfilter](./features/scam-images.md) detecteert en verwijdert ze. |
+| Oplichting in afbeeldingen ([nep-giveaways, phishing](/learn/discord-scams)) | Het [afbeeldingsfilter](./features/scam-images.md) detecteert en verwijdert ze. |
 | Een risico op een [nuke](/learn/discord-nuke) of gehackte staffaccounts | Pas het [principe van de minste rechten](/learn/least-privilege) toe en gebruik de [Authentication Manager](./features/authentication-manager.mdx). |
 | Een community die je kan helpen met modereren | Schakel de [meldingen](./features/reports.md) in. |
 

@@ -1,5 +1,6 @@
 ---
 title: "Proteger cargos de admin no Discord: autenticação dupla"
+heading: "Authentication Manager: proteger os cargos sensíveis"
 sidebar_label: Authentication Manager
 description: "Proteja os cargos admin do seu servidor Discord: seus moderadores se autenticam com passkey, código 2FA ou PIN, e o cargo é removido após a sessão."
 keywords: ["2FA", "autenticação de dois fatores", "conta hackeada", "conta invadida", "proteger admins", "hack", "senha", "código PIN"]
@@ -29,7 +30,7 @@ Se a conta Discord de um administrador for invadida, o invasor recebe todos os d
 O Authentication Manager se baseia em **cargos protegidos** e **sessões temporárias**. Quando um administrador protege um cargo:
 
 1. O cargo do Discord deixa de ser atribuído permanentemente: é preciso se autenticar para obtê-lo.
-2. Cada membro autorizado cria uma vez o seu **perfil de autenticação** com `/auth-profile`. Sem perfil, ele não pode se autenticar.
+2. Cada membro autorizado cria uma vez o seu **perfil de autenticação** com `/me`. Sem perfil, ele não pode se autenticar.
 3. Quando precisa do cargo, ele se autentica com o comando `/auth`, ou com o botão “**Obter um cargo**” de um [painel da equipe](./display.mdx#staff).
 4. Uma **sessão temporária** começa, pela duração definida no cargo.
 5. Quando a sessão expira, removemos o cargo automaticamente.
@@ -87,11 +88,11 @@ Ao usar uma passkey, um link externo é aberto no seu navegador, no idioma do se
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Perfil de autenticação (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Perfil de autenticação (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Este comando gerencia o seu perfil de autenticação pessoal. Ele funciona em qualquer servidor e em mensagem privada, e o seu perfil é o mesmo em todos os lugares.
+Este comando, que se chamava `/auth-profile` antes da versão 4.0.0, gerencia o seu perfil de autenticação pessoal. Ele funciona em qualquer servidor e em mensagem privada, e o seu perfil é o mesmo em todos os lugares.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Suas sessões ativas, com a expiração delas, são exibidas no painel do comand
 ### Registro de auditoria {#profile-audit}
 
 Seu perfil exibe as 3 últimas ações realizadas na sua conta. O botão “**Ver logs completos**” abre o registro completo, paginado, com o servidor envolvido.
+
+### Idioma do bot {#profile-language}
+
+O menu “**Escolher o idioma do bot**” define o idioma em que o RaidProtect responde a você, em todos os servidores. O detalhe está na página [Idioma](../language.md#me).
 
 ### Redefinição da conta {#reset}
 
@@ -201,7 +206,7 @@ Clique em “**Editar**” ao lado de “**Configuração do servidor**” para 
 - **Duração de sessão padrão**: duração sugerida para os novos cargos, no formato `30m`, `2h` ou `1d`. Até 8 horas na versão gratuita, 24 horas em um servidor <PremiumTag />. Por padrão: 10 minutos.
 - **Grau Mínimo Padrão**: grau proposto para os novos cargos. Padrão: A.
 - **Grau Mín. de Gerenciadores**: grau que um gerenciador deve atingir para abrir o painel. Padrão: A.
-- **URL do Webhook (deixe vazio para limpar)**: webhook do Discord que recebe os logs do AM (opcional). Apenas as URLs de webhook do Discord são aceitas.
+- **URL do Webhook (deixe vazio para limpar)**: [webhook do Discord](/learn/discord-webhook) que recebe os logs do AM (opcional). Apenas as URLs de webhook do Discord são aceitas.
 
 Os gerenciadores não podem modificar essas configurações.
 
@@ -221,7 +226,7 @@ A aba Cargos lista seus cargos protegidos com o grau, a duração de sessão e o
 6. Escolha uma **estratégia de integração** (veja abaixo).
 7. Detectamos os membros que já têm esse cargo: ajuste a seleção e depois clique em “**Enviar convites**” (ou “**Ignorar**”).
 
-Cada membro escolhido é vinculado ao cargo com o status **Ativo** se o grau dele bastar, caso contrário **Convidado**: ele recebe então uma DM que o convida a configurar `/auth-profile`.
+Cada membro escolhido é vinculado ao cargo com o status **Ativo** se o grau dele bastar, caso contrário **Convidado**: ele recebe então uma DM que o convida a configurar `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Adicione-os ao Authentication Manager: o cargo deixa de ser atribuído permanent
 
 ### Como impedir que uma conta admin invadida destrua o servidor?
 
-Não deixe permissões sensíveis atribuídas permanentemente. Com um cargo protegido, um invasor que assume a conta Discord ainda precisa passar pela passkey, pelo código 2FA ou pelo PIN do membro para obter o cargo. Após 5 falhas, o perfil é bloqueado por 1 hora, e após 10 falhas todos os acessos dele são revogados.
+Não deixe permissões sensíveis atribuídas permanentemente. Com um cargo protegido, um invasor que [assume a conta Discord](/learn/hacked-account) ainda precisa passar pela passkey, pelo código 2FA ou pelo PIN do membro para obter o cargo. Após 5 falhas, o perfil é bloqueado por 1 hora, e após 10 falhas todos os acessos dele são revogados.
 
 ### O Authentication Manager é gratuito?
 
@@ -321,7 +326,7 @@ Sim, para 3 cargos protegidos e 20 usuários, com sessões de no máximo 8 horas
 
 ### É preciso se autenticar em cada servidor?
 
-Você cria o seu perfil uma só vez: `/auth-profile` é comum a todos os servidores. As sessões, por sua vez, são abertas com `/auth` no servidor onde está o cargo.
+Você cria o seu perfil uma só vez: `/me` é comum a todos os servidores. As sessões, por sua vez, são abertas com `/auth` no servidor onde está o cargo.
 
 ### Quais métodos de autenticação estão disponíveis?
 
@@ -337,7 +342,7 @@ Removemos automaticamente o cargo protegido do membro. Ele deve se reautenticar 
 
 ### O que fazer se eu esquecer minhas credenciais?
 
-No seu perfil `/auth-profile`, o botão “**Esqueci minhas auths**” redefine completamente a sua conta: todos os seus métodos são removidos e seus acessos revogados. Esta ação é irreversível e exige uma reconfiguração completa.
+No seu perfil `/me`, o botão “**Esqueci minhas auths**” redefine completamente a sua conta: todos os seus métodos são removidos e seus acessos revogados. Esta ação é irreversível e exige uma reconfiguração completa.
 
 ### Quantos cargos podem ser protegidos com o Authentication Manager?
 

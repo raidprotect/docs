@@ -1,5 +1,6 @@
 ---
 title: "Log Discord: tieni traccia di tutto ciò che succede"
+heading: "Log: sapere chi ha fatto cosa sul tuo server"
 sidebar_label: Log del server
 description: "Scopri chi ha eliminato un messaggio, creato un canale o cambiato un ruolo sul tuo server Discord: i log di RaidProtect annotano ogni azione e il suo autore."
 keywords: ["cronologia messaggi", "messaggio eliminato", "messaggio modificato", "registro", "chi ha cancellato", "sorvegliare", "canale vocale"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: block links, words and scam images"
+heading: "AutoMod: filter links, words and images"
 sidebar_label: Automod
 description: "Block links, banned words, invites and scam images on your Discord server with the AutoMod set up from RaidProtect."
 keywords: ["swear words", "bad words", "banned words", "word filter", "block a word", "block links", "anti-link", "Discord invites", "insults"]
@@ -7,7 +8,7 @@ keywords: ["swear words", "bad words", "banned words", "word filter", "block a w
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-A scam link, an insult or an invite to another server can be posted at any hour, even when no moderator is around. RaidProtect's **Automod** removes this content on its own, with its own filters and those of **Discord's AutoMod**, gathered on a single screen. Each filter has its own sanction for the message's author.
+A [scam](/learn/discord-scams) link, an insult or an invite to another server can be posted at any hour, even when no moderator is around. RaidProtect's **Automod** removes this content on its own, with its own filters and those of **Discord's AutoMod**, gathered on a single screen. Each filter has its own sanction for the message's author.
 
 <InBrief>
 

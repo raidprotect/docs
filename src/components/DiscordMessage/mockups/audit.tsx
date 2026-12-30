@@ -122,11 +122,12 @@ export default function AuditMockup() {
                     : translate({ id: "mockup.audit.score", message: "Score global : 65/100" })}
                 </div>
 
-                {GAUGES.map((g) => {
+                {GAUGES.map((g, _, all) => {
+                  const long = all.some((x) => translate({ id: x.labelId, message: x.label }).length > 8);
                   const value = clean ? 100 : g.value;
                   return (
                     <div key={g.labelId} className={concept.gaugeRow}>
-                      <span className={concept.gaugeLabel}>
+                      <span className={`${concept.gaugeLabel} ${long ? concept.gaugeLabelLong : ""}`}>
                         <img src={g.icon} alt="" loading="lazy" />
                         {translate({ id: g.labelId, message: g.label })}
                       </span>

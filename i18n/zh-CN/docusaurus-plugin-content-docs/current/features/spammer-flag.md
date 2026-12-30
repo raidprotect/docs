@@ -1,5 +1,6 @@
 ---
 title: "Discord 垃圾账号：入服时自动拦截"
+heading: "拦截被 Discord 标记的账号"
 sidebar_label: Discord 标记的账号
 description: "对被 Discord 标记为垃圾信息发送者的账号，在其加入服务器时立即隔离、踢出或封禁。"
 keywords: ["可疑账号", "垃圾账号", "垃圾信息发送者标记", "被标记的账号"]

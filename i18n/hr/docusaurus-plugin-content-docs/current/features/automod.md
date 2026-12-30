@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: filtriranje poveznica, riječi i slika"
+heading: "AutoMod: filtriranje poveznica, riječi i slika"
 sidebar_label: Automod
 description: "Blokirajte poveznice, zabranjene riječi, pozivnice i slike prijevara na svom Discord poslužitelju uz AutoMod koji podešavate iz RaidProtecta."
 keywords: ["psovke", "ružne riječi", "zabranjene riječi", "filter", "blokiranje riječi", "blokiranje linkova", "reklame", "Discord pozivnice", "anti-link"]
@@ -7,7 +8,7 @@ keywords: ["psovke", "ružne riječi", "zabranjene riječi", "filter", "blokiran
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Poveznica prijevare, uvreda ili pozivnica na drugi poslužitelj mogu se objaviti u bilo koje doba, čak i kad nijedan moderator nije prisutan. **Automod** RaidProtecta sam uklanja takav sadržaj, svojim filtrima i filtrima **Discordova AutoModa**, okupljenima na jednom zaslonu. Svaki filtar ima vlastitu sankciju za autora poruke.
+Poveznica [prijevare](/learn/discord-scams), uvreda ili pozivnica na drugi poslužitelj mogu se objaviti u bilo koje doba, čak i kad nijedan moderator nije prisutan. **Automod** RaidProtecta sam uklanja takav sadržaj, svojim filtrima i filtrima **Discordova AutoModa**, okupljenima na jednom zaslonu. Svaki filtar ima vlastitu sankciju za autora poruke.
 
 <InBrief>
 

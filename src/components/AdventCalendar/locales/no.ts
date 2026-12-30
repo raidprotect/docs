@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Alle loggene på serveren din",
       items: [
         'De nye [serverloggene](/docs/features/logs) kommer til alle servere: fem familier, hver i sin kanal.',
         'Hver logg forteller [hvem som handlet](/docs/features/logs#families) og viser før og etter en endring.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Lenkeanalysen](/docs/features/automod#links-scan) følger hver lenke helt til målet og sammenligner den med lister over skadelige nettsteder.",
         "Farlige, mistenkelige eller støtende lenker og lenker for voksne: [slett, varsle teamet ditt eller sanksjoner](/docs/features/automod#links-action).",
         "I tvil? Lim inn en lenke i [Test en lenke](/docs/features/automod#links-test) for å se hva RaidProtect ville gjort med den.",
+        "[Svindelbilder](/docs/features/scam-images) kontrolleres også i WebP, selv animerte.",
         "Et [`/display`](/docs/features/display#plain)-panel kan vises uten beholder, for å gli inn i kanalen.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sanksjoner som trappes opp",
+      title: "Eskalering av sanksjoner",
       items: [
         "[Eskalering av sanksjoner](/docs/features/sanctions#escalation) gir neste sanksjon for deg. Eksempel: 3 advarsler, timeout på én time, og så 5 advarsler, timeout på én dag.",
         "Still inn [hvert trinn](/docs/features/sanctions#escalation-steps): sanksjonen som telles, antallet som må nås og det som skjer etterpå. 3 trinn, eller 10 med Premium.",

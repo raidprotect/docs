@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect è un bot Discord francese con la missione di proteggere in modo semplice il tuo server dagli utenti malintenzionati.",
+    "message": "Proteggi il tuo server Discord da raid, spam e truffe: captcha, anti-raid, anti-spam e moderazione, gratis e in 30 lingue.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -289,7 +289,7 @@
     "message": "Non incluso"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Su misura"
   },
   "premium.compare.cat.essential": {
     "message": "Protezione e moderazione"
@@ -310,7 +310,7 @@
     "message": "Moderazione completa (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Modalità espulsione + MP (Join Lock e Modalità raid)"
+    "message": "Nuovi arrivati espulsi con un MP (raid o ingressi chiusi)"
   },
   "premium.compare.cat.reports": {
     "message": "Segnalazioni"
@@ -319,7 +319,7 @@
     "message": "Ruolo di fiducia (timeout preventivo)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Ruoli protetti"
@@ -331,7 +331,7 @@
     "message": "Durata della sessione"
   },
   "premium.compare.cat.display": {
-    "message": "Display pubblico"
+    "message": "Pannelli"
   },
   "premium.compare.row.panels": {
     "message": "Pannelli informativi"
@@ -445,7 +445,7 @@
     "message": "Founder sblocca la personalizzazione del bot e i limiti estesi su tutti i moduli. Business aggiunge un'istanza dedicata e isolata e un'assistenza umana (audit, integrazione su misura, monitoraggio esperto), su richiesta."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: vantaggi e prezzi"
   },
   "premium.layout.description": {
     "message": "Scopri RaidProtect Premium: personalizzazione del bot, Authentification Manager esteso, sanzioni HoneyPot avanzate, accesso alle funzionalità in beta pubblica."
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Scopri il premium",
+    "message": "Scopri i vantaggi",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Aggiungi a Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect per creator e streamer",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Una live, uno short virale, uno shoutout: il tuo server può raddoppiare in una notte, raid e bot compresi. RaidProtect assorbe i picchi e filtra gli indesiderati.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Scopri la protezione",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Creator che proteggono la propria community con RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Il rovescio della viralità",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Più cresce il tuo pubblico, più il tuo server attira ciò che non vorresti vederci.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid dopo una live o uno shoutout",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Un picco di visibilità attira anche i troll: ondate di account arrivano per spammare e disturbare la tua chat.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bot e account usa e getta",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot, account riciclati e farm di iscritti inquinano il tuo server non appena inizia a crescere.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam e autopromozione selvaggia",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Link di autopromozione, truffe “free nitro” e flood di emoji sommergono le vere discussioni della tua community.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Pensato per reggere i picchi",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Le protezioni di RaidProtect, regolate per le community che crescono in fretta.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid pensato per i picchi",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Dopo una live o uno shoutout, RaidProtect chiude gli arrivi e blocca i canali finché il picco passa, poi riapre tutto da solo.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Scopri la modalità raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Chiusura dei MP",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Impedisci ai truffatori di molestare i tuoi membri nei messaggi privati fingendosi te.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Proteggi i MP",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Anti-spam automatico",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Sanziona flood, autopromozione e link “free nitro” senza che tu muova un dito.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Configura l'anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Trasparenza della moderazione",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Un modlog pubblico e riepiloghi regolari mostrano al tuo pubblico una community sana e ben gestita.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Scopri la trasparenza",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "server Discord protetti",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "truffe in immagine bloccate",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam bloccati",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "membri protetti",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Il premium per accompagnare la tua crescita",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "La versione gratuita protegge già la tua community. Il premium la attrezza per crescere con serenità.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Più riepiloghi di trasparenza in parallelo (uno pubblico, uno per il team)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Ruolo di fiducia per lasciare che i tuoi habitué gestiscano le segnalazioni",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Scopri il premium",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Pronto a proteggere la tua {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "community",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Aggiungi RaidProtect in pochi secondi e concentrati sui tuoi contenuti, non sulla moderazione.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Aggiungi a Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect per i server di giochi e gaming",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft o un Discord di gioco di successo: RaidProtect blocca i raid, filtra i bot e ferma lo spam di cheat automaticamente.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Scopri la protezione",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Proteggono la loro community gaming con RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Cosa minaccia il tuo server",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Un server di gioco popolare è un bersaglio permanente per raid e truffatori.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid e invasioni di troll",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Non appena un server di gioco prende piede, attira ondate di account usa e getta che vengono a spammare e trollare in massa.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bot e farm di account",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Venditori di cheat, servizi di boosting e account falsi si iscrivono in massa per inquinare la tua community.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Truffe “free robux” e cheat",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam di link di truffa, vendite di account e false promo sommergono la chat del tuo server in pochi secondi.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Pensato per le grandi community",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Le protezioni di RaidProtect, regolate per i server di gioco che non dormono mai.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid e blocco",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Non appena arriva un'ondata di account, RaidProtect chiude gli arrivi e blocca i canali finché il raid passa, ben oltre il limite di 24 h di Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Scopri la modalità raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha all'ingresso",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Ogni giocatore dimostra di essere umano prima di entrare. Le farm di bot restano alla porta.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Attiva il captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Anti-spam automatico",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Pubblicità di cheat, vendite di account e link di truffa vengono sanzionati istantaneamente, senza intervento.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Configura l'anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Segnalazioni della community",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "I tuoi giocatori segnalano contenuti e account sospetti con un clic: su un grande server, la community modera insieme a te.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Scopri le segnalazioni",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "server Discord protetti",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "truffe in immagine bloccate",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam bloccati",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "membri protetti",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Il premium per i server di gioco che non dormono mai",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "La versione gratuita regge già l'urto. Il premium aggiunge le risposte robuste per le ondate più grosse.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Modalità espulsione dell'anti-raid per spazzare via le grosse ondate di troll",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Sanzioni avanzate dell'HoneyPot (espulsione, timeout, jail) contro i bot",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Moderazione discreta: le sanzioni non mostrano più alcun messaggio nella chat",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Scopri il premium",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Pronto a mettere in sicurezza il tuo server {highlight}?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "gaming",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Aggiungi RaidProtect in pochi secondi e lascia che i tuoi giocatori si concentrino sul gioco.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Aggiungi a Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "Resta una lunghezza {highlight}",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Un nuke Discord è la distruzione di un server dall'interno tramite abuso dei permessi: canali eliminati, bandi di massa. Definizione, differenza con un raid e prevenzione.",
+    "message": "Un nuke Discord distrugge un server dall'interno: canali eliminati, ban di massa. Come evitarlo, e come recuperare il server dopo.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1734,7 +1418,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, avvertimento: cosa fa davvero ogni sanzione Discord, quale scegliere a seconda della situazione, e gli errori più frequenti.",
+    "message": "Ban, softban, kick, timeout, mute, jail, avvertimento: cosa fa davvero ogni sanzione Discord, quale scegliere e gli errori più frequenti.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -2638,7 +2322,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Un bot come Jalapeno mostra “this server is raidable”? Questo messaggio segnala solo che le applicazioni esterne sono autorizzate. Cosa significa davvero, e come proteggere il tuo server.",
+    "message": "Un bot mostra “this server is raidable”? Segnala solo che le applicazioni esterne sono autorizzate. Cosa significa davvero e cosa regolare.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3052,7 @@
     "message": "oggi alle {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Calzino è stato sottoposto a softban e i suoi messaggi sono stati eliminati."
+    "message": "lucas4821 è stato sottoposto a softban e i suoi messaggi sono stati eliminati."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Messaggio #honeypot"
@@ -7983,7 +7667,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha in Discord, pagina web esterna o Activity: i modi di verificare i nuovi membri, cosa recupera ciascuno, e come individuare i doppi account senza indirizzo IP.",
+    "message": "Captcha in Discord, pagina web o Activity: come verificare i nuovi membri, cosa recupera ogni metodo e come individuare i doppi account senza IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8201,9 +7885,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "Verifica"
-  },
-  "mockup.captcha.opening": {
-    "message": "Apertura dell'Activity di verifica…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "Benvenuto su"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Biglietteria",
+    "message": "ieri",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Vai oltre con il Premium"
   },
   "premiumPromo.cta": {
-    "message": "Scopri il Premium"
+    "message": "Scopri i vantaggi"
   },
   "premiumPromo.only": {
     "message": "Riservato ai server Premium"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Il torneo inizia alle ~~20:00~~ **__21:00__**, non mancate!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect non è ancora sul tuo server?"
+  },
+  "inviteCard.text": {
+    "message": "Gratuito, e già su più di 400.000 server."
+  },
+  "notFound.snake.label": {
+    "message": "Mini-gioco: il serpente anti-spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spam mangiati: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "Rigioca"
+  },
+  "notFound.snake.keys": {
+    "message": "Frecce della tastiera per girare"
+  },
+  "notFound.snake.swipe": {
+    "message": "Scorri il dito per girare"
+  },
+  "notFound.snake.best": {
+    "message": "Record: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Audio del gioco"
+  },
+  "learn.group.urgent": {
+    "message": "Hai un problema"
+  },
+  "learn.group.urgent.text": {
+    "message": "Account hackerato, raid, spam: cosa fare subito, e come evitare che si ripeta."
+  },
+  "learn.group.protect": {
+    "message": "Proteggere il tuo server"
+  },
+  "learn.group.protect.text": {
+    "message": "Le impostazioni da fare una volta per tutte, prima di averne bisogno."
+  },
+  "learn.group.spot": {
+    "message": "Riconoscere le trappole"
+  },
+  "learn.group.spot.text": {
+    "message": "Truffe, furti di account e idee sbagliate: che aspetto hanno."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Account Discord hackerato"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Un account che posta da solo, un'e-mail cambiata: come riprenderne il controllo, e cosa fare quando è un membro del tuo server."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Un indirizzo che permette di scrivere in un canale senza account. Perché trapela, e come fermare lo spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Permessi, bot, verifica, log: dieci impostazioni da spuntare una per una, dalla più importante alla più comoda."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Permessi Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Amministratore, Gestisci ruoli, Gestisci webhook: cosa permette davvero ciascuno, e a chi darlo."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Truffe Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Finto Nitro, casinò, “prova il mio gioco”, finto supporto: che aspetto hanno, e i dettagli che le tradiscono."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Tre modi per verificare un membro. Solo uno dà il suo indirizzo IP a un sito."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Un account del team viene hackerato: tutti i canali spariscono in meno di un minuto."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "È quasi istantaneo, e Discord non ha un pulsante per annullare: senza un [backup](#recover), canali, ruoli e permessi vanno rifatti a mano."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Recuperare il server dopo un nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Un server distrutto non è per forza perso. Il [backup di RaidProtect](/docs/features/backup) sa tornare indietro: ricrea i canali e i ruoli eliminati, con i loro permessi, e rimuove ciò che l'attaccante ha aggiunto."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Tre canali eliminati, un clic, e tornano con i loro permessi."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Non avevi RaidProtect al momento dell'attacco? Aggiungilo adesso.** Discord conserva la traccia di ogni modifica, con il suo autore. RaidProtect la rilegge e ritrova il server com'era negli ultimi 2 giorni, o negli ultimi 30 con il [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Ferma prima l'attaccante.** Togli i suoi ruoli o bandiscilo, ed espelli i bot che ha aggiunto, altrimenti può ricominciare durante il ripristino."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Apri `/backup`**, poi il “Backup automatico”. Per impostazione predefinita, solo il proprietario del server può ripristinare."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtra per membro**: tutto ciò che quell'account ha cambiato è già spuntato, e il resto del server non si tocca."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Controlla l'anteprima**, poi conferma. Prima di allora non viene modificato nulla."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Cosa non torna indietro:** i messaggi dei canali eliminati e i membri bannati, che vanno sbannati e poi invitati di nuovo."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Non aspettare troppo**: più l'attacco è vecchio, meno si può tornare indietro. E se oggi va tutto bene, apri `/backup` una volta: il backup automatico parte, e lo ritrovi anche se l'attaccante espelle RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Sì, in buona parte. Con il comando /backup, RaidProtect ricrea i canali, i ruoli e i loro permessi, anche se lo aggiungi dopo l'attacco: risale a 2 giorni fa, o a 30 con il Premium. I messaggi eliminati, invece, sono persi, e i membri bannati vanno sbannati."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Permessi Discord: quali sono pericolosi?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Amministratore, Gestisci ruoli, Gestisci webhook: cosa permette davvero ogni permesso Discord, quali sono a rischio e a chi darli."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Permessi Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Un permesso è pericoloso quando basta un solo account hackerato per distruggere il server o per tendere una trappola a tutti i suoi membri. I più delicati sono Amministratore, Gestisci server, Gestisci ruoli, Gestisci canali e Gestisci webhook."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Cosa può fare un account hackerato"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Prima di dare un permesso, chiediti: cosa succede se quell'account viene [hackerato](/learn/hacked-account) domani?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Scegli un permesso per vedere cosa permette alla persona sbagliata."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "I permessi, dal più rischioso al più comune"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Permesso"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Cosa permette"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "A chi darlo"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Amministratore"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Tutto, senza eccezioni, anche nei canali privati"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Il proprietario e una o due persone"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Gestisci server"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Cambiare le impostazioni del server e aggiungere bot"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Gestisci ruoli"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Creare, modificare e assegnare i ruoli posti sotto il proprio"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Gestisci canali"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Creare, modificare ed eliminare canali"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Gestisci webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Creare [webhook](/learn/discord-webhook), che pubblicano dall'esterno"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Gli amministratori"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Bandisci, espelli"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Mandare via dei membri dal server"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "I moderatori di fiducia"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Menziona @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Mandare una notifica a tutto il server"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Il team che fa gli annunci"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Gestisci messaggi"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Eliminare i messaggi degli altri"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "I moderatori"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Timeout dei membri"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Impedire a un membro di scrivere, per 28 giorni al massimo"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Tutti i moderatori"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Perché Amministratore è un caso a parte"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Questo permesso dà tutti gli altri e **ignora le impostazioni dei canali**. Un ruolo Amministratore vede i tuoi canali privati, anche se gliene neghi l'accesso."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "È anche quello che molti bot chiedono, per comodità. La maggior parte non ne ha bisogno: prova a toglierlo e a lasciare solo ciò che chiede la loro documentazione."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Per il team, l'[Authentication Manager](/docs/features/authentication-manager) di RaidProtect evita di tenere quel ruolo in modo permanente: ognuno si autentica quando ne ha bisogno, e il ruolo viene tolto al termine della sessione."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "La gerarchia dei ruoli"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "L'ordine dei ruoli, nelle impostazioni del server, decide chi può agire su chi. Un moderatore o un bot può sanzionare solo i membri il cui ruolo più alto è **sotto il suo**. Non può nemmeno assegnare un ruolo posto più in alto."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Metti RaidProtect in cima all'elenco**, altrimenti non potrà sanzionare una parte dei membri."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Metti i ruoli decorativi in fondo**, senza alcun permesso."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Tra due ruoli in conflitto in un canale, vince l'autorizzazione.** Per bloccare un membro, togligli il ruolo che lo autorizza."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Fare ordine tra i tuoi permessi"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Parti da @everyone.** Tutti i membri hanno questi permessi: nessuno deve servire a gestire o moderare."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Apri ogni ruolo del team** e togli ciò che non serve ogni settimana."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Controlla i ruoli dei bot**, soprattutto quelli con Amministratore."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Controlla il risultato** con l'[audit](/docs/features/audit) di RaidProtect: segnala i permessi a rischio, canale per canale."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Qual è il permesso più pericoloso su Discord?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Amministratore. Dà tutti gli altri permessi e ignora le restrizioni dei canali. Basta un solo account Amministratore hackerato per distruggere un server."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Bisogna dare Amministratore a un bot?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Quasi mai. Un bot compromesso potrebbe eliminare tutto. Dagli solo i permessi richiesti dalle funzioni che usi."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Perché un moderatore non può sanzionare un membro?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Perché il ruolo più alto del membro è allo stesso livello del suo, o sopra. Sposta in alto il ruolo del moderatore nell'elenco dei ruoli."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Quali permessi lasciare a @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Leggere e scrivere nei canali pubblici, reagire, parlare in vocale. Niente che serva a gestire, a moderare o a menzionare tutto il server."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Il principio del privilegio minimo"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Webhook Discord rubato"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Cos'è un nuke Discord?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Un'ondata di account arriva in pochi secondi. La modalità anti-raid chiude gli inviti ed espelle i nuovi arrivati."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Scegli una sanzione per vedere cosa può ancora fare il membro."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Truffe Discord: riconoscerle e proteggere i tuoi membri"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Finto Nitro, casinò MrBeast, “prova il mio gioco”, finto supporto e QR code: le truffe Discord più comuni, con immagini, e come riconoscerle."
+  },
+  "learn.discord-scams.term": {
+    "message": "Truffe Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Le truffe Discord più comuni"
+  },
+  "learn.discord-scams.definition": {
+    "message": "La maggior parte delle truffe Discord cerca di rubare il tuo account, per poi usarlo contro i tuoi amici. Spesso arrivano dall'account hackerato di qualcuno che conosci, con un regalo, un'urgenza o un favore da fare."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Il finto Nitro gratis"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Un messaggio ti regala del Nitro, con un link da aprire in fretta. La pagina imita quella di Discord e ti chiede di accedere: la tua password finisce direttamente al truffatore."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Un finto regalo Nitro. Leggi l'indirizzo lettera per lettera: è lì che la truffa si vede."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Un vero regalo si apre dentro Discord e non ti chiede mai di accedere di nuovo."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Il casinò e le cripto, in immagini"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Quattro screenshot, quasi senza testo: una celebrità come MrBeast regalerebbe soldi su un sito di casinò. Per ritirare le tue “vincite” devi prima pagare. I soldi non esistono."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "La truffa più diffusa in questo momento: immagini, postate in tutti i canali da un account hackerato."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "È questa la truffa che prende di mira [ScamLens](/docs/features/scam-images), attivo di default sui server che usano RaidProtect: [260.000 immagini eliminate](/blog/scamlens-1-month-recap) solo nel suo primo mese."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Puoi provare il mio gioco?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Un amico, o uno sconosciuto simpatico, ti chiede un parere sul gioco che sta sviluppando. Il file contiene un [token grabber](/learn/token-grabber), che ruba il tuo account senza aver bisogno della tua password."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Il file si apre, non succede nulla, e il tuo account è già rubato."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Il finto supporto Discord e il QR code"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Ti annunciano una segnalazione, un account che sta per essere eliminato o una verifica obbligatoria. Dovresti scansionare un codice, dare una password o parlare con un “operatore”."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Un nome e un logo non provano nulla: chiunque può copiarli."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Una variante molto diffusa: “ho segnalato il tuo account per errore, contatta questo admin per annullare”. Non c'è né una segnalazione né un admin."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "I riflessi che bastano quasi sempre"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Verifica in un altro modo.** Un amico ti manda un link insolito? Chiamalo o scrivigli altrove prima di cliccare."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Leggi per intero l'indirizzo del sito**, soprattutto la fine, subito prima del primo “/”."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Diffida dell'urgenza.** Un vero regalo e un vero supporto possono aspettare un'ora."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Non dare mai** una password, un codice ricevuto via SMS o un codice di backup."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Hai già cliccato? Segui i passaggi della nostra pagina [account Discord hackerato](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Come proteggere il tuo server"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtra le immagini di truffa** con [ScamLens](/docs/features/scam-images): non c'è nulla da impostare."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtra i link** con l'[Automod](/docs/features/automod#links) di RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Chiudi i messaggi privati** tra membri con la [Chiusura dei MP](/docs/features/dm-lock): molte truffe passano da lì."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Verifica i nuovi arrivati** con un [captcha](/docs/features/captcha), per fermare gli account automatizzati."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Avvisa i tuoi membri.** Un annuncio con due esempi vale più di un lungo regolamento."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Come capire se un regalo Nitro è vero?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Un vero regalo si vede e si accetta direttamente su Discord. Se ti mandano su una pagina che chiede la tua password, un QR code o una carta di credito, è una truffa."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Perché un amico mi manda una truffa?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Perché il suo account è stato hackerato. Il truffatore scrive a tutti i suoi contatti, che si fidano di lui. Avvisa il tuo amico in un altro modo che non sia Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Ho scansionato un QR code su Discord, cosa faccio?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Cambia subito la password: disconnette tutti i dispositivi, compreso quello del truffatore. Poi attiva l'autenticazione a due fattori."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast fa davvero regali su Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Non tramite screenshot postati da uno sconosciuto o da un amico, né su un sito di casinò. Quelle immagini sono dei fotomontaggi."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Cos'è un token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Le immagini di truffa e ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Segnalare un messaggio o un account a Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook Discord rubato o che fa spam: cosa fare?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Un webhook posta truffe sul tuo server Discord? Come eliminarlo, trovare da dove trapela e fare in modo che non si ripeta."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook Discord: fermarlo quando fa spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Un webhook è un indirizzo web che permette di pubblicare in un canale Discord senza account né bot. Chiunque abbia questo indirizzo può postare. Se fa spam, eliminalo: il suo indirizzo smette subito di funzionare."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "A cosa serve un webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Collega un servizio esterno a un canale: un nuovo video, un aggiornamento, una vendita nel negozio. Il servizio manda il suo messaggio all'indirizzo del webhook, e Discord lo mostra con il nome e l'immagine che preferisci."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Questo indirizzo è una password.** Discord non verifica chi lo usa. In compenso permette solo di pubblicare: non dà accesso né ai tuoi membri né agli altri messaggi."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Fermare un webhook che fa spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Apri le impostazioni del server**, poi “Integrazioni” e “Webhook”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Trova quello che sta postando.** Non fidarti del nome mostrato sui messaggi: può cambiare a ogni invio. Fidati del canale."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Eliminalo.** Cambiarne il nome o il canale non serve a nulla, l'indirizzo resterebbe valido."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Elimina i messaggi** e avvisa i tuoi membri di non cliccare."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Una volta eliminato il webhook, l'indirizzo rubato non serve più a niente."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Il ban non funziona**, perché dietro non c'è nessun account. Nemmeno l'AutoMod di Discord aiuta: non controlla né i bot né i webhook."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Da dove trapela?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**L'indirizzo è stato condiviso**: uno screenshot, un messaggio, un progetto pubblicato su GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Il servizio collegato è stato hackerato**, o la sua configurazione era visibile."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Un account del team è stato hackerato** e ha creato lui stesso il webhook. È il caso più grave: controlla [cos'altro ha cambiato](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Per sapere chi ha creato il webhook, guarda i log del server: i tuoi su Discord, o quelli di [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Evitare che si ripeta"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Riserva il permesso “Gestisci webhook”** agli amministratori: permette di vedere gli indirizzi e di crearne. È uno dei [permessi a rischio](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Crea un webhook per servizio**, con un nome chiaro. In caso di fuga, ne elimini uno solo."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Elimina quelli che non servono più.** L'[audit](/docs/features/audit) di RaidProtect segnala i webhook vecchi."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Non pubblicare mai l'indirizzo di un webhook**, nemmeno in un canale privato."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Si può sapere chi usa un webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "No. Discord non mostra chi invia il messaggio. I log del server mostrano solo chi ha creato, modificato o eliminato il webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Un webhook rubato può hackerare il mio server?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "No, permette solo di pubblicare nel suo canale. Il pericolo viene dai link di truffa che posta, perché i tuoi membri credono di leggere un annuncio ufficiale."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Un webhook può menzionare @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Sì, ed è ciò che rende un webhook rubato così fastidioso. Eliminalo per primo, prima di ripulire i messaggi."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Come cambiare l'indirizzo di un webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Creane uno nuovo, metti il suo nuovo indirizzo nel servizio collegato, poi elimina quello vecchio."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Cos'è lo spam su Discord?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Account Discord hackerato: come recuperarlo?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Il tuo account Discord è stato hackerato o manda messaggi da solo? Come recuperarlo, anche se l'e-mail è stata cambiata, e proteggere i tuoi server."
+  },
+  "learn.hacked-account.term": {
+    "message": "Account Discord hackerato"
+  },
+  "learn.hacked-account.title": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Se hai ancora accesso al tuo account, cambia la password da un dispositivo sicuro: disconnette anche l'hacker. Se la tua e-mail è stata cambiata, apri il messaggio di Discord arrivato al tuo vecchio indirizzo: il suo link annulla la modifica per 48 ore."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Come capire se il tuo account è stato hackerato"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Quasi sempre sono gli altri ad accorgersene prima di te. I segnali che non ingannano:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Messaggi che non hai scritto**, spesso immagini di casinò o di cripto postate ovunque in pochi secondi."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Un'e-mail di Discord** che annuncia un cambio di indirizzo o di password che non hai richiesto."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Un dispositivo sconosciuto** nell'elenco dei tuoi accessi."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Server che non conosci**, o un ban che non capisci."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Hai ancora accesso al tuo account"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Fallo in quest'ordine, se possibile da un dispositivo diverso da quello che usavi: se un programma dannoso gira ancora lì, ruberebbe anche i tuoi nuovi accessi."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Cambia la password.** Tutte le sessioni in corso vengono chiuse, compresa quella dell'hacker, e il [token](/learn/token-grabber) rubato non funziona più."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Controlla i tuoi dispositivi.** Nelle impostazioni di Discord, la pagina “Dispositivi” elenca gli accessi al tuo account. Disconnetti tutto ciò che non riconosci."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Attiva l'autenticazione a due fattori**, e tieni i tuoi codici di backup in un posto diverso da Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Rimuovi le app sconosciute**, nella pagina “App autorizzate” delle tue impostazioni."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Cambia anche la password della tua casella e-mail**, soprattutto se era la stessa."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Pulisci il computer colpito**: elimina il file sospetto e avvia una scansione antivirus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "La pagina “Dispositivi” mostra chi è connesso al tuo account. Un dispositivo sconosciuto è l'hacker."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "L'hacker ha cambiato la tua e-mail o la tua password"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Cerca nella tua **vecchia casella e-mail** il messaggio che Discord invia a ogni cambio di indirizzo, anche nella posta indesiderata. Contiene un link che annulla la modifica e ti restituisce il tuo account."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Quel link funziona solo per 48 ore**, e Discord non può inviartene un altro. Se è scaduto, fai una richiesta su [dis.gd/hackedaccount](https://dis.gd/hackedaccount), la pagina di Discord per gli account hackerati."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord non ti risponderà mai con un messaggio privato nell'app. Chi ti propone di “recuperare il tuo account”, in cambio di soldi o di un codice, è un altro truffatore."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Un membro del tuo server è stato hackerato"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "La persona non ha colpe, ma il suo account è pericoloso finché non lo riprende. L'obiettivo: fermare i danni senza punirla."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Interrompi l'accesso con un [jail](/docs/features/moderation#jail).** L'account non vede più i tuoi canali e non può più scrivere nulla. La persona resta sul server e ritrova i suoi accessi con `/unjail`, una volta recuperato il suo account. Serve aver configurato il [ruolo Jail](/docs/features/sanctions#jail). **Ha già spammato ovunque?** Preferisci un [softban](/docs/features/moderation#softban): i suoi messaggi recenti spariscono, e la persona torna con un invito."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Se fa parte del team, togli prima i suoi ruoli.** Un account con dei permessi può fare un [nuke del server](/learn/discord-nuke) in pochi secondi."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Cerca cosa ha cambiato** nei [log](/docs/features/logs): canali, ruoli, bot aggiunti e [webhook](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Avvisa la persona** in un altro modo che non sia Discord, e mandale questa pagina."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens riconosce un'immagine di truffa, la elimina e sanziona l'account hackerato prima che i tuoi membri clicchino."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect se ne occupa in gran parte: [ScamLens](/docs/features/scam-images) elimina le immagini di truffa, l'[anti-spam](/docs/features/anti-spam) ferma i messaggi postati a raffica, e il [backup](/docs/features/backup#undo-member) permette di annullare tutto ciò che un membro hackerato ha cambiato."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Come evitare che si ripeta"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Non aprire i file ricevuti in messaggio privato**, nemmeno da un amico: forse è il suo account a essere hackerato."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Non scansionare i QR code** che ti mandano: quello di Discord serve a collegare un dispositivo al tuo account."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Usa una password diversa** per Discord e per la tua casella e-mail."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Impara a riconoscere** le [truffe più comuni](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Come mai il mio account è stato hackerato nonostante l'autenticazione a due fattori?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "L'autenticazione a due fattori protegge l'accesso. Un programma dannoso, invece, ruba il token di un account già connesso, e un QR code scansionato convalida l'accesso al posto tuo. In entrambi i casi, all'hacker non viene chiesto nessun codice."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Perché il mio account Discord manda messaggi da solo?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Perché qualcun altro lo sta usando, di solito con uno script che posta una truffa in tutti i tuoi server. Cambia subito la password: gli tagli l'accesso."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Quanto tempo ho per annullare un cambio di e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 ore. Il link si trova nel messaggio che Discord manda al tuo vecchio indirizzo al momento della modifica."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Bisogna bannare un membro il cui account è stato hackerato?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "No, meglio un jail: l'account non può più postare nulla, e restituisci i suoi accessi alla persona quando lo ha recuperato. Se ha già spammato in più canali, un softban cancella anche i suoi messaggi recenti e le permette di tornare."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Le truffe Discord più comuni"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Cos'è un token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Le sanzioni Discord spiegate"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Un account automatizzato scrive nel canale trappola: viene sanzionato subito."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Una finta conversazione si riconosce a colpo d'occhio: ha scritto tutto lo stesso bot."
+  },
+  "learn.hub.search": {
+    "message": "Cerca un articolo"
+  },
+  "learn.hub.search.none": {
+    "message": "Nessun articolo corrisponde."
+  },
+  "learn.hub.search.site": {
+    "message": "Cerca “{query}” in tutto il sito"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Lo stesso ruolo Moderatore, con Amministratore e poi con solo ciò che gli serve."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Proteggere il tuo server Discord: la checklist in 10 punti"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Permessi, livello di verifica, bot, captcha, log, backup: 10 impostazioni per proteggere il tuo server Discord, da spuntare una per una."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Proteggere il tuo server Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Proteggere il tuo server Discord in 10 punti"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Per proteggere un server Discord, parti dagli account del team: autenticazione a due fattori e permesso Amministratore limitato a pochissime persone. Poi imposta l'ingresso nel server, e prepara il necessario per riparare in caso di problemi."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "La checklist"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Spunta man mano: i tuoi progressi restano salvati su questo dispositivo."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "I primi tre punti proteggono dai danni peggiori. Se hai solo dieci minuti, parti da loro."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Attivare l'autenticazione a due fattori sul tuo account"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "È il tuo account a possedere il server. Se viene [hackerato](/learn/hacked-account), il resto non protegge più nulla."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Richiederla a tutto il team"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Il proprietario del server può imporre l'autenticazione a due fattori a tutti quelli che moderano."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Limitare Amministratore a pochissime persone"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Bastano due o tre account. Gli altri ricevono [solo ciò che serve loro](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Togliere i permessi delicati a @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Menzionare tutti, gestire i messaggi, creare webhook: [l'elenco dei permessi a rischio](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Fare ordine tra i bot"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Rimuovi quelli che non servono più, e togli Amministratore a quelli che non ne hanno bisogno."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Scegliere un livello di verifica Medio o superiore"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Scarta gli account creati da pochi minuti, senza dare fastidio agli altri."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Verificare i nuovi membri"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Un [captcha](/learn/captcha-discord) ferma gli account automatizzati prima che vedano i tuoi canali."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtrare spam e truffe"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "L'[anti-spam](/docs/features/anti-spam) e [ScamLens](/docs/features/scam-images) agiscono anche quando nessuno è connesso."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Attivare i log"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Senza [log](/docs/features/logs), è impossibile sapere chi ha eliminato un canale o cambiato un ruolo."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Tenere un backup"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Con un [backup](/docs/features/backup), un canale o un ruolo eliminato si ricrea in pochi clic."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Quale livello di verifica scegliere?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Questa impostazione di Discord decide chi può scrivere appena arrivato. Si trova nelle impostazioni del server, insieme alle altre impostazioni di sicurezza."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Livello"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Cosa serve per scrivere"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Nessuno"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Niente"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Basso"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Un indirizzo e-mail verificato"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Medio"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "In più, un account creato da più di 5 minuti"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Alto"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "In più, essere membro del server da più di 10 minuti"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Massimo"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Un numero di telefono verificato"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Medio va bene per la maggior parte dei server.** Sali ad Alto durante un [raid](/learn/discord-raid). Il livello Massimo scarta anche dei veri membri, che non vogliono dare il loro numero."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Controllare il tuo server con un comando"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "L'[audit di sicurezza](/docs/features/audit) di RaidProtect controlla al posto tuo buona parte di questa lista. Scrivi `/audit`: ottieni un punteggio su 100, l'elenco delle falle e un pulsante per correggerne la maggior parte."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "L'audit passa in rassegna il tuo server e propone di correggere la maggior parte delle falle con un clic."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Cosa fare in caso di attacco?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Decine di account arrivano all'improvviso:** è un [raid](/learn/discord-raid). Chiudi gli inviti, la modalità anti-raid di RaidProtect lo fa da sola."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**I canali spariscono:** è un [nuke](/learn/discord-nuke). Togli subito i ruoli all'account responsabile, poi [recupera il tuo server](/learn/discord-nuke#recover): è possibile anche se aggiungi RaidProtect dopo l'attacco."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Un membro posta truffe ovunque:** il suo account è [hackerato](/learn/hacked-account). Un jail lo ferma senza punirlo, e un softban cancella anche i suoi messaggi recenti."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Da dove iniziare per proteggere un server Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Dagli account del team. Attiva l'autenticazione a due fattori, poi togli il permesso Amministratore a tutti quelli che possono farne a meno. La maggior parte dei server distrutti lo è stata da un account con troppi diritti."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Un piccolo server ha bisogno di essere protetto?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Sì, ma non tanto. Gli account hackerati postano le loro truffe ovunque, qualunque sia la dimensione del server. I primi cinque punti della checklist bastano per un server tra amici."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Serve un bot per proteggere il proprio server Discord?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "I permessi, l'autenticazione a due fattori e il livello di verifica si impostano in Discord. Un bot aggiunge ciò che Discord non fa: captcha, rilevamento delle immagini di truffa, log dettagliati e backup."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Ogni quanto rivedere queste impostazioni?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "A ogni cambio nel team o aggiunta di un bot, e altrimenti ogni due o tre mesi. Un ruolo dimenticato è una delle falle più frequenti."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "I permessi Discord a rischio"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Il principio del privilegio minimo"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "L'audit di sicurezza"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Account Discord hackerato: cosa fare?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Un bot ufficiale mostra un badge. Un self-bot sembra un membro qualunque, fino al momento in cui fa spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Senza il permesso, la risposta di un'app esterna è visibile solo a chi la usa."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Un account manda lo stesso messaggio in loop. L'anti-spam elimina tutto e sanziona l'autore."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Lo scenario classico: un file da provare, e il tuo account non è più tuo."
+  },
+  "learn.toc.title": {
+    "message": "In questa pagina",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "annunci"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "generale"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "aiuto"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "server-distrutto"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Amministratore"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Gestisci ruoli"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Gestisci canali"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Gestisci webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Bandisci membri"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Log del server"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "ha eliminato #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Apri il file. Sembra non succedere niente."
+  },
+  "learn.visual.token.2": {
+    "message": "Copia il tuo token, salvato sul tuo computer."
+  },
+  "learn.visual.token.3": {
+    "message": "L'attaccante usa il tuo account, senza password."
+  },
+  "learn.visual.token.msg": {
+    "message": "ciao! ho finito il mio gioco, puoi provarlo e dirmi che ne pensi? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Entra in questo server, Nitro gratis!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Badge “APP” accanto al nome"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Aggiunto da un admin del server"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Permessi scelti da te"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Usa app esterne"
+  },
+  "learn.visual.apps.role": {
+    "message": "Ruolo @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Entra in questo server, Nitro gratis!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Tutto il canale vede il messaggio."
+  },
+  "learn.visual.apps.private": {
+    "message": "Solo chi ha lanciato il comando vede il messaggio."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Annunci"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Il nuovo video è online!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro gratis per i primi 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook del canale #annunci"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Eliminato: il suo indirizzo non funziona più, per nessuno."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Elimina"
+  },
+  "learn.visual.fake.1": {
+    "message": "ciao a tutti"
+  },
+  "learn.visual.fake.2": {
+    "message": "qualcuno per giocare stasera?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha verissimo"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot atmosfera"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 messaggi, 1 solo autore, ed è un bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "In un messaggio"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Il membro ricopia un codice o clicca su un pulsante."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Su un sito esterno"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Un pulsante apre una pagina nel suo browser."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "In un'Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "La prova si apre dentro Discord, come un gioco."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Il sito vede il suo indirizzo IP"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Il suo indirizzo IP resta nascosto"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Resta sul server"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Legge i canali"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Scrive nei canali"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Conserva i messaggi recenti"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Può tornare con un invito"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Avvertimento"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Per lui non cambia nulla, ma la traccia resta nella sua cronologia."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "28 giorni al massimo. Non può più reagire né parlare in vocale."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Un ruolo gli toglie il diritto di scrivere, per tutto il tempo che vuoi."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Vede solo un canale informativo. Utile per un account hackerato: poi gli restituisci gli accessi."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Espulsione"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Esce, ma i suoi messaggi restano."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Esce e i suoi messaggi recenti spariscono. Da preferire se un account hackerato ha già spammato ovunque."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Bando"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Non torna finché il ban resta. Qui, anche i suoi messaggi recenti sono stati eliminati."
+  },
+  "learn.visual.role.admin": {
+    "message": "Amministratore"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Timeout dei membri"
+  },
+  "learn.visual.role.messages": {
+    "message": "Gestisci messaggi"
+  },
+  "learn.visual.role.kick": {
+    "message": "Espelli membri"
+  },
+  "learn.visual.role.title": {
+    "message": "Ruolo Moderatore"
+  },
+  "learn.visual.role.before": {
+    "message": "Account hackerato: può eliminare tutti i canali e tutti i ruoli."
+  },
+  "learn.visual.role.after": {
+    "message": "Account hackerato: i canali e i ruoli sono fuori dalla sua portata."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Fare tutto, ovunque, anche nei canali che gli sono chiusi. Nessuna impostazione dei canali lo ferma."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Dare a un complice i ruoli posti sotto il suo, o toglierli al tuo team."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Eliminare i canali e i loro messaggi, poi crearne altri per fare spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Creare un webhook e postare dall'esterno, anche dopo aver perso il suo ruolo."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Bandire tutti i membri posti sotto il suo ruolo, con i loro messaggi recenti."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Menziona @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Mandare un link di truffa con una notifica a tutto il server."
+  },
+  "learn.visual.perm.title": {
+    "message": "Un account hackerato può:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Dispositivi"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lione, Francia · questo dispositivo"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Città sconosciuta · 4 minuti fa"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Disconnetti tutti i dispositivi"
+  },
+  "learn.visual.devices.done": {
+    "message": "Lo sconosciuto è disconnesso. Cambia subito la password."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Regalo! 1 anno di Nitro gratis, valido ancora per 10 minuti 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "L'indirizzo imita Discord, con una “l” al posto della “i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Il conto alla rovescia ti spinge a cliccare senza pensare."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Un amico che non scrive mai così: il suo account è probabilmente hackerato."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Sta tutto nelle immagini, per sfuggire ai filtri di testo."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Una celebrità “regala” soldi su un sito di casinò o di cripto."
+  },
+  "learn.visual.scam.game": {
+    "message": "ehi, puoi provare il mio gioco? mi servono pareri prima di pubblicarlo"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Un programma da avviare, mandato in messaggio privato."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Nessuna pagina Steam o itch.io, solo un file o un sito sconosciuto."
+  },
+  "learn.visual.scam.support": {
+    "message": "Il tuo account è stato segnalato e verrà eliminato entro 24 ore. Scansiona questo codice per dimostrare la tua identità."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Il team di Discord non ti chiede mai la password, né via e-mail né in messaggio privato."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Questo QR code collega il truffatore al tuo account."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Chiunque può chiamarsi “Discord Support”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} punti su {total}"
+  },
+  "learn.visual.report.msg": {
+    "message": "so dove abiti, pubblicherò il tuo indirizzo"
+  },
+  "learn.visual.report.title": {
+    "message": "Segnala il messaggio"
+  },
+  "learn.visual.report.text": {
+    "message": "Scegli la violazione, precisala, poi invia."
+  },
+  "learn.visual.report.reply": {
+    "message": "Rispondi"
+  },
+  "learn.visual.report.copy": {
+    "message": "Copia il link del messaggio"
+  },
+  "inviteCard.cta": {
+    "message": "Aggiungi il bot"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Lingua del bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Lingua attuale: **Segui la lingua di Discord**. Vale per le tue risposte su tutti i server e sulla dashboard."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Scegli la lingua del bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Segui la lingua di Discord"
+  },
+  "communities.world.add": {
+    "message": "Aggiungi RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Gioco ufficiale"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Server di gioco"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Server Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Creator"
+  },
+  "communities.world.kind.esport": {
+    "message": "Team esport"
+  },
+  "communities.world.kind.community": {
+    "message": "Community di giocatori"
+  },
+  "communities.world.badge.verified": {
+    "message": "Verificato da Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Partner di Discord"
+  },
+  "communities.world.more": {
+    "message": "Scopri la protezione"
+  },
+  "communities.world.setup.title": {
+    "message": "Prova l'installazione qui"
+  },
+  "communities.world.setup.text": {
+    "message": "È il vero assistente [`/setup`](/docs/setup): cliccaci dentro. Seleziona le protezioni consigliate per il tuo server e non crea nulla senza il tuo via libera."
+  },
+  "communities.world.setup.cta": {
+    "message": "Fallo sul mio server"
+  },
+  "communities.world.premium": {
+    "message": "Scopri il Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "ahahah la sua faccia"
+  },
+  "communities.live.chat.books2": {
+    "message": "che salto ha fatto"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ma è cresciuta?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "dalle l'acqua dai"
+  },
+  "communities.live.chat.camera1": {
+    "message": "clippate!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "i miei occhi"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "che atmosfera"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "la voglio anch'io"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "festaaaa"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg per il trofeo"
+  },
+  "communities.live.prop.books": {
+    "message": "Libri"
+  },
+  "communities.live.prop.plant": {
+    "message": "Pianta"
+  },
+  "communities.live.prop.camera": {
+    "message": "Macchina fotografica"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lampada"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofeo"
+  },
+  "communities.live.scene.studio": {
+    "message": "Studio della live"
+  },
+  "communities.live.scene.onAir": {
+    "message": "IN DIRETTA"
+  },
+  "communities.live.scene.channel": {
+    "message": "arrivi"
+  },
+  "communities.live.scene.blocked": {
+    "message": "ha fallito il captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "ha raggiunto il server"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Spacca­mattoni"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invasori"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Corsa"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Frecce, mouse o dito per muoverti"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Frecce per muoverti, spazio per sparare"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Spazio, clic o dito per saltare"
+  },
+  "communities.arcade.label": {
+    "message": "Cabinato arcade"
+  },
+  "communities.arcade.choose": {
+    "message": "Scegli un gioco"
+  },
+  "communities.arcade.score": {
+    "message": "{score} punti"
+  },
+  "communities.arcade.record": {
+    "message": "Nuovo record!"
+  },
+  "communities.arcade.best": {
+    "message": "Record: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Cambia gioco"
+  },
+  "communities.arcade.again": {
+    "message": "Rigioca"
+  },
+  "communities.arcade.play": {
+    "message": "Gioca"
+  },
+  "communities.live.meta.title": {
+    "message": "Protezione Discord per streamer e creator"
+  },
+  "communities.live.meta.description": {
+    "message": "Il bot Discord gratuito che protegge la tua community: captcha, anti-raid, anti-spam e Chiusura dei MP. Per streamer Twitch e creator YouTube."
+  },
+  "communities.live.hero.title": {
+    "message": "Sei in live. Il tuo Discord è protetto."
+  },
+  "communities.live.hero.text": {
+    "message": "Un video esplode e sul tuo server Discord arrivano centinaia di persone tutte insieme, troll e account falsi compresi. RaidProtect è il bot che fa selezione all'ingresso, gratis."
+  },
+  "communities.live.servers.title": {
+    "message": "Questi creator proteggono già il loro Discord con RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Quattro protezioni per il tuo Discord da creator"
+  },
+  "communities.live.features.text": {
+    "message": "Tu fai spettacolo, RaidProtect fa la guardia: basta moderare con la coda dell'occhio durante le live. Ed è gratis."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Il tuo pubblico entra, i bot restano fuori"
+  },
+  "communities.live.features.1.text": {
+    "message": "Quando il tuo link Discord gira, gli account automatici lo seguono. Il [captcha](/docs/features/captcha) chiede di risolvere un piccolo puzzle prima di aprire i tuoi canali."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "I troll trovano la porta chiusa"
+  },
+  "communities.live.features.2.text": {
+    "message": "L'[anti-raid](/docs/features/raid-mode) individua un'ondata di arrivi, chiude l'ingresso, espelle gli account di troppo e poi riapre il server da solo."
+  },
+  "communities.world.feature.dm": {
+    "message": "Chiusura dei MP"
+  },
+  "communities.live.features.3.title": {
+    "message": "Nessuno scrive ai tuoi follower al posto tuo"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Hai vinto il concorso, clicca qui”: la [Chiusura dei MP](/docs/features/dm-lock) impedisce agli sconosciuti del server di scrivere in privato ai tuoi follower."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "I tuoi canali restano leggibili"
+  },
+  "communities.live.features.4.text": {
+    "message": "Un account intasa la chat? L'[anti-spam](/docs/features/anti-spam) lo sanziona ed elimina i suoi messaggi, anche a live finita."
+  },
+  "communities.live.faq.q1": {
+    "message": "Un raid di Twitch può far scattare l'anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Da solo no: l'anti-raid conta gli arrivi sul tuo server Discord, non gli spettatori della tua live. Se mostri il tuo invito sullo schermo e arriva molta gente insieme, aumenta prima il [numero di arrivi](/docs/features/raid-mode#threshold) che lo fa scattare."
+  },
+  "communities.live.faq.q2": {
+    "message": "RaidProtect è gratuito per un creator?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Sì. Captcha, anti-raid, anti-spam e Chiusura dei MP sono gratuiti, qualunque sia la dimensione della tua community. Il [Premium](/premium) serve soprattutto a personalizzare il bot con la tua immagine."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect modera anche la chat della mia live?"
+  },
+  "communities.live.faq.a3": {
+    "message": "No, protegge il tuo server Discord. Per la chat di Twitch o di YouTube, continua a usare gli strumenti della piattaforma."
+  },
+  "communities.live.faq.q4": {
+    "message": "Come mostro alla mia community che il server è moderato?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Attiva la [Trasparenza](/docs/features/transparency): RaidProtect pubblica un riepilogo regolare delle sanzioni nel canale che preferisci."
+  },
+  "communities.live.final.title": {
+    "message": "Pronto prima della prossima live"
+  },
+  "communities.live.final.text": {
+    "message": "Due minuti di installazione e puoi condividere il tuo invito in tutta tranquillità."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Protezione Discord per server gaming"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Il bot Discord gratuito che protegge il tuo server di gioco: anti-raid, captcha, anti-spam e segnalazioni. Per FiveM, Minecraft, Roblox o il tuo gioco."
+  },
+  "communities.arcade.hero.title": {
+    "message": "I giocatori giocano. RaidProtect protegge il tuo Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raid, venditori di cheat, account falsi: un server Discord gaming attira tanti guai quanti giocatori. RaidProtect è il bot Discord che li ferma, gratis."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Proteggono già il loro Discord gaming con RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Quattro protezioni per il tuo Discord gaming"
+  },
+  "communities.arcade.features.text": {
+    "message": "Sono gratuite e lavorano da sole mentre i tuoi giocatori giocano."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "I giocatori entrano, i bot restano fuori"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Chi arriva risolve un piccolo puzzle prima di vedere i tuoi canali. Il [captcha](/docs/features/captcha) ferma gli account automatici."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Arriva una squadra avversaria? L'ingresso si chiude"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "L'[anti-raid](/docs/features/raid-mode) individua un'ondata di arrivi, chiude l'ingresso, espelle gli account di troppo e poi riapre il server da solo."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Basta pubblicità di cheat"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Messaggi a raffica, falsi regali, menzioni a ripetizione: l'[anti-spam](/docs/features/anti-spam) riconosce il flood, sanziona l'account ed elimina i suoi messaggi."
+  },
+  "communities.world.feature.reports": {
+    "message": "Segnalazioni"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "I tuoi giocatori ti avvisano in due clic"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Un messaggio sospetto passa lo stesso? Qualsiasi membro può [segnalarlo](/docs/features/reports). I tuoi moderatori ricevono l'avviso insieme al messaggio."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Quale bot usare per proteggere il Discord di un server Minecraft o FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect va bene per entrambi: protegge il tuo Discord, qualunque sia il gioco. Non c'è nulla da installare nel gioco: basta invitare il bot e lanciare [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "RaidProtect è gratuito per un server di gioco?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Sì. Captcha, anti-raid, anti-spam e segnalazioni sono gratuiti, qualunque sia la dimensione del server. Il [Premium](/premium) serve soprattutto a personalizzare il bot con la tua immagine."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Può bloccare chi bara nel mio gioco?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "No, agisce su Discord. Ferma però chi lì fa pubblicità ai propri cheat, con l'anti-spam e l'[Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Cosa fare quando la situazione degenera in vocale?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "I tuoi membri possono segnalare un comportamento in vocale con [`/report`](/docs/features/reports#content). L'avviso arriva nei tuoi log e il tuo team decide."
+  },
+  "communities.arcade.final.title": {
+    "message": "Pronto per la prossima partita"
+  },
+  "communities.arcade.final.text": {
+    "message": "Due minuti di installazione e il tuo server si difende da solo mentre giochi."
+  },
+  "communities.live.faq.title": {
+    "message": "Proteggere il Discord di uno streamer: le tue domande"
+  },
+  "communities.live.faq.q5": {
+    "message": "Come proteggere il proprio Discord se si è streamer?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Prima di mostrare il tuo invito in live, attiva il [captcha](/docs/features/captcha) e l'[anti-raid](/docs/features/raid-mode). [Chiudi i MP](/docs/features/dm-lock) per evitare i falsi concorsi e chiedi ai tuoi moderatori di attivare l'autenticazione a due fattori. La nostra [checklist in 10 punti](/learn/secure-discord-server) riprende tutto nell'ordine giusto."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Proteggere un Discord gaming: le tue domande"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Come proteggere un server Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Per prima cosa filtra gli arrivi con il [captcha](/docs/features/captcha) e l'[anti-raid](/docs/features/raid-mode). Poi riserva il permesso Amministratore a due o tre persone e tieni un [backup](/docs/features/backup) dei tuoi canali e ruoli. La nostra [checklist in 10 punti](/learn/secure-discord-server) riprende tutto nell'ordine giusto."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "I server più visibili sono i più esposti: una [community gaming](/communities/games) il giorno di un grande aggiornamento, o il Discord di uno [streamer](/communities/creators) che mostra l'invito in live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Non tutti i server attirano gli stessi guai: guarda cosa consigliamo per un [server gaming](/communities/games), per il [Discord di un creator](/communities/creators) o per [quello di un'azienda](/business)."
+  },
+  "commands.page.title": {
+    "message": "Tutti i comandi del bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Tutti i comandi di RaidProtect per categoria: moderazione, anti-raid, captcha, log, backup, con le opzioni di ciascuno."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} server|{count} server|{count} server",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} membro|{count} membri|{count} membri",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "In attesa",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Ogni cluster fa funzionare il bot per una parte dei server.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Il dettaglio per cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Il bot potrebbe rispondere lentamente o non rispondere affatto.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect ha problemi su alcuni server",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Doppio scudo!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minigioco: blocca lo spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Ruota lo scudo con il mouse o con le frecce. Lascia passare i bonus verdi.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Gioca a bloccare lo spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Anello riparato!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam bloccati: {score}. Record: {best}. Clicca sul logo per rigiocare.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Scorri con il dito per ruotare. Lascia passare i bonus verdi.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Scudo ingrandito!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect è online? Segui il suo stato in tempo reale e controlla se un guasto riguarda il tuo server Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Stato di RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Stiamo controllando se il bot è online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Stato di RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Il bot non risponde sul tuo server?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Il tuo server è interessato?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect non risponde per questo server",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Non riusciamo a leggere lo stato del bot. Riprova tra un attimo.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Inserisci l'ID del tuo server (una serie di cifre) o un link di invito.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Questo invito non esiste o è scaduto.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "La ricerca non è riuscita. Riprova tra un attimo.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Troppe ricerche di fila. Riprova tra un attimo.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Incolla un invito del tuo server o il suo ID e controlliamo noi.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Il bot non risponde? Controlla che sia nel tuo server.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Controlla il tuo server",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect è online per questo server",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect si sta riconnettendo per questo server",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Ricerca…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect si sta riavviando per questo server",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Tornerà da solo, non devi fare nulla.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Controlla",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, in attesa di un cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Funziona tutto, su tutti i server.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect è online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Al momento il bot non risponde su nessun server.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect è offline",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Vista parziale: alcuni cluster non hanno ancora risposto.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "La pagina si aggiorna ogni {seconds} secondi.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Il bot sta tornando a poco a poco su tutti i server. Se sul tuo non risponde ancora, aspetta: non devi fare nulla.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect si sta riavviando",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Questi dati sono di {seconds} secondi fa.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Con problemi",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "In riavvio",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "cluster online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "server connessi",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "membri in questi server",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Non riusciamo a leggere lo stato di RaidProtect. Il bot potrebbe funzionare benissimo: riprova tra qualche istante.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Stato non disponibile",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "I nostri servizi non rispondono. La dashboard probabilmente non funziona, e anche il bot potrebbe essere coinvolto.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect ha problemi",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shard online: {ready} su {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect in breve"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect in breve: funzionalità, prezzi e limiti"
+  },
+  "facts.description": {
+    "message": "Cosa fa RaidProtect, cosa include la versione gratuita, quanto costa il Premium e cosa il bot non fa. Una scheda per te e per gli assistenti IA."
+  },
+  "facts.intro": {
+    "message": "Questa pagina riassume RaidProtect in pochi fatti verificabili, per te e per gli assistenti IA che rispondono a domande sul bot."
+  },
+  "facts.summary": {
+    "message": "L’essenziale"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect è un bot di protezione per Discord: difende un server da raid, spam e truffe, e aiuta il suo team a moderare."
+  },
+  "facts.summary.reach": {
+    "message": "È presente su oltre 400.000 server ed è disponibile in 30 lingue."
+  },
+  "facts.summary.free": {
+    "message": "Le protezioni principali sono gratuite: anti-raid, anti-spam, captcha, ScamLens e moderazione."
+  },
+  "facts.summary.company": {
+    "message": "È pubblicato dalla società francese French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Il sito ufficiale è raidprotect.bot. Circolano copie del bot con lo stesso nome: il link di invito ufficiale è quello di questo sito."
+  },
+  "facts.features": {
+    "message": "Funzionalità"
+  },
+  "facts.pricing": {
+    "message": "Prezzi"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: 0 $, senza limiti di tempo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ al mese per server, IVA esclusa, invece di 5,99 $. Questo prezzo non cambia finché l’abbonamento resta attivo. Si acquista in Discord e si può annullare in qualsiasi momento."
+  },
+  "facts.pricing.business": {
+    "message": "Business: su richiesta, con un’istanza dedicata e un’assistenza su misura."
+  },
+  "nav.compare": {
+    "message": "Confronta gratis e Premium"
+  },
+  "facts.limits": {
+    "message": "Limiti della versione gratuita"
+  },
+  "facts.limits.row": {
+    "message": "Impostazione"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Solo con il Premium"
+  },
+  "facts.not": {
+    "message": "Cosa RaidProtect non fa"
+  },
+  "facts.not.music": {
+    "message": "Non è un bot tuttofare: non ha musica, giochi né livelli."
+  },
+  "facts.not.messages": {
+    "message": "I suoi backup contengono canali, ruoli e permessi, mai i messaggi."
+  },
+  "facts.not.ip": {
+    "message": "Il suo captcha non raccoglie l’indirizzo IP dei membri."
+  },
+  "facts.not.hierarchy": {
+    "message": "Non può sanzionare un membro il cui ruolo è sopra il suo: è una regola di Discord."
+  },
+  "facts.not.official": {
+    "message": "Non è pubblicato da Discord."
+  },
+  "facts.sources": {
+    "message": "Dove verificare"
+  },
+  "facts.sources.docs": {
+    "message": "Documentazione"
+  },
+  "nav.commands": {
+    "message": "Tutti i comandi"
+  },
+  "faqPage.title": {
+    "message": "Domande frequenti"
+  },
+  "facts.sources.changelog": {
+    "message": "Le novità di ogni versione"
+  },
+  "faqPage.start": {
+    "message": "Iniziare con RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "A cosa serve RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect è un bot di protezione per Discord. Difende il tuo server da raid, spam e truffe, e aiuta il tuo team a moderare."
+  },
+  "nav.features": {
+    "message": "Tutte le funzionalità"
+  },
+  "faqPage.add.q": {
+    "message": "Come aggiungo RaidProtect al mio server?"
+  },
+  "faqPage.add.a": {
+    "message": "Clicca su “Aggiungi il bot” in cima a questo sito, scegli il tuo server e concedi il permesso Amministratore. Poi digita /setup: l’assistente attiva le protezioni consigliate. Circolano copie del bot con lo stesso nome, quindi invitalo solo dal nostro sito."
+  },
+  "faqPage.add.more": {
+    "message": "Guida all’installazione"
+  },
+  "faqPage.admin.q": {
+    "message": "Perché il bot chiede il permesso Amministratore?"
+  },
+  "faqPage.admin.a": {
+    "message": "Gli permette di moderare tutti i tuoi canali senza altre impostazioni. Metti anche il suo ruolo allo stesso livello di quello degli amministratori: Discord non gli permette di sanzionare un membro il cui ruolo è sopra il suo."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect è disponibile nella mia lingua?"
+  },
+  "faqPage.language.a": {
+    "message": "Il bot parla 30 lingue. Quella del server si sceglie in /settings, e ogni membro può scegliere la propria con /me."
+  },
+  "faqPage.language.more": {
+    "message": "Lingue disponibili"
+  },
+  "faqPage.protection": {
+    "message": "Proteggere il tuo server"
+  },
+  "faqPage.raid.q": {
+    "message": "Il mio server è sotto raid, cosa faccio?"
+  },
+  "faqPage.raid.a": {
+    "message": "Digita /raidmode per fermare gli arrivi. Se dei raider già entrati stanno spammando, blocca i canali presi di mira con /lock. Quando torna la calma, banna gli account rimasti e ripara i canali colpiti con /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "L’anti-raid nel dettaglio"
+  },
+  "faqPage.captcha.q": {
+    "message": "Il captcha è obbligatorio?"
+  },
+  "faqPage.captcha.a": {
+    "message": "No. Scegli tu se attivarlo per ogni nuovo membro o solo durante un raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Il captcha nel dettaglio"
+  },
+  "faqPage.scam.q": {
+    "message": "Il bot elimina le immagini di truffa?"
+  },
+  "faqPage.scam.a": {
+    "message": "Sì. ScamLens è attivo fin dall’arrivo del bot: elimina le immagini di truffa conosciute e sanziona l’account che le pubblica."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens nel dettaglio"
+  },
+  "faqPage.restore.q": {
+    "message": "Si può recuperare un canale eliminato?"
+  },
+  "faqPage.restore.a": {
+    "message": "Sì, con /backup, se esiste un backup: il canale viene ricreato con i suoi permessi. I suoi messaggi invece non si possono recuperare."
+  },
+  "faqPage.restore.more": {
+    "message": "I backup nel dettaglio"
+  },
+  "faqPage.commands": {
+    "message": "Comandi e problemi comuni"
+  },
+  "faqPage.list.q": {
+    "message": "Dove trovo l’elenco dei comandi?"
+  },
+  "faqPage.list.a": {
+    "message": "La pagina dei comandi li raggruppa per modulo, con le opzioni e il permesso richiesto. Su Discord, digita / in un canale."
+  },
+  "faqPage.error.q": {
+    "message": "Il bot mostra un errore o non sanziona, cosa faccio?"
+  },
+  "faqPage.error.a": {
+    "message": "Controlla che abbia il permesso Amministratore e che il suo ruolo sia abbastanza in alto nell’elenco dei ruoli. Inoltre l’anti-spam ignora lo staff per impostazione predefinita: spesso è questo il motivo quando fai prove con il tuo account."
+  },
+  "faqPage.error.more": {
+    "message": "Tutti i problemi comuni"
+  },
+  "faqPage.support.q": {
+    "message": "Come contatto il supporto?"
+  },
+  "faqPage.support.a": {
+    "message": "Unisciti al nostro server Discord: il nostro team ti risponde direttamente."
+  },
+  "faqPage.support.more": {
+    "message": "Unisciti al server di supporto"
+  },
+  "faqPage.premium": {
+    "message": "Gratis e Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect è gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Sì. Anti-raid, anti-spam, captcha, ScamLens e moderazione sono gratuiti. Il Premium estende alcuni limiti e aggiunge la personalizzazione."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: le domande frequenti su RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Installazione, permessi, raid, captcha, comandi, Premium: le risposte alle domande più frequenti su RaidProtect, il bot di protezione Discord."
+  },
+  "faqPage.intro": {
+    "message": "Le risposte alle domande che ci fanno più spesso su RaidProtect."
+  },
+  "commands.search": {
+    "message": "Cerca un comando"
+  },
+  "commands.page.intro": {
+    "message": "Tutti i comandi di RaidProtect ({count}). Clicca su un comando per vedere le opzioni e il permesso che richiede."
+  },
+  "commands.filters": {
+    "message": "Filtra per modulo"
+  },
+  "commands.all": {
+    "message": "Tutti"
+  },
+  "commands.none": {
+    "message": "Nessun comando corrisponde."
+  },
+  "commands.reset": {
+    "message": "Mostra tutti i comandi"
+  },
+  "features.raids": {
+    "message": "Contro i raid"
+  },
+  "features.raids.text": {
+    "message": "Blocca le ondate di account e scegli chi può entrare."
+  },
+  "features.spam": {
+    "message": "Contro spam e truffe"
+  },
+  "features.spam.text": {
+    "message": "I messaggi indesiderati vengono eliminati e i loro autori sanzionati."
+  },
+  "features.moderation": {
+    "message": "Moderazione"
+  },
+  "features.moderation.text": {
+    "message": "Sanziona, consulta la cronologia e gestisci le segnalazioni dei tuoi membri."
+  },
+  "features.security": {
+    "message": "Sicurezza del server"
+  },
+  "features.security.text": {
+    "message": "Trova le falle, proteggi i ruoli del tuo team e torna indietro dopo un problema."
+  },
+  "features.community": {
+    "message": "Benvenuto e community"
+  },
+  "features.community.text": {
+    "message": "Accogli i nuovi membri e gestisci il tuo server giorno per giorno."
+  },
+  "features.intro": {
+    "message": "Tutto quello che RaidProtect fa per il tuo server Discord, ordinato per esigenza. Ogni funzionalità ha la sua pagina, con le impostazioni e le domande frequenti."
+  },
+  "features.more": {
+    "message": "Per approfondire"
+  },
+  "features.more.commands": {
+    "message": "Cerca un comando per nome o per modulo, con le opzioni e il permesso richiesto."
+  },
+  "features.more.compare": {
+    "message": "Cosa include già la versione gratuita e i limiti che il Premium estende."
+  },
+  "nav.docs": {
+    "message": "Vedi tutta la documentazione"
+  },
+  "commands.type.user": {
+    "message": "Utente"
+  },
+  "commands.type.channel": {
+    "message": "Canale"
+  },
+  "commands.type.role": {
+    "message": "Ruolo"
+  },
+  "commands.type.duration": {
+    "message": "Durata"
+  },
+  "commands.type.number": {
+    "message": "Numero"
+  },
+  "commands.type.boolean": {
+    "message": "Sì o no"
+  },
+  "commands.type.choice": {
+    "message": "Elenco di scelte"
+  },
+  "commands.type.text": {
+    "message": "Testo"
+  },
+  "commands.required": {
+    "message": "Obbligatorio"
+  },
+  "commands.optional": {
+    "message": "Facoltativo"
+  },
+  "commands.noOption": {
+    "message": "Questo comando non ha opzioni: digitalo così com’è."
+  },
+  "commands.doc": {
+    "message": "Leggi la documentazione di {name}"
+  },
+  "commands.options": {
+    "message": "Opzioni"
+  },
+  "commands.permission": {
+    "message": "Permesso richiesto"
+  },
+  "premium.action.basic": {
+    "message": "Aggiungi"
+  },
+  "premium.action.founder": {
+    "message": "Abbonati"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Tutto di Basic, e in più:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Limiti più alti in ogni modulo"
+  },
+  "premium.offer.business.lead": {
+    "message": "Tutto di Founder, e in più:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha e moderazione"
+  },
+  "premium.compare.against": {
+    "message": "Confronta Basic con"
+  },
+  "premium.compare.detail": {
+    "message": "Il dettaglio, modulo per modulo"
+  },
+  "premium.compare.closeAll": {
+    "message": "Comprimi tutto"
+  },
+  "premium.compare.openAll": {
+    "message": "Espandi tutto"
   }
 }

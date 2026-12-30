@@ -1,5 +1,6 @@
 ---
 title: "Discord-uitnodigingen: beheer, limiet en opruimen"
+heading: "Uitnodigingen: volgen, aanmaken en opruimen"
 sidebar_label: Uitnodigingen
 description: "Zie wie uitnodigt op je Discord-server, maak uitnodigingen op maat en blijf onder de limiet van 1.000 met het commando /invites."
 keywords: ["wie heeft wie uitgenodigd", "uitnodigingslinks", "invite tracker", "maker van uitnodiging", "uitnodigingen tellen", "invites verwijderen"]
@@ -63,7 +64,7 @@ Je hebt de machtiging **Uitnodiging maken** nodig in het gekozen kanaal, en Raid
 Zodra de uitnodiging is gemaakt, vat RaidProtect de instellingen samen: kanaal, vervaldatum, gebruik, rollen en lijst met gebruikers.
 
 :::warning Geweigerde rollen
-Een uitnodiging geeft nooit een rol met een gevoelige machtiging (beheerder, beheer, moderatie…), ook niet als de eigenaar hem maakt: de [beveiligingsaudit](./audit.md) zou zo'n uitnodiging meteen melden. De editor weigert de rol en noemt de betrokken machtigingen.
+Een uitnodiging geeft nooit een rol met een [gevoelige machtiging](/learn/discord-permissions) (beheerder, beheer, moderatie…), ook niet als de eigenaar hem maakt: de [beveiligingsaudit](./audit.md) zou zo'n uitnodiging meteen melden. De editor weigert de rol en noemt de betrokken machtigingen.
 :::
 
 ## <BotIcon name="Filter" />Automatische limiet <span className="badge-premium">Premium</span> {#auto-limit}

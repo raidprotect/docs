@@ -1,5 +1,6 @@
 ---
 title: "Discord spammer accounts: block them when they join"
+heading: "Block the accounts flagged by Discord"
 sidebar_label: Accounts flagged by Discord
 description: "Quarantine, kick or ban the accounts Discord flags as spammers as soon as they join your Discord server."
 keywords: ["suspicious account", "spammer", "likely spammer", "flagged account", "spam flag"]

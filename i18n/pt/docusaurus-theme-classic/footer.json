@@ -7,17 +7,9 @@
     "message": "RaidProtect",
     "description": "The alt text of footer logo"
   },
-  "link.title.Navigation": {
-    "message": "Navegação",
-    "description": "The title of the footer links column with title=Navigation in the footer"
-  },
   "link.title.Information": {
     "message": "Informação",
     "description": "The title of the footer links column with title=Information in the footer"
-  },
-  "link.item.label.Accueil": {
-    "message": "Início",
-    "description": "The label of footer link with label=Accueil linking to main"
   },
   "link.item.label.Documentation": {
     "message": "Documentação",
@@ -33,7 +25,7 @@
   },
   "link.item.label.Statuts des services": {
     "message": "Status dos serviços",
-    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+    "description": "The label of footer link with label=Statuts des services linking to /status"
   },
   "link.item.label.Blog": {
     "message": "Blog",
@@ -55,8 +47,48 @@
     "message": "Aprender",
     "description": "The label of footer link with label=Learn linking to /learn"
   },
-  "link.item.label.Business": {
-    "message": "Business",
-    "description": "The label of footer link with label=Business linking to /business"
+  "link.title.Pour qui ?": {
+    "message": "Para quem?",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "Servidores gaming",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "Streamers e criadores",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises et professionnels": {
+    "message": "Empresas e profissionais",
+    "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
+  },
+  "link.title.RaidProtect": {
+    "message": "RaidProtect",
+    "description": "The title of the footer links column with title=RaidProtect in the footer"
+  },
+  "link.title.Ressources": {
+    "message": "Recursos",
+    "description": "The title of the footer links column with title=Ressources in the footer"
+  },
+  "link.item.label.Fonctionnalités": {
+    "message": "Funcionalidades",
+    "description": "The label of footer link with label=Fonctionnalités linking to /docs/features"
+  },
+  "link.item.label.Commandes": {
+    "message": "Comandos",
+    "description": "The label of footer link with label=Commandes linking to /commands"
+  },
+  "link.item.label.Premium": {
+    "message": "Premium",
+    "description": "The label of footer link with label=Premium linking to /premium"
+  },
+  "link.item.label.FAQ": {
+    "message": "FAQ",
+    "description": "The label of footer link with label=FAQ linking to /faq"
+  },
+  "link.item.label.RaidProtect en bref": {
+    "message": "RaidProtect em resumo",
+    "description": "The label of footer link with label=RaidProtect en bref linking to /facts"
   }
 }

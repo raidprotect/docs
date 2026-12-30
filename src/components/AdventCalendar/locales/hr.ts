@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "Svi zapisnici vašeg poslužitelja",
       items: [
         'Novi [zapisnici poslužitelja](/docs/features/logs) stižu na sve poslužitelje: pet skupina, svaka u svom kanalu.',
         'Svaki zapisnik kaže [tko je djelovao](/docs/features/logs#families) i prikazuje stanje prije i poslije izmjene.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[Analiza poveznica](/docs/features/automod#links-scan) prati svaku poveznicu do odredišta i uspoređuje je s popisima zlonamjernih stranica.",
         "Opasne, sumnjive, za odrasle ili šokantne poveznice: [obrišite ih, upozorite svoj tim ili sankcionirajte](/docs/features/automod#links-action).",
         "Niste sigurni? Zalijepite poveznicu u [Testiraj poveznicu](/docs/features/automod#links-test) da saznate što bi RaidProtect s njom učinio.",
+        "[Slike prijevara](/docs/features/scam-images) provjeravaju se i u WebP-u, čak i animirane.",
         "Ploča [`/display`](/docs/features/display#plain) može se prikazati bez spremnika, da se stopi s vašim kanalom.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Sankcije stupanj više",
+      title: "Eskalacija sankcija",
       items: [
         "[Eskalacija sankcija](/docs/features/sanctions#escalation) umjesto vas primjenjuje sljedeću. Primjer: 3 upozorenja znače privremeno isključivanje na sat vremena, a 5 upozorenja na jedan dan.",
         "Postavite [svaki stupanj](/docs/features/sanctions#escalation-steps): sankciju koja se broji, broj koji treba dosegnuti i što se događa nakon toga. 3 stupnja, ili 10 uz Premium.",

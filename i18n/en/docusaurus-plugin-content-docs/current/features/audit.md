@@ -1,5 +1,6 @@
 ---
 title: "Discord server security audit: check your server"
+heading: "Security audit: find the weak points of your server"
 sidebar_label: Security audit
 description: "Check your Discord server's security with /audit: a score out of 100, a list of weaknesses and a button to fix most of them."
 keywords: ["is my server secure", "security check", "dangerous permissions", "vulnerabilities", "security scan", "diagnostic"]
@@ -46,7 +47,7 @@ The report is split into three categories, each with its own score: **Server con
 |---|---|---|
 | **Server configuration** | Verification level, explicit content filter, two-factor authentication (2FA) for moderation, default notifications, raid alerts | DM Lock (public server), number of bots |
 | **Roles** | `@everyone` permissions, self-assignable roles, roles granted by invites, administrator roles | Administrator bots |
-| **Channels** | Channel permissions for `@everyone`, redundant channel permissions | Team roles' speaking allowances, old webhooks |
+| **Channels** | Channel permissions for `@everyone`, redundant channel permissions | Team roles' speaking allowances, old [webhooks](/learn/discord-webhook) |
 
 A few details on these checks:
 
@@ -107,7 +108,7 @@ Run RaidProtect's `/audit` command. It checks the server configuration, roles an
 
 ### How do I secure my Discord server?
 
-Start with what the audit checks: a verification level of "**Medium**" or higher, the explicit content filter on for all members, two-factor authentication required for moderation and no sensitive permission on `@everyone`. Then protect your administrator roles with the [Authentication Manager](./authentication-manager.mdx).
+Start with [the essential settings](/learn/secure-discord-server), which the audit partly checks: a verification level of "**Medium**" or higher, the explicit content filter on for all members, two-factor authentication required for moderation and no sensitive permission on `@everyone`. Then protect your administrator roles with the [Authentication Manager](./authentication-manager.mdx).
 
 ### Which permissions should I remove from `@everyone` on Discord?
 

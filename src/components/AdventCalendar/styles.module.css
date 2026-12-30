@@ -120,6 +120,16 @@
   }
 }
 
+/* Le temps que le récap arrive, l'écran s'assombrit déjà. */
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(2, 1, 10, 0.8);
+  animation: fadeIn 0.2s ease-out;
+}
+
 /* Modale */
 
 .overlay {

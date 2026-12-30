@@ -1,5 +1,6 @@
 ---
 title: "Auditoría de seguridad de Discord: revisa tu servidor"
+heading: "Auditoría de seguridad: encontrar los fallos de tu servidor"
 sidebar_label: Auditoría de seguridad
 description: "Revisa la seguridad de tu servidor de Discord con /audit: una puntuación sobre 100, la lista de fallos y un botón para corregir la mayoría."
 keywords: ["servidor seguro", "revisar la seguridad", "permisos peligrosos", "vulnerabilidades", "diagnóstico", "análisis de seguridad"]
@@ -46,7 +47,7 @@ Las verificaciones **indicativas** aparecen en el informe, pero no influyen en l
 |---|---|---|
 | **Configuración del servidor** | Nivel de verificación, filtro de contenido explícito, autenticación en dos pasos (2FA) para la moderación, notificaciones por defecto, alertas de raid | DM Lock (servidor público), número de bots |
 | **Roles** | Permisos de `@everyone`, roles autoasignables, roles otorgados por invitaciones, roles de administrador | Bots administradores |
-| **Canales** | Permisos de canal para `@everyone`, permisos de canal redundantes | Permisos de expresión de los roles de equipo, webhooks antiguos |
+| **Canales** | Permisos de canal para `@everyone`, permisos de canal redundantes | Permisos de expresión de los roles de equipo, [webhooks](/learn/discord-webhook) antiguos |
 
 Algunas precisiones sobre estas verificaciones:
 
@@ -107,7 +108,7 @@ Lanza el comando `/audit` de RaidProtect. Comprueba la configuración del servid
 
 ### ¿Cómo proteger un servidor de Discord?
 
-Empieza por los puntos que comprueba la auditoría: un nivel de verificación “**Medio**” o superior, el filtro de contenido explícito activo para todos los miembros, la autenticación en dos pasos exigida para la moderación y ningún permiso sensible en `@everyone`. Después protege tus roles de administrador con el [Authentication Manager](./authentication-manager.mdx).
+Empieza por [los ajustes esenciales](/learn/secure-discord-server), que la auditoría comprueba en parte: un nivel de verificación “**Medio**” o superior, el filtro de contenido explícito activo para todos los miembros, la autenticación en dos pasos exigida para la moderación y ningún permiso sensible en `@everyone`. Después protege tus roles de administrador con el [Authentication Manager](./authentication-manager.mdx).
 
 ### ¿Qué permisos quitar a `@everyone` en Discord?
 

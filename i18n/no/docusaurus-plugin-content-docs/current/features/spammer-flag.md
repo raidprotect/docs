@@ -1,5 +1,6 @@
 ---
 title: "Spammerkontoer på Discord: stopp dem ved inngangen"
+heading: "Blokker kontoer flagget av Discord"
 sidebar_label: Kontoer flagget av Discord
 description: "Sett kontoer som Discord flagger som spammere i karantene, kast dem ut eller bann dem så snart de blir med på Discord-serveren din."
 keywords: ["mistenkelig konto", "spammer", "spammermerke", "flagget konto", "spamkonto"]

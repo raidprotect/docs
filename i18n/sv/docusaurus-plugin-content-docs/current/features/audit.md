@@ -1,5 +1,6 @@
 ---
 title: "Säkerhetsgranskning av Discord-server med /audit"
+heading: "Säkerhetsgranskning: hitta svagheterna på din server"
 sidebar_label: Säkerhetsgranskning
 description: "Kontrollera din Discord-servers säkerhet med /audit: ett betyg på 100, en lista över brister och en knapp som åtgärdar de flesta."
 keywords: ["är servern säker", "säkerhetskontroll", "farliga behörigheter", "säkerhetshål", "skanna servern", "diagnos"]
@@ -46,7 +47,7 @@ Rapporten är uppdelad i tre kategorier, var och en med egen poäng: **Serverkon
 |---|---|---|
 | **Serverkonfiguration** | Verifieringsnivå, filter för explicit innehåll, tvåstegsverifiering (2FA) för moderering, standardnotiser, raidvarningar | Stängda DM (offentlig server), antal botar |
 | **Roller** | Behörigheter för `@everyone`, roller man tar själv, roller som ges via inbjudningar, adminroller | Adminbotar |
-| **Kanaler** | Kanalbehörigheter för `@everyone`, överflödiga kanalbehörigheter | Skrivrättigheter för teamroller, gamla webhooks |
+| **Kanaler** | Kanalbehörigheter för `@everyone`, överflödiga kanalbehörigheter | Skrivrättigheter för teamroller, gamla [webhooks](/learn/discord-webhook) |
 
 Några förtydliganden om kontrollerna:
 
@@ -107,7 +108,7 @@ Kör kommandot `/audit` från RaidProtect. Det kontrollerar serverns konfigurati
 
 ### Hur gör jag min Discord-server säkrare?
 
-Börja med det granskningen kontrollerar: verifieringsnivån ”**Medel**” eller högre, filtret för explicit innehåll aktivt för alla medlemmar, tvåstegsverifiering krävd för moderering och inga känsliga behörigheter på `@everyone`. Skydda sedan dina adminroller med [Authentication Manager](./authentication-manager.mdx).
+Börja med [de viktigaste inställningarna](/learn/secure-discord-server), som granskningen delvis kontrollerar: verifieringsnivån ”**Medel**” eller högre, filtret för explicit innehåll aktivt för alla medlemmar, tvåstegsverifiering krävd för moderering och inga känsliga behörigheter på `@everyone`. Skydda sedan dina adminroller med [Authentication Manager](./authentication-manager.mdx).
 
 ### Vilka behörigheter ska man ta bort från `@everyone` på Discord?
 

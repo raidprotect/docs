@@ -1,5 +1,6 @@
 ---
 title: "Slowmode automatique Discord : ralentir un salon"
+heading: "Slowmode préventif : ralentir un salon qui s'emballe"
 sidebar_label: Slowmode préventif
 description: "Le slowmode préventif règle tout seul le mode lent de vos salons Discord : il monte quand les messages s'enchaînent trop vite et redescend au calme."
 keywords: ["mode lent", "ralentir", "trop de messages", "salon trop rapide"]

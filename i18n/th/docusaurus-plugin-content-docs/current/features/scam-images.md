@@ -1,5 +1,6 @@
 ---
 title: "บอทกันสแกม Discord บล็อกรูปภาพหลอกลวง"
+heading: "บล็อกรูปภาพหลอกลวงด้วย ScamLens"
 sidebar_label: รูปภาพหลอกลวง
 description: "ScamLens บอทกันสแกมของ RaidProtect ลบรูปภาพหลอกลวงออกจากเซิร์ฟเวอร์ Discord และลงโทษบัญชีที่ถูกแฮ็ก เปิดใช้งานโดยค่าเริ่มต้น"
 keywords: ["หลอกลวง", "สแกม", "รูปปลอม", "แจกของปลอม", "MrBeast", "คริปโต", "คาสิโน", "ฟิชชิ่ง", "รูปภาพ"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**ใช้ทำอะไร:** เอารูปภาพหลอกลวง (คริปโต แจกของรางวัลปลอม โปรโมชันคาสิโนปลอม) ออกก่อนที่สมาชิกจะติดกับดัก
+- <BotIcon name="ScamLens" />**ใช้ทำอะไร:** เอา[รูปภาพหลอกลวง](/learn/discord-scams) (คริปโต แจกของรางวัลปลอม โปรโมชันคาสิโนปลอม) ออกก่อนที่สมาชิกจะติดกับดัก
 - <BotIcon name="Time" />**ค่าเริ่มต้น:** ทำงานทันทีที่ RaidProtect เข้าเซิร์ฟเวอร์ ไม่ต้องตั้งค่าอะไร
 - <BotIcon name="Settings" />**ตั้งค่าที่ไหน:** <SettingsPath to={['การป้องกัน', 'Automod', 'รูปภาพ']} />
 

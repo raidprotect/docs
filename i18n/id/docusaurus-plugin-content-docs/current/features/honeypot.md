@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: kanal jebakan untuk spammer"
+heading: "HoneyPot: kanal jebakan untuk spammer"
 sidebar_label: HoneyPot
 description: "Buat kanal jebakan di server Discord-mu: akun yang diretas dan bot spam yang menulis di sana disanksi, dan pesan mereka dihapus."
 keywords: ["channel jebakan", "jebak bot", "umpan", "honeypot"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Kegunaan:** menjebak akun yang diretas dan bot yang menyebar spam tautan atau teks.
+- <BotIcon name="HoneyPotWhite" />**Kegunaan:** menjebak [akun yang diretas](/learn/hacked-account) dan bot yang menyebar spam tautan atau teks.
 - <BotIcon name="Sanctions" />**Default:** setelah diaktifkan, langsung menerapkan softban.
 - <BotIcon name="Settings" />**Tempat mengaturnya:** <SettingsPath to={['Perlindungan', 'HoneyPot']} />
 

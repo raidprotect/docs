@@ -1,11 +1,31 @@
 ---
-title: 새 소식
+title: "새 소식과 봇 업데이트"
+sidebar_label: 새 소식
+description: "RaidProtect의 모든 새 기능을 버전별로 모았어요. 추가된 기능, 설정, 언어, 수정 사항까지 Discord 보호 봇의 업데이트예요."
 keywords: ["changelog", "업데이트", "새 기능", "버전", "패치 노트"]
 ---
 
 import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
+
+## 4.0.0 Dashboard Update (25/12/2026) {#4-0-0}
+
+어드벤트 캘린더의 마지막 칸에서 RaidProtect 대시보드가 공개 베타로 찾아왔어요.
+
+- [대시보드](/blog/4.0.0-dashboard-update): 컴퓨터에서도 휴대폰에서도 브라우저로 RaidProtect를 설정해요. 아직 테스트 중이라 베타 참여자만 쓸 수 있어요.
+- [베타 참여](/blog/4.0.0-dashboard-update#join): 신청은 Discord에서 해요.
+- 설정은 `/settings`와 같아요. 한쪽에서 바꾼 옵션은 다른 쪽에도 바로 반영돼요.
+- [`/me`](./features/authentication-manager.mdx#auth-profile)가 `/auth-profile`을 대신해요. 인증 프로필 관리는 그대로고, 이제 모든 서버에서 [봇이 답장하는 언어](./language.md#me)도 고를 수 있어요.
+
+봇의 많은 부분도 다시 작성했어요.
+
+- 만료 시스템을 다시 작성했어요(제재, 캡차, DM 잠금, 요약).
+- 대량 작업의 대기열을 다시 작성했어요.
+- 로그 기록을 다시 작성했어요.
+- 설정과 AutoMod 규칙의 캐시를 다시 작성했어요.
+- 봇과 대시보드 사이의 새 통신 시스템을 추가했어요.
+- 수백 건의 오류 수정과 최적화를 했어요.
 
 ## 3.18.0 누적 제재 (2026년 12월 24일) {#3-18-0}
 

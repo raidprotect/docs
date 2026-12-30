@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect는 악의적인 사용자로부터 서버를 간편하게 지키는 것을 목표로 만든 프랑스산 Discord 봇이에요.",
+    "message": "레이드, 스팸, 사기로부터 Discord 서버를 지켜요. 캡차, 레이드 방어, 스팸 방지, 관리를 무료로, 30개 언어로 써요.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -310,7 +310,7 @@
     "message": "전체 관리 기능 (차단, 추방, 음소거, Jail 등)"
   },
   "premium.compare.row.kickMode": {
-    "message": "추방 모드 + DM (참가 잠금 및 레이드 모드)"
+    "message": "새 입장자를 DM과 함께 추방 (레이드 또는 입장 잠금)"
   },
   "premium.compare.cat.reports": {
     "message": "신고"
@@ -319,7 +319,7 @@
     "message": "신뢰 역할 (예방용 타임아웃)"
   },
   "premium.compare.cat.authManager": {
-    "message": "인증 매니저"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "보호된 역할"
@@ -331,7 +331,7 @@
     "message": "세션 지속 시간"
   },
   "premium.compare.cat.display": {
-    "message": "공개 Display"
+    "message": "패널"
   },
   "premium.compare.row.panels": {
     "message": "안내 패널"
@@ -445,7 +445,7 @@
     "message": "Founder는 봇 커스터마이징과 모든 모듈의 확장된 한도를 열어줘요. Business는 여기에 전용 격리 인스턴스와 사람이 직접 하는 지원(점검, 맞춤형 연동, 전문가 관리)을 더하고, 문의를 통해 제공돼요."
   },
   "premium.layout.title": {
-    "message": "프리미엄"
+    "message": "프리미엄 혜택과 요금"
   },
   "premium.layout.description": {
     "message": "RaidProtect 프리미엄을 만나보세요. 봇 커스터마이징, 확장된 인증 매니저, 고급 HoneyPot 제재, 공개 베타 기능 이용까지 포함돼요."
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "프리미엄 알아보기",
+    "message": "혜택 알아보기",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Discord에 추가하기",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "크리에이터와 스트리머를 위한 RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "라이브 한 번, 화제의 쇼츠 하나, 언급 한 번이면 서버가 하룻밤에 두 배로 커질 수 있어요. 레이드와 봇도 함께요. RaidProtect는 급증한 인원을 받아내고 원치 않는 계정을 걸러내요.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "보호 기능 알아보기",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect로 커뮤니티를 지키는 크리에이터들",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "화제성의 이면",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "시청자가 늘어날수록 서버에는 원치 않는 것들도 더 많이 몰려와요.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "라이브나 언급 뒤에 오는 레이드",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "관심이 몰리면 트롤도 함께 와요. 계정이 떼로 들어와 채팅을 도배하고 방해해요.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "봇과 일회용 계정",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "셀프봇, 재활용된 계정, 구독자 농장은 서버가 커지기 시작하면 바로 서버를 어지럽혀요.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "스팸과 무분별한 자기 홍보",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "자기 홍보 링크, “free nitro” 사기, 이모지 도배가 커뮤니티의 진짜 대화를 뒤덮어요.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "급증하는 인원을 견디도록 설계했어요",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "빠르게 성장하는 커뮤니티에 맞춰 조정한 RaidProtect의 보호 기능이에요.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "급증하는 인원을 위한 레이드 방어",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "라이브나 언급 뒤에는 RaidProtect가 입장을 막고 채널을 잠가 급증이 지나갈 때까지 기다린 다음, 알아서 다시 열어요.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "레이드 모드 알아보기",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM 차단",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "사기꾼이 크리에이터를 사칭해서 멤버에게 DM으로 접근하지 못하게 막으세요.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM 보호하기",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "자동 스팸 방지",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "도배, 자기 홍보, “free nitro” 링크를 직접 손대지 않아도 알아서 제재해요.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "스팸 방지 설정하기",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "투명한 관리",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "공개 모드로그와 정기 요약으로 시청자에게 건강하고 잘 관리되는 커뮤니티를 보여줄 수 있어요.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "투명성 알아보기",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "보호 중인 Discord 서버",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "차단된 이미지 사기",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "차단된 스팸",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "보호 중인 멤버",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "성장을 뒷받침하는 프리미엄",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "무료 버전도 이미 커뮤니티를 보호해요. 프리미엄은 걱정 없이 성장하도록 더 든든한 도구를 쥐여줘요.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "투명성 요약을 여러 개 동시에 운영 (공개용 하나, 운영진용 하나)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "신뢰 역할로 단골 멤버에게 신고 처리를 맡길 수 있어요",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "프리미엄 알아보기",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "{highlight}를 지킬 준비가 됐나요?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "커뮤니티",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "몇 초면 RaidProtect를 추가할 수 있어요. 관리는 맡기고 콘텐츠에 집중하세요.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord에 추가하기",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "게임 및 게이밍 서버를 위한 RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft, 혹은 인기 있는 게임 Discord: RaidProtect는 레이드를 막고, 봇을 걸러내고, 치트 스팸을 자동으로 멈춰요.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "보호 기능 알아보기",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect로 게이밍 커뮤니티를 지키는 서버들",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "서버를 위협하는 것들",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "인기 있는 게임 서버는 레이드와 사기꾼의 끊임없는 표적이에요.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "레이드와 트롤의 침입",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "게임 서버가 커지면 일회용 계정이 떼로 몰려와서 스팸을 뿌리고 대량으로 트롤링해요.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "봇과 계정 농장",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "치트 판매자, 부스팅 서비스, 가짜 계정이 대량으로 가입해 커뮤니티를 어지럽혀요.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“free robux” 사기와 치트",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "사기 링크 스팸, 계정 판매, 가짜 프로모션이 몇 초 만에 서버 채팅을 뒤덮어요.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "대형 커뮤니티를 위해 설계했어요",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "잠들지 않는 게임 서버에 맞춰 조정한 RaidProtect의 보호 기능이에요.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "레이드 방어와 채널 잠금",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "계정이 떼로 몰려오면 RaidProtect가 입장을 막고 채널을 잠가 레이드가 지나갈 때까지 기다려요. Discord의 24시간 제한보다 훨씬 오래 유지돼요.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "레이드 모드 알아보기",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "입장 시 캡차",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "모든 플레이어가 입장 전에 사람임을 증명해요. 봇 농장은 문 앞에서 막혀요.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "캡차 활성화하기",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "자동 스팸 방지",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "치트 광고, 계정 판매, 사기 링크는 사람이 개입하지 않아도 즉시 제재돼요.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "스팸 방지 설정하기",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "커뮤니티 신고",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "플레이어가 의심스러운 콘텐츠와 계정을 클릭 한 번으로 알려요. 큰 서버에서는 커뮤니티가 함께 관리해요.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "신고 기능 알아보기",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "보호 중인 Discord 서버",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "차단된 이미지 사기",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "차단된 스팸",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "보호 중인 멤버",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "잠들지 않는 게임 서버를 위한 프리미엄",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "무료 버전도 이미 충분히 버텨요. 프리미엄은 대규모 공격에 대응하는 강력한 수단을 더해요.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "트롤 대군을 쓸어내는 레이드 방어의 추방 모드",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "봇에 대한 고급 HoneyPot 제재 (추방, 타임아웃, Jail)",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "조용한 관리: 제재가 더 이상 채팅에 메시지를 남기지 않아요",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "프리미엄 알아보기",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "{highlight} 서버를 안전하게 지킬 준비가 됐나요?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "게이밍",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "몇 초면 RaidProtect를 추가할 수 있어요. 플레이어는 게임에만 집중하게 해 주세요.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord에 추가하기",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "늘 {highlight} 앞서가세요",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord 누크는 권한 악용으로 서버를 내부에서 파괴하는 공격이에요. 채널 삭제, 대량 차단 등이 일어나요. 정의, 레이드와의 차이, 예방 방법을 알려드려요.",
+    "message": "Discord 누크는 서버를 내부에서 파괴해요. 채널 삭제, 대량 차단 등이 일어나요. 예방하는 방법과, 당한 뒤에 서버를 복구하는 방법을 알려드려요.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -3368,7 +3052,7 @@
     "message": "오늘 {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "양말님이 소프트밴되어 메시지가 삭제되었어요."
+    "message": "lucas4821님이 소프트밴되어 메시지가 삭제되었어요."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "#honeypot에 메시지 보내기"
@@ -8346,9 +8030,6 @@
   "mockup.captcha.panelButton": {
     "message": "인증하기"
   },
-  "mockup.captcha.opening": {
-    "message": "인증 Activity를 여는 중이에요…"
-  },
   "mockup.captcha.cardWelcome": {
     "message": "환영합니다"
   },
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "티켓 판매",
+    "message": "어제",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Premium으로 더 많은 기능을"
   },
   "premiumPromo.cta": {
-    "message": "Premium 알아보기"
+    "message": "혜택 알아보기"
   },
   "premiumPromo.only": {
     "message": "Premium 서버 전용"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "대회는 ~~20시~~ **__21시__** 에 시작해요. 꼭 오세요!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect가 아직 서버에 없나요?"
+  },
+  "inviteCard.text": {
+    "message": "무료이고, 이미 40만 개가 넘는 서버에서 쓰고 있어요."
+  },
+  "notFound.snake.label": {
+    "message": "미니 게임: 스팸 잡는 뱀"
+  },
+  "notFound.snake.score": {
+    "message": "먹은 스팸: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "다시 하기"
+  },
+  "notFound.snake.keys": {
+    "message": "키보드 방향키로 방향을 바꿔요"
+  },
+  "notFound.snake.swipe": {
+    "message": "손가락을 밀어 방향을 바꿔요"
+  },
+  "notFound.snake.best": {
+    "message": "최고 기록: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "게임 소리"
+  },
+  "learn.group.urgent": {
+    "message": "문제가 생겼어요"
+  },
+  "learn.group.urgent.text": {
+    "message": "계정 탈취, 레이드, 스팸: 지금 당장 할 일과, 다시 겪지 않는 방법이에요."
+  },
+  "learn.group.protect": {
+    "message": "서버 지키기"
+  },
+  "learn.group.protect.text": {
+    "message": "필요해지기 전에, 한 번만 해 두면 되는 설정이에요."
+  },
+  "learn.group.spot": {
+    "message": "함정 알아보기"
+  },
+  "learn.group.spot.text": {
+    "message": "사기, 계정 탈취, 흔한 오해: 실제로는 어떤 모습인지 알려드려요."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "탈취된 Discord 계정"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "혼자 글을 올리는 계정, 바뀐 이메일: 계정을 되찾는 방법과, 서버 멤버가 당했을 때 할 일을 알려드려요."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord 웹후크"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "계정 없이 채널에 글을 올릴 수 있는 주소예요. 왜 유출되는지, 스팸은 어떻게 멈추는지 알려드려요."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord 서버 보안 강화"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "권한, 봇, 인증, 로그: 가장 중요한 것부터 하나씩 확인하는 열 가지 설정이에요."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord 권한"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "관리자, 역할 관리하기, 웹후크 관리하기: 각 권한이 실제로 무엇을 허용하는지, 누구에게 줘야 하는지 알려드려요."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord 사기"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "가짜 Nitro, 카지노, “내 게임 테스트해 줘”, 가짜 지원팀: 어떤 모습인지, 어디서 티가 나는지 알려드려요."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "멤버를 확인하는 세 가지 방법이에요. 사이트에 IP 주소를 알려 주는 건 그중 하나뿐이에요."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "운영진 계정이 탈취되어, 1분도 안 되어 모든 채널이 사라져요."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "거의 즉시 일어나고, Discord에는 되돌리기 버튼도 없어요. [백업](#recover)이 없으면 채널, 역할, 권한을 직접 다시 만들어야 해요."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "누크 뒤에 서버 복구하기"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "파괴된 서버라고 해서 꼭 잃은 건 아니에요. [RaidProtect 백업](/docs/features/backup)은 되돌릴 수 있어요. 삭제된 채널과 역할을 권한까지 다시 만들고, 공격자가 추가한 것은 지워요."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "삭제된 채널 세 개가 클릭 한 번으로 권한까지 그대로 돌아와요."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**공격 당시에 RaidProtect가 없었나요? 지금 추가하세요.** Discord는 모든 변경을 실행한 사람과 함께 기록해 둬요. RaidProtect는 그 기록을 다시 읽어서, 최근 2일 전의 서버(또는 [Premium](/premium)이면 30일 전)를 되찾아 줘요."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**먼저 공격자를 막으세요.** 역할을 회수하거나 차단하고, 공격자가 추가한 봇을 추방하세요. 그렇지 않으면 복구하는 동안 다시 공격할 수 있어요."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**`/backup`을 열고** “자동 백업”을 고르세요. 기본적으로 복원은 서버 소유자만 할 수 있어요."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**멤버로 걸러 보세요.** 그 계정이 바꾼 모든 것이 미리 체크되고, 서버의 나머지는 그대로예요."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**미리보기를 확인한 다음** 확정하세요. 그전에는 아무것도 바뀌지 않아요."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**돌아오지 않는 것:** 삭제된 채널의 메시지와 차단된 멤버예요. 멤버는 차단을 풀고 다시 초대해야 해요."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**너무 미루지 마세요.** 공격이 오래될수록 되돌릴 수 있는 범위가 줄어요. 지금은 괜찮더라도 `/backup`을 한 번 열어 두세요. 자동 백업이 시작되고, 공격자가 RaidProtect를 추방해도 백업은 남아요."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "네, 대부분 가능해요. /backup 명령어로 RaidProtect가 채널, 역할, 그 권한을 다시 만들어요. 공격 뒤에 추가해도 2일 전까지(Premium이면 30일 전까지) 거슬러 올라가요. 삭제된 메시지는 사라지고, 차단된 멤버는 차단을 풀어야 해요."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord 권한: 위험한 권한은 무엇일까요?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "관리자, 역할 관리하기, 웹후크 관리하기: Discord 권한이 실제로 무엇을 허용하는지, 어떤 권한이 위험한지, 누구에게 줘야 하는지 알려드려요."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord 권한"
+  },
+  "learn.discord-permissions.title": {
+    "message": "위험한 Discord 권한"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "탈취된 계정 하나만으로 서버를 파괴하거나 모든 멤버를 함정에 빠뜨릴 수 있다면 위험한 권한이에요. 가장 민감한 권한은 관리자, 서버 관리하기, 역할 관리하기, 채널 관리하기, 웹후크 관리하기예요."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "탈취된 계정이 할 수 있는 일"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "권한을 주기 전에 스스로 물어보세요. 내일 이 계정이 [탈취되면](/learn/hacked-account) 어떻게 될까요?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "권한을 하나 골라서, 나쁜 사람 손에 들어가면 무엇을 할 수 있는지 확인해 보세요."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "권한 목록: 위험한 것부터 흔한 것까지"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "권한"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "할 수 있는 일"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "누구에게 줄까요"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "관리자"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "비공개 채널을 포함해 예외 없이 전부"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "소유자와 한두 명"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "서버 관리하기"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "서버 설정 변경과 봇 추가"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "관리자"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "역할 관리하기"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "자기보다 아래에 있는 역할의 생성, 수정, 부여"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "관리자"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "채널 관리하기"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "채널 생성, 수정, 삭제"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "관리자"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "웹후크 관리하기"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "외부에서 글을 올리는 [웹후크](/learn/discord-webhook) 만들기"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "관리자"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "멤버 차단하기, 멤버 추방하기"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "서버에서 멤버 내보내기"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "믿을 수 있는 모더레이터"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "@everyone 멘션하기"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "서버 전체에 알림 보내기"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "공지를 맡은 팀"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "메시지 관리하기"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "다른 사람의 메시지 삭제"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "모더레이터"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "멤버 타임아웃"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "멤버가 글을 쓰지 못하게 하기, 최대 28일"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "모든 모더레이터"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "관리자가 특별한 이유"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "이 권한은 다른 모든 권한을 주고 **채널 설정을 무시해요.** 관리자 역할은 접근을 막아 둔 비공개 채널도 볼 수 있어요."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "편하다는 이유로 많은 봇이 요구하는 권한이기도 해요. 대부분의 봇에는 필요 없어요. 빼 보고, 문서에서 요구하는 권한만 남겨 두세요."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "운영진에게는 RaidProtect의 [인증 매니저](/docs/features/authentication-manager)가 이 역할을 계속 붙여 두지 않게 해 줘요. 필요할 때 각자 인증하고, 세션이 끝나면 역할은 회수돼요."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "역할 계층"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "서버 설정의 역할 순서가 누가 누구에게 조치할 수 있는지를 정해요. 모더레이터나 봇은 가장 높은 역할이 **자기보다 아래**인 멤버만 제재할 수 있어요. 자기보다 위에 있는 역할은 줄 수도 없어요."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**RaidProtect는 목록 위쪽에 두세요.** 그렇지 않으면 일부 멤버를 제재할 수 없어요."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**장식용 역할은 아래에 두고** 권한은 하나도 주지 마세요."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**채널에서 두 역할의 설정이 충돌하면 허용이 이겨요.** 멤버를 막고 싶다면 허용해 주는 역할을 회수하세요."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "권한 정리하기"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**@everyone부터 시작하세요.** 모든 멤버가 가진 권한이니, 관리나 모더레이션에 쓰이는 권한은 하나도 없어야 해요."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**운영진 역할을 하나씩 열어** 매주 쓰지 않는 권한은 빼세요."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**봇의 역할을 확인하세요.** 특히 관리자 권한이 있는 봇을요."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**결과를 확인하세요.** RaidProtect의 [점검](/docs/features/audit)이 위험한 권한을 채널별로 알려 줘요."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord에서 가장 위험한 권한은 무엇인가요?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "관리자예요. 다른 모든 권한을 주고 채널 제한도 무시해요. 관리자 계정 하나만 탈취돼도 서버가 파괴될 수 있어요."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "봇에게 관리자 권한을 줘야 하나요?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "거의 그럴 필요가 없어요. 탈취된 봇이 전부 삭제할 수도 있어요. 쓰는 기능이 요구하는 권한만 주세요."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "모더레이터가 멤버를 제재하지 못하는 이유는 무엇인가요?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "그 멤버의 가장 높은 역할이 모더레이터의 역할과 같거나 더 높기 때문이에요. 역할 목록에서 모더레이터의 역할을 위로 올리세요."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone에게는 어떤 권한을 남겨야 하나요?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "공개 채널 읽기와 쓰기, 반응 달기, 음성 채널에서 말하기예요. 관리, 모더레이션, 서버 전체 멘션에 쓰이는 권한은 남기지 마세요."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "최소 권한 원칙"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord 서버 보안 강화"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "탈취된 Discord 웹후크"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Discord 누크란 무엇일까요?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "몇 초 만에 계정이 한꺼번에 몰려와요. 레이드 방어 모드가 초대를 닫고 들어온 계정을 추방해요."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "제재를 하나 골라서, 멤버가 그 뒤에도 무엇을 할 수 있는지 확인해 보세요."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord 사기: 알아보는 법과 멤버 지키는 법"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "가짜 Nitro, MrBeast 카지노, “내 게임 테스트해 줘”, 가짜 지원팀, QR 코드: 흔한 Discord 사기를 이미지와 함께 보여 주고 알아보는 법을 알려드려요."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord 사기"
+  },
+  "learn.discord-scams.title": {
+    "message": "가장 흔한 Discord 사기"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Discord 사기 대부분은 계정을 훔친 다음, 그 계정으로 친구들을 함정에 빠뜨려요. 아는 사람의 탈취된 계정에서 선물, 급한 일, 부탁 같은 모습으로 와요."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "가짜 무료 Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Nitro를 준다는 메시지와, 빨리 열어 보라는 링크예요. 페이지는 Discord를 흉내 내고 로그인하라고 해요. 입력한 비밀번호는 곧바로 사기꾼에게 넘어가요."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "가짜 Nitro 선물이에요. 주소를 글자 하나하나 보세요. 사기는 거기서 드러나요."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "진짜 선물은 Discord 안에서 열리고, 다시 로그인하라고 하지 않아요."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "이미지로 퍼지는 카지노와 암호화폐 사기"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "캡처 이미지 네 장에 글은 거의 없어요. MrBeast 같은 유명인이 카지노 사이트에서 돈을 나눠 주는 것처럼 꾸며요. “상금”을 받으려면 먼저 돈을 내야 해요. 그 돈은 존재하지 않아요."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "요즘 가장 흔한 사기예요. 탈취된 계정이 모든 채널에 이미지를 올려요."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "[ScamLens](/docs/features/scam-images)가 바로 이 사기를 노려요. RaidProtect를 쓰는 서버에서는 기본으로 켜져 있고, 첫 달에만 [이미지 26만 장을 삭제했어요](/blog/scamlens-1-month-recap)."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“내 게임 테스트해 줄래?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "친구나 친절한 낯선 사람이 만들고 있는 게임에 대한 의견을 물어 와요. 파일 안에는 [토큰 그래버](/learn/token-grabber)가 들어 있어서, 비밀번호 없이도 계정을 훔쳐 가요."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "파일을 열어도 아무 일도 없는 것 같지만, 계정은 이미 털렸어요."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "가짜 Discord 지원팀과 QR 코드"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "신고당했다, 계정이 곧 삭제된다, 인증이 필수다 같은 말을 해요. 코드를 스캔하거나, 비밀번호를 알려 주거나, “담당자”와 이야기하라고 해요."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "이름과 로고는 아무것도 증명하지 않아요. 누구나 복사할 수 있어요."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "아주 흔한 변형은 이래요. “실수로 네 계정을 신고했어, 취소하려면 이 관리자에게 연락해.” 신고도, 관리자도 없어요."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "거의 언제나 통하는 습관"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**다른 방법으로 확인하세요.** 친구가 평소와 다른 링크를 보내면, 누르기 전에 전화하거나 다른 곳에서 물어보세요."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**사이트 주소를 끝까지 읽으세요.** 특히 첫 번째 “/” 바로 앞까지요."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**서두르라고 하면 의심하세요.** 진짜 선물도, 진짜 지원팀도 한 시간쯤은 기다려 줘요."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**비밀번호, 문자로 받은 코드, 백업 코드는 절대 알려 주지 마세요.**"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "이미 눌렀나요? [탈취된 Discord 계정](/learn/hacked-account) 페이지의 단계를 따라 하세요."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "서버를 지키는 방법"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**사기 이미지를 [ScamLens](/docs/features/scam-images)로 걸러 내세요.** 따로 설정할 것이 없어요."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**링크를 RaidProtect의 [Automod](/docs/features/automod#links)로 걸러 내세요.**"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**멤버끼리의 DM을 [DM 차단](/docs/features/dm-lock)으로 막으세요.** 많은 사기가 DM으로 와요."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**새로 들어온 멤버를 [캡차](/docs/features/captcha)로 확인해** 자동화된 계정을 막으세요."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**멤버들에게 알리세요.** 긴 규칙보다 예시 두 개를 넣은 공지가 더 효과적이에요."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Nitro 선물이 진짜인지 어떻게 알 수 있나요?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "진짜 선물은 Discord 안에서 바로 보이고 받을 수 있어요. 비밀번호, QR 코드, 카드 정보를 요구하는 페이지로 보내면 사기예요."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "친구가 왜 사기 메시지를 보내나요?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "친구의 계정이 탈취됐기 때문이에요. 사기꾼은 자기를 믿어 주는 연락처 전부에게 메시지를 보내요. Discord가 아닌 다른 방법으로 친구에게 알려 주세요."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Discord에서 QR 코드를 스캔했어요. 어떻게 하나요?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "바로 비밀번호를 바꾸세요. 사기꾼의 기기를 포함해 모든 기기가 로그아웃돼요. 그다음 2단계 인증을 켜세요."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast가 정말 Discord에서 선물을 나눠 주나요?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "아니요. 낯선 사람이나 친구가 올린 캡처 이미지로도, 카지노 사이트에서도 나눠 주지 않아요. 그 이미지는 합성이에요."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "탈취된 Discord 계정: 어떻게 하나요?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "토큰 그래버란 무엇일까요?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "사기 이미지와 ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Discord에 메시지나 계정 신고하기"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "도난당했거나 스팸을 보내는 웹후크: 어떻게 하나요?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "웹후크가 Discord 서버에 사기 글을 올리나요? 삭제하는 방법, 유출 경로를 찾는 방법, 다시 생기지 않게 하는 방법을 알려드려요."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord 웹후크"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord 웹후크: 스팸을 보낼 때 멈추는 법"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "웹후크는 계정이나 봇 없이 Discord 채널에 글을 올릴 수 있는 웹 주소예요. 이 주소를 가진 사람은 누구나 글을 올릴 수 있어요. 스팸을 보내면 삭제하세요. 그 주소는 바로 쓸 수 없게 돼요."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "웹후크는 어디에 쓰나요?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "외부 서비스를 채널과 이어 줘요. 새 동영상, 업데이트, 쇼핑몰 판매 알림 같은 것이 있어요. 서비스가 웹후크 주소로 메시지를 보내면, Discord가 원하는 이름과 이미지로 보여 줘요."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**이 주소는 비밀번호와 같아요.** Discord는 누가 쓰는지 확인하지 않아요. 다만 글을 올리는 것만 가능하고, 멤버나 다른 메시지에는 접근할 수 없어요."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "스팸을 보내는 웹후크 멈추기"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**서버 설정을 열고** “연동”, “웹후크” 순서로 들어가세요."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**글을 올리는 웹후크를 찾으세요.** 메시지에 표시되는 이름은 보낼 때마다 바꿀 수 있으니 믿지 마세요. 채널을 기준으로 찾으세요."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**삭제하세요.** 이름이나 채널을 바꿔도 소용없어요. 주소는 그대로 쓸 수 있어요."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**메시지를 삭제하고** 멤버들에게 누르지 말라고 알리세요."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "웹후크를 삭제하면 도난당한 주소는 아무 쓸모가 없어져요."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**차단은 소용없어요.** 뒤에 계정이 없기 때문이에요. Discord의 AutoMod도 도움이 안 돼요. 봇과 웹후크는 검사하지 않아요."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "어디서 유출됐을까요?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**주소가 공유됐어요.** 스크린샷, 메시지, GitHub에 올린 프로젝트 같은 경우예요."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**연결된 서비스가 해킹됐거나**, 설정이 그대로 보였어요."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**운영진 계정이 탈취되어** 그 계정이 직접 웹후크를 만들었어요. 가장 심각한 경우예요. [그 밖에 무엇을 바꿨는지](/learn/hacked-account) 확인하세요."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "누가 웹후크를 만들었는지 알려면 서버 로그를 보세요. Discord의 감사 로그나 [RaidProtect](/docs/features/logs)의 로그예요."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "다시 생기지 않게 하기"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**“웹후크 관리하기” 권한은 관리자에게만 주세요.** 주소를 보고 만들 수 있는 권한이에요. [위험한 권한](/learn/discord-permissions) 중 하나예요."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**서비스마다 웹후크를 하나씩** 만들고 알아보기 쉬운 이름을 붙이세요. 유출돼도 하나만 삭제하면 돼요."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**쓰지 않는 웹후크는 삭제하세요.** RaidProtect의 [점검](/docs/features/audit)이 오래된 웹후크를 알려 줘요."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**웹후크 주소는 비공개 채널에서도 절대 올리지 마세요.**"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "누가 웹후크를 쓰는지 알 수 있나요?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "아니요. Discord는 누가 메시지를 보냈는지 보여 주지 않아요. 서버 로그에는 웹후크를 만들고, 수정하고, 삭제한 사람만 나와요."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "도난당한 웹후크로 서버를 해킹할 수 있나요?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "아니요. 그 채널에 글을 올리는 것만 가능해요. 위험한 건 올라오는 사기 링크예요. 멤버들이 공식 공지라고 믿기 때문이에요."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "웹후크도 @everyone을 멘션할 수 있나요?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "네, 그래서 도난당한 웹후크가 특히 골치 아파요. 메시지를 정리하기 전에 먼저 웹후크부터 삭제하세요."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "웹후크 주소는 어떻게 바꾸나요?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "새 웹후크를 만들고, 연결된 서비스에 새 주소를 넣은 다음, 예전 웹후크를 삭제하세요."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "위험한 Discord 권한"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "탈취된 Discord 계정: 어떻게 하나요?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Discord 스팸이란 무엇일까요?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord 서버 보안 강화"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Discord 계정이 탈취됐다면: 되찾는 방법"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Discord 계정이 탈취됐거나 혼자 메시지를 보내나요? 이메일이 바뀌었어도 계정을 되찾는 방법과 서버를 지키는 방법을 알려드려요."
+  },
+  "learn.hacked-account.term": {
+    "message": "탈취된 Discord 계정"
+  },
+  "learn.hacked-account.title": {
+    "message": "Discord 계정이 탈취됐다면: 어떻게 하나요?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "아직 계정에 들어갈 수 있다면, 안전한 기기에서 비밀번호를 바꾸세요. 해커도 함께 로그아웃돼요. 이메일이 바뀌었다면, 예전 주소로 온 Discord 메일을 여세요. 그 링크로 48시간 안에는 변경을 취소할 수 있어요."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "계정이 탈취됐는지 알아보는 방법"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "대부분은 본인보다 다른 사람들이 먼저 알아채요. 확실한 신호는 이래요."
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**내가 쓰지 않은 메시지.** 카지노나 암호화폐 이미지가 몇 초 만에 여기저기 올라오는 경우가 많아요."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discord에서 온 이메일.** 내가 요청하지 않은 주소나 비밀번호 변경을 알려 줘요."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**로그인 기기 목록에 모르는 기기**가 있어요."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**모르는 서버**에 들어가 있거나, 이유를 모르는 차단을 당했어요."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "아직 계정에 들어갈 수 있을 때"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "이 순서대로 하세요. 가능하면 평소 쓰던 기기가 아닌 다른 기기에서 하세요. 악성 프로그램이 아직 그 기기에서 돌고 있다면 새 접근 정보까지 훔쳐 갈 수 있어요."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**비밀번호를 바꾸세요.** 현재 로그인된 연결이 모두 끊기고, 해커의 연결도 끊겨요. 훔친 [토큰](/learn/token-grabber)도 더는 쓸 수 없어요."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**기기를 확인하세요.** Discord 설정의 “기기” 페이지에 계정에 연결된 기기가 나와요. 모르는 기기는 로그아웃하세요."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**2단계 인증을 켜고**, 백업 코드는 Discord가 아닌 다른 곳에 보관하세요."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**모르는 앱을 삭제하세요.** 설정의 “승인된 앱” 페이지에서 할 수 있어요."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**이메일 계정의 비밀번호도 바꾸세요.** 같은 비밀번호였다면 특히 중요해요."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**감염된 컴퓨터를 정리하세요.** 의심스러운 파일을 지우고 바이러스 검사를 하세요."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "“기기” 페이지에서 내 계정에 로그인한 기기를 볼 수 있어요. 모르는 기기가 있다면 해커예요."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "해커가 이메일이나 비밀번호를 바꿨을 때"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "**예전 메일함**에서 주소가 바뀔 때마다 Discord가 보내는 메시지를 찾아보세요. 스팸함도 확인하세요. 그 메시지에 변경을 취소하고 계정을 돌려받을 수 있는 링크가 있어요."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**이 링크는 48시간 동안만 유효하고**, Discord도 다시 보내 줄 수 없어요. 만료됐다면 Discord의 탈취 계정 전용 페이지 [dis.gd/hackedaccount](https://dis.gd/hackedaccount)에서 요청하세요."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord가 앱 안의 DM으로 답장하는 일은 없어요. 돈이나 코드를 받고 “계정을 되찾아 주겠다”고 하는 사람은 또 다른 사기꾼이에요."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "서버 멤버의 계정이 탈취됐을 때"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "그 사람의 잘못은 아니지만, 계정을 되찾기 전까지는 위험해요. 목표는 그 사람을 벌하지 않고 피해를 막는 거예요."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**[Jail](/docs/features/moderation#jail)로 접근을 끊으세요.** 계정은 채널을 볼 수 없고 아무것도 올릴 수 없어요. 그 사람은 서버에 남고, 계정을 되찾으면 `/unjail`로 접근 권한이 돌아와요. [Jail 역할](/docs/features/sanctions#jail)을 미리 설정해 두어야 해요. **이미 여기저기 스팸을 보냈다면?** [소프트밴](/docs/features/moderation#softban)이 나아요. 최근 메시지가 사라지고, 그 사람은 초대를 받아 돌아올 수 있어요."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**운영진이라면 먼저 역할을 회수하세요.** 권한이 있는 계정은 몇 초 만에 [서버를 누크](/learn/discord-nuke)할 수 있어요."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**무엇을 바꿨는지 [로그](/docs/features/logs)에서 찾아보세요.** 채널, 역할, 추가된 봇, [웹후크](/learn/discord-webhook)가 대상이에요."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**그 사람에게 알리세요.** Discord가 아닌 다른 방법으로 이 페이지를 보내 주세요."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens가 사기 이미지를 찾아 삭제하고, 멤버가 누르기 전에 탈취된 계정을 제재해요."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect가 대부분 처리해 줘요. [ScamLens](/docs/features/scam-images)는 사기 이미지를 삭제하고, [스팸 방지](/docs/features/anti-spam)는 연달아 올라오는 메시지를 막고, [백업](/docs/features/backup#undo-member)은 탈취된 멤버가 바꾼 것을 모두 되돌릴 수 있어요."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "다시 당하지 않으려면"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**DM으로 받은 파일은 열지 마세요.** 친구가 보낸 것이라도요. 그 친구의 계정이 탈취됐을 수 있어요."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**받은 QR 코드는 스캔하지 마세요.** Discord의 QR 코드는 기기를 내 계정에 연결하는 용도예요."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord와 이메일에 서로 다른 비밀번호를 쓰세요.**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**수법을 알아 두세요.** [가장 흔한 사기](/learn/discord-scams)를 살펴보세요."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "2단계 인증을 썼는데도 계정이 탈취된 이유는 무엇인가요?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "2단계 인증은 로그인을 지켜 줘요. 하지만 악성 프로그램은 이미 로그인된 계정의 토큰을 훔치고, 스캔된 QR 코드는 나 대신 로그인을 승인해 버려요. 어느 쪽이든 해커는 코드를 요구받지 않아요."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "내 Discord 계정이 혼자 메시지를 보내는 이유는 무엇인가요?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "다른 사람이 계정을 쓰고 있기 때문이에요. 보통은 모든 서버에 사기 글을 올리는 스크립트예요. 바로 비밀번호를 바꾸세요. 해커의 접근이 끊겨요."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "이메일 변경은 얼마나 오래 취소할 수 있나요?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48시간이에요. 링크는 변경 당시에 Discord가 예전 주소로 보낸 메시지에 들어 있어요."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "계정이 탈취된 멤버를 차단해야 하나요?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "아니요, Jail이 더 나아요. 계정은 아무것도 올릴 수 없고, 본인이 되찾으면 접근 권한을 돌려줄 수 있어요. 이미 여러 채널에 스팸을 보냈다면 소프트밴으로 최근 메시지도 지우고, 그 사람이 돌아올 수 있게 해 주세요."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "가장 흔한 Discord 사기"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "토큰 그래버란 무엇일까요?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord 서버 보안 강화"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord 제재 설명"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "자동화된 계정이 함정 채널에 글을 쓰고, 곧바로 제재를 받아요."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "가짜 대화는 한눈에 보여요. 같은 봇이 전부 썼기 때문이에요."
+  },
+  "learn.hub.search": {
+    "message": "글 검색"
+  },
+  "learn.hub.search.none": {
+    "message": "일치하는 글이 없어요."
+  },
+  "learn.hub.search.site": {
+    "message": "사이트 전체에서 “{query}” 검색"
+  },
+  "learn.least-privilege.fig": {
+    "message": "같은 모더레이터 역할을, 관리자 권한을 줬을 때와 꼭 필요한 권한만 줬을 때로 비교해요."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord 서버 보안 강화: 10가지 체크리스트"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "권한, 인증 수준, 봇, 캡차, 로그, 백업: Discord 서버를 지키는 10가지 설정을 하나씩 확인해 보세요."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord 서버 보안 강화"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord 서버를 지키는 10가지"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Discord 서버를 지키려면 운영진 계정부터 시작하세요. 2단계 인증을 켜고, 관리자 권한은 아주 적은 사람에게만 주세요. 그다음 서버 입구를 정리하고, 문제가 생겼을 때 복구할 준비를 하세요."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "체크리스트"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "하나씩 체크해 보세요. 진행 상황은 이 기기에 저장돼요."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "처음 세 가지가 최악의 피해를 막아 줘요. 10분밖에 없다면 여기서 시작하세요."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "내 계정에 2단계 인증 켜기"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "서버를 소유한 건 내 계정이에요. 계정이 [탈취되면](/learn/hacked-account) 나머지 대책은 소용이 없어요."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "운영진 모두에게 필수로 하기"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "서버 소유자는 모더레이션을 하는 모든 사람에게 2단계 인증을 요구할 수 있어요."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "관리자 권한은 아주 적은 사람에게만 주기"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "계정 두세 개면 충분해요. 나머지 사람에게는 [꼭 필요한 권한만](/learn/least-privilege) 주세요."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "@everyone에서 민감한 권한 빼기"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "모두 멘션하기, 메시지 관리하기, 웹후크 만들기: [위험한 권한 목록](/learn/discord-permissions)을 확인하세요."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "봇 정리하기"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "쓰지 않는 봇은 내보내고, 필요 없는 봇에게서는 관리자 권한을 회수하세요."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "인증 수준을 중간 이상으로 정하기"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "몇 분 전에 만든 계정은 걸러 내고, 다른 멤버에게는 불편을 주지 않아요."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "새 멤버 확인하기"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[캡차](/learn/captcha-discord)는 자동화된 계정이 채널을 보기 전에 막아 줘요."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "스팸과 사기 걸러 내기"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[스팸 방지](/docs/features/anti-spam)와 [ScamLens](/docs/features/scam-images)는 아무도 접속해 있지 않을 때도 작동해요."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "로그 켜기"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "[로그](/docs/features/logs)가 없으면 누가 채널을 삭제했는지, 누가 역할을 바꿨는지 알 수 없어요."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "백업 두기"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "[백업](/docs/features/backup)이 있으면 삭제된 채널이나 역할을 몇 번의 클릭으로 다시 만들 수 있어요."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "인증 수준은 어떻게 정할까요?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord의 이 설정은 들어오자마자 누가 글을 쓸 수 있는지를 정해요. 서버 설정에서 다른 보안 설정과 같은 곳에 있어요."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "수준"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "글을 쓰려면 필요한 것"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "없음"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "필요 없음"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "낮음"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "인증된 이메일 주소"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "중간"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "위에 더해, 가입한 지 5분이 넘은 계정"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "높음"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "위에 더해, 서버 멤버가 된 지 10분이 넘을 것"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "가장 높음"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "인증된 전화번호"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**대부분의 서버에는 중간이면 충분해요.** [레이드](/learn/discord-raid) 중에는 높음으로 올리세요. 가장 높음은 전화번호를 알려 주고 싶지 않은 진짜 멤버도 막아 버려요."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "명령어 하나로 서버 점검하기"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect의 [보안 점검](/docs/features/audit)이 이 목록의 상당 부분을 대신 확인해 줘요. `/audit`을 입력하면 100점 만점 점수, 취약점 목록, 대부분을 고치는 버튼이 나와요."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "점검이 서버를 살펴보고, 대부분의 취약점을 클릭 한 번으로 고치라고 제안해요."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "공격을 받으면 어떻게 하나요?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**계정 수십 개가 한꺼번에 들어와요:** [레이드](/learn/discord-raid)예요. 초대를 닫으세요. RaidProtect의 레이드 방어 모드는 알아서 닫아 줘요."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**채널이 사라지고 있어요:** [누크](/learn/discord-nuke)예요. 원인 계정의 역할을 바로 회수하고 [서버를 복구](/learn/discord-nuke#recover)하세요. 공격 뒤에 RaidProtect를 추가해도 가능해요."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**멤버가 사기 글을 여기저기 올려요:** 그 계정은 [탈취된 거예요](/learn/hacked-account). Jail은 벌하지 않고 막아 주고, 소프트밴은 최근 메시지까지 지워요."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Discord 서버를 지키려면 무엇부터 시작하나요?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "운영진 계정부터요. 2단계 인증을 켜고, 없어도 되는 사람에게서는 관리자 권한을 회수하세요. 파괴된 서버 대부분은 권한이 너무 많았던 계정 때문이었어요."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "작은 서버도 보안 강화가 필요한가요?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "네, 다만 그만큼 많이 필요하진 않아요. 탈취된 계정은 서버 크기와 상관없이 여기저기 사기 글을 올려요. 친구끼리 쓰는 서버라면 체크리스트의 처음 다섯 가지면 충분해요."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Discord 서버를 지키려면 봇이 꼭 필요한가요?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "권한, 2단계 인증, 인증 수준은 Discord에서 설정할 수 있어요. 봇은 Discord에 없는 것을 더해 줘요. 캡차, 사기 이미지 탐지, 자세한 로그, 백업이에요."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "이 설정들은 얼마나 자주 다시 확인해야 하나요?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "운영진이 바뀌거나 봇을 추가할 때마다, 그리고 그 밖에는 두세 달에 한 번요. 잊힌 역할은 가장 흔한 취약점 중 하나예요."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "위험한 Discord 권한"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "최소 권한 원칙"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "보안 점검"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "탈취된 Discord 계정: 어떻게 하나요?"
+  },
+  "learn.self-bot.fig": {
+    "message": "공식 봇에는 배지가 있어요. 셀프봇은 스팸을 보내기 전까지 평범한 멤버와 똑같아 보여요."
+  },
+  "learn.server-raidable.fig": {
+    "message": "권한이 없으면, 외부 앱의 응답은 그 앱을 쓴 사람에게만 보여요."
+  },
+  "learn.spam-discord.fig": {
+    "message": "한 계정이 같은 메시지를 계속 보내요. 스팸 방지가 전부 삭제하고 보낸 사람을 제재해요."
+  },
+  "learn.token-grabber.fig": {
+    "message": "흔한 시나리오예요. 테스트해 달라는 파일 하나, 그리고 내 계정은 더 이상 내 것이 아니에요."
+  },
+  "learn.toc.title": {
+    "message": "이 페이지의 내용",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "공지"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "잡담"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "질문"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "미디어"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "서버-파괴됨"
+  },
+  "learn.visual.perm.admin": {
+    "message": "관리자"
+  },
+  "learn.visual.perm.roles": {
+    "message": "역할 관리하기"
+  },
+  "learn.visual.perm.channels": {
+    "message": "채널 관리하기"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "웹후크 관리하기"
+  },
+  "learn.visual.perm.ban": {
+    "message": "멤버 차단하기"
+  },
+  "learn.visual.nuke.log": {
+    "message": "서버 로그"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "#{channel} 삭제함"
+  },
+  "learn.visual.token.1": {
+    "message": "파일을 열었어요. 아무 일도 없는 것 같아요."
+  },
+  "learn.visual.token.2": {
+    "message": "컴퓨터에 저장된 내 토큰이 복사돼요."
+  },
+  "learn.visual.token.3": {
+    "message": "공격자가 비밀번호 없이 내 계정을 써요."
+  },
+  "learn.visual.token.msg": {
+    "message": "안녕! 나 게임 다 만들었는데, 테스트해 보고 어떤지 말해 줄래? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "이 서버에 들어와, Nitro 공짜!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "이름 옆에 “앱” 배지"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "서버 관리자가 추가함"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "권한은 내가 고름"
+  },
+  "learn.visual.apps.permission": {
+    "message": "외부 앱 사용"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone 역할"
+  },
+  "learn.visual.apps.spam": {
+    "message": "이 서버에 들어와, Nitro 공짜!"
+  },
+  "learn.visual.apps.public": {
+    "message": "채널의 모두에게 메시지가 보여요."
+  },
+  "learn.visual.apps.private": {
+    "message": "명령어를 실행한 사람에게만 메시지가 보여요."
+  },
+  "learn.visual.webhook.name": {
+    "message": "공지"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "새 영상이 올라왔어요!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "선착순 100명에게 Nitro 증정:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "#공지 채널의 웹후크"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "삭제됨: 이 주소는 이제 누구도 쓸 수 없어요."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "삭제"
+  },
+  "learn.visual.fake.1": {
+    "message": "다들 안녕"
+  },
+  "learn.visual.fake.2": {
+    "message": "오늘 저녁에 같이 게임할 사람?"
+  },
+  "learn.visual.fake.3": {
+    "message": "ㅋㅋㅋ 완전 공감"
+  },
+  "learn.visual.fake.bot": {
+    "message": "분위기 봇"
+  },
+  "learn.visual.fake.result": {
+    "message": "메시지 3개, 보낸 사람은 단 하나, 그리고 그건 봇이에요."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "메시지 안에서"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "멤버가 코드를 따라 쓰거나 버튼을 눌러요."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "외부 사이트에서"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "버튼을 누르면 브라우저에서 페이지가 열려요."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "액티비티 안에서"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "게임처럼 Discord 안에서 과제가 열려요."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "사이트에 IP 주소가 보여요"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "IP 주소는 숨겨져 있어요"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "서버에 남아요"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "채널을 읽을 수 있어요"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "채널에 글을 쓸 수 있어요"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "최근 메시지가 남아요"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "초대를 받으면 돌아올 수 있어요"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "경고"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "그 사람에게는 달라지는 게 없지만, 기록은 이력에 남아요."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "타임아웃"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "최대 28일이에요. 반응을 달거나 음성 채널에서 말하는 것도 못 해요."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "음소거"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "역할로 글쓰기 권한을 없애요. 원하는 만큼 오래 유지할 수 있어요."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "안내 채널 하나만 보여요. 탈취된 계정에 유용하고, 나중에 접근 권한을 돌려줄 수 있어요."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "추방"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "서버를 나가지만 메시지는 남아요."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "소프트밴"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "서버를 나가고 최근 메시지가 사라져요. 탈취된 계정이 이미 여기저기 스팸을 보냈을 때 알맞아요."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "차단"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "차단이 유지되는 동안은 돌아오지 못해요. 여기서는 최근 메시지도 함께 삭제됐어요."
+  },
+  "learn.visual.role.admin": {
+    "message": "관리자"
+  },
+  "learn.visual.role.timeout": {
+    "message": "멤버 타임아웃"
+  },
+  "learn.visual.role.messages": {
+    "message": "메시지 관리하기"
+  },
+  "learn.visual.role.kick": {
+    "message": "멤버 추방하기"
+  },
+  "learn.visual.role.title": {
+    "message": "모더레이터 역할"
+  },
+  "learn.visual.role.before": {
+    "message": "탈취되면 모든 채널과 역할을 삭제할 수 있어요."
+  },
+  "learn.visual.role.after": {
+    "message": "탈취돼도 채널과 역할에는 손을 댈 수 없어요."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "어디서든 무엇이든 할 수 있어요. 접근이 막힌 채널에서도요. 어떤 채널 설정으로도 막을 수 없어요."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "공범에게 자기보다 아래의 역할을 주거나, 운영진의 역할을 회수할 수 있어요."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "채널과 그 안의 메시지를 삭제하고, 스팸용으로 새 채널을 만들 수 있어요."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "웹후크를 만들어 외부에서 글을 올릴 수 있어요. 역할을 잃은 뒤에도 쓸 수 있어요."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "자기 역할보다 아래에 있는 모든 멤버를 최근 메시지와 함께 차단할 수 있어요."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "@everyone 멘션하기"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "서버 전체에 알림이 가도록 사기 링크를 보낼 수 있어요."
+  },
+  "learn.visual.perm.title": {
+    "message": "탈취된 계정이 할 수 있는 일:"
+  },
+  "learn.visual.devices.title": {
+    "message": "기기"
+  },
+  "learn.visual.devices.current": {
+    "message": "프랑스 리옹 · 이 기기"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "알 수 없는 도시 · 4분 전"
+  },
+  "learn.visual.devices.logout": {
+    "message": "모든 기기에서 로그아웃"
+  },
+  "learn.visual.devices.done": {
+    "message": "모르는 기기가 로그아웃됐어요. 지금 비밀번호를 바꾸세요."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "선물이에요! Nitro 1년 이용권, 10분 더 유효해요 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "주소가 Discord를 흉내 내고 있어요. “i” 자리에 “l”을 썼어요."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "카운트다운이 생각할 틈 없이 누르게 몰아붙여요."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "이런 식으로는 절대 안 쓰는 친구예요. 계정이 탈취됐을 가능성이 커요."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "텍스트 필터를 피하려고 내용이 전부 이미지에 들어 있어요."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "유명인이 카지노나 암호화폐 사이트에서 돈을 “나눠 줘요”."
+  },
+  "learn.visual.scam.game": {
+    "message": "저기, 내 게임 테스트해 줄래? 출시하기 전에 의견이 필요해서"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "DM으로 보낸, 직접 실행해야 하는 프로그램이에요."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Steam이나 itch.io 페이지는 없고, 파일이나 모르는 사이트만 있어요."
+  },
+  "learn.visual.scam.support": {
+    "message": "회원님의 계정이 신고되어 24시간 뒤에 삭제됩니다. 본인 확인을 위해 이 코드를 스캔하세요."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord 팀은 이메일로도 DM으로도 비밀번호를 묻지 않아요."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "이 QR 코드로 사기꾼이 내 계정에 로그인해요."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "누구나 “Discord Support”라는 이름을 쓸 수 있어요."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total}개 중 {done}개"
+  },
+  "learn.visual.report.msg": {
+    "message": "너 어디 사는지 알아, 주소 공개할 거야"
+  },
+  "learn.visual.report.title": {
+    "message": "메시지 신고하기"
+  },
+  "learn.visual.report.text": {
+    "message": "위반 유형을 고르고, 자세히 적은 다음 보내세요."
+  },
+  "learn.visual.report.reply": {
+    "message": "답장"
+  },
+  "learn.visual.report.copy": {
+    "message": "메시지 링크 복사"
+  },
+  "inviteCard.cta": {
+    "message": "봇 추가하기"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "봇 언어"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "현재 언어: **Discord 언어 따르기**. 모든 서버와 대시보드에서 회원님에게 보내는 응답에 적용돼요."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "봇 언어 선택"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Discord 언어 따르기"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect 추가하기"
+  },
+  "communities.world.kind.game": {
+    "message": "공식 게임"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "게임 서버"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft 서버"
+  },
+  "communities.world.kind.creator": {
+    "message": "크리에이터"
+  },
+  "communities.world.kind.esport": {
+    "message": "e스포츠 팀"
+  },
+  "communities.world.kind.community": {
+    "message": "게이머 커뮤니티"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord 인증"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord 파트너"
+  },
+  "communities.world.more": {
+    "message": "보호 기능 보기"
+  },
+  "communities.world.setup.title": {
+    "message": "여기서 설치를 체험해 보세요"
+  },
+  "communities.world.setup.text": {
+    "message": "진짜 [`/setup`](/docs/setup) 도우미예요. 직접 클릭해 보세요. 서버에 맞는 추천 보호 기능을 골라 주고, 동의하기 전에는 아무것도 만들지 않아요."
+  },
+  "communities.world.setup.cta": {
+    "message": "내 서버에서 해보기"
+  },
+  "communities.world.premium": {
+    "message": "Premium 보기"
+  },
+  "communities.live.chat.books1": {
+    "message": "표정 뭐야 ㅋㅋㅋㅋ"
+  },
+  "communities.live.chat.books2": {
+    "message": "방금 움찔함 ㅋㅋ"
+  },
+  "communities.live.chat.plant1": {
+    "message": "쟤 좀 자라지 않음?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "물 좀 줘요 ㅋㅋ"
+  },
+  "communities.live.chat.camera1": {
+    "message": "클립 따!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "아 내 눈"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "분위기 미쳤다"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "조명 정보 좀요"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "가즈아아아 🎉"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "트로피 ㅊㅋㅊㅋ"
+  },
+  "communities.live.prop.books": {
+    "message": "책"
+  },
+  "communities.live.prop.plant": {
+    "message": "화분"
+  },
+  "communities.live.prop.camera": {
+    "message": "카메라"
+  },
+  "communities.live.prop.lamp": {
+    "message": "조명"
+  },
+  "communities.live.prop.plaque": {
+    "message": "트로피"
+  },
+  "communities.live.scene.studio": {
+    "message": "방송 스튜디오"
+  },
+  "communities.live.scene.onAir": {
+    "message": "방송 중"
+  },
+  "communities.live.scene.channel": {
+    "message": "입장-알림"
+  },
+  "communities.live.scene.blocked": {
+    "message": "님이 캡차를 통과하지 못했어요"
+  },
+  "communities.live.scene.joined": {
+    "message": "님이 서버에 들어왔어요"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "벽돌깨기"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "인베이더"
+  },
+  "communities.arcade.game.runner": {
+    "message": "달리기"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "방향키, 마우스, 손가락으로 이동"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "방향키로 이동, 스페이스로 발사"
+  },
+  "communities.arcade.help.runner": {
+    "message": "스페이스, 클릭, 터치로 점프"
+  },
+  "communities.arcade.label": {
+    "message": "오락실 게임기"
+  },
+  "communities.arcade.choose": {
+    "message": "게임을 고르세요"
+  },
+  "communities.arcade.score": {
+    "message": "{score}점"
+  },
+  "communities.arcade.record": {
+    "message": "신기록!"
+  },
+  "communities.arcade.best": {
+    "message": "최고 기록: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "다른 게임 하기"
+  },
+  "communities.arcade.again": {
+    "message": "다시 하기"
+  },
+  "communities.arcade.play": {
+    "message": "플레이"
+  },
+  "communities.live.meta.title": {
+    "message": "스트리머·크리에이터 Discord 보호"
+  },
+  "communities.live.meta.description": {
+    "message": "커뮤니티를 지키는 무료 Discord 봇. 캡차, 레이드 방어, 스팸 방지, DM 차단. Twitch 스트리머와 YouTube 크리에이터용."
+  },
+  "communities.live.hero.title": {
+    "message": "지금은 방송 중. 당신의 Discord는 안전해요."
+  },
+  "communities.live.hero.text": {
+    "message": "영상 하나가 뜨면 수백 명이 한꺼번에 Discord 서버로 몰려와요. 트롤과 가짜 계정도 함께요. RaidProtect는 입구에서 이들을 걸러내는 무료 봇이에요."
+  },
+  "communities.live.servers.title": {
+    "message": "이미 RaidProtect로 Discord를 지키는 크리에이터들"
+  },
+  "communities.live.features.title": {
+    "message": "크리에이터 Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.live.features.text": {
+    "message": "방송은 당신이, 감시는 RaidProtect가 할게요. 이제 방송하면서 서버 관리까지 신경 쓰지 않아도 돼요. 게다가 무료예요."
+  },
+  "communities.world.feature.captcha": {
+    "message": "캡차"
+  },
+  "communities.live.features.1.title": {
+    "message": "시청자는 들어오고, 봇은 못 들어와요"
+  },
+  "communities.live.features.1.text": {
+    "message": "Discord 초대 링크가 퍼지면 자동 계정도 따라와요. [캡차](/docs/features/captcha)는 채널을 열어 주기 전에 간단한 퍼즐을 내요."
+  },
+  "communities.world.feature.raid": {
+    "message": "레이드 방어"
+  },
+  "communities.live.features.2.title": {
+    "message": "트롤은 문 앞에서 돌아가요"
+  },
+  "communities.live.features.2.text": {
+    "message": "[레이드 방어](/docs/features/raid-mode)는 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.world.feature.dm": {
+    "message": "DM 차단"
+  },
+  "communities.live.features.3.title": {
+    "message": "아무도 크리에이터인 척 DM을 보내지 못해요"
+  },
+  "communities.live.features.3.text": {
+    "message": "“이벤트에 당첨됐어요, 여기를 클릭하세요” 같은 DM, [DM 차단](/docs/features/dm-lock)이 막아요. 서버의 낯선 사람은 구독자에게 DM을 보낼 수 없어요."
+  },
+  "communities.world.feature.spam": {
+    "message": "스팸 방지"
+  },
+  "communities.live.features.4.title": {
+    "message": "채널은 언제나 읽기 편하게"
+  },
+  "communities.live.features.4.text": {
+    "message": "누군가 채팅을 도배하나요? [스팸 방지](/docs/features/anti-spam)가 계정을 제재하고 메시지를 지워요. 방송이 끝난 뒤에도요."
+  },
+  "communities.live.faq.q1": {
+    "message": "Twitch 레이드 때문에 레이드 방어가 작동할 수 있나요?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Twitch 레이드만으로는 작동하지 않아요. 레이드 방어는 방송 시청자가 아니라 Discord 서버에 들어오는 인원을 세거든요. 방송 화면에 초대 링크를 띄워 많은 사람이 동시에 들어올 것 같다면, 작동 기준이 되는 [입장 인원](/docs/features/raid-mode#threshold)을 먼저 늘려 두세요."
+  },
+  "communities.live.faq.q2": {
+    "message": "크리에이터도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.live.faq.a2": {
+    "message": "네. 캡차, 레이드 방어, 스팸 방지, DM 차단은 커뮤니티 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미는 데 쓰여요."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect가 방송 채팅도 관리해 주나요?"
+  },
+  "communities.live.faq.a3": {
+    "message": "아니요, RaidProtect는 Discord 서버를 보호해요. Twitch나 YouTube 채팅은 각 플랫폼의 도구를 사용하세요."
+  },
+  "communities.live.faq.q4": {
+    "message": "서버가 잘 관리되고 있다는 걸 커뮤니티에 어떻게 보여주나요?"
+  },
+  "communities.live.faq.a4": {
+    "message": "[투명성](/docs/features/transparency)을 켜세요. RaidProtect가 원하는 채널에 제재 요약을 정기적으로 올려요."
+  },
+  "communities.live.final.title": {
+    "message": "다음 방송 전에 준비 끝"
+  },
+  "communities.live.final.text": {
+    "message": "설치는 2분이면 충분해요. 이제 마음 놓고 초대 링크를 공유하세요."
+  },
+  "communities.arcade.meta.title": {
+    "message": "게임 서버를 위한 Discord 보호 봇"
+  },
+  "communities.arcade.meta.description": {
+    "message": "게임 서버를 지키는 무료 Discord 봇. 레이드 방어, 캡차, 스팸 방지, 신고 기능. FiveM, Minecraft, Roblox 지원."
+  },
+  "communities.arcade.hero.title": {
+    "message": "플레이어는 게임을 즐겨요. RaidProtect는 당신의 Discord를 지켜요."
+  },
+  "communities.arcade.hero.text": {
+    "message": "레이드, 핵 판매자, 가짜 계정까지, 게임 Discord 서버에는 플레이어만큼 골칫거리도 몰려들어요. RaidProtect는 이들을 막아 주는 무료 Discord 봇이에요."
+  },
+  "communities.arcade.servers.title": {
+    "message": "이미 RaidProtect로 게임 Discord를 지키는 서버들"
+  },
+  "communities.arcade.features.title": {
+    "message": "게임 Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.arcade.features.text": {
+    "message": "모두 무료이고, 플레이어들이 게임하는 동안 알아서 돌아가요."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "플레이어는 들어오고, 봇은 못 들어와요"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "새로 온 사람은 채널을 보기 전에 간단한 퍼즐을 풀어요. [캡차](/docs/features/captcha)가 자동 계정을 막아요."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "상대 팀이 쳐들어왔다? 입구를 닫아요"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[레이드 방어](/docs/features/raid-mode)는 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "핵 광고는 이제 그만"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "메시지 도배, 가짜 선물, 반복되는 멘션까지, [스팸 방지](/docs/features/anti-spam)가 도배를 알아채고 계정을 제재한 뒤 메시지를 지워요."
+  },
+  "communities.world.feature.reports": {
+    "message": "신고"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "플레이어가 클릭 두 번으로 알려줘요"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "수상한 메시지가 그래도 빠져나갔나요? 멤버라면 누구나 [신고](/docs/features/reports)할 수 있어요. 모더레이터는 해당 메시지가 담긴 알림을 받아요."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft나 FiveM 서버의 Discord를 보호하려면 어떤 봇이 좋나요?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect는 둘 다 잘 맞아요. 어떤 게임이든 당신의 Discord를 보호하거든요. 게임 쪽에는 설치할 것이 없고, 봇을 초대해서 [`/setup`](/docs/setup)만 실행하면 돼요."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "게임 서버도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "네. 캡차, 레이드 방어, 스팸 방지, 신고는 서버 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미는 데 쓰여요."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "게임 속 핵 유저도 막을 수 있나요?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "아니요, RaidProtect는 Discord에서 작동해요. 대신 Discord에서 핵을 광고하는 사람은 스팸 방지와 [Automod](/docs/features/automod)로 막아요."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "음성 채널에서 문제가 생기면 어떻게 하나요?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "멤버가 [`/report`](/docs/features/reports#content)로 음성 채널에서 일어난 행동을 신고할 수 있어요. 알림은 로그에 도착하고, 결정은 운영진이 내려요."
+  },
+  "communities.arcade.final.title": {
+    "message": "다음 판도 준비 완료"
+  },
+  "communities.arcade.final.text": {
+    "message": "설치는 2분이면 충분해요. 게임하는 동안에도 서버는 든든하게 지켜져요."
+  },
+  "communities.live.faq.title": {
+    "message": "스트리머 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.live.faq.q5": {
+    "message": "스트리머는 Discord 서버를 어떻게 보호하나요?"
+  },
+  "communities.live.faq.a5": {
+    "message": "방송에서 초대 링크를 보여주기 전에 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)를 켜세요. 가짜 이벤트를 막으려면 [DM을 차단](/docs/features/dm-lock)하고, 모더레이터에게 2단계 인증을 켜 달라고 하세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "communities.arcade.faq.title": {
+    "message": "게임 Discord 보호, 자주 묻는 질문"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "게임 Discord 서버는 어떻게 보호하나요?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "먼저 [캡차](/docs/features/captcha)와 [레이드 방어](/docs/features/raid-mode)로 들어오는 사람을 걸러내세요. 그다음 관리자 권한은 두세 명에게만 주고, 채널과 역할은 [백업](/docs/features/backup)해 두세요. [10가지 체크리스트](/learn/secure-discord-server)에 모든 단계가 순서대로 정리되어 있어요."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "눈에 잘 띄는 서버일수록 더 위험해요. 대규모 업데이트 날의 [게임 커뮤니티](/communities/games)나, 초대 링크가 방송에 나간 [스트리머](/communities/creators)의 Discord가 그래요."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "서버마다 겪는 문제가 달라요. [게임 서버](/communities/games), [크리에이터의 Discord](/communities/creators), [기업 Discord](/business)에 맞는 조언을 확인해 보세요."
+  },
+  "commands.page.title": {
+    "message": "Discord 봇 전체 명령어"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect의 모든 명령어를 분류별로 모았어요. 관리, 레이드 방어, 캡차, 로그, 백업과 옵션까지."
+  },
+  "status.cluster.guilds": {
+    "message": "서버 {count}개",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "클러스터 {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "멤버 {count}명",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "대기 중",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "가동 시간: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "각 클러스터가 일부 서버를 맡아 봇을 실행해요.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "클러스터별 상세 현황",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "봇이 느리게 응답하거나 아예 응답하지 않을 수 있어요.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "일부 서버에서 RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "이중 방패!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "미니게임: 스팸 막기",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "마우스나 방향키로 방패를 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "스팸 막기 게임 하기",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "고리 복구 완료!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "막은 스팸: {score}. 최고 기록: {best}. 로고를 클릭하면 다시 할 수 있어요.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "손가락을 밀어서 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "방패가 넓어졌어요!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect가 온라인인가요? 실시간 상태를 확인하고 내 Discord 서버가 장애의 영향을 받는지 알아보세요.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "봇이 온라인인지 확인하고 있어요…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "내 서버에서 봇이 응답하지 않나요?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "내 서버도 영향을 받나요?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "이 서버에서 RaidProtect가 응답하지 않아요",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "봇 상태를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "서버 ID(숫자로 된 값)나 초대 링크를 입력해 주세요.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "존재하지 않거나 만료된 초대 링크예요.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "확인 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "서버의 초대 링크나 ID를 붙여 넣으면 확인해 드려요.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "봇이 응답하지 않나요? 서버에 봇이 있는지 확인해 주세요.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "내 서버 확인",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "클러스터 {cluster}, 샤드 {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "이 서버를 담당하는 RaidProtect는 온라인이에요",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "이 서버를 담당하는 RaidProtect가 다시 연결 중이에요",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "확인 중…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "이 서버를 담당하는 RaidProtect가 재시작 중이에요",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "자동으로 돌아오니 따로 하실 일은 없어요.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "확인",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "샤드 {shard}, 클러스터 배정 대기 중.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "모든 서버에서 전부 정상 작동하고 있어요.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect는 온라인이에요",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "지금은 어느 서버에서도 봇이 응답하지 않아요.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect가 중단됐어요",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "일부만 표시돼요: 아직 응답하지 않은 클러스터가 있어요.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "이 페이지는 {seconds}초마다 업데이트돼요.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "모든 서버에서 봇이 차례로 돌아오고 있어요. 내 서버에서 아직 응답이 없다면 기다려 주세요. 따로 하실 일은 없어요.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect가 재시작 중이에요",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "{seconds}초 전 데이터예요.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "장애",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "오프라인",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "온라인",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "재시작 중",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "온라인 클러스터",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "연결된 서버",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "해당 서버의 멤버",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect 상태를 불러올 수 없어요. 봇은 정상 작동 중일 수도 있어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "상태를 확인할 수 없음",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "저희 서비스가 응답하지 않아요. 대시보드는 아마 작동하지 않을 테고, 봇도 영향을 받을 수 있어요.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "온라인 샤드: {ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "한눈에 보는 RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "한눈에 보는 RaidProtect: 기능, 가격, 제한"
+  },
+  "facts.description": {
+    "message": "RaidProtect가 하는 일, 무료 버전 구성, Premium 가격, 그리고 봇이 하지 않는 일. 여러분과 AI 어시스턴트를 위한 요약이에요."
+  },
+  "facts.intro": {
+    "message": "이 페이지는 확인 가능한 몇 가지 사실로 RaidProtect를 정리했어요. 여러분은 물론, 봇에 관한 질문에 답하는 AI 어시스턴트를 위한 페이지예요."
+  },
+  "facts.summary": {
+    "message": "핵심 요약"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect는 Discord용 보호 봇이에요. 레이드, 스팸, 사기로부터 서버를 지키고 운영진의 관리를 도와요."
+  },
+  "facts.summary.reach": {
+    "message": "400,000개가 넘는 서버에서 사용 중이며 30개 언어를 지원해요."
+  },
+  "facts.summary.free": {
+    "message": "핵심 보호 기능은 무료예요. 레이드 방어, 스팸 방지, 캡차, ScamLens, 관리 기능이 포함돼요."
+  },
+  "facts.summary.company": {
+    "message": "프랑스 회사 French Community Agency (SAS)가 서비스해요."
+  },
+  "facts.summary.official": {
+    "message": "공식 웹사이트는 raidprotect.bot이에요. 같은 이름을 쓰는 복제 봇이 돌아다녀요. 공식 초대 링크는 이 사이트에 있는 링크예요."
+  },
+  "facts.features": {
+    "message": "기능"
+  },
+  "facts.pricing": {
+    "message": "가격"
+  },
+  "facts.pricing.free": {
+    "message": "무료: $0, 기간 제한 없음."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 서버당 월 $2.99 (부가세 별도), 정가 $5.99. 구독을 유지하는 동안 이 가격은 바뀌지 않아요. Discord에서 구매하며 언제든 해지할 수 있어요."
+  },
+  "facts.pricing.business": {
+    "message": "Business: 문의 후 제공, 전용 인스턴스와 밀착 지원 포함."
+  },
+  "nav.compare": {
+    "message": "무료와 Premium 비교"
+  },
+  "facts.limits": {
+    "message": "무료 버전의 제한"
+  },
+  "facts.limits.row": {
+    "message": "설정"
+  },
+  "facts.limits.free": {
+    "message": "무료"
+  },
+  "facts.premium": {
+    "message": "Premium 전용"
+  },
+  "facts.not": {
+    "message": "RaidProtect가 하지 않는 일"
+  },
+  "facts.not.music": {
+    "message": "다목적 봇이 아니에요. 음악, 게임, 레벨 기능은 없어요."
+  },
+  "facts.not.messages": {
+    "message": "백업에는 채널, 역할, 권한이 담기며 메시지는 절대 담기지 않아요."
+  },
+  "facts.not.ip": {
+    "message": "캡차는 멤버의 IP 주소를 수집하지 않아요."
+  },
+  "facts.not.hierarchy": {
+    "message": "봇보다 높은 역할을 가진 멤버는 제재할 수 없어요. Discord의 규칙이에요."
+  },
+  "facts.not.official": {
+    "message": "Discord가 만든 봇이 아니에요."
+  },
+  "facts.sources": {
+    "message": "확인할 수 있는 곳"
+  },
+  "facts.sources.docs": {
+    "message": "문서"
+  },
+  "nav.commands": {
+    "message": "전체 명령어"
+  },
+  "faqPage.title": {
+    "message": "자주 묻는 질문"
+  },
+  "facts.sources.changelog": {
+    "message": "버전별 새 소식"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect 시작하기"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect는 어떤 일을 하나요?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect는 Discord용 보호 봇이에요. 레이드, 스팸, 사기로부터 서버를 지키고 운영진의 관리를 도와요."
+  },
+  "nav.features": {
+    "message": "전체 기능"
+  },
+  "faqPage.add.q": {
+    "message": "RaidProtect를 내 서버에 어떻게 추가하나요?"
+  },
+  "faqPage.add.a": {
+    "message": "이 사이트 상단의 “봇 추가하기”를 클릭하고 서버를 선택한 뒤 관리자 권한을 부여하세요. 그다음 /setup을 입력하면 설정 도우미가 권장 보호 기능을 켜 줘요. 같은 이름을 쓰는 복제 봇이 있으니 반드시 저희 사이트를 통해 초대하세요."
+  },
+  "faqPage.add.more": {
+    "message": "설치 가이드"
+  },
+  "faqPage.admin.q": {
+    "message": "봇은 왜 관리자 권한을 요청하나요?"
+  },
+  "faqPage.admin.a": {
+    "message": "추가 설정 없이 모든 채널을 관리할 수 있게 해 주는 권한이에요. 봇의 역할도 관리자 역할 높이에 두세요. Discord는 봇보다 높은 역할을 가진 멤버를 제재하지 못하게 해요."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect는 제 언어를 지원하나요?"
+  },
+  "faqPage.language.a": {
+    "message": "봇은 30개 언어를 지원해요. 서버 언어는 /settings에서 고르고, 각 멤버는 /me로 자기 언어를 고를 수 있어요."
+  },
+  "faqPage.language.more": {
+    "message": "지원 언어"
+  },
+  "faqPage.protection": {
+    "message": "서버 보호하기"
+  },
+  "faqPage.raid.q": {
+    "message": "서버가 레이드를 당하고 있어요. 어떻게 하나요?"
+  },
+  "faqPage.raid.a": {
+    "message": "/raidmode를 입력해 새 입장을 막으세요. 이미 들어온 레이드 계정이 스팸을 보내면 /lock으로 대상 채널을 잠그세요. 상황이 진정되면 남은 계정을 차단하고 /backup으로 피해를 입은 채널을 복구하세요."
+  },
+  "faqPage.raid.more": {
+    "message": "레이드 방어 자세히 보기"
+  },
+  "faqPage.captcha.q": {
+    "message": "캡차는 필수인가요?"
+  },
+  "faqPage.captcha.a": {
+    "message": "아니요. 모든 새 멤버에게 적용할지, 레이드 중에만 적용할지 직접 고를 수 있어요."
+  },
+  "faqPage.captcha.more": {
+    "message": "캡차 자세히 보기"
+  },
+  "faqPage.scam.q": {
+    "message": "봇이 사기 이미지를 삭제하나요?"
+  },
+  "faqPage.scam.a": {
+    "message": "네. ScamLens는 봇이 들어오는 즉시 작동해요. 알려진 사기 이미지를 삭제하고 올린 계정을 제재해요."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens 자세히 보기"
+  },
+  "faqPage.restore.q": {
+    "message": "삭제된 채널을 복구할 수 있나요?"
+  },
+  "faqPage.restore.a": {
+    "message": "네, 백업이 있다면 /backup으로 복구할 수 있어요. 채널이 권한과 함께 다시 만들어져요. 다만 메시지는 복구할 수 없어요."
+  },
+  "faqPage.restore.more": {
+    "message": "백업 자세히 보기"
+  },
+  "faqPage.commands": {
+    "message": "명령어와 자주 겪는 문제"
+  },
+  "faqPage.list.q": {
+    "message": "명령어 목록은 어디에서 볼 수 있나요?"
+  },
+  "faqPage.list.a": {
+    "message": "명령어 페이지에서 모듈별로 옵션, 필요한 권한과 함께 볼 수 있어요. Discord에서는 채널에 /를 입력하세요."
+  },
+  "faqPage.error.q": {
+    "message": "봇이 오류를 표시하거나 제재하지 않아요. 어떻게 하나요?"
+  },
+  "faqPage.error.a": {
+    "message": "봇에 관리자 권한이 있는지, 역할 목록에서 봇의 역할이 충분히 높은지 확인하세요. 스팸 방지는 기본적으로 운영진을 무시해요. 본인 계정으로 테스트할 때는 이 때문인 경우가 많아요."
+  },
+  "faqPage.error.more": {
+    "message": "자주 겪는 문제 전체 보기"
+  },
+  "faqPage.support.q": {
+    "message": "지원팀에는 어떻게 문의하나요?"
+  },
+  "faqPage.support.a": {
+    "message": "저희 Discord 서버에 참여하세요. 팀이 직접 답변해 드려요."
+  },
+  "faqPage.support.more": {
+    "message": "지원 서버 참여하기"
+  },
+  "faqPage.premium": {
+    "message": "무료와 Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect는 무료인가요?"
+  },
+  "faqPage.free.a": {
+    "message": "네. 레이드 방어, 스팸 방지, 캡차, ScamLens, 관리 기능은 무료예요. Premium은 일부 한도를 늘리고 커스터마이징을 더해요."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: RaidProtect 자주 묻는 질문"
+  },
+  "faqPage.description": {
+    "message": "설치, 권한, 레이드, 캡차, 명령어, Premium까지. Discord 보호 봇 RaidProtect에 관해 가장 자주 묻는 질문과 답변이에요."
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect에 관해 가장 자주 받는 질문에 답해 드려요."
+  },
+  "commands.search": {
+    "message": "명령어 검색"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect의 명령어 {count}개를 모두 모았어요. 명령어를 클릭하면 옵션과 필요한 권한을 볼 수 있어요."
+  },
+  "commands.filters": {
+    "message": "모듈별 필터"
+  },
+  "commands.all": {
+    "message": "전체"
+  },
+  "commands.none": {
+    "message": "일치하는 명령어가 없어요."
+  },
+  "commands.reset": {
+    "message": "모든 명령어 보기"
+  },
+  "features.raids": {
+    "message": "레이드 대응"
+  },
+  "features.raids.text": {
+    "message": "몰려드는 계정을 막고 누가 들어올 수 있는지 정하세요."
+  },
+  "features.spam": {
+    "message": "스팸과 사기 대응"
+  },
+  "features.spam.text": {
+    "message": "원치 않는 메시지는 삭제되고 보낸 사람은 제재를 받아요."
+  },
+  "features.moderation": {
+    "message": "관리"
+  },
+  "features.moderation.text": {
+    "message": "멤버를 제재하고, 기록을 확인하고, 멤버의 신고를 처리하세요."
+  },
+  "features.security": {
+    "message": "서버 보안"
+  },
+  "features.security.text": {
+    "message": "취약점을 찾고, 운영진 역할을 보호하고, 문제가 생기면 되돌리세요."
+  },
+  "features.community": {
+    "message": "환영과 커뮤니티"
+  },
+  "features.community.text": {
+    "message": "새 멤버를 맞이하고 서버를 일상적으로 운영하세요."
+  },
+  "features.intro": {
+    "message": "RaidProtect가 Discord 서버를 위해 하는 모든 일을 필요에 따라 정리했어요. 기능마다 설정과 자주 묻는 질문을 담은 페이지가 있어요."
+  },
+  "features.more": {
+    "message": "더 알아보기"
+  },
+  "features.more.commands": {
+    "message": "이름이나 모듈로 명령어를 찾고 옵션과 필요한 권한을 확인하세요."
+  },
+  "features.more.compare": {
+    "message": "무료 버전에 이미 포함된 기능과 Premium이 늘려 주는 한도를 확인하세요."
+  },
+  "nav.docs": {
+    "message": "전체 문서 보기"
+  },
+  "commands.type.user": {
+    "message": "사용자"
+  },
+  "commands.type.channel": {
+    "message": "채널"
+  },
+  "commands.type.role": {
+    "message": "역할"
+  },
+  "commands.type.duration": {
+    "message": "기간"
+  },
+  "commands.type.number": {
+    "message": "숫자"
+  },
+  "commands.type.boolean": {
+    "message": "예/아니요"
+  },
+  "commands.type.choice": {
+    "message": "선택 목록"
+  },
+  "commands.type.text": {
+    "message": "텍스트"
+  },
+  "commands.required": {
+    "message": "필수"
+  },
+  "commands.optional": {
+    "message": "선택"
+  },
+  "commands.noOption": {
+    "message": "이 명령어에는 옵션이 없어요. 그대로 입력하세요."
+  },
+  "commands.doc": {
+    "message": "{name} 문서 읽기"
+  },
+  "commands.options": {
+    "message": "옵션"
+  },
+  "commands.permission": {
+    "message": "필요한 권한"
+  },
+  "premium.action.basic": {
+    "message": "추가"
+  },
+  "premium.action.founder": {
+    "message": "구독"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic의 모든 기능에 더해:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "모든 모듈에서 더 높은 한도"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder의 모든 기능에 더해:"
+  },
+  "premium.compare.essentials": {
+    "message": "레이드 방어, 스팸 방지, 캡차, 관리"
+  },
+  "premium.compare.against": {
+    "message": "Basic과 비교"
+  },
+  "premium.compare.detail": {
+    "message": "모듈별 상세 비교"
+  },
+  "premium.compare.closeAll": {
+    "message": "모두 접기"
+  },
+  "premium.compare.openAll": {
+    "message": "모두 펼치기"
   }
 }

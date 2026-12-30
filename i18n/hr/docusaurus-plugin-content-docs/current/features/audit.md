@@ -1,5 +1,6 @@
 ---
 title: "Sigurnosna revizija Discord poslužitelja: provjera"
+heading: "Sigurnosna revizija: pronađite slabosti svog poslužitelja"
 sidebar_label: Revizija
 description: "Provjerite sigurnost svog Discord poslužitelja naredbom /audit: ocjena od 100, popis propusta i gumb koji većinu ispravlja."
 keywords: ["siguran server", "provjera sigurnosti", "opasne dozvole", "sigurnosne rupe", "dijagnostika"]
@@ -46,7 +47,7 @@ Izvještaj je podijeljen u tri kategorije, svaka sa svojom ocjenom: **Konfigurac
 |---|---|---|
 | **Konfiguracija poslužitelja** | Razina provjere, filtar eksplicitnog sadržaja, dvofaktorska autentifikacija (2FA) za moderaciju, zadane obavijesti, upozorenja o raidu | DM Lock (javni poslužitelj), broj botova |
 | **Uloge** | Dopuštenja uloge `@everyone`, uloge koje se mogu samostalno dodijeliti, uloge dodijeljene pozivnicama, administratorske uloge | Administratorski botovi |
-| **Kanali** | Dopuštenja kanala za `@everyone`, suvišna dopuštenja kanala | Dopuštenja za govor uloga tima, stari webhookovi |
+| **Kanali** | Dopuštenja kanala za `@everyone`, suvišna dopuštenja kanala | Dopuštenja za govor uloga tima, stari [webhookovi](/learn/discord-webhook) |
 
 Nekoliko pojašnjenja o tim provjerama:
 
@@ -107,7 +108,7 @@ Pokrenite RaidProtectovu naredbu `/audit`. Ona provjerava konfiguraciju posluži
 
 ### Kako zaštititi Discord poslužitelj?
 
-Počnite s onim što revizija provjerava: razina provjere „**Srednja**“ ili viša, filtar eksplicitnog sadržaja uključen za sve članove, dvofaktorska autentifikacija obavezna za moderaciju i nijedno osjetljivo dopuštenje za `@everyone`. Zatim zaštitite svoje administratorske uloge s pomoću [Authentication Managera](./authentication-manager.mdx).
+Počnite s [osnovnim postavkama](/learn/secure-discord-server) koje revizija djelomično provjerava: razina provjere „**Srednja**“ ili viša, filtar eksplicitnog sadržaja uključen za sve članove, dvofaktorska autentifikacija obavezna za moderaciju i nijedno osjetljivo dopuštenje za `@everyone`. Zatim zaštitite svoje administratorske uloge s pomoću [Authentication Managera](./authentication-manager.mdx).
 
 ### Koja dopuštenja treba oduzeti ulozi `@everyone` na Discordu?
 

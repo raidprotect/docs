@@ -1,5 +1,6 @@
 ---
 title: "DISCON: o nível de alerta do seu servidor Discord"
+heading: "DISCON: o nível de alerta do seu servidor"
 sidebar_label: DISCON
 description: "Defina o nível de perigo do seu servidor Discord em um clique: o DISCON tem 5 níveis que reforçam as proteções durante um raid e depois as retiram."
 keywords: ["nível de alerta", "emergência", "servidor sob ataque", "modo pânico", "perigo", "DEFCON"]

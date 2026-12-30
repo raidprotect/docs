@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot za Discord: kanal-zamka protiv spamera"
+heading: "HoneyPot: kanal-zamka za spamere"
 sidebar_label: HoneyPot
 description: "Izradite kanal-zamku na svom Discord poslužitelju: hakirani računi i spam botovi koji u njega pišu bivaju sankcionirani, a njihove poruke izbrisane."
 keywords: ["kanal zamka", "zamka za botove", "mamac", "teglica meda"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Čemu služi:** hvata hakirane račune i botove koji spamaju poveznicama ili tekstom.
+- <BotIcon name="HoneyPotWhite" />**Čemu služi:** hvata [hakirane račune](/learn/hacked-account) i botove koji spamaju poveznicama ili tekstom.
 - <BotIcon name="Sanctions" />**Prema zadanim postavkama:** nakon uključivanja odmah primjenjuje softban.
 - <BotIcon name="Settings" />**Gdje se postavlja:** <SettingsPath to={['Zaštita', 'HoneyPot']} />
 

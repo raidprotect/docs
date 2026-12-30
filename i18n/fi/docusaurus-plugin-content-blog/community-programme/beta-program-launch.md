@@ -1,5 +1,6 @@
 ---
 title: 'Beta-ohjelma avautuu'
+description: "Kokeile RaidProtectin uutuuksia ensimmäisenä ja auta meitä parantamaan niitä: beta-ohjelma on avoinna, tässä miten liityt mukaan."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

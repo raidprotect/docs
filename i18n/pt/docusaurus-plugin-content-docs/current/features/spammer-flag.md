@@ -1,5 +1,6 @@
 ---
 title: "Contas spammer do Discord: bloqueie-as na entrada"
+heading: "Bloquear as contas sinalizadas pelo Discord"
 sidebar_label: Contas sinalizadas pelo Discord
 description: "Coloque em quarentena, expulse ou bana as contas que o Discord sinaliza como spammers, assim que entrarem no seu servidor Discord."
 keywords: ["conta suspeita", "spammer", "selo de spammer", "conta sinalizada", "conta de spam"]

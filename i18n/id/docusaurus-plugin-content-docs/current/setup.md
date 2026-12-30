@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Cara memasang RaidProtect di server Discord","description":"Memasang dan mengatur bot perlindungan RaidProtect dengan perintah /setup dan /settings.","step":[{"@type":"HowToStep","position":1,"name":"Jalankan /setup","text":"Ketik /setup di kanal tempat bot aktif untuk membuka wizard instalasi."},{"@type":"HowToStep","position":2,"name":"Pilih perlindungan","text":"Telusuri bagian Umum, Anggota baru, Perlindungan, dan Moderasi. Perlindungan yang disarankan untuk servermu sudah dicentang: sesuaikan sesuai kebutuhan."},{"@type":"HowToStep","position":3,"name":"Konfirmasi ringkasan","text":"Bot menampilkan ringkasan apa yang akan dibuat, diubah, dan diatur. Klik “Pasang” untuk menerapkannya."},{"@type":"HowToStep","position":4,"name":"Sesuaikan dengan /settings","text":"Gunakan /settings kapan saja: dasbor mengelompokkan pengaturan dalam lima tab, Umum, Kedatangan, Perlindungan, Moderasi, dan Utilitas."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Baru saja menambahkan RaidProtect ke server Discord kamu? Dua perintah sudah cukup untuk mengaturnya: [`/setup`](#install) memasang perlindungan yang disarankan sekaligus, dan [`/settings`](#settings) memungkinkan kamu mengatur semuanya kapan pun. Bot belum ada di servermu? [Undang bot](https://raidprotect.bot/invite) dulu.
+Baru saja menambahkan RaidProtect ke server Discord kamu? Dua perintah sudah cukup untuk mengaturnya: [`/setup`](#install) memasang perlindungan yang disarankan sekaligus, dan [`/settings`](#settings) memungkinkan kamu mengatur semuanya kapan pun.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Mulai dari mana {#etapes}
 
@@ -68,7 +70,7 @@ Wizard sudah mencentang perlindungan yang disarankan untuk servermu, sesuai ukur
 Selain perlindungan yang dipilih, instalasi ini:
 
 - **membuat kanal `#raidprotect-logs`** jika belum ada, yang terlihat oleh administrator dan orang yang menambahkan bot;
-- **mencabut izin berbahaya dari `@everyone`**: Administrator, Ban, Kick, Kelola Server, kanal, peran, pesan, webhook, dan thread, Mention `@everyone`, Timeout.
+- **mencabut [izin berbahaya](/learn/discord-permissions) dari `@everyone`**: Administrator, Ban, Kick, Kelola Server, kanal, peran, pesan, webhook, dan thread, Mention `@everyone`, Timeout.
 
 Di akhir, pratinjau [audit keamanan](./features/audit.md) menunjukkan apa lagi yang bisa ditingkatkan. Pintasan memungkinkan kamu menguji captcha, menyesuaikan pesan sambutan, atau membuka semua pengaturan.
 
@@ -166,7 +168,7 @@ Wizard `/setup` sudah mencakup yang utama. Untuk melangkah lebih jauh, atau meny
 | [Raid](/learn/discord-raid): gelombang akun yang masuk sekaligus | [Auto RaidMode](./features/raid-mode.md) memblokir atau menyaring kedatangan selama serangan. [DISCON](./features/discon.md) memungkinkan kamu memperketat seluruh server dengan satu klik. |
 | [Spam](/learn/spam-discord), iklan, tautan penipuan | [Anti-spam](./features/anti-spam.mdx) memberi sanksi otomatis. [HoneyPot](./features/honeypot.md) menjebak akun spam. |
 | [Bot](/learn/self-bot) yang bergabung secara massal | [Captcha](./features/captcha.md) membuat setiap pendatang membuktikan bahwa ia manusia. [Usia minimum akun](./features/onboarding.md#minage) menyingkirkan akun yang baru dibuat kemarin. |
-| Penipuan berbentuk gambar (giveaway palsu, phishing) | [Filter gambar](./features/scam-images.md) mendeteksi dan menghapusnya. |
+| Penipuan berbentuk gambar ([giveaway palsu, phishing](/learn/discord-scams)) | [Filter gambar](./features/scam-images.md) mendeteksi dan menghapusnya. |
 | Risiko [nuke](/learn/discord-nuke) atau akun staf yang diretas | Terapkan [hak akses minimum](/learn/least-privilege) dan gunakan [Authentication Manager](./features/authentication-manager.mdx). |
 | Komunitas yang bisa membantu kamu memoderasi | Aktifkan [laporan](./features/reports.md). |
 

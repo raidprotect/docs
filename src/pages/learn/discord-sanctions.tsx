@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {SanctionsScene} from '@site/src/components/learn/visuals/defence';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -20,7 +22,7 @@ export default function DiscordSanctionsPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-sanctions.metaDescription',
       message:
-        "Ban, softban, kick, timeout, mute, jail, avertissement : ce que fait vraiment chaque sanction Discord, laquelle choisir selon la situation, et les erreurs les plus fréquentes.",
+        "Ban, softban, kick, timeout, mute, jail, avertissement : ce que fait vraiment chaque sanction Discord, laquelle choisir, et les erreurs les plus fréquentes.",
       description: 'Learn term meta description: discord sanctions',
     }),
     term: translate({
@@ -337,6 +339,9 @@ export default function DiscordSanctionsPage(): ReactNode {
                 </Translate>
               </li>
             </ul>
+            <Figure caption={translate({id: 'learn.discord-sanctions.fig', message: "Choisissez une sanction pour voir ce que le membre peut encore faire."})}>
+              <SanctionsScene />
+            </Figure>
           </>
         ),
       },

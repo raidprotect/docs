@@ -28,7 +28,7 @@ Vermeiden Sie ein Präfix, das schon ein anderer Bot auf Ihrem Server verwendet:
 
 ## <BotIcon name="SupportsCommand" />Befehle mit Präfix {#activated}
 
-Die Tabelle verwendet das Präfix `?`: Ersetzen Sie es durch Ihr eigenes. Die [Schreibregeln](../commands.mdx#prefix) (Reihenfolge der Optionen, Dauer, Grund) stehen in der Befehlsliste.
+Die Tabelle verwendet das Präfix `?`: Ersetzen Sie es durch Ihr eigenes. Die [Schreibregeln](/commands#prefix) (Reihenfolge der Optionen, Dauer, Grund) stehen in der Befehlsliste.
 
 | Befehl | Weitere Namen |
 |---|---|

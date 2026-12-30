@@ -1,5 +1,6 @@
 ---
 title: "Discord 反诈骗：拦截诈骗图片"
+heading: "用 ScamLens 拦截诈骗图片"
 sidebar_label: 诈骗图片
 description: "RaidProtect 的反诈骗功能 ScamLens 会删除服务器里的诈骗图片，并处罚被盗账号。默认启用。"
 keywords: ["诈骗", "scam", "假图片", "假抽奖", "MrBeast", "加密货币", "赌场", "钓鱼链接", "图片"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**作用**：在成员上当之前，清除诈骗图片（加密货币、虚假抽奖、虚假赌场促销）。
+- <BotIcon name="ScamLens" />**作用**：在成员上当之前，清除[诈骗](/learn/discord-scams)图片（加密货币、虚假抽奖、虚假赌场促销）。
 - <BotIcon name="Time" />**默认**：RaidProtect 加入服务器后即启用，无需任何设置。
 - <BotIcon name="Settings" />**设置位置**：<SettingsPath to={['防护', 'Automod', '图片']} />
 

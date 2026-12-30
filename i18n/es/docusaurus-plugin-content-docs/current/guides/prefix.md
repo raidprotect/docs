@@ -28,7 +28,7 @@ Evita un prefijo que ya use otro bot de tu servidor: sus comandos entrarían en 
 
 ## <BotIcon name="SupportsCommand" />Comandos disponibles con un prefijo {#activated}
 
-La tabla usa el prefijo `?`: sustitúyelo por el tuyo. Las [reglas de escritura](../commands.mdx#prefix) (orden de las opciones, duración, motivo) están en la lista de comandos.
+La tabla usa el prefijo `?`: sustitúyelo por el tuyo. Las [reglas de escritura](/commands#prefix) (orden de las opciones, duración, motivo) están en la lista de comandos.
 
 | Comando | Otros nombres |
 |---|---|

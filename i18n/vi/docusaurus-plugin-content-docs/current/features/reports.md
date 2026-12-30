@@ -1,5 +1,6 @@
 ---
 title: "Báo cáo Discord: để thành viên báo động cho bạn"
+heading: "Báo cáo: để thành viên báo cho bạn"
 sidebar_label: Báo cáo
 description: "Cho thành viên báo cáo một tin nhắn hoặc hồ sơ trên máy chủ Discord. Người kiểm duyệt nhận cảnh báo và xử lý từ một kênh duy nhất."
 keywords: ["khiếu nại", "tố cáo thành viên", "báo cáo tin nhắn", "gọi mod"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord kvietimai: stebėjimas, riba ir valymas"
+heading: "Kvietimai: sekite, kurkite ir tvarkykite"
 sidebar_label: Kvietimai
 description: "Sužinokite, kas kviečia į Discord serverį, kurkite pritaikytus kvietimus ir neviršykite 1 000 ribos su komanda /invites."
 keywords: ["kas pakvietė", "kvietimo nuorodos", "kvietimo kūrėjas", "kvietimų skaičiuoklė"]
@@ -63,7 +64,7 @@ Pasirinktame kanale Jums reikia leidimo **Kurti kvietimą**, jo reikia ir RaidPr
 Sukūrus kvietimą, RaidProtect apibendrina jo nustatymus: kanalą, galiojimo pabaigą, panaudojimus, roles ir naudotojų sąrašą.
 
 :::warning Atmestos rolės
-Kvietimas niekada nesuteikia rolės, turinčios jautrų leidimą (administravimo, valdymo, moderavimo…), net jei jį kuria savininkas: [saugumo auditas](./audit.md) tokį kvietimą iškart pažymėtų. Redaktorius rolę atmeta ir įvardija leidimus, dėl kurių tai nutiko.
+Kvietimas niekada nesuteikia rolės, turinčios [jautrų leidimą](/learn/discord-permissions) (administravimo, valdymo, moderavimo…), net jei jį kuria savininkas: [saugumo auditas](./audit.md) tokį kvietimą iškart pažymėtų. Redaktorius rolę atmeta ir įvardija leidimus, dėl kurių tai nutiko.
 :::
 
 ## <BotIcon name="Filter" />Automatinė riba <span className="badge-premium">Premium</span> {#auto-limit}

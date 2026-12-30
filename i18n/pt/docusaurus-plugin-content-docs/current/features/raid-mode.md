@@ -1,5 +1,6 @@
 ---
 title: "Anti-raid Discord: proteja o seu servidor contra raids"
+heading: "Anti-raid: bloquear chegadas em massa"
 sidebar_label: Anti-raid
 description: "O anti-raid do RaidProtect detecta ondas de contas no seu servidor Discord e as bloqueia automaticamente. Configurações, comandos e dúvidas frequentes."
 keywords: ["ataque", "raid", "entradas em massa", "raid de bots", "servidor atacado", "proteção contra raids", "anti raid"]

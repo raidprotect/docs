@@ -1,5 +1,6 @@
 ---
 title: "Discord-antiscam: oplichtingsafbeeldingen blokkeren"
+heading: "Oplichtingsafbeeldingen blokkeren met ScamLens"
 sidebar_label: Oplichtingsafbeeldingen
 description: "ScamLens, de antiscam van RaidProtect, verwijdert oplichtingsafbeeldingen van je Discord-server en sanctioneert gehackte accounts. Standaard actief."
 keywords: ["oplichting", "scam", "nepafbeelding", "nep giveaway", "MrBeast", "crypto", "casino", "phishing", "screenshot"]
@@ -14,7 +15,7 @@ Een lid van je Discord-server post ineens een nep-giveaway of een casinopromotie
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Waarvoor:** oplichtingsafbeeldingen (crypto, nep-giveaways, valse casinopromoties) verwijderen voordat een lid erin trapt.
+- <BotIcon name="ScamLens" />**Waarvoor:** [oplichtingsafbeeldingen](/learn/discord-scams) (crypto, nep-giveaways, valse casinopromoties) verwijderen voordat een lid erin trapt.
 - <BotIcon name="Time" />**Standaard:** actief zodra RaidProtect op je server komt, zonder iets in te stellen.
 - <BotIcon name="Settings" />**Waar instellen:** <SettingsPath to={['Bescherming', 'Automod', 'Afbeeldingen']} />
 

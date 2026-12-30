@@ -1,5 +1,6 @@
 ---
 title: 'เปิดตัวโปรแกรมเบต้า'
+description: "ลองฟีเจอร์ใหม่ของ RaidProtect ก่อนใครและช่วยเราปรับปรุง โปรแกรมเบต้าเปิดแล้ว นี่คือวิธีเข้าร่วม"
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

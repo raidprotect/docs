@@ -1,5 +1,6 @@
 ---
 title: "Discord Slowmode automatisch: Kanal verlangsamen"
+heading: "Präventiver Slowmode: einen überhitzten Kanal bremsen"
 sidebar_label: Präventiver Slowmode
 description: "Der präventive Slowmode stellt den Langsam-Modus Ihrer Discord-Kanäle von selbst ein: Er steigt bei Nachrichtenflut und sinkt, wenn Ruhe einkehrt."
 keywords: ["Slowmode", "Langsammodus", "verlangsamen", "zu viele Nachrichten", "Chat zu schnell"]

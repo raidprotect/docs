@@ -1,5 +1,6 @@
 ---
 title: "Captcha Discord: επαληθεύστε τα νέα μέλη"
+heading: "Captcha: επαλήθευση των νέων μελών"
 sidebar_label: Captcha (Επαλήθευση)
 description: "Προσθέστε captcha στην είσοδο του διακομιστή σας στο Discord: κάθε νέο μέλος αποδεικνύει ότι είναι άνθρωπος και τα raids και τα selfbots μένουν έξω."
 keywords: ["επαλήθευση", "άνθρωπος ή ρομπότ", "bots στην είσοδο", "επιβεβαίωση μελών", "selfbots"]

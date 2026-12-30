@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "Toutes les logs de votre serveur",
       items: [
         "Les nouvelles [logs du serveur](/docs/features/logs) arrivent sur tous les serveurs : cinq familles, chacune dans son salon.",
         "Chaque log dit [qui a agi](/docs/features/logs#families) et montre l'avant et l'après d'une modification.",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "L'[analyse des liens](/docs/features/automod#links-scan) suit chaque lien jusqu'à sa destination et le compare à des listes de sites malveillants.",
         "Liens dangereux, suspects, pour adultes ou choquants : [supprimez, alertez votre équipe ou sanctionnez](/docs/features/automod#links-action).",
         "Un doute ? Collez un lien dans [Tester un lien](/docs/features/automod#links-test) pour savoir ce que RaidProtect en ferait.",
+        "Les [images d'arnaque](/docs/features/scam-images) sont aussi vérifiées en WebP, même animées.",
         "Un panneau [`/display`](/docs/features/display#plain) peut s'afficher sans conteneur, pour se fondre dans votre salon.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Les sanctions qui montent d'un cran",
+      title: "L'escalade des sanctions",
       items: [
         "L'[escalade des sanctions](/docs/features/sanctions#escalation) applique la suivante à votre place. Exemple : 3 avertissements, timeout d'une heure, puis 5 avertissements, timeout d'un jour.",
         "Réglez [chaque palier](/docs/features/sanctions#escalation-steps) : la sanction à compter, le nombre à atteindre et ce qui se passe ensuite. 3 paliers, ou 10 avec le Premium.",

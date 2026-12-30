@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalar o RaidProtect em um servidor Discord","description":"Instalar e configurar o bot de proteção RaidProtect com os comandos /setup e /settings.","step":[{"@type":"HowToStep","position":1,"name":"Executar /setup","text":"Digite /setup em um canal onde o bot esteja ativo para abrir o assistente de instalação."},{"@type":"HowToStep","position":2,"name":"Escolher as proteções","text":"Percorra as seções Geral, Chegadas, Proteção e Moderação. As proteções recomendadas para o seu servidor já estão marcadas: ajuste-as."},{"@type":"HowToStep","position":3,"name":"Validar o resumo","text":"O bot exibe um resumo do que vai criar, modificar e configurar. Clique em “Instalar” para aplicá-lo."},{"@type":"HowToStep","position":4,"name":"Ajustar com /settings","text":"Use /settings a qualquer momento: o painel reúne as configurações em cinco abas, Geral, Chegadas, Proteção, Moderação e Utilitários."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Acabou de adicionar o RaidProtect ao seu servidor Discord? Dois comandos bastam para configurá-lo: o [`/setup`](#install) instala de uma vez as proteções recomendadas, e o [`/settings`](#settings) permite ajustar tudo depois, quando quiser. O bot ainda não está no seu servidor? [Convide-o](https://raidprotect.bot/invite) primeiro.
+Acabou de adicionar o RaidProtect ao seu servidor Discord? Dois comandos bastam para configurá-lo: o [`/setup`](#install) instala de uma vez as proteções recomendadas, e o [`/settings`](#settings) permite ajustar tudo depois, quando quiser.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Por onde começar {#etapes}
 
@@ -68,7 +70,7 @@ O [DISCON](./features/discon.md) também é explicado no assistente: ele está s
 Além das proteções escolhidas, a instalação:
 
 - **cria o canal `#raidprotect-logs`** se ele não existir, visível para os administradores e para quem adicionou o bot;
-- **retira do `@everyone` as permissões perigosas**: Administrador, Banir, Expulsar, Gerenciar servidor, canais, cargos, mensagens, webhooks e tópicos, Mencionar `@everyone`, Castigar membros.
+- **retira do `@everyone` as [permissões perigosas](/learn/discord-permissions)**: Administrador, Banir, Expulsar, Gerenciar servidor, canais, cargos, mensagens, webhooks e tópicos, Mencionar `@everyone`, Castigar membros.
 
 No fim, uma prévia da [auditoria de segurança](./features/audit.md) mostra o que ainda pode ser melhorado. Atalhos permitem testar o captcha, personalizar a mensagem de boas-vindas ou abrir todas as configurações.
 
@@ -166,7 +168,7 @@ O assistente `/setup` já cobre o essencial. Para ir além, ou para preparar a s
 | [Raids](/learn/discord-raid): ondas de contas que chegam de uma vez | O [Auto RaidMode](./features/raid-mode.md) bloqueia ou filtra as chegadas durante o ataque. O [DISCON](./features/discon.md) permite reforçar o servidor inteiro em um clique. |
 | [Spam](/learn/spam-discord), publicidade, links de golpe | O [anti-spam](./features/anti-spam.mdx) sanciona automaticamente. O [HoneyPot](./features/honeypot.md) captura as contas de spam. |
 | [Bots](/learn/self-bot) que entram em massa | O [captcha](./features/captcha.md) faz cada novo membro provar que é humano. A [idade mínima da conta](./features/onboarding.md#minage) afasta as contas criadas na véspera. |
-| Golpes em imagem (falsos giveaways, phishing) | O [filtro de imagens](./features/scam-images.md) os detecta e os apaga. |
+| Golpes em imagem ([falsos giveaways, phishing](/learn/discord-scams)) | O [filtro de imagens](./features/scam-images.md) os detecta e os apaga. |
 | Risco de [nuke](/learn/discord-nuke) ou contas da equipe invadidas | Aplique o [privilégio mínimo](/learn/least-privilege) e use o [Authentication Manager](./features/authentication-manager.mdx). |
 | Uma comunidade que pode ajudar a moderar | Ative as [denúncias](./features/reports.md). |
 

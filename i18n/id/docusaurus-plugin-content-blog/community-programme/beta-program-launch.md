@@ -1,5 +1,6 @@
 ---
 title: 'Program Beta Resmi Dibuka'
+description: "Coba fitur baru RaidProtect sebelum semua orang dan bantu kami menyempurnakannya: program beta dibuka, begini cara bergabung."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

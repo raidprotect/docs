@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Szankciók']} />
 </div>
 
-A RaidProtect egy Discord védelmi bot: megvédi a szervered a raidektől, a spamtől és a csalásoktól, és segít a csapatodnak a moderálásban. Ez a dokumentáció elmagyarázza, mire való az egyes funkciók, hogyan működnek, és hogyan állíthatod be őket.
+A RaidProtect egy Discord védelmi bot: megvédi a szervered a [raidektől](/learn/discord-raid), a [spamtől](/learn/spam-discord) és a [csalásoktól](/learn/discord-scams), és segít a csapatodnak a moderálásban. Ez a dokumentáció elmagyarázza, mire való az egyes funkciók, hogyan működnek, és hogyan állíthatod be őket.
 
 Kérdésed vagy észrevételed van a dokumentációval kapcsolatban? [Csatlakozz a Discord szerverünkhöz](https://raidprotect.bot/discord): a támogatói csapatunk válaszol, és itt követheted a bot újdonságait is.
 
 ## <BotIcon name="Invite" />Első lépések a RaidProtecttel {#start}
 
-A RaidProtect használatához mindössze meg kell hívnod a szerveredre az alábbi linkkel.
+A kezdéshez hívd meg a RaidProtectet a szerveredre.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'A RaidProtect meghívása' }} />
-<br />
+<InviteCard title="Add hozzá a RaidProtectet a szerveredhez" />
 
 :::danger
 Vigyázat, a **RaidProtect nevével** **másolatok** is keringenek: a botot kizárólag a hivatalos oldalunkról hívd meg.
@@ -38,7 +38,6 @@ A RaidProtect megfelelő működéséhez:
 Miután hozzáadtad a RaidProtectet a szerveredhez, futtasd a [`/setup`](./setup.md#install) parancsot.
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Vezetett telepítés' }} />
-<br />
 
 :::note
 Ha nem szeretnél sokat olvasni (vagy sietsz), elég átfutnod a [`/setup` parancs](./setup.md#recommended) súgóját, amely összefoglalja az egyes funkciók legfontosabb tudnivalóit.
@@ -52,11 +51,9 @@ A dokumentáció egyes szakaszaiban megismerheted a RaidProtect összes funkció
 A dokumentációban a parancsok paraméterei így néznek ki: `(kötelező)`, ha kötelezőek, és `[opcionális]`, ha nem kötelezőek.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Elérhető nyelvek' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'A funkciók', description: 'Az egyes funkcióink dokumentációja.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Útmutatóink', description: 'Útmutatók, amelyek a lehető legjobban segítenek.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hasznos linkek', description: 'A RaidProtect különféle hasznos linkjei.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Elérhető nyelvek' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'A funkciók', description: 'Az egyes funkcióink dokumentációja.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Útmutatóink', description: 'Útmutatók, amelyek a lehető legjobban segítenek.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hasznos linkek', description: 'A RaidProtect különféle hasznos linkjei.' }} />
+</LinkCards>

@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: ช่องล่อดักสแปมเมอร์และบอทสแปม"
+heading: "HoneyPot: ช่องล่อดักสแปมเมอร์"
 sidebar_label: HoneyPot
 description: "สร้างช่องล่อในเซิร์ฟเวอร์ Discord บัญชีที่ถูกแฮ็กและบอทสแปมที่พิมพ์ในช่องนี้จะถูกลงโทษ และข้อความของบัญชีเหล่านั้นจะถูกลบ"
 keywords: ["ห้องกับดัก", "ดักบอท", "เหยื่อล่อ", "honeypot"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" /> **ใช้ทำอะไร:** จับบัญชีที่ถูกแฮ็กและบอทที่สแปมลิงก์หรือข้อความ
+- <BotIcon name="HoneyPotWhite" /> **ใช้ทำอะไร:** จับ[บัญชีที่ถูกแฮ็ก](/learn/hacked-account)และบอทที่สแปมลิงก์หรือข้อความ
 - <BotIcon name="Sanctions" /> **ค่าเริ่มต้น:** เมื่อเปิดใช้งาน จะใช้ Softban ทันที
 - <BotIcon name="Settings" /> **ตั้งค่าที่ไหน:** <SettingsPath to={['การป้องกัน', 'HoneyPot']} />
 

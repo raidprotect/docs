@@ -1,5 +1,6 @@
 ---
 title: "Discord davet takibi, sınır ve temizlik: /invites"
+heading: "Davetler: takip etme, oluşturma ve temizleme"
 sidebar_label: Davetler
 description: "Sunucunuza kimin davet ettiğini görün, özel davetler oluşturun ve /invites komutuyla 1.000 davet sınırının altında kalın."
 keywords: ["kim davet etti", "davet linki", "davet sahibi", "davet sayacı", "davet takip"]
@@ -63,7 +64,7 @@ Seçilen kanalda **Davet Oluştur** iznine sahip olmanız gerekir, RaidProtect'i
 Davet oluşturulduğunda RaidProtect ayarlarını özetler: kanal, süre sonu, kullanımlar, roller ve kullanıcı listesi.
 
 :::warning Reddedilen roller
-Bir davet, oluşturan sunucu sahibi olsa bile, hassas bir izin (yönetici, yönetim, moderasyon…) taşıyan bir rolü asla vermez: [güvenlik denetimi](./audit.md) böyle bir daveti hemen işaretlerdi. Düzenleyici rolü reddeder ve sorunlu izinleri belirtir.
+Bir davet, oluşturan sunucu sahibi olsa bile, [hassas bir izin](/learn/discord-permissions) (yönetici, yönetim, moderasyon…) taşıyan bir rolü asla vermez: [güvenlik denetimi](./audit.md) böyle bir daveti hemen işaretlerdi. Düzenleyici rolü reddeder ve sorunlu izinleri belirtir.
 :::
 
 ## <BotIcon name="Filter" />Otomatik sınır <span className="badge-premium">Premium</span> {#auto-limit}

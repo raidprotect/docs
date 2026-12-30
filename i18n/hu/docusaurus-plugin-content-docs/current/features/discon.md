@@ -1,5 +1,6 @@
 ---
 title: "DISCON: a Discord-szervered riasztási szintje"
+heading: "DISCON: a szervered riasztási szintje"
 sidebar_label: DISCON
 description: "Állítsd a Discord-szervered veszélyszintjét egy kattintással: a DISCON 5 szintje raid alatt szigorít a védelmeken, majd visszavonja őket."
 keywords: ["riasztási szint", "vészhelyzet", "szervertámadás", "pánik mód", "veszély"]

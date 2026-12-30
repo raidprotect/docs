@@ -1,5 +1,6 @@
 ---
 title: "Backup de servidor Discord: criar e restaurar"
+heading: "Backups: restaurar o seu servidor após um problema"
 sidebar_label: Backups
 description: "Faça backup do seu servidor Discord (canais, cargos, permissões), restaure-o depois de um raid e desfaça as alterações de um membro em poucos cliques."
 keywords: ["backup", "restaurar servidor", "recuperar canal apagado", "canais excluídos", "nuke", "servidor destruído", "mod traidor", "copiar servidor", "desfazer"]
@@ -8,7 +9,7 @@ keywords: ["backup", "restaurar servidor", "recuperar canal apagado", "canais ex
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Um raid, uma conta da equipe invadida ou um erro de manipulação? Com o backup do RaidProtect, você deixa seu servidor Discord como antes, sem refazer tudo à mão.
+Um raid, uma [conta da equipe invadida](/learn/hacked-account) ou um erro de manipulação? Com o backup do RaidProtect, você deixa seu servidor Discord como antes, sem refazer tudo à mão.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Um raid, uma conta da equipe invadida ou um erro de manipulação? Com o backup 
 
 | Sua situação | O que fazer |
 | --- | --- |
-| Um membro estragou tudo, ou um canal foi excluído por engano | [Voltar atrás](#undo): só as alterações escolhidas são desfeitas. |
+| Um membro [estragou tudo](/learn/discord-nuke), ou um canal foi excluído por engano | [Voltar atrás](#undo): só as alterações escolhidas são desfeitas. |
 | O servidor inteiro foi afetado | [Restaurar um backup](#restore): o servidor volta ao estado de um dia preciso. |
 | Você vai fazer uma grande mudança | [Crie um backup](#create) antes de começar. |
 
@@ -117,7 +118,7 @@ Voltar atrás desfaz **no máximo 500 alterações**. Se houver mais, faça uma 
 | Bots, convites, tópicos e regras do AutoMod adicionados | |
 
 :::warning
-Um canal recriado volta **sem as mensagens**. Um webhook recriado muda de endereço: troque o antigo em todos os lugares onde você o usava.
+Um canal recriado volta **sem as mensagens**. Um [webhook](/learn/discord-webhook) recriado muda de endereço: troque o antigo em todos os lugares onde você o usava.
 :::
 
 <details>

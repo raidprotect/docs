@@ -10,7 +10,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 RaidProtect talar alla Discords språk. Du väljer vilket språk dina medlemmar ser i botens offentliga meddelanden, eller låter boten följa serverns språk.
 
 - **Offentliga meddelanden** (loggar, captcha, anmälningar …): de visas på det språk som är valt för servern.
-- **Privata eller tillfälliga meddelanden**: de förblir på språket hos den som använder boten.
+- **Privata eller tillfälliga meddelanden**: de visas på språket hos den som använder boten, som kan [välja det själv](#me).
 
 ## <BotIcon name="Settings" />Byt botens språk {#change}
 
@@ -25,6 +25,14 @@ RaidProtect talar alla Discords språk. Du väljer vilket språk dina medlemmar 
 ### Följ serverns språk {#follow}
 
 Det första alternativet, ”**Följ serverns språk**”, använder det huvudspråk som är angivet i Discords Community-inställningar. Det är standardinställningen.
+
+## <BotIcon name="User" />Välj språket för dina svar {#me}
+
+<Command name="/me" />
+
+Som standard svarar RaidProtect dig på språket i din Discord-app. Kör `/me` och välj ett språk i listan om du vill ändra det. Det gäller dina svar på alla servrar och ändrar ingenting för andra medlemmar.
+
+För att gå tillbaka till standardinställningen väljer du ”**Följ språket i Discord**”.
 
 ## <BotIcon name="Language" />Tillgängliga språk {#supported}
 
@@ -45,4 +53,4 @@ Saknas ett språk? [Föreslå det eller rösta](https://suggestions.raidprotect.
 
 ### Varför svarar boten mig på ett annat språk än serverns?
 
-Privata eller tillfälliga svar visas på språket hos den som använder boten, inte på serverns språk. Bara de offentliga meddelandena följer språket som valts i `/settings`.
+Privata eller tillfälliga svar visas på språket hos den som använder boten, inte på serverns språk. Bara de offentliga meddelandena följer språket som valts i `/settings`. För att välja ditt eget, kör [`/me`](#me).

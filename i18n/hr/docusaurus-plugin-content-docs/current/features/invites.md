@@ -1,5 +1,6 @@
 ---
 title: "Pozivnice na Discordu: praćenje, ograničenje i čišćenje"
+heading: "Pozivnice: pratite ih, izrađujte i sređujte"
 sidebar_label: Pozivnice
 description: "Saznajte tko poziva na vaš Discord poslužitelj, izradite pozivnice po mjeri i ostanite ispod ograničenja od 1.000 naredbom /invites."
 keywords: ["tko je pozvao", "linkovi pozivnica", "autor pozivnice", "brojač pozivnica"]
@@ -63,7 +64,7 @@ Potrebno vam je dopuštenje **Izrada pozivnice** u odabranom kanalu, a potrebno 
 Kad je pozivnica izrađena, RaidProtect sažima njezine postavke: kanal, istek, korištenja, uloge i popis korisnika.
 
 :::warning Odbijene uloge
-Pozivnica nikad ne daje ulogu koja nosi osjetljivo dopuštenje (administrator, upravljanje, moderacija…), čak i ako je izrađuje vlasnik: [sigurnosna revizija](./audit.md) odmah bi označila takvu pozivnicu. Uređivač odbija ulogu i navodi dopuštenja o kojima je riječ.
+Pozivnica nikad ne daje ulogu koja nosi [osjetljivo dopuštenje](/learn/discord-permissions) (administrator, upravljanje, moderacija…), čak i ako je izrađuje vlasnik: [sigurnosna revizija](./audit.md) odmah bi označila takvu pozivnicu. Uređivač odbija ulogu i navodi dopuštenja o kojima je riječ.
 :::
 
 ## <BotIcon name="Filter" />Automatsko ograničenje <span className="badge-premium">Premium</span> {#auto-limit}

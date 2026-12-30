@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: blokuj linki, słowa i obrazy"
+heading: "AutoMod: filtruj linki, słowa i obrazy"
 sidebar_label: Automod
 description: "Blokuj linki, zakazane słowa, zaproszenia i obrazy z oszustwami na swoim serwerze Discord dzięki AutoModowi ustawianemu z poziomu RaidProtect."
 keywords: ["wyzwiska", "przekleństwa", "zakazane słowa", "filtr", "blokada słów", "blokada linków", "reklamy", "zaproszenia Discord", "antylink"]
@@ -7,7 +8,7 @@ keywords: ["wyzwiska", "przekleństwa", "zakazane słowa", "filtr", "blokada sł
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Link z oszustwem, wyzwisko albo zaproszenie na inny serwer może pojawić się o każdej porze, także wtedy, gdy nie ma żadnego moderatora. **Automod** RaidProtect sam usuwa takie treści własnymi filtrami i filtrami **AutoModa Discorda**, zebranymi na jednym ekranie. Każdy filtr ma własną karę dla autora wiadomości.
+Link z [oszustwem](/learn/discord-scams), wyzwisko albo zaproszenie na inny serwer może pojawić się o każdej porze, także wtedy, gdy nie ma żadnego moderatora. **Automod** RaidProtect sam usuwa takie treści własnymi filtrami i filtrami **AutoModa Discorda**, zebranymi na jednym ekranie. Każdy filtr ma własną karę dla autora wiadomości.
 
 <InBrief>
 

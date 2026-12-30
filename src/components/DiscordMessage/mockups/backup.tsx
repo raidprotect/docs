@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "./v2/kit";
+import { usePace } from "./pace";
 import concept from "./concept.module.css";
 import styles from "./backup.module.css";
 
@@ -18,15 +19,16 @@ const Hash = () => (
 
 export default function BackupMockup() {
   const [step, setStep] = useState(0);
+  const pace = usePace();
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setStep(6);
       return undefined;
     }
-    const timer = setTimeout(() => setStep(step >= 6 ? 0 : step + 1), STEP_DURATIONS[step]);
+    const timer = setTimeout(() => setStep(step >= 6 ? 0 : step + 1), STEP_DURATIONS[step] / pace);
     return () => clearTimeout(timer);
-  }, [step]);
+  }, [step, pace]);
 
   const rules = t("backup.sample.rules", "règles");
   const wiped = [t("backup.sample.general", "général"), t("backup.sample.news", "annonces"), t("backup.sample.event", "tournoi")];

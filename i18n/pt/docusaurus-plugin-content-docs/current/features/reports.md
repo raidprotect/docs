@@ -1,5 +1,6 @@
 ---
 title: "Denúncia no Discord: deixe seus membros alertarem"
+heading: "Denúncias: deixe seus membros alertarem você"
 sidebar_label: Denúncias
 description: "Deixe seus membros denunciarem uma mensagem ou um perfil no seu servidor Discord. Seus moderadores recebem um alerta e tratam tudo a partir de um único canal."
 keywords: ["reclamação", "denunciar membro", "denunciar mensagem", "chamar os mods", "report", "avisar moderadores"]

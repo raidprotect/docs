@@ -1,5 +1,6 @@
 ---
 title: "Discord sunucu yedeği: oluşturma ve geri yükleme"
+heading: "Yedekler: sorun sonrası sunucunuzu geri yükleme"
 sidebar_label: Yedekler
 description: "RaidProtect ile Discord sunucunuzu yedekleyin, bir raidden sonra geri yükleyin ve bir üyenin değişikliklerini birkaç tıkla geri alın."
 keywords: ["yedek", "backup", "geri yükleme", "silinen kanalı geri getirme", "kanallar silindi", "nuke", "sunucu patlatma", "hain yetkili", "sunucu kopyalama"]
@@ -8,7 +9,7 @@ keywords: ["yedek", "backup", "geri yükleme", "silinen kanalı geri getirme", "
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Bir raid, ele geçirilmiş bir ekip hesabı ya da yanlış bir hamle mi? RaidProtect yedeğiyle Discord sunucunuzu her şeyi elle yeniden kurmadan eski haline getirirsiniz.
+Bir raid, [ele geçirilmiş bir ekip hesabı](/learn/hacked-account) ya da yanlış bir hamle mi? RaidProtect yedeğiyle Discord sunucunuzu her şeyi elle yeniden kurmadan eski haline getirirsiniz.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Bir raid, ele geçirilmiş bir ekip hesabı ya da yanlış bir hamle mi? RaidPro
 
 | Durumunuz | Yapmanız gereken |
 | --- | --- |
-| Bir üye her şeyi bozdu ya da bir kanal yanlışlıkla silindi | [Geri alma](#undo): yalnızca seçtiğiniz değişiklikler geri alınır. |
+| Bir üye [her şeyi bozdu](/learn/discord-nuke) ya da bir kanal yanlışlıkla silindi | [Geri alma](#undo): yalnızca seçtiğiniz değişiklikler geri alınır. |
 | Sunucunun tamamı etkilendi | [Yedeği geri yükleme](#restore): sunucu belirli bir günün durumuna döner. |
 | Büyük bir değişiklik hazırlıyorsunuz | Başlamadan önce [bir yedek oluşturun](#create). |
 
@@ -117,7 +118,7 @@ Bir geri dönüş **en fazla 500 değişikliği** geri alır. Fazlası için iki
 | Eklenen botlar, davetler, alt başlıklar ve AutoMod kuralları | |
 
 :::warning
-Yeniden oluşturulan bir kanal **mesajları olmadan** döner. Yeniden oluşturulan bir webhook'un adresi değişir: eskisini kullandığınız her yerde yenisiyle değiştirin.
+Yeniden oluşturulan bir kanal **mesajları olmadan** döner. Yeniden oluşturulan bir [webhook'un](/learn/discord-webhook) adresi değişir: eskisini kullandığınız her yerde yenisiyle değiştirin.
 :::
 
 <details>

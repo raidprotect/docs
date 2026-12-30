@@ -12,7 +12,9 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
   <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Installere RaidProtect på en Discord-server","description":"Installer og sett opp beskyttelsesboten RaidProtect med kommandoene /setup og /settings.","step":[{"@type":"HowToStep","position":1,"name":"Kjør /setup","text":"Skriv /setup i en kanal der boten er aktiv for å åpne installasjonsveiviseren."},{"@type":"HowToStep","position":2,"name":"Velg beskyttelsene","text":"Gå gjennom seksjonene Generelt, Ankomster, Beskyttelse og Moderasjon. De anbefalte beskyttelsene for serveren din er allerede avkrysset: juster dem."},{"@type":"HowToStep","position":3,"name":"Bekreft oppsummeringen","text":"Boten viser en oppsummering av det den skal opprette, endre og stille inn. Klikk på «Installer» for å bruke den."},{"@type":"HowToStep","position":4,"name":"Juster med /settings","text":"Bruk /settings når som helst: dashbordet samler innstillingene i fem faner, Generelt, Ankomster, Beskyttelse, Moderering og Verktøy."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-Har du nettopp lagt RaidProtect til på Discord-serveren din? To kommandoer er nok til å sette den opp: [`/setup`](#install) installerer de anbefalte beskyttelsene på én gang, og med [`/settings`](#settings) kan du justere alt etterpå, når du vil. Er ikke boten på serveren din ennå? [Inviter den](https://raidprotect.bot/invite) først.
+Har du nettopp lagt RaidProtect til på Discord-serveren din? To kommandoer er nok til å sette den opp: [`/setup`](#install) installerer de anbefalte beskyttelsene på én gang, og med [`/settings`](#settings) kan du justere alt etterpå, når du vil.
+
+<InviteCard />
 
 ## <BotIcon name="Info" />Hvor du bør starte {#etapes}
 
@@ -68,7 +70,7 @@ Veiviseren krysser allerede av for beskyttelsene som anbefales for serveren din,
 I tillegg til beskyttelsene du har valgt, gjør installasjonen følgende:
 
 - **oppretter kanalen `#raidprotect-logs`** hvis den ikke finnes, synlig for administratorene og for personen som la til boten;
-- **fjerner farlige tillatelser fra `@everyone`**: Administrator, Utesteng, Kast ut, Administrer server, kanaler, roller, meldinger, webhooker og tråder, Nevn `@everyone`, Gi timeout.
+- **fjerner [farlige tillatelser](/learn/discord-permissions) fra `@everyone`**: Administrator, Utesteng, Kast ut, Administrer server, kanaler, roller, meldinger, webhooker og tråder, Nevn `@everyone`, Gi timeout.
 
 Til slutt viser en forhåndsvisning av [sikkerhetsrevisjonen](./features/audit.md) hva som fortsatt kan forbedres. Snarveier lar deg teste captchaen, tilpasse velkomstmeldingen eller åpne alle innstillingene.
 
@@ -166,7 +168,7 @@ Veiviseren `/setup` dekker allerede det viktigste. For å gå lenger, eller for 
 | [Raid](/learn/discord-raid): bølger av kontoer som kommer inn på én gang | [Auto RaidMode](./features/raid-mode.md) blokkerer eller filtrerer ankomstene mens angrepet varer. Med [DISCON](./features/discon.md) kan du stramme inn hele serveren med ett klikk. |
 | [Spam](/learn/spam-discord), reklame, svindellenker | [Anti-spam](./features/anti-spam.mdx) sanksjonerer automatisk. [HoneyPot](./features/honeypot.md) lurer spamkontoene i en felle. |
 | [Boter](/learn/self-bot) som blir med i massevis | [Captcha](./features/captcha.md) får hver som kommer til å bevise at de er et menneske. [Minimumsalder på kontoen](./features/onboarding.md#minage) holder ute kontoer som ble opprettet i går. |
-| Svindel i bilder (falske giveaways, phishing) | [Bildefilteret](./features/scam-images.md) oppdager dem og sletter dem. |
+| Svindel i bilder ([falske giveaways, phishing](/learn/discord-scams)) | [Bildefilteret](./features/scam-images.md) oppdager dem og sletter dem. |
 | Risiko for [nuke](/learn/discord-nuke) eller kapret staff-kontoer | Bruk [minste privilegium](/learn/least-privilege) og [Authentication Manager](./features/authentication-manager.mdx). |
 | Et fellesskap som kan hjelpe deg med å moderere | Slå på [rapporter](./features/reports.md). |
 

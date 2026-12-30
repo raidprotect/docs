@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Sankcije']} />
 </div>
 
-RaidProtect je bot za zaštitu Discorda: brani vaš poslužitelj od raidova, spama i prijevara te pomaže vašem timu u moderiranju. Ova dokumentacija objašnjava čemu služi svaka značajka, kako radi i kako se postavlja.
+RaidProtect je bot za zaštitu Discorda: brani vaš poslužitelj od [raidova](/learn/discord-raid), [spama](/learn/spam-discord) i [prijevara](/learn/discord-scams) te pomaže vašem timu u moderiranju. Ova dokumentacija objašnjava čemu služi svaka značajka, kako radi i kako se postavlja.
 
 Imate pitanje ili primjedbu o dokumentaciji? [Pridružite se našem Discord poslužitelju](https://raidprotect.bot/discord): naš vam tim za podršku odgovara, a ondje pratite i novosti o botu.
 
 ## <BotIcon name="Invite" />Početak rada s RaidProtectom {#start}
 
-Za početak korištenja RaidProtecta dovoljno je pozvati ga na svoj poslužitelj putem sljedeće poveznice.
+Za početak pozovite RaidProtect na svoj poslužitelj.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Pozovi RaidProtect' }} />
-<br />
+<InviteCard title="Dodajte RaidProtect na svoj poslužitelj" />
 
 :::danger
 Pozor, kruže **kopije bota** koje **koriste ime RaidProtect**. Pozovite ga isključivo s naše službene stranice.
@@ -38,7 +38,6 @@ Kako bi RaidProtect ispravno radio:
 Kad dodate RaidProtect na svoj poslužitelj, pokrenite naredbu [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Vođena instalacija' }} />
-<br />
 
 :::note
 Za one manje strpljive (ili one u žurbi) dovoljno je pročitati upute [naredbe `/setup`](./setup.md#recommended), koja sažima glavne informacije o svakoj značajki.
@@ -52,11 +51,9 @@ Pogledajte različite odjeljke ove dokumentacije kako biste otkrili sve značajk
 U ovoj se dokumentaciji parametri naredbi prikazuju ovako: `(obavezni)` i `[neobavezni]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupni jezici' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Značajke', description: 'Dokumentacija svake od naših značajki.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naši vodiči', description: 'Vodiči koji će vam pomoći na najbolji mogući način.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Korisne poveznice', description: 'Razne korisne poveznice RaidProtecta.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupni jezici' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Značajke', description: 'Dokumentacija svake od naših značajki.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naši vodiči', description: 'Vodiči koji će vam pomoći na najbolji mogući način.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Korisne poveznice', description: 'Razne korisne poveznice RaidProtecta.' }} />
+</LinkCards>

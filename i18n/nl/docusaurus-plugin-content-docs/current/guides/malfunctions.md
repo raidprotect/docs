@@ -18,7 +18,7 @@ Staat je probleem niet op deze pagina, of is de oplossing niet genoeg? [Neem con
 De foutmelding zegt vaak wat er mis is, maar kan ook algemener zijn. Probeer in deze volgorde:
 
 1. **Volg wat er staat.** Vraagt de bot je iets te doen, doe dat dan.
-2. **Controleer de parameters van het commando.** Kijk in de [lijst met commando's](../commands.mdx) hoe je het schrijft. De haken (`[]`) typ je niet mee.
+2. **Controleer de parameters van het commando.** Kijk in de [lijst met commando's](/commands) hoe je het schrijft. De haken (`[]`) typ je niet mee.
 3. **Controleer de machtigingen van de bot**: de machtiging **Beheerder** en een rol op dezelfde hoogte als de beheerders.
 4. **Probeer het commando opnieuw.** Het probleem kan van tijdelijke aard zijn.
 

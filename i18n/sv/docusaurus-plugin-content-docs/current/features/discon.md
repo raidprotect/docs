@@ -1,5 +1,6 @@
 ---
 title: "DISCON: farenivån för din Discord-server"
+heading: "DISCON: din servers larmnivå"
 sidebar_label: DISCON
 description: "Ställ in farenivån på din Discord-server med ett klick: DISCON har 5 nivåer som skärper skydden under en raid och sedan tar bort dem."
 keywords: ["larmnivå", "nödläge", "server under attack", "panikläge", "fara", "DEFCON"]

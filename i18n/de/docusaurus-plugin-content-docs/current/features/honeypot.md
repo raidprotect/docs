@@ -1,5 +1,6 @@
 ---
 title: "Discord-HoneyPot: der Fallenkanal gegen Spammer"
+heading: "HoneyPot: ein Fallenkanal gegen Spammer"
 sidebar_label: HoneyPot
 description: "Richten Sie einen Fallenkanal auf Ihrem Discord-Server ein: Gehackte Konten und Spam-Roboter, die dort schreiben, werden sanktioniert und ihre Nachrichten gelöscht."
 keywords: ["Fallenkanal", "Bot-Falle", "Köderkanal", "Honigtopf", "Spambots fangen"]
@@ -14,7 +15,7 @@ Ein [gehacktes Konto](/learn/token-grabber) oder ein Spam-Roboter postet oft die
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Wofür:** gehackte Konten und Roboter fangen, die Links oder Text spammen.
+- <BotIcon name="HoneyPotWhite" />**Wofür:** [gehackte Konten](/learn/hacked-account) und Roboter fangen, die Links oder Text spammen.
 - <BotIcon name="Sanctions" />**Standard:** Einmal aktiviert, verhängt er einen sofortigen Softban.
 - <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Schutz', 'HoneyPot']} />
 

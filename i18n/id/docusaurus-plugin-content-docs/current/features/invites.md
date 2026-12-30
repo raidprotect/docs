@@ -1,5 +1,6 @@
 ---
 title: "Undangan Discord: pelacakan, batas, dan pembersihan"
+heading: "Undangan: lacak, buat, dan rapikan"
 sidebar_label: Undangan
 description: "Lihat siapa yang mengundang anggota ke server Discord-mu, buat undangan khusus, dan tetap di bawah batas 1.000 dengan perintah /invites."
 keywords: ["siapa yang invite", "link invite", "pembuat invite", "hitung invite", "invite tracker"]
@@ -63,7 +64,7 @@ Kamu membutuhkan izin **Buat Undangan** di kanal yang dipilih, dan RaidProtect j
 Setelah undangan dibuat, RaidProtect merangkum pengaturannya: kanal, kedaluwarsa, penggunaan, peran, dan daftar pengguna.
 
 :::warning Peran ditolak
-Undangan tidak pernah memberikan peran yang memiliki izin sensitif (administrator, pengelolaan, moderasi...), bahkan kalau pemilik server yang membuatnya: [audit keamanan](./audit.md) akan langsung menandai undangan seperti itu. Editor menolak peran tersebut dan menyebutkan izin yang bermasalah.
+Undangan tidak pernah memberikan peran yang memiliki [izin sensitif](/learn/discord-permissions) (administrator, pengelolaan, moderasi...), bahkan kalau pemilik server yang membuatnya: [audit keamanan](./audit.md) akan langsung menandai undangan seperti itu. Editor menolak peran tersebut dan menyebutkan izin yang bermasalah.
 :::
 
 ## <BotIcon name="Filter" />Batas otomatis <span className="badge-premium">Premium</span> {#auto-limit}

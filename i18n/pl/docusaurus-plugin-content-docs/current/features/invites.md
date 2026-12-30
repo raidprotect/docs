@@ -1,5 +1,6 @@
 ---
 title: "Zaproszenia Discord: śledzenie, limit i porządki"
+heading: "Zaproszenia: śledź je, twórz i porządkuj"
 sidebar_label: Zaproszenia
 description: "Zobacz, kto zaprasza na Twój serwer Discord, twórz zaproszenia na miarę i nie przekraczaj limitu 1000 dzięki komendzie /invites."
 keywords: ["kto zaprosił", "linki zaproszeń", "autor zaproszenia", "licznik zaproszeń"]
@@ -127,7 +128,7 @@ Użyj `/invites` i spójrz na „**Najlepsi twórcy**”: sekcja pokazuje 3 czł
 
 ### Jak utworzyć zaproszenie Discord, które nadaje rolę?
 
-W `/invites` kliknij „**Utwórz zaproszenie**”, wybierz role w „**Role nadawane po dołączeniu**”, a potem kliknij „**Utwórz**”. Role z wrażliwym uprawnieniem są odrzucane.
+W `/invites` kliknij „**Utwórz zaproszenie**”, wybierz role w „**Role nadawane po dołączeniu**”, a potem kliknij „**Utwórz**”. Role z [wrażliwym uprawnieniem](/learn/discord-permissions) są odrzucane.
 
 ### Jak usunąć niepotrzebne zaproszenia Discord?
 

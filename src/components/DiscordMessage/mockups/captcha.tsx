@@ -1,20 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
+import { usePace } from "./pace";
 import concept from "./concept.module.css";
 import styles from "./captcha.module.css";
 
 /* Mockup animée du captcha, parcours Activity : le panneau de vérification,
- * clic sur « Vérifier », l'Activity s'ouvre (accord, puzzle, réussite), puis
+ * une souris clique sur « Vérifier », l'Activity s'ouvre (accord, puzzle, réussite), puis
  * Arthur est accueilli dans le salon. Boucle. Avec mouvement réduit, elle
  * reste sur l'écran « Vérification réussie ».
  *
  * Phases : 0 = panneau, 1 = clic, 2 = accord, 3 = accord accepté,
  * 4 = puzzle, 5 = pièce placée, 6 = réussite, 7 = accès accordé. */
 const PHASE_DURATIONS = [1800, 600, 1900, 500, 1000, 1500, 2300, 2600];
+/* Pour le récap : les mêmes étapes, sans les temps d'attente. */
+const BRISK_DURATIONS = [900, 350, 1100, 350, 900, 1300, 1400, 1300];
 const LAST = 6;
 const SLIDE = 150;
+const KNOB = 250;
 
 const t = (id: string, message: string, values?: Record<string, string>) =>
   translate({ id: `mockup.captcha.${id}`, message }, values);
@@ -57,7 +61,7 @@ function Activity({ phase }: { phase: number }) {
             {t("consentNote", "L'équipe du serveur reçoit uniquement le résultat. Si vous refusez, vous ne pourrez pas accéder au serveur.")}
           </p>
           <div className={styles.actions}>
-            <span className={`${styles.accept} ${phase === 3 ? styles.pressed : ""}`}>
+            <span data-target className={`${styles.accept} ${phase === 3 ? styles.pressed : ""}`}>
               {t("accept", "J'accepte et je continue")}
             </span>
             <span className={styles.refuse}>{t("refuse", "Refuser")}</span>
@@ -89,7 +93,7 @@ function Activity({ phase }: { phase: number }) {
           </div>
           <div className={styles.slider} aria-hidden>
             {t("slide", "Glissez pour placer la pièce")}
-            <span className={styles.knob} style={{ transform: `translateX(${phase === 5 ? 250 : 0}px)` }}>
+            <span data-target className={styles.knob} style={{ transform: `translateX(${phase === 5 ? KNOB : 0}px)` }}>
               ›
             </span>
           </div>
@@ -113,17 +117,40 @@ function Activity({ phase }: { phase: number }) {
   );
 }
 
-export default function CaptchaMockup() {
+export default function CaptchaMockup({ brisk = false }: { brisk?: boolean }) {
+  const durations = brisk ? BRISK_DURATIONS : PHASE_DURATIONS;
   const [phase, setPhase] = useState(0);
+  const pace = usePace();
+  const stage = useRef<HTMLDivElement>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setPhase(LAST);
       return;
     }
-    const timer = setTimeout(() => setPhase((p) => (p + 1) % PHASE_DURATIONS.length), PHASE_DURATIONS[phase]);
+    const timer = setTimeout(() => setPhase((p) => (p + 1) % durations.length), durations[phase] / pace);
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase, pace, durations]);
+
+  /* La souris rejoint le bouton de l'étape, puis tire la pièce du puzzle. */
+  useEffect(() => {
+    if (phase > 5) return setCursor(null);
+    const aim = () => {
+      const box = stage.current;
+      const target = box?.querySelector(`.${styles.layer} button, .${styles.layer} [data-target]`);
+      if (!box || !target) return;
+      const from = box.getBoundingClientRect();
+      const to = target.getBoundingClientRect();
+      const scale = from.width / box.offsetWidth || 1;
+      const width = Math.min(to.width, 120 * scale);
+      setCursor({ x: (to.left - from.left + width * 0.55) / scale, y: (to.top - from.top + to.height * 0.55) / scale });
+    };
+    if (phase === 5) return setCursor((c) => c && { ...c, x: c.x + KNOB });
+    if (phase % 2) return;
+    const timer = setTimeout(aim, (durations[phase] * 0.3) / pace);
+    return () => clearTimeout(timer);
+  }, [phase, pace, durations]);
 
   const message: DiscordMessageData = {
     components: [
@@ -149,7 +176,7 @@ export default function CaptchaMockup() {
 
   return (
     <div className={`${concept.animWrap} ${concept.animWrapWide}`}>
-      <div className={styles.stage}>
+      <div className={styles.stage} ref={stage}>
         {/* L'écran du puzzle, le plus haut, réserve sa place : la page ne saute pas d'une phase à l'autre. */}
         <div className={styles.sizer} aria-hidden>
           <Activity phase={4} />
@@ -158,9 +185,8 @@ export default function CaptchaMockup() {
         {inActivity ? (
           <Activity phase={phase} />
         ) : (
-          <div className={`${concept.tight} ${concept.wide}`}>
+          <div className={`${concept.tight} ${concept.wide} ${phase === 1 ? styles.clicked : ""}`}>
             <DiscordMessage message={message} />
-            {phase === 1 && <div className={concept.chatText} aria-hidden>⏳ {t("opening", "L'Activity de vérification s'ouvre…")}</div>}
             {granted && (
               <div className={concept.systemLine}>
                 <img src="/img/icons/iconSucceed.svg" alt="" width={16} height={16} loading="lazy" />
@@ -170,6 +196,15 @@ export default function CaptchaMockup() {
           </div>
         )}
         </div>
+        <svg
+          viewBox="0 0 24 24"
+          className={`${styles.cursor} ${phase % 2 ? styles.press : ""}`}
+          style={cursor ? { left: cursor.x, top: cursor.y, opacity: 1 } : undefined}
+          data-drag={phase === 5 || undefined}
+          aria-hidden
+        >
+          <path d="M4 2v17l4.600-4.200 2.900 6.700 3-1.300-2.900-6.600H18z" fill="#fff" stroke="#111" strokeWidth="1.500" strokeLinejoin="round" />
+        </svg>
       </div>
     </div>
   );

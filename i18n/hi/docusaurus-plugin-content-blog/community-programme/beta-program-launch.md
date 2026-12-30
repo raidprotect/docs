@@ -1,5 +1,6 @@
 ---
 title: 'बीटा प्रोग्राम की शुरुआत'
+description: "RaidProtect की नई सुविधाएँ सबसे पहले आज़माएँ और उन्हें बेहतर बनाने में हमारी मदद करें: बीटा प्रोग्राम खुला है, ऐसे जुड़ें।"
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

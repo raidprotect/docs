@@ -1,5 +1,6 @@
 ---
 title: "Tài khoản spam Discord: chặn ngay khi vào máy chủ"
+heading: "Chặn tài khoản bị Discord gắn cờ"
 sidebar_label: Tài khoản bị Discord gắn cờ
 description: "Cách ly, đuổi hoặc cấm các tài khoản Discord gắn cờ là kẻ spam, ngay khi chúng vào máy chủ Discord của bạn."
 keywords: ["acc khả nghi", "spammer", "huy hiệu spammer", "tài khoản bị gắn cờ"]

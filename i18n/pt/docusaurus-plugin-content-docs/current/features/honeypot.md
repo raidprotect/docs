@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: o canal-armadilha contra spammers"
+heading: "HoneyPot: um canal-armadilha contra spammers"
 sidebar_label: HoneyPot
 description: "Crie um canal-armadilha no seu servidor Discord: contas invadidas e bots de spam que escrevem nele são sancionados e têm as mensagens apagadas."
 keywords: ["canal armadilha", "armadilha para bots", "canal isca", "pote de mel", "pegar bots"]
@@ -14,7 +15,7 @@ Uma [conta invadida](/learn/token-grabber) ou um bot de spam costuma postar a me
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Para que serve:** pegar contas invadidas e bots que fazem spam de links ou de texto.
+- <BotIcon name="HoneyPotWhite" />**Para que serve:** pegar [contas invadidas](/learn/hacked-account) e bots que fazem spam de links ou de texto.
 - <BotIcon name="Sanctions" />**Por padrão:** depois de ativado, aplica um softban imediato.
 - <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Proteção', 'HoneyPot']} />
 

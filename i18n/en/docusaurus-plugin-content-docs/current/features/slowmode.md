@@ -1,5 +1,6 @@
 ---
 title: "Automatic Discord slowmode: slow down a busy channel"
+heading: "Preventive slowmode: slow down a runaway channel"
 sidebar_label: Preventive slowmode
 description: "Preventive slowmode sets your Discord channels' slowmode for you: it goes up when messages come too fast and back down when things calm."
 keywords: ["slow mode", "slow down chat", "too many messages", "chat too fast", "cooldown"]

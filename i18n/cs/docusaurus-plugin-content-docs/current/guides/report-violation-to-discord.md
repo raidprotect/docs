@@ -1,9 +1,13 @@
 ---
 title: "Jak nahlásit zprávu nebo účet Discordu"
+heading: "Jak nahlásit zprávu, účet nebo server Discordu"
 sidebar_label: Nahlášení porušení Discordu
-description: "Nahlaste zprávu nebo účet Discordu: která porušení hlásit, jaké důkazy shromáždit, jak vyplnit formulář a jakou odpověď čekat."
+description: "Nahlaste zprávu, profil nebo server Discordu krok za krokem: kam kliknout, jaké důkazy uschovat a co se děje potom."
 keywords: ["nahlásit Discordu", "kontaktovat Discord", "Trust and Safety", "obtěžování", "výhrůžky"]
 ---
+
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
 Uživatel obtěžuje vaše členy, šíří nelegální obsah nebo zveřejňuje soukromé údaje? Ban chrání váš server, ale jeho účet jinde funguje dál. Nahlaste ho týmu **Trust & Safety** Discordu: pokud se porušení potvrdí, hrozí mu upozornění až smazání účtu.
 
@@ -13,30 +17,53 @@ Uživatel obtěžuje vaše členy, šíří nelegální obsah nebo zveřejňuje 
 - **Vyřešte bez Discordu:** u méně závažného chování uživatele na svém serveru **zabanujte** nebo ho v celém Discordu [zablokujte](https://support.discordapp.com/hc/cs/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9).
 - **Pokud nejste moderátor serveru:** upozorněte také jeho moderátorský tým, který musí zasáhnout.
 
-Pravidla Discordu popisují jeho [Zásady komunity](https://discord.com/guidelines). [Podmínky služby](https://discord.com/terms) jsou právnické a hůř se čtou. Pro rychlý přehled poslouží seznam typů hlášení ve formuláři, který je dobrým shrnutím.
+Pravidla Discordu popisují jeho [Zásady komunity](https://discord.com/guidelines). [Podmínky služby](https://discord.com/terms) jsou právnické a hůř se čtou.
 
-## <BotIcon name="Search" />Shromáždění důkazů {#recover-evidences}
+## <BotIcon name="Report" />Nahlášení přímo v Discordu {#report-to-tns}
 
-Potřebujete alespoň jeden **odkaz na zprávu**, ideálně víc. **Snímky obrazovky nepomůžou**: příliš snadno se falšují.
+Je to nejrychlejší způsob: Discord dostane zprávu přímo, i s autorem a datem.
 
-U zprávy, kterou chcete nahlásit:
+<Figure caption="Nahlášení se dělá z nabídky zprávy.">
+  <ReportScene />
+</Figure>
 
-- **Na počítači:** klikněte pravým tlačítkem > “**Kopírovat odkaz na zprávu**”.
-- **Na mobilu:** dlouze stiskněte > “**Sdílet**” > “**Kopírovat do schránky**”.
+### Zpráva {#report-message}
 
-## <BotIcon name="Report" />Odeslání hlášení {#report-to-tns}
+1. Klikněte na zprávu **pravým tlačítkem**, na mobilu ji **dlouze stiskněte**.
+2. Vyberte “**Nahlásit zprávu**”.
+3. Vyberte porušení, na další obrazovce ho upřesněte a odešlete.
 
-Hlášení zabere několik minut:
+:::warning
+**Nahlaste dřív, než smažete.** Smazanou zprávu už nahlásit nelze. Stejný účinek má ban autora spojený se smazáním jeho posledních zpráv.
+:::
 
-1. Otevřete formulář Discordu: **https://dis.gd/report**.
-2. Vyberte typ hlášení. **Požadované údaje se podle výběru mění.**
-3. Vložte odkaz na zprávu na určené místo. Máte-li další, přidejte je do popisu.
-4. Popište události co nejúplněji a slušně, pak hlášení odešlete.
+### Profil {#report-profile}
 
-![Snímek obrazovky nahlášení Discordu](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
+Porušuje pravidla přezdívka, avatar nebo bio? Otevřete profil, klikněte na **tři tečky** a pak na “**Nahlásit profil**”. Zaškrtněte, co vadí.
 
-### Odpověď Discordu {#discord-response}
+### Server {#report-server}
 
-Discord vám **odpoví e-mailem** za několik dní, obvykle do týdne. Neřekne vám, zda byl uživatel sankcionován ani jak.
+Na mobilu klepněte na **název serveru** a sjeďte k “**Nahlásit server**”. Pokud možnost nenajdete, nahlaste několik zpráv ze serveru: právě ty porušení dokládají.
 
-![Snímek obrazovky odpovědi Discordu](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)
+## <BotIcon name="Search" />Uschování důkazů {#evidence}
+
+<Anchor id="recover-evidences" />Uschovejte **odkaz** na každou zprávu, zejména při opakovaném chování nebo trestním oznámení: klikněte na zprávu pravým tlačítkem a pak na “**Kopírovat odkaz na zprávu**”. Zapište si také [ID](./id.mdx) účtu, které zůstává stejné, i když si uživatel změní přezdívku.
+
+Samotný snímek obrazovky Discordu příliš nedokazuje, protože se snadno falšuje. Pro váš tým je ale užitečný.
+
+:::danger
+Při bezprostředním nebezpečí se nejdřív obraťte na tísňové služby své země. Discord je nemůže nahradit.
+:::
+
+## <BotIcon name="Info" />Nahlášení nelegálního obsahu v Evropské unii {#dsa}
+
+Pokud žijete v Evropské unii, můžete nelegální obsah nahlásit také formulářem **[discord.com/report](https://discord.com/report)**. Žádá o odkaz na zprávu.
+
+## <BotIcon name="Time" />Co bude potom? {#discord-response}
+
+- **Vaše nahlášení je anonymní.** Discord dotyčné osobě neřekne, kdo ji nahlásil.
+- **Doba závisí na závažnosti.** U evropského formuláře cílí Discord na 24 až 48 hodin u závažných případů a asi týden u ostatních.
+- **Odpověď nedostanete vždy.** Discord může obsah smazat, účet upozornit nebo pozastavit, aniž by vám sdělil podrobnosti.
+- **Neposílejte stejné nahlášení desetkrát:** duplicity zpomalují zpracování.
+
+Mezitím chraňte svůj server: účet [zabanujte](../features/moderation.mdx#ban) a uchovejte záznam v [lozích](../features/logs.md).

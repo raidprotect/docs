@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod: filtrera länkar, ord och bilder"
+heading: "AutoMod: filtrera länkar, ord och bilder"
 sidebar_label: Automod
 description: "Blockera länkar, förbjudna ord, inbjudningar och bedrägeribilder på din Discord-server med AutoMod, inställt från RaidProtect."
 keywords: ["svordomar", "fula ord", "förbjudna ord", "ordfilter", "blockera ett ord", "blockera länkar", "anti-länk", "Discord-inbjudningar", "reklam"]
@@ -7,7 +8,7 @@ keywords: ["svordomar", "fula ord", "förbjudna ord", "ordfilter", "blockera ett
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-En bedrägerilänk, ett förolämpande ord eller en inbjudan till en annan server kan postas när som helst, även när ingen moderator är där. RaidProtects **Automod** tar bort sådant innehåll av sig själv, med egna filter och filtren i **Discords AutoMod**, samlade på en och samma skärm. Varje filter har sin egen sanktion för den som skrev meddelandet.
+En [bedrägerilänk](/learn/discord-scams), ett förolämpande ord eller en inbjudan till en annan server kan postas när som helst, även när ingen moderator är där. RaidProtects **Automod** tar bort sådant innehåll av sig själv, med egna filter och filtren i **Discords AutoMod**, samlade på en och samma skärm. Varje filter har sin egen sanktion för den som skrev meddelandet.
 
 <InBrief>
 

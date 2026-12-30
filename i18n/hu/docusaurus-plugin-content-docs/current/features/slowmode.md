@@ -1,5 +1,6 @@
 ---
 title: "Automatikus lassított mód Discordon: csatorna lassítása"
+heading: "Megelőző lassított mód: lassítsd az elszabaduló csatornát"
 sidebar_label: Megelőző lassított mód
 description: "A megelőző lassított mód magától állítja a Discord-csatornáid lassított módját: ha az üzenetek túl gyorsan jönnek, megemeli, ha lecsendesedik, visszaveszi."
 keywords: ["lassú mód", "slowmode", "chat lassítása", "túl sok üzenet", "túl gyors csatorna"]

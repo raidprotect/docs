@@ -1,5 +1,6 @@
 ---
 title: "Raportare pe Discord: lasă membrii să alerteze"
+heading: "Raportări: lasă-ți membrii să te alerteze"
 sidebar_label: Rapoarte
 description: "Lasă-ți membrii să raporteze un mesaj sau un profil pe serverul tău Discord. Moderatorii primesc o alertă și o tratează dintr-un singur canal."
 keywords: ["plângere", "raportare membru", "raportare mesaj", "alertare moderatori", "report"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord-invitationer: overblik, grænse og oprydning"
+heading: "Invitationer: følg, opret og ryd op i dem"
 sidebar_label: Invitationer
 description: "Se, hvem der inviterer på din Discord-server, opret skræddersyede invitationer, og hold dig under grænsen på 1.000 med kommandoen /invites."
 keywords: ["hvem inviterede hvem", "invitationslinks", "invite tracker", "hvem oprettede invitationen", "tæl invitationer", "slet invitationer"]
@@ -63,7 +64,7 @@ Du skal have tilladelsen **Opret invitation** i den valgte kanal, og det skal Ra
 Når invitationen er oprettet, opsummerer RaidProtect dens indstillinger: kanal, udløb, anvendelser, roller og brugerliste.
 
 :::warning Afviste roller
-En invitation giver aldrig en rolle med en følsom tilladelse (administrator, administration, moderering osv.), heller ikke når det er ejeren, der opretter den: [sikkerhedsauditten](./audit.md) ville straks advare om en sådan invitation. Editoren afviser rollen og nævner de tilladelser, der er årsagen.
+En invitation giver aldrig en rolle med en [følsom tilladelse](/learn/discord-permissions) (administrator, administration, moderering osv.), heller ikke når det er ejeren, der opretter den: [sikkerhedsauditten](./audit.md) ville straks advare om en sådan invitation. Editoren afviser rollen og nævner de tilladelser, der er årsagen.
 :::
 
 ## <BotIcon name="Filter" />Automatisk grænse <span className="badge-premium">Premium</span> {#auto-limit}

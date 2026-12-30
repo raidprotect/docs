@@ -1,5 +1,6 @@
 ---
 title: "Tagrolle på Discord: beløn dem, der bærer dit tag"
+heading: "Tagrolle: beløn dem, der bærer dit tag"
 sidebar_label: Tagrolle
 description: "Giv automatisk en rolle til medlemmer, der bærer din Discord-servers tag, og flere roller til dem, der beholder det længe."
 keywords: ["servertag", "clan tag", "tagrolle", "bære tagget", "belønning"]
@@ -52,7 +53,7 @@ Tagrolle gives automatisk til ethvert medlem, så vi afviser de roller, der kan 
 - **En administreret rolle**, der hører til en app eller serverboostet: Discord forbyder at give den manuelt. Opret en almindelig rolle i stedet.
 - **En rolle, der ligger over RaidProtects rolle**: træk RaidProtects rolle op over den i **Serverindstillinger > Roller**.
 - **En rolle, der ligger over din højeste rolle** (undtagen for serverens ejer).
-- **En rolle med følsomme tilladelser**: Administrator, Bandlys, Smid ud, Administrer server, kanaler, beskeder, roller, webhooks, udtryk, begivenheder eller tråde. Knappen »**Fjern disse tilladelser**« under fejlen fjerner dem for dig.
+- **En rolle med [følsomme tilladelser](/learn/discord-permissions)**: Administrator, Bandlys, Smid ud, Administrer server, kanaler, beskeder, roller, webhooks, udtryk, begivenheder eller tråde. Knappen »**Fjern disse tilladelser**« under fejlen fjerner dem for dig.
 
 ### Advarselsbokse {#warnings}
 

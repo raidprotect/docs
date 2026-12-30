@@ -1,5 +1,6 @@
 ---
 title: "Discord-kutsut: seuranta, raja ja siivous"
+heading: "Kutsut: seuraa, luo ja siivoa"
 sidebar_label: Kutsut
 description: "Katso, kuka kutsuu väkeä Discord-palvelimellesi, luo räätälöityjä kutsuja ja pysy 1 000 kutsun rajan alla komennolla /invites."
 keywords: ["kuka kutsui kenet", "kutsulinkit", "invite tracker", "kutsun luoja", "kutsujen määrä", "poista kutsut"]
@@ -63,7 +64,7 @@ Tarvitset oikeuden **Luo kutsu** valitulla kanavalla, ja myös RaidProtect tarvi
 Kun kutsu on luotu, RaidProtect tekee yhteenvedon sen asetuksista: kanava, vanheneminen, käyttökerrat, roolit ja käyttäjälista.
 
 :::warning Hylätyt roolit
-Kutsu ei koskaan anna roolia, jolla on arkaluonteinen oikeus (ylläpito, hallinta, moderointi…), vaikka kutsun luoja olisi omistaja: [turvallisuustarkastus](./audit.md) ilmoittaisi tällaisesta kutsusta heti. Muokkain hylkää roolin ja nimeää oikeudet, jotka sen aiheuttavat.
+Kutsu ei koskaan anna roolia, jolla on [arkaluonteinen oikeus](/learn/discord-permissions) (ylläpito, hallinta, moderointi…), vaikka kutsun luoja olisi omistaja: [turvallisuustarkastus](./audit.md) ilmoittaisi tällaisesta kutsusta heti. Muokkain hylkää roolin ja nimeää oikeudet, jotka sen aiheuttavat.
 :::
 
 ## <BotIcon name="Filter" />Automaattinen raja <span className="badge-premium">Premium</span> {#auto-limit}

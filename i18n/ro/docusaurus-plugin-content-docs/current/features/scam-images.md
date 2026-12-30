@@ -1,5 +1,6 @@
 ---
 title: "Anti-scam Discord: blochează imaginile de înșelătorie"
+heading: "Blochează imaginile de înșelătorie cu ScamLens"
 sidebar_label: Imagini de înșelătorie
 description: "ScamLens, anti-scam-ul RaidProtect, șterge imaginile de înșelătorie de pe serverul tău Discord și sancționează conturile sparte. Activ implicit."
 keywords: ["înșelătorie", "scam", "imagine falsă", "giveaway fals", "MrBeast", "crypto", "cazinou", "phishing", "poză"]
@@ -14,7 +15,7 @@ Un membru al serverului tău Discord postează brusc un giveaway fals sau o prom
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**La ce folosește:** scoate imaginile de înșelătorie (cripto, giveaway-uri false, false promoții de cazinouri) înainte ca un membru să cadă în capcană.
+- <BotIcon name="ScamLens" />**La ce folosește:** scoate imaginile de [înșelătorie](/learn/discord-scams) (cripto, giveaway-uri false, false promoții de cazinouri) înainte ca un membru să cadă în capcană.
 - <BotIcon name="Time" />**Implicit:** activ de îndată ce RaidProtect ajunge pe serverul tău, fără nicio configurare.
 - <BotIcon name="Settings" />**Unde îl reglezi:** <SettingsPath to={['Protecție', 'Automod', 'Imagini']} />
 

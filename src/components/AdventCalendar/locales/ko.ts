@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: 'Logging Update',
+      title: "서버의 모든 로그",
       items: [
         '새로운 [서버 로그](/docs/features/logs)가 모든 서버에 적용돼요. 다섯 가지 분류가 있고, 각각 자기 채널에 올라가요.',
         '모든 로그에 [누가 했는지](/docs/features/logs#families)와 수정 전후의 내용이 표시돼요.',
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "[링크 검사](/docs/features/automod#links-scan)가 모든 링크를 최종 목적지까지 따라가서 악성 사이트 목록과 비교해요.",
         "위험한 링크, 의심스러운 링크, 성인 사이트, 충격적인 사이트: [삭제하거나, 운영진에게 알리거나, 제재하세요](/docs/features/automod#links-action).",
         "의심스러운 링크가 있나요? [링크 테스트](/docs/features/automod#links-test)에 붙여 넣으면 RaidProtect가 어떻게 처리할지 알 수 있어요.",
+        "[사기 이미지](/docs/features/scam-images)도 WebP까지 검사해요. 움직이는 이미지도 마찬가지예요.",
         "[`/display`](/docs/features/display#plain) 패널을 컨테이너 없이 표시해 채널에 자연스럽게 어우러지게 할 수 있어요.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "제재가 한 단계씩 올라가요",
+      title: "누적 제재",
       items: [
         "[누적 제재](/docs/features/sanctions#escalation)가 다음 제재를 대신 적용해요. 예: 경고 3회면 1시간 타임아웃, 5회면 1일 타임아웃.",
         "[단계마다](/docs/features/sanctions#escalation-steps) 집계할 제재, 도달할 횟수, 그다음에 할 일을 정하세요. 단계는 3개, 프리미엄은 10개까지예요.",

@@ -1,5 +1,6 @@
 ---
 title: "Protéger les rôles admin Discord : double authentification"
+heading: "Authentication Manager : protéger les rôles sensibles"
 sidebar_label: Authentication Manager
 description: "Protégez les rôles admin de votre serveur Discord : vos modérateurs s'authentifient par passkey, code 2FA ou PIN, et le rôle est retiré après la session."
 keywords: ["2FA", "A2F", "double authentification", "compte piraté", "hack", "compte hacké", "protéger les admins", "mot de passe", "code PIN"]
@@ -29,7 +30,7 @@ Si le compte Discord d'un administrateur est piraté, le pirate récupère tous 
 L'Authentication Manager repose sur des **rôles protégés** et des **sessions temporaires**. Lorsqu'un administrateur protège un rôle :
 
 1. Le rôle Discord n'est plus attribué en permanence : il faut s'authentifier pour l'obtenir.
-2. Chaque membre autorisé crée une fois son **profil d'authentification** avec `/auth-profile`. Sans profil, il ne peut pas s'authentifier.
+2. Chaque membre autorisé crée une fois son **profil d'authentification** avec `/me`. Sans profil, il ne peut pas s'authentifier.
 3. Quand il a besoin du rôle, il s'authentifie avec la commande `/auth`, ou avec le bouton “**Prendre un rôle**” d'un [panneau staff](./display.mdx#staff).
 4. Une **session temporaire** commence, pour la durée définie sur le rôle.
 5. À l'expiration de la session, nous retirons automatiquement le rôle.
@@ -87,11 +88,11 @@ Lorsque vous utilisez une passkey, un lien externe s'ouvre dans votre navigateur
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Profil d'authentification (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil d'authentification (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Cette commande gère votre profil d'authentification personnel. Elle fonctionne sur n'importe quel serveur et en message privé, et votre profil est le même partout.
+Cette commande, qui s'appelait `/auth-profile` avant la version 4.0.0, gère votre profil d'authentification personnel. Elle fonctionne sur n'importe quel serveur et en message privé, et votre profil est le même partout.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Vos sessions actives, avec leur expiration, s'affichent dans le panneau de la co
 ### Journal d'audit {#profile-audit}
 
 Votre profil affiche les 3 dernières actions effectuées sur votre compte. Le bouton “**Voir tous les logs**” ouvre le journal complet, paginé, avec le serveur concerné.
+
+### Langue du bot {#profile-language}
+
+Le menu “**Choisir la langue du bot**” décide de la langue dans laquelle RaidProtect vous répond, sur tous les serveurs. Le détail est sur la page [Langue](../language.md#me).
 
 ### Réinitialisation du compte {#reset}
 
@@ -201,7 +206,7 @@ Cliquez sur “**Modifier**” à côté de “**Configuration du serveur**” p
 - **Durée de session par défaut** : durée proposée pour les nouveaux rôles, au format `30m`, `2h` ou `1d`. Jusqu'à 8 heures en version gratuite, 24 heures sur un serveur <PremiumTag />. Par défaut : 10 minutes.
 - **Grade minimum par défaut** : grade proposé pour les nouveaux rôles. Par défaut : A.
 - **Grade minimum des gestionnaires** : grade qu'un gestionnaire doit atteindre pour ouvrir le panneau. Par défaut : A.
-- **URL du Webhook (laisser vide pour supprimer)** : webhook Discord qui reçoit les logs de l'AM (optionnel). Seules les URL de webhook Discord sont acceptées.
+- **URL du Webhook (laisser vide pour supprimer)** : [webhook Discord](/learn/discord-webhook) qui reçoit les logs de l'AM (optionnel). Seules les URL de webhook Discord sont acceptées.
 
 Les gestionnaires ne peuvent pas modifier ces paramètres.
 
@@ -221,7 +226,7 @@ L'onglet Rôles liste vos rôles protégés avec leur grade, leur durée de sess
 6. Choisissez une **stratégie d'intégration** (voir ci-dessous).
 7. Nous détectons les membres qui ont déjà ce rôle : ajustez la sélection, puis cliquez sur “**Envoyer les invitations**” (ou “**Ignorer**”).
 
-Chaque membre choisi est rattaché au rôle avec le statut **Actif** si son grade suffit, sinon **Invité** : il reçoit alors un MP qui l'invite à configurer `/auth-profile`.
+Chaque membre choisi est rattaché au rôle avec le statut **Actif** si son grade suffit, sinon **Invité** : il reçoit alors un MP qui l'invite à configurer `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Ajoutez-les à l'Authentication Manager : le rôle n'est plus attribué en perm
 
 ### Comment empêcher un compte admin piraté de détruire le serveur ?
 
-Ne laissez pas de permissions sensibles attribuées en permanence. Avec un rôle protégé, un pirate qui prend le contrôle du compte Discord doit encore passer la passkey, le code 2FA ou le PIN du membre pour obtenir le rôle. Après 5 échecs, le profil est verrouillé pendant 1 heure, et après 10 échecs tous ses accès sont révoqués.
+Ne laissez pas de permissions sensibles attribuées en permanence. Avec un rôle protégé, un pirate qui [prend le contrôle du compte Discord](/learn/hacked-account) doit encore passer la passkey, le code 2FA ou le PIN du membre pour obtenir le rôle. Après 5 échecs, le profil est verrouillé pendant 1 heure, et après 10 échecs tous ses accès sont révoqués.
 
 ### L'Authentication Manager est-il gratuit ?
 
@@ -321,7 +326,7 @@ Oui, pour 3 rôles protégés et 20 utilisateurs, avec des sessions de 8 heur
 
 ### Faut-il s'authentifier sur chaque serveur ?
 
-Vous ne créez votre profil qu'une fois : `/auth-profile` est commun à tous les serveurs. Les sessions, elles, s'ouvrent avec `/auth` sur le serveur où se trouve le rôle.
+Vous ne créez votre profil qu'une fois : `/me` est commun à tous les serveurs. Les sessions, elles, s'ouvrent avec `/auth` sur le serveur où se trouve le rôle.
 
 ### Quelles méthodes d'authentification sont disponibles ?
 
@@ -337,7 +342,7 @@ Nous retirons automatiquement le rôle protégé au membre. Il doit se ré-authe
 
 ### Que faire si j'oublie mes authentifiants ?
 
-Depuis votre profil `/auth-profile`, le bouton “**J'ai oublié mes auths**” réinitialise entièrement votre compte : toutes vos méthodes sont supprimées et vos accès révoqués. Cette action est irréversible et nécessite une reconfiguration complète.
+Depuis votre profil `/me`, le bouton “**J'ai oublié mes auths**” réinitialise entièrement votre compte : toutes vos méthodes sont supprimées et vos accès révoqués. Cette action est irréversible et nécessite une reconfiguration complète.
 
 ### Combien de rôles peut-on protéger avec l'Authentication Manager ?
 

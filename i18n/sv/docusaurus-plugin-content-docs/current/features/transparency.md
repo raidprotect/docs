@@ -1,5 +1,6 @@
 ---
 title: "Transparens i moderering på Discord"
+heading: "Transparens: visa din moderering för dina medlemmar"
 sidebar_label: Transparens
 description: "Visa dina medlemmar hur din Discord-server modereras: regelbundna sammanfattningar, sanktioner publicerade i en kanal och kommandot /transparency."
 keywords: ["offentliga straff", "annonsera bans", "visa sanktioner", "offentlig modlogg", "transparens"]

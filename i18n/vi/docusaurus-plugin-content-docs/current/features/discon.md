@@ -1,5 +1,6 @@
 ---
 title: "DISCON: mức báo động cho máy chủ Discord của bạn"
+heading: "DISCON: mức báo động của máy chủ"
 sidebar_label: DISCON
 description: "Đặt mức nguy hiểm của máy chủ Discord chỉ bằng một cú nhấp: DISCON có 5 cấp siết chặt bảo vệ khi bị raid, rồi gỡ chúng khi mọi việc đã yên."
 keywords: ["mức cảnh báo", "khẩn cấp", "server bị tấn công", "chế độ khẩn cấp", "nguy hiểm"]

@@ -1,5 +1,6 @@
 ---
 title: "Automatyczny slowmode na Discordzie: spowolnij kanał"
+heading: "Prewencyjny slowmode: spowolnij rozpędzony kanał"
 sidebar_label: Prewencyjny slowmode
 description: "Prewencyjny slowmode sam ustawia tryb powolny kanałów Discorda: rośnie, gdy wiadomości lecą zbyt szybko, i maleje, gdy robi się spokojniej."
 keywords: ["tryb powolny", "slowmode", "spowolnić czat", "za dużo wiadomości", "za szybki czat"]

@@ -1,5 +1,6 @@
 ---
 title: "Antiraid för Discord: skydda din server"
+heading: "Antiraid: blockera massankomster"
 sidebar_label: Antiraid
 description: "RaidProtects antiraid upptäcker vågor av nya konton på din Discord-server och stoppar dem automatiskt. Inställningar, kommandon och vanliga frågor."
 keywords: ["attack", "raid", "massanslutningar", "botraid", "server attackerad", "raidskydd", "anti-raid"]

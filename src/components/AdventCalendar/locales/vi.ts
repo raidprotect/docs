@@ -124,7 +124,7 @@ const locale: AdventLocale = {
     },
     12: {
       emoji: '1398382626099695627',
-      title: "Logging Update",
+      title: "Tất cả log của máy chủ bạn",
       items: [
         "[Nhật ký máy chủ](/docs/features/logs) mới có mặt trên mọi máy chủ: năm nhóm, mỗi nhóm một kênh riêng.",
         "Mỗi nhật ký cho biết [ai đã thực hiện](/docs/features/logs#families) và hiển thị trước và sau của một thay đổi.",
@@ -226,6 +226,7 @@ const locale: AdventLocale = {
         "Tính năng [phân tích liên kết](/docs/features/automod#links-scan) lần theo từng liên kết đến tận đích và đối chiếu với các danh sách trang web độc hại.",
         "Liên kết nguy hiểm, đáng ngờ, trang web người lớn hoặc gây sốc: [xóa, cảnh báo đội ngũ của bạn hoặc xử phạt](/docs/features/automod#links-action).",
         "Còn nghi ngờ? Dán một liên kết vào [Thử một liên kết](/docs/features/automod#links-test) để biết RaidProtect sẽ xử lý nó ra sao.",
+        "[Hình ảnh lừa đảo](/docs/features/scam-images) cũng được kiểm tra ở định dạng WebP, kể cả ảnh động.",
         "Một bảng [`/display`](/docs/features/display#plain) có thể hiển thị không có khung để hòa vào kênh của bạn.",
       ],
     },
@@ -241,7 +242,7 @@ const locale: AdventLocale = {
     },
     24: {
       emoji: '1398382679694770237',
-      title: "Hình phạt tăng thêm một bậc",
+      title: "Leo thang hình phạt",
       items: [
         "[Leo thang hình phạt](/docs/features/sanctions#escalation) thay bạn áp dụng hình phạt tiếp theo. Ví dụ: 3 lần cảnh cáo, timeout một giờ, rồi 5 lần cảnh cáo, timeout một ngày.",
         "Chỉnh [từng mốc phạt](/docs/features/sanctions#escalation-steps): hình phạt cần tính, số lần cần đạt và điều xảy ra tiếp theo. 3 mốc, hoặc 10 với Premium.",

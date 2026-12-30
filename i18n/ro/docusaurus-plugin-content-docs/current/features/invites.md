@@ -1,5 +1,6 @@
 ---
 title: "Invitații Discord: urmărire, limită și curățare"
+heading: "Invitații: urmărește-le, creează-le și fă ordine"
 sidebar_label: Invitații
 description: "Vezi cine invită pe serverul tău Discord, creează invitații personalizate și rămâi sub limita de 1.000 cu comanda /invites."
 keywords: ["cine a invitat", "linkuri de invitație", "creator invitație", "contor de invitații"]
@@ -63,7 +64,7 @@ Butonul „**Creează o invitație**”, lângă titlul panoului, deschide un ed
 După ce invitația este creată, RaidProtect îi rezumă setările: canal, expirare, utilizări, roluri și lista de utilizatori.
 
 :::warning Roluri refuzate
-O invitație nu dă niciodată un rol care are o permisiune sensibilă (administrator, gestionare, moderare…), chiar dacă o creează proprietarul: [auditul de securitate](./audit.md) ar semnala imediat o astfel de invitație. Editorul refuză rolul și numește permisiunile în cauză.
+O invitație nu dă niciodată un rol care are o [permisiune sensibilă](/learn/discord-permissions) (administrator, gestionare, moderare…), chiar dacă o creează proprietarul: [auditul de securitate](./audit.md) ar semnala imediat o astfel de invitație. Editorul refuză rolul și numește permisiunile în cauză.
 :::
 
 ## <BotIcon name="Filter" />Limita automată <span className="badge-premium">Premium</span> {#auto-limit}

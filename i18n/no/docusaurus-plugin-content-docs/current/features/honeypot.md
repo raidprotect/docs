@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot på Discord: fellekanalen mot spammere"
+heading: "HoneyPot: en fellekanal mot spammere"
 sidebar_label: HoneyPot
 description: "Lag en fellekanal på Discord-serveren din: kapra kontoer og spamboter som skriver der, sanksjoneres, og meldingene deres slettes."
 keywords: ["fellekanal", "botfelle", "lokkekanal", "honningkrukke", "fange spamboter"]
@@ -14,7 +15,7 @@ En [kapra konto](/learn/token-grabber) eller en spambot poster ofte den samme me
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Hva den brukes til:** fange kapra kontoer og boter som spammer lenker eller tekst.
+- <BotIcon name="HoneyPotWhite" />**Hva den brukes til:** fange [kaprede kontoer](/learn/hacked-account) og boter som spammer lenker eller tekst.
 - <BotIcon name="Sanctions" />**Som standard:** når den er slått på, gir den en softban med en gang.
 - <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Beskyttelse', 'HoneyPot']} />
 

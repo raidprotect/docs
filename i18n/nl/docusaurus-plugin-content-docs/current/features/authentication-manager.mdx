@@ -1,5 +1,6 @@
 ---
 title: "Admin-rollen Discord beschermen: tweestapsverificatie"
+heading: "Authentication Manager: gevoelige rollen beschermen"
 sidebar_label: Authentication Manager
 description: "Bescherm de admin-rollen van je Discord-server: je moderators authenticeren zich met passkey, 2FA-code of pincode en de rol verdwijnt na de sessie."
 keywords: ["2FA", "tweestapsverificatie", "gehackt account", "account gehackt", "admins beschermen", "hack", "wachtwoord", "pincode"]
@@ -29,7 +30,7 @@ Als het Discord-account van een beheerder wordt gehackt, krijgt de hacker alle r
 De Authentication Manager werkt met **beschermde rollen** en **tijdelijke sessies**. Wanneer een beheerder een rol beschermt:
 
 1. wordt de Discord-rol niet meer permanent toegewezen: je moet je authenticeren om hem te krijgen.
-2. Elk bevoegd lid maakt één keer zijn **authenticatieprofiel** aan met `/auth-profile`. Zonder profiel kan het zich niet authenticeren.
+2. Elk bevoegd lid maakt één keer zijn **authenticatieprofiel** aan met `/me`. Zonder profiel kan het zich niet authenticeren.
 3. Als het de rol nodig heeft, authenticeert het zich met het commando `/auth`, of met de knop “**Een rol nemen**” van een [staffpaneel](./display.mdx#staff).
 4. Er begint een **tijdelijke sessie**, voor de duur die voor de rol is ingesteld.
 5. Als de sessie afloopt, halen we de rol automatisch weg.
@@ -87,11 +88,11 @@ Wanneer je een passkey gebruikt, opent er een externe link in je browser, in de 
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Authenticatieprofiel (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Authenticatieprofiel (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Met dit commando beheer je je persoonlijke authenticatieprofiel. Het werkt op elke server en in privéberichten, en je profiel is overal hetzelfde.
+Met dit commando, dat vóór versie 4.0.0 `/auth-profile` heette, beheer je je persoonlijke authenticatieprofiel. Het werkt op elke server en in privéberichten, en je profiel is overal hetzelfde.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Je actieve sessies, met hun vervaldatum, staan in het paneel van het commando [`
 ### Auditlog {#profile-audit}
 
 Je profiel toont de 3 laatste acties op je account. De knop “**Alle logs bekijken**” opent het volledige logboek, met paginering, inclusief de betreffende server.
+
+### Taal van de bot {#profile-language}
+
+Met het menu “**Kies de taal van de bot**” bepaal je in welke taal RaidProtect je antwoordt, op alle servers. De details staan op de pagina [Taal](../language.md#me).
 
 ### Account resetten {#reset}
 
@@ -201,7 +206,7 @@ Klik op “**Bewerken**” naast “**Serverconfiguratie**” om het venster “
 - **Standaardsessieduur**: de duur die voor nieuwe rollen wordt voorgesteld, in de notatie `30m`, `2h` of `1d`. Maximaal 8 uur in de gratis versie, 24 uur op een <PremiumTag />-server. Standaard: 10 minuten.
 - **Standaard minimumniveau**: het niveau dat voor nieuwe rollen wordt voorgesteld. Standaard: A.
 - **Minimumniveau van managers**: het niveau dat een manager moet halen om het paneel te openen. Standaard: A.
-- **Webhook-URL (leeg laten om te wissen)**: Discord-webhook die de logs van de AM ontvangt (optioneel). Alleen URL's van Discord-webhooks worden geaccepteerd.
+- **Webhook-URL (leeg laten om te wissen)**: [Discord-webhook](/learn/discord-webhook) die de logs van de AM ontvangt (optioneel). Alleen URL's van Discord-webhooks worden geaccepteerd.
 
 Managers kunnen deze instellingen niet wijzigen.
 
@@ -221,7 +226,7 @@ Het tabblad Rollen toont je beschermde rollen met hun niveau, sessieduur en aant
 6. Kies een **aanpak voor het toevoegen** (zie hieronder).
 7. We detecteren de leden die deze rol al hebben: pas de selectie aan en klik op “**Uitnodigingen versturen**” (of op “**Overslaan**”).
 
-Elk gekozen lid wordt aan de rol gekoppeld met de status **Actief** als zijn of haar niveau volstaat, anders **Uitgenodigd**: het lid krijgt dan een dm met het verzoek `/auth-profile` in te stellen.
+Elk gekozen lid wordt aan de rol gekoppeld met de status **Actief** als zijn of haar niveau volstaat, anders **Uitgenodigd**: het lid krijgt dan een dm met het verzoek `/me` in te stellen.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Voeg ze toe aan de Authentication Manager: de rol wordt niet meer permanent toeg
 
 ### Hoe voorkom ik dat een gehackt admin-account de server vernietigt?
 
-Laat geen gevoelige machtigingen permanent toegewezen. Met een beschermde rol moet een hacker die het Discord-account overneemt nog steeds de passkey, de 2FA-code of de pincode van het lid doorstaan om de rol te krijgen. Na 5 mislukte pogingen wordt het profiel 1 uur vergrendeld, en na 10 pogingen worden al zijn toegangsrechten ingetrokken.
+Laat geen gevoelige machtigingen permanent toegewezen. Met een beschermde rol moet een hacker die [het Discord-account overneemt](/learn/hacked-account) nog steeds de passkey, de 2FA-code of de pincode van het lid doorstaan om de rol te krijgen. Na 5 mislukte pogingen wordt het profiel 1 uur vergrendeld, en na 10 pogingen worden al zijn toegangsrechten ingetrokken.
 
 ### Is de Authentication Manager gratis?
 
@@ -321,7 +326,7 @@ Ja, voor 3 beschermde rollen en 20 gebruikers, met sessies van maximaal 8 uur. [
 
 ### Moet ik me op elke server authenticeren?
 
-Je maakt je profiel maar één keer aan: `/auth-profile` geldt voor alle servers. De sessies open je met `/auth` op de server waar de rol staat.
+Je maakt je profiel maar één keer aan: `/me` geldt voor alle servers. De sessies open je met `/auth` op de server waar de rol staat.
 
 ### Welke authenticatiemethoden zijn beschikbaar?
 
@@ -337,7 +342,7 @@ We halen de beschermde rol automatisch weg bij het lid. Het lid moet zich opnieu
 
 ### Wat moet ik doen als ik mijn authenticatiegegevens vergeet?
 
-Vanuit je profiel `/auth-profile` reset de knop “**Ik ben mijn auths vergeten**” je account volledig: al je methoden worden verwijderd en je toegang ingetrokken. Deze actie is onomkeerbaar en vereist een volledige herconfiguratie.
+Vanuit je profiel `/me` reset de knop “**Ik ben mijn auths vergeten**” je account volledig: al je methoden worden verwijderd en je toegang ingetrokken. Deze actie is onomkeerbaar en vereist een volledige herconfiguratie.
 
 ### Hoeveel rollen kun je met de Authentication Manager beschermen?
 

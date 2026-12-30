@@ -30,7 +30,7 @@ import hiLocale from './locales/hi';
 import thLocale from './locales/th';
 
 export const ADVENT_YEAR = 2026;
-export const CHANGELOG_URL = '/docs/changelog#3-18-0';
+export const CHANGELOG_URL = '/docs/changelog#4-0-0';
 
 /* Emojis custom du bot, servis par le CDN de Discord. */
 export const EMOJI = {
@@ -95,3 +95,5 @@ export const LOCALES: Record<string, AdventLocale> = {
 export function getLocale(locale: string): AdventLocale {
   return LOCALES[locale] ?? en;
 }
+
+export const dayIcon = (days: AdventLocale['days'], n: number) => emojiUrl(n === 25 ? EMOJI.heart : days[n]?.emoji ?? EMOJI.calendar);

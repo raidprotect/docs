@@ -1,5 +1,6 @@
 ---
 title: "Discord 服务器备份：创建与恢复"
+heading: "备份：出问题后恢复服务器"
 sidebar_label: 备份
 description: "用 RaidProtect 备份您的 Discord 服务器（频道、身份组、权限、设置、表情符号），遭遇袭击后即可恢复，还能只需几次点击就撤销某个成员做出的更改。"
 keywords: ["备份", "恢复服务器", "找回删除的频道", "频道被删", "炸服", "服务器被毁", "管理员叛变", "复制服务器", "撤销"]
@@ -8,7 +9,7 @@ keywords: ["备份", "恢复服务器", "找回删除的频道", "频道被删",
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-遭遇袭击、管理员账号被盗，或是操作失误？有了 RaidProtect 的备份，您无需手动重来，就能让 Discord 服务器恢复原样。
+遭遇袭击、[管理员账号被盗](/learn/hacked-account)，或是操作失误？有了 RaidProtect 的备份，您无需手动重来，就能让 Discord 服务器恢复原样。
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
 | 您的情况 | 该怎么做 |
 | --- | --- |
-| 有成员搞砸了一切，或误删了某个频道 | [回退](#undo)：只撤销您选择的更改。 |
+| 有成员[搞砸了一切](/learn/discord-nuke)，或误删了某个频道 | [回退](#undo)：只撤销您选择的更改。 |
 | 整个服务器都受到影响 | [恢复备份](#restore)：服务器回到某一天的状态。 |
 | 您准备做一次大改动 | 开始前先[创建备份](#create)。 |
 
@@ -117,7 +118,7 @@ RaidProtect 会为您保存两样东西：
 | 被添加的机器人、邀请、子区和 AutoMod 规则 | |
 
 :::warning
-被重新创建的频道**不带消息**。被重新创建的 Webhook 地址会改变：请在所有用到旧地址的地方替换掉它。
+被重新创建的频道**不带消息**。被重新创建的 [Webhook](/learn/discord-webhook) 地址会改变：请在所有用到旧地址的地方替换掉它。
 :::
 
 <details>

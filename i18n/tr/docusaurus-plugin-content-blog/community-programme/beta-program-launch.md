@@ -1,5 +1,6 @@
 ---
 title: 'Beta Programı başlıyor'
+description: "RaidProtect'in yeniliklerini herkesten önce deneyin ve geliştirmemize yardım edin: beta programı açık, nasıl katılacağınız burada."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

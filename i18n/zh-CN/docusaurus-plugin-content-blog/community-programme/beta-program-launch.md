@@ -1,5 +1,6 @@
 ---
 title: '测试计划正式开放'
+description: "抢先体验 RaidProtect 的新功能，并帮助我们改进：测试计划现已开放，了解如何加入。"
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

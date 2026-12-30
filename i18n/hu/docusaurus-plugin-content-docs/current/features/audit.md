@@ -1,5 +1,6 @@
 ---
 title: "Discord szerver biztonsági ellenőrzése és auditja"
+heading: "Biztonsági audit: találd meg a szervered gyenge pontjait"
 sidebar_label: Biztonsági audit
 description: "Ellenőrizd a Discord szervered biztonságát az /audit paranccsal: 100-as pontszám, a hibák listája, és egy gomb a legtöbb javításához."
 keywords: ["biztonságos szerver", "biztonság ellenőrzése", "veszélyes jogosultságok", "biztonsági rések", "diagnosztika"]
@@ -46,7 +47,7 @@ A **tájékoztató** ellenőrzések megjelennek a jelentésben, de nem befolyás
 |---|---|---|
 | **Szerverbeállítások** | Ellenőrzési szint, szókimondó tartalom szűrője, kétlépcsős azonosítás (2FA) a moderáláshoz, alapértelmezett értesítések, raid riasztások | DM Lock (nyilvános szerver), botok száma |
 | **Szerepkörök** | Az `@everyone` jogosultságai, önállóan felvehető szerepkörök, meghívókkal kapott szerepkörök, adminisztrátori szerepkörök | Adminisztrátor botok |
-| **Csatornák** | Csatornajogosultságok az `@everyone` számára, felesleges csatornajogosultságok | A csapatszerepkörök beszédengedélyei, régi webhookok |
+| **Csatornák** | Csatornajogosultságok az `@everyone` számára, felesleges csatornajogosultságok | A csapatszerepkörök beszédengedélyei, régi [webhookok](/learn/discord-webhook) |
 
 Néhány pontosítás ezekről az ellenőrzésekről:
 
@@ -107,7 +108,7 @@ Futtasd a RaidProtect `/audit` parancsát. Ellenőrzi a szerver beállításait,
 
 ### Hogyan tehetem biztonságossá a Discord szerveremet?
 
-Kezdd az audit által ellenőrzött pontokkal: „**Közepes**” vagy magasabb ellenőrzési szint, a szókimondó tartalom szűrője minden tagra bekapcsolva, a moderációhoz kötelező kétlépcsős azonosítás, és semmilyen érzékeny jogosultság az `@everyone` szerepkörön. Ezután védd meg az adminisztrátori szerepköreidet az [Authentication Managerrel](./authentication-manager.mdx).
+Kezdd [az alapvető beállításokkal](/learn/secure-discord-server), amelyeket az audit részben ellenőriz: „**Közepes**” vagy magasabb ellenőrzési szint, a szókimondó tartalom szűrője minden tagra bekapcsolva, a moderációhoz kötelező kétlépcsős azonosítás, és semmilyen érzékeny jogosultság az `@everyone` szerepkörön. Ezután védd meg az adminisztrátori szerepköreidet az [Authentication Managerrel](./authentication-manager.mdx).
 
 ### Milyen jogosultságokat vegyek el az `@everyone` szerepkörtől a Discordon?
 

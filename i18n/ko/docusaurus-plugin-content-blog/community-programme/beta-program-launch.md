@@ -1,5 +1,6 @@
 ---
 title: '베타 프로그램 오픈'
+description: "RaidProtect 신기능을 가장 먼저 써 보고 개선을 도와주세요. 베타 프로그램이 열렸어요. 참여 방법을 알려 드려요."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

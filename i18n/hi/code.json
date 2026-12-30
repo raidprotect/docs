@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect एक फ़्रेंच Discord बॉट है, जिसका मकसद आपके सर्वर को बुरी नीयत वाले यूज़र से आसानी से बचाना है।",
+    "message": "अपने Discord सर्वर को रेड, स्पैम और ठगी से बचाएँ: कैप्चा, एंटी-रेड, एंटी-स्पैम और मॉडरेशन, मुफ़्त और 30 भाषाओं में।",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -310,7 +310,7 @@
     "message": "पूरी मॉडरेशन (बैन, किक, म्यूट, जेल…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "किक मोड + DM (जॉइन लॉक और रेडमोड)"
+    "message": "नए आने वालों को DM के साथ किक (रेड या जॉइन लॉक के दौरान)"
   },
   "premium.compare.cat.reports": {
     "message": "रिपोर्ट"
@@ -319,7 +319,7 @@
     "message": "भरोसेमंद रोल (पहले से टाइमआउट)"
   },
   "premium.compare.cat.authManager": {
-    "message": "ऑथेंटिकेशन मैनेजर"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "सुरक्षित रोल"
@@ -331,7 +331,7 @@
     "message": "सेशन अवधि"
   },
   "premium.compare.cat.display": {
-    "message": "पब्लिक डिस्प्ले"
+    "message": "पैनल"
   },
   "premium.compare.row.panels": {
     "message": "जानकारी पैनल"
@@ -445,7 +445,7 @@
     "message": "Founder से बॉट का कस्टमाइज़ेशन और सभी मॉड्यूल की बढ़ी हुई सीमाएँ खुलती हैं। Business में अलग और समर्पित इंस्टेंस के साथ इंसानी सहयोग (ऑडिट, आपकी ज़रूरत के हिसाब से इंटीग्रेशन, विशेषज्ञ का फ़ॉलो-अप) भी जुड़ता है, अनुरोध पर।"
   },
   "premium.layout.title": {
-    "message": "प्रीमियम"
+    "message": "प्रीमियम: फ़ायदे और कीमतें"
   },
   "premium.layout.description": {
     "message": "RaidProtect प्रीमियम को जानें: बॉट का कस्टमाइज़ेशन, बढ़ा हुआ ऑथेंटिकेशन मैनेजर, HoneyPot की उन्नत सज़ाएँ, पब्लिक बीटा की सुविधाओं तक पहुँच।"
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "प्रीमियम को जानें",
+    "message": "फ़ायदे देखें",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Discord में जोड़ें",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "क्रिएटर और स्ट्रीमर के लिए RaidProtect",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "एक लाइव, एक वायरल शॉर्ट, एक शाउटआउट: आपका सर्वर एक रात में दोगुना हो सकता है, रेड और बॉट समेत। RaidProtect उछाल को संभालता है और अनचाहे लोगों को छाँट देता है।",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "सुरक्षा को जानें",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "RaidProtect से अपनी कम्युनिटी को सुरक्षित रखने वाले क्रिएटर",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "वायरल होने का दूसरा पहलू",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "आपकी ऑडियंस जितनी बढ़ती है, आपका सर्वर उतना ही उन चीज़ों को खींचता है जिन्हें आप वहाँ नहीं देखना चाहते।",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "लाइव या शाउटआउट के बाद रेड",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "ज़्यादा लोगों की नज़र में आना ट्रोल को भी खींचता है: अकाउंटों की लहरें स्पैम करने और आपकी चैट बिगाड़ने आ जाती हैं।",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "बॉट और फ़ालतू अकाउंट",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "सेल्फ़-बॉट, दोबारा इस्तेमाल हुए अकाउंट और नकली फ़ॉलोअर फ़ार्म आपके सर्वर के बढ़ना शुरू करते ही उसे गंदा कर देते हैं।",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "स्पैम और बेलगाम सेल्फ़-प्रमोशन",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "खुद के प्रमोशन के लिंक, “free nitro” स्कैम और इमोजी की बाढ़ आपकी कम्युनिटी की असली बातचीत को दबा देते हैं।",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "उछाल झेलने के लिए बना",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect की सुरक्षाएँ, तेज़ी से बढ़ती कम्युनिटी के हिसाब से सेट की गई।",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "उछाल के लिए बना एंटी-रेड",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "लाइव या शाउटआउट के बाद RaidProtect नए आने वालों को रोक देता है और उछाल गुज़रने तक चैनल लॉक कर देता है, फिर अपने आप सब दोबारा खोल देता है।",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "रेडमोड को जानें",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "DM लॉक",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "ठगों को आपका रूप धरकर आपके मेंबर को प्राइवेट मैसेज में परेशान करने से रोकें।",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "DM सुरक्षित करें",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "अपने आप चलने वाला एंटी-स्पैम",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "फ़्लड, खुद के प्रमोशन और “free nitro” लिंक पर सज़ा देता है, आपको उँगली तक हिलानी नहीं पड़ती।",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "एंटी-स्पैम सेट करें",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "मॉडरेशन में पारदर्शिता",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "सार्वजनिक मॉडलॉग और नियमित सारांश आपकी ऑडियंस को दिखाते हैं कि कम्युनिटी स्वस्थ और अच्छी तरह संभाली जा रही है।",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "पारदर्शिता को जानें",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "सुरक्षित Discord सर्वर",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "इमेज वाले स्कैम रोके गए",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "रोके गए स्पैम",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "सुरक्षित मेंबर",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "आपकी बढ़त के साथ चलने वाला प्रीमियम",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "मुफ़्त वर्शन पहले से आपकी कम्युनिटी को सुरक्षित रखता है। प्रीमियम उसे बेफ़िक्र होकर बढ़ने के साधन देता है।",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "पारदर्शिता के कई सारांश एक साथ (एक सार्वजनिक, एक टीम के लिए)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "भरोसेमंद रोल, ताकि आपके नियमित मेंबर रिपोर्ट संभाल सकें",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "प्रीमियम को जानें",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "अपनी {highlight} को सुरक्षित करने के लिए तैयार?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "कम्युनिटी",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "कुछ ही सेकंड में RaidProtect जोड़ें और मॉडरेशन पर नहीं, अपने कंटेंट पर ध्यान दें।",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Discord में जोड़ें",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "गेम और गेमिंग सर्वर के लिए RaidProtect",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft या कोई भी हिट गेमिंग Discord: RaidProtect रेड रोकता है, बॉट छाँटता है और चीट के स्पैम को अपने आप बंद करता है।",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "सुरक्षा को जानें",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "RaidProtect से अपनी गेमिंग कम्युनिटी की रक्षा करने वाले",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "आपके सर्वर को क्या खतरा है",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "मशहूर गेम सर्वर रेड और ठगों का हमेशा का निशाना होता है।",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "रेड और ट्रोल की घुसपैठ",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "जैसे ही कोई गेम सर्वर बड़ा होता है, फ़ालतू अकाउंटों की लहरें आकर बड़े पैमाने पर स्पैम और ट्रोलिंग करती हैं।",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "बॉट और अकाउंट फ़ार्म",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "चीट बेचने वाले, बूस्टिंग सर्विस और नकली अकाउंट बड़ी संख्या में जुड़कर आपकी कम्युनिटी को गंदा करते हैं।",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "“free robux” स्कैम और चीट",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "स्कैम लिंक का स्पैम, अकाउंट की बिक्री और नकली प्रमोशन कुछ ही सेकंड में आपके सर्वर की चैट भर देते हैं।",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "बड़ी कम्युनिटी के लिए बना",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect की सुरक्षाएँ, कभी न सोने वाले गेम सर्वर के हिसाब से सेट की गई।",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "एंटी-रेड और लॉक",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "अकाउंटों की लहर आते ही RaidProtect नए आने वालों को रोक देता है और रेड गुज़रने तक चैनल लॉक कर देता है, Discord की 24 घंटे की सीमा से कहीं आगे तक।",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "रेडमोड को जानें",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "प्रवेश पर कैप्चा",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "हर खिलाड़ी अंदर आने से पहले साबित करता है कि वह इंसान है। बॉट फ़ार्म दरवाज़े पर ही रुक जाते हैं।",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "कैप्चा चालू करें",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "अपने आप चलने वाला एंटी-स्पैम",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "चीट के विज्ञापन, अकाउंट की बिक्री और स्कैम लिंक पर तुरंत सज़ा मिलती है, किसी दखल के बिना।",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "एंटी-स्पैम सेट करें",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "कम्युनिटी रिपोर्ट",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "आपके खिलाड़ी एक क्लिक में संदिग्ध कंटेंट और अकाउंट बता देते हैं: बड़े सर्वर पर कम्युनिटी आपके साथ मॉडरेशन करती है।",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "रिपोर्ट को जानें",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "सुरक्षित Discord सर्वर",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "इमेज वाले स्कैम रोके गए",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "रोके गए स्पैम",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "सुरक्षित मेंबर",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "कभी न सोने वाले गेम सर्वर के लिए प्रीमियम",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "मुफ़्त वर्शन पहले से ही मज़बूती से टिकता है। प्रीमियम बड़ी लहरों के लिए कड़े जवाब जोड़ता है।",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "ट्रोल की बड़ी लहरों को बाहर निकालने के लिए एंटी-रेड का किक मोड",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "बॉट के खिलाफ़ HoneyPot की उन्नत सज़ाएँ (किक, टाइमआउट, जेल)",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "चुपचाप मॉडरेशन: सज़ाओं के मैसेज अब चैट में नहीं दिखते",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "प्रीमियम को जानें",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "अपने {highlight} सर्वर को सुरक्षित करने के लिए तैयार?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "गेमिंग",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "कुछ ही सेकंड में RaidProtect जोड़ें और अपने खिलाड़ियों को खेल पर ध्यान देने दें।",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Discord में जोड़ें",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "हमेशा एक कदम {highlight} रहें",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord नूक यानी परमिशन के गलत इस्तेमाल से सर्वर को अंदर से तबाह करना: चैनल हटाना, बड़े पैमाने पर बैन। परिभाषा, रेड से फ़र्क और बचाव।",
+    "message": "Discord नूक सर्वर को अंदर से तबाह करता है: चैनल हटाना, बड़े पैमाने पर बैन। इससे कैसे बचें, और बाद में अपना सर्वर कैसे वापस पाएँ।",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -2286,7 +1970,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "न्यूनतम विशेषाधिकार यानी हर मेंबर और बॉट को सिर्फ़ उतनी परमिशन देना जितनी बिल्कुल ज़रूरी है। यह आपकी एंटी-नूक की सबसे अच्छी रक्षा क्यों है और इसे कैसे लागू करें।",
+    "message": "हर मेंबर और बॉट को सिर्फ़ ज़रूरी परमिशन दें। नूक के ख़िलाफ़ यह आपकी सबसे अच्छी रक्षा क्यों है और इसे कैसे लागू करें।",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2122,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "सेल्फ़-बॉट API के ज़रिए किसी Discord यूज़र अकाउंट को ऑटोमेट करता है, जो Discord में मना है। यह क्या है, रेड और स्पैम में कैसे इस्तेमाल होता है और इससे कैसे बचें।",
+    "message": "सेल्फ़-बॉट किसी आम Discord अकाउंट को ऑटोमेट करता है, जो Discord में मना है। यह क्या है, रेड और स्पैम में कैसे इस्तेमाल होता है और इससे कैसे बचें।",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2322,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Jalapeno जैसा बॉट “this server is raidable” दिखा रहा है? यह मैसेज सिर्फ़ यह बताता है कि बाहरी ऐप्लिकेशन की अनुमति है। इसका असली मतलब क्या है और अपने सर्वर को कैसे सुरक्षित रखें।",
+    "message": "कोई बॉट “this server is raidable” दिखा रहा है? यह सिर्फ़ बताता है कि बाहरी ऐप्लिकेशन की अनुमति है। इसका असली मतलब क्या है और क्या सेट करें।",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3052,7 @@
     "message": "आज {time} बजे"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette को सॉफ़्टबैन कर दिया गया और उसके मैसेज हटा दिए गए।"
+    "message": "lucas4821 को सॉफ़्टबैन कर दिया गया और उसके मैसेज हटा दिए गए।"
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "#honeypot पर मैसेज भेजें"
@@ -8127,7 +7811,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Discord में कैप्चा, बाहरी वेब पेज या Activity: नए मेंबर को वेरिफ़ाई करने के तरीके, हर तरीका क्या जुटाता है, और IP एड्रेस के बिना डबल अकाउंट कैसे पहचाने जाते हैं।",
+    "message": "Discord में कैप्चा, वेब पेज या Activity: नए मेंबर को कैसे वेरिफ़ाई करें, हर तरीका क्या जुटाता है, और IP के बिना डबल अकाउंट कैसे पहचानें।",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8345,9 +8029,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "वेरिफ़ाई करें"
-  },
-  "mockup.captcha.opening": {
-    "message": "वेरिफ़िकेशन Activity खुल रही है…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "आपका स्वागत है"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "टिकट बिक्री",
+    "message": "कल",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Premium के साथ और आगे बढ़ें"
   },
   "premiumPromo.cta": {
-    "message": "Premium देखें"
+    "message": "फ़ायदे देखें"
   },
   "premiumPromo.only": {
     "message": "केवल Premium सर्वरों के लिए"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "टूर्नामेंट ~~रात 8 बजे~~ **__रात 9 बजे__** शुरू होगा, ज़रूर आइए!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect अभी आपके सर्वर पर नहीं है?"
+  },
+  "inviteCard.text": {
+    "message": "मुफ़्त, और पहले से 4,00,000 से ज़्यादा सर्वरों पर।"
+  },
+  "notFound.snake.label": {
+    "message": "मिनी-गेम: एंटी-स्पैम साँप"
+  },
+  "notFound.snake.score": {
+    "message": "निगले गए स्पैम: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "फिर खेलें"
+  },
+  "notFound.snake.keys": {
+    "message": "मुड़ने के लिए कीबोर्ड के ऐरो कीज़"
+  },
+  "notFound.snake.swipe": {
+    "message": "मुड़ने के लिए उँगली स्वाइप करें"
+  },
+  "notFound.snake.best": {
+    "message": "रिकॉर्ड: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "गेम की आवाज़"
+  },
+  "learn.group.urgent": {
+    "message": "आप किसी समस्या में हैं"
+  },
+  "learn.group.urgent.text": {
+    "message": "हैक हुआ अकाउंट, रेड, स्पैम: अभी क्या करें, और दोबारा होने से कैसे रोकें।"
+  },
+  "learn.group.protect": {
+    "message": "अपने सर्वर की सुरक्षा करें"
+  },
+  "learn.group.protect.text": {
+    "message": "वे सेटिंग जो ज़रूरत पड़ने से पहले एक बार ठीक से कर लेनी चाहिए।"
+  },
+  "learn.group.spot": {
+    "message": "जालों को पहचानें"
+  },
+  "learn.group.spot.text": {
+    "message": "स्कैम, अकाउंट चोरी और आम गलतफ़हमियाँ: ये दिखते कैसे हैं।"
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "हैक हुआ Discord अकाउंट"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "अकाउंट अपने आप पोस्ट करे, ईमेल बदल गया हो: कंट्रोल वापस कैसे पाएँ, और जब यह आपके सर्वर के किसी मेंबर के साथ हो तो क्या करें।"
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord वेबहुक"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "ऐसा पता जिससे बिना अकाउंट के किसी चैनल में पोस्ट किया जा सकता है। यह लीक क्यों होता है, और स्पैम कैसे रोकें।"
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "अपने Discord सर्वर को सुरक्षित करें"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "परमिशन, बॉट, वेरिफ़िकेशन, लॉग: दस सेटिंग जिन्हें एक-एक करके चालू करें, सबसे ज़रूरी से शुरू करके।"
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord परमिशन"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "एडमिनिस्ट्रेटर, रोल मैनेज करें, वेबहुक मैनेज करें: हर एक असल में क्या करने देती है, और किसे दें।"
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord स्कैम"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "नकली Nitro, कैसीनो, “मेरा गेम टेस्ट करो”, नकली सपोर्ट: ये कैसे दिखते हैं, और वे बारीकियाँ जो इन्हें पकड़वा देती हैं।"
+  },
+  "learn.captcha-discord.fig": {
+    "message": "मेंबर को वेरिफ़ाई करने के तीन तरीके। सिर्फ़ एक में उसका IP पता किसी साइट को मिलता है।"
+  },
+  "learn.discord-nuke.fig": {
+    "message": "टीम का एक अकाउंट हैक हो गया: एक मिनट से कम में सारे चैनल गायब हो गए।"
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "यह लगभग तुरंत हो जाता है, और Discord में इसे पलटने का कोई बटन नहीं है: [बैकअप](#recover) के बिना चैनल, रोल और परमिशन हाथ से दोबारा बनाने पड़ते हैं।"
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "नूक के बाद अपना सर्वर वापस पाएँ"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "तबाह हुआ सर्वर ज़रूरी नहीं कि हमेशा के लिए गया। [RaidProtect का बैकअप](/docs/features/backup) पीछे लौट सकता है: वह हटाए गए चैनल और रोल उनकी परमिशन के साथ दोबारा बनाता है, और हमलावर ने जो जोड़ा था उसे हटा देता है।"
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "तीन चैनल हटाए गए, एक क्लिक, और वे अपनी परमिशन के साथ लौट आए।"
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**हमले के समय आपके पास RaidProtect नहीं था? उसे अभी जोड़ें।** Discord हर बदलाव का रिकॉर्ड, करने वाले के साथ, रखता है। RaidProtect उसे पढ़ता है और सर्वर को पिछले 2 दिन से पहले की हालत में लौटा सकता है, या [Premium](/premium) के साथ पिछले 30 दिन से पहले की।"
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**पहले हमलावर को रोकें।** उसके रोल हटाएँ या उसे बैन करें, और जो बॉट उसने जोड़े हैं उन्हें निकालें, वरना मरम्मत के दौरान वह फिर शुरू कर सकता है।"
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**`/backup` खोलें**, फिर “ऑटोमैटिक बैकअप” चुनें। डिफ़ॉल्ट रूप से सिर्फ़ सर्वर का मालिक रीस्टोर कर सकता है।"
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**मेंबर के हिसाब से फ़िल्टर करें**: उस अकाउंट ने जो भी बदला है वह पहले से चुना हुआ होता है, और सर्वर का बाकी हिस्सा नहीं बदलता।"
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**प्रीव्यू देखें**, फिर कन्फ़र्म करें। उससे पहले कुछ नहीं बदलता।"
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**जो वापस नहीं आता:** हटाए गए चैनलों के मैसेज, और बैन किए गए मेंबर, जिन्हें अनबैन करके दोबारा इनवाइट करना पड़ता है।"
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**ज़्यादा देर न करें**: हमला जितना पुराना होगा, उतना कम पीछे जा सकते हैं। और अगर आज सब ठीक है, तो एक बार `/backup` खोल लें: ऑटोमैटिक बैकअप शुरू हो जाता है, और हमलावर RaidProtect को निकाल भी दे तो भी वह आपको मिलता रहेगा।"
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "हाँ, काफ़ी हद तक। /backup कमांड से RaidProtect चैनल, रोल और उनकी परमिशन दोबारा बनाता है, भले ही आप उसे हमले के बाद जोड़ें: वह 2 दिन पीछे तक जाता है, या Premium के साथ 30 दिन। हटाए गए मैसेज चले जाते हैं, और बैन किए गए मेंबर को अनबैन करना पड़ता है।"
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord परमिशन: कौन-सी खतरनाक हैं?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "एडमिनिस्ट्रेटर, रोल मैनेज करें, वेबहुक मैनेज करें: हर Discord परमिशन असल में क्या करने देती है, कौन-सी जोखिम भरी हैं और किसे दें।"
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord परमिशन"
+  },
+  "learn.discord-permissions.title": {
+    "message": "जोखिम भरी Discord परमिशन"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "कोई परमिशन तब खतरनाक होती है जब एक हैक हुआ अकाउंट ही सर्वर को तबाह करने या उसके सभी मेंबर को फँसाने के लिए काफ़ी हो। सबसे संवेदनशील हैं एडमिनिस्ट्रेटर, सर्वर मैनेज करें, रोल मैनेज करें, चैनल मैनेज करें और वेबहुक मैनेज करें।"
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "हैक हुआ अकाउंट क्या कर सकता है"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "कोई परमिशन देने से पहले खुद से पूछें: अगर कल यह अकाउंट [हैक](/learn/hacked-account) हो जाए तो क्या होगा?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "कोई परमिशन चुनें और देखें कि गलत व्यक्ति के हाथ में वह क्या करने देती है।"
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "परमिशन, सबसे जोखिम भरी से सबसे आम तक"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "परमिशन"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "यह क्या करने देती है"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "किसे दें"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "सब कुछ, बिना किसी अपवाद के, प्राइवेट चैनलों में भी"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "मालिक और एक-दो लोग"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "सर्वर मैनेज करें"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "सर्वर की सेटिंग बदलना और बॉट जोड़ना"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "रोल मैनेज करें"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "अपने से नीचे के रोल बनाना, बदलना और देना"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "चैनल मैनेज करें"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "चैनल बनाना, बदलना और हटाना"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "वेबहुक मैनेज करें"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "[वेबहुक](/learn/discord-webhook) बनाना, जो बाहर से पोस्ट करते हैं"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "बैन करें, किक करें"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "मेंबर को सर्वर से निकालना"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "भरोसेमंद मॉडरेटर"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "@everyone को मेंशन करें"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "पूरे सर्वर को नोटिफ़िकेशन भेजना"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "घोषणाएँ करने वाली टीम"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "मैसेज मैनेज करें"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "दूसरों के मैसेज हटाना"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "मॉडरेटर"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "मेंबर को टाइमआउट करें"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "किसी मेंबर को लिखने से रोकना, ज़्यादा से ज़्यादा 28 दिन"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "सभी मॉडरेटर"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "एडमिनिस्ट्रेटर अलग क्यों है"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "यह परमिशन बाकी सभी परमिशन देती है और **चैनलों की सेटिंग को अनदेखा करती है**। एडमिनिस्ट्रेटर रोल आपके प्राइवेट चैनल देख लेता है, भले ही आपने उसकी पहुँच बंद की हो।"
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "बहुत-से बॉट सुविधा के लिए यही माँगते हैं। ज़्यादातर को इसकी ज़रूरत नहीं होती: इसे हटाकर देखें और सिर्फ़ वही रखें जो उनके डॉक्यूमेंटेशन में माँगा गया है।"
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "टीम के लिए RaidProtect का [Authentication Manager](/docs/features/authentication-manager) इस रोल को हमेशा रखे रहने से बचाता है: हर कोई ज़रूरत पड़ने पर ऑथेंटिकेट करता है, और सेशन के बाद रोल हटा दिया जाता है।"
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "रोल का पदानुक्रम"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "सर्वर की सेटिंग में रोल का क्रम तय करता है कि कौन किस पर कार्रवाई कर सकता है। कोई मॉडरेटर या बॉट सिर्फ़ उन्हीं मेंबर को सज़ा दे सकता है जिनका सबसे ऊँचा रोल **उसके अपने रोल से नीचे** हो। वह अपने से ऊपर का रोल भी नहीं दे सकता।"
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**RaidProtect को सूची में सबसे ऊपर रखें**, वरना वह कुछ मेंबर को सज़ा नहीं दे पाएगा।"
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**सजावटी रोल सबसे नीचे रखें**, बिना किसी परमिशन के।"
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**किसी चैनल में दो रोल एक-दूसरे के उलट हों तो अनुमति जीतती है।** किसी मेंबर को रोकना हो तो उससे वह रोल हटा दें जो अनुमति देता है।"
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "अपनी परमिशन की छँटाई करें"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**@everyone से शुरू करें।** ये परमिशन सभी मेंबर के पास होती हैं: इनमें से कोई भी मैनेज करने या मॉडरेट करने के काम की नहीं होनी चाहिए।"
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**टीम का हर रोल खोलें** और वह हटा दें जो हर हफ़्ते काम नहीं आता।"
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**बॉट के रोल जाँचें**, खासकर वे जिनके पास एडमिनिस्ट्रेटर है।"
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**नतीजा जाँचें** RaidProtect के [ऑडिट](/docs/features/audit) से: वह चैनल-दर-चैनल जोखिम भरी परमिशन बताता है।"
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Discord पर सबसे खतरनाक परमिशन कौन-सी है?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "एडमिनिस्ट्रेटर। वह बाकी सभी परमिशन देती है और चैनलों की पाबंदियाँ अनदेखी करती है। सर्वर तबाह करने के लिए हैक हुआ एक एडमिनिस्ट्रेटर अकाउंट ही काफ़ी है।"
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "क्या बॉट को एडमिनिस्ट्रेटर देना चाहिए?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "लगभग कभी नहीं। कोई कॉम्प्रोमाइज़ हुआ बॉट सब कुछ हटा सकता है। उसे सिर्फ़ वही परमिशन दें जो आपके इस्तेमाल किए जा रहे फ़ीचर माँगते हैं।"
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "कोई मॉडरेटर किसी मेंबर को सज़ा क्यों नहीं दे पाता?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "क्योंकि उस मेंबर का सबसे ऊँचा रोल मॉडरेटर के रोल के बराबर या उससे ऊपर है। रोल की सूची में मॉडरेटर का रोल ऊपर ले जाएँ।"
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "@everyone के पास कौन-सी परमिशन रहने दें?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "पब्लिक चैनलों में पढ़ना और लिखना, रिएक्ट करना, वॉइस में बोलना। ऐसा कुछ नहीं जो मैनेज करने, मॉडरेट करने या पूरे सर्वर को मेंशन करने के काम आए।"
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "न्यूनतम विशेषाधिकार का सिद्धांत"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "अपने Discord सर्वर को सुरक्षित करें"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "चोरी हुआ Discord वेबहुक"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Discord नूक क्या है?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "कुछ ही सेकंड में अकाउंटों की लहर आ जाती है। एंटी-रेड मोड इनवाइट बंद कर देता है और आने वालों को किक कर देता है।"
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "कोई सज़ा चुनें और देखें कि मेंबर फिर भी क्या कर सकता है।"
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord स्कैम: उन्हें पहचानें और मेंबर को बचाएँ"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "नकली Nitro, MrBeast कैसीनो, “मेरा गेम टेस्ट करो”, नकली सपोर्ट और QR कोड: सबसे आम Discord स्कैम, तस्वीरों के साथ, और उन्हें कैसे पहचानें।"
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord स्कैम"
+  },
+  "learn.discord-scams.title": {
+    "message": "सबसे आम Discord स्कैम"
+  },
+  "learn.discord-scams.definition": {
+    "message": "ज़्यादातर Discord स्कैम आपका अकाउंट चुराना चाहते हैं, फिर उससे आपके दोस्तों को फँसाते हैं। ये अक्सर आपके किसी जानने वाले के हैक हुए अकाउंट से आते हैं, किसी तोहफ़े, जल्दबाज़ी या मदद की गुहार के साथ।"
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "मुफ़्त नकली Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "कोई मैसेज आपको Nitro देता है, साथ में जल्दी खोलने के लिए लिंक। पेज Discord जैसा दिखता है और आपसे लॉग इन करने को कहता है: आपका पासवर्ड सीधे स्कैमर के पास चला जाता है।"
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "नकली Nitro गिफ़्ट। पता अक्षर-अक्षर पढ़ें: स्कैम यहीं पकड़ में आता है।"
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "असली गिफ़्ट Discord के अंदर ही खुलता है और कभी आपसे दोबारा लॉग इन करने को नहीं कहता।"
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "कैसीनो और क्रिप्टो, तस्वीरों में"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "चार स्क्रीनशॉट, लगभग कोई टेक्स्ट नहीं: MrBeast जैसी कोई हस्ती किसी कैसीनो साइट पर पैसे बाँट रही है। अपनी “जीत” निकालने के लिए पहले पैसे भरने पड़ते हैं। पैसा असल में होता ही नहीं।"
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "इस समय का सबसे फैला हुआ स्कैम: हैक हुए अकाउंट से हर चैनल में पोस्ट की गई तस्वीरें।"
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "[ScamLens](/docs/features/scam-images) इसी स्कैम को निशाना बनाता है, जो RaidProtect वाले सर्वरों पर डिफ़ॉल्ट रूप से चालू रहता है: सिर्फ़ पहले महीने में [2,60,000 तस्वीरें हटाई गईं](/blog/scamlens-1-month-recap)।"
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“क्या तुम मेरा गेम टेस्ट कर सकते हो?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "कोई दोस्त, या कोई मिलनसार अजनबी, अपने बनाए गेम पर आपकी राय माँगता है। फ़ाइल में एक [टोकन ग्रैबर](/learn/token-grabber) होता है, जो आपके पासवर्ड के बिना ही आपका अकाउंट चुरा लेता है।"
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "फ़ाइल खुलती है, कुछ नहीं होता, और आपका अकाउंट पहले ही चोरी हो चुका होता है।"
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "नकली Discord सपोर्ट और QR कोड"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "आपको बताया जाता है कि रिपोर्ट हुई है, अकाउंट जल्द हटने वाला है या वेरिफ़िकेशन ज़रूरी है। फिर कोड स्कैन करने, पासवर्ड देने या किसी “एजेंट” से बात करने को कहा जाता है।"
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "नाम और लोगो से कुछ साबित नहीं होता: कोई भी उन्हें कॉपी कर सकता है।"
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "एक बहुत फैला हुआ रूप: “मैंने गलती से तुम्हारा अकाउंट रिपोर्ट कर दिया, इसे रद्द करवाने के लिए इस एडमिन से संपर्क करो।” न कोई रिपोर्ट है, न कोई एडमिन।"
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "वे आदतें जो लगभग हमेशा काफ़ी होती हैं"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**किसी और तरीके से पुष्टि करें।** दोस्त ने कोई अजीब लिंक भेजा? क्लिक करने से पहले उसे कॉल करें या कहीं और लिखकर पूछें।"
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**साइट का पता पूरा पढ़ें**, खासकर अंत, पहले “/” से ठीक पहले।"
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**जल्दबाज़ी से सावधान रहें।** असली गिफ़्ट और असली सपोर्ट एक घंटा इंतज़ार कर सकते हैं।"
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**कभी न दें** पासवर्ड, SMS से मिला कोड या बैकअप कोड।"
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "क्या आप क्लिक कर चुके हैं? हमारे [हैक हुआ Discord अकाउंट](/learn/hacked-account) पेज के चरणों का पालन करें।"
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "अपने सर्वर की सुरक्षा कैसे करें"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**स्कैम वाली तस्वीरें फ़िल्टर करें** [ScamLens](/docs/features/scam-images) से: कुछ सेट करना नहीं पड़ता।"
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**लिंक फ़िल्टर करें** RaidProtect के [ऑटोमॉड](/docs/features/automod#links) से।"
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**मेंबर के बीच प्राइवेट मैसेज बंद करें** [DM लॉक](/docs/features/dm-lock) से: बहुत-से स्कैम इसी रास्ते से आते हैं।"
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**आने वालों को वेरिफ़ाई करें** [कैप्चा](/docs/features/captcha) से, ताकि ऑटोमेटेड अकाउंट रुकें।"
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**अपने मेंबर को आगाह करें।** दो उदाहरणों वाली एक घोषणा लंबे नियमों से बेहतर है।"
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "कैसे पता करें कि Nitro गिफ़्ट असली है?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "असली गिफ़्ट सीधे Discord में दिखता है और वहीं स्वीकार होता है। अगर आपको ऐसे पेज पर भेजा जाए जो पासवर्ड, QR कोड या बैंक कार्ड माँगे, तो वह स्कैम है।"
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "मेरा दोस्त मुझे स्कैम क्यों भेज रहा है?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "क्योंकि उसका अकाउंट हैक हो गया है। स्कैमर उसके सभी कॉन्टैक्ट को लिखता है, जो उस पर भरोसा करते हैं। अपने दोस्त को Discord के बाहर किसी और तरीके से बताएँ।"
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "मैंने Discord पर QR कोड स्कैन कर लिया, क्या करूँ?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "तुरंत अपना पासवर्ड बदलें: इससे सभी डिवाइस लॉग आउट हो जाते हैं, स्कैमर का भी। फिर टू-फ़ैक्टर ऑथेंटिकेशन चालू करें।"
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "क्या MrBeast सच में Discord पर तोहफ़े बाँटता है?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "किसी अजनबी या दोस्त के पोस्ट किए स्क्रीनशॉट से नहीं, और कैसीनो साइट पर भी नहीं। ये तस्वीरें नकली एडिट हैं।"
+  },
+  "learn.discord-scams.rel1": {
+    "message": "हैक हुआ Discord अकाउंट: क्या करें?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "टोकन ग्रैबर क्या है?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "स्कैम वाली तस्वीरें और ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Discord को मैसेज या अकाउंट रिपोर्ट करें"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "चोरी हुआ या स्पैम करता Discord वेबहुक: क्या करें?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "वेबहुक आपके Discord सर्वर पर स्कैम पोस्ट कर रहा है? उसे कैसे हटाएँ, लीक कहाँ से हुआ यह कैसे खोजें और इसे दोबारा होने से कैसे रोकें।"
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord वेबहुक"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord वेबहुक: स्पैम करे तो उसे रोकें"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "वेबहुक एक वेब पता है जिससे बिना अकाउंट या बॉट के Discord चैनल में पोस्ट किया जा सकता है। जिसके पास भी यह पता है वह पोस्ट कर सकता है। अगर वह स्पैम करे, तो उसे हटा दें: उसका पता उसी पल काम करना बंद कर देता है।"
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "वेबहुक किसलिए होता है?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "वह किसी बाहरी सेवा को चैनल से जोड़ता है: नया वीडियो, कोई अपडेट, दुकान में बिक्री। सेवा अपना मैसेज वेबहुक के पते पर भेजती है, और Discord उसे आपके चुने नाम और तस्वीर के साथ दिखाता है।"
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**यह पता एक पासवर्ड है।** Discord यह नहीं जाँचता कि इसे कौन इस्तेमाल कर रहा है। हालाँकि इससे सिर्फ़ पोस्ट किया जा सकता है: यह न आपके मेंबर तक पहुँच देता है, न बाकी मैसेज तक।"
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "स्पैम करते वेबहुक को रोकें"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**सर्वर की सेटिंग खोलें**, फिर “इंटीग्रेशन” और “वेबहुक” में जाएँ।"
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**जो पोस्ट कर रहा है उसे खोजें।** मैसेज पर दिखने वाले नाम पर भरोसा न करें: वह हर बार बदला जा सकता है। चैनल देखें।"
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**उसे हटा दें।** उसका नाम या चैनल बदलने से कुछ नहीं होता, पता वैसे ही चलता रहेगा।"
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**मैसेज हटाएँ** और अपने मेंबर को क्लिक न करने की चेतावनी दें।"
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "वेबहुक हटाते ही चुराया गया पता किसी काम का नहीं रहता।"
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**बैन करना काम नहीं करता**, क्योंकि पीछे कोई अकाउंट है ही नहीं। Discord का AutoMod भी मदद नहीं करता: वह बॉट और वेबहुक को नहीं जाँचता।"
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "लीक कहाँ से हुआ?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**पता साझा हो गया था**: स्क्रीनशॉट, कोई मैसेज, GitHub पर डाला गया प्रोजेक्ट।"
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**जुड़ी हुई सेवा हैक हो गई**, या उसकी कॉन्फ़िगरेशन दिख रही थी।"
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**टीम का कोई अकाउंट हैक हुआ** और उसी ने वेबहुक बनाया। यह सबसे गंभीर मामला है: जाँचें कि [उसने और क्या बदला](/learn/hacked-account)।"
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "वेबहुक किसने बनाया यह जानने के लिए सर्वर के लॉग देखें: Discord में आपके अपने, या [RaidProtect](/docs/features/logs) के।"
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "इसे दोबारा होने से रोकें"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**“वेबहुक मैनेज करें” परमिशन** सिर्फ़ एडमिनिस्ट्रेटर के लिए रखें: इससे पते दिखते हैं और नए बनाए जा सकते हैं। यह [जोखिम भरी परमिशन](/learn/discord-permissions) में से एक है।"
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**हर सेवा के लिए एक वेबहुक बनाएँ**, साफ़ नाम के साथ। लीक होने पर आपको सिर्फ़ एक हटाना पड़ेगा।"
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**जो अब काम के नहीं हैं उन्हें हटा दें।** RaidProtect का [ऑडिट](/docs/features/audit) पुराने वेबहुक बताता है।"
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**वेबहुक का पता कभी पब्लिश न करें**, प्राइवेट चैनल में भी नहीं।"
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "क्या पता चल सकता है कि वेबहुक कौन इस्तेमाल कर रहा है?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "नहीं। Discord यह नहीं दिखाता कि मैसेज किसने भेजा। सर्वर के लॉग सिर्फ़ यह दिखाते हैं कि वेबहुक किसने बनाया, बदला या हटाया।"
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "क्या चोरी हुआ वेबहुक मेरा सर्वर हैक कर सकता है?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "नहीं, वह सिर्फ़ अपने चैनल में पोस्ट करने देता है। खतरा उसके पोस्ट किए स्कैम लिंक से है, क्योंकि आपके मेंबर समझते हैं कि वे कोई आधिकारिक घोषणा पढ़ रहे हैं।"
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "क्या वेबहुक @everyone को मेंशन कर सकता है?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "हाँ, इसी वजह से चोरी हुआ वेबहुक इतना परेशान करता है। मैसेज साफ़ करने से पहले, उसे सबसे पहले हटाएँ।"
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "वेबहुक का पता कैसे बदलें?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "नया बनाएँ, उसका नया पता जुड़ी हुई सेवा में डालें, फिर पुराने को हटा दें।"
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "जोखिम भरी Discord परमिशन"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "हैक हुआ Discord अकाउंट: क्या करें?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Discord स्पैम क्या है?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "अपने Discord सर्वर को सुरक्षित करें"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "हैक हुआ Discord अकाउंट: वापस पाने के लिए क्या करें?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "आपका Discord अकाउंट हैक हो गया है या अपने आप मैसेज भेज रहा है? ईमेल बदल गया हो तब भी उसे कैसे वापस पाएँ और अपने सर्वर कैसे बचाएँ।"
+  },
+  "learn.hacked-account.term": {
+    "message": "हैक हुआ Discord अकाउंट"
+  },
+  "learn.hacked-account.title": {
+    "message": "हैक हुआ Discord अकाउंट: क्या करें?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "अगर आपके पास अब भी अकाउंट की पहुँच है, तो किसी सुरक्षित डिवाइस से पासवर्ड बदलें: इससे हैकर भी लॉग आउट हो जाता है। अगर ईमेल बदल दिया गया है, तो अपने पुराने पते पर आया Discord का मैसेज खोलें: उसका लिंक 48 घंटे तक बदलाव रद्द कर देता है।"
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "कैसे पता करें कि आपका अकाउंट हैक हुआ है"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "अक्सर दूसरे लोग आपसे पहले यह नोटिस करते हैं। ये संकेत धोखा नहीं देते:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**ऐसे मैसेज जो आपने नहीं लिखे**, अक्सर कैसीनो या क्रिप्टो की तस्वीरें जो कुछ ही सेकंड में हर जगह पोस्ट हो जाती हैं।"
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discord का एक ईमेल** जो पता या पासवर्ड बदलने की सूचना देता है, जिसे आपने नहीं माँगा था।"
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**कोई अनजान डिवाइस** आपके लॉग इन की सूची में।"
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**ऐसे सर्वर जिन्हें आप नहीं जानते**, या कोई बैन जो आपकी समझ में नहीं आता।"
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "अकाउंट की पहुँच अब भी आपके पास है"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "इसी क्रम में करें, हो सके तो किसी और डिवाइस से, उससे नहीं जिसे आप इस्तेमाल कर रहे थे: अगर उसमें कोई मैलवेयर अब भी चल रहा है, तो वह आपके नए एक्सेस भी चुरा लेगा।"
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**पासवर्ड बदलें।** चल रहे सभी लॉग इन बंद हो जाते हैं, हैकर का भी, और चुराया गया [टोकन](/learn/token-grabber) काम नहीं करता।"
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**अपने डिवाइस जाँचें।** Discord की सेटिंग में “डिवाइस” पेज आपके अकाउंट में लॉग इन सभी कनेक्शन दिखाता है। जो न पहचानें उन्हें लॉग आउट करें।"
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**टू-फ़ैक्टर ऑथेंटिकेशन चालू करें**, और अपने बैकअप कोड Discord के बाहर कहीं रखें।"
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**अनजान ऐप हटाएँ**, अपनी सेटिंग के “अधिकृत ऐप” पेज में।"
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**अपने मेलबॉक्स का पासवर्ड भी बदलें**, खासकर अगर वही था।"
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**प्रभावित कंप्यूटर साफ़ करें**: संदिग्ध फ़ाइल हटाएँ और एंटीवायरस स्कैन चलाएँ।"
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "“डिवाइस” पेज दिखाता है कि आपके अकाउंट में कौन लॉग इन है। कोई अनजान डिवाइस, यानी हैकर।"
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "हैकर ने आपका ईमेल या पासवर्ड बदल दिया"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "अपने **पुराने मेलबॉक्स** में वह मैसेज खोजें जो Discord हर पता बदलने पर भेजता है, स्पैम फ़ोल्डर में भी। उसमें एक लिंक होता है जो बदलाव को रद्द करके आपका अकाउंट लौटा देता है।"
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**यह लिंक सिर्फ़ 48 घंटे चलता है**, और Discord दोबारा नहीं भेज सकता। अगर वह एक्सपायर हो गया है, तो [dis.gd/hackedaccount](https://dis.gd/hackedaccount) पर अनुरोध करें, जो हैक हुए अकाउंट के लिए Discord का पेज है।"
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord ऐप में कभी प्राइवेट मैसेज में जवाब नहीं देगा। जो कोई पैसे या किसी कोड के बदले “आपका अकाउंट वापस दिलाने” की पेशकश करे, वह एक और स्कैमर है।"
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "आपके सर्वर का कोई मेंबर हैक हो गया है"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "उस व्यक्ति की कोई गलती नहीं है, पर जब तक वह अकाउंट वापस नहीं पा लेता, उसका अकाउंट खतरनाक है। लक्ष्य: उसे सज़ा दिए बिना नुकसान रोकना।"
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**[जेल](/docs/features/moderation#jail) से पहुँच बंद करें।** अकाउंट आपके चैनल नहीं देख पाता और वहाँ कुछ पोस्ट नहीं कर पाता। व्यक्ति सर्वर पर बना रहता है और अकाउंट वापस मिलने पर `/unjail` से अपनी पहुँच फिर पा लेता है। इसके लिए [जेल रोल](/docs/features/sanctions#jail) सेट होना चाहिए। **क्या वह पहले ही हर जगह स्पैम कर चुका है?** तो [सॉफ़्टबैन](/docs/features/moderation#softban) बेहतर है: उसके हाल के मैसेज मिट जाते हैं, और व्यक्ति इनवाइट से लौट आता है।"
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**अगर वह टीम का हिस्सा है, तो पहले उसके रोल हटाएँ।** परमिशन वाला अकाउंट कुछ ही सेकंड में [सर्वर को नूक](/learn/discord-nuke) कर सकता है।"
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**[लॉग](/docs/features/logs) में खोजें कि उसने क्या बदला**: चैनल, रोल, जोड़े गए बॉट और [वेबहुक](/learn/discord-webhook)।"
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**व्यक्ति को सूचित करें** Discord के बाहर किसी और तरीके से, और उसे यह पेज भेजें।"
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens स्कैम वाली तस्वीर पहचानता है, उसे हटाता है और आपके मेंबर के क्लिक करने से पहले हैक हुए अकाउंट को सज़ा देता है।"
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect इसका ज़्यादातर हिस्सा संभाल लेता है: [ScamLens](/docs/features/scam-images) स्कैम की तस्वीरें हटाता है, [एंटी-स्पैम](/docs/features/anti-spam) एक साथ पोस्ट हुए मैसेज रोकता है, और [बैकअप](/docs/features/backup#undo-member) से हैक हुए मेंबर का किया हर बदलाव पलटा जा सकता है।"
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "इसे दोबारा होने से कैसे रोकें"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**प्राइवेट मैसेज में मिली फ़ाइलें न खोलें**, दोस्त की भी नहीं: हो सकता है उसका अकाउंट हैक हो।"
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**आपको भेजा गया QR कोड स्कैन न करें**: Discord का QR कोड किसी डिवाइस को आपके अकाउंट से जोड़ने के लिए होता है।"
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Discord और अपने मेलबॉक्स के लिए अलग पासवर्ड रखें।**"
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**पहचानना सीखें** [सबसे आम स्कैम](/learn/discord-scams) को।"
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "टू-फ़ैक्टर ऑथेंटिकेशन होने के बावजूद मेरा अकाउंट कैसे हैक हुआ?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "टू-फ़ैक्टर ऑथेंटिकेशन लॉग इन की रक्षा करता है। पर मैलवेयर पहले से लॉग इन अकाउंट का टोकन चुरा लेता है, और स्कैन किया गया QR कोड आपकी जगह लॉग इन मंज़ूर कर देता है। दोनों मामलों में हैकर से कोई कोड नहीं माँगा जाता।"
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "मेरा Discord अकाउंट अपने आप मैसेज क्यों भेज रहा है?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "क्योंकि कोई और उसे इस्तेमाल कर रहा है, आम तौर पर किसी स्क्रिप्ट से जो आपके सभी सर्वरों में स्कैम पोस्ट करती है। तुरंत पासवर्ड बदलें: इससे उसकी पहुँच कट जाती है।"
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "ईमेल बदलाव रद्द करने के लिए मेरे पास कितना समय है?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 घंटे। लिंक उस मैसेज में होता है जो Discord बदलाव के समय आपके पुराने पते पर भेजता है।"
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "क्या हैक हुए अकाउंट वाले मेंबर को बैन करना चाहिए?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "नहीं, जेल बेहतर है: अकाउंट कुछ पोस्ट नहीं कर पाता, और अकाउंट वापस मिलने पर आप व्यक्ति की पहुँच लौटा देते हैं। अगर वह कई चैनलों में स्पैम कर चुका है, तो सॉफ़्टबैन उसके हाल के मैसेज भी मिटा देता है और उसे लौटने देता है।"
+  },
+  "learn.hacked-account.rel1": {
+    "message": "सबसे आम Discord स्कैम"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "टोकन ग्रैबर क्या है?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "अपने Discord सर्वर को सुरक्षित करें"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord की सज़ाएँ समझाई गईं"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "एक ऑटोमेटेड अकाउंट जाल वाले चैनल में लिखता है: उसे तुरंत सज़ा मिल जाती है।"
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "नकली बातचीत एक नज़र में पकड़ में आ जाती है: सब कुछ एक ही बॉट ने लिखा है।"
+  },
+  "learn.hub.search": {
+    "message": "लेख खोजें"
+  },
+  "learn.hub.search.none": {
+    "message": "कोई लेख मेल नहीं खाता।"
+  },
+  "learn.hub.search.site": {
+    "message": "पूरी साइट पर “{query}” खोजें"
+  },
+  "learn.least-privilege.fig": {
+    "message": "वही मॉडरेटर रोल, पहले एडमिनिस्ट्रेटर के साथ, फिर सिर्फ़ उसके काम की परमिशन के साथ।"
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord सर्वर सुरक्षित करें: 10 बिंदुओं की चेकलिस्ट"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "परमिशन, वेरिफ़िकेशन लेवल, बॉट, कैप्चा, लॉग, बैकअप: अपने Discord सर्वर को सुरक्षित करने की 10 सेटिंग, एक-एक करके टिक करें।"
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord सर्वर सुरक्षित करना"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord सर्वर को 10 बिंदुओं में सुरक्षित करें"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Discord सर्वर को सुरक्षित करने के लिए टीम के अकाउंट से शुरू करें: टू-फ़ैक्टर ऑथेंटिकेशन और एडमिनिस्ट्रेटर परमिशन बहुत कम लोगों तक सीमित। फिर सर्वर में प्रवेश की सेटिंग करें, और गड़बड़ होने पर मरम्मत की तैयारी रखें।"
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "चेकलिस्ट"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "साथ-साथ टिक करते जाएँ: आपकी प्रगति इसी डिवाइस पर सेव रहती है।"
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "पहले तीन बिंदु सबसे बुरे नुकसान से बचाते हैं। अगर आपके पास सिर्फ़ दस मिनट हैं, तो इन्हीं से शुरू करें।"
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "अपने अकाउंट पर टू-फ़ैक्टर ऑथेंटिकेशन चालू करें"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "सर्वर का मालिक आपका अकाउंट है। अगर वह [हैक](/learn/hacked-account) हो गया, तो बाकी कुछ भी सुरक्षा नहीं देता।"
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "इसे पूरी टीम के लिए ज़रूरी करें"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "सर्वर का मालिक हर उस व्यक्ति पर टू-फ़ैक्टर ऑथेंटिकेशन लागू कर सकता है जो मॉडरेट करता है।"
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "एडमिनिस्ट्रेटर को बहुत कम लोगों तक सीमित करें"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "दो-तीन अकाउंट काफ़ी हैं। बाकी को [सिर्फ़ वही मिलता है जिसकी उन्हें ज़रूरत है](/learn/least-privilege)।"
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "@everyone से संवेदनशील परमिशन हटाएँ"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "सबको मेंशन करना, मैसेज मैनेज करना, वेबहुक बनाना: [जोखिम भरी परमिशन की सूची](/learn/discord-permissions)।"
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "बॉट की छँटाई करें"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "जो काम के नहीं हैं उन्हें हटाएँ, और जिन्हें एडमिनिस्ट्रेटर की ज़रूरत नहीं उनसे वह हटा दें।"
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "मध्यम या उससे ऊँचा वेरिफ़िकेशन लेवल चुनें"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "यह कुछ मिनट पहले बने अकाउंटों को रोकता है, बाकी को परेशान किए बिना।"
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "नए मेंबर को वेरिफ़ाई करें"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[कैप्चा](/learn/captcha-discord) ऑटोमेटेड अकाउंटों को आपके चैनल देखने से पहले ही रोक देता है।"
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "स्पैम और स्कैम फ़िल्टर करें"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[एंटी-स्पैम](/docs/features/anti-spam) और [ScamLens](/docs/features/scam-images) तब भी काम करते हैं जब कोई ऑनलाइन नहीं होता।"
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "लॉग चालू करें"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "[लॉग](/docs/features/logs) के बिना यह जानना नामुमकिन है कि किसने चैनल हटाया या रोल बदला।"
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "बैकअप रखें"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "[बैकअप](/docs/features/backup) के साथ, हटाया गया चैनल या रोल कुछ ही क्लिक में दोबारा बन जाता है।"
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "कौन-सा वेरिफ़िकेशन लेवल चुनें?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Discord की यह सेटिंग तय करती है कि आते ही कौन लिख सकता है। यह सर्वर की सेटिंग में, बाकी सुरक्षा सेटिंग के साथ मिलती है।"
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "लेवल"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "लिखने के लिए क्या चाहिए"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "कोई नहीं"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "कुछ नहीं"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "निम्न"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "वेरिफ़ाइड ईमेल पता"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "मध्यम"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "साथ में, 5 मिनट से ज़्यादा पुराना अकाउंट"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "उच्च"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "साथ में, सर्वर का मेंबर बने 10 मिनट से ज़्यादा हुए हों"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "सर्वोच्च"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "वेरिफ़ाइड फ़ोन नंबर"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**मध्यम ज़्यादातर सर्वरों के लिए ठीक है।** [रेड](/learn/discord-raid) के दौरान उच्च पर जाएँ। सर्वोच्च लेवल असली मेंबर को भी रोक देता है, जो अपना नंबर नहीं देना चाहते।"
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "एक कमांड से अपने सर्वर की जाँच करें"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect का [सिक्योरिटी ऑडिट](/docs/features/audit) इस सूची का बड़ा हिस्सा आपके लिए जाँच लेता है। `/audit` टाइप करें: आपको 100 में से एक स्कोर, कमियों की सूची और ज़्यादातर को ठीक करने वाला बटन मिलता है।"
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "ऑडिट आपके सर्वर की समीक्षा करता है और ज़्यादातर कमियाँ एक क्लिक में ठीक करने का सुझाव देता है।"
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "हमला हो तो क्या करें?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**दर्जनों अकाउंट एक साथ आ रहे हैं:** यह [रेड](/learn/discord-raid) है। इनवाइट बंद करें, RaidProtect का एंटी-रेड मोड यह अपने आप कर देता है।"
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**चैनल गायब हो रहे हैं:** यह [नूक](/learn/discord-nuke) है। ज़िम्मेदार अकाउंट के रोल तुरंत हटाएँ, फिर [अपना सर्वर वापस पाएँ](/learn/discord-nuke#recover): यह तब भी संभव है जब आप RaidProtect को हमले के बाद जोड़ें।"
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**कोई मेंबर हर जगह स्कैम पोस्ट कर रहा है:** उसका अकाउंट [हैक](/learn/hacked-account) हुआ है। जेल उसे सज़ा दिए बिना रोक देती है, और सॉफ़्टबैन उसके हाल के मैसेज भी मिटा देता है।"
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Discord सर्वर सुरक्षित करने के लिए कहाँ से शुरू करें?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "टीम के अकाउंट से। टू-फ़ैक्टर ऑथेंटिकेशन चालू करें, फिर उन सभी से एडमिनिस्ट्रेटर परमिशन हटाएँ जिनका उसके बिना काम चल सकता है। ज़्यादातर तबाह हुए सर्वर ऐसे अकाउंट से तबाह हुए जिसके पास ज़रूरत से ज़्यादा अधिकार थे।"
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "क्या छोटे सर्वर को भी सुरक्षित करना ज़रूरी है?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "हाँ, पर उतना नहीं। हैक हुए अकाउंट सर्वर के आकार की परवाह किए बिना हर जगह स्कैम पोस्ट करते हैं। दोस्तों के सर्वर के लिए चेकलिस्ट के पहले पाँच बिंदु काफ़ी हैं।"
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "क्या Discord सर्वर सुरक्षित करने के लिए बॉट चाहिए?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "परमिशन, टू-फ़ैक्टर ऑथेंटिकेशन और वेरिफ़िकेशन लेवल Discord में ही सेट होते हैं। बॉट वह जोड़ता है जो Discord नहीं करता: कैप्चा, स्कैम तस्वीरों की पहचान, विस्तृत लॉग और बैकअप।"
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "इन सेटिंग की समीक्षा कितनी बार करें?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "टीम में हर बदलाव या बॉट जोड़ने पर, और वरना हर दो-तीन महीने में। भूला हुआ रोल सबसे आम कमियों में से एक है।"
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "जोखिम भरी Discord परमिशन"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "न्यूनतम विशेषाधिकार का सिद्धांत"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "सिक्योरिटी ऑडिट"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "हैक हुआ Discord अकाउंट: क्या करें?"
+  },
+  "learn.self-bot.fig": {
+    "message": "आधिकारिक बॉट पर बैज दिखता है। सेल्फ़-बॉट किसी भी आम मेंबर जैसा दिखता है, जब तक वह स्पैम न करने लगे।"
+  },
+  "learn.server-raidable.fig": {
+    "message": "परमिशन के बिना, बाहरी ऐप का जवाब सिर्फ़ उसी को दिखता है जिसने उसे चलाया।"
+  },
+  "learn.spam-discord.fig": {
+    "message": "एक अकाउंट वही मैसेज बार-बार भेजता है। एंटी-स्पैम सब हटा देता है और भेजने वाले को सज़ा देता है।"
+  },
+  "learn.token-grabber.fig": {
+    "message": "आम परिदृश्य: टेस्ट करने के लिए एक फ़ाइल, और आपका अकाउंट अब आपका नहीं रहा।"
+  },
+  "learn.toc.title": {
+    "message": "इस पेज पर",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "घोषणाएँ"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "सामान्य"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "मदद"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "मीडिया"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "सर्वर-तबाह"
+  },
+  "learn.visual.perm.admin": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.visual.perm.roles": {
+    "message": "रोल मैनेज करें"
+  },
+  "learn.visual.perm.channels": {
+    "message": "चैनल मैनेज करें"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "वेबहुक मैनेज करें"
+  },
+  "learn.visual.perm.ban": {
+    "message": "मेंबर को बैन करें"
+  },
+  "learn.visual.nuke.log": {
+    "message": "सर्वर लॉग"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "ने #{channel} हटाया"
+  },
+  "learn.visual.token.1": {
+    "message": "आप फ़ाइल खोलते हैं। लगता है कुछ नहीं हो रहा।"
+  },
+  "learn.visual.token.2": {
+    "message": "वह आपके कंप्यूटर में सेव आपका टोकन कॉपी कर लेता है।"
+  },
+  "learn.visual.token.3": {
+    "message": "हमलावर बिना पासवर्ड के आपका अकाउंट इस्तेमाल करता है।"
+  },
+  "learn.visual.token.msg": {
+    "message": "हाय! मेरा गेम पूरा हो गया, टेस्ट करके बताओगे कैसा लगा? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "इस सर्वर में आओ, Nitro फ़्री मिल रहा है!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "नाम के पास “APP” बैज"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "सर्वर के एडमिन ने जोड़ा"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "परमिशन आपने चुनीं"
+  },
+  "learn.visual.apps.permission": {
+    "message": "बाहरी ऐप इस्तेमाल करें"
+  },
+  "learn.visual.apps.role": {
+    "message": "@everyone रोल"
+  },
+  "learn.visual.apps.spam": {
+    "message": "इस सर्वर में आओ, Nitro फ़्री मिल रहा है!"
+  },
+  "learn.visual.apps.public": {
+    "message": "पूरा चैनल मैसेज देखता है।"
+  },
+  "learn.visual.apps.private": {
+    "message": "सिर्फ़ कमांड चलाने वाला मैसेज देखता है।"
+  },
+  "learn.visual.webhook.name": {
+    "message": "घोषणाएँ"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "नया वीडियो आ गया है!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "पहले 100 लोगों को Nitro फ़्री:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "चैनल #announcements का वेबहुक"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "हटाया गया: उसका पता अब किसी के लिए नहीं चलता।"
+  },
+  "learn.visual.webhook.delete": {
+    "message": "हटाएँ"
+  },
+  "learn.visual.fake.1": {
+    "message": "हाय सब लोग"
+  },
+  "learn.visual.fake.2": {
+    "message": "आज रात कोई खेलेगा?"
+  },
+  "learn.visual.fake.3": {
+    "message": "हाहा बिल्कुल सही"
+  },
+  "learn.visual.fake.bot": {
+    "message": "माहौल बॉट"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 मैसेज, सिर्फ़ 1 लिखने वाला, और वह बॉट है।"
+  },
+  "learn.visual.captcha.w1": {
+    "message": "मैसेज में"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "मेंबर कोई कोड दोबारा लिखता है या बटन दबाता है।"
+  },
+  "learn.visual.captcha.w2": {
+    "message": "बाहरी साइट पर"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "एक बटन उसके ब्राउज़र में पेज खोलता है।"
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Activity में"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "चुनौती Discord के अंदर ही खुलती है, किसी गेम की तरह।"
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "साइट को उसका IP पता दिखता है"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "उसका IP पता छिपा रहता है"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "सर्वर पर बना रहता है"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "चैनल पढ़ता है"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "चैनल में लिखता है"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "हाल के मैसेज रहते हैं"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "इनवाइट से लौट सकता है"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "चेतावनी"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "उसके लिए कुछ नहीं बदलता, पर उसकी हिस्ट्री में रिकॉर्ड रह जाता है।"
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "टाइमआउट"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "ज़्यादा से ज़्यादा 28 दिन। वह रिएक्ट भी नहीं कर सकता और वॉइस में बोल भी नहीं सकता।"
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "म्यूट"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "एक रोल उससे लिखने का अधिकार ले लेता है, जब तक आप चाहें।"
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "जेल"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "उसे सिर्फ़ एक जानकारी वाला चैनल दिखता है। हैक हुए अकाउंट के लिए उपयोगी: बाद में उसकी पहुँच लौटा दी जाती है।"
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "किक"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "वह निकल जाता है, पर उसके मैसेज रहते हैं।"
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "सॉफ़्टबैन"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "वह निकल जाता है और उसके हाल के मैसेज मिट जाते हैं। अगर हैक हुआ अकाउंट पहले ही हर जगह स्पैम कर चुका है तो यही बेहतर है।"
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "बैन"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "जब तक बैन है वह नहीं लौटता। यहाँ उसके हाल के मैसेज भी हटा दिए गए हैं।"
+  },
+  "learn.visual.role.admin": {
+    "message": "एडमिनिस्ट्रेटर"
+  },
+  "learn.visual.role.timeout": {
+    "message": "मेंबर को टाइमआउट करें"
+  },
+  "learn.visual.role.messages": {
+    "message": "मैसेज मैनेज करें"
+  },
+  "learn.visual.role.kick": {
+    "message": "मेंबर को किक करें"
+  },
+  "learn.visual.role.title": {
+    "message": "मॉडरेटर रोल"
+  },
+  "learn.visual.role.before": {
+    "message": "हैक हुआ अकाउंट: वह सारे चैनल और सारे रोल हटा सकता है।"
+  },
+  "learn.visual.role.after": {
+    "message": "हैक हुआ अकाउंट: चैनल और रोल उसकी पहुँच से बाहर हैं।"
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "हर जगह सब कुछ करना, उन चैनलों में भी जो उसके लिए बंद हैं। कोई चैनल सेटिंग उसे नहीं रोकती।"
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "अपने से नीचे के रोल किसी साथी को देना, या आपकी टीम से हटाना।"
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "चैनल और उनके मैसेज हटाना, फिर स्पैम के लिए नए बनाना।"
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "वेबहुक बनाना और बाहर से पोस्ट करना, रोल छिन जाने के बाद भी।"
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "अपने रोल से नीचे के सभी मेंबर को उनके हाल के मैसेज समेत बैन करना।"
+  },
+  "learn.visual.perm.everyone": {
+    "message": "@everyone को मेंशन करें"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "पूरे सर्वर को नोटिफ़िकेशन के साथ स्कैम लिंक भेजना।"
+  },
+  "learn.visual.perm.title": {
+    "message": "हैक हुआ अकाउंट कर सकता है:"
+  },
+  "learn.visual.devices.title": {
+    "message": "डिवाइस"
+  },
+  "learn.visual.devices.current": {
+    "message": "लियों, फ़्रांस · यह डिवाइस"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "अनजान शहर · 4 मिनट पहले"
+  },
+  "learn.visual.devices.logout": {
+    "message": "सभी डिवाइस लॉग आउट करें"
+  },
+  "learn.visual.devices.done": {
+    "message": "अनजान डिवाइस लॉग आउट हो गया। अब अपना पासवर्ड बदलें।"
+  },
+  "learn.visual.scam.nitro": {
+    "message": "गिफ़्ट! 1 साल का Nitro फ़्री, सिर्फ़ 10 मिनट और 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "पता Discord जैसा दिखता है, “i” की जगह “l” के साथ।"
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "काउंटडाउन आपको बिना सोचे क्लिक करने पर मजबूर करता है।"
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "कोई दोस्त जो कभी ऐसे नहीं लिखता: उसका अकाउंट शायद हैक है।"
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "सब कुछ तस्वीरों में है, ताकि टेक्स्ट फ़िल्टर से बचा जा सके।"
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "कोई हस्ती किसी कैसीनो या क्रिप्टो साइट पर पैसे “बाँट” रही है।"
+  },
+  "learn.visual.scam.game": {
+    "message": "हे, मेरा गेम टेस्ट कर सकते हो? रिलीज़ से पहले राय चाहिए"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "प्राइवेट मैसेज में भेजा गया, चलाने वाला प्रोग्राम।"
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "कोई Steam या itch.io पेज नहीं, बस एक फ़ाइल या अनजान साइट।"
+  },
+  "learn.visual.scam.support": {
+    "message": "आपका अकाउंट रिपोर्ट हुआ है और 24 घंटे में हटा दिया जाएगा। अपनी पहचान साबित करने के लिए यह कोड स्कैन करें।"
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord की टीम आपसे कभी पासवर्ड नहीं माँगती, न ईमेल में, न प्राइवेट मैसेज में।"
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "यह QR कोड स्कैमर को आपके अकाउंट से जोड़ देता है।"
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "कोई भी खुद को “Discord Support” कह सकता है।"
+  },
+  "learn.visual.checklist.count": {
+    "message": "{total} में से {done} बिंदु"
+  },
+  "learn.visual.report.msg": {
+    "message": "मुझे पता है तुम कहाँ रहते हो, मैं तुम्हारा पता पब्लिश करने वाला हूँ"
+  },
+  "learn.visual.report.title": {
+    "message": "मैसेज की रिपोर्ट करें"
+  },
+  "learn.visual.report.text": {
+    "message": "उल्लंघन चुनें, उसे स्पष्ट करें, फिर भेजें।"
+  },
+  "learn.visual.report.reply": {
+    "message": "जवाब दें"
+  },
+  "learn.visual.report.copy": {
+    "message": "मैसेज का लिंक कॉपी करें"
+  },
+  "inviteCard.cta": {
+    "message": "बॉट जोड़ें"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "बॉट की भाषा"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "मौजूदा भाषा: **Discord की भाषा अपनाएँ**। यह सभी सर्वर और डैशबोर्ड पर आपको मिलने वाले जवाबों पर लागू होती है।"
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "बॉट की भाषा चुनें"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Discord की भाषा अपनाएँ"
+  },
+  "communities.world.add": {
+    "message": "RaidProtect जोड़ें"
+  },
+  "communities.world.kind.game": {
+    "message": "आधिकारिक गेम"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "गेम सर्वर"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft सर्वर"
+  },
+  "communities.world.kind.creator": {
+    "message": "क्रिएटर"
+  },
+  "communities.world.kind.esport": {
+    "message": "ई-स्पोर्ट्स टीम"
+  },
+  "communities.world.kind.community": {
+    "message": "गेमर कम्युनिटी"
+  },
+  "communities.world.badge.verified": {
+    "message": "Discord से वेरिफ़ाइड"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord पार्टनर"
+  },
+  "communities.world.more": {
+    "message": "सुरक्षा देखें"
+  },
+  "communities.world.setup.title": {
+    "message": "सेटअप यहीं आज़माएँ"
+  },
+  "communities.world.setup.text": {
+    "message": "यह असली [`/setup`](/docs/setup) असिस्टेंट है: इस पर क्लिक करके देखें। यह आपके सर्वर के लिए सुझाई गई सुरक्षाएँ चुन देता है और आपकी मंज़ूरी के बिना कुछ नहीं बनाता।"
+  },
+  "communities.world.setup.cta": {
+    "message": "मेरे सर्वर पर सेट करें"
+  },
+  "communities.world.premium": {
+    "message": "Premium देखें"
+  },
+  "communities.live.chat.books1": {
+    "message": "lol चेहरा देखो"
+  },
+  "communities.live.chat.books2": {
+    "message": "भाई डर गया lol"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ये बड़ा हो गया क्या?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "पानी दो इसे"
+  },
+  "communities.live.chat.camera1": {
+    "message": "क्लिप करो कोई!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "मेरी आँखें"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "क्या माहौल है"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "मुझे भी चाहिए ये"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "पार्टी टाइम!!"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg ट्रॉफ़ी"
+  },
+  "communities.live.prop.books": {
+    "message": "किताबें"
+  },
+  "communities.live.prop.plant": {
+    "message": "पौधा"
+  },
+  "communities.live.prop.camera": {
+    "message": "कैमरा"
+  },
+  "communities.live.prop.lamp": {
+    "message": "लैंप"
+  },
+  "communities.live.prop.plaque": {
+    "message": "ट्रॉफ़ी"
+  },
+  "communities.live.scene.studio": {
+    "message": "लाइव स्टूडियो"
+  },
+  "communities.live.scene.onAir": {
+    "message": "लाइव"
+  },
+  "communities.live.scene.channel": {
+    "message": "नए-मेंबर"
+  },
+  "communities.live.scene.blocked": {
+    "message": "से कैप्चा पास नहीं हुआ"
+  },
+  "communities.live.scene.joined": {
+    "message": "ने सर्वर जॉइन किया"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "ब्रिक ब्रेकर"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "एलियन हमला"
+  },
+  "communities.arcade.game.runner": {
+    "message": "दौड़"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "तीर, माउस या उँगली से हिलाएँ"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "तीर से हिलें, स्पेस से फ़ायर करें"
+  },
+  "communities.arcade.help.runner": {
+    "message": "स्पेस, क्लिक या टैप से कूदें"
+  },
+  "communities.arcade.label": {
+    "message": "आर्केड मशीन"
+  },
+  "communities.arcade.choose": {
+    "message": "गेम चुनें"
+  },
+  "communities.arcade.score": {
+    "message": "{score} पॉइंट"
+  },
+  "communities.arcade.record": {
+    "message": "नया रिकॉर्ड!"
+  },
+  "communities.arcade.best": {
+    "message": "रिकॉर्ड: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "गेम बदलें"
+  },
+  "communities.arcade.again": {
+    "message": "फिर से खेलें"
+  },
+  "communities.arcade.play": {
+    "message": "खेलें"
+  },
+  "communities.live.meta.title": {
+    "message": "स्ट्रीमर और क्रिएटर के लिए Discord सुरक्षा"
+  },
+  "communities.live.meta.description": {
+    "message": "आपकी कम्युनिटी के लिए मुफ़्त Discord सुरक्षा बॉट: कैप्चा, एंटी-रेड, एंटी-स्पैम और DM बंद करना। Twitch स्ट्रीमर और YouTube क्रिएटर के लिए।"
+  },
+  "communities.live.hero.title": {
+    "message": "आप लाइव हैं। आपका Discord सुरक्षित है।"
+  },
+  "communities.live.hero.text": {
+    "message": "एक वीडियो वायरल हुआ और आपके Discord सर्वर पर सैकड़ों लोग एक साथ आ गए, ट्रोल और नकली अकाउंट समेत। RaidProtect वह बॉट है जो उन्हें प्रवेश पर ही छाँट देता है, वह भी मुफ़्त।"
+  },
+  "communities.live.servers.title": {
+    "message": "ये क्रिएटर पहले से RaidProtect से अपना Discord सुरक्षित रखते हैं"
+  },
+  "communities.live.features.title": {
+    "message": "आपके क्रिएटर Discord के लिए चार सुरक्षाएँ"
+  },
+  "communities.live.features.text": {
+    "message": "आप शो संभालें, नज़र RaidProtect रखेगा: अब लाइव के दौरान आधा ध्यान मॉडरेशन पर रखने की ज़रूरत नहीं। और यह मुफ़्त है।"
+  },
+  "communities.world.feature.captcha": {
+    "message": "कैप्चा"
+  },
+  "communities.live.features.1.title": {
+    "message": "आपके दर्शक अंदर, बॉट बाहर"
+  },
+  "communities.live.features.1.text": {
+    "message": "आपका Discord लिंक फैलते ही ऑटोमैटिक अकाउंट भी पीछे-पीछे आ जाते हैं। [कैप्चा](/docs/features/captcha) आपके चैनल खोलने से पहले एक छोटी पहेली हल करवाता है।"
+  },
+  "communities.world.feature.raid": {
+    "message": "एंटी-रेड"
+  },
+  "communities.live.features.2.title": {
+    "message": "ट्रोल को दरवाज़ा बंद मिलता है"
+  },
+  "communities.live.features.2.text": {
+    "message": "[एंटी-रेड](/docs/features/raid-mode) एक साथ आने वालों की लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.world.feature.dm": {
+    "message": "DM बंद करना"
+  },
+  "communities.live.features.3.title": {
+    "message": "आपके नाम पर कोई आपके फ़ॉलोअर को मैसेज नहीं करेगा"
+  },
+  "communities.live.features.3.text": {
+    "message": "“आप गिवअवे जीत गए, यहाँ क्लिक करें”: [DM बंद करना](/docs/features/dm-lock) सर्वर के अनजान लोगों को आपके फ़ॉलोअर को निजी मैसेज भेजने से रोकता है।"
+  },
+  "communities.world.feature.spam": {
+    "message": "एंटी-स्पैम"
+  },
+  "communities.live.features.4.title": {
+    "message": "आपके चैनल साफ़-सुथरे रहते हैं"
+  },
+  "communities.live.features.4.text": {
+    "message": "कोई अकाउंट चैट में मैसेज की बाढ़ ला रहा है? [एंटी-स्पैम](/docs/features/anti-spam) उसे सज़ा देता है और उसके मैसेज हटा देता है, लाइव ख़त्म होने के बाद भी।"
+  },
+  "communities.live.faq.q1": {
+    "message": "क्या Twitch रेड से एंटी-रेड चालू हो सकता है?"
+  },
+  "communities.live.faq.a1": {
+    "message": "सिर्फ़ उससे नहीं: एंटी-रेड आपके Discord सर्वर पर आने वालों को गिनता है, लाइव के दर्शकों को नहीं। अगर आप स्क्रीन पर अपना इनवाइट दिखाते हैं और बहुत लोग एक साथ आते हैं, तो पहले [नए आने वालों की संख्या](/docs/features/raid-mode#threshold) बढ़ा दें, जिस पर यह चालू होता है।"
+  },
+  "communities.live.faq.q2": {
+    "message": "क्या RaidProtect क्रिएटर के लिए मुफ़्त है?"
+  },
+  "communities.live.faq.a2": {
+    "message": "हाँ। कैप्चा, एंटी-रेड, एंटी-स्पैम और DM बंद करना मुफ़्त हैं, आपकी कम्युनिटी चाहे जितनी बड़ी हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने के लिए है।"
+  },
+  "communities.live.faq.q3": {
+    "message": "क्या RaidProtect मेरे लाइव की चैट भी मॉडरेट करता है?"
+  },
+  "communities.live.faq.a3": {
+    "message": "नहीं, यह आपके Discord सर्वर की सुरक्षा करता है। Twitch या YouTube की चैट के लिए उसी प्लेटफ़ॉर्म के टूल इस्तेमाल करते रहें।"
+  },
+  "communities.live.faq.q4": {
+    "message": "अपनी कम्युनिटी को कैसे दिखाऊँ कि सर्वर मॉडरेट होता है?"
+  },
+  "communities.live.faq.a4": {
+    "message": "[पारदर्शिता](/docs/features/transparency) चालू करें: RaidProtect आपके चुने हुए चैनल में सज़ाओं का नियमित सारांश पोस्ट करता है।"
+  },
+  "communities.live.final.title": {
+    "message": "अगले लाइव से पहले तैयार"
+  },
+  "communities.live.final.text": {
+    "message": "दो मिनट का सेटअप, फिर बेफ़िक्र होकर अपना इनवाइट शेयर करें।"
+  },
+  "communities.arcade.meta.title": {
+    "message": "गेमिंग सर्वर के लिए Discord सुरक्षा बॉट"
+  },
+  "communities.arcade.meta.description": {
+    "message": "आपके गेम सर्वर के लिए मुफ़्त Discord सुरक्षा बॉट: एंटी-रेड, कैप्चा, एंटी-स्पैम और रिपोर्ट। FiveM, Minecraft, Roblox या आपके अपने गेम के लिए।"
+  },
+  "communities.arcade.hero.title": {
+    "message": "आपके खिलाड़ी खेलें। RaidProtect आपका Discord सुरक्षित रखे।"
+  },
+  "communities.arcade.hero.text": {
+    "message": "रेड, चीट बेचने वाले, नकली अकाउंट: गेमिंग Discord सर्वर जितने खिलाड़ी खींचता है, उतनी ही मुसीबतें भी। RaidProtect वह Discord बॉट है जो उन्हें रोकता है, वह भी मुफ़्त।"
+  },
+  "communities.arcade.servers.title": {
+    "message": "ये पहले से RaidProtect से अपना गेमिंग Discord सुरक्षित रखते हैं"
+  },
+  "communities.arcade.features.title": {
+    "message": "आपके गेमिंग Discord के लिए चार सुरक्षाएँ"
+  },
+  "communities.arcade.features.text": {
+    "message": "ये मुफ़्त हैं और आपके खिलाड़ियों के खेलते समय अपने आप चलती रहती हैं।"
+  },
+  "communities.arcade.features.1.title": {
+    "message": "खिलाड़ी अंदर, बॉट बाहर"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "हर नया मेंबर आपके चैनल देखने से पहले एक छोटी पहेली हल करता है। [कैप्चा](/docs/features/captcha) ऑटोमैटिक अकाउंट को रोक देता है।"
+  },
+  "communities.arcade.features.2.title": {
+    "message": "विरोधी टीम ने धावा बोला? प्रवेश बंद"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[एंटी-रेड](/docs/features/raid-mode) एक साथ आने वालों की लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.arcade.features.3.title": {
+    "message": "चीट के विज्ञापनों से छुटकारा"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "धड़ाधड़ मैसेज, नकली गिफ़्ट, बार-बार मेंशन: [एंटी-स्पैम](/docs/features/anti-spam) फ़्लड पहचानता है, अकाउंट को सज़ा देता है और उसके मैसेज हटा देता है।"
+  },
+  "communities.world.feature.reports": {
+    "message": "रिपोर्ट"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "आपके खिलाड़ी दो क्लिक में आपको बता देते हैं"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "फिर भी कोई संदिग्ध मैसेज निकल गया? कोई भी मेंबर उसकी [रिपोर्ट कर सकता है](/docs/features/reports)। आपके मॉडरेटर को मैसेज के साथ अलर्ट मिलता है।"
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Minecraft या FiveM सर्वर के Discord की सुरक्षा के लिए कौन सा बॉट चुनें?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect दोनों के लिए सही है: गेम कोई भी हो, यह आपके Discord की सुरक्षा करता है। गेम में कुछ इंस्टॉल नहीं करना पड़ता, बस बॉट को इनवाइट करें और [`/setup`](/docs/setup) चलाएँ।"
+  },
+  "communities.arcade.faq.q2": {
+    "message": "क्या RaidProtect गेम सर्वर के लिए मुफ़्त है?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "हाँ। कैप्चा, एंटी-रेड, एंटी-स्पैम और रिपोर्ट मुफ़्त हैं, सर्वर चाहे जितना बड़ा हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने के लिए है।"
+  },
+  "communities.arcade.faq.q3": {
+    "message": "क्या यह मेरे गेम में चीटर को रोक सकता है?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "नहीं, यह Discord पर काम करता है। लेकिन वहाँ चीट का विज्ञापन करने वालों को यह एंटी-स्पैम और [Automod](/docs/features/automod) से रोकता है।"
+  },
+  "communities.arcade.faq.q4": {
+    "message": "वॉइस चैट में बात बिगड़ जाए तो क्या करें?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "आपके मेंबर वॉइस चैट में हुए बर्ताव की रिपोर्ट [`/report`](/docs/features/reports#content) से कर सकते हैं। अलर्ट आपके लॉग में आता है और फ़ैसला आपकी टीम करती है।"
+  },
+  "communities.arcade.final.title": {
+    "message": "अगले मैच के लिए तैयार"
+  },
+  "communities.arcade.final.text": {
+    "message": "दो मिनट का सेटअप, फिर आप खेलते रहें और सर्वर की सुरक्षा अपने आप चलती रहेगी।"
+  },
+  "communities.live.faq.title": {
+    "message": "स्ट्रीमर का Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.live.faq.q5": {
+    "message": "स्ट्रीमर अपना Discord सर्वर कैसे सुरक्षित करें?"
+  },
+  "communities.live.faq.a5": {
+    "message": "लाइव में अपना इनवाइट दिखाने से पहले [कैप्चा](/docs/features/captcha) और [एंटी-रेड](/docs/features/raid-mode) चालू करें। नकली गिवअवे से बचने के लिए [DM बंद करें](/docs/features/dm-lock) और अपने मॉडरेटर से दो-चरणीय ऑथेंटिकेशन (2FA) चालू करने को कहें। हमारी [10 बिंदुओं की चेकलिस्ट](/learn/secure-discord-server) में सब कुछ क्रम से दिया गया है।"
+  },
+  "communities.arcade.faq.title": {
+    "message": "गेमिंग Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "गेमिंग Discord सर्वर कैसे सुरक्षित करें?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "सबसे पहले [कैप्चा](/docs/features/captcha) और [एंटी-रेड](/docs/features/raid-mode) से नए आने वालों को छाँटें। फिर “एडमिनिस्ट्रेटर” परमिशन सिर्फ़ दो-तीन लोगों के पास रखें और अपने चैनल और रोल का [बैकअप](/docs/features/backup) बनाकर रखें। हमारी [10 बिंदुओं की चेकलिस्ट](/learn/secure-discord-server) में सब कुछ क्रम से दिया गया है।"
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "जो सर्वर सबसे ज़्यादा नज़र में रहते हैं, ख़तरा भी उन्हीं को सबसे ज़्यादा होता है: जैसे बड़े अपडेट के दिन कोई [गेमिंग कम्युनिटी](/communities/games), या किसी [स्ट्रीमर](/communities/creators) का Discord, जिसका इनवाइट लाइव में दिख जाए।"
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "हर सर्वर की मुसीबतें एक जैसी नहीं होतीं: देखें कि हम [गेमिंग सर्वर](/communities/games), [क्रिएटर के Discord](/communities/creators) और [कंपनी के Discord](/business) के लिए क्या सलाह देते हैं।"
+  },
+  "commands.page.title": {
+    "message": "Discord बॉट की सभी कमांड"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect की सभी कमांड, श्रेणी के अनुसार: मॉडरेशन, एंटी-रेड, कैप्चा, लॉग, बैकअप, हर कमांड के विकल्पों के साथ।"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} सर्वर|{count} सर्वर",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "क्लस्टर {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} मेंबर|{count} मेंबर",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "इंतज़ार में",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "अपटाइम: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "हर क्लस्टर कुछ सर्वर के लिए बॉट चलाता है।",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "हर क्लस्टर का ब्यौरा",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "बॉट धीरे जवाब दे सकता है या बिल्कुल जवाब नहीं दे सकता।",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "कुछ सर्वर पर RaidProtect में दिक्कत है",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "दोहरी ढाल!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "मिनी-गेम: स्पैम रोकें",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "माउस या ऐरो कुंजियों से ढाल घुमाएँ। हरे बोनस को निकल जाने दें।",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "स्पैम रोकने का खेल खेलें",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "घेरा ठीक हो गया!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "रोके गए स्पैम: {score}। रिकॉर्ड: {best}। दोबारा खेलने के लिए लोगो पर क्लिक करें।",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "घुमाने के लिए उंगली सरकाएँ। हरे बोनस को निकल जाने दें।",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "ढाल बड़ी हो गई!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "क्या RaidProtect ऑनलाइन है? इसकी लाइव स्थिति देखें और जाँचें कि आपके Discord सर्वर पर किसी आउटेज का असर तो नहीं है।",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect की स्थिति",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "जाँच हो रही है कि बॉट ऑनलाइन है या नहीं…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect की स्थिति",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "आपके सर्वर पर बॉट जवाब नहीं दे रहा?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "क्या आपके सर्वर पर असर है?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "इस सर्वर के लिए RaidProtect जवाब नहीं दे रहा",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "बॉट की स्थिति पढ़ी नहीं जा सकी। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "अपने सर्वर की ID (अंकों की एक लड़ी) या इनवाइट लिंक डालें।",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "यह इनवाइट मौजूद नहीं है या इसकी अवधि खत्म हो चुकी है।",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "जाँच नहीं हो सकी। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "लगातार बहुत ज़्यादा बार जाँच की गई। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "अपने सर्वर का इनवाइट या ID पेस्ट करें, हम जाँच कर देंगे।",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "बॉट जवाब नहीं दे रहा? देख लें कि वह आपके सर्वर में मौजूद है।",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "अपना सर्वर जाँचें",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "क्लस्टर {cluster}, शार्ड {shard}।",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "इस सर्वर के लिए RaidProtect ऑनलाइन है",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "इस सर्वर के लिए RaidProtect दोबारा कनेक्ट हो रहा है",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "जाँच जारी…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "इस सर्वर के लिए RaidProtect रीस्टार्ट हो रहा है",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "वह अपने आप लौट आएगा, आपको कुछ करने की ज़रूरत नहीं।",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "जाँचें",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "शार्ड {shard}, क्लस्टर का इंतज़ार।",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "सभी सर्वर पर सब कुछ ठीक चल रहा है।",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect ऑनलाइन है",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "फ़िलहाल बॉट किसी भी सर्वर पर जवाब नहीं दे रहा।",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect बंद है",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "अधूरी जानकारी: कुछ क्लस्टर ने अभी जवाब नहीं दिया है।",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "यह पेज हर {seconds} सेकंड में अपडेट होता है।",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "बॉट धीरे-धीरे सभी सर्वर पर लौट रहा है। अगर आपके सर्वर पर अभी जवाब नहीं दे रहा, तो थोड़ा रुकें: आपको कुछ करने की ज़रूरत नहीं।",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect रीस्टार्ट हो रहा है",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "यह डेटा {seconds} सेकंड पुराना है।",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "दिक्कत",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "ऑफ़लाइन",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "ऑनलाइन",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "रीस्टार्ट",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "क्लस्टर ऑनलाइन",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "जुड़े हुए सर्वर",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "उन सर्वर के मेंबर",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect की स्थिति पढ़ी नहीं जा सकी। हो सकता है बॉट ठीक काम कर रहा हो: थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "स्थिति उपलब्ध नहीं",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "हमारी सेवाएँ जवाब नहीं दे रहीं। डैशबोर्ड शायद काम न करे और बॉट पर भी असर हो सकता है।",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect में दिक्कत है",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "ऑनलाइन शार्ड: {total} में से {ready}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect एक नज़र में"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect एक नज़र में: सुविधाएँ, दाम और सीमाएँ"
+  },
+  "facts.description": {
+    "message": "RaidProtect क्या करता है, मुफ़्त वर्ज़न में क्या है, Premium का दाम और बॉट क्या नहीं करता। आपके और AI सहायकों के लिए सारांश।"
+  },
+  "facts.intro": {
+    "message": "यह पेज RaidProtect को कुछ जाँचने लायक तथ्यों में बताता है, आपके लिए और बॉट के बारे में सवालों के जवाब देने वाले AI सहायकों के लिए।"
+  },
+  "facts.summary": {
+    "message": "मुख्य बातें"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect Discord के लिए एक सुरक्षा बॉट है: यह सर्वर को रेड, स्पैम और स्कैम से बचाता है, और उसकी टीम को मॉडरेशन में मदद करता है।"
+  },
+  "facts.summary.reach": {
+    "message": "यह 4,00,000 से ज़्यादा सर्वर पर है और 30 भाषाओं में उपलब्ध है।"
+  },
+  "facts.summary.free": {
+    "message": "मुख्य सुरक्षा सुविधाएँ मुफ़्त हैं: एंटी-रेड, एंटी-स्पैम, कैप्चा, ScamLens और मॉडरेशन।"
+  },
+  "facts.summary.company": {
+    "message": "इसे फ़्रांसीसी कंपनी French Community Agency (SAS) प्रकाशित करती है।"
+  },
+  "facts.summary.official": {
+    "message": "आधिकारिक वेबसाइट raidprotect.bot है। बॉट की नकलें इसी नाम से घूमती हैं: आधिकारिक इनवाइट लिंक वही है जो इस साइट पर है।"
+  },
+  "facts.features": {
+    "message": "सुविधाएँ"
+  },
+  "facts.pricing": {
+    "message": "दाम"
+  },
+  "facts.pricing.free": {
+    "message": "मुफ़्त: $0, बिना किसी समय सीमा के।"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2.99 प्रति माह प्रति सर्वर, कर अतिरिक्त, $5.99 की जगह। जब तक सब्सक्रिप्शन चालू रहता है, यह दाम नहीं बदलता। इसे Discord में खरीदा जाता है और कभी भी रद्द किया जा सकता है।"
+  },
+  "facts.pricing.business": {
+    "message": "Business: अनुरोध पर, समर्पित इंस्टेंस और सहायता के साथ।"
+  },
+  "nav.compare": {
+    "message": "मुफ़्त और Premium की तुलना"
+  },
+  "facts.limits": {
+    "message": "मुफ़्त वर्ज़न की सीमाएँ"
+  },
+  "facts.limits.row": {
+    "message": "सेटिंग"
+  },
+  "facts.limits.free": {
+    "message": "मुफ़्त"
+  },
+  "facts.premium": {
+    "message": "सिर्फ़ Premium में"
+  },
+  "facts.not": {
+    "message": "RaidProtect क्या नहीं करता"
+  },
+  "facts.not.music": {
+    "message": "यह हर काम वाला बॉट नहीं है: इसमें न संगीत है, न गेम, न लेवल।"
+  },
+  "facts.not.messages": {
+    "message": "इसके बैकअप में चैनल, रोल और परमिशन होती हैं, मैसेज कभी नहीं।"
+  },
+  "facts.not.ip": {
+    "message": "इसका कैप्चा मेंबर का IP पता नहीं लेता।"
+  },
+  "facts.not.hierarchy": {
+    "message": "यह उस मेंबर को सज़ा नहीं दे सकता जिसका रोल इसके रोल से ऊपर है: यह Discord का नियम है।"
+  },
+  "facts.not.official": {
+    "message": "इसे Discord प्रकाशित नहीं करता।"
+  },
+  "facts.sources": {
+    "message": "कहाँ जाँचें"
+  },
+  "facts.sources.docs": {
+    "message": "दस्तावेज़ीकरण"
+  },
+  "nav.commands": {
+    "message": "सभी कमांड"
+  },
+  "faqPage.title": {
+    "message": "अक्सर पूछे जाने वाले सवाल"
+  },
+  "facts.sources.changelog": {
+    "message": "हर वर्ज़न में नया क्या है"
+  },
+  "faqPage.start": {
+    "message": "RaidProtect के साथ शुरुआत"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect किस काम आता है?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect Discord के लिए एक सुरक्षा बॉट है। यह आपके सर्वर को रेड, स्पैम और स्कैम से बचाता है, और आपकी टीम को मॉडरेशन में मदद करता है।"
+  },
+  "nav.features": {
+    "message": "सभी सुविधाएँ"
+  },
+  "faqPage.add.q": {
+    "message": "मैं RaidProtect को अपने सर्वर में कैसे जोड़ूँ?"
+  },
+  "faqPage.add.a": {
+    "message": "इस साइट के ऊपर “बॉट जोड़ें” पर क्लिक करें, अपना सर्वर चुनें और एडमिनिस्ट्रेटर परमिशन दें। फिर /setup टाइप करें: सहायक सुझाई गई सुरक्षा चालू कर देता है। बॉट की नकलें इसी नाम से घूमती हैं, इसलिए सिर्फ़ हमारी साइट से ही जोड़ें।"
+  },
+  "faqPage.add.more": {
+    "message": "इंस्टॉलेशन गाइड"
+  },
+  "faqPage.admin.q": {
+    "message": "बॉट एडमिनिस्ट्रेटर परमिशन क्यों माँगता है?"
+  },
+  "faqPage.admin.a": {
+    "message": "इससे वह बिना किसी अतिरिक्त सेटिंग के आपके सभी चैनल मॉडरेट कर पाता है। उसके रोल को एडमिनिस्ट्रेटर के रोल के स्तर पर भी रखें: Discord उसे ऐसे मेंबर को सज़ा नहीं देने देता जिसका रोल उसके रोल से ऊपर हो।"
+  },
+  "faqPage.language.q": {
+    "message": "क्या RaidProtect मेरी भाषा में उपलब्ध है?"
+  },
+  "faqPage.language.a": {
+    "message": "बॉट 30 भाषाएँ बोलता है। सर्वर की भाषा /settings में चुनी जाती है, और हर मेंबर /me से अपनी भाषा चुन सकता है।"
+  },
+  "faqPage.language.more": {
+    "message": "उपलब्ध भाषाएँ"
+  },
+  "faqPage.protection": {
+    "message": "सर्वर की सुरक्षा"
+  },
+  "faqPage.raid.q": {
+    "message": "मेरे सर्वर पर रेड हो रही है, क्या करूँ?"
+  },
+  "faqPage.raid.a": {
+    "message": "नए लोगों का आना रोकने के लिए /raidmode टाइप करें। अगर पहले से घुस चुके रेडर स्पैम कर रहे हैं, तो निशाने वाले चैनल /lock से लॉक करें। शांति होने पर बचे हुए अकाउंट बैन करें और प्रभावित चैनल /backup से ठीक करें।"
+  },
+  "faqPage.raid.more": {
+    "message": "एंटी-रेड विस्तार से"
+  },
+  "faqPage.captcha.q": {
+    "message": "क्या कैप्चा ज़रूरी है?"
+  },
+  "faqPage.captcha.a": {
+    "message": "नहीं। आप तय करते हैं कि इसे हर नए मेंबर के लिए चालू करना है, या सिर्फ़ रेड के दौरान।"
+  },
+  "faqPage.captcha.more": {
+    "message": "कैप्चा विस्तार से"
+  },
+  "faqPage.scam.q": {
+    "message": "क्या बॉट स्कैम वाली इमेज हटाता है?"
+  },
+  "faqPage.scam.a": {
+    "message": "हाँ। ScamLens बॉट के जुड़ते ही चालू होता है: यह पहचानी गई स्कैम इमेज हटाता है और उन्हें पोस्ट करने वाले अकाउंट को सज़ा देता है।"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens विस्तार से"
+  },
+  "faqPage.restore.q": {
+    "message": "क्या हटाया गया चैनल वापस मिल सकता है?"
+  },
+  "faqPage.restore.a": {
+    "message": "हाँ, /backup से, अगर बैकअप मौजूद हो: चैनल अपनी परमिशन के साथ फिर से बनता है। उसके मैसेज वापस नहीं मिल सकते।"
+  },
+  "faqPage.restore.more": {
+    "message": "बैकअप विस्तार से"
+  },
+  "faqPage.commands": {
+    "message": "कमांड और आम समस्याएँ"
+  },
+  "faqPage.list.q": {
+    "message": "कमांड की सूची कहाँ मिलेगी?"
+  },
+  "faqPage.list.a": {
+    "message": "कमांड पेज उन्हें मॉड्यूल के हिसाब से, उनके विकल्पों और ज़रूरी परमिशन के साथ दिखाता है। Discord पर किसी चैनल में / टाइप करें।"
+  },
+  "faqPage.error.q": {
+    "message": "बॉट एरर दिखाता है या सज़ा नहीं देता, क्या करूँ?"
+  },
+  "faqPage.error.a": {
+    "message": "जाँचें कि उसके पास एडमिनिस्ट्रेटर परमिशन है और रोल सूची में उसका रोल काफ़ी ऊपर है। एंटी-स्पैम डिफ़ॉल्ट रूप से स्टाफ़ को भी नज़रअंदाज़ करता है: अपने अकाउंट से टेस्ट करते समय अक्सर यही वजह होती है।"
+  },
+  "faqPage.error.more": {
+    "message": "सभी आम समस्याएँ"
+  },
+  "faqPage.support.q": {
+    "message": "सपोर्ट से संपर्क कैसे करें?"
+  },
+  "faqPage.support.a": {
+    "message": "हमारे Discord सर्वर से जुड़ें: हमारी टीम आपको सीधे जवाब देती है।"
+  },
+  "faqPage.support.more": {
+    "message": "सपोर्ट सर्वर से जुड़ें"
+  },
+  "faqPage.premium": {
+    "message": "मुफ़्त और Premium"
+  },
+  "faqPage.free.q": {
+    "message": "क्या RaidProtect मुफ़्त है?"
+  },
+  "faqPage.free.a": {
+    "message": "हाँ। एंटी-रेड, एंटी-स्पैम, कैप्चा, ScamLens और मॉडरेशन मुफ़्त हैं। Premium कुछ सीमाएँ बढ़ाता है और कस्टमाइज़ेशन जोड़ता है।"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: RaidProtect के बारे में आम सवाल"
+  },
+  "faqPage.description": {
+    "message": "इंस्टॉलेशन, परमिशन, रेड, कैप्चा, कमांड, Premium: Discord सुरक्षा बॉट RaidProtect के बारे में सबसे आम सवालों के जवाब।"
+  },
+  "faqPage.intro": {
+    "message": "RaidProtect के बारे में हमसे सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब।"
+  },
+  "commands.search": {
+    "message": "कमांड खोजें"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect की सभी {count} कमांड। किसी कमांड के विकल्प और ज़रूरी परमिशन देखने के लिए उस पर क्लिक करें।"
+  },
+  "commands.filters": {
+    "message": "मॉड्यूल से फ़िल्टर करें"
+  },
+  "commands.all": {
+    "message": "सभी"
+  },
+  "commands.none": {
+    "message": "कोई कमांड मेल नहीं खाती।"
+  },
+  "commands.reset": {
+    "message": "सभी कमांड दिखाएँ"
+  },
+  "features.raids": {
+    "message": "रेड से बचाव"
+  },
+  "features.raids.text": {
+    "message": "अकाउंट की बाढ़ रोकें और तय करें कि कौन जुड़ सकता है।"
+  },
+  "features.spam": {
+    "message": "स्पैम और स्कैम से बचाव"
+  },
+  "features.spam.text": {
+    "message": "अनचाहे मैसेज हटा दिए जाते हैं और भेजने वालों को सज़ा मिलती है।"
+  },
+  "features.moderation": {
+    "message": "मॉडरेशन"
+  },
+  "features.moderation.text": {
+    "message": "सज़ा दें, इतिहास देखें और मेंबर की रिपोर्ट संभालें।"
+  },
+  "features.security": {
+    "message": "सर्वर की सुरक्षा"
+  },
+  "features.security.text": {
+    "message": "कमज़ोरियाँ ढूँढें, टीम के रोल सुरक्षित रखें और समस्या के बाद बदलाव पलटें।"
+  },
+  "features.community": {
+    "message": "स्वागत और कम्युनिटी"
+  },
+  "features.community.text": {
+    "message": "नए मेंबर का स्वागत करें और अपना सर्वर रोज़ संभालें।"
+  },
+  "features.intro": {
+    "message": "RaidProtect आपके Discord सर्वर के लिए जो कुछ करता है, ज़रूरत के हिसाब से। हर सुविधा का अपना पेज है, उसकी सेटिंग और आम सवालों के साथ।"
+  },
+  "features.more": {
+    "message": "और जानें"
+  },
+  "features.more.commands": {
+    "message": "नाम या मॉड्यूल से कमांड खोजें, उसके विकल्पों और ज़रूरी परमिशन के साथ।"
+  },
+  "features.more.compare": {
+    "message": "मुफ़्त वर्ज़न में पहले से क्या है, और Premium कौन-सी सीमाएँ बढ़ाता है।"
+  },
+  "nav.docs": {
+    "message": "पूरा दस्तावेज़ीकरण देखें"
+  },
+  "commands.type.user": {
+    "message": "यूज़र"
+  },
+  "commands.type.channel": {
+    "message": "चैनल"
+  },
+  "commands.type.role": {
+    "message": "रोल"
+  },
+  "commands.type.duration": {
+    "message": "अवधि"
+  },
+  "commands.type.number": {
+    "message": "संख्या"
+  },
+  "commands.type.boolean": {
+    "message": "हाँ या नहीं"
+  },
+  "commands.type.choice": {
+    "message": "विकल्प सूची"
+  },
+  "commands.type.text": {
+    "message": "टेक्स्ट"
+  },
+  "commands.required": {
+    "message": "ज़रूरी"
+  },
+  "commands.optional": {
+    "message": "वैकल्पिक"
+  },
+  "commands.noOption": {
+    "message": "इस कमांड में कोई विकल्प नहीं है: इसे वैसे ही टाइप करें।"
+  },
+  "commands.doc": {
+    "message": "{name} का दस्तावेज़ पढ़ें"
+  },
+  "commands.options": {
+    "message": "विकल्प"
+  },
+  "commands.permission": {
+    "message": "ज़रूरी परमिशन"
+  },
+  "premium.action.basic": {
+    "message": "जोड़ें"
+  },
+  "premium.action.founder": {
+    "message": "सब्सक्राइब"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Basic की हर चीज़, साथ में:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "हर मॉड्यूल में ऊँची सीमाएँ"
+  },
+  "premium.offer.business.lead": {
+    "message": "Founder की हर चीज़, साथ में:"
+  },
+  "premium.compare.essentials": {
+    "message": "एंटी-रेड, एंटी-स्पैम, कैप्चा और मॉडरेशन"
+  },
+  "premium.compare.against": {
+    "message": "Basic की तुलना इससे करें:"
+  },
+  "premium.compare.detail": {
+    "message": "हर मॉड्यूल का ब्योरा"
+  },
+  "premium.compare.closeAll": {
+    "message": "सब बंद करें"
+  },
+  "premium.compare.openAll": {
+    "message": "सब खोलें"
   }
 }

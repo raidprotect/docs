@@ -1,5 +1,6 @@
 ---
 title: 'Åbning af betaprogrammet'
+description: "Test RaidProtects nyheder før alle andre, og hjælp os med at gøre dem bedre: betaprogrammet er åbent, sådan deltager du."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

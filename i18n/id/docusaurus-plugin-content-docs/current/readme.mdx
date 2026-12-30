@@ -6,22 +6,22 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
   <SearchHero suggestions={['Captcha', 'Mode raid', 'Anti-spam', 'Sanksi']} />
 </div>
 
-RaidProtect adalah bot perlindungan untuk Discord: bot ini menjaga servermu dari raid, spam, dan penipuan, serta membantu timmu bermoderasi. Dokumentasi ini menjelaskan kegunaan setiap fitur, cara kerjanya, dan cara mengaturnya.
+RaidProtect adalah bot perlindungan untuk Discord: bot ini menjaga servermu dari [raid](/learn/discord-raid), [spam](/learn/spam-discord), dan [penipuan](/learn/discord-scams), serta membantu timmu bermoderasi. Dokumentasi ini menjelaskan kegunaan setiap fitur, cara kerjanya, dan cara mengaturnya.
 
 Ada pertanyaan atau masukan tentang dokumentasi ini? [Gabung ke server Discord kami](https://raidprotect.bot/discord): tim dukungan kami siap menjawab, dan kamu bisa mengikuti kabar terbaru bot di sana.
 
 ## <BotIcon name="Invite" />Mulai menggunakan RaidProtect {#start}
 
-Untuk mulai menggunakan RaidProtect, cukup undang bot ke servermu lewat tautan berikut.
+Untuk mulai, undang RaidProtect ke servermu.
 
-<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Undang RaidProtect' }} />
-<br />
+<InviteCard title="Tambahkan RaidProtect ke servermu" />
 
 :::danger
 Hati-hati, ada **salinan bot** yang beredar dengan **memakai nama RaidProtect**. Undang bot hanya dari situs resmi kami.
@@ -38,7 +38,6 @@ Agar RaidProtect berfungsi dengan baik:
 Setelah RaidProtect ditambahkan ke servermu, jalankan perintah [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Pemasangan terpandu' }} />
-<br />
 
 :::note
 Bagi yang ingin cepat (atau tidak sabaran), kamu bisa langsung membaca petunjuk di [perintah `/setup`](./setup.md#recommended) yang merangkum informasi utama setiap fitur.
@@ -52,11 +51,9 @@ Lihat berbagai bagian dalam dokumentasi ini untuk mengetahui semua fitur yang di
 Dalam dokumentasi ini, parameter perintah ditampilkan seperti ini jika `(wajib)` dan seperti ini jika `[opsional]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Bahasa yang tersedia' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Fitur', description: 'Dokumentasi untuk setiap fitur kami.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Panduan kami', description: 'Panduan untuk membantumu sebaik mungkin.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Tautan berguna', description: 'Berbagai tautan berguna RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Bahasa yang tersedia' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Fitur', description: 'Dokumentasi untuk setiap fitur kami.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Panduan kami', description: 'Panduan untuk membantumu sebaik mungkin.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Tautan berguna', description: 'Berbagai tautan berguna RaidProtect.' }} />
+</LinkCards>

@@ -1,5 +1,6 @@
 ---
 title: "Invitaciones de Discord: seguimiento, límite y limpieza"
+heading: "Invitaciones: seguirlas, crearlas y ordenarlas"
 sidebar_label: Invitaciones
 description: "Mira quién invita a tu servidor de Discord, crea invitaciones a medida y mantente por debajo del límite de 1000 con el comando /invites."
 keywords: ["quién invitó a quién", "enlaces de invitación", "creador de invitación", "contador de invitaciones", "invite tracker", "borrar invitaciones"]
@@ -63,7 +64,7 @@ Necesitas el permiso **Crear invitación** en el canal elegido, y RaidProtect ta
 Una vez creada la invitación, RaidProtect resume sus ajustes: canal, caducidad, usos, roles y lista de usuarios.
 
 :::warning Roles rechazados
-Una invitación nunca da un rol con un permiso sensible (administrador, gestión, moderación…), aunque sea el propietario quien la crea: la [auditoría de seguridad](./audit.md) señalaría de inmediato una invitación así. El editor rechaza el rol y nombra los permisos en cuestión.
+Una invitación nunca da un rol con un [permiso sensible](/learn/discord-permissions) (administrador, gestión, moderación…), aunque sea el propietario quien la crea: la [auditoría de seguridad](./audit.md) señalaría de inmediato una invitación así. El editor rechaza el rol y nombra los permisos en cuestión.
 :::
 
 ## <BotIcon name="Filter" />Límite automático <span className="badge-premium">Premium</span> {#auto-limit}

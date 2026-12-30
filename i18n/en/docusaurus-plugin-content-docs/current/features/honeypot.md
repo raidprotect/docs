@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: the trap channel against spammers"
+heading: "HoneyPot: a trap channel against spammers"
 sidebar_label: HoneyPot
 description: "Create a trap channel on your Discord server: hacked accounts and spam bots that write in it are sanctioned, and their messages deleted."
 keywords: ["trap channel", "bot trap", "bait channel", "honey pot", "catch spambots"]
@@ -14,7 +15,7 @@ A [hacked account](/learn/token-grabber) or a spam bot often posts the same mess
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**What it does:** catches hacked accounts and bots that spam links or text.
+- <BotIcon name="HoneyPotWhite" />**What it does:** catches [hacked accounts](/learn/hacked-account) and bots that spam links or text.
 - <BotIcon name="Sanctions" />**By default:** once enabled, it applies an immediate softban.
 - <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Protection', 'HoneyPot']} />
 

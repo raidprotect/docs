@@ -1,5 +1,6 @@
 ---
 title: "Lås en Discord-kanal: /lock och /unlock"
+heading: "Lås en kanal eller en kategori"
 sidebar_label: Kanallåsning
 description: "Lås en Discord-kanal eller en hel kategori med /lock: ingen kan skriva där, så länge du väljer eller tills du kör /unlock."
 keywords: ["hindra att skriva", "låsa kanal", "stänga en kanal", "lock", "unlock", "skrivskyddad"]

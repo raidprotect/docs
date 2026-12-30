@@ -1,5 +1,6 @@
 ---
 title: "Uloga za tag na Discordu: nagradite nositelje vašeg taga"
+heading: "Uloga za tag: nagradite one koji nose vaš tag"
 sidebar_label: Uloga za tag
 description: "Automatski dodijelite ulogu članovima koji nose tag vašeg Discord poslužitelja, a zatim i dodatne uloge onima koji ga nose dugo."
 keywords: ["tag servera", "značka servera", "nošenje taga", "nagrada"]
@@ -52,7 +53,7 @@ Uloga za tag automatski se daje bilo kojem članu: zato odbijamo uloge koje bi m
 - **Upravljana uloga** koju vodi aplikacija ili boost poslužitelja: Discord zabranjuje njezino ručno dodjeljivanje. Umjesto nje stvorite običnu ulogu.
 - **Uloga postavljena iznad RaidProtectove uloge**: povucite RaidProtectovu ulogu iznad nje u **Postavke poslužitelja > Uloge**.
 - **Uloga postavljena iznad Vaše najviše uloge** (osim za vlasnika poslužitelja).
-- **Uloga s osjetljivim dopuštenjima**: Administrator, Banovanje, Izbacivanje, Upravljanje poslužiteljem, kanalima, porukama, ulogama, webhookovima, izrazima, događajima ili nitima. Gumb „**Ukloni ova dopuštenja**” ispod pogreške uklanja ih umjesto vas.
+- **Uloga s [osjetljivim dopuštenjima](/learn/discord-permissions)**: Administrator, Banovanje, Izbacivanje, Upravljanje poslužiteljem, kanalima, porukama, ulogama, webhookovima, izrazima, događajima ili nitima. Gumb „**Ukloni ova dopuštenja**” ispod pogreške uklanja ih umjesto vas.
 
 ### Okviri upozorenja {#warnings}
 

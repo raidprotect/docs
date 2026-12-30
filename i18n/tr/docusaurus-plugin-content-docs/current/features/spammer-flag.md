@@ -1,5 +1,6 @@
 ---
 title: "Discord spam hesapları: katılırken engelleyin"
+heading: "Discord'un işaretlediği hesapları engelleme"
 sidebar_label: Discord tarafından işaretlenen hesaplar
 description: "Discord'un spam yapan olarak işaretlediği hesapları sunucunuza katıldıkları anda karantinaya alın, atın veya yasaklayın."
 keywords: ["şüpheli hesap", "spamcı", "spam rozeti", "işaretlenmiş hesap"]

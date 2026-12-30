@@ -1,5 +1,6 @@
 ---
 title: "Discord AutoMod：过滤链接、词语和图片"
+heading: "AutoMod：过滤链接、词语和图片"
 sidebar_label: Automod
 description: "拦截服务器里的链接、违禁词、邀请和诈骗图片，用 RaidProtect 统一设置 AutoMod。"
 keywords: ["脏话", "骂人", "违禁词", "过滤器", "屏蔽关键词", "屏蔽链接", "广告", "邀请链接", "防链接"]
@@ -7,7 +8,7 @@ keywords: ["脏话", "骂人", "违禁词", "过滤器", "屏蔽关键词", "屏
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-诈骗链接、辱骂或其他服务器的邀请，随时都可能被发出来，哪怕此时没有任何管理员在线。RaidProtect 的 **Automod** 会自动清除这些内容，它同时使用自己的过滤器和 **Discord 的 AutoMod**，并把它们集中在同一个界面里。每个过滤器都可以为消息发送者设置各自的处罚。
+[诈骗](/learn/discord-scams)链接、辱骂或其他服务器的邀请，随时都可能被发出来，哪怕此时没有任何管理员在线。RaidProtect 的 **Automod** 会自动清除这些内容，它同时使用自己的过滤器和 **Discord 的 AutoMod**，并把它们集中在同一个界面里。每个过滤器都可以为消息发送者设置各自的处罚。
 
 <InBrief>
 

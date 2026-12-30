@@ -30,5 +30,9 @@
   "sidebar.sidebar.link.report": {
     "message": "Discord को उल्लंघन की रिपोर्ट करें",
     "description": "The label for link 'report' in sidebar 'sidebar', linking to 'https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord'"
+  },
+  "sidebar.sidebar.link.commands": {
+    "message": "कमांड की सूची",
+    "description": "The label for link 'commands' in sidebar 'sidebar', linking to '/commands'"
   }
 }

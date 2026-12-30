@@ -1,5 +1,6 @@
 ---
 title: "Sao lưu máy chủ Discord: tạo và khôi phục"
+heading: "Sao lưu: khôi phục máy chủ sau sự cố"
 sidebar_label: Sao lưu
 description: "Sao lưu máy chủ Discord (kênh, vai trò, quyền, emoji), khôi phục sau một cuộc raid và hoàn tác thay đổi của một thành viên chỉ với vài cú nhấp."
 keywords: ["backup", "sao lưu server", "khôi phục server", "lấy lại kênh đã xóa", "mất hết kênh", "nuke", "server bị phá", "mod phản bội", "sao chép server"]
@@ -8,7 +9,7 @@ keywords: ["backup", "sao lưu server", "khôi phục server", "lấy lại kên
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Một cuộc raid, tài khoản đội ngũ bị chiếm hay thao tác nhầm? Với tính năng sao lưu của RaidProtect, bạn đưa máy chủ Discord về như cũ mà không phải làm lại mọi thứ bằng tay.
+Một cuộc raid, [tài khoản đội ngũ bị chiếm](/learn/hacked-account) hay thao tác nhầm? Với tính năng sao lưu của RaidProtect, bạn đưa máy chủ Discord về như cũ mà không phải làm lại mọi thứ bằng tay.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Một cuộc raid, tài khoản đội ngũ bị chiếm hay thao tác nhầm? V
 
 | Tình huống của bạn | Cần làm gì |
 | --- | --- |
-| Một thành viên làm hỏng mọi thứ, hoặc một kênh bị xóa nhầm | [Quay lại](#undo): chỉ những thay đổi đã chọn bị hoàn tác. |
+| Một thành viên [làm hỏng mọi thứ](/learn/discord-nuke), hoặc một kênh bị xóa nhầm | [Quay lại](#undo): chỉ những thay đổi đã chọn bị hoàn tác. |
 | Cả máy chủ bị ảnh hưởng | [Khôi phục một bản sao lưu](#restore): máy chủ trở về trạng thái của một ngày cụ thể. |
 | Bạn chuẩn bị một thay đổi lớn | [Tạo một bản sao lưu](#create) trước khi bắt đầu. |
 
@@ -117,7 +118,7 @@ Mỗi lần hoàn tác tối đa **500 thay đổi**. Nhiều hơn thế, hãy l
 | Bot, lời mời, luồng và quy tắc AutoMod được thêm vào | |
 
 :::warning
-Một kênh được tạo lại trở về **không có tin nhắn**. Một webhook được tạo lại đổi địa chỉ: hãy thay địa chỉ cũ ở mọi nơi bạn đã dùng.
+Một kênh được tạo lại trở về **không có tin nhắn**. Một [webhook](/learn/discord-webhook) được tạo lại đổi địa chỉ: hãy thay địa chỉ cũ ở mọi nơi bạn đã dùng.
 :::
 
 <details>

@@ -18,7 +18,7 @@ Sorununuz bu sayfada yoksa ya da çözüm yetmediyse [destek ekibimizle iletişi
 Hata mesajı çoğu zaman neyin yanlış gittiğini söyler, ama daha genel de olabilir. Şu sırayla deneyin:
 
 1. **Belirtileni yapın.** Bot sizden bir şey yapmanızı istiyorsa yapın.
-2. **Komutun parametrelerini kontrol edin.** Nasıl yazılacağını [komut listesinde](../commands.mdx) görün. Köşeli parantezler (`[]`) yazılmaz.
+2. **Komutun parametrelerini kontrol edin.** Nasıl yazılacağını [komut listesinde](/commands) görün. Köşeli parantezler (`[]`) yazılmaz.
 3. **Botun izinlerini kontrol edin**: **Yönetici** izni ve yöneticilerin rolüyle aynı seviyede bir rol.
 4. **Komutu yeniden deneyin.** Sorun geçici olabilir.
 

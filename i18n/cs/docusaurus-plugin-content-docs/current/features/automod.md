@@ -1,5 +1,6 @@
 ---
 title: "AutoMod Discord: blokování odkazů, slov a obrázků"
+heading: "AutoMod: filtrování odkazů, slov a obrázků"
 sidebar_label: Automod
 description: "Blokujte na svém Discord serveru odkazy, zakázaná slova, pozvánky a podvodné obrázky pomocí AutoModu nastaveného z RaidProtectu."
 keywords: ["nadávky", "sprostá slova", "zakázaná slova", "filtr", "blokovat slovo", "blokovat odkazy", "reklama", "pozvánky na Discord", "anti-link"]
@@ -7,7 +8,7 @@ keywords: ["nadávky", "sprostá slova", "zakázaná slova", "filtr", "blokovat 
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Podvodný odkaz, urážka nebo pozvánka na jiný server se může objevit kdykoli, i když není u počítače žádný moderátor. **Automod** RaidProtectu takový obsah odstraňuje sám, svými filtry i filtry **AutoModu Discordu**, sloučenými na jedné obrazovce. Každý filtr má vlastní sankci pro autora zprávy.
+[Podvodný odkaz](/learn/discord-scams), urážka nebo pozvánka na jiný server se může objevit kdykoli, i když není u počítače žádný moderátor. **Automod** RaidProtectu takový obsah odstraňuje sám, svými filtry i filtry **AutoModu Discordu**, sloučenými na jedné obrazovce. Každý filtr má vlastní sankci pro autora zprávy.
 
 <InBrief>
 

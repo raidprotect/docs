@@ -104,7 +104,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect yra prancūziškas Discord botas, kurio misija yra paprastai apsaugoti jūsų serverį nuo piktavalių naudotojų.",
+    "message": "Apsaugokite savo Discord serverį nuo reidų, šlamšto ir sukčiavimo: captcha, anti-raid, anti-spam ir moderavimas, nemokamai ir 30 kalbų.",
     "description": "Meta description for the landing page"
   },
   "landing.about.curve.ariaLabel": {
@@ -310,7 +310,7 @@
     "message": "Pilnas moderavimas (blokavimas, pašalinimas, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Pašalinimo režimas + PM (Join lock ir raid režimas)"
+    "message": "Naujai atvykę pašalinami su PM (reidas arba uždaryti prisijungimai)"
   },
   "premium.compare.cat.reports": {
     "message": "Pranešimai"
@@ -331,7 +331,7 @@
     "message": "Sesijos trukmė"
   },
   "premium.compare.cat.display": {
-    "message": "Viešas Display"
+    "message": "Skydeliai"
   },
   "premium.compare.row.panels": {
     "message": "Informaciniai skydeliai"
@@ -445,7 +445,7 @@
     "message": "Founder atveria boto pritaikymą ir išplėstus limitus visuose moduliuose. Business papildomai suteikia atskirą izoliuotą instanciją ir žmogišką palaikymą (auditą, individualią integraciją, eksperto priežiūrą), pagal užklausą."
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: privalumai ir kainos"
   },
   "premium.layout.description": {
     "message": "Susipažinkite su RaidProtect Premium: boto pritaikymas, išplėstas Authentication Manager, pažangios HoneyPot sankcijos, prieiga prie viešosios beta versijos funkcijų."
@@ -926,7 +926,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Susipažinti su Premium",
+    "message": "Atrasti privalumus",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -944,322 +944,6 @@
   "communities.crypto.cta.addToDiscord": {
     "message": "Pridėti į Discord",
     "description": "Crypto landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect kūrėjams ir streameriams",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Tiesioginė transliacija, virusinis trumpas vaizdo įrašas, paminėjimas: jūsų serverio narių skaičius gali padvigubėti per naktį, kartu su raid atakomis ir botais. RaidProtect sugeria šuolius ir išfiltruoja nepageidaujamus.",
-    "description": "Meta description for the creators community landing page"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Susipažinti su apsauga",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Kūrėjai, saugantys savo bendruomenę su RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.threats.title": {
-    "message": "Virusiškumo kita pusė",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Kuo labiau auga jūsų auditorija, tuo labiau jūsų serveris pritraukia tai, ko ten nenorite matyti.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid atakos po transliacijos ar paminėjimo",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Matomumo šuolis pritraukia ir trolius: paskyrų bangos atplūsta šlamšti ir trikdyti jūsų pokalbių.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Botai ir vienkartinės paskyros",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-botai, perdirbtos paskyros ir sekėjų fermos teršia jūsų serverį, vos jam pradėjus augti.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Šlamštas ir nevaldoma savireklama",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Savireklamos nuorodos, „free nitro“ sukčiavimai ir emoji flood paskandina tikrus jūsų bendruomenės pokalbius.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Sukurta atlaikyti šuolius",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "RaidProtect apsaugos, sureguliuotos greitai augančioms bendruomenėms.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Anti-raid, sukurtas šuoliams",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Po transliacijos ar paminėjimo RaidProtect uždaro prisijungimus ir užrakina kanalus, kol šuolis praeis, o tada viską atidaro pats.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Susipažinti su raid režimu",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "PM užrakinimas",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Neleiskite sukčiams priekabiauti prie jūsų narių privačiose žinutėse apsimetant jumis.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Apsaugoti privačias žinutes",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Automatinis anti-spam",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Baudžia už flood, savireklamą ir „free nitro“ nuorodas, jums nė piršto nepajudinus.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Nustatyti anti-spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Moderavimo skaidrumas",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Viešas modlog ir reguliarios santraukos parodo jūsų auditorijai sveiką ir gerai prižiūrimą bendruomenę.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Susipažinti su skaidrumu",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.stat.servers": {
-    "message": "apsaugotų Discord serverių",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "užblokuotų sukčiavimų paveikslėliuose",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.spam": {
-    "message": "užblokuoto šlamšto",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.stat.members": {
-    "message": "apsaugotų narių",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium, lydintis jūsų augimą",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Nemokama versija jau apsaugo jūsų bendruomenę. Premium aprūpina ją įrankiais, kad augtų ramiai.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Kelios skaidrumo santraukos vienu metu (viena vieša, viena komandai)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Patikima rolė, kad nuolatiniai nariai galėtų tvarkyti pranešimus",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Susipažinti su Premium",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Pasiruošę apsaugoti savo {highlight}?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "bendruomenę",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Pridėkite RaidProtect per kelias sekundes ir susitelkite į savo turinį, o ne į moderavimą.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Pridėti į Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
-  },
-  "communities.games.meta.title": {
-    "message": "RaidProtect žaidimų serveriams",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft ar sėkmingas žaidimų Discord: RaidProtect blokuoja raid atakas, filtruoja botus ir automatiškai sustabdo cheat šlamštą.",
-    "description": "Meta description for the games community landing page"
-  },
-  "communities.games.hero.secondaryCta": {
-    "message": "Susipažinti su apsauga",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Jie saugo savo žaidimų bendruomenę su RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.threats.title": {
-    "message": "Kas kelia grėsmę jūsų serveriui",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Populiarus žaidimų serveris yra nuolatinis raid atakų ir sukčių taikinys.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid atakos ir trolių antplūdžiai",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Vos žaidimų serveriui išpopuliarėjus, jis pritraukia vienkartinių paskyrų bangas, kurios masiškai šlamšia ir trolina.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Botai ir paskyrų fermos",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Cheat pardavėjai, boosting paslaugos ir netikros paskyros registruojasi masiškai, kad užterštų jūsų bendruomenę.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "„Free robux“ ir cheat sukčiavimai",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Sukčiavimo nuorodų šlamštas, paskyrų pardavimai ir netikros akcijos per kelias sekundes paskandina jūsų serverio pokalbius.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Sukurta didelėms bendruomenėms",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "RaidProtect apsaugos, sureguliuotos žaidimų serveriams, kurie niekada nemiega.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Anti-raid ir užrakinimas",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Vos atplūdus paskyrų bangai, RaidProtect uždaro prisijungimus ir užrakina kanalus, kol raid ataka praeis, gerokai peržengdamas Discord 24 val. ribą.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Susipažinti su raid režimu",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha įėjimo metu",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Kiekvienas žaidėjas įrodo, kad yra žmogus, prieš įeidamas. Botų fermos lieka už durų.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Įjungti captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Automatinis anti-spam",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Cheat reklama, paskyrų pardavimai ir sukčiavimo nuorodos baudžiami akimirksniu, be jokio įsikišimo.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Nustatyti anti-spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Bendruomenės pranešimai",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Jūsų žaidėjai vienu spustelėjimu praneša apie įtartiną turinį ir paskyras: dideliame serveryje bendruomenė moderuoja kartu su jumis.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Susipažinti su pranešimais",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.stat.servers": {
-    "message": "apsaugotų Discord serverių",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "užblokuotų sukčiavimų paveikslėliuose",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.spam": {
-    "message": "užblokuoto šlamšto",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.stat.members": {
-    "message": "apsaugotų narių",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium žaidimų serveriams, kurie niekada nemiega",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Nemokama versija jau atlaiko smūgį. Premium prideda tvirtus atsakus didelėms bangoms.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Anti-raid pašalinimo režimas didelėms trolių bangoms išvalyti",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Pažangios HoneyPot sankcijos (pašalinimas, timeout, jail) botams",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Nepastebimas moderavimas: sankcijos nebeberodo žinutės pokalbyje",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Susipažinti su Premium",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Pasiruošę apsaugoti savo {highlight} serverį?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "žaidimų",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Pridėkite RaidProtect per kelias sekundes ir leiskite savo žaidėjams susitelkti į žaidimą.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Pridėti į Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
   },
   "frame.cta.title": {
     "message": "Išlikite visada {highlight}",
@@ -1286,7 +970,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Discord nuke ataka yra serverio sunaikinimas iš vidaus piktnaudžiaujant leidimais: ištrinami kanalai, masiniai blokavimai. Apibrėžimas, skirtumas nuo raid atakos ir prevencija.",
+    "message": "Discord nuke ataka sunaikina serverį iš vidaus: ištrinami kanalai, masiniai blokavimai. Kaip jos išvengti ir kaip atkurti serverį.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.term": {
@@ -1506,7 +1190,7 @@
     "description": "Learn article meta title: Discord raid"
   },
   "learn.discord-raid.metaDescription": {
-    "message": "Discord raid ataka yra koordinuotas dešimčių paskyrų antplūdis, siekiant šlamšti ir užgriozdinti serverį. Apibrėžimas, skirtumas nuo nuke atakos ir kaip ją sustabdyti.",
+    "message": "Discord raid ataka yra koordinuotas dešimčių paskyrų antplūdis, siekiant šlamštinti serverį. Kaip ji vyksta, kuo skiriasi nuo nuke ir kaip ją sustabdyti.",
     "description": "Learn article meta description: Discord raid"
   },
   "learn.discord-raid.term": {
@@ -2286,7 +1970,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Mažiausių privilegijų principas reiškia suteikti kiekvienam nariui ir botui tik griežtai būtinus leidimus. Kodėl tai geriausia apsauga nuo nuke atakų ir kaip ją taikyti.",
+    "message": "Kiekvienam nariui ir botui suteikite tik būtinus leidimus. Kodėl tai geriausia apsauga nuo nuke atakų ir kaip tai pritaikyti.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.term": {
@@ -2438,7 +2122,7 @@
     "description": "Learn article meta title: self-bot"
   },
   "learn.self-bot.metaDescription": {
-    "message": "Self-botas per API automatizuoja Discord naudotojo paskyrą, o tai Discord draudžia. Kas tai yra, kaip jis naudojamas raid atakoms ir šlamštui ir kaip nuo jo apsisaugoti.",
+    "message": "Self-botas automatizuoja įprastą Discord paskyrą, o tai Discord draudžia. Kas tai yra, kaip jis naudojamas raid atakoms ir šlamštui ir kaip apsisaugoti.",
     "description": "Learn article meta description: self-bot"
   },
   "learn.self-bot.term": {
@@ -2638,7 +2322,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Botas, kaip Jalapeno, rodo „this server is raidable“? Šis pranešimas tik signalizuoja, kad leidžiamos išorinės programėlės. Ką tai iš tikrųjų reiškia ir kaip apsaugoti serverį.",
+    "message": "Botas rodo „this server is raidable“? Tai tik reiškia, kad leidžiamos išorinės programėlės. Ką tai iš tikrųjų reiškia ir ką nustatyti.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.term": {
@@ -3368,7 +3052,7 @@
     "message": "šiandien {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Kojinė buvo užblokuota (softban), o jos žinutės ištrintos."
+    "message": "lucas4821 buvo užblokuota (softban), o jos žinutės ištrintos."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Žinutė #honeypot"
@@ -8127,7 +7811,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha Discord viduje, išoriniame tinklalapyje ar Activity: būdai patikrinti naujus narius, ką renka kiekvienas iš jų ir kaip atpažinti dvigubas paskyras be IP adreso.",
+    "message": "Captcha Discord viduje, tinklalapyje ar Activity: kaip patikrinti naujus narius, ką renka kiekvienas būdas ir kaip atpažinti dvigubas paskyras be IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8345,9 +8029,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "Patikrinti"
-  },
-  "mockup.captcha.opening": {
-    "message": "Atsidaro patikros Activity…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "Sveiki atvykę į"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Bilietų pardavimas",
+    "message": "vakar",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Daugiau galimybių su Premium"
   },
   "premiumPromo.cta": {
-    "message": "Atrasti Premium"
+    "message": "Atrasti privalumus"
   },
   "premiumPromo.only": {
     "message": "Tik Premium serveriams"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Turnyras prasideda ~~20:00~~ **__21:00__**, būkite!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect dar nėra jūsų serveryje?"
+  },
+  "inviteCard.text": {
+    "message": "Nemokamas ir jau daugiau nei 400 000 serverių."
+  },
+  "notFound.snake.label": {
+    "message": "Minižaidimas: antišlamšto gyvatėlė"
+  },
+  "notFound.snake.score": {
+    "message": "Prarytas šlamštas: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "Žaisti iš naujo"
+  },
+  "notFound.snake.keys": {
+    "message": "Sukite klaviatūros rodyklėmis"
+  },
+  "notFound.snake.swipe": {
+    "message": "Perbraukite pirštu, kad pasuktumėte"
+  },
+  "notFound.snake.best": {
+    "message": "Rekordas: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Žaidimo garsas"
+  },
+  "learn.group.urgent": {
+    "message": "Turite problemą"
+  },
+  "learn.group.urgent.text": {
+    "message": "Nulaužta paskyra, raid ataka, šlamštas: ką daryti iškart ir kaip padaryti, kad tai nesikartotų."
+  },
+  "learn.group.protect": {
+    "message": "Apsaugokite savo serverį"
+  },
+  "learn.group.protect.text": {
+    "message": "Nustatymai, kuriuos verta sutvarkyti iš karto, kol jų dar nereikia."
+  },
+  "learn.group.spot": {
+    "message": "Atpažinkite spąstus"
+  },
+  "learn.group.spot.text": {
+    "message": "Sukčiavimai, paskyrų vagystės ir mitai: kaip jie atrodo."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Nulaužta Discord paskyra"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Paskyra, kuri pati rašo žinutes, pakeistas el. paštas: kaip atgauti kontrolę ir ką daryti, kai nulaužtas jūsų serverio narys."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Adresas, leidžiantis rašyti kanale be paskyros. Kodėl jis nutekėja ir kaip sustabdyti šlamštą."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Discord serverio apsauga"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Leidimai, botai, patikra, žurnalai: dešimt nustatymų, kuriuos reikia atlikti paeiliui, nuo svarbiausio iki patogiausio."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Discord leidimai"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Administratorius, Tvarkyti roles, Tvarkyti webhooks: ką kiekvienas iš tikrųjų leidžia ir kam jį duoti."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Discord sukčiavimai"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Netikras Nitro, kazino, „išbandyk mano žaidimą“, netikra pagalba: kaip jie atrodo ir kokios smulkmenos juos išduoda."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Trys būdai patikrinti narį. Tik vienas atskleidžia jo IP adresą svetainei."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Komandos paskyra nulaužta: visi kanalai išnyksta per mažiau nei minutę."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Tai beveik akimirksniu, o Discord neturi atšaukimo mygtuko: be [atsarginės kopijos](#recover) kanalus, roles ir leidimus teks atkurti rankomis."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Kaip atkurti serverį po nuke atakos"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Sunaikintas serveris nebūtinai prarastas. [RaidProtect atsarginė kopija](/docs/features/backup) moka grįžti atgal: ji atkuria ištrintus kanalus ir roles su jų leidimais ir pašalina tai, ką pridėjo užpuolikas."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Trys ištrinti kanalai, vienas paspaudimas, ir jie grįžta su savo leidimais."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Atakos metu RaidProtect neturėjote? Pridėkite jį dabar.** Discord išsaugo kiekvieną pakeitimą kartu su jo autoriumi. RaidProtect jį perskaito ir atranda serverį, koks jis buvo prieš 2 paskutines dienas, o su [Premium](/premium) iki 30 paskutinių dienų."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Pirmiausia sustabdykite užpuoliką.** Pašalinkite jo roles arba jį užblokuokite, ir išmeskite jo pridėtus botus, kitaip jis gali pradėti iš naujo taisymo metu."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Atidarykite `/backup`**, tada „Automatinę atsarginę kopiją“. Pagal numatytuosius nustatymus atkurti gali tik serverio savininkas."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Filtruokite pagal narį**: viskas, ką ta paskyra pakeitė, jau pažymėta, o likęs serveris nekeičiamas."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Patikrinkite peržiūrą**, tada patvirtinkite. Iki to nieko nekeičiama."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Kas negrįžta:** ištrintų kanalų žinutės ir užblokuoti nariai, kuriuos reikia atblokuoti ir vėl pakviesti."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Nelaukite per ilgai**: kuo senesnė ataka, tuo mažiau galima atsukti atgal. O jei šiandien viskas gerai, vieną kartą atidarykite `/backup`: automatinė atsarginė kopija pradės veikti ir išliks, net jei užpuolikas išmes RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Taip, didele dalimi. Su komanda /backup RaidProtect atkuria kanalus, roles ir jų leidimus, net jei pridedate jį po atakos: jis grįžta 2 dienas atgal, o su Premium 30. Ištrintos žinutės prarastos, o užblokuotus narius reikia atblokuoti."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Discord leidimai: kurie yra pavojingi?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Administratorius, Tvarkyti roles, Tvarkyti webhooks: ką kiekvienas Discord leidimas leidžia, kurie rizikingi ir kam juos duoti."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Discord leidimai"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Rizikingi Discord leidimai"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Leidimas pavojingas, kai vienos nulaužtos paskyros pakanka sunaikinti serverį arba įstumti į spąstus visus jo narius. Jautriausi yra Administratorius, Tvarkyti serverį, Tvarkyti roles, Tvarkyti kanalus ir Tvarkyti webhooks."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Ką gali nulaužta paskyra"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Prieš duodami leidimą, savęs paklauskite: kas nutiks, jei ši paskyra rytoj bus [nulaužta](/learn/hacked-account)?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Pasirinkite leidimą ir pamatysite, ką jis leidžia netinkamam žmogui."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Leidimai: nuo rizikingiausio iki dažniausio"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Leidimas"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Ką jis leidžia"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Kam jį duoti"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Administratorius"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Viską be išimčių, įskaitant privačius kanalus"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Savininkui ir vienam ar dviem žmonėms"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Tvarkyti serverį"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Keisti serverio nustatymus ir pridėti botus"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Administratoriams"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Tvarkyti roles"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Kurti, keisti ir duoti roles, esančias žemiau savosios"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Administratoriams"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Tvarkyti kanalus"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Kurti, keisti ir trinti kanalus"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Administratoriams"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Tvarkyti webhooks"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Kurti [webhooks](/learn/discord-webhook), kurie rašo iš išorės"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Administratoriams"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Blokuoti narius, šalinti narius"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Išmesti narius iš serverio"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Patikimiems moderatoriams"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Minėti @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Siųsti pranešimą visam serveriui"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Skelbimus rengiančiai komandai"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Tvarkyti žinutes"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Trinti kitų žinutes"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Moderatoriams"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Laikinai apriboti narius"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Neleisti nariui rašyti, daugiausia 28 dienas"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Visiems moderatoriams"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Kodėl Administratorius yra ypatingas"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Šis leidimas suteikia visus kitus ir **ignoruoja kanalų nustatymus**. Administratoriaus rolė mato jūsų privačius kanalus, net jei uždraudėte jai prieigą."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Jo taip pat prašo daugelis botų, nes taip paprasčiau. Daugumai jo nereikia: pabandykite jį pašalinti ir palikti tik tai, ko reikalauja jų dokumentacija."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Komandai RaidProtect [Authentication Manager](/docs/features/authentication-manager) padeda neleisti šiai rolei likti visam laikui: kiekvienas autentifikuojasi, kai jos prireikia, o po sesijos rolė pašalinama."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Rolių hierarchija"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Rolių tvarka serverio nustatymuose lemia, kas gali veikti ką. Moderatorius ar botas gali bausti tik narius, kurių aukščiausia rolė yra **žemiau jo rolės**. Jis taip pat negali duoti aukščiau esančios rolės."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Padėkite RaidProtect sąrašo viršuje**, kitaip jis negalės bausti dalies narių."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Dekoratyvines roles padėkite apačioje**, be jokių leidimų."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Kai dvi roles kanale prieštarauja viena kitai, laimi leidimas.** Norėdami užblokuoti narį, pašalinkite jam rolę, kuri tai leidžia."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Sutvarkykite savo leidimus"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Pradėkite nuo @everyone.** Šiuos leidimus turi visi nariai: nė vienas neturi leisti tvarkyti ar moderuoti."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Atidarykite kiekvieną komandos rolę** ir pašalinkite tai, kas nenaudojama kas savaitę."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Patikrinkite botų roles**, ypač tas, kurios turi Administratorių."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Patikrinkite rezultatą** su RaidProtect [auditu](/docs/features/audit): jis nurodo rizikingus leidimus kiekviename kanale."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Kuris leidimas Discord yra pavojingiausias?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Administratorius. Jis suteikia visus kitus leidimus ir ignoruoja kanalų apribojimus. Vienos nulaužtos Administratoriaus paskyros pakanka serveriui sunaikinti."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Ar reikia botui duoti Administratoriaus leidimą?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Beveik niekada. Pažeistas botas galėtų viską ištrinti. Duokite jam tik tuos leidimus, kurių reikia jūsų naudojamoms funkcijoms."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Kodėl moderatorius negali nubausti nario?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Nes aukščiausia nario rolė yra tame pačiame lygyje kaip moderatoriaus arba aukščiau. Pakelkite moderatoriaus rolę rolių sąraše."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Kokius leidimus palikti @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Skaityti ir rašyti viešuose kanaluose, reaguoti, kalbėti balso kanaluose. Nieko, kas leistų tvarkyti, moderuoti ar minėti visą serverį."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Mažiausių privilegijų principas"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Discord serverio apsauga"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Pavogtas Discord webhook"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Kas yra Discord nuke ataka?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Per kelias sekundes atplūsta paskyrų banga. Anti-raid režimas uždaro kvietimus ir išmeta atvykusius."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Pasirinkite sankciją ir pamatysite, ką narys vis dar gali daryti."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Discord sukčiavimai: kaip juos atpažinti ir apsaugoti narius"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Netikras Nitro, MrBeast kazino, „išbandyk mano žaidimą“, netikra pagalba ir QR kodas: dažniausi Discord sukčiavimai paveikslėliuose ir kaip juos pastebėti."
+  },
+  "learn.discord-scams.term": {
+    "message": "Discord sukčiavimai"
+  },
+  "learn.discord-scams.title": {
+    "message": "Dažniausi Discord sukčiavimai"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Dauguma Discord sukčiavimų siekia pavogti jūsų paskyrą, o paskui ja įstumia į spąstus jūsų draugus. Jie dažnai ateina iš nulaužtos paskyros žmogaus, kurį pažįstate, su dovana, skubiu reikalu ar paslauga."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Netikras nemokamas Nitro"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Žinutė siūlo Nitro su nuoroda, kurią reikia greitai atidaryti. Puslapis imituoja Discord ir prašo prisijungti: jūsų slaptažodis iškart patenka sukčiui."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Netikra Nitro dovana. Perskaitykite adresą raidė po raidės: čia sukčiavimas ir išryškėja."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Tikra dovana atidaroma pačiame Discord ir niekada neprašo prisijungti iš naujo."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Kazino ir kriptovaliutos paveikslėliuose"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Keturi ekrano nuotraukų kadrai, beveik be teksto: įžymybė, pavyzdžiui MrBeast, esą dalija pinigus kazino svetainėje. Norint išsiimti „laimėjimus“, pirmiausia reikia sumokėti. Tų pinigų nėra."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Šiuo metu plačiausiai paplitęs sukčiavimas: paveikslėlius į visus kanalus įkelia nulaužta paskyra."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Būtent į šį sukčiavimą nukreiptas [ScamLens](/docs/features/scam-images), pagal numatytuosius nustatymus veikiantis serveriuose su RaidProtect: vien per pirmąjį mėnesį [pašalinta 260 000 paveikslėlių](/blog/scamlens-1-month-recap)."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "„Gali išbandyti mano žaidimą?“"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Draugas ar malonus nepažįstamasis prašo nuomonės apie jo kuriamą žaidimą. Faile slypi [token grabber](/learn/token-grabber), kuris pavagia jūsų paskyrą net nežinodamas slaptažodžio."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Failas atsidaro, nieko neįvyksta, o jūsų paskyra jau pavogta."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Netikra Discord pagalba ir QR kodas"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Jums praneša apie skundą, netrukus ištrinamą paskyrą ar privalomą patikrą. Reikėtų nuskenuoti kodą, pasakyti slaptažodį arba pasikalbėti su „agentu“."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Pavadinimas ir logotipas nieko neįrodo: juos gali nukopijuoti bet kas."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Labai paplitęs variantas: „per klaidą pranešiau apie tavo paskyrą, susisiek su šiuo administratoriumi, kad atšauktų“. Nėra nei skundo, nei administratoriaus."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Įpročiai, kurių beveik visada pakanka"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Patikrinkite kitu būdu.** Draugas atsiuntė neįprastą nuorodą? Paskambinkite jam ar parašykite kitur, prieš spustelėdami."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Perskaitykite visą svetainės adresą**, ypač pabaigą, iki pirmojo „/“."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Saugokitės skubos.** Tikra dovana ir tikra pagalba gali palaukti valandą."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Niekada neduokite** slaptažodžio, SMS kodo ar atsarginio kodo."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Jau spustelėjote? Atlikite veiksmus mūsų puslapyje apie [nulaužtą Discord paskyrą](/learn/hacked-account)."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Kaip apsaugoti serverį"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Filtruokite sukčiavimo paveikslėlius** su [ScamLens](/docs/features/scam-images): nieko nereikia nustatinėti."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Filtruokite nuorodas** su RaidProtect [Automod](/docs/features/automod#links)."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Uždarykite privačias žinutes** tarp narių su [PM užrakinimu](/docs/features/dm-lock): daug sukčiavimų vyksta būtent taip."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Tikrinkite atvykstančius** su [captcha](/docs/features/captcha), kad sustabdytumėte automatizuotas paskyras."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Įspėkite narius.** Skelbimas su dviem pavyzdžiais vertingesnis už ilgas taisykles."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Kaip žinoti, ar Nitro dovana tikra?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Tikra dovana rodoma ir priimama tiesiai Discord. Jei jus nukreipia į puslapį, prašantį slaptažodžio, QR kodo ar banko kortelės, tai sukčiavimas."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Kodėl draugas man siunčia sukčiavimą?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Nes jo paskyra nulaužta. Sukčius rašo visiems jo kontaktams, kurie juo pasitiki. Įspėkite draugą ne per Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Nuskenavau QR kodą Discord, ką daryti?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Nedelsdami pakeiskite slaptažodį: taip atjungiami visi įrenginiai, įskaitant sukčiaus. Tada įjunkite dviejų veiksnių autentifikavimą."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "Ar MrBeast tikrai dalija dovanas Discord?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Ne per ekrano nuotraukas, kurias paskelbia nepažįstamasis ar draugas, ir ne kazino svetainėje. Tie paveikslėliai yra montažas."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Nulaužta Discord paskyra: ką daryti?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Kas yra token grabber?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Sukčiavimo paveikslėliai ir ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Pranešti Discord apie žinutę ar paskyrą"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Pavogtas ar šlamštantis Discord webhook: ką daryti?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Webhook skelbia sukčiavimus jūsų Discord serveryje? Kaip jį ištrinti, rasti nutekėjimo šaltinį ir išvengti pasikartojimo."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Discord webhook"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Discord webhook: kaip jį sustabdyti, kai šlamštauja"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook yra interneto adresas, leidžiantis skelbti Discord kanale be paskyros ar boto. Kas turi šį adresą, gali rašyti. Jei šlamštauja, ištrinkite jį: adresas iškart nustoja veikti."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Kam skirtas webhook?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Jis sujungia išorinę paslaugą su kanalu: naujas vaizdo įrašas, atnaujinimas, pardavimas parduotuvėje. Paslauga siunčia žinutę webhook adresu, o Discord ją parodo su jūsų pasirinktu vardu ir paveikslėliu."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Šis adresas yra slaptažodis.** Discord netikrina, kas jį naudoja. Tačiau jis leidžia tik skelbti: nesuteikia prieigos nei prie jūsų narių, nei prie kitų žinučių."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Kaip sustabdyti šlamštaujantį webhook"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Atidarykite serverio nustatymus**, tada „Integracijos“ ir „Webhooks“."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Raskite tą, kuris skelbia.** Nepasitikėkite žinutėse rodomu vardu: jį galima keisti kiekvieną kartą. Remkitės kanalu."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Ištrinkite jį.** Keisti vardą ar kanalą nėra prasmės, adresas liktų galiojantis."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Ištrinkite žinutes** ir įspėkite narius nespausti nuorodų."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Kai webhook ištrinamas, pavogtas adresas tampa nenaudingas."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Blokavimas neveikia**, nes už jo nėra paskyros. Discord AutoMod taip pat nepadeda: jis nekontroliuoja nei botų, nei webhooks."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Iš kur nutekėjo?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Adresas buvo pasidalytas**: ekrano nuotrauka, žinutė, GitHub paskelbtas projektas."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Susieta paslauga buvo nulaužta**, arba jos konfigūracija buvo matoma."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Nulaužta komandos paskyra** ir pati sukūrė webhook. Tai pats rimčiausias atvejis: patikrinkite, [ką dar ji pakeitė](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Norėdami sužinoti, kas sukūrė webhook, peržiūrėkite serverio žurnalus: savo Discord arba [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Kaip išvengti pasikartojimo"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Leidimą „Tvarkyti webhooks“ palikite** administratoriams: jis leidžia matyti adresus ir kurti naujus. Tai vienas iš [rizikingų leidimų](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Kiekvienai paslaugai kurkite atskirą webhook** su aiškiu pavadinimu. Nutekėjus ištrinsite tik vieną."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Ištrinkite nebenaudojamus.** RaidProtect [auditas](/docs/features/audit) nurodo senus webhooks."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Niekada neskelbkite webhook adreso**, net privačiame kanale."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Ar galima sužinoti, kas naudoja webhook?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Ne. Discord nerodo, kas siunčia žinutę. Serverio žurnalai rodo tik tai, kas sukūrė, pakeitė ar ištrynė webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Ar pavogtas webhook gali nulaužti mano serverį?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Ne, jis leidžia tik skelbti savo kanale. Pavojus kyla iš sukčiavimo nuorodų, kurias jis skelbia, nes nariai mano skaitantys oficialų skelbimą."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Ar webhook gali paminėti @everyone?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Taip, todėl pavogtas webhook ir yra toks keblus. Pirmiausia ištrinkite jį, o tik paskui valykite žinutes."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Kaip pakeisti webhook adresą?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Sukurkite naują, įrašykite jo naują adresą į susietą paslaugą, tada ištrinkite seną."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Rizikingi Discord leidimai"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Nulaužta Discord paskyra: ką daryti?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Kas yra Discord šlamštas?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Discord serverio apsauga"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Nulaužta Discord paskyra: ką daryti norint ją atgauti?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Jūsų Discord paskyra nulaužta arba pati siunčia žinutes? Kaip ją atgauti, net jei pakeistas el. paštas, ir apsaugoti savo serverius."
+  },
+  "learn.hacked-account.term": {
+    "message": "Nulaužta Discord paskyra"
+  },
+  "learn.hacked-account.title": {
+    "message": "Nulaužta Discord paskyra: ką daryti?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Jei dar turite prieigą prie paskyros, pakeiskite slaptažodį iš saugaus įrenginio: taip atjungiamas ir įsilaužėlis. Jei el. paštas pakeistas, atidarykite Discord laišką, gautą ankstesniu adresu: jo nuoroda 48 valandas leidžia atšaukti pakeitimą."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Kaip suprasti, kad paskyra nulaužta"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Dažniausiai kiti tai pastebi anksčiau už jus. Patikimi ženklai:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Žinutės, kurių nerašėte**, dažnai kazino ar kriptovaliutų paveikslėliai, per kelias sekundes paskelbti visur."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Discord el. laiškas**, pranešantis apie adreso ar slaptažodžio pakeitimą, kurio neprašėte."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Nežinomas įrenginys** jūsų prisijungimų sąraše."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Serveriai, kurių nepažįstate**, arba blokavimas, kurio nesuprantate."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Dar turite prieigą prie paskyros"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Atlikite tai šia tvarka, jei įmanoma iš kito įrenginio nei naudojote: jei jame vis dar veikia kenkėjiška programa, ji pavogtų ir naujus prisijungimus."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Pakeiskite slaptažodį.** Visi aktyvūs prisijungimai nutraukiami, įskaitant įsilaužėlio, o pavogtas [tokenas](/learn/token-grabber) nustoja veikti."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Patikrinkite įrenginius.** Discord nustatymuose puslapis „Įrenginiai“ rodo prisijungimus prie jūsų paskyros. Atjunkite viską, ko neatpažįstate."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Įjunkite dviejų veiksnių autentifikavimą** ir saugokite atsarginius kodus ne Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Pašalinkite nežinomas programas** nustatymų puslapyje „Įgaliotos programos“."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Pakeiskite ir el. pašto slaptažodį**, ypač jei jis buvo tas pats."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Išvalykite paveiktą kompiuterį**: ištrinkite įtartiną failą ir paleiskite antivirusinę patikrą."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Puslapis „Įrenginiai“ rodo, kas prisijungęs prie jūsų paskyros. Nežinomas įrenginys yra įsilaužėlis."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Įsilaužėlis pakeitė el. paštą ar slaptažodį"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Savo **senoje pašto dėžutėje** suraskite laišką, kurį Discord siunčia kiekvieną kartą keičiant adresą, įskaitant šlamšto aplanką. Jame yra nuoroda, atšaukianti pakeitimą ir grąžinanti paskyrą."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Ši nuoroda galioja tik 48 valandas**, o Discord negali jos atsiųsti iš naujo. Jei ji pasibaigė, pateikite prašymą [dis.gd/hackedaccount](https://dis.gd/hackedaccount): tai Discord puslapis nulaužtoms paskyroms."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord niekada neatsakys privačia žinute programėlėje. Kas siūlo „atgauti paskyrą“ už pinigus ar kodą, yra kitas sukčius."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Nulaužtas jūsų serverio narys"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Žmogus dėl to nekaltas, bet jo paskyra pavojinga, kol jis jos neatgavo. Tikslas: sustabdyti žalą jo nebaudžiant."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Nutraukite prieigą su [jail](/docs/features/moderation#jail).** Paskyra nebemato jūsų kanalų ir nieko juose negali skelbti. Žmogus lieka serveryje ir atgauna prieigą su `/unjail`, kai susigrąžina paskyrą. Reikia būti nustatius [Jail rolę](/docs/features/sanctions#jail). **Jau prišlamštavo visur?** Rinkitės [softban](/docs/features/moderation#softban): jo naujausios žinutės dingsta, o žmogus grįžta su kvietimu."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Jei jis komandos narys, pirmiausia pašalinkite jo roles.** Paskyra su leidimais gali per kelias sekundes [sunaikinti serverį (nuke)](/learn/discord-nuke)."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Raskite, ką jis pakeitė**, [žurnaluose](/docs/features/logs): kanalai, rolės, pridėti botai ir [webhooks](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Įspėkite žmogų** ne per Discord ir nusiųskite jam šį puslapį."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens pastebi sukčiavimo paveikslėlį, jį pašalina ir nubaudžia nulaužtą paskyrą, kol nariai nespustelėjo."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect didžiąją dalį padaro pats: [ScamLens](/docs/features/scam-images) šalina sukčiavimo paveikslėlius, [antišlamštas](/docs/features/anti-spam) sustabdo greitai siunčiamas žinutes, o [atsarginė kopija](/docs/features/backup#undo-member) leidžia atšaukti viską, ką nulaužtas narys pakeitė."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Kaip išvengti pasikartojimo"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Neatidarykite privačiomis žinutėmis gautų failų**, net iš draugo: gal jo paskyra nulaužta."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Nenuskenuokite jums atsiųsto QR kodo**: Discord QR kodas skirtas prijungti įrenginį prie jūsų paskyros."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Naudokite skirtingus slaptažodžius** Discord ir el. paštui."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Išmokite atpažinti** [dažniausius sukčiavimus](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Kaip mano paskyra nulaužta, nors turiu dviejų veiksnių autentifikavimą?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Dviejų veiksnių autentifikavimas saugo prisijungimą. O kenkėjiška programa pavagia jau prisijungusios paskyros tokeną, o nuskenuotas QR kodas patvirtina prisijungimą jūsų vietoje. Abiem atvejais įsilaužėlio kodo neprašoma."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Kodėl mano Discord paskyra pati siunčia žinutes?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Nes ja naudojasi kažkas kitas, paprastai su scenarijumi, skelbiančiu sukčiavimą visuose jūsų serveriuose. Nedelsdami pakeiskite slaptažodį: taip nutraukiama jo prieiga."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Kiek laiko turiu atšaukti el. pašto pakeitimą?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 valandas. Nuoroda yra laiške, kurį Discord pakeitimo metu siunčia ankstesniu adresu."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Ar reikia blokuoti narį, kurio paskyra nulaužta?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Ne, geriau jail: paskyra nieko nebegali skelbti, o kai žmogus ją atgauna, grąžinate jam prieigą. Jei jau prišlamštavo keliuose kanaluose, softban ištrina ir naujausias jo žinutes ir leidžia jam grįžti."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Dažniausi Discord sukčiavimai"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Kas yra token grabber?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Discord serverio apsauga"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Discord sankcijos paaiškintos"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Automatizuota paskyra rašo į spąstų kanalą: ji nubaudžiama iškart."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Netikras pokalbis atpažįstamas iš pirmo žvilgsnio: viską parašė tas pats botas."
+  },
+  "learn.hub.search": {
+    "message": "Ieškoti straipsnio"
+  },
+  "learn.hub.search.none": {
+    "message": "Nėra atitinkančių straipsnių."
+  },
+  "learn.hub.search.site": {
+    "message": "Ieškoti „{query}“ visoje svetainėje"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Ta pati Moderatoriaus rolė: pirmiausia su Administratoriumi, paskui tik su tuo, ko jai reikia."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Discord serverio apsauga: 10 punktų sąrašas"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Leidimai, patikros lygis, botai, captcha, žurnalai, atsarginė kopija: 10 nustatymų serveriui apsaugoti, kuriuos reikia atlikti paeiliui."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Discord serverio apsauga"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Discord serverio apsauga 10 punktų"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Norėdami apsaugoti Discord serverį, pradėkite nuo komandos paskyrų: dviejų veiksnių autentifikavimas ir Administratoriaus leidimas, apribotas labai nedideliam žmonių skaičiui. Tada sutvarkykite įėjimą į serverį ir pasiruoškite, kuo taisyti nutikus problemai."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Sąrašas"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Žymėkite eidami: jūsų eiga išsaugoma šiame įrenginyje."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Pirmi trys punktai saugo nuo didžiausios žalos. Jei turite tik dešimt minučių, pradėkite nuo jų."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Įjunkite dviejų veiksnių autentifikavimą savo paskyroje"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Serverį valdo jūsų paskyra. Jei ji [nulaužta](/learn/hacked-account), likusios apsaugos nebelieka."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Reikalaukite jo visai komandai"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Serverio savininkas gali įpareigoti naudoti dviejų veiksnių autentifikavimą visus, kurie moderuoja."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Administratorių palikite labai nedaugeliui"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Pakanka dviejų ar trijų paskyrų. Kiti gauna [tik tai, ko jiems reikia](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Pašalinkite jautrius leidimus iš @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Minėti visus, tvarkyti žinutes, kurti webhooks: [rizikingų leidimų sąrašas](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Sutvarkykite botus"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Pašalinkite nebenaudojamus ir atimkite Administratorių tiems, kuriems jo nereikia."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Pasirinkite Vidutinį ar aukštesnį patikros lygį"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Jis atmeta prieš kelias minutes sukurtas paskyras, netrukdydamas kitoms."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Tikrinkite naujus narius"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "[Captcha](/learn/captcha-discord) sustabdo automatizuotas paskyras, kol jos nepamatė jūsų kanalų."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Filtruokite šlamštą ir sukčiavimus"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Antišlamštas](/docs/features/anti-spam) ir [ScamLens](/docs/features/scam-images) veikia net tada, kai niekas neprisijungęs."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Įjunkite žurnalus"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Be [žurnalų](/docs/features/logs) neįmanoma sužinoti, kas ištrynė kanalą ar pakeitė rolę."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Turėkite atsarginę kopiją"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Su [atsargine kopija](/docs/features/backup) ištrintas kanalas ar rolė atkuriami per kelis paspaudimus."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Kokį patikros lygį pasirinkti?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Šis Discord nustatymas lemia, kas gali rašyti iškart atėjęs. Jis yra serverio nustatymuose kartu su kitais saugumo nustatymais."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Lygis"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Ko reikia norint rašyti"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Joks"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Nieko"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Žemas"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Patvirtintas el. pašto adresas"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Vidutinis"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Be to, paskyra, sukurta daugiau nei prieš 5 minutes"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Aukštas"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Be to, būti serverio nariu daugiau nei 10 minučių"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Aukščiausias"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Patvirtintas telefono numeris"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Vidutinis tinka daugumai serverių.** Raid atakos metu pakelkite iki Aukšto, žr. [raid](/learn/discord-raid). Aukščiausias lygis atmeta ir tikrus narius, kurie nenori duoti savo numerio."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Patikrinkite serverį viena komanda"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "RaidProtect [saugumo auditas](/docs/features/audit) už jus patikrina nemažą šio sąrašo dalį. Įveskite `/audit`: gausite įvertį iš 100, spragų sąrašą ir mygtuką daugumai jų ištaisyti."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Auditas peržiūri jūsų serverį ir pasiūlo daugumą spragų ištaisyti vienu paspaudimu."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Ką daryti per ataką?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Per kelias akimirkas atvyksta dešimtys paskyrų:** tai [raid](/learn/discord-raid). Uždarykite kvietimus, RaidProtect anti-raid režimas tai padaro pats."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Dingsta kanalai:** tai [nuke](/learn/discord-nuke). Iškart pašalinkite atsakingos paskyros roles, tada [atkurkite serverį](/learn/discord-nuke#recover): tai įmanoma, net jei pridedate RaidProtect po atakos."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Narys visur skelbia sukčiavimus:** jo paskyra [nulaužta](/learn/hacked-account). Jail jį sustabdo nebaudžiant, o softban ištrina ir naujausias jo žinutes."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Nuo ko pradėti saugant Discord serverį?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Nuo komandos paskyrų. Įjunkite dviejų veiksnių autentifikavimą, tada atimkite Administratoriaus leidimą visiems, kurie gali be jo apsieiti. Daugumą sunaikintų serverių sunaikino paskyra, turėjusi per daug teisių."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Ar mažam serveriui reikia apsaugos?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Taip, bet ne tiek daug. Nulaužtos paskyros skelbia sukčiavimus visur, nepaisant serverio dydžio. Draugų serveriui pakanka pirmų penkių sąrašo punktų."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Ar reikia boto Discord serveriui apsaugoti?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Leidimai, dviejų veiksnių autentifikavimas ir patikros lygis nustatomi pačiame Discord. Botas prideda tai, ko Discord nedaro: captcha, sukčiavimo paveikslėlių aptikimą, išsamius žurnalus ir atsarginę kopiją."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Kaip dažnai peržiūrėti šiuos nustatymus?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Kaskart pasikeitus komandai ar pridėjus botą, o šiaip kas du ar tris mėnesius. Užmiršta rolė yra viena dažniausių spragų."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Rizikingi Discord leidimai"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Mažiausių privilegijų principas"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Saugumo auditas"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Nulaužta Discord paskyra: ką daryti?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Oficialus botas rodo ženklelį. Self-botas atrodo kaip bet kuris narys, kol pradeda šlamštauti."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Be leidimo išorinės programėlės atsakymą mato tik jį iškvietęs asmuo."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Paskyra be perstojo siunčia tą pačią žinutę. Antišlamštas viską ištrina ir nubaudžia autorių."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Klasikinis scenarijus: failas išbandyti, ir jūsų paskyra jums nebepriklauso."
+  },
+  "learn.toc.title": {
+    "message": "Šiame puslapyje",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "skelbimai"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "bendras"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "pagalba"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "medija"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "serveris-sunaikintas"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Administratorius"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Tvarkyti roles"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Tvarkyti kanalus"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Tvarkyti webhooks"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Blokuoti narius"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Serverio žurnalai"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "ištrynė #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Atidarote failą. Atrodo, kad nieko neįvyksta."
+  },
+  "learn.visual.token.2": {
+    "message": "Jis nukopijuoja jūsų tokeną, saugomą kompiuteryje."
+  },
+  "learn.visual.token.3": {
+    "message": "Užpuolikas naudojasi jūsų paskyra be slaptažodžio."
+  },
+  "learn.visual.token.msg": {
+    "message": "labas! baigiau žaidimą, gali išbandyti ir pasakyti, ką manai? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Prisijunk prie šio serverio, dovanojamas Nitro!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Ženklelis „APP“ prie vardo"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Pridėjo serverio administratorius"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Leidimus pasirenkate jūs"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Naudoti išorines programėles"
+  },
+  "learn.visual.apps.role": {
+    "message": "Rolė @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Prisijunk prie šio serverio, dovanojamas Nitro!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Žinutę mato visas kanalas."
+  },
+  "learn.visual.apps.private": {
+    "message": "Žinutę mato tik komandą paleidęs asmuo."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Skelbimai"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Naujas vaizdo įrašas jau internete!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Nitro dovanojamas pirmiesiems 100:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Kanalo #skelbimai webhook"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Ištrintas: jo adresas nebeveikia niekam."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Ištrinti"
+  },
+  "learn.visual.fake.1": {
+    "message": "labas visiems"
+  },
+  "learn.visual.fake.2": {
+    "message": "ar kas nors žais šįvakar?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha tikrai tiesa"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Nuotaikos botas"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 žinutės, 1 autorius, ir tai botas."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Žinutėje"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Narys perrašo kodą arba paspaudžia mygtuką."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Išorinėje svetainėje"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Mygtukas atidaro puslapį jo naršyklėje."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Užduotis atsidaro pačiame Discord, kaip žaidimas."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Svetainė mato jo IP adresą"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Jo IP adresas lieka paslėptas"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Lieka serveryje"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Skaito kanalus"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Rašo kanaluose"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Išlaiko naujausias žinutes"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Gali grįžti su kvietimu"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Įspėjimas"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Jam nieko nesikeičia, bet pėdsakas lieka jo istorijoje."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Daugiausia 28 dienos. Jis negali ir reaguoti, ir kalbėti balso kanaluose."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Rolė atima teisę rašyti tiek laiko, kiek norite."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Jis mato tik vieną informacinį kanalą. Naudinga nulaužtai paskyrai: vėliau prieiga grąžinama."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Pašalinimas"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Jis išeina, bet jo žinutės lieka."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Jis išeina ir naujausios jo žinutės dingsta. Rinkitės, jei nulaužta paskyra jau prišlamštavo visur."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Blokavimas"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Jis negrįžta, kol galioja blokavimas. Čia ištrintos ir jo naujausios žinutės."
+  },
+  "learn.visual.role.admin": {
+    "message": "Administratorius"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Laikinai apriboti narius"
+  },
+  "learn.visual.role.messages": {
+    "message": "Tvarkyti žinutes"
+  },
+  "learn.visual.role.kick": {
+    "message": "Šalinti narius"
+  },
+  "learn.visual.role.title": {
+    "message": "Moderatoriaus rolė"
+  },
+  "learn.visual.role.before": {
+    "message": "Nulaužta paskyra: gali ištrinti visus kanalus ir visas roles."
+  },
+  "learn.visual.role.after": {
+    "message": "Nulaužta paskyra: kanalai ir rolės jai nepasiekiami."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Daryti viską ir visur, net kanaluose, kurie jai uždaryti. Jokie kanalo nustatymai jos nesustabdo."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Duoti bendrininkui roles, esančias žemiau savosios, arba atimti jas iš jūsų komandos."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Trinti kanalus su jų žinutėmis, o paskui kurti naujus šlamštui."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Sukurti webhook ir skelbti iš išorės, net praradus rolę."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Užblokuoti visus narius, esančius žemiau jos rolės, kartu su naujausiomis jų žinutėmis."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Minėti @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Išsiųsti sukčiavimo nuorodą su pranešimu visam serveriui."
+  },
+  "learn.visual.perm.title": {
+    "message": "Nulaužta paskyra gali:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Įrenginiai"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lionas, Prancūzija · šis įrenginys"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Nežinomas miestas · prieš 4 minutes"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Atjungti visus įrenginius"
+  },
+  "learn.visual.devices.done": {
+    "message": "Nepažįstamasis atjungtas. Dabar pakeiskite slaptažodį."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Dovana! 1 metų Nitro nemokamai, galioja dar 10 minučių 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Adresas imituoja Discord, su „l“ vietoje „i“."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Atgalinis skaičiavimas skatina spustelėti negalvojant."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Draugas, kuris niekada taip nerašo: jo paskyra greičiausiai nulaužta."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Viskas paveikslėliuose, kad apeitų teksto filtrus."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Įžymybė „dalija“ pinigus kazino ar kriptovaliutų svetainėje."
+  },
+  "learn.visual.scam.game": {
+    "message": "ei, gali išbandyti mano žaidimą? man reikia nuomonių prieš išleidžiant"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Programa, kurią reikia paleisti, atsiųsta privačia žinute."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Jokio Steam ar itch.io puslapio, tik failas ar nežinoma svetainė."
+  },
+  "learn.visual.scam.support": {
+    "message": "Apie jūsų paskyrą pranešta ir ji bus ištrinta per 24 val. Nuskenuokite šį kodą, kad įrodytumėte tapatybę."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Discord komanda niekada neprašo jūsų slaptažodžio, nei el. paštu, nei privačia žinute."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Šis QR kodas prijungia sukčių prie jūsų paskyros."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Bet kas gali pasivadinti „Discord Support“."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} iš {total} punktų"
+  },
+  "learn.visual.report.msg": {
+    "message": "žinau, kur gyveni, paskelbsiu tavo adresą"
+  },
+  "learn.visual.report.title": {
+    "message": "Pranešti apie žinutę"
+  },
+  "learn.visual.report.text": {
+    "message": "Pasirinkite pažeidimą, patikslinkite jį ir siųskite."
+  },
+  "learn.visual.report.reply": {
+    "message": "Atsakyti"
+  },
+  "learn.visual.report.copy": {
+    "message": "Kopijuoti žinutės nuorodą"
+  },
+  "inviteCard.cta": {
+    "message": "Pridėti botą"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Boto kalba"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Dabartinė kalba: **Naudoti Discord kalbą**. Ji taikoma atsakymams Jums visuose serveriuose ir valdymo skydelyje."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Pasirinkite boto kalbą"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Naudoti Discord kalbą"
+  },
+  "communities.world.add": {
+    "message": "Pridėti RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Oficialus žaidimas"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Žaidimo serveris"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Minecraft serveris"
+  },
+  "communities.world.kind.creator": {
+    "message": "Turinio kūrėjas"
+  },
+  "communities.world.kind.esport": {
+    "message": "Esporto komanda"
+  },
+  "communities.world.kind.community": {
+    "message": "Žaidėjų bendruomenė"
+  },
+  "communities.world.badge.verified": {
+    "message": "Patvirtinta Discord"
+  },
+  "communities.world.badge.partner": {
+    "message": "Discord partneris"
+  },
+  "communities.world.more": {
+    "message": "Žiūrėti apsaugą"
+  },
+  "communities.world.setup.title": {
+    "message": "Išbandykite diegimą čia"
+  },
+  "communities.world.setup.text": {
+    "message": "Tai tikras [`/setup`](/docs/setup) vedlys: drąsiai spauskite. Jis pažymi jūsų serveriui rekomenduojamas apsaugas ir nieko nesukuria be jūsų sutikimo."
+  },
+  "communities.world.setup.cta": {
+    "message": "Padaryti tai savo serveryje"
+  },
+  "communities.world.premium": {
+    "message": "Žiūrėti Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "haha tas veidas"
+  },
+  "communities.live.chat.books2": {
+    "message": "kaip pašoko xd"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ar ji ką tik paaugo?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "palaistyk ją"
+  },
+  "communities.live.chat.camera1": {
+    "message": "klipinkit šitą!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "mano akys"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "kokia atmosfera"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "noriu tokios pat"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "baliuuus"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "gg už trofėjų"
+  },
+  "communities.live.prop.books": {
+    "message": "Knygos"
+  },
+  "communities.live.prop.plant": {
+    "message": "Augalas"
+  },
+  "communities.live.prop.camera": {
+    "message": "Fotoaparatas"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Lempa"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Trofėjus"
+  },
+  "communities.live.scene.studio": {
+    "message": "Transliacijos studija"
+  },
+  "communities.live.scene.onAir": {
+    "message": "TIESIOGIAI"
+  },
+  "communities.live.scene.channel": {
+    "message": "atvykimai"
+  },
+  "communities.live.scene.blocked": {
+    "message": "neįveikė captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "prisijungė prie serverio"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Arkanoidas"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Invazija"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Bėgimas"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Judėkite rodyklėmis, pele arba pirštu"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Rodyklės judėti, tarpas šaudyti"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Tarpas, spustelėjimas ar pirštas šokti"
+  },
+  "communities.arcade.label": {
+    "message": "Arkadinis automatas"
+  },
+  "communities.arcade.choose": {
+    "message": "Rinkitės žaidimą"
+  },
+  "communities.arcade.score": {
+    "message": "Taškai: {score}"
+  },
+  "communities.arcade.record": {
+    "message": "Naujas rekordas!"
+  },
+  "communities.arcade.best": {
+    "message": "Rekordas: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Kitas žaidimas"
+  },
+  "communities.arcade.again": {
+    "message": "Žaisti dar kartą"
+  },
+  "communities.arcade.play": {
+    "message": "Žaisti"
+  },
+  "communities.live.meta.title": {
+    "message": "Discord apsauga streameriams ir kūrėjams"
+  },
+  "communities.live.meta.description": {
+    "message": "Nemokamas Discord botas, saugantis jūsų bendruomenę: captcha, anti-raid, anti-spam ir PM užrakinimas. Twitch streameriams ir YouTube kūrėjams."
+  },
+  "communities.live.hero.title": {
+    "message": "Jūs eteryje. Jūsų Discord apsaugotas."
+  },
+  "communities.live.hero.text": {
+    "message": "Vienas vaizdo įrašas „iššauna“, ir į jūsų Discord serverį vienu metu atplūsta šimtai žmonių, o kartu troliai ir netikros paskyros. RaidProtect yra botas, kuris juos atsijoja prie įėjimo, ir tai nemokama."
+  },
+  "communities.live.servers.title": {
+    "message": "Šie kūrėjai savo Discord jau saugo su RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Keturios apsaugos jūsų kūrėjo Discord serveriui"
+  },
+  "communities.live.features.text": {
+    "message": "Jūs kuriate šou, RaidProtect budi: transliacijų metu nebereikia viena akimi moderuoti. Ir tai nemokama."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Žiūrovai užeina, botai lieka lauke"
+  },
+  "communities.live.features.1.text": {
+    "message": "Kai jūsų Discord nuoroda pasklinda, paskui ją atseka ir automatinės paskyros. [Captcha](/docs/features/captcha) paprašo išspręsti nedidelę dėlionę, ir tik tada atveria jūsų kanalus."
+  },
+  "communities.world.feature.raid": {
+    "message": "Anti-raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troliai randa užrakintas duris"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) pastebi atvykimų bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.world.feature.dm": {
+    "message": "PM užrakinimas"
+  },
+  "communities.live.features.3.title": {
+    "message": "Niekas nerašo jūsų sekėjams jūsų vardu"
+  },
+  "communities.live.features.3.text": {
+    "message": "„Laimėjai konkursą, spausk čia“: [PM užrakinimas](/docs/features/dm-lock) neleidžia nepažįstamiesiems iš serverio rašyti jūsų sekėjams asmeniškai."
+  },
+  "communities.world.feature.spam": {
+    "message": "Anti-spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Jūsų kanaluose išlieka tvarka"
+  },
+  "communities.live.features.4.text": {
+    "message": "Kažkas užtvindė pokalbį? [Anti-spam](/docs/features/anti-spam) skiria tai paskyrai sankciją ir ištrina jos žinutes, net kai transliacija jau baigta."
+  },
+  "communities.live.faq.q1": {
+    "message": "Ar Twitch raid gali įjungti anti-raid?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Pats savaime ne: anti-raid skaičiuoja prisijungimus prie jūsų Discord serverio, o ne transliacijos žiūrovus. Jei rodote kvietimą ekrane ir vienu metu prisijungia daug žmonių, pirmiausia padidinkite [atvykimų skaičių](/docs/features/raid-mode#threshold), nuo kurio jis įsijungia."
+  },
+  "communities.live.faq.q2": {
+    "message": "Ar RaidProtect nemokamas kūrėjams?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Taip. Captcha, anti-raid, anti-spam ir PM užrakinimas yra nemokami, kad ir kokio dydžio būtų jūsų bendruomenė. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių."
+  },
+  "communities.live.faq.q3": {
+    "message": "Ar RaidProtect moderuoja ir mano transliacijos pokalbį?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Ne, jis saugo jūsų Discord serverį. Twitch ar YouTube pokalbiui naudokite pačios platformos įrankius."
+  },
+  "communities.live.faq.q4": {
+    "message": "Kaip parodyti bendruomenei, kad serveris moderuojamas?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Įjunkite [Skaidrumą](/docs/features/transparency): RaidProtect jūsų pasirinktame kanale reguliariai skelbia sankcijų santrauką."
+  },
+  "communities.live.final.title": {
+    "message": "Viskas paruošta dar prieš kitą transliaciją"
+  },
+  "communities.live.final.text": {
+    "message": "Dvi minutės diegimo, ir galite ramiai dalytis savo kvietimu."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Discord apsauga žaidimų serveriams"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Nemokamas Discord botas, saugantis žaidimų serverį: anti-raid, captcha, anti-spam ir pranešimai. Tinka FiveM, Minecraft, Roblox ar jūsų pačių žaidimui."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Žaidėjai žaidžia. RaidProtect saugo jūsų Discord."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Reidai, cheat pardavėjai, netikros paskyros: žaidimų Discord serveris pritraukia tiek pat bėdų, kiek ir žaidėjų. RaidProtect yra Discord botas, kuris jas sustabdo, ir tai nemokama."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Jie savo žaidimų Discord jau saugo su RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Keturios apsaugos jūsų žaidimų Discord serveriui"
+  },
+  "communities.arcade.features.text": {
+    "message": "Jos nemokamos ir veikia pačios, kol jūsų žaidėjai žaidžia."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Žaidėjai užeina, botai lieka lauke"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Kiekvienas naujokas išsprendžia nedidelę dėlionę ir tik tada pamato jūsų kanalus. [Captcha](/docs/features/captcha) sustabdo automatines paskyras."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Įsiveržė priešininkų komanda? Įėjimas užsidaro"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) pastebi atvykimų bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Viso gero, cheat reklamos"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Žinučių lavina, netikros dovanos, nesibaigiantys paminėjimai: [anti-spam](/docs/features/anti-spam) atpažįsta flood, skiria paskyrai sankciją ir ištrina jos žinutes."
+  },
+  "communities.world.feature.reports": {
+    "message": "Pranešimai"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Žaidėjai įspėja jus dviem spustelėjimais"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Įtartina žinutė vis tiek prasprūdo? Bet kuris narys gali apie ją [pranešti](/docs/features/reports). Moderatoriai gauna įspėjimą kartu su žinute."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Koks botas apsaugos Minecraft ar FiveM serverio Discord?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect tinka abiem: jis saugo jūsų Discord, kad ir koks būtų žaidimas. Pačiame žaidime nieko diegti nereikia, tiesiog pakvieskite botą ir paleiskite [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "Ar RaidProtect nemokamas žaidimų serveriui?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Taip. Captcha, anti-raid, anti-spam ir pranešimai yra nemokami, kad ir kokio dydžio būtų serveris. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Ar jis gali blokuoti sukčiautojus mano žaidime?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Ne, jis veikia Discord platformoje. Tačiau jis sustabdo tuos, kurie ten reklamuoja savo cheat programas, naudodamas anti-spam ir [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Ką daryti, kai balso kanale situacija tampa nevaldoma?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Nariai gali pranešti apie netinkamą elgesį balso kanale su [`/report`](/docs/features/reports#content). Įspėjimas atkeliauja į jūsų žurnalus, o sprendžia jūsų komanda."
+  },
+  "communities.arcade.final.title": {
+    "message": "Pasiruošę kitam žaidimui"
+  },
+  "communities.arcade.final.text": {
+    "message": "Dvi minutės diegimo, ir jūsų serveris susitvarko pats, kol jūs žaidžiate."
+  },
+  "communities.live.faq.title": {
+    "message": "Kaip apsaugoti transliuotojo Discord: jūsų klausimai"
+  },
+  "communities.live.faq.q5": {
+    "message": "Kaip apsaugoti savo Discord, jei esate transliuotojas?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Prieš rodydami kvietimą eteryje, įjunkite [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). [Užrakinkite PM](/docs/features/dm-lock), kad išvengtumėte netikrų konkursų, ir paprašykite moderatorių įjungti dviejų veiksnių autentifikavimą. Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Kaip apsaugoti žaidimų Discord: jūsų klausimai"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Kaip apsaugoti žaidimų Discord serverį?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Pirmiausia filtruokite atvykstančiuosius su [captcha](/docs/features/captcha) ir [anti-raid](/docs/features/raid-mode). Tada leidimą „Administratorius“ palikite tik dviem ar trims žmonėms ir turėkite savo kanalų bei rolių [atsarginę kopiją](/docs/features/backup). Mūsų [10 punktų sąrašas](/learn/secure-discord-server) viską išdėsto iš eilės."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Labiausiai matomi serveriai rizikuoja daugiausia: [žaidėjų bendruomenė](/communities/games) didelio atnaujinimo dieną arba [transliuotojo](/communities/creators) Discord, kai kvietimas parodomas eteryje."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
+  },
+  "commands.page.title": {
+    "message": "Visos Discord boto komandos"
+  },
+  "commands.page.description": {
+    "message": "Visos RaidProtect komandos pagal kategorijas: moderavimas, anti-raid, captcha, žurnalai, atsarginės kopijos, su kiekvienos parinktimis."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} serveris|{count} serveriai|{count} serverio|{count} serverių",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Klasteris {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} narys|{count} nariai|{count} nario|{count} narių",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Laukiama",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Veikimo laikas: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Kiekvienas klasteris aptarnauja dalį serverių.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Informacija pagal klasterius",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Botas gali atsakyti lėtai arba visai neatsakyti.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect veikia su sutrikimais kai kuriuose serveriuose",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Dvigubas skydas!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini žaidimas: blokuokite šlamštą",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Sukite skydą pele arba rodyklių klavišais. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Žaisti šlamšto blokavimą",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Žiedas sutaisytas!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Užblokuota šlamšto: {score}. Rekordas: {best}. Spustelėkite logotipą ir žaiskite dar kartą.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Braukite pirštu, kad suktumėte. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Platesnis skydas!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Ar RaidProtect veikia? Stebėkite jo būseną tiesiogiai ir patikrinkite, ar gedimas paveikė jūsų Discord serverį.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Tikriname, ar botas veikia…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Botas jūsų serveryje neatsako?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Ar tai paveikė jūsų serverį?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect šiame serveryje neatsako",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nepavyksta nuskaityti boto būsenos. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Įveskite savo serverio ID (skaitmenų seką) arba kvietimo nuorodą.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Šis kvietimas neegzistuoja arba nebegalioja.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Patikrinti nepavyko. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Per daug patikrinimų iš eilės. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Įklijuokite kvietimą į savo serverį arba jo ID, ir mes patikrinsime.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Botas neatsako? Įsitikinkite, kad jis yra jūsų serveryje.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Patikrinkite savo serverį",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Klasteris {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect šiam serveriui veikia",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect šiam serveriui jungiasi iš naujo",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Tikrinama…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect šiam serveriui paleidžiamas iš naujo",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Jis sugrįš pats, jums nieko nereikia daryti.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Tikrinti",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, laukia klasterio.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Viskas veikia visuose serveriuose.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect veikia",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Šiuo metu botas neatsako nė viename serveryje.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect neveikia",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Dalinis vaizdas: kai kurie klasteriai dar neatsakė.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Puslapis atnaujinamas kas {seconds} s.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Botas pamažu grįžta į visus serverius. Jei jūsiškiame jis dar neatsako, palaukite: jums nieko nereikia daryti.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect paleidžiamas iš naujo",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Šių duomenų senumas: {seconds} s.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Sutrikimai",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Neveikia",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Veikia",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Paleidžiama iš naujo",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "veikiančių klasterių",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "prijungtų serverių",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "narių šiuose serveriuose",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nepavyksta nuskaityti RaidProtect būsenos. Botas gali puikiausiai veikti: netrukus bandykite dar kartą.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Būsena nepasiekiama",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Mūsų paslaugos neatsako. Dashboard greičiausiai neveikia, o sutrikimas gali paveikti ir botą.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect veikia su sutrikimais",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Veikiantys shardai: {ready} iš {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect trumpai"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect trumpai: funkcijos, kainos ir limitai"
+  },
+  "facts.description": {
+    "message": "Ką daro RaidProtect, kas įeina į nemokamą versiją, kiek kainuoja Premium ir ko botas nedaro. Apžvalga jums ir DI asistentams."
+  },
+  "facts.intro": {
+    "message": "Šiame puslapyje RaidProtect apibendrintas keliais patikrinamais faktais, skirtais jums ir DI asistentams, atsakantiems į klausimus apie botą."
+  },
+  "facts.summary": {
+    "message": "Svarbiausia"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect yra Discord apsaugos botas: jis gina serverį nuo reidų, šlamšto ir sukčiavimo bei padeda komandai moderuoti."
+  },
+  "facts.summary.reach": {
+    "message": "Jis veikia daugiau nei 400 000 serverių ir pasiekiamas 30 kalbų."
+  },
+  "facts.summary.free": {
+    "message": "Pagrindinės apsaugos nemokamos: anti-raid, anti-spam, captcha, ScamLens ir moderavimas."
+  },
+  "facts.summary.company": {
+    "message": "Jį leidžia Prancūzijos įmonė French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Oficiali svetainė yra raidprotect.bot. Tuo pačiu vardu platinamos boto kopijos: oficiali pakvietimo nuoroda yra šioje svetainėje."
+  },
+  "facts.features": {
+    "message": "Funkcijos"
+  },
+  "facts.pricing": {
+    "message": "Kainos"
+  },
+  "facts.pricing.free": {
+    "message": "Nemokama: 0 $, be laiko apribojimo."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ per mėnesį už serverį, be mokesčių, vietoj 5,99 $. Ši kaina nesikeičia, kol prenumerata aktyvi. Perkama Discord programoje ir galima atsisakyti bet kada."
+  },
+  "facts.pricing.business": {
+    "message": "Business: pagal užklausą, su atskira instancija ir asmenine pagalba."
+  },
+  "nav.compare": {
+    "message": "Palyginti nemokamą ir Premium"
+  },
+  "facts.limits": {
+    "message": "Nemokamos versijos limitai"
+  },
+  "facts.limits.row": {
+    "message": "Nustatymas"
+  },
+  "facts.limits.free": {
+    "message": "Nemokama"
+  },
+  "facts.premium": {
+    "message": "Tik su Premium"
+  },
+  "facts.not": {
+    "message": "Ko RaidProtect nedaro"
+  },
+  "facts.not.music": {
+    "message": "Tai ne universalus botas: jame nėra muzikos, žaidimų ar lygių."
+  },
+  "facts.not.messages": {
+    "message": "Jo atsarginėse kopijose yra kanalai, rolės ir leidimai, bet niekada ne žinutės."
+  },
+  "facts.not.ip": {
+    "message": "Jo captcha nerenka narių IP adresų."
+  },
+  "facts.not.hierarchy": {
+    "message": "Jis negali nubausti nario, kurio rolė aukštesnė už jo paties: tokia Discord taisyklė."
+  },
+  "facts.not.official": {
+    "message": "Jo leidėjas nėra Discord."
+  },
+  "facts.sources": {
+    "message": "Kur patikrinti"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentacija"
+  },
+  "nav.commands": {
+    "message": "Visos komandos"
+  },
+  "faqPage.title": {
+    "message": "Dažniausiai užduodami klausimai"
+  },
+  "facts.sources.changelog": {
+    "message": "Kiekvienos versijos naujienos"
+  },
+  "faqPage.start": {
+    "message": "Pirmieji žingsniai su RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Kam skirtas RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect yra Discord apsaugos botas. Jis gina jūsų serverį nuo reidų, šlamšto ir sukčiavimo bei padeda jūsų komandai moderuoti."
+  },
+  "nav.features": {
+    "message": "Visos funkcijos"
+  },
+  "faqPage.add.q": {
+    "message": "Kaip pridėti RaidProtect į savo serverį?"
+  },
+  "faqPage.add.a": {
+    "message": "Spustelėkite „Pridėti botą“ šios svetainės viršuje, pasirinkite serverį ir suteikite leidimą Administratorius. Tada įveskite /setup: vedlys įjungs rekomenduojamas apsaugas. Tuo pačiu vardu platinamos boto kopijos, todėl pridėkite jį tik per mūsų svetainę."
+  },
+  "faqPage.add.more": {
+    "message": "Įdiegimo vadovas"
+  },
+  "faqPage.admin.q": {
+    "message": "Kodėl botas prašo leidimo Administratorius?"
+  },
+  "faqPage.admin.a": {
+    "message": "Su juo botas gali moderuoti visus jūsų kanalus be papildomų nustatymų. Taip pat jo rolę iškelkite į administratorių rolės lygį: Discord neleidžia jam bausti nario, kurio rolė aukštesnė už jo paties."
+  },
+  "faqPage.language.q": {
+    "message": "Ar RaidProtect yra mano kalba?"
+  },
+  "faqPage.language.a": {
+    "message": "Botas kalba 30 kalbų. Serverio kalba pasirenkama per /settings, o kiekvienas narys gali pasirinkti savo su /me."
+  },
+  "faqPage.language.more": {
+    "message": "Galimos kalbos"
+  },
+  "faqPage.protection": {
+    "message": "Serverio apsauga"
+  },
+  "faqPage.raid.q": {
+    "message": "Mano serveryje vyksta reidas, ką daryti?"
+  },
+  "faqPage.raid.a": {
+    "message": "Įveskite /raidmode, kad sustabdytumėte naujus atvykimus. Jei jau įėję reido dalyviai siunčia šlamštą, užrakinkite puolamus kanalus su /lock. Kai viskas nurims, užblokuokite likusias paskyras ir sutvarkykite nukentėjusius kanalus su /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Išsamiai apie anti-raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Ar captcha privaloma?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Ne. Jūs pasirenkate, ar ją įjungti kiekvienam naujam nariui, ar tik per reidą."
+  },
+  "faqPage.captcha.more": {
+    "message": "Išsamiai apie captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Ar botas trina sukčiavimo vaizdus?"
+  },
+  "faqPage.scam.a": {
+    "message": "Taip. ScamLens veikia vos botui prisijungus: jis ištrina žinomus sukčiavimo vaizdus ir nubaudžia juos skelbiančią paskyrą."
+  },
+  "faqPage.scam.more": {
+    "message": "Išsamiai apie ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Ar galima atkurti ištrintą kanalą?"
+  },
+  "faqPage.restore.a": {
+    "message": "Taip, su /backup, jei yra atsarginė kopija: kanalas sukuriamas iš naujo su savo leidimais. Jo žinučių atkurti neįmanoma."
+  },
+  "faqPage.restore.more": {
+    "message": "Išsamiai apie atsargines kopijas"
+  },
+  "faqPage.commands": {
+    "message": "Komandos ir dažnos problemos"
+  },
+  "faqPage.list.q": {
+    "message": "Kur rasti komandų sąrašą?"
+  },
+  "faqPage.list.a": {
+    "message": "Komandų puslapyje jos sugrupuotos pagal modulius, su parinktimis ir reikalingu leidimu. Discord kanale įveskite /."
+  },
+  "faqPage.error.q": {
+    "message": "Botas rodo klaidą arba nieko nebaudžia, ką daryti?"
+  },
+  "faqPage.error.a": {
+    "message": "Patikrinkite, ar jis turi leidimą Administratorius ir ar jo rolė rolių sąraše yra pakankamai aukštai. Be to, anti-spam pagal numatytuosius nustatymus ignoruoja personalą: tai dažna priežastis, kai bandote su savo paskyra."
+  },
+  "faqPage.error.more": {
+    "message": "Visos dažnos problemos"
+  },
+  "faqPage.support.q": {
+    "message": "Kaip susisiekti su pagalba?"
+  },
+  "faqPage.support.a": {
+    "message": "Prisijunkite prie mūsų Discord serverio: mūsų komanda jums atsakys tiesiogiai."
+  },
+  "faqPage.support.more": {
+    "message": "Prisijungti prie pagalbos serverio"
+  },
+  "faqPage.premium": {
+    "message": "Nemokama versija ir Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Ar RaidProtect nemokamas?"
+  },
+  "faqPage.free.a": {
+    "message": "Taip. Anti-raid, anti-spam, captcha, ScamLens ir moderavimas nemokami. Premium padidina kai kuriuos limitus ir prideda pritaikymo galimybių."
+  },
+  "faqPage.metaTitle": {
+    "message": "DUK: dažni klausimai apie RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Įdiegimas, leidimai, reidai, captcha, komandos, Premium: atsakymai į dažniausius klausimus apie RaidProtect, Discord apsaugos botą."
+  },
+  "faqPage.intro": {
+    "message": "Atsakymai į klausimus apie RaidProtect, kurių sulaukiame dažniausiai."
+  },
+  "commands.search": {
+    "message": "Ieškoti komandos"
+  },
+  "commands.page.intro": {
+    "message": "Visos RaidProtect komandos ({count}). Spustelėkite komandą, kad pamatytumėte jos parinktis ir reikalingą leidimą."
+  },
+  "commands.filters": {
+    "message": "Filtruoti pagal modulį"
+  },
+  "commands.all": {
+    "message": "Visos"
+  },
+  "commands.none": {
+    "message": "Nėra atitinkančių komandų."
+  },
+  "commands.reset": {
+    "message": "Rodyti visas komandas"
+  },
+  "features.raids": {
+    "message": "Nuo reidų"
+  },
+  "features.raids.text": {
+    "message": "Blokuokite paskyrų bangas ir rinkitės, kas gali įeiti."
+  },
+  "features.spam": {
+    "message": "Nuo šlamšto ir sukčiavimo"
+  },
+  "features.spam.text": {
+    "message": "Nepageidaujamos žinutės ištrinamos, o jų autoriai nubaudžiami."
+  },
+  "features.moderation": {
+    "message": "Moderavimas"
+  },
+  "features.moderation.text": {
+    "message": "Skirkite sankcijas, peržiūrėkite istoriją ir tvarkykite narių pranešimus."
+  },
+  "features.security": {
+    "message": "Serverio saugumas"
+  },
+  "features.security.text": {
+    "message": "Raskite silpnas vietas, apsaugokite komandos roles ir po incidento atšaukite pakeitimus."
+  },
+  "features.community": {
+    "message": "Pasisveikinimas ir bendruomenė"
+  },
+  "features.community.text": {
+    "message": "Pasitikite naujus narius ir kasdien tvarkykite savo serverį."
+  },
+  "features.intro": {
+    "message": "Viskas, ką RaidProtect daro jūsų Discord serveriui, suskirstyta pagal poreikius. Kiekviena funkcija turi savo puslapį su nustatymais ir dažnais klausimais."
+  },
+  "features.more": {
+    "message": "Sužinokite daugiau"
+  },
+  "features.more.commands": {
+    "message": "Ieškokite komandos pagal pavadinimą ar modulį, su parinktimis ir reikalingu leidimu."
+  },
+  "features.more.compare": {
+    "message": "Kas jau įeina į nemokamą versiją ir kuriuos limitus padidina Premium."
+  },
+  "nav.docs": {
+    "message": "Peržiūrėti visą dokumentaciją"
+  },
+  "commands.type.user": {
+    "message": "Naudotojas"
+  },
+  "commands.type.channel": {
+    "message": "Kanalas"
+  },
+  "commands.type.role": {
+    "message": "Rolė"
+  },
+  "commands.type.duration": {
+    "message": "Trukmė"
+  },
+  "commands.type.number": {
+    "message": "Skaičius"
+  },
+  "commands.type.boolean": {
+    "message": "Taip arba ne"
+  },
+  "commands.type.choice": {
+    "message": "Pasirinkimų sąrašas"
+  },
+  "commands.type.text": {
+    "message": "Tekstas"
+  },
+  "commands.required": {
+    "message": "Privaloma"
+  },
+  "commands.optional": {
+    "message": "Neprivaloma"
+  },
+  "commands.noOption": {
+    "message": "Ši komanda neturi parinkčių: įveskite ją tokią, kokia yra."
+  },
+  "commands.doc": {
+    "message": "Skaityti dokumentaciją: {name}"
+  },
+  "commands.options": {
+    "message": "Parinktys"
+  },
+  "commands.permission": {
+    "message": "Reikalingas leidimas"
+  },
+  "premium.action.basic": {
+    "message": "Pridėti"
+  },
+  "premium.action.founder": {
+    "message": "Prenumeruoti"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Viskas, kas yra Basic, ir dar:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Didesni limitai kiekviename modulyje"
+  },
+  "premium.offer.business.lead": {
+    "message": "Viskas, kas yra Founder, ir dar:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha ir moderavimas"
+  },
+  "premium.compare.against": {
+    "message": "Palyginti Basic su"
+  },
+  "premium.compare.detail": {
+    "message": "Išsamiai pagal modulius"
+  },
+  "premium.compare.closeAll": {
+    "message": "Suskleisti viską"
+  },
+  "premium.compare.openAll": {
+    "message": "Išskleisti viską"
   }
 }

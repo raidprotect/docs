@@ -1,5 +1,6 @@
 ---
 title: "Alternative konti på Discord: find og sanktionér dem"
+heading: "Alternative konti: find og sanktionér dem"
 sidebar_label: Alternative konti
 description: "Find alternative konti på din Discord-server, knyt dem med /alt, og forhindr et bandlyst medlem i at vende tilbage med en ny konto."
 keywords: ["alt account", "ekstra konto", "anden konto", "dobbeltkonto", "omgå et ban", "bannet bruger tilbage", "ban evasion"]

@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot：スパムを捕まえる罠"
+heading: "HoneyPot：スパマー対策の罠チャンネル"
 sidebar_label: HoneyPot
 description: "Discord に罠チャンネルを設置。乗っ取られたアカウントやスパムボットを自動で処罰し、メッセージも削除します。"
 keywords: ["罠チャンネル", "bot対策の罠", "おとり", "ハニーポット"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**用途**：リンクやテキストをスパムする、乗っ取られたアカウントやボットを捕まえます。
+- <BotIcon name="HoneyPotWhite" />**用途**：リンクやテキストをスパムする、[乗っ取られたアカウント](/learn/hacked-account)やボットを捕まえます。
 - <BotIcon name="Sanctions" />**初期設定**：有効にすると、すぐにソフトBAN を適用します。
 - <BotIcon name="Settings" />**設定場所**：<SettingsPath to={['保護', 'ハニーポット']} />
 

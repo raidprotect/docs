@@ -1,9 +1,13 @@
 ---
 title: "Laporkan pesan atau akun ke Discord"
+heading: "Laporkan pesan, akun, atau server ke Discord"
 sidebar_label: Laporkan pelanggaran ke Discord
-description: "Laporkan pesan atau akun ke Discord: pelanggaran apa yang dilaporkan, bukti yang dikumpulkan, cara mengisi formulir, dan balasan yang bisa diharapkan."
+description: "Laporkan pesan, profil, atau server ke Discord langkah demi langkah: apa yang diklik, bukti apa yang disimpan, dan apa yang terjadi sesudahnya."
 keywords: ["lapor ke Discord", "hubungi Discord", "Trust and Safety", "pelecehan", "ancaman"]
 ---
+
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
 Ada pengguna yang melecehkan anggota kamu, menyebarkan konten ilegal, atau memposting informasi pribadi? Mem-ban-nya melindungi server kamu, tetapi akunnya tetap aktif di tempat lain. Laporkan ke tim **Trust & Safety** Discord: jika pelanggarannya terbukti, dia bisa mendapat peringatan, bahkan akunnya dihapus.
 
@@ -13,30 +17,53 @@ Ada pengguna yang melecehkan anggota kamu, menyebarkan konten ilegal, atau mempo
 - **Selesaikan tanpa Discord:** untuk perilaku yang tidak terlalu berat, **ban** pengguna dari server kamu, atau [blokir](https://support.discordapp.com/hc/id/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) di seluruh Discord.
 - **Jika kamu bukan moderator server:** beri tahu juga tim moderasinya, yang wajib bertindak.
 
-Aturan Discord dijelaskan dalam [Pedoman Komunitas](https://discord.com/guidelines)-nya. [Ketentuan Layanan](https://discord.com/terms) lebih bersifat hukum dan kurang mudah dibaca. Agar cepat, daftar jenis laporan di formulir pelaporan adalah ringkasan yang baik.
+Aturan Discord dijelaskan dalam [Pedoman Komunitas](https://discord.com/guidelines)-nya. [Ketentuan Layanan](https://discord.com/terms) lebih bersifat hukum dan kurang mudah dibaca.
 
-## <BotIcon name="Search" />Mengumpulkan bukti {#recover-evidences}
+## <BotIcon name="Report" />Melaporkan dari Discord {#report-to-tns}
 
-Kamu butuh setidaknya satu **tautan pesan**, dan beberapa jika bisa. **Tangkapan layar tidak berguna**: terlalu mudah dipalsukan.
+Ini cara tercepat: Discord langsung menerima pesannya, lengkap dengan pengirim dan tanggalnya.
 
-Pada pesan yang ingin kamu laporkan:
+<Figure caption="Laporan dibuat dari menu pesan.">
+  <ReportScene />
+</Figure>
 
-- **Di komputer:** klik kanan > “**Salin Tautan Pesan**”.
-- **Di ponsel:** tekan lama > “**Bagikan**” > “**Salin ke papan klip**”.
+### Sebuah pesan {#report-message}
 
-## <BotIcon name="Report" />Mengirim laporan {#report-to-tns}
+1. **Klik kanan** pesannya, atau **tekan lama** di ponsel.
+2. Pilih “**Laporkan Pesan**”.
+3. Pilih jenis pelanggarannya, jelaskan di layar berikutnya, lalu kirim.
 
-Melapor hanya butuh beberapa menit:
+:::warning
+**Laporkan sebelum menghapus.** Setelah pesannya terhapus, kamu tidak bisa lagi melaporkannya. Mem-ban pengirimnya sambil menghapus pesan terbarunya berdampak sama.
+:::
 
-1. Buka formulir Discord: **https://dis.gd/report**.
-2. Pilih jenis laporan. **Informasi yang diminta berbeda** sesuai pilihanmu.
-3. Tempel tautan pesan di kolom yang disediakan. Jika kamu punya tautan lain, tambahkan di deskripsi.
-4. Jelaskan kejadiannya selengkap mungkin dan tetap sopan, lalu kirim.
+### Sebuah profil {#report-profile}
 
-![Tangkapan layar laporan Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
+Nama panggilan, avatar, atau bio melanggar aturan? Buka profilnya, klik **tiga titik**, lalu “**Laporkan Profil**”. Centang bagian yang bermasalah.
 
-### Balasan dari Discord {#discord-response}
+### Sebuah server {#report-server}
 
-Discord **membalas lewat e-mail** beberapa hari kemudian, biasanya dalam waktu kurang dari seminggu. Discord tidak akan memberi tahu apakah pengguna itu disanksi, atau bagaimana.
+Di ponsel, ketuk **nama server**, lalu gulir sampai “**Laporkan Server**”. Jika opsinya tidak ada, laporkan beberapa pesan dari server itu: pesan-pesan itulah yang menunjukkan pelanggarannya.
 
-![Tangkapan layar balasan Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)
+## <BotIcon name="Search" />Menyimpan bukti {#evidence}
+
+<Anchor id="recover-evidences" />Simpan **tautan** setiap pesan, terutama untuk kejadian berulang atau pengaduan: klik kanan pesannya, lalu “**Salin Tautan Pesan**”. Catat juga [ID](./id.mdx) akunnya, yang tetap sama meski nama panggilannya berubah.
+
+Tangkapan layar saja tidak banyak membuktikan apa pun bagi Discord, karena mudah dipalsukan. Tetap berguna untuk timmu.
+
+:::danger
+Jika ada bahaya langsung, hubungi dulu layanan darurat di negaramu. Discord tidak bisa bertindak menggantikan mereka.
+:::
+
+## <BotIcon name="Info" />Melaporkan konten ilegal di Uni Eropa {#dsa}
+
+Jika kamu tinggal di Uni Eropa, kamu juga bisa melaporkan konten ilegal lewat formulir **[discord.com/report](https://discord.com/report)**. Formulir ini meminta tautan pesannya.
+
+## <BotIcon name="Time" />Lalu apa? {#discord-response}
+
+- **Laporanmu anonim.** Discord tidak memberi tahu orang yang dilaporkan siapa pelapornya.
+- **Waktunya tergantung tingkat keparahan.** Untuk formulir Uni Eropa, Discord menargetkan 24 sampai 48 jam untuk kasus berat, dan sekitar seminggu untuk yang lain.
+- **Kamu tidak selalu mendapat balasan.** Discord bisa menghapus konten, memperingatkan atau menangguhkan akun, tanpa memberimu rinciannya.
+- **Jangan kirim laporan yang sama berkali-kali:** laporan ganda memperlambat penanganan.
+
+Sementara menunggu, lindungi servermu: [ban](../features/moderation.mdx#ban) akunnya, dan simpan jejaknya lewat [log](../features/logs.md).

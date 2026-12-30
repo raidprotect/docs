@@ -1,5 +1,6 @@
 ---
 title: "Anti-raid Discord: ochrona serwera przed rajdami"
+heading: "Anti-raid: blokuj masowe dołączenia"
 sidebar_label: Anti-raid
 description: "Anti-raid RaidProtect wykrywa fale kont na Twoim serwerze Discord i automatycznie je blokuje. Ustawienia, komendy i najczęstsze pytania."
 keywords: ["atak", "rajd", "raid", "masowe dołączanie", "atak na serwer", "ochrona przed rajdami"]

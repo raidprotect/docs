@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord : le salon-piège contre les spammeurs"
+heading: "HoneyPot : un salon-piège contre les spammeurs"
 sidebar_label: HoneyPot
 description: "Créez un salon-piège sur votre serveur Discord : les comptes piratés et robots de spam qui y écrivent sont sanctionnés, et leurs messages supprimés."
 keywords: ["salon piège", "piéger les bots", "leurre", "pot de miel"]
@@ -14,7 +15,7 @@ Un [compte piraté](/learn/token-grabber) ou un robot de spam poste souvent le m
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**À quoi ça sert :** attraper les comptes piratés et les robots qui spamment des liens ou du texte.
+- <BotIcon name="HoneyPotWhite" />**À quoi ça sert :** attraper les [comptes piratés](/learn/hacked-account) et les robots qui spamment des liens ou du texte.
 - <BotIcon name="Sanctions" />**Par défaut :** une fois activé, il applique un softban immédiat.
 - <BotIcon name="Settings" />**Où le régler :** <SettingsPath to={['Protection', 'HoneyPot']} />
 

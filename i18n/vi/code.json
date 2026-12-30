@@ -474,7 +474,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect là một bot Discord của Pháp với sứ mệnh bảo vệ máy chủ của bạn khỏi những người dùng có ý đồ xấu một cách đơn giản.",
+    "message": "Bảo vệ máy chủ Discord khỏi raid, spam và lừa đảo: captcha, chống raid, chống spam và kiểm duyệt, miễn phí, 30 ngôn ngữ.",
     "description": "Meta description for the landing page"
   },
   "landing.about.title": {
@@ -1001,7 +1001,7 @@
     "message": "Kiểm duyệt đầy đủ (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Vai trò được bảo vệ"
@@ -1013,7 +1013,7 @@
     "message": "Thời lượng phiên"
   },
   "premium.compare.cat.display": {
-    "message": "Bảng công khai"
+    "message": "Bảng thông tin"
   },
   "premium.compare.row.panels": {
     "message": "Bảng thông tin"
@@ -1094,7 +1094,7 @@
     "message": "Theo dõi định kỳ cùng một chuyên gia"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium: quyền lợi và giá"
   },
   "premium.layout.description": {
     "message": "Khám phá RaidProtect Premium: tùy chỉnh bot, Authentification Manager mở rộng, hình phạt HoneyPot nâng cao, truy cập các tính năng ở bản beta công khai."
@@ -1231,7 +1231,7 @@
     "message": "Tìm hiểu thêm"
   },
   "premium.compare.row.kickMode": {
-    "message": "Chế độ đuổi + tin nhắn riêng (Đóng tham gia & Chế độ raid)"
+    "message": "Người mới bị đuổi kèm tin nhắn riêng (khi raid hoặc đóng tham gia)"
   },
   "premium.compare.row.publicMessage": {
     "message": "Tin nhắn công khai về hình phạt có thể ẩn"
@@ -1507,7 +1507,7 @@
     "message": "hôm nay lúc {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette đã bị softban và các tin nhắn của họ đã bị xóa."
+    "message": "lucas4821 đã bị softban và các tin nhắn của họ đã bị xóa."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Nhắn tin #honeypot"
@@ -2664,14 +2664,6 @@
     "message": "Sao chép giá trị ở trên và dán vào RaidProtect khi được yêu cầu nhập múi giờ (giá trị có định dạng chuẩn “Châu lục/Thành phố”, ví dụ {code}).",
     "description": "Timezone tool: closing help paragraph; {code} renders an example zone in a <code> tag"
   },
-  "communities.games.meta.title": {
-    "message": "RaidProtect cho các máy chủ game",
-    "description": "Browser tab title for the games community landing page"
-  },
-  "communities.games.meta.description": {
-    "message": "FiveM, Roblox, Minecraft hay một Discord game đang hot: RaidProtect chặn raid, lọc bot và tự động dừng spam cheat.",
-    "description": "Meta description for the games community landing page"
-  },
   "communities.games.hero.title": {
     "message": "Bảo vệ cộng đồng {highlight} của bạn khỏi raid",
     "description": "Games landing: hero H1; {highlight} renders the accented word"
@@ -2684,166 +2676,6 @@
     "message": "FiveM, Roblox, Minecraft: một máy chủ game đang lớn dần sẽ thu hút raid, bot và những kẻ bán cheat. RaidProtect chặn họ trước khi họ chạm đến người chơi của bạn.",
     "description": "Games landing: hero subtitle"
   },
-  "communities.games.hero.secondaryCta": {
-    "message": "Khám phá biện pháp bảo vệ",
-    "description": "Games landing: secondary CTA label"
-  },
-  "communities.games.threats.title": {
-    "message": "Những gì đe dọa máy chủ của bạn",
-    "description": "Games landing: threats section title"
-  },
-  "communities.games.threats.subtitle": {
-    "message": "Một máy chủ game nổi tiếng là mục tiêu thường trực của raid và bọn lừa đảo.",
-    "description": "Games landing: threats section subtitle"
-  },
-  "communities.games.threat.raid.title": {
-    "message": "Raid và các đợt troll xâm nhập",
-    "description": "Games threat 1 title"
-  },
-  "communities.games.threat.raid.description": {
-    "message": "Ngay khi một máy chủ game lớn mạnh, nó thu hút các đợt tài khoản dùng một lần đến spam và troll hàng loạt.",
-    "description": "Games threat 1 description"
-  },
-  "communities.games.threat.bots.title": {
-    "message": "Bot và trang trại tài khoản",
-    "description": "Games threat 2 title"
-  },
-  "communities.games.threat.bots.description": {
-    "message": "Người bán cheat, dịch vụ cày thuê và tài khoản giả đăng ký hàng loạt để làm ô nhiễm cộng đồng của bạn.",
-    "description": "Games threat 2 description"
-  },
-  "communities.games.threat.spam.title": {
-    "message": "Lừa đảo “free robux” & cheat",
-    "description": "Games threat 3 title"
-  },
-  "communities.games.threat.spam.description": {
-    "message": "Spam liên kết lừa đảo, bán tài khoản và khuyến mãi giả nhấn chìm khung trò chuyện của máy chủ bạn trong vài giây.",
-    "description": "Games threat 3 description"
-  },
-  "communities.games.features.title": {
-    "message": "Được thiết kế cho các cộng đồng lớn",
-    "description": "Games landing: features section title"
-  },
-  "communities.games.features.subtitle": {
-    "message": "Các biện pháp bảo vệ của RaidProtect, được chỉnh cho những máy chủ game không bao giờ ngủ.",
-    "description": "Games landing: features section subtitle"
-  },
-  "communities.games.feature.antiraid.title": {
-    "message": "Chống raid & khóa",
-    "description": "Games feature Anti-raid title"
-  },
-  "communities.games.feature.antiraid.description": {
-    "message": "Ngay khi một đợt tài khoản ùa vào, RaidProtect đóng lượt vào và khóa các kênh cho đến khi đợt raid qua đi, vượt xa giới hạn 24 giờ của Discord.",
-    "description": "Games feature Anti-raid description"
-  },
-  "communities.games.feature.antiraid.cta": {
-    "message": "Khám phá chế độ raid",
-    "description": "Games feature Anti-raid CTA"
-  },
-  "communities.games.feature.antispam.title": {
-    "message": "Chống spam tự động",
-    "description": "Games feature Anti-spam title"
-  },
-  "communities.games.feature.antispam.description": {
-    "message": "Quảng cáo cheat, bán tài khoản và liên kết lừa đảo bị xử phạt ngay lập tức, không cần can thiệp.",
-    "description": "Games feature Anti-spam description"
-  },
-  "communities.games.feature.antispam.cta": {
-    "message": "Cấu hình chống spam",
-    "description": "Games feature Anti-spam CTA"
-  },
-  "communities.games.feature.captcha.title": {
-    "message": "Captcha khi vào",
-    "description": "Games feature Captcha title"
-  },
-  "communities.games.feature.captcha.description": {
-    "message": "Mỗi người chơi chứng minh mình là con người trước khi vào. Các trang trại bot bị chặn ngoài cửa.",
-    "description": "Games feature Captcha description"
-  },
-  "communities.games.feature.captcha.cta": {
-    "message": "Bật captcha",
-    "description": "Games feature Captcha CTA"
-  },
-  "communities.games.feature.reports.title": {
-    "message": "Báo cáo từ cộng đồng",
-    "description": "Games feature Reports title"
-  },
-  "communities.games.feature.reports.description": {
-    "message": "Người chơi của bạn báo nội dung và tài khoản đáng ngờ chỉ với một cú nhấp: trên một máy chủ lớn, cộng đồng cùng kiểm duyệt với bạn.",
-    "description": "Games feature Reports description"
-  },
-  "communities.games.feature.reports.cta": {
-    "message": "Khám phá báo cáo",
-    "description": "Games feature Reports CTA"
-  },
-  "communities.games.socialProof.title": {
-    "message": "Họ bảo vệ cộng đồng game của mình với RaidProtect",
-    "description": "Games social proof marquee title"
-  },
-  "communities.games.stat.servers": {
-    "message": "máy chủ Discord được bảo vệ",
-    "description": "Games stat: protected servers"
-  },
-  "communities.games.stat.scamlens": {
-    "message": "hình ảnh lừa đảo bị chặn",
-    "description": "Games stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.games.stat.members": {
-    "message": "thành viên được bảo vệ",
-    "description": "Games stat: protected members"
-  },
-  "communities.games.stat.spam": {
-    "message": "spam bị chặn",
-    "description": "Games stat: spam messages blocked"
-  },
-  "communities.games.premium.title": {
-    "message": "Premium dành cho các máy chủ game không bao giờ ngủ",
-    "description": "Games premium block title"
-  },
-  "communities.games.premium.description": {
-    "message": "Phiên bản miễn phí đã chịu đựng được rồi. Premium bổ sung những phản ứng mạnh tay cho các đợt tấn công lớn.",
-    "description": "Games premium block description"
-  },
-  "communities.games.premium.perk1": {
-    "message": "Chế độ đuổi của chống raid để dọn các đợt troll lớn",
-    "description": "Games premium perk 1"
-  },
-  "communities.games.premium.perk2": {
-    "message": "Hình phạt HoneyPot nâng cao (đuổi, timeout, jail) đối với bot",
-    "description": "Games premium perk 2"
-  },
-  "communities.games.premium.perk3": {
-    "message": "Kiểm duyệt kín đáo: các hình phạt không còn hiển thị tin nhắn trong khung trò chuyện",
-    "description": "Games premium perk 3"
-  },
-  "communities.games.premium.cta": {
-    "message": "Khám phá Premium",
-    "description": "Games premium CTA label"
-  },
-  "communities.games.cta.title": {
-    "message": "Sẵn sàng bảo mật máy chủ {highlight} của bạn?",
-    "description": "Games landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.games.cta.title.highlight": {
-    "message": "game",
-    "description": "Highlighted word inside the games final CTA title"
-  },
-  "communities.games.cta.description": {
-    "message": "Thêm RaidProtect trong vài giây và để người chơi của bạn tập trung vào trò chơi.",
-    "description": "Games landing: final CTA description"
-  },
-  "communities.games.cta.addToDiscord": {
-    "message": "Thêm vào Discord",
-    "description": "Games landing: primary CTA (add bot to Discord)"
-  },
-  "communities.creators.meta.title": {
-    "message": "RaidProtect cho các nhà sáng tạo & streamer",
-    "description": "Browser tab title for the creators community landing page"
-  },
-  "communities.creators.meta.description": {
-    "message": "Một buổi livestream, một short viral, một lời nhắc đến: máy chủ của bạn có thể tăng gấp đôi trong một đêm, kể cả raid và bot. RaidProtect hấp thụ các đợt tăng đột biến và lọc những kẻ không mong muốn.",
-    "description": "Meta description for the creators community landing page"
-  },
   "communities.creators.hero.title": {
     "message": "Bảo vệ Discord dành cho các {highlight}",
     "description": "Creators landing: hero H1; {highlight} renders the accented word"
@@ -2855,154 +2687,6 @@
   "communities.creators.hero.description": {
     "message": "Một buổi livestream, một short viral, một lời nhắc đến: máy chủ của bạn có thể tăng gấp đôi chỉ trong một đêm, kể cả raid và bot. RaidProtect hấp thụ các đợt tăng đột biến, lọc những kẻ không mong muốn và để cộng đồng của bạn yên ổn.",
     "description": "Creators landing: hero subtitle"
-  },
-  "communities.creators.hero.secondaryCta": {
-    "message": "Khám phá biện pháp bảo vệ",
-    "description": "Creators landing: secondary CTA label"
-  },
-  "communities.creators.threats.title": {
-    "message": "Mặt trái của sự viral",
-    "description": "Creators landing: threats section title"
-  },
-  "communities.creators.threats.subtitle": {
-    "message": "Khán giả của bạn càng lớn, máy chủ của bạn càng thu hút những thứ bạn không muốn thấy ở đó.",
-    "description": "Creators landing: threats section subtitle"
-  },
-  "communities.creators.threat.raid.title": {
-    "message": "Raid sau một buổi livestream hoặc một lời nhắc đến",
-    "description": "Creators threat 1 title"
-  },
-  "communities.creators.threat.raid.description": {
-    "message": "Một đợt tăng lượng hiển thị cũng thu hút bọn troll: các đợt tài khoản ùa vào để spam và phá rối khung trò chuyện của bạn.",
-    "description": "Creators threat 1 description"
-  },
-  "communities.creators.threat.bots.title": {
-    "message": "Bot và tài khoản dùng một lần",
-    "description": "Creators threat 2 title"
-  },
-  "communities.creators.threat.bots.description": {
-    "message": "Self-bot, tài khoản tái chế và các trang trại người theo dõi làm ô nhiễm máy chủ của bạn ngay khi nó bắt đầu lớn lên.",
-    "description": "Creators threat 2 description"
-  },
-  "communities.creators.threat.spam.title": {
-    "message": "Spam và tự quảng bá bừa bãi",
-    "description": "Creators threat 3 title"
-  },
-  "communities.creators.threat.spam.description": {
-    "message": "Liên kết tự quảng bá, lừa đảo “free nitro” và flood emoji nhấn chìm các cuộc thảo luận thật của cộng đồng bạn.",
-    "description": "Creators threat 3 description"
-  },
-  "communities.creators.features.title": {
-    "message": "Được thiết kế để chịu các đợt tăng đột biến",
-    "description": "Creators landing: features section title"
-  },
-  "communities.creators.features.subtitle": {
-    "message": "Các biện pháp bảo vệ của RaidProtect, được chỉnh cho những cộng đồng lớn nhanh.",
-    "description": "Creators landing: features section subtitle"
-  },
-  "communities.creators.feature.antiraid.title": {
-    "message": "Chống raid được thiết kế cho các đợt tăng đột biến",
-    "description": "Creators feature Anti-raid title"
-  },
-  "communities.creators.feature.antiraid.description": {
-    "message": "Sau một buổi livestream hoặc một lời nhắc đến, RaidProtect đóng lượt vào và khóa các kênh cho đến khi đợt tăng qua đi, rồi tự mở lại.",
-    "description": "Creators feature Anti-raid description"
-  },
-  "communities.creators.feature.antiraid.cta": {
-    "message": "Khám phá chế độ raid",
-    "description": "Creators feature Anti-raid CTA"
-  },
-  "communities.creators.feature.antispam.title": {
-    "message": "Chống spam tự động",
-    "description": "Creators feature Anti-spam title"
-  },
-  "communities.creators.feature.antispam.description": {
-    "message": "Xử phạt flood, tự quảng bá và liên kết “free nitro” mà bạn không cần nhúc nhích ngón tay.",
-    "description": "Creators feature Anti-spam description"
-  },
-  "communities.creators.feature.antispam.cta": {
-    "message": "Cấu hình chống spam",
-    "description": "Creators feature Anti-spam CTA"
-  },
-  "communities.creators.feature.dm.title": {
-    "message": "Đóng tin nhắn riêng",
-    "description": "Creators feature DM Lock title"
-  },
-  "communities.creators.feature.dm.description": {
-    "message": "Ngăn bọn lừa đảo quấy rối các thành viên của bạn qua tin nhắn riêng bằng cách giả danh bạn.",
-    "description": "Creators feature DM Lock description"
-  },
-  "communities.creators.feature.dm.cta": {
-    "message": "Bảo vệ tin nhắn riêng",
-    "description": "Creators feature DM Lock CTA"
-  },
-  "communities.creators.feature.transparency.title": {
-    "message": "Minh bạch trong kiểm duyệt",
-    "description": "Creators feature Transparency title"
-  },
-  "communities.creators.feature.transparency.description": {
-    "message": "Một modlog công khai và các bản tóm tắt định kỳ cho khán giả của bạn thấy một cộng đồng lành mạnh và được quản lý tốt.",
-    "description": "Creators feature Transparency description"
-  },
-  "communities.creators.feature.transparency.cta": {
-    "message": "Khám phá tính minh bạch",
-    "description": "Creators feature Transparency CTA"
-  },
-  "communities.creators.socialProof.title": {
-    "message": "Những nhà sáng tạo bảo vệ cộng đồng của họ với RaidProtect",
-    "description": "Creators social proof marquee title"
-  },
-  "communities.creators.stat.servers": {
-    "message": "máy chủ Discord được bảo vệ",
-    "description": "Creators stat: protected servers"
-  },
-  "communities.creators.stat.scamlens": {
-    "message": "hình ảnh lừa đảo bị chặn",
-    "description": "Creators stat: scam images blocked by ScamLens across the network"
-  },
-  "communities.creators.stat.members": {
-    "message": "thành viên được bảo vệ",
-    "description": "Creators stat: protected members"
-  },
-  "communities.creators.stat.spam": {
-    "message": "spam bị chặn",
-    "description": "Creators stat: spam messages blocked"
-  },
-  "communities.creators.premium.title": {
-    "message": "Premium để đồng hành cùng sự phát triển của bạn",
-    "description": "Creators premium block title"
-  },
-  "communities.creators.premium.description": {
-    "message": "Phiên bản miễn phí đã bảo vệ cộng đồng của bạn. Premium trang bị cho nó để lớn lên một cách yên tâm.",
-    "description": "Creators premium block description"
-  },
-  "communities.creators.premium.perk1": {
-    "message": "Nhiều bản tóm tắt minh bạch song song (một công khai, một cho đội ngũ)",
-    "description": "Creators premium perk 1"
-  },
-  "communities.creators.premium.perk2": {
-    "message": "Vai trò tin cậy để các thành viên quen thuộc của bạn xử lý báo cáo",
-    "description": "Creators premium perk 2"
-  },
-  "communities.creators.premium.cta": {
-    "message": "Khám phá Premium",
-    "description": "Creators premium CTA label"
-  },
-  "communities.creators.cta.title": {
-    "message": "Sẵn sàng bảo vệ {highlight} của bạn?",
-    "description": "Creators landing: final CTA title; {highlight} renders the accented word"
-  },
-  "communities.creators.cta.title.highlight": {
-    "message": "cộng đồng",
-    "description": "Highlighted word inside the creators final CTA title"
-  },
-  "communities.creators.cta.description": {
-    "message": "Thêm RaidProtect trong vài giây và tập trung vào nội dung của bạn, không phải vào kiểm duyệt.",
-    "description": "Creators landing: final CTA description"
-  },
-  "communities.creators.cta.addToDiscord": {
-    "message": "Thêm vào Discord",
-    "description": "Creators landing: primary CTA (add bot to Discord)"
   },
   "cta.pro.label": {
     "message": "Chuyên nghiệp?",
@@ -3021,7 +2705,7 @@
     "description": "Learn article meta title: Discord nuke"
   },
   "learn.discord-nuke.metaDescription": {
-    "message": "Nuke Discord là việc phá hủy một máy chủ từ bên trong bằng cách lạm dụng quyền: kênh bị xóa, cấm hàng loạt. Định nghĩa, khác biệt với raid và cách phòng ngừa.",
+    "message": "Nuke Discord phá hủy một máy chủ từ bên trong: kênh bị xóa, cấm hàng loạt. Cách phòng tránh, và cách khôi phục máy chủ sau đó.",
     "description": "Learn article meta description: Discord nuke"
   },
   "learn.discord-nuke.title": {
@@ -3601,7 +3285,7 @@
     "description": "Learn article meta title: least privilege"
   },
   "learn.least-privilege.metaDescription": {
-    "message": "Đặc quyền tối thiểu là chỉ cấp cho mỗi thành viên và bot những quyền thực sự cần thiết. Vì sao đó là hàng phòng thủ chống nuke tốt nhất của bạn, và cách áp dụng.",
+    "message": "Chỉ cấp cho mỗi thành viên và bot những quyền cần thiết. Vì sao đó là hàng phòng thủ tốt nhất của bạn trước nuke, và cách áp dụng.",
     "description": "Learn article meta description: least privilege"
   },
   "learn.least-privilege.title": {
@@ -3929,7 +3613,7 @@
     "description": "Learn explainer meta title: this server is raidable"
   },
   "learn.server-raidable.metaDescription": {
-    "message": "Một bot như Jalapeno hiển thị “this server is raidable”? Thông báo này chỉ cho biết các ứng dụng bên ngoài được cho phép. Nó thực sự có nghĩa gì, và cách bảo vệ máy chủ của bạn.",
+    "message": "Một bot hiển thị “this server is raidable”? Nó chỉ cho biết các ứng dụng bên ngoài được cho phép. Ý nghĩa thực sự là gì, và cần chỉnh gì.",
     "description": "Learn explainer meta description: this server is raidable"
   },
   "learn.server-raidable.title": {
@@ -4049,7 +3733,7 @@
     "description": "Learn article meta title: Discord spam"
   },
   "learn.spam-discord.metaDescription": {
-    "message": "Spam Discord là việc gửi các tin nhắn không mong muốn và lặp đi lặp lại trên một máy chủ hoặc trong tin nhắn riêng. Các dạng của nó, vì sao là vấn đề, và cách ngăn chặn.",
+    "message": "Spam Discord là những tin nhắn không mong muốn, lặp đi lặp lại trên máy chủ hoặc tin nhắn riêng. Các dạng của nó, vì sao là vấn đề, và cách ngăn chặn.",
     "description": "Learn article meta description: Discord spam"
   },
   "learn.spam-discord.title": {
@@ -4497,7 +4181,7 @@
     "description": "Learn term meta title: discord sanctions"
   },
   "learn.discord-sanctions.metaDescription": {
-    "message": "Ban, softban, kick, timeout, mute, jail, cảnh cáo: mỗi hình phạt Discord thực sự làm gì, nên chọn hình phạt nào tùy tình huống, và những sai lầm thường gặp nhất.",
+    "message": "Ban, softban, kick, timeout, mute, jail, cảnh cáo: mỗi hình phạt Discord thực sự làm gì, nên chọn hình phạt nào, và những sai lầm thường gặp.",
     "description": "Learn term meta description: discord sanctions"
   },
   "learn.discord-sanctions.term": {
@@ -5150,7 +4834,7 @@
     "description": "Crypto premium perk 3"
   },
   "communities.crypto.premium.cta": {
-    "message": "Khám phá Premium",
+    "message": "Khám phá các ưu đãi",
     "description": "Crypto premium CTA label"
   },
   "communities.crypto.cta.title": {
@@ -7983,7 +7667,7 @@
     "description": "Learn article meta title: captcha-discord"
   },
   "learn.captcha-discord.metaDescription": {
-    "message": "Captcha trong Discord, trang web bên ngoài hay Activity: các cách xác minh thành viên mới, mỗi cách lấy những gì, và cách phát hiện tài khoản phụ mà không cần địa chỉ IP.",
+    "message": "Captcha trong Discord, trang web hay Activity: cách xác minh thành viên mới, mỗi cách thu thập những gì, và cách phát hiện tài khoản phụ không cần IP.",
     "description": "Learn article meta description: captcha-discord"
   },
   "learn.captcha-discord.term": {
@@ -8201,9 +7885,6 @@
   },
   "mockup.captcha.panelButton": {
     "message": "Xác minh"
-  },
-  "mockup.captcha.opening": {
-    "message": "Đang mở Activity xác minh…"
   },
   "mockup.captcha.cardWelcome": {
     "message": "Chào mừng đến với"
@@ -8880,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Bán vé",
+    "message": "hôm qua",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -9580,7 +9261,7 @@
     "message": "Tiến xa hơn với Premium"
   },
   "premiumPromo.cta": {
-    "message": "Khám phá Premium"
+    "message": "Khám phá các ưu đãi"
   },
   "premiumPromo.only": {
     "message": "Dành riêng cho máy chủ Premium"
@@ -11132,5 +10813,2185 @@
   },
   "mockup.v2.logs.sample.edited": {
     "message": "Giải đấu bắt đầu lúc ~~20:00~~ **__21:00__**, nhớ có mặt nhé!"
+  },
+  "inviteCard.title": {
+    "message": "RaidProtect chưa có trên máy chủ của bạn?"
+  },
+  "inviteCard.text": {
+    "message": "Miễn phí, và đã có mặt trên hơn 400.000 máy chủ."
+  },
+  "notFound.snake.label": {
+    "message": "Trò chơi nhỏ: rắn chống spam"
+  },
+  "notFound.snake.score": {
+    "message": "Spam đã nuốt: {score}"
+  },
+  "notFound.snake.again": {
+    "message": "Chơi lại"
+  },
+  "notFound.snake.keys": {
+    "message": "Dùng phím mũi tên để rẽ"
+  },
+  "notFound.snake.swipe": {
+    "message": "Vuốt ngón tay để rẽ"
+  },
+  "notFound.snake.best": {
+    "message": "Kỷ lục: {best}"
+  },
+  "notFound.snake.sound": {
+    "message": "Âm thanh trò chơi"
+  },
+  "learn.group.urgent": {
+    "message": "Bạn đang gặp sự cố"
+  },
+  "learn.group.urgent.text": {
+    "message": "Tài khoản bị chiếm, raid, spam: cần làm gì ngay, rồi làm sao để không lặp lại."
+  },
+  "learn.group.protect": {
+    "message": "Bảo vệ máy chủ của bạn"
+  },
+  "learn.group.protect.text": {
+    "message": "Những thiết lập nên làm một lần cho xong, trước khi cần đến."
+  },
+  "learn.group.spot": {
+    "message": "Nhận ra các cái bẫy"
+  },
+  "learn.group.spot.text": {
+    "message": "Lừa đảo, trộm tài khoản và những hiểu lầm phổ biến: chúng trông như thế nào."
+  },
+  "learn.hacked-account.cardTerm": {
+    "message": "Tài khoản Discord bị chiếm"
+  },
+  "learn.hacked-account.cardTeaser": {
+    "message": "Tài khoản tự đăng tin, e-mail bị đổi: cách lấy lại quyền kiểm soát, và việc cần làm khi đó là một thành viên máy chủ của bạn."
+  },
+  "learn.discord-webhook.cardTerm": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.cardTeaser": {
+    "message": "Một địa chỉ cho phép đăng vào kênh mà không cần tài khoản. Vì sao nó bị lộ, và cách chặn spam."
+  },
+  "learn.secure-discord-server.cardTerm": {
+    "message": "Bảo mật máy chủ Discord"
+  },
+  "learn.secure-discord-server.cardTeaser": {
+    "message": "Quyền, bot, xác minh, log: mười thiết lập để đánh dấu từng cái một, từ quan trọng nhất đến tiện lợi nhất."
+  },
+  "learn.discord-permissions.cardTerm": {
+    "message": "Quyền trên Discord"
+  },
+  "learn.discord-permissions.cardTeaser": {
+    "message": "Quản trị viên, Quản lý vai trò, Quản lý webhook: mỗi quyền thực sự cho phép gì, và nên cấp cho ai."
+  },
+  "learn.discord-scams.cardTerm": {
+    "message": "Lừa đảo trên Discord"
+  },
+  "learn.discord-scams.cardTeaser": {
+    "message": "Nitro giả, casino, “test game của mình giúp”, hỗ trợ giả: chúng trông ra sao và những chi tiết làm lộ chúng."
+  },
+  "learn.captcha-discord.fig": {
+    "message": "Ba cách xác minh một thành viên. Chỉ một cách đưa địa chỉ IP của họ cho một trang web."
+  },
+  "learn.discord-nuke.fig": {
+    "message": "Một tài khoản của đội ngũ bị chiếm: tất cả kênh biến mất trong chưa đầy một phút."
+  },
+  "learn.discord-nuke.s3.i1b": {
+    "message": "Gần như tức thì, và Discord không có nút hoàn tác: nếu không có [bản sao lưu](#recover), kênh, vai trò và quyền phải làm lại bằng tay."
+  },
+  "learn.discord-nuke.s5.h": {
+    "message": "Khôi phục máy chủ sau một vụ nuke"
+  },
+  "learn.discord-nuke.s5.p1": {
+    "message": "Một máy chủ bị phá hủy chưa chắc đã mất. [Bản sao lưu của RaidProtect](/docs/features/backup) biết cách quay lại: nó tạo lại các kênh và vai trò đã bị xóa, cùng quyền của chúng, và gỡ những gì kẻ tấn công đã thêm vào."
+  },
+  "learn.discord-nuke.s5.fig": {
+    "message": "Ba kênh bị xóa, một cú nhấp, và chúng trở lại cùng các quyền."
+  },
+  "learn.discord-nuke.s5.p2": {
+    "message": "**Lúc bị tấn công bạn chưa có RaidProtect? Hãy thêm nó ngay bây giờ.** Discord lưu dấu vết của mọi thay đổi, kèm người thực hiện. RaidProtect đọc lại và dựng lại máy chủ như trước 2 ngày qua, hoặc 30 ngày qua với [Premium](/premium)."
+  },
+  "learn.discord-nuke.s5.l1": {
+    "message": "**Chặn kẻ tấn công trước.** Gỡ vai trò của họ hoặc cấm họ, và đuổi các bot họ đã thêm, nếu không họ có thể làm lại trong lúc bạn sửa."
+  },
+  "learn.discord-nuke.s5.l2": {
+    "message": "**Mở `/backup`**, rồi chọn “Sao lưu tự động”. Mặc định, chỉ chủ máy chủ mới được khôi phục."
+  },
+  "learn.discord-nuke.s5.l3": {
+    "message": "**Lọc theo thành viên**: mọi thứ tài khoản đó đã đổi được chọn sẵn, phần còn lại của máy chủ không bị động đến."
+  },
+  "learn.discord-nuke.s5.l4": {
+    "message": "**Xem lại bản xem trước**, rồi xác nhận. Trước đó không có gì bị thay đổi."
+  },
+  "learn.discord-nuke.s5.p3": {
+    "message": "**Những gì không quay lại được:** tin nhắn trong các kênh đã xóa, và các thành viên bị cấm, vốn phải được bỏ cấm rồi mời lại."
+  },
+  "learn.discord-nuke.s5.p4": {
+    "message": "**Đừng chờ quá lâu**: vụ tấn công càng cũ thì càng khó quay lại. Và nếu hôm nay mọi thứ vẫn ổn, hãy mở `/backup` một lần: sao lưu tự động sẽ bắt đầu, và bạn vẫn giữ được nó ngay cả khi kẻ tấn công đuổi RaidProtect."
+  },
+  "learn.discord-nuke.faq.a2b": {
+    "message": "Có, phần lớn là được. Với lệnh /backup, RaidProtect tạo lại các kênh, vai trò và quyền của chúng, kể cả khi bạn thêm nó sau vụ tấn công: nó quay lại được 2 ngày, hoặc 30 ngày với Premium. Tin nhắn đã xóa thì mất, còn thành viên bị cấm thì phải bỏ cấm."
+  },
+  "learn.discord-permissions.metaTitle": {
+    "message": "Quyền Discord: quyền nào nguy hiểm?"
+  },
+  "learn.discord-permissions.metaDescription": {
+    "message": "Quản trị viên, Quản lý vai trò, Quản lý webhook: mỗi quyền Discord thực sự cho phép gì, quyền nào rủi ro và nên cấp cho ai."
+  },
+  "learn.discord-permissions.term": {
+    "message": "Quyền trên Discord"
+  },
+  "learn.discord-permissions.title": {
+    "message": "Các quyền Discord có rủi ro"
+  },
+  "learn.discord-permissions.definition": {
+    "message": "Một quyền là nguy hiểm khi chỉ cần một tài khoản bị chiếm là đủ để phá hủy máy chủ hoặc gài bẫy toàn bộ thành viên. Nhạy cảm nhất là Quản trị viên, Quản lý máy chủ, Quản lý vai trò, Quản lý kênh và Quản lý webhook."
+  },
+  "learn.discord-permissions.s1.h": {
+    "message": "Một tài khoản bị chiếm có thể làm gì"
+  },
+  "learn.discord-permissions.s1.1": {
+    "message": "Trước khi cấp một quyền, hãy tự hỏi: điều gì xảy ra nếu tài khoản này bị [chiếm](/learn/hacked-account) vào ngày mai?"
+  },
+  "learn.discord-permissions.s1.2": {
+    "message": "Chọn một quyền để xem nó cho phép kẻ xấu làm gì."
+  },
+  "learn.discord-permissions.s2.h": {
+    "message": "Các quyền, từ rủi ro nhất đến phổ biến nhất"
+  },
+  "learn.discord-permissions.s2.1.h1": {
+    "message": "Quyền"
+  },
+  "learn.discord-permissions.s2.1.h2": {
+    "message": "Cho phép làm gì"
+  },
+  "learn.discord-permissions.s2.1.h3": {
+    "message": "Nên cấp cho ai"
+  },
+  "learn.discord-permissions.s2.1.r1.1": {
+    "message": "Quản trị viên"
+  },
+  "learn.discord-permissions.s2.1.r1.2": {
+    "message": "Mọi thứ, không ngoại lệ, kể cả trong các kênh riêng tư"
+  },
+  "learn.discord-permissions.s2.1.r1.3": {
+    "message": "Chủ máy chủ và một hoặc hai người"
+  },
+  "learn.discord-permissions.s2.1.r2.1": {
+    "message": "Quản lý máy chủ"
+  },
+  "learn.discord-permissions.s2.1.r2.2": {
+    "message": "Đổi cài đặt máy chủ và thêm bot"
+  },
+  "learn.discord-permissions.s2.1.r2.3": {
+    "message": "Các quản trị viên"
+  },
+  "learn.discord-permissions.s2.1.r3.1": {
+    "message": "Quản lý vai trò"
+  },
+  "learn.discord-permissions.s2.1.r3.2": {
+    "message": "Tạo, sửa và cấp các vai trò nằm dưới vai trò của mình"
+  },
+  "learn.discord-permissions.s2.1.r3.3": {
+    "message": "Các quản trị viên"
+  },
+  "learn.discord-permissions.s2.1.r4.1": {
+    "message": "Quản lý kênh"
+  },
+  "learn.discord-permissions.s2.1.r4.2": {
+    "message": "Tạo, sửa và xóa kênh"
+  },
+  "learn.discord-permissions.s2.1.r4.3": {
+    "message": "Các quản trị viên"
+  },
+  "learn.discord-permissions.s2.1.r5.1": {
+    "message": "Quản lý webhook"
+  },
+  "learn.discord-permissions.s2.1.r5.2": {
+    "message": "Tạo [webhook](/learn/discord-webhook), đăng bài từ bên ngoài"
+  },
+  "learn.discord-permissions.s2.1.r5.3": {
+    "message": "Các quản trị viên"
+  },
+  "learn.discord-permissions.s2.1.r6.1": {
+    "message": "Cấm, đuổi"
+  },
+  "learn.discord-permissions.s2.1.r6.2": {
+    "message": "Đưa thành viên ra khỏi máy chủ"
+  },
+  "learn.discord-permissions.s2.1.r6.3": {
+    "message": "Các người kiểm duyệt đáng tin"
+  },
+  "learn.discord-permissions.s2.1.r7.1": {
+    "message": "Nhắc @everyone"
+  },
+  "learn.discord-permissions.s2.1.r7.2": {
+    "message": "Gửi thông báo đến toàn bộ máy chủ"
+  },
+  "learn.discord-permissions.s2.1.r7.3": {
+    "message": "Đội phụ trách thông báo"
+  },
+  "learn.discord-permissions.s2.1.r8.1": {
+    "message": "Quản lý tin nhắn"
+  },
+  "learn.discord-permissions.s2.1.r8.2": {
+    "message": "Xóa tin nhắn của người khác"
+  },
+  "learn.discord-permissions.s2.1.r8.3": {
+    "message": "Các người kiểm duyệt"
+  },
+  "learn.discord-permissions.s2.1.r9.1": {
+    "message": "Timeout thành viên"
+  },
+  "learn.discord-permissions.s2.1.r9.2": {
+    "message": "Không cho một thành viên nhắn tin, tối đa 28 ngày"
+  },
+  "learn.discord-permissions.s2.1.r9.3": {
+    "message": "Mọi người kiểm duyệt"
+  },
+  "learn.discord-permissions.s3.h": {
+    "message": "Vì sao Quản trị viên là trường hợp riêng"
+  },
+  "learn.discord-permissions.s3.1": {
+    "message": "Quyền này trao tất cả các quyền khác và **bỏ qua cài đặt của kênh**. Một vai trò Quản trị viên thấy được các kênh riêng tư của bạn, dù bạn đã chặn quyền truy cập."
+  },
+  "learn.discord-permissions.s3.2": {
+    "message": "Đây cũng là quyền mà nhiều bot xin cho tiện. Phần lớn không cần đến: hãy thử gỡ nó và chỉ để lại những gì tài liệu của bot yêu cầu."
+  },
+  "learn.discord-permissions.s3.3": {
+    "message": "Với đội ngũ, [Authentication Manager](/docs/features/authentication-manager) của RaidProtect giúp không phải để vai trò này vĩnh viễn: mỗi người xác thực khi cần, và vai trò được gỡ sau phiên làm việc."
+  },
+  "learn.discord-permissions.s4.h": {
+    "message": "Thứ bậc vai trò"
+  },
+  "learn.discord-permissions.s4.1": {
+    "message": "Thứ tự các vai trò trong cài đặt máy chủ quyết định ai tác động được lên ai. Một người kiểm duyệt hay một bot chỉ xử phạt được những thành viên có vai trò cao nhất **nằm dưới vai trò của mình**. Họ cũng không cấp được một vai trò nằm ở trên."
+  },
+  "learn.discord-permissions.s4.2.1": {
+    "message": "**Đặt RaidProtect ở đầu danh sách**, nếu không nó sẽ không xử phạt được một số thành viên."
+  },
+  "learn.discord-permissions.s4.2.2": {
+    "message": "**Đặt các vai trò trang trí ở dưới cùng**, không kèm quyền nào."
+  },
+  "learn.discord-permissions.s4.2.3": {
+    "message": "**Khi hai vai trò mâu thuẫn nhau trong một kênh, quyền cho phép sẽ thắng.** Để chặn một thành viên, hãy gỡ vai trò đang cho phép họ."
+  },
+  "learn.discord-permissions.s5.h": {
+    "message": "Dọn dẹp các quyền của bạn"
+  },
+  "learn.discord-permissions.s5.1.1": {
+    "message": "**Bắt đầu từ @everyone.** Mọi thành viên đều có những quyền này: không quyền nào được dùng để quản lý hay kiểm duyệt."
+  },
+  "learn.discord-permissions.s5.1.2": {
+    "message": "**Mở từng vai trò của đội ngũ** và gỡ những gì không dùng hằng tuần."
+  },
+  "learn.discord-permissions.s5.1.3": {
+    "message": "**Kiểm tra vai trò của các bot**, nhất là những bot có Quản trị viên."
+  },
+  "learn.discord-permissions.s5.1.4": {
+    "message": "**Kiểm tra kết quả** bằng [kiểm tra bảo mật](/docs/features/audit) của RaidProtect: nó chỉ ra các quyền rủi ro, theo từng kênh."
+  },
+  "learn.discord-permissions.faq.q1": {
+    "message": "Quyền nguy hiểm nhất trên Discord là gì?"
+  },
+  "learn.discord-permissions.faq.a1": {
+    "message": "Quản trị viên. Nó trao mọi quyền khác và bỏ qua các hạn chế của kênh. Chỉ một tài khoản Quản trị viên bị chiếm là đủ để phá hủy một máy chủ."
+  },
+  "learn.discord-permissions.faq.q2": {
+    "message": "Có nên cấp Quản trị viên cho bot không?"
+  },
+  "learn.discord-permissions.faq.a2": {
+    "message": "Hầu như không bao giờ. Một bot bị xâm phạm có thể xóa sạch mọi thứ. Chỉ cấp cho nó những quyền mà các chức năng bạn dùng yêu cầu."
+  },
+  "learn.discord-permissions.faq.q3": {
+    "message": "Vì sao một người kiểm duyệt không xử phạt được một thành viên?"
+  },
+  "learn.discord-permissions.faq.a3": {
+    "message": "Vì vai trò cao nhất của thành viên đó ngang hoặc cao hơn vai trò của người kiểm duyệt. Hãy đưa vai trò của người kiểm duyệt lên cao hơn trong danh sách vai trò."
+  },
+  "learn.discord-permissions.faq.q4": {
+    "message": "Nên để những quyền nào cho @everyone?"
+  },
+  "learn.discord-permissions.faq.a4": {
+    "message": "Đọc và viết trong các kênh công khai, thả cảm xúc, nói chuyện trong kênh thoại. Không quyền nào dùng để quản lý, kiểm duyệt hay nhắc cả máy chủ."
+  },
+  "learn.discord-permissions.rel1": {
+    "message": "Nguyên tắc đặc quyền tối thiểu"
+  },
+  "learn.discord-permissions.rel2": {
+    "message": "Bảo mật máy chủ Discord"
+  },
+  "learn.discord-permissions.rel3": {
+    "message": "Webhook Discord bị đánh cắp"
+  },
+  "learn.discord-permissions.rel4": {
+    "message": "Nuke Discord là gì?"
+  },
+  "learn.discord-raid.fig": {
+    "message": "Một làn sóng tài khoản đổ vào trong vài giây. Chế độ chống raid đóng lời mời và đuổi những người mới vào."
+  },
+  "learn.discord-sanctions.fig": {
+    "message": "Chọn một hình phạt để xem thành viên còn làm được gì."
+  },
+  "learn.discord-scams.metaTitle": {
+    "message": "Lừa đảo Discord: nhận biết và bảo vệ thành viên"
+  },
+  "learn.discord-scams.metaDescription": {
+    "message": "Nitro giả, casino MrBeast, “test game của mình”, hỗ trợ giả và mã QR: các chiêu lừa đảo Discord phổ biến nhất, bằng hình ảnh, và cách nhận ra chúng."
+  },
+  "learn.discord-scams.term": {
+    "message": "Lừa đảo trên Discord"
+  },
+  "learn.discord-scams.title": {
+    "message": "Các chiêu lừa đảo Discord phổ biến nhất"
+  },
+  "learn.discord-scams.definition": {
+    "message": "Phần lớn lừa đảo trên Discord nhằm đánh cắp tài khoản của bạn, rồi dùng nó để gài bẫy bạn bè bạn. Chúng thường đến từ tài khoản bị chiếm của một người bạn quen, kèm một món quà, một việc gấp hoặc một nhờ vả."
+  },
+  "learn.discord-scams.s1.h": {
+    "message": "Nitro miễn phí giả"
+  },
+  "learn.discord-scams.s1.1": {
+    "message": "Một tin nhắn tặng bạn Nitro, kèm liên kết cần mở nhanh. Trang web bắt chước Discord và yêu cầu bạn đăng nhập: mật khẩu của bạn đi thẳng đến tay kẻ lừa đảo."
+  },
+  "learn.discord-scams.s1.2": {
+    "message": "Một món quà Nitro giả. Hãy đọc địa chỉ từng chữ cái: chiêu lừa lộ ra ở đó."
+  },
+  "learn.discord-scams.s1.3": {
+    "message": "Quà thật được mở ngay trong Discord và không bao giờ yêu cầu bạn đăng nhập lại."
+  },
+  "learn.discord-scams.s2.h": {
+    "message": "Casino và tiền mã hóa, qua hình ảnh"
+  },
+  "learn.discord-scams.s2.1": {
+    "message": "Bốn ảnh chụp màn hình, gần như không có chữ: một người nổi tiếng như MrBeast tặng tiền trên một trang casino. Để rút “tiền thắng”, bạn phải trả tiền trước. Số tiền đó không hề tồn tại."
+  },
+  "learn.discord-scams.s2.2": {
+    "message": "Chiêu lừa phổ biến nhất hiện nay: các hình ảnh được một tài khoản bị chiếm đăng vào mọi kênh."
+  },
+  "learn.discord-scams.s2.3": {
+    "message": "Chính chiêu này là mục tiêu của [ScamLens](/docs/features/scam-images), bật sẵn mặc định trên các máy chủ dùng RaidProtect: [260.000 hình ảnh bị xóa](/blog/scamlens-1-month-recap) chỉ trong tháng đầu tiên."
+  },
+  "learn.discord-scams.s3.h": {
+    "message": "“Bạn test game của mình giúp được không?”"
+  },
+  "learn.discord-scams.s3.1": {
+    "message": "Một người bạn, hoặc một người lạ dễ mến, nhờ bạn góp ý về game họ đang làm. Tệp đó chứa một [token grabber](/learn/token-grabber), đánh cắp tài khoản của bạn mà không cần mật khẩu."
+  },
+  "learn.discord-scams.s3.2": {
+    "message": "Tệp mở ra, không có gì xảy ra, và tài khoản của bạn đã bị lấy mất."
+  },
+  "learn.discord-scams.s4.h": {
+    "message": "Hỗ trợ Discord giả và mã QR"
+  },
+  "learn.discord-scams.s4.1": {
+    "message": "Người ta báo rằng bạn bị báo cáo, tài khoản sắp bị xóa hoặc phải xác minh bắt buộc. Bạn được bảo quét một mã, đưa mật khẩu hoặc nói chuyện với một “nhân viên”."
+  },
+  "learn.discord-scams.s4.2": {
+    "message": "Một cái tên và một logo chẳng chứng minh được gì: ai cũng sao chép được."
+  },
+  "learn.discord-scams.s4.3": {
+    "message": "Một biến thể rất phổ biến: “mình báo cáo nhầm tài khoản của bạn, hãy liên hệ admin này để hủy”. Không có báo cáo nào, cũng không có admin nào."
+  },
+  "learn.discord-scams.s5.h": {
+    "message": "Những thói quen gần như luôn đủ dùng"
+  },
+  "learn.discord-scams.s5.1.1": {
+    "message": "**Xác minh bằng cách khác.** Một người bạn gửi liên kết lạ? Hãy gọi hoặc nhắn cho họ ở nơi khác trước khi bấm."
+  },
+  "learn.discord-scams.s5.1.2": {
+    "message": "**Đọc toàn bộ địa chỉ trang web**, nhất là phần cuối, ngay trước dấu “/” đầu tiên."
+  },
+  "learn.discord-scams.s5.1.3": {
+    "message": "**Cảnh giác với sự gấp gáp.** Một món quà thật và một bộ phận hỗ trợ thật có thể chờ một giờ."
+  },
+  "learn.discord-scams.s5.1.4": {
+    "message": "**Không bao giờ đưa** mật khẩu, mã nhận qua SMS hay mã dự phòng."
+  },
+  "learn.discord-scams.s5.2": {
+    "message": "Bạn đã lỡ bấm? Hãy làm theo các bước trong trang [tài khoản Discord bị chiếm](/learn/hacked-account) của chúng tôi."
+  },
+  "learn.discord-scams.s6.h": {
+    "message": "Cách bảo vệ máy chủ của bạn"
+  },
+  "learn.discord-scams.s6.1.1": {
+    "message": "**Lọc hình ảnh lừa đảo** bằng [ScamLens](/docs/features/scam-images): không cần cài đặt gì."
+  },
+  "learn.discord-scams.s6.1.2": {
+    "message": "**Lọc liên kết** bằng [Automod](/docs/features/automod#links) của RaidProtect."
+  },
+  "learn.discord-scams.s6.1.3": {
+    "message": "**Đóng tin nhắn riêng** giữa các thành viên bằng [Đóng tin nhắn riêng](/docs/features/dm-lock): nhiều vụ lừa đảo đi qua đường này."
+  },
+  "learn.discord-scams.s6.1.4": {
+    "message": "**Xác minh người mới vào** bằng [captcha](/docs/features/captcha) để chặn các tài khoản tự động."
+  },
+  "learn.discord-scams.s6.1.5": {
+    "message": "**Cảnh báo thành viên.** Một thông báo kèm hai ví dụ hiệu quả hơn một bản nội quy dài."
+  },
+  "learn.discord-scams.faq.q1": {
+    "message": "Làm sao biết một món quà Nitro là thật?"
+  },
+  "learn.discord-scams.faq.a1": {
+    "message": "Quà thật hiển thị và được nhận ngay trong Discord. Nếu bạn bị dẫn đến một trang đòi mật khẩu, mã QR hay thẻ ngân hàng, đó là lừa đảo."
+  },
+  "learn.discord-scams.faq.q2": {
+    "message": "Vì sao một người bạn gửi cho tôi một vụ lừa đảo?"
+  },
+  "learn.discord-scams.faq.a2": {
+    "message": "Vì tài khoản của họ đã bị chiếm. Kẻ lừa đảo nhắn cho mọi liên hệ của họ, những người vốn tin tưởng họ. Hãy báo cho bạn bạn bằng cách khác ngoài Discord."
+  },
+  "learn.discord-scams.faq.q3": {
+    "message": "Tôi đã quét một mã QR trên Discord, phải làm sao?"
+  },
+  "learn.discord-scams.faq.a3": {
+    "message": "Đổi mật khẩu ngay: việc này đăng xuất mọi thiết bị, kể cả thiết bị của kẻ lừa đảo. Sau đó bật xác thực hai yếu tố."
+  },
+  "learn.discord-scams.faq.q4": {
+    "message": "MrBeast có thật sự tặng quà trên Discord không?"
+  },
+  "learn.discord-scams.faq.a4": {
+    "message": "Không qua ảnh chụp màn hình do một người lạ hay một người bạn đăng, cũng không trên một trang casino. Những hình ảnh đó là ảnh ghép."
+  },
+  "learn.discord-scams.rel1": {
+    "message": "Tài khoản Discord bị chiếm: phải làm gì?"
+  },
+  "learn.discord-scams.rel2": {
+    "message": "Token grabber là gì?"
+  },
+  "learn.discord-scams.rel3": {
+    "message": "Hình ảnh lừa đảo và ScamLens"
+  },
+  "learn.discord-scams.rel4": {
+    "message": "Báo cáo một tin nhắn hoặc tài khoản cho Discord"
+  },
+  "learn.discord-webhook.metaTitle": {
+    "message": "Webhook Discord bị đánh cắp hoặc spam: phải làm gì?"
+  },
+  "learn.discord-webhook.metaDescription": {
+    "message": "Một webhook đăng lừa đảo lên máy chủ Discord của bạn? Cách xóa nó, tìm nguồn rò rỉ và tránh để chuyện lặp lại."
+  },
+  "learn.discord-webhook.term": {
+    "message": "Webhook Discord"
+  },
+  "learn.discord-webhook.title": {
+    "message": "Webhook Discord: cách chặn khi nó spam"
+  },
+  "learn.discord-webhook.definition": {
+    "message": "Webhook là một địa chỉ web cho phép đăng vào một kênh Discord mà không cần tài khoản hay bot. Ai có địa chỉ này đều đăng được. Nếu nó spam, hãy xóa nó: địa chỉ đó ngừng hoạt động ngay lập tức."
+  },
+  "learn.discord-webhook.s1.h": {
+    "message": "Webhook dùng để làm gì?"
+  },
+  "learn.discord-webhook.s1.1": {
+    "message": "Nó nối một dịch vụ bên ngoài với một kênh: video mới, bản cập nhật, một đơn hàng ở cửa hàng. Dịch vụ gửi tin nhắn đến địa chỉ webhook, và Discord hiển thị nó với tên và ảnh bạn chọn."
+  },
+  "learn.discord-webhook.s1.2": {
+    "message": "**Địa chỉ này giống như một mật khẩu.** Discord không kiểm tra ai đang dùng nó. Tuy nhiên nó chỉ cho phép đăng bài: nó không cho truy cập thành viên hay các tin nhắn khác của bạn."
+  },
+  "learn.discord-webhook.s2.h": {
+    "message": "Chặn một webhook đang spam"
+  },
+  "learn.discord-webhook.s2.1.1": {
+    "message": "**Mở cài đặt máy chủ**, rồi chọn “Tích hợp” và “Webhook”."
+  },
+  "learn.discord-webhook.s2.1.2": {
+    "message": "**Tìm webhook đang đăng.** Đừng tin vào tên hiển thị trên tin nhắn: nó có thể đổi mỗi lần gửi. Hãy dựa vào kênh."
+  },
+  "learn.discord-webhook.s2.1.3": {
+    "message": "**Xóa nó.** Đổi tên hay đổi kênh của nó vô ích, địa chỉ vẫn còn hiệu lực."
+  },
+  "learn.discord-webhook.s2.1.4": {
+    "message": "**Xóa các tin nhắn** và nhắc thành viên đừng bấm vào."
+  },
+  "learn.discord-webhook.s2.2": {
+    "message": "Khi webhook đã bị xóa, địa chỉ bị đánh cắp không còn tác dụng."
+  },
+  "learn.discord-webhook.s2.3": {
+    "message": "**Cấm không có tác dụng**, vì phía sau không có tài khoản nào. AutoMod của Discord cũng không giúp được: nó không kiểm soát bot hay webhook."
+  },
+  "learn.discord-webhook.s3.h": {
+    "message": "Nguồn rò rỉ từ đâu?"
+  },
+  "learn.discord-webhook.s3.1.1": {
+    "message": "**Địa chỉ đã bị chia sẻ**: một ảnh chụp màn hình, một tin nhắn, một dự án đăng trên GitHub."
+  },
+  "learn.discord-webhook.s3.1.2": {
+    "message": "**Dịch vụ được nối đã bị tấn công**, hoặc cấu hình của nó từng hiển thị công khai."
+  },
+  "learn.discord-webhook.s3.1.3": {
+    "message": "**Một tài khoản của đội ngũ bị chiếm** và tự tạo webhook. Đây là trường hợp nghiêm trọng nhất: hãy kiểm tra [họ còn đã đổi gì khác](/learn/hacked-account)."
+  },
+  "learn.discord-webhook.s3.2": {
+    "message": "Để biết ai đã tạo webhook, hãy xem log của máy chủ: log trong Discord, hoặc log của [RaidProtect](/docs/features/logs)."
+  },
+  "learn.discord-webhook.s4.h": {
+    "message": "Tránh để chuyện lặp lại"
+  },
+  "learn.discord-webhook.s4.1.1": {
+    "message": "**Chỉ cấp quyền “Quản lý webhook”** cho các quản trị viên: nó cho phép xem các địa chỉ và tạo mới. Đây là một trong những [quyền có rủi ro](/learn/discord-permissions)."
+  },
+  "learn.discord-webhook.s4.1.2": {
+    "message": "**Tạo mỗi dịch vụ một webhook**, với tên rõ ràng. Khi bị rò rỉ, bạn chỉ phải xóa một cái."
+  },
+  "learn.discord-webhook.s4.1.3": {
+    "message": "**Xóa những webhook không còn dùng.** [Kiểm tra bảo mật](/docs/features/audit) của RaidProtect báo các webhook cũ."
+  },
+  "learn.discord-webhook.s4.1.4": {
+    "message": "**Không bao giờ công khai địa chỉ webhook**, kể cả trong một kênh riêng tư."
+  },
+  "learn.discord-webhook.faq.q1": {
+    "message": "Có biết được ai đang dùng một webhook không?"
+  },
+  "learn.discord-webhook.faq.a1": {
+    "message": "Không. Discord không hiển thị ai gửi tin nhắn. Log của máy chủ chỉ cho biết ai đã tạo, sửa hoặc xóa webhook."
+  },
+  "learn.discord-webhook.faq.q2": {
+    "message": "Một webhook bị đánh cắp có thể xâm nhập máy chủ của tôi không?"
+  },
+  "learn.discord-webhook.faq.a2": {
+    "message": "Không, nó chỉ cho phép đăng vào kênh của nó. Mối nguy đến từ các liên kết lừa đảo nó đăng, vì thành viên tưởng đó là thông báo chính thức."
+  },
+  "learn.discord-webhook.faq.q3": {
+    "message": "Webhook có thể nhắc @everyone không?"
+  },
+  "learn.discord-webhook.faq.a3": {
+    "message": "Có, chính điều đó khiến một webhook bị đánh cắp phiền toái đến vậy. Hãy xóa nó trước, rồi mới dọn tin nhắn."
+  },
+  "learn.discord-webhook.faq.q4": {
+    "message": "Làm sao đổi địa chỉ của một webhook?"
+  },
+  "learn.discord-webhook.faq.a4": {
+    "message": "Tạo một webhook mới, đưa địa chỉ mới vào dịch vụ được nối, rồi xóa cái cũ."
+  },
+  "learn.discord-webhook.rel1": {
+    "message": "Các quyền Discord có rủi ro"
+  },
+  "learn.discord-webhook.rel2": {
+    "message": "Tài khoản Discord bị chiếm: phải làm gì?"
+  },
+  "learn.discord-webhook.rel3": {
+    "message": "Spam Discord là gì?"
+  },
+  "learn.discord-webhook.rel4": {
+    "message": "Bảo mật máy chủ Discord"
+  },
+  "learn.hacked-account.metaTitle": {
+    "message": "Tài khoản Discord bị chiếm: làm sao lấy lại?"
+  },
+  "learn.hacked-account.metaDescription": {
+    "message": "Tài khoản Discord của bạn bị chiếm hoặc tự gửi tin nhắn? Cách lấy lại, kể cả khi e-mail đã bị đổi, và bảo vệ các máy chủ của bạn."
+  },
+  "learn.hacked-account.term": {
+    "message": "Tài khoản Discord bị chiếm"
+  },
+  "learn.hacked-account.title": {
+    "message": "Tài khoản Discord bị chiếm: phải làm gì?"
+  },
+  "learn.hacked-account.definition": {
+    "message": "Nếu bạn vẫn vào được tài khoản, hãy đổi mật khẩu từ một thiết bị an toàn: việc này cũng đăng xuất kẻ chiếm đoạt. Nếu e-mail của bạn đã bị đổi, hãy mở thư của Discord gửi đến địa chỉ cũ: liên kết trong đó hủy thay đổi trong vòng 48 giờ."
+  },
+  "learn.hacked-account.s1.h": {
+    "message": "Làm sao biết tài khoản của bạn bị chiếm"
+  },
+  "learn.hacked-account.s1.1": {
+    "message": "Thường thì người khác nhận ra trước bạn. Những dấu hiệu không thể nhầm:"
+  },
+  "learn.hacked-account.s1.2.1": {
+    "message": "**Tin nhắn bạn không viết**, thường là hình ảnh casino hoặc tiền mã hóa đăng khắp nơi trong vài giây."
+  },
+  "learn.hacked-account.s1.2.2": {
+    "message": "**Một e-mail từ Discord** báo thay đổi địa chỉ hoặc mật khẩu mà bạn không yêu cầu."
+  },
+  "learn.hacked-account.s1.2.3": {
+    "message": "**Một thiết bị lạ** trong danh sách các lần đăng nhập của bạn."
+  },
+  "learn.hacked-account.s1.2.4": {
+    "message": "**Những máy chủ bạn không biết**, hoặc một lệnh cấm bạn không hiểu."
+  },
+  "learn.hacked-account.s2.h": {
+    "message": "Bạn vẫn vào được tài khoản"
+  },
+  "learn.hacked-account.s2.1": {
+    "message": "Hãy làm theo thứ tự này, nếu được thì dùng một thiết bị khác với thiết bị bạn vẫn dùng: nếu một chương trình độc hại còn chạy ở đó, nó sẽ đánh cắp cả các thông tin đăng nhập mới của bạn."
+  },
+  "learn.hacked-account.s2.2.1": {
+    "message": "**Đổi mật khẩu.** Mọi phiên đăng nhập đang chạy đều bị ngắt, kể cả của kẻ chiếm đoạt, và [token](/learn/token-grabber) bị đánh cắp không còn dùng được."
+  },
+  "learn.hacked-account.s2.2.2": {
+    "message": "**Kiểm tra các thiết bị.** Trong cài đặt Discord, trang “Thiết bị” liệt kê các lần đăng nhập vào tài khoản của bạn. Đăng xuất mọi thứ bạn không nhận ra."
+  },
+  "learn.hacked-account.s2.2.3": {
+    "message": "**Bật xác thực hai yếu tố**, và giữ các mã dự phòng ở nơi khác ngoài Discord."
+  },
+  "learn.hacked-account.s2.2.4": {
+    "message": "**Gỡ các ứng dụng lạ**, trong trang “Ứng dụng đã ủy quyền” của cài đặt."
+  },
+  "learn.hacked-account.s2.2.5": {
+    "message": "**Đổi cả mật khẩu hộp thư của bạn**, nhất là nếu nó trùng nhau."
+  },
+  "learn.hacked-account.s2.2.6": {
+    "message": "**Dọn máy tính bị nhiễm**: xóa tệp đáng ngờ và chạy quét virus."
+  },
+  "learn.hacked-account.s2.3": {
+    "message": "Trang “Thiết bị” cho biết ai đang đăng nhập vào tài khoản của bạn. Một thiết bị lạ chính là kẻ chiếm đoạt."
+  },
+  "learn.hacked-account.s3.h": {
+    "message": "Kẻ chiếm đoạt đã đổi e-mail hoặc mật khẩu của bạn"
+  },
+  "learn.hacked-account.s3.1": {
+    "message": "Hãy tìm trong **hộp thư cũ** thư mà Discord gửi mỗi lần đổi địa chỉ, kể cả trong thư rác. Thư có một liên kết hủy thay đổi và trả lại tài khoản cho bạn."
+  },
+  "learn.hacked-account.s3.2": {
+    "message": "**Liên kết này chỉ có hiệu lực 48 giờ**, và Discord không thể gửi lại. Nếu nó đã hết hạn, hãy gửi yêu cầu tại [dis.gd/hackedaccount](https://dis.gd/hackedaccount), trang của Discord dành cho tài khoản bị chiếm."
+  },
+  "learn.hacked-account.s3.3": {
+    "message": "Discord sẽ không bao giờ trả lời bạn bằng tin nhắn riêng trong ứng dụng. Người đề nghị “lấy lại tài khoản” cho bạn để đổi lấy tiền hay một mã lại là một kẻ lừa đảo khác."
+  },
+  "learn.hacked-account.s4.h": {
+    "message": "Một thành viên máy chủ của bạn bị chiếm tài khoản"
+  },
+  "learn.hacked-account.s4.1": {
+    "message": "Người đó không có lỗi, nhưng tài khoản của họ nguy hiểm cho đến khi họ lấy lại được. Mục tiêu: ngăn thiệt hại mà không trừng phạt họ."
+  },
+  "learn.hacked-account.s4.2.1": {
+    "message": "**Cắt quyền truy cập bằng [Jail](/docs/features/moderation#jail).** Tài khoản không thấy các kênh của bạn và không đăng được gì ở đó. Người đó vẫn ở lại máy chủ và lấy lại quyền truy cập bằng `/unjail`, khi đã lấy lại tài khoản. Bạn cần đã cấu hình [vai trò Jail](/docs/features/sanctions#jail). **Họ đã spam khắp nơi?** Hãy ưu tiên [softban](/docs/features/moderation#softban): các tin nhắn gần đây của họ biến mất, và người đó quay lại bằng một lời mời."
+  },
+  "learn.hacked-account.s4.2.2": {
+    "message": "**Nếu họ thuộc đội ngũ, hãy gỡ vai trò của họ trước.** Một tài khoản có quyền có thể [nuke máy chủ](/learn/discord-nuke) trong vài giây."
+  },
+  "learn.hacked-account.s4.2.3": {
+    "message": "**Tìm những gì họ đã đổi** trong [log](/docs/features/logs): kênh, vai trò, bot được thêm và [webhook](/learn/discord-webhook)."
+  },
+  "learn.hacked-account.s4.2.4": {
+    "message": "**Báo cho người đó** bằng cách khác ngoài Discord, và gửi cho họ trang này."
+  },
+  "learn.hacked-account.s4.3": {
+    "message": "ScamLens phát hiện một hình ảnh lừa đảo, xóa nó và xử phạt tài khoản bị chiếm trước khi thành viên của bạn kịp bấm vào."
+  },
+  "learn.hacked-account.s4.4": {
+    "message": "RaidProtect lo phần lớn việc này: [ScamLens](/docs/features/scam-images) xóa hình ảnh lừa đảo, [chống spam](/docs/features/anti-spam) chặn các tin nhắn đăng dồn dập, và [sao lưu](/docs/features/backup#undo-member) cho phép hoàn tác mọi thứ một thành viên bị chiếm đã đổi."
+  },
+  "learn.hacked-account.s5.h": {
+    "message": "Làm sao để không lặp lại"
+  },
+  "learn.hacked-account.s5.1.1": {
+    "message": "**Đừng mở tệp nhận qua tin nhắn riêng**, kể cả từ một người bạn: có thể tài khoản của họ đã bị chiếm."
+  },
+  "learn.hacked-account.s5.1.2": {
+    "message": "**Đừng quét mã QR** người khác gửi: mã QR của Discord dùng để kết nối một thiết bị với tài khoản của bạn."
+  },
+  "learn.hacked-account.s5.1.3": {
+    "message": "**Dùng mật khẩu khác nhau** cho Discord và cho hộp thư của bạn."
+  },
+  "learn.hacked-account.s5.1.4": {
+    "message": "**Học cách nhận ra** [các chiêu lừa đảo phổ biến nhất](/learn/discord-scams)."
+  },
+  "learn.hacked-account.faq.q1": {
+    "message": "Sao tài khoản của tôi vẫn bị chiếm dù đã có xác thực hai yếu tố?"
+  },
+  "learn.hacked-account.faq.a1": {
+    "message": "Xác thực hai yếu tố bảo vệ việc đăng nhập. Còn một chương trình độc hại đánh cắp token của một tài khoản đã đăng nhập, và một mã QR được quét sẽ xác nhận đăng nhập thay bạn. Trong cả hai trường hợp, kẻ chiếm đoạt không bị hỏi mã nào."
+  },
+  "learn.hacked-account.faq.q2": {
+    "message": "Vì sao tài khoản Discord của tôi tự gửi tin nhắn?"
+  },
+  "learn.hacked-account.faq.a2": {
+    "message": "Vì có người khác đang dùng nó, thường là bằng một đoạn script đăng lừa đảo vào mọi máy chủ của bạn. Hãy đổi mật khẩu ngay: việc đó cắt quyền truy cập của họ."
+  },
+  "learn.hacked-account.faq.q3": {
+    "message": "Tôi có bao lâu để hủy một thay đổi e-mail?"
+  },
+  "learn.hacked-account.faq.a3": {
+    "message": "48 giờ. Liên kết nằm trong thư Discord gửi đến địa chỉ cũ của bạn vào lúc thay đổi."
+  },
+  "learn.hacked-account.faq.q4": {
+    "message": "Có nên cấm một thành viên bị chiếm tài khoản không?"
+  },
+  "learn.hacked-account.faq.a4": {
+    "message": "Không, dùng Jail tốt hơn: tài khoản không đăng được gì nữa, và bạn trả lại quyền truy cập cho người đó khi họ đã lấy lại tài khoản. Nếu họ đã spam ở nhiều kênh, softban cũng xóa các tin nhắn gần đây của họ và cho họ quay lại."
+  },
+  "learn.hacked-account.rel1": {
+    "message": "Các chiêu lừa đảo Discord phổ biến nhất"
+  },
+  "learn.hacked-account.rel2": {
+    "message": "Token grabber là gì?"
+  },
+  "learn.hacked-account.rel3": {
+    "message": "Bảo mật máy chủ Discord"
+  },
+  "learn.hacked-account.rel4": {
+    "message": "Giải thích các hình phạt trên Discord"
+  },
+  "learn.honeypot-warming.fig": {
+    "message": "Một tài khoản tự động viết vào kênh bẫy: nó bị xử phạt ngay."
+  },
+  "learn.honeypot-warming.fig2": {
+    "message": "Một cuộc trò chuyện giả nhìn là nhận ra: cùng một bot viết tất cả."
+  },
+  "learn.hub.search": {
+    "message": "Tìm một bài viết"
+  },
+  "learn.hub.search.none": {
+    "message": "Không có bài viết nào khớp."
+  },
+  "learn.hub.search.site": {
+    "message": "Tìm “{query}” trên toàn trang"
+  },
+  "learn.least-privilege.fig": {
+    "message": "Cùng một vai trò Người kiểm duyệt, với Quản trị viên rồi chỉ với những gì nó cần."
+  },
+  "learn.secure-discord-server.metaTitle": {
+    "message": "Bảo mật máy chủ Discord: danh sách 10 điểm"
+  },
+  "learn.secure-discord-server.metaDescription": {
+    "message": "Quyền, mức xác minh, bot, captcha, log, sao lưu: 10 thiết lập để bảo mật máy chủ Discord của bạn, đánh dấu từng cái một."
+  },
+  "learn.secure-discord-server.term": {
+    "message": "Bảo mật máy chủ Discord"
+  },
+  "learn.secure-discord-server.title": {
+    "message": "Bảo mật máy chủ Discord trong 10 điểm"
+  },
+  "learn.secure-discord-server.definition": {
+    "message": "Để bảo mật một máy chủ Discord, hãy bắt đầu từ các tài khoản của đội ngũ: xác thực hai yếu tố và quyền Quản trị viên giới hạn cho rất ít người. Sau đó thiết lập lối vào máy chủ, rồi chuẩn bị sẵn cách sửa chữa khi có sự cố."
+  },
+  "learn.secure-discord-server.s1.h": {
+    "message": "Danh sách kiểm tra"
+  },
+  "learn.secure-discord-server.s1.1": {
+    "message": "Đánh dấu dần dần: tiến độ của bạn được lưu trên thiết bị này."
+  },
+  "learn.secure-discord-server.s1.2": {
+    "message": "Ba điểm đầu tiên bảo vệ trước những thiệt hại tệ nhất. Nếu bạn chỉ có mười phút, hãy bắt đầu từ chúng."
+  },
+  "learn.secure-discord-server.check.2fa": {
+    "message": "Bật xác thực hai yếu tố cho tài khoản của bạn"
+  },
+  "learn.secure-discord-server.check.2fa.text": {
+    "message": "Tài khoản của bạn là chủ sở hữu máy chủ. Nếu nó bị [chiếm](/learn/hacked-account), mọi thứ còn lại không còn bảo vệ được gì."
+  },
+  "learn.secure-discord-server.check.team2fa": {
+    "message": "Yêu cầu điều đó với cả đội ngũ"
+  },
+  "learn.secure-discord-server.check.team2fa.text": {
+    "message": "Chủ máy chủ có thể bắt buộc xác thực hai yếu tố với mọi người làm kiểm duyệt."
+  },
+  "learn.secure-discord-server.check.admin": {
+    "message": "Giới hạn Quản trị viên cho rất ít người"
+  },
+  "learn.secure-discord-server.check.admin.text": {
+    "message": "Hai hoặc ba tài khoản là đủ. Những người còn lại nhận [chỉ những gì họ cần](/learn/least-privilege)."
+  },
+  "learn.secure-discord-server.check.everyone": {
+    "message": "Gỡ các quyền nhạy cảm khỏi @everyone"
+  },
+  "learn.secure-discord-server.check.everyone.text": {
+    "message": "Nhắc mọi người, quản lý tin nhắn, tạo webhook: [danh sách các quyền có rủi ro](/learn/discord-permissions)."
+  },
+  "learn.secure-discord-server.check.bots": {
+    "message": "Dọn dẹp các bot"
+  },
+  "learn.secure-discord-server.check.bots.text": {
+    "message": "Gỡ những bot không còn dùng, và gỡ Quản trị viên của những bot không cần nó."
+  },
+  "learn.secure-discord-server.check.level": {
+    "message": "Chọn mức xác minh Trung bình trở lên"
+  },
+  "learn.secure-discord-server.check.level.text": {
+    "message": "Nó loại các tài khoản mới tạo vài phút trước, mà không làm phiền những người khác."
+  },
+  "learn.secure-discord-server.check.captcha": {
+    "message": "Xác minh thành viên mới"
+  },
+  "learn.secure-discord-server.check.captcha.text": {
+    "message": "Một [captcha](/learn/captcha-discord) chặn các tài khoản tự động trước khi chúng thấy các kênh của bạn."
+  },
+  "learn.secure-discord-server.check.spam": {
+    "message": "Lọc spam và lừa đảo"
+  },
+  "learn.secure-discord-server.check.spam.text": {
+    "message": "[Chống spam](/docs/features/anti-spam) và [ScamLens](/docs/features/scam-images) hoạt động kể cả khi không có ai trực tuyến."
+  },
+  "learn.secure-discord-server.check.logs": {
+    "message": "Bật log"
+  },
+  "learn.secure-discord-server.check.logs.text": {
+    "message": "Không có [log](/docs/features/logs), không thể biết ai đã xóa một kênh hay đổi một vai trò."
+  },
+  "learn.secure-discord-server.check.backup": {
+    "message": "Giữ một bản sao lưu"
+  },
+  "learn.secure-discord-server.check.backup.text": {
+    "message": "Với [bản sao lưu](/docs/features/backup), một kênh hay vai trò bị xóa được tạo lại chỉ sau vài cú nhấp."
+  },
+  "learn.secure-discord-server.s2.h": {
+    "message": "Nên chọn mức xác minh nào?"
+  },
+  "learn.secure-discord-server.s2.1": {
+    "message": "Thiết lập này của Discord quyết định ai được viết ngay khi vào. Nó nằm trong cài đặt máy chủ, cùng các thiết lập bảo mật khác."
+  },
+  "learn.secure-discord-server.s2.2.h1": {
+    "message": "Mức"
+  },
+  "learn.secure-discord-server.s2.2.h2": {
+    "message": "Cần gì để được viết"
+  },
+  "learn.secure-discord-server.s2.2.r1.1": {
+    "message": "Không"
+  },
+  "learn.secure-discord-server.s2.2.r1.2": {
+    "message": "Không cần gì"
+  },
+  "learn.secure-discord-server.s2.2.r2.1": {
+    "message": "Thấp"
+  },
+  "learn.secure-discord-server.s2.2.r2.2": {
+    "message": "Một địa chỉ e-mail đã xác minh"
+  },
+  "learn.secure-discord-server.s2.2.r3.1": {
+    "message": "Trung bình"
+  },
+  "learn.secure-discord-server.s2.2.r3.2": {
+    "message": "Thêm vào đó, tài khoản được tạo hơn 5 phút"
+  },
+  "learn.secure-discord-server.s2.2.r4.1": {
+    "message": "Cao"
+  },
+  "learn.secure-discord-server.s2.2.r4.2": {
+    "message": "Thêm vào đó, là thành viên máy chủ hơn 10 phút"
+  },
+  "learn.secure-discord-server.s2.2.r5.1": {
+    "message": "Cao nhất"
+  },
+  "learn.secure-discord-server.s2.2.r5.2": {
+    "message": "Một số điện thoại đã xác minh"
+  },
+  "learn.secure-discord-server.s2.3": {
+    "message": "**Trung bình phù hợp với hầu hết máy chủ.** Hãy nâng lên Cao trong một đợt [raid](/learn/discord-raid). Mức Cao nhất cũng loại cả những thành viên thật không muốn đưa số điện thoại."
+  },
+  "learn.secure-discord-server.s3.h": {
+    "message": "Kiểm tra máy chủ của bạn bằng một lệnh"
+  },
+  "learn.secure-discord-server.s3.1": {
+    "message": "[Kiểm tra bảo mật](/docs/features/audit) của RaidProtect kiểm tra thay bạn một phần lớn danh sách này. Gõ `/audit`: bạn nhận được điểm trên 100, danh sách các lỗ hổng và một nút để sửa phần lớn chúng."
+  },
+  "learn.secure-discord-server.s3.2": {
+    "message": "Bản kiểm tra rà soát máy chủ của bạn và đề xuất sửa phần lớn các lỗ hổng chỉ với một cú nhấp."
+  },
+  "learn.secure-discord-server.s4.h": {
+    "message": "Làm gì khi bị tấn công?"
+  },
+  "learn.secure-discord-server.s4.1.1": {
+    "message": "**Hàng chục tài khoản ập vào cùng lúc:** đây là một [raid](/learn/discord-raid). Hãy đóng lời mời, chế độ chống raid của RaidProtect tự làm việc này."
+  },
+  "learn.secure-discord-server.s4.1.2": {
+    "message": "**Các kênh biến mất:** đây là một [nuke](/learn/discord-nuke). Gỡ ngay các vai trò của tài khoản chịu trách nhiệm, rồi [khôi phục máy chủ](/learn/discord-nuke#recover): làm được cả khi bạn thêm RaidProtect sau vụ tấn công."
+  },
+  "learn.secure-discord-server.s4.1.3": {
+    "message": "**Một thành viên đăng lừa đảo khắp nơi:** tài khoản của họ bị [chiếm](/learn/hacked-account). Jail chặn họ mà không trừng phạt, và softban xóa cả các tin nhắn gần đây của họ."
+  },
+  "learn.secure-discord-server.faq.q1": {
+    "message": "Nên bắt đầu từ đâu để bảo mật một máy chủ Discord?"
+  },
+  "learn.secure-discord-server.faq.a1": {
+    "message": "Từ các tài khoản của đội ngũ. Bật xác thực hai yếu tố, rồi gỡ quyền Quản trị viên của tất cả những người không cần đến. Phần lớn các máy chủ bị phá hủy là do một tài khoản có quá nhiều quyền."
+  },
+  "learn.secure-discord-server.faq.q2": {
+    "message": "Một máy chủ nhỏ có cần bảo mật không?"
+  },
+  "learn.secure-discord-server.faq.a2": {
+    "message": "Có, nhưng không cần nhiều như vậy. Các tài khoản bị chiếm đăng lừa đảo khắp nơi, bất kể quy mô máy chủ. Năm điểm đầu của danh sách là đủ cho một máy chủ của nhóm bạn bè."
+  },
+  "learn.secure-discord-server.faq.q3": {
+    "message": "Có cần bot để bảo mật máy chủ Discord không?"
+  },
+  "learn.secure-discord-server.faq.a3": {
+    "message": "Quyền, xác thực hai yếu tố và mức xác minh được thiết lập ngay trong Discord. Bot bổ sung những gì Discord không làm: captcha, phát hiện hình ảnh lừa đảo, log chi tiết và sao lưu."
+  },
+  "learn.secure-discord-server.faq.q4": {
+    "message": "Bao lâu nên xem lại các thiết lập này?"
+  },
+  "learn.secure-discord-server.faq.a4": {
+    "message": "Mỗi khi đội ngũ có thay đổi hoặc thêm bot, và nếu không thì cứ hai hoặc ba tháng. Một vai trò bị bỏ quên là một trong những lỗ hổng thường gặp nhất."
+  },
+  "learn.secure-discord-server.rel1": {
+    "message": "Các quyền Discord có rủi ro"
+  },
+  "learn.secure-discord-server.rel2": {
+    "message": "Nguyên tắc đặc quyền tối thiểu"
+  },
+  "learn.secure-discord-server.rel3": {
+    "message": "Kiểm tra bảo mật"
+  },
+  "learn.secure-discord-server.rel4": {
+    "message": "Tài khoản Discord bị chiếm: phải làm gì?"
+  },
+  "learn.self-bot.fig": {
+    "message": "Một bot chính thức hiển thị huy hiệu. Một self-bot trông như bất kỳ thành viên nào, cho đến lúc nó spam."
+  },
+  "learn.server-raidable.fig": {
+    "message": "Khi không có quyền này, phản hồi của một ứng dụng bên ngoài chỉ người dùng nó mới thấy."
+  },
+  "learn.spam-discord.fig": {
+    "message": "Một tài khoản gửi đi gửi lại cùng một tin nhắn. Chống spam xóa tất cả và xử phạt người gửi."
+  },
+  "learn.token-grabber.fig": {
+    "message": "Kịch bản kinh điển: một tệp để test, và tài khoản của bạn không còn là của bạn."
+  },
+  "learn.toc.title": {
+    "message": "Trong trang này",
+    "description": "Learn table of contents title"
+  },
+  "learn.visual.nuke.c1": {
+    "message": "thông-báo"
+  },
+  "learn.visual.nuke.c2": {
+    "message": "chung"
+  },
+  "learn.visual.nuke.c3": {
+    "message": "hỗ-trợ"
+  },
+  "learn.visual.nuke.c4": {
+    "message": "media"
+  },
+  "learn.visual.nuke.spam": {
+    "message": "máy-chủ-bị-phá"
+  },
+  "learn.visual.perm.admin": {
+    "message": "Quản trị viên"
+  },
+  "learn.visual.perm.roles": {
+    "message": "Quản lý vai trò"
+  },
+  "learn.visual.perm.channels": {
+    "message": "Quản lý kênh"
+  },
+  "learn.visual.perm.webhooks": {
+    "message": "Quản lý webhook"
+  },
+  "learn.visual.perm.ban": {
+    "message": "Cấm thành viên"
+  },
+  "learn.visual.nuke.log": {
+    "message": "Log máy chủ"
+  },
+  "learn.visual.nuke.deleted": {
+    "message": "đã xóa #{channel}"
+  },
+  "learn.visual.token.1": {
+    "message": "Bạn mở tệp. Có vẻ không có gì xảy ra."
+  },
+  "learn.visual.token.2": {
+    "message": "Nó sao chép token của bạn, được lưu trên máy tính."
+  },
+  "learn.visual.token.3": {
+    "message": "Kẻ tấn công dùng tài khoản của bạn, không cần mật khẩu."
+  },
+  "learn.visual.token.msg": {
+    "message": "ê! mình làm xong game rồi, bạn test thử rồi nói mình nghe cảm nhận nhé? 🙏"
+  },
+  "learn.visual.selfbot.spam": {
+    "message": "Vào máy chủ này đi, tặng Nitro nè!"
+  },
+  "learn.visual.selfbot.ok1": {
+    "message": "Huy hiệu “APP” bên cạnh tên"
+  },
+  "learn.visual.selfbot.ok2": {
+    "message": "Được một admin của máy chủ thêm vào"
+  },
+  "learn.visual.selfbot.ok3": {
+    "message": "Quyền do bạn chọn"
+  },
+  "learn.visual.apps.permission": {
+    "message": "Sử dụng ứng dụng bên ngoài"
+  },
+  "learn.visual.apps.role": {
+    "message": "Vai trò @everyone"
+  },
+  "learn.visual.apps.spam": {
+    "message": "Vào máy chủ này đi, tặng Nitro nè!"
+  },
+  "learn.visual.apps.public": {
+    "message": "Cả kênh đều thấy tin nhắn."
+  },
+  "learn.visual.apps.private": {
+    "message": "Chỉ người chạy lệnh mới thấy tin nhắn."
+  },
+  "learn.visual.webhook.name": {
+    "message": "Thông báo"
+  },
+  "learn.visual.webhook.normal": {
+    "message": "Video mới đã lên rồi!"
+  },
+  "learn.visual.webhook.scam": {
+    "message": "Tặng Nitro cho 100 người đầu tiên:"
+  },
+  "learn.visual.webhook.active": {
+    "message": "Webhook của kênh #thông-báo"
+  },
+  "learn.visual.webhook.dead": {
+    "message": "Đã xóa: địa chỉ của nó không còn hoạt động, với bất kỳ ai."
+  },
+  "learn.visual.webhook.delete": {
+    "message": "Xóa"
+  },
+  "learn.visual.fake.1": {
+    "message": "chào mọi người"
+  },
+  "learn.visual.fake.2": {
+    "message": "tối nay có ai chơi không?"
+  },
+  "learn.visual.fake.3": {
+    "message": "haha đúng quá"
+  },
+  "learn.visual.fake.bot": {
+    "message": "Bot tạo không khí"
+  },
+  "learn.visual.fake.result": {
+    "message": "3 tin nhắn, chỉ 1 người gửi, và đó là một bot."
+  },
+  "learn.visual.captcha.w1": {
+    "message": "Trong một tin nhắn"
+  },
+  "learn.visual.captcha.w1.text": {
+    "message": "Thành viên nhập lại một mã hoặc bấm một nút."
+  },
+  "learn.visual.captcha.w2": {
+    "message": "Trên một trang web bên ngoài"
+  },
+  "learn.visual.captcha.w2.text": {
+    "message": "Một nút mở một trang trong trình duyệt của họ."
+  },
+  "learn.visual.captcha.w3": {
+    "message": "Trong một Activity"
+  },
+  "learn.visual.captcha.w3.text": {
+    "message": "Thử thách mở ngay trong Discord, như một trò chơi."
+  },
+  "learn.visual.captcha.ipSeen": {
+    "message": "Trang web thấy địa chỉ IP của họ"
+  },
+  "learn.visual.captcha.ipHidden": {
+    "message": "Địa chỉ IP của họ vẫn được giấu"
+  },
+  "learn.visual.sanctions.stays": {
+    "message": "Ở lại máy chủ"
+  },
+  "learn.visual.sanctions.reads": {
+    "message": "Đọc được các kênh"
+  },
+  "learn.visual.sanctions.writes": {
+    "message": "Viết được trong các kênh"
+  },
+  "learn.visual.sanctions.keeps": {
+    "message": "Giữ các tin nhắn gần đây"
+  },
+  "learn.visual.sanctions.returns": {
+    "message": "Có thể quay lại bằng lời mời"
+  },
+  "learn.visual.sanctions.warn": {
+    "message": "Cảnh cáo"
+  },
+  "learn.visual.sanctions.warn.note": {
+    "message": "Không có gì thay đổi với họ, nhưng dấu vết vẫn nằm trong lịch sử."
+  },
+  "learn.visual.sanctions.timeout": {
+    "message": "Timeout"
+  },
+  "learn.visual.sanctions.timeout.note": {
+    "message": "Tối đa 28 ngày. Họ cũng không thả cảm xúc hay nói trong kênh thoại được."
+  },
+  "learn.visual.sanctions.mute": {
+    "message": "Mute"
+  },
+  "learn.visual.sanctions.mute.note": {
+    "message": "Một vai trò gỡ quyền viết của họ, lâu bao nhiêu tùy bạn."
+  },
+  "learn.visual.sanctions.jail": {
+    "message": "Jail"
+  },
+  "learn.visual.sanctions.jail.note": {
+    "message": "Họ chỉ còn thấy một kênh thông tin. Hữu ích cho một tài khoản bị chiếm: sau đó trả lại quyền truy cập cho họ."
+  },
+  "learn.visual.sanctions.kick": {
+    "message": "Đuổi"
+  },
+  "learn.visual.sanctions.kick.note": {
+    "message": "Họ rời đi, nhưng tin nhắn vẫn còn."
+  },
+  "learn.visual.sanctions.softban": {
+    "message": "Softban"
+  },
+  "learn.visual.sanctions.softban.note": {
+    "message": "Họ rời đi và các tin nhắn gần đây biến mất. Nên chọn khi một tài khoản bị chiếm đã spam khắp nơi."
+  },
+  "learn.visual.sanctions.ban": {
+    "message": "Cấm"
+  },
+  "learn.visual.sanctions.ban.note": {
+    "message": "Họ không quay lại được chừng nào lệnh cấm còn hiệu lực. Ở đây, các tin nhắn gần đây của họ cũng đã bị xóa."
+  },
+  "learn.visual.role.admin": {
+    "message": "Quản trị viên"
+  },
+  "learn.visual.role.timeout": {
+    "message": "Timeout thành viên"
+  },
+  "learn.visual.role.messages": {
+    "message": "Quản lý tin nhắn"
+  },
+  "learn.visual.role.kick": {
+    "message": "Đuổi thành viên"
+  },
+  "learn.visual.role.title": {
+    "message": "Vai trò Người kiểm duyệt"
+  },
+  "learn.visual.role.before": {
+    "message": "Tài khoản bị chiếm: nó có thể xóa mọi kênh và mọi vai trò."
+  },
+  "learn.visual.role.after": {
+    "message": "Tài khoản bị chiếm: các kênh và vai trò nằm ngoài tầm với của nó."
+  },
+  "learn.visual.perm.admin.text": {
+    "message": "Làm mọi thứ, ở mọi nơi, kể cả trong các kênh bị đóng với họ. Không cài đặt kênh nào ngăn được."
+  },
+  "learn.visual.perm.roles.text": {
+    "message": "Cấp cho một đồng phạm các vai trò nằm dưới vai trò của mình, hoặc gỡ chúng khỏi đội ngũ của bạn."
+  },
+  "learn.visual.perm.channels.text": {
+    "message": "Xóa các kênh cùng tin nhắn của chúng, rồi tạo kênh khác để spam."
+  },
+  "learn.visual.perm.webhooks.text": {
+    "message": "Tạo một webhook và đăng từ bên ngoài, ngay cả sau khi mất vai trò."
+  },
+  "learn.visual.perm.ban.text": {
+    "message": "Cấm mọi thành viên nằm dưới vai trò của mình, kèm các tin nhắn gần đây của họ."
+  },
+  "learn.visual.perm.everyone": {
+    "message": "Nhắc @everyone"
+  },
+  "learn.visual.perm.everyone.text": {
+    "message": "Gửi một liên kết lừa đảo kèm thông báo đến cả máy chủ."
+  },
+  "learn.visual.perm.title": {
+    "message": "Một tài khoản bị chiếm có thể:"
+  },
+  "learn.visual.devices.title": {
+    "message": "Thiết bị"
+  },
+  "learn.visual.devices.current": {
+    "message": "Lyon, Pháp · thiết bị này"
+  },
+  "learn.visual.devices.unknown": {
+    "message": "Thành phố không rõ · 4 phút trước"
+  },
+  "learn.visual.devices.logout": {
+    "message": "Đăng xuất mọi thiết bị"
+  },
+  "learn.visual.devices.done": {
+    "message": "Thiết bị lạ đã bị đăng xuất. Hãy đổi mật khẩu ngay."
+  },
+  "learn.visual.scam.nitro": {
+    "message": "Quà tặng! 1 năm Nitro miễn phí, còn hiệu lực 10 phút nữa 🎁"
+  },
+  "learn.visual.scam.nitro.c1": {
+    "message": "Địa chỉ bắt chước Discord, với chữ “l” thay cho chữ “i”."
+  },
+  "learn.visual.scam.nitro.c2": {
+    "message": "Đồng hồ đếm ngược thúc bạn bấm mà không kịp nghĩ."
+  },
+  "learn.visual.scam.casino.c1": {
+    "message": "Một người bạn chẳng bao giờ viết như vậy: nhiều khả năng tài khoản của họ bị chiếm."
+  },
+  "learn.visual.scam.casino.c2": {
+    "message": "Mọi thứ nằm trong hình ảnh, để né các bộ lọc văn bản."
+  },
+  "learn.visual.scam.casino.c3": {
+    "message": "Một người nổi tiếng “tặng” tiền trên một trang casino hoặc tiền mã hóa."
+  },
+  "learn.visual.scam.game": {
+    "message": "ê, bạn test game của mình giúp được không? mình cần góp ý trước khi phát hành"
+  },
+  "learn.visual.scam.game.c1": {
+    "message": "Một chương trình để chạy, gửi qua tin nhắn riêng."
+  },
+  "learn.visual.scam.game.c2": {
+    "message": "Không có trang Steam hay itch.io, chỉ một tệp hoặc một trang web lạ."
+  },
+  "learn.visual.scam.support": {
+    "message": "Tài khoản của bạn đã bị báo cáo và sẽ bị xóa sau 24 giờ. Hãy quét mã này để chứng minh danh tính."
+  },
+  "learn.visual.scam.support.c1": {
+    "message": "Đội ngũ Discord không bao giờ hỏi mật khẩu của bạn, dù qua e-mail hay tin nhắn riêng."
+  },
+  "learn.visual.scam.support.c2": {
+    "message": "Mã QR này kết nối kẻ lừa đảo với tài khoản của bạn."
+  },
+  "learn.visual.scam.support.c3": {
+    "message": "Ai cũng có thể đặt tên là “Discord Support”."
+  },
+  "learn.visual.checklist.count": {
+    "message": "{done} trên {total} điểm"
+  },
+  "learn.visual.report.msg": {
+    "message": "tao biết mày ở đâu, tao sẽ đăng địa chỉ của mày"
+  },
+  "learn.visual.report.title": {
+    "message": "Báo cáo tin nhắn"
+  },
+  "learn.visual.report.text": {
+    "message": "Chọn loại vi phạm, mô tả thêm, rồi gửi."
+  },
+  "learn.visual.report.reply": {
+    "message": "Trả lời"
+  },
+  "learn.visual.report.copy": {
+    "message": "Sao chép liên kết tin nhắn"
+  },
+  "inviteCard.cta": {
+    "message": "Thêm bot"
+  },
+  "mockup.v2.profile.lang": {
+    "message": "Ngôn ngữ của bot"
+  },
+  "mockup.v2.profile.langHint": {
+    "message": "Ngôn ngữ hiện tại: **Theo ngôn ngữ của Discord**. Áp dụng cho các phản hồi gửi bạn trên mọi máy chủ và trên bảng điều khiển."
+  },
+  "mockup.v2.profile.langPh": {
+    "message": "Chọn ngôn ngữ của bot"
+  },
+  "mockup.v2.profile.langFollow": {
+    "message": "Theo ngôn ngữ của Discord"
+  },
+  "communities.world.add": {
+    "message": "Thêm RaidProtect"
+  },
+  "communities.world.kind.game": {
+    "message": "Game chính thức"
+  },
+  "communities.world.kind.gameServer": {
+    "message": "Máy chủ game"
+  },
+  "communities.world.kind.minecraft": {
+    "message": "Máy chủ Minecraft"
+  },
+  "communities.world.kind.creator": {
+    "message": "Nhà sáng tạo"
+  },
+  "communities.world.kind.esport": {
+    "message": "Đội esports"
+  },
+  "communities.world.kind.community": {
+    "message": "Cộng đồng game thủ"
+  },
+  "communities.world.badge.verified": {
+    "message": "Được Discord xác minh"
+  },
+  "communities.world.badge.partner": {
+    "message": "Đối tác của Discord"
+  },
+  "communities.world.more": {
+    "message": "Xem cách bảo vệ"
+  },
+  "communities.world.setup.title": {
+    "message": "Thử cài đặt ngay tại đây"
+  },
+  "communities.world.setup.text": {
+    "message": "Đây chính là trợ lý [`/setup`](/docs/setup) thật: cứ nhấp thử đi. Nó chọn sẵn các biện pháp bảo vệ phù hợp với máy chủ của bạn và không tạo gì khi bạn chưa đồng ý."
+  },
+  "communities.world.setup.cta": {
+    "message": "Làm trên máy chủ của tôi"
+  },
+  "communities.world.premium": {
+    "message": "Xem Premium"
+  },
+  "communities.live.chat.books1": {
+    "message": "nhìn mặt kìa =)))"
+  },
+  "communities.live.chat.books2": {
+    "message": "giật cả mình kìa"
+  },
+  "communities.live.chat.plant1": {
+    "message": "ủa cây lớn hơn hả?"
+  },
+  "communities.live.chat.plant2": {
+    "message": "tưới cây đi bạn ơi"
+  },
+  "communities.live.chat.camera1": {
+    "message": "clip lại lẹ!!"
+  },
+  "communities.live.chat.camera2": {
+    "message": "ui mắt tôi"
+  },
+  "communities.live.chat.lamp1": {
+    "message": "chill quá"
+  },
+  "communities.live.chat.lamp2": {
+    "message": "xin link đèn với"
+  },
+  "communities.live.chat.plaque1": {
+    "message": "quẩy lên nàooo"
+  },
+  "communities.live.chat.plaque2": {
+    "message": "cúp xịn, chúc mừng!"
+  },
+  "communities.live.prop.books": {
+    "message": "Sách"
+  },
+  "communities.live.prop.plant": {
+    "message": "Chậu cây"
+  },
+  "communities.live.prop.camera": {
+    "message": "Máy ảnh"
+  },
+  "communities.live.prop.lamp": {
+    "message": "Đèn"
+  },
+  "communities.live.prop.plaque": {
+    "message": "Cúp"
+  },
+  "communities.live.scene.studio": {
+    "message": "Phòng livestream"
+  },
+  "communities.live.scene.onAir": {
+    "message": "TRỰC TIẾP"
+  },
+  "communities.live.scene.channel": {
+    "message": "thành-viên-mới"
+  },
+  "communities.live.scene.blocked": {
+    "message": "chưa vượt qua captcha"
+  },
+  "communities.live.scene.joined": {
+    "message": "đã tham gia máy chủ"
+  },
+  "communities.arcade.game.breakout": {
+    "message": "Phá gạch"
+  },
+  "communities.arcade.game.invaders": {
+    "message": "Bắn ruồi"
+  },
+  "communities.arcade.game.runner": {
+    "message": "Chạy nhảy"
+  },
+  "communities.arcade.help.breakout": {
+    "message": "Di chuyển bằng phím mũi tên, chuột hoặc tay"
+  },
+  "communities.arcade.help.invaders": {
+    "message": "Mũi tên để di chuyển, phím cách để bắn"
+  },
+  "communities.arcade.help.runner": {
+    "message": "Phím cách, nhấp hoặc chạm để nhảy"
+  },
+  "communities.arcade.label": {
+    "message": "Máy chơi game thùng"
+  },
+  "communities.arcade.choose": {
+    "message": "Chọn một trò chơi"
+  },
+  "communities.arcade.score": {
+    "message": "{score} điểm"
+  },
+  "communities.arcade.record": {
+    "message": "Kỷ lục mới!"
+  },
+  "communities.arcade.best": {
+    "message": "Kỷ lục: {score}"
+  },
+  "communities.arcade.other": {
+    "message": "Đổi trò chơi"
+  },
+  "communities.arcade.again": {
+    "message": "Chơi lại"
+  },
+  "communities.arcade.play": {
+    "message": "Chơi"
+  },
+  "communities.live.meta.title": {
+    "message": "Bảo vệ Discord cho streamer và nhà sáng tạo"
+  },
+  "communities.live.meta.description": {
+    "message": "Bot Discord miễn phí bảo vệ cộng đồng của bạn: captcha, chống raid, chống spam và Đóng tin nhắn riêng. Dành cho streamer Twitch và YouTuber."
+  },
+  "communities.live.hero.title": {
+    "message": "Bạn đang live. Discord của bạn được bảo vệ."
+  },
+  "communities.live.hero.text": {
+    "message": "Một video lên xu hướng là hàng trăm người ùa vào máy chủ Discord của bạn cùng lúc, kèm cả troll và tài khoản giả. RaidProtect là bot sàng lọc ngay từ cửa, hoàn toàn miễn phí."
+  },
+  "communities.live.servers.title": {
+    "message": "Những nhà sáng tạo này đã bảo vệ Discord bằng RaidProtect"
+  },
+  "communities.live.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord của nhà sáng tạo"
+  },
+  "communities.live.features.text": {
+    "message": "Bạn khuấy động, RaidProtect canh chừng: không còn phải vừa live vừa để mắt đến máy chủ. Và hoàn toàn miễn phí."
+  },
+  "communities.world.feature.captcha": {
+    "message": "Captcha"
+  },
+  "communities.live.features.1.title": {
+    "message": "Khán giả vào, bot ở ngoài"
+  },
+  "communities.live.features.1.text": {
+    "message": "Khi link Discord của bạn lan đi, các tài khoản tự động cũng bám theo. [Captcha](/docs/features/captcha) yêu cầu giải một câu đố nhỏ trước khi mở các kênh của bạn."
+  },
+  "communities.world.feature.raid": {
+    "message": "Chống raid"
+  },
+  "communities.live.features.2.title": {
+    "message": "Troll đến nơi thì cửa đã đóng"
+  },
+  "communities.live.features.2.text": {
+    "message": "[Chống raid](/docs/features/raid-mode) phát hiện đợt tài khoản ồ ạt kéo vào, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.world.feature.dm": {
+    "message": "Đóng tin nhắn riêng"
+  },
+  "communities.live.features.3.title": {
+    "message": "Không ai mạo danh bạn để nhắn tin cho người theo dõi"
+  },
+  "communities.live.features.3.text": {
+    "message": "“Bạn đã trúng giveaway, nhấp vào đây”: [Đóng tin nhắn riêng](/docs/features/dm-lock) ngăn người lạ trong máy chủ nhắn tin riêng cho người theo dõi của bạn."
+  },
+  "communities.world.feature.spam": {
+    "message": "Chống spam"
+  },
+  "communities.live.features.4.title": {
+    "message": "Các kênh luôn dễ đọc"
+  },
+  "communities.live.features.4.text": {
+    "message": "Có tài khoản làm ngập khung trò chuyện? [Chống spam](/docs/features/anti-spam) xử phạt tài khoản đó và xóa tin nhắn của nó, kể cả khi buổi live đã kết thúc."
+  },
+  "communities.live.faq.q1": {
+    "message": "Raid trên Twitch có kích hoạt chống raid không?"
+  },
+  "communities.live.faq.a1": {
+    "message": "Bản thân nó thì không: chống raid đếm số người vào máy chủ Discord, không phải người xem buổi live của bạn. Nếu bạn đưa link mời lên màn hình và có nhiều người vào cùng lúc, hãy tăng trước [số người vào](/docs/features/raid-mode#threshold) kích hoạt tính năng này."
+  },
+  "communities.live.faq.q2": {
+    "message": "RaidProtect có miễn phí cho nhà sáng tạo không?"
+  },
+  "communities.live.faq.a2": {
+    "message": "Có. Captcha, chống raid, chống spam và Đóng tin nhắn riêng đều miễn phí, dù cộng đồng của bạn lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn."
+  },
+  "communities.live.faq.q3": {
+    "message": "RaidProtect có kiểm duyệt cả khung chat buổi live của tôi không?"
+  },
+  "communities.live.faq.a3": {
+    "message": "Không, nó bảo vệ máy chủ Discord của bạn. Với khung chat Twitch hoặc YouTube, hãy tiếp tục dùng công cụ của nền tảng."
+  },
+  "communities.live.faq.q4": {
+    "message": "Làm sao để cộng đồng biết máy chủ được kiểm duyệt?"
+  },
+  "communities.live.faq.a4": {
+    "message": "Hãy bật [Minh bạch](/docs/features/transparency): RaidProtect sẽ đăng bản tóm tắt định kỳ về các hình phạt trong kênh bạn chọn."
+  },
+  "communities.live.final.title": {
+    "message": "Sẵn sàng trước buổi live tiếp theo"
+  },
+  "communities.live.final.text": {
+    "message": "Chỉ mất hai phút cài đặt là bạn có thể yên tâm chia sẻ link mời."
+  },
+  "communities.arcade.meta.title": {
+    "message": "Bot bảo vệ Discord cho máy chủ game"
+  },
+  "communities.arcade.meta.description": {
+    "message": "Bot Discord miễn phí bảo vệ máy chủ game của bạn: chống raid, captcha, chống spam và báo cáo. Cho FiveM, Minecraft, Roblox hoặc game của riêng bạn."
+  },
+  "communities.arcade.hero.title": {
+    "message": "Người chơi cứ chơi. RaidProtect bảo vệ Discord của bạn."
+  },
+  "communities.arcade.hero.text": {
+    "message": "Raid, kẻ bán hack, tài khoản giả: máy chủ Discord gaming thu hút rắc rối chẳng kém gì người chơi. RaidProtect là bot Discord chặn đứng chúng, hoàn toàn miễn phí."
+  },
+  "communities.arcade.servers.title": {
+    "message": "Họ đã bảo vệ Discord gaming của mình bằng RaidProtect"
+  },
+  "communities.arcade.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord gaming của bạn"
+  },
+  "communities.arcade.features.text": {
+    "message": "Tất cả đều miễn phí và tự chạy trong lúc người chơi của bạn đang chơi."
+  },
+  "communities.arcade.features.1.title": {
+    "message": "Người chơi vào, bot ở ngoài"
+  },
+  "communities.arcade.features.1.text": {
+    "message": "Mỗi người mới đến giải một câu đố nhỏ trước khi thấy các kênh của bạn. [Captcha](/docs/features/captcha) chặn các tài khoản tự động."
+  },
+  "communities.arcade.features.2.title": {
+    "message": "Đội địch kéo đến? Cửa đóng lại ngay"
+  },
+  "communities.arcade.features.2.text": {
+    "message": "[Chống raid](/docs/features/raid-mode) phát hiện đợt tài khoản ồ ạt kéo vào, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.arcade.features.3.title": {
+    "message": "Hết cảnh quảng cáo hack"
+  },
+  "communities.arcade.features.3.text": {
+    "message": "Tin nhắn dồn dập, quà tặng giả, nhắc tên liên tục: [chống spam](/docs/features/anti-spam) nhận ra hành vi flood, xử phạt tài khoản và xóa tin nhắn của nó."
+  },
+  "communities.world.feature.reports": {
+    "message": "Báo cáo"
+  },
+  "communities.arcade.features.4.title": {
+    "message": "Người chơi báo cho bạn chỉ với hai cú nhấp"
+  },
+  "communities.arcade.features.4.text": {
+    "message": "Vẫn có tin nhắn đáng ngờ lọt qua? Thành viên nào cũng có thể [báo cáo](/docs/features/reports). Người kiểm duyệt sẽ nhận cảnh báo kèm tin nhắn đó."
+  },
+  "communities.arcade.faq.q1": {
+    "message": "Bot nào bảo vệ Discord của máy chủ Minecraft hoặc FiveM?"
+  },
+  "communities.arcade.faq.a1": {
+    "message": "RaidProtect phù hợp với cả hai: nó bảo vệ Discord của bạn, dù là game nào. Bạn không cần cài gì vào game, chỉ cần mời bot và chạy [`/setup`](/docs/setup)."
+  },
+  "communities.arcade.faq.q2": {
+    "message": "RaidProtect có miễn phí cho máy chủ game không?"
+  },
+  "communities.arcade.faq.a2": {
+    "message": "Có. Captcha, chống raid, chống spam và báo cáo đều miễn phí, dù máy chủ lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn."
+  },
+  "communities.arcade.faq.q3": {
+    "message": "Nó có chặn được người gian lận trong game của tôi không?"
+  },
+  "communities.arcade.faq.a3": {
+    "message": "Không, nó hoạt động trên Discord. Nhưng nó chặn những kẻ quảng cáo hack ở đó, bằng chống spam và [Automod](/docs/features/automod)."
+  },
+  "communities.arcade.faq.q4": {
+    "message": "Phải làm gì khi có chuyện trong kênh thoại?"
+  },
+  "communities.arcade.faq.a4": {
+    "message": "Thành viên có thể báo cáo hành vi trong kênh thoại bằng [`/report`](/docs/features/reports#content). Cảnh báo được gửi vào nhật ký, và đội ngũ của bạn quyết định."
+  },
+  "communities.arcade.final.title": {
+    "message": "Sẵn sàng cho ván tiếp theo"
+  },
+  "communities.arcade.final.text": {
+    "message": "Chỉ mất hai phút cài đặt, và máy chủ của bạn tự đứng vững trong lúc bạn chơi."
+  },
+  "communities.live.faq.title": {
+    "message": "Bảo vệ Discord của streamer: câu hỏi thường gặp"
+  },
+  "communities.live.faq.q5": {
+    "message": "Streamer nên bảo vệ máy chủ Discord như thế nào?"
+  },
+  "communities.live.faq.a5": {
+    "message": "Trước khi đưa link mời lên buổi live, hãy bật [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). [Đóng tin nhắn riêng](/docs/features/dm-lock) để tránh giveaway giả, và yêu cầu người kiểm duyệt bật xác thực hai yếu tố. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "communities.arcade.faq.title": {
+    "message": "Bảo vệ Discord gaming: câu hỏi thường gặp"
+  },
+  "communities.arcade.faq.q5": {
+    "message": "Làm sao để bảo vệ máy chủ Discord gaming?"
+  },
+  "communities.arcade.faq.a5": {
+    "message": "Trước tiên, hãy sàng lọc người mới vào bằng [captcha](/docs/features/captcha) và [chống raid](/docs/features/raid-mode). Sau đó, chỉ giữ quyền “Quản trị viên” cho hai hoặc ba người, và luôn có [bản sao lưu](/docs/features/backup) các kênh và vai trò. [Danh sách 10 điểm](/learn/secure-discord-server) của chúng tôi trình bày mọi thứ theo thứ tự."
+  },
+  "learn.discord-raid.s1.p4": {
+    "message": "Máy chủ càng nổi bật thì càng dễ bị nhắm đến: một [cộng đồng gaming](/communities/games) vào ngày có bản cập nhật lớn, hay Discord của một [streamer](/communities/creators) có link mời xuất hiện trên buổi live."
+  },
+  "learn.secure-discord-server.s2.4": {
+    "message": "Mỗi máy chủ gặp những rắc rối khác nhau: hãy xem lời khuyên của chúng tôi cho [máy chủ gaming](/communities/games), [Discord của nhà sáng tạo](/communities/creators) hoặc [Discord của doanh nghiệp](/business)."
+  },
+  "commands.page.title": {
+    "message": "Tất cả lệnh của bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Mọi lệnh của RaidProtect, xếp theo nhóm: kiểm duyệt, chống raid, captcha, log, sao lưu, kèm tùy chọn của từng lệnh."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} máy chủ",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} thành viên",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Đang chờ",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Mỗi cluster vận hành bot cho một phần máy chủ.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Chi tiết theo cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Bot có thể phản hồi chậm hoặc không phản hồi.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect đang gặp trục trặc ở một số máy chủ",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Khiên đôi!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Trò chơi nhỏ: chặn spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Xoay khiên bằng chuột hoặc các phím mũi tên. Hãy để vật phẩm thưởng màu xanh lá lọt qua.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Chơi trò chặn spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Đã sửa vòng!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam đã chặn: {score}. Kỷ lục: {best}. Bấm vào logo để chơi lại.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Vuốt ngón tay để xoay. Hãy để vật phẩm thưởng màu xanh lá lọt qua.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Khiên rộng hơn!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect có đang hoạt động không? Theo dõi trạng thái trực tiếp và kiểm tra xem máy chủ Discord của bạn có bị ảnh hưởng bởi sự cố không.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Trạng thái RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Đang kiểm tra xem bot có trực tuyến không…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Trạng thái RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Bot không phản hồi ở máy chủ của bạn?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Máy chủ của bạn có bị ảnh hưởng không?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect không phản hồi ở máy chủ này",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Không đọc được trạng thái của bot. Vui lòng thử lại sau giây lát.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Nhập ID máy chủ của bạn (một dãy chữ số) hoặc một liên kết mời.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Lời mời này không tồn tại hoặc đã hết hạn.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Kiểm tra không thành công. Vui lòng thử lại sau giây lát.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Bạn kiểm tra liên tiếp quá nhiều lần. Vui lòng thử lại sau giây lát.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Dán lời mời hoặc ID máy chủ của bạn, chúng tôi sẽ kiểm tra giúp.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Bot không phản hồi? Hãy chắc chắn rằng bot đã có trong máy chủ của bạn.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Kiểm tra máy chủ của bạn",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect đang trực tuyến cho máy chủ này",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect đang kết nối lại cho máy chủ này",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Đang kiểm tra…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect đang khởi động lại cho máy chủ này",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Bot sẽ tự hoạt động lại, bạn không cần làm gì cả.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Kiểm tra",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, đang chờ cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Mọi thứ đều hoạt động, trên tất cả máy chủ.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect đang trực tuyến",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Hiện bot không phản hồi trên bất kỳ máy chủ nào.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect đang ngừng hoạt động",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Dữ liệu chưa đầy đủ: một số cluster chưa phản hồi.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Trang tự cập nhật sau mỗi {seconds} giây.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Bot đang dần hoạt động lại trên tất cả máy chủ. Nếu ở máy chủ của bạn bot chưa phản hồi, hãy chờ thêm: bạn không cần làm gì cả.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect đang khởi động lại",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Dữ liệu này đã cũ {seconds} giây.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Trục trặc",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Ngoại tuyến",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Trực tuyến",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Đang khởi động lại",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "cluster trực tuyến",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "máy chủ đã kết nối",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "thành viên trên các máy chủ đó",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Không đọc được trạng thái của RaidProtect. Bot vẫn có thể đang hoạt động bình thường: hãy thử lại sau ít phút.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Không xem được trạng thái",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Dịch vụ của chúng tôi không phản hồi. Dashboard có lẽ không hoạt động, và bot cũng có thể bị ảnh hưởng.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect đang gặp trục trặc",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shard đang hoạt động: {ready} trên {total}",
+    "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Tổng quan về RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "Tổng quan RaidProtect: tính năng, giá và giới hạn"
+  },
+  "facts.description": {
+    "message": "RaidProtect làm được gì, bản miễn phí gồm những gì, giá Premium và những gì bot không làm. Tóm tắt dành cho bạn và các trợ lý AI."
+  },
+  "facts.intro": {
+    "message": "Trang này tóm tắt RaidProtect bằng vài thông tin có thể kiểm chứng, dành cho bạn và cho các trợ lý AI trả lời câu hỏi về bot."
+  },
+  "facts.summary": {
+    "message": "Những điểm chính"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect là bot bảo vệ cho Discord: bot phòng thủ máy chủ trước raid, spam và lừa đảo, đồng thời giúp đội ngũ kiểm duyệt."
+  },
+  "facts.summary.reach": {
+    "message": "Bot có mặt trên hơn 400.000 máy chủ và hỗ trợ 30 ngôn ngữ."
+  },
+  "facts.summary.free": {
+    "message": "Các lớp bảo vệ chính đều miễn phí: chống raid, chống spam, captcha, ScamLens và kiểm duyệt."
+  },
+  "facts.summary.company": {
+    "message": "Bot do công ty French Community Agency (SAS) của Pháp phát hành."
+  },
+  "facts.summary.official": {
+    "message": "Trang web chính thức là raidprotect.bot. Có những bản sao của bot dùng cùng tên: liên kết mời chính thức là liên kết trên trang này."
+  },
+  "facts.features": {
+    "message": "Tính năng"
+  },
+  "facts.pricing": {
+    "message": "Giá"
+  },
+  "facts.pricing.free": {
+    "message": "Miễn phí: 0 $, không giới hạn thời gian."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ mỗi tháng cho mỗi máy chủ, chưa gồm thuế, thay vì 5,99 $. Giá này không đổi chừng nào gói đăng ký còn hiệu lực. Bạn mua ngay trong Discord và có thể hủy bất cứ lúc nào."
+  },
+  "facts.pricing.business": {
+    "message": "Business: theo yêu cầu, với phiên bản riêng và được đồng hành hỗ trợ."
+  },
+  "nav.compare": {
+    "message": "So sánh miễn phí và Premium"
+  },
+  "facts.limits": {
+    "message": "Giới hạn của bản miễn phí"
+  },
+  "facts.limits.row": {
+    "message": "Cài đặt"
+  },
+  "facts.limits.free": {
+    "message": "Miễn phí"
+  },
+  "facts.premium": {
+    "message": "Chỉ có ở Premium"
+  },
+  "facts.not": {
+    "message": "Những gì RaidProtect không làm"
+  },
+  "facts.not.music": {
+    "message": "Đây không phải bot đa năng: bot không có nhạc, trò chơi hay cấp độ."
+  },
+  "facts.not.messages": {
+    "message": "Bản sao lưu gồm kênh, vai trò và quyền, không bao giờ gồm tin nhắn."
+  },
+  "facts.not.ip": {
+    "message": "Captcha của bot không thu thập địa chỉ IP của thành viên."
+  },
+  "facts.not.hierarchy": {
+    "message": "Bot không thể xử phạt thành viên có vai trò cao hơn vai trò của bot: đó là quy định của Discord."
+  },
+  "facts.not.official": {
+    "message": "Bot không do Discord phát hành."
+  },
+  "facts.sources": {
+    "message": "Kiểm chứng ở đâu"
+  },
+  "facts.sources.docs": {
+    "message": "Tài liệu"
+  },
+  "nav.commands": {
+    "message": "Tất cả lệnh"
+  },
+  "faqPage.title": {
+    "message": "Câu hỏi thường gặp"
+  },
+  "facts.sources.changelog": {
+    "message": "Điểm mới của từng phiên bản"
+  },
+  "faqPage.start": {
+    "message": "Bắt đầu với RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect dùng để làm gì?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect là bot bảo vệ cho Discord. Bot bảo vệ máy chủ của bạn trước raid, spam và lừa đảo, đồng thời giúp đội ngũ của bạn kiểm duyệt."
+  },
+  "nav.features": {
+    "message": "Tất cả tính năng"
+  },
+  "faqPage.add.q": {
+    "message": "Làm sao thêm RaidProtect vào máy chủ của tôi?"
+  },
+  "faqPage.add.a": {
+    "message": "Nhấp “Thêm bot” ở đầu trang này, chọn máy chủ của bạn và cấp quyền Quản trị viên. Sau đó gõ /setup: trình hướng dẫn sẽ bật các lớp bảo vệ được khuyên dùng. Có những bản sao của bot dùng cùng tên, hãy chỉ mời bot từ trang web của chúng tôi."
+  },
+  "faqPage.add.more": {
+    "message": "Hướng dẫn cài đặt"
+  },
+  "faqPage.admin.q": {
+    "message": "Vì sao bot yêu cầu quyền Quản trị viên?"
+  },
+  "faqPage.admin.a": {
+    "message": "Quyền này giúp bot kiểm duyệt mọi kênh của bạn mà không cần cài đặt thêm. Hãy đặt vai trò của bot ngang cấp với vai trò quản trị viên: Discord không cho bot xử phạt thành viên có vai trò cao hơn vai trò của bot."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect có hỗ trợ ngôn ngữ của tôi không?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot nói được 30 ngôn ngữ. Ngôn ngữ của máy chủ được chọn trong /settings, và mỗi thành viên có thể chọn ngôn ngữ riêng bằng /me."
+  },
+  "faqPage.language.more": {
+    "message": "Ngôn ngữ hỗ trợ"
+  },
+  "faqPage.protection": {
+    "message": "Bảo vệ máy chủ"
+  },
+  "faqPage.raid.q": {
+    "message": "Máy chủ của tôi đang bị raid, phải làm gì?"
+  },
+  "faqPage.raid.a": {
+    "message": "Gõ /raidmode để chặn người mới vào. Nếu những kẻ raid đã vào đang spam, hãy khóa các kênh bị nhắm tới bằng /lock. Khi mọi việc đã yên, cấm các tài khoản còn lại và sửa các kênh bị ảnh hưởng bằng /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Chi tiết về chống raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Captcha có bắt buộc không?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Không. Bạn chọn bật captcha cho mọi thành viên mới, hoặc chỉ khi có raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Chi tiết về captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Bot có xóa hình ảnh lừa đảo không?"
+  },
+  "faqPage.scam.a": {
+    "message": "Có. ScamLens hoạt động ngay khi bot vào máy chủ: bot xóa các hình ảnh lừa đảo đã biết và xử phạt tài khoản đăng chúng."
+  },
+  "faqPage.scam.more": {
+    "message": "Chi tiết về ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Có khôi phục được kênh đã xóa không?"
+  },
+  "faqPage.restore.a": {
+    "message": "Có, bằng /backup, nếu đã có bản sao lưu: kênh được tạo lại cùng các quyền của nó. Riêng tin nhắn trong kênh thì không thể khôi phục."
+  },
+  "faqPage.restore.more": {
+    "message": "Chi tiết về sao lưu"
+  },
+  "faqPage.commands": {
+    "message": "Lệnh và sự cố thường gặp"
+  },
+  "faqPage.list.q": {
+    "message": "Xem danh sách lệnh ở đâu?"
+  },
+  "faqPage.list.a": {
+    "message": "Trang lệnh sắp xếp chúng theo mô-đun, kèm tùy chọn và quyền yêu cầu. Trên Discord, gõ / trong một kênh."
+  },
+  "faqPage.error.q": {
+    "message": "Bot báo lỗi hoặc không xử phạt, phải làm gì?"
+  },
+  "faqPage.error.a": {
+    "message": "Kiểm tra bot đã có quyền Quản trị viên và vai trò của bot đủ cao trong danh sách vai trò. Ngoài ra, mặc định chống spam bỏ qua đội ngũ quản lý: đây thường là lý do khi bạn thử bằng tài khoản của chính mình."
+  },
+  "faqPage.error.more": {
+    "message": "Tất cả sự cố thường gặp"
+  },
+  "faqPage.support.q": {
+    "message": "Làm sao liên hệ hỗ trợ?"
+  },
+  "faqPage.support.a": {
+    "message": "Tham gia máy chủ Discord của chúng tôi: đội ngũ sẽ trả lời bạn trực tiếp."
+  },
+  "faqPage.support.more": {
+    "message": "Vào máy chủ hỗ trợ"
+  },
+  "faqPage.premium": {
+    "message": "Miễn phí và Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect có miễn phí không?"
+  },
+  "faqPage.free.a": {
+    "message": "Có. Chống raid, chống spam, captcha, ScamLens và kiểm duyệt đều miễn phí. Premium nâng một số giới hạn và thêm khả năng tùy chỉnh."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: câu hỏi thường gặp về RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Cài đặt, quyền, raid, captcha, lệnh, Premium: giải đáp những câu hỏi thường gặp nhất về RaidProtect, bot bảo vệ Discord."
+  },
+  "faqPage.intro": {
+    "message": "Giải đáp những câu hỏi chúng tôi nhận được nhiều nhất về RaidProtect."
+  },
+  "commands.search": {
+    "message": "Tìm lệnh"
+  },
+  "commands.page.intro": {
+    "message": "Tất cả {count} lệnh của RaidProtect. Nhấp vào một lệnh để xem tùy chọn và quyền yêu cầu."
+  },
+  "commands.filters": {
+    "message": "Lọc theo mô-đun"
+  },
+  "commands.all": {
+    "message": "Tất cả"
+  },
+  "commands.none": {
+    "message": "Không có lệnh nào phù hợp."
+  },
+  "commands.reset": {
+    "message": "Hiện tất cả lệnh"
+  },
+  "features.raids": {
+    "message": "Chống raid"
+  },
+  "features.raids.text": {
+    "message": "Chặn các đợt tài khoản ồ ạt và chọn ai được vào."
+  },
+  "features.spam": {
+    "message": "Chống spam và lừa đảo"
+  },
+  "features.spam.text": {
+    "message": "Tin nhắn không mong muốn bị xóa và người gửi bị xử phạt."
+  },
+  "features.moderation": {
+    "message": "Kiểm duyệt"
+  },
+  "features.moderation.text": {
+    "message": "Xử phạt, xem lại lịch sử và xử lý báo cáo từ thành viên."
+  },
+  "features.security": {
+    "message": "Bảo mật máy chủ"
+  },
+  "features.security.text": {
+    "message": "Tìm lỗ hổng, bảo vệ vai trò của đội ngũ và khôi phục sau sự cố."
+  },
+  "features.community": {
+    "message": "Chào mừng và cộng đồng"
+  },
+  "features.community.text": {
+    "message": "Chào đón thành viên mới và quản lý máy chủ hằng ngày."
+  },
+  "features.intro": {
+    "message": "Mọi điều RaidProtect làm cho máy chủ Discord của bạn, sắp xếp theo nhu cầu. Mỗi tính năng có trang riêng, kèm cài đặt và câu hỏi thường gặp."
+  },
+  "features.more": {
+    "message": "Tìm hiểu thêm"
+  },
+  "features.more.commands": {
+    "message": "Tìm lệnh theo tên hoặc mô-đun, kèm tùy chọn và quyền yêu cầu."
+  },
+  "features.more.compare": {
+    "message": "Bản miễn phí đã có những gì, và Premium nâng những giới hạn nào."
+  },
+  "nav.docs": {
+    "message": "Xem toàn bộ tài liệu"
+  },
+  "commands.type.user": {
+    "message": "Người dùng"
+  },
+  "commands.type.channel": {
+    "message": "Kênh"
+  },
+  "commands.type.role": {
+    "message": "Vai trò"
+  },
+  "commands.type.duration": {
+    "message": "Thời lượng"
+  },
+  "commands.type.number": {
+    "message": "Số"
+  },
+  "commands.type.boolean": {
+    "message": "Có hoặc không"
+  },
+  "commands.type.choice": {
+    "message": "Danh sách lựa chọn"
+  },
+  "commands.type.text": {
+    "message": "Văn bản"
+  },
+  "commands.required": {
+    "message": "Bắt buộc"
+  },
+  "commands.optional": {
+    "message": "Tùy chọn"
+  },
+  "commands.noOption": {
+    "message": "Lệnh này không có tùy chọn: chỉ cần gõ nguyên như vậy."
+  },
+  "commands.doc": {
+    "message": "Đọc tài liệu về {name}"
+  },
+  "commands.options": {
+    "message": "Tùy chọn"
+  },
+  "commands.permission": {
+    "message": "Quyền yêu cầu"
+  },
+  "premium.action.basic": {
+    "message": "Thêm"
+  },
+  "premium.action.founder": {
+    "message": "Đăng ký"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Mọi thứ trong Basic, thêm:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Giới hạn cao hơn ở mọi mô-đun"
+  },
+  "premium.offer.business.lead": {
+    "message": "Mọi thứ trong Founder, thêm:"
+  },
+  "premium.compare.essentials": {
+    "message": "Chống raid, chống spam, captcha và kiểm duyệt"
+  },
+  "premium.compare.against": {
+    "message": "So sánh Basic với"
+  },
+  "premium.compare.detail": {
+    "message": "Chi tiết theo từng mô-đun"
+  },
+  "premium.compare.closeAll": {
+    "message": "Thu gọn tất cả"
+  },
+  "premium.compare.openAll": {
+    "message": "Mở rộng tất cả"
   }
 }

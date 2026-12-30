@@ -1,5 +1,6 @@
 ---
 title: "DISCON: आपके Discord सर्वर का अलर्ट स्तर"
+heading: "DISCON: आपके सर्वर का अलर्ट स्तर"
 sidebar_label: DISCON
 description: "अपने Discord सर्वर का खतरा स्तर एक क्लिक में तय करें: DISCON के 5 स्तर रेड के दौरान सुरक्षा सख़्त करते हैं, फिर उसे हटा देते हैं।"
 keywords: ["अलर्ट लेवल", "इमरजेंसी", "सर्वर पर हमला", "panic mode", "खतरा"]

@@ -1,5 +1,6 @@
 ---
 title: 'RaidProtect Premium''un lansmanı'
+description: "RaidProtect ücretsiz kalıyor. Premium daha yüksek limitler ve yeniliklere erken erişim sunuyor, projenin devamını da finanse ediyor."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch

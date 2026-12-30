@@ -1,5 +1,6 @@
 ---
 title: "Discord-welkomstbericht en automatische rollen"
+heading: "Aankomsten: nieuwe leden verwelkomen en screenen"
 sidebar_label: Aankomsten en welkom
 description: "Verwelkom nieuwe leden van je Discord-server met een bericht en een kaart, geef ze een automatische rol en filter te recente accounts."
 keywords: ["welkomstbericht", "joinbericht", "vertrekbericht", "autorole", "automatische rol", "accountleeftijd", "nieuwe accounts", "profielfoto"]

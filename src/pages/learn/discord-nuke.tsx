@@ -1,6 +1,10 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
+import Rich from '@site/src/components/AdventCalendar/Rich';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {NukeScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +22,7 @@ export default function DiscordNukePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-nuke.metaDescription',
       message:
-        "Un nuke Discord, c'est la destruction d'un serveur de l'intérieur par abus de permissions : salons supprimés, bannissements de masse. Définition, différence avec un raid, et prévention.",
+        "Un nuke Discord détruit un serveur de l'intérieur : salons supprimés, bans en masse. Comment l'éviter, et comment récupérer son serveur après coup.",
       description: 'Learn article meta description: Discord nuke',
     }),
     term: translate({
@@ -84,6 +88,9 @@ export default function DiscordNukePage(): ReactNode {
                 rapidité est ce qui rend le nuke si destructeur.
               </Translate>
             </p>
+            <Figure caption={translate({id: 'learn.discord-nuke.fig', message: "Un compte de l’équipe est piraté : tous les salons disparaissent en moins d’une minute."})}>
+              <NukeScene />
+            </Figure>
           </>
         ),
       },
@@ -199,10 +206,7 @@ export default function DiscordNukePage(): ReactNode {
         body: (
           <ul>
             <li>
-              <Translate id="learn.discord-nuke.s3.i1" description="li">
-                C'est quasi instantané et souvent irréversible : salons, messages
-                et rôles supprimés ne se récupèrent pas nativement.
-              </Translate>
+              <Rich text={translate({id: 'learn.discord-nuke.s3.i1b', message: "C’est quasi instantané, et Discord n’a pas de bouton pour annuler : sans [sauvegarde](#recover), les salons, les rôles et les permissions sont à refaire à la main."})} />
             </li>
             <li>
               <Translate id="learn.discord-nuke.s3.i2" description="li">
@@ -331,6 +335,27 @@ export default function DiscordNukePage(): ReactNode {
           </>
         ),
       },
+      {
+        id: 'recover',
+        heading: translate({id: 'learn.discord-nuke.s5.h', message: "Récupérer son serveur après un nuke"}),
+        body: (
+          <>
+            <p><Rich text={translate({id: 'learn.discord-nuke.s5.p1', message: "Un serveur détruit n’est pas forcément perdu. La [sauvegarde de RaidProtect](/docs/features/backup) sait revenir en arrière : elle recrée les salons et les rôles supprimés, avec leurs permissions, et retire ce que l’attaquant a ajouté."})} /></p>
+            <Figure plain caption={translate({id: 'learn.discord-nuke.s5.fig', message: "Trois salons supprimés, un clic, et ils reviennent avec leurs permissions."})}>
+              <BackupMockup />
+            </Figure>
+            <p><Rich text={translate({id: 'learn.discord-nuke.s5.p2', message: "**Vous n’aviez pas RaidProtect au moment de l’attaque ? Ajoutez-le maintenant.** Discord garde la trace de chaque changement, avec son auteur. RaidProtect la relit et retrouve le serveur d’avant les 2 derniers jours, ou les 30 derniers avec le [Premium](/premium)."})} /></p>
+            <ol>
+              <li><Rich text={translate({id: 'learn.discord-nuke.s5.l1', message: "**Arrêtez l’attaquant d’abord.** Retirez ses rôles ou bannissez-le, et expulsez les bots qu’il a ajoutés, sinon il peut recommencer pendant la réparation."})} /></li>
+              <li><Rich text={translate({id: 'learn.discord-nuke.s5.l2', message: "**Ouvrez `/backup`**, puis la « Sauvegarde automatique ». Par défaut, seul le propriétaire du serveur peut restaurer."})} /></li>
+              <li><Rich text={translate({id: 'learn.discord-nuke.s5.l3', message: "**Filtrez par membre** : tout ce que ce compte a changé est coché d’avance, et le reste du serveur ne bouge pas."})} /></li>
+              <li><Rich text={translate({id: 'learn.discord-nuke.s5.l4', message: "**Vérifiez l’aperçu**, puis confirmez. Rien n’est modifié avant."})} /></li>
+            </ol>
+            <p><Rich text={translate({id: 'learn.discord-nuke.s5.p3', message: "**Ce qui ne revient pas :** les messages des salons supprimés, et les membres bannis, qu’il faut débannir puis réinviter."})} /></p>
+            <p><Rich text={translate({id: 'learn.discord-nuke.s5.p4', message: "**N’attendez pas trop** : plus l’attaque est ancienne, moins on peut remonter. Et si tout va bien aujourd’hui, ouvrez `/backup` une fois : la sauvegarde automatique démarre, et vous la retrouvez même si l’attaquant expulse RaidProtect."})} /></p>
+          </>
+        ),
+      },
     ],
     faq: [
       {
@@ -352,12 +377,7 @@ export default function DiscordNukePage(): ReactNode {
           message: 'Peut-on récupérer un serveur après un nuke ?',
           description: 'faq q',
         }),
-        answer: translate({
-          id: 'learn.discord-nuke.faq.a2',
-          message:
-            "Les salons, messages et rôles supprimés ne se récupèrent pas nativement : d'où l'importance de la prévention. Les bannissements, eux, peuvent être levés tant que le serveur existe encore.",
-          description: 'faq a',
-        }),
+        answer: translate({id: 'learn.discord-nuke.faq.a2b', message: "Oui, en grande partie. Avec la commande /backup, RaidProtect recrée les salons, les rôles et leurs permissions, même si vous l’ajoutez après l’attaque : il remonte à 2 jours, ou 30 avec le Premium. Les messages supprimés, eux, sont perdus, et les membres bannis sont à débannir."}),
       },
       {
         question: translate({

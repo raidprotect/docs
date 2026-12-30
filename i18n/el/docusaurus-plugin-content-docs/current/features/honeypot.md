@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: το κανάλι-παγίδα κατά των spammers"
+heading: "HoneyPot: ένα κανάλι-παγίδα κατά των spammers"
 sidebar_label: HoneyPot
 description: "Φτιάξτε ένα κανάλι-παγίδα στον διακομιστή σας στο Discord: οι παραβιασμένοι λογαριασμοί και τα spam bots που γράφουν εκεί τιμωρούνται."
 keywords: ["κανάλι παγίδα", "παγίδα για bots", "δόλωμα", "βάζο με μέλι"]
@@ -14,7 +15,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Σε τι χρησιμεύει:** πιάνει τους παραβιασμένους λογαριασμούς και τα bots που στέλνουν spam με συνδέσμους ή κείμενο.
+- <BotIcon name="HoneyPotWhite" />**Σε τι χρησιμεύει:** πιάνει τους [παραβιασμένους λογαριασμούς](/learn/hacked-account) και τα bots που στέλνουν spam με συνδέσμους ή κείμενο.
 - <BotIcon name="Sanctions" />**Από προεπιλογή:** μόλις ενεργοποιηθεί, εφαρμόζει άμεσο softban.
 - <BotIcon name="Settings" />**Πού ρυθμίζεται:** <SettingsPath to={['Προστασία', 'HoneyPot']} />
 

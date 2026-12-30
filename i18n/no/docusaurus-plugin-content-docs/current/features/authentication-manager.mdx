@@ -1,5 +1,6 @@
 ---
 title: "Beskytt admin-rollene på Discord: tofaktorautentisering"
+heading: "Authentication Manager: beskytt sensitive roller"
 sidebar_label: Authentication Manager
 description: "Beskytt admin-rollene på Discord-serveren din: moderatorene autentiserer seg med passkey, 2FA-kode eller PIN, og rollen fjernes etter økten."
 keywords: ["2FA", "tofaktorautentisering", "hacket konto", "kapret konto", "beskytt admins", "hacking", "passord", "PIN-kode"]
@@ -29,7 +30,7 @@ Hvis Discord-kontoen til en administrator blir hacket, får hackeren alle rettig
 Authentication Manager bygger på **beskyttede roller** og **midlertidige økter**. Når en administrator beskytter en rolle:
 
 1. Discord-rollen tildeles ikke lenger permanent: man må autentisere seg for å få den.
-2. Hvert autorisert medlem oppretter én gang sin **autentiseringsprofil** med `/auth-profile`. Uten profil kan medlemmet ikke autentisere seg.
+2. Hvert autorisert medlem oppretter én gang sin **autentiseringsprofil** med `/me`. Uten profil kan medlemmet ikke autentisere seg.
 3. Når medlemmet trenger rollen, autentiserer det seg med kommandoen `/auth`, eller med knappen «**Ta en rolle**» i et [staffpanel](./display.mdx#staff).
 4. En **midlertidig økt** starter, med varigheten som er satt på rollen.
 5. Når økten utløper, fjerner vi rollen automatisk.
@@ -87,11 +88,11 @@ Når du bruker en passkey, åpnes en ekstern lenke i nettleseren din, på språk
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Autentiseringsprofil (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Autentiseringsprofil (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-Denne kommandoen administrerer din personlige autentiseringsprofil. Den fungerer på alle servere og i direktemeldinger, og profilen din er den samme overalt.
+Denne kommandoen, som het `/auth-profile` før versjon 4.0.0, administrerer din personlige autentiseringsprofil. Den fungerer på alle servere og i direktemeldinger, og profilen din er den samme overalt.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ De aktive øktene dine, med utløpstidspunkt, vises i panelet til kommandoen [`/
 ### Revisjonslogg {#profile-audit}
 
 Profilen din viser de 3 siste handlingene som er utført på kontoen din. Knappen «**Se alle logger**» åpner hele loggen, delt opp i sider, med serveren handlingen gjelder.
+
+### Botens språk {#profile-language}
+
+Menyen «**Velg språk for boten**» bestemmer hvilket språk RaidProtect svarer deg på, på alle servere. Mer om det på siden [Språk](../language.md#me).
 
 ### Tilbakestilling av kontoen {#reset}
 
@@ -201,7 +206,7 @@ Klikk på «**Endre**» ved siden av «**Serverkonfigurasjon**» for å åpne vi
 - **Standard øktvarighet**: varigheten som foreslås for nye roller, i formatet `30m`, `2h` eller `1d`. Opptil 8 timer i gratisversjonen, 24 timer på en <PremiumTag />-server. Standard: 10 minutter.
 - **Standard minimumsnivå**: nivået som foreslås for nye roller. Standard: A.
 - **Minimumsnivå for managere**: nivået en manager må nå for å åpne panelet. Standard: A.
-- **Webhook-URL (la stå tom for å slette)**: Discord-webhook som mottar AM-loggene (valgfritt). Bare URL-er til Discord-webhooks godtas.
+- **Webhook-URL (la stå tom for å slette)**: [Discord-webhook](/learn/discord-webhook) som mottar AM-loggene (valgfritt). Bare URL-er til Discord-webhooks godtas.
 
 Managere kan ikke endre disse innstillingene.
 
@@ -221,7 +226,7 @@ Fanen Roller lister de beskyttede rollene dine med nivå, øktvarighet og antall
 6. Velg en **oppsettstrategi** (se nedenfor).
 7. Vi finner medlemmene som allerede har denne rollen: juster utvalget, og klikk deretter på «**Send invitasjonene**» (eller «**Hopp over**»).
 
-Hvert valgte medlem knyttes til rollen med statusen **Aktiv** hvis nivået deres er høyt nok, ellers **Invitert**: vedkommende får da en DM som inviterer til å sette opp `/auth-profile`.
+Hvert valgte medlem knyttes til rollen med statusen **Aktiv** hvis nivået deres er høyt nok, ellers **Invitert**: vedkommende får da en DM som inviterer til å sette opp `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Legg dem til i Authentication Manager: rollen tildeles ikke lenger permanent, og
 
 ### Hvordan hindre at en hacket admin-konto ødelegger serveren?
 
-La ikke sensitive tillatelser være tildelt permanent. Med en beskyttet rolle må en hacker som tar over Discord-kontoen, fortsatt klare passkeyen, 2FA-koden eller PIN-koden til medlemmet for å få rollen. Etter 5 feil blir profilen låst i 1 time, og etter 10 feil trekkes all tilgang tilbake.
+La ikke sensitive tillatelser være tildelt permanent. Med en beskyttet rolle må en hacker som [tar over Discord-kontoen](/learn/hacked-account), fortsatt klare passkeyen, 2FA-koden eller PIN-koden til medlemmet for å få rollen. Etter 5 feil blir profilen låst i 1 time, og etter 10 feil trekkes all tilgang tilbake.
 
 ### Er Authentication Manager gratis?
 
@@ -321,7 +326,7 @@ Ja, for 3 beskyttede roller og 20 brukere, med økter på høyst 8 timer. [Premi
 
 ### Må man autentisere seg på hver server?
 
-Du oppretter profilen din bare én gang: `/auth-profile` er felles for alle servere. Øktene åpnes derimot med `/auth` på serveren der rollen finnes.
+Du oppretter profilen din bare én gang: `/me` er felles for alle servere. Øktene åpnes derimot med `/auth` på serveren der rollen finnes.
 
 ### Hvilke autentiseringsmetoder finnes?
 
@@ -337,7 +342,7 @@ Vi fjerner den beskyttede rollen fra medlemmet automatisk. Vedkommende må auten
 
 ### Hva gjør jeg hvis jeg glemmer autentiseringene mine?
 
-Fra profilen din i `/auth-profile` tilbakestiller knappen «**Jeg har glemt autentiseringene mine**» hele kontoen din: alle metodene dine slettes, og tilgangen din trekkes tilbake. Denne handlingen kan ikke angres og krever en fullstendig ny konfigurasjon.
+Fra profilen din i `/me` tilbakestiller knappen «**Jeg har glemt autentiseringene mine**» hele kontoen din: alle metodene dine slettes, og tilgangen din trekkes tilbake. Denne handlingen kan ikke angres og krever en fullstendig ny konfigurasjon.
 
 ### Hvor mange roller kan man beskytte med Authentication Manager?
 

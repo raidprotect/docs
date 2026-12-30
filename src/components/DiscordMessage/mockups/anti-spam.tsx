@@ -5,7 +5,7 @@ import { formatInlineMarkdown } from "../markdown";
 import type { DiscordMessageData } from "../types";
 import concept from "./concept.module.css";
 
-/* Mockup animée de l'anti-spam : un salon vit sa vie, Chaussette déferle en
+/* Mockup animée de l'anti-spam : un salon vit sa vie, un compte déferle en
  * spammant le même message en rafale, et paf : les messages se replient et
  * RaidProtect poste le log de sanction Softban. Boucle. Statique (log) si
  * mouvement réduit.
@@ -42,10 +42,10 @@ export default function AntiSpamMockup() {
             components: [
               {
                 type: 10,
-                content: "## @Chaussette (chaussette)\n![](/img/icons/iconID.svg) `582749300512348171`",
+                content: "## @user2847 (user2847)\n![](/img/icons/iconID.svg) `582749300512348171`",
               },
             ],
-            accessory: { type: 11, media: { url: "/img/avatar/chaussette.webp" } },
+            accessory: { type: 11, media: { url: "https://cdn.discordapp.com/embed/avatars/4.png" } },
           },
           { type: 13, divider: true },
           {
@@ -84,10 +84,10 @@ export default function AntiSpamMockup() {
       {spamCount > 0 && (
         <div className={`${concept.spamWrap} ${concept.chatPinged} ${collapsed ? concept.spamCollapsed : ""}`} style={{ maxHeight: collapsed ? undefined : 90 * spamCount }}>
           <div className={concept.chatMessage}>
-            <img className={concept.chatAvatar} src="/img/avatar/chaussette.webp" alt="" loading="lazy" />
+            <img className={concept.chatAvatar} src="https://cdn.discordapp.com/embed/avatars/4.png" alt="" loading="lazy" />
             <div className={concept.chatBody}>
               <div className={concept.chatHeader}>
-                <span className={concept.chatName}>Chaussette</span>
+                <span className={concept.chatName}>user2847</span>
                 <span className={concept.chatTime}>
                   {translate({ id: "mockup.antispam.time2", message: "aujourd'hui à 21:08" })}
                 </span>

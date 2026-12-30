@@ -1,5 +1,6 @@
 ---
 title: "Discord anti-scam: dolandırıcılık görsellerini engelleyin"
+heading: "ScamLens ile dolandırıcılık görsellerini engelleme"
 sidebar_label: Dolandırıcılık görselleri
 description: "RaidProtect'in anti-scam'i ScamLens, Discord sunucunuzdaki dolandırıcılık görsellerini siler ve ele geçirilmiş hesapları cezalandırır. Varsayılan olarak açık."
 keywords: ["dolandırıcılık", "scam", "sahte görsel", "sahte çekiliş", "MrBeast", "kripto", "casino", "phishing", "fotoğraf"]
@@ -14,7 +15,7 @@ Discord sunucunuzdaki bir üye aniden sahte bir çekiliş ya da bir kumarhane pr
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Ne işe yarar:** dolandırıcılık görsellerini (kripto, sahte çekilişler, sahte kumarhane promosyonları) bir üye tuzağa düşmeden kaldırır.
+- <BotIcon name="ScamLens" />**Ne işe yarar:** [dolandırıcılık](/learn/discord-scams) görsellerini (kripto, sahte çekilişler, sahte kumarhane promosyonları) bir üye tuzağa düşmeden kaldırır.
 - <BotIcon name="Time" />**Varsayılan:** RaidProtect sunucunuza geldiği anda etkindir, hiçbir şey ayarlamanız gerekmez.
 - <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Koruma', 'Automod', 'Görseller']} />
 

@@ -18,7 +18,7 @@ Nếu vấn đề của bạn không có trong trang này, hoặc cách giải q
 Thông báo lỗi thường cho biết điều gì không ổn, nhưng cũng có thể chung chung hơn. Hãy thử theo thứ tự:
 
 1. **Làm theo hướng dẫn trong thông báo.** Nếu bot yêu cầu bạn làm gì đó, hãy làm.
-2. **Kiểm tra tham số của lệnh.** Xem [danh sách lệnh](../commands.mdx) để biết cách viết. Dấu ngoặc vuông (`[]`) không cần gõ.
+2. **Kiểm tra tham số của lệnh.** Xem [danh sách lệnh](/commands) để biết cách viết. Dấu ngoặc vuông (`[]`) không cần gõ.
 3. **Kiểm tra quyền của bot**: quyền **Quản trị viên**, và một vai trò ngang hàng với vai trò của quản trị viên.
 4. **Thử lại lệnh.** Sự cố có thể chỉ là tạm thời.
 

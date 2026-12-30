@@ -1,5 +1,6 @@
 ---
 title: "Záloha Discord serveru: vytvoření a obnova"
+heading: "Zálohy: obnovte server po problému"
 sidebar_label: Zálohy
 description: "Zálohujte svůj server Discord s RaidProtectem (kanály, role, oprávnění, nastavení, emoji), obnovte ho po nájezdu a vraťte změny jednoho člena na pár kliknutí."
 keywords: ["backup", "obnovit server", "obnovit smazaný kanál", "smazané kanály", "nuke", "zničený server", "zlý moderátor", "kopie serveru", "vrátit změny"]
@@ -8,7 +9,7 @@ keywords: ["backup", "obnovit server", "obnovit smazaný kanál", "smazané kan�
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, napadený účet týmu nebo omyl? Se zálohou RaidProtectu vrátíte svůj Discord server do původního stavu, aniž byste museli všechno předělávat ručně.
+Raid, [napadený účet týmu](/learn/hacked-account) nebo omyl? Se zálohou RaidProtectu vrátíte svůj Discord server do původního stavu, aniž byste museli všechno předělávat ručně.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ Raid, napadený účet týmu nebo omyl? Se zálohou RaidProtectu vrátíte svůj
 
 | Vaše situace | Co udělat |
 | --- | --- |
-| Člen všechno rozbil, nebo byl omylem smazán kanál | [Vrátit změny](#undo): zruší se jen ty změny, které vyberete. |
+| Člen [všechno rozbil](/learn/discord-nuke), nebo byl omylem smazán kanál | [Vrátit změny](#undo): zruší se jen ty změny, které vyberete. |
 | Postižený je celý server | [Obnovit zálohu](#restore): server se vrátí do stavu z konkrétního dne. |
 | Chystáte velkou změnu | [Vytvořte zálohu](#create), než začnete. |
 
@@ -117,7 +118,7 @@ Jedno vrácení změn vrátí **nejvýše 500 změn**. Pokud je jich víc, spus�
 | Přidaní boti, pozvánky, vlákna a pravidla AutoMod | |
 
 :::warning
-Znovu vytvořený kanál se vrátí **bez zpráv**. Znovu vytvořený webhook změní adresu: starou nahraďte všude, kde jste ji používali.
+Znovu vytvořený kanál se vrátí **bez zpráv**. Znovu vytvořený [webhook](/learn/discord-webhook) změní adresu: starou nahraďte všude, kde jste ji používali.
 :::
 
 <details>

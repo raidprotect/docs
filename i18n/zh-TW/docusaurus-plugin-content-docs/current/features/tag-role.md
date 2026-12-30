@@ -1,5 +1,6 @@
 ---
 title: "Discord 標籤角色：獎勵佩戴伺服器標籤的成員"
+heading: "標籤角色：獎勵佩戴標籤的成員"
 sidebar_label: 標籤角色
 description: "自動給佩戴伺服器標籤的成員一個角色，長期佩戴者還能獲得更多角色。"
 keywords: ["伺服器標籤", "伺服器徽章", "掛標籤", "標籤身分組", "獎勵"]
@@ -52,7 +53,7 @@ import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/ta
 - **由應用程式或伺服器加成所管理的角色**：Discord 禁止手動指派。請改為建立一個一般角色。
 - **位階高於 RaidProtect 角色的角色**：請在**伺服器設定 > 角色**中，將 RaidProtect 的角色拖曳到更高處。
 - **位階高於您自己最高角色的角色**（伺服器擁有者除外）。
-- **擁有敏感權限的角色**：管理員、封鎖、踢出、管理伺服器、頻道、訊息、角色、Webhook、表情與貼圖、活動或討論串。錯誤訊息下方的「**移除這些權限**」按鈕會代您移除。
+- **擁有[敏感權限](/learn/discord-permissions)的角色**：管理員、封鎖、踢出、管理伺服器、頻道、訊息、角色、Webhook、表情與貼圖、活動或討論串。錯誤訊息下方的「**移除這些權限**」按鈕會代您移除。
 
 ### 警示區塊 {#warnings}
 

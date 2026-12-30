@@ -1,5 +1,6 @@
 ---
 title: "Säkerhetskopia av Discord-server: skapa och återställ"
+heading: "Säkerhetskopior: återställ din server efter ett problem"
 sidebar_label: Säkerhetskopior
 description: "Säkerhetskopiera din Discord-server med RaidProtect, återställ den efter en raid och ångra en medlems ändringar med några klick."
 keywords: ["backup", "återställa server", "få tillbaka raderad kanal", "raderade kanaler", "nuke", "förstörd server", "illasinnad moderator", "kopiera server", "ångra"]
@@ -8,7 +9,7 @@ keywords: ["backup", "återställa server", "få tillbaka raderad kanal", "rader
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-En raid, ett kapat personalkonto eller ett misstag? Med RaidProtects säkerhetskopior sätter du tillbaka din Discord-server som den var, utan att göra om allt för hand.
+En raid, ett [kapat personalkonto](/learn/hacked-account) eller ett misstag? Med RaidProtects säkerhetskopior sätter du tillbaka din Discord-server som den var, utan att göra om allt för hand.
 
 <BackupMockup />
 
@@ -22,7 +23,7 @@ En raid, ett kapat personalkonto eller ett misstag? Med RaidProtects säkerhetsk
 
 | Din situation | Vad du gör |
 | --- | --- |
-| En medlem har förstört allt, eller en kanal har raderats av misstag | [Gå tillbaka](#undo): bara de ändringar du väljer ångras. |
+| En medlem har [förstört allt](/learn/discord-nuke), eller en kanal har raderats av misstag | [Gå tillbaka](#undo): bara de ändringar du väljer ångras. |
 | Hela servern är drabbad | [Återställ en säkerhetskopia](#restore): servern återgår till tillståndet en viss dag. |
 | Du förbereder en stor ändring | [Skapa en säkerhetskopia](#create) innan du börjar. |
 
@@ -117,7 +118,7 @@ Ett återgående ångrar **högst 500 ändringar**. Är det fler kör du ett til
 | Botar, inbjudningar, trådar och AutoMod-regler som lagts till | |
 
 :::warning
-En återskapad kanal kommer tillbaka **utan sina meddelanden**. En återskapad webhook får en ny adress: ersätt den gamla överallt där du använde den.
+En återskapad kanal kommer tillbaka **utan sina meddelanden**. En återskapad [webhook](/learn/discord-webhook) får en ny adress: ersätt den gamla överallt där du använde den.
 :::
 
 <details>

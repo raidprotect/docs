@@ -1,5 +1,6 @@
 ---
 title: "Protect Discord admin roles with two-factor authentication"
+heading: "Authentication Manager: protect sensitive roles"
 sidebar_label: Authentication Manager
 description: "Protect your Discord server's admin roles: moderators authenticate with a passkey, 2FA code or PIN, and the role is removed when the session ends."
 keywords: ["2FA", "two-factor authentication", "hacked account", "compromised account", "protect admins", "hacked mod", "password", "PIN code"]
@@ -29,7 +30,7 @@ If an administrator's Discord account is hacked, the attacker gets all their rig
 The Authentication Manager relies on **protected roles** and **temporary sessions**. When an administrator protects a role:
 
 1. The Discord role is no longer permanently assigned: you have to authenticate to obtain it.
-2. Each authorized member creates their **authentication profile** once with `/auth-profile`. Without a profile, they cannot authenticate.
+2. Each authorized member creates their **authentication profile** once with `/me`. Without a profile, they cannot authenticate.
 3. When they need the role, they authenticate with the `/auth` command, or with the "**Take a role**" button of a [staff panel](./display.mdx#staff).
 4. A **temporary session** starts, for the duration set on the role.
 5. When the session expires, we automatically remove the role.
@@ -87,11 +88,11 @@ When you use a passkey, an external link opens in your browser, in your Discord'
 </Tabs>
 </SeparatedBox>
 
-## <BotIcon name="User" />Authentication profile (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Authentication profile (`/me`) {#auth-profile}
 
-<Command name="/auth-profile" />
+<Command name="/me" />
 
-This command manages your personal authentication profile. It works on any server and in private messages, and your profile is the same everywhere.
+This command, which was called `/auth-profile` before version 4.0.0, manages your personal authentication profile. It works on any server and in private messages, and your profile is the same everywhere.
 
 <Settings start="authProfile" />
 
@@ -121,6 +122,10 @@ Your active sessions, with their expiration, are displayed in the [`/auth`](#ses
 ### Audit log {#profile-audit}
 
 Your profile shows the last 3 actions performed on your account. The "**View full logs**" button opens the full, paginated log, with the server concerned.
+
+### Bot language {#profile-language}
+
+The "**Choose the bot language**" menu sets the language RaidProtect replies to you in, on every server. The details are on the [Language](../language.md#me) page.
 
 ### Account reset {#reset}
 
@@ -201,7 +206,7 @@ Click "**Edit**" next to "**Server Configuration**" to open the "**Server Authen
 - **Default Session Time**: duration offered for new roles, in the format `30m`, `2h` or `1d`. Up to 8 hours on the free version, 24 hours on a <PremiumTag /> server. Default: 10 minutes.
 - **Default Minimum Grade**: grade offered for new roles. Default: A.
 - **Min Managers Grade**: grade a manager must reach to open the panel. Default: A.
-- **Webhook URL (leave empty to clear)**: Discord webhook that receives the AM logs (optional). Only Discord webhook URLs are accepted.
+- **Webhook URL (leave empty to clear)**: [Discord webhook](/learn/discord-webhook) that receives the AM logs (optional). Only Discord webhook URLs are accepted.
 
 Managers cannot change these settings.
 
@@ -221,7 +226,7 @@ The Roles tab lists your protected roles with their grade, session duration and 
 6. Choose an **integration strategy** (see below).
 7. We detect the members who already have this role: adjust the selection, then click "**Send invitations**" (or "**Skip**").
 
-Each chosen member is attached to the role with the **Active** status if their grade is sufficient, otherwise **Invited**: they then receive a DM inviting them to set up `/auth-profile`.
+Each chosen member is attached to the role with the **Active** status if their grade is sufficient, otherwise **Invited**: they then receive a DM inviting them to set up `/me`.
 
 <SettingsModal name="authAddRole" />
 
@@ -313,7 +318,7 @@ Add them to the Authentication Manager: the role is no longer permanently assign
 
 ### How do I stop a hacked admin account from destroying the server?
 
-Do not leave sensitive permissions permanently assigned. With a protected role, an attacker who takes control of the Discord account still has to pass the member's passkey, 2FA code or PIN to get the role. After 5 failures, the profile is locked for 1 hour, and after 10 failures all its access is revoked.
+Do not leave sensitive permissions permanently assigned. With a protected role, an attacker who [takes control of the Discord account](/learn/hacked-account) still has to pass the member's passkey, 2FA code or PIN to get the role. After 5 failures, the profile is locked for 1 hour, and after 10 failures all its access is revoked.
 
 ### Is the Authentication Manager free?
 
@@ -321,7 +326,7 @@ Yes, for 3 protected roles and 20 users, with sessions of 8 hours at most. [Prem
 
 ### Do I have to authenticate on every server?
 
-You only create your profile once: `/auth-profile` is shared by all servers. Sessions, however, are opened with `/auth` on the server where the role is.
+You only create your profile once: `/me` is shared by all servers. Sessions, however, are opened with `/auth` on the server where the role is.
 
 ### Which authentication methods are available?
 
@@ -337,7 +342,7 @@ The protected role is automatically removed from the member. They must re-authen
 
 ### What if I forget my credentials?
 
-From your `/auth-profile` profile, the "**I forgot my auths**" button resets your account entirely: all your methods are deleted and your access revoked. This action is irreversible and requires a full reconfiguration.
+From your `/me` profile, the "**I forgot my auths**" button resets your account entirely: all your methods are deleted and your access revoked. This action is irreversible and requires a full reconfiguration.
 
 ### How many roles can I protect with the Authentication Manager?
 

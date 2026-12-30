@@ -1,5 +1,6 @@
 ---
 title: "Chống lừa đảo Discord: chặn hình ảnh scam"
+heading: "Chặn hình ảnh lừa đảo bằng ScamLens"
 sidebar_label: Hình ảnh lừa đảo
 description: "ScamLens, công cụ chống lừa đảo của RaidProtect, xóa hình ảnh scam khỏi máy chủ Discord và xử phạt tài khoản bị chiếm. Bật sẵn theo mặc định."
 keywords: ["lừa đảo", "scam", "ảnh giả", "giveaway giả", "MrBeast", "crypto", "casino", "phishing", "hình ảnh"]
@@ -14,7 +15,7 @@ Một thành viên máy chủ Discord của bạn bỗng đăng giveaway giả h
 
 <InBrief>
 
-- <BotIcon name="ScamLens" />**Công dụng:** gỡ hình ảnh lừa đảo (crypto, giveaway giả, khuyến mãi casino giả) trước khi có thành viên mắc bẫy.
+- <BotIcon name="ScamLens" />**Công dụng:** gỡ hình ảnh [lừa đảo](/learn/discord-scams) (crypto, giveaway giả, khuyến mãi casino giả) trước khi có thành viên mắc bẫy.
 - <BotIcon name="Time" />**Mặc định:** hoạt động ngay khi RaidProtect vào máy chủ của bạn, không cần cấu hình gì.
 - <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Bảo vệ', 'Automod', 'Hình ảnh']} />
 

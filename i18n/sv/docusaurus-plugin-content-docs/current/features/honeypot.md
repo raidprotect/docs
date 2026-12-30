@@ -1,5 +1,6 @@
 ---
 title: "Discord HoneyPot: fällkanalen mot spammare"
+heading: "HoneyPot: en fällkanal mot spammare"
 sidebar_label: HoneyPot
 description: "Skapa en fällkanal på din Discord-server: kapade konton och spamrobotar som skriver där sanktioneras, och deras meddelanden raderas."
 keywords: ["fällkanal", "botfälla", "lockbeteskanal", "honungsfälla", "fånga spambottar"]
@@ -14,7 +15,7 @@ Ett [kapat konto](/learn/token-grabber) eller en spamrobot lägger ofta upp samm
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Vad den gör:** fångar kapade konton och robotar som spammar länkar eller text.
+- <BotIcon name="HoneyPotWhite" />**Vad den gör:** fångar [kapade konton](/learn/hacked-account) och robotar som spammar länkar eller text.
 - <BotIcon name="Sanctions" />**Som standard:** när den är aktiverad ger den en omedelbar softban.
 - <BotIcon name="Settings" />**Var du ställer in den:** <SettingsPath to={['Skydd', 'HoneyPot']} />
 

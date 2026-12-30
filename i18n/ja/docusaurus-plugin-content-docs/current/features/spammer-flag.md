@@ -1,5 +1,6 @@
 ---
 title: "Discord のスパマーアカウントを参加時にブロック"
+heading: "Discord が報告したアカウントをブロック"
 sidebar_label: Discord に報告されたアカウント
 description: "Discord がスパマーとしてフラグを付けたアカウントを、参加した時点で隔離、キック、BAN できます。"
 keywords: ["怪しいアカウント", "スパマー", "スパマーバッジ", "通報されたアカウント"]

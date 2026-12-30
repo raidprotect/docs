@@ -1,5 +1,6 @@
 ---
 title: "Discord žurnalai: sekite, kas vyksta serveryje"
+heading: "Žurnalai: kas ką padarė jūsų serveryje"
 sidebar_label: Serverio žurnalai
 description: "Sužinokite, kas ištrynė žinutę, sukūrė kanalą ar pakeitė rolę Jūsų Discord serveryje: RaidProtect žurnalai fiksuoja kiekvieną veiksmą ir jo autorių."
 keywords: ["žinučių istorija", "ištrinta žinutė", "redaguota žinutė", "žurnalas", "kas ištrynė", "stebėjimas", "balso kanalas"]

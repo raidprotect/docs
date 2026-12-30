@@ -1,5 +1,6 @@
 ---
 title: "Discord welcome message and auto roles for new members"
+heading: "Arrivals: welcome and screen new members"
 sidebar_label: Arrivals and welcome
 description: "Welcome new members of your Discord server with a message and a card, give them an auto role and filter out brand-new accounts."
 keywords: ["welcome message", "join message", "leave message", "goodbye", "autorole", "auto role", "account age", "new accounts", "profile picture"]

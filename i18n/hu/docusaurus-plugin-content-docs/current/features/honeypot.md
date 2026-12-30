@@ -1,5 +1,6 @@
 ---
 title: "HoneyPot Discord: csapdacsatorna a spammerek ellen"
+heading: "HoneyPot: csapdacsatorna a spammerek ellen"
 sidebar_label: HoneyPot
 description: "Hozz létre csapdacsatornát a Discord szervereden: a feltört fiókok és spambotok, amelyek írnak bele, szankciót kapnak, az üzeneteik pedig törlődnek."
 keywords: ["csapdacsatorna", "botcsapda", "csali", "mézesmadzag"]
@@ -14,7 +15,7 @@ Egy [feltört fiók](/learn/token-grabber) vagy egy spambot gyakran ugyanazt az 
 
 <InBrief>
 
-- <BotIcon name="HoneyPotWhite" />**Mire jó:** feltört fiókok és botok elkapása, amelyek linkeket vagy szöveget spamelnek.
+- <BotIcon name="HoneyPotWhite" />**Mire jó:** [feltört fiókok](/learn/hacked-account) és botok elkapása, amelyek linkeket vagy szöveget spamelnek.
 - <BotIcon name="Sanctions" />**Alapértelmezés:** bekapcsolás után azonnali softbant alkalmaz.
 - <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Védelem', 'HoneyPot']} />
 

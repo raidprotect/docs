@@ -1,5 +1,6 @@
 ---
 title: "Discord şikayet sistemi: üyeleriniz uyarsın"
+heading: "Bildirimler: üyeleriniz sizi uyarabilsin"
 sidebar_label: Bildirimler
 description: "Üyeleriniz Discord sunucunuzda bir mesajı ya da profili bildirsin. Moderatörleriniz uyarı alır ve hepsini tek bir kanaldan işler."
 keywords: ["şikayet", "üye ihbar etme", "mesaj bildirme", "yetkiliye haber verme", "report"]

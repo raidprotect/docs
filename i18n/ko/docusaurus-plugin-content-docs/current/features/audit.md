@@ -1,5 +1,6 @@
 ---
 title: "Discord 보안 점검: 서버 안전 확인"
+heading: "보안 감사: 서버의 허점 찾기"
 sidebar_label: 보안 감사
 description: "/audit으로 Discord 서버 보안을 점검하세요. 100점 만점 점수와 취약점 목록, 대부분 고쳐 주는 버튼까지."
 keywords: ["서버 보안", "보안 점검", "위험한 권한", "취약점", "서버 진단"]
@@ -46,7 +47,7 @@ import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 |---|---|---|
 | **서버 설정** | 인증 수준, 선정적인 콘텐츠 필터, 관리용 2단계 인증(2FA), 기본 알림 설정, 레이드 알림 | DM Lock(공개 서버), 봇 수 |
 | **역할** | `@everyone` 권한, 스스로 얻을 수 있는 역할, 초대 링크로 부여되는 역할, 관리자 역할 | 관리자 권한 봇 |
-| **채널** | `@everyone`의 채널 권한, 중복된 채널 권한 | 운영진 역할의 발언 허용, 오래된 웹후크 |
+| **채널** | `@everyone`의 채널 권한, 중복된 채널 권한 | 운영진 역할의 발언 허용, 오래된 [웹후크](/learn/discord-webhook) |
 
 이 점검들에 대해 몇 가지 설명드려요.
 
@@ -107,7 +108,7 @@ RaidProtect의 `/audit` 명령어를 실행하세요. 서버 설정, 역할, 채
 
 ### Discord 서버를 안전하게 만들려면 어떻게 하나요?
 
-감사가 확인하는 항목부터 시작하세요. 인증 수준을 “**중간**” 이상으로 올리고, 선정적인 콘텐츠 필터를 모든 멤버에게 켜고, 관리 작업에 2단계 인증을 요구하고, `@everyone`에서 민감한 권한을 모두 빼세요. 그다음 [Authentication Manager](./authentication-manager.mdx)로 관리자 역할을 보호하세요.
+[핵심 설정](/learn/secure-discord-server)부터 시작하세요. 감사가 그중 일부를 확인해요. 인증 수준을 “**중간**” 이상으로 올리고, 선정적인 콘텐츠 필터를 모든 멤버에게 켜고, 관리 작업에 2단계 인증을 요구하고, `@everyone`에서 민감한 권한을 모두 빼세요. 그다음 [Authentication Manager](./authentication-manager.mdx)로 관리자 역할을 보호하세요.
 
 ### Discord에서 `@everyone`에게서 어떤 권한을 빼야 하나요?
 
