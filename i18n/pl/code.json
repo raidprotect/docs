@@ -12401,5 +12401,249 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Nie każdy serwer przyciąga te same kłopoty: zobacz, co radzimy dla [serwera gamingowego](/communities/games), dla [Discorda twórcy](/communities/creators) albo dla [Discorda firmy](/business)."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} serwer|{count} serwery|{count} serwerów|{count} serwera",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Klaster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} członek|{count} członków|{count} członków|{count} członka",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Oczekujące",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Czas działania: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Każdy klaster obsługuje bota dla części serwerów.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Szczegóły według klastrów",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Bot może odpowiadać z opóźnieniem lub wcale.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect ma zakłócenia na niektórych serwerach",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Podwójna tarcza!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minigra: blokuj spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Obracaj tarczę myszą lub strzałkami. Zielone bonusy przepuszczaj.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Zagraj w blokowanie spamu",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Pierścień naprawiony!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Zablokowany spam: {score}. Rekord: {best}. Kliknij logo, aby zagrać ponownie.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Przesuwaj palcem, aby obracać. Zielone bonusy przepuszczaj.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Większa tarcza!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Czy RaidProtect jest online? Śledź jego status na żywo i sprawdź, czy awaria dotyczy Twojego serwera Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Status RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Sprawdzamy, czy bot jest online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Stan RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Bot nie odpowiada u Ciebie?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Czy to dotyczy Twojego serwera?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect nie odpowiada na tym serwerze",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nie możemy odczytać stanu bota. Spróbuj ponownie za chwilę.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Wpisz ID swojego serwera (ciąg cyfr) lub link z zaproszeniem.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "To zaproszenie nie istnieje lub wygasło.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Sprawdzanie się nie powiodło. Spróbuj ponownie za chwilę.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Zbyt wiele sprawdzeń z rzędu. Spróbuj ponownie za chwilę.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Wklej zaproszenie na swój serwer lub jego ID, a my to sprawdzimy.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Bot nie odpowiada? Upewnij się, że jest na Twoim serwerze.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Sprawdź swój serwer",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Klaster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect jest online dla tego serwera",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect łączy się ponownie dla tego serwera",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Sprawdzanie…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect uruchamia się ponownie dla tego serwera",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Wróci sam, nie musisz nic robić.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Sprawdź",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, czeka na klaster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Wszystko działa na wszystkich serwerach.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect jest online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Bot nie odpowiada teraz na żadnym serwerze.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect ma awarię",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Widok częściowy: niektóre klastry jeszcze nie odpowiedziały.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Strona odświeża się co {seconds} s.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Bot stopniowo wraca na wszystkie serwery. Jeśli u Ciebie jeszcze nie odpowiada, poczekaj: nie musisz nic robić.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect uruchamia się ponownie",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Dane sprzed {seconds} s.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Zakłócenia",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Restartuje się",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "klastrów online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "połączonych serwerów",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "członków na tych serwerach",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nie możemy odczytać stanu RaidProtect. Bot może działać normalnie: spróbuj ponownie za chwilę.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Status niedostępny",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Nasze usługi nie odpowiadają. Dashboard prawdopodobnie nie działa, a problem może dotyczyć też bota.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect ma zakłócenia",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shardy online: {ready} z {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

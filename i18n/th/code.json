@@ -12401,5 +12401,249 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "แต่ละเซิร์ฟเวอร์เจอปัญหาไม่เหมือนกัน ดูคำแนะนำของเราสำหรับ[เซิร์ฟเวอร์เกมมิ่ง](/communities/games) [Discord ของครีเอเตอร์](/communities/creators) หรือ [Discord ของธุรกิจ](/business)"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} เซิร์ฟเวอร์",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "คลัสเตอร์ {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "สมาชิก {count} คน",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "รออยู่",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "อัปไทม์: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "แต่ละคลัสเตอร์รันบอทให้เซิร์ฟเวอร์ส่วนหนึ่ง",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "รายละเอียดแต่ละคลัสเตอร์",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "บอทอาจตอบช้า หรือไม่ตอบเลย",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect ขัดข้องในบางเซิร์ฟเวอร์",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "โล่คู่!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "มินิเกม: บล็อกสแปม",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "หมุนโล่ด้วยเมาส์หรือปุ่มลูกศร ปล่อยให้โบนัสสีเขียวผ่านเข้าไป",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "เล่นเกมบล็อกสแปม",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "ซ่อมวงแหวนแล้ว!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "บล็อกสแปมได้: {score} สถิติสูงสุด: {best} คลิกโลโก้เพื่อเล่นอีกครั้ง",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "ปัดนิ้วเพื่อหมุน ปล่อยให้โบนัสสีเขียวผ่านเข้าไป",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "โล่กว้างขึ้น!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect ออนไลน์อยู่ไหม ติดตามสถานะแบบเรียลไทม์ และเช็กว่าเซิร์ฟเวอร์ Discord ของคุณได้รับผลกระทบจากเหตุขัดข้องหรือไม่",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "สถานะของ RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "กำลังตรวจสอบว่าบอทออนไลน์อยู่ไหม…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "สถานะของ RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "บอทไม่ตอบในเซิร์ฟเวอร์ของคุณใช่ไหม",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "เซิร์ฟเวอร์ของคุณได้รับผลกระทบไหม",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect ไม่ตอบสนองในเซิร์ฟเวอร์นี้",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "อ่านสถานะของบอทไม่ได้ โปรดลองอีกครั้งในอีกสักครู่",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "ใส่ ID เซิร์ฟเวอร์ของคุณ (ตัวเลขชุดหนึ่ง) หรือลิงก์เชิญ",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "คำเชิญนี้ไม่มีอยู่หรือหมดอายุแล้ว",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "ตรวจสอบไม่สำเร็จ โปรดลองอีกครั้งในอีกสักครู่",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "ตรวจสอบติดกันหลายครั้งเกินไป โปรดลองอีกครั้งในอีกสักครู่",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "วางคำเชิญหรือ ID ของเซิร์ฟเวอร์คุณ แล้วเราจะตรวจสอบให้",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "บอทไม่ตอบใช่ไหม ตรวจดูว่าบอทอยู่ในเซิร์ฟเวอร์ของคุณจริง",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "ตรวจสอบเซิร์ฟเวอร์ของคุณ",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "คลัสเตอร์ {cluster} ชาร์ด {shard}",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect ออนไลน์สำหรับเซิร์ฟเวอร์นี้",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect กำลังเชื่อมต่อใหม่สำหรับเซิร์ฟเวอร์นี้",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "กำลังตรวจสอบ…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect กำลังรีสตาร์ตสำหรับเซิร์ฟเวอร์นี้",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "บอทจะกลับมาเอง คุณไม่ต้องทำอะไร",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "ตรวจสอบ",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "ชาร์ด {shard} กำลังรอคลัสเตอร์",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "ทุกอย่างทำงานปกติในทุกเซิร์ฟเวอร์",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect ออนไลน์อยู่",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "ขณะนี้บอทไม่ตอบสนองในเซิร์ฟเวอร์ใดเลย",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect ล่มอยู่",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "ข้อมูลยังไม่ครบ: บางคลัสเตอร์ยังไม่ตอบกลับ",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "หน้านี้อัปเดตทุก {seconds} วินาที",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "บอทกำลังทยอยกลับมาในทุกเซิร์ฟเวอร์ ถ้าในเซิร์ฟเวอร์ของคุณยังไม่ตอบ โปรดรอสักครู่ คุณไม่ต้องทำอะไร",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect กำลังรีสตาร์ต",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "ข้อมูลนี้เป็นของเมื่อ {seconds} วินาทีที่แล้ว",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "ขัดข้อง",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "ออฟไลน์",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "ออนไลน์",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "กำลังรีสตาร์ต",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "คลัสเตอร์ที่ออนไลน์",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "เซิร์ฟเวอร์ที่เชื่อมต่ออยู่",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "สมาชิกในเซิร์ฟเวอร์เหล่านั้น",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "อ่านสถานะของ RaidProtect ไม่ได้ บอทอาจยังทำงานปกติดี โปรดลองอีกครั้งในอีกสักครู่",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "ไม่สามารถดูสถานะได้",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "บริการของเราไม่ตอบสนอง แดชบอร์ดน่าจะใช้งานไม่ได้ และบอทอาจได้รับผลกระทบด้วย",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect ขัดข้อง",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "ชาร์ดที่ออนไลน์: {ready} จาก {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

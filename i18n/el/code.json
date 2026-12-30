@@ -12401,5 +12401,249 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Δεν τραβούν όλοι οι διακομιστές τους ίδιους μπελάδες: δείτε τι προτείνουμε για έναν [διακομιστή gaming](/communities/games), για το [Discord ενός δημιουργού](/communities/creators) ή για [αυτό μιας επιχείρησης](/business)."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} διακομιστής|{count} διακομιστές",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Cluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} μέλος|{count} μέλη",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Σε αναμονή",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Uptime: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Κάθε cluster λειτουργεί το bot για ένα μέρος των διακομιστών.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Λεπτομέρειες ανά cluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Το bot μπορεί να απαντά αργά ή να μην απαντά καθόλου.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "Το RaidProtect έχει προβλήματα σε ορισμένους διακομιστές",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Διπλή ασπίδα!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini-παιχνίδι: μπλοκάρετε το spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Περιστρέψτε την ασπίδα με το ποντίκι ή τα βέλη. Αφήστε τα πράσινα μπόνους να περάσουν.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Παίξτε μπλοκάροντας το spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Ο δακτύλιος επισκευάστηκε!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam που μπλοκαρίστηκαν: {score}. Ρεκόρ: {best}. Κάντε κλικ στο λογότυπο για να ξαναπαίξετε.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Σύρετε το δάχτυλο για περιστροφή. Αφήστε τα πράσινα μπόνους να περάσουν.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Μεγαλύτερη ασπίδα!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Είναι online το RaidProtect; Δείτε ζωντανά την κατάστασή του και ελέγξτε αν μια βλάβη επηρεάζει τον διακομιστή σας στο Discord.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Κατάσταση του RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Ελέγχουμε αν το bot είναι online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Κατάσταση του RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Το bot δεν απαντά στον διακομιστή σας;",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Επηρεάζεται ο διακομιστής σας;",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "Το RaidProtect δεν απαντά σε αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Δεν μπορούμε να διαβάσουμε την κατάσταση του bot. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Εισαγάγετε το ID του διακομιστή σας (μια σειρά ψηφίων) ή έναν σύνδεσμο πρόσκλησης.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Αυτή η πρόσκληση δεν υπάρχει ή έχει λήξει.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Η αναζήτηση απέτυχε. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Πάρα πολλές αναζητήσεις στη σειρά. Δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Επικολλήστε μια πρόσκληση του διακομιστή σας ή το ID του και θα το ελέγξουμε εμείς.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Το bot δεν απαντά; Βεβαιωθείτε ότι βρίσκεται στον διακομιστή σας.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Ελέγξτε τον διακομιστή σας",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Cluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "Το RaidProtect είναι online για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "Το RaidProtect επανασυνδέεται για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Αναζήτηση…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "Το RaidProtect επανεκκινείται για αυτόν τον διακομιστή",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Θα επανέλθει από μόνο του, δεν χρειάζεται να κάνετε τίποτα.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Έλεγχος",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, σε αναμονή για cluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Όλα λειτουργούν, σε όλους τους διακομιστές.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "Το RaidProtect είναι online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Αυτή τη στιγμή το bot δεν απαντά σε κανέναν διακομιστή.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "Το RaidProtect είναι εκτός λειτουργίας",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Μερική εικόνα: ορισμένα clusters δεν έχουν απαντήσει ακόμα.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Η σελίδα ανανεώνεται κάθε {seconds} δευτερόλεπτα.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Το bot επιστρέφει σταδιακά σε όλους τους διακομιστές. Αν δεν απαντά ακόμα στον δικό σας, περιμένετε: δεν χρειάζεται να κάνετε τίποτα.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "Το RaidProtect επανεκκινείται",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Αυτά τα δεδομένα είναι πριν από {seconds} δευτερόλεπτα.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Με προβλήματα",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Επανεκκίνηση",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "clusters online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "συνδεδεμένοι διακομιστές",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "μέλη σε αυτούς τους διακομιστές",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Δεν μπορούμε να διαβάσουμε την κατάσταση του RaidProtect. Το bot μπορεί να λειτουργεί κανονικά: δοκιμάστε ξανά σε λίγο.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Η κατάσταση δεν είναι διαθέσιμη",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Οι υπηρεσίες μας δεν απαντούν. Το dashboard πιθανότατα δεν λειτουργεί και μπορεί να επηρεάζεται και το bot.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "Το RaidProtect έχει προβλήματα",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shards σε λειτουργία: {ready} από {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }
