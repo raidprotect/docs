@@ -1,149 +1,153 @@
-import React, {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
+import React, {useEffect, useMemo, useState, type ReactNode} from 'react'
+import clsx from 'clsx'
 import Layout from '@theme/Layout'
 import Translate, {translate} from '@docusaurus/Translate'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 
-import ClusterGrid, {type SearchHit} from '@site/src/components/status/ClusterGrid'
+import ClusterGrid from '@site/src/components/status/ClusterGrid'
+import SupportCta from '@site/src/components/docs/SupportCta'
 import GuildLookup from '@site/src/components/status/GuildLookup'
 import {locate} from '@site/src/components/status/lookup'
 import {deriveGlobalState, type GlobalState} from '@site/src/components/status/types'
 import {useFleetStatus} from '@site/src/components/status/useFleetStatus'
+import shared from '@site/src/components/landing/styles/shared.module.css'
 import styles from './status.module.css'
 
-function bannerTitle(state: GlobalState | 'loading' | 'unavailable'): string {
-    switch (state) {
+type View = Exclude<GlobalState, 'unknown'> | 'loading' | 'unavailable'
+
+const TONES: Record<View, string> = {operational: 'operational', disruption: 'degraded', outage: 'down', loading: 'neutral', unavailable: 'neutral'}
+
+function heading(view: View): [string, string] {
+    switch (view) {
         case 'operational':
-            return translate({id: 'status.banner.operational', message: 'Tout va bien', description: 'Status page: global banner, everything works'})
+            return [
+                translate({id: 'status.operational.title', message: 'RaidProtect fonctionne normalement', description: 'Status page: main heading, everything works'}),
+                translate({id: 'status.operational.text', message: 'Le bot est en ligne partout. Vous pouvez aussi vérifier votre serveur.', description: 'Status page: text under the heading, everything works'}),
+            ]
         case 'disruption':
-            return translate({id: 'status.banner.disruption', message: 'Perturbation en cours', description: 'Status page: global banner, some clusters are degraded or down'})
-        case 'unknown':
-            return translate({id: 'status.banner.unknown', message: 'État inconnu', description: 'Status page: global banner when the API returns no cluster'})
+            return [
+                translate({id: 'status.disruption.title', message: 'RaidProtect est perturbé sur certains serveurs', description: 'Status page: main heading, part of the bot is down'}),
+                translate({id: 'status.disruption.text', message: 'Le bot peut répondre lentement ou ne pas répondre du tout. Vérifiez si votre serveur est concerné.', description: 'Status page: text under the heading, part of the bot is down'}),
+            ]
         case 'outage':
-            return translate({id: 'status.banner.outage', message: 'Panne', description: 'Status page: global banner, outage'})
+            return [
+                translate({id: 'status.outage.title', message: 'RaidProtect est en panne', description: 'Status page: main heading, outage'}),
+                translate({id: 'status.outage.text', message: 'Le bot ne répond sur aucun serveur pour le moment.', description: 'Status page: text under the heading, outage'}),
+            ]
         case 'loading':
-            return translate({id: 'status.banner.loading', message: "Chargement de l'état…", description: 'Status page: global banner while loading'})
+            return [
+                translate({id: 'status.loading.title', message: 'État de RaidProtect', description: 'Status page: main heading while loading'}),
+                translate({id: 'status.loading.text', message: 'On vérifie si le bot est en ligne…', description: 'Status page: text under the heading while loading'}),
+            ]
         default:
-            return translate({id: 'status.banner.unavailable', message: 'Statut indisponible', description: 'Status page: global banner when the status cannot be fetched'})
+            return [
+                translate({id: 'status.unavailable.title', message: 'Statut indisponible', description: 'Status page: main heading when the status cannot be read'}),
+                translate({id: 'status.unavailable.text', message: "On n'arrive pas à lire l'état de RaidProtect. Le bot peut très bien fonctionner : réessayez dans quelques instants.", description: 'Status page: text under the heading when the status cannot be read'}),
+            ]
     }
 }
 
 export default function StatusPage(): ReactNode {
     const {siteConfig, i18n} = useDocusaurusContext()
-    const apiUrl = String(siteConfig.customFields?.statusApiUrl ?? '')
-    const {data, problem, loading, lastOkAt} = useFleetStatus(apiUrl)
+    const {data, loading, lastOkAt} = useFleetStatus(String(siteConfig.customFields?.statusApiUrl ?? ''))
+    const clusters = data?.clusters.filter((c) => c.id !== 'unassigned') ?? []
     const locale = i18n.currentLocale
     const number = new Intl.NumberFormat(locale)
 
-    let banner: GlobalState | 'loading' | 'unavailable'
-    if (data) banner = deriveGlobalState(data.clusters)
-    else if (problem === 'outage') banner = 'outage'
-    else if (problem === 'unavailable') banner = 'unavailable'
-    else banner = loading ? 'loading' : 'unavailable'
+    const state = data ? deriveGlobalState(data.clusters) : 'unknown'
+    const view: View = state !== 'unknown' ? state : loading ? 'loading' : 'unavailable'
+    const [title, text] = heading(view)
 
-    const tone = banner === 'operational' ? 'operational' : banner === 'disruption' ? 'degraded' : banner === 'outage' ? 'down' : 'neutral'
-    const ageSeconds = data?.ageSeconds ?? 0
-    // Force un rendu toutes les 5 s pour que l'âge reste à jour (onglet visible, données présentes).
+    // Nouveau rendu toutes les 5 s, pour que l'âge des données reste juste.
     const [, setTick] = useState(0)
     useEffect(() => {
         if (lastOkAt === null) return undefined
-        const timer = setInterval(() => {
-            if (!document.hidden) setTick((t) => t + 1)
-        }, 5000)
+        const timer = setInterval(() => !document.hidden && setTick((t) => t + 1), 5000)
         return () => clearInterval(timer)
     }, [lastOkAt])
-    // Dernier serveur cherché ; le shard est recalculé sur chaque nouvelle réponse (total de l'époque en cours).
-    const [search, setSearch] = useState<{guildId: string; token: number} | null>(null)
-    const searchCount = useRef(0)
-    const located = useMemo(() => (search ? locate(search.guildId, data) : null), [search, data])
-    const hit: SearchHit | null = search && located?.cluster ? {clusterId: located.cluster.id, shard: located.shard, token: search.token} : null
-    const outdatedSeconds = lastOkAt !== null && Date.now() - lastOkAt > 90_000 ? Math.round((Date.now() - lastOkAt) / 1000) : null
+    const sinceLastOk = lastOkAt === null ? 0 : Math.round((Date.now() - lastOkAt) / 1000)
+    const age = (data?.stale ? (data.ageSeconds ?? 0) : 0) + (sinceLastOk > 90 ? sinceLastOk : 0)
 
-    const totals: Array<[string, number]> = data
-        ? [
-              [translate({id: 'status.totals.shards', message: 'Shards', description: 'Status page: total shards'}), data.totals.shards],
-              [translate({id: 'status.totals.shardsReady', message: 'Shards prêts', description: 'Status page: ready shards'}), data.totals.shardsReady],
-              [translate({id: 'status.totals.guilds', message: 'Serveurs', description: 'Status page: total servers'}), data.totals.guilds],
-              [translate({id: 'status.totals.members', message: 'Membres', description: 'Status page: total members'}), data.totals.members],
-          ]
-        : []
-
-    const title = translate({id: 'status.head.title', message: 'Statut de RaidProtect', description: 'Status page: browser tab title'})
-    const description = translate({id: 'status.head.description', message: "L'état en direct de RaidProtect : clusters, shards et recherche par serveur.", description: 'Status page: meta description'})
+    const [guildId, setGuildId] = useState<string | null>(null)
+    const located = useMemo(() => (guildId ? locate(guildId, data) : null), [guildId, data])
 
     return (
-        <Layout title={title} description={description}>
-            <main className={styles.page}>
-                <header className={styles.header}>
-                    <h1 className={styles.title}>
-                        <Translate id="status.title" description="Status page: main heading">
-                            État de RaidProtect
-                        </Translate>
-                    </h1>
-                    <p className={styles.subtitle}>
-                        <Translate id="status.subtitle" description="Status page: subtitle">
-                            Suivi en direct. Mise à jour toutes les 30 secondes.
-                        </Translate>
-                    </p>
-                </header>
+        <Layout
+            title={translate({id: 'status.head.title', message: 'Statut de RaidProtect', description: 'Status page: browser tab title'})}
+            description={translate({id: 'status.head.description', message: 'RaidProtect est-il en ligne ? Suivez son état en direct et vérifiez si votre serveur Discord est concerné par une panne.', description: 'Status page: meta description'})}>
+            <main className={clsx(shared.landing, styles.page, styles[`tone_${TONES[view]}`])}>
+                <div className={shared.container}>
+                    <header className={styles.hero}>
+                        <div>
+                            <div role="status">
+                                <h1 className={styles.title}>{title}</h1>
+                                <p className={styles.intro}>{text}</p>
+                            </div>
+                            {view !== 'unavailable' && <GuildLookup fleet={data} located={located} onReset={() => setGuildId(null)} onFound={setGuildId} />}
+                        </div>
+                        <div className={styles.beacon} aria-hidden="true">
+                            <span className={styles.ring} />
+                            <span className={styles.ring} />
+                            <span className={styles.core}>
+                                <img src="/img/rp-mark.svg" alt="" />
+                            </span>
+                        </div>
+                    </header>
 
-                <div className={`${styles.banner} ${styles[`tone_${tone}`]}`} role="status">
-                    <span className={styles.bannerDot} aria-hidden="true" />
-                    <div>
-                        <p className={styles.bannerTitle}>{bannerTitle(banner)}</p>
-                        {!data && problem && (
-                            <p className={styles.bannerText}>
-                                {problem === 'outage'
-                                    ? translate({id: 'status.outage.description', message: "Aucune donnée n'est disponible pour le moment.", description: 'Status page: text under the outage banner when the API answers 503'})
-                                    : translate({id: 'status.unavailable.description', message: "Impossible de récupérer l'état pour le moment. Réessaie dans quelques instants.", description: 'Status page: text under the unavailable banner'})}
-                            </p>
-                        )}
-                        {data && !data.complete && (
-                            <p className={styles.bannerText}>
-                                <Translate id="status.partial" description="Status page: discreet note when the data is incomplete">
-                                    Données partielles
-                                </Translate>
-                            </p>
-                        )}
-                    </div>
-                </div>
-
-                {(data?.stale || outdatedSeconds !== null) && (
-                    <div className={styles.freshness}>
-                        {data?.stale && (
-                            <p>
-                                {translate({id: 'status.stale', message: "Données d'il y a {seconds} s", description: 'Status page: age of stale data in seconds'}, {seconds: ageSeconds})}
-                            </p>
-                        )}
-                        {outdatedSeconds !== null && (
-                            <p>
-                                {translate({id: 'status.outdated', message: 'Dernière mise à jour il y a {seconds} s', description: 'Status page: shown when the last successful refresh is older than 90 seconds'}, {seconds: outdatedSeconds})}
-                            </p>
-                        )}
-                    </div>
-                )}
-
-                {data && (
-                    <>
-                        <dl className={styles.totals}>
-                            {totals.map(([label, value]) => (
-                                <div key={label} className={styles.total}>
-                                    <dt>{label}</dt>
-                                    <dd>{number.format(value)}</dd>
+                    {data && (
+                        <>
+                            <dl className={styles.totals}>
+                                <div>
+                                    <dd>{number.format(data.totals.guilds)}</dd>
+                                    <dt>
+                                        <Translate id="status.totals.guilds" description="Status page: servers currently connected">serveurs connectés</Translate>
+                                    </dt>
                                 </div>
-                            ))}
-                        </dl>
-                        <section aria-labelledby="status-clusters-title">
-                            <h2 id="status-clusters-title" className={styles.sectionTitle}>
-                                <Translate id="status.clusters.title" description="Status page: heading of the clusters grid">
-                                    Clusters
-                                </Translate>
-                            </h2>
-                            <ClusterGrid clusters={data.clusters} locale={locale} hit={hit} />
-                        </section>
-                    </>
-                )}
+                                <div>
+                                    <dd>{number.format(data.totals.members)}</dd>
+                                    <dt>
+                                        <Translate id="status.totals.members" description="Status page: members of the connected servers">membres sur ces serveurs</Translate>
+                                    </dt>
+                                </div>
+                                <div>
+                                    <dd>
+                                        {number.format(clusters.filter((c) => c.state === 'operational').length)}
+                                        <span> / {number.format(clusters.length)}</span>
+                                    </dd>
+                                    <dt>
+                                        <Translate id="status.totals.clusters" description="Status page: online clusters over all clusters">clusters en ligne</Translate>
+                                    </dt>
+                                </div>
+                            </dl>
 
-                <GuildLookup fleet={data} located={located} onReset={() => setSearch(null)} onFound={(guildId) => setSearch({guildId, token: ++searchCount.current})} />
+                            <section>
+                                <h2 className={styles.sectionTitle}>
+                                    <Translate id="status.clusters.title" description="Status page: heading of the clusters section">Le détail par cluster</Translate>
+                                </h2>
+                                <p className={styles.sectionText}>
+                                    <Translate id="status.clusters.text" description="Status page: explains shards and clusters">
+                                        Chaque cluster fait tourner le bot pour une partie des serveurs.
+                                    </Translate>{' '}
+                                    {!data.complete && (
+                                        <>
+                                            <Translate id="status.partial" description="Status page: note when some clusters have not answered yet">Vue partielle : certains clusters n'ont pas encore répondu.</Translate>{' '}
+                                        </>
+                                    )}
+                                    {age > 0 ? (
+                                        <Translate id="status.stale" description="Status page: age of the data" values={{seconds: number.format(age)}}>
+                                            {'Ces données datent de {seconds} secondes.'}
+                                        </Translate>
+                                    ) : (
+                                        <Translate id="status.refresh" description="Status page: refresh interval">La page se met à jour toutes les 30 secondes.</Translate>
+                                    )}
+                                </p>
+                                <ClusterGrid clusters={data.clusters} locale={locale} hitShard={located?.shard ?? null} />
+                            </section>
+                        </>
+                    )}
+
+                    <SupportCta />
+                </div>
             </main>
         </Layout>
     )

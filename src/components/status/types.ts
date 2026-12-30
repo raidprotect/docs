@@ -10,6 +10,10 @@ export type ShardInfo = {
 export type ClusterInfo = {
     id: number | 'unassigned'
     state: ClusterState
+    /** Absent tant que la gateway ne l'envoie pas. */
+    members?: number
+    /** Dernier démarrage (ISO 8601). Absent tant que la gateway ne l'envoie pas. */
+    startedAt?: string
     shards: ShardInfo[]
 }
 

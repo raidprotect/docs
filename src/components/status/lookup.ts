@@ -11,7 +11,8 @@ export class LookupError extends Error {
 }
 
 const SNOWFLAKE = /^\d{17,20}$/
-const INVITE_URL = /^(?:https?:\/\/)?(?:www\.)?(?:discord\.gg|discord(?:app)?\.com\/invite)\/([A-Za-z0-9-]{2,64})\/?(?:[?#].*)?$/i
+// discord.gg/abc, .gg/abc, gg/abc, /abc, discord.com/invite/abc, avec ou sans https.
+const INVITE_URL = /^<?(?:https?:\/\/)?(?:www\.)?(?:(?:discord)?\.?gg|discord(?:app)?\.com\/invite)?\/([A-Za-z0-9-]{2,64})\/?(?:[?#].*)?>?$/i
 const INVITE_CODE = /^[A-Za-z0-9-]{2,64}$/
 
 /** Distingue un identifiant Discord d'une invitation ; null si l'entrée n'est ni l'un ni l'autre. */

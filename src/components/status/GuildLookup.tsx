@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState, type FormEvent, type ReactNode} from 'react'
-import Translate, {translate} from '@docusaurus/Translate'
-import {clusterStateLabel} from './labels'
+import {translate} from '@docusaurus/Translate'
+import clsx from 'clsx'
 import {fetchInviteGuildId, fleetUsable, LookupError, parseQuery, type Located, type LookupFailure} from './lookup'
 import type {FleetStatus} from './types'
 import styles from '@site/src/pages/status.module.css'
@@ -8,15 +8,15 @@ import styles from '@site/src/pages/status.module.css'
 function errorMessage(error: LookupFailure): string {
     switch (error) {
         case 'invalid_query':
-            return translate({id: 'status.lookup.error.invalidQuery', message: "Entre l'identifiant de ton serveur (une suite de chiffres) ou un lien d'invitation valide.", description: 'Status page: lookup error, query is not a snowflake or an invite'})
+            return translate({id: 'status.lookup.error.invalidQuery', message: "Entrez l'identifiant de votre serveur (une suite de chiffres) ou un lien d'invitation.", description: 'Status page: lookup error, query is not a snowflake or an invite'})
         case 'invite_not_found':
-            return translate({id: 'status.lookup.error.inviteNotFound', message: 'Invitation inconnue ou expirée', description: 'Status page: lookup error, invite unknown or expired'})
+            return translate({id: 'status.lookup.error.inviteNotFound', message: "Cette invitation n'existe pas ou a expiré.", description: 'Status page: lookup error, invite unknown or expired'})
         case 'rate_limited':
-            return translate({id: 'status.lookup.error.rateLimited', message: 'Trop de recherches, réessaie dans un instant', description: 'Status page: lookup error, Discord rate limited the invite lookup'})
+            return translate({id: 'status.lookup.error.rateLimited', message: "Trop de recherches d'affilée. Réessayez dans un instant.", description: 'Status page: lookup error, Discord rate limited the invite lookup'})
         case 'fleet_unavailable':
-            return translate({id: 'status.lookup.error.fleetUnavailable', message: "État de la flotte indisponible, réessaie dans un instant", description: 'Status page: lookup error, no fleet data to compute the shard'})
+            return translate({id: 'status.lookup.error.fleetUnavailable', message: "On n'arrive pas à lire l'état du bot. Réessayez dans un instant.", description: 'Status page: lookup error, no fleet data to compute the shard'})
         default:
-            return translate({id: 'status.lookup.error.network', message: 'La recherche a échoué, réessaie dans un instant', description: 'Status page: lookup error, the invite lookup failed on the network'})
+            return translate({id: 'status.lookup.error.network', message: 'La recherche a échoué. Réessayez dans un instant.', description: 'Status page: lookup error, the invite lookup failed on the network'})
     }
 }
 
@@ -76,53 +76,54 @@ export default function GuildLookup({fleet, located, onFound, onReset}: Props): 
         }
     }
 
-    const inputId = 'status-lookup-input'
+    const label = translate({id: 'status.lookup.label', message: 'Vérifier votre serveur', description: 'Status page: label of the server lookup field'})
 
     return (
-        <section className={styles.lookup} aria-labelledby="status-lookup-title">
-            <h2 id="status-lookup-title" className={styles.sectionTitle}>
-                <Translate id="status.lookup.title" description="Status page: heading of the server lookup section">
-                    Trouver le shard de ton serveur
-                </Translate>
-            </h2>
-            <form className={styles.lookupForm} onSubmit={onSubmit}>
-                <label htmlFor={inputId} className={styles.lookupLabel}>
-                    <Translate id="status.lookup.label" description="Status page: label of the server lookup field">
-                        Identifiant ou invitation de ton serveur
-                    </Translate>
-                </label>
-                <div className={styles.lookupRow}>
-                    <input
-                        id={inputId}
-                        className={styles.lookupInput}
-                        type="text"
-                        value={query}
-                        maxLength={200}
-                        autoComplete="off"
-                        spellCheck={false}
-                        placeholder={translate({id: 'status.lookup.placeholder', message: '123456789012345678 ou discord.gg/abc', description: 'Status page: placeholder of the server lookup field'})}
-                        onChange={(e) => setQuery(e.target.value)}
-                    />
-                    <button type="submit" className={styles.lookupButton} disabled={!query.trim()}>
-                        {busy
-                            ? translate({id: 'status.lookup.searching', message: 'Recherche…', description: 'Status page: lookup button while searching'})
-                            : translate({id: 'status.lookup.submit', message: 'Rechercher', description: 'Status page: lookup button'})}
-                    </button>
-                </div>
+        <div className={styles.lookup}>
+            <form className={styles.search} role="search" onSubmit={onSubmit}>
+                <img src="/img/icons/iconSearch.svg" alt="" width={20} height={20} />
+                <input
+                    type="text"
+                    value={query}
+                    maxLength={200}
+                    autoComplete="off"
+                    spellCheck={false}
+                    aria-label={label}
+                    placeholder={translate({id: 'status.lookup.placeholder', message: 'Lien (discord.gg/…) ou ID', description: 'Status page: placeholder of the server lookup field'})}
+                    onChange={(e) => setQuery(e.target.value)}
+                />
+                <button type="submit">
+                    {busy
+                        ? translate({id: 'status.lookup.searching', message: 'Recherche…', description: 'Status page: lookup button while searching'})
+                        : translate({id: 'status.lookup.submit', message: 'Vérifier', description: 'Status page: lookup button'})}
+                </button>
             </form>
-            <div className={styles.lookupOutput} aria-live="polite">
-                {error && <p className={styles.lookupError}>{errorMessage(error)}</p>}
-                {!error && located && (
-                    <p className={styles.lookupResult}>
-                        {located.cluster === null
-                            ? translate({id: 'status.lookup.unassigned', message: 'Shard {shard} : non assigné pour le moment', description: 'Status page: lookup result when the shard is unassigned or absent from the grid'}, {shard: located.shard})
-                            : translate(
-                                  {id: 'status.lookup.result', message: 'Ce serveur serait servi par le shard {shard}, cluster {cluster} ({state})', description: 'Status page: lookup result, wording must not claim the bot is on the server'},
-                                  {shard: located.shard, cluster: String(located.cluster.id), state: clusterStateLabel(located.cluster.state)},
-                              )}
-                    </p>
-                )}
+            <div className={styles.answer} aria-live="polite">
+                {error && <p>{errorMessage(error)}</p>}
+                {!error && located && <Answer located={located} />}
             </div>
-        </section>
+        </div>
+    )
+}
+
+function Answer({located: {shard, cluster}}: {located: Located}): ReactNode {
+    const state = cluster?.shards.find((s) => s.id === shard)?.state ?? 'down'
+    return (
+        <>
+            <p className={clsx(styles.answerTitle, styles[`tone_${state === 'ready' ? 'operational' : state === 'down' ? 'down' : 'degraded'}`])}>
+                {state === 'ready'
+                    ? translate({id: 'status.lookup.ready', message: 'RaidProtect est en ligne pour ce serveur', description: 'Status page: lookup result, must not claim the bot is on the server'})
+                    : state === 'down'
+                      ? translate({id: 'status.lookup.down', message: 'RaidProtect ne répond pas pour ce serveur', description: 'Status page: lookup result, shard down'})
+                      : translate({id: 'status.lookup.reconnecting', message: 'RaidProtect se reconnecte pour ce serveur', description: 'Status page: lookup result, shard starting or reconnecting'})}
+            </p>
+            <p>
+                {cluster
+                    ? translate({id: 'status.lookup.place', message: 'Cluster {cluster}, shard {shard}.', description: 'Status page: where the server is'}, {shard, cluster: String(cluster.id)})
+                    : translate({id: 'status.lookup.unassigned', message: "Shard {shard}, en attente d'un cluster.", description: 'Status page: the shard has no cluster yet'}, {shard})}{' '}
+                {state === 'ready' &&
+                    translate({id: 'status.lookup.hint', message: "Le bot ne répond pas ? Vérifiez qu'il est bien sur votre serveur.", description: 'Status page: hint when the shard is online'})}
+            </p>
+        </>
     )
 }
