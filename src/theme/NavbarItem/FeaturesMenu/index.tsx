@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import {useLocation} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Link from '@docusaurus/Link';
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate from '@docusaurus/Translate';
 import BotIcon from '@site/src/components/BotIcon';
 import FeatureBadges from '@site/src/components/FeatureBadges';
 import {featureUrl, useFeatureCategories} from '@site/src/components/FeatureList/catalog';
@@ -14,12 +14,6 @@ interface Props {
   mobile?: boolean;
   onClick?: () => void;
 }
-
-const LINKS = () => [
-  {to: '/docs/features', icon: 'AntiraidWhite', label: translate({id: 'nav.features', message: 'Toutes les fonctionnalités'})},
-  {to: '/commands', icon: 'SupportsCommand', label: translate({id: 'nav.commands', message: 'Toutes les commandes'})},
-  {to: '/premium#compare', icon: 'Premium', label: translate({id: 'nav.compare', message: 'Comparer gratuit et Premium'})},
-];
 
 function useIsDocs() {
   const {pathname} = useLocation();
@@ -45,9 +39,10 @@ function MobileMenu({label, onClick}: Props): ReactNode {
           <li className="menu__list-item">
             <Link className="menu__link" to="/docs" onClick={onClick}><strong><Translate id="nav.docs">Voir la documentation complète</Translate></strong></Link>
           </li>
-          {LINKS().map((link) => (
-            <li key={link.to} className="menu__list-item"><Link className="menu__link" to={link.to} onClick={onClick}>{link.label}</Link></li>
-          ))}
+          {/* Premium et « Ajouter le bot » sont déjà dans le menu, juste en dessous. */}
+          <li className="menu__list-item">
+            <Link className="menu__link" to="/commands" onClick={onClick}><Translate id="nav.commands">Toutes les commandes</Translate></Link>
+          </li>
           {categories.map((category) => (
             <li key={category.id} className="menu__list-item">
               <Link className="menu__link" to={`/docs/features#${category.id}`} onClick={onClick}>{category.title}</Link>
@@ -62,6 +57,8 @@ function MobileMenu({label, onClick}: Props): ReactNode {
 function DesktopMenu({label}: Props): ReactNode {
   const isDocs = useIsDocs();
   const {pathname, hash} = useLocation();
+  const {siteConfig: {customFields}, i18n: {currentLocale}} = useDocusaurusContext();
+  const invite = (customFields?.urls as Record<string, Record<string, string>>).invite[currentLocale];
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -122,9 +119,9 @@ function DesktopMenu({label}: Props): ReactNode {
         </div>
         <div className={styles.footer}>
           <Link to="/docs" className={styles.docs}><Translate id="nav.docs">Voir la documentation complète</Translate></Link>
-          {LINKS().map((link) => (
-            <Link key={link.to} to={link.to} className={styles.link}><BotIcon name={link.icon} mono />{link.label}</Link>
-          ))}
+          <Link to="/commands" className={styles.link}><BotIcon name="SupportsCommand" mono /><Translate id="nav.commands">Toutes les commandes</Translate></Link>
+          <Link to="/premium" className={styles.link}><BotIcon name="Premium" />Premium</Link>
+          <Link to={invite} target="_blank" className={clsx(styles.docs, styles.invite)}><Translate id="frame.cta.primary">Ajouter le bot</Translate></Link>
         </div>
       </div>
     </>

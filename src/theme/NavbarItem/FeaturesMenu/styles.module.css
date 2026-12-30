@@ -23,17 +23,24 @@
 
 .panel {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + var(--ifm-navbar-padding-vertical));
   left: 50%;
   z-index: 1;
   width: min(1240px, calc(100vw - 48px));
-  max-height: calc(100vh - 130px);
+  max-height: calc(100vh - 110px);
   overflow: hidden auto;
   border: 1px solid #2f2c40;
-  border-radius: 22px;
-  background: #0b0819;
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: var(--ifm-navbar-background-color);
   box-shadow: 0 30px 70px rgb(0 0 0 / 60%);
   transform: translateX(-50%);
+}
+
+/* Le panneau prolonge la barre : elle reste pleine tant qu'il est ouvert, même sur la page Premium. */
+:global(html body .navbar):has(.panel:not([hidden])) {
+  background: var(--ifm-navbar-background-color);
+  box-shadow: none;
 }
 
 .panel[hidden] {
@@ -117,6 +124,15 @@
   text-decoration: none;
 }
 
+.invite {
+  margin-left: auto;
+  background: #5865f2;
+}
+
+.invite:hover {
+  background: #4752c4;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
@@ -151,10 +167,6 @@
 
   .link {
     font-size: 14px;
-  }
-
-  .link > :first-child {
-    display: none;
   }
 
   .docs {
