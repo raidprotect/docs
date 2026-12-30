@@ -5,3 +5,8 @@
   margin-right: 0.35em;
   vertical-align: -0.15em;
 }
+
+.mono {
+  background: #e06c6c;
+  mask: var(--icon) center / contain no-repeat;
+}

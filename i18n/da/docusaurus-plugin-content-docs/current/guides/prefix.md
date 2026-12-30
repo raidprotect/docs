@@ -28,7 +28,7 @@ Undgå et præfiks, som en anden bot på din server allerede bruger: deres komma
 
 ## <BotIcon name="SupportsCommand" />Kommandoer med et præfiks {#activated}
 
-Tabellen bruger præfikset `?`: erstat det med dit eget. [Skrivereglerne](../commands.mdx#prefix) (rækkefølge af indstillinger, varighed, årsag) står i kommandolisten.
+Tabellen bruger præfikset `?`: erstat det med dit eget. [Skrivereglerne](/commands#prefix) (rækkefølge af indstillinger, varighed, årsag) står i kommandolisten.
 
 | Kommando | Andre navne |
 |---|---|

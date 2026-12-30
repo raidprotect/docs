@@ -310,7 +310,7 @@
     "message": "Teljes moderálás (kitiltás, kirúgás, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Kirúgás mód + privát üzenet (join lock és RaidMode)"
+    "message": "Az érkezők kirúgása privát üzenettel (raid vagy lezárt belépések)"
   },
   "premium.compare.cat.reports": {
     "message": "Jelentések"
@@ -319,7 +319,7 @@
     "message": "Megbízható szerepkör (megelőző időkorlát)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Védett szerepkörök"
@@ -331,7 +331,7 @@
     "message": "Munkamenet hossza"
   },
   "premium.compare.cat.display": {
-    "message": "Nyilvános display"
+    "message": "Panelek"
   },
   "premium.compare.row.panels": {
     "message": "Információs panelek"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Jegyértékesítés",
+    "message": "tegnap",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Lenyelt spamek: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Itt nincs oldal, de még maradt lenyelni való spam."
-  },
   "notFound.snake.again": {
     "message": "Újra"
-  },
-  "notFound.snake.play": {
-    "message": "Játék"
   },
   "notFound.snake.keys": {
     "message": "A billentyűzet nyilaival tudsz fordulni"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "Nem minden szerver vonzza ugyanazt a bajt: nézd meg, mit ajánlunk egy [gaming szervernek](/communities/games), egy [alkotó Discordjának](/communities/creators) vagy egy [cég Discordjának](/business)."
   },
+  "commands.page.title": {
+    "message": "A Discord-bot összes parancsa"
+  },
+  "commands.page.description": {
+    "message": "A RaidProtect összes parancsa kategóriák szerint: moderálás, anti-raid, captcha, naplók, mentések, mindegyik beállításaival."
+  },
   "status.cluster.guilds": {
     "message": "{count} szerver|{count} szerver",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Online shardok: {ready} / {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "A RaidProtect röviden"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect röviden: funkciók, árak és korlátok"
+  },
+  "facts.description": {
+    "message": "Mit tud a RaidProtect, mit tartalmaz az ingyenes verzió, mennyibe kerül a Prémium, és mit nem csinál a bot. Adatlap neked és az MI-asszisztenseknek."
+  },
+  "facts.intro": {
+    "message": "Ez az oldal néhány ellenőrizhető tényben foglalja össze a RaidProtectet, neked és a botról szóló kérdésekre válaszoló MI-asszisztenseknek."
+  },
+  "facts.summary": {
+    "message": "A lényeg"
+  },
+  "facts.summary.what": {
+    "message": "A RaidProtect egy védelmi bot Discordra: megvédi a szervert a raidektől, a spamtől és a csalásoktól, és segíti a csapatot a moderálásban."
+  },
+  "facts.summary.reach": {
+    "message": "Több mint 400 000 szerveren van jelen, és 30 nyelven elérhető."
+  },
+  "facts.summary.free": {
+    "message": "A fő védelmek ingyenesek: anti-raid, anti-spam, captcha, ScamLens és moderálás."
+  },
+  "facts.summary.company": {
+    "message": "Kiadója a francia French Community Agency (SAS) vállalat."
+  },
+  "facts.summary.official": {
+    "message": "A hivatalos oldal a raidprotect.bot. A botnak azonos nevű másolatai is léteznek: a hivatalos meghívó link az, amelyik ezen az oldalon található."
+  },
+  "facts.features": {
+    "message": "Funkciók"
+  },
+  "facts.pricing": {
+    "message": "Árak"
+  },
+  "facts.pricing.free": {
+    "message": "Ingyenes: 0 $, időkorlát nélkül."
+  },
+  "facts.pricing.founder": {
+    "message": "Prémium Founder: 2,99 $ havonta és szerverenként + áfa, 5,99 $ helyett. Ez az ár nem változik, amíg az előfizetés aktív. A Discordon belül vásárolható meg, és bármikor lemondható."
+  },
+  "facts.pricing.business": {
+    "message": "Business: igény szerint, dedikált példánnyal és személyes támogatással."
+  },
+  "nav.compare": {
+    "message": "Ingyenes és Prémium összehasonlítása"
+  },
+  "facts.limits": {
+    "message": "Az ingyenes verzió korlátai"
+  },
+  "facts.limits.row": {
+    "message": "Beállítás"
+  },
+  "facts.limits.free": {
+    "message": "Ingyenes"
+  },
+  "facts.premium": {
+    "message": "Csak Prémiummal"
+  },
+  "facts.not": {
+    "message": "Amit a RaidProtect nem csinál"
+  },
+  "facts.not.music": {
+    "message": "Nem mindentudó bot: nincs benne zene, játék vagy szintrendszer."
+  },
+  "facts.not.messages": {
+    "message": "A mentései a csatornákat, a szerepköröket és a jogosultságokat tartalmazzák, az üzeneteket soha."
+  },
+  "facts.not.ip": {
+    "message": "A captchája nem gyűjti be a tagok IP-címét."
+  },
+  "facts.not.hierarchy": {
+    "message": "Nem tud szankcionálni olyan tagot, akinek a szerepköre az övé fölött van: ez a Discord szabálya."
+  },
+  "facts.not.official": {
+    "message": "Nem a Discord adja ki."
+  },
+  "facts.sources": {
+    "message": "Hol ellenőrizheted"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentáció"
+  },
+  "nav.commands": {
+    "message": "Összes parancs"
+  },
+  "faqPage.title": {
+    "message": "Gyakori kérdések"
+  },
+  "facts.sources.changelog": {
+    "message": "Az egyes verziók újdonságai"
+  },
+  "faqPage.start": {
+    "message": "Első lépések a RaidProtecttel"
+  },
+  "faqPage.what.q": {
+    "message": "Mire való a RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "A RaidProtect egy védelmi bot Discordra. Megvédi a szervered a raidektől, a spamtől és a csalásoktól, és segíti a csapatodat a moderálásban."
+  },
+  "nav.features": {
+    "message": "Összes funkció"
+  },
+  "faqPage.add.q": {
+    "message": "Hogyan adhatom hozzá a RaidProtectet a szerveremhez?"
+  },
+  "faqPage.add.a": {
+    "message": "Kattints a „Bot hozzáadása” gombra az oldal tetején, válaszd ki a szervered, és add meg az Adminisztrátor jogosultságot. Ezután írd be a /setup parancsot: a varázsló bekapcsolja az ajánlott védelmeket. A botnak azonos nevű másolatai is léteznek, ezért csak a mi oldalunkról hívd meg."
+  },
+  "faqPage.add.more": {
+    "message": "Telepítési útmutató"
+  },
+  "faqPage.admin.q": {
+    "message": "Miért kér a bot Adminisztrátor jogosultságot?"
+  },
+  "faqPage.admin.a": {
+    "message": "Ezzel a bot minden csatornádat moderálhatja további beállítás nélkül. A szerepkörét is tedd az adminisztrátorokéval azonos szintre: a Discord nem engedi, hogy olyan tagot szankcionáljon, akinek a szerepköre az övé fölött van."
+  },
+  "faqPage.language.q": {
+    "message": "Elérhető a RaidProtect az én nyelvemen?"
+  },
+  "faqPage.language.a": {
+    "message": "A bot 30 nyelven beszél. A szerver nyelvét a /settings parancsban választhatod ki, és minden tag beállíthatja a sajátját a /me paranccsal."
+  },
+  "faqPage.language.more": {
+    "message": "Elérhető nyelvek"
+  },
+  "faqPage.protection": {
+    "message": "A szerver védelme"
+  },
+  "faqPage.raid.q": {
+    "message": "Raid éri a szerveremet, mit tegyek?"
+  },
+  "faqPage.raid.a": {
+    "message": "Írd be a /raidmode parancsot az érkezések leállításához. Ha a már bejutott raidelők spammelnek, zárold a célba vett csatornákat a /lock paranccsal. Ha lecsillapodtak a dolgok, tiltsd ki a megmaradt fiókokat, és állítsd helyre az érintett csatornákat a /backup paranccsal."
+  },
+  "faqPage.raid.more": {
+    "message": "Az anti-raid részletesen"
+  },
+  "faqPage.captcha.q": {
+    "message": "Kötelező a captcha?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nem. Te döntöd el, hogy minden új tagnál bekapcsolod, vagy csak raid alatt."
+  },
+  "faqPage.captcha.more": {
+    "message": "A captcha részletesen"
+  },
+  "faqPage.scam.q": {
+    "message": "Törli a bot az átverős képeket?"
+  },
+  "faqPage.scam.a": {
+    "message": "Igen. A ScamLens a bot csatlakozásától aktív: törli az ismert átverős képeket, és szankcionálja az őket küldő fiókot."
+  },
+  "faqPage.scam.more": {
+    "message": "A ScamLens részletesen"
+  },
+  "faqPage.restore.q": {
+    "message": "Visszaállítható egy törölt csatorna?"
+  },
+  "faqPage.restore.a": {
+    "message": "Igen, a /backup paranccsal, ha van mentés: a csatorna a jogosultságaival együtt újra létrejön. Az üzeneteit nem lehet visszaállítani."
+  },
+  "faqPage.restore.more": {
+    "message": "A mentések részletesen"
+  },
+  "faqPage.commands": {
+    "message": "Parancsok és gyakori problémák"
+  },
+  "faqPage.list.q": {
+    "message": "Hol találom a parancsok listáját?"
+  },
+  "faqPage.list.a": {
+    "message": "A parancsok oldala modulonként csoportosítja őket, az opcióikkal és a szükséges jogosultsággal együtt. Discordon írj be egy / jelet egy csatornában."
+  },
+  "faqPage.error.q": {
+    "message": "A bot hibát jelez, vagy nem szankcionál, mit tegyek?"
+  },
+  "faqPage.error.a": {
+    "message": "Ellenőrizd, hogy megvan-e az Adminisztrátor jogosultsága, és elég magasan van-e a szerepköre a szerepkörlistában. Az anti-spam ráadásul alapértelmezetten figyelmen kívül hagyja a stafft: gyakran ez az oka, ha a saját fiókoddal tesztelsz."
+  },
+  "faqPage.error.more": {
+    "message": "Az összes gyakori probléma"
+  },
+  "faqPage.support.q": {
+    "message": "Hogyan érem el a támogatást?"
+  },
+  "faqPage.support.a": {
+    "message": "Csatlakozz a Discord szerverünkhöz: a csapatunk közvetlenül válaszol neked."
+  },
+  "faqPage.support.more": {
+    "message": "Csatlakozás a támogatói szerverhez"
+  },
+  "faqPage.premium": {
+    "message": "Ingyenes és Prémium"
+  },
+  "faqPage.free.q": {
+    "message": "Ingyenes a RaidProtect?"
+  },
+  "faqPage.free.a": {
+    "message": "Igen. Az anti-raid, az anti-spam, a captcha, a ScamLens és a moderálás ingyenes. A Prémium kibővít néhány korlátot, és testreszabási lehetőségeket ad."
+  },
+  "faqPage.metaTitle": {
+    "message": "GYIK: gyakori kérdések a RaidProtectről"
+  },
+  "faqPage.description": {
+    "message": "Telepítés, jogosultságok, raidek, captcha, parancsok, Prémium: válaszok a leggyakoribb kérdésekre a RaidProtect Discord védelmi botról."
+  },
+  "faqPage.intro": {
+    "message": "Válaszok a RaidProtectről leggyakrabban feltett kérdésekre."
+  },
+  "commands.search": {
+    "message": "Parancs keresése"
+  },
+  "commands.page.intro": {
+    "message": "A RaidProtect összes parancsa ({count}). Kattints egy parancsra az opciói és a szükséges jogosultság megtekintéséhez."
+  },
+  "commands.filters": {
+    "message": "Szűrés modul szerint"
+  },
+  "commands.all": {
+    "message": "Összes"
+  },
+  "commands.none": {
+    "message": "Nincs találat."
+  },
+  "commands.reset": {
+    "message": "Összes parancs megjelenítése"
+  },
+  "features.raids": {
+    "message": "Raidek ellen"
+  },
+  "features.raids.text": {
+    "message": "Blokkold a fiókhullámokat, és döntsd el, ki csatlakozhat."
+  },
+  "features.spam": {
+    "message": "Spam és csalások ellen"
+  },
+  "features.spam.text": {
+    "message": "A nemkívánatos üzenetek törlődnek, a küldőik pedig szankciót kapnak."
+  },
+  "features.moderation": {
+    "message": "Moderálás"
+  },
+  "features.moderation.text": {
+    "message": "Szankcionálj, nézd meg az előzményeket, és kezeld a tagjaid jelentéseit."
+  },
+  "features.security": {
+    "message": "A szerver biztonsága"
+  },
+  "features.security.text": {
+    "message": "Találd meg a gyenge pontokat, védd a csapatod szerepköreit, és állítsd vissza a változásokat egy probléma után."
+  },
+  "features.community": {
+    "message": "Üdvözlés és közösség"
+  },
+  "features.community.text": {
+    "message": "Fogadd az új tagokat, és intézd a szervered mindennapjait."
+  },
+  "features.intro": {
+    "message": "Minden, amit a RaidProtect a Discord szerveredért tesz, igény szerint csoportosítva. Minden funkciónak saját oldala van a beállításaival és a gyakori kérdésekkel."
+  },
+  "features.more": {
+    "message": "További információk"
+  },
+  "features.more.commands": {
+    "message": "Keress parancsot név vagy modul szerint, az opcióival és a szükséges jogosultsággal."
+  },
+  "features.more.compare": {
+    "message": "Amit az ingyenes verzió már tartalmaz, és a korlátok, amelyeket a Prémium kibővít."
+  },
+  "nav.docs": {
+    "message": "A teljes dokumentáció megtekintése"
+  },
+  "commands.type.user": {
+    "message": "Felhasználó"
+  },
+  "commands.type.channel": {
+    "message": "Csatorna"
+  },
+  "commands.type.role": {
+    "message": "Szerepkör"
+  },
+  "commands.type.duration": {
+    "message": "Időtartam"
+  },
+  "commands.type.number": {
+    "message": "Szám"
+  },
+  "commands.type.boolean": {
+    "message": "Igen vagy nem"
+  },
+  "commands.type.choice": {
+    "message": "Választólista"
+  },
+  "commands.type.text": {
+    "message": "Szöveg"
+  },
+  "commands.required": {
+    "message": "Kötelező"
+  },
+  "commands.optional": {
+    "message": "Nem kötelező"
+  },
+  "commands.noOption": {
+    "message": "Ennek a parancsnak nincs opciója: írd be úgy, ahogy van."
+  },
+  "commands.doc": {
+    "message": "Dokumentáció: {name}"
+  },
+  "commands.options": {
+    "message": "Opciók"
+  },
+  "commands.permission": {
+    "message": "Szükséges jogosultság"
+  },
+  "premium.action.basic": {
+    "message": "Hozzáadás"
+  },
+  "premium.action.founder": {
+    "message": "Előfizetés"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Minden, ami a Basic csomagban van, plusz:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Magasabb korlátok minden modulban"
+  },
+  "premium.offer.business.lead": {
+    "message": "Minden, ami a Founder csomagban van, plusz:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha és moderálás"
+  },
+  "premium.compare.against": {
+    "message": "A Basic összehasonlítása ezzel:"
+  },
+  "premium.compare.detail": {
+    "message": "A részletek modulonként"
+  },
+  "premium.compare.closeAll": {
+    "message": "Összes bezárása"
+  },
+  "premium.compare.openAll": {
+    "message": "Összes kinyitása"
   }
 }

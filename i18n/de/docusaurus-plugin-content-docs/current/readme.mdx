@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ Um das ordnungsgemäße Funktionieren von RaidProtect sicherzustellen:
 Sobald RaidProtect zu Ihrem Server hinzugefügt wurde, führen Sie den Befehl [`/setup`](./setup.md#install) aus.
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Geführte Installation' }} />
-<br />
 
 :::note
 Für alle, die es lieber kurz mögen (oder es eilig haben): Lesen Sie einfach die Hinweise des [Befehls `/setup`](./setup.md#recommended), der die wichtigsten Informationen zu jeder Funktion zusammenfasst.
@@ -51,11 +51,9 @@ Sehen Sie sich die verschiedenen Abschnitte dieser Dokumentation an, um alle Fun
 In der Dokumentation werden Befehlsparameter auf diese Weise angezeigt, wenn sie `(obligatorisch)` und wenn sie `[optional]` sind.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Verfügbare Sprachen' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktionen', description: 'Dokumentation für jede unserer Funktionen.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Unsere Anleitungen', description: 'Anleitungen, die Ihnen bestmöglich helfen.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Nützliche Links', description: 'Verschiedene nützliche Links zu RaidProtect.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Verfügbare Sprachen' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktionen', description: 'Dokumentation für jede unserer Funktionen.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Unsere Anleitungen', description: 'Anleitungen, die Ihnen bestmöglich helfen.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Nützliche Links', description: 'Verschiedene nützliche Links zu RaidProtect.' }} />
+</LinkCards>

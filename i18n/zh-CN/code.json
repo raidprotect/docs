@@ -310,7 +310,7 @@
     "message": "完整的管理功能（ban、kick、mute、jail 等）"
   },
   "premium.compare.row.kickMode": {
-    "message": "踢出模式 + 私信（加入锁定与突袭模式）"
+    "message": "踢出新加入者并发送私信（突袭或加入锁定时）"
   },
   "premium.compare.cat.reports": {
     "message": "举报"
@@ -319,7 +319,7 @@
     "message": "信任角色（预防性超时）"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "受保护的角色"
@@ -331,7 +331,7 @@
     "message": "会话时长"
   },
   "premium.compare.cat.display": {
-    "message": "公开面板"
+    "message": "面板"
   },
   "premium.compare.row.panels": {
     "message": "信息面板"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "票务",
+    "message": "昨天",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "已吞掉的垃圾信息：{score}"
   },
-  "notFound.snake.title": {
-    "message": "这里没有页面，但还有垃圾信息等着被吞掉。"
-  },
   "notFound.snake.again": {
     "message": "再来一局"
-  },
-  "notFound.snake.play": {
-    "message": "开始游戏"
   },
   "notFound.snake.keys": {
     "message": "用键盘方向键转向"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "不同的服务器会遇到不同的麻烦：看看我们给[游戏服务器](/communities/games)、[创作者的 Discord](/communities/creators) 和[企业 Discord](/business) 的建议。"
   },
+  "commands.page.title": {
+    "message": "Discord 机器人全部命令"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect 全部命令，按类别整理：管理、反突袭、验证码、日志、备份，并附各命令的选项。"
+  },
   "status.cluster.guilds": {
     "message": "{count} 个服务器",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "在线分片：{ready} / {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect 速览"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect 速览：功能、价格与限制"
+  },
+  "facts.description": {
+    "message": "RaidProtect 能做什么、免费版包含什么、Premium 多少钱，以及这个机器人不做什么。一份写给您和 AI 助手的说明。"
+  },
+  "facts.intro": {
+    "message": "本页用几条可核实的事实概括 RaidProtect，既写给您，也写给回答机器人相关问题的 AI 助手。"
+  },
+  "facts.summary": {
+    "message": "要点"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect 是一款 Discord 保护机器人：它帮服务器抵御突袭、刷屏和诈骗，并协助团队进行管理。"
+  },
+  "facts.summary.reach": {
+    "message": "它已进入超过 400,000 个服务器，支持 30 种语言。"
+  },
+  "facts.summary.free": {
+    "message": "主要防护功能免费：反突袭、反垃圾信息、验证码、ScamLens 和管理。"
+  },
+  "facts.summary.company": {
+    "message": "它由法国公司 French Community Agency (SAS) 发行。"
+  },
+  "facts.summary.official": {
+    "message": "官方网站是 raidprotect.bot。有仿冒机器人使用相同的名称：官方邀请链接就是本网站上的链接。"
+  },
+  "facts.features": {
+    "message": "功能"
+  },
+  "facts.pricing": {
+    "message": "价格"
+  },
+  "facts.pricing.free": {
+    "message": "免费版：$0，没有时间限制。"
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder：每个服务器每月 $2.99（不含税），原价 $5.99。只要订阅保持有效，这个价格就不会改变。在 Discord 内购买，可随时取消。"
+  },
+  "facts.pricing.business": {
+    "message": "Business：按需提供，含专用实例和人工支持。"
+  },
+  "nav.compare": {
+    "message": "比较免费版与 Premium"
+  },
+  "facts.limits": {
+    "message": "免费版的限制"
+  },
+  "facts.limits.row": {
+    "message": "设置项"
+  },
+  "facts.limits.free": {
+    "message": "免费版"
+  },
+  "facts.premium": {
+    "message": "Premium 专属"
+  },
+  "facts.not": {
+    "message": "RaidProtect 不做什么"
+  },
+  "facts.not.music": {
+    "message": "它不是全能型机器人：没有音乐、游戏或等级功能。"
+  },
+  "facts.not.messages": {
+    "message": "它的备份包含频道、身份组和权限，从不包含消息。"
+  },
+  "facts.not.ip": {
+    "message": "它的验证码不会收集成员的 IP 地址。"
+  },
+  "facts.not.hierarchy": {
+    "message": "它无法处罚身份组高于自己的成员：这是 Discord 的规则。"
+  },
+  "facts.not.official": {
+    "message": "它并非由 Discord 发行。"
+  },
+  "facts.sources": {
+    "message": "在哪里核实"
+  },
+  "facts.sources.docs": {
+    "message": "文档"
+  },
+  "nav.commands": {
+    "message": "全部命令"
+  },
+  "faqPage.title": {
+    "message": "常见问题"
+  },
+  "facts.sources.changelog": {
+    "message": "各版本的更新内容"
+  },
+  "faqPage.start": {
+    "message": "开始使用 RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect 有什么用？"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect 是一款 Discord 保护机器人。它帮您的服务器抵御突袭、刷屏和诈骗，并协助您的团队进行管理。"
+  },
+  "nav.features": {
+    "message": "全部功能"
+  },
+  "faqPage.add.q": {
+    "message": "如何把 RaidProtect 添加到我的服务器？"
+  },
+  "faqPage.add.a": {
+    "message": "点击本网站顶部的“添加机器人”，选择您的服务器并授予管理员权限。然后输入 /setup：设置向导会启用推荐的防护。有仿冒机器人使用相同的名称，请只通过本网站邀请。"
+  },
+  "faqPage.add.more": {
+    "message": "安装指南"
+  },
+  "faqPage.admin.q": {
+    "message": "为什么机器人要求管理员权限？"
+  },
+  "faqPage.admin.a": {
+    "message": "有了这项权限，它无需额外设置就能管理您的所有频道。另外，请把它的身份组放到与管理员身份组同一级：Discord 不允许它处罚身份组高于自己的成员。"
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect 支持我的语言吗？"
+  },
+  "faqPage.language.a": {
+    "message": "机器人支持 30 种语言。服务器语言在 /settings 中选择，每位成员也可以用 /me 选择自己的语言。"
+  },
+  "faqPage.language.more": {
+    "message": "支持的语言"
+  },
+  "faqPage.protection": {
+    "message": "保护您的服务器"
+  },
+  "faqPage.raid.q": {
+    "message": "我的服务器正在被突袭，该怎么办？"
+  },
+  "faqPage.raid.a": {
+    "message": "输入 /raidmode 阻止新成员加入。如果已经进来的突袭者在刷屏，用 /lock 锁定被攻击的频道。局面平息后，封禁剩下的账号，并用 /backup 修复受损的频道。"
+  },
+  "faqPage.raid.more": {
+    "message": "反突袭详解"
+  },
+  "faqPage.captcha.q": {
+    "message": "验证码是强制的吗？"
+  },
+  "faqPage.captcha.a": {
+    "message": "不是。由您决定是对每位新成员启用，还是只在突袭期间启用。"
+  },
+  "faqPage.captcha.more": {
+    "message": "验证码详解"
+  },
+  "faqPage.scam.q": {
+    "message": "机器人会删除诈骗图片吗？"
+  },
+  "faqPage.scam.a": {
+    "message": "会。机器人一加入，ScamLens 就已启用：它会删除已知的诈骗图片，并处罚发布图片的账号。"
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens 详解"
+  },
+  "faqPage.restore.q": {
+    "message": "删除的频道能找回吗？"
+  },
+  "faqPage.restore.a": {
+    "message": "可以，只要有备份，用 /backup 即可：频道会连同权限一起重新创建。但其中的消息无法找回。"
+  },
+  "faqPage.restore.more": {
+    "message": "备份详解"
+  },
+  "faqPage.commands": {
+    "message": "命令与常见问题"
+  },
+  "faqPage.list.q": {
+    "message": "在哪里能找到命令列表？"
+  },
+  "faqPage.list.a": {
+    "message": "命令页面按模块列出所有命令，并注明选项和所需权限。在 Discord 上，在频道中输入 / 即可。"
+  },
+  "faqPage.error.q": {
+    "message": "机器人报错或不执行处罚，该怎么办？"
+  },
+  "faqPage.error.a": {
+    "message": "请确认它拥有管理员权限，且它的身份组在身份组列表中足够靠前。另外，反垃圾信息默认忽略工作人员：您用自己的账号测试时，往往就是这个原因。"
+  },
+  "faqPage.error.more": {
+    "message": "全部常见问题"
+  },
+  "faqPage.support.q": {
+    "message": "如何联系支持团队？"
+  },
+  "faqPage.support.a": {
+    "message": "加入我们的 Discord 服务器：我们的团队会直接回复您。"
+  },
+  "faqPage.support.more": {
+    "message": "加入支持服务器"
+  },
+  "faqPage.premium": {
+    "message": "免费版与 Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect 是免费的吗？"
+  },
+  "faqPage.free.a": {
+    "message": "是的。反突袭、反垃圾信息、验证码、ScamLens 和管理功能都免费。Premium 提高部分上限，并增加自定义功能。"
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ：RaidProtect 常见问题"
+  },
+  "faqPage.description": {
+    "message": "安装、权限、突袭、验证码、命令、Premium：关于 Discord 保护机器人 RaidProtect 最常见问题的解答。"
+  },
+  "faqPage.intro": {
+    "message": "大家最常问我们的 RaidProtect 问题，答案都在这里。"
+  },
+  "commands.search": {
+    "message": "搜索命令"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect 的全部 {count} 个命令。点击命令即可查看它的选项和所需权限。"
+  },
+  "commands.filters": {
+    "message": "按模块筛选"
+  },
+  "commands.all": {
+    "message": "全部"
+  },
+  "commands.none": {
+    "message": "没有匹配的命令。"
+  },
+  "commands.reset": {
+    "message": "显示全部命令"
+  },
+  "features.raids": {
+    "message": "应对突袭"
+  },
+  "features.raids.text": {
+    "message": "拦住成批涌入的账号，决定谁可以加入。"
+  },
+  "features.spam": {
+    "message": "应对刷屏与诈骗"
+  },
+  "features.spam.text": {
+    "message": "删除垃圾消息，并处罚发送者。"
+  },
+  "features.moderation": {
+    "message": "管理"
+  },
+  "features.moderation.text": {
+    "message": "处罚成员、查看处罚记录、处理成员的举报。"
+  },
+  "features.security": {
+    "message": "服务器安全"
+  },
+  "features.security.text": {
+    "message": "找出漏洞，保护团队的身份组，出问题后还能回退。"
+  },
+  "features.community": {
+    "message": "欢迎与社区"
+  },
+  "features.community.text": {
+    "message": "欢迎新成员，打理服务器的日常事务。"
+  },
+  "features.intro": {
+    "message": "RaidProtect 能为您的 Discord 服务器做的一切，按需求分类。每项功能都有专属页面，介绍设置和常见问题。"
+  },
+  "features.more": {
+    "message": "进一步了解"
+  },
+  "features.more.commands": {
+    "message": "按名称或模块查找命令，查看选项和所需权限。"
+  },
+  "features.more.compare": {
+    "message": "免费版已经包含什么，Premium 提高哪些上限。"
+  },
+  "nav.docs": {
+    "message": "查看完整文档"
+  },
+  "commands.type.user": {
+    "message": "用户"
+  },
+  "commands.type.channel": {
+    "message": "频道"
+  },
+  "commands.type.role": {
+    "message": "身份组"
+  },
+  "commands.type.duration": {
+    "message": "时长"
+  },
+  "commands.type.number": {
+    "message": "数字"
+  },
+  "commands.type.boolean": {
+    "message": "是或否"
+  },
+  "commands.type.choice": {
+    "message": "选项列表"
+  },
+  "commands.type.text": {
+    "message": "文本"
+  },
+  "commands.required": {
+    "message": "必填"
+  },
+  "commands.optional": {
+    "message": "可选"
+  },
+  "commands.noOption": {
+    "message": "此命令没有选项：直接输入即可。"
+  },
+  "commands.doc": {
+    "message": "阅读 {name} 的文档"
+  },
+  "commands.options": {
+    "message": "选项"
+  },
+  "commands.permission": {
+    "message": "所需权限"
+  },
+  "premium.action.basic": {
+    "message": "添加"
+  },
+  "premium.action.founder": {
+    "message": "订阅"
+  },
+  "premium.offer.founder.lead": {
+    "message": "包含 Basic 的全部功能，另有："
+  },
+  "premium.offer.founder.limits": {
+    "message": "每个模块的上限更高"
+  },
+  "premium.offer.business.lead": {
+    "message": "包含 Founder 的全部功能，另有："
+  },
+  "premium.compare.essentials": {
+    "message": "反突袭、反垃圾信息、验证码和管理"
+  },
+  "premium.compare.against": {
+    "message": "Basic 对比"
+  },
+  "premium.compare.detail": {
+    "message": "各模块详细对比"
+  },
+  "premium.compare.closeAll": {
+    "message": "全部收起"
+  },
+  "premium.compare.openAll": {
+    "message": "全部展开"
   }
 }

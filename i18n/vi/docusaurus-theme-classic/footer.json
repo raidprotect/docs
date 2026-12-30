@@ -1,15 +1,7 @@
 {
-  "link.title.Navigation": {
-    "message": "Điều hướng",
-    "description": "The title of the footer links column with title=Navigation in the footer"
-  },
   "link.title.Information": {
     "message": "Thông tin",
     "description": "The title of the footer links column with title=Information in the footer"
-  },
-  "link.item.label.Accueil": {
-    "message": "Trang chủ",
-    "description": "The label of footer link with label=Accueil linking to main"
   },
   "link.item.label.Documentation": {
     "message": "Tài liệu",
@@ -70,5 +62,33 @@
   "link.item.label.Entreprises et professionnels": {
     "message": "Doanh nghiệp và chuyên gia",
     "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
+  },
+  "link.title.RaidProtect": {
+    "message": "RaidProtect",
+    "description": "The title of the footer links column with title=RaidProtect in the footer"
+  },
+  "link.title.Ressources": {
+    "message": "Tài nguyên",
+    "description": "The title of the footer links column with title=Ressources in the footer"
+  },
+  "link.item.label.Fonctionnalités": {
+    "message": "Tính năng",
+    "description": "The label of footer link with label=Fonctionnalités linking to /docs/features"
+  },
+  "link.item.label.Commandes": {
+    "message": "Lệnh",
+    "description": "The label of footer link with label=Commandes linking to /commands"
+  },
+  "link.item.label.Premium": {
+    "message": "Premium",
+    "description": "The label of footer link with label=Premium linking to /premium"
+  },
+  "link.item.label.FAQ": {
+    "message": "FAQ",
+    "description": "The label of footer link with label=FAQ linking to /faq"
+  },
+  "link.item.label.RaidProtect en bref": {
+    "message": "Tổng quan về RaidProtect",
+    "description": "The label of footer link with label=RaidProtect en bref linking to /facts"
   }
 }

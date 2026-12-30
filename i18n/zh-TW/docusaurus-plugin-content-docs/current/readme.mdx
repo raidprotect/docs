@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ RaidProtect 是 Discord 的防護機器人：它能保護您的伺服器免受[�
 將 RaidProtect 加入伺服器後，請執行 [`/setup`](./setup.md#install) 指令。
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: '引導式安裝' }} />
-<br />
 
 :::note
 想輕鬆一點（或趕時間）的話，也可以直接閱讀 [`/setup` 指令](./setup.md#recommended)的提示，它整理了每項功能的重點資訊。
@@ -51,11 +51,9 @@ RaidProtect 是 Discord 的防護機器人：它能保護您的伺服器免受[�
 在本文件中，指令參數為 `(必填)` 時與為 `[選填]` 時，會以這種方式顯示。
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: '可用語言' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: '功能', description: '我們各項功能的說明文件。' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: '我們的指南', description: '盡可能幫助您的各種指南。' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: '實用連結', description: 'RaidProtect 的各種實用連結。' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: '可用語言' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: '功能', description: '我們各項功能的說明文件。' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: '我們的指南', description: '盡可能幫助您的各種指南。' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: '實用連結', description: 'RaidProtect 的各種實用連結。' }} />
+</LinkCards>

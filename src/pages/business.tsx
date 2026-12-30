@@ -388,7 +388,7 @@ function InstanceCard(): ReactNode {
   const rows: {id: string; label: string; value: string; tone: 'ok' | 'alert' | 'info'}[] = [
     {id: 'audit', label: 'Audit de sécurité', value: '96/100', tone: 'ok'},
     {id: 'raid', label: 'Raid de 340 comptes bloqué', value: 'il y a 2 min', tone: 'alert'},
-    {id: 'rule', label: 'Règle sur-mesure déployée', value: 'Billetterie', tone: 'info'},
+    {id: 'rule', label: 'Règle sur-mesure déployée', value: 'hier', tone: 'info'},
   ];
   return (
     <div className={styles.instance} aria-hidden="true">

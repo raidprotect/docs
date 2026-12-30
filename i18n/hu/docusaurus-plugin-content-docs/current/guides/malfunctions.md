@@ -18,7 +18,7 @@ Ha a problémád nincs ezen az oldalon, vagy a megoldás nem elég, [fordulj a t
 A hibaüzenet gyakran megmondja, mi a baj, de lehet általánosabb is. Próbáld ebben a sorrendben:
 
 1. **Kövesd az utasítást.** Ha a bot kér tőled valamit, tedd meg.
-2. **Ellenőrizd a parancs paramétereit.** A [parancslistában](../commands.mdx) megnézheted, hogyan kell beírni. A szögletes zárójeleket (`[]`) nem kell begépelni.
+2. **Ellenőrizd a parancs paramétereit.** A [parancslistában](/commands) megnézheted, hogyan kell beírni. A szögletes zárójeleket (`[]`) nem kell begépelni.
 3. **Ellenőrizd a bot jogosultságait**: az **Adminisztrátor** jogosultságot, és hogy a szerepköre az adminisztrátorokéval azonos szinten legyen.
 4. **Futtasd újra a parancsot.** A probléma lehet átmeneti.
 

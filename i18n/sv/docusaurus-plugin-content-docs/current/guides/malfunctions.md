@@ -18,7 +18,7 @@ Om ditt problem inte finns på den här sidan, eller om lösningen inte räcker,
 Felmeddelandet anger ofta vad som är fel, men det kan också vara mer allmänt. Prova i den här ordningen:
 
 1. **Följ det som står.** Om boten ber dig göra något, gör det.
-2. **Kontrollera kommandots parametrar.** Se i [kommandolistan](../commands.mdx) hur det ska skrivas. Hakparenteserna (`[]`) ska inte skrivas.
+2. **Kontrollera kommandots parametrar.** Se i [kommandolistan](/commands) hur det ska skrivas. Hakparenteserna (`[]`) ska inte skrivas.
 3. **Kontrollera botens behörigheter**: behörigheten **Administratör** och en roll på samma nivå som administratörerna.
 4. **Försök med kommandot igen.** Problemet kan vara tillfälligt.
 

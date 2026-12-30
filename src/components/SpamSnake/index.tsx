@@ -6,20 +6,12 @@ import {COLS, ROWS, SnakeSim} from './sim';
 import {playSound, unlockSound, type Sound} from './sound';
 import styles from './styles.module.css';
 
-/* Easter egg de la page 404 : un Serpent où le bouclier avale le spam. */
+/* Easter egg de la page 404 : un Serpent où le bouclier avale le spam. La partie démarre à l'affichage. */
 
 const BEST_KEY = 'rp-404-snake';
 const MUTE_KEY = 'rp-404-muted';
 const SWIPE_PX = 18;
 const KEYS: Record<string, number> = {ArrowUp: 0, w: 0, z: 0, ArrowRight: 1, d: 1, ArrowDown: 2, s: 2, ArrowLeft: 3, a: 3, q: 3};
-
-/** Écran de départ : le serpent en chemin vers un spam. */
-function idleSim(): SnakeSim {
-  const sim = new SnakeSim();
-  sim.body = [[10, 2], [9, 2], [8, 2], [7, 2], [6, 2], [5, 2], [5, 3], [5, 4], [4, 4], [3, 4]].map(([x, y]) => ({x, y}));
-  sim.food = {x: 13, y: 2};
-  return sim;
-}
 
 function read(key: string): number {
   try {
@@ -38,10 +30,11 @@ function save(key: string, value: number): void {
 }
 
 export default function SpamSnake({className}: {className?: string}): ReactNode {
+  const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const last = useRef<SnakeSim>(undefined);
-  const [state, setState] = useState<'idle' | 'playing' | 'over'>('idle');
+  const [state, setState] = useState<'playing' | 'over'>('playing');
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
 
@@ -54,6 +47,8 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
     silent.current = read(MUTE_KEY) === 1;
     setBest(record.current);
     setMuted(silent.current);
+    // Espace ou Entrée ne doivent plus agir sur le bouton qui a ouvert le jeu.
+    section.current?.focus({preventScroll: true});
   }, []);
 
   // Toile nette à toutes les tailles, redessinée quand la partie ne tourne pas.
@@ -65,7 +60,7 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
       node.width = Math.round(node.clientWidth * ratio);
       node.height = Math.round(node.clientHeight * ratio);
       const g = node.getContext('2d');
-      if (g && state !== 'playing') draw(g, node.width / COLS, last.current ?? idleSim(), 0);
+      if (g && last.current && state === 'over') draw(g, node.width / COLS, last.current, 0);
     };
     const observer = new ResizeObserver(fit);
     observer.observe(node);
@@ -131,6 +126,8 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
     const onKey = (event: KeyboardEvent) => {
       const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable]');
       if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
+      // Espace ferait défiler la page, sauf sur un bouton où il garde son rôle.
+      if (event.key === ' ' && !(event.target instanceof HTMLElement && event.target.closest('button, a'))) event.preventDefault();
       const next = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
       if (next === undefined) return;
       event.preventDefault();
@@ -187,20 +184,16 @@ export default function SpamSnake({className}: {className?: string}): ReactNode 
   };
 
   return (
-    <section className={clsx(styles.game, className)} aria-label={translate({id: 'notFound.snake.label', message: 'Mini-jeu : le serpent anti-spam'})}>
+    <section ref={section} tabIndex={-1} className={clsx(styles.game, className)} aria-label={translate({id: 'notFound.snake.label', message: 'Mini-jeu : le serpent anti-spam'})}>
       <div className={styles.board}>
         <canvas ref={canvas} className={clsx(styles.canvas, state === 'playing' && styles.playing)} style={{aspectRatio: `${COLS} / ${ROWS}`}} />
-        {state !== 'playing' && (
-          <div className={clsx(styles.overlay, state === 'over' && styles.over)}>
+        {state === 'over' && (
+          <div className={styles.overlay}>
             <p className={styles.title}>
-              {state === 'over' ? (
-                <Translate id="notFound.snake.score" values={{score}}>{'Spams avalés : {score}'}</Translate>
-              ) : (
-                <Translate id="notFound.snake.title">Pas de page ici, mais il reste du spam à avaler.</Translate>
-              )}
+              <Translate id="notFound.snake.score" values={{score}}>{'Spams avalés : {score}'}</Translate>
             </p>
             <button ref={button} type="button" className={styles.button} onClick={start}>
-              {state === 'over' ? <Translate id="notFound.snake.again">Rejouer</Translate> : <Translate id="notFound.snake.play">Jouer</Translate>}
+              <Translate id="notFound.snake.again">Rejouer</Translate>
             </button>
           </div>
         )}

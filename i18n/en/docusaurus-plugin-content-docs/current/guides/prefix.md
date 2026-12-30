@@ -28,7 +28,7 @@ Avoid a prefix already used by another bot on your server: their commands would 
 
 ## <BotIcon name="SupportsCommand" />Commands available with a prefix {#activated}
 
-The table uses the `?` prefix: replace it with yours. The [writing rules](../commands.mdx#prefix) (order of options, duration, reason) are in the list of commands.
+The table uses the `?` prefix: replace it with yours. The [writing rules](/commands#prefix) (order of options, duration, reason) are in the list of commands.
 
 | Command | Other names |
 |---|---|

@@ -289,7 +289,7 @@
     "message": "Ikke tatt med"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Skreddersydd"
   },
   "premium.compare.cat.essential": {
     "message": "Beskyttelse og moderasjon"
@@ -310,7 +310,7 @@
     "message": "Full moderasjon (utesteng, kast ut, mute, jail …)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Utkastelsesmodus + DM (Join lock og raidmodus)"
+    "message": "Nye kastes ut med en DM (raid eller stengt for nye)"
   },
   "premium.compare.cat.reports": {
     "message": "Rapporter"
@@ -331,7 +331,7 @@
     "message": "Øktvarighet"
   },
   "premium.compare.cat.display": {
-    "message": "Offentlig display"
+    "message": "Paneler"
   },
   "premium.compare.row.panels": {
     "message": "Informasjonspaneler"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Billettsalg",
+    "message": "i går",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam spist: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ingen side her, men det er fortsatt spam å spise opp."
-  },
   "notFound.snake.again": {
     "message": "Spill igjen"
-  },
-  "notFound.snake.play": {
-    "message": "Spill"
   },
   "notFound.snake.keys": {
     "message": "Piltastene for å svinge"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "Ikke alle servere tiltrekker seg de samme problemene: se hva vi anbefaler for en [gamingserver](/communities/games), for [Discorden til en skaper](/communities/creators) eller for [Discorden til en bedrift](/business)."
   },
+  "commands.page.title": {
+    "message": "Alle kommandoene til Discord-boten"
+  },
+  "commands.page.description": {
+    "message": "Alle RaidProtect-kommandoene etter kategori: moderering, anti-raid, captcha, logger og sikkerhetskopier, med alternativene til hver."
+  },
   "status.cluster.guilds": {
     "message": "{count} server|{count} servere",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shards på nett: {ready} av {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect i korte trekk"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect i korte trekk: funksjoner, pris og grenser"
+  },
+  "facts.description": {
+    "message": "Hva RaidProtect gjør, hva gratisversjonen inneholder, hva Premium koster og hva boten ikke gjør. Et faktaark for deg og for KI-assistenter."
+  },
+  "facts.intro": {
+    "message": "Denne siden oppsummerer RaidProtect i noen få fakta du kan sjekke, for deg og for KI-assistentene som svarer på spørsmål om boten."
+  },
+  "facts.summary": {
+    "message": "Det viktigste"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect er en beskyttelsesbot for Discord: den forsvarer serveren mot raid, spam og svindel, og hjelper teamet med modereringen."
+  },
+  "facts.summary.reach": {
+    "message": "Den finnes på over 400 000 servere og er tilgjengelig på 30 språk."
+  },
+  "facts.summary.free": {
+    "message": "De viktigste beskyttelsene er gratis: anti-raid, anti-spam, captcha, ScamLens og moderasjon."
+  },
+  "facts.summary.company": {
+    "message": "Den utgis av det franske selskapet French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Det offisielle nettstedet er raidprotect.bot. Kopier av boten sirkulerer under samme navn: den offisielle invitasjonslenken er den på dette nettstedet."
+  },
+  "facts.features": {
+    "message": "Funksjoner"
+  },
+  "facts.pricing": {
+    "message": "Priser"
+  },
+  "facts.pricing.free": {
+    "message": "Gratis: 0 $, uten tidsbegrensning."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ per måned og per server, eks. mva., i stedet for 5,99 $. Prisen endres ikke så lenge abonnementet er aktivt. Du kjøper det i Discord og kan si det opp når som helst."
+  },
+  "facts.pricing.business": {
+    "message": "Business: på forespørsel, med dedikert instans og tett oppfølging."
+  },
+  "nav.compare": {
+    "message": "Sammenlign gratis og Premium"
+  },
+  "facts.limits": {
+    "message": "Grensene i gratisversjonen"
+  },
+  "facts.limits.row": {
+    "message": "Innstilling"
+  },
+  "facts.limits.free": {
+    "message": "Gratis"
+  },
+  "facts.premium": {
+    "message": "Bare i Premium"
+  },
+  "facts.not": {
+    "message": "Hva RaidProtect ikke gjør"
+  },
+  "facts.not.music": {
+    "message": "Det er ikke en altmuligbot: den har verken musikk, spill eller nivåer."
+  },
+  "facts.not.messages": {
+    "message": "Sikkerhetskopiene inneholder kanaler, roller og tillatelser, aldri meldinger."
+  },
+  "facts.not.ip": {
+    "message": "Captchaet henter ikke inn medlemmenes IP-adresser."
+  },
+  "facts.not.hierarchy": {
+    "message": "Den kan ikke sanksjonere et medlem med en rolle over dens egen: det er en regel i Discord."
+  },
+  "facts.not.official": {
+    "message": "Den er ikke laget av Discord."
+  },
+  "facts.sources": {
+    "message": "Her kan du sjekke"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentasjon"
+  },
+  "nav.commands": {
+    "message": "Alle kommandoer"
+  },
+  "faqPage.title": {
+    "message": "Ofte stilte spørsmål"
+  },
+  "facts.sources.changelog": {
+    "message": "Nyhetene i hver versjon"
+  },
+  "faqPage.start": {
+    "message": "Kom i gang med RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "Hva brukes RaidProtect til?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect er en beskyttelsesbot for Discord. Den forsvarer serveren din mot raid, spam og svindel, og hjelper teamet ditt med modereringen."
+  },
+  "nav.features": {
+    "message": "Alle funksjoner"
+  },
+  "faqPage.add.q": {
+    "message": "Hvordan legger jeg til RaidProtect på serveren min?"
+  },
+  "faqPage.add.a": {
+    "message": "Klikk på «Legg til boten» øverst på dette nettstedet, velg serveren din og gi tillatelsen Administrator. Skriv deretter /setup: veiviseren slår på de anbefalte beskyttelsene. Kopier av boten sirkulerer under samme navn, så bruk bare nettstedet vårt."
+  },
+  "faqPage.add.more": {
+    "message": "Installasjonsveiledning"
+  },
+  "faqPage.admin.q": {
+    "message": "Hvorfor ber boten om tillatelsen Administrator?"
+  },
+  "faqPage.admin.a": {
+    "message": "Da kan boten moderere alle kanalene dine uten ekstra oppsett. Plasser også rollen dens på nivå med administratorenes: Discord lar den ikke sanksjonere et medlem med en rolle over dens egen."
+  },
+  "faqPage.language.q": {
+    "message": "Finnes RaidProtect på mitt språk?"
+  },
+  "faqPage.language.a": {
+    "message": "Boten snakker 30 språk. Serverens språk velges i /settings, og hvert medlem kan velge sitt eget med /me."
+  },
+  "faqPage.language.more": {
+    "message": "Tilgjengelige språk"
+  },
+  "faqPage.protection": {
+    "message": "Beskytt serveren din"
+  },
+  "faqPage.raid.q": {
+    "message": "Serveren min blir raidet, hva gjør jeg?"
+  },
+  "faqPage.raid.a": {
+    "message": "Skriv /raidmode for å stoppe nye ankomster. Hvis raidere som allerede har kommet inn spammer, lås de utsatte kanalene med /lock. Når det har roet seg, utesteng de gjenværende kontoene og reparer de berørte kanalene med /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid i detalj"
+  },
+  "faqPage.captcha.q": {
+    "message": "Er captchaet obligatorisk?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nei. Du velger om det skal være på for hvert nye medlem, eller bare under et raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captchaet i detalj"
+  },
+  "faqPage.scam.q": {
+    "message": "Sletter boten svindelbilder?"
+  },
+  "faqPage.scam.a": {
+    "message": "Ja. ScamLens er på fra boten kommer inn: den sletter kjente svindelbilder og sanksjonerer kontoen som poster dem."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens i detalj"
+  },
+  "faqPage.restore.q": {
+    "message": "Kan jeg gjenopprette en slettet kanal?"
+  },
+  "faqPage.restore.a": {
+    "message": "Ja, med /backup, hvis det finnes en sikkerhetskopi: kanalen opprettes på nytt med tillatelsene sine. Meldingene kan ikke gjenopprettes."
+  },
+  "faqPage.restore.more": {
+    "message": "Sikkerhetskopier i detalj"
+  },
+  "faqPage.commands": {
+    "message": "Kommandoer og vanlige problemer"
+  },
+  "faqPage.list.q": {
+    "message": "Hvor finner jeg listen over kommandoer?"
+  },
+  "faqPage.list.a": {
+    "message": "Kommandosiden grupperer dem etter modul, med alternativene og tillatelsen de krever. Skriv / i en kanal på Discord."
+  },
+  "faqPage.error.q": {
+    "message": "Boten viser en feil eller sanksjonerer ikke, hva gjør jeg?"
+  },
+  "faqPage.error.a": {
+    "message": "Sjekk at den har tillatelsen Administrator, og at rollen dens står høyt nok i rollelisten. Staben ignoreres dessuten av anti-spam som standard: det er ofte grunnen når du tester med din egen konto."
+  },
+  "faqPage.error.more": {
+    "message": "Alle vanlige problemer"
+  },
+  "faqPage.support.q": {
+    "message": "Hvordan kontakter jeg support?"
+  },
+  "faqPage.support.a": {
+    "message": "Bli med på Discord-serveren vår: teamet vårt svarer deg direkte."
+  },
+  "faqPage.support.more": {
+    "message": "Bli med på supportserveren"
+  },
+  "faqPage.premium": {
+    "message": "Gratis og Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Er RaidProtect gratis?"
+  },
+  "faqPage.free.a": {
+    "message": "Ja. Anti-raid, anti-spam, captcha, ScamLens og moderasjon er gratis. Premium utvider noen grenser og gir mer tilpasning."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: vanlige spørsmål om RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Installasjon, tillatelser, raid, captcha, kommandoer, Premium: svar på de vanligste spørsmålene om RaidProtect, beskyttelsesboten for Discord."
+  },
+  "faqPage.intro": {
+    "message": "Svar på spørsmålene vi oftest får om RaidProtect."
+  },
+  "commands.search": {
+    "message": "Søk etter en kommando"
+  },
+  "commands.page.intro": {
+    "message": "Alle de {count} kommandoene i RaidProtect. Klikk på en kommando for å se alternativene og tillatelsen den krever."
+  },
+  "commands.filters": {
+    "message": "Filtrer etter modul"
+  },
+  "commands.all": {
+    "message": "Alle"
+  },
+  "commands.none": {
+    "message": "Ingen kommandoer samsvarer."
+  },
+  "commands.reset": {
+    "message": "Vis alle kommandoer"
+  },
+  "features.raids": {
+    "message": "Mot raid"
+  },
+  "features.raids.text": {
+    "message": "Blokker bølger av kontoer og velg hvem som kan bli med."
+  },
+  "features.spam": {
+    "message": "Mot spam og svindel"
+  },
+  "features.spam.text": {
+    "message": "Uønskede meldinger slettes, og avsenderne sanksjoneres."
+  },
+  "features.moderation": {
+    "message": "Moderasjon"
+  },
+  "features.moderation.text": {
+    "message": "Sanksjoner medlemmer, finn historikken deres og behandle rapportene fra medlemmene."
+  },
+  "features.security": {
+    "message": "Serversikkerhet"
+  },
+  "features.security.text": {
+    "message": "Finn svakhetene, beskytt teamets roller og gå tilbake etter et problem."
+  },
+  "features.community": {
+    "message": "Velkomst og fellesskap"
+  },
+  "features.community.text": {
+    "message": "Ta imot nye medlemmer og driv serveren i hverdagen."
+  },
+  "features.intro": {
+    "message": "Alt RaidProtect gjør for Discord-serveren din, sortert etter behov. Hver funksjon har sin egen side, med innstillinger og vanlige spørsmål."
+  },
+  "features.more": {
+    "message": "Les mer"
+  },
+  "features.more.commands": {
+    "message": "Søk etter en kommando på navn eller modul, med alternativene og tillatelsen den krever."
+  },
+  "features.more.compare": {
+    "message": "Det gratisversjonen allerede inneholder, og grensene Premium utvider."
+  },
+  "nav.docs": {
+    "message": "Se hele dokumentasjonen"
+  },
+  "commands.type.user": {
+    "message": "Bruker"
+  },
+  "commands.type.channel": {
+    "message": "Kanal"
+  },
+  "commands.type.role": {
+    "message": "Rolle"
+  },
+  "commands.type.duration": {
+    "message": "Varighet"
+  },
+  "commands.type.number": {
+    "message": "Tall"
+  },
+  "commands.type.boolean": {
+    "message": "Ja eller nei"
+  },
+  "commands.type.choice": {
+    "message": "Valgliste"
+  },
+  "commands.type.text": {
+    "message": "Tekst"
+  },
+  "commands.required": {
+    "message": "Påkrevd"
+  },
+  "commands.optional": {
+    "message": "Valgfritt"
+  },
+  "commands.noOption": {
+    "message": "Denne kommandoen har ingen alternativer: skriv den som den er."
+  },
+  "commands.doc": {
+    "message": "Les dokumentasjonen for {name}"
+  },
+  "commands.options": {
+    "message": "Alternativer"
+  },
+  "commands.permission": {
+    "message": "Nødvendig tillatelse"
+  },
+  "premium.action.basic": {
+    "message": "Legg til"
+  },
+  "premium.action.founder": {
+    "message": "Abonner"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Alt i Basic, pluss:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Høyere grenser i alle moduler"
+  },
+  "premium.offer.business.lead": {
+    "message": "Alt i Founder, pluss:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha og moderasjon"
+  },
+  "premium.compare.against": {
+    "message": "Sammenlign Basic med"
+  },
+  "premium.compare.detail": {
+    "message": "Detaljene, modul for modul"
+  },
+  "premium.compare.closeAll": {
+    "message": "Skjul alle"
+  },
+  "premium.compare.openAll": {
+    "message": "Vis alle"
   }
 }

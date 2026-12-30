@@ -18,7 +18,7 @@ Pokud váš problém na této stránce není nebo řešení nestačí, [kontaktu
 Chybová zpráva často říká, co je špatně, ale může být i obecnější. Zkuste postupně:
 
 1. **Řiďte se tím, co bot píše.** Pokud vás žádá, abyste něco udělali, udělejte to.
-2. **Zkontrolujte parametry příkazu.** V [seznamu příkazů](../commands.mdx) se podívejte, jak se píše. Hranaté závorky (`[]`) se nepíšou.
+2. **Zkontrolujte parametry příkazu.** V [seznamu příkazů](/commands) se podívejte, jak se píše. Hranaté závorky (`[]`) se nepíšou.
 3. **Zkontrolujte oprávnění bota**: oprávnění **Administrátor** a roli na úrovni rolí administrátorů.
 4. **Zkuste příkaz znovu.** Problém může být přechodný.
 

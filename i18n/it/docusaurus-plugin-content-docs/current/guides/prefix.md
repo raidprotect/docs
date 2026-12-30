@@ -28,7 +28,7 @@ Evita un prefisso già usato da un altro bot del tuo server: i loro comandi andr
 
 ## <BotIcon name="SupportsCommand" />Comandi disponibili con un prefisso {#activated}
 
-La tabella usa il prefisso `?`: sostituiscilo con il tuo. Le [regole di scrittura](../commands.mdx#prefix) (ordine delle opzioni, durata, motivo) sono nell'elenco dei comandi.
+La tabella usa il prefisso `?`: sostituiscilo con il tuo. Le [regole di scrittura](/commands#prefix) (ordine delle opzioni, durata, motivo) sono nell'elenco dei comandi.
 
 | Comando | Altri nomi |
 |---|---|

@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ RaidProtect เป็นบอทป้องกันสำหรับ Discord
 เมื่อเพิ่ม RaidProtect เข้าเซิร์ฟเวอร์แล้ว ให้รันคำสั่ง [`/setup`](./setup.md#install)
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'การติดตั้งแบบมีคำแนะนำ' }} />
-<br />
 
 :::note
 หากคุณไม่อยากลงมือเอง (หรือรีบ) อ่านคำแนะนำของ[คำสั่ง `/setup`](./setup.md#recommended) ได้เลย ซึ่งสรุปข้อมูลหลักของแต่ละฟีเจอร์ไว้
@@ -51,11 +51,9 @@ RaidProtect เป็นบอทป้องกันสำหรับ Discord
 ในเอกสารนี้ พารามิเตอร์ของคำสั่งจะแสดงในรูปแบบนี้ เมื่อเป็นพารามิเตอร์ที่ `(จำเป็น)` และเมื่อเป็นพารามิเตอร์ที่ `[ไม่บังคับ]`
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'ภาษาที่รองรับ' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'ฟีเจอร์', description: 'เอกสารของแต่ละฟีเจอร์ของเรา' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'คู่มือ', description: 'คู่มือที่จะช่วยคุณได้อย่างเต็มที่' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'ลิงก์ที่เป็นประโยชน์', description: 'ลิงก์ที่เป็นประโยชน์ต่าง ๆ ของ RaidProtect' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'ภาษาที่รองรับ' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'ฟีเจอร์', description: 'เอกสารของแต่ละฟีเจอร์ของเรา' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'คู่มือ', description: 'คู่มือที่จะช่วยคุณได้อย่างเต็มที่' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'ลิงก์ที่เป็นประโยชน์', description: 'ลิงก์ที่เป็นประโยชน์ต่าง ๆ ของ RaidProtect' }} />
+</LinkCards>

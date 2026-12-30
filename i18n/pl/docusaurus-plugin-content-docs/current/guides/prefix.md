@@ -28,7 +28,7 @@ Unikaj prefiksu używanego już przez innego bota na Twoim serwerze: ich komendy
 
 ## <BotIcon name="SupportsCommand" />Komendy dostępne z prefiksem {#activated}
 
-Tabela używa prefiksu `?`: zastąp go własnym. [Zasady zapisu](../commands.mdx#prefix) (kolejność opcji, czas, powód) znajdziesz na liście komend.
+Tabela używa prefiksu `?`: zastąp go własnym. [Zasady zapisu](/commands#prefix) (kolejność opcji, czas, powód) znajdziesz na liście komend.
 
 | Komenda | Inne nazwy |
 |---|---|

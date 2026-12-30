@@ -18,7 +18,7 @@ Ako vašeg problema nema na ovoj stranici ili rješenje nije dovoljno, [obratite
 Poruka o pogrešci često kaže što nije u redu, ali može biti i općenitija. Pokušajte ovim redom:
 
 1. **Slijedite što piše.** Ako bot od vas traži da nešto učinite, učinite to.
-2. **Provjerite parametre naredbe.** U [popisu naredbi](../commands.mdx) pogledajte kako se piše. Uglate zagrade (`[]`) ne treba tipkati.
+2. **Provjerite parametre naredbe.** U [popisu naredbi](/commands) pogledajte kako se piše. Uglate zagrade (`[]`) ne treba tipkati.
 3. **Provjerite dopuštenja bota**: dopuštenje **Administrator** i ulogu na razini administratorskih uloga.
 4. **Ponovite naredbu.** Problem može biti prolazan.
 

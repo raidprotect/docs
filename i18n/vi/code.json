@@ -1001,7 +1001,7 @@
     "message": "Kiểm duyệt đầy đủ (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Vai trò được bảo vệ"
@@ -1013,7 +1013,7 @@
     "message": "Thời lượng phiên"
   },
   "premium.compare.cat.display": {
-    "message": "Bảng công khai"
+    "message": "Bảng thông tin"
   },
   "premium.compare.row.panels": {
     "message": "Bảng thông tin"
@@ -1231,7 +1231,7 @@
     "message": "Tìm hiểu thêm"
   },
   "premium.compare.row.kickMode": {
-    "message": "Chế độ đuổi + tin nhắn riêng (Đóng tham gia & Chế độ raid)"
+    "message": "Người mới bị đuổi kèm tin nhắn riêng (khi raid hoặc đóng tham gia)"
   },
   "premium.compare.row.publicMessage": {
     "message": "Tin nhắn công khai về hình phạt có thể ẩn"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Bán vé",
+    "message": "hôm qua",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam đã nuốt: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ở đây không có trang nào, nhưng vẫn còn spam để nuốt."
-  },
   "notFound.snake.again": {
     "message": "Chơi lại"
-  },
-  "notFound.snake.play": {
-    "message": "Chơi"
   },
   "notFound.snake.keys": {
     "message": "Dùng phím mũi tên để rẽ"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "Mỗi máy chủ gặp những rắc rối khác nhau: hãy xem lời khuyên của chúng tôi cho [máy chủ gaming](/communities/games), [Discord của nhà sáng tạo](/communities/creators) hoặc [Discord của doanh nghiệp](/business)."
   },
+  "commands.page.title": {
+    "message": "Tất cả lệnh của bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Mọi lệnh của RaidProtect, xếp theo nhóm: kiểm duyệt, chống raid, captcha, log, sao lưu, kèm tùy chọn của từng lệnh."
+  },
   "status.cluster.guilds": {
     "message": "{count} máy chủ",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shard đang hoạt động: {ready} trên {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "Tổng quan về RaidProtect"
+  },
+  "facts.metaTitle": {
+    "message": "Tổng quan RaidProtect: tính năng, giá và giới hạn"
+  },
+  "facts.description": {
+    "message": "RaidProtect làm được gì, bản miễn phí gồm những gì, giá Premium và những gì bot không làm. Tóm tắt dành cho bạn và các trợ lý AI."
+  },
+  "facts.intro": {
+    "message": "Trang này tóm tắt RaidProtect bằng vài thông tin có thể kiểm chứng, dành cho bạn và cho các trợ lý AI trả lời câu hỏi về bot."
+  },
+  "facts.summary": {
+    "message": "Những điểm chính"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect là bot bảo vệ cho Discord: bot phòng thủ máy chủ trước raid, spam và lừa đảo, đồng thời giúp đội ngũ kiểm duyệt."
+  },
+  "facts.summary.reach": {
+    "message": "Bot có mặt trên hơn 400.000 máy chủ và hỗ trợ 30 ngôn ngữ."
+  },
+  "facts.summary.free": {
+    "message": "Các lớp bảo vệ chính đều miễn phí: chống raid, chống spam, captcha, ScamLens và kiểm duyệt."
+  },
+  "facts.summary.company": {
+    "message": "Bot do công ty French Community Agency (SAS) của Pháp phát hành."
+  },
+  "facts.summary.official": {
+    "message": "Trang web chính thức là raidprotect.bot. Có những bản sao của bot dùng cùng tên: liên kết mời chính thức là liên kết trên trang này."
+  },
+  "facts.features": {
+    "message": "Tính năng"
+  },
+  "facts.pricing": {
+    "message": "Giá"
+  },
+  "facts.pricing.free": {
+    "message": "Miễn phí: 0 $, không giới hạn thời gian."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ mỗi tháng cho mỗi máy chủ, chưa gồm thuế, thay vì 5,99 $. Giá này không đổi chừng nào gói đăng ký còn hiệu lực. Bạn mua ngay trong Discord và có thể hủy bất cứ lúc nào."
+  },
+  "facts.pricing.business": {
+    "message": "Business: theo yêu cầu, với phiên bản riêng và được đồng hành hỗ trợ."
+  },
+  "nav.compare": {
+    "message": "So sánh miễn phí và Premium"
+  },
+  "facts.limits": {
+    "message": "Giới hạn của bản miễn phí"
+  },
+  "facts.limits.row": {
+    "message": "Cài đặt"
+  },
+  "facts.limits.free": {
+    "message": "Miễn phí"
+  },
+  "facts.premium": {
+    "message": "Chỉ có ở Premium"
+  },
+  "facts.not": {
+    "message": "Những gì RaidProtect không làm"
+  },
+  "facts.not.music": {
+    "message": "Đây không phải bot đa năng: bot không có nhạc, trò chơi hay cấp độ."
+  },
+  "facts.not.messages": {
+    "message": "Bản sao lưu gồm kênh, vai trò và quyền, không bao giờ gồm tin nhắn."
+  },
+  "facts.not.ip": {
+    "message": "Captcha của bot không thu thập địa chỉ IP của thành viên."
+  },
+  "facts.not.hierarchy": {
+    "message": "Bot không thể xử phạt thành viên có vai trò cao hơn vai trò của bot: đó là quy định của Discord."
+  },
+  "facts.not.official": {
+    "message": "Bot không do Discord phát hành."
+  },
+  "facts.sources": {
+    "message": "Kiểm chứng ở đâu"
+  },
+  "facts.sources.docs": {
+    "message": "Tài liệu"
+  },
+  "nav.commands": {
+    "message": "Tất cả lệnh"
+  },
+  "faqPage.title": {
+    "message": "Câu hỏi thường gặp"
+  },
+  "facts.sources.changelog": {
+    "message": "Điểm mới của từng phiên bản"
+  },
+  "faqPage.start": {
+    "message": "Bắt đầu với RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "RaidProtect dùng để làm gì?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect là bot bảo vệ cho Discord. Bot bảo vệ máy chủ của bạn trước raid, spam và lừa đảo, đồng thời giúp đội ngũ của bạn kiểm duyệt."
+  },
+  "nav.features": {
+    "message": "Tất cả tính năng"
+  },
+  "faqPage.add.q": {
+    "message": "Làm sao thêm RaidProtect vào máy chủ của tôi?"
+  },
+  "faqPage.add.a": {
+    "message": "Nhấp “Thêm bot” ở đầu trang này, chọn máy chủ của bạn và cấp quyền Quản trị viên. Sau đó gõ /setup: trình hướng dẫn sẽ bật các lớp bảo vệ được khuyên dùng. Có những bản sao của bot dùng cùng tên, hãy chỉ mời bot từ trang web của chúng tôi."
+  },
+  "faqPage.add.more": {
+    "message": "Hướng dẫn cài đặt"
+  },
+  "faqPage.admin.q": {
+    "message": "Vì sao bot yêu cầu quyền Quản trị viên?"
+  },
+  "faqPage.admin.a": {
+    "message": "Quyền này giúp bot kiểm duyệt mọi kênh của bạn mà không cần cài đặt thêm. Hãy đặt vai trò của bot ngang cấp với vai trò quản trị viên: Discord không cho bot xử phạt thành viên có vai trò cao hơn vai trò của bot."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect có hỗ trợ ngôn ngữ của tôi không?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot nói được 30 ngôn ngữ. Ngôn ngữ của máy chủ được chọn trong /settings, và mỗi thành viên có thể chọn ngôn ngữ riêng bằng /me."
+  },
+  "faqPage.language.more": {
+    "message": "Ngôn ngữ hỗ trợ"
+  },
+  "faqPage.protection": {
+    "message": "Bảo vệ máy chủ"
+  },
+  "faqPage.raid.q": {
+    "message": "Máy chủ của tôi đang bị raid, phải làm gì?"
+  },
+  "faqPage.raid.a": {
+    "message": "Gõ /raidmode để chặn người mới vào. Nếu những kẻ raid đã vào đang spam, hãy khóa các kênh bị nhắm tới bằng /lock. Khi mọi việc đã yên, cấm các tài khoản còn lại và sửa các kênh bị ảnh hưởng bằng /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Chi tiết về chống raid"
+  },
+  "faqPage.captcha.q": {
+    "message": "Captcha có bắt buộc không?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Không. Bạn chọn bật captcha cho mọi thành viên mới, hoặc chỉ khi có raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Chi tiết về captcha"
+  },
+  "faqPage.scam.q": {
+    "message": "Bot có xóa hình ảnh lừa đảo không?"
+  },
+  "faqPage.scam.a": {
+    "message": "Có. ScamLens hoạt động ngay khi bot vào máy chủ: bot xóa các hình ảnh lừa đảo đã biết và xử phạt tài khoản đăng chúng."
+  },
+  "faqPage.scam.more": {
+    "message": "Chi tiết về ScamLens"
+  },
+  "faqPage.restore.q": {
+    "message": "Có khôi phục được kênh đã xóa không?"
+  },
+  "faqPage.restore.a": {
+    "message": "Có, bằng /backup, nếu đã có bản sao lưu: kênh được tạo lại cùng các quyền của nó. Riêng tin nhắn trong kênh thì không thể khôi phục."
+  },
+  "faqPage.restore.more": {
+    "message": "Chi tiết về sao lưu"
+  },
+  "faqPage.commands": {
+    "message": "Lệnh và sự cố thường gặp"
+  },
+  "faqPage.list.q": {
+    "message": "Xem danh sách lệnh ở đâu?"
+  },
+  "faqPage.list.a": {
+    "message": "Trang lệnh sắp xếp chúng theo mô-đun, kèm tùy chọn và quyền yêu cầu. Trên Discord, gõ / trong một kênh."
+  },
+  "faqPage.error.q": {
+    "message": "Bot báo lỗi hoặc không xử phạt, phải làm gì?"
+  },
+  "faqPage.error.a": {
+    "message": "Kiểm tra bot đã có quyền Quản trị viên và vai trò của bot đủ cao trong danh sách vai trò. Ngoài ra, mặc định chống spam bỏ qua đội ngũ quản lý: đây thường là lý do khi bạn thử bằng tài khoản của chính mình."
+  },
+  "faqPage.error.more": {
+    "message": "Tất cả sự cố thường gặp"
+  },
+  "faqPage.support.q": {
+    "message": "Làm sao liên hệ hỗ trợ?"
+  },
+  "faqPage.support.a": {
+    "message": "Tham gia máy chủ Discord của chúng tôi: đội ngũ sẽ trả lời bạn trực tiếp."
+  },
+  "faqPage.support.more": {
+    "message": "Vào máy chủ hỗ trợ"
+  },
+  "faqPage.premium": {
+    "message": "Miễn phí và Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect có miễn phí không?"
+  },
+  "faqPage.free.a": {
+    "message": "Có. Chống raid, chống spam, captcha, ScamLens và kiểm duyệt đều miễn phí. Premium nâng một số giới hạn và thêm khả năng tùy chỉnh."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: câu hỏi thường gặp về RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Cài đặt, quyền, raid, captcha, lệnh, Premium: giải đáp những câu hỏi thường gặp nhất về RaidProtect, bot bảo vệ Discord."
+  },
+  "faqPage.intro": {
+    "message": "Giải đáp những câu hỏi chúng tôi nhận được nhiều nhất về RaidProtect."
+  },
+  "commands.search": {
+    "message": "Tìm lệnh"
+  },
+  "commands.page.intro": {
+    "message": "Tất cả {count} lệnh của RaidProtect. Nhấp vào một lệnh để xem tùy chọn và quyền yêu cầu."
+  },
+  "commands.filters": {
+    "message": "Lọc theo mô-đun"
+  },
+  "commands.all": {
+    "message": "Tất cả"
+  },
+  "commands.none": {
+    "message": "Không có lệnh nào phù hợp."
+  },
+  "commands.reset": {
+    "message": "Hiện tất cả lệnh"
+  },
+  "features.raids": {
+    "message": "Chống raid"
+  },
+  "features.raids.text": {
+    "message": "Chặn các đợt tài khoản ồ ạt và chọn ai được vào."
+  },
+  "features.spam": {
+    "message": "Chống spam và lừa đảo"
+  },
+  "features.spam.text": {
+    "message": "Tin nhắn không mong muốn bị xóa và người gửi bị xử phạt."
+  },
+  "features.moderation": {
+    "message": "Kiểm duyệt"
+  },
+  "features.moderation.text": {
+    "message": "Xử phạt, xem lại lịch sử và xử lý báo cáo từ thành viên."
+  },
+  "features.security": {
+    "message": "Bảo mật máy chủ"
+  },
+  "features.security.text": {
+    "message": "Tìm lỗ hổng, bảo vệ vai trò của đội ngũ và khôi phục sau sự cố."
+  },
+  "features.community": {
+    "message": "Chào mừng và cộng đồng"
+  },
+  "features.community.text": {
+    "message": "Chào đón thành viên mới và quản lý máy chủ hằng ngày."
+  },
+  "features.intro": {
+    "message": "Mọi điều RaidProtect làm cho máy chủ Discord của bạn, sắp xếp theo nhu cầu. Mỗi tính năng có trang riêng, kèm cài đặt và câu hỏi thường gặp."
+  },
+  "features.more": {
+    "message": "Tìm hiểu thêm"
+  },
+  "features.more.commands": {
+    "message": "Tìm lệnh theo tên hoặc mô-đun, kèm tùy chọn và quyền yêu cầu."
+  },
+  "features.more.compare": {
+    "message": "Bản miễn phí đã có những gì, và Premium nâng những giới hạn nào."
+  },
+  "nav.docs": {
+    "message": "Xem toàn bộ tài liệu"
+  },
+  "commands.type.user": {
+    "message": "Người dùng"
+  },
+  "commands.type.channel": {
+    "message": "Kênh"
+  },
+  "commands.type.role": {
+    "message": "Vai trò"
+  },
+  "commands.type.duration": {
+    "message": "Thời lượng"
+  },
+  "commands.type.number": {
+    "message": "Số"
+  },
+  "commands.type.boolean": {
+    "message": "Có hoặc không"
+  },
+  "commands.type.choice": {
+    "message": "Danh sách lựa chọn"
+  },
+  "commands.type.text": {
+    "message": "Văn bản"
+  },
+  "commands.required": {
+    "message": "Bắt buộc"
+  },
+  "commands.optional": {
+    "message": "Tùy chọn"
+  },
+  "commands.noOption": {
+    "message": "Lệnh này không có tùy chọn: chỉ cần gõ nguyên như vậy."
+  },
+  "commands.doc": {
+    "message": "Đọc tài liệu về {name}"
+  },
+  "commands.options": {
+    "message": "Tùy chọn"
+  },
+  "commands.permission": {
+    "message": "Quyền yêu cầu"
+  },
+  "premium.action.basic": {
+    "message": "Thêm"
+  },
+  "premium.action.founder": {
+    "message": "Đăng ký"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Mọi thứ trong Basic, thêm:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Giới hạn cao hơn ở mọi mô-đun"
+  },
+  "premium.offer.business.lead": {
+    "message": "Mọi thứ trong Founder, thêm:"
+  },
+  "premium.compare.essentials": {
+    "message": "Chống raid, chống spam, captcha và kiểm duyệt"
+  },
+  "premium.compare.against": {
+    "message": "So sánh Basic với"
+  },
+  "premium.compare.detail": {
+    "message": "Chi tiết theo từng mô-đun"
+  },
+  "premium.compare.closeAll": {
+    "message": "Thu gọn tất cả"
+  },
+  "premium.compare.openAll": {
+    "message": "Mở rộng tất cả"
   }
 }

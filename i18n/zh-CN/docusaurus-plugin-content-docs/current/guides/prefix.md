@@ -28,7 +28,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## <BotIcon name="SupportsCommand" />支持前缀的命令 {#activated}
 
-表格使用前缀 `?`，请替换为您自己的前缀。[书写规则](../commands.mdx#prefix)（参数顺序、时长、原因）见命令列表。
+表格使用前缀 `?`，请替换为您自己的前缀。[书写规则](/commands#prefix)（参数顺序、时长、原因）见命令列表。
 
 | 命令 | 其他名称 |
 |---|---|

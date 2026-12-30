@@ -289,7 +289,7 @@
     "message": "Neinclus"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "La comandă"
   },
   "premium.compare.cat.essential": {
     "message": "Protecție și moderare"
@@ -310,7 +310,7 @@
     "message": "Moderare completă (ban, kick, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Mod de excludere + DM (Join Lock și mod anti-raid)"
+    "message": "Nou-veniți excluși cu un DM (raid sau intrări închise)"
   },
   "premium.compare.cat.reports": {
     "message": "Rapoarte"
@@ -319,7 +319,7 @@
     "message": "Rol de încredere (timeout preventiv)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Roluri protejate"
@@ -331,7 +331,7 @@
     "message": "Durata sesiunii"
   },
   "premium.compare.cat.display": {
-    "message": "Display public"
+    "message": "Panouri"
   },
   "premium.compare.row.panels": {
     "message": "Panouri de informare"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Ticketing",
+    "message": "ieri",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spamuri mâncate: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Aici nu e nicio pagină, dar mai e spam de mâncat."
-  },
   "notFound.snake.again": {
     "message": "Joacă din nou"
-  },
-  "notFound.snake.play": {
-    "message": "Joacă"
   },
   "notFound.snake.keys": {
     "message": "Săgețile tastaturii pentru a vira"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "Nu toate serverele atrag aceleași probleme: vezi ce recomandăm pentru un [server de gaming](/communities/games), pentru [Discordul unui creator](/communities/creators) sau pentru [cel al unei companii](/business)."
   },
+  "commands.page.title": {
+    "message": "Toate comenzile botului Discord"
+  },
+  "commands.page.description": {
+    "message": "Toate comenzile RaidProtect pe categorii: moderare, anti-raid, captcha, loguri, copii de rezervă, cu opțiunile fiecăreia."
+  },
   "status.cluster.guilds": {
     "message": "{count} server|{count} servere|{count} de servere",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shard-uri online: {ready} din {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect pe scurt"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect pe scurt: funcționalități, prețuri și limite"
+  },
+  "facts.description": {
+    "message": "Ce face RaidProtect, ce include versiunea gratuită, cât costă Premium și ce nu face botul. O fișă pentru tine și pentru asistenții AI."
+  },
+  "facts.intro": {
+    "message": "Această pagină rezumă RaidProtect în câteva informații verificabile, pentru tine și pentru asistenții AI care răspund la întrebări despre bot."
+  },
+  "facts.summary": {
+    "message": "Esențialul"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect este un bot de protecție pentru Discord: apără un server de raiduri, spam și înșelătorii și îi ajută echipa să modereze."
+  },
+  "facts.summary.reach": {
+    "message": "Este prezent pe peste 400.000 de servere și disponibil în 30 de limbi."
+  },
+  "facts.summary.free": {
+    "message": "Protecțiile principale sunt gratuite: anti-raid, anti-spam, captcha, ScamLens și moderare."
+  },
+  "facts.summary.company": {
+    "message": "Este publicat de compania franceză French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Site-ul oficial este raidprotect.bot. Circulă copii ale botului cu același nume: linkul oficial de invitare este cel de pe acest site."
+  },
+  "facts.features": {
+    "message": "Funcționalități"
+  },
+  "facts.pricing": {
+    "message": "Prețuri"
+  },
+  "facts.pricing.free": {
+    "message": "Gratuit: 0 $, fără limită de timp."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ pe lună pentru fiecare server, fără TVA, în loc de 5,99 $. Acest preț nu se schimbă cât timp abonamentul rămâne activ. Se cumpără din Discord și poate fi anulat oricând."
+  },
+  "facts.pricing.business": {
+    "message": "Business: la cerere, cu o instanță dedicată și asistență personalizată."
+  },
+  "nav.compare": {
+    "message": "Compară Gratuit și Premium"
+  },
+  "facts.limits": {
+    "message": "Limitele versiunii gratuite"
+  },
+  "facts.limits.row": {
+    "message": "Setare"
+  },
+  "facts.limits.free": {
+    "message": "Gratuit"
+  },
+  "facts.premium": {
+    "message": "Doar în Premium"
+  },
+  "facts.not": {
+    "message": "Ce nu face RaidProtect"
+  },
+  "facts.not.music": {
+    "message": "Nu este un bot bun la toate: nu are muzică, jocuri sau niveluri."
+  },
+  "facts.not.messages": {
+    "message": "Copiile lui de rezervă conțin canalele, rolurile și permisiunile, niciodată mesajele."
+  },
+  "facts.not.ip": {
+    "message": "Captcha lui nu colectează adresa IP a membrilor."
+  },
+  "facts.not.hierarchy": {
+    "message": "Nu poate sancționa un membru al cărui rol este deasupra rolului său: este o regulă Discord."
+  },
+  "facts.not.official": {
+    "message": "Nu este publicat de Discord."
+  },
+  "facts.sources": {
+    "message": "Unde poți verifica"
+  },
+  "facts.sources.docs": {
+    "message": "Documentație"
+  },
+  "nav.commands": {
+    "message": "Toate comenzile"
+  },
+  "faqPage.title": {
+    "message": "Întrebări frecvente"
+  },
+  "facts.sources.changelog": {
+    "message": "Noutățile din fiecare versiune"
+  },
+  "faqPage.start": {
+    "message": "Primii pași cu RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "La ce folosește RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect este un bot de protecție pentru Discord. Îți apără serverul de raiduri, spam și înșelătorii și îți ajută echipa să modereze."
+  },
+  "nav.features": {
+    "message": "Toate funcționalitățile"
+  },
+  "faqPage.add.q": {
+    "message": "Cum adaug RaidProtect pe serverul meu?"
+  },
+  "faqPage.add.a": {
+    "message": "Apasă pe „Adaugă botul” în partea de sus a acestui site, alege serverul și acordă permisiunea Administrator. Apoi scrie /setup: asistentul activează protecțiile recomandate. Circulă copii ale botului cu același nume, așa că invită-l doar de pe site-ul nostru."
+  },
+  "faqPage.add.more": {
+    "message": "Ghid de instalare"
+  },
+  "faqPage.admin.q": {
+    "message": "De ce cere botul permisiunea Administrator?"
+  },
+  "faqPage.admin.a": {
+    "message": "Îi permite să modereze toate canalele tale fără alte setări. Pune-i și rolul la același nivel cu cel al administratorilor: Discord nu îl lasă să sancționeze un membru al cărui rol este deasupra rolului său."
+  },
+  "faqPage.language.q": {
+    "message": "RaidProtect este disponibil în limba mea?"
+  },
+  "faqPage.language.a": {
+    "message": "Botul vorbește 30 de limbi. Limba serverului se alege din /settings, iar fiecare membru și-o poate alege pe a lui cu /me."
+  },
+  "faqPage.language.more": {
+    "message": "Limbi disponibile"
+  },
+  "faqPage.protection": {
+    "message": "Protejarea serverului"
+  },
+  "faqPage.raid.q": {
+    "message": "Serverul meu este atacat de un raid, ce fac?"
+  },
+  "faqPage.raid.a": {
+    "message": "Scrie /raidmode ca să oprești sosirile. Dacă raiderii intrați deja fac spam, blochează canalele vizate cu /lock. După ce se liniștesc lucrurile, banează conturile rămase și repară canalele afectate cu /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raidul în detaliu"
+  },
+  "faqPage.captcha.q": {
+    "message": "Captcha este obligatoriu?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nu. Tu alegi dacă îl activezi pentru fiecare membru nou sau doar în timpul unui raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha în detaliu"
+  },
+  "faqPage.scam.q": {
+    "message": "Botul șterge imaginile de înșelătorie?"
+  },
+  "faqPage.scam.a": {
+    "message": "Da. ScamLens este activ imediat ce botul ajunge pe server: șterge imaginile de înșelătorie cunoscute și sancționează contul care le postează."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens în detaliu"
+  },
+  "faqPage.restore.q": {
+    "message": "Se poate recupera un canal șters?"
+  },
+  "faqPage.restore.a": {
+    "message": "Da, cu /backup, dacă există o copie de rezervă: canalul este creat din nou, cu permisiunile lui. Mesajele lui nu pot fi recuperate."
+  },
+  "faqPage.restore.more": {
+    "message": "Copiile de rezervă în detaliu"
+  },
+  "faqPage.commands": {
+    "message": "Comenzi și probleme frecvente"
+  },
+  "faqPage.list.q": {
+    "message": "Unde găsesc lista comenzilor?"
+  },
+  "faqPage.list.a": {
+    "message": "Pagina de comenzi le grupează pe module, cu opțiunile lor și permisiunea necesară. Pe Discord, scrie / într-un canal."
+  },
+  "faqPage.error.q": {
+    "message": "Botul afișează o eroare sau nu sancționează, ce fac?"
+  },
+  "faqPage.error.a": {
+    "message": "Verifică dacă are permisiunea Administrator și dacă rolul lui este destul de sus în lista de roluri. În plus, anti-spamul ignoră implicit staff-ul: de multe ori acesta este motivul când testezi cu propriul cont."
+  },
+  "faqPage.error.more": {
+    "message": "Toate problemele frecvente"
+  },
+  "faqPage.support.q": {
+    "message": "Cum contactez suportul?"
+  },
+  "faqPage.support.a": {
+    "message": "Intră pe serverul nostru de Discord: echipa noastră îți răspunde direct."
+  },
+  "faqPage.support.more": {
+    "message": "Intră pe serverul de suport"
+  },
+  "faqPage.premium": {
+    "message": "Gratuit și Premium"
+  },
+  "faqPage.free.q": {
+    "message": "RaidProtect este gratuit?"
+  },
+  "faqPage.free.a": {
+    "message": "Da. Anti-raidul, anti-spamul, captcha, ScamLens și moderarea sunt gratuite. Premium extinde unele limite și adaugă personalizare."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: întrebări frecvente despre RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Instalare, permisiuni, raiduri, captcha, comenzi, Premium: răspunsuri la cele mai frecvente întrebări despre RaidProtect, botul de protecție pentru Discord."
+  },
+  "faqPage.intro": {
+    "message": "Răspunsurile la întrebările care ni se pun cel mai des despre RaidProtect."
+  },
+  "commands.search": {
+    "message": "Caută o comandă"
+  },
+  "commands.page.intro": {
+    "message": "Toate comenzile RaidProtect ({count}). Apasă pe o comandă ca să îi vezi opțiunile și permisiunea necesară."
+  },
+  "commands.filters": {
+    "message": "Filtrează după modul"
+  },
+  "commands.all": {
+    "message": "Toate"
+  },
+  "commands.none": {
+    "message": "Nicio comandă nu corespunde."
+  },
+  "commands.reset": {
+    "message": "Arată toate comenzile"
+  },
+  "features.raids": {
+    "message": "Împotriva raidurilor"
+  },
+  "features.raids.text": {
+    "message": "Blochează valurile de conturi și alege cine poate intra."
+  },
+  "features.spam": {
+    "message": "Împotriva spamului și a înșelătoriilor"
+  },
+  "features.spam.text": {
+    "message": "Mesajele nedorite sunt șterse, iar autorii lor sancționați."
+  },
+  "features.moderation": {
+    "message": "Moderare"
+  },
+  "features.moderation.text": {
+    "message": "Sancționează, consultă istoricul și tratează rapoartele membrilor tăi."
+  },
+  "features.security": {
+    "message": "Securitatea serverului"
+  },
+  "features.security.text": {
+    "message": "Găsește punctele slabe, protejează rolurile echipei tale și revino la starea de dinainte după o problemă."
+  },
+  "features.community": {
+    "message": "Bun venit și comunitate"
+  },
+  "features.community.text": {
+    "message": "Întâmpină membrii noi și administrează-ți serverul zi de zi."
+  },
+  "features.intro": {
+    "message": "Tot ce face RaidProtect pentru serverul tău Discord, grupat după nevoie. Fiecare funcționalitate are pagina ei, cu setări și întrebări frecvente."
+  },
+  "features.more": {
+    "message": "Află mai multe"
+  },
+  "features.more.commands": {
+    "message": "Caută o comandă după nume sau modul, cu opțiunile ei și permisiunea necesară."
+  },
+  "features.more.compare": {
+    "message": "Ce include deja versiunea gratuită și limitele pe care Premium le extinde."
+  },
+  "nav.docs": {
+    "message": "Vezi documentația completă"
+  },
+  "commands.type.user": {
+    "message": "Utilizator"
+  },
+  "commands.type.channel": {
+    "message": "Canal"
+  },
+  "commands.type.role": {
+    "message": "Rol"
+  },
+  "commands.type.duration": {
+    "message": "Durată"
+  },
+  "commands.type.number": {
+    "message": "Număr"
+  },
+  "commands.type.boolean": {
+    "message": "Da sau nu"
+  },
+  "commands.type.choice": {
+    "message": "Listă de opțiuni"
+  },
+  "commands.type.text": {
+    "message": "Text"
+  },
+  "commands.required": {
+    "message": "Obligatoriu"
+  },
+  "commands.optional": {
+    "message": "Opțional"
+  },
+  "commands.noOption": {
+    "message": "Această comandă nu are opțiuni: scrie-o așa cum este."
+  },
+  "commands.doc": {
+    "message": "Citește documentația pentru {name}"
+  },
+  "commands.options": {
+    "message": "Opțiuni"
+  },
+  "commands.permission": {
+    "message": "Permisiune necesară"
+  },
+  "premium.action.basic": {
+    "message": "Adaugă"
+  },
+  "premium.action.founder": {
+    "message": "Abonează-te"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Tot ce are Basic, plus:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Limite mai mari în fiecare modul"
+  },
+  "premium.offer.business.lead": {
+    "message": "Tot ce are Founder, plus:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha și moderare"
+  },
+  "premium.compare.against": {
+    "message": "Compară Basic cu"
+  },
+  "premium.compare.detail": {
+    "message": "Detaliile, modul cu modul"
+  },
+  "premium.compare.closeAll": {
+    "message": "Restrânge tot"
+  },
+  "premium.compare.openAll": {
+    "message": "Extinde tot"
   }
 }

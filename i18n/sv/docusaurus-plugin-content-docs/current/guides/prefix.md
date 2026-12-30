@@ -28,7 +28,7 @@ Undvik ett prefix som redan används av en annan bot på din server: era kommand
 
 ## <BotIcon name="SupportsCommand" />Kommandon som fungerar med prefix {#activated}
 
-Tabellen använder prefixet `?`: byt ut det mot ditt eget. [Skrivreglerna](../commands.mdx#prefix) (alternativens ordning, varaktighet, orsak) finns i kommandolistan.
+Tabellen använder prefixet `?`: byt ut det mot ditt eget. [Skrivreglerna](/commands#prefix) (alternativens ordning, varaktighet, orsak) finns i kommandolistan.
 
 | Kommando | Andra namn |
 |---|---|

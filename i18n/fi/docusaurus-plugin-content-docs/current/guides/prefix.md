@@ -28,7 +28,7 @@ Vältä etuliitettä, jota jokin toinen palvelimesi botti jo käyttää: niiden 
 
 ## <BotIcon name="SupportsCommand" />Etuliitteellä käytettävät komennot {#activated}
 
-Taulukossa käytetään etuliitettä `?`: korvaa se omallasi. [Kirjoitussäännöt](../commands.mdx#prefix) (asetusten järjestys, kesto, syy) löytyvät komentoluettelosta.
+Taulukossa käytetään etuliitettä `?`: korvaa se omallasi. [Kirjoitussäännöt](/commands#prefix) (asetusten järjestys, kesto, syy) löytyvät komentoluettelosta.
 
 | Komento | Muut nimet |
 |---|---|

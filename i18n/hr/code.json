@@ -310,7 +310,7 @@
     "message": "Potpuna moderacija (ban, izbacivanje, mute, jail…)"
   },
   "premium.compare.row.kickMode": {
-    "message": "Način izbacivanja + privatna poruka (Join Lock i RaidMode)"
+    "message": "Novopridošli izbačeni uz privatnu poruku (raid ili zaključano pridruživanje)"
   },
   "premium.compare.cat.reports": {
     "message": "Prijave"
@@ -319,7 +319,7 @@
     "message": "Uloga od povjerenja (preventivno privremeno isključivanje)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Zaštićene uloge"
@@ -331,7 +331,7 @@
     "message": "Trajanje sesije"
   },
   "premium.compare.cat.display": {
-    "message": "Display public"
+    "message": "Ploče"
   },
   "premium.compare.row.panels": {
     "message": "Informativni paneli"
@@ -8561,7 +8561,7 @@
     "description": "Hero visual: event of the dedicated instance"
   },
   "business.instance.rule.value": {
-    "message": "Prodaja ulaznica",
+    "message": "jučer",
     "description": "Hero visual: value of the event"
   },
   "mockup.v2.automod.sectionsOrderV2": {
@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Pojedenog spama: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ove stranice nema, ali spama za pojesti još ima."
-  },
   "notFound.snake.again": {
     "message": "Igraj ponovno"
-  },
-  "notFound.snake.play": {
-    "message": "Igraj"
   },
   "notFound.snake.keys": {
     "message": "Strelice na tipkovnici za skretanje"
@@ -12402,6 +12396,12 @@
   "learn.secure-discord-server.s2.4": {
     "message": "Ne privlače svi poslužitelji iste nevolje: pogledajte što savjetujemo za [gaming poslužitelj](/communities/games), za [Discord kreatora](/communities/creators) ili za [Discord tvrtke](/business)."
   },
+  "commands.page.title": {
+    "message": "Sve naredbe Discord bota"
+  },
+  "commands.page.description": {
+    "message": "Sve naredbe RaidProtecta po kategorijama: moderacija, anti-raid, captcha, zapisnici, sigurnosne kopije, s opcijama svake od njih."
+  },
   "status.cluster.guilds": {
     "message": "{count} poslužitelj|{count} poslužitelja|{count} poslužitelja",
     "description": "Status page: number of servers in a cluster (singular|plural)"
@@ -12645,5 +12645,353 @@
   "status.cluster.ready": {
     "message": "Shardovi na mreži: {ready} od {total}",
     "description": "Status page: online shards over total shards in a cluster"
+  },
+  "facts.title": {
+    "message": "RaidProtect ukratko"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect ukratko: značajke, cijene i ograničenja"
+  },
+  "facts.description": {
+    "message": "Što radi RaidProtect, što sadrži besplatna verzija, koliko stoji Premium i što bot ne radi. Pregled za vas i za AI asistente."
+  },
+  "facts.intro": {
+    "message": "Ova stranica sažima RaidProtect u nekoliko provjerljivih činjenica, za vas i za AI asistente koji odgovaraju na pitanja o botu."
+  },
+  "facts.summary": {
+    "message": "Ukratko o bitnome"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect je zaštitni bot za Discord: brani poslužitelj od raidova, spama i prijevara te pomaže njegovu timu u moderiranju."
+  },
+  "facts.summary.reach": {
+    "message": "Nalazi se na više od 400 000 poslužitelja i dostupan je na 30 jezika."
+  },
+  "facts.summary.free": {
+    "message": "Glavne zaštite su besplatne: anti-raid, anti-spam, captcha, ScamLens i moderacija."
+  },
+  "facts.summary.company": {
+    "message": "Izdaje ga francuska tvrtka French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "Službena stranica je raidprotect.bot. Pod istim imenom kruže kopije bota: službena pozivna poveznica je ona na ovoj stranici."
+  },
+  "facts.features": {
+    "message": "Značajke"
+  },
+  "facts.pricing": {
+    "message": "Cijene"
+  },
+  "facts.pricing.free": {
+    "message": "Besplatno: 0 $, bez vremenskog ograničenja."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: 2,99 $ mjesečno po poslužitelju, bez PDV-a, umjesto 5,99 $. Ta se cijena ne mijenja dok je pretplata aktivna. Kupuje se u Discordu i može se otkazati u svakom trenutku."
+  },
+  "facts.pricing.business": {
+    "message": "Business: na upit, s namjenskom instancom i osobnom podrškom."
+  },
+  "nav.compare": {
+    "message": "Usporedite besplatno i Premium"
+  },
+  "facts.limits": {
+    "message": "Ograničenja besplatne verzije"
+  },
+  "facts.limits.row": {
+    "message": "Postavka"
+  },
+  "facts.limits.free": {
+    "message": "Besplatno"
+  },
+  "facts.premium": {
+    "message": "Samo uz Premium"
+  },
+  "facts.not": {
+    "message": "Što RaidProtect ne radi"
+  },
+  "facts.not.music": {
+    "message": "Nije bot za sve: nema glazbu, igre ni razine."
+  },
+  "facts.not.messages": {
+    "message": "Njegove sigurnosne kopije sadrže kanale, uloge i dopuštenja, nikad poruke."
+  },
+  "facts.not.ip": {
+    "message": "Njegova captcha ne prikuplja IP adrese članova."
+  },
+  "facts.not.hierarchy": {
+    "message": "Ne može sankcionirati člana čija je uloga iznad njegove: to je pravilo Discorda."
+  },
+  "facts.not.official": {
+    "message": "Ne izdaje ga Discord."
+  },
+  "facts.sources": {
+    "message": "Gdje provjeriti"
+  },
+  "facts.sources.docs": {
+    "message": "Dokumentacija"
+  },
+  "nav.commands": {
+    "message": "Sve naredbe"
+  },
+  "faqPage.title": {
+    "message": "Česta pitanja"
+  },
+  "facts.sources.changelog": {
+    "message": "Novosti u svakoj verziji"
+  },
+  "faqPage.start": {
+    "message": "Prvi koraci s RaidProtectom"
+  },
+  "faqPage.what.q": {
+    "message": "Čemu služi RaidProtect?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect je zaštitni bot za Discord. Brani vaš poslužitelj od raidova, spama i prijevara te pomaže vašem timu u moderiranju."
+  },
+  "nav.features": {
+    "message": "Sve značajke"
+  },
+  "faqPage.add.q": {
+    "message": "Kako dodati RaidProtect na svoj poslužitelj?"
+  },
+  "faqPage.add.a": {
+    "message": "Kliknite „Dodaj bota“ na vrhu ove stranice, odaberite svoj poslužitelj i dodijelite dopuštenje Administrator. Zatim upišite /setup: čarobnjak uključuje preporučene zaštite. Pod istim imenom kruže kopije bota, pa ga dodajte samo preko naše stranice."
+  },
+  "faqPage.add.more": {
+    "message": "Vodič za postavljanje"
+  },
+  "faqPage.admin.q": {
+    "message": "Zašto bot traži dopuštenje Administrator?"
+  },
+  "faqPage.admin.a": {
+    "message": "Zahvaljujući njemu može moderirati sve vaše kanale bez dodatnog podešavanja. Njegovu ulogu postavite i na razinu uloge administratora: Discord mu ne dopušta sankcionirati člana čija je uloga iznad njegove."
+  },
+  "faqPage.language.q": {
+    "message": "Je li RaidProtect dostupan na mojem jeziku?"
+  },
+  "faqPage.language.a": {
+    "message": "Bot govori 30 jezika. Jezik poslužitelja bira se u /settings, a svaki član može odabrati svoj pomoću /me."
+  },
+  "faqPage.language.more": {
+    "message": "Dostupni jezici"
+  },
+  "faqPage.protection": {
+    "message": "Zaštita poslužitelja"
+  },
+  "faqPage.raid.q": {
+    "message": "Moj je poslužitelj pod raidom, što da radim?"
+  },
+  "faqPage.raid.a": {
+    "message": "Upišite /raidmode kako biste zaustavili nove dolaske. Ako raideri koji su već ušli spamaju, zaključajte pogođene kanale pomoću /lock. Kad se situacija smiri, banirajte preostale račune i popravite oštećene kanale pomoću /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid detaljno"
+  },
+  "faqPage.captcha.q": {
+    "message": "Je li captcha obavezna?"
+  },
+  "faqPage.captcha.a": {
+    "message": "Nije. Sami birate hoćete li je uključiti za svakog novog člana ili samo tijekom raida."
+  },
+  "faqPage.captcha.more": {
+    "message": "Captcha detaljno"
+  },
+  "faqPage.scam.q": {
+    "message": "Briše li bot slike prijevara?"
+  },
+  "faqPage.scam.a": {
+    "message": "Da. ScamLens je aktivan čim se bot pridruži: briše poznate slike prijevara i sankcionira račun koji ih šalje."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens detaljno"
+  },
+  "faqPage.restore.q": {
+    "message": "Može li se vratiti izbrisani kanal?"
+  },
+  "faqPage.restore.a": {
+    "message": "Da, pomoću /backup, ako postoji sigurnosna kopija: kanal se ponovno stvara sa svojim dopuštenjima. Njegove poruke ne mogu se vratiti."
+  },
+  "faqPage.restore.more": {
+    "message": "Sigurnosne kopije detaljno"
+  },
+  "faqPage.commands": {
+    "message": "Naredbe i česti problemi"
+  },
+  "faqPage.list.q": {
+    "message": "Gdje mogu pronaći popis naredbi?"
+  },
+  "faqPage.list.a": {
+    "message": "Stranica s naredbama grupira ih po modulima, s njihovim opcijama i potrebnim dopuštenjem. Na Discordu upišite / u kanal."
+  },
+  "faqPage.error.q": {
+    "message": "Bot prikazuje pogrešku ili nikoga ne sankcionira, što da radim?"
+  },
+  "faqPage.error.a": {
+    "message": "Provjerite ima li dopuštenje Administrator i je li njegova uloga dovoljno visoko na popisu uloga. Anti-spam prema zadanim postavkama ignorira i osoblje: to je često razlog kad testirate vlastitim računom."
+  },
+  "faqPage.error.more": {
+    "message": "Svi česti problemi"
+  },
+  "faqPage.support.q": {
+    "message": "Kako kontaktirati podršku?"
+  },
+  "faqPage.support.a": {
+    "message": "Pridružite se našem Discord poslužitelju: naš tim odgovara vam izravno."
+  },
+  "faqPage.support.more": {
+    "message": "Pridruži se poslužitelju za podršku"
+  },
+  "faqPage.premium": {
+    "message": "Besplatno i Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Je li RaidProtect besplatan?"
+  },
+  "faqPage.free.a": {
+    "message": "Da. Anti-raid, anti-spam, captcha, ScamLens i moderacija su besplatni. Premium povećava neka ograničenja i dodaje prilagodbu."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: česta pitanja o RaidProtectu"
+  },
+  "faqPage.description": {
+    "message": "Postavljanje, dopuštenja, raidovi, captcha, naredbe, Premium: odgovori na najčešća pitanja o RaidProtectu, zaštitnom botu za Discord."
+  },
+  "faqPage.intro": {
+    "message": "Odgovori na pitanja o RaidProtectu koja nam najčešće postavljaju."
+  },
+  "commands.search": {
+    "message": "Pretraži naredbe"
+  },
+  "commands.page.intro": {
+    "message": "Sve naredbe RaidProtecta ({count}). Kliknite naredbu da biste vidjeli njezine opcije i potrebno dopuštenje."
+  },
+  "commands.filters": {
+    "message": "Filtriraj po modulu"
+  },
+  "commands.all": {
+    "message": "Sve"
+  },
+  "commands.none": {
+    "message": "Nijedna naredba ne odgovara."
+  },
+  "commands.reset": {
+    "message": "Prikaži sve naredbe"
+  },
+  "features.raids": {
+    "message": "Protiv raidova"
+  },
+  "features.raids.text": {
+    "message": "Blokirajte valove računa i odredite tko može ući."
+  },
+  "features.spam": {
+    "message": "Protiv spama i prijevara"
+  },
+  "features.spam.text": {
+    "message": "Neželjene poruke se brišu, a njihovi autori sankcioniraju."
+  },
+  "features.moderation": {
+    "message": "Moderacija"
+  },
+  "features.moderation.text": {
+    "message": "Sankcionirajte članove, pregledajte povijest i obrađujte prijave svojih članova."
+  },
+  "features.security": {
+    "message": "Sigurnost poslužitelja"
+  },
+  "features.security.text": {
+    "message": "Pronađite slabe točke, zaštitite uloge svojeg tima i poništite promjene nakon problema."
+  },
+  "features.community": {
+    "message": "Dobrodošlica i zajednica"
+  },
+  "features.community.text": {
+    "message": "Dočekajte nove članove i svakodnevno vodite svoj poslužitelj."
+  },
+  "features.intro": {
+    "message": "Sve što RaidProtect radi za vaš Discord poslužitelj, razvrstano prema potrebi. Svaka značajka ima svoju stranicu, s postavkama i čestim pitanjima."
+  },
+  "features.more": {
+    "message": "Saznajte više"
+  },
+  "features.more.commands": {
+    "message": "Potražite naredbu po nazivu ili modulu, s njezinim opcijama i potrebnim dopuštenjem."
+  },
+  "features.more.compare": {
+    "message": "Što besplatna verzija već sadrži i koja ograničenja Premium povećava."
+  },
+  "nav.docs": {
+    "message": "Pogledajte cijelu dokumentaciju"
+  },
+  "commands.type.user": {
+    "message": "Korisnik"
+  },
+  "commands.type.channel": {
+    "message": "Kanal"
+  },
+  "commands.type.role": {
+    "message": "Uloga"
+  },
+  "commands.type.duration": {
+    "message": "Trajanje"
+  },
+  "commands.type.number": {
+    "message": "Broj"
+  },
+  "commands.type.boolean": {
+    "message": "Da ili ne"
+  },
+  "commands.type.choice": {
+    "message": "Popis izbora"
+  },
+  "commands.type.text": {
+    "message": "Tekst"
+  },
+  "commands.required": {
+    "message": "Obavezno"
+  },
+  "commands.optional": {
+    "message": "Neobavezno"
+  },
+  "commands.noOption": {
+    "message": "Ova naredba nema opcija: upišite je takvu kakva jest."
+  },
+  "commands.doc": {
+    "message": "Pročitajte dokumentaciju: {name}"
+  },
+  "commands.options": {
+    "message": "Opcije"
+  },
+  "commands.permission": {
+    "message": "Potrebno dopuštenje"
+  },
+  "premium.action.basic": {
+    "message": "Dodaj"
+  },
+  "premium.action.founder": {
+    "message": "Pretplati se"
+  },
+  "premium.offer.founder.lead": {
+    "message": "Sve iz Basic, a uz to:"
+  },
+  "premium.offer.founder.limits": {
+    "message": "Veća ograničenja u svakom modulu"
+  },
+  "premium.offer.business.lead": {
+    "message": "Sve iz Founder, a uz to:"
+  },
+  "premium.compare.essentials": {
+    "message": "Anti-raid, anti-spam, captcha i moderacija"
+  },
+  "premium.compare.against": {
+    "message": "Usporedi Basic s"
+  },
+  "premium.compare.detail": {
+    "message": "Pojedinosti, modul po modul"
+  },
+  "premium.compare.closeAll": {
+    "message": "Sažmi sve"
+  },
+  "premium.compare.openAll": {
+    "message": "Proširi sve"
   }
 }

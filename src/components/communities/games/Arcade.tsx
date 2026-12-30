@@ -1,11 +1,12 @@
 import React, {useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react';
 import clsx from 'clsx';
 import {translate} from '@docusaurus/Translate';
-import {breakout, H, invaders, runner, W, type Input} from './games';
+import {breakout, H, invaders, runner, SCALE, W, type Input} from './games';
 import styles from './styles.module.css';
 
 const GAMES = [breakout, invaders, runner];
-const STEP = 1000 / 60;
+/* Après les flèches, la souris ne reprend la main qu'au-delà de ce déplacement (en px). */
+const TAKEOVER = 12;
 const idle = (): Input => ({left: false, right: false, action: false, x: null});
 const KEYS: Record<string, 'left' | 'right' | 'action'> = {
   ArrowLeft: 'left', KeyA: 'left',
@@ -26,6 +27,8 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
   const canvas = useRef<HTMLCanvasElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const input = useRef(idle());
+  /* Où était la souris quand une flèche a pris la main ; `null` si la souris commande. */
+  const parked = useRef<{x: number; y: number} | 'here' | null>(null);
   const [index, setIndex] = useState(small ? 1 : 0);
   const [mode, setMode] = useState<Mode>('demo');
   const [hud, setHud] = useState({score: 0, lives: 3});
@@ -47,6 +50,10 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
   const press = useCallback((key: 'left' | 'right' | 'action', down: boolean) => {
     if (mode !== 'play' || input.current[key] === down) return;
     input.current[key] = down;
+    if (down && key !== 'action') {
+      input.current.x = null;
+      parked.current = 'here';
+    }
     setHeld((h) => ({...h, [key]: down}));
   }, [mode]);
 
@@ -72,7 +79,10 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx || over) return;
     const current = GAMES[index](!playing);
+    const STEP = 1000 / current.rate;
+    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     input.current = idle();
+    parked.current = null;
     setHeld({});
     setHud({score: 0, lives: 3});
     let [raf, last, shown, steps] = [0, 0, '3-0', 0];
@@ -83,7 +93,7 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
       drawRings(ctx, rings.current);
       rings.current = rings.current.filter((ring) => ring.age < 26);
     };
-    for (let i = 0; i < (playing ? 1 : 100); i++) step();
+    for (let i = 0; i < (playing ? 1 : current.rate * 1.7); i++) step();
     if (!playing && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const loop = (now: number) => {
@@ -91,7 +101,7 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
       if (now - last > 100) last = now - STEP;
       for (; now - last >= STEP - 0.5; last += STEP) {
         step();
-        if (!playing && steps++ % 9 === 0) {
+        if (!playing && steps++ % (current.rate / 7.5) === 0) {
           const {dx, action} = current.demo;
           setHeld((h) => {
             const next = {left: dx < -0.5, right: dx > 0.5, action};
@@ -171,6 +181,11 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
 
   const point = (e: PointerEvent) => {
     if (mode !== 'play' || !canvas.current) return;
+    if (parked.current && !e.buttons) {
+      if (parked.current === 'here') parked.current = {x: e.clientX, y: e.clientY};
+      if (Math.hypot(e.clientX - parked.current.x, e.clientY - parked.current.y) < TAKEOVER || input.current.left || input.current.right) return;
+    }
+    parked.current = null;
     const box = canvas.current.getBoundingClientRect();
     const down = e.buttons > 0;
     /* À la souris, la raquette suit sans cliquer ; ailleurs il faut appuyer. */
@@ -218,7 +233,7 @@ export default function Arcade({small}: {small?: boolean}): ReactNode {
             onPointerUp={lift}
             onPointerLeave={lift}
             onPointerCancel={lift}>
-            <canvas ref={canvas} width={W} height={H} aria-hidden="true" />
+            <canvas ref={canvas} width={W * SCALE} height={H * SCALE} aria-hidden="true" />
             {playing && (
               <div className={styles.hud}>
                 <b>{hud.score}</b>

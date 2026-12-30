@@ -28,7 +28,7 @@ Evite um prefixo já usado por outro bot do seu servidor: os comandos deles entr
 
 ## <BotIcon name="SupportsCommand" />Comandos disponíveis com um prefixo {#activated}
 
-A tabela usa o prefixo `?`: troque-o pelo seu. As [regras de escrita](../commands.mdx#prefix) (ordem das opções, duração, motivo) estão na lista de comandos.
+A tabela usa o prefixo `?`: troque-o pelo seu. As [regras de escrita](/commands#prefix) (ordem das opções, duração, motivo) estão na lista de comandos.
 
 | Comando | Outros nomes |
 |---|---|

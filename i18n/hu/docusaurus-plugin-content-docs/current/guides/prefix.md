@@ -28,7 +28,7 @@ Kerüld a szervereden már egy másik bot által használt előtagot: a parancsa
 
 ## <BotIcon name="SupportsCommand" />Előtaggal elérhető parancsok {#activated}
 
-A táblázat a `?` előtagot használja: cseréld a sajátodra. Az [írási szabályok](../commands.mdx#prefix) (az opciók sorrendje, időtartam, indok) a parancslistában találhatók.
+A táblázat a `?` előtagot használja: cseréld a sajátodra. Az [írási szabályok](/commands#prefix) (az opciók sorrendje, időtartam, indok) a parancslistában találhatók.
 
 | Parancs | Más nevek |
 |---|---|

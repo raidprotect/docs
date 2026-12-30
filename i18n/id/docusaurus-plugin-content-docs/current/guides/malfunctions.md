@@ -18,7 +18,7 @@ Jika masalahmu tidak ada di halaman ini, atau solusinya belum cukup, [hubungi ti
 Pesan galat sering menunjukkan apa yang salah, tetapi bisa juga bersifat umum. Coba berurutan:
 
 1. **Ikuti petunjuk yang diberikan.** Jika bot memintamu melakukan sesuatu, lakukan.
-2. **Periksa parameter perintah.** Lihat [daftar perintah](../commands.mdx) untuk cara menulisnya. Tanda kurung siku (`[]`) tidak perlu diketik.
+2. **Periksa parameter perintah.** Lihat [daftar perintah](/commands) untuk cara menulisnya. Tanda kurung siku (`[]`) tidak perlu diketik.
 3. **Periksa izin bot**: izin **Administrator**, dan peran yang sejajar dengan peran administrator.
 4. **Coba jalankan perintah lagi.** Masalahnya mungkin hanya sementara.
 
