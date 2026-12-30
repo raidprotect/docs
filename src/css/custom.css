@@ -273,6 +273,13 @@ body.premium-page::before {
   padding-inline: var(--ifm-spacing-horizontal);
 }
 
+/* « RaidProtect en bref », à droite des liens légaux. */
+@media (min-width: 997px) {
+  .footer__legal li:last-child {
+    margin-left: auto;
+  }
+}
+
 .footer__legal .footer__link-item {
   color: #a9abb3;
   font-size: 15px;

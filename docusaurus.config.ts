@@ -939,11 +939,6 @@ export default async function createConfigAsync() {
                                 target: '_self'
                             },
                             {
-                                label: 'RaidProtect en bref',
-                                to: '/facts',
-                                target: '_self'
-                            },
-                            {
                                 label: 'Suggestions',
                                 to: 'https://suggestions.raidprotect.bot',
                                 target: '_self'
@@ -992,6 +987,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Politique des cookies',
                                 to: '/cookies',
+                                target: '_self'
+                            },
+                            {
+                                label: 'RaidProtect en bref',
+                                to: '/facts',
                                 target: '_self'
                             }
                         ],
