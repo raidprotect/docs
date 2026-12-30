@@ -12856,5 +12856,8 @@
   },
   "features.more.compare": {
     "message": "What the free version already includes, and the limits Premium raises."
+  },
+  "nav.docs": {
+    "message": "See the full documentation"
   }
 }

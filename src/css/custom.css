@@ -248,7 +248,7 @@ body.premium-page::before {
 .footer {
   z-index: 2;
   border-top: 1px solid #252332;
-  padding: 100px 0 30px 0;
+  padding: 72px 0 30px 0;
   position: relative;
   overflow: hidden;
 }
@@ -282,8 +282,10 @@ body.premium-page::before {
   color: #fff;
 }
 
-.footer__description {
-  padding-right: 70px;
+/* Le texte et la barre de recherche ont la même largeur. */
+.footer__description,
+.footer__search {
+  max-width: 440px;
 }
 
 .footer__description p {
@@ -329,8 +331,12 @@ body.premium-page::before {
 }
 
 .footer__search {
-  margin-top: 20px;
-  --lsearch-bar-width: 16rem;
+  margin-top: 24px;
+  --lsearch-bar-width: 100%;
+}
+
+.footer__search > * {
+  width: 100%;
 }
 
 /* Réglages de la recherche, posés sur body : la fenêtre ⌘K et les barres en
@@ -364,18 +370,32 @@ body {
 .footer__col {
   grid-column-gap: 8px;
   grid-row-gap: 8px;
+  margin-bottom: 0;
   padding: 0;
 }
 
+/* Sur téléphone, les colonnes de liens vont par deux. */
+@media screen and (max-width: 766px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column-gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .footer__details {
+    grid-column: 1 / -1;
+  }
+}
+
 .footer__title {
-  font-size: 24px;
+  font-size: 19px;
   font-family: var(--ifm-heading-font-family);
   font-weight: 700;
   line-height: 1.2em;
 }
 
 .footer__item {
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .footer__item:last-child {
@@ -383,7 +403,8 @@ body {
 }
 
 .footer__link-item {
-  font-size: 18px;
+  color: #cfcdda;
+  font-size: 16px;
   line-height: 1.4em;
   font-weight: 400;
   transition: color .3s ease-in-out;
@@ -514,10 +535,10 @@ body:not(.editor-page) [class*="expandButton"] {
 
   .footer__grid {
     grid-template-rows: auto;
-    grid-template-columns: 1.75fr 1fr 1fr;
-    margin-bottom: 90px;
+    grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+    margin-bottom: 64px;
     grid-row-gap: 16px;
-    grid-column-gap: 16px;
+    grid-column-gap: 40px;
   }
 
   .footer__details {

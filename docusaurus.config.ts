@@ -839,8 +839,8 @@ export default async function createConfigAsync() {
                         target: '_self'
                     },
                     {
-                        type: 'docSidebar',
-                        sidebarId: 'sidebar',
+                        // Panneau des fonctionnalités : src/theme/NavbarItem/FeaturesMenu.
+                        type: 'custom-featuresMenu',
                         position: 'left',
                         label: 'Documentation',
                     },
@@ -891,16 +891,41 @@ export default async function createConfigAsync() {
                 },
                 links: [
                     {
-                        title: 'Navigation',
+                        title: 'RaidProtect',
                         items: [
                             {
-                                label: 'Accueil',
-                                to: 'main',
+                                label: 'Fonctionnalités',
+                                to: '/docs/features',
                                 target: '_self'
                             },
                             {
+                                label: 'Commandes',
+                                to: '/commands',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Premium',
+                                to: '/premium',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Statuts des services',
+                                to: '/status',
+                                target: '_self'
+                            }
+                        ],
+                    },
+                    {
+                        title: 'Ressources',
+                        items: [
+                            {
                                 label: 'Documentation',
                                 to: '/docs',
+                                target: '_self'
+                            },
+                            {
+                                label: 'FAQ',
+                                to: '/faq',
                                 target: '_self'
                             },
                             {
@@ -911,6 +936,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Learn',
                                 to: '/learn',
+                                target: '_self'
+                            },
+                            {
+                                label: 'RaidProtect en bref',
+                                to: '/facts',
                                 target: '_self'
                             },
                             {
