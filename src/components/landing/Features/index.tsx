@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedAppointmentUrl, localizedRedirectUrl} from '@site/src/utils/links';
+import {localizedAppointmentUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import shared from '@site/src/components/landing/styles/shared.module.css';
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
@@ -229,7 +230,7 @@ export default function Features(): ReactNode {
     i18n: {currentLocale, defaultLocale},
     siteConfig: {url: siteUrl},
   } = useDocusaurusContext();
-  const inviteUrl = localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, '/invite');
+  const inviteUrl = useInviteUrl();
   const appointmentUrl = localizedAppointmentUrl(siteUrl, currentLocale, defaultLocale);
 
   return (

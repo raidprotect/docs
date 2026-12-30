@@ -6,7 +6,7 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import defaultImageLocales from '@site/plugins/social-preview/unsupported-locales.json';
 import BotIcon from '@site/src/components/BotIcon';
 import Thumb from '../Thumb';
@@ -120,12 +120,7 @@ export default function LearnArticle({
     name: 'RaidProtect',
     url: `${siteUrl}/`,
   };
-  const inviteUrl = localizedRedirectUrl(
-    siteUrl,
-    currentLocale,
-    defaultLocale,
-    '/invite',
-  );
+  const inviteUrl = useInviteUrl();
 
   const ld = {
     '@context': 'https://schema.org',

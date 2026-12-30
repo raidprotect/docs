@@ -7,6 +7,8 @@ import Translate from '@docusaurus/Translate';
 import BotIcon from '@site/src/components/BotIcon';
 import FeatureBadges from '@site/src/components/FeatureBadges';
 import {featureUrl, useFeatureCategories} from '@site/src/components/FeatureList/catalog';
+import {isDocsPath} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import styles from './styles.module.css';
 
 interface Props {
@@ -18,7 +20,7 @@ interface Props {
 function useIsDocs() {
   const {pathname} = useLocation();
   const {siteConfig: {baseUrl}} = useDocusaurusContext();
-  return /^(docs|commands)(\/|$)/.test(pathname.slice(baseUrl.length));
+  return isDocsPath(pathname, baseUrl);
 }
 
 function MobileMenu({label, onClick}: Props): ReactNode {
@@ -57,8 +59,7 @@ function MobileMenu({label, onClick}: Props): ReactNode {
 function DesktopMenu({label}: Props): ReactNode {
   const isDocs = useIsDocs();
   const {pathname, hash} = useLocation();
-  const {siteConfig: {customFields}, i18n: {currentLocale}} = useDocusaurusContext();
-  const invite = (customFields?.urls as Record<string, Record<string, string>>).invite[currentLocale];
+  const invite = useInviteUrl();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);

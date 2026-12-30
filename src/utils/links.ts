@@ -35,6 +35,16 @@ export function localizedAppointmentUrl(
   return localizedRedirectUrl(siteUrl, locale, defaultLocale, '/appointment');
 }
 
+/** Vrai dans la documentation, page des commandes comprise. */
+export function isDocsPath(pathname: string, baseUrl: string): boolean {
+  return /^(docs|commands)(\/|$)/.test(pathname.slice(baseUrl.length));
+}
+
+/** Source transmise au lien d'invitation (`/invite?from=…`). */
+export function inviteSource(pathname: string, baseUrl: string): 'docs' | 'site' {
+  return isDocsPath(pathname, baseUrl) ? 'docs' : 'site';
+}
+
 type UrlsMap = Record<string, Record<string, string>>;
 
 /**
@@ -45,17 +55,20 @@ type UrlsMap = Record<string, Record<string, string>>;
  * rendus desktop et mobile). Pour un chemin interne, on cadre l'état « actif »
  * sur l'URL exacte (sinon un `to="/"` matcherait toutes les routes) ; pour une
  * URL absolue (lien externe, ex: redirection de domaine), pas d'état actif.
+ * `invite` reçoit en plus la source de la page (`docs` ou `site`).
  */
 export function localizeNavbarItemUrl<T>(
   item: T,
   urls: UrlsMap,
   currentLocale: string,
+  source: 'docs' | 'site',
 ): T {
   const key = (item as {to?: string}).to;
   if (!key || !urls[key]) {
     return item;
   }
-  const resolved = urls[key][currentLocale] ?? key;
+  const url = urls[key][currentLocale] ?? key;
+  const resolved = key === 'invite' ? `${url}?from=${source}` : url;
   const next = {...item, to: resolved} as T & {activeBaseRegex?: string};
   if (resolved.startsWith('/')) {
     const escaped = resolved

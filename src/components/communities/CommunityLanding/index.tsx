@@ -4,7 +4,7 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import CommunityTabs from '@site/src/components/communities/CommunityTabs';
 import Servers from '@site/src/components/landing/Servers';
 import type {Server} from '@site/src/data/servers';
@@ -114,12 +114,7 @@ export default function CommunityLanding({
     currentLocale === defaultLocale
       ? `${siteUrl}${path}`
       : `${siteUrl}/${currentLocale}${path}`;
-  const inviteUrl = localizedRedirectUrl(
-    siteUrl,
-    currentLocale,
-    defaultLocale,
-    '/invite',
-  );
+  const inviteUrl = useInviteUrl();
 
   const webPageLd = {
     '@context': 'https://schema.org',

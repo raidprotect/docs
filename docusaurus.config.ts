@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import remarkCommands, {commandsPlugin} from './plugins/remark-commands/index.js';
 import remarkFaqSchema from './plugins/remark-faq-schema/index.js';
+import remarkInviteSource from './plugins/remark-invite-source/index.js';
 import remarkTocIcons from './plugins/remark-toc-icons/index.js';
 import type {PluginOptions as SearchOptions} from 'docusaurus-plugin-enhanced-local-search';
 
@@ -408,36 +409,36 @@ export default async function createConfigAsync() {
                         {
                             title: {fr: 'Ajouter le bot', en: 'Add the bot', de: 'Bot hinzufügen', es: 'Añadir el bot', pt: 'Adicionar o bot', it: 'Aggiungi il bot', tr: 'Botu ekle', vi: 'Thêm bot', ja: 'ボットを追加', 'zh-CN': '添加机器人', 'zh-TW': '新增機器人', id: 'Tambahkan bot', cs: 'Přidat bota', da: 'Tilføj botten', hr: 'Dodaj bota', lt: 'Pridėti botą', hu: 'Bot hozzáadása', nl: 'Bot toevoegen', no: 'Legg til boten', pl: 'Dodaj bota', ro: 'Adaugă botul', fi: 'Lisää botti', sv: 'Lägg till boten', ko: '봇 추가하기', ru: 'Добавить бота', uk: 'Додати бота', bg: 'Добави бота', el: 'Προσθήκη του bot', hi: 'बॉट जोड़ें', th: 'เพิ่มบอท'},
                             url: {
-                                fr: 'https://raidprotect.bot/invite',
-                                en: 'https://raidprotect.bot/en/invite',
-                                de: 'https://raidprotect.bot/de/invite',
-                                es: 'https://raidprotect.bot/es/invite',
-                                pt: 'https://raidprotect.bot/pt/invite',
-                                it: 'https://raidprotect.bot/it/invite',
-                                tr: 'https://raidprotect.bot/tr/invite',
-                                vi: 'https://raidprotect.bot/vi/invite',
-                                ja: 'https://raidprotect.bot/ja/invite',
-                                'zh-CN': 'https://raidprotect.bot/zh-CN/invite',
-                                'zh-TW': 'https://raidprotect.bot/zh-TW/invite',
-                                id: 'https://raidprotect.bot/id/invite',
-                                cs: 'https://raidprotect.bot/cs/invite',
-                                da: 'https://raidprotect.bot/da/invite',
-                                hr: 'https://raidprotect.bot/hr/invite',
-                                lt: 'https://raidprotect.bot/lt/invite',
-                                hu: 'https://raidprotect.bot/hu/invite',
-                                nl: 'https://raidprotect.bot/nl/invite',
-                                no: 'https://raidprotect.bot/no/invite',
-                                pl: 'https://raidprotect.bot/pl/invite',
-                                ro: 'https://raidprotect.bot/ro/invite',
-                                fi: 'https://raidprotect.bot/fi/invite',
-                                sv: 'https://raidprotect.bot/sv/invite',
-                                ko: 'https://raidprotect.bot/ko/invite',
-                                ru: 'https://raidprotect.bot/ru/invite',
-                                uk: 'https://raidprotect.bot/uk/invite',
-                                bg: 'https://raidprotect.bot/bg/invite',
-                                el: 'https://raidprotect.bot/el/invite',
-                                hi: 'https://raidprotect.bot/hi/invite',
-                                th: 'https://raidprotect.bot/th/invite',
+                                fr: 'https://raidprotect.bot/invite?from=site',
+                                en: 'https://raidprotect.bot/en/invite?from=site',
+                                de: 'https://raidprotect.bot/de/invite?from=site',
+                                es: 'https://raidprotect.bot/es/invite?from=site',
+                                pt: 'https://raidprotect.bot/pt/invite?from=site',
+                                it: 'https://raidprotect.bot/it/invite?from=site',
+                                tr: 'https://raidprotect.bot/tr/invite?from=site',
+                                vi: 'https://raidprotect.bot/vi/invite?from=site',
+                                ja: 'https://raidprotect.bot/ja/invite?from=site',
+                                'zh-CN': 'https://raidprotect.bot/zh-CN/invite?from=site',
+                                'zh-TW': 'https://raidprotect.bot/zh-TW/invite?from=site',
+                                id: 'https://raidprotect.bot/id/invite?from=site',
+                                cs: 'https://raidprotect.bot/cs/invite?from=site',
+                                da: 'https://raidprotect.bot/da/invite?from=site',
+                                hr: 'https://raidprotect.bot/hr/invite?from=site',
+                                lt: 'https://raidprotect.bot/lt/invite?from=site',
+                                hu: 'https://raidprotect.bot/hu/invite?from=site',
+                                nl: 'https://raidprotect.bot/nl/invite?from=site',
+                                no: 'https://raidprotect.bot/no/invite?from=site',
+                                pl: 'https://raidprotect.bot/pl/invite?from=site',
+                                ro: 'https://raidprotect.bot/ro/invite?from=site',
+                                fi: 'https://raidprotect.bot/fi/invite?from=site',
+                                sv: 'https://raidprotect.bot/sv/invite?from=site',
+                                ko: 'https://raidprotect.bot/ko/invite?from=site',
+                                ru: 'https://raidprotect.bot/ru/invite?from=site',
+                                uk: 'https://raidprotect.bot/uk/invite?from=site',
+                                bg: 'https://raidprotect.bot/bg/invite?from=site',
+                                el: 'https://raidprotect.bot/el/invite?from=site',
+                                hi: 'https://raidprotect.bot/hi/invite?from=site',
+                                th: 'https://raidprotect.bot/th/invite?from=site',
                             },
                             description: {
                                 fr: 'Invitez RaidProtect sur votre serveur Discord.',
@@ -705,7 +706,7 @@ export default async function createConfigAsync() {
                     docs: {
                         routeBasePath: '/docs',
                         sidebarPath: './sidebars.ts',
-                        remarkPlugins: [remarkTocIcons, remarkFaqSchema, remarkCommands],
+                        remarkPlugins: [remarkTocIcons, remarkFaqSchema, remarkCommands, [remarkInviteSource, {from: 'docs'}]],
                         editUrl: 'https://github.com/raidprotect/docs/tree/master/',
                         admonitions: {
                             keywords: ['note', 'tip', 'info', 'warning', 'danger'],
@@ -722,7 +723,8 @@ export default async function createConfigAsync() {
                         blogTitle: 'Mises à jour et actualités de RaidProtect',
                         blogSidebarCount: 10,
                         blogSidebarTitle: 'Blog',
-                        routeBasePath: '/blog'
+                        routeBasePath: '/blog',
+                        remarkPlugins: [[remarkInviteSource, {from: 'site'}]],
                     },
                     pages: {
                         path: 'src/pages',
