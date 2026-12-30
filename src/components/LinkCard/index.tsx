@@ -1,5 +1,4 @@
 import React, {type ReactNode} from 'react';
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import BotIcon from '@site/src/components/BotIcon';
 import FeatureBadges, {type FeatureBadge} from '@site/src/components/FeatureBadges';
@@ -16,8 +15,8 @@ interface Props {
 /** Carte entièrement cliquable vers une page : icône, titre et une phrase. */
 export default function LinkCard({to, icon, title, badge, children}: Props): ReactNode {
   return (
-    <Link to={to} className={clsx(styles.card, badge && styles[badge])}>
-      <span className={styles.icon}><BotIcon name={icon} /></span>
+    <Link to={to} className={styles.card}>
+      <span className={styles.icon}><BotIcon name={icon} mono /></span>
       <span className={styles.body}>
         <span className={styles.title}>
           {title}

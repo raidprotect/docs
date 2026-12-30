@@ -111,8 +111,8 @@ function DesktopMenu({label}: Props): ReactNode {
                 {category.features.map((feature) => (
                   <li key={feature.id}>
                     <Link to={featureUrl(feature.id)} className={styles.feature}>
-                      <BotIcon name={feature.icon} />
-                      <span>{feature.label}{feature.badge && <>{'\u00A0'}<FeatureBadges badges={[feature.badge]} /></>}</span>
+                      <BotIcon name={feature.icon} mono />
+                      <FeatureLabel {...feature} />
                     </Link>
                   </li>
                 ))}
@@ -123,11 +123,23 @@ function DesktopMenu({label}: Props): ReactNode {
         <div className={styles.footer}>
           <Link to="/docs" className={styles.docs}><Translate id="nav.docs">Voir la documentation complète</Translate></Link>
           {LINKS().map((link) => (
-            <Link key={link.to} to={link.to} className={styles.link}><BotIcon name={link.icon} />{link.label}</Link>
+            <Link key={link.to} to={link.to} className={styles.link}><BotIcon name={link.icon} mono />{link.label}</Link>
           ))}
         </div>
       </div>
     </>
+  );
+}
+
+/* Le badge reste collé au dernier mot quand le nom passe à la ligne. */
+function FeatureLabel({label, badge}: {label: string; badge?: React.ComponentProps<typeof FeatureBadges>['badges'][number]}): ReactNode {
+  if (!badge) return <span>{label}</span>;
+  const cut = label.lastIndexOf(' ') + 1;
+  return (
+    <span>
+      {label.slice(0, cut)}
+      <span className={styles.lastWord}>{label.slice(cut)}{'\u00A0'}<FeatureBadges badges={[badge]} /></span>
+    </span>
   );
 }
 

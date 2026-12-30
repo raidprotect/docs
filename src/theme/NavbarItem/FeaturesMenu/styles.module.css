@@ -80,7 +80,7 @@
   line-height: 1.35;
 }
 
-.feature img {
+.feature > :first-child {
   flex: none;
   font-size: 1.15em;
 }
@@ -168,4 +168,8 @@
   .panel {
     display: none;
   }
+}
+
+.lastWord {
+  white-space: nowrap;
 }

@@ -30,7 +30,7 @@
   ]},
   {"id": "community", "icon": "TagWhite", "features": [
     {"id": "onboarding", "icon": "Invite"},
-    {"id": "invites", "icon": "LogInviteCreated"},
+    {"id": "invites", "icon": "Link"},
     {"id": "tag-role", "icon": "TagWhite"},
     {"id": "display", "icon": "DisplayWhite"},
     {"id": "utilities", "icon": "CustomizeWhite"}

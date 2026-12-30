@@ -31,14 +31,6 @@ a.card:focus-visible {
   outline-offset: 2px;
 }
 
-a.premium {
-  --tone: var(--badge-premium-color);
-}
-
-a.experiment {
-  --tone: var(--badge-experiment-color);
-}
-
 .icon {
   display: grid;
   flex: none;
@@ -50,7 +42,7 @@ a.experiment {
   font-size: 1.35rem;
 }
 
-.icon img {
+.icon > * {
   margin: 0;
   vertical-align: 0;
 }
