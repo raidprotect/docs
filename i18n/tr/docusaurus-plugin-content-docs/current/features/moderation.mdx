@@ -1,0 +1,338 @@
+---
+title: "Discord moderasyon komutları: ban, kick, mute"
+heading: "Moderasyon: ban, kick, mute ve diğer komutlar"
+sidebar_label: Moderasyon
+description: "RaidProtect'in tüm Discord moderasyon komutları: ban, kick, mute, jail, warn, mesaj silme, notlar ve bir üyenin tam kartı."
+keywords: ["ban", "kick", "susturma", "mute", "mesaj silme", "clear", "süreli ban", "ban açma", "üye bilgisi"]
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+import Icon from "@site/src/components/Icon";
+
+Bir üye hakaret ediyor, spam yapıyor ya da kurallarınızı atlatıyor: moderatörlerinizin hızlı tepki vermesi, ekibin tamamının da ne yapıldığını bilmesi gerekir. RaidProtect'in **moderasyon komutları** Discord sunucunuzdaki bir üyeyi uyarmanızı, susturmanızı, atmanızı ya da [yasaklamanızı](/learn/discord-sanctions) sağlar. Üye sebebi özel mesajla alır, yaptırım da [yaptırım geçmişine](./sanctions.mdx) ve loglara kaydedilir.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Ne işe yarar:** bir üyeye yaptırım uygulamak, kartını görüntülemek ve bir kanalı temizlemek.
+- <BotIcon name="Support" />**Varsayılan:** yaptırım uygulanan kişi `--silent` seçeneği olmadıkça özel mesajla bilgilendirilir.
+- <BotIcon name="ModView" />**Nereden başlanır:** `/modview` bir üyenin kartını, ona yaptırım uygulamak için bir menüyle birlikte açar.
+
+</InBrief>
+
+| İstediğiniz… | Komut |
+|---|---|
+| Ekibin bir üye hakkında bildiği her şeyi görmek | `/modview` |
+| Süresiz ya da süreli yasaklamak | `/ban` |
+| Ele geçirilmiş bir hesabın mesajlarını, dışlamadan silmek | `/softban` |
+| Geri dönebilecek bir üyeyi atmak | `/kick` |
+| Bir üyenin yazmasını engellemek | `/mute` |
+| Bir üyeyi bir kanalda tecrit etmek | `/jail` |
+| Bir üyeyi uyarmak | `/warn` |
+| Ekip için not bırakmak | `/note` |
+| Takma adı değiştirmek | `/nick` |
+| Birden fazla mesajı silmek | `/clear` |
+| Bir kanalı yavaşlatmak | `/slowmode` |
+| Silinmiş bir mesajı bulmak | `/snipe` |
+| Müsait olduğunuzu belirtmek | `/onduty` |
+
+## <BotIcon name="SupportsCommand" />Komutlarda ortak seçenekler {#options}
+
+Bu sayfadaki komutlarda parantez `( )` içindekiler zorunlu, köşeli parantez `[ ]` içindekiler isteğe bağlıdır.
+
+| Seçenek | Ne yapar | Komutlar |
+|---|---|---|
+| `(user)` veya `(member)` | Hedef kişi: etiketi ya da [kimliği](../guides/id). | Birini hedefleyen tüm komutlar |
+| `[reason]` | Yaptırımın gerekçesi. | Tüm yaptırımlar |
+| `[--silent]` | Hedef kişiye özel mesaj göndermez. | Tüm yaptırımlar |
+| `[--delete-invites]` | Yaptırım uygulandıktan sonra [üyenin oluşturduğu davetleri siler](./sanctions.mdx#delete-invites). Seçenek yoksa sunucu ayarı belirler. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` |
+
+Bir atma, softban ya da geçici yasaklamadan sonra özel mesaj, sunucuya geri dönmek için bir davet içeren bir düğme taşır.
+
+Yaptırım komutları (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…) ile `/nick`, `/clear` ve `/slowmode` da [ön ekle kullanılabilir](../guides/prefix). `/modview`, `/note`, `/snipe` ve `/onduty` kullanılamaz.
+
+## <BotIcon name="ModView" />ModView ile bir üyenin kartını görme {#modview}
+
+Yaptırım uygulamadan önce ekibin üye hakkında zaten ne bildiğine bakın. `/modview` her şeyi tek bir yanıtta toplar.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Kartta şunları bulursunuz:
+
+- **son yaptırımları**, “**Tüm yaptırımları gör**” düğmesiyle;
+- dahili **moderasyon notu**, “**Düzenle**” ile değiştirilebilir ([`/note`](#note) bölümüne bakın);
+- **son silinen mesajı**, “**Silinen tüm mesajları gör (1s)**” bağlantısıyla ([`/snipe`](#snipe) bölümüne bakın);
+- **bağlı hesapları**, sunucunuzun [çift hesaplara](./alt-accounts.md) erişimi varsa, yasaklayabilen moderatörler için “**Yönet**” düğmesiyle;
+- hemen harekete geçmek için “**Kullanıcıyı cezalandır**” seçicisi.
+
+Kart bir profile sağ tıklayarak da açılır: **Uygulamalar** → **Modview'i Aç**.
+
+### Kartı ekip için yayınlama {#modview-public}
+
+`[public]` seçeneğiyle ya da kartın altındaki “**Herkese aç**” düğmesiyle [kartı kanalda yayınlarsınız](./sanctions.mdx#public), böylece tüm ekip görebilir. Düğme önce bir onay penceresi açar, ardından özel kopyanızı siler.
+
+Kart eksiksiz yayınlanır: dahili not, bağlı hesaplar ve son silinen mesaj dahil. “**Tüm yaptırımları gör**” ve “**Not**” düğmeleri, `/sanctions` ya da `/note` kullanabilen üyelere de açılır.
+
+## <BotIcon name="Sanctions" />Sağ tıklamayla yaptırım uygulama {#context-menu}
+
+Komut yazmadan bir üyeye yaptırım uygulayabilirsiniz: profiline sağ tıklayın, ardından **Uygulamalar** → **Yaptırım uygula**. Bir pencere açılır:
+
+- **Yaptırım türü**: uygulanacak yaptırım (zorunlu).
+- **Süre**: bir yasaklama, timeout ya da jail için (isteğe bağlı, örneğin `1d 2h 30m`).
+- **Sebep**: yaptırımın gerekçesi.
+- **Seçenekler**:
+  - “**Yaptırımı sessiz yap**” yaptırım uygulanan kişiye özel mesaj göndermez.
+  - “**Davetlerini sil**” üyenin oluşturduğu davetleri siler; yasaklama, softban, atma ya da jail için geçerlidir. Kutu boşsa [sunucu ayarı](./sanctions.mdx#delete-invites) belirler.
+
+Önerilen türler, her komut (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`) üzerindeki izinlerinize, Discord Entegrasyonları ayarları dahil, bağlıdır. Jail yalnızca bir [Jail rolü](./sanctions.mdx#jail) yapılandırılmışsa görünür. Bir bot için yalnızca yasaklama, softban, atma ve timeout önerilir.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Bir kullanıcıyı yasaklama {#ban}
+
+`/ban` bir kullanıcının sunucunuza erişimini kalıcı olarak ya da belirli bir süre için yasaklar.
+
+<Command name="/ban (user) [duration] [--delete-messages=süre] [--delete-invites] [--silent] [reason]" />
+
+- `[duration]`: belirtirseniz yasaklama, [`/tempban`](#tempban) gibi geçici olur.
+- `[--delete-messages]`: seçilen süre boyunca üyenin son mesajlarını siler (örneğin `1h`, `1d`, `7d`). Discord silmeyi 7 günle sınırlar. Bu seçenek yoksa [Yasaklamada silinen mesajlar](./sanctions.mdx#ban-delete) ayarı uygulanır.
+
+:::tip
+Bir kullanıcıyı, çevrimiçi olmasa ya da sunucunuzda bulunmasa bile [Discord kimliğiyle](../guides/id) yasaklayabilirsiniz.
+:::
+
+### Bir kullanıcıyı geçici olarak yasaklama {#tempban}
+
+`/tempban`, bir kullanıcının sunucunuza erişimini belirtilen `(duration)` boyunca yasaklar.
+
+<Command name="/tempban (user) (duration) [--delete-messages=süre] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` ayrıca son mesajlarını 7 güne kadar siler.
+
+### Bir kullanıcıya softban uygulama {#softban}
+
+`/softban` bir üyeyi yasaklar ve hemen yasağını kaldırır. Bu, **mesaj geçmişini siler** ama onu kalıcı olarak dışlamaz: yeni bir davetle geri dönebilir.
+
+<Command name="/softban (member) [--delete-messages=süre] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` silinecek mesajların süresini seçer.
+
+:::tip
+Softban, **[ele geçirilmiş hesaplar](/learn/hacked-account)** için uygundur: hesabın gönderdiği spam silinir ve üye hesabını güvene aldıktan sonra geri dönebilir.
+:::
+
+### Bir kullanıcının yasağını kaldırma {#unban}
+
+`/unban` bir kullanıcının yasağını kaldırır, kullanıcı sunucunuza yeniden katılabilir.
+
+<Command name="/unban (user) [--silent] [reason]" />
+
+`(user)` yerine onun [kimliğini](../guides/id) yazın.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Bir kullanıcıyı atma {#kick}
+
+`/kick` bir üyeyi yasaklamadan sunucunuzdan atar. Geçerli bir daveti varsa geri dönebilir.
+
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Bir kullanıcıyı uzaklaştırma (veya Mute) {#timeout}
+
+`/mute` bir üyenin bir süre sunucuda etkileşim kurmasını engeller. Artık mesaj gönderemez, tepki veremez, sesli kanala katılamaz ve diğer üyelere özel mesaj gönderemez.
+
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
+
+`(duration)` yerine mute süresini yazın, örneğin `10m`, `1h` veya `1d`.
+
+### Discord timeout'u mu, Mute rolü mü? {#mute-type}
+
+Discord'un timeout'u 28 günü aşamaz. Daha uzunu için bir [Mute rolü](./sanctions.mdx#mute) ve bir [mute eşiği](./sanctions.mdx#mute-threshold) yapılandırın:
+
+<SettingsPath to={['Moderasyon', 'Yaptırımlar', 'Mute']} />
+
+Eşiğin üzerinde bot, Discord timeout'u yerine otomatik olarak Mute rolünü uygular.
+
+`[--force-timeout]` seçeneği (ön ekte takma adı `ft`) bu eşiği yok sayar ve bir Mute rolü yapılandırılmış olsa bile Discord timeout'unu zorlar. Bu durumda süre 28 günü aşamaz.
+
+### Bir kullanıcının dışlanmasını durdurma {#untimeout}
+
+`/unmute`, timeout ya da mute altındaki bir üyenin kısıtlamalarını hemen kaldırır. Sunucudaki tüm etkileşim yeteneklerine yeniden kavuşur.
+
+<Command name="/unmute (member) [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Bir kullanıcıyı hapsetme {#jail}
+
+`/jail` bir üyeyi kısıtlayıcı bir rol vererek tecrit eder. Yasaklamaya bir alternatiftir: üye sunucudan tamamen dışlanmak yerine çok sınırlı bir erişimini korur. Ayrıca sesli kanalından çıkarılır.
+
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
+
+:::warning
+Bu komutu kullanmadan önce `/settings` içinde [Jail rolünü](./sanctions.mdx#jail) yapılandırın. Otomatik modüller ise Jail rolü yapılandırılmamışsa bir timeout uygular.
+:::
+
+### Bir kullanıcıyı geçici olarak jail'e alma {#tempjail}
+
+`/tempjail` bir üyeyi belirtilen `(duration)` boyunca jail'e alır.
+
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
+
+### Bir kullanıcıyı serbest bırakma {#unjail}
+
+`/unjail` bir üyenin Jail rolünü kaldırır, üye sunucuya normal erişimine kavuşur.
+
+<Command name="/unjail (member) [--silent] [reason]" />
+
+Karantinadaki bir üye (minimum hesap yaşı, Discord karantinası) jail'de değildir: `/unjail` bunu reddeder ve karantinasının nasıl kaldırılacağını belirtir.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Bir kullanıcıyı uyarma {#warn}
+
+`/warn` bir üyeyi bot tarafından gönderilen özel mesajla resmen uyarır.
+
+<Command name="/warn (member) [--silent] [reason]" />
+
+Birkaç uyarıdan sonra daha ağır bir yaptırımın otomatik uygulanması için [yaptırımların kademelendirilmesini](./sanctions.mdx#escalation) etkinleştirin.
+
+## <BotIcon name="Custom" />Moderasyon notu {#note}
+
+`/note`, [`/modview`](#modview) kullanmadan bir üyenin **dahili moderasyon notunu** ekler ya da değiştirir. Yalnızca moderatörler görür.
+
+<Command name="/note (user)" />
+
+Notu yazmak için bir pencere açılır, en fazla 300 karakter. Bir notun eklenmesi, değiştirilmesi ve silinmesi [moderasyon loglarına](#logs) kaydedilir.
+
+## <BotIcon name="ID" />Bir üyenin takma adını değiştirme {#nick}
+
+`/nick` bir üyenin sunucudaki takma adını değiştirir ya da sıfırlar.
+
+<Command name="/nick (member) [takma]" />
+
+`[takma]` yeni takma addır, en fazla 32 karakter. Verilmezse üyenin takma adı sıfırlanır.
+
+Değişiklikler sunucu loglarına kaydedilir. [Ön ekli komut](../guides/prefix) olarak `nickname`, `rename` ve `setnick` takma adları da çalışır.
+
+## <BotIcon name="Trash" />Bir grup mesajı silme {#clear}
+
+`/clear` bir metin kanalında birden fazla mesajı tek seferde siler.
+
+<Command name="/clear (sayı) [user]" />
+
+- `(sayı)`: silinecek mesaj sayısı, 2 ile 100 arasında.
+- `[user]`: kanalda yalnızca o kişinin mesajlarını silmek için.
+
+Ön ekte komut `clean` takma adına da yanıt verir.
+
+## <BotIcon name="Time" />Bir kanalda yavaş modu etkinleştirme {#slowmode}
+
+`/slowmode` bir kanalın yavaş modunu etkinleştirir ya da değiştirir: her üye iki mesaj arasında bir süre beklemek zorundadır.
+
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
+
+- `(delay)`: iki mesaj arasındaki bekleme süresi, örneğin `5s`, `1m`, `10m` veya `1h`, en fazla 6 saat. `0` yavaş modu devre dışı bırakır.
+- `[duration]`: yavaş modu bu süreden sonra otomatik olarak devre dışı bırakır, örneğin `30m` veya `2h`.
+- `[channel]`: yavaş modu, komutu yazdığınız kanaldan başka bir kanala uygular.
+- `[reason]`: gerekçe, sunucu loglarına kaydedilir.
+- `[--silent]`: kanalda hiçbir şey duyurmaz.
+
+## <BotIcon name="Search" />Silinmiş bir mesajı geri alma {#snipe}
+
+`/snipe` bir kanalın **silinmiş mesajlarını** en yeniden en eskiye, sayfa sayfa gösterir.
+
+<Command name="/snipe [user] [--channel=#kanal]" />
+
+- **Seçenek olmadan**: bulunduğunuz kanalın silinmiş mesajları.
+- **`[user]`**: yalnızca o kişinin silinmiş mesajları.
+- **`[--channel]`**: komutu yazdığınız kanaldan başka bir kanalda arar.
+
+Yalnızca sizin gördüğünüz yanıttan bir mesajın **yazarına yaptırım uygulayabilirsiniz**.
+
+### Mesaj önbelleğini etkinleştirme {#snipe-cache}
+
+`/snipe` yalnızca [RaidProtect'in bellekte tuttuğu mesajları](./logs.md#cache) görür: **30 dakika** ya da **24 saat** <PremiumTag />. `/modview`'in snipe bölümü aynı süreyi izler. Bu mesajlar asla veritabanına yazılmaz ve `/privacy` komutu RaidProtect'in sunucunuz hakkında neyi sakladığını gösterir.
+
+Onları tutmak için varsayılan olarak kapalı olan önbelleği etkinleştirin:
+
+<SettingsPath to={['Araçlar', 'Mesaj önbelleği']} />
+
+Ayarın yanındaki “**Etkinleştir**”e tıklayın. [Anti-spam](./anti-spam.mdx) ya da [bildirimler](./reports.md) etkinse önbellek zaten kendiliğinden çalışır: o sırada `/snipe` kullanmak ayarı kaydeder, anti-spam ve bildirimler sonradan kapatılsa bile ayar etkin kalır.
+
+Önbellek devre dışıyken `/snipe` bunu belirtir ve bir yöneticiye ya da Entegrasyon izinleri uygulandığında `/settings` kullanma yetkisi olan bir üyeye etkinleştirmeyi önerir.
+
+## <BotIcon name="Success" />Görevde rolü {#onduty}
+
+**Görevde rolü**, moderatörlerinizin müsait olduklarını belirtmesini sağlar. `/onduty` ile her biri kendini görevde ya da görev dışı yapar ve biz yapılandırılan rolü ekler veya kaldırırız.
+
+<Command name="/onduty" />
+
+Yanıtı yalnızca siz görürsünüz. [Ekip panelinin (`/display staff`)](./display.mdx#staff) “**Görevde**” düğmesi de aynı işi yapar.
+
+### Görevde rolünü yapılandırma {#onduty-config}
+
+1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
+2. “**Araçlar**” sekmesini açın.
+3. “**Görevde rolü**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+4. Seçiciden mevcut bir rol seçin ya da “**Benim için bir tane oluştur**” düğmesine tıklayın (hiçbir izni olmayan bir `Görevde` rolü oluştururuz).
+
+<Settings start="onduty" />
+
+RaidProtect'in **Rolleri Yönet** iznine, görevde rolünün üzerinde bir role sahip olması ve bu rolü değiştirebilmesi gerekir.
+
+:::warning
+Moderatörleriniz bu rolü kendi kendilerine alır: hassas hiçbir izin taşımamalıdır. Yönetici, Sunucuyu Yönet, Rolleri Yönet, Kanalları Yönet, Webhook'ları Yönet, Mesajları Yönet, Alt Başlıkları Yönet, İfadeleri Yönet, Etkinlikleri Yönet, Üyeleri At veya Üyeleri Yasakla izni olan bir rolü reddederiz.
+
+Hatanın altındaki “**Bu izinleri kaldır**” düğmesi, bu izinleri sizin yerinize rolden kaldırır. **Rolleri Yönet** izni ve bu rolden daha yüksek bir rol gerekir; kendinizde olmayan bir izni de kaldıramazsınız.
+:::
+
+## <BotIcon name="Logs" />Moderasyon logları {#logs}
+
+Varsayılan olarak moderasyon logları RaidProtect'in genel log kanalına gider. Onları diğer loglardan ayırmak için kendi kanallarını verebilirsiniz.
+
+<SettingsPath to={['Araçlar', 'RaidProtect logları', 'Moderasyon']} />
+
+Kanalı “**Moderasyon**” seçicisinden seçin ya da “**Benim için bir tane oluştur**” düğmesini kullanın.
+
+<Settings start="logs" />
+
+“**RaidProtect logları**” ekranı üç kanalı bir araya getirir: “**Genel**”, “**Moderasyon**” ve “**Captcha**”. Boş bırakılan bir “**Moderasyon**” ya da “**Captcha**” kanalı loglarını genel kanala yönlendirir. “**Pasif moderasyon logları**” düğmesi, RaidProtect'in bot üzerinden yapılmayan eylemleri de kaydedip kaydetmeyeceğini seçer.
+
+Kanalların, rollerin, üyelerin, mesajların ve sesli kanalın kendi [sunucu logları](./logs.md) vardır; “**Moderasyon**” sekmesinde ayarlanır.
+
+### Ayar değişikliklerini izleme {#settings-logs}
+
+`/settings` içinden değiştirilen her ayar, “**Genel**” log kanalında da bir iz bırakır: « @mod **Modül › Seçenek** ayarını değiştirdi: önce → sonra. » RaidProtect'in otomatik kapattığı bir ayar « otomatik olarak » diye belirtilir. Değer değişmiyorsa hiçbir şey yazılmaz.
+
+Diğerlerinin yanı sıra captcha, anti-spam, anti-raid, ScamLens ve görsel listeleri, Diğer sunucular, HoneyPot, önleyici yavaş mod, minimum yaş, yaptırımlar, çift hesaplar, şeffaflık özetleri, saat dilimi ve mesaj önbelleği kapsanır.
+
+## Sık sorulan sorular {#faq}
+
+### Discord'da ban, kick ve mute arasındaki fark nedir?
+
+**Ban** sunucuya erişimi kalıcı olarak ya da belirli bir süre için yasaklar. **Kick** üyeyi atar; geçerli bir davetle geri dönebilir. **Mute** onu sunucuda bırakır ama bir süre yazmasını, tepki vermesini ve sesli kanallara katılmasını engeller.
+
+### Discord'da birini geçici olarak nasıl yasaklarım?
+
+Kişi ve süreyle `/tempban` kullanın, örneğin bir gün için `1d`; ya da `/ban`'a bir süre ekleyin. Üyeye gönderilen özel mesaj, geri dönmesi için bir davet içeren bir düğme taşır.
+
+### Discord'da birden fazla mesajı tek seferde nasıl silerim?
+
+`/clear` ile, ardından silinecek mesaj sayısıyla, 2 ile 100 arasında. Kanalda yalnızca bir kullanıcının mesajlarını silmek için o kullanıcıyı ekleyin.
+
+### Discord'da silinmiş bir mesajı nasıl görürüm?
+
+İlgili kanalda [`/snipe`](#snipe) çalıştırın. Mesajın silinmeden önce RaidProtect tarafından bellekte tutulmuş olması gerekir: bunun için [mesaj önbelleğini](#snipe-cache) etkinleştirin.
+
+### RaidProtect moderasyon komutları ücretsiz mi?
+
+Evet. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` ve bu sayfadaki diğer komutlar ücretsizdir. [Premium](/premium) ile `/snipe` 30 dakika yerine 24 saate kadar geri gider ve yaptırım uygulanan bir üyenin davetleri otomatik silinebilir.
+
+### /snipe neden hiç mesaj bulamıyor?
+
+RaidProtect mesajları yalnızca `/settings` komutunun “**Araçlar**” sekmesinde mesaj önbelleği etkinse ya da anti-spam veya bildirimler etkinse bellekte tutar. Yalnızca son 30 dakikanın mesajları kullanılabilir, [Premium](/premium) ile 24 saat.
+
+### /onduty için hangi izin gerekir?
+
+Varsayılan olarak **Mesajları Yönet** izni. Bunu Discord'un Entegrasyonlarında ayarlayabilirsiniz. Bir yönetici önce görevde rolünü `/settings` komutunun “**Araçlar**” sekmesinde yapılandırmalıdır.
+
+### Sunucumda olmayan bir kullanıcıyı yasaklayabilir miyim?
+
+Evet, `/ban` ve [Discord kimliğiyle](../guides/id).

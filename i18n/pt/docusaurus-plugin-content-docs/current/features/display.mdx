@@ -1,54 +1,128 @@
 ---
-title: Painéis de Informação
-description: "O comando /display do RaidProtect cria e gere painéis de informação públicos no seu servidor Discord, com diferentes tipos de conteúdo."
+title: "Painéis de informação no Discord para seus membros"
+heading: "Painéis de informação para seus membros e sua equipe"
+sidebar_label: Painéis de informação
+description: "Publique no seu servidor Discord painéis que explicam aos membros as DMs, as sanções e as denúncias, e outros para a sua equipe."
+keywords: ["painel", "mensagem informativa", "embed", "botões", "mensagem de regras"]
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Por que as DMs estão fechadas? Onde ver as próprias sanções? Como denunciar alguém? Um **painel de informação** responde a essas perguntas em um canal do seu servidor Discord, com botões para agir na hora. Você o cria com o comando `/display`, e o RaidProtect o publica.
+
 <DisplayMockup />
 
-O comando `/display public` permite que você crie e gerencie painéis de informação públicos exibidos no seu servidor. Você pode criar vários painéis com diferentes tipos de conteúdo e funcionalidades.
+<InBrief>
 
-Use o comando: ```/display public```
+- <BotIcon name="DisplayWhite" />**Para que serve:** informar seus membros em um canal, ou dar à sua equipe botões para trabalhar.
+- <BotIcon name="Settings" />**Os comandos:** `/display public` e `/display staff`
 
-## ❓ Como funciona {#working}
+</InBrief>
 
-Cada painel de informação é publicado pelo bot em um canal à sua escolha. Você dispõe de vários espaços para criar painéis independentes, cada um com seu próprio conteúdo e suas próprias funcionalidades.
+## <BotIcon name="DisplayWhite" />Como funcionam os painéis? {#working}
 
-:::info
-**Limites:** 2 espaços na versão gratuita, 4 na versão premium (+ 1 espaço reservado para o conteúdo Prisão).
-:::
+Cada painel é uma mensagem publicada pelo bot no canal que você escolher. Ele ocupa um espaço, com o próprio conteúdo e as próprias funcionalidades. Existem dois tipos, e cada um tem o seu comando.
 
-## 📄 Tipos de conteúdo {#content}
+<Command name="/display public" />
 
-Cada painel pode conter um ou mais dos seguintes conteúdos:
+Painéis para os seus membros: bloqueio de DMs, sanções, denúncia…
 
-- **Bloqueio de DMs**: Informa os membros sobre o estado do [fechamento das DMs](./dm-lock.mdx). Exibe se as DMs estão bloqueadas ou não e explica que apenas amigos, staff, bots e contatos anteriores podem enviar DMs.
-- **Prisão**: Exibe uma mensagem destinada aos membros presos, indicando que o acesso deles ao servidor foi limitado devido ao descumprimento das regras.
-- **Sanções**: Indica aos membros como consultar o histórico de suas sanções pessoais por meio do comando `/minhas-sancoes`.
-- **Denúncia**: Explica aos membros como denunciar um usuário ou uma mensagem por meio do comando `/report` ou do menu de contexto (clique com o botão direito).
+<Command name="/display staff" />
 
-## ⚙️ Funcionalidades {#features}
+Painéis reservados à sua equipe: [DISCON](./discon.md), obtenção de cargo, documentação, entrada em serviço.
 
-Além do conteúdo, cada painel pode ativar funcionalidades interativas:
+| Espaços | Grátis | <PremiumTag /> | Além disso, reservado |
+|---|---|---|---|
+| Painéis públicos | 2 | 4 | 1 para o conteúdo Prisão |
+| Painéis da equipe | 1 | 4 | 1 para o painel [DISCON](./discon.md) |
 
-- **Tradução**: Adiciona um botão que permite aos membros traduzir o painel para todos os idiomas suportados pelo Discord.
-- **Acesso às sanções**: Adiciona um botão "Consultar minhas sanções" que permite aos membros consultar diretamente suas sanções.
-- **Denúncia**: Adiciona um botão "Denunciar" para denunciar rapidamente um usuário.
+O painel do [captcha](./captcha.md) não ocupa nenhum espaço.
+
+## <BotIcon name="Info" />Tipos de conteúdo {#content}
+
+Cada painel público pode conter um ou mais dos seguintes conteúdos:
+
+- **Bloqueio de DMs**: informa os membros sobre o estado do [bloqueio de DMs](./dm-lock.mdx). Mostra se as DMs estão bloqueadas ou não, e explica que só amigos, a equipe, bots e contatos anteriores podem enviar DMs.
+- **Prisão**: mostra uma mensagem para os membros no jail, dizendo que o acesso deles ao servidor foi limitado porque não respeitaram as regras.
+- **Sanções**: mostra aos membros como consultar o histórico das suas sanções pessoais com o comando `/minhas-sancoes`.
+- **Denúncia**: explica aos membros como denunciar um usuário ou uma mensagem com o comando `/report` ou o menu de contexto (botão direito).
+
+## <BotIcon name="Custom" />Funcionalidades {#features}
+
+Além do conteúdo, cada painel público pode ativar funcionalidades interativas:
+
+- **Tradução**: adiciona um botão para os membros traduzirem o painel em todos os idiomas aceitos pelo Discord.
+- **Acesso às Sanções**: adiciona um botão “**Consultar minhas sanções**” para os membros consultarem suas sanções diretamente.
+- **Denúncia**: adiciona um botão “**Denunciar um membro**” para denunciar um usuário rapidamente.
+
+### Mostrar sem contêiner {#plain}
+
+Para que um painel se integre ao seu canal, sem moldura nem barra colorida, marque “**Mostrar sem contêiner**” ao criá-lo ou editá-lo. A escolha vale somente para esse painel, público ou da equipe.
 
 {/* TODO: Adicionar uma captura de tela de /display public */}
 
-## 📌 Espaço reservado {#reserved-slot}
+## <BotIcon name="Pin" />Espaços reservados {#reserved-slot}
 
-O último espaço está reservado para o conteúdo **Prisão** e é gerenciado automaticamente via `/settings` > Sanções > [Prisão](./sanctions.mdx#jail). Seu canal só pode ser alterado por meio dessa configuração.
+Alguns painéis são gerenciados pelo seu módulo, não por `/display`:
 
-## 🔄 Atualização dos painéis {#update}
+- **Prisão**: o último espaço público é reservado ao conteúdo Prisão. O canal dele é configurado somente em <SettingsPath to={['Moderação', 'Sanções', 'Jail']} />, com “**Editar canal**” ([veja a prisão](./sanctions.mdx#jail)). Você pode, no entanto, adicionar conteúdos e funcionalidades a ele em `/display public`.
+- **Captcha**: o painel do [captcha](./captcha.md) é colocado e retirado pelo próprio captcha (<SettingsPath to={['Chegadas', 'Captcha']} />). Ele não pode ser criado nem excluído em `/display`.
+- **DISCON**: o painel [DISCON](./discon.md#panel) ocupa o espaço reservado de `/display staff`. Seu canal é definido apenas com `/discon`.
 
-Quando você altera o idioma do bot ou o conteúdo dos painéis é atualizado pelo RaidProtect, um indicador sinaliza os painéis que estão desatualizados. Você pode então clicar no botão "Atualizar" para atualizar o painel.
+## <BotIcon name="User" />Painéis da equipe {#staff}
 
-## ✏️ Editar ou excluir um painel {#edit}
+O comando `/display staff` gerencia painéis para a sua equipe, a publicar em canais reservados à equipe. Você tem direito a 1 espaço, ou 4 com <PremiumTag />, além do espaço do [DISCON](./discon.md).
 
-No menu `/display public`, cada espaço ocupado tem botões para:
+:::warning
+Os botões dos painéis da equipe não verificam as permissões de quem clica: **é o acesso ao canal que faz o papel de controle**. Publique-os apenas em canais reservados à sua equipe.
+:::
 
-- **Editar**: Alterar o canal, o conteúdo ou as funcionalidades do painel.
-- **Excluir**: Remover o painel do canal e liberar o espaço.
+### Conteúdos reservados à equipe {#staff-content}
+
+Cada conteúdo da equipe adiciona automaticamente seu botão ao painel:
+
+- **DISCON**: o nível de perigo do servidor e seus cinco botões. Esse conteúdo é reservado ao espaço DISCON, gerenciado a partir da [configuração do DISCON](./discon.md#config). Você pode adicionar outros conteúdos a esse painel a partir de `/display staff`.
+- **Obter um cargo**: um botão que abre a escolha dos cargos protegidos pelo [Authentication Manager](./authentication-manager.mdx#auth), como o comando `/auth`.
+- **Documentação**: um botão para a documentação de moderação e um lembrete dos comandos úteis (`/modview`, `/sanctions`, `/clear`).
+- **Em serviço**: um botão que adiciona ou retira o [cargo em serviço](./moderation.mdx#onduty), como o comando `/onduty`.
+
+A funcionalidade **Tradução** também está disponível nos painéis da equipe.
+
+## <BotIcon name="Refresh" />Atualização dos painéis {#update}
+
+Quando você muda o idioma do bot ou o conteúdo dos painéis é atualizado pelo RaidProtect, um indicador sinaliza os painéis desatualizados. Escolha então “**Atualizar**” no menu « ... » do espaço deles.
+
+## <BotIcon name="Settings" />Editar ou excluir um painel {#edit}
+
+No menu `/display public` ou `/display staff`, cada espaço ocupado tem um menu “...” para:
+
+- **Editar**: mudar o canal, o conteúdo, as funcionalidades ou a [exibição sem contêiner](#plain) do painel.
+- **Excluir**: retirar o painel do canal e liberar o espaço.
+
+O canal dos espaços reservados (Prisão, DISCON) é modificado a partir do módulo deles.
+
+## Perguntas frequentes {#faq}
+
+### Como criar um painel de informação no Discord?
+
+Use `/display public` e escolha o canal, o conteúdo e as funcionalidades do painel. O RaidProtect o publica nesse canal. Você precisa da permissão **Gerenciar servidor**.
+
+### Como tirar a moldura e a barra de cor de um painel?
+
+Marque “**Mostrar sem contêiner**” ao criar ou editar o painel. A configuração muda só esse painel.
+
+### Os membros podem ler um painel no idioma deles?
+
+Sim, se você ativar a funcionalidade **Tradução**. Um botão permite então traduzir o painel em todos os idiomas aceitos pelo Discord.
+
+### Qual a diferença entre `/display public` e `/display staff`?
+
+`/display public` publica painéis para os seus membros (DMs, sanções, denúncia). `/display staff` publica painéis para a sua equipe: nível DISCON, obtenção de cargo protegido, documentação e entrada em serviço.
+
+### Quantos painéis posso criar?
+
+Em público: 2 painéis na versão gratuita, 4 no [Premium](/premium), além do espaço Prisão. Na equipe: 1 painel na versão gratuita, 4 no Premium, além do espaço DISCON.
+
+### Por que não posso excluir o painel do captcha ou do DISCON?
+
+Esses painéis pertencem ao módulo deles: o captcha é gerenciado em `/settings` e o DISCON com `/discon`. Excluí-los a partir de `/display` quebraria a funcionalidade sem aviso.

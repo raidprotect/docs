@@ -1,5 +1,6 @@
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
+import { BOT_VERSION } from "./version";
 import type { DiscordMessageData } from "../types";
 import concept from "./concept.module.css";
 
@@ -36,7 +37,7 @@ export default function TagRoleMockup() {
             value: "> @[Rôle de Tag]",
           },
         ],
-        footer: { text: "RaidProtect v3.4.0 • Configuration > Rôle de Tag" },
+        footer: { text: `RaidProtect v${BOT_VERSION} • Configuration > Rôle de Tag` },
       },
     ],
     components: [

@@ -1,0 +1,347 @@
+.page {
+  --red: #d35f5f;
+  --night: #040114;
+  --line: rgba(255, 255, 255, 0.14);
+  --soft: rgba(255, 255, 255, 0.74);
+
+  overflow-x: clip;
+  color: #fff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Hero : l'emblème, en très grand, sur le dégradé de la marque. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 15px;
+  padding: 112px 0 120px;
+  background: linear-gradient(120deg, #d35f5f 0%, #a561a3 100%);
+}
+
+.heroEmblem {
+  position: absolute;
+  top: 50%;
+  right: max(-90px, calc(50vw - 660px));
+  width: 620px;
+  transform: translateY(-47%);
+}
+
+.hero .container {
+  position: relative;
+}
+
+.hero h1 {
+  max-width: 9em;
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero p {
+  max-width: 30em;
+  margin: 0 0 36px;
+  color: var(--night);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.heroCta {
+  display: inline-block;
+  padding: 16px 26px;
+  border-radius: 12px;
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+}
+
+.heroCta:hover {
+  background: #1b1533;
+  color: #fff;
+  text-decoration: none;
+}
+
+.section {
+  padding-top: 104px;
+}
+
+.section h2 {
+  margin: 0 0 32px;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0;
+  color: var(--soft);
+}
+
+.section h2 + .lead {
+  margin: -18px 0 28px;
+}
+
+/* Logos */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.logo {
+  margin: 0;
+}
+
+.logoWide {
+  grid-column: 1 / -1;
+}
+
+.logoStage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.logoStage img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.logoWide .logoStage {
+  aspect-ratio: auto;
+  height: 260px;
+}
+
+.logoWide .logoStage img {
+  width: 64%;
+}
+
+.red {
+  background: var(--red);
+}
+
+.night {
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.white {
+  background: #fff;
+}
+
+.logo figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.logo figcaption strong,
+.logo figcaption span {
+  display: block;
+}
+
+.logo figcaption span {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+.logo:not(.logoWide) figcaption {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formats {
+  display: flex;
+  gap: 8px;
+}
+
+.formats a {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.formats a:hover {
+  border-color: var(--red);
+  color: #fff;
+  text-decoration: none;
+}
+
+.usage {
+  margin: 48px 0 0;
+  color: var(--soft);
+}
+
+/* Couleurs : une seule bande, chaque couleur à la place qu'elle prend dans la marque. */
+.palette {
+  display: flex;
+  height: 340px;
+  border-block: 1px solid var(--line);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 24px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.page .swatch:focus-visible {
+  outline-color: #726cb3;
+  outline-offset: -5px;
+}
+
+.swatchName {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.swatchUse {
+  font-size: 0.95rem;
+}
+
+.swatchCode {
+  margin-top: auto;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.swatchRgb {
+  font-size: 0.9rem;
+}
+
+.swatchRed {
+  flex: 4;
+  padding-left: max(24px, calc(50vw - 536px));
+  background: var(--red);
+  color: var(--night);
+}
+
+.swatchNight {
+  flex: 3;
+  background: var(--night);
+  color: #fff;
+}
+
+.swatchPurple {
+  flex: 2;
+  background: #a561a3;
+  color: var(--night);
+}
+
+.swatchWhite {
+  flex: 2;
+  background: #fff;
+  color: var(--night);
+}
+
+/* Blog et interview */
+.more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding-top: 104px;
+  padding-bottom: 120px;
+}
+
+.more h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.more > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.button {
+  margin-top: auto;
+  padding: 13px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.more .lead {
+  margin-bottom: 26px;
+}
+
+.button:hover {
+  border-color: var(--red);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 64px 0 330px;
+  }
+
+  .heroEmblem {
+    top: auto;
+    right: -40px;
+    bottom: -90px;
+    width: 390px;
+    transform: none;
+  }
+
+  .section {
+    padding-top: 76px;
+  }
+
+  .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .more {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding-top: 76px;
+  }
+
+  .palette {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .swatch {
+    flex: none;
+    gap: 2px;
+    min-height: 150px;
+    padding: 22px 24px;
+  }
+}

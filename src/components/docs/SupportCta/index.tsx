@@ -1,5 +1,6 @@
 import React, {type ReactNode, useState} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
   BADGE_SRC,
   SUPPORT_INVITE_LABEL,
@@ -50,6 +51,7 @@ function CheckIcon(): ReactNode {
 }
 
 export default function SupportCta(): ReactNode {
+  const {i18n} = useDocusaurusContext();
   const server = useSupportServer();
   const [copied, setCopied] = useState(false);
 
@@ -61,7 +63,8 @@ export default function SupportCta(): ReactNode {
     });
   };
 
-  const nf = new Intl.NumberFormat();
+  // Langue du site, pas celle du navigateur : le HTML généré doit rester identique à l'hydratation.
+  const nf = new Intl.NumberFormat(i18n.localeConfigs[i18n.currentLocale].htmlLang);
   const membersLabel =
     server.members != null
       ? translate(

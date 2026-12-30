@@ -1,0 +1,61 @@
+---
+title: Документация
+sidebar_label: О документации
+description: "Документация RaidProtect, бота защиты для Discord: установка, настройка капчи, антирейда и антиспама, а также помощь, если что-то не работает."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Капча', 'Режим рейда', 'Антиспам', 'Санкции']} />
+</div>
+
+RaidProtect: бот защиты для Discord. Он оберегает ваш сервер от [рейдов](/learn/discord-raid), [спама](/learn/spam-discord) и [мошенников](/learn/discord-scams) и помогает команде модерации. Эта документация объясняет, для чего нужна каждая функция, как она работает и как её настроить.
+
+Есть вопрос или замечание по документации? [Заходите на наш сервер Discord](https://raidprotect.bot/discord): команда поддержки ответит вам, а ещё там можно следить за новостями бота.
+
+## <BotIcon name="Invite" />Начало работы с RaidProtect {#start}
+
+Чтобы начать, пригласите RaidProtect на свой сервер.
+
+<InviteCard title="Добавьте RaidProtect на свой сервер" />
+
+:::danger
+Внимание: под **именем RaidProtect** распространяются **копии бота**. Приглашайте его только с нашего официального сайта.
+:::
+
+### Требования {#requirement}
+
+Чтобы RaidProtect работал правильно:
+1. **Выдайте RaidProtect право «Администратор».** Так он сможет автоматически модерировать все ваши каналы.
+2. **Поставьте его роль на один уровень с администраторами** вашего сервера. По правилам иерархии прав RaidProtect не может наказывать пользователей, чья роль выше его собственной.
+
+### Установка {#install}
+
+Когда RaidProtect добавлен на ваш сервер, выполните команду [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Пошаговая установка' }} />
+<br />
+
+:::note
+Если вы не любите долгие инструкции или спешите, просто прочитайте подсказки [команды `/setup`](./setup.md#recommended): в них коротко описаны главные настройки каждой функции.
+:::
+
+### Использование {#use}
+
+Просмотрите разделы этой документации, чтобы узнать обо всех функциях RaidProtect.
+
+:::info
+В документации параметры команд отображаются так: `(обязательные)` и `[необязательные]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Доступные языки' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Функции', description: 'Документация по каждой из наших функций.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Наши руководства', description: 'Руководства, которые помогут вам как можно лучше.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Полезные ссылки', description: 'Разные полезные ссылки RaidProtect.' }} />
+<br />

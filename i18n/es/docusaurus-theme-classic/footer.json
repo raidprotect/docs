@@ -50,5 +50,25 @@
   "link.item.label.Politique des cookies": {
     "message": "Política de cookies",
     "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  },
+  "link.item.label.Learn": {
+    "message": "Aprender",
+    "description": "The label of footer link with label=Learn linking to /learn"
+  },
+  "link.title.Pour qui ?": {
+    "message": "¿Para quién?",
+    "description": "The title of the footer links column with title=Pour qui ? in the footer"
+  },
+  "link.item.label.Serveurs gaming": {
+    "message": "Servidores gaming",
+    "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
+  },
+  "link.item.label.Streamers et créateurs": {
+    "message": "Streamers y creadores",
+    "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
+  },
+  "link.item.label.Entreprises et professionnels": {
+    "message": "Empresas y profesionales",
+    "description": "The label of footer link with label=Entreprises et professionnels linking to /business"
   }
 }

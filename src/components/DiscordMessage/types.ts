@@ -77,13 +77,16 @@ export interface StringSelect {
   placeholder?: string;
   options: SelectOption[];
   disabled?: boolean;
+  max_values?: number;
 }
 
+/* `values` : libellés déjà sélectionnés (rendus en pastilles de mention). */
 export interface UserSelect {
   type: 5;
   custom_id: string;
   placeholder?: string;
   disabled?: boolean;
+  values?: string[];
 }
 
 export interface RoleSelect {
@@ -91,6 +94,7 @@ export interface RoleSelect {
   custom_id: string;
   placeholder?: string;
   disabled?: boolean;
+  values?: string[];
 }
 
 export interface MentionableSelect {
@@ -98,6 +102,7 @@ export interface MentionableSelect {
   custom_id: string;
   placeholder?: string;
   disabled?: boolean;
+  values?: string[];
 }
 
 export interface ChannelSelect {
@@ -105,6 +110,13 @@ export interface ChannelSelect {
   custom_id: string;
   placeholder?: string;
   disabled?: boolean;
+  values?: string[];
+}
+
+/* Menu « … » : groupes d'actions séparés par un trait. */
+export interface OverflowMenu {
+  type: 19;
+  groups: Array<Array<{ label: string; custom_id: string; emoji?: DiscordEmoji; danger?: boolean }>>;
 }
 
 export interface TextDisplay {
@@ -121,7 +133,7 @@ export interface Thumbnail {
 export interface Section {
   type: 9;
   components: TextDisplay[];
-  accessory?: Thumbnail | Button;
+  accessory?: Thumbnail | Button | OverflowMenu;
 }
 
 export interface MediaGalleryItem {
@@ -160,6 +172,7 @@ export type Component =
   | RoleSelect
   | MentionableSelect
   | ChannelSelect
+  | OverflowMenu
   | Section
   | TextDisplay
   | Thumbnail

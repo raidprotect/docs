@@ -102,7 +102,6 @@ function useDefaultCanonicalUrl() {
       url: siteUrl,
       baseUrl,
       trailingSlash,
-      customFields: {excludedCanonical},
     },
   } = useDocusaurusContext();
 
@@ -110,28 +109,10 @@ function useDefaultCanonicalUrl() {
   // See https://github.com/facebook/docusaurus/issues/9170
   const {pathname} = useLocation();
 
-  let canonicalPathname = applyTrailingSlash(useBaseUrl(pathname), {
+  const canonicalPathname = applyTrailingSlash(useBaseUrl(pathname), {
     trailingSlash,
     baseUrl,
   });
-
-  // Les pages de la doc bêta (/docs/beta/…, et /<locale>/docs/beta/…) sont
-  // canonicalisées vers leur équivalent stable (/docs/…, servi à la racine de la
-  // version) pour éviter le contenu dupliqué bêta/stable côté SEO. La langue est
-  // préservée. Les chemins listés dans customFields.excludedCanonical (pages
-  // exclusives à la bêta) gardent leur propre canonical.
-  const betaPathRegex = /^(\/(?:en|de|es|pt))?\/docs\/beta(\/|$)/;
-
-  if (
-    betaPathRegex.test(canonicalPathname) &&
-    !(excludedCanonical as string[]).includes(pathname)
-  ) {
-    canonicalPathname = canonicalPathname.replace(
-      betaPathRegex,
-      (_match: string, lang: string | undefined, tail: string) =>
-        `${lang ?? ''}/docs${tail}`,
-    );
-  }
 
   return siteUrl + canonicalPathname;
 }
@@ -154,6 +135,18 @@ function CanonicalUrlHeaders({permalink}: {permalink?: string}) {
   );
 }
 
+// Listes d'articles sans contenu propre (tags, auteurs, archive) : hors des moteurs de recherche et du sitemap.
+function BlogListingRobots(): ReactNode {
+  const {siteConfig: {baseUrl}} = useDocusaurusContext();
+  const {pathname} = useLocation();
+  const path = pathname.startsWith(baseUrl) ? pathname.slice(baseUrl.length) : pathname;
+  return /^blog\/(tags|authors|archive)(\/|$)/.test(path) ? (
+    <Head>
+      <meta name="robots" content="noindex, follow" />
+    </Head>
+  ) : null;
+}
+
 export default function SiteMetadata(): ReactNode {
   const {
     i18n: {currentLocale},
@@ -174,6 +167,8 @@ export default function SiteMetadata(): ReactNode {
       <CanonicalUrlHeaders />
 
       <AlternateLangHeaders />
+
+      <BlogListingRobots />
 
       <SearchMetadata tag={DEFAULT_SEARCH_TAG} locale={currentLocale} />
 

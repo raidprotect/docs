@@ -1,0 +1,57 @@
+.command {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.copy {
+  display: inline-flex;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--ifm-color-primary);
+}
+
+/* La permission sort de sous le cadre de la commande, comme un tiroir. */
+p.permission {
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: -0.6rem 1rem 0;
+  padding: 0.95rem 0.9rem 0.4rem;
+  border: 1px solid rgb(211 95 95 / 32%);
+  border-radius: 0 0 12px 12px;
+  background: rgb(211 95 95 / 9%);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+p.permission strong {
+  color: var(--ifm-font-color-base);
+}

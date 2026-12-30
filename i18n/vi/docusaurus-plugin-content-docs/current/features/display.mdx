@@ -1,0 +1,128 @@
+---
+title: "Bảng thông tin Discord cho thành viên của bạn"
+heading: "Bảng thông tin cho thành viên và đội ngũ"
+sidebar_label: Bảng thông tin
+description: "Đăng trên máy chủ Discord các bảng giải thích cho thành viên về tin nhắn riêng, hình phạt và báo cáo, cùng các bảng dành cho đội ngũ."
+keywords: ["bảng thông tin", "tin nhắn thông báo", "embed", "nút bấm"]
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+Vì sao tin nhắn riêng bị đóng? Xem hình phạt của mình ở đâu? Báo cáo một người bằng cách nào? Một **bảng thông tin** trả lời những câu hỏi này trong một kênh của máy chủ Discord, kèm các nút để hành động ngay. Bạn tạo nó bằng lệnh `/display`, và RaidProtect đăng nó.
+
+<DisplayMockup />
+
+<InBrief>
+
+- <BotIcon name="DisplayWhite" />**Công dụng:** thông tin cho thành viên trong một kênh, hoặc đưa cho đội ngũ các nút để làm việc.
+- <BotIcon name="Settings" />**Các lệnh:** `/display public` và `/display staff`
+
+</InBrief>
+
+## <BotIcon name="DisplayWhite" />Các bảng hoạt động như thế nào? {#working}
+
+Mỗi bảng là một tin nhắn do bot đăng trong kênh bạn chọn. Nó chiếm một vị trí, với nội dung và tính năng riêng. Có hai loại, mỗi loại có lệnh riêng.
+
+<Command name="/display public" />
+
+Các bảng dành cho thành viên của bạn: đóng tin nhắn riêng, hình phạt, báo cáo…
+
+<Command name="/display staff" />
+
+Các bảng chỉ dành cho đội ngũ của bạn: [DISCON](./discon.md), nhận vai trò, tài liệu, vào ca trực.
+
+| Vị trí | Miễn phí | <PremiumTag /> | Thêm vào đó, dành riêng |
+|---|---|---|---|
+| Bảng công khai | 2 | 4 | 1 cho nội dung Nhà tù |
+| Bảng đội ngũ | 1 | 4 | 1 cho bảng [DISCON](./discon.md) |
+
+Bảng của [captcha](./captcha.md) không chiếm vị trí nào.
+
+## <BotIcon name="Info" />Các loại nội dung {#content}
+
+Mỗi bảng công khai có thể chứa một hoặc nhiều nội dung sau:
+
+- **Khóa tin nhắn riêng**: thông báo cho thành viên tình trạng [đóng tin nhắn riêng](./dm-lock.mdx). Hiển thị tin nhắn riêng có bị khóa hay không, và giải thích rằng chỉ bạn bè, đội ngũ, bot và những người đã liên hệ trước đó mới nhắn riêng được.
+- **Nhà tù**: hiển thị một thông điệp dành cho thành viên đang ở jail, cho họ biết quyền truy cập máy chủ của họ bị hạn chế vì đã không tuân thủ quy tắc.
+- **Hình phạt**: chỉ cho thành viên cách xem lịch sử hình phạt của chính mình bằng lệnh `/my-sanctions`.
+- **Báo cáo**: giải thích cho thành viên cách báo cáo một người dùng hoặc một tin nhắn bằng lệnh `/report` hoặc menu ngữ cảnh (nhấp chuột phải).
+
+## <BotIcon name="Custom" />Tính năng {#features}
+
+Ngoài nội dung, mỗi bảng công khai có thể bật các tính năng tương tác:
+
+- **Dịch**: thêm một nút để thành viên dịch bảng sang mọi ngôn ngữ Discord hỗ trợ.
+- **Truy cập hình phạt**: thêm một nút “**Xem hình phạt của tôi**” để thành viên xem trực tiếp hình phạt của mình.
+- **Báo cáo**: thêm một nút “**Báo cáo thành viên**” để báo cáo nhanh một người dùng.
+
+### Hiển thị không có khung {#plain}
+
+Để một bảng hòa vào kênh của bạn, không có khung lẫn thanh màu, hãy đánh dấu “**Hiển thị không có khung**” khi bạn tạo hoặc chỉnh sửa bảng. Lựa chọn này chỉ áp dụng cho bảng đó, dù là bảng công khai hay bảng cho đội ngũ.
+
+{/* TODO: Ajouter une capture d'écran de /display public */}
+
+## <BotIcon name="Pin" />Vị trí dành riêng {#reserved-slot}
+
+Một số bảng do mô-đun của chúng quản lý, không phải bởi `/display`:
+
+- **Nhà tù**: vị trí công khai cuối cùng dành riêng cho nội dung Nhà tù. Kênh của nó chỉ được đặt trong <SettingsPath to={['Kiểm duyệt', 'Hình phạt', 'Jail']} />, bằng “**Sửa kênh**” ([xem nhà tù](./sanctions.mdx#jail)). Tuy nhiên bạn có thể thêm nội dung và tính năng vào đó từ `/display public`.
+- **Captcha**: bảng của [captcha](./captcha.md) do chính captcha đặt và gỡ (<SettingsPath to={['Thành viên mới', 'Captcha']} />). Không thể tạo hay xóa nó từ `/display`.
+- **DISCON**: bảng [DISCON](./discon.md#panel) chiếm vị trí dành riêng của `/display staff`. Kênh của nó chỉ được chỉnh bằng `/discon`.
+
+## <BotIcon name="User" />Bảng đội ngũ {#staff}
+
+Lệnh `/display staff` quản lý các bảng dành cho đội ngũ, đăng trong các kênh chỉ dành cho đội ngũ. Bạn được 1 vị trí, hoặc 4 với <PremiumTag />, cộng thêm vị trí của [DISCON](./discon.md).
+
+:::warning
+Các nút của bảng đội ngũ không kiểm tra quyền của người nhấp: **chính quyền truy cập kênh đóng vai trò kiểm soát**. Chỉ đăng chúng trong các kênh dành riêng cho đội ngũ của bạn.
+:::
+
+### Nội dung dành riêng cho đội ngũ {#staff-content}
+
+Mỗi nội dung đội ngũ tự động thêm nút của nó vào bảng:
+
+- **DISCON**: mức nguy hiểm của máy chủ và năm nút của nó. Nội dung này dành riêng cho vị trí DISCON, được quản lý từ [cấu hình DISCON](./discon.md#config). Bạn có thể thêm các nội dung khác vào bảng này từ `/display staff`.
+- **Nhận một vai trò**: một nút mở lựa chọn các vai trò được [Authentification Manager](./authentication-manager.mdx#auth) bảo vệ, giống như lệnh `/auth`.
+- **Tài liệu**: một nút dẫn đến tài liệu kiểm duyệt, và phần nhắc các lệnh hữu ích (`/modview`, `/sanctions`, `/clear`).
+- **Đang trực**: một nút thêm hoặc gỡ [vai trò đang trực](./moderation.mdx#onduty), giống như lệnh `/onduty`.
+
+Tính năng **Dịch** cũng khả dụng trên các bảng đội ngũ.
+
+## <BotIcon name="Refresh" />Cập nhật các bảng {#update}
+
+Khi bạn đổi ngôn ngữ của bot hoặc khi RaidProtect cập nhật nội dung các bảng, một chỉ báo cho biết những bảng chưa được cập nhật. Hãy chọn “**Cập nhật**” trong menu “...” của vị trí đó.
+
+## <BotIcon name="Settings" />Sửa hoặc xóa một bảng {#edit}
+
+Từ menu `/display public` hoặc `/display staff`, mỗi vị trí đang dùng có một menu “...” để:
+
+- **Chỉnh sửa**: đổi kênh, nội dung, tính năng hoặc [hiển thị không có khung](#plain) của bảng.
+- **Xóa**: gỡ bảng khỏi kênh và giải phóng vị trí.
+
+Kênh của các vị trí dành riêng (Nhà tù, DISCON) được sửa từ mô-đun của chúng.
+
+## Câu hỏi thường gặp {#faq}
+
+### Làm sao tạo một bảng thông tin trên Discord?
+
+Dùng `/display public`, rồi chọn kênh, nội dung và tính năng của bảng. RaidProtect đăng nó trong kênh đó. Bạn cần quyền **Quản lý máy chủ**.
+
+### Làm sao bỏ khung và thanh màu của một bảng?
+
+Đánh dấu “**Hiển thị không có khung**” khi bạn tạo hoặc chỉnh sửa bảng. Thiết lập này chỉ đổi bảng đó.
+
+### Thành viên có đọc được bảng bằng ngôn ngữ của mình không?
+
+Có, nếu bạn bật tính năng **Dịch**. Một nút cho phép họ dịch bảng sang mọi ngôn ngữ Discord hỗ trợ.
+
+### Khác biệt giữa `/display public` và `/display staff` là gì?
+
+`/display public` đăng các bảng cho thành viên của bạn (tin nhắn riêng, hình phạt, báo cáo). `/display staff` đăng các bảng cho đội ngũ của bạn: cấp DISCON, nhận vai trò được bảo vệ, tài liệu và vào ca trực.
+
+### Tôi có thể tạo bao nhiêu bảng?
+
+Công khai: 2 bảng ở bản miễn phí, 4 với [Premium](/premium), cộng thêm vị trí Nhà tù. Đội ngũ: 1 bảng ở bản miễn phí, 4 với Premium, cộng thêm vị trí DISCON.
+
+### Vì sao tôi không thể xóa bảng của captcha hoặc DISCON?
+
+Các bảng này thuộc về mô-đun của chúng: captcha được quản lý trong `/settings` và DISCON bằng `/discon`. Xóa chúng từ `/display` sẽ làm hỏng tính năng mà không báo trước.

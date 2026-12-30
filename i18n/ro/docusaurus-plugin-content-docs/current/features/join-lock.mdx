@@ -1,0 +1,86 @@
+---
+title: "Închide un server Discord pentru membri noi"
+heading: "Închide serverul pentru membri noi"
+sidebar_label: Join Lock
+description: "Închide serverul tău Discord pentru membri noi cât timp vrei cu /joinlock, fără limita de 24 de ore impusă de Discord."
+keywords: ["închidere server", "blocare intrări", "oprire membri noi", "pauză intrări"]
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : ascunsă deocamdată */}
+
+Discord permite să pui sosirile în pauză, dar doar pentru 24 de ore: trebuie apoi să o iei de la capăt manual. **Join Lock** de la RaidProtect închide serverul tău Discord pentru membri noi până când îl dezactivezi.
+
+<InBrief>
+
+- <BotIcon name="Block" />**La ce servește:** să nu mai lași pe nimeni să intre, pentru o durată nelimitată.
+- <BotIcon name="Time" />**Implicit:** dezactivat, se activează doar manual.
+- <BotIcon name="SupportsCommand" />**Comanda:** `/joinlock`
+
+</InBrief>
+
+## <BotIcon name="User" />Când să îți închizi serverul? {#recommendations}
+
+- **Server privat:** un grup privat sau o echipă restrânsă, care nu așteaptă nicio sosire nouă.
+- **Server de staff:** doar membrii deja autorizați ai echipei de moderare sau de administrare trebuie să aibă acces.
+- **Server de companie:** folosești Discord intern și doar angajații actuali trebuie să acceseze serverul.
+- **Comunitate cu dimensiune limitată:** serverul a atins mărimea pe care o doreai.
+
+Ca să oprești un val de conturi pentru câteva minute sau câteva ore, folosește mai bine [modul raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Cum funcționează? {#working}
+
+Join Lock aplică celor care sosesc [acțiunea în timpul raidului](./raid-mode.md#action) pe care ai ales-o pentru Auto RaidMode. Această acțiune decide deci dacă serverul este cu adevărat închis:
+
+| Acțiune în timpul raidului | Ce se întâmplă cu membrii noi | Server închis? |
+|---|---|---|
+| „**Blochează invitațiile**” (implicit) | Invitațiile serverului sunt dezactivate, nimeni nu intră. | Da |
+| „**Exclude noii sosiți**” <PremiumTag /> | Fiecare nou sosit este exclus, cu un mesaj privat care îi spune că sosirile sunt închise. | Da |
+| „**Captcha înghețat în timpul raidului**” | Cei care sosesc așteaptă în spatele captcha cât timp Join Lock este activ. | Da |
+| „**Trimite la captcha**” | Cei care sosesc **intră după ce rezolvă [captcha](./captcha.md)**. | Nu |
+
+Membrii deja prezenți nu văd nicio diferență. [Mesajul de bun venit](./onboarding.md#welcome-message) este pus în pauză cât timp Join Lock este activ.
+
+:::warning
+„**Blochează invitațiile**” cere funcțiile de comunitate ale Discord. [Verifică dacă Comunitatea este activată pe serverul tău.](../guides/community.md) Celelalte acțiuni funcționează fără ea.
+:::
+
+## <BotIcon name="Settings" />Activează sau dezactivează Join Lock {#config}
+
+<Command name="/joinlock [status]" />
+
+- **Fără opțiune**, comanda afișează starea Join Lock, cu un buton „**Activează**” sau „**Dezactivează**”.
+- **`[status]`**: `True` ca să îl activezi, `False` ca să îl dezactivezi direct.
+
+![Captură de ecran a comenzii /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Un mesaj este postat în canalul de loguri la fiecare schimbare de stare. Comanda se poate folosi și [prin prefix](../guides/prefix.md).
+
+Ca să schimbi ce se întâmplă cu membrii noi: <SettingsPath to={['Sosiri', 'Auto RaidMode', 'Acțiune în timpul raidului']} />
+
+:::info
+Cât timp Join Lock este activ, [comanda `/raidmode`](./raid-mode.md#enable) nu este disponibilă: dezactivează mai întâi Join Lock.
+:::
+
+## Întrebări frecvente {#faq}
+
+### Cum împiedic membrii noi să intre pe un server Discord?
+
+Rulează `/joinlock` și apasă „**Activează**”. Implicit, invitațiile serverului sunt dezactivate și nimeni nu mai poate intra. Este nevoie de permisiunea „**Gestionează serverul**”.
+
+### Cât timp pot închide un server Discord?
+
+Cât timp vrei. Acțiunea de securitate a Discord se oprește după 24 de ore; Join Lock rămâne activ până îl dezactivezi, fără reînnoire de făcut.
+
+### Care este diferența față de modul raid?
+
+[Modul raid](./raid-mode.md) este temporar (maximum 24 de ore) și se poate activa singur în timpul unui val. Join Lock se activează manual și rămâne activ până îl dezactivezi.
+
+### Trebuie să activez comunitatea Discord?
+
+Doar dacă acțiunea în timpul raidului din Auto RaidMode este „**Blochează invitațiile**”. Cu celelalte acțiuni, Join Lock funcționează fără comunitate.
+
+### Pot membrii noi să mai intre?
+
+Nu, cu „**Blochează invitațiile**”, „**Exclude noii sosiți**” sau „**Captcha înghețat în timpul raidului**”. Cu „**Trimite la captcha**”, intră după ce rezolvă captcha.

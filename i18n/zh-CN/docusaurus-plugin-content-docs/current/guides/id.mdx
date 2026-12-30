@@ -1,0 +1,86 @@
+---
+title: "如何获取 Discord ID"
+sidebar_label: 使用 ID
+description: "用开发者模式在电脑和手机上获取 Discord 用户、频道、服务器或消息的 ID。"
+keywords: ["ID", "复制ID", "开发者模式", "用户ID"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discord ID 是分配给每个用户、频道、服务器和消息的唯一编号。与昵称不同，它永远不会改变。要复制 ID，需要先开启 Discord 的开发者模式。
+
+在管理工作中，ID 可以让你：
+- **处罚不在场的人**：封禁已经离开服务器的人；
+- **准确锁定对象**：即使多名成员的昵称相似或含有大量特殊字符；
+- **留存记录**：成员可以更改昵称，但无法更改 ID。
+
+## <BotIcon name="Settings" />开启开发者模式 {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />未开启此模式时，Discord 不会显示复制 ID 的选项。
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="在 Discord 桌面端/网页端" default>
+
+    1. **打开用户设置**：点击左下角的齿轮图标。
+    2. **打开侧边栏中的“高级”选项卡**。
+    3. **开启“开发者模式”。** 开关会变成蓝色。
+
+  </TabItem>
+  <TabItem value="mobile" label="在 Discord 手机端">
+
+    1. **打开用户设置**：点击右下角的头像，再点击右上角的齿轮图标。
+    2. **滑动列表，打开“高级”**。
+    3. **开启“开发者模式”。**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />复制 ID {#copier-un-identifiant}
+
+选择你要获取哪种 ID：
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="用户 ID" default>
+
+    1. 在头像或用户名上**右键点击**。
+    2. 点击“**复制用户 ID**”。
+
+  </TabItem>
+  <TabItem value="channel" label="频道 ID">
+
+    1. 在频道列表中，在频道名称上**右键点击**。
+    2. 点击“**复制频道 ID**”。
+
+  </TabItem>
+  <TabItem value="server" label="服务器 ID">
+
+    1. 在左上角的服务器名称上**右键点击**。
+    2. 点击“**复制服务器 ID**”。
+
+  </TabItem>
+  <TabItem value="message" label="消息 ID">
+
+    1. 在消息上**右键点击**。
+    2. 点击“**复制消息 ID**”。
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />在 RaidProtect 中使用 ID {#utilisation-avec-raidprotect}
+
+在 RaidProtect 的命令中，用 ID 代替提及：
+
+- [`/ban user:123456789012345678 reason:违反服务器规则`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+即使用户不在线，或不在你的服务器中，你也可以用 ID 封禁他。
+:::

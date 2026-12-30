@@ -1,0 +1,118 @@
+---
+title: "Blokuoti PM tarp Discord serverio narių"
+heading: "Privačių žinučių tarp narių uždarymas"
+sidebar_label: PM užrakinimas
+description: "Blokuokite privačias žinutes tarp Discord serverio narių, kad sustabdytumėte šlamštą ir sukčiavimą, be blokavimo atnaujinimo kas 24 valandas."
+keywords: ["privati žinutė", "reklama privačiai", "spamas per PM", "blokuoti privačias žinutes", "DM"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Piktavališka paskyra, prisijungusi prie jūsų Discord serverio, gali rašyti privačiomis žinutėmis visiems nariams, moderatorių nematoma. RaidProtect **PM užrakinimas** blokuoja tokias žinutes. Discord siūlo šį blokavimą daugiausia 24 valandoms: mes jį atnaujiname, kol jis lieka įjungtas.
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**Kam skirta:** neleisti šlamšto siuntėjams ir [sukčiams](/learn/discord-scams) rašyti jūsų nariams privačiai.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'PM užrakinimas']} /> arba komanda `/dmlock`
+
+</InBrief>
+
+## <BotIcon name="Alert" />Kada uždaryti PM? {#recommendations}
+
+- **Viešas arba labai lankomas serveris:** kuo daugiau narių, tuo didesnė šlamšto ir priekabiavimo PM rizika.
+- **Jautrus laikotarpis:** paleidimas, svarbus skelbimas, konkursas ar akcija pritraukia [phishing](/learn/token-grabber) ir sukčiavimo bandymus.
+- **Jauna bendruomenė:** serveryje, kuriame daug nepilnamečių, PM apribojimas padeda išvengti netinkamo elgesio.
+
+## <BotIcon name="DmlockWhite" />Kaip tai veikia? {#working}
+
+RaidProtect naudoja Discord saugumo veiksmą „Pristabdyti PM“, ribojamą 24 valandomis. Jis atnaujinamas, kol veiksmas nepasibaigė: PM niekada neatsidaro tarpuose, net jei niekas apie tai negalvoja.
+
+Jūsų nariai vis dar gali susirašinėti PM su:
+- savo draugais;
+- žmonėmis, su kuriais jau yra susirašinėję;
+- botais;
+- komanda.
+
+:::warning
+PM užrakinimui reikalingos Discord bendruomenės funkcijos. [Patikrinkite, ar jūsų serveryje įjungta bendruomenė.](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />Kaip uždaryti PM {#config}
+
+1. Įvykdykite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Apsauga**“.
+3. Paspauskite „**Keisti**“ šalia „**PM užrakinimas**“.
+4. Atsidariusiame lange pažymėkite arba nuimkite žymėjimą „**Uždaryti serverio privačias žinutes**“ ir patvirtinkite.
+
+<SettingsModal name="dmlock" />
+
+### Komanda /dmlock {#dmlock}
+
+<Command name="/dmlock" />
+
+Komanda atidaro ekraną „**Uždarytų PM nustatymai**“ su jungikliu apsaugai įjungti ar išjungti. Jei trūksta reikalavimo (bendruomenės arba leidimo „**Tvarkyti serverį**“), pranešimas apie tai pasirodo ekrane. Ištaisykite jį, tada spustelėkite „**Atnaujinti**“, kad patikrintumėte iš naujo.
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Įspėkite narius su /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Naujas narys, kuriam nepavyksta išsiųsti PM, gali paklausti jūsų komandos kodėl. Ši komanda jam atsako: parodo, ar serveryje PM uždaryti, ar atviri, kodėl (šlamštas, sukčiavimas, phishing) ir su kuo jis vis dar gali susirašinėti (draugai, komanda, botai, ankstesni kontaktai).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Įjungta" default>
+
+![Komandos dmlock-info ekrano kopija, kai įjungta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Išjungta">
+
+![Komandos dmlock-info ekrano kopija, kai išjungta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### Gerosios praktikos {#bonnes-pratiques}
+
+- Paprašykite aktyvių narių naudoti `/dmlock-info`, kad atsakytų į naujokų klausimus.
+- Skelbkite žinutę reguliariai arba prisekite ją priėmimo kanaluose.
+- Pridėkite ją prie taisyklių ar skelbimų, kad primintumėte serverio antišlamšto politiką.
+
+## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip neleisti Discord serverio nariams siųsti vienas kitam PM?
+
+Įjunkite PM užrakinimą su `/dmlock`. PM tarp narių, kurie vienas kito nepažįsta, blokuojami; draugai, ankstesni kontaktai, botai ir komanda vis dar gali rašyti.
+
+### Kur įjungti PM užrakinimą?
+
+Per `/settings`, skirtuke Apsauga, paspaudus „Keisti“ šalia „PM užrakinimas“ ir pažymėjus „Uždaryti serverio privačias žinutes“. Komanda `/dmlock` taip pat atveria atskirą ekraną.
+
+### Kodėl negaliu įjungti PM užrakinimo?
+
+Trūksta reikalavimo: jūsų serveryje turi būti įjungtas Discord Bendruomenės režimas, o RaidProtect turi turėti leidimą „Tvarkyti serverį“.
+
+### Kiek laiko PM lieka uždaryti?
+
+Kol apsauga aktyvi. Discord riboja savo saugumo veiksmą 24 valandomis, o mes jį atnaujiname automatiškai, kol išjungsite PM užrakinimą.
+
+### Ar nariai vis dar gali rašyti vienas kitam PM?
+
+Taip, jei jie draugai arba jau yra susirašinėję. Botai ir komanda taip pat visada gali siųsti PM.
+
+### Ar galima uždaryti PM tik reido metu?
+
+Taip, su Auto RaidMode parinktimi [Uždaryti PM](./raid-mode.md#close-dm). PM uždaromi, kai įjungiamas raid režimas, o pabaigoje grįžta ankstesnis nustatymas. Ji taikoma tik su veiksmu „**Blokuoti kvietimus**“.
+
+### Ar DISCON įjungia PM užrakinimą?
+
+Taip, nuo [DISCON](./discon.md) 3 lygio. Lygiui sumažėjus, jį išjungiame tik tuo atveju, jei jį buvo įjungęs DISCON.

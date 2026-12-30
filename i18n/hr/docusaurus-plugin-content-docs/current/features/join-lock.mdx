@@ -1,0 +1,86 @@
+---
+title: "Kako zatvoriti Discord poslužitelj za nove članove"
+heading: "Zatvaranje poslužitelja za nove članove"
+sidebar_label: Zaključavanje pridruživanja
+description: "Zatvorite Discord poslužitelj za nove članove koliko god želite naredbom /joinlock, bez Discordova ograničenja od 24 sata."
+keywords: ["zatvoriti server", "blokiranje ulaska", "spriječiti pridruživanje", "pauza ulazaka"]
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : za sada skriveno */}
+
+Discord omogućuje pauziranje dolazaka, ali samo na 24 sata: potom treba ručno ponoviti. RaidProtectovo **Zaključavanje pridruživanja** (join lock) zatvara Vaš Discord poslužitelj za nove članove dok ga ne isključite.
+
+<InBrief>
+
+- <BotIcon name="Block" />**Čemu služi:** da nitko više ne može ući, na neograničeno vrijeme.
+- <BotIcon name="Time" />**Zadano:** isključeno, uključuje se samo ručno.
+- <BotIcon name="SupportsCommand" />**Naredba:** `/joinlock`
+
+</InBrief>
+
+## <BotIcon name="User" />Kada zatvoriti poslužitelj? {#recommendations}
+
+- **Privatni poslužitelj:** privatna grupa ili uski tim koji ne očekuje nove dolaske.
+- **Poslužitelj osoblja:** pristup trebaju imati samo već ovlašteni članovi tima za moderaciju ili administraciju.
+- **Poslužitelj tvrtke:** Discord koristite interno i poslužitelju smiju pristupati samo trenutačni zaposlenici.
+- **Zajednica ograničene veličine:** poslužitelj je dosegnuo veličinu koju ste željeli.
+
+Za zaustavljanje vala računa na nekoliko minuta ili sati radije upotrijebite [raid način](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Kako radi? {#working}
+
+Zaključavanje pridruživanja na pridošlice primjenjuje [radnju tijekom raida](./raid-mode.md#action) koju ste odabrali za Auto RaidMode. Ta radnja dakle odlučuje je li poslužitelj doista zatvoren:
+
+| Radnja tijekom raida | Što se događa s novim članovima | Poslužitelj zatvoren? |
+|---|---|---|
+| „**Blokiraj pozivnice**” (zadano) | Pozivnice poslužitelja su onemogućene, nitko ne ulazi. | Da |
+| „**Izbaci pridošlice**” <PremiumTag /> | Svaka pridošlica se izbacuje, uz privatnu poruku koja joj javlja da su dolasci zatvoreni. | Da |
+| „**Captcha zamrznuta tijekom raida**” | Pridošlice čekaju iza captche dok je Zaključavanje pridruživanja aktivno. | Da |
+| „**Pošalji na captchu**” | Pridošlice **ulaze nakon što riješe [captchu](./captcha.md)**. | Ne |
+
+Članovi koji su već tu ne vide nikakvu razliku. [Poruka dobrodošlice](./onboarding.md#welcome-message) pauzirana je dok je Zaključavanje pridruživanja aktivno.
+
+:::warning
+„**Blokiraj pozivnice**” traži Discordove funkcije zajednice. [Provjerite je li zajednica uključena na Vašem poslužitelju.](../guides/community.md) Ostale radnje rade bez nje.
+:::
+
+## <BotIcon name="Settings" />Uključivanje i isključivanje Zaključavanja pridruživanja {#config}
+
+<Command name="/joinlock [status]" />
+
+- **Bez opcije** naredba prikazuje stanje Zaključavanja pridruživanja, s gumbom „**Uključi**” ili „**Isključi**”.
+- **`[status]`**: `True` za uključivanje, `False` za izravno isključivanje.
+
+![Snimka zaslona naredbe /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Poruka se objavljuje u kanalu zapisnika pri svakoj promjeni stanja. Naredba se može koristiti i [putem prefiksa](../guides/prefix.md).
+
+Za promjenu onoga što se događa s novim članovima: <SettingsPath to={['Dolasci', 'Auto RaidMode', 'Radnja tijekom raida']} />
+
+:::info
+Dok je Zaključavanje pridruživanja aktivno, [naredba `/raidmode`](./raid-mode.md#enable) nije dostupna: najprije isključite Zaključavanje pridruživanja.
+:::
+
+## Često postavljana pitanja {#faq}
+
+### Kako spriječiti nove članove da se pridruže Discord poslužitelju?
+
+Pokrenite `/joinlock` i kliknite „**Uključi**”. Zadano su pozivnice poslužitelja onemogućene i nitko više ne može ući. Potrebno je dopuštenje „**Upravljanje poslužiteljem**”.
+
+### Koliko dugo se Discord poslužitelj može zatvoriti?
+
+Koliko god želite. Discordova sigurnosna radnja prestaje nakon 24 sata; Zaključavanje pridruživanja ostaje aktivno dok ga ne isključite, bez obnavljanja.
+
+### Po čemu se razlikuje od raid načina?
+
+[Raid način](./raid-mode.md) je privremen (najviše 24 sata) i može se uključiti sam tijekom vala. Zaključavanje pridruživanja uključuje se ručno i ostaje na snazi dok ga ne isključite.
+
+### Treba li uključiti Discordovu zajednicu?
+
+Samo ako je radnja tijekom raida za Auto RaidMode „**Blokiraj pozivnice**”. Uz ostale radnje Join lock radi bez zajednice.
+
+### Mogu li novi članovi još ući?
+
+Ne uz „**Blokiraj pozivnice**”, „**Izbaci pridošlice**” ili „**Captcha zamrznuta tijekom raida**”. Uz „**Pošalji na captchu**” ulaze nakon što riješe captchu.

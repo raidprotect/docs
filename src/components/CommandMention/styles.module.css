@@ -1,0 +1,68 @@
+/* Même aspect qu'une mention de commande dans Discord. */
+.mention,
+a.mention {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: rgb(88 101 242 / 18%);
+  color: #4752c4;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .mention {
+  background: rgb(88 101 242 / 30%);
+  color: #c9cdfb;
+}
+
+.mention:hover,
+[data-theme='dark'] .mention:hover {
+  background: #5865f2;
+  color: #fff;
+}
+
+.card {
+  position: fixed;
+  z-index: 300;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 12px;
+  background: #0a0a0d;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 75%);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.card p {
+  margin: 0 0 0.35rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.head strong {
+  font-size: 0.95rem;
+}
+
+.head span,
+.permission {
+  color: #a9abb3;
+  font-size: 0.78rem;
+}
+
+.card p.action {
+  margin: 0.5rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  color: #b9c0ff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}

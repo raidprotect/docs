@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Blogg",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Upptäck bloggen för Discord-säkerhetsboten RaidProtect: uppdateringar, nya funktioner, nyheter från communityn och nya översättningar.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Blogg",
+    "description": "The label for the left sidebar"
+  }
+}

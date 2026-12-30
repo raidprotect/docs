@@ -1,0 +1,86 @@
+---
+title: "Hitta ett Discord-ID (användar-, kanal- eller server-ID)"
+sidebar_label: Använda ID:n
+description: "Hitta ID:t för en användare, kanal, server eller ett meddelande på Discord med utvecklarläget, på dator och mobil."
+keywords: ["användar-ID", "kopiera ID", "utvecklarläge", "server-ID", "kanal-ID"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Ett Discord-ID är ett unikt nummer som varje användare, kanal, server och meddelande har. Det ändras aldrig, till skillnad från ett användarnamn. För att kopiera det måste du först aktivera utvecklarläget i Discord.
+
+Vid moderering låter ID:t dig:
+- **sanktionera någon som inte är kvar**: banna en person som redan har lämnat servern,
+- **välja rätt person**, även när flera medlemmar har liknande namn eller massor av specialtecken,
+- **behålla en historik**: medlemmen kan byta namn, men inte ID.
+
+## <BotIcon name="Settings" />Aktivera utvecklarläget {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Utan det här läget visar Discord inte alternativet för att kopiera ett ID.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="På Discord Desktop/Web" default>
+
+    1. **Öppna användarinställningarna**: klicka på kugghjulet nere till vänster.
+    2. **Öppna fliken ”Avancerat”** i sidofältet.
+    3. **Aktivera alternativet ”Utvecklarläge”.** Reglaget blir blått.
+
+  </TabItem>
+  <TabItem value="mobile" label="På Discord Mobile">
+
+    1. **Öppna användarinställningarna**: tryck på din avatar nere till höger och sedan på kugghjulet uppe till höger.
+    2. **Öppna ”Avancerat”** genom att scrolla i listan.
+    3. **Aktivera alternativet ”Utvecklarläge”.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Kopiera ett ID {#copier-un-identifiant}
+
+Välj vad du vill ha ID:t för:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Användar-ID" default>
+
+    1. **Högerklicka** på avataren eller användarnamnet.
+    2. Klicka på ”**Kopiera användar-ID**”.
+
+  </TabItem>
+  <TabItem value="channel" label="Kanal-ID">
+
+    1. **Högerklicka** på kanalens namn i kanallistan.
+    2. Klicka på ”**Kopiera kanal-ID**”.
+
+  </TabItem>
+  <TabItem value="server" label="Server-ID">
+
+    1. **Högerklicka** på serverns namn uppe till vänster.
+    2. Klicka på ”**Kopiera server-ID**”.
+
+  </TabItem>
+  <TabItem value="message" label="Meddelande-ID">
+
+    1. **Högerklicka** på meddelandet.
+    2. Klicka på ”**Kopiera meddelande-ID**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Använda ett ID med RaidProtect {#utilisation-avec-raidprotect}
+
+I RaidProtects kommandon klistrar du in ID:t i stället för omnämnandet:
+
+- [`/ban user:123456789012345678 reason:Brott mot serverns regler`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Du kan banna en användare med hens ID även om användaren inte är online eller inte finns på din server.
+:::

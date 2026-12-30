@@ -1,0 +1,86 @@
+---
+title: "Discord kimliği (ID) nasıl bulunur?"
+sidebar_label: Kimliklerin kullanımı
+description: "Geliştirici moduyla bir kullanıcının, kanalın, sunucunun ya da mesajın Discord kimliğini (ID) bulun; bilgisayarda ve mobilde."
+keywords: ["ID", "ID kopyalama", "geliştirici modu", "kimlik numarası"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discord kimliği (ID), her kullanıcıya, kanala, sunucuya ve mesaja verilen benzersiz bir numaradır. Takma addan farklı olarak asla değişmez. Kopyalamak için önce Discord'un geliştirici modunu etkinleştirmeniz gerekir.
+
+Moderasyonda kimlik şunları yapmanızı sağlar:
+- **orada olmayana yaptırım uygulamak**: sunucudan zaten ayrılmış birini yasaklamak;
+- **doğru kişiyi hedeflemek**: birçok üyenin takma adı benzer ya da özel karakterlerle doluyken bile;
+- **iz bırakmak**: üye takma adını değiştirebilir, kimliğini değiştiremez.
+
+## <BotIcon name="Settings" />Geliştirici modunu etkinleştirme {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Bu mod olmadan Discord, kimliği kopyalama seçeneğini göstermez.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Discord Masaüstü/Web'de" default>
+
+    1. **Kullanıcı ayarlarını açın**: sol alttaki dişli simgesine tıklayın.
+    2. **Kenar çubuğunda “Gelişmiş” sekmesini açın.**
+    3. **“Geliştirici Modu” seçeneğini etkinleştirin.** Düğme maviye döner.
+
+  </TabItem>
+  <TabItem value="mobile" label="Discord Mobil'de">
+
+    1. **Kullanıcı ayarlarını açın**: sağ alttaki avatarınıza, ardından sağ üstteki dişli simgesine dokunun.
+    2. **Listeyi kaydırarak “Gelişmiş”i açın.**
+    3. **“Geliştirici Modu” seçeneğini etkinleştirin.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Kimlik kopyalama {#copier-un-identifiant}
+
+Kimliğini istediğiniz öğeyi seçin:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Kullanıcı kimliği" default>
+
+    1. Avatara ya da kullanıcı adına **sağ tıklayın**.
+    2. “**Kullanıcı Kimliğini Kopyala**”ya tıklayın.
+
+  </TabItem>
+  <TabItem value="channel" label="Kanal kimliği">
+
+    1. Kanal listesinde kanalın adına **sağ tıklayın**.
+    2. “**Kanal Kimliğini Kopyala**”ya tıklayın.
+
+  </TabItem>
+  <TabItem value="server" label="Sunucu kimliği">
+
+    1. Sol üstteki sunucu adına **sağ tıklayın**.
+    2. “**Sunucu Kimliğini Kopyala**”ya tıklayın.
+
+  </TabItem>
+  <TabItem value="message" label="Mesaj kimliği">
+
+    1. Mesaja **sağ tıklayın**.
+    2. “**Mesaj Kimliğini Kopyala**”ya tıklayın.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />RaidProtect ile kimlik kullanma {#utilisation-avec-raidprotect}
+
+RaidProtect komutlarında etiketin yerine kimliği yapıştırın:
+
+- [`/ban user:123456789012345678 reason:Sunucu kurallarının ihlali`](../features/moderation#ban)
+- [`/clear sayı:100 kullanıcı:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage kullanıcı:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Bir kullanıcıyı, çevrimiçi olmasa ya da sunucunuzda bulunmasa bile kimliğiyle yasaklayabilirsiniz.
+:::

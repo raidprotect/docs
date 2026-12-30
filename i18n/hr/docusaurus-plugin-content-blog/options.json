@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Blog",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Otkrijte blog Discord sigurnosnog bota RaidProtect: ažuriranja, nove značajke, vijesti zajednice i dodane prijevode.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Blog",
+    "description": "The label for the left sidebar"
+  }
+}

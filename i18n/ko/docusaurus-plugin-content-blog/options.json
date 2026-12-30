@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "블로그",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Discord 보안 봇 RaidProtect의 블로그예요. 업데이트, 새로운 기능, 커뮤니티 소식, 번역 추가 소식을 만나 보세요.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "블로그",
+    "description": "The label for the left sidebar"
+  }
+}

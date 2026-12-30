@@ -1,0 +1,128 @@
+---
+title: "Discord informaciniai skydeliai jūsų nariams"
+heading: "Informaciniai skydeliai nariams ir komandai"
+sidebar_label: Informaciniai skydeliai
+description: "Skelbkite Discord serveryje skydelius, kurie paaiškina nariams PM, sankcijas ir pranešimus, bei kitus skirtus komandai."
+keywords: ["skydelis", "informacinė žinutė", "embed", "mygtukai"]
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+Kodėl PM uždaryti? Kur pamatyti savo sankcijas? Kaip apie ką nors pranešti? **Informacinis skydelis** atsako į šiuos klausimus jūsų Discord serverio kanale, su mygtukais veiksmui iš karto. Jį sukuriate komanda `/display`, o RaidProtect jį paskelbia.
+
+<DisplayMockup />
+
+<InBrief>
+
+- <BotIcon name="DisplayWhite" />**Kam skirta:** informuoti narius kanale arba suteikti komandai mygtukus darbui.
+- <BotIcon name="Settings" />**Komandos:** `/display public` ir `/display staff`
+
+</InBrief>
+
+## <BotIcon name="DisplayWhite" />Kaip veikia skydeliai? {#working}
+
+Kiekvienas skydelis yra boto jūsų pasirinktame kanale paskelbta žinutė. Jis užima vietą ir turi savo turinį bei funkcijas. Yra dviejų rūšių skydeliai, ir kiekvienas turi savo komandą.
+
+<Command name="/display public" />
+
+Skydeliai jūsų nariams: PM užrakinimas, sankcijos, pranešimai…
+
+<Command name="/display staff" />
+
+Tik jūsų komandai skirti skydeliai: [DISCON](./discon.md), rolės gavimas, dokumentacija, budėjimo pradžia.
+
+| Vietos | Nemokama | <PremiumTag /> | Papildomai, rezervuota |
+|---|---|---|---|
+| Vieši skydeliai | 2 | 4 | 1 Kalėjimo turiniui |
+| Komandos skydeliai | 1 | 4 | 1 [DISCON](./discon.md) skydeliui |
+
+[Captcha](./captcha.md) skydelis vietos neužima.
+
+## <BotIcon name="Info" />Turinio tipai {#content}
+
+Kiekviename viešame skydelyje gali būti vienas ar keli iš šių turinio tipų:
+
+- **PM užrakinimas**: informuoja narius apie [PM užrakinimo](./dm-lock.mdx) būseną. Rodo, ar PM užrakinti, ir paaiškina, kad PM gali siųsti tik draugai, komanda, botai ir ankstesni kontaktai.
+- **Kalėjimas**: rodo žinutę jail esantiems nariams, kad jų prieiga prie serverio buvo apribota, nes jie nesilaikė taisyklių.
+- **Sankcijos**: parodo nariams, kaip peržiūrėti savo sankcijų istoriją komanda `/my-sanctions`.
+- **Pranešimas**: paaiškina nariams, kaip pranešti apie naudotoją ar žinutę komanda `/report` arba kontekstiniu meniu (dešinysis pelės mygtukas).
+
+## <BotIcon name="Custom" />Funkcijos {#features}
+
+Be turinio, kiekviename viešame skydelyje galima įjungti interaktyvias funkcijas:
+
+- **Vertimas**: prideda mygtuką, leidžiantį nariams išversti skydelį į visas Discord palaikomas kalbas.
+- **Prieiga prie sankcijų**: prideda mygtuką „**Peržiūrėti mano sankcijas**“, leidžiantį nariams tiesiogiai pamatyti savo sankcijas.
+- **Pranešimas**: prideda mygtuką „**Pranešti apie narį**“, kad būtų galima greitai pranešti apie naudotoją.
+
+### Rodyti be konteinerio {#plain}
+
+Kad skydelis įsilietų į jūsų kanalą, be rėmelio ir spalvotos juostos, jį kurdami ar redaguodami pažymėkite „**Rodyti be konteinerio**“. Pasirinkimas galioja tik šiam skydeliui, viešam arba skirtam komandai.
+
+{/* TODO: Pridėti /display public ekrano kopiją */}
+
+## <BotIcon name="Pin" />Rezervuotos vietos {#reserved-slot}
+
+Kai kuriuos skydelius valdo jų modulis, o ne `/display`:
+
+- **Kalėjimas**: paskutinė viešoji vieta rezervuota Kalėjimo turiniui. Jo kanalas keičiamas tik čia: <SettingsPath to={['Moderavimas', 'Sankcijos', 'Jail']} />, su „**Keisti kanalą**“ ([žr. kalėjimą](./sanctions.mdx#jail)). Tačiau į jį galite pridėti turinio ir funkcijų per `/display public`.
+- **Captcha**: [captcha](./captcha.md) skydelį pati captcha uždeda ir pašalina (<SettingsPath to={['Atvykimai', 'Captcha']} />). Jo negalima sukurti ar ištrinti per `/display`.
+- **DISCON**: [DISCON](./discon.md#panel) skydelis užima rezervuotą `/display staff` vietą. Jo kanalas nustatomas tik komanda `/discon`.
+
+## <BotIcon name="User" />Komandos skydeliai {#staff}
+
+Komanda `/display staff` valdo jūsų komandai skirtus skydelius, kuriuos reikia skelbti tik komandos kanaluose. Turite 1 vietą arba 4 su <PremiumTag />, plius [DISCON](./discon.md) vietą.
+
+:::warning
+Komandos skydelių mygtukai netikrina paspaudusiojo leidimų: **kontrolės vaidmenį atlieka prieiga prie kanalo**. Skelbkite juos tik jūsų komandai skirtuose kanaluose.
+:::
+
+### Tik komandai skirtas turinys {#staff-content}
+
+Kiekvienas komandos turinys automatiškai prideda savo mygtuką prie skydelio:
+
+- **DISCON**: serverio pavojaus lygis ir penki jo mygtukai. Šis turinys skirtas DISCON vietai ir valdomas per [DISCON konfigūraciją](./discon.md#config). Prie šio skydelio galite pridėti ir kitą turinį per `/display staff`.
+- **Gauti rolę**: mygtukas, atveriantis [Authentication Manager](./authentication-manager.mdx#auth) saugomų rolių pasirinkimą, kaip ir komanda `/auth`.
+- **Dokumentacija**: mygtukas į moderavimo dokumentaciją ir naudingų komandų priminimas (`/modview`, `/sanctions`, `/clear`).
+- **Budi**: mygtukas, kuris prideda arba pašalina [budėjimo rolę](./moderation.mdx#onduty), kaip ir komanda `/onduty`.
+
+Funkcija **Vertimas** taip pat prieinama komandos skydeliuose.
+
+## <BotIcon name="Refresh" />Skydelių atnaujinimas {#update}
+
+Kai pakeičiate boto kalbą arba RaidProtect atnaujina skydelių turinį, indikatorius pažymi neaktualius skydelius. Tada jų vietos meniu „...“ pasirinkite „**Atnaujinti**“.
+
+## <BotIcon name="Settings" />Kaip pakeisti ar ištrinti skydelį {#edit}
+
+Meniu `/display public` arba `/display staff` kiekviena užimta vieta turi meniu „...“, skirtą:
+
+- **Keisti**: pakeisti skydelio kanalą, turinį, funkcijas ar [rodymą be konteinerio](#plain).
+- **Ištrinti**: pašalinti skydelį iš kanalo ir atlaisvinti vietą.
+
+Rezervuotų vietų (Kalėjimas, DISCON) kanalas keičiamas per jų modulį.
+
+## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip sukurti informacinį skydelį Discord?
+
+Įveskite `/display public`, tada pasirinkite skydelio kanalą, turinį ir funkcijas. RaidProtect jį paskelbs tame kanale. Reikia leidimo **Tvarkyti serverį**.
+
+### Kaip pašalinti skydelio rėmelį ir spalvotą juostą?
+
+Pažymėkite „**Rodyti be konteinerio**“, kurdami ar redaguodami skydelį. Nustatymas keičia tik tą skydelį.
+
+### Ar nariai gali skaityti skydelį savo kalba?
+
+Taip, jei įjungsite funkciją **Vertimas**. Tada mygtukas leidžia išversti skydelį į visas Discord palaikomas kalbas.
+
+### Kuo skiriasi `/display public` ir `/display staff`?
+
+`/display public` skelbia skydelius jūsų nariams (PM, sankcijos, pranešimai). `/display staff` skelbia skydelius jūsų komandai: DISCON lygis, saugomos rolės gavimas, dokumentacija ir budėjimo pradžia.
+
+### Kiek skydelių galiu sukurti?
+
+Viešų: 2 skydeliai nemokamoje versijoje, 4 su [Premium](/premium), plius Kalėjimo vieta. Komandos: 1 skydelis nemokamoje versijoje, 4 su Premium, plius DISCON vieta.
+
+### Kodėl negaliu ištrinti captcha ar DISCON skydelio?
+
+Šie skydeliai priklauso savo moduliui: captcha valdoma per `/settings`, o DISCON komanda `/discon`. Ištrynus juos per `/display`, funkcija sugestų be įspėjimo.

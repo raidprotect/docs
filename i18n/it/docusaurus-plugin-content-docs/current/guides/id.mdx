@@ -1,0 +1,86 @@
+---
+title: "Trovare un ID Discord (identificativo)"
+sidebar_label: Uso degli ID
+description: "Trova l'ID di un utente, di un canale, di un server o di un messaggio Discord con la modalità sviluppatore, su computer e su mobile."
+keywords: ["ID utente", "copiare l'ID", "modalità sviluppatore", "identificativo", "ID del server"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Un ID Discord (o identificativo) è un numero unico assegnato a ogni utente, canale, server e messaggio. Non cambia mai, a differenza di un nickname. Per copiarlo, devi prima attivare la modalità sviluppatore di Discord.
+
+In moderazione, l'ID ti permette di:
+- **sanzionare un assente**: bandire qualcuno che ha già lasciato il server;
+- **colpire la persona giusta**, anche quando più membri hanno un nickname simile o pieno di caratteri speciali;
+- **tenere traccia**: il membro può cambiare nickname, non ID.
+
+## <BotIcon name="Settings" />Attivare la modalità sviluppatore {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Senza questa modalità, Discord non mostra l'opzione per copiare un ID.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Su Discord Desktop/Web" default>
+
+    1. **Apri le impostazioni utente**: clicca sull'icona dell'ingranaggio in basso a sinistra.
+    2. **Apri la scheda “Avanzate”** nella barra laterale.
+    3. **Attiva l'opzione “Modalità sviluppatore”.** Il pulsante diventa blu.
+
+  </TabItem>
+  <TabItem value="mobile" label="Su Discord Mobile">
+
+    1. **Apri le impostazioni utente**: tocca il tuo avatar in basso a destra, poi l'icona dell'ingranaggio in alto a destra.
+    2. **Apri “Avanzate”**, scorrendo l'elenco.
+    3. **Attiva l'opzione “Modalità sviluppatore”.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Copiare un ID {#copier-un-identifiant}
+
+Scegli di cosa vuoi l'ID:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID utente" default>
+
+    1. Fai **clic destro** sull'avatar o sul nome utente.
+    2. Clicca su “**Copia ID utente**”.
+
+  </TabItem>
+  <TabItem value="channel" label="ID canale">
+
+    1. Fai **clic destro** sul nome del canale, nell'elenco dei canali.
+    2. Clicca su “**Copia ID canale**”.
+
+  </TabItem>
+  <TabItem value="server" label="ID server">
+
+    1. Fai **clic destro** sul nome del server, in alto a sinistra.
+    2. Clicca su “**Copia ID server**”.
+
+  </TabItem>
+  <TabItem value="message" label="ID messaggio">
+
+    1. Fai **clic destro** sul messaggio.
+    2. Clicca su “**Copia ID messaggio**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Usare un ID con RaidProtect {#utilisation-avec-raidprotect}
+
+Nei comandi di RaidProtect, incolla l'ID al posto della menzione:
+
+- [`/ban user:123456789012345678 reason:Violazione delle regole del server`](../features/moderation#ban)
+- [`/clear numero:100 utente:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage utente:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Puoi bandire un utente con il suo ID anche se non è connesso, o non è presente sul tuo server.
+:::

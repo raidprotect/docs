@@ -1,0 +1,338 @@
+---
+title: "Discord naredbe za moderaciju: ban, kick, mute"
+heading: "Moderacija: ban, kick, mute i ostale naredbe"
+sidebar_label: Moderacija
+description: "Sve RaidProtectove Discord naredbe za moderaciju: ban, kick, mute, jail, warn, brisanje poruka, bilješke i potpuna kartica člana."
+keywords: ["banati", "izbaciti", "utišati", "mute", "brisanje poruka", "purge", "tempban", "unban", "profil člana"]
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+import Icon from "@site/src/components/Icon";
+
+Član vrijeđa, spamira ili zaobilazi vaša pravila: moderatori moraju brzo reagirati, a cijeli tim treba znati što je učinjeno. RaidProtectove **naredbe za moderaciju** omogućuju upozoravanje, utišavanje, izbacivanje i [banovanje](/learn/discord-sanctions) članova vašeg Discord poslužitelja. Član razlog dobiva u privatnoj poruci, a sankcija se bilježi u [povijest sankcija](./sanctions.mdx) i u zapisnike.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Čemu služi:** sankcioniranju člana, pregledu njegove kartice i čišćenju kanala.
+- <BotIcon name="Support" />**Zadano:** sankcionirana osoba dobiva obavijest u privatnoj poruci, osim s opcijom `--silent`.
+- <BotIcon name="ModView" />**Odakle krenuti:** `/modview` otvara karticu člana, s izbornikom za sankcioniranje.
+
+</InBrief>
+
+| Želite li… | Naredba |
+|---|---|
+| Vidjeti sve što tim zna o članu | `/modview` |
+| Banovati, zauvijek ili na neko vrijeme | `/ban` |
+| Izbrisati poruke s hakiranog računa bez isključivanja | `/softban` |
+| Izbaciti člana koji se može vratiti | `/kick` |
+| Spriječiti člana da piše | `/mute` |
+| Izolirati člana u jednom kanalu | `/jail` |
+| Upozoriti člana | `/warn` |
+| Ostaviti bilješku timu | `/note` |
+| Promijeniti nadimak | `/nick` |
+| Izbrisati više poruka | `/clear` |
+| Usporiti kanal | `/slowmode` |
+| Pronaći izbrisanu poruku | `/snipe` |
+| Javiti da ste dostupni | `/onduty` |
+
+## <BotIcon name="SupportsCommand" />Opcije zajedničke naredbama {#options}
+
+U naredbama na ovoj stranici ono što je u zagradama `( )` obavezno je, a ono što je u uglatim zagradama `[ ]` nije.
+
+| Opcija | Što radi | Naredbe |
+|---|---|---|
+| `(user)` ili `(member)` | Ciljana osoba: njezin spomen ili [ID](../guides/id). | Sve koje nekoga ciljaju |
+| `[reason]` | Razlog sankcije. | Sve sankcije |
+| `[--silent]` | Ne šalje privatnu poruku ciljanoj osobi. | Sve sankcije |
+| `[--delete-invites]` | [Briše pozivnice koje je član stvorio](./sanctions.mdx#delete-invites) nakon primjene sankcije. Bez opcije odlučuje postavka poslužitelja. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` i `/tempjail` |
+
+Nakon izbacivanja, softbana ili privremenog bana privatna poruka sadrži gumb s pozivnicom za povratak na poslužitelj.
+
+Naredbe za sankcije (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), kao i `/nick`, `/clear` i `/slowmode`, mogu se koristiti i [putem prefiksa](../guides/prefix). `/modview`, `/note`, `/snipe` i `/onduty` ne mogu.
+
+## <BotIcon name="ModView" />Pregled kartice člana pomoću ModViewa {#modview}
+
+Prije sankcioniranja pogledajte što tim već zna o članu. `/modview` sve skuplja u jedan odgovor.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Na njoj ćete naći:
+
+- njegove **posljednje sankcije**, s gumbom „**Prikaži sve sankcije**“;
+- njegovu internu **bilješku moderacije**, koju možete urediti gumbom „**Izmijeni**“ (vidi [`/note`](#note));
+- njegovu **posljednju izbrisanu poruku**, s vezom „**Prikaži sve izbrisane poruke (1 h)**“ (vidi [`/snipe`](#snipe));
+- njegove **povezane račune**, ako vaš poslužitelj ima pristup [dvostrukim računima](./alt-accounts.md), s gumbom „**Upravljaj**“ za moderatore koji mogu banovati;
+- izbornik „**Sankcioniraj korisnika**“ za trenutačno djelovanje.
+
+Kartica se otvara i desnim klikom na profil: **Aplikacije** → **Open Modview**.
+
+### Objava kartice za tim {#modview-public}
+
+S opcijom `[public]` ili gumbom „**Objavi javno**“ ispod kartice [objavljujete karticu u kanalu](./sanctions.mdx#public) da je pregleda cijeli tim. Gumb najprije otvara prozor za potvrdu, a zatim briše vašu privatnu kopiju.
+
+Kartica se objavljuje cijela: s internom bilješkom, povezanim računima i posljednjom izbrisanom porukom. Njezini gumbi „**Prikaži sve sankcije**“ i „**Bilješka**“ otvaraju se i članovima koji mogu pokrenuti `/sanctions` ili `/note`.
+
+## <BotIcon name="Sanctions" />Sankcioniranje desnim klikom {#context-menu}
+
+Člana možete sankcionirati bez upisivanja naredbe: desni klik na njegov profil, zatim **Aplikacije** → **Sankcioniraj korisnika**. Otvara se prozor:
+
+- **Vrsta sankcije**: sankcija koju treba primijeniti (obavezno).
+- **Trajanje**: za ban, timeout ili jail (nije obavezno, npr. `1d 2h 30m`).
+- **Razlog**: razlog sankcije.
+- **Opcije**:
+  - „**Neka sankcija bude tiha**“ ne šalje privatnu poruku sankcioniranoj osobi.
+  - „**Izbriši njegove pozivnice**“ briše pozivnice koje je član stvorio, za ban, softban, izbacivanje ili jail. Ako je okvir prazan, odlučuje [postavka poslužitelja](./sanctions.mdx#delete-invites).
+
+Ponuđene vrste ovise o vašim dopuštenjima za svaku naredbu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), uključujući postavke Discordovih Integracija. Jail se pojavljuje samo ako je podešena [uloga Jail](./sanctions.mdx#jail). Za bota se nude samo ban, softban, izbacivanje i privremeno isključivanje.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Banovanje korisnika {#ban}
+
+`/ban` zabranjuje korisniku pristup vašem poslužitelju, zauvijek ili na zadano vrijeme.
+
+<Command name="/ban (user) [duration] [--delete-messages=trajanje] [--delete-invites] [--silent] [reason]" />
+
+- `[duration]`: ako ga navedete, ban postaje privremen, kao s [`/tempban`](#tempban).
+- `[--delete-messages]`: briše njegove nedavne poruke u odabranom razdoblju (npr. `1h`, `1d`, `7d`). Discord ograničava brisanje na 7 dana. Bez te opcije primjenjuje se postavka [Poruke izbrisane pri banu](./sanctions.mdx#ban-delete).
+
+:::tip
+Korisnika možete banovati pomoću njegova [Discord ID-a](../guides/id), čak i ako nije povezan ili nije na vašem poslužitelju.
+:::
+
+### Privremeno banovanje korisnika {#tempban}
+
+`/tempban` zabranjuje korisniku pristup vašem poslužitelju na navedeno `(duration)`.
+
+<Command name="/tempban (user) (duration) [--delete-messages=trajanje] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` briše i njegove nedavne poruke, do 7 dana.
+
+### Softban korisnika {#softban}
+
+`/softban` banuje pa odmah odbanuje člana. Time se **briše povijest njegovih poruka**, a da ga se ne isključi zauvijek: može se vratiti novom pozivnicom.
+
+<Command name="/softban (member) [--delete-messages=trajanje] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` bira razdoblje poruka koje će se izbrisati.
+
+:::tip
+Softban je prikladan za **[hakirane račune](/learn/hacked-account)**: briše spam koji je račun poslao, a član se može vratiti kad osigura račun.
+:::
+
+### Odbanjivanje korisnika {#unban}
+
+`/unban` uklanja ban korisniku, koji se zatim može ponovno pridružiti vašem poslužitelju.
+
+<Command name="/unban (user) [--silent] [reason]" />
+
+Zamijenite `(user)` njegovim [ID-em](../guides/id).
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Izbacivanje korisnika {#kick}
+
+`/kick` izbacuje člana s vašeg poslužitelja bez bana. Može se vratiti ako ima valjanu pozivnicu.
+
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Privremeno isključivanje (ili mute) korisnika {#timeout}
+
+`/mute` na neko vrijeme sprječava člana u interakciji na poslužitelju. Ne može slati poruke, reagirati, ući u glasovni kanal ni slati privatne poruke drugim članovima.
+
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
+
+Zamijenite `(duration)` trajanjem mutea, npr. `10m`, `1h` ili `1d`.
+
+### Discordov timeout ili uloga Mute? {#mute-type}
+
+Discordov timeout ne može trajati dulje od 28 dana. Za dulje razdoblje podesite [ulogu Mute](./sanctions.mdx#mute) i [prag mutea](./sanctions.mdx#mute-threshold):
+
+<SettingsPath to={['Moderacija', 'Sankcije', 'Mute']} />
+
+Iznad praga bot automatski primjenjuje ulogu Mute umjesto Discordova timeouta.
+
+Opcija `[--force-timeout]` (alias `ft` u prefiksu) zanemaruje taj prag i forsira Discordov timeout, čak i ako je uloga Mute podešena. Trajanje tada ne smije biti dulje od 28 dana.
+
+### Prekid isključenja korisnika {#untimeout}
+
+`/unmute` odmah uklanja ograničenja članu u timeoutu ili muteu. Ponovno dobiva sve mogućnosti interakcije na poslužitelju.
+
+<Command name="/unmute (member) [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Stavljanje korisnika u jail {#jail}
+
+`/jail` izolira člana dodjeljivanjem restriktivne uloge. To je alternativa banu: član zadržava vrlo ograničen pristup poslužitelju umjesto da bude potpuno isključen. Također ga se odspaja iz glasovnog kanala.
+
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
+
+:::warning
+Prije korištenja ove naredbe podesite [ulogu Jail](./sanctions.mdx#jail) u `/settings`. Automatski moduli primjenjuju timeout kad uloga Jail nije podešena.
+:::
+
+### Privremeno stavljanje korisnika u jail {#tempjail}
+
+`/tempjail` stavlja člana u jail na navedeno `(duration)`.
+
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
+
+### Puštanje korisnika iz jaila {#unjail}
+
+`/unjail` uklanja ulogu Jail članu, koji ponovno dobiva uobičajen pristup poslužitelju.
+
+<Command name="/unjail (member) [--silent] [reason]" />
+
+Član u karanteni (minimalna starost računa, Discordova karantena) nije u jailu: `/unjail` ga odbija i navodi kako ukinuti karantenu.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Upozoravanje korisnika {#warn}
+
+`/warn` službeno upozorava člana privatnom porukom koju šalje bot.
+
+<Command name="/warn (member) [--silent] [reason]" />
+
+Da bi se nakon više upozorenja automatski primijenila teža sankcija, uključite [eskalaciju sankcija](./sanctions.mdx#escalation).
+
+## <BotIcon name="Custom" />Bilješka moderacije {#note}
+
+`/note` dodaje ili mijenja **internu bilješku moderacije** o članu, bez prolaska kroz [`/modview`](#modview). Vide je samo moderatori.
+
+<Command name="/note (user)" />
+
+Otvara se prozor za pisanje bilješke, do 300 znakova. Dodavanje, izmjena i brisanje bilješke bilježe se u [zapisnike moderacije](#logs).
+
+## <BotIcon name="ID" />Promjena nadimka člana {#nick}
+
+`/nick` mijenja nadimak člana na poslužitelju ili ga resetira.
+
+<Command name="/nick (user) [pseudo]" />
+
+`[pseudo]` je novi nadimak, najviše 32 znaka. Bez njega se nadimak člana resetira.
+
+Promjene se bilježe u zapisnike poslužitelja. U [naredbi s prefiksom](../guides/prefix) rade i aliasi `nickname`, `rename` i `setnick`.
+
+## <BotIcon name="Trash" />Brisanje skupine poruka {#clear}
+
+`/clear` odjednom briše više poruka u tekstualnom kanalu.
+
+<Command name="/clear (amount) [user]" />
+
+- `(amount)`: broj poruka za brisanje, od 2 do 100.
+- `[user]`: za brisanje samo poruka te osobe u kanalu.
+
+S prefiksom naredba reagira i na alias `clean`.
+
+## <BotIcon name="Time" />Uključivanje slowmodea u kanalu {#slowmode}
+
+`/slowmode` uključuje ili mijenja spori način rada kanala: svaki član mora pričekati između dvije poruke.
+
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
+
+- `(delay)`: vrijeme čekanja između dvije poruke, npr. `5s`, `1m`, `10m` ili `1h`, do 6 sati. `0` isključuje slowmode.
+- `[duration]`: automatski isključuje slowmode nakon tog vremena, npr. `30m` ili `2h`.
+- `[channel]`: primjenjuje slowmode na drugi kanal, a ne na onaj u kojem upisujete naredbu.
+- `[reason]`: razlog, zabilježen u zapisnicima poslužitelja.
+- `[--silent]`: ništa ne objavljuje u kanalu.
+
+## <BotIcon name="Search" />Dohvaćanje izbrisane poruke {#snipe}
+
+`/snipe` prikazuje **izbrisane poruke** kanala, stranicu po stranicu, od najnovije do najstarije.
+
+<Command name="/snipe [user] [--channel=#kanal]" />
+
+- **Bez opcije**: izbrisane poruke kanala u kojem se nalazite.
+- **`[user]`**: samo izbrisane poruke te osobe.
+- **`[--channel]`**: traži u drugom kanalu, a ne u onom u kojem upisujete naredbu.
+
+Iz odgovora, koji vidite samo vi, možete **sankcionirati autora** poruke.
+
+### Uključivanje predmemorije poruka {#snipe-cache}
+
+`/snipe` vidi samo [poruke koje RaidProtect drži u memoriji](./logs.md#cache): **30 minuta** ili **24 sata** <PremiumTag />. Dio snipea u `/modview` prati isto trajanje. Te se poruke nikad ne zapisuju u bazu, a naredba `/privacy` prikazuje što RaidProtect čuva o vašem poslužitelju.
+
+Da biste ih zadržali, uključite predmemoriju, koja je zadano isključena:
+
+<SettingsPath to={['Alati', 'Predmemorija poruka']} />
+
+Kliknite „**Uključi**“ pokraj postavke. Ako su [anti-spam](./anti-spam.mdx) ili [prijave](./reports.md) aktivni, već radi sama od sebe: korištenje `/snipe` u tom trenutku sprema postavku, koja ostaje aktivna i ako se anti-spam i prijave kasnije isključe.
+
+Kad je predmemorija isključena, `/snipe` to javlja i predlaže da je uključi administrator ili član ovlašten za `/settings` kad se primjenjuju dopuštenja Integracija.
+
+## <BotIcon name="Success" />Uloga dežurstva {#onduty}
+
+**Uloga dežurstva** omogućuje vašim moderatorima da jave da su dostupni. Naredbom `/onduty` svatko se stavlja na dužnost ili skida s dužnosti, a mi dodajemo ili uklanjamo podešenu ulogu.
+
+<Command name="/onduty" />
+
+Odgovor vidite samo vi. Gumb „**Dežuran**“ na [staff panelu (`/display staff`)](./display.mdx#staff) radi isto.
+
+### Podešavanje uloge dežurstva {#onduty-config}
+
+1. Izvršite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Alati**“.
+3. Kliknite „**Podesi**“ pokraj „**Uloga dežurstva**“.
+4. Odaberite postojeću ulogu u izborniku ili kliknite „**Stvori jedan za mene**“ (izrađujemo ulogu `Na dužnosti` bez ikakvih dopuštenja).
+
+<Settings start="onduty" />
+
+RaidProtect mora imati dopuštenje **Upravljanje ulogama**, s ulogom iznad uloge dežurstva, i mora moći mijenjati tu ulogu.
+
+:::warning
+Vaši moderatori preuzimaju tu ulogu sami: ne smije imati nijedno osjetljivo dopuštenje. Odbijamo ulogu koja ima Administrator, Upravljanje poslužiteljem, Upravljanje ulogama, Upravljanje kanalima, Upravljanje webhookovima, Upravljanje porukama, Upravljanje nitima, Upravljanje izrazima, Upravljanje događajima, Izbacivanje članova ili Zabranu članova.
+
+Ispod pogreške gumb „**Ukloni ova dopuštenja**“ uklanja ih s uloge umjesto vas. Potrebno je dopuštenje **Upravljanje ulogama** i uloga viša od ove, a ne možete ukloniti dopuštenje koje ni sami nemate.
+:::
+
+## <BotIcon name="Logs" />Zapisnici moderacije {#logs}
+
+Zapisnici moderacije zadano idu u opći RaidProtectov kanal zapisnika. Možete im dati vlastiti kanal da ih odvojite od ostalih zapisnika.
+
+<SettingsPath to={['Alati', 'Zapisnici RaidProtecta', 'Moderacija']} />
+
+Odaberite kanal u odabiru „**Moderacija**“ ili upotrijebite gumb „**Stvori jedan za mene**“.
+
+<Settings start="logs" />
+
+Zaslon „**Zapisnici RaidProtecta**“ okuplja tri kanala: „**Općenito**“, „**Moderacija**“ i „**Captcha**“. Ako je kanal „**Moderacija**“ ili „**Captcha**“ prazan, njegovi zapisnici idu u opći kanal. Prekidač „**Pasivni zapisnici moderacije**“ bira bilježi li RaidProtect i radnje izvršene mimo bota.
+
+Kanali, uloge, članovi, poruke i glasovni kanali imaju vlastite [zapisnike poslužitelja](./logs.md), podešene na kartici „**Moderacija**“.
+
+### Praćenje promjena postavki {#settings-logs}
+
+Svaka postavka promijenjena iz `/settings` ostavlja trag i u kanalu zapisnika „**Općenito**“: „@modo je izmijenio **Modul › Opcija**: prije → poslije.“ Postavka koju RaidProtect sam isključi bilježi se kao „automatski“. Ništa se ne piše ako se vrijednost ne mijenja.
+
+Među ostalim obuhvaćeni su captcha, anti-spam, anti-raid, ScamLens i popisi slika, Ostali poslužitelji, HoneyPot, preventivni slowmode, minimalna starost, sankcije, dvostruki računi, sažeci transparentnosti, vremenska zona i predmemorija poruka.
+
+## Često postavljana pitanja {#faq}
+
+### Koja je razlika između bana, kicka i mutea na Discordu?
+
+**Ban** zabranjuje pristup poslužitelju, zauvijek ili na zadano vrijeme. **Kick** izbacuje člana, koji se može vratiti s valjanom pozivnicom. **Mute** ga ostavlja na poslužitelju, ali ga na neko vrijeme sprječava da piše, reagira i ulazi u glasovne kanale.
+
+### Kako nekoga privremeno banovati na Discordu?
+
+Upotrijebite `/tempban` s osobom i trajanjem, npr. `1d` za jedan dan, ili dodajte trajanje naredbi `/ban`. Privatna poruka koju član dobije sadrži gumb s pozivnicom za povratak.
+
+### Kako odjednom izbrisati više poruka na Discordu?
+
+Naredbom `/clear`, nakon koje slijedi broj poruka za brisanje, od 2 do 100. Dodajte korisnika da izbrišete samo njegove poruke u kanalu.
+
+### Kako vidjeti izbrisanu poruku na Discordu?
+
+Pokrenite [`/snipe`](#snipe) u dotičnom kanalu. RaidProtect je poruku morao zadržati u memoriji prije brisanja: zato uključite [predmemoriju poruka](#snipe-cache).
+
+### Jesu li RaidProtectove naredbe za moderaciju besplatne?
+
+Da. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` i ostale naredbe s ove stranice besplatne su. S [Premiumom](/premium) `/snipe` seže do 24 sata umjesto 30 minuta, a pozivnice sankcioniranog člana mogu se automatski brisati.
+
+### Zašto /snipe ne pronalazi nijednu poruku?
+
+RaidProtect čuva poruke u memoriji samo ako je predmemoriranje poruka uključeno na kartici „**Alati**“ u `/settings` ili ako su aktivni anti-spam ili prijave. Dostupne su samo poruke iz posljednjih 30 minuta, a uz [Premium](/premium) iz posljednja 24 sata.
+
+### Koje je dopuštenje potrebno za korištenje /onduty?
+
+Zadano dopuštenje **Upravljanje porukama**. Možete ga prilagoditi u Discordovim Integracijama. Administrator najprije mora podesiti ulogu dežurstva na kartici „**Alati**“ u `/settings`.
+
+### Mogu li banovati korisnika koji nije na mojem poslužitelju?
+
+Da, pomoću `/ban` i njegova [Discord ID-a](../guides/id).

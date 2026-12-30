@@ -1,0 +1,61 @@
+---
+title: 文件
+sidebar_label: 說明
+description: "RaidProtect 說明文件：Discord 防護機器人的安裝、驗證碼、防突襲與防垃圾訊息設定，以及常見問題解答。"
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['驗證碼', '突襲模式', 'Antispam', '處罰']} />
+</div>
+
+RaidProtect 是 Discord 的防護機器人：它能保護您的伺服器免受[突襲](/learn/discord-raid)、[垃圾訊息](/learn/spam-discord)與[詐騙](/learn/discord-scams)，並協助管理團隊進行管理。本文件會說明每項功能的用途、運作方式與設定方法。
+
+對文件有疑問或建議嗎？歡迎[加入我們的 Discord 伺服器](https://raidprotect.bot/discord)：支援團隊會為您解答，您也能在那裡掌握機器人的最新消息。
+
+## <BotIcon name="Invite" />開始使用 RaidProtect {#start}
+
+要開始使用，請把 RaidProtect 邀請到您的伺服器。
+
+<InviteCard title="把 RaidProtect 加入您的伺服器" />
+
+:::danger
+請注意，市面上流傳著**盜用 RaidProtect 名稱**的**機器人仿冒品**，請務必只從我們的官方網站邀請它。
+:::
+
+### 先決條件 {#requirement}
+
+為確保 RaidProtect 正常運作：
+1. **授予 RaidProtect 管理員權限**。這能讓它自動管理您所有的頻道。
+2. **將它的角色放在與伺服器管理員相同的層級**。權限系統不允許 RaidProtect 處罰角色位階高於它的使用者。
+
+### 安裝 {#install}
+
+將 RaidProtect 加入伺服器後，請執行 [`/setup`](./setup.md#install) 指令。
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: '引導式安裝' }} />
+<br />
+
+:::note
+想輕鬆一點（或趕時間）的話，也可以直接閱讀 [`/setup` 指令](./setup.md#recommended)的提示，它整理了每項功能的重點資訊。
+:::
+
+### 使用方式 {#use}
+
+請參閱本文件的各個章節，了解 RaidProtect 提供的所有功能。
+
+:::info
+在本文件中，指令參數為 `(必填)` 時與為 `[選填]` 時，會以這種方式顯示。
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: '可用語言' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: '功能', description: '我們各項功能的說明文件。' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: '我們的指南', description: '盡可能幫助您的各種指南。' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: '實用連結', description: 'RaidProtect 的各種實用連結。' }} />
+<br />

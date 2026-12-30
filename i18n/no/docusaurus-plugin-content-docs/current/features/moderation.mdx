@@ -1,0 +1,338 @@
+---
+title: "Moderasjonskommandoer for Discord: ban, kick, mute"
+heading: "Moderasjon: ban, kick, mute og andre kommandoer"
+sidebar_label: Moderasjon
+description: "Alle moderasjonskommandoene for Discord i RaidProtect: ban, kick, mute, jail, warn, sletting av meldinger, notater og fullstendig medlemsvisning."
+keywords: ["banne", "kicke", "timeout", "mute", "slette meldinger", "clear", "purge", "tempban", "unban"]
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+import Icon from "@site/src/components/Icon";
+
+Et medlem fornærmer, spammer eller omgår reglene deres: moderatorene må handle raskt, og hele teamet må vite hva som er gjort. **Moderasjonskommandoene** i RaidProtect lar deg advare, gi mute, kaste ut eller [utestenge](/learn/discord-sanctions) et medlem fra Discord-serveren din. Medlemmet får begrunnelsen i en privat melding, og sanksjonen lagres i [sanksjonshistorikken](./sanctions.mdx) og i loggene.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Hva den brukes til:** sanksjonere et medlem, se medlemsvisningen og rydde en kanal.
+- <BotIcon name="Support" />**Som standard:** den sanksjonerte får beskjed i en privat melding, bortsett fra med alternativet `--silent`.
+- <BotIcon name="ModView" />**Hvor du bør starte:** `/modview` åpner et medlems visning, med en meny for å sanksjonere medlemmet.
+
+</InBrief>
+
+| Du vil … | Kommando |
+|---|---|
+| Se alt teamet vet om et medlem | `/modview` |
+| Utestenge, for alltid eller en bestemt tid | `/ban` |
+| Slette meldingene fra en kapret konto uten å utestenge | `/softban` |
+| Kaste ut et medlem som kan komme tilbake | `/kick` |
+| Hindre et medlem i å skrive | `/mute` |
+| Isolere et medlem i en kanal | `/jail` |
+| Advare et medlem | `/warn` |
+| Legge igjen et notat til teamet | `/note` |
+| Endre et kallenavn | `/nick` |
+| Slette flere meldinger | `/clear` |
+| Senke tempoet i en kanal | `/slowmode` |
+| Finne en slettet melding igjen | `/snipe` |
+| Melde seg tilgjengelig | `/onduty` |
+
+## <BotIcon name="SupportsCommand" />Felles alternativer for kommandoene {#options}
+
+I kommandoene på denne siden er det som står i parentes `( )` obligatorisk, og det som står i hakeparentes `[ ]` er valgfritt.
+
+| Alternativ | Hva det gjør | Kommandoer |
+|---|---|---|
+| `(user)` eller `(user)` | Personen kommandoen gjelder: omtalen eller [ID-en](../guides/id). | Alle som gjelder en person |
+| `[reason]` | Begrunnelsen for sanksjonen. | Alle sanksjoner |
+| `[--silent]` | Sender ingen privat melding til personen. | Alle sanksjoner |
+| `[--delete-invites]` | [Sletter invitasjonene medlemmet har laget](./sanctions.mdx#delete-invites), etter at sanksjonen er gitt. Uten alternativet avgjør serverinnstillingen. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` og `/tempjail` |
+
+Etter en utkastelse, en softban eller en midlertidig utestengelse inneholder den private meldingen en knapp med en invitasjon til å komme tilbake til serveren.
+
+Sanksjonskommandoene (`/ban`, `/kick`, `/mute`, `/jail`, `/warn` …), samt `/nick`, `/clear` og `/slowmode`, kan også [brukes med prefiks](../guides/prefix). `/modview`, `/note`, `/snipe` og `/onduty` kan ikke det.
+
+## <BotIcon name="ModView" />Se et medlems visning med ModView {#modview}
+
+Før du sanksjonerer, bør du se hva teamet allerede vet om medlemmet. `/modview` samler alt i ett enkelt svar.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Du finner der:
+
+- de **siste sanksjonene**, med knappen «**Se alle sanksjoner**»;
+- den interne **modereringsnotaten**, som kan endres med «**Endre**» (se [`/note`](#note));
+- den **siste slettede meldingen**, med lenken «**Se alle slettede meldinger (1 t)**» (se [`/snipe`](#snipe));
+- de **koblede kontoene**, hvis serveren din har tilgang til [doble kontoer](./alt-accounts.md), med knappen «**Administrer**» for moderatorer som kan utestenge;
+- valgmenyen «**Sanksjoner brukeren**» for å handle med en gang.
+
+Visningen åpnes også med et høyreklikk på en profil: **Apper** → **Åpne Modview**.
+
+### Publiser visningen for teamet {#modview-public}
+
+Med alternativet `[public]`, eller knappen «**Gjør offentlig**» under visningen, [publiserer du visningen i kanalen](./sanctions.mdx#public) slik at hele teamet kan se den. Knappen åpner først et bekreftelsesvindu, og sletter deretter din private kopi.
+
+Visningen publiseres komplett: intern notat, koblede kontoer og siste slettede melding er med. Knappene «**Se alle sanksjoner**» og «**Notat**» åpnes også for medlemmer som kan bruke `/sanctions` eller `/note`.
+
+## <BotIcon name="Sanctions" />Sanksjoner med et høyreklikk {#context-menu}
+
+Du kan sanksjonere et medlem uten å skrive en kommando: høyreklikk på profilen, og velg **Apper** → **Sanksjoner**. Et vindu åpnes:
+
+- **Sanksjonstype**: sanksjonen som skal gis (obligatorisk).
+- **Varighet**: for en utestengelse, en timeout eller et jail (valgfritt, for eksempel `1d 2h 30m`).
+- **Årsak**: begrunnelsen for sanksjonen.
+- **Alternativer**:
+  - «**Gjør sanksjonen stille**» sender ingen privat melding til den sanksjonerte.
+  - «**Slett invitasjonene deres**» sletter invitasjonene medlemmet har laget, for en utestengelse, en softban, en utkastelse eller et jail. Hvis boksen er tom, avgjør [serverinnstillingen](./sanctions.mdx#delete-invites).
+
+Typene som tilbys, avhenger av tillatelsene dine for hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inkludert innstillingene for Discord-integrasjoner. Jail vises bare hvis en [jail-rolle](./sanctions.mdx#jail) er konfigurert. For en bot tilbys bare utestengelse, softban, utkastelse og timeout.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Utesteng en bruker {#ban}
+
+`/ban` nekter en bruker tilgang til serveren din, for alltid eller en bestemt tid.
+
+<Command name="/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+- `[duration]`: hvis du oppgir den, blir utestengelsen midlertidig, som med [`/tempban`](#tempban).
+- `[--delete-messages]`: sletter de siste meldingene hans eller hennes, over den valgte varigheten (for eksempel `1h`, `1d`, `7d`). Discord begrenser slettingen til 7 dager. Uten dette alternativet gjelder innstillingen [Meldinger slettet ved utestengelse](./sanctions.mdx#ban-delete).
+
+:::tip
+Du kan utestenge en bruker med [Discord-ID-en](../guides/id), selv om brukeren ikke er pålogget eller til stede på serveren din.
+:::
+
+### Utesteng en bruker midlertidig {#tempban}
+
+`/tempban` nekter en bruker tilgang til serveren din i den oppgitte `(duration)`.
+
+<Command name="/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` sletter også de siste meldingene, opptil 7 dager.
+
+### Gi en bruker softban {#softban}
+
+`/softban` utestenger og opphever utestengelsen av et medlem med en gang. Det **sletter meldingshistorikken** uten å utestenge medlemmet for godt: medlemmet kan komme tilbake med en ny invitasjon.
+
+<Command name="/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` velger hvor langt tilbake meldingene skal slettes.
+
+:::tip
+Softban passer godt for **[kaprede kontoer](/learn/hacked-account)**: den sletter spammen kontoen har sendt, og medlemmet kan komme tilbake når kontoen er sikret.
+:::
+
+### Opphev utestengelsen av en bruker {#unban}
+
+`/unban` fjerner utestengelsen av en bruker, som da kan bli med på serveren din igjen.
+
+<Command name="/unban (user) [--silent] [reason]" />
+
+Erstatt `(user)` med brukerens [ID](../guides/id).
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Kast ut en bruker {#kick}
+
+`/kick` kaster et medlem ut av serveren din uten å utestenge. Medlemmet kan komme tilbake hvis det har en gyldig invitasjon.
+
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Gi en bruker timeout (eller mute) {#timeout}
+
+`/mute` hindrer et medlem i å samhandle på serveren en stund. Medlemmet kan ikke lenger sende meldinger, reagere, bli med i en talekanal eller sende private meldinger til andre medlemmer.
+
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
+
+Erstatt `(duration)` med varigheten av mute, for eksempel `10m`, `1h` eller `1d`.
+
+### Discord-timeout eller Mute-rolle? {#mute-type}
+
+Discords timeout kan ikke vare lenger enn 28 dager. For å gå utover det må du sette opp en [Mute-rolle](./sanctions.mdx#mute) og en [mute-terskel](./sanctions.mdx#mute-threshold):
+
+<SettingsPath to={['Moderasjon', 'Sanksjoner', 'Mute']} />
+
+Over terskelen gir boten automatisk Mute-rollen i stedet for Discord-timeout.
+
+Alternativet `[--force-timeout]` (alias `ft` med prefiks) ignorerer denne terskelen og tvinger Discord-timeout, selv om en Mute-rolle er satt opp. Varigheten kan da ikke overstige 28 dager.
+
+### Opphev timeout for en bruker {#untimeout}
+
+`/unmute` fjerner umiddelbart restriksjonene til et medlem med timeout eller mute. Medlemmet får tilbake alle muligheter til å samhandle på serveren.
+
+<Command name="/unmute (member) [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Sett en bruker i jail {#jail}
+
+`/jail` isolerer et medlem ved å gi en begrensende rolle. Det er et alternativ til utestengelse: medlemmet beholder en svært begrenset tilgang til serveren i stedet for å bli utestengt helt. Medlemmet blir også frakoblet talekanalen sin.
+
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
+
+:::warning
+Sett opp [Jail-rollen](./sanctions.mdx#jail) i `/settings` før du bruker denne kommandoen. De automatiske modulene gir derimot en timeout når ingen Jail-rolle er satt opp.
+:::
+
+### Sett en bruker midlertidig i jail {#tempjail}
+
+`/tempjail` setter et medlem i jail i den oppgitte `(duration)`.
+
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
+
+### Slipp en bruker ut av jail {#unjail}
+
+`/unjail` fjerner Jail-rollen fra et medlem, som får tilbake den vanlige tilgangen til serveren.
+
+<Command name="/unjail (member) [--silent] [reason]" />
+
+Et medlem i karantene (minimumsalder på kontoen, Discord-karantene) er ikke i jail: `/unjail` avviser det og forklarer hvordan karantenen kan oppheves.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Advar en bruker {#warn}
+
+`/warn` advarer et medlem formelt med en privat melding fra boten.
+
+<Command name="/warn (member) [--silent] [reason]" />
+
+Hvis en strengere sanksjon automatisk skal gis etter flere advarsler, slår du på [eskalering av sanksjoner](./sanctions.mdx#escalation).
+
+## <BotIcon name="Custom" />Modereringsnotat {#note}
+
+`/note` legger til eller endrer et medlems **interne modereringsnotat**, uten å gå via [`/modview`](#modview). Bare moderatorene ser det.
+
+<Command name="/note (user)" />
+
+Et vindu åpnes der du skriver notatet, opptil 300 tegn. Når et notat legges til, endres eller slettes, lagres det i [modereringsloggene](#logs).
+
+## <BotIcon name="ID" />Endre kallenavnet til et medlem {#nick}
+
+`/nick` endrer et medlems kallenavn på serveren, eller tilbakestiller det.
+
+<Command name="/nick (user) [pseudo]" />
+
+`[pseudo]` er det nye kallenavnet, på maks 32 tegn. Uten det tilbakestilles medlemmets kallenavn.
+
+Endringene lagres i serverloggene. Som [prefikskommando](../guides/prefix) fungerer aliasene `nickname`, `rename` og `setnick` også.
+
+## <BotIcon name="Trash" />Slett en gruppe meldinger {#clear}
+
+`/clear` sletter flere meldinger i en tekstkanal på én gang.
+
+<Command name="/clear (amount) [user]" />
+
+- `(amount)`: antall meldinger som skal slettes, fra 2 til 100.
+- `[user]`: for å slette bare meldingene fra denne personen i kanalen.
+
+Med prefiks svarer kommandoen også på aliaset `clean`.
+
+## <BotIcon name="Time" />Slå på sakte modus i en kanal {#slowmode}
+
+`/slowmode` slår på eller endrer sakte modus i en kanal: hvert medlem må vente en stund mellom to meldinger.
+
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
+
+- `(delay)`: ventetiden mellom to meldinger, for eksempel `5s`, `1m`, `10m` eller `1h`, opptil 6 timer. `0` slår av sakte modus.
+- `[duration]`: slår automatisk av sakte modus etter denne varigheten, for eksempel `30m` eller `2h`.
+- `[channel]`: bruker sakte modus i en annen kanal enn den du skriver kommandoen i.
+- `[reason]`: begrunnelsen, som lagres i serverloggene.
+- `[--silent]`: kunngjør ingenting i kanalen.
+
+## <BotIcon name="Search" />Hent en slettet melding {#snipe}
+
+`/snipe` viser de **slettede meldingene** i en kanal, side for side, fra den nyeste til den eldste.
+
+<Command name="/snipe [user] [--channel=#channel]" />
+
+- **Uten alternativ**: de slettede meldingene i kanalen du er i.
+- **`[user]`**: bare de slettede meldingene fra denne personen.
+- **`[--channel]`**: søker i en annen kanal enn den du skriver kommandoen i.
+
+Fra svaret, som bare du ser, kan du **sanksjonere forfatteren** av en melding.
+
+### Slå på mellomlagring av meldinger {#snipe-cache}
+
+`/snipe` ser bare [meldingene RaidProtect har i minnet](./logs.md#cache): i **30 minutter**, eller **24 timer** <PremiumTag />. Snipe-delen av `/modview` følger samme tidsrom. Disse meldingene lagres aldri i databasen, og kommandoen `/privacy` viser hva RaidProtect beholder på serveren din.
+
+For å beholde dem slår du på mellomlagring, som er av som standard:
+
+<SettingsPath to={['Verktøy', 'Mellomlagring av meldinger']} />
+
+Klikk på «**Aktiver**» ved siden av innstillingen. Hvis [anti-spam](./anti-spam.mdx) eller [rapporter](./reports.md) er aktive, fungerer den allerede av seg selv: å bruke `/snipe` da lagrer innstillingen, som forblir aktiv selv om anti-spam og rapporter slås av senere.
+
+Når mellomlagringen er av, sier `/snipe` fra om det og foreslår å slå den på for en administrator, eller for et medlem som har lov til å bruke `/settings` når tillatelsene for Integrasjoner er brukt.
+
+## <BotIcon name="Success" />Vaktrolle {#onduty}
+
+**Vaktrollen** lar moderatorene melde at de er tilgjengelige. Med `/onduty` setter hver og en seg på eller av vakt, og vi legger til eller fjerner den innstilte rollen.
+
+<Command name="/onduty" />
+
+Svaret er bare synlig for deg. Knappen «**På vakt**» i et [staff-panel (`/display staff`)](./display.mdx#staff) gjør det samme.
+
+### Sett opp vaktrollen {#onduty-config}
+
+1. Kjør [kommandoen `/settings`](../setup.md#settings).
+2. Åpne fanen «**Verktøy**».
+3. Klikk på «**Konfigurer**» ved siden av «**Vaktrolle**».
+4. Velg en eksisterende rolle i valgmenyen, eller klikk på «**Opprett en for meg**» (vi oppretter en rolle `På vakt` uten noen tillatelser).
+
+<Settings start="onduty" />
+
+RaidProtect må ha tillatelsen **Administrer roller**, med en rolle plassert over vaktrollen, og kunne endre denne rollen.
+
+:::warning
+Moderatorene tar denne rollen selv: den må ikke ha noen sensitive tillatelser. Vi avviser en rolle som har Administrator, Administrer server, Administrer roller, Administrer kanaler, Administrer webhooker, Administrer meldinger, Administrer tråder, Administrer uttrykk, Administrer hendelser, Kast ut medlemmer eller Utesteng medlemmer.
+
+Under feilmeldingen fjerner knappen «**Fjern disse tillatelsene**» dem fra rollen for deg. Du trenger tillatelsen **Administrer roller** og en rolle som står høyere enn denne, og du kan ikke fjerne en tillatelse du ikke selv har.
+:::
+
+## <BotIcon name="Logs" />Modereringslogger {#logs}
+
+Som standard går modereringsloggene til RaidProtects generelle loggkanal. Du kan gi dem en egen kanal, for å skille dem fra de andre loggene.
+
+<SettingsPath to={['Verktøy', 'RaidProtect-logger', 'Moderasjon']} />
+
+Velg kanalen i valgmenyen «**Moderasjon**», eller bruk knappen «**Opprett en for meg**».
+
+<Settings start="logs" />
+
+Skjermen «**RaidProtect-logger**» samler tre kanaler: «**Generelt**», «**Moderasjon**» og «**Captcha**». Hvis en «**Moderasjon**»- eller «**Captcha**»-kanal er tom, går loggene til den generelle kanalen. Bryteren «**Passive moderasjonslogger**» avgjør om RaidProtect også logger handlinger som er gjort uten å gå via boten.
+
+Kanaler, roller, medlemmer, meldinger og tale har egne [serverlogger](./logs.md), som settes opp i fanen «**Moderering**».
+
+### Følg endringer i innstillinger {#settings-logs}
+
+Hver innstilling som endres fra `/settings` setter også et spor i loggkanalen «**Generelt**»: «@modo endret **Modul › Alternativ**: før → etter.» En innstilling som RaidProtect har slått av automatisk, merkes «automatisk». Ingenting skrives hvis verdien ikke endres.
+
+Dette dekker blant annet captcha, anti-spam, anti-raid, ScamLens og bildelistene, Andre servere, HoneyPot, forebyggende sakte modus, minimumsalder, sanksjoner, doble kontoer, åpenhetsoppsummeringer, tidssonen og mellomlagring av meldinger.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hva er forskjellen mellom ban, kick og mute på Discord?
+
+En **ban** nekter tilgang til serveren, for alltid eller en bestemt tid. En **kick** kaster medlemmet ut, og medlemmet kan komme tilbake med en gyldig invitasjon. En **mute** lar medlemmet bli på serveren, men hindrer det i å skrive, reagere og bli med i talekanaler en stund.
+
+### Hvordan utestenger jeg noen midlertidig på Discord?
+
+Bruk `/tempban` med personen og varigheten, for eksempel `1d` for én dag, eller legg en varighet til `/ban`. Den private meldingen medlemmet får, inneholder en knapp med en invitasjon til å komme tilbake.
+
+### Hvordan sletter jeg flere meldinger på Discord på én gang?
+
+Med `/clear`, etterfulgt av antall meldinger som skal slettes, fra 2 til 100. Legg til en bruker for å slette bare meldingene hans eller hennes i kanalen.
+
+### Hvordan ser jeg en slettet melding på Discord?
+
+Kjør [`/snipe`](#snipe) i kanalen det gjelder. Meldingen må ha vært lagret i minnet av RaidProtect før den ble slettet: slå derfor på [mellomlagring av meldinger](#snipe-cache).
+
+### Er moderasjonskommandoene i RaidProtect gratis?
+
+Ja. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` og de andre kommandoene på denne siden er gratis. Med [Premium](/premium) rekker `/snipe` tilbake til 24 timer i stedet for 30 minutter, og invitasjonene til et sanksjonert medlem kan slettes automatisk.
+
+### Hvorfor finner /snipe ingen meldinger?
+
+RaidProtect lagrer bare meldinger i minnet hvis mellomlagring av meldinger er slått på under fanen «**Verktøy**» i `/settings`, eller hvis anti-spam eller rapporter er aktive. Bare meldingene fra de siste 30 minuttene er tilgjengelige, 24 timer med [Premium](/premium).
+
+### Hvilken tillatelse trengs for å bruke /onduty?
+
+Som standard tillatelsen **Administrer meldinger**. Du kan justere den i Discords integrasjoner. En administrator må først sette opp vaktrollen under fanen «**Verktøy**» i `/settings`.
+
+### Kan jeg utestenge en bruker som ikke er på serveren min?
+
+Ja, med `/ban` og brukerens [Discord-ID](../guides/id).

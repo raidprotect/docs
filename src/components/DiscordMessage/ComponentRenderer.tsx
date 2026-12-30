@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import type { Component, StringSelect } from "./types";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { createPortal } from "react-dom";
+import type { Component, OverflowMenu, StringSelect } from "./types";
 import { formatDiscordMarkdown } from "./markdown";
 import styles from "./styles.module.css";
 
@@ -67,32 +69,122 @@ function renderEmoji(emoji: { name: string; id?: string; animated?: boolean }) {
 function SelectMenu({
   placeholder,
   disabled,
+  values,
 }: {
   placeholder: string;
   disabled?: boolean;
+  values?: string[];
 }) {
   return (
     <div className={styles.select} data-disabled={disabled || undefined}>
-      <span className={styles.selectPlaceholder}>{placeholder}</span>
+      {values && values.length > 0 ? (
+        <span className={styles.selectValues}>
+          {values.map((v) => (
+            <span key={v} className={styles.selectChip}>{v.replace(/^@\[(.*)\]$/, "@$1")}</span>
+          ))}
+        </span>
+      ) : (
+        <span className={styles.selectPlaceholder}>{placeholder}</span>
+      )}
       <ChevronDown />
     </div>
   );
 }
 
-function StringSelectMenu({ component }: { component: StringSelect }) {
+/* Liste ouverte sous (ou au-dessus de) son déclencheur, fermée au clic extérieur.
+ * Rendue dans <body> en position fixe : elle passe au-dessus des modales et des conteneurs qui défilent. */
+function useDropdown(minWidth?: number) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const current = component.options.find((o) => o.value === selected);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<CSSProperties>({});
 
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (wrapRef.current?.contains(target) || dropdownRef.current?.contains(target)) return;
+      setOpen(false);
     };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const rect = wrapRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const below = window.innerHeight - rect.bottom - 8;
+      const above = rect.top - 8;
+      const up = below < 240 && above > below;
+      setPosition({
+        ...(minWidth ? { right: document.documentElement.clientWidth - rect.right, minWidth } : { left: rect.left, width: rect.width }),
+        maxHeight: Math.min(320, up ? above : below),
+        ...(up ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }),
+      });
+    };
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [open, minWidth]);
+
+  return { open, setOpen, wrapRef, dropdownRef, position };
+}
+
+function OverflowMenuButton({ component, onNavigate }: { component: OverflowMenu; onNavigate?: (customId: string) => void }) {
+  const { open, setOpen, wrapRef, dropdownRef, position } = useDropdown(180);
+  return (
+    <div ref={wrapRef}>
+      <button
+        type="button"
+        className={`${styles.button} ${styles.buttonSecondary} ${styles.buttonNavigable}`}
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-label="…"
+      >
+        <svg className={styles.buttonEmoji} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+        </svg>
+      </button>
+      {open && createPortal(
+        <div className={styles.selectDropdown} ref={dropdownRef} style={position}>
+          {component.groups.map((group, g) => (
+            <div key={g} className={styles.menuGroup}>
+              {group.map((item) => (
+                <div
+                  key={item.custom_id}
+                  className={`${styles.selectOption} ${item.danger ? styles.menuDanger : ""}`}
+                  onClick={() => { setOpen(false); onNavigate?.(item.custom_id); }}
+                >
+                  {item.emoji && renderEmoji(item.emoji)}
+                  {item.label}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+}
+
+/* `onChange` : la valeur est tenue par le mockup, les options `default` disent ce qui est choisi. */
+function StringSelectMenu({ component, onChange }: { component: StringSelect; onChange?: (values: string[]) => void }) {
+  const { open, setOpen, wrapRef, dropdownRef, position } = useDropdown();
+  const multi = (component.max_values ?? 1) > 1;
+  const defaults = component.options.filter((o) => o.default).map((o) => o.value).slice(0, multi ? undefined : 1);
+  const [local, setLocal] = useState<string[]>(defaults);
+  const selected = onChange ? defaults : local;
+  const setSelected = onChange ?? setLocal;
+  const current = component.options.filter((o) => selected.includes(o.value));
 
   return (
     <div className={styles.selectWrap} ref={wrapRef}>
@@ -101,25 +193,30 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
         data-disabled={component.disabled || undefined}
         onClick={() => !component.disabled && setOpen(!open)}
       >
-        <span className={current ? styles.selectValue : styles.selectPlaceholder}>
-          {current ? (
+        <span className={current.length ? styles.selectValue : styles.selectPlaceholder}>
+          {current.length === 1 ? (
             <>
-              {current.emoji && renderEmoji(current.emoji)}
-              {current.label}
+              {current[0].emoji && renderEmoji(current[0].emoji)}
+              {current[0].label}
             </>
+          ) : current.length ? (
+            current.map((o) => o.label).join(", ")
           ) : (
             component.placeholder || "Faites une sélection"
           )}
         </span>
         <ChevronDown />
       </div>
-      {open && (
-        <div className={styles.selectDropdown}>
+      {open && createPortal(
+        <div className={styles.selectDropdown} ref={dropdownRef} style={position}>
           {component.options.map((o) => (
             <div
               key={o.value}
-              className={`${styles.selectOption} ${selected === o.value ? styles.selectOptionActive : ""}`}
-              onClick={() => { setSelected(o.value === selected ? null : o.value); setOpen(false); }}
+              className={`${styles.selectOption} ${selected.includes(o.value) ? styles.selectOptionActive : ""}`}
+              onClick={() => {
+                if (multi) setSelected(selected.includes(o.value) ? selected.filter((v) => v !== o.value) : [...selected, o.value]);
+                else { setSelected(selected.includes(o.value) ? [] : [o.value]); setOpen(false); }
+              }}
             >
               {o.emoji && renderEmoji(o.emoji)}
               <span className={styles.selectOptionBody}>
@@ -128,7 +225,8 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
               </span>
             </div>
           ))}
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
@@ -141,7 +239,7 @@ export default function ComponentRenderer({
 }: {
   component: Component;
   navigableIds?: Set<string>;
-  onNavigate?: (customId: string) => void;
+  onNavigate?: (customId: string, values?: string[]) => void;
 }) {
   switch (component.type) {
     // Action Row
@@ -192,7 +290,16 @@ export default function ComponentRenderer({
 
     // String Select
     case 3:
-      return <StringSelectMenu component={component} />;
+      return (
+        <StringSelectMenu
+          component={component}
+          onChange={navigableIds?.has(component.custom_id) ? (values) => onNavigate?.(component.custom_id, values) : undefined}
+        />
+      );
+
+    // Menu « … »
+    case 19:
+      return <OverflowMenuButton component={component} onNavigate={onNavigate} />;
 
     // User Select
     case 5:
@@ -202,6 +309,7 @@ export default function ComponentRenderer({
             component.placeholder || "Sélectionner un utilisateur"
           }
           disabled={component.disabled}
+          values={component.values}
         />
       );
 
@@ -211,6 +319,7 @@ export default function ComponentRenderer({
         <SelectMenu
           placeholder={component.placeholder || "Sélectionner un rôle"}
           disabled={component.disabled}
+          values={component.values}
         />
       );
 
@@ -222,6 +331,7 @@ export default function ComponentRenderer({
             component.placeholder || "Faites une sélection"
           }
           disabled={component.disabled}
+          values={component.values}
         />
       );
 
@@ -231,6 +341,7 @@ export default function ComponentRenderer({
         <SelectMenu
           placeholder={component.placeholder || "Sélectionner un salon"}
           disabled={component.disabled}
+          values={component.values}
         />
       );
 

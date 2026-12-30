@@ -1,0 +1,61 @@
+---
+title: Documentatie
+sidebar_label: Lees mij
+description: "De documentatie van RaidProtect, de Discord-beschermingsbot: installeer hem, stel captcha, anti-raid en antispam in en vind hulp."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Antispam', 'Sancties']} />
+</div>
+
+RaidProtect is een beschermingsbot voor Discord: hij verdedigt je server tegen [raids](/learn/discord-raid), [spam](/learn/spam-discord) en [oplichting](/learn/discord-scams) en helpt je team te modereren. Deze documentatie legt uit waarvoor elke functie dient, hoe ze werkt en hoe je haar instelt.
+
+Een vraag of een opmerking over de documentatie? [Kom naar onze Discord-server](https://raidprotect.bot/discord): ons supportteam antwoordt je en je volgt er de nieuwtjes over de bot.
+
+## <BotIcon name="Invite" />Aan de slag met RaidProtect {#start}
+
+Nodig om te beginnen RaidProtect uit op je server.
+
+<InviteCard title="Voeg RaidProtect toe aan je server" />
+
+:::danger
+Let op: er circuleren **kopieën van de bot** die **de naam RaidProtect gebruiken**. Nodig de bot alleen uit via onze officiële website.
+:::
+
+### Vereisten {#requirement}
+
+Zo werkt RaidProtect zoals het hoort:
+1. **Geef RaidProtect de machtiging Beheerder.** Hierdoor kan de bot al je kanalen automatisch modereren.
+2. **Zet de rol van de bot op dezelfde hoogte als die van de beheerders** van je server. Door het machtigingssysteem kan RaidProtect geen gebruikers bestraffen die een rol boven die van de bot hebben.
+
+### Installatie {#install}
+
+Voer na het toevoegen van RaidProtect aan je server het commando [`/setup`](./setup.md#install) uit.
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Begeleide installatie' }} />
+<br />
+
+:::note
+Voor wie minder durft (of meer haast heeft), kun je gewoon de aanwijzingen van het [commando `/setup`](./setup.md#recommended) lezen, dat de belangrijkste informatie van elke functie samenvat.
+:::
+
+### Gebruik {#use}
+
+Bekijk de verschillende secties van deze documentatie om alle functies van RaidProtect te ontdekken.
+
+:::info
+In de documentatie worden de parameters van commando's op deze manier weergegeven: `(verplicht)` en `[optioneel]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Beschikbare talen' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'De functies', description: 'De documentatie van elk van onze functies.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Onze handleidingen', description: 'Handleidingen om je zo goed mogelijk te helpen.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Handige links', description: 'De verschillende handige links van RaidProtect.' }} />
+<br />

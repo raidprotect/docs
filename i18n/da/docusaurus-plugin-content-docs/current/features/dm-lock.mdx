@@ -1,0 +1,118 @@
+---
+title: "Bloker DM'er mellem medlemmer på en Discord-server"
+heading: "Luk DM'er mellem medlemmer"
+sidebar_label: Lukning af DM
+description: "Bloker DM'er mellem medlemmerne af din Discord-server for at stoppe spam og svindel, uden at skulle forny blokeringen hvert 24. time."
+keywords: ["privatbesked", "reklame i DM", "DM-spam", "bloker DM'er", "slå DM'er fra", "direkte beskeder"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+En ondsindet konto, der kommer ind på din Discord-server, kan skrive private beskeder til alle dine medlemmer uden for dine moderatorers synsfelt. RaidProtects **Lukning af DM** blokerer disse beskeder. Discord tilbyder denne blokering i højst 24 timer; vi fornyer den, så længe du holder den aktiv.
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**Hvad det bruges til:** at forhindre spammere og [svindlere](/learn/discord-scams) i at skrive DM'er til dine medlemmer.
+- <BotIcon name="Settings" />**Hvor du indstiller det:** <SettingsPath to={['Beskyttelse', 'Lukning af DM']} /> eller kommandoen `/dmlock`
+
+</InBrief>
+
+## <BotIcon name="Alert" />Hvornår skal DM'erne lukkes? {#recommendations}
+
+- **Offentlig eller travl server:** jo flere medlemmer, jo større risiko for spam og chikane i DM'er.
+- **Følsom periode:** en lancering, en vigtig meddelelse, en konkurrence eller en kampagne tiltrækker forsøg på [phishing](/learn/token-grabber) og svindel.
+- **Ungt fællesskab:** på en server med mange mindreårige hjælper det at begrænse DM'er med at forebygge upassende adfærd.
+
+## <BotIcon name="DmlockWhite" />Hvordan fungerer det? {#working}
+
+RaidProtect bruger Discords sikkerhedshandling »Sæt DM'er på pause«, som er begrænset til 24 timer. Det fornyer den, før den udløber: DM'erne åbnes aldrig igen imens, selv hvis ingen tænker på det.
+
+Dine medlemmer kan stadig skrive DM'er med:
+- deres venner
+- dem, de allerede har skrevet med
+- bots
+- staff.
+
+:::warning
+Lukning af DM kræver Discords fællesskabsfunktioner. [Kontrollér, at fællesskab er aktiveret på din server.](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />Luk DM'erne {#config}
+
+1. Brug [kommandoen `/settings`](../setup.md#settings).
+2. Åbn fanen »**Beskyttelse**«.
+3. Klik på »**Rediger**« ud for »**Lukning af DM**«.
+4. I vinduet, der åbnes, skal du markere eller fjerne markeringen af »**Luk serverens private beskeder**« og derefter bekræfte.
+
+<SettingsModal name="dmlock" />
+
+### Kommandoen /dmlock {#dmlock}
+
+<Command name="/dmlock" />
+
+Kommandoen åbner skærmen »**Indstilling af lukkede DM**« med en kontakt til at aktivere eller deaktivere beskyttelsen. Hvis en forudsætning mangler (fællesskabet eller tilladelsen »**Administrer server**«), viser en boks det. Ret det, og klik derefter på »**Opdatér**« for at kontrollere igen.
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Informér dine medlemmer med /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Et nyt medlem, der ikke kan sende en DM, risikerer at spørge dit team hvorfor. Denne kommando svarer: den viser, om DM'erne er lukkede eller åbne på serveren, hvorfor (spam, svindel, phishing), og hvem man stadig kan skrive med (venner, staff, bots, tidligere kontakter).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Aktiveret" default>
+
+![Skærmbillede af kommandoen dmlock-info aktiveret](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Deaktiveret">
+
+![Skærmbillede af kommandoen dmlock-info deaktiveret](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### Gode råd {#bonnes-pratiques}
+
+- Bed aktive medlemmer om at bruge `/dmlock-info` for at svare på de nyes spørgsmål.
+- Vis beskeden jævnligt, eller fastgør den i dine velkomstkanaler.
+- Tilføj den til dine regler eller meddelelser for at minde om serverens anti-spam-politik.
+
+## Ofte stillede spørgsmål {#faq}
+
+### Hvordan forhindrer jeg medlemmerne af en Discord-server i at sende DM'er til hinanden?
+
+Aktivér Lukning af DM med `/dmlock`. DM'er mellem medlemmer, der ikke kender hinanden, blokeres; venner, tidligere kontakter, bots og staff kan stadig skrive.
+
+### Hvor aktiverer jeg Lukning af DM?
+
+I `/settings`, fanen Beskyttelse, ved at klikke på »Rediger« ud for »Lukning af DM« og derefter markere »Luk serverens private beskeder«. Kommandoen `/dmlock` åbner også en dedikeret skærm.
+
+### Hvorfor kan jeg ikke aktivere Lukning af DM?
+
+Der mangler en forudsætning: Discords Community-tilstand skal være aktiveret på din server, og RaidProtect skal have tilladelsen »Administrer server«.
+
+### Hvor længe forbliver DM'erne lukkede?
+
+Så længe beskyttelsen er aktiv. Discord begrænser sin sikkerhedshandling til 24 timer, og vi fornyer den automatisk, indtil du deaktiverer Lukning af DM.
+
+### Kan medlemmerne stadig skrive DM'er til hinanden?
+
+Ja, hvis de er venner eller allerede har skrevet sammen. Bots og staff kan også altid sende DM'er.
+
+### Kan man lukke DM'erne kun under et raid?
+
+Ja, med valgmuligheden [Luk private beskeder](./raid-mode.md#close-dm) i Auto RaidMode. DM'erne lukkes, når raidtilstanden aktiveres, og går tilbage til deres tidligere indstilling til sidst. Den gælder kun med handlingen »**Bloker invitationer**«.
+
+### Aktiverer DISCON Lukning af DM?
+
+Ja, fra niveau 3 af [DISCON](./discon.md). Når niveauet går ned igen, deaktiverer vi den kun, hvis det var DISCON, der havde aktiveret den.

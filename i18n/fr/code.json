@@ -492,7 +492,7 @@
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
-    "message": "RaidProtect est un bot Discord français ayant pour mission de protéger simplement votre serveur des utilisateurs malintentionnés.",
+    "message": "Protégez votre serveur Discord des raids, du spam et des arnaques : captcha, anti-raid, anti-spam et modération, gratuits et en 30 langues.",
     "description": "Meta description for the landing page"
   },
   "landing.about.title": {
@@ -584,7 +584,7 @@
     "description": "Feature row call to action: captcha"
   },
   "landing.features.auth.title": {
-    "message": "Authentication Manager",
+    "message": "Authentification Manager",
     "description": "Feature card title: auth"
   },
   "landing.features.auth.description": {
@@ -932,7 +932,7 @@
     "description": "Discord permission name"
   },
   "premium.feature.authManager.title": {
-    "message": "Authentication Manager étendu"
+    "message": "Authentification Manager étendu"
   },
   "premium.feature.authManager.desc": {
     "message": "Plus de rôles protégés, plus d'utilisateurs autorisés et des sessions deux fois plus longues."
@@ -974,7 +974,7 @@
     "message": "Offre de lancement réservée aux premiers abonnés."
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ mois"
+    "message": "/ mois HT"
   },
   "premium.tier.founder.cta": {
     "message": "S'abonner via Discord"
@@ -1019,7 +1019,7 @@
     "message": "Modération complète (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentication Manager"
+    "message": "Authentification Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Rôles protégés"
@@ -1094,10 +1094,10 @@
     "message": "Suivi régulier avec un expert"
   },
   "premium.layout.title": {
-    "message": "Premium"
+    "message": "Premium : avantages et tarifs"
   },
   "premium.layout.description": {
-    "message": "Découvrez RaidProtect Premium : personnalisation du bot, Authentication Manager étendu, sanctions HoneyPot avancées, accès aux fonctionnalités en bêta publique."
+    "message": "Découvrez RaidProtect Premium : personnalisation du bot, Authentification Manager étendu, sanctions HoneyPot avancées, accès aux fonctionnalités en bêta publique."
   },
   "premium.hero.title.line1": {
     "message": "Une protection à votre image,",
@@ -1111,7 +1111,7 @@
     "message": "Personnalisez RaidProtect aux couleurs de votre serveur, poussez les limites de vos modules et recevez les nouveautés en avant-première."
   },
   "premium.hero.cta.subscribe": {
-    "message": "S'abonner pour 2,99 $/mois"
+    "message": "S'abonner pour 2,99 $/mois HT"
   },
   "premium.hero.cta.compare": {
     "message": "Comparer les offres"
@@ -1135,7 +1135,7 @@
     "message": "Ce que vous débloquez"
   },
   "premium.features.title": {
-    "message": "Les autres avantages du Premium"
+    "message": "Tout le reste du Premium"
   },
   "premium.features.subtitle": {
     "message": "Des limites plus hautes, des sanctions à votre vocabulaire et un accès anticipé aux nouveautés."
@@ -1153,7 +1153,7 @@
     "message": "Prêt à passer en Premium ?"
   },
   "premium.finalCta.subtitle": {
-    "message": "L'offre Founder est limitée dans le temps : 2,99 $/mois à vie pour les premiers abonnés. Une fois fermée, ce tarif ne reviendra pas."
+    "message": "L'offre Founder est limitée dans le temps : 2,99 $/mois HT à vie pour les premiers abonnés. Une fois fermée, ce tarif ne reviendra pas."
   },
   "premium.finalCta.cta": {
     "message": "Activer le Premium maintenant"
@@ -1202,7 +1202,7 @@
     "message": "Anti-raid en mode expulsion"
   },
   "premium.feature.kickMode.desc": {
-    "message": "Expulsion + DM d'explication au lieu d'un blocage silencieux des invitations. Laissez entrer qui vous voulez avec /bypass."
+    "message": "Pendant un raid, les arrivants sont expulsés avec un message pour revenir plus tard."
   },
   "premium.feature.beta.badge": {
     "message": "Bêta publique"
@@ -1211,7 +1211,7 @@
     "message": "Accès anticipé aux nouveautés"
   },
   "premium.feature.beta.desc": {
-    "message": "Les abonnés reçoivent en avant-première les fonctionnalités en bêta, comme la conversion des timeouts AutoMod en mute par rôle."
+    "message": "Les abonnés reçoivent en avant-première les fonctionnalités en bêta, en ce moment les doubles comptes et les nouvelles logs du serveur : salons, membres, messages, vocal et réactions, avec l'auteur de chaque action."
   },
   "premium.feature.learnMore": {
     "message": "En savoir plus"
@@ -1502,7 +1502,7 @@
     "message": "aujourd'hui à {time}"
   },
   "mockup.honeypot.sanctioned": {
-    "message": "Chaussette a été softban et ses messages supprimés."
+    "message": "lucas4821 a été softban et ses messages supprimés."
   },
   "mockup.honeypot.inputPlaceholder": {
     "message": "Message #honeypot"
@@ -1580,7 +1580,7 @@
     "message": "vous faites vraiment n'importe quoi ici"
   },
   "mockup.modview.ctxOpen": {
-    "message": "Ouvrir ModView"
+    "message": "Ouvrir Modview"
   },
   "mockup.modview.ephemeral": {
     "message": "Seul vous pouvez voir cela"
@@ -1683,21 +1683,6 @@
   },
   "mockup.reports.modalSubmit": {
     "message": "Envoyer"
-  },
-  "mockup.sanctions.title": {
-    "message": "Sanction"
-  },
-  "mockup.sanctions.user": {
-    "message": "Utilisateur :"
-  },
-  "mockup.sanctions.row": {
-    "message": "Timeout il y a 2 heures jusqu'à demain 18:42 (`1d`)."
-  },
-  "mockup.sanctions.reason": {
-    "message": "Publicité répétée dans #général"
-  },
-  "mockup.sanctions.moderator": {
-    "message": "Modérateur :"
   },
   "mockup.settingsMenus.back": {
     "message": "Retour"
@@ -2244,7 +2229,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "2,99 $/mois",
+    "message": "2,99 $/mois HT",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {
@@ -2286,6 +2271,305 @@
   "landing.businessBubble.close": {
     "message": "Fermer",
     "description": "Aria-label for closing the business bubble"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filtres de Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Aucun filtre activé"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam de mentions, spam et mots signalés, bloqués par Discord avant l'envoi."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Salon d'alerte"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Choisir une durée"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` salon"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Rôles et salons que ce filtre laisse passer."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Exceptions"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` rôle"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Bloque un message qui mentionne trop de membres et de rôles à la fois."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Bloque les messages au-delà d'un nombre de mentions."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Chaque membre et chaque rôle comptent une fois. 50 au plus."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Mentions par message"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "{count} mentions par message au plus"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam de mentions"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord repère aussi les mentions envoyées en rafale sur plusieurs messages."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Détection des raids de mentions"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam de mentions"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "`{count}` mentions par message au plus"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Aucun message"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Affiché par Discord à l'auteur du message bloqué."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Message à l'auteur"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Jamais bloqués, même s'ils sont dans une liste. 1 000 au plus."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Mots autorisés"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` mot"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Bloque les mots des listes que Discord tient à jour."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Bloque les mots des listes de Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Grossièretés"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Contenu sexuel"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Insultes et injures"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Cochez celles à bloquer."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Listes de Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Choisir des listes"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Mots signalés"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Mots signalés"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord ne pose pas de timeout pour ce filtre : RaidProtect l'applique juste après le blocage."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanction"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Posée quand Discord bloque un message de ce filtre."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Aucune, message bloqué seulement"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Choisir une sanction"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Bloque les messages que Discord reconnaît comme du spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord décide seul de ce qui est du spam : seuls les exceptions, le message et la sanction se règlent."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Bloque ce que Discord reconnaît comme du spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filtres de Discord"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Sauvegardes"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 sauvegarde sur 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Messages"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Aucune règle active"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Mots, regex et règles toutes prêtes, appliqués par Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Images, Autres serveurs, Extensions de fichiers, Messages, Filtres de Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` règles actives"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Insultes"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Liens"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, règle « {rule} »"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emojis natifs"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Bloque les emojis Unicode (😀, 🎉…). Les emojis personnalisés des serveurs passent."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Alphabets autorisés"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Bloque les messages écrits dans un autre alphabet que ceux choisis."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Caractères invisibles"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Bloque les espaces invisibles qui servent à contourner les filtres."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Mise en forme"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Bloque la mise en forme choisie : gros titres, citations, spoilers…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Bloquez des mots, des regex ou les règles toutes prêtes de RaidProtect dans les messages. Discord les applique avant l'envoi."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Place chez Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} règles de mots utilisées"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord accepte 6 règles de mots par serveur : RaidProtect y range toutes vos règles."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Vos règles"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Modifier une règle…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Ajouter une règle…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Liste de mots"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Des mots ou des expressions, avec les jokers * de Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Un motif dans le dialecte de Discord, 260 caractères au plus."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Mentions"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Toutes les mentions sauf certains membres ou rôles, ou seulement ceux-là."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Règles d'autres administrateurs"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Pub"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` mots"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ne les modifie pas. Adoptez-en une pour la gérer d'ici : ses mots, regex, exemptions et message sont repris, et l'originale est supprimée une fois les règles de RaidProtect créées."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Adopter une règle…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Images, Messages, Autres serveurs, Extensions de fichiers, Filtres de Discord"
+  },
+  "business.call.note": {
+    "message": "Un appel de 30 minutes avec l’équipe, sans engagement.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Instance dédiée",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Isolée · Hébergée dans l’UE",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "En ligne",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 modérateurs certifiés en ligne",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Audit de sécurité",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Raid de 340 comptes bloqué",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "il y a 2 min",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Règle sur-mesure déployée",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Billetterie",
+    "description": "Hero visual: value of the event"
   },
   "status.head.title": {
     "message": "Statut de RaidProtect",

@@ -1,0 +1,10 @@
+release:
+  label: Ενημερώσεις
+language:
+  label: Γλώσσα
+threats:
+  label: Καιρός απειλών
+faq:
+  label: FAQ
+community:
+  label: Κοινότητα

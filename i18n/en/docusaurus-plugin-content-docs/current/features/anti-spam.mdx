@@ -1,135 +1,268 @@
 ---
-title: Anti-spam
-description: "RaidProtect's anti-spam automatically detects and sanctions spam on your Discord server, with no action needed on your part."
+title: "Discord anti-spam bot: block spam automatically"
+heading: "Anti-spam: block spam automatically"
+sidebar_label: Anti-spam
+description: "RaidProtect's anti-spam bot sanctions spam on your Discord server on its own: flood, links, mentions, selfbots. Settings, sanctions and exceptions."
+keywords: ["spam", "flood", "link spam", "mass mentions", "mass ping", "advertising", "repeated messages"]
 ---
 
-import { AntiSpamSettingsMockup, AntiSpamSanctionsSettingsMockup } from '@site/src/components/DiscordMessage/mockups/settings-menus';
-
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
-
-<AntiSpamMockup />
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-RaidProtect's anti-spam automatically detects and sanctions [spam](/en/learn/spam-discord) on your Discord server: repeated messages, mass mentions, flood and mass link sending, without a moderator having to step in. Thanks to its automatic detection, it handles problems on its own.
+A single account that [spams](/learn/spam-discord) can bury a Discord channel in seconds: bursts of messages, copy-pastes, links, mass mentions. RaidProtect's **anti-spam** spots that account and sanctions it automatically, with no moderator needed. It also recognizes [selfbots](/learn/self-bot) and spam spread across several channels.
 
-## ❓ How does anti-spam work? {#working}
+<AntiSpamMockup />
 
-RaidProtect's anti-spam automatically detects and blocks suspicious behavior. It distinguishes between two types of spam.
-- **Heavy spam:** Messages containing invite links, mass mentions, or images. This kind of spam is often used during raids.
-- **Light spam:** Messages sent frequently but less intrusive.
+<InBrief>
 
-RaidProtect's anti-spam acts in two ways.
-- **Sanctions:** Automatic kick or ban of spammers.
-- **Notifications:** Messages sent to the logs channel to report blocked spam, with a preview of the detected actions.
+- <BotIcon name="AntispamWhite" />**What it does:** sanctions a member who sends too many messages, or creates too many threads or invites.
+- <BotIcon name="Time" />**By default:** it is disabled. Once enabled, it uses the [Standard preset](#presets).
+- <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Protection', 'Anti-spam']} />
 
-## 🛡️ Anti-spam configuration {#config}
+</InBrief>
 
-The anti-spam is turned on or off with a simple switch. Once enabled, it watches the whole server (except ignored channels, roles, and members) and applies, for each type of spam, the sanction you defined.
+## <BotIcon name="AntispamWhite" />How does the anti-spam work? {#working}
 
-<AntiSpamSettingsMockup />
+A single message is not spam: repetition is what counts. So we compare each message with the author's recent messages.
+
+1. **It recognizes the type of spam.** Ten triggers each watch for one type of spam: too many messages, links, mentions, copied messages… The details are in the [triggers table](#triggers).
+2. **It chooses the sanction.** The triggers are grouped into four families (**Excess**, **Spam**, **Automated** and **Multi-channel spam**), and each family has its own sanction. If a spam crosses several triggers at once, the most severe sanction wins.
+3. **It sanctions the member.** The sanction reason states the type of spam detected.
+4. **It tells you.** The sanction is sent to your [logs channel](#logs) with the deleted messages.
+
+## <BotIcon name="Settings" />Set up the anti-spam {#config}
+
+The anti-spam screen is a menu, with one entry per type of spam:
+
+| Entry | What it watches |
+|---|---|
+| "**Messages**" | Spam in channels: flood, duplicates, links, mentions, selfbots… |
+| "**Threads and posts**" | Threads and forum posts created in bursts (see [Thread anti-spam](#threads)). |
+| "**Invites**" | Invites created in bursts (see [Invite anti-spam](#invites)). |
+| "**Arrivals**" | Mass arrivals. The button opens [Auto RaidMode](./raid-mode.md), which handles them. |
+
+Below the entries, "**Ignore**" groups the [channels, roles and members](#ignore) that no anti-spam in the menu monitors.
+
+<Settings start="antispam" />
 
 ### Enable or disable the anti-spam {#toggle}
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Click the "**Anti-spam**" button.
-3. Enable or disable the anti-spam. Everything else is tuned per trigger, in the "**Sanctions**" tab.
+You can tick the anti-spam during the [`/setup` command](../setup.md), or enable it at any time:
 
-### Manage ignored roles, users, and channels {#ignore}
-
-You can exclude certain channels, roles, or even users from anti-spam monitoring for more flexibility. 😉
 1. Run the [`/settings` command](../setup.md#settings).
-2. Click the "**Anti-spam**" button.
-3. Select the different options to ignore in the various selectors:
-- Channel(s) to ignore
-- Role(s) to ignore
-- Member(s) to ignore
+2. Open the "**Protection**" tab.
+3. Click "**Configure**" next to "**Anti-spam**".
+4. Click "**Configure**" next to "**Messages**".
+5. Click "**Enable**" (or "**Disable**") at the top right of the screen.
+
+The "**Messages**" screen groups the switch, the sanctions, the preset, the default duration, the public sanction message and the simulation.
+
+:::warning Required permissions
+The anti-spam sanctions no one unless RaidProtect has the `Ban Members`, `Kick Members` and `Timeout Members` permissions all at once.
+:::
+
+### Choose a preset {#presets}
+
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Choose a preset']} />
+
+A **preset** sets the sanction of every family at once. It is the simplest way to set up the anti-spam:
+
+| Preset | Excess | Spam | Automated | Multi-channel spam |
+|---|---|---|---|---|
+| **Soft** | Warn | Timeout | Jail | Timeout |
+| **Standard** *(default)* | Timeout | Timeout | Jail | Jail |
+| **Strict** *(not recommended)* | Softban | Ban | Ban | Ban |
+
+**Soft** and **Standard** hold the member without sending them away: if the anti-spam is wrong, they do not lose their place on the server. A Jail with no role configured becomes a Timeout.
+
+A server that had chosen its own sanction keeps it, and servers already on Strict keep the ban for automated accounts.
+
+The selector shows "**Custom**" when your settings match no preset. In that case, applying a preset overwrites your settings: we ask you to confirm by checking "**I understand, apply the preset**". The durations specific to some triggers then go back to the [default duration](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Ignore a channel, a role or a member {#ignore}
+
+<SettingsPath to={['Protection', 'Anti-spam', 'Ignore']} />
+
+Choose your exemptions in the "**Ignored channel(s)**", "**Ignored role(s)**" and "**Ignored member(s)**" selectors (25 maximum each).
+
+The channel selector accepts **categories** (all their channels are then ignored), as well as voice channels, stages and forums. Threads follow their parent channel.
+
+RaidProtect ignores by default:
+
+- **Channels whose name contains 'spam'.** For a thread, the parent channel's name counts. The "**Ignore 'spam' channels**" switch, under "**Ignore**", lets you monitor them too.
+- **Members RaidProtect cannot moderate**, because their role is higher than its own.
+- **The staff** (`Administrator`, `Manage Server` or `Manage Messages` permission), as long as you have not ignored any role or member.
+
+:::warning Your staff can be sanctioned
+As soon as you add a role or a member to the list, only that list counts: staff members who are not on it can be sanctioned. A line under the selectors tells you which of the two cases applies.
+:::
+
+### Choose the sanction for each type of spam {#triggers}
+
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Sanctions']} />
+
+Click "**View details**" to the right of "**Sanctions**", then "**Edit**" next to the family to set. Choose the "**Sanction**" and, if needed, the "**Duration**". To put all sanctions back to default, click "**Reset**" at the top right of that screen.
+
+<Settings start="antispamSanctions" />
+
+Each family groups triggers of the same kind. Here is what we detect, with the default sanction (**Standard** preset):
+
+| Family | Trigger | What is detected | Default sanction |
+|---|---|---|---|
+| **Excess** | Spam | Too many messages in a short time. Emojis, stickers and gibberish messages (repeated character, looping words) count too. | Timeout |
+| **Excess** | Flood (screen filled) | Messages that fill the screen: long texts, images, link previews, stickers | Timeout |
+| **Excess** | Attachment spam | Mass sending of files or images | Timeout |
+| **Spam** | Duplicate spam | Copy-pasted or nearly identical messages | Timeout |
+| **Spam** | Link spam | Mass link sending (a Discord invite counts as a link, even without `https://`; several sections of the same page count only once; other Discord links and GIFs stay neutral) | Timeout |
+| **Spam** | Mention spam | Mass mentions | Timeout |
+| **Automated** | Selfbot spam | Using [selfbots](/learn/self-bot) to spam | Jail |
+| **Automated** | External command spam | Using [external commands](/learn/server-raidable) to spam | Jail |
+| **Automated** | Blocked message spam (AutoMod) | Repeated messages blocked by [Discord's AutoMod](#automod) | Jail |
+| *(separate)* | Multi-channel spam | The same message posted in several channels in a short time | Jail |
+
+**Multi-channel spam** is special: when spam hits several channels, its sanction replaces the one of the original trigger, only if it is more severe. Disabling it also turns off all monitoring at the server level.
+
+Here are the [available sanctions](/learn/discord-sanctions) for each family or trigger:
+
+| Sanction | What happens to the member |
+|---|---|
+| **Warn** | They receive a warning. |
+| **Timeout** | They are muted for a set duration. If your server has a [Mute role](./sanctions.mdx#mute), a timeout longer than your [mute threshold](./sanctions.mdx#mute-threshold) goes through that role. Without that role, Discord limits it to 28 days. |
+| **Jail** | They receive the [Jail role](./sanctions.mdx#jail) configured on your server. |
+| **Kick** | They are kicked from the server. |
+| **Softban** | They are banned then immediately unbanned, which deletes their messages. |
+| **Ban** | They are banned. |
+| **Disable** | Nothing: the trigger is completely turned off. |
 
 :::info
-Channels containing "**spam**" in their name are automatically ignored. Users with the administrator permission are completely ignored.
+When a **Jail** becomes a **Timeout** because no role is configured, the screen shows it with "**→ Timeout**". Remember to set that role in the "**Moderation**" tab, "**Sanctions**" module.
 :::
 
-### Configure sanctions by trigger {#triggers}
+#### Advanced mode: set each trigger {#advanced}
 
-You can customize the sanctions applied based on the type of spam detected. This allows a response adapted to the severity of the offense.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Sanctions', 'Advanced mode']} />
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Click the "**Anti-spam**" button.
-3. Go to the "**Sanctions**" tab.
-4. For each trigger, select a specific sanction. You can modify these values using the dropdown menus:
-- **Select a trigger**: choose the type of spam to configure.
-- **Select a sanction**: choose the corresponding sanction.
+Want a different sanction for a single trigger, for example banning link spam but keeping a Softban for mentions? Click "**View details**", then "**Advanced mode**". Choose one or more triggers in "**Select the triggers to edit**", then set their sanction and duration.
 
-#### Sanction types and triggers {#sanctions}
+<SettingsModal name="antispamFamily" />
 
-Here are the different **[available sanctions](/en/learn/discord-sanctions)**:
+Advanced mode stays displayed as long as a family has different settings depending on the trigger. To go back to simple mode, click "**Advanced mode**" again and check "**I understand, align the families**".
 
-- **Warn**: Sends a warning to the member.
-- **Timeout**: Mutes the member for a defined duration.
-- **Mute**: Assigns the [Mute role](./sanctions.mdx#mute) configured on your server.
-- **Jail**: Assigns the [Jail role](./sanctions.mdx#jail) configured on your server.
-- **Kick**: Kicks the member from the server.
-- **Softban**: Bans then immediately unbans the member, thereby deleting their messages.
-- **Ban**: Permanently bans the member.
-- **Disable**: Turns the trigger off completely, no sanction will be applied.
+#### Sanction duration {#duration}
 
-:::note
-For the "Duplicate spam or heavy spam" and "Multi-channel spam" triggers, the mildest selectable sanction is **Timeout** (no Warn): this is serious spam that warrants a firm response.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Default duration']} />
+
+Timeout and jail use the **default duration**, set to 1 hour. To change it across the whole anti-spam, choose Permanent, 5 minutes, 1 hour or 1 day, or "**Custom value**" to enter your own (for example `30m`, `2h`, `7d`).
+
+To give a **family or a trigger its own duration**, choose a "**Duration**" in the window opened by "**Edit**" (or by advanced mode), or enter a "**Custom duration**". The "**Default (global duration)**" option goes back to the default duration.
+
+- A custom duration must be **1 minute minimum**.
+- "**Permanent**" on a Timeout is brought down to 28 days, the maximum allowed by Discord, unless a [Mute role](./sanctions.mdx#mute-threshold) is configured: it then takes over.
+- The duration is ignored for sanctions that do not have one (warn, kick, softban, ban).
+- When multi-channel spam takes over, its duration applies.
+
+### Public sanction message <span className="badge-premium">Premium</span> {#public-message}
+
+By default, each anti-spam sanction is announced by a **public message** in the channel (for example "member has been muted").
+
+<PremiumCard only compact>
+
+You can hide this message for more discreet moderation: <SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Public sanction message']} />, then click "**Disable**".
+
+This setting is shared with the [ScamLens image filter](./scam-images.md): disabling it also hides the announcements for deleted scam images.
+
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Thread anti-spam {#threads}
+
+A member who creates too many threads or forum posts in a short time receives the sanction of your choice. The threads of the burst are deleted, as are those they create in the 5 minutes that follow.
+
+<SettingsPath to={['Protection', 'Anti-spam', 'Threads and posts']} />
+
+Click "**Enable**", then set:
+
+- **The "Threshold"**: 3, 5, 10 or 20 threads and posts created by the same member in 60 seconds. 5 by default.
+- **The "Sanction"**: every sanction is available, jail by default. For a sanction with a duration, choose one or enter your own (1 minute minimum). "**Threads deleted only**" deletes the threads without sanctioning the member.
+
+The [channels, roles and members ignored](#ignore) by the anti-spam apply here: a thread follows its channel or forum. As long as no role or member is ignored, the server team is not targeted, and the `Manage Threads` permission counts as the team. Bots and the server owner are never targeted.
+
+:::warning Required permission
+Without the `Manage Threads` permission, RaidProtect cannot delete the threads of the burst, and it cannot see private threads.
 :::
 
-And here are the **triggers** that RaidProtect can detect, with the sanction applied by default:
+## <BotIcon name="Invite" />Invite anti-spam {#invites}
 
-| Trigger                                | Description                                              | Default sanction    |
-|----------------------------------------|----------------------------------------------------------|---------------------|
-| Spam                                   | Repeated message sending                                 | Warn                |
-| Selfbot spam                           | Using [selfbots](/en/learn/self-bot) to spam             | Softban             |
-| Mention spam                           | Repeated mass mentions                                   | Softban             |
-| Link spam                              | Mass link sending                                        | Ban                 |
-| External command spam                  | Using [external commands](/en/learn/server-raidable) to spam                          | Ban                 |
-| Attachment spam                        | Mass sending of files or images                          | Disabled            |
-| Duplicate spam or heavy spam           | Copy-pasted messages or excessive spam                   | Softban             |
-| Scam images (Crypto Scam)              | Scam images detected by [ScamLens](./scam-images.md) | Timeout             |
-| Multi-channel spam                     | Spam spread across several channels                      | Jail                |
+A member who creates too many invites in a short time receives the sanction of your choice. The invites of the burst are deleted, as are those they create in the 5 minutes that follow.
 
-:::info
-The **Multi-channel spam** trigger is special: its sanction replaces the one from the original trigger when the spam hits several channels, but only if it is more severe.
+<SettingsPath to={['Protection', 'Anti-spam', 'Invites']} />
+
+Click "**Enable**", then set:
+
+- **The "Threshold"**: 3, 5, 10 or 20 invites created by the same member in 60 seconds, or any number you choose between 2 and 50. 5 by default.
+- **The "Bots"**: a bot that creates invites (invite tracking, partnerships) is ignored by default. You can count it like members: its permissions then no longer protect it, only "**Ignore**" and a role above RaidProtect's do.
+- **The "Sanction"**: every sanction is available, jail by default. For a sanction with a duration, choose one or enter your own (1 minute minimum). "**Invites deleted only**" deletes the invites without sanctioning the member.
+
+The [channels, roles and members ignored](#ignore) by the anti-spam apply here. As long as no role or member is ignored, the server team is not targeted. The server owner is never targeted.
+
+The same screen opens from the [`/invites` command](./invites.md), alongside the [automatic limit](./invites.md#auto-limit) on invites. The two settings are independent: the limit keeps the server under a number of invites, the anti-spam sanctions whoever creates too many at once.
+
+:::warning Required permissions
+- Without the `Manage Channels` permission, Discord does not report created invites to RaidProtect: the anti-spam sees nothing.
+- Without the `Manage Server` permission, RaidProtect cannot delete the invites of the burst.
 :::
 
-<AntiSpamSanctionsSettingsMockup />
+## <BotIcon name="Search" />Simulate spam {#simulation}
 
-:::info Premium: discreet moderation
-By default, every anti-spam sanction is announced by a **public message** in the channel. **Premium** servers can hide this message for more discreet moderation.
-:::
+A member spammed without being sanctioned, or, on the contrary, a member was wrongly sanctioned? The **simulation** tells you whether the anti-spam would trigger in a specific situation, and why.
 
-#### Sanctions duration {#duration}
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Simulate']} />
 
-When the sanctions applied by the anti-spam support a duration (mute, timeout, jail), you can set a **single duration** applied to all of these sanctions (1 hour by default).
+Choose the "**Member to test**", the "**Channel to test**" and the "**Spam type**".
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Click the "**Anti-spam**" button.
-3. Go to the "**Sanctions**" tab.
-4. Pick a predefined duration in the "**Sanctions duration**" selector, or click "**Custom duration**" to enter the value of your choice (e.g. `30m`, `2h`, `7d`).
+<SettingsModal name="antispamSimulate" />
 
-:::info
-The duration is ignored for sanctions that do not support one (kick, softban, ban, warn).
-:::
+The simulation checks the permissions, the exemptions and the planned sanction. The result shows:
 
-## 📑 Anti-spam logs {#logs}
+- the member's **peak over the last hour**, as a percentage of the threshold;
+- the verdict and the sanction that would be applied.
 
-Detailed logs are generated with all the messages deleted by the anti-spam. You can simply download or expand the content.
+## <BotIcon name="Bots" />Discord's AutoMod {#automod}
+
+**Discord's AutoMod** blocks messages according to your rules. RaidProtect uses it in two ways:
+
+- **Sanction repetition**: when a member chains messages that get blocked, the "**Blocked message spam (AutoMod)**" trigger sanctions them (**Automated** family). For this, the AutoMod rule must send its **alerts** to a channel RaidProtect can see: it is thanks to these alerts that we spot blocked messages.
+- **Record each blocked message**: if sanctions are active on your server, each message blocked by an AutoMod rule is recorded as a warning in the member's history, unless the rule already applies a timeout. The member does not receive a private message for this warning. More details on the [sanctions](./sanctions.mdx) page.
+
+## <BotIcon name="Time" />Preventive slowmode <span className="badge-premium">Premium</span> {#slowmode}
+
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
+
+A channel is running wild but nobody is spamming? Your channels' slowmode adjusts on its own according to their message rate, without sanctioning anyone.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Anti-spam logs {#logs}
+
+Each sanction is sent to your logs channel, with the type of spam as the reason. For all sanctions except the warning, a file containing the deleted messages is attached: you can download or expand it.
+
+For threads and invites, the log names the member and lists what was deleted. If the member creates more in the 5 minutes that follow, a second log lists those in turn.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Collapsed" default>
 
-![Anti-spam logs screenshot](../assets/rp-logs-anti-spam.webp)
+![RaidProtect anti-spam log with the file of deleted messages collapsed](../assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Expanded">
 
-![Expanded anti-spam logs screenshot](../assets/rp-logs-anti-spam-expand.webp)
+![RaidProtect anti-spam log with the list of deleted messages expanded](../assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -137,18 +270,34 @@ Detailed logs are generated with all the messages deleted by the anti-spam. You 
 
 ## Frequently asked questions {#faq}
 
-### Does anti-spam work without any configuration?
+### How do I block spam on a Discord server?
 
-Yes. It automatically detects and blocks spam behavior right from installation. You can then customize the sanction for each type of spam to fit your needs.
+Add RaidProtect, then enable the anti-spam in `/settings`, "**Protection**" tab. It automatically sanctions members who send too many messages, links, files or mentions. The [HoneyPot](./honeypot.md) completes the protection by trapping spam accounts.
+
+### Is RaidProtect's anti-spam free?
+
+Yes. Detection, presets and the choice of sanctions are free. Only hiding the [public sanction message](#public-message) and [preventive slowmode](./slowmode.md) are reserved for [Premium](/premium) servers.
+
+### Does the anti-spam work without any configuration?
+
+You just need to enable it, during the `/setup` command or in `/settings`, "**Protection**" tab. It then uses the Standard preset, which suits most servers. You can then change preset or adjust each family.
+
+### Why did the bot not sanction a member who is spamming?
+
+Use the [simulation](#simulation): it checks RaidProtect's permissions, the role hierarchy, the exemptions, the channel and the sanction for the type of spam, then shows the member's activity peak against the threshold. If you test with your own account, this is often normal: staff is ignored by default.
+
+### What is the difference between the anti-spam and Discord's AutoMod?
+
+Discord's AutoMod blocks messages that break your rules. The anti-spam looks at repetition and sanctions the member. The two work together: a member who chains messages blocked by [AutoMod](#automod) is sanctioned by the anti-spam.
 
 ### Does the anti-spam have security levels (high, medium, low)?
 
-No. The anti-spam is simply enabled or disabled. Fine-tuning is per trigger: each type of spam has its own sanction, which you can adjust or disable completely.
+No sensitivity level: the anti-spam is simply enabled or disabled. However, three sanction presets are offered (Soft, Standard and Strict), and each family or trigger can get its own sanction.
 
-### Can I exclude certain channels or members from anti-spam?
+### Can I exclude certain channels or members from the anti-spam?
 
-Yes, you can ignore specific channels, roles or members. Channels whose name contains "spam" are ignored automatically, and members with the administrator permission are always ignored.
+Yes, you can [ignore](#ignore) specific channels, categories, roles or members. Channels whose name contains 'spam' are ignored automatically. Staff (Administrator, Manage Server, Manage Messages) is ignored as long as you have not added any role or member to the list.
 
 ### Can I choose the sanction applied to spam?
 
-Yes. Each type of spam (trigger) can get its own sanction, from a simple Warn to a Ban, including Timeout, Mute, Jail, Kick or Softban. You can also disable a trigger completely.
+Yes. Choose a [preset](#presets), set each family's sanction, or switch to [advanced mode](#advanced) to set each trigger, from a warning to a ban. You can also completely disable a trigger and give each one its own duration.

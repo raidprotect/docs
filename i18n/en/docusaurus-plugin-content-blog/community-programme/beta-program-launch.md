@@ -1,5 +1,6 @@
 ---
 title: 'Beta Program Launch'
+description: "Try RaidProtect's new features before anyone else and help us improve them: the beta program is open, here is how to join."
 tags: [community]
 authors: [derrios, zallom]
 slug: beta-program-launch

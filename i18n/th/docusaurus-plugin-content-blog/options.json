@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "บล็อก",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "บล็อกของบอทรักษาความปลอดภัย Discord อย่าง RaidProtect: อัปเดต ฟีเจอร์ใหม่ ข่าวสารจากชุมชน และการเพิ่มภาษาแปล",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "บล็อก",
+    "description": "The label for the left sidebar"
+  }
+}

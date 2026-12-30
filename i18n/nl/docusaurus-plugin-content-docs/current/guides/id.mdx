@@ -1,0 +1,86 @@
+---
+title: "Een Discord-ID vinden"
+sidebar_label: ID's gebruiken
+description: "Vind het ID van een gebruiker, kanaal, server of bericht op Discord met de Developer Mode, op computer en mobiel."
+keywords: ["gebruikers-ID", "ID kopiëren", "ontwikkelaarsmodus", "server-ID", "kanaal-ID"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Een Discord-ID is een uniek nummer dat elke gebruiker, elk kanaal, elke server en elk bericht krijgt. Het verandert nooit, in tegenstelling tot een gebruikersnaam. Om het te kopiëren moet je eerst de Developer Mode van Discord inschakelen.
+
+Bij moderatie kun je met het ID:
+- **een afwezige sanctioneren**: iemand bannen die de server al heeft verlaten;
+- **de juiste persoon aanwijzen**, ook als meerdere leden een gelijkaardige naam of veel speciale tekens hebben;
+- **een spoor bewaren**: het lid kan van naam veranderen, niet van ID.
+
+## <BotIcon name="Settings" />De Developer Mode inschakelen {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Zonder deze modus toont Discord de optie om een ID te kopiëren niet.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Op Discord Desktop/Web" default>
+
+    1. **Open de gebruikersinstellingen**: klik linksonder op het tandwielpictogram.
+    2. **Open het tabblad “Geavanceerd”** in de zijbalk.
+    3. **Schakel de optie “Developer Mode” in.** De schakelaar wordt blauw.
+
+  </TabItem>
+  <TabItem value="mobile" label="Op Discord Mobile">
+
+    1. **Open de gebruikersinstellingen**: tik rechtsonder op je avatar en dan rechtsboven op het tandwielpictogram.
+    2. **Open “Geavanceerd”** door door de lijst te scrollen.
+    3. **Schakel de optie “Developer Mode” in.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Een ID kopiëren {#copier-un-identifiant}
+
+Kies van welk item je het ID wilt:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Gebruikers-ID" default>
+
+    1. **Rechtsklik** op de avatar of de gebruikersnaam.
+    2. Klik op “**Gebruikers-ID kopiëren**”.
+
+  </TabItem>
+  <TabItem value="channel" label="Kanaal-ID">
+
+    1. **Rechtsklik** op de naam van het kanaal, in de kanalenlijst.
+    2. Klik op “**Kanaal-ID kopiëren**”.
+
+  </TabItem>
+  <TabItem value="server" label="Server-ID">
+
+    1. **Rechtsklik** op de naam van de server, linksboven.
+    2. Klik op “**Server-ID kopiëren**”.
+
+  </TabItem>
+  <TabItem value="message" label="Bericht-ID">
+
+    1. **Rechtsklik** op het bericht.
+    2. Klik op “**Bericht-ID kopiëren**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Een ID gebruiken met RaidProtect {#utilisation-avec-raidprotect}
+
+Plak in de commando's van RaidProtect het ID in plaats van de vermelding:
+
+- [`/ban user:123456789012345678 reason:Schending van de serverregels`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Je kunt een gebruiker met zijn ID bannen, ook als hij niet online is of niet op je server zit.
+:::

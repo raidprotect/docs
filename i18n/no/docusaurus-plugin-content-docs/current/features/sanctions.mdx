@@ -1,0 +1,520 @@
+---
+title: "Sanksjonshistorikk på Discord: saksmappe og eskalering"
+heading: "Sanksjonshistorikk og automatisk opptrapping"
+sidebar_label: Sanksjonshistorikk
+description: "Finn alle sanksjonene på Discord-serveren din: hvem, når, hvorfor. Søk, redigering, statistikk og automatisk eskalering av sanksjoner."
+keywords: ["historikk", "rulleblad", "advarsel", "warn", "eskalering", "fengsel", "jail", "mute", "slette en sanksjon"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+
+
+import Icon from "@site/src/components/Icon";
+
+Har et medlem allerede fått en advarsel? Av hvem, og hvorfor? **Sanksjonshistorikken** i RaidProtect holder oversikt over alle [sanksjoner](/learn/discord-sanctions) som er gitt på Discord-serveren din. Modereringsteamet ditt kan se saksmappen til et medlem, rette en sanksjon og la [eskaleringen](#escalation) sanksjonere gjengangere hardere.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Hva den brukes til:** vite hvem som er sanksjonert, når, av hvem og hvorfor.
+- <BotIcon name="Time" />**Som standard:** alle sanksjoner lagres. Eskalering og medlemmenes tilgang til egne sanksjoner er slått av.
+- <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Moderering', 'Sanksjoner']} />
+
+</InBrief>
+
+## <BotIcon name="AuditLogs" />Slik fungerer historikken {#working}
+
+RaidProtect lagrer automatisk modereringshandlingene som utføres på serveren din, enten de går via boten eller ikke:
+
+- **Manuelle sanksjoner:** alle [modereringskommandoene](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn` …).
+- **Automatiske sanksjoner:** de fra beskyttelsesmodulene våre ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md) …).
+- **Sanksjoner gitt uten RaidProtect:** utestengelser, utkastelser og timeouts som er gitt på andre måter.
+- **Discords AutoMod:** timeouts den gir, og en [advarsel per blokkert melding](#automod-warn).
+
+Hver lagrede sanksjon inneholder den sanksjonerte brukeren, moderatoren som er ansvarlig, typen sanksjon, årsaken (opptil 512 tegn), dato og klokkeslett, og om brukeren ble varslet.
+
+### Privat melding til det sanksjonerte medlemmet {#notifications}
+
+Det sanksjonerte medlemmet får en privat melding med sanksjonen og årsaken. For utkastelser, softbans og midlertidige utestengelser inneholder meldingen også en **knapp med en invitasjon til serveren**, slik at medlemmet kan komme tilbake når sanksjonen er over.
+
+RaidProtect bekrefter deretter statusen for utsendingen: **mottatt**, **DM stengt**, **utløpt** eller **stille** (med alternativet `[--silent]`).
+
+### Meldinger blokkert av Discords AutoMod {#automod-warn}
+
+Hver melding som blokkeres av en AutoMod-regel, oppretter en **advarsel** i navnet til «**Discord Automod**». Den er stille (ingen DM). Årsaken nevner regelen som ble utløst og siterer passasjen som ble blokkert.
+
+Advarselen gis ikke:
+
+- hvis regelen allerede gir en timeout,
+- hvis medlemmet får en strengere sanksjon (timeout, mute, jail, utkastelse, softban, utestengelse, karantene) innen 10 sekunder rundt blokkeringen, for eksempel fra [HoneyPot](./honeypot.md) eller [antispam](./anti-spam.mdx) for den samme meldingen.
+
+Denne innstillingen er slått på som standard. For å slå den av klikker du på «**Rediger**» og fjerner avkryssingen for «**Advar forfatteren av den blokkerte meldingen**»:
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Synkroniseringsalternativer']} />
+
+## <BotIcon name="Search" />Søke etter sanksjoner {#search}
+
+`/sanctions search` finner sanksjoner i historikken. Du kan kombinere flere kriterier, for eksempel alle utestengelser gitt av en bestemt moderator.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+<Settings start="sanctions:search" />
+
+- `[user]`: alle sanksjonene til en bruker. Hvis kontoen er en del av en gruppe med [dobbeltkontoer](./alt-accounts.md), vises sanksjonene til de koblede kontoene også.
+- `[moderator]`: alle sanksjonene gitt av en moderator.
+- `[type]`: typen sanksjon (Utestengelse, Opphevet utestengelse, Utkastelse, Jail, Løslatelse, Karantene, Timeout, Opphevet timeout, Mute, Opphevet mute, Advarsel, Sendt tilbake til captcha).
+- `[reason]`: et ord eller en passasje fra årsaken.
+- `[date]`: datoen for sanksjonen.
+- `[status]`: [statusen](#status) til sanksjonen (Aktiv, Utløpt, Avbrutt).
+- `[moderator_type]`: hvem som sanksjonerte (Menneskelige handlinger, Automatiserte handlinger, Handlinger fra RaidProtect, Handlinger fra Discord, Antispam, Utløp, Antiscam, HoneyPot, Eskalering, Discord Automod, Discord Expiration).
+- `[public]`: [publiser resultatene i kanalen](#public) i stedet for å beholde dem for deg selv.
+
+## <BotIcon name="Info" />Se en sanksjon {#info}
+
+`/sanctions info` viser alle detaljene i en sanksjon.
+
+<Command name="/sanctions info (id) [public]" />
+
+Bytt ut `(id)` med ID-en til sanksjonen. Legg til `[public]` for å [publisere kortet i kanalen](#public).
+
+<Settings start="sanctions:info" />
+
+«...»-menyen ved siden av tittelen på kortet inneholder «**Rediger**», «**Gjør om til jail**» (for en pågående utestengelse) og «**Slett**», avhengig av tillatelsene dine. Når bare én handling er mulig, forblir den en enkel knapp.
+
+### Gjøre om en utestengelse til jail {#ban-to-jail}
+
+I «...»-menyen på kortet til en pågående utestengelse (permanent, eller midlertidig og ikke avsluttet ennå) opphever «**Gjør om til jail**» Discord-utestengelsen slik at medlemmet kan komme tilbake, og setter medlemmet i [jail](#jail) så snart det er tilbake, før captchaen og velkomstmeldingen.
+
+- Et vindu oppsummerer endringen: bekreft med «**Opphev utestengelse, jail ved retur**».
+- Sanksjonen beholder årsaken, moderatoren og startdatoen. En midlertidig utestengelse blir en jail som avsluttes på samme dato, og en permanent utestengelse blir en permanent jail.
+- Handlingen vises bare for medlemmer som har tillatelsene **Utesteng medlemmer** og **Gi medlemmer timeout**, og for serverens eier.
+- Du må ha satt opp en [jail-rolle](#jail), plassert under RaidProtects rolle. RaidProtect trenger tillatelsene **Utesteng medlemmer** og **Administrer roller**.
+
+## <BotIcon name="ChannelText" />Del et svar med teamet {#public}
+
+Svarene fra `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) og [`/modview`](./moderation.mdx#modview) er bare synlige for deg. For at hele teamet skal se den samme meldingen, kan du publisere dem i kanalen:
+
+- med alternativet `public` i kommandoen: svaret vises direkte i kanalen;
+- eller med knappen «**Gjør offentlig**» i svaret. På `/modview` åpnes først et bekreftelsesvindu, deretter slettes din private kopi.
+
+:::warning
+Det publiserte svaret er fullstendig, ingenting skjules. På et `/modview`-kort blir det interne notatet, de koblede kontoene og medlemmets siste slettede melding synlige for hele kanalen: publiser det i en kanal som bare er for teamet.
+:::
+
+Bare personen som kjørte kommandoen, kan bruke knappene i den publiserte meldingen, så lenge personen fortsatt kan kjøre kommandoen: tillatelsene kontrolleres på nytt ved hvert klikk. Ett unntak på et publisert [`/modview`](./moderation.mdx#modview)-kort: knappene «**Se alle sanksjoner**» og «**Notat**» kan også brukes av medlemmer som kan kjøre `/sanctions` eller `/note`.
+
+RaidProtect trenger tillatelsen **Send meldinger** i kanalen (**Send meldinger i tråder** i en tråd). Uten den forblir svaret privat, med en advarsel som nevner tillatelsen som mangler.
+
+En grunn som er for lang til å få plass i knappene på svaret (særlig med sammensatte emojier), avvises med en melding.
+
+## <BotIcon name="TrendingUp" />Statistikk over sanksjoner {#stats}
+
+`/sanctions stats` gir en oversikt over sanksjonene på serveren din i en periode.
+
+<Command name="/sanctions stats [period] [moderator] [public]" />
+
+- `[period]`: siste 7, 14, 30 *(standard)* eller 90 dager, eller siste 12 måneder. Med en velger under statistikken kan du bytte periode.
+- `[moderator]`: bare sanksjonene som denne moderatoren har gitt.
+- `[public]`: [publiser statistikken i kanalen](#public).
+
+Der finner du:
+
+- antall sanksjoner i perioden, sammenlignet med forrige periode;
+- et diagram over sanksjonene over tid, fra 12-timersintervaller over 7 dager til én søyle per måned over 12 måneder;
+- fordelingen etter type sanksjon;
+- andelen automatiske sanksjoner og andelen fra teamet ditt;
+- de 5 mest aktive moderatorene og de 5 mest sanksjonerte medlemmene.
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sanksjoner per periode** | Opptil 2 000 | Opptil 100 000 |
+
+De siste 7 dagene er alltid tilgjengelige, uansett antall sanksjoner: nok til å følge et pågående raid. Over 100 000 sanksjoner må du velge en kortere periode.
+
+## <BotIcon name="Custom" />Rediger en sanksjon {#edit}
+
+`/sanctions edit` endrer årsaken eller varigheten til en sanksjon, for å rette en feil eller legge til detaljer.
+
+<Command name="/sanctions edit (id) [reason] [duration]" />
+
+- `(id)`: ID-en til sanksjonen som skal redigeres.
+- `[reason]`: den nye årsaken, maks 512 tegn.
+- `[duration]`: den nye varigheten, for eksempel `1d 2h`.
+
+![Skjermbilde av redigering av en sanksjon](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
+
+:::warning
+Redigeringen oppdaterer historikken, men endrer ikke sanksjonen som er gitt på Discord. En utestengt bruker forblir for eksempel utestengt.
+:::
+
+## <BotIcon name="Trash" />Slett en sanksjon {#delete}
+
+Er en sanksjon gitt ved en feil, eller skal den oppheves før den er over? `/sanctions delete` åpner et vindu der du velger:
+
+- «**Avbryt**» opphever sanksjonen og beholder den i historikken, merket som avbrutt,
+- «**Avbryt og slett**» opphever den og sletter den fra historikken,
+- «**Slett**» sletter den fra historikken uten å oppheve den.
+
+En sanksjon som er slettet, kan ikke gjenopprettes.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Bytt ut `(id)` med ID-en til sanksjonen. `[reason]` **begrunner slettingen** og lagres i loggene.
+
+![Skjermbilde av sletting av en sanksjon](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## <BotIcon name="Backup" />Tøm en saksmappe {#clear}
+
+`/sanctions clear` sletter på én gang sanksjonshistorikken til et medlem, eller til hele serveren.
+
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
+
+- `[user]`: medlemmet du tømmer saksmappen til. Hvis du lar feltet stå tomt, tømmes **hele serverens** saksmappe.
+- `[reason]`: årsaken til slettingen, som lagres i loggene.
+- `[type]`, `[moderator]`, `[moderator_type]` og `[status]`: tøm bare sanksjonene som samsvarer, med de samme filtrene som i [`/sanctions search`](#search). De valgte filtrene vises igjen i forhåndsvisningen og i loggen.
+
+For å tømme saksmappen til et medlem trenger du tillatelsen **Administrer server**.
+
+Før noe slettes, viser en forhåndsvisning hvor mange sanksjoner som slettes per type. Bekreft med «**Slett**», eller behold saksmappen som den er.
+
+Når du tømmer en saksmappe, slettes bare historikken. Ingenting oppheves på Discord:
+
+- sanksjoner som **fortsatt pågår**, beholdes: utestengelser, jails, mutes, karantener, og stemmeutestengelser og stemmemutes som ikke er avsluttet ennå. Bruk [`/sanctions delete`](#delete) for å oppheve en av dem;
+- timeouts slettes fra historikken: Discord opphever dem av seg selv når de utløper;
+- rapporter og notater berøres ikke.
+
+:::warning
+Å tømme **hele serverens** saksmappe er forbeholdt **serverens eier**, kan gjøres én gang per 24 timer og er permanent. For å bekrefte skriver eieren inn servernavnet i et vindu.
+:::
+
+## <BotIcon name="Success" />Statuser for sanksjoner {#status}
+
+| **Status** | **Ikon** | **Betydning** |
+| --- | --- | --- |
+| `Aktiv` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Sanksjonen pågår. |
+| `Utløpt` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Sanksjonen er utløpt. |
+| `Avbrutt` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Sanksjonen er avbrutt av en moderator. |
+| `Mislyktes` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Sanksjonen mislyktes (manglende tillatelser). |
+
+### Håndtering av duplikater {#duplicates}
+
+Hvis medlemmet allerede har en aktiv sanksjon når du sanksjonerer, kan du:
+
+- **Slå sammen** de to sanksjonene: varighetene legges sammen hvis mulig, og årsakene settes etter hverandre.
+- **Avbryte** den aktive sanksjonen og opprette en ny sanksjon.
+- **Overskrive** den aktive sanksjonen med opplysningene fra den nye.
+
+![Skjermbilde av håndtering av sanksjonsstatuser](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
+
+## <BotIcon name="Settings" />Oppsett av sanksjoner {#config}
+
+1. Kjør [kommandoen `/settings`](../setup.md#settings).
+2. Åpne fanen «**Moderering**».
+3. Klikk på «**Konfigurer**» ved siden av «**Sanksjoner**».
+
+<Settings start="sanctions" />
+
+Alle innstillingene nedenfor finner du på denne skjermen. Noen er samlet på tre linjer, og hver av dem stilles inn i et vindu med «**Rediger**»:
+
+| Linje | Hva den stiller inn |
+|---|---|
+| «**Synkroniseringsalternativer**» | [Discord-karantenen](#discord-quarantine) og [advarselen for meldinger blokkert av AutoMod](#automod-warn) |
+| «**Innstillinger for synlighet**» | [Personvernet for sanksjoner](#sanctions-privacy) og [visning av medier](#show-medias) |
+| «**Opprydding etter sanksjonert medlem**» | Slettingen av [meldingene](#ban-delete) og [invitasjonene](#delete-invites) til medlemmet |
+
+### Slå av sanksjoner {#disable}
+
+Du kan **slå av sanksjonssystemet helt**. RaidProtect lagrer da ingen sanksjoner i historikken, og de tilhørende kommandoene er utilgjengelige.
+
+<SettingsPath to={['Moderering', 'Sanksjoner']} />
+
+Klikk på «**Deaktiver**» til høyre for tittelen på skjermen, eller på «**Slå på**» for å slå det på igjen.
+
+### <BotIcon name="Block" />Jail {#jail}
+
+**Jail** isolerer et medlem med en rolle med sterkt begrensede tillatelser. Det er strengere enn en vanlig mute. Uten Jail-rolle er kommandoene [`/jail`](./moderation.mdx#jail) og [`/tempjail`](./moderation.mdx#tempjail) utilgjengelige.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Jail']} />
+
+Klikk på «**Rediger**», og velg deretter en eksisterende rolle i velgeren, eller klikk på «**Opprett en for meg**».
+
+<Settings start="jail" />
+
+Knappen «**Opprett en for meg**» åpner et vindu der du gir rollen et navn (som standard `I fengsel`) og velger **informasjonskanalen** for medlemmer i jail:
+
+- **Velg en eksisterende kanal**: den beholder synligheten den har nå.
+- **Opprett en ny kanal** ved å skrive inn et navn (som standard `begrenset-tilgang`).
+
+Vi fjerner tillatelsen til å se kanalene på serveren fra rollen. I informasjonskanalen kan medlemmer i jail lese meldingen og historikken, men ikke skrive, reagere eller opprette tråder. Denne kanalen tilsvarer plassholderen i [informasjonspanelene](./display.mdx), som styres automatisk av Jail-oppsettet. For å endre den senere bruker du knappen «**Endre kanalen**» på Jail-skjermen.
+
+De automatiske modulene ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [falske rapportører](./reports.md#bad-reporters)) tilbyr Jail selv uten en rolle som er satt opp, med merknaden «**Ikke satt opp, faller tilbake til Timeout**»: sanksjonen som gis, er da en timeout.
+
+:::warning
+Hvis Jail-rollen fortsatt kan se noen kanaler, lister Jail-skjermen dem opp i en rute: nekt rollen tillatelsen `Se kanalen` i disse kanalene, eller opprett en ny rolle med «**Opprett en for meg**».
+
+Så lenge aktive sanksjoner bygger på Jail- eller Mute-rollen, kan du ikke bytte den: opphev disse sanksjonene, eller vent til de utløper.
+:::
+
+#### Roller ved jail {#jail-roles}
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Jail', 'Håndtering av roller ved jail']} />
+
+Denne velgeren bestemmer hva RaidProtect gjør med rollene til medlemmet når medlemmet settes i jail:
+
+- «**Legg til jail-rollen**» *(standard)*: medlemmet beholder rollene sine, og jail-rollen legges til.
+- «**Erstatt alle roller**»: vi **fjerner alle rollene til medlemmet** så lenge jailen varer, og gir dem tilbake ved løslatelsen. Det er strengere: en annen rolle som medlemmet har, med uttrykkelige tillatelser, kan ikke lenger omgå begrensningene til Jail-rollen.
+
+#### Hengelås på kallenavnet {#jail-nickname}
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Jail', 'Hengelås på kallenavnet']} />
+
+Med denne innstillingen ser du medlemmene i jail med et øyekast: ved jail legger RaidProtect 🔒 foran kallenavnet til medlemmet, og fjerner det ved løslatelsen. Den er slått av som standard.
+
+RaidProtect trenger tillatelsen **Administrer kallenavn**, og rollen må ligge over medlemmets høyeste rolle. Kallenavnet til serverens eier kan ikke endres. Når hengelåsen ikke kan settes på eller fjernes, oppgir RaidProtect årsaken.
+
+### <BotIcon name="SanctionsQUARANTINE" />Synkronisert Discord-karantene {#discord-quarantine}
+
+Discords AutoMod kan sette et medlem i karantene når profilen bryter en regel (kallenavn, servertagg). Med denne innstillingen følger RaidProtect karantenen: medlemmet får **jail-rollen**, og en sanksjon **Karantene** lagres i historikken. Årsaken oppgir hva AutoMod blokkerte: kallenavn på serveren, visningsnavn, brukernavn eller servertagg. Medlemmet kommer ut så snart Discord opphever karantenen.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Synkroniseringsalternativer']} />
+
+Klikk på «**Rediger**», kryss av for «**Synkroniser karantenen**» og bekreft. Denne innstillingen krever en [Jail-rolle](#jail). Hvis du slår den av, frigjøres karantenene den har satt.
+
+### <BotIcon name="Trash" />Opprydding etter sanksjonert medlem {#cleanup}
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Opprydding etter sanksjonert medlem']} />
+
+Klikk på «**Rediger**». Vinduet som åpnes, styrer hva RaidProtect sletter etter et sanksjonert medlem: meldingene ved utestengelse og invitasjonene.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Meldinger slettet ved utestenging {#ban-delete}
+
+Velgeren «**Meldinger slettet ved utestenging**» bestemmer hvilke meldinger som slettes som standard når en moderator utestenger uten å oppgi en varighet. Velg «**Ingen sletting**» (standard), 1 time, 6 timer, 12 timer, 1 dag, 3 dager eller 7 dager. En verdi som er oppgitt i kommandoen, går foran.
+
+Den gjelder overalt der en moderator kan utestenge: `/ban`, `?ban`, `/tempban`, men også utestengelsesknappene på kort og rapporter (uten `--delete-messages`), og utestengelser som utvides til [koblede kontoer](./alt-accounts.md#modes). Automatiske utestengelser (antispam, HoneyPot …) berøres ikke.
+
+#### Invitasjoner fra det sanksjonerte medlemmet {#delete-invites}
+
+Et utestengt eller utkastet medlem beholder invitasjonene det har opprettet, og de fortsetter å bringe folk inn. RaidProtect kan slette dem etter at sanksjonen er gitt. Boten rører bare invitasjoner som medlemmet har opprettet, og sletter dem i det tempoet Discord tillater. Loggen for sanksjonen oppgir hvor mange invitasjoner som ble slettet.
+
+- **På forespørsel**: alternativet `delete-invites` i `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` og `/tempjail`, eller avkrysningsboksen «**Slett invitasjonene deres**» i vinduet [Sanction User](./moderation.mdx#context-menu) som åpnes med høyreklikk.
+- **Automatisk** <PremiumTag />: i vinduet krysser du av for sanksjonene RaidProtect sletter invitasjoner etter («**Utestengelse**», «**Softban**», «**Utkastelse**», «**Jail**»). En utestengelse eller utkastelse som gjøres fra Discord, teller også. Ingen sanksjon er avkrysset som standard. Uten Premium viser linjen «**Bare på forespørsel (automatisk med premium)**».
+
+Alternativet i kommandoen og avkrysningsboksen i vinduet Sanction User går foran denne innstillingen.
+
+RaidProtect trenger tillatelsen **Administrer server** for å lese og slette invitasjoner. Uten den sier loggen for sanksjonen fra om det.
+
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
+
+Discords timeout er begrenset til 28 dager. For lengre varigheter setter du opp en **Mute-rolle**: når varigheten til en mute overstiger [den fastsatte terskelen](#mute-threshold), gir boten rollen til medlemmet i stedet for en Discord-timeout.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Mute']} />
+
+Klikk på «**Rediger**», og velg deretter en eksisterende rolle i velgeren «**Mute-rolle**», eller klikk på «**Opprett en for meg**» (vi oppretter rollen `Dempet` og fjerner skrivetillatelsen i alle kanaler).
+
+<Settings start="mute" />
+
+#### Mute-terskel {#mute-threshold}
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Mute', 'Mute-terskel']} />
+
+**Mute-terskelen** stilles inn på samme skjerm som rollen. Den bestemmer fra hvilken varighet boten bruker Mute-rollen i stedet for Discords timeout.
+
+Velg «**Hele tiden**», «**1 time**» (standard), «**1 dag**», «**Timeout forlenget (=28 dager)**» eller «**Egendefinert verdi**» (fra 0 til 28 dager, for eksempel `3d 1h 15m`). «**Hele tiden**» (verdien 0) bruker aldri Discords timeout: hver mute går via rollen.
+
+Utover 28 dager brukes Mute-rollen alltid hvis den er satt opp. Alternativet `[--force-timeout]` i [kommandoen `/mute`](./moderation.mdx#timeout) tvinger Discords timeout til tross for terskelen.
+
+:::info
+Terskelen gjelder for **alle timeouter**: de fra moderatorene dine, de fra de automatiske beskyttelsene i RaidProtect ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) og de fra Discords AutoMod. Derfor tilbyr ikke disse beskyttelsene Mute som eget valg lenger: velg en timeout, så blir den en mute over terskelen. En beskyttelse som allerede er satt til Mute, beholder det.
+:::
+
+### <BotIcon name="Key" />Personvern for sanksjoner {#sanctions-privacy}
+
+Velg hva medlemmene kan se av **sine egne sanksjoner**, med kommandoen [`/my-sanctions`](./utilities.mdx#my-sanctions) eller knappen **Se mine sanksjoner**.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Innstillinger for synlighet', 'Tilgangsnivå']} />
+
+Klikk på «**Rediger**», og velg deretter «**Tilgangsnivå**»:
+
+| **Nivå**                             | **Beskrivelse**                                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Av *(standard)*                      | Brukere kan ikke se sanksjonene sine.                                                               |
+| Bare sanksjoner                      | Brukere kan bare se sanksjonene sine og gjenstående tid, hvis det er aktuelt.                       |
+| Med årsaker                          | Brukere kan se sanksjonene sine og årsaken, uten identiteten til moderatoren.                       |
+| Med årsaker og moderatorer           | Brukere kan se alt om sanksjonene sine.                                                             |
+
+<SettingsModal name="sanctionsPrivacy" />
+
+Uansett nivå har **moderatorene full tilgang** til sanksjonshistorikken med modereringsverktøyene.
+
+### <BotIcon name="Display" />Vis medier {#show-medias}
+
+Denne innstillingen bestemmer om medlemmene ser lenker til bilder og videoer i årsaken til sanksjonene sine, med [`/my-sanctions`](./utilities.mdx#my-sanctions) eller i den private meldingen de får. Den er slått av som standard: lenker som inneholder disse filtypene, fjernes da fra årsaken som vises.
+
+`png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Innstillinger for synlighet']} />
+
+Klikk på «**Rediger**», kryss av eller fjern avkryssingen for «**Vis bildene i årsaken**», og bekreft.
+
+## <BotIcon name="Warning" />Eskalering av sanksjoner {#escalation}
+
+Når sanksjonene til et medlem hoper seg opp, gir eskaleringen neste sanksjon for deg. For eksempel: ved 3. advarsel en timeout på én time, og ved 5. en timeout på én dag. Hvert av disse stegene kalles et **trinn**.
+
+Eskaleringen er slått av som standard. Slik slår du den på:
+
+<SettingsPath to={['Moderering', 'Modereringsregler']} />
+
+RaidProtect foreslår allerede trinn: behold dem, endre dem eller fjern dem. Klikk deretter på «**Slå på**» ved siden av «**Eskalering av sanksjoner**».
+
+<Settings start="policies" />
+
+### Sette opp et trinn {#escalation-steps}
+
+Klikk på «**Legg til et trinn**», eller velg et trinn i menyen «**Rediger eller fjern et trinn**».
+
+| Innstilling | Det du velger |
+| --- | --- |
+| «**Sanksjon som telles**» | Advarsel, timeout, mute eller jail. |
+| «**Antall sanksjoner**» | Fra 1 til 50. |
+| «**Sanksjon som gis**» | Advarsel, timeout, jail, utkastelse, softban eller utestengelse, og deretter varigheten hvis sanksjonen har en. |
+| «**Tidsrom som telles**» | Serverens tidsrom, eller et eget tidsrom for dette trinnet <PremiumTag /> |
+
+Ingenting endres før du har klikket på «**Lagre**».
+
+<Settings start="policiesStep" />
+
+:::info
+Vil du gi en **mute**, velger du en timeout som er lengre enn din [Mute-terskel](#mute-threshold): den går da via Mute-rollen. Et trinn som gir jail, krever en [Jail-rolle](#jail).
+:::
+
+### Sanksjonene som teller {#escalation-counted}
+
+RaidProtect teller sanksjonene som er gitt av teamet ditt, av RaidProtect og av Automod, i **tidsrommet som telles**: 30 dager som standard, fra 7 dager til 1 år. En sanksjon som er utløpt, teller fortsatt.
+
+Disse teller ikke:
+
+- en opphevet sanksjon;
+- en sanksjon gitt av et trinn;
+- sanksjoner som gis når et medlem blir med: [captcha](./captcha.md), [minimumsalder for kontoen](./onboarding.md#minage) og [Auto RaidMode](./raid-mode.md);
+- en sanksjon som er utvidet fra en [koblet konto](./alt-accounts.md).
+
+### Når et trinn nås {#escalation-reached}
+
+- Et trinn gjelder **bare én gang**, når medlemmet når nøyaktig dette antallet sanksjoner. Etter det er det neste trinn som tar over.
+- Hvis flere trinn nås samtidig, gjelder bare det tyngste.
+- Et trinn forkorter aldri en sanksjon som allerede løper.
+- [Sanksjonsloggen](#logs) viser hvilket trinn som er nådd, og sanksjonene som førte dit.
+
+### Grenser {#escalation-limits}
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Trinn** | 3 | 10 |
+| **Tidsrom som telles** | Fra 7 dager til 1 år, i en liste | Også ditt eget, fra 1 dag til 2 år |
+| **Eget tidsrom for hvert trinn** | Nei | Ja |
+
+Hvis serveren din mister Premium, blir de overskytende trinnene og trinnene med eget tidsrom fortsatt lagret, men de gjelder ikke lenger.
+
+## <BotIcon name="Language" />Navn på sanksjoner <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Tilpass navnet på hver type sanksjon til ordforrådet på serveren din. Navnene dine erstatter standardnavnene i logger, søk og menyer.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Navn på sanksjoner']} />
+
+Velg typen sanksjon i velgeren, og fyll deretter ut vinduet:
+
+- **Navn:** navnet du ønsker, opptil 32 tegn (for eksempel «Advarsel» → «Gult kort»).
+- **Verb:** verbet som brukes i meldingene, opptil 32 tegn (for eksempel «kortet»). Hvis det er tomt, brukes navnet.
+- **DM-modus:** formuleringen i den private meldingen til det sanksjonerte medlemmet, «Du har blitt [verb]» (standard) eller «Du har fått en [navn]».
+
+Du kan tilpasse: Utestengelse, Softban, Opphevet utestengelse, Utkastelse, Jail, Løslatelse, Timeout, Opphevet timeout, Mute, Opphevet mute og Advarsel.
+
+La feltene stå tomme for å gi en type sanksjon standardnavnet tilbake. Knappen «**Nullstill alt**» nullstiller alle navnene.
+
+Knappene «**Eksporter**» og «**Importer**» lagrer navnene dine i en JSON-fil og limer dem inn igjen (feltet «**Lim inn JSON-innholdet**»), for eksempel for å bruke dem på en annen server.
+
+</PremiumCard>
+
+<Settings start="sanctionNames" />
+
+## <BotIcon name="Support" />Ankelenke <span className="badge-premium">Premium</span> {#appeal}
+
+<PremiumCard only compact>
+
+**Ankelenken** lar sanksjonerte medlemmer bestride sanksjonen sin: en knapp som fører til lenken din, legges til i DM-ene for alle sanksjoner, unntatt advarsler.
+
+<SettingsPath to={['Moderering', 'Sanksjoner', "Ankelenke"]} />
+
+Lim inn lenken din i vinduet, eller tøm feltet for å fjerne den.
+
+</PremiumCard>
+
+## <BotIcon name="User" />Dobbeltkontoer {#alt}
+
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
+
+Med **Identity Update**, forbeholdt <PremiumTag />-servere, kobler du kontoene til samme person med `/alt`: utestenger du én, utestenges de andre, og hver sanksjon gjelder gruppen etter innstillingene dine.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Sanksjonslogger {#logs}
+
+Hver sanksjon setter spor i loggene dine. Du kan reservere en kanal til sanksjonsloggene, adskilt fra de generelle loggene.
+
+![Skjermbilde av en sanksjonslogg](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
+
+### Sette opp loggkanalen for sanksjoner {#config-logs}
+
+<SettingsPath to={['Moderering', 'Sanksjoner', 'Logger']} />
+
+Klikk på «**Rediger**», og velg kanalen, eller bruk knappen «**Opprett en for meg**». Uten en egen kanal går sanksjonsloggene til den generelle loggkanalen.
+
+Du finner den samme innstillingen, sammen med de andre loggkanalene, på skjermen «**RaidProtect-logger**» i fanen «**Verktøy**» (se [modereringsloggene](./moderation.mdx#logs)). På denne skjermen bestemmer bryteren «**Passive moderasjonslogger**» (slått på som standard) om RaidProtect også logger handlinger som gjøres uten å gå via boten (utestengelse fra Discord, Discords AutoMod …).
+
+### Fargelogikk {#logs-color}
+
+Fargen på ikonet viser typen handling: rød for en permanent sanksjon, oransje for en midlertidig sanksjon, gul for en engangshandling, grønn for en opphevet sanksjon, lilla for en massehandling.
+
+<SanctionColors />
+
+## <BotIcon name="Changelog" />Importer og eksporter sanksjoner {#import-export}
+
+Du kan importere eller eksportere sanksjonshistorikken til serveren din, for eksempel hvis du brukte en annen modereringsbot. Knappene «**Eksporter**» og «**Importer**» på Sanksjoner-skjermen sender deg til [supportserveren](https://raidprotect.bot/discord) vår: kontakt oss og oppgi invitasjonen til serveren din og, for en import, modereringsboten eller -botene du brukte.
+
+## Vanlige spørsmål {#faq}
+
+### Hvordan ser jeg sanksjonshistorikken til et medlem på Discord?
+
+Bruk `/sanctions search` med medlemmet i alternativet `[user]`: alle sanksjonene vises, med årsak og status. For en rask oversikt med de siste sanksjonene og teamets notat bruker du heller [`/modview`](./moderation.mdx#modview).
+
+### Hvordan sletter jeg en advarsel (warn) på Discord?
+
+Hent ID-en med `/sanctions search`, og kjør deretter [`/sanctions delete`](#delete) med denne ID-en. Slettingen er endelig, og årsaken lagres i loggene.
+
+### Hvordan sanksjonerer jeg et medlem automatisk etter flere advarsler?
+
+Slå på [eskaleringen av sanksjoner](#escalation) og still inn et trinn: for eksempel en timeout på én time ved den 3. advarselen. Sanksjonen gis av seg selv når medlemmet når dette antallet. Eskaleringen er slått av som standard.
+
+### Er sanksjonshistorikken gratis?
+
+Ja. Lagring, søk, redigering og eskalering med opptil 3 trinn er gratis. [Premium](/premium) legger til egne navn på sanksjoner, ankelenken, automatisk sletting av invitasjoner, flere trinn og statistikk for opptil 100 000 sanksjoner.
+
+### Hvorfor er kommandoen /jail utilgjengelig?
+
+Den krever en Jail-rolle. Sett den opp i `/settings`, fanen «**Moderering**», «**Sanksjoner**», og deretter «**Rediger**» ved siden av «**Jail**», eller la RaidProtect opprette en.
+
+### Hva skjer hvis en automatisk modul skal sette et medlem i jail uten en Jail-rolle?
+
+Sanksjonen faller tilbake til en timeout. Det samme gjelder Mute uten en Mute-rolle.
+
+### Kan et medlem se sine egne sanksjoner?
+
+Ja, hvis du stiller [personvernet for sanksjoner](#sanctions-privacy) til et annet nivå enn «**Av**». Medlemmet ser dem da med `/my-sanctions`.
+
+### Teller meldinger som er blokkert av Discords AutoMod, som sanksjoner?
+
+Ja, som standard: hver blokkerte melding oppretter en stille advarsel i navnet til «**Discord Automod**», med mindre regelen allerede gir en timeout eller medlemmet får en strengere sanksjon samtidig. Du kan slå av denne advarselen i `/settings`, fanen «**Moderering**», «**Sanksjoner**», «**Synkroniseringsalternativer**»: «**Rediger**», og fjern deretter avkryssingen for «**Advar forfatteren av den blokkerte meldingen**». Disse advarslene logges bare hvis de passive modereringsloggene er slått på.

@@ -80,7 +80,7 @@ export default function DiscordMessage({
   pages?: Record<string, DiscordMessageData>;
   /* Boutons interactifs sans navigation : la callback est appelée au clic
      (toggles des mockups de configuration). */
-  actions?: Record<string, () => void>;
+  actions?: Record<string, (values?: string[]) => void>;
   thread?: ThreadData;
 }) {
   const [currentPage, setCurrentPage] = useState<string | null>(null);
@@ -92,9 +92,9 @@ export default function DiscordMessage({
   const current = currentPage && pages?.[currentPage] ? pages[currentPage] : message;
   const { content, embeds, components } = current;
 
-  const handleNavigate = (customId: string) => {
+  const handleNavigate = (customId: string, values?: string[]) => {
     if (actions?.[customId]) {
-      actions[customId]();
+      actions[customId](values);
     } else if (customId === "__back__") {
       setCurrentPage(null);
     } else if (pages?.[customId]) {

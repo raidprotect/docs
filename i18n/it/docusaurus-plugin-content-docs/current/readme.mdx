@@ -1,0 +1,61 @@
+---
+title: Documentazione
+sidebar_label: Leggimi
+description: "La documentazione di RaidProtect, il bot di protezione per Discord: installalo, imposta captcha, anti-raid e anti-spam, e trova aiuto."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Modalità raid', 'Anti-spam', 'Sanzioni']} />
+</div>
+
+RaidProtect è un bot di protezione per Discord: difende il tuo server da [raid](/learn/discord-raid), [spam](/learn/spam-discord) e [truffe](/learn/discord-scams), e aiuta il tuo team a moderare. Questa documentazione ti spiega a cosa serve ogni funzionalità, come funziona e come impostarla.
+
+Hai una domanda o un'osservazione sulla documentazione? [Unisciti al nostro server Discord](https://raidprotect.bot/discord): il nostro team di supporto ti risponde, e lì segui le novità del bot.
+
+## <BotIcon name="Invite" />Iniziare con RaidProtect {#start}
+
+Per iniziare, invita RaidProtect sul tuo server.
+
+<InviteCard title="Aggiungi RaidProtect al tuo server" />
+
+:::danger
+Attenzione, circolano **copie del bot** che **usano il nome di RaidProtect**, invitalo solo dal nostro sito ufficiale.
+:::
+
+### Prerequisiti {#requirement}
+
+Per garantire il buon funzionamento di RaidProtect:
+1. **Concedi il permesso Amministratore** a RaidProtect. Questo gli permette di moderare automaticamente tutti i tuoi canali.
+2. **Posiziona il suo ruolo al livello di quello degli amministratori** del tuo server. Il sistema di permessi non permette a RaidProtect di sanzionare gli utenti che hanno un ruolo sopra il suo.
+
+### Installazione {#install}
+
+Una volta aggiunto RaidProtect al tuo server, esegui il comando [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Installazione guidata' }} />
+<br />
+
+:::note
+Per i meno temerari (o i più di fretta), puoi semplicemente leggere le indicazioni del [comando `/setup`](./setup.md#recommended), che riassume le informazioni principali di ogni funzionalità.
+:::
+
+### Utilizzo {#use}
+
+Consulta le diverse sezioni di questa documentazione per scoprire tutte le funzionalità offerte da RaidProtect.
+
+:::info
+Nella documentazione, i parametri dei comandi sono mostrati in questo modo quando sono `(obbligatori)` e quando sono `[facoltativi]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Lingue disponibili' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Le funzionalità', description: 'La documentazione di ciascuna delle nostre funzionalità.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Le nostre guide', description: 'Guide per aiutarti al meglio.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Link utili', description: 'I vari link utili di RaidProtect.' }} />
+<br />

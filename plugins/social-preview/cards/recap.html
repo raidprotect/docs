@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{lang}}">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Objectivity; src: url({{static}}/fonts/objectivity-regular.woff2); }
+  @font-face { font-family: Nohemi; src: url({{static}}/fonts/nohemi-vf.woff2); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  /* Le calendrier vient de l'image de partage de /recap, dont le logo est recouvert. */
+  body { position: relative; width: 1200px; height: 480px; overflow: hidden; color: #fff; font-family: Objectivity, system-ui, sans-serif; background: #0b0718 url({{static}}/img/advent/recap.webp) 0 -74px; }
+  .left { position: absolute; inset: 0 auto 0 0; width: 436px; padding: 0 24px 0 32px; display: flex; flex-direction: column; justify-content: center; gap: 26px; background: linear-gradient(90deg, #0a0616 92%, transparent); }
+  .left div { display: grid; grid-template-columns: 148px 1fr; align-items: center; gap: 18px; }
+  strong { font: 800 62px/1 Nohemi, system-ui; color: #ee8080; text-align: right; }
+  span { font-size: 27px; line-height: 1.15; }
+</style>
+<body>
+  <div class="left">{{stats}}</div>
+  <script>
+    window.fit = async () => {
+      await document.fonts.ready;
+      const failed = [];
+      for (const span of document.querySelectorAll('span')) {
+        let size = 27;
+        while ((span.scrollWidth > span.clientWidth || span.offsetHeight > 100) && size > 18) span.style.fontSize = `${--size}px`;
+        if (span.scrollWidth > span.clientWidth) failed.push(span.textContent);
+      }
+      return failed.join(', ');
+    };
+  </script>
+</body>
+</html>

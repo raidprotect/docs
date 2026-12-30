@@ -1,0 +1,61 @@
+---
+title: Dokümantasyon
+sidebar_label: Beni oku
+description: "RaidProtect dokümantasyonu, Discord koruma botu: kurun, captcha, anti-raid ve anti-spam ayarlarını yapın, yardım alın."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Baskın modu', 'Anti-spam', 'Yaptırımlar']} />
+</div>
+
+RaidProtect bir Discord koruma botudur: sunucunuzu [baskınlara](/learn/discord-raid), [spama](/learn/spam-discord) ve [dolandırıcılığa](/learn/discord-scams) karşı savunur ve ekibinizin moderasyonuna yardım eder. Bu dokümantasyon her özelliğin ne işe yaradığını, nasıl çalıştığını ve nasıl ayarlanacağını anlatır.
+
+Bir sorunuz ya da dokümantasyonla ilgili bir notunuz mu var? [Discord sunucumuza katılın](https://raidprotect.bot/discord): destek ekibimiz size yanıt verir, botun yeniliklerini de oradan takip edebilirsiniz.
+
+## <BotIcon name="Invite" />RaidProtect'e başlayın {#start}
+
+Başlamak için RaidProtect'i sunucunuza davet edin.
+
+<InviteCard title="RaidProtect'i sunucunuza ekleyin" />
+
+:::danger
+Dikkat, **RaidProtect adını kullanan** **bot kopyaları** dolaşımda; botu yalnızca resmî sitemizden davet edin.
+:::
+
+### Ön koşullar {#requirement}
+
+RaidProtect'in düzgün çalışmasını sağlamak için:
+1. RaidProtect'e **Yönetici iznini verin**. Bu, tüm kanallarınızı otomatik olarak denetlemesine olanak tanır.
+2. **Rolünü sunucunuzun yöneticilerinin rolü seviyesine yerleştirin**. İzin sistemi, RaidProtect'in kendisinden üstte bir role sahip kullanıcılara yaptırım uygulamasına izin vermez.
+
+### Kurulum {#install}
+
+RaidProtect sunucunuza eklendikten sonra [`/setup`](./setup.md#install) komutunu çalıştırın.
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Yönlendirmeli kurulum' }} />
+<br />
+
+:::note
+Daha acelecilerseniz [`/setup` komutunun](./setup.md#recommended) gösterdiği bilgilere göz atmanız yeterli: her özelliğin başlıca bilgilerini özetler.
+:::
+
+### Kullanım {#use}
+
+RaidProtect'in sunduğu tüm özellikleri keşfetmek için bu dokümantasyonun çeşitli bölümlerine göz atın.
+
+:::info
+Dokümantasyonda komut parametreleri, `(zorunlu)` olduklarında ve `[isteğe bağlı]` olduklarında bu şekilde gösterilir.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Kullanılabilir diller' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Özellikler', description: 'Özelliklerimizin her birinin dokümantasyonu.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Rehberlerimiz', description: 'Size en iyi şekilde yardımcı olacak rehberler.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Faydalı bağlantılar', description: 'RaidProtect\'in çeşitli faydalı bağlantıları.' }} />
+<br />

@@ -1,0 +1,118 @@
+---
+title: "禁止服务器成员互发私信：Discord 私信锁定"
+heading: "禁止成员之间互发私信"
+sidebar_label: 私信锁定
+description: "禁止 Discord 服务器成员之间互发私信，阻止骚扰和诈骗，无需每 24 小时手动续期。"
+keywords: ["私信", "私信广告", "私信轰炸", "屏蔽私信", "关闭私聊"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+恶意账号加入您的 Discord 服务器后，可以私信所有成员，而管理员看不到。RaidProtect 的**私信锁定**会拦截这些消息。Discord 提供的这项拦截最长只有 24 小时，只要您保持启用，我们就会自动续期。
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**用途：** 阻止垃圾信息发送者和[诈骗者](/learn/discord-scams)私信您的成员。
+- <BotIcon name="Settings" />**设置位置：** <SettingsPath to={['防护', '私信锁定']} /> 或 `/dmlock` 命令
+
+</InBrief>
+
+## <BotIcon name="Alert" />什么时候该关闭私信？ {#recommendations}
+
+- **公开或人数很多的服务器：** 成员越多，私信中出现垃圾信息和骚扰的风险就越大。
+- **敏感时期：** 发布会、重要公告、抽奖或促销活动会吸引[钓鱼](/learn/token-grabber)和诈骗企图。
+- **年轻的社区：** 如果服务器中有很多未成年人，限制私信有助于防止不当行为。
+
+## <BotIcon name="DmlockWhite" />它是如何工作的？ {#working}
+
+RaidProtect 使用 Discord 的安全操作“暂停私信”，该操作最长 24 小时。我们会在它到期前续期：即使没有人想起，私信也不会在此期间重新开放。
+
+您的成员仍然可以与以下对象互发私信：
+- 好友；
+- 已经交流过的人；
+- 机器人；
+- 工作人员。
+
+:::warning
+私信锁定需要 Discord 的社区功能。[请确认您的服务器已启用社区。](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />关闭私信 {#config}
+
+1. 使用 [`/settings` 命令](../setup.md#settings)。
+2. 打开“**防护**”选项卡。
+3. 点击“**私信锁定**”旁边的“**编辑**”。
+4. 在打开的窗口中，勾选或取消勾选“**关闭服务器私信**”，然后确认。
+
+<SettingsModal name="dmlock" />
+
+### /dmlock 命令 {#dmlock}
+
+<Command name="/dmlock" />
+
+该命令会打开“**私信锁定配置**”界面，其中有一个开关，用于启用或停用防护。如果缺少某项前提条件（社区功能，或“**管理服务器**”权限），会有提示框告诉您。修复后，点击“**刷新**”重新检查。
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />用 /dmlock-info 告知成员 {#info}
+
+<Command name="/dmlock-info" />
+
+新成员发不出私信时，可能会去问您的团队原因。这条命令会替您回答：它会显示服务器的私信是关闭还是开放、原因（垃圾信息、诈骗、钓鱼），以及他们仍可与谁互发私信（好友、工作人员、机器人、已交流过的人）。
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="已启用" default>
+
+![dmlock-info 命令已启用的截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="已停用">
+
+![dmlock-info 命令已停用的截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### 最佳实践 {#bonnes-pratiques}
+
+- 邀请活跃成员使用 `/dmlock-info` 来回答新成员的问题。
+- 定期显示该消息，或把它置顶在欢迎频道中。
+- 把它附在规则或公告中，提醒大家服务器的反垃圾信息政策。
+
+## 常见问题 {#faq}
+
+### 如何禁止 Discord 服务器成员互发私信？
+
+用 `/dmlock` 启用私信锁定。互不相识的成员之间的私信会被拦截；好友、已交流过的人、机器人和工作人员仍可发送私信。
+
+### 在哪里启用私信锁定？
+
+在 `/settings` 的“防护”选项卡中，点击“私信锁定”旁边的“编辑”，然后勾选“关闭服务器私信”。`/dmlock` 命令也会打开一个专用界面。
+
+### 为什么我无法启用私信锁定？
+
+缺少某项前提条件：您的服务器必须已启用 Discord 社区模式，并且 RaidProtect 必须拥有“管理服务器”权限。
+
+### 私信会关闭多久？
+
+只要防护处于启用状态就会一直关闭。Discord 将其安全操作限制为 24 小时，我们会自动续期，直到您停用私信锁定。
+
+### 成员之间还能互发私信吗？
+
+可以，只要他们是好友或已经交流过。机器人和工作人员也始终可以发送私信。
+
+### 能只在遭受突袭时关闭私信吗？
+
+可以，使用 Auto RaidMode 的[关闭私信](./raid-mode.md#close-dm)选项。突袭模式启用时私信会关闭，结束后恢复为之前的设置。它只在处理方式为“**封锁邀请**”时生效。
+
+### DISCON 会启用私信锁定吗？
+
+会，从 [DISCON](./discon.md) 3 级开始。降级时，只有当私信锁定是由 DISCON 启用时，我们才会将其停用。

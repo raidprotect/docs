@@ -1,62 +1,74 @@
 ---
-title: Dysfonctionnements
-description: "Un problème avec RaidProtect ? Retrouvez ici les solutions aux dysfonctionnements les plus courants pour remettre votre bot d'aplomb."
+title: "RaidProtect ne fonctionne pas : que faire ?"
+sidebar_label: Dysfonctionnements
+description: "Erreur de commande, anti-spam qui ne réagit pas, captcha contourné : les solutions aux problèmes les plus courants de RaidProtect sur Discord."
+keywords: ["ne répond pas", "ne marche pas", "ne fonctionne plus", "bug", "hors ligne", "problème", "permission manquante"]
 ---
 
-Un problème avec RaidProtect ? La solution se trouve sûrement ici.
+RaidProtect affiche une erreur, ne sanctionne pas un spammeur ou laisse entrer des membres sans captcha ? Cette page regroupe les problèmes les plus courants sur un serveur Discord, et comment les résoudre.
 
-Parfois, il arrive que tout ne fonctionne pas comme prévu. Voici les **problèmes les plus courants** que vous pouvez rencontrer, et comment les résoudre. 🤗 
+Vérifiez d'abord deux choses, utiles dans la plupart des cas ci-dessous :
+- RaidProtect a la permission **Administrateur** ;
+- son rôle est placé au niveau de celui des administrateurs. L'écran [“**Hiérarchie**”](../setup.md#hierarchy) de `/settings` liste les rôles placés au-dessus de lui.
 
-Si cette page n'apporte pas de réponse à un problème que vous rencontrez, [**n'hésitez pas à contacter notre support**](https://raidprotect.bot/discord) qui se fera un plaisir de vous aider !
+Si votre problème n'est pas dans cette page, ou si la solution ne suffit pas, [contactez notre support](https://raidprotect.bot/discord).
 
 ## Le bot affiche une erreur lorsque je fais une commande {#commands}
 
-Si la commande ne s'exécute pas avec succès, **RaidProtect peut afficher une erreur** à la place du résultat attendu. Dans la plupart des cas, une indication est donnée dans le message, mais il se peut qu'il s'agisse d'un message plus générique. Voici comment résoudre ce problème dans la plupart des cas. 🧐 
+Le message d'erreur indique souvent ce qui ne va pas, mais il peut aussi être plus général. Essayez dans cet ordre :
 
-- **Faîtes ce qui est indiqué.** Certaines erreurs expliquent clairement le problème. Si le bot vous demande de faire quelque chose, faîtes le.
+1. **Suivez ce qui est indiqué.** Si le bot vous demande de faire quelque chose, faites-le.
+2. **Vérifiez les paramètres de la commande.** Regardez dans la [liste des commandes](../commands.mdx) comment l'écrire. Les crochets (`[]`) ne sont pas à taper.
+3. **Vérifiez les permissions du bot** : la permission **Administrateur**, et un rôle au niveau de celui des administrateurs.
+4. **Retentez la commande.** Le problème peut être passager.
 
-- **Vérifiez les paramètres de la commande.** Il se peut que la commande soit tout simplement mal écrite, regardez dans l'aide comment l'utiliser. N'oubliez pas que les crochets ([]) ne sont pas à inclure.
-
-- **Vérifiez les permissions du bot.** Ce dernier doit avoir la permission **Administrateur** et être au niveau des administrateurs dans l'ordre des rôles.
-
-- **Retentez la commande.** Parfois, le problème se résout sans que l'on sache pourquoi.
-
-Si vous continuez à avoir une erreur malgré avoir suivi ces conseils, [contactez notre support](https://raidprotect.bot/discord) pour que nous puissions vous aider. 🤝 
+L'erreur persiste ? [Contactez notre support](https://raidprotect.bot/discord).
 
 ## Le salon de logs du bot ne s'est pas créé tout seul {#logs}
 
-Pour vous avertir des actions qu'il prend, RaidProtect a besoin d'un salon de logs. Ce salon est créé automatiquement lorsque le bot rejoint pour la première fois, mais parfois, aucun salon n'est créé. Voici comment remédier à ce problème. ⚙️ 
+RaidProtect vous avertit de ses actions dans un salon de logs. Il le crée quand il rejoint votre serveur pour la première fois. Si le salon n'existe pas :
 
-- **Assurez-vous que le bot est bien Administrateur.** Pour le bon fonctionnement du bot, il est nécessaire de lui donner la permission Administrateur. Si cela n'est pas fait, rendez-vous dans les paramètres des rôles et accordez cette permission au rôle RaidProtect. Il ne vous reste plus qu'à initialiser manuellement le bot pour que tout fonctionne (voir juste après) !
+1. **Donnez la permission Administrateur au bot.** Ouvrez les paramètres des rôles de votre serveur et accordez-la au rôle RaidProtect.
+2. **Relancez l'installation** avec la [commande `/setup`](../setup.md#install) : le salon de logs est créé avec elle.
+3. **Choisissez un salon vous-même** si rien n'y fait : <SettingsPath to={['Utilitaires', 'Logs RaidProtect']} />, bouton “**Configurer**”.
 
-- **Vérifiez que le bot est correctement initialisé.** Cela est normalement fait automatiquement, mais vous pouvez forcer cette initialisation avec la [commande `/setup`](../setup.md#install). Le salon de logs devrait se créer automatiquement.
-
-- **Définissez manuellement un salon.** Si rien ne fonctionne, pas de panique, vous pouvez choisir manuellement le salon que le bot utilisera pour les logs ! Une fois un salon dédié créé, effectuez la [commande /settings](../setup.md#settings) puis sélectionnez Logs.
+Sur cet écran, vous choisissez un salon général et, si vous le souhaitez, un salon pour la modération et un autre pour le captcha. Laissés vides, ces deux-là utilisent le salon général.
 
 ## Un utilisateur a spammé, mais le bot ne l'a pas sanctionné {#anti-spam}
 
-L'[anti-spam](../features/anti-spam.mdx) est l'une des fonctionnalités principales de RaidProtect, et cela peut être embêtant s’il ne fonctionne pas. Mais rassurez-vous, la plupart du temps, il ne s'agit de rien de grave. 😇 
+Commencez par une simulation. Dans l'écran “**Messages**” de l'[anti-spam](../features/anti-spam.mdx), cliquez sur “**Simuler**”. Pour un membre, un salon et un type de spam donnés, RaidProtect vous dit si l'anti-spam se déclencherait, et sinon pourquoi (module coupé, salon ou rôle ignoré, membre au-dessus du bot…). La [commande `/feedback`](../features/utilities.mdx#feedback) propose aussi ce diagnostic quand vous signalez un bug d'anti-spam.
 
-- **Si l'anti-spam demande d'arrêter le spam**, mais ne sanctionne pas, cela est sûrement dû à un manque de permissions. Rappelez-vous, le bot doit avoir la permission Administrateur et doit être au niveau de celui des administrateurs dans l'ordre des rôles.
+Voici les causes possibles :
 
-- **Vérifiez la configuration de l'anti-spam.** C'est bête comme tout, mais certains oublient qu'ils ont ignoré un salon.
+- **Le bot demande d'arrêter le spam, mais ne sanctionne pas.** Il lui manque sûrement une permission : il doit être Administrateur, avec un rôle au niveau de celui des administrateurs. L'écran [“**Hiérarchie**”](../setup.md#hierarchy) de `/settings` liste les rôles placés au-dessus de lui.
+- **Le salon est ignoré.** Vérifiez les salons ignorés dans la configuration de l'anti-spam. Un salon dont le nom contient « spam » est aussi ignoré, tant que l'interrupteur “**Ignorer les salons « spam »**” est [activé](../features/anti-spam.mdx#ignore).
+- **Le spammeur fait partie du staff.** Les membres qui ont Administrateur, Gérer le serveur ou Gérer les messages sont ignorés tant que vous n'avez ignoré aucun rôle ni membre vous-même. Si vous testez l'anti-spam sur votre propre serveur, il risque donc de ne pas vous détecter.
+- **Le spam est trop court.** L'anti-spam réagit à un volume de messages, pas à un message isolé.
+- **La sanction est désactivée.** Vérifiez celle du [déclencheur](../features/anti-spam.mdx#triggers) concerné.
 
-- **Vérifiez les permissions du spammeur.** Les Administrateurs sont ignorés, alors si vous testez l'anti-spam sur votre propre serveur, il risque de ne pas vous détecter.
-
-- **Le spam est-il assez long ?** Le bot ne détecte le [spam](/learn/spam-discord) en général qu'à partir de plus de 5 messages. Ne soyez pas trop pressés.
-
-Si malgré cela un spam n'est toujours pas détecté, [contactez-nous sur notre serveur de support](https://raidprotect.bot/discord) en joignant une **capture d'écran du problème**.
+Si un spam n'est toujours pas détecté, [contactez-nous sur notre serveur de support](https://raidprotect.bot/discord) avec une **capture d'écran du problème**.
 
 ## Les utilisateurs ont accès au serveur sans passer le captcha {#captcha}
 
-Ce problème est relativement courant, mais dépend de **la configuration de votre serveur**. Voyons comment y remédier. 🏥 
+La cause se trouve le plus souvent dans **la configuration de votre serveur** :
 
-- **Avez-vous un rôle automatique ?** Si vous avez configuré un bot (autre que RaidProtect) pour donner un rôle aux nouveaux arrivants sur votre serveur, cela peut interférer avec le captcha. Remplacez ce dernier par l'[autorole de RaidProtect](../features/captcha.md#autorole). 
+- **Le captcha est-il activé ?** C'est une fonctionnalité optionnelle. Activez-le dans <SettingsPath to={['Arrivées', 'Captcha']} />, en suivant la [page du captcha](../features/captcha.md#config).
+- **Quel est son déclenchement ?** En “**Automatique**”, le captcha ne s'applique que pendant un raid ou un niveau [DISCON](../features/discon.md) élevé : le reste du temps, les arrivants entrent directement. Choisissez “**En permanence**” pour que chaque arrivant passe le captcha.
+- **Un autre bot donne-t-il un rôle à l'arrivée ?** Ce rôle peut ouvrir vos salons avant le captcha. Remplacez-le par les [rôles automatiques de RaidProtect](../features/onboarding.md#autorole), donnés une fois le captcha réussi.
+- **Un rôle ou un salon le contourne-t-il ?** L'écran du captcha signale les salons encore visibles par le rôle de vérification et les rôles qui donnent accès au serveur sans le passer, avec un bouton pour corriger.
 
-- **Avez-vous activé le captcha ?** Il s'agit d'une fonctionnalité totalement optionnelle qui nécessite d'effectuer une commande pour l'activer. Consultez la [page de cette documentation dédiée au captcha](../features/captcha.md#config) pour en savoir plus.
+Le salon de vérification n'apparaît pas pour les nouveaux membres ? Suivez le guide [Accueil Discord et captcha](./onboarding.md).
+
+## La commande /snipe ne trouve aucun message {#snipe}
+
+La [commande `/snipe`](../features/moderation.mdx#snipe) lit les messages que RaidProtect garde en mémoire, pendant 30 minutes (24 heures en [Premium](/premium)). Sans anti-spam ni signalements actifs, rien n'est gardé par défaut.
+
+Activez “**Mise en cache des messages**” dans <SettingsPath to={['Utilitaires', 'Mise en cache des messages']} />. Seuls les messages supprimés après son activation peuvent être retrouvés.
 
 ## Les utilisateurs peuvent toujours parler lorsque je verrouille un salon {#lock}
 
-La commande de verrouillage parait magique, mais elle a aussi ses faiblesses. Comme [noté dans cette documentation](../features/channel-lock.md#lock), la commande **agit uniquement sur le rôle @everyone**. Cela signifie que si dans le salon que vous souhaitez verrouiller un rôle a explicitement la permission de parler, il pourra le faire malgré tout. Comme une image vaut mille mots, voici ce que cela donne concrètement. 🔍 
+La [commande `/lock`](../features/channel-lock.md#lock) **agit uniquement sur le rôle `@everyone`**. Si un autre rôle a la permission explicite d'écrire dans ce salon, ses membres peuvent toujours parler.
+
+Dans les permissions du salon, remettez “**Envoyer des messages**” sur la barre oblique (/) pour ce rôle, au lieu de la coche verte :
 
 ![Capture d'écran configuration verrouillage de salon](../assets/lock-channel-messages-raidprotect.png)

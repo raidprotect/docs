@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {localizedAppointmentUrl, localizedRedirectUrl} from '@site/src/utils/links';
 import shared from '@site/src/components/landing/styles/shared.module.css';
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
@@ -12,6 +12,7 @@ import ModerationMockup from '@site/src/components/DiscordMessage/mockups/modera
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './styles.module.css';
 
 /* Les mockups sont animés en continu : on ne les monte que lorsque la ligne
@@ -97,7 +98,7 @@ const ROWS: FeatureRow[] = [
     to: '/docs/features/authentication-manager',
     Mockup: AuthenticationManagerMockup,
     slotHeight: 350,
-    defaultTitle: 'Authentication Manager',
+    defaultTitle: 'Authentification Manager',
     defaultDescription:
       "Protégez l'accès à vos rôles sensibles par une vraie vérification d'identité : passkeys, code PIN ou OTP.",
     defaultAddBot: 'Verrouiller mes rôles',
@@ -229,7 +230,7 @@ export default function Features(): ReactNode {
     siteConfig: {url: siteUrl},
   } = useDocusaurusContext();
   const inviteUrl = localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, '/invite');
-  const appointmentUrl = localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, '/appointment');
+  const appointmentUrl = localizedAppointmentUrl(siteUrl, currentLocale, defaultLocale);
 
   return (
     <section
@@ -278,12 +279,13 @@ export default function Features(): ReactNode {
             </Translate>
           </p>
           <div className={styles.offerCards}>
-            <div className={clsx(styles.offerCard, styles.offerCardFounder)}>
+            <div className={clsx(styles.offerCard, styles.offerCardFounder)} data-tier-hover>
               <h3 className={clsx(styles.offerName, styles.offerNameFounder)}>
+                <TierBadge tier="founder" className={styles.offerBadge} />
                 <Translate id="landing.features.further.founder.name" description="Founder offer card name (plan name)">Founder</Translate>
               </h3>
               <div className={styles.offerPrice}>
-                <Translate id="landing.features.further.founder.price" description="Founder offer card price">2,99 $/mois</Translate>
+                <Translate id="landing.features.further.founder.price" description="Founder offer card price">2,99 $/mois HT</Translate>
               </div>
               <p className={styles.offerDesc}>
                 <Translate id="landing.features.further.founder.desc" description="Founder offer card description">
@@ -304,8 +306,9 @@ export default function Features(): ReactNode {
               </div>
             </div>
 
-            <div className={clsx(styles.offerCard, styles.offerCardBusiness)}>
+            <div className={clsx(styles.offerCard, styles.offerCardBusiness)} data-tier-hover>
               <h3 className={clsx(styles.offerName, styles.offerNameBusiness)}>
+                <TierBadge tier="business" className={styles.offerBadge} />
                 <Translate id="landing.features.further.business.name" description="Business offer card name">Business</Translate>
               </h3>
               <div className={styles.offerPrice}>

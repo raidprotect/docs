@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
+import { usePace } from "./pace";
 import concept from "./concept.module.css";
 
 /* Mockup animée de ScamLens (anti-scam d'images) : un compte piraté poste une
@@ -15,6 +16,7 @@ const STEP_DURATIONS = [900, 700, 520, 750, 3400];
 
 export default function AntiScamMockup() {
   const [step, setStep] = useState(0);
+  const pace = usePace();
   const animated = useRef(true);
 
   useEffect(() => {
@@ -23,9 +25,9 @@ export default function AntiScamMockup() {
       setStep(4);
       return;
     }
-    const t = setTimeout(() => setStep(step >= 4 ? 0 : step + 1), STEP_DURATIONS[step]);
+    const t = setTimeout(() => setStep(step >= 4 ? 0 : step + 1), STEP_DURATIONS[step] / pace);
     return () => clearTimeout(t);
-  }, [step]);
+  }, [step, pace]);
 
   const posted = step >= 1;
   const scanning = step === 2;
@@ -43,10 +45,10 @@ export default function AntiScamMockup() {
             components: [
               {
                 type: 10,
-                content: "**@Chaussette** (`chaussette`)\n-# ![](/img/icons/iconID.svg) `582749300512348171`",
+                content: "**@nathan7305** (`nathan7305`)\n-# ![](/img/icons/iconID.svg) `582749300512348171`",
               },
             ],
-            accessory: { type: 11, media: { url: "/img/avatar/chaussette.webp" } },
+            accessory: { type: 11, media: { url: "https://cdn.discordapp.com/embed/avatars/0.png" } },
           },
           {
             type: 10,
@@ -86,10 +88,10 @@ export default function AntiScamMockup() {
 
       {posted && !removed && (
         <div className={concept.chatMessage}>
-          <img className={concept.chatAvatar} src="/img/avatar/chaussette.webp" alt="" loading="lazy" />
+          <img className={concept.chatAvatar} src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" loading="lazy" />
           <div className={concept.chatBody}>
             <div className={concept.chatHeader}>
-              <span className={concept.chatName}>Chaussette</span>
+              <span className={concept.chatName}>nathan7305</span>
               <span className={concept.chatTime}>
                 {translate({ id: "mockup.antiscam.time2", message: "aujourd'hui à 19:33" })}
               </span>

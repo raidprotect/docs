@@ -1,0 +1,118 @@
+---
+title: "Chặn tin nhắn riêng giữa thành viên máy chủ Discord"
+heading: "Đóng tin nhắn riêng giữa các thành viên"
+sidebar_label: Đóng tin nhắn riêng
+description: "Chặn tin nhắn riêng giữa các thành viên máy chủ Discord để ngăn spam và lừa đảo, không cần gia hạn việc chặn mỗi 24 giờ."
+keywords: ["tin nhắn riêng", "quảng cáo DM", "spam DM", "chặn DM", "tắt tin nhắn riêng"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Một tài khoản độc hại vào máy chủ Discord của bạn có thể nhắn riêng cho mọi thành viên mà người kiểm duyệt không hề thấy. Tính năng **Đóng tin nhắn riêng** của RaidProtect chặn những tin nhắn này. Discord chỉ cho chặn tối đa 24 giờ; chúng tôi gia hạn liên tục chừng nào bạn còn bật.
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**Công dụng:** ngăn kẻ spam và [kẻ lừa đảo](/learn/discord-scams) nhắn riêng cho thành viên của bạn.
+- <BotIcon name="Settings" />**Nơi cấu hình:** <SettingsPath to={['Bảo vệ', 'Đóng tin nhắn riêng']} /> hoặc lệnh `/dmlock`
+
+</InBrief>
+
+## <BotIcon name="Alert" />Khi nào nên đóng tin nhắn riêng? {#recommendations}
+
+- **Máy chủ công khai hoặc đông người:** càng nhiều thành viên, nguy cơ spam và quấy rối qua tin nhắn riêng càng cao.
+- **Giai đoạn nhạy cảm:** một đợt ra mắt, thông báo quan trọng, cuộc thi hay khuyến mãi đều thu hút các vụ [phishing](/learn/token-grabber) và lừa đảo.
+- **Cộng đồng trẻ:** trên máy chủ có nhiều trẻ vị thành niên, hạn chế tin nhắn riêng giúp ngăn các hành vi không phù hợp.
+
+## <BotIcon name="DmlockWhite" />Hoạt động thế nào? {#working}
+
+RaidProtect dùng hành động bảo mật “Tạm dừng tin nhắn riêng” của Discord, giới hạn 24 giờ. Bot gia hạn nó trước khi hết hạn: tin nhắn riêng không bao giờ mở lại giữa chừng, dù không ai nhớ đến.
+
+Thành viên của bạn vẫn có thể nhắn riêng với:
+- bạn bè của họ;
+- những người họ đã từng trò chuyện;
+- các bot;
+- đội ngũ.
+
+:::warning
+Đóng tin nhắn riêng cần các tính năng cộng đồng của Discord. [Hãy kiểm tra máy chủ của bạn đã bật cộng đồng.](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />Đóng tin nhắn riêng {#config}
+
+1. Dùng [lệnh `/settings`](../setup.md#settings).
+2. Mở thẻ “**Bảo vệ**”.
+3. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Đóng tin nhắn riêng**”.
+4. Trong cửa sổ mở ra, đánh dấu hoặc bỏ đánh dấu “**Đóng tin nhắn riêng của máy chủ**”, rồi xác nhận.
+
+<SettingsModal name="dmlock" />
+
+### Lệnh /dmlock {#dmlock}
+
+<Command name="/dmlock" />
+
+Lệnh mở màn hình “**Cấu hình đóng tin nhắn riêng**”, với một công tắc để bật hoặc tắt tính năng bảo vệ. Nếu thiếu một điều kiện tiên quyết (cộng đồng, hoặc quyền “**Quản lý máy chủ**”), một khung sẽ báo cho bạn. Hãy sửa nó, rồi nhấp “**Làm mới**” để kiểm tra lại.
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Thông báo cho thành viên bằng /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Một thành viên mới không gửi được tin nhắn riêng có thể sẽ hỏi đội ngũ của bạn lý do. Lệnh này trả lời họ: nó cho biết tin nhắn riêng đang đóng hay mở trên máy chủ, vì sao (spam, lừa đảo, phishing) và họ vẫn nhắn được với ai (bạn bè, đội ngũ, bot, người đã từng liên hệ).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Đã bật" default>
+
+![Ảnh chụp màn hình lệnh dmlock-info khi đã bật](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Đã tắt">
+
+![Ảnh chụp màn hình lệnh dmlock-info khi đã tắt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### Cách làm hay {#bonnes-pratiques}
+
+- Mời các thành viên tích cực dùng `/dmlock-info` để trả lời thắc mắc của người mới.
+- Hiển thị tin nhắn này định kỳ, hoặc ghim nó trong các kênh chào mừng.
+- Đính kèm nó vào nội quy hoặc thông báo để nhắc chính sách chống spam của máy chủ.
+
+## Câu hỏi thường gặp {#faq}
+
+### Làm sao để ngăn thành viên máy chủ Discord nhắn riêng cho nhau?
+
+Bật Đóng tin nhắn riêng bằng `/dmlock`. Tin nhắn riêng giữa các thành viên không quen biết nhau bị chặn; bạn bè, người đã từng liên hệ, bot và đội ngũ vẫn nhắn được.
+
+### Bật Đóng tin nhắn riêng ở đâu?
+
+Trong `/settings`, thẻ Bảo vệ, nhấp vào “Chỉnh sửa” bên cạnh “Đóng tin nhắn riêng”, rồi đánh dấu “Đóng tin nhắn riêng của máy chủ”. Lệnh `/dmlock` cũng mở một màn hình riêng.
+
+### Vì sao tôi không bật được Đóng tin nhắn riêng?
+
+Đang thiếu một điều kiện tiên quyết: chế độ Cộng đồng của Discord phải được bật trên máy chủ của bạn, và RaidProtect phải có quyền “Quản lý máy chủ”.
+
+### Tin nhắn riêng bị đóng trong bao lâu?
+
+Chừng nào tính năng bảo vệ còn bật. Discord giới hạn hành động bảo mật ở 24 giờ, và chúng tôi tự động gia hạn cho đến khi bạn tắt Đóng tin nhắn riêng.
+
+### Các thành viên còn nhắn riêng cho nhau được không?
+
+Có, nếu họ là bạn bè hoặc đã từng trò chuyện. Các bot và đội ngũ cũng luôn có thể gửi tin nhắn riêng.
+
+### Có thể chỉ đóng tin nhắn riêng khi đang bị raid không?
+
+Được, với tùy chọn [Đóng tin nhắn riêng](./raid-mode.md#close-dm) của Auto RaidMode. Tin nhắn riêng bị đóng khi chế độ raid bật, và trở về thiết lập trước đó khi nó kết thúc. Tùy chọn này chỉ áp dụng với hành động “**Khoá lời mời**”.
+
+### DISCON có bật Đóng tin nhắn riêng không?
+
+Có, từ cấp 3 của [DISCON](./discon.md). Khi hạ cấp, chúng tôi chỉ tắt nó nếu chính DISCON đã bật nó.

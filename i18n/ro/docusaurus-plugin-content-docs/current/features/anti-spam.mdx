@@ -1,0 +1,303 @@
+---
+title: "Anti-spam Discord: blochează spamul automat"
+heading: "Anti-spam: blochează spamul automat"
+sidebar_label: Anti-spam
+description: "Anti-spamul RaidProtect sancționează singur spamul de pe serverul tău Discord: flood, linkuri, mențiuni, selfboți. Setări, sancțiuni și excepții."
+keywords: ["flood", "spamare", "spam de mesaje", "spam cu linkuri", "mențiuni în masă", "reclame", "repetare"]
+---
+
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Un singur cont care dă [spam](/learn/spam-discord) poate îneca un canal Discord în câteva secunde: mesaje în rafală, copiere și lipire, linkuri, mențiuni în masă. **Anti-spamul** RaidProtect recunoaște acel cont și îl sancționează automat, fără ca un moderator să intervină. Recunoaște și [selfboții](/learn/self-bot) și spamul răspândit pe mai multe canale.
+
+<AntiSpamMockup />
+
+<InBrief>
+
+- <BotIcon name="AntispamWhite" />**La ce folosește:** să sancționeze un membru care trimite prea multe mesaje sau care creează prea multe fire sau invitații.
+- <BotIcon name="Time" />**Implicit:** este dezactivat. Odată activat, folosește [presetarea Standard](#presets).
+- <BotIcon name="Settings" />**Unde se setează:** <SettingsPath to={['Protecție', 'Anti-spam']} />
+
+</InBrief>
+
+## <BotIcon name="AntispamWhite" />Cum funcționează anti-spamul? {#working}
+
+Un mesaj izolat nu este spam: repetiția contează. Comparăm deci fiecare mesaj cu mesajele recente ale autorului său.
+
+1. **Recunoaște tipul de spam.** Zece declanșatoare supraveghează fiecare un tip de spam: prea multe mesaje, linkuri, mențiuni, mesaje copiate… Detaliile sunt în [tabelul declanșatoarelor](#triggers).
+2. **Alege sancțiunea.** Declanșatoarele sunt grupate în patru familii (**Exces**, **Spam**, **Automatizat** și **Spam pe mai multe canale**), iar fiecare familie are sancțiunea ei. Dacă un spam depășește mai multe declanșatoare deodată, se aplică cea mai severă sancțiune.
+3. **Sancționează membrul.** Motivul sancțiunii indică tipul de spam detectat.
+4. **Te anunță.** Sancțiunea este trimisă în [canalul tău de loguri](#logs) împreună cu mesajele șterse.
+
+## <BotIcon name="Settings" />Configurarea anti-spamului {#config}
+
+Ecranul anti-spamului este un meniu, cu o intrare pentru fiecare tip de spam:
+
+| Intrare | Ce supraveghează |
+|---|---|
+| „**Mesaje**” | Spamul din canale: flood, dubluri, linkuri, mențiuni, selfboți… |
+| „**Fire și postări**” | Crearea de fire și de postări de forum în rafală (vezi [Anti-spamul firelor](#threads)). |
+| „**Invitații**” | Crearea de invitații în rafală (vezi [Anti-spamul invitațiilor](#invites)). |
+| „**Sosiri**” | Sosirile în masă. Butonul deschide [Auto RaidMode](./raid-mode.md), care se ocupă de ele. |
+
+Sub intrări, „**Ignoră**” reunește [canalele, rolurile și membrii](#ignore) pe care niciun anti-spam din meniu nu îi supraveghează.
+
+<Settings start="antispam" />
+
+### Activarea sau dezactivarea anti-spamului {#toggle}
+
+Poți bifa anti-spamul în timpul [comenzii `/setup`](../setup.md) sau îl poți activa oricând:
+
+1. Rulează [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Protecție**”.
+3. Fă clic pe „**Configurează**”, lângă „**Anti-spam**”.
+4. Fă clic pe „**Configurează**”, lângă „**Mesaje**”.
+5. Fă clic pe „**Activează**” (sau „**Dezactivează**”) în dreapta sus a ecranului.
+
+Ecranul „**Mesaje**” reunește comutatorul, sancțiunile, presetarea, durata implicită, mesajul public de sancțiune și simularea.
+
+:::warning Permisiuni necesare
+Anti-spamul nu sancționează pe nimeni dacă RaidProtect nu are în același timp permisiunile `Interzice accesul membrilor`, `Exclude membri` și `Pune membri în timeout`.
+:::
+
+### Alegerea unei presetări {#presets}
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Alege o presetare']} />
+
+O **presetare** fixează dintr-o dată sancțiunea fiecărei familii. Este cel mai simplu mod de a regla anti-spamul:
+
+| Presetare | Exces | Spam | Automatizat | Spam pe mai multe canale |
+|---|---|---|---|---|
+| **Blând** | Avertisment | Timeout | Jail | Timeout |
+| **Standard** *(implicit)* | Timeout | Timeout | Jail | Jail |
+| **Strict** *(nerecomandat)* | Softban | Ban | Ban | Ban |
+
+**Blând** și **Standard** țin membrul fără să îl dea afară: dacă anti-spamul greșește, el nu își pierde locul pe server. Un Jail fără rol configurat devine un Timeout.
+
+Un server care își alesese propria sancțiune o păstrează, iar serverele deja pe Strict păstrează banul conturilor automatizate.
+
+Selectorul afișează „**Personalizat**” când setările tale nu corespund niciunei presetări. În acest caz, aplicarea unei presetări îți suprascrie setările: îți cerem să confirmi bifând „**Am înțeles, aplică presetarea**”. Duratele proprii unor declanșatoare revin atunci la [durata implicită](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Ignoră un canal, un rol sau un membru {#ignore}
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Ignoră']} />
+
+Alege-ți scutirile din selectoarele „**Canale ignorate**”, „**Roluri ignorate**” și „**Membri ignorați**” (cel mult 25 în fiecare).
+
+Selectorul de canale acceptă **categoriile** (toate canalele lor sunt atunci ignorate), precum și canalele vocale, scenele și forumurile. Firele urmează canalul lor părinte.
+
+RaidProtect ignoră din oficiu:
+
+- **Canalele al căror nume conține „spam”.** Pentru un fir, contează numele canalului părinte. Comutatorul „**Ignoră canalele ‘spam’**”, de sub „**Ignoră**”, îți permite să le supraveghezi și pe ele.
+- **Membrii pe care RaidProtect nu îi poate modera**, pentru că rolul lor este mai sus decât al lui.
+- **Echipa** (permisiunea `Administrator`, `Gestionează serverul` sau `Gestionează mesajele`), atât timp cât nu ai ignorat niciun rol și niciun membru.
+
+:::warning Echipa ta poate fi sancționată
+De îndată ce adaugi un rol sau un membru în listă, contează doar lista: membrii echipei care nu apar în ea pot fi sancționați. O linie sub selectoare arată care dintre cele două cazuri se aplică.
+:::
+
+### Alege sancțiunea fiecărui tip de spam {#triggers}
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Sancțiuni']} />
+
+Apasă pe „**Vezi detaliile**” în dreapta lui „**Sancțiuni**”, apoi pe „**Modifică**” lângă familia de reglat. Alege „**Sancțiune**” și, la nevoie, „**Durată**”. Pentru a reveni la toate sancțiunile implicite, apasă pe „**Resetează**” în dreapta sus a acestui ecran.
+
+<Settings start="antispamSanctions" />
+
+Fiecare familie reunește declanșatoare de aceeași natură. Iată ce detectăm, cu sancțiunea implicită (presetarea **Standard**):
+
+| Familie | Declanșator | Ce se detectează | Sancțiune implicită |
+|---|---|---|---|
+| **Exces** | Spam | Prea multe mesaje într-un timp scurt. Emoji-urile, stickerele și mesajele fără sens (caracter repetat, cuvinte în buclă) se numără și ele. | Timeout |
+| **Exces** | Flood (ecran umplut) | Mesaje care umplu ecranul: texte lungi, imagini, previzualizări de linkuri, stickere | Timeout |
+| **Exces** | Spam de fișiere | Trimitere în masă de fișiere sau imagini | Timeout |
+| **Spam** | Spam de dubluri | Mesaje copiate și lipite sau aproape identice | Timeout |
+| **Spam** | Spam de linkuri | Trimitere în masă de linkuri (o invitație Discord se numără ca un link, chiar și fără `https://`, mai multe secțiuni ale aceleiași pagini se numără o singură dată, celelalte linkuri Discord și GIF-urile rămân neutre) | Timeout |
+| **Spam** | Spam de mențiuni | Mențiuni în masă | Timeout |
+| **Automatizat** | Spam cu selfbot | Folosirea [selfboților](/learn/self-bot) pentru spam | Jail |
+| **Automatizat** | Spam de comenzi externe | Folosirea [comenzilor externe](/learn/server-raidable) pentru spam | Jail |
+| **Automatizat** | Spam de mesaje blocate (AutoMod) | Mesaje repetate blocate de [AutoMod de la Discord](#automod) | Jail |
+| *(separat)* | Spam pe mai multe canale | Același mesaj postat în mai multe canale într-un timp scurt | Jail |
+
+**Spamul pe mai multe canale** este aparte: când spamul atinge mai multe canale, sancțiunea lui o înlocuiește pe cea a declanșatorului inițial, doar dacă este mai severă. Dezactivarea lui oprește și toată supravegherea la nivelul serverului.
+
+Iată [sancțiunile disponibile](/learn/discord-sanctions) pentru fiecare familie sau declanșator:
+
+| Sancțiune | Ce se întâmplă cu membrul |
+|---|---|
+| **Avertisment (Warn)** | Primește un avertisment. |
+| **Timeout** | Este redus la tăcere pentru o durată definită. Dacă serverul tău are un [rol Mute](./sanctions.mdx#mute), un timeout mai lung decât [pragul tău de mute](./sanctions.mdx#mute-threshold) trece prin acel rol. Fără acest rol, Discord îl limitează la 28 de zile. |
+| **Jail** | Primește [rolul Jail](./sanctions.mdx#jail) configurat pe serverul tău. |
+| **Excludere (Kick)** | Este exclus de pe server. |
+| **Softban** | Este banat, apoi debanat imediat, ceea ce îi șterge mesajele. |
+| **Ban** | Este banat. |
+| **Dezactivează** | Nimic: declanșatorul este complet oprit. |
+
+:::info
+Când un **Jail** devine un **Timeout** din lipsa unui rol configurat, ecranul o arată cu „**→ Timeout**”. Nu uita să setezi acest rol în fila „**Moderare**”, modulul „**Sancțiuni**”.
+:::
+
+#### Modul avansat: reglarea fiecărui declanșator {#advanced}
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Sancțiuni', 'Mod avansat']} />
+
+Vrei o sancțiune diferită pentru un singur declanșator, de exemplu să banezi spamul de linkuri, dar să păstrezi un Softban pentru mențiuni? Apasă pe „**Vezi detaliile**”, apoi pe „**Mod avansat**”. Alege unul sau mai multe declanșatoare în „**Selectează declanșatoarele de modificat**”, apoi reglează sancțiunea și durata lor.
+
+<SettingsModal name="antispamFamily" />
+
+Modul avansat rămâne afișat atât timp cât o familie are setări diferite în funcție de declanșator. Pentru a reveni la modul simplu, fă clic din nou pe „**Mod avansat**” și bifează „**Am înțeles, aliniază familiile**”.
+
+#### Durata sancțiunilor {#duration}
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Durata implicită']} />
+
+Timeout-ul și jail-ul folosesc **durata implicită**, fixată la 1 oră. Pentru a o schimba în tot anti-spamul, alege Permanent, 5 minute, 1 oră sau 1 zi, sau „**Valoare personalizată**” ca să introduci propria durată (de exemplu `30m`, `2h`, `7d`).
+
+Pentru a da o **durată proprie unei familii sau unui declanșator**, alege o „**Durată**” în fereastra deschisă de „**Modifică**” (sau de modul avansat) sau introdu o „**Durată personalizată**”. Opțiunea „**Implicit (durata globală)**” revine la durata implicită.
+
+- O durată personalizată trebuie să aibă **cel puțin 1 minut**.
+- „**Permanent**” pe un Timeout este redus la 28 de zile, maximul permis de Discord, cu excepția cazului în care este configurat un [rol Mute](./sanctions.mdx#mute-threshold): acesta preia atunci controlul.
+- Durata este ignorată pentru sancțiunile care nu au una (avertisment, excludere, softban, ban).
+- Când spamul pe mai multe canale preia controlul, se aplică durata lui.
+
+### Mesajul public de sancțiune <span className="badge-premium">Premium</span> {#public-message}
+
+Implicit, fiecare sancțiune a anti-spamului este anunțată printr-un **mesaj public** în canal (de exemplu „membrul a primit mute”).
+
+<PremiumCard only compact>
+
+Poți ascunde acest mesaj pentru o moderare mai discretă: <SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Mesaj public de sancțiune']} />, apoi apasă pe „**Dezactivează**”.
+
+Această setare este comună cu [filtrul de imagini ScamLens](./scam-images.md): dezactivarea ei ascunde și anunțurile despre imaginile de înșelătorie șterse.
+
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Anti-spamul firelor {#threads}
+
+Un membru care creează prea multe fire sau postări de forum într-un timp scurt primește sancțiunea aleasă de tine. Firele din rafală sunt șterse, ca și cele pe care le creează în următoarele 5 minute.
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Fire și postări']} />
+
+Apasă pe „**Activează**”, apoi reglează:
+
+- **„Prag”**: 3, 5, 10 sau 20 de fire și postări create de același membru în 60 de secunde. Implicit 5.
+- **„Sancțiune”**: toate sancțiunile sunt posibile, implicit jail. Pentru o sancțiune cu durată, alege-o sau introdu-o pe a ta (cel puțin 1 minut). „**Doar ștergerea firelor**” șterge firele fără să sancționeze membrul.
+
+[Canalele, rolurile și membrii ignorați](#ignore) ai anti-spamului se aplică și aici: un fir urmează canalul sau forumul său. Atât timp cât niciun rol și niciun membru nu este ignorat, echipa serverului nu este vizată, iar permisiunea `Gestionează firele` se numără ca echipă. Boții și proprietarul serverului nu sunt niciodată vizați.
+
+:::warning Permisiune necesară
+Fără permisiunea `Gestionează firele`, RaidProtect nu poate șterge firele din rafală și nu vede firele private.
+:::
+
+## <BotIcon name="Invite" />Anti-spamul invitațiilor {#invites}
+
+Un membru care creează prea multe invitații într-un timp scurt primește sancțiunea aleasă de tine. Invitațiile din rafală sunt șterse, ca și cele pe care le creează în următoarele 5 minute.
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Invitații']} />
+
+Apasă pe „**Activează**”, apoi reglează:
+
+- **„Prag”**: 3, 5, 10 sau 20 de invitații create de același membru în 60 de secunde sau un număr ales de tine între 2 și 50. Implicit 5.
+- **„Boți”**: un bot care creează invitații (urmărirea invitațiilor, parteneriate) este ignorat implicit. Îl poți număra ca pe membri: permisiunile lui nu îl mai protejează atunci, doar „**Ignoră**” și un rol mai sus decât cel al RaidProtect o mai fac.
+- **„Sancțiune”**: toate sancțiunile sunt posibile, implicit jail. Pentru o sancțiune cu durată, alege-o sau introdu-o pe a ta (cel puțin 1 minut). „**Doar ștergerea invitațiilor**” șterge invitațiile fără să sancționeze membrul.
+
+[Canalele, rolurile și membrii ignorați](#ignore) ai anti-spamului se aplică și aici. Atât timp cât niciun rol și niciun membru nu este ignorat, echipa serverului nu este vizată. Proprietarul serverului nu este niciodată vizat.
+
+Același ecran se deschide și din [comanda `/invites`](./invites.md), împreună cu [limita automată](./invites.md#auto-limit) a invitațiilor. Cele două setări sunt independente: limita menține serverul sub un număr de invitații, anti-spamul sancționează pe cine creează prea multe deodată.
+
+:::warning Permisiuni necesare
+- Fără permisiunea `Gestionează canalele`, Discord nu semnalează lui RaidProtect invitațiile create: anti-spamul nu vede nimic.
+- Fără permisiunea `Gestionează serverul`, RaidProtect nu poate șterge invitațiile din rafală.
+:::
+
+## <BotIcon name="Search" />Simulează un spam {#simulation}
+
+Un membru a dat spam fără să fie sancționat sau, dimpotrivă, un membru a fost sancționat pe nedrept? **Simularea** îți spune dacă anti-spamul s-ar declanșa într-o situație precisă și de ce.
+
+<SettingsPath to={['Protecție', 'Anti-spam', 'Mesaje', 'Simulează']} />
+
+Alege „**Membru de testat**”, „**Canal de testat**” și „**Tip de spam**”.
+
+<SettingsModal name="antispamSimulate" />
+
+Simularea verifică permisiunile, scutirile și sancțiunea prevăzută. Rezultatul indică:
+
+- **vârful ultimei ore** pentru acest membru, ca procent din prag;
+- verdictul și sancțiunea care ar fi aplicată.
+
+## <BotIcon name="Bots" />AutoMod de la Discord {#automod}
+
+**AutoMod de la Discord** blochează mesajele după regulile tale. RaidProtect îl folosește în două feluri:
+
+- **Sancționarea repetiției**: când un membru înlănțuie mesaje blocate, declanșatorul „**Spam de mesaje blocate (AutoMod)**” îl sancționează (familia **Automatizat**). Pentru asta, regula AutoMod trebuie să trimită **alertele** într-un canal pe care RaidProtect îl poate vedea: datorită acestor alerte depistăm mesajele blocate.
+- **Notarea fiecărui mesaj blocat**: dacă sancțiunile sunt active pe serverul tău, fiecare mesaj blocat de o regulă AutoMod este înregistrat ca avertisment în istoricul membrului, cu excepția cazului în care regula aplică deja un timeout. Membrul nu primește mesaj privat pentru acest avertisment. Mai multe detalii pe pagina [sancțiunilor](./sanctions.mdx).
+
+## <BotIcon name="Time" />Slowmode preventiv <span className="badge-premium">Premium</span> {#slowmode}
+
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
+
+Un canal se aprinde fără ca nimeni să dea spam? Modul lent al canalelor tale se ajustează singur după ritmul lor de mesaje, fără să sancționeze pe nimeni.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logurile anti-spamului {#logs}
+
+Fiecare sancțiune este trimisă în canalul tău de loguri, cu tipul de spam drept motiv. Pentru toate sancțiunile, cu excepția avertismentului, este atașat un fișier care conține mesajele șterse: îl poți descărca sau extinde.
+
+Pentru fire și invitații, logul numește membrul și listează ce a fost șters. Dacă membrul mai creează altele în următoarele 5 minute, un al doilea log le listează la rândul lor.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Restrâns" default>
+
+![Logul anti-spamului RaidProtect cu fișierul mesajelor șterse restrâns](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+
+  </TabItem>
+  <TabItem value="moderator" label="Extins">
+
+![Logul anti-spamului RaidProtect cu lista mesajelor șterse extinsă](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Întrebări frecvente {#faq}
+
+### Cum blochezi spamul pe un server Discord?
+
+Adaugă RaidProtect, apoi activează anti-spamul în `/settings`, fila „**Protecție**”. Sancționează automat membrii care trimit prea multe mesaje, linkuri, fișiere sau mențiuni. [HoneyPot](./honeypot.md) completează protecția prinzând în capcană conturile de spam.
+
+### Este gratuit anti-spamul RaidProtect?
+
+Da. Detectarea, presetările și alegerea sancțiunilor sunt gratuite. Doar ascunderea [mesajului public de sancțiune](#public-message) și [slowmode-ul preventiv](./slowmode.md) sunt rezervate serverelor [Premium](/premium).
+
+### Funcționează anti-spamul fără configurare?
+
+Este suficient să îl activezi, în timpul comenzii `/setup` sau în `/settings`, fila „**Protecție**”. Folosește atunci presetarea Standard, potrivită pentru majoritatea serverelor. Apoi poți schimba presetarea sau ajusta fiecare familie.
+
+### De ce nu a sancționat botul un membru care dă spam?
+
+Folosește [simularea](#simulation): ea verifică permisiunile RaidProtect, ierarhia rolurilor, scutirile, canalul și sancțiunea tipului de spam, apoi indică vârful de activitate al membrului față de prag. Dacă testezi cu propriul cont, este adesea normal: echipa este ignorată implicit.
+
+### Care este diferența dintre anti-spam și AutoMod de la Discord?
+
+AutoMod de la Discord blochează mesajele care încalcă regulile tale. Anti-spamul urmărește repetiția și sancționează membrul. Cele două lucrează împreună: un membru care înlănțuie mesaje blocate de [AutoMod](#automod) este sancționat de anti-spam.
+
+### Are anti-spamul niveluri de securitate (ridicat, mediu, scăzut)?
+
+Nu există niveluri de sensibilitate: anti-spamul se activează sau se dezactivează. În schimb, sunt propuse trei presetări de sancțiuni (Blând, Standard și Strict), iar fiecare familie sau declanșator poate primi propria sancțiune.
+
+### Pot exclude anumite canale sau membri din anti-spam?
+
+Da, poți [ignora](#ignore) canale, categorii, roluri sau membri anume. Canalele al căror nume conține „spam” sunt ignorate automat. Echipa (Administrator, Gestionează serverul, Gestionează mesajele) este ignorată atât timp cât nu ai adăugat niciun rol și niciun membru în listă.
+
+### Pot alege sancțiunea aplicată spamului?
+
+Da. Alege o [presetare](#presets), reglează sancțiunea fiecărei familii sau treci în [modul avansat](#advanced) pentru a regla fiecare declanșator, de la avertisment la ban. Poți și dezactiva complet un declanșator și să dai o durată proprie fiecăruia.

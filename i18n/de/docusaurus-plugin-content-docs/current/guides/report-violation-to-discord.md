@@ -1,35 +1,69 @@
 ---
-title: Einen Verstoß an Discord melden
-description: "Sind Sie auf einen bösartigen Nutzer auf Discord gestoßen? Erfahren Sie, wie Sie ihn bei Discord melden, damit er an der Quelle geahndet wird."
+title: "Eine Nachricht oder ein Konto bei Discord melden"
+heading: "Eine Nachricht, ein Konto oder einen Server bei Discord melden"
+sidebar_label: Einen Verstoß an Discord melden
+description: "Melden Sie eine Nachricht, ein Profil oder einen Server bei Discord, Schritt für Schritt: wo Sie klicken, welche Beweise Sie aufbewahren und was danach passiert."
+keywords: ["bei Discord melden", "Discord kontaktieren", "Trust and Safety", "Belästigung", "Drohungen"]
 ---
-Haben Sie einen böswilligen Benutzer auf Discord angetroffen? Melden Sie ihn, damit er bestraft werden kann.
 
-Auf Discord haben einige Benutzer nicht immer gute Absichten. Wenn deren Verhalten besonders schädlich für die Community ist, wird empfohlen, **sie dem Trust & Safety-Team von Discord zu melden**. Wenn sich der Verstoß als zutreffend erweist, drohen dem Benutzer Sanktionen von einer Verwarnung bis zur Kontolöschung.
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
-## Welche Arten von Verstößen sollten gemeldet werden? {#types-of-violations}
+Ein Nutzer belästigt Ihre Mitglieder, verbreitet illegale Inhalte oder veröffentlicht private Informationen? Ihn zu bannen schützt Ihren Server, aber sein Konto bleibt anderswo aktiv. Melden Sie ihn dem Team **Trust & Safety** von Discord: Ist der Verstoß belegt, drohen ihm eine Verwarnung und bis hin zur Löschung seines Kontos.
 
-Natürlich sind nicht alle Arten von Verstößen Grund für eine Kontolöschung. Strafbare Verhaltensweisen sind in den **[Community-Richtlinien](https://discord.com/guidelines) von Discord** beschrieben (sowie in den [Nutzungsbedingungen](https://discord.com/terms), aber diese sind eher juristischer Fachjargon als klare Richtlinien). Die Liste der Meldetypen auf der Meldeseite ist eine sehr gute Zusammenfassung für diejenigen, die ungern lesen.
+## <BotIcon name="Warning" />Welche Verstöße melden? {#types-of-violations}
 
-Als allgemeine Regel sollten Verhaltensweisen, die **schädlich für die Community** sind (Spam, Förderung illegaler Inhalte usw.) oder die eine **schwerwiegende Schädigung eines Benutzers** darstellen (Doxxing, Belästigung), gemeldet werden.
+- **Bei Discord melden:** Verhalten, das **der Community schadet** (Spam, Werbung für illegale Inhalte…), und **schwere Angriffe auf eine Person** (Doxxing, Belästigung).
+- **Ohne Discord lösen:** Bei weniger schwerem Verhalten **bannen** Sie den Nutzer von Ihrem Server oder [blockieren ihn](https://support.discordapp.com/hc/de/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) auf ganz Discord.
+- **Wenn Sie kein Moderator des Servers sind:** Informieren Sie auch dessen Moderationsteam, das handeln muss.
 
-Bei weniger extremen Verhaltensweisen **bevorzugen Sie das Bannen** (auf einem Server) oder das [Blockieren](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (auf ganz Discord). Wenn Sie kein Moderator auf dem Server sind, auf dem die Handlungen stattfinden, zögern Sie nicht, es dem Moderationsteam dieses Servers zu melden, das handeln sollte.
+Die Regeln von Discord stehen in den [Community-Richtlinien](https://discord.com/guidelines). Die [Nutzungsbedingungen](https://discord.com/terms) sind juristischer und schwerer zu lesen.
 
-## Beweise sammeln {#recover-evidences}
+## <BotIcon name="Report" />In Discord melden {#report-to-tns}
 
-Um eine Meldung einzureichen, benötigen Sie Beweise. Beachten Sie zunächst, dass **Screenshots nutzlos sind**, da sie sehr leicht gefälscht werden können. Sie benötigen unbedingt einen (oder mehrere, was noch besser ist) Nachrichtenlink(s).
+Das ist der schnellste Weg: Discord erhält die Nachricht direkt, mit Verfasser und Datum.
 
-**Diese Links sind sehr einfach zu erhalten**. Klicken Sie bei einer Nachricht, die dem Verstoß entspricht, den Sie melden möchten, mit der rechten Maustaste > Nachrichtenlink kopieren (auf dem Desktop) oder halten Sie lange gedrückt > Teilen > In die Zwischenablage kopieren (auf dem Handy).
+<Figure caption="Die Meldung geht über das Menü der Nachricht.">
+  <ReportScene />
+</Figure>
 
-## Den Verstoß dem _Trust & Safety_-Team melden {#report-to-tns}
+### Eine Nachricht {#report-message}
 
-Eine Meldung ist sehr einfach einzureichen und dauert nur wenige Minuten. Gehen Sie zunächst zum **dedizierten Formular** unter dem Link **https://dis.gd/report**.
+1. Machen Sie einen **Rechtsklick** auf die Nachricht, auf dem Handy einen **langen Druck**.
+2. Wählen Sie „**Nachricht melden**“.
+3. Wählen Sie den Verstoß, präzisieren Sie ihn auf dem nächsten Bildschirm und senden Sie dann ab.
 
-![Screenshot Discord-Meldung](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
+:::warning
+**Melden Sie, bevor Sie löschen.** Ist die Nachricht erst gelöscht, können Sie sie nicht mehr melden. Den Verfasser zu bannen und dabei seine letzten Nachrichten zu löschen, hat dieselbe Wirkung.
+:::
 
-Je nach gewähltem Meldetyp werden **unterschiedliche Informationen angefordert**. Geben Sie den im vorherigen Schritt erhaltenen Nachrichtenlink an der richtigen Stelle ein (und gegebenenfalls weitere in der Beschreibung). Zögern Sie nicht, **so ausführlich wie möglich** zu sein, und vergessen Sie nicht die grundlegenden Höflichkeitsregeln.
+### Ein Profil {#report-profile}
 
-### Discords Antwort {#discord-response}
+Verstößt der Name, das Profilbild oder die Bio gegen die Regeln? Öffnen Sie das Profil, klicken Sie auf die **drei Punkte** und dann auf „**Profil melden**“. Haken Sie an, was das Problem ist.
 
-Einige Tage nach Ihrer Meldung - in der Regel innerhalb einer Woche - sollten Sie **eine Antwort per E-Mail** von Discord erhalten. Beachten Sie, dass Sie nicht erfahren werden, welche Sanktionen (falls vorhanden) gegen den gemeldeten Benutzer ergriffen wurden.
+### Ein Server {#report-server}
 
-![Screenshot Discord-Antwort](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)
+Tippen Sie auf dem Handy auf den **Servernamen** und scrollen Sie bis zu „**Server melden**“. Finden Sie die Option nicht, melden Sie mehrere Nachrichten des Servers: Sie zeigen den Verstoß.
+
+## <BotIcon name="Search" />Beweise aufbewahren {#evidence}
+
+<Anchor id="recover-evidences" />Bewahren Sie den **Link** jeder Nachricht auf, besonders bei wiederholten Vorfällen oder einer Anzeige: Rechtsklick auf die Nachricht, dann „**Nachrichtenlink kopieren**“. Notieren Sie auch die [ID](./id.mdx) des Kontos, die gleich bleibt, wenn es den Namen ändert.
+
+Ein Screenshot allein beweist Discord nicht viel, denn er lässt sich leicht fälschen. Für Ihr Team bleibt er nützlich.
+
+:::danger
+Bei unmittelbarer Gefahr kontaktieren Sie zuerst den Notruf Ihres Landes. Discord kann nicht an dessen Stelle eingreifen.
+:::
+
+## <BotIcon name="Info" />Illegale Inhalte in der Europäischen Union melden {#dsa}
+
+Wenn Sie in der Europäischen Union leben, können Sie illegale Inhalte auch mit dem Formular **[discord.com/report](https://discord.com/report)** melden. Es verlangt den Link zur Nachricht.
+
+## <BotIcon name="Time" />Und danach? {#discord-response}
+
+- **Ihre Meldung ist anonym.** Discord sagt der gemeldeten Person nicht, wer sie gemeldet hat.
+- **Die Dauer hängt von der Schwere ab.** Beim europäischen Formular strebt Discord 24 bis 48 Stunden für schwere Fälle an, für die übrigen etwa eine Woche.
+- **Sie bekommen nicht immer eine Antwort.** Discord kann den Inhalt löschen, das Konto verwarnen oder sperren, ohne Ihnen Einzelheiten zu nennen.
+- **Senden Sie dieselbe Meldung nicht zehnmal:** Doppelmeldungen verlangsamen die Bearbeitung.
+
+Schützen Sie in der Zwischenzeit Ihren Server: [Bannen](../features/moderation.mdx#ban) Sie das Konto und halten Sie die Spuren in den [Logs](../features/logs.md) fest.

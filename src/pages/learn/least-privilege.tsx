@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {RoleScene} from '@site/src/components/learn/visuals/defence';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -18,7 +20,7 @@ export default function MoindrePrivilegePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.least-privilege.metaDescription',
       message:
-        "Le moindre privilège, c'est ne donner à chaque membre et bot que les permissions strictement nécessaires. Pourquoi c'est votre meilleure défense anti-nuke, et comment l'appliquer.",
+        "Ne donner à chaque membre et à chaque bot que les permissions nécessaires : pourquoi c'est votre meilleure défense contre un nuke, et comment l'appliquer.",
       description: 'Learn article meta description: least privilege',
     }),
     term: translate({
@@ -52,6 +54,7 @@ export default function MoindrePrivilegePage(): ReactNode {
           </Translate>
         ),
         body: (
+          <>
           <p>
             <Translate
               id="learn.least-privilege.s1.p1"
@@ -72,6 +75,10 @@ export default function MoindrePrivilegePage(): ReactNode {
               }
             </Translate>
           </p>
+            <Figure caption={translate({id: 'learn.least-privilege.fig', message: "Le même rôle Modérateur, avec Administrateur puis avec seulement ce qui lui sert."})}>
+              <RoleScene />
+            </Figure>
+          </>
         ),
       },
       {
@@ -172,7 +179,7 @@ export default function MoindrePrivilegePage(): ReactNode {
               <Translate id="learn.least-privilege.s4.p1" description="p">
                 Le moindre privilège réduit le nombre de comptes puissants, mais ces
                 comptes restent une cible de choix. C'est là qu'intervient
-                l'Authentication Manager de RaidProtect.
+                l'Authentification Manager de RaidProtect.
               </Translate>
             </p>
             <p>
@@ -184,7 +191,7 @@ export default function MoindrePrivilegePage(): ReactNode {
                   link: (
                     <Link to="/docs/features/authentication-manager">
                       <Translate id="learn.least-privilege.s4.link" description="link">
-                        Authentication Manager
+                        Authentification Manager
                       </Translate>
                     </Link>
                   ),
@@ -261,7 +268,7 @@ export default function MoindrePrivilegePage(): ReactNode {
       {
         question: translate({
           id: 'learn.least-privilege.faq.q4',
-          message: "Quel est le rapport avec l'Authentication Manager ?",
+          message: "Quel est le rapport avec l'Authentification Manager ?",
           description: 'faq q',
         }),
         answer: translate({
@@ -292,7 +299,7 @@ export default function MoindrePrivilegePage(): ReactNode {
       {
         label: (
           <Translate id="learn.least-privilege.rel3" description="related">
-            L'Authentication Manager
+            L'Authentification Manager
           </Translate>
         ),
         to: '/docs/features/authentication-manager',

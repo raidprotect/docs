@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Tinklaraštis",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Atraskite Discord saugumo boto RaidProtect tinklaraštį: atnaujinimai, naujos funkcijos, bendruomenės naujienos ir pridėti vertimai.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Tinklaraštis",
+    "description": "The label for the left sidebar"
+  }
+}

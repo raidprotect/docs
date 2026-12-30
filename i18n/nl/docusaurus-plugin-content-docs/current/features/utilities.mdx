@@ -1,0 +1,492 @@
+---
+title: "Handige Discord-commando's: userinfo, prune, kanalen"
+heading: "Handige commando's om je server te beheren"
+sidebar_label: Hulpmiddelen
+description: "De handige commando's van RaidProtect voor je Discord-server: kanalen dupliceren, inactieve leden kicken, het profiel van een lid of rol bekijken."
+keywords: ["gebruikersinfo", "kanaal hernoemen", "inactieve leden", "inactieven verwijderen", "userinfo", "avatar", "kanaal klonen"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Een categorie dupliceren, inactieve leden kicken, zien wie een kanaal kan zien of een uitnodiging controleren: met deze commando's van RaidProtect doe je dat niet meer met de hand op je Discord-server.
+
+| Je wilt… | Commando |
+|---|---|
+| Een kanaal of categorie kopiëren | [`/channel duplicate`](#channel-duplicate) |
+| Een kanaal van al zijn berichten leegmaken | [`/channel clear`](#channel-clear) |
+| Zien wie toegang heeft tot een kanaal | [`/channel info`](#channel-info) |
+| Het profiel van een gebruiker bekijken | [`/userinfo`](#userinfo) |
+| Inactieve leden kicken | [`/prune`](#prune) |
+| Iemand beletten RaidProtect te gebruiken | [`/block add`](#block) |
+| De sancties zien die Discord aan een account heeft gegeven | [`/discord-sanctions`](#discord-sanctions) |
+| Je eigen sancties bekijken | [`/my-sanctions`](#my-sanctions) |
+| De gevaarlijke rechten van een rol opsporen | [`/roleinfo`](#roleinfo) |
+| Een emoji voorbehouden aan bepaalde rollen | [`/emojis roles`](#emojis-roles) |
+| De serverinformatie bekijken | [`/serverinfo`](#serverinfo) |
+| Een uitnodiging controleren voordat je klikt | [`/inviteinfo`](#inviteinfo) |
+| Weten welke gegevens we bewaren | [`/privacy`](#privacy) |
+| Feedback geven of een bug melden | [`/feedback`](#feedback) |
+
+Op deze pagina vind je ook de [berichtencache](#message-cache), die `/snipe` nodig heeft, en de [minigames van de RaidProtect-startpagina](#activity-home).
+
+## <BotIcon name="LogChannelTextCreated" />Een kanaal dupliceren {#channel-duplicate}
+
+Discord kan **categorieën** niet dupliceren, en ook **sommige instellingen** niet, zoals de tags van forumkanalen. Dit commando kopieert het hele kanaal.
+
+<Command name="/channel duplicate (#channel)" />
+
+Vervang `(#channel)` door de vermelding of de [ID](../guides/id.mdx) van het kanaal dat je wilt dupliceren.
+
+### Wat er wordt gekopieerd {#duplicate-features}
+
+- De **naam** van het kanaal
+- De **machtigingen** van rollen en gebruikers
+- Het **type** kanaal (tekst, spraak, forum enz.)
+- De **instellingen die bij het kanaaltype horen**
+- De **positie** in de categorie, als het kanaal er een heeft
+
+### Als RaidProtect dit kanaal al gebruikt {#duplicate-config}
+
+Wanneer het kanaal voor een instelling van RaidProtect wordt gebruikt, stelt de bot je voor om:
+
+- de bestaande configuratie te **vervangen**, zodat het nieuwe kanaal wordt gebruikt;
+- de configuratie te **dupliceren**, zodat beide kanalen zijn ingesteld.
+
+Als je bijvoorbeeld het logkanaal dupliceert, kies je of de logs naar het nieuwe kanaal gaan of dat beide kanalen ingesteld blijven.
+
+## <BotIcon name="Refresh" />Een kanaal verwijderen en opnieuw aanmaken {#channel-clear}
+
+Dit commando verwijdert een kanaal en maakt het identiek opnieuw aan, met zijn instellingen, machtigingen en RaidProtect-configuraties.
+
+<Command name="/channel clear (#channel)" />
+
+Vervang `(#channel)` door de vermelding of de [ID](../guides/id.mdx) van het kanaal dat je opnieuw wilt aanmaken.
+
+:::warning
+De berichten en webhooks van het kanaal worden definitief verwijderd. Je wordt om bevestiging gevraagd voordat het commando wordt uitgevoerd.
+:::
+
+## <BotIcon name="ChannelText" />Informatie over een kanaal {#channel-info}
+
+De kaart van een kanaal toont wie het kan zien, de overschrijvingen van elke rol (de machtigingen die alleen voor dat kanaal gelden) en de modules van RaidProtect die het gebruiken.
+
+<Command name="/channel info [#channel]" />
+
+Zonder kanaal is de kaart die van het kanaal waarin je het commando gebruikt. Het antwoord is tijdelijk: alleen jij ziet het. Het commando is beperkt tot 5 kaarten per minuut en per lid.
+
+De kaart toont:
+
+- **De identiteit van het kanaal**: type (tekst, spraak, aankondigingen, forum, media, Stage, categorie of thread), categorie of bovenliggend kanaal, aanmaakdatum, onderwerp, slow-modus en, afhankelijk van het type, de limiet van leden, de bitrate, de regio, de tags, het aantal berichten of de archivering van een thread. Een uitgeschakelde instelling wordt niet getoond.
+- **Gearchiveerd**, **Vergrendeld**, **Met leeftijdsbeperking** en **Gesynchroniseerd met de categorie**, alleen als dat het geval is.
+- **De toegang**: zichtbaar voor alle leden of privé, daarna de overschrijvingen van de rollen (gevaarlijke machtigingen vetgedrukt), de eerste 3 en een knop “**Alle N overschrijvingen bekijken**” voor de rest. De overschrijvingen van leden worden alleen geteld.
+- **De alerts**: een **defecte instelling** wanneer RaidProtect het kanaal gebruikt zonder het te kunnen zien of erin te kunnen schrijven, en een alert wanneer `@everyone` een gevaarlijke machtiging heeft in het kanaal.
+- **Gebruikt door RaidProtect**: de instellingen die het kanaal gebruiken (captcha, logs, welkom, meldingen, HoneyPot, DISCON...), en een lopende [`/lock`](./channel-lock.md#lock) of [`/slowmode`](./moderation.mdx#slowmode).
+
+De [logs](./logs.md#families) die bij een kanaal of thread horen, hebben een knop “**Kanaal**” die deze kaart opent, met een limiet van 10 keer per minuut en per lid.
+
+:::info
+Een kanaal dat je niet kunt zien, een kanaal van een andere server en een verwijderd kanaal krijgen hetzelfde antwoord: RaidProtect verraadt niet dat een privékanaal bestaat. Privéthreads zijn voorbehouden aan moderators.
+:::
+
+## <BotIcon name="LogUserInfo" />Informatie over een gebruiker {#userinfo}
+
+Lijkt een account verdacht? Zijn kaart toont de aanmaakdatum en, als het account op je server zit, de datum van aankomst en de rollen.
+
+<Command name="/userinfo [user]" />
+
+Vervang `[user]` door de gewenste vermelding of [ID](../guides/id.mdx). Het commando `userinfo` is ook [te gebruiken met een prefix](../guides/prefix.md) (alias `ui`). Als je RaidProtect aan je Discord-account toevoegt, kun je het ook gebruiken in DM's en privégroepen.
+
+### Voor alle Discord-gebruikers {#displayed-userinfo}
+
+- **Aanmaakdatum van het Discord-account**
+- **Profielfoto**
+- **Profielbanner**
+- **Profielbadges**, behalve de badges Nitro, Booster, Quest en Oude naam
+
+### Voor een lid van je server {#displayed-memberinfo}
+
+De kaart toont daarnaast:
+
+- **Datum van aankomst op de server**
+- **Bijnaam op de server**
+- **Aantal rollen** en **lijst van de eerste 6 rollen**
+- **Machtigingscategorie** (alleen zichtbaar voor moderators)
+- **Lidvlaggen** (alleen zichtbaar voor moderators)
+
+De **machtigingscategorie** vat samen wat het lid op de server kan doen:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animator" default>
+
+    De categorie **Animator** wordt getoond als het lid **minstens één** van de volgende machtigingen heeft:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderator">
+
+    De categorie **Moderator** wordt getoond als het lid **minstens één** van de volgende machtigingen heeft:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Manager">
+
+    De categorie **Manager** wordt getoond als het lid **minstens één** van de volgende machtigingen heeft:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Supervisor">
+
+    De categorie **Supervisor** wordt getoond als het lid **alle drie de volgende machtigingen tegelijk** heeft, zonder `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Beheerder">
+
+    De categorie **Beheerder** wordt getoond als het lid de volgende machtiging heeft:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Eigenaar">
+
+    **Voorwaarde**: het lid is de **eigenaar van de server**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+De **lidvlaggen** zijn aanwijzingen van Discord, getoond als pictogrammen:
+
+<details>
+<summary>Bekijk de betekenis van elke lidvlag</summary>
+
+| **Flags**                                | **Emoji's**                                                                                                            | **Betekenissen**                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | De gebruiker heeft de server verlaten en is opnieuw gejoind.      |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Gastlid (tijdelijke uitnodiging of gasttoegang).                  |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Heeft de Onboarding van de server voltooid.                       |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Is met de Onboarding begonnen.                                    |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Heeft de Servergids voltooid, indien ingeschakeld.                |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Is met de Servergids begonnen.                                    |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Door AutoMod in quarantaine gezet vanwege de gebruikersnaam.      |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Door AutoMod in quarantaine gezet vanwege de tag of bijnaam.      |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | De gebruiker kan de verificatie van de server omzeilen.           |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account gemarkeerd als spammer of ongebruikelijke activiteit gedetecteerd. Zie [Door Discord gemarkeerde accounts](./spammer-flag.md). |
+
+</details>
+
+## <BotIcon name="Filter" />Inactieve leden kicken {#prune}
+
+Dit commando kickt in één keer de leden die al een tijd niet meer zijn ingelogd. Discord noemt dat “opschonen” van leden.
+
+<Command name="/prune [duration]" />
+
+Vervang `[duration]` door het gewenste aantal dagen inactiviteit, van 1 tot 30. De bot toont een menu waarin je kunt:
+
+- de duur van de inactiviteit kiezen;
+- rollen insluiten of uitsluiten;
+- zien hoeveel leden het betreft voordat je bevestigt.
+
+![Menu van het commando /prune van RaidProtect om inactieve leden op te schonen](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+De bevestigingstekst geeft aan wie er echt vertrekt:
+
+| Modus | Zonder gekozen rol | Met gekozen rollen |
+|---|---|---|
+| **Insluiten** | Alleen inactieve leden **zonder enige rol** | Inactieve leden die **geen enkele rol hebben buiten** de gekozen rollen |
+| **Uitsluiten** | Alle inactieve leden, **ongeacht hun rollen** | Inactieve leden die **geen van de gekozen rollen** hebben |
+
+Alleen de 100 laagste rollen worden aangeboden. Leden met een hogere rol worden altijd uitgesloten.
+
+:::info
+Het commando `/prune` is voorbehouden aan beheerders. Op een server waar Discord de machtiging **Beheerder** vereist om leden op te schonen (communityfunctie), moet RaidProtect die ook hebben.
+:::
+
+## <BotIcon name="Block" />Een gebruiker blokkeren {#block}
+
+Misbruikt een gebruiker de meldingen of een andere functie van RaidProtect? Je kunt hem beletten die op je server te gebruiken. Bij het blokkeren of deblokkeren kies je de betrokken functies:
+
+| Type | Effect |
+|---|---|
+| **Alle interacties** | Blokkeert alle interacties met de bot |
+| **Meldingen** | De gebruiker kan geen [melding](./reports.md) meer doen |
+| **Tagrol** | De gebruiker kan de [tagrol](./tag-role.md) niet meer ontvangen |
+
+### Een gebruiker blokkeren {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Een gebruiker deblokkeren {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Geblokkeerde gebruikers weergeven {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Sancties van Discord {#discord-sanctions}
+
+Discord kan zelf een account sanctioneren en publiceert die sancties om de [Europese regelgeving](https://transparency.dsa.ec.europa.eu/) na te leven. Dit commando toont die van een gebruiker.
+
+<Command name="/discord-sanctions [@user]" />
+
+Vervang `[@user]` door de gewenste vermelding of ID. Het commando is ook bereikbaar met een rechtermuisklik op een profiel, via **`Apps`** en dan **`Discord Sanctions`**.
+
+Zonder gebruiker toont het de wereldwijde veiligheidsstatistieken van Discord over de laatste 7 dagen (tabbladen “**Categorieën**”, “**Detectie**” en “**Handhaving**”).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Rapporten gevonden" default>
+
+![Rapporten gevonden met het commando /discord-sanctions van RaidProtect](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Geen rapport gevonden">
+
+![Antwoord van /discord-sanctions wanneer er geen rapport bestaat](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Het commando toont de rapporten die zijn uitgegeven tussen 22 augustus 2024 en 14 augustus 2025. Die informatie komt rechtstreeks van Discord en **kan door RaidProtect niet worden gewijzigd**.
+:::
+
+### Getoonde informatie {#displayed-sanctions}
+
+Elk rapport vermeldt de **uitgiftedatum**, het **type inhoud**, het **type sanctie** en de bijbehorende **vlaggen**.
+
+**Type sanctie:**
+
+| **Sancties**                             | **Emoji's**                                                                                                            | **Betekenissen**                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Inhoud die de gebruiker had geplaatst, is verwijderd.             |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Het gebruikersaccount is beperkt.                                 |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Het gebruikersaccount is geschorst.                               |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Het gebruikersaccount is verwijderd.                              |
+
+**Vlaggen van de sanctie:**
+
+| **Flags**                                | **Emoji's**                                                                                                            | **Betekenissen**                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanctie opgelegd voor illegale inhoud.                            |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanctie opgelegd via automatische detectie.                       |
+
+## <BotIcon name="Sanctions" />Je eigen sancties bekijken {#my-sanctions}
+
+Elk lid kan zijn eigen sancties op de server bekijken, volgens het [privacyniveau](./sanctions.mdx#sanctions-privacy) dat de beheerders hebben ingesteld.
+
+<Command name="/my-sanctions" />
+
+Als de functie is ingeschakeld, opent de knop “**Mijn sancties bekijken**” van de [infopanelen](./display.mdx) dezelfde lijst.
+
+## <BotIcon name="Role" />Informatie over een rol {#roleinfo}
+
+Een rol kan [gevaarlijke machtigingen](/learn/discord-permissions) krijgen in één enkel kanaal, via een overschrijving. De rollenlijst van Discord toont dat nooit, de kaart van RaidProtect wel.
+
+<Command name="/roleinfo (@&role)" />
+
+Het antwoord is tijdelijk: alleen jij ziet het. Iedereen kan het commando gebruiken, met een limiet van 5 kaarten per minuut en per lid, maar een deel van de kaart is voorbehouden aan moderators (de eigenaar, of een lid met de machtiging **Beheerder**, een beheermachtiging of een moderatiemachtiging).
+
+**Voor iedereen:**
+
+- **Naam**, vermelding en ID, **pictogram** of emoji
+- **Aanmaakdatum** en **aantal leden** (nooit de ledenlijst)
+- **Kleur** of kleurverloop
+- **Positie** in de rollenlijst, met “boven RaidProtect” of “onder RaidProtect”
+- **Herkomst**: rol van een bot, van een integratie, van boosts, van een abonnement of een gekoppelde rol
+- **Apart weergegeven** en **Te noemen**, alleen als dat het geval is
+- **Gevaarlijke rechten**: hun aantal, en het aantal kanalen waar de rol een overschrijving heeft
+
+**Voor moderators, daarnaast:**
+
+- **Alerts** bovenaan de kaart:
+  - een **defecte instelling**: de rol wordt voor een module van RaidProtect gebruikt maar staat boven die van RaidProtect, dus RaidProtect kan hem niet geven of afnemen;
+  - een rol **boven RaidProtect**: RaidProtect kan een lid met die rol niet sanctioneren;
+  - een rol die **door iedereen kan worden genoemd**.
+- Het detail van de **gevaarlijke rechten** en van de **overige rechten**.
+- De **overschrijvingen van kanalen**: de eerste 3, met die met een gevaarlijke machtiging bovenaan, en een knop “**Alle N overschrijvingen bekijken**” die de volledige lijst stuurt.
+- **Gebruikt door RaidProtect**: de instellingen die de rol gebruiken (captcha, automatische rollen, botrollen, jail, mute, tagrol, rol In dienst, vertrouwensrol van de meldingen, genegeerde rollen enzovoort), met een link naar elk ervan, maximaal 10 regels.
+
+Het commando `roleinfo` is ook [te gebruiken met een prefix](../guides/prefix.md) (alias `ri`), alleen op een server. De [logs](./logs.md#families) die bij een rol horen, hebben een knop “**Rol**” die deze kaart opent, met een limiet van 10 keer per minuut en per lid.
+
+## <BotIcon name="Emoji" />Emoji's van de server {#emojis}
+
+Het commando `/emojis` toont de kaart van een emoji en stelt in welke rollen hem mogen gebruiken. Het volgt de standaardmachtiging van Discord, **Expressies beheren**, die je kunt aanpassen in de Integraties van de server. De antwoorden zijn tijdelijk.
+
+### Kaart van een emoji {#emojis-info}
+
+<Command name="/emojis info (emoji)" />
+
+Vervang `(emoji)` door een emoji van de server (voorgesteld tijdens het typen), zijn naam, zijn ID, of plak gewoon een emoji. De kaart toont:
+
+- **De emoji** groot, zijn aanmaakdatum en **wie hem heeft toegevoegd** (RaidProtect heeft daarvoor de machtiging **Expressies beheren** nodig).
+- **Geanimeerd** en **Beheerd door een integratie**, alleen als dat het geval is.
+- **Gereserveerd voor deze rollen**: de rollen die hem mogen gebruiken, maximaal 10 getoond.
+- **Plekken van de server**: gebruikte vaste en geanimeerde emoji's, van hoeveel, en de vrije plekken, afhankelijk van het boostniveau.
+- Een alert wanneer de emoji **niet beschikbaar** is, omdat de server het boostniveau heeft verloren dat zijn plek gaf.
+- De knoppen “**Afbeelding openen**” en “**Toegang beheren**”, waarvan de laatste `/emojis roles` opent.
+
+Een emoji die van een andere server is geplakt, krijgt een beperkte kaart, en een standaardemoji van Discord zijn eigen kaart. Het commando is beperkt tot 5 keer per minuut en per lid.
+
+De [logs](./logs.md#families) die bij een emoji horen, hebben een knop “**Emoji**” die zijn kaart opent, met een limiet van 10 keer per minuut.
+
+### Een emoji voorbehouden aan bepaalde rollen {#emojis-roles}
+
+Discord laat je een eigen emoji voorbehouden aan bepaalde rollen, maar heeft daar geen scherm voor. Dit commando opent er een.
+
+<Command name="/emojis roles (emoji)" />
+
+1. Kies bij “**Wie hem mag gebruiken**” voor “**Alleen deze rollen**” of “**Iedereen behalve deze rollen**”.
+2. Selecteer de rollen.
+3. Klik op “**Opslaan**”, actief zodra de selectie verandert.
+
+Met “**Iedereen behalve deze rollen**” geeft RaidProtect toegang aan alle andere rollen van de server: een lid dat ook een andere rol heeft, behoudt de toegang, en een lid zonder enige rol verliest die. Zonder gekozen rol kan iedereen de emoji gebruiken.
+
+Het commando is beperkt tot 5 keer per minuut en per lid, en het opslaan tot 3 keer per minuut.
+
+:::info
+Je hebt de machtiging **Expressies beheren** nodig, en RaidProtect ook. Emoji's die door een integratie worden beheerd (bijvoorbeeld Twitch) kunnen niet worden voorbehouden: Discord staat dat niet toe.
+:::
+
+## <BotIcon name="Info" />Informatie over de server {#serverinfo}
+
+De kaart van de server waarop je zit: naam, eigenaar, aanmaakdatum, aantal leden, boostniveau, ingeschakelde functies enz.
+
+<Command name="/serverinfo" />
+
+Het commando `serverinfo` is ook [te gebruiken met een prefix](../guides/prefix.md) (alias `ginfo`). Het werkt alleen op een server waar RaidProtect is geïnstalleerd.
+
+## <BotIcon name="Invite" />Informatie over een uitnodiging {#inviteinfo}
+
+Een partnerschap, een advertentie of een link die je in DM kreeg? Analyseer de uitnodiging voordat je erop klikt.
+
+<Command name="/inviteinfo (invite)" />
+
+Vervang `(invite)` door de code of de link van de uitnodiging (bijv. `discord.gg/raidprotect`).
+
+Voor een serveruitnodiging tonen we onder meer:
+
+- **De server**: naam, badge en tag, ID, aantal leden en leden die online zijn, verificatieniveau, niveau en boosts.
+- **De uitnodiging**: bestemmingskanaal (tekst, spraak of Stage), maker, aantal keer gebruikt, vervaldatum, rollen die bij aankomst worden toegekend.
+- **De thema's en games** die de server uitlicht (de games zijn klikbaar).
+- **Een activiteitsprofiel**: piek- en daluren, regelmaat.
+- Een knop “**De server joinen**”.
+
+Vriendenuitnodigingen, uitnodigingen voor privégroepen, activiteiten en livestreams worden ook herkend. Voor uitnodigingen van je eigen server, zie [`/invites`](./invites.md).
+
+Op een server is het antwoord tijdelijk. Als je RaidProtect aan je Discord-account toevoegt, kun je `/inviteinfo` ook gebruiken in DM's en privégroepen: het antwoord is dan zichtbaar in het gesprek. Het commando `inviteinfo` is [te gebruiken met een prefix](../guides/prefix.md) (alias `ii`).
+
+## <BotIcon name="Time" />Berichtencache {#message-cache}
+
+Om een verwijderd bericht terug te vinden, moet RaidProtect het vóór het verwijderen hebben bewaard. De cache houdt daarom **recente berichten in het werkgeheugen**, nooit in de database: **30 minuten** in de gratis versie, **24 uur** met <PremiumTag />. Zonder cache vinden het commando [`/snipe`](./moderation.mdx#snipe) en het snipe-gedeelte van `/modview` geen bericht.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Hulpmiddelen**”.
+3. Klik op “**Inschakelen**” naast “**Berichtencache**”.
+
+<Settings start="home:utilities" />
+
+De cache staat **standaard uit**. Hij wordt automatisch ingeschakeld, en kan niet worden uitgezet, wanneer de [antispam](./anti-spam.mdx) of de [meldingen](./reports.md) actief zijn: die functies moeten berichten kunnen lezen. De knop is dan grijs.
+
+## <BotIcon name="Display" />Infopanelen {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Publiceer panelen met knoppen in je kanalen: `/display public` voor je leden, `/display staff` voor je team.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Je gegevens op deze server {#privacy}
+
+Elk lid kan zien wat RaidProtect over de server bewaart. Het antwoord is alleen voor jou zichtbaar.
+
+<Command name="/privacy" />
+
+- **Altijd**: de configuratie die je in `/settings` hebt gekozen (bewaard zolang RaidProtect op de server zit) en de sancties (lid, moderator, reden en datums) voor de moderatiegeschiedenis.
+- **Afhankelijk van je instellingen**:
+  - de berichten, als de antispam, de meldingen of de [berichtencache](#message-cache) actief zijn: 30 minuten, 24 uur met Premium, in het werkgeheugen, nooit in de database;
+  - de meldingen (auteur, reden en kopie van het gemelde bericht), als ze zijn ingeschakeld.
+
+Het antwoord verwijst naar ons privacybeleid, dat de bewaartermijnen, het delen van gegevens en je rechten toelicht.
+
+## <BotIcon name="Support" />Feedback geven {#feedback}
+
+Deel een mening, een suggestie of een bug rechtstreeks vanuit Discord, zonder de supportserver te joinen.
+
+<Command name="/feedback" />
+
+Het commando werkt ook in DM met RaidProtect. Kies het type feedback en vul dan het venster in dat opent:
+
+- **Suggestie**: we sturen je door naar de pagina met suggesties.
+- **Een bug melden**: kies de categorie (antispam, anti-raid, captcha, sancties, Authentication Manager, configuratie, commando's, logs, overig); je melding wordt doorgestuurd naar ons team.
+- **Algemene feedback**: beoordeel je ervaring van 1 tot 5.
+- **Compliment**.
+
+## <BotIcon name="Activity" />RaidProtect-startpagina {#activity-home}
+
+De knop “**Launch**” van RaidProtect opent de **RaidProtect-startpagina** in de Discord-Activity. Hij werkt op je server, in DM's met de bot en vanuit RaidProtect toegevoegd aan je Discord-account. Er wordt niets in het kanaal geplaatst.
+
+- **Demo's**: onze beveiligingen in actie in een miniatuur-Discordkanaal (antispam, anti-raid, captcha en het lokkanaal van de [HoneyPot](./honeypot.md)).
+- **Minigames**: Firewall, waarin je het pictogram van je server verdedigt tegen golven robots, Snek, Ban Hammer en Snelsorteren.
+- **Ranglijsten**: per game de tien beste spelers van je server en van alle servers, met je eigen plek.
+
+## Veelgestelde vragen {#faq}
+
+### Hoe kick ik inactieve leden van een Discord-server?
+
+Gebruik `/prune`, kies een inactiviteitsduur van 1 tot 30 dagen en daarna de rollen die je wilt insluiten of uitsluiten. RaidProtect toont het aantal betrokken leden voordat het om bevestiging vraagt.
+
+### Wie kan `/prune` gebruiken?
+
+Standaard alleen beheerders. Een voorbeeldweergave toont het aantal betrokken leden vóór elke kick.
+
+### Hoe dupliceer ik een categorie op Discord?
+
+Discord staat het niet toe, maar RaidProtect wel: gebruik `/channel duplicate` met de vermelding of de [ID](../guides/id.mdx) van de categorie. Naam, machtigingen en instellingen worden gekopieerd.
+
+### Hoe verwijder ik alle berichten in een Discord-kanaal?
+
+Gebruik `/channel clear`: het kanaal wordt verwijderd en identiek opnieuw aangemaakt, zonder berichten. Dat is definitief, en de webhooks van het kanaal gaan ook verloren. Om maar een deel van de berichten te verwijderen, gebruik je [`/clear`](./moderation.mdx#clear).
+
+### Hoe zie ik de aanmaakdatum van een Discord-account?
+
+Gebruik `/userinfo` met de vermelding of de [ID](../guides/id.mdx) van het account. De kaart toont de aanmaakdatum, en de datum van aankomst als het lid op je server zit.
+
+### Waarom vindt `/snipe` geen bericht?
+
+`/snipe` leest berichten die 30 minuten (24 uur met [Premium](/premium)) in het geheugen worden bewaard. Schakel de [berichtencache](#message-cache) in op het tabblad Hulpmiddelen van `/settings`, of schakel de antispam of de meldingen in, die hem automatisch inschakelen.
+
+### Hoe controleer ik een Discord-uitnodiging voordat ik een server join?
+
+Gebruik `/inviteinfo` met de code of de link van de uitnodiging: we tonen de server, zijn maker, zijn activiteit en de rollen die bij aankomst worden toegekend.
+
+### Wat bewaart RaidProtect over mijn server?
+
+Het commando `/privacy` geeft de details: de configuratie en de sancties permanent, en afhankelijk van je instellingen de berichten in het geheugen (30 minuten, 24 uur met Premium) en de meldingen.

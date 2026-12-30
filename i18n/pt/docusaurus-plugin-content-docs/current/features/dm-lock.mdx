@@ -1,59 +1,71 @@
 ---
-title: Bloqueio de DMs
-description: "O Bloqueio de DMs do RaidProtect fecha de forma duradoura as mensagens privadas vindas do seu servidor Discord, um escudo contra spam e golpes."
+title: "Bloquear DMs entre membros de um servidor Discord"
+heading: "Fechar as DMs entre os membros"
+sidebar_label: Bloqueio de DMs
+description: "Bloqueie as DMs entre os membros do seu servidor Discord para barrar spam e golpes, sem precisar renovar o bloqueio a cada 24 horas."
+keywords: ["mensagem privada", "divulgação na DM", "spam na DM", "bloquear DM", "desativar DMs", "privado"]
 ---
 
-import { DmLockSettingsMockup } from '@site/src/components/DiscordMessage/mockups/settings-menus';
-
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-A funcionalidade **Bloqueio de DMs** do RaidProtect permite fechar permanentemente o acesso às mensagens diretas (DMs) enviadas a partir do servidor, superando assim a limitação nativa do Discord, que só permite esse bloqueio por 24 horas através da ação de cibersegurança "Pausar as DMs".
+Uma conta maliciosa que entra no seu servidor Discord pode escrever em mensagem privada para todos os seus membros, longe dos olhos dos seus moderadores. O **Bloqueio de DMs** do RaidProtect bloqueia essas mensagens. O Discord oferece esse bloqueio por no máximo 24 horas; nós o renovamos enquanto você o mantiver ativo.
 
-## 🚦 Casos de uso e recomendações {#recommendations}
+<DmLockMockup />
 
-- **Servidores expostos a spam ou assédio:** O Bloqueio de DMs é particularmente recomendado para comunidades públicas ou de grande audiência, onde os riscos de abuso por DM são maiores.
-- **Eventos temporários ou períodos sensíveis:** Durante lançamentos, anúncios importantes ou períodos de grande movimento (ex.: concursos, promoções), ativar o Bloqueio de DMs ajuda a prevenir tentativas de [phishing](/pt/learn/token-grabber) ou golpe.
-- **Comunidades com público jovem:** Para servidores com um grande número de menores, restringir as DMs pode reforçar a segurança e prevenir comportamentos inadequados.
-- **Proteção contínua:** Graças à automatização, não há janela de vulnerabilidade ligada ao esquecimento da renovação manual.
+<InBrief>
 
-## ❓ Como funciona o Bloqueio de DMs {#working}
+- <BotIcon name="DmlockWhite" />**Para que serve:** impedir que spammers e [golpistas](/learn/discord-scams) escrevam em DM para os seus membros.
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Proteção', 'Bloqueio de DMs']} /> ou o comando `/dmlock`
 
-O bot RaidProtect verifica regularmente o estado da configuração de bloqueio de DMs do servidor e, se necessário, reativa-o automaticamente para evitar qualquer período de vulnerabilidade entre duas renovações manuais. Essa tarefa é executada de forma transparente para os administradores e os membros do servidor.
+</InBrief>
 
-:::info
-Continua sendo possível enviar e receber mensagens com:
-- seus amigos
-- os bots
-- a equipe
-:::
+## <BotIcon name="Alert" />Quando fechar as DMs? {#recommendations}
+
+- **Servidor público ou muito movimentado:** quanto mais membros, maior o risco de spam e assédio por DM.
+- **Período sensível:** um lançamento, um anúncio importante, um sorteio ou uma promoção atraem tentativas de [phishing](/learn/token-grabber) e de golpe.
+- **Comunidade jovem:** em um servidor com muitos menores, limitar as DMs ajuda a prevenir comportamentos inadequados.
+
+## <BotIcon name="DmlockWhite" />Como funciona? {#working}
+
+O RaidProtect usa a ação de segurança do Discord “Pausar DMs”, limitada a 24 horas. Ele a renova antes que expire: as DMs nunca se reabrem nesse meio-tempo, mesmo que ninguém pense nisso.
+
+Os seus membros ainda podem trocar DMs com:
+- os amigos deles;
+- pessoas com quem já conversaram;
+- os bots;
+- a equipe.
+
 :::warning
-As funcionalidades comunitárias do Discord são indispensáveis para o bom funcionamento do Bloqueio de DMs. [Siga nosso guia para verificar a ativação da comunidade no seu servidor.](../guides/community.md)
+O Bloqueio de DMs exige os recursos de comunidade do Discord. [Verifique se a comunidade está ativada no seu servidor.](../guides/community.md)
 :::
 
-## 🚩 Configuração do Bloqueio de DMs {#config}
+## <BotIcon name="Settings" />Fechar as DMs {#config}
 
 1. Execute o [comando `/settings`](../setup.md#settings).
-2. Clique no botão "**Bloqueio de DMs**".
-3. Ative ou desative o fechamento automático das mensagens diretas.
+2. Abra a aba “**Proteção**”.
+3. Clique em “**Editar**” ao lado de “**Bloqueio de DMs**”.
+4. Na janela que se abre, marque ou desmarque “**Fechar as mensagens privadas do servidor**” e depois confirme.
 
-<DmLockSettingsMockup />
+<SettingsModal name="dmlock" />
 
-## ℹ️ Comando /dmlock-info {#info}
+### Comando /dmlock {#dmlock}
 
-O comando `/dmlock-info` permite informar os membros sobre o estado atual do **Bloqueio de DMs** no servidor. Ele exibe uma mensagem clara que indica se a restrição está **ativada** ou **desativada**, acompanhada de uma explicação didática sobre sua utilidade.
+<Command name="/dmlock" />
 
-**Objetivo:**
-- Explicar por que as DMs estão restritas (combate ao spam, golpes, phishing).
-- Reduzir a confusão e as perguntas recorrentes dos novos membros.
-- Relembrar as condições para continuar trocando mensagens por DM (amigos, equipe, bots, contatos anteriores).
+O comando abre a tela “**Configuração do Bloqueio de DMs**”, com um interruptor para ativar ou desativar a proteção. Se faltar um pré-requisito (a comunidade, ou a permissão “**Gerenciar servidor**”), um aviso indica isso. Corrija-o e clique em “**Atualizar**” para verificar de novo.
 
-**Exemplo de exibição**
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Avisar os seus membros com /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Um novo membro que não consegue enviar uma DM pode perguntar o motivo à sua equipe. Este comando responde por ela: mostra se as DMs estão fechadas ou abertas no servidor, por quê (spam, golpes, phishing) e com quem ele ainda pode conversar (amigos, equipe, bots, contatos antigos).
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Ativado" default>
@@ -69,8 +81,38 @@ O comando `/dmlock-info` permite informar os membros sobre o estado atual do **B
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Boas práticas
+### Boas práticas {#bonnes-pratiques}
 
-- Convide os membros ativos a usar `/dmlock-info` para responder às perguntas dos novos membros.
-- Exiba-o regularmente ou fixe-o nos seus canais de boas-vindas.
-- Combine-o com suas regras ou anúncios para relembrar a política anti-spam do servidor.
+- Peça aos membros ativos que usem `/dmlock-info` para responder às perguntas dos novatos.
+- Mostre a mensagem regularmente, ou fixe-a nos seus canais de boas-vindas.
+- Junte-a às suas regras ou aos seus anúncios para lembrar a política anti-spam do servidor.
+
+## Perguntas frequentes {#faq}
+
+### Como impedir que os membros de um servidor Discord enviem DMs entre si?
+
+Ative o Bloqueio de DMs com `/dmlock`. As DMs entre membros que não se conhecem são bloqueadas; amigos, contatos antigos, bots e a equipe ainda podem escrever.
+
+### Onde ativar o Bloqueio de DMs?
+
+Em `/settings`, aba Proteção, clicando em “Editar” ao lado de “Bloqueio de DMs” e depois marcando “Fechar as mensagens privadas do servidor”. O comando `/dmlock` também abre uma tela dedicada.
+
+### Por que não consigo ativar o Bloqueio de DMs?
+
+Falta um pré-requisito: o modo Comunidade do Discord deve estar ativado no seu servidor, e o RaidProtect deve ter a permissão “Gerenciar servidor”.
+
+### Por quanto tempo as DMs ficam fechadas?
+
+Enquanto a proteção estiver ativa. O Discord limita a ação de segurança dele a 24 horas, e nós a renovamos automaticamente até você desativar o Bloqueio de DMs.
+
+### Os membros ainda podem trocar DMs?
+
+Sim, se forem amigos ou já tiverem conversado. Os bots e a equipe também podem sempre enviar DMs.
+
+### Dá para fechar as DMs só durante um raid?
+
+Sim, com a opção [Fechar as DM](./raid-mode.md#close-dm) do Auto RaidMode. As DMs se fecham quando o modo raid é ativado e voltam à configuração anterior no fim. Ela só se aplica com a ação “**Bloquear os convites**”.
+
+### O DISCON ativa o Bloqueio de DMs?
+
+Sim, a partir do nível 3 do [DISCON](./discon.md). Ao descer, só o desativamos se foi o DISCON que o tinha ativado.

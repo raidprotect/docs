@@ -1,0 +1,86 @@
+---
+title: "Find et Discord-ID (bruger, kanal, server)"
+sidebar_label: Brug af ID'er
+description: "Find ID'et på en Discord-bruger, kanal, server eller besked med udviklertilstand, på computer og mobil, og brug det i RaidProtects kommandoer."
+keywords: ["bruger-ID", "kopiér ID", "udviklertilstand", "server-ID", "kanal-ID"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Et Discord-ID er et unikt nummer, som hver bruger, kanal, server og besked har. Det ændrer sig aldrig, i modsætning til et kaldenavn. For at kopiere det skal du først aktivere Discords udviklertilstand.
+
+I moderation giver ID'et dig mulighed for at:
+- **sanktionere en fraværende**: bandlyse en, der allerede har forladt serveren;
+- **ramme den rigtige person**, selv når flere medlemmer har lignende kaldenavne eller mange specialtegn;
+- **bevare et spor**: medlemmet kan skifte kaldenavn, men ikke ID.
+
+## <BotIcon name="Settings" />Aktivér udviklertilstand {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Uden denne tilstand viser Discord ikke muligheden for at kopiere et ID.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="På Discord Desktop/Web" default>
+
+    1. **Åbn brugerindstillinger**: klik på tandhjulsikonet nederst til venstre.
+    2. **Åbn fanen »Avanceret«** i sidepanelet.
+    3. **Aktivér indstillingen »Udviklertilstand«.** Kontakten bliver blå.
+
+  </TabItem>
+  <TabItem value="mobile" label="På Discord Mobile">
+
+    1. **Åbn brugerindstillinger**: tryk på din avatar nederst til højre og derefter på tandhjulsikonet øverst til højre.
+    2. **Åbn »Avanceret«** ved at rulle ned i listen.
+    3. **Aktivér indstillingen »Udviklertilstand«.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Kopiér et ID {#copier-un-identifiant}
+
+Vælg, hvad du vil have ID'et på:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Bruger-ID" default>
+
+    1. **Højreklik** på avataren eller brugernavnet.
+    2. Klik på »**Kopiér bruger-ID**«.
+
+  </TabItem>
+  <TabItem value="channel" label="Kanal-ID">
+
+    1. **Højreklik** på kanalens navn i kanallisten.
+    2. Klik på »**Kopiér kanal-ID**«.
+
+  </TabItem>
+  <TabItem value="server" label="Server-ID">
+
+    1. **Højreklik** på serverens navn øverst til venstre.
+    2. Klik på »**Kopiér server-ID**«.
+
+  </TabItem>
+  <TabItem value="message" label="Besked-ID">
+
+    1. **Højreklik** på beskeden.
+    2. Klik på »**Kopiér besked-ID**«.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Brug et ID med RaidProtect {#utilisation-avec-raidprotect}
+
+I RaidProtects kommandoer skal du indsætte ID'et i stedet for omtalen:
+
+- [`/ban user:123456789012345678 reason:Overtrædelse af serverens regler`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Du kan bandlyse en bruger med vedkommendes ID, selv hvis brugeren ikke er online eller ikke er på din server.
+:::

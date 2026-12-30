@@ -1,0 +1,34 @@
+{
+  "logo.alt": {
+    "message": "RaidProtect",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Accueil": {
+    "message": "होम",
+    "description": "Navbar item with label Accueil"
+  },
+  "item.label.Documentation": {
+    "message": "दस्तावेज़ीकरण",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Suggestions": {
+    "message": "सुझाव",
+    "description": "Navbar item with label Suggestions"
+  },
+  "item.label.Blog": {
+    "message": "ब्लॉग",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.Premium": {
+    "message": "प्रीमियम",
+    "description": "Navbar item with label Premium"
+  },
+  "item.label.Support": {
+    "message": "सपोर्ट",
+    "description": "Navbar item with label Support"
+  },
+  "item.label.Ajouter le bot": {
+    "message": "बॉट जोड़ें",
+    "description": "Navbar item with label Ajouter le bot"
+  }
+}

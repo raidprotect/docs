@@ -1,135 +1,268 @@
 ---
-title: Anti-spam
-description: "O antispam do RaidProtect detecta e sanciona automaticamente o spam no seu servidor Discord, sem nenhuma ação da sua parte."
+title: "Anti-spam no Discord: bloqueie o spam automaticamente"
+heading: "Anti-spam: bloquear o spam automaticamente"
+sidebar_label: Anti-spam
+description: "O anti-spam do RaidProtect sanciona sozinho o spam no seu servidor Discord: flood, links, menções, selfbots. Ajustes, sanções e exceções."
+keywords: ["flood", "spam", "spam de mensagens", "spam de links", "menção em massa", "divulgação", "mensagens repetidas"]
 ---
 
-import { AntiSpamSettingsMockup, AntiSpamSanctionsSettingsMockup } from '@site/src/components/DiscordMessage/mockups/settings-menus';
-
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
-
-<AntiSpamMockup />
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-O anti-spam do RaidProtect detecta e sanciona automaticamente o [spam](/pt/learn/spam-discord) no seu servidor Discord: mensagens repetidas, menções em massa, flood e envios massivos de links, sem que um moderador precise intervir. Graças à sua detecção automática, ele cuida dos problemas sozinho.
+Uma única conta que dá [spam](/learn/spam-discord) pode afogar um canal do Discord em poucos segundos: mensagens em rajada, copiar e colar, links, menções em massa. O **anti-spam** do RaidProtect detecta essa conta e a sanciona automaticamente, sem que um moderador precise intervir. Ele também reconhece [selfbots](/learn/self-bot) e o spam espalhado por vários canais.
 
-## ❓ Como funciona o anti-spam? {#working}
+<AntiSpamMockup />
 
-O anti-spam do RaidProtect detecta e bloqueia automaticamente os comportamentos suspeitos. Ele diferencia dois tipos de spam.
-- **Spam pesado:** Mensagens contendo links de convite, menções em massa ou imagens. Esse tipo de spam costuma ser usado durante raids.
-- **Spam leve:** Mensagens enviadas com frequência, mas menos intrusivas.
+<InBrief>
 
-O anti-spam do RaidProtect atua de duas maneiras.
-- **Sanções:** Expulsão ou banimento automático dos spammers.
-- **Notificações:** Envio de mensagens para o canal de logs para sinalizar os spams bloqueados, com uma prévia das ações detectadas.
+- <BotIcon name="AntispamWhite" />**Para que serve:** sancionar um membro que envia mensagens demais, ou que cria threads ou convites demais.
+- <BotIcon name="Time" />**Padrão:** vem desativado. Depois de ativado, usa a [predefinição Padrão](#presets).
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Proteção', 'Anti-spam']} />
 
-## 🛡️ Configuração do anti-spam {#config}
+</InBrief>
 
-O anti-spam é ativado ou desativado com um simples botão. Uma vez ativado, ele monitora todo o servidor (exceto canais, cargos e membros ignorados) e aplica, para cada tipo de spam, a sanção que você definiu.
+## <BotIcon name="AntispamWhite" />Como funciona o anti-spam? {#working}
 
-<AntiSpamSettingsMockup />
+Uma mensagem isolada não é spam: o que conta é a repetição. Por isso comparamos cada mensagem com as mensagens recentes do seu autor.
+
+1. **Ele reconhece o tipo de spam.** Dez gatilhos vigiam, cada um, um tipo de spam: mensagens demais, links, menções, mensagens copiadas… Os detalhes estão na [tabela de gatilhos](#triggers).
+2. **Ele escolhe a sanção.** Os gatilhos são agrupados em quatro famílias (**Excesso**, **Spam**, **Automatizado** e **Spam multicanal**), e cada família tem sua sanção. Se um spam ativa vários gatilhos ao mesmo tempo, vale a sanção mais severa.
+3. **Ele sanciona o membro.** O motivo da sanção indica o tipo de spam detectado.
+4. **Ele avisa você.** A sanção é enviada ao seu [canal de logs](#logs) com as mensagens excluídas.
+
+## <BotIcon name="Settings" />Configurar o anti-spam {#config}
+
+A tela do anti-spam é um menu, com uma entrada por tipo de spam:
+
+| Entrada | O que ela vigia |
+|---|---|
+| “**Mensagens**” | O spam nos canais: flood, duplicatas, links, menções, selfbots… |
+| “**Threads e posts**” | A criação de threads e posts de fórum em rajada (veja [Anti-spam de threads](#threads)). |
+| “**Convites**” | A criação de convites em rajada (veja [Anti-spam de convites](#invites)). |
+| “**Chegadas**” | As chegadas em massa. O botão abre o [Auto RaidMode](./raid-mode.md), que cuida disso. |
+
+Abaixo das entradas, “**Ignorar**” reúne os [canais, cargos e membros](#ignore) que nenhum anti-spam do menu vigia.
+
+<Settings start="antispam" />
 
 ### Ativar ou desativar o anti-spam {#toggle}
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Clique no botão "**Anti-spam**".
-3. Ative ou desative o anti-spam. Todo o ajuste fino é feito em seguida por gatilho, na aba "**Sanções**".
+Você pode marcar o anti-spam durante o [comando `/setup`](../setup.md), ou ativá-lo a qualquer momento:
 
-### Gerenciar cargos, usuários e canais ignorados {#ignore}
-
-Você pode excluir certos canais, cargos ou até usuários da vigilância do anti-spam para ter mais flexibilidade. 😉
 1. Execute o [comando `/settings`](../setup.md#settings).
-2. Clique no botão "**Anti-spam**".
-3. Selecione as diferentes opções a ignorar nos diversos seletores:
-- Canal(is) a ignorar
-- Cargo(s) a ignorar
-- Membro(s) a ignorar
+2. Abra a aba “**Proteção**”.
+3. Clique em “**Configurar**” ao lado de “**Anti-spam**”.
+4. Clique em “**Configurar**” ao lado de “**Mensagens**”.
+5. Clique em “**Ativar**” (ou “**Desativar**”) no canto superior direito da tela.
+
+A tela “**Mensagens**” reúne o interruptor, as sanções, a predefinição, a duração padrão, a mensagem pública de sanção e a simulação.
+
+:::warning Permissões necessárias
+O anti-spam não sanciona ninguém se o RaidProtect não tiver ao mesmo tempo as permissões `Banir membros`, `Expulsar membros` e `Colocar membros em castigo`.
+:::
+
+### Escolher uma predefinição {#presets}
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Escolher uma predefinição']} />
+
+Uma **predefinição** define de uma vez a sanção de cada família. É o jeito mais simples de configurar o anti-spam:
+
+| Predefinição | Excesso | Spam | Automatizado | Spam multicanal |
+|---|---|---|---|---|
+| **Flexível** | Aviso | Timeout | Jail | Timeout |
+| **Padrão** *(padrão)* | Timeout | Timeout | Jail | Jail |
+| **Rígido** *(não recomendado)* | Softban | Banimento | Banimento | Banimento |
+
+**Flexível** e **Padrão** seguram o membro sem expulsá-lo: se o anti-spam errar, ele não perde seu lugar no servidor. Um Jail sem cargo configurado vira um Timeout.
+
+Um servidor que escolheu sua própria sanção a mantém, e os servidores que já estavam no Rígido mantêm o banimento das contas automatizadas.
+
+O seletor exibe “**Personalizado**” quando suas configurações não correspondem a nenhuma predefinição. Nesse caso, aplicar uma predefinição sobrescreve suas configurações: pedimos que você confirme marcando “**Entendi, aplicar a predefinição**”. As durações próprias de certos gatilhos voltam então para a [duração padrão](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Ignorar um canal, um cargo ou um membro {#ignore}
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Ignorar']} />
+
+Escolha suas exceções nos seletores “**Canal(is) ignorado(s)**”, “**Cargo(s) ignorado(s)**” e “**Membro(s) ignorado(s)**” (25 no máximo cada).
+
+O seletor de canais aceita as **categorias** (todos os seus canais são então ignorados), bem como os canais de voz, os palcos e os fóruns. As threads seguem o canal pai.
+
+O RaidProtect ignora por conta própria:
+
+- **Os canais cujo nome contém “spam”.** Para uma thread, vale o nome do canal pai. O interruptor “**Ignorar canais “spam”**”, em “**Ignorar**”, permite vigiá-los também.
+- **Os membros que o RaidProtect não pode moderar**, porque o cargo deles é mais alto que o dele.
+- **A equipe** (permissão `Administrador`, `Gerenciar servidor` ou `Gerenciar mensagens`), enquanto você não tiver ignorado nenhum cargo nem membro.
+
+:::warning Sua equipe pode ser sancionada
+Assim que você adiciona um cargo ou um membro à lista, só essa lista conta: os membros da equipe que não estão nela podem ser sancionados. Uma linha sob os seletores indica qual dos dois casos se aplica.
+:::
+
+### Escolher a sanção de cada tipo de spam {#triggers}
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Sanções']} />
+
+Clique em “**Ver detalhes**” à direita de “**Sanções**”, depois em “**Editar**” ao lado da família a configurar. Escolha a “**Sanção**” e, se necessário, a “**Duração**”. Para voltar todas as sanções ao padrão, clique em “**Redefinir**” no canto superior direito dessa tela.
+
+<Settings start="antispamSanctions" />
+
+Cada família reúne gatilhos da mesma natureza. Veja o que detectamos, com a sanção padrão (predefinição **Padrão**):
+
+| Família | Gatilho | O que é detectado | Sanção padrão |
+|---|---|---|---|
+| **Excesso** | Spam | Mensagens demais em pouco tempo. Os emojis, stickers e mensagens sem sentido (caractere repetido, palavras em loop) também contam. | Timeout |
+| **Excesso** | Flood (tela cheia) | Mensagens que enchem a tela: textos longos, imagens, prévias de links, stickers | Timeout |
+| **Excesso** | Spam de arquivos | Envio massivo de arquivos ou imagens | Timeout |
+| **Spam** | Spam de duplicatas | Mensagens copiadas e coladas ou quase idênticas | Timeout |
+| **Spam** | Spam de links | Envio massivo de links (um convite do Discord conta como um link, mesmo sem `https://`; várias seções de uma mesma página contam apenas uma vez; os outros links do Discord e os GIFs permanecem neutros) | Timeout |
+| **Spam** | Spam de menções | Menções em massa | Timeout |
+| **Automatizado** | Spam com selfbot | Uso de [selfbots](/learn/self-bot) para dar spam | Jail |
+| **Automatizado** | Spam de comandos externos | Uso de [comandos externos](/learn/server-raidable) para dar spam | Jail |
+| **Automatizado** | Spam de mensagens bloqueadas (AutoMod) | Mensagens repetidas bloqueadas pelo [AutoMod do Discord](#automod) | Jail |
+| *(à parte)* | Spam multicanal | A mesma mensagem postada em vários canais em pouco tempo | Jail |
+
+O **Spam multicanal** é especial: quando o spam atinge vários canais, a sanção dele substitui a do gatilho de origem, somente se for mais severa. Desativá-lo também desliga toda a vigilância em escala de servidor.
+
+Veja as [sanções disponíveis](/learn/discord-sanctions) para cada família ou gatilho:
+
+| Sanção | O que acontece com o membro |
+|---|---|
+| **Aviso (Warn)** | Ele recebe um aviso. |
+| **Timeout** | Ele fica mudo por um tempo definido. Se seu servidor tem um [cargo Mute](./sanctions.mdx#mute), um timeout mais longo que seu [limite de mute](./sanctions.mdx#mute-threshold) passa por esse cargo. Sem esse cargo, o Discord o limita a 28 dias. |
+| **Jail** | Ele recebe o [cargo Jail](./sanctions.mdx#jail) configurado no seu servidor. |
+| **Expulsão (Kick)** | Ele é expulso do servidor. |
+| **Softban** | Ele é banido e desbanido logo em seguida, o que apaga suas mensagens. |
+| **Banimento (Ban)** | Ele é banido. |
+| **Desativar** | Nada: o gatilho é completamente desligado. |
 
 :::info
-Os canais que contêm "**spam**" no nome são ignorados automaticamente. As pessoas com a permissão de administrador são totalmente ignoradas.
+Quando um **Jail** vira um **Timeout** por falta de cargo configurado, a tela indica com “**→ Timeout**”. Lembre-se de definir esse cargo na aba “**Moderação**”, módulo “**Sanções**”.
 :::
 
-### Configurar as sanções por gatilho {#triggers}
+#### Modo avançado: configurar cada gatilho {#advanced}
 
-Você pode personalizar as sanções aplicadas conforme o tipo de spam detectado. Isso permite uma resposta adaptada à gravidade da infração.
+<SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Sanções', 'Modo avançado']} />
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Clique no botão "**Anti-spam**".
-3. Vá até a aba "**Sanções**".
-4. Para cada gatilho, selecione uma sanção específica. Você pode modificar esses valores por meio dos menus suspensos:
-- **Selecionar um gatilho**: escolha o tipo de spam a configurar.
-- **Selecionar uma sanção**: escolha a sanção correspondente.
+Quer uma sanção diferente para um único gatilho, por exemplo banir o spam de links mas manter um Softban para as menções? Clique em “**Ver detalhes**”, depois em “**Modo avançado**”. Escolha um ou mais gatilhos em “**Selecione os gatilhos a modificar**”, depois defina a sanção e a duração deles.
 
-#### Tipos de sanções e gatilhos {#sanctions}
+<SettingsModal name="antispamFamily" />
 
-Estas são as diferentes **[sanções disponíveis](/pt/learn/discord-sanctions)**:
-
-- **Aviso**: Envia um aviso ao membro.
-- **Timeout**: Silencia o membro durante um período definido.
-- **Mute**: Atribui o [cargo Mute](./sanctions.mdx#mute) configurado no seu servidor.
-- **Jail**: Atribui o [cargo Jail](./sanctions.mdx#jail) configurado no seu servidor.
-- **Kick**: Expulsa o membro do servidor.
-- **Softban**: Bane e desbane imediatamente o membro, excluindo assim suas mensagens.
-- **Ban**: Bane definitivamente o membro.
-- **Desativar**: Desliga completamente o gatilho, nenhuma sanção será aplicada.
-
-:::note
-Para os gatilhos "Spam de duplicatas ou spam importante" e "Spam multicanal", a sanção mais branda que pode ser selecionada é o **Timeout** (não há Aviso): trata-se de spam sério, que justifica uma resposta firme.
-:::
-
-E os **gatilhos** que o RaidProtect pode detectar, com a sanção aplicada por padrão:
-
-| Gatilho                                | Descrição                                                | Sanção padrão       |
-|----------------------------------------|----------------------------------------------------------|---------------------|
-| Spam                                   | Envio repetido de mensagens                              | Aviso               |
-| Spam com selfbot                       | Uso de [selfbots](/pt/learn/self-bot) para dar spam      | Softban             |
-| Spam de menções                        | Menções em massa repetidas                               | Softban             |
-| Spam de links                          | Envio massivo de links                                   | Ban                 |
-| Spam de comandos externos              | Uso de [comandos externos](/pt/learn/server-raidable) para dar spam                   | Ban                 |
-| Spam de anexos                         | Envio massivo de arquivos ou imagens                     | Desativado          |
-| Spam de duplicatas ou spam importante  | Mensagens copiadas e coladas ou spam excessivo           | Softban             |
-| Imagens de fraude (Crypto Scam)        | Imagens de fraude detectadas pelo [ScamLens](./scam-images.md) | Timeout             |
-| Spam multicanal                        | Spam distribuído por vários canais                       | Jail                |
-
-:::info
-O gatilho **Spam multicanal** é especial: a sua sanção substitui a do gatilho de origem quando o spam atinge vários canais, mas apenas se for mais severa.
-:::
-
-<AntiSpamSanctionsSettingsMockup />
-
-:::info Premium: moderação discreta
-Por padrão, cada sanção do anti-spam é anunciada por uma **mensagem pública** no canal. Os servidores **Premium** podem ocultar essa mensagem para uma moderação mais discreta.
-:::
+O modo avançado permanece exibido enquanto uma família tiver configurações diferentes conforme o gatilho. Para voltar ao modo simples, clique novamente em “**Modo avançado**” e marque “**Entendi, alinhar as famílias**”.
 
 #### Duração das sanções {#duration}
 
-Quando as sanções aplicadas pelo anti-spam suportam uma duração (mute, timeout, jail), você pode definir uma **duração única** aplicada a todas essas sanções (1 hora por padrão).
+<SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Duração padrão']} />
 
-1. Execute o [comando `/settings`](../setup.md#settings).
-2. Clique no botão "**Anti-spam**".
-3. Vá até a aba "**Sanções**".
-4. Selecione uma duração predefinida no seletor "**Duração das sanções**", ou clique em "**Duração personalizada**" para digitar o valor que preferir (por ex. `30m`, `2h`, `7d`).
+O timeout e o jail usam a **duração padrão**, definida em 1 hora. Para mudá-la em todo o anti-spam, escolha Permanente, 5 minutos, 1 hora ou 1 dia, ou “**Valor personalizado**” para informar a sua (por exemplo `30m`, `2h`, `7d`).
 
-:::info
-A duração é ignorada para as sanções que não a suportam (kick, softban, ban, aviso).
+Para dar uma **duração própria a uma família ou a um gatilho**, escolha uma “**Duração**” na janela aberta por “**Editar**” (ou pelo modo avançado), ou informe uma “**Duração personalizada**”. A opção “**Padrão (duração global)**” volta à duração padrão.
+
+- Uma duração personalizada deve ter **no mínimo 1 minuto**.
+- “**Permanente**” em um Timeout é reduzido a 28 dias, o máximo permitido pelo Discord, a menos que um [cargo Mute](./sanctions.mdx#mute-threshold) esteja configurado: ele assume então.
+- A duração é ignorada para as sanções que não a têm (aviso, expulsão, softban, banimento).
+- Quando o spam multicanal assume, é a duração dele que se aplica.
+
+### Mensagem pública de sanção <span className="badge-premium">Premium</span> {#public-message}
+
+Por padrão, cada sanção do anti-spam é anunciada por uma **mensagem pública** no canal (por exemplo “membro foi mutado”).
+
+<PremiumCard only compact>
+
+Você pode ocultar essa mensagem para uma moderação mais discreta: <SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Mensagem pública de sanção']} />, depois clique em “**Desativar**”.
+
+Essa configuração é compartilhada com o [filtro de imagens ScamLens](./scam-images.md): desativá-la também oculta os anúncios das imagens de golpe excluídas.
+
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Anti-spam de threads {#threads}
+
+Um membro que cria threads ou posts de fórum demais em pouco tempo recebe a sanção que você escolher. As threads da rajada são apagadas, assim como as que ele criar nos 5 minutos seguintes.
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Threads e posts']} />
+
+Clique em “**Ativar**”, depois ajuste:
+
+- **O “Limite”**: 3, 5, 10 ou 20 threads e posts criados por um mesmo membro em 60 segundos. 5 por padrão.
+- **A “Sanção”**: todas as sanções são possíveis, jail por padrão. Para uma sanção que tem duração, escolha-a ou informe a sua (1 minuto no mínimo). “**Somente apagar as threads**” apaga as threads sem sancionar o membro.
+
+Os [canais, cargos e membros ignorados](#ignore) do anti-spam valem aqui: uma thread segue seu canal ou seu fórum. Enquanto nenhum cargo nem membro for ignorado, a equipe do servidor não é visada, e a permissão `Gerenciar threads` conta como equipe. Os bots e o dono do servidor nunca são visados.
+
+:::warning Permissão necessária
+Sem a permissão `Gerenciar threads`, o RaidProtect não consegue apagar as threads da rajada, e não vê as threads privadas.
 :::
 
-## 📑 Logs do anti-spam {#logs}
+## <BotIcon name="Invite" />Anti-spam de convites {#invites}
 
-São gerados logs detalhados com o conjunto das mensagens excluídas pelo anti-spam. Você pode simplesmente baixar ou expandir o conteúdo.
+Um membro que cria convites demais em pouco tempo recebe a sanção que você escolher. Os convites da rajada são apagados, assim como os que ele criar nos 5 minutos seguintes.
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Convites']} />
+
+Clique em “**Ativar**”, depois ajuste:
+
+- **O “Limite”**: 3, 5, 10 ou 20 convites criados por um mesmo membro em 60 segundos, ou um número à sua escolha entre 2 e 50. 5 por padrão.
+- **Os “Bots”**: um bot que cria convites (acompanhamento de convites, parcerias) é ignorado por padrão. Você pode contá-lo como os membros: as permissões dele não o protegem mais, só “**Ignorar**” e um cargo acima do do RaidProtect o fazem.
+- **A “Sanção”**: todas as sanções são possíveis, jail por padrão. Para uma sanção que tem duração, escolha-a ou informe a sua (1 minuto no mínimo). “**Somente apagar os convites**” apaga os convites sem sancionar o membro.
+
+Os [canais, cargos e membros ignorados](#ignore) do anti-spam valem aqui. Enquanto nenhum cargo nem membro for ignorado, a equipe do servidor não é visada. O dono do servidor nunca é visado.
+
+A mesma tela abre pelo [comando `/invites`](./invites.md), junto com o [limite automático](./invites.md#auto-limit) de convites. Os dois ajustes são independentes: o limite mantém o servidor abaixo de um número de convites, o anti-spam sanciona quem cria convites demais de uma vez.
+
+:::warning Permissões necessárias
+- Sem a permissão `Gerenciar canais`, o Discord não avisa o RaidProtect dos convites criados: o anti-spam não vê nada.
+- Sem a permissão `Gerenciar servidor`, o RaidProtect não consegue excluir os convites da rajada.
+:::
+
+## <BotIcon name="Search" />Simular um spam {#simulation}
+
+Um membro deu spam sem ser sancionado, ou, ao contrário, um membro foi sancionado por engano? A **simulação** diz se o anti-spam seria acionado em uma situação precisa, e por quê.
+
+<SettingsPath to={['Proteção', 'Anti-spam', 'Mensagens', 'Simular']} />
+
+Escolha o “**Membro a testar**”, o “**Canal a testar**” e o “**Tipo de spam**”.
+
+<SettingsModal name="antispamSimulate" />
+
+A simulação verifica as permissões, as exceções e a sanção prevista. O resultado indica:
+
+- o **pico da última hora** desse membro, em porcentagem do limite;
+- o veredito e a sanção que seria aplicada.
+
+## <BotIcon name="Bots" />AutoMod do Discord {#automod}
+
+O **AutoMod do Discord** bloqueia as mensagens conforme suas regras. O RaidProtect o usa de duas formas:
+
+- **Sancionar a repetição**: quando um membro encadeia mensagens bloqueadas, o gatilho “**Spam de mensagens bloqueadas (AutoMod)**” o sanciona (família **Automatizado**). Para isso, a regra do AutoMod deve enviar seus **alertas** a um canal que o RaidProtect consiga ver: é graças a esses alertas que detectamos as mensagens bloqueadas.
+- **Registrar cada mensagem bloqueada**: se as sanções estão ativas no seu servidor, cada mensagem bloqueada por uma regra do AutoMod é registrada como um aviso no histórico do membro, a menos que a regra já aplique um timeout. O membro não recebe mensagem privada por esse aviso. Mais detalhes na página de [sanções](./sanctions.mdx).
+
+## <BotIcon name="Time" />Slowmode preventivo <span className="badge-premium">Premium</span> {#slowmode}
+
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
+
+Um canal dispara sem que ninguém dê spam? O modo lento dos seus canais se ajusta sozinho conforme o fluxo de mensagens, sem sancionar ninguém.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logs do anti-spam {#logs}
+
+Cada sanção é enviada ao seu canal de logs, com o tipo de spam como motivo. Para todas as sanções, exceto o aviso, um arquivo contendo as mensagens excluídas é anexado: você pode baixá-lo ou expandi-lo.
+
+Para as threads e os convites, o log nomeia o membro e lista o que foi apagado. Se o membro criar outros nos 5 minutos seguintes, um segundo log os lista por sua vez.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Recolhido" default>
 
-![Captura de tela dos logs do anti-spam](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![Log do anti-spam do RaidProtect com o arquivo das mensagens apagadas recolhido](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
-  <TabItem value="moderator" label="Expandidos">
+  <TabItem value="moderator" label="Expandido">
 
-![Captura de tela dos logs do anti-spam expandidos](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![Log do anti-spam do RaidProtect com a lista das mensagens apagadas expandida](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -137,18 +270,34 @@ São gerados logs detalhados com o conjunto das mensagens excluídas pelo anti-s
 
 ## Perguntas frequentes {#faq}
 
+### Como bloquear o spam em um servidor Discord?
+
+Adicione o RaidProtect e ative o anti-spam em `/settings`, aba “**Proteção**”. Ele sanciona automaticamente os membros que enviam mensagens, links, arquivos ou menções demais. O [HoneyPot](./honeypot.md) complementa a proteção ao prender as contas de spam.
+
+### O anti-spam do RaidProtect é gratuito?
+
+Sim. A detecção, as predefinições e a escolha das sanções são gratuitas. Só ocultar a [mensagem pública de sanção](#public-message) e o [slowmode preventivo](./slowmode.md) são reservados aos servidores [Premium](/premium).
+
 ### O anti-spam funciona sem configuração?
 
-Sim. Ele detecta e bloqueia automaticamente os comportamentos de spam desde a instalação. Você pode em seguida personalizar a sanção de cada tipo de spam conforme as suas necessidades.
+Basta ativá-lo, durante o comando `/setup` ou em `/settings`, aba “**Proteção**”. Ele usa então a predefinição Padrão, que serve para a maioria dos servidores. Depois você pode trocar de predefinição ou ajustar cada família.
+
+### Por que o bot não sancionou um membro que dá spam?
+
+Use a [simulação](#simulation): ela verifica as permissões do RaidProtect, a hierarquia de cargos, as exceções, o canal e a sanção do tipo de spam, depois indica o pico de atividade do membro em relação ao limite. Se você testar com sua própria conta, isso costuma ser normal: a equipe é ignorada por padrão.
+
+### Qual é a diferença entre o anti-spam e o AutoMod do Discord?
+
+O AutoMod do Discord bloqueia as mensagens que infringem suas regras. O anti-spam observa a repetição e sanciona o membro. Os dois funcionam juntos: um membro que encadeia mensagens bloqueadas pelo [AutoMod](#automod) é sancionado pelo anti-spam.
 
 ### O anti-spam tem níveis de segurança (alto, médio, baixo)?
 
-Não. O anti-spam é simplesmente ativado ou desativado. O ajuste fino é feito por gatilho: cada tipo de spam tem a sua própria sanção, que você pode ajustar ou desativar completamente.
+Não há nível de sensibilidade: o anti-spam é ativado ou desativado. Em compensação, três predefinições de sanções são oferecidas (Flexível, Padrão e Rígido), e cada família ou gatilho pode receber sua própria sanção.
 
-### É possível excluir alguns canais ou membros do anti-spam?
+### Dá para excluir certos canais ou membros do anti-spam?
 
-Sim, você pode ignorar canais, cargos ou membros específicos. Os canais cujo nome contém « spam » são ignorados automaticamente, e os membros com a permissão de administrador são sempre ignorados.
+Sim, você pode [ignorar](#ignore) canais, categorias, cargos ou membros específicos. Os canais cujo nome contém “spam” são ignorados automaticamente. A equipe (Administrador, Gerenciar servidor, Gerenciar mensagens) é ignorada enquanto você não tiver adicionado nenhum cargo nem membro à lista.
 
-### É possível escolher a sanção aplicada ao spam?
+### Dá para escolher a sanção aplicada ao spam?
 
-Sim. Cada tipo de spam (gatilho) pode receber a sua própria sanção, do simples Aviso ao Ban, passando por Timeout, Mute, Jail, Kick ou Softban. Você também pode desativar completamente um gatilho.
+Sim. Escolha uma [predefinição](#presets), defina a sanção de cada família, ou passe para o [modo avançado](#advanced) para configurar cada gatilho, do aviso ao banimento. Você também pode desativar completamente um gatilho e dar uma duração própria a cada um.

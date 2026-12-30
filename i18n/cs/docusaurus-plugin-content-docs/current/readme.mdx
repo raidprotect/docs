@@ -1,0 +1,61 @@
+---
+title: Dokumentace
+sidebar_label: Úvod
+description: "Dokumentace RaidProtectu, ochranného bota pro Discord: nainstalujte ho, nastavte captchu, anti-raid a anti-spam a najděte pomoc."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Režim raidu', 'Anti-spam', 'Sankce']} />
+</div>
+
+RaidProtect je ochranný bot pro Discord: brání váš server proti [raidům](/learn/discord-raid), [spamu](/learn/spam-discord) a [podvodům](/learn/discord-scams) a pomáhá vašemu týmu s moderací. Tato dokumentace vysvětluje, k čemu každá funkce slouží, jak funguje a jak ji nastavit.
+
+Máte otázku nebo připomínku k dokumentaci? [Připojte se na náš server Discord](https://raidprotect.bot/discord): odpoví vám náš tým podpory a najdete tam i novinky o botovi.
+
+## <BotIcon name="Invite" />Začínáme s RaidProtectem {#start}
+
+Pro začátek pozvěte RaidProtect na svůj server.
+
+<InviteCard title="Přidejte RaidProtect na svůj server" />
+
+:::danger
+Pozor, objevují se **kopie bota**, které **používají jméno RaidProtect**. Pozvěte ho pouze z našeho oficiálního webu.
+:::
+
+### Požadavky {#requirement}
+
+Aby RaidProtect fungoval správně:
+1. **Udělte RaidProtectu oprávnění Administrátor.** Díky tomu může automaticky moderovat všechny vaše kanály.
+2. **Umístěte jeho roli na úroveň rolí administrátorů** vašeho serveru. Systém oprávnění RaidProtectu nedovoluje sankcionovat uživatele s rolí nad ním.
+
+### Instalace {#install}
+
+Jakmile RaidProtect přidáte na svůj server, spusťte příkaz [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Řízená instalace' }} />
+<br />
+
+:::note
+Pro méně odvážné (nebo ty, kteří spěchají) stačí přečíst si údaje u [příkazu `/setup`](./setup.md#recommended), který shrnuje hlavní informace o každé funkci.
+:::
+
+### Používání {#use}
+
+Prohlédněte si jednotlivé části této dokumentace a zjistěte, jaké všechny funkce RaidProtect nabízí.
+
+:::info
+V dokumentaci se parametry příkazů zobrazují takto, jsou-li `(povinné)`, a takto, jsou-li `[volitelné]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupné jazyky' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
+<br />
