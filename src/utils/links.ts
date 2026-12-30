@@ -40,8 +40,13 @@ export function isDocsPath(pathname: string, baseUrl: string): boolean {
   return /^(docs|commands)(\/|$)/.test(pathname.slice(baseUrl.length));
 }
 
-/** Source transmise au lien d'invitation (`/invite?from=…`). */
-export function inviteSource(pathname: string, baseUrl: string): 'docs' | 'site' {
+/**
+ * Source transmise au lien d'invitation (`/invite?from=…`) : `docs`, `site`, ou la page
+ * et la langue pour les pages de communauté (`gaming-en`, `minecraft-fr`, `creators-de`).
+ */
+export function inviteSource(pathname: string, baseUrl: string, locale: string): string {
+  const community = /^communities\/([\w-]+)/.exec(pathname.slice(baseUrl.length))?.[1];
+  if (community) return `${community === 'games' ? 'gaming' : community}-${locale}`;
   return isDocsPath(pathname, baseUrl) ? 'docs' : 'site';
 }
 
@@ -55,13 +60,13 @@ type UrlsMap = Record<string, Record<string, string>>;
  * rendus desktop et mobile). Pour un chemin interne, on cadre l'état « actif »
  * sur l'URL exacte (sinon un `to="/"` matcherait toutes les routes) ; pour une
  * URL absolue (lien externe, ex: redirection de domaine), pas d'état actif.
- * `invite` reçoit en plus la source de la page (`docs` ou `site`).
+ * `invite` reçoit en plus la source de la page (voir `inviteSource`).
  */
 export function localizeNavbarItemUrl<T>(
   item: T,
   urls: UrlsMap,
   currentLocale: string,
-  source: 'docs' | 'site',
+  source: string,
 ): T {
   const key = (item as {to?: string}).to;
   if (!key || !urls[key]) {

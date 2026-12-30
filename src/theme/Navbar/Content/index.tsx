@@ -72,7 +72,7 @@ export default function NavbarContent(): ReactNode {
         i18n: { currentLocale }
     } = useDocusaurusContext();
 
-  const source = inviteSource(useLocation().pathname, baseUrl);
+  const source = inviteSource(useLocation().pathname, baseUrl, currentLocale);
   const items = useNavbarItems();
   const [leftItems, rightItems] = splitNavbarItems(items);
 

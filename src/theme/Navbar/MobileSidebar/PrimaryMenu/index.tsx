@@ -35,7 +35,7 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
     i18n: {currentLocale},
   } = useDocusaurusContext();
 
-  const source = inviteSource(useLocation().pathname, baseUrl);
+  const source = inviteSource(useLocation().pathname, baseUrl, currentLocale);
   const items = useNavbarItems();
 
   return (
