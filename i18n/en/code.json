@@ -12895,5 +12895,11 @@
   },
   "commands.doc": {
     "message": "Read the {name} documentation"
+  },
+  "commands.options": {
+    "message": "Options"
+  },
+  "commands.permission": {
+    "message": "Required permission"
   }
 }

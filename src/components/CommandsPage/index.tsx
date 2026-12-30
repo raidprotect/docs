@@ -126,17 +126,18 @@ function CommandItem({command: {name, to, description, permission, options}}: {c
           <svg className={styles.chevron} viewBox="0 0 12 8" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" /></svg>
         </summary>
         <div className={styles.details}>
+          <h4 className={styles.partTitle}><Translate id="commands.options">Options</Translate></h4>
           {options ? <OptionList options={options} /> : (
             <p className={styles.noOption}><Translate id="commands.noOption">Cette commande n’a pas d’option : tapez-la telle quelle.</Translate></p>
           )}
+          {permission && (
+            <>
+              <h4 className={styles.partTitle}><Translate id="commands.permission">Permission demandée</Translate></h4>
+              <p className={styles.permission}><BotIcon name="Key" mono />{permission}</p>
+            </>
+          )}
           <div className={styles.foot}>
-            {permission && (
-              <p className={styles.permission}>
-                <BotIcon name="Key" mono />
-                {translate({id: 'command.permission', message: 'Permission demandée :'})} <strong>{permission}</strong>
-              </p>
-            )}
-            <Link to={to}><Translate id="commands.doc" values={{name}}>{'Lire la documentation de {name}'}</Translate></Link>
+            <Link className={styles.doc} to={to}><Translate id="commands.doc" values={{name}}>{'Lire la documentation de {name}'}</Translate></Link>
             <CopyButton name={name} />
           </div>
         </div>

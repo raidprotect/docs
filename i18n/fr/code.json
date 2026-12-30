@@ -3064,5 +3064,11 @@
   },
   "commands.doc": {
     "message": "Lire la documentation de {name}"
+  },
+  "commands.options": {
+    "message": "Options"
+  },
+  "commands.permission": {
+    "message": "Permission demandée"
   }
 }
