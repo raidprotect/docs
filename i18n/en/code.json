@@ -12584,6 +12584,12 @@
   "commands.page.description": {
     "message": "All RaidProtect commands, sorted by category: moderation, anti-raid, captcha, logs, backups, with the options of each."
   },
+  "nav.compare": {
+    "message": "Compare free and Premium"
+  },
+  "nav.commands": {
+    "message": "All commands"
+  },
   "commands.search": {
     "message": "Search for a command"
   },
@@ -12601,5 +12607,47 @@
   },
   "commands.reset": {
     "message": "Show all commands"
+  },
+  "features.raids": {
+    "message": "Against raids"
+  },
+  "features.raids.text": {
+    "message": "Block waves of accounts and choose who can join."
+  },
+  "features.spam": {
+    "message": "Against spam and scams"
+  },
+  "features.spam.text": {
+    "message": "Unwanted messages are deleted, and their authors sanctioned."
+  },
+  "features.moderation": {
+    "message": "Moderation"
+  },
+  "features.moderation.text": {
+    "message": "Sanction members, look up their history and handle their reports."
+  },
+  "features.security": {
+    "message": "Server security"
+  },
+  "features.security.text": {
+    "message": "Find weak spots, protect your team’s roles and undo changes after a problem."
+  },
+  "features.community": {
+    "message": "Welcome and community"
+  },
+  "features.community.text": {
+    "message": "Welcome your new members and run your server day to day."
+  },
+  "features.intro": {
+    "message": "Everything RaidProtect does for your Discord server, sorted by need. Each feature has its own page, with its settings and common questions."
+  },
+  "features.more": {
+    "message": "Go further"
+  },
+  "features.more.commands": {
+    "message": "Search for a command by name or module, with its options and the permission it needs."
+  },
+  "features.more.compare": {
+    "message": "What the free version already includes, and the limits Premium raises."
   }
 }

@@ -2753,6 +2753,12 @@
   "commands.page.description": {
     "message": "Toutes les commandes de RaidProtect, classées par catégorie : modération, anti-raid, captcha, logs, sauvegardes, avec les options de chacune."
   },
+  "nav.compare": {
+    "message": "Comparer gratuit et Premium"
+  },
+  "nav.commands": {
+    "message": "Toutes les commandes"
+  },
   "commands.search": {
     "message": "Rechercher une commande"
   },
@@ -2770,5 +2776,47 @@
   },
   "commands.reset": {
     "message": "Afficher toutes les commandes"
+  },
+  "features.raids": {
+    "message": "Contre les raids"
+  },
+  "features.raids.text": {
+    "message": "Bloquez les vagues de comptes et choisissez qui peut entrer."
+  },
+  "features.spam": {
+    "message": "Contre le spam et les arnaques"
+  },
+  "features.spam.text": {
+    "message": "Les messages indésirables sont supprimés, et leurs auteurs sanctionnés."
+  },
+  "features.moderation": {
+    "message": "Modération"
+  },
+  "features.moderation.text": {
+    "message": "Sanctionnez, retrouvez l’historique et traitez les signalements de vos membres."
+  },
+  "features.security": {
+    "message": "Sécurité du serveur"
+  },
+  "features.security.text": {
+    "message": "Trouvez les failles, protégez les rôles de votre équipe et revenez en arrière après un problème."
+  },
+  "features.community": {
+    "message": "Accueil et communauté"
+  },
+  "features.community.text": {
+    "message": "Accueillez vos nouveaux membres et gérez votre serveur au quotidien."
+  },
+  "features.intro": {
+    "message": "Tout ce que RaidProtect fait pour votre serveur Discord, classé par besoin. Chaque fonctionnalité a sa page, avec ses réglages et les questions fréquentes."
+  },
+  "features.more": {
+    "message": "Pour aller plus loin"
+  },
+  "features.more.commands": {
+    "message": "Cherchez une commande par nom ou par module, avec ses options et la permission demandée."
+  },
+  "features.more.compare": {
+    "message": "Ce que la version gratuite comprend déjà, et les limites que le Premium étend."
   }
 }

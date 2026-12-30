@@ -1,0 +1,38 @@
+[
+  {"id": "raids", "icon": "AntiraidWhite", "features": [
+    {"id": "raid-mode", "icon": "AntiraidWhite"},
+    {"id": "captcha", "icon": "CaptchaWhite"},
+    {"id": "discon", "icon": "Alert"},
+    {"id": "join-lock", "icon": "Block"},
+    {"id": "spammer-flag", "icon": "Warning", "badge": "premium"}
+  ]},
+  {"id": "spam", "icon": "AntispamWhite", "features": [
+    {"id": "anti-spam", "icon": "AntispamWhite"},
+    {"id": "automod", "icon": "Filter"},
+    {"id": "scam-images", "icon": "ScamLens"},
+    {"id": "honeypot", "icon": "HoneyPotWhite"},
+    {"id": "dm-lock", "icon": "DmlockWhite"},
+    {"id": "slowmode", "icon": "Time", "badge": "premium"}
+  ]},
+  {"id": "moderation", "icon": "ModView", "features": [
+    {"id": "moderation", "icon": "ModView"},
+    {"id": "sanctions", "icon": "Sanctions"},
+    {"id": "reports", "icon": "ReportWhite"},
+    {"id": "channel-lock", "icon": "Locking"},
+    {"id": "transparency", "icon": "TrendingUp"},
+    {"id": "alt-accounts", "icon": "User", "badge": "experiment"}
+  ]},
+  {"id": "security", "icon": "AuthManagerWhite", "features": [
+    {"id": "audit", "icon": "Search"},
+    {"id": "authentication-manager", "icon": "AuthManagerWhite"},
+    {"id": "backup", "icon": "Backup"},
+    {"id": "logs", "icon": "Logs"}
+  ]},
+  {"id": "community", "icon": "TagWhite", "features": [
+    {"id": "onboarding", "icon": "Invite"},
+    {"id": "invites", "icon": "LogInviteCreated"},
+    {"id": "tag-role", "icon": "TagWhite"},
+    {"id": "display", "icon": "DisplayWhite"},
+    {"id": "utilities", "icon": "CustomizeWhite"}
+  ]}
+]

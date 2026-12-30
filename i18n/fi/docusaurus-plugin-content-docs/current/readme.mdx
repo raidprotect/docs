@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ Jotta RaidProtect toimii oikein:
 Kun RaidProtect on lisätty palvelimellesi, suorita komento [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Ohjattu asennus' }} />
-<br />
 
 :::note
 Jos haluat edetä rennommin (tai olet kiireinen), voit lukea pelkästään [`/setup`-komennon](./setup.md#recommended) ohjeet, joihin on koottu kunkin toiminnon tärkeimmät tiedot.
@@ -51,11 +51,9 @@ Tutustu tämän dokumentaation eri osioihin, niin näet kaikki RaidProtectin tar
 Dokumentaatiossa komentojen parametrit näytetään tällä tavalla, kun ne ovat `(pakollisia)` ja kun ne ovat `[valinnaisia]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Saatavilla olevat kielet' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Ominaisuudet', description: 'Jokaisen ominaisuutemme dokumentaatio.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Oppaamme', description: 'Oppaita, jotka auttavat sinua parhaalla mahdollisella tavalla.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hyödyllisiä linkkejä', description: 'RaidProtectin erilaiset hyödylliset linkit.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Saatavilla olevat kielet' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Ominaisuudet', description: 'Jokaisen ominaisuutemme dokumentaatio.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Oppaamme', description: 'Oppaita, jotka auttavat sinua parhaalla mahdollisella tavalla.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hyödyllisiä linkkejä', description: 'RaidProtectin erilaiset hyödylliset linkit.' }} />
+</LinkCards>

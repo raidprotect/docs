@@ -6,6 +6,7 @@ slug: /
 ---
 
 import DocCard from '@theme/DocCard';
+import {LinkCards} from '@site/src/components/LinkCard';
 import SearchHero from '@theme/SearchHero';
 
 <div className="margin-vert--lg">
@@ -37,7 +38,6 @@ Aby RaidProtect fungoval správně:
 Jakmile RaidProtect přidáte na svůj server, spusťte příkaz [`/setup`](./setup.md#install).
 
 <DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Řízená instalace' }} />
-<br />
 
 :::note
 Pro méně odvážné (nebo ty, kteří spěchají) stačí přečíst si údaje u [příkazu `/setup`](./setup.md#recommended), který shrnuje hlavní informace o každé funkci.
@@ -51,11 +51,9 @@ Prohlédněte si jednotlivé části této dokumentace a zjistěte, jaké všec
 V dokumentaci se parametry příkazů zobrazují takto, jsou-li `(povinné)`, a takto, jsou-li `[volitelné]`.
 :::
 
-<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupné jazyky' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
-<br />
-<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
-<br />
+<LinkCards>
+  <DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Dostupné jazyky' }} />
+  <DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
+  <DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
+</LinkCards>

@@ -357,6 +357,7 @@ export default async function createConfigAsync() {
         clientModules: [require.resolve('./src/clientModules/featureBadges.ts')],
         plugins: [
             commandsPlugin,
+            require.resolve('./plugins/feature-catalog'),
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
             require.resolve('./plugins/advent-teaser'),
