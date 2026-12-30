@@ -2572,11 +2572,11 @@
     "description": "Hero visual: value of the event"
   },
   "status.operational.title": {
-    "message": "RaidProtect fonctionne normalement",
+    "message": "RaidProtect est en ligne",
     "description": "Status page: main heading, everything works"
   },
   "status.operational.text": {
-    "message": "Le bot est en ligne partout. Vous pouvez aussi vérifier votre serveur.",
+    "message": "Tout fonctionne, sur tous les serveurs.",
     "description": "Status page: text under the heading, everything works"
   },
   "status.disruption.title": {
@@ -2584,7 +2584,7 @@
     "description": "Status page: main heading, part of the bot is down"
   },
   "status.disruption.text": {
-    "message": "Le bot peut répondre lentement ou ne pas répondre du tout. Vérifiez si votre serveur est concerné.",
+    "message": "Le bot peut répondre lentement ou ne pas répondre du tout.",
     "description": "Status page: text under the heading, part of the bot is down"
   },
   "status.outage.title": {
@@ -2744,7 +2744,7 @@
     "description": "Status page: age of the data"
   },
   "status.refresh": {
-    "message": "La page se met à jour toutes les 30 secondes.",
+    "message": "La page se met à jour toutes les {seconds} secondes.",
     "description": "Status page: refresh interval"
   },
   "commands.page.title": {

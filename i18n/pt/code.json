@@ -12575,7 +12575,7 @@
     "description": "Status page: age of the data"
   },
   "status.refresh": {
-    "message": "This page updates every 30 seconds.",
+    "message": "This page updates every {seconds} seconds.",
     "description": "Status page: refresh interval"
   },
   "commands.page.title": {

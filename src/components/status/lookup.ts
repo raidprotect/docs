@@ -37,6 +37,9 @@ export function fleetUsable(fleet: FleetStatus | null): fleet is FleetStatus {
     return fleet !== null && Number.isInteger(fleet.totals.shards) && fleet.totals.shards > 0
 }
 
+/** Serveur cherché ; le nom et l'icône ne sont connus que par une invitation. */
+export type Guild = {id: string; name?: string; icon?: string}
+
 export type Located = {shard: number; cluster: ClusterInfo | null}
 
 /** Place un identifiant sur la grille de la réponse donnée ; cluster null si non assigné ou absent. */
@@ -47,8 +50,8 @@ export function locate(guildId: string, fleet: FleetStatus | null): Located | nu
     return {shard, cluster}
 }
 
-/** Résout une invitation en identifiant de serveur, depuis le navigateur, sans jeton ni cookie. */
-export async function fetchInviteGuildId(code: string, signal: AbortSignal): Promise<string> {
+/** Résout une invitation en serveur, depuis le navigateur, sans jeton ni cookie. */
+export async function fetchInviteGuild(code: string, signal: AbortSignal): Promise<Guild> {
     let response: Response
     try {
         response = await fetch(`https://discord.com/api/v10/invites/${encodeURIComponent(code)}`, {
@@ -62,13 +65,18 @@ export async function fetchInviteGuildId(code: string, signal: AbortSignal): Pro
     if (response.status === 404) throw new LookupError('invite_not_found')
     if (response.status === 429) throw new LookupError('rate_limited')
     if (!response.ok) throw new LookupError('network')
-    let id: unknown
+    let guild: {id?: unknown; name?: unknown; icon?: unknown} | undefined
     try {
-        id = ((await response.json()) as {guild?: {id?: unknown}}).guild?.id
+        guild = ((await response.json()) as {guild?: typeof guild}).guild
     } catch {
         if (signal.aborted) throw new DOMException('aborted', 'AbortError')
         throw new LookupError('network')
     }
+    const {id, name, icon} = guild ?? {}
     if (typeof id !== 'string' || !SNOWFLAKE.test(id)) throw new LookupError('invite_not_found')
-    return id
+    return {
+        id,
+        name: typeof name === 'string' ? name : undefined,
+        icon: typeof icon === 'string' && /^(a_)?[0-9a-f]{32}$/.test(icon) ? `https://cdn.discordapp.com/icons/${id}/${icon}.webp?size=96` : undefined,
+    }
 }

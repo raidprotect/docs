@@ -1,10 +1,12 @@
 import {translate} from '@docusaurus/Translate'
-import type {ClusterState} from './types'
+import type {ClusterView} from './types'
 
-export function clusterStateLabel(state: ClusterState): string {
+export function clusterStateLabel(state: ClusterView): string {
     switch (state) {
         case 'operational':
             return translate({id: 'status.state.operational', message: 'En ligne', description: 'Status page: cluster state operational'})
+        case 'restarting':
+            return translate({id: 'status.state.restarting', message: 'Redémarre', description: 'Status page: cluster state, the cluster is restarting'})
         case 'degraded':
             return translate({id: 'status.state.degraded', message: 'Perturbé', description: 'Status page: cluster state degraded'})
         default:

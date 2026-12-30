@@ -6,33 +6,48 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 
 import ClusterGrid from '@site/src/components/status/ClusterGrid'
 import SupportCta from '@site/src/components/docs/SupportCta'
+import ShieldScene from '@site/src/components/status/ShieldScene'
 import GuildLookup from '@site/src/components/status/GuildLookup'
-import {locate} from '@site/src/components/status/lookup'
-import {deriveGlobalState, type GlobalState} from '@site/src/components/status/types'
+import {locate, type Guild} from '@site/src/components/status/lookup'
+import {clusterView, deriveGlobalState, type ClusterView, type GlobalState} from '@site/src/components/status/types'
 import {useFleetStatus} from '@site/src/components/status/useFleetStatus'
 import shared from '@site/src/components/landing/styles/shared.module.css'
 import styles from './status.module.css'
 
-type View = Exclude<GlobalState, 'unknown'> | 'loading' | 'unavailable'
+type View = Exclude<GlobalState, 'unknown'> | 'loading' | 'unreachable' | 'unavailable'
 
-const TONES: Record<View, string> = {operational: 'operational', disruption: 'degraded', outage: 'down', loading: 'neutral', unavailable: 'neutral'}
+const COLORS: Record<ClusterView, string> = {operational: '#5fd39b', restarting: '#8ea1ff', degraded: '#ffab22', down: '#ff5c5c'}
+const NEUTRAL = '#8f8ca3'
+const unknownSegments = (color: string) => Array.from({length: 26}, () => ({color, fill: 0, pulse: true}))
+
+const TONES: Record<View, ClusterView | 'neutral'> = {operational: 'operational', restart: 'restarting', disruption: 'degraded', outage: 'down', loading: 'neutral', unreachable: 'degraded', unavailable: 'neutral'}
 
 function heading(view: View): [string, string] {
     switch (view) {
         case 'operational':
             return [
-                translate({id: 'status.operational.title', message: 'RaidProtect fonctionne normalement', description: 'Status page: main heading, everything works'}),
-                translate({id: 'status.operational.text', message: 'Le bot est en ligne partout. Vous pouvez aussi vérifier votre serveur.', description: 'Status page: text under the heading, everything works'}),
+                translate({id: 'status.operational.title', message: 'RaidProtect est en ligne', description: 'Status page: main heading, everything works'}),
+                translate({id: 'status.operational.text', message: 'Tout fonctionne, sur tous les serveurs.', description: 'Status page: text under the heading, everything works'}),
+            ]
+        case 'restart':
+            return [
+                translate({id: 'status.restart.title', message: 'RaidProtect redémarre', description: 'Status page: main heading, the bot is restarting'}),
+                translate({id: 'status.restart.text', message: "Le bot revient petit à petit sur tous les serveurs. S'il ne répond pas sur le vôtre, patientez : vous n'avez rien à faire.", description: 'Status page: text under the heading, the bot is restarting'}),
             ]
         case 'disruption':
             return [
                 translate({id: 'status.disruption.title', message: 'RaidProtect est perturbé sur certains serveurs', description: 'Status page: main heading, part of the bot is down'}),
-                translate({id: 'status.disruption.text', message: 'Le bot peut répondre lentement ou ne pas répondre du tout. Vérifiez si votre serveur est concerné.', description: 'Status page: text under the heading, part of the bot is down'}),
+                translate({id: 'status.disruption.text', message: 'Le bot peut répondre lentement ou ne pas répondre du tout.', description: 'Status page: text under the heading, part of the bot is down'}),
             ]
         case 'outage':
             return [
                 translate({id: 'status.outage.title', message: 'RaidProtect est en panne', description: 'Status page: main heading, outage'}),
                 translate({id: 'status.outage.text', message: 'Le bot ne répond sur aucun serveur pour le moment.', description: 'Status page: text under the heading, outage'}),
+            ]
+        case 'unreachable':
+            return [
+                translate({id: 'status.unreachable.title', message: 'RaidProtect est perturbé', description: 'Status page: main heading, our API does not answer'}),
+                translate({id: 'status.unreachable.text', message: "Nos services ne répondent pas. Le dashboard ne marche sans doute pas, et le bot peut être touché aussi.", description: 'Status page: text under the heading, our API does not answer'}),
             ]
         case 'loading':
             return [
@@ -49,14 +64,27 @@ function heading(view: View): [string, string] {
 
 export default function StatusPage(): ReactNode {
     const {siteConfig, i18n} = useDocusaurusContext()
-    const {data, loading, lastOkAt} = useFleetStatus(String(siteConfig.customFields?.statusApiUrl ?? ''))
+    const {data, problem, loading, lastOkAt, refreshSeconds} = useFleetStatus(String(siteConfig.customFields?.statusApiUrl ?? ''))
     const clusters = data?.clusters.filter((c) => c.id !== 'unassigned') ?? []
     const locale = i18n.currentLocale
     const number = new Intl.NumberFormat(locale)
 
     const state = data ? deriveGlobalState(data.clusters) : 'unknown'
-    const view: View = state !== 'unknown' ? state : loading ? 'loading' : 'unavailable'
+    const view: View = state !== 'unknown' ? state : loading ? 'loading' : problem === 'unreachable' ? 'unreachable' : 'unavailable'
     const [title, text] = heading(view)
+
+    const tone = TONES[view]
+    const segments = useMemo(
+        () =>
+            data?.clusters
+                .filter((c) => c.id !== 'unassigned')
+                .map((c) => {
+                    const cluster = clusterView(c)
+                    const ready = c.shards.filter((s) => s.state === 'ready').length / Math.max(c.shards.length, 1)
+                    return {color: COLORS[cluster], fill: cluster === 'restarting' ? ready : 1, pulse: cluster === 'restarting'}
+                }) ?? unknownSegments(tone === 'neutral' ? NEUTRAL : COLORS[tone]),
+        [data, tone],
+    )
 
     // Nouveau rendu toutes les 5 s, pour que l'âge des données reste juste.
     const [, setTick] = useState(0)
@@ -68,14 +96,14 @@ export default function StatusPage(): ReactNode {
     const sinceLastOk = lastOkAt === null ? 0 : Math.round((Date.now() - lastOkAt) / 1000)
     const age = (data?.stale ? (data.ageSeconds ?? 0) : 0) + (sinceLastOk > 90 ? sinceLastOk : 0)
 
-    const [guildId, setGuildId] = useState<string | null>(null)
-    const located = useMemo(() => (guildId ? locate(guildId, data) : null), [guildId, data])
+    const [guild, setGuild] = useState<Guild | null>(null)
+    const located = useMemo(() => (guild ? locate(guild.id, data) : null), [guild, data])
 
     return (
         <Layout
             title={translate({id: 'status.head.title', message: 'Statut de RaidProtect', description: 'Status page: browser tab title'})}
             description={translate({id: 'status.head.description', message: 'RaidProtect est-il en ligne ? Suivez son état en direct et vérifiez si votre serveur Discord est concerné par une panne.', description: 'Status page: meta description'})}>
-            <main className={clsx(shared.landing, styles.page, styles[`tone_${TONES[view]}`])}>
+            <main className={clsx(shared.landing, styles.page, styles[`tone_${tone}`])}>
                 <div className={shared.container}>
                     <header className={styles.hero}>
                         <div>
@@ -83,15 +111,14 @@ export default function StatusPage(): ReactNode {
                                 <h1 className={styles.title}>{title}</h1>
                                 <p className={styles.intro}>{text}</p>
                             </div>
-                            {view !== 'unavailable' && <GuildLookup fleet={data} located={located} onReset={() => setGuildId(null)} onFound={setGuildId} />}
+                            {view !== 'unavailable' && view !== 'unreachable' && <GuildLookup fleet={data} guild={guild} affected={view === 'disruption' || view === 'outage' || view === 'restart'} located={located} onReset={() => setGuild(null)} onFound={setGuild} />}
                         </div>
-                        <div className={styles.beacon} aria-hidden="true">
-                            <span className={styles.ring} />
-                            <span className={styles.ring} />
-                            <span className={styles.core}>
-                                <img src="/img/rp-mark.svg" alt="" />
-                            </span>
-                        </div>
+                        <ShieldScene
+                            segments={segments}
+                            tone={tone === 'neutral' ? NEUTRAL : COLORS[tone]}
+                            shield={view === 'outage' || view === 'unreachable' || view === 'unavailable' ? null : view === 'restart' || view === 'loading' ? COLORS.restarting : '#fff'}
+                            dimmed={view === 'outage' || view === 'unavailable'}
+                        />
                     </header>
 
                     {data && (
@@ -120,10 +147,8 @@ export default function StatusPage(): ReactNode {
                                 </div>
                             </dl>
 
-                            <section>
-                                <h2 className={styles.sectionTitle}>
-                                    <Translate id="status.clusters.title" description="Status page: heading of the clusters section">Le détail par cluster</Translate>
-                                </h2>
+                            <section aria-label={translate({id: 'status.clusters.title', message: 'Le détail par cluster', description: 'Status page: accessible name of the clusters section'})}>
+                                <ClusterGrid clusters={data.clusters} locale={locale} hitShard={located?.shard ?? null} />
                                 <p className={styles.sectionText}>
                                     <Translate id="status.clusters.text" description="Status page: explains shards and clusters">
                                         Chaque cluster fait tourner le bot pour une partie des serveurs.
@@ -138,10 +163,11 @@ export default function StatusPage(): ReactNode {
                                             {'Ces données datent de {seconds} secondes.'}
                                         </Translate>
                                     ) : (
-                                        <Translate id="status.refresh" description="Status page: refresh interval">La page se met à jour toutes les 30 secondes.</Translate>
+                                        <Translate id="status.refresh" description="Status page: refresh interval" values={{seconds: refreshSeconds}}>
+                                            {'La page se met à jour toutes les {seconds} secondes.'}
+                                        </Translate>
                                     )}
                                 </p>
-                                <ClusterGrid clusters={data.clusters} locale={locale} hitShard={located?.shard ?? null} />
                             </section>
                         </>
                     )}

@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import {translate} from '@docusaurus/Translate'
 import {usePluralForm} from '@docusaurus/theme-common'
 import {clusterName, clusterStateLabel} from './labels'
-import type {ClusterInfo} from './types'
+import {clusterView, type ClusterInfo} from './types'
 import styles from '@site/src/pages/status.module.css'
 
 /** Durée dans la plus grande unité utile : « 12 jours », « 5 heures », « 3 minutes ». */
@@ -14,7 +14,7 @@ function uptime(startedAt: string, locale: string): string | null {
     return new Intl.NumberFormat(locale, {style: 'unit', unit, unitDisplay: 'long'}).format(Math.floor(value))
 }
 
-const MARKS = {operational: '', degraded: '!', down: '×'}
+const MARKS = {operational: '', restarting: '', degraded: '!', down: '×'}
 
 export default function ClusterGrid({clusters, locale, hitShard}: {clusters: ClusterInfo[]; locale: string; hitShard: number | null}): ReactNode {
     const {selectMessage} = usePluralForm()
@@ -22,13 +22,16 @@ export default function ClusterGrid({clusters, locale, hitShard}: {clusters: Clu
 
     return (
         <ul className={styles.clusters}>
-            {clusters.map(({id, state, shards, members, startedAt}) => {
-                const duration = startedAt && state !== 'down' ? uptime(startedAt, locale) : null
+            {clusters.map((cluster) => {
+                const {id, shards, members, startedAt} = cluster
+                const state = clusterView(cluster)
+                const duration = startedAt && (state === 'operational' || state === 'degraded') ? uptime(startedAt, locale) : null
                 const guilds = shards.reduce((sum, s) => sum + s.guilds, 0)
                 return (
                     <li key={String(id)}>
-                        <button
-                            type="button"
+                        <div
+                            role="group"
+                            tabIndex={0}
                             className={clsx(styles.cluster, styles[`tone_${state}`], shards.some((s) => s.id === hitShard) && styles.clusterHit)}
                             onKeyDown={(e) => e.key === 'Escape' && e.currentTarget.blur()}>
                             <span className={styles.mark} aria-hidden="true">
@@ -68,7 +71,7 @@ export default function ClusterGrid({clusters, locale, hitShard}: {clusters: Clu
                                     ))}
                                 </span>
                             </span>
-                        </button>
+                        </div>
                     </li>
                 )
             })}
