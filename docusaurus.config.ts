@@ -184,9 +184,8 @@ export default async function createConfigAsync() {
         },
         trailingSlash: false,
         customFields: {
-            // URL publique de la gateway (STATUS_API_URL au build, sans slash final).
-            // Vide : la page /status affiche un état indisponible sans appel réseau.
-            statusApiUrl: (process.env.STATUS_API_URL ?? '').trim().replace(/\/+$/, ''),
+            // Lue par la page /status. STATUS_API_URL permet de viser une autre adresse en local.
+            statusApiUrl: (process.env.STATUS_API_URL?.trim() || 'https://dash.raidprotect.bot').replace(/\/+$/, ''),
             urls: {
                 main: {
                     fr: '/',
@@ -913,6 +912,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Suggestions',
                                 to: 'https://suggestions.raidprotect.bot',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Statuts des services',
+                                to: '/status',
                                 target: '_self'
                             }
                         ],
