@@ -143,7 +143,7 @@
 
 .list {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -162,7 +162,6 @@
 }
 
 .command[open] {
-  margin: 16px 0;
   border-color: var(--color-primary-rp);
   background: #110e20;
 }
@@ -182,13 +181,7 @@
 }
 
 .command[open] > .summary {
-  padding-block: 22px;
   background: #211d33;
-}
-
-.command[open] .name {
-  font-family: var(--ifm-heading-font-family);
-  font-size: 22px;
 }
 
 .command[open] .description {
