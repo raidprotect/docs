@@ -5,7 +5,8 @@ import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import TierBadge from '@site/src/components/TierBadge';
 import {compareRows, type CompareRow} from '@site/src/data/premiumRows';
-import {localizedAppointmentUrl, localizedRedirectUrl} from '@site/src/utils/links';
+import {localizedAppointmentUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import styles from './styles.module.css';
 
 type Feature = Extract<CompareRow, {type: 'feature'}>;
@@ -29,6 +30,7 @@ interface Offer {
 
 function useOffers(): Offer[] {
   const {siteConfig: {url}, i18n: {currentLocale, defaultLocale}} = useDocusaurusContext();
+  const inviteUrl = useInviteUrl();
   return [
     {
       id: 'basic',
@@ -43,10 +45,10 @@ function useOffers(): Offer[] {
         translate({id: 'premium.compare.row.moderation', message: 'Modération complète (ban, kick, mute, jail…)'}),
       ],
       cta: translate({id: 'premium.tier.free.cta', message: 'Ajouter à Discord'}),
-      to: localizedRedirectUrl(url, currentLocale, defaultLocale, '/invite'),
+      to: inviteUrl,
       action: {
         label: translate({id: 'premium.action.basic', message: 'Ajouter'}),
-        to: localizedRedirectUrl(url, currentLocale, defaultLocale, '/invite'),
+        to: inviteUrl,
       },
     },
     {

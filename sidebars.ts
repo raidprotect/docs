@@ -185,7 +185,7 @@ const sidebars: SidebarsConfig = {
             items: [
                 { 
                     type: 'link',
-                    href: 'https://raidprotect.bot/invite',
+                    href: 'https://raidprotect.bot/invite?from=docs',
                     label: 'invite'
                 },
                 {

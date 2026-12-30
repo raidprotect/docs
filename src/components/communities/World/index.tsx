@@ -5,7 +5,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import {forLocale, type Server} from '@site/src/data/servers';
 import Rich from '@site/src/components/AdventCalendar/Rich';
 import CommunityTabs from '@site/src/components/communities/CommunityTabs';
@@ -76,7 +76,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
   const {siteConfig: {url}, i18n: {currentLocale, defaultLocale}} = useDocusaurusContext();
   const {Scene} = world;
   const stack = useStack();
-  const invite = localizedRedirectUrl(url, currentLocale, defaultLocale, '/invite');
+  const invite = useInviteUrl();
   const add = translate({id: 'communities.world.add', message: 'Ajouter RaidProtect'});
   const servers = forLocale(world.servers, currentLocale);
   const loop = servers.length >= LOOP_FROM;

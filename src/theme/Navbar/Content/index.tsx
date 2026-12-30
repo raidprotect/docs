@@ -18,9 +18,10 @@ import NavbarMobileSidebarToggle from '@theme/Navbar/MobileSidebar/Toggle';
 import NavbarLogo from '@theme/Navbar/Logo';
 import NavbarSearch from '@theme/Navbar/Search';
 
+import {useLocation} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
-import {localizeNavbarItemUrl} from '@site/src/utils/links';
+import {inviteSource, localizeNavbarItemUrl} from '@site/src/utils/links';
 import styles from './styles.module.css';
 
 function useNavbarItems() {
@@ -67,10 +68,11 @@ function NavbarContentLayout({
 export default function NavbarContent(): ReactNode {
   const mobileSidebar = useNavbarMobileSidebar();
   const {
-        siteConfig: { customFields: { urls } },
+        siteConfig: { baseUrl, customFields: { urls } },
         i18n: { currentLocale }
     } = useDocusaurusContext();
 
+  const source = inviteSource(useLocation().pathname, baseUrl, currentLocale);
   const items = useNavbarItems();
   const [leftItems, rightItems] = splitNavbarItems(items);
 
@@ -80,6 +82,7 @@ export default function NavbarContent(): ReactNode {
       i,
       urls as Record<string, Record<string, string>>,
       currentLocale,
+      source,
     );
 
   const searchBarItem = items.find((item) => item.type === 'search');

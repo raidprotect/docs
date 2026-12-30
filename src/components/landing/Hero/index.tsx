@@ -2,7 +2,7 @@ import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import shared from '../styles/shared.module.css';
 import styles from './styles.module.css';
 
@@ -55,17 +55,11 @@ const LOCALE_TO_BCP47: Record<string, string> = {
 
 export default function Hero({serverCount}: HeroProps): ReactNode {
   const {
-    i18n: {currentLocale, defaultLocale},
-    siteConfig: {url: siteUrl},
+    i18n: {currentLocale},
   } = useDocusaurusContext();
   const bcp47 = LOCALE_TO_BCP47[currentLocale] ?? currentLocale;
   const formatted = roundedServerCount(serverCount).toLocaleString(bcp47);
-  const inviteUrl = localizedRedirectUrl(
-    siteUrl,
-    currentLocale,
-    defaultLocale,
-    '/invite',
-  );
+  const inviteUrl = useInviteUrl();
   return (
     <section className={clsx(shared.landing, styles.section)}>
       <div className={shared.container}>

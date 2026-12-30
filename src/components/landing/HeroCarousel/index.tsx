@@ -2,7 +2,7 @@ import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {useInviteUrl} from '@site/src/utils/useInviteUrl';
 import CommunityTabs from '@site/src/components/communities/CommunityTabs';
 import ProLinks from '@site/src/components/landing/ProLinks';
 import {ENTRY_BY_ID} from '@site/src/components/communities/registry';
@@ -65,17 +65,11 @@ const BASE = ENTRY_BY_ID.security;
 
 export default function HeroCarousel({serverCount}: HeroCarouselProps): ReactNode {
   const {
-    i18n: {currentLocale, defaultLocale},
-    siteConfig: {url: siteUrl},
+    i18n: {currentLocale},
   } = useDocusaurusContext();
   const bcp47 = LOCALE_TO_BCP47[currentLocale] ?? currentLocale;
   const formatted = roundedServerCount(serverCount).toLocaleString(bcp47);
-  const inviteUrl = localizedRedirectUrl(
-    siteUrl,
-    currentLocale,
-    defaultLocale,
-    '/invite',
-  );
+  const inviteUrl = useInviteUrl();
 
   return (
     <section className={clsx(shared.landing, styles.section)}>

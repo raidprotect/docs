@@ -13,10 +13,11 @@
 import React, {type ReactNode} from 'react';
 import {useThemeConfig} from '@docusaurus/theme-common';
 import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
+import {useLocation} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 
-import {localizeNavbarItemUrl} from '@site/src/utils/links';
+import {inviteSource, localizeNavbarItemUrl} from '@site/src/utils/links';
 
 function useNavbarItems() {
   // TODO temporary casting until ThemeConfig type is improved
@@ -28,11 +29,13 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
   const mobileSidebar = useNavbarMobileSidebar();
   const {
     siteConfig: {
+      baseUrl,
       customFields: {urls},
     },
     i18n: {currentLocale},
   } = useDocusaurusContext();
 
+  const source = inviteSource(useLocation().pathname, baseUrl, currentLocale);
   const items = useNavbarItems();
 
   return (
@@ -44,6 +47,7 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
             item,
             urls as Record<string, Record<string, string>>,
             currentLocale,
+            source,
           )}
           onClick={() => mobileSidebar.toggle()}
           key={i}
