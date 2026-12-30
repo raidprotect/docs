@@ -18,7 +18,7 @@ Dacă problema ta nu este în această pagină sau dacă soluția nu ajunge, [co
 Mesajul de eroare indică adesea ce nu merge, dar poate fi și unul mai general. Încearcă în această ordine:
 
 1. **Fă ce ți se indică.** Dacă botul îți cere să faci ceva, fă-o.
-2. **Verifică parametrii comenzii.** Uită-te în [lista comenzilor](../commands.mdx) ca să vezi cum se scrie. Parantezele pătrate (`[]`) nu se tastează.
+2. **Verifică parametrii comenzii.** Uită-te în [lista comenzilor](/commands) ca să vezi cum se scrie. Parantezele pătrate (`[]`) nu se tastează.
 3. **Verifică permisiunile botului**: permisiunea **Administrator** și un rol la nivelul administratorilor.
 4. **Reia comanda.** Problema poate fi trecătoare.
 

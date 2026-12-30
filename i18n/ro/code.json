@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Nu toate serverele atrag aceleași probleme: vezi ce recomandăm pentru un [server de gaming](/communities/games), pentru [Discordul unui creator](/communities/creators) sau pentru [cel al unei companii](/business)."
+  },
+  "commands.page.title": {
+    "message": "Toate comenzile botului Discord"
+  },
+  "commands.page.description": {
+    "message": "Toate comenzile RaidProtect pe categorii: moderare, anti-raid, captcha, loguri, copii de rezervă, cu opțiunile fiecăreia."
   }
 }

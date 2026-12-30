@@ -28,7 +28,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## <BotIcon name="SupportsCommand" />คำสั่งที่ใช้กับคำนำหน้าได้ {#activated}
 
-ตารางใช้คำนำหน้า `?` ให้แทนด้วยของคุณ [กฎการเขียน](../commands.mdx#prefix) (ลำดับตัวเลือก ระยะเวลา เหตุผล) อยู่ในรายการคำสั่ง
+ตารางใช้คำนำหน้า `?` ให้แทนด้วยของคุณ [กฎการเขียน](/commands#prefix) (ลำดับตัวเลือก ระยะเวลา เหตุผล) อยู่ในรายการคำสั่ง
 
 | คำสั่ง | ชื่ออื่น |
 |---|---|

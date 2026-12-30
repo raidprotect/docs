@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
+  },
+  "commands.page.title": {
+    "message": "Visos Discord boto komandos"
+  },
+  "commands.page.description": {
+    "message": "Visos RaidProtect komandos pagal kategorijas: moderavimas, anti-raid, captcha, žurnalai, atsarginės kopijos, su kiekvienos parinktimis."
   }
 }

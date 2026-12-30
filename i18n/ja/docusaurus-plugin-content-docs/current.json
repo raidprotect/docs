@@ -30,5 +30,9 @@
   "sidebar.sidebar.link.suggest": {
     "message": "機能を提案する",
     "description": "The label for link 'suggest' in sidebar 'sidebar', linking to 'https://suggestions.raidprotect.bot'"
+  },
+  "sidebar.sidebar.link.commands": {
+    "message": "コマンド一覧",
+    "description": "The label for link 'commands' in sidebar 'sidebar', linking to '/commands'"
   }
 }

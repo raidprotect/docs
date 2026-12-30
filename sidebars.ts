@@ -11,8 +11,9 @@ const sidebars: SidebarsConfig = {
             id: 'setup',
         },
         {
-            type: 'doc',
-            id: 'commands',
+            type: 'link',
+            href: '/commands',
+            label: 'commands',
         },
         {
             type: 'doc',

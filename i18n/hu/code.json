@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Nem minden szerver vonzza ugyanazt a bajt: nézd meg, mit ajánlunk egy [gaming szervernek](/communities/games), egy [alkotó Discordjának](/communities/creators) vagy egy [cég Discordjának](/business)."
+  },
+  "commands.page.title": {
+    "message": "A Discord-bot összes parancsa"
+  },
+  "commands.page.description": {
+    "message": "A RaidProtect összes parancsa kategóriák szerint: moderálás, anti-raid, captcha, naplók, mentések, mindegyik beállításaival."
   }
 }

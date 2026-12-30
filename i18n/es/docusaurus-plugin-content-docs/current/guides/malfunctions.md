@@ -18,7 +18,7 @@ Si tu problema no está en esta página, o si la solución no basta, [contacta c
 El mensaje de error suele indicar lo que falla, pero también puede ser más general. Prueba en este orden:
 
 1. **Sigue lo que se indica.** Si el bot te pide hacer algo, hazlo.
-2. **Comprueba los parámetros del comando.** Mira en la [lista de comandos](../commands.mdx) cómo escribirlo. Los corchetes (`[]`) no se escriben.
+2. **Comprueba los parámetros del comando.** Mira en la [lista de comandos](/commands) cómo escribirlo. Los corchetes (`[]`) no se escriben.
 3. **Comprueba los permisos del bot**: el permiso **Administrador**, y un rol al nivel del de los administradores.
 4. **Repite el comando.** El problema puede ser pasajero.
 

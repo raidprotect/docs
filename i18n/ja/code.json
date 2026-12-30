@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "サーバーによって、集まるトラブルは異なります。[ゲーミングサーバー](/communities/games)、[クリエイターの Discord](/communities/creators)、[企業の Discord](/business) 向けのアドバイスもご覧ください。"
+  },
+  "commands.page.title": {
+    "message": "Discord ボットのコマンド一覧"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect の全コマンドをカテゴリー別に紹介。モデレーション、レイド対策、キャプチャ、ログ、バックアップなど。"
   }
 }

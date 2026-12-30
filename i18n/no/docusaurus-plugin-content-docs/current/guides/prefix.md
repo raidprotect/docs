@@ -28,7 +28,7 @@ Unngå et prefiks som allerede brukes av en annen bot på serveren din: kommando
 
 ## <BotIcon name="SupportsCommand" />Kommandoer som er tilgjengelige med prefiks {#activated}
 
-Tabellen bruker prefikset `?`: bytt det ut med ditt eget. [Skrivereglene](../commands.mdx#prefix) (rekkefølge på valgene, varighet, årsak) står i kommandolisten.
+Tabellen bruker prefikset `?`: bytt det ut med ditt eget. [Skrivereglene](/commands#prefix) (rekkefølge på valgene, varighet, årsak) står i kommandolisten.
 
 | Kommando | Andre navn |
 |---|---|

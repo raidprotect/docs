@@ -28,7 +28,7 @@ Hindari prefiks yang sudah dipakai bot lain di servermu: perintah mereka akan be
 
 ## <BotIcon name="SupportsCommand" />Perintah yang tersedia dengan prefiks {#activated}
 
-Tabel memakai prefiks `?`: ganti dengan prefiksmu. [Aturan penulisan](../commands.mdx#prefix) (urutan opsi, durasi, alasan) ada di daftar perintah.
+Tabel memakai prefiks `?`: ganti dengan prefiksmu. [Aturan penulisan](/commands#prefix) (urutan opsi, durasi, alasan) ada di daftar perintah.
 
 | Perintah | Nama lain |
 |---|---|

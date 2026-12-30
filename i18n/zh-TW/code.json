@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "不同的伺服器會遇到不同的麻煩：看看我們給[遊戲伺服器](/communities/games)、[創作者的 Discord](/communities/creators) 和[企業 Discord](/business) 的建議。"
+  },
+  "commands.page.title": {
+    "message": "Discord 機器人全部指令"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect 全部指令，依類別整理：管理、防突襲、驗證碼、紀錄、備份，並附各指令的選項。"
   }
 }

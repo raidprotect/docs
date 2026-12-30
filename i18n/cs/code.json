@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne každý server přitahuje stejné potíže: podívejte se, co doporučujeme pro [herní server](/communities/games), pro [Discord tvůrce](/communities/creators) nebo pro [firemní Discord](/business)."
+  },
+  "commands.page.title": {
+    "message": "Všechny příkazy bota pro Discord"
+  },
+  "commands.page.description": {
+    "message": "Všechny příkazy RaidProtectu podle kategorií: moderace, anti-raid, captcha, logy, zálohy, s možnostmi každého z nich."
   }
 }

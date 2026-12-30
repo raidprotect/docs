@@ -18,7 +18,7 @@ If your problem is not on this page, or if the solution is not enough, [contact 
 The error message often says what is wrong, but it can also be more general. Try in this order:
 
 1. **Follow what it says.** If the bot asks you to do something, do it.
-2. **Check the command's parameters.** Look at the [list of commands](../commands.mdx) to see how to write it. The square brackets (`[]`) are not to be typed.
+2. **Check the command's parameters.** Look at the [list of commands](/commands) to see how to write it. The square brackets (`[]`) are not to be typed.
 3. **Check the bot's permissions**: the **Administrator** permission, and a role at the level of the administrators' role.
 4. **Try the command again.** The problem may be temporary.
 

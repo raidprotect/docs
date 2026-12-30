@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Не всички сървъри привличат едни и същи неприятности: виж какво съветваме за [гейминг сървър](/communities/games), за [Discord на създател](/communities/creators) или за [този на фирма](/business)."
+  },
+  "commands.page.title": {
+    "message": "Всички команди на бота за Discord"
+  },
+  "commands.page.description": {
+    "message": "Всички команди на RaidProtect по категории: модерация, анти-рейд, captcha, логове, архиви, с опциите на всяка."
   }
 }

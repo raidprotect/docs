@@ -30,5 +30,9 @@
   "sidebar.sidebar.link.report": {
     "message": "Nahlásit porušení pravidel Discordu",
     "description": "The label for link 'report' in sidebar 'sidebar', linking to 'https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord'"
+  },
+  "sidebar.sidebar.link.commands": {
+    "message": "Seznam příkazů",
+    "description": "The label for link 'commands' in sidebar 'sidebar', linking to '/commands'"
   }
 }

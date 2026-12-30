@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ikke alle servere tiltrekker seg de samme problemene: se hva vi anbefaler for en [gamingserver](/communities/games), for [Discorden til en skaper](/communities/creators) eller for [Discorden til en bedrift](/business)."
+  },
+  "commands.page.title": {
+    "message": "Alle kommandoene til Discord-boten"
+  },
+  "commands.page.description": {
+    "message": "Alle RaidProtect-kommandoene etter kategori: moderering, anti-raid, captcha, logger og sikkerhetskopier, med alternativene til hver."
   }
 }

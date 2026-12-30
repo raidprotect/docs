@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Δεν τραβούν όλοι οι διακομιστές τους ίδιους μπελάδες: δείτε τι προτείνουμε για έναν [διακομιστή gaming](/communities/games), για το [Discord ενός δημιουργού](/communities/creators) ή για [αυτό μιας επιχείρησης](/business)."
+  },
+  "commands.page.title": {
+    "message": "Όλες οι εντολές του bot του Discord"
+  },
+  "commands.page.description": {
+    "message": "Όλες οι εντολές του RaidProtect ανά κατηγορία: εποπτεία, anti-raid, captcha, καταγραφές, αντίγραφα ασφαλείας, με τις επιλογές της καθεμιάς."
   }
 }

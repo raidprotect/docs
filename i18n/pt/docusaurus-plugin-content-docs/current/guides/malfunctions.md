@@ -18,7 +18,7 @@ Se o seu problema não está nesta página, ou se a solução não bastar, [entr
 A mensagem de erro costuma indicar o que está errado, mas também pode ser mais geral. Tente nesta ordem:
 
 1. **Siga o que está indicado.** Se o bot pede que você faça algo, faça.
-2. **Verifique os parâmetros do comando.** Veja na [lista de comandos](../commands.mdx) como escrevê-lo. Os colchetes (`[]`) não devem ser digitados.
+2. **Verifique os parâmetros do comando.** Veja na [lista de comandos](/commands) como escrevê-lo. Os colchetes (`[]`) não devem ser digitados.
 3. **Verifique as permissões do bot**: a permissão **Administrador** e um cargo no nível dos administradores.
 4. **Tente o comando de novo.** O problema pode ser passageiro.
 

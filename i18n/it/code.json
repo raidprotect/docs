@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Non tutti i server attirano gli stessi guai: guarda cosa consigliamo per un [server gaming](/communities/games), per il [Discord di un creator](/communities/creators) o per [quello di un'azienda](/business)."
+  },
+  "commands.page.title": {
+    "message": "Tutti i comandi del bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Tutti i comandi di RaidProtect per categoria: moderazione, anti-raid, captcha, log, backup, con le opzioni di ciascuno."
   }
 }

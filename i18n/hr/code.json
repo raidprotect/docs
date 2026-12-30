@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne privlače svi poslužitelji iste nevolje: pogledajte što savjetujemo za [gaming poslužitelj](/communities/games), za [Discord kreatora](/communities/creators) ili za [Discord tvrtke](/business)."
+  },
+  "commands.page.title": {
+    "message": "Sve naredbe Discord bota"
+  },
+  "commands.page.description": {
+    "message": "Sve naredbe RaidProtecta po kategorijama: moderacija, anti-raid, captcha, zapisnici, sigurnosne kopije, s opcijama svake od njih."
   }
 }

@@ -18,7 +18,7 @@ Si votre problème n'est pas dans cette page, ou si la solution ne suffit pas, [
 Le message d'erreur indique souvent ce qui ne va pas, mais il peut aussi être plus général. Essayez dans cet ordre :
 
 1. **Suivez ce qui est indiqué.** Si le bot vous demande de faire quelque chose, faites-le.
-2. **Vérifiez les paramètres de la commande.** Regardez dans la [liste des commandes](../commands.mdx) comment l'écrire. Les crochets (`[]`) ne sont pas à taper.
+2. **Vérifiez les paramètres de la commande.** Regardez dans la [liste des commandes](/commands) comment l'écrire. Les crochets (`[]`) ne sont pas à taper.
 3. **Vérifiez les permissions du bot** : la permission **Administrateur**, et un rôle au niveau de celui des administrateurs.
 4. **Retentez la commande.** Le problème peut être passager.
 

@@ -28,7 +28,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## <BotIcon name="SupportsCommand" />前綴可用的指令 {#activated}
 
-表格以前綴 `?` 為例：請換成您自己的前綴。[書寫規則](../commands.mdx#prefix)（選項順序、時長、原因）請參閱指令清單。
+表格以前綴 `?` 為例：請換成您自己的前綴。[書寫規則](/commands#prefix)（選項順序、時長、原因）請參閱指令清單。
 
 | 指令 | 其他名稱 |
 |---|---|

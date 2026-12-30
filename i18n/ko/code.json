@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "서버마다 겪는 문제가 달라요. [게임 서버](/communities/games), [크리에이터의 Discord](/communities/creators), [기업 Discord](/business)에 맞는 조언을 확인해 보세요."
+  },
+  "commands.page.title": {
+    "message": "Discord 봇 전체 명령어"
+  },
+  "commands.page.description": {
+    "message": "RaidProtect의 모든 명령어를 분류별로 모았어요. 관리, 레이드 방어, 캡차, 로그, 백업과 옵션까지."
   }
 }

@@ -30,5 +30,9 @@
   "sidebar.sidebar.link.suggest": {
     "message": "Đề xuất một tính năng",
     "description": "The label for link 'suggest' in sidebar 'sidebar', linking to 'https://suggestions.raidprotect.bot'"
+  },
+  "sidebar.sidebar.link.commands": {
+    "message": "Danh sách lệnh",
+    "description": "The label for link 'commands' in sidebar 'sidebar', linking to '/commands'"
   }
 }

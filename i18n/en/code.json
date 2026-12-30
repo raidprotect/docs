@@ -12577,5 +12577,29 @@
   "status.refresh": {
     "message": "This page updates every 30 seconds.",
     "description": "Status page: refresh interval"
+  },
+  "commands.page.title": {
+    "message": "All the Discord bot commands"
+  },
+  "commands.page.description": {
+    "message": "All RaidProtect commands, sorted by category: moderation, anti-raid, captcha, logs, backups, with the options of each."
+  },
+  "commands.search": {
+    "message": "Search for a command"
+  },
+  "commands.page.intro": {
+    "message": "RaidProtect’s {count} commands, with their options and the permission they need. Click a command to read its documentation."
+  },
+  "commands.filters": {
+    "message": "Filter by module"
+  },
+  "commands.all": {
+    "message": "All"
+  },
+  "commands.none": {
+    "message": "No command matches."
+  },
+  "commands.reset": {
+    "message": "Show all commands"
   }
 }

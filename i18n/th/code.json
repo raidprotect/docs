@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "แต่ละเซิร์ฟเวอร์เจอปัญหาไม่เหมือนกัน ดูคำแนะนำของเราสำหรับ[เซิร์ฟเวอร์เกมมิ่ง](/communities/games) [Discord ของครีเอเตอร์](/communities/creators) หรือ [Discord ของธุรกิจ](/business)"
+  },
+  "commands.page.title": {
+    "message": "คำสั่งทั้งหมดของบอท Discord"
+  },
+  "commands.page.description": {
+    "message": "คำสั่งทั้งหมดของ RaidProtect แยกตามหมวด: การดูแล ป้องกันเรด Captcha Logs การสำรองข้อมูล พร้อมตัวเลือกของแต่ละคำสั่ง"
   }
 }

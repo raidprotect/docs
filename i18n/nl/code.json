@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Niet elke server trekt dezelfde ellende aan: bekijk wat we aanraden voor een [gamingserver](/communities/games), voor de [Discord van een creator](/communities/creators) of voor [die van een bedrijf](/business)."
+  },
+  "commands.page.title": {
+    "message": "Alle commando's van de Discord-bot"
+  },
+  "commands.page.description": {
+    "message": "Alle commando's van RaidProtect per categorie: moderatie, anti-raid, captcha, logs, back-ups, met de opties van elk commando."
   }
 }

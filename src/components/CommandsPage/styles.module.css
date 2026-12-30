@@ -1,0 +1,297 @@
+.page {
+  padding: 64px 0 120px;
+}
+
+.header {
+  max-width: 760px;
+  margin-bottom: 56px;
+}
+
+.title {
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 0 20px;
+  border: 1px solid #3a3750;
+  border-radius: var(--radius-lg);
+  background: #110e20;
+  transition: border-color 0.2s;
+}
+
+.search:hover {
+  border-color: #5b5775;
+}
+
+.search:focus-within {
+  border-color: var(--color-primary-rp);
+  outline: 2px solid color-mix(in srgb, var(--color-primary-rp) 45%, transparent);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+}
+
+.search input::placeholder {
+  color: #a5a3b3;
+  opacity: 1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.filters {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--color-gray-4);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background: #110e20;
+  color: #fff;
+}
+
+.filter[aria-pressed='true'] {
+  background: #1f1a33;
+  color: #fff;
+  font-weight: 600;
+}
+
+.filter:focus-visible,
+.copy:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--color-primary-rp);
+  outline-offset: 2px;
+}
+
+.count {
+  color: #a5a3b3;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.results {
+  min-height: 60vh;
+}
+
+.status {
+  margin: 0;
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ec9090;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reset:hover {
+  text-decoration: underline;
+}
+
+.group + .group {
+  margin-top: 56px;
+}
+
+.groupTitle {
+  margin: 0 0 16px;
+  color: #fff;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  scroll-margin-top: 100px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #252332;
+  border-radius: 18px;
+  background: #0b0819;
+  list-style: none;
+}
+
+.command {
+  margin: 0;
+  padding: 18px 22px;
+}
+
+.command + .command {
+  border-top: 1px solid #252332;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--ifm-font-family-base);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.name a {
+  color: #fff;
+}
+
+.name a:hover {
+  color: #ec9090;
+  text-decoration: none;
+}
+
+.options {
+  min-width: 0;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #1b1a25;
+  color: #cfcdda;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #a5a3b3;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: #1b1a25;
+  color: #fff;
+}
+
+.description {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.permission {
+  margin: 6px 0 0;
+  color: #a5a3b3;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.permission img {
+  margin-right: 6px;
+}
+
+.permission strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.guides {
+  max-width: 860px;
+  margin: 96px 0 0 326px;
+  font-size: 16px;
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding: 40px 0 80px;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  /* Les modules défilent sur une ligne, jusqu'au bord de l'écran. */
+  .filters {
+    position: static;
+    flex-direction: row;
+    gap: 6px;
+    margin: 0 -20px 28px;
+    padding: 4px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: none;
+    gap: 8px;
+    background: #110e20;
+  }
+
+  .command {
+    padding: 16px;
+  }
+
+  .guides {
+    margin: 64px 0 0;
+  }
+}

@@ -28,7 +28,7 @@ Venkite prefiksų, kuriuos jau naudoja kitas Jūsų serverio botas: jų komandos
 
 ## <BotIcon name="SupportsCommand" />Komandos, veikiančios su prefiksu {#activated}
 
-Lentelėje naudojamas prefiksas `?`: pakeiskite jį savuoju. [Rašymo taisyklės](../commands.mdx#prefix) (parinkčių tvarka, trukmė, priežastis) pateiktos komandų sąraše.
+Lentelėje naudojamas prefiksas `?`: pakeiskite jį savuoju. [Rašymo taisyklės](/commands#prefix) (parinkčių tvarka, trukmė, priežastis) pateiktos komandų sąraše.
 
 | Komanda | Kiti pavadinimai |
 |---|---|

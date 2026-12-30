@@ -2746,5 +2746,29 @@
   "status.refresh": {
     "message": "La page se met à jour toutes les 30 secondes.",
     "description": "Status page: refresh interval"
+  },
+  "commands.page.title": {
+    "message": "Toutes les commandes du bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Toutes les commandes de RaidProtect, classées par catégorie : modération, anti-raid, captcha, logs, sauvegardes, avec les options de chacune."
+  },
+  "commands.search": {
+    "message": "Rechercher une commande"
+  },
+  "commands.page.intro": {
+    "message": "Les {count} commandes de RaidProtect, avec leurs options et la permission qu’elles demandent. Cliquez sur une commande pour lire sa documentation."
+  },
+  "commands.filters": {
+    "message": "Filtrer par module"
+  },
+  "commands.all": {
+    "message": "Toutes"
+  },
+  "commands.none": {
+    "message": "Aucune commande ne correspond."
+  },
+  "commands.reset": {
+    "message": "Afficher toutes les commandes"
   }
 }

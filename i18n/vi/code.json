@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Mỗi máy chủ gặp những rắc rối khác nhau: hãy xem lời khuyên của chúng tôi cho [máy chủ gaming](/communities/games), [Discord của nhà sáng tạo](/communities/creators) hoặc [Discord của doanh nghiệp](/business)."
+  },
+  "commands.page.title": {
+    "message": "Tất cả lệnh của bot Discord"
+  },
+  "commands.page.description": {
+    "message": "Mọi lệnh của RaidProtect, xếp theo nhóm: kiểm duyệt, chống raid, captcha, log, sao lưu, kèm tùy chọn của từng lệnh."
   }
 }

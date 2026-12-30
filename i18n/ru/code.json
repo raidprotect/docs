@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Разные серверы сталкиваются с разными проблемами: посмотрите, что мы советуем для [игрового сервера](/communities/games), для [Discord стримера или автора](/communities/creators) и для [Discord компании](/business)."
+  },
+  "commands.page.title": {
+    "message": "Все команды бота для Discord"
+  },
+  "commands.page.description": {
+    "message": "Все команды RaidProtect по категориям: модерация, антирейд, капча, логи, резервные копии, с параметрами каждой."
   }
 }

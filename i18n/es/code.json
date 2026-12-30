@@ -12577,5 +12577,11 @@
   "status.refresh": {
     "message": "This page updates every 30 seconds.",
     "description": "Status page: refresh interval"
+  },
+  "commands.page.title": {
+    "message": "Todos los comandos del bot de Discord"
+  },
+  "commands.page.description": {
+    "message": "Todos los comandos de RaidProtect por categoría: moderación, anti-raid, captcha, logs, copias de seguridad, con las opciones de cada uno."
   }
 }

@@ -18,7 +18,7 @@ Steht Ihr Problem nicht auf dieser Seite oder reicht die Lösung nicht aus, [kon
 Die Fehlermeldung nennt oft, was nicht stimmt, kann aber auch allgemeiner sein. Versuchen Sie in dieser Reihenfolge:
 
 1. **Folgen Sie dem Hinweis.** Bittet der Bot Sie, etwas zu tun, tun Sie es.
-2. **Prüfen Sie die Parameter des Befehls.** Schauen Sie in der [Befehlsliste](../commands.mdx) nach, wie er geschrieben wird. Die eckigen Klammern (`[]`) werden nicht mitgetippt.
+2. **Prüfen Sie die Parameter des Befehls.** Schauen Sie in der [Befehlsliste](/commands) nach, wie er geschrieben wird. Die eckigen Klammern (`[]`) werden nicht mitgetippt.
 3. **Prüfen Sie die Berechtigungen des Bots**: die Berechtigung **Administrator** und eine Rolle auf derselben Ebene wie die der Administratoren.
 4. **Wiederholen Sie den Befehl.** Das Problem kann vorübergehend sein.
 

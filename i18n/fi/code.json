@@ -12401,5 +12401,11 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Kaikki palvelimet eivät houkuttele samoja ongelmia: katso, mitä suosittelemme [pelipalvelimelle](/communities/games), [sisällöntuottajan Discordille](/communities/creators) tai [yrityksen Discordille](/business)."
+  },
+  "commands.page.title": {
+    "message": "Discord-botin kaikki komennot"
+  },
+  "commands.page.description": {
+    "message": "Kaikki RaidProtectin komennot luokittain: moderointi, raidinesto, captcha, lokit ja varmuuskopiot sekä jokaisen asetukset."
   }
 }

@@ -28,7 +28,7 @@ import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## <BotIcon name="SupportsCommand" />プレフィックスで使えるコマンド {#activated}
 
-表は `?` をプレフィックスとした例です。ご自身のプレフィックスに置き換えてください。[書き方のルール](../commands.mdx#prefix)（オプションの順序、期間、理由）は、コマンド一覧にあります。
+表は `?` をプレフィックスとした例です。ご自身のプレフィックスに置き換えてください。[書き方のルール](/commands#prefix)（オプションの順序、期間、理由）は、コマンド一覧にあります。
 
 | コマンド | 別名 |
 |---|---|
