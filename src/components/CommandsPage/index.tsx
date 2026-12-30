@@ -106,6 +106,21 @@ function OptionList({options}: {options: Option[]}): ReactNode {
   );
 }
 
+/* Une seule commande ouverte à la fois. */
+function closeOthers(command: Element) {
+  document.querySelectorAll<HTMLDetailsElement>(`.${styles.command}[open]`).forEach((other) => {
+    if (other !== command) other.open = false;
+  });
+}
+
+/* La commande cliquée reste à sa place, même quand celle du dessus se replie. */
+function onSummaryClick(event: React.MouseEvent<HTMLElement>) {
+  const summary = event.currentTarget;
+  const {top} = summary.getBoundingClientRect();
+  closeOthers(summary.parentElement!);
+  window.scrollBy({top: summary.getBoundingClientRect().top - top, behavior: 'instant'});
+}
+
 function CommandItem({command: {name, to, description, permission, options}}: {command: Command}): ReactNode {
   const id = commandId(name);
 
@@ -120,7 +135,7 @@ function CommandItem({command: {name, to, description, permission, options}}: {c
   return (
     <li>
       <details id={id} className={styles.command} onToggle={onToggle}>
-        <summary className={styles.summary}>
+        <summary className={styles.summary} onClick={onSummaryClick}>
           <h3 className={styles.name}>{name}</h3>
           <span className={styles.description}>{description}</span>
           <svg className={styles.chevron} viewBox="0 0 12 8" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" /></svg>
@@ -169,6 +184,7 @@ export default function CommandsPage({groups, guides: Guides}: Props): ReactNode
   useEffect(() => {
     const element = target && document.getElementById(target.id);
     if (!(element instanceof HTMLDetailsElement)) return;
+    closeOthers(element);
     element.open = true;
     element.scrollIntoView({block: 'start'});
   }, [target]);
