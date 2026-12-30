@@ -1,6 +1,9 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Rich from '@site/src/components/AdventCalendar/Rich';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -20,7 +23,7 @@ export default function DiscordRaidPage(): ReactNode {
     metaDescription: translate({
       id: 'learn.discord-raid.metaDescription',
       message:
-        "Un raid Discord, c'est l'arrivée coordonnée de dizaines de comptes pour spammer et saturer un serveur. Définition, différence avec un nuke, et comment le bloquer.",
+        "Un raid Discord, c'est l'arrivée coordonnée de dizaines de comptes pour spammer un serveur. Son déroulé, la différence avec un nuke, et comment le bloquer.",
       description: 'Learn article meta description: Discord raid',
     }),
     term: translate({
@@ -90,6 +93,10 @@ export default function DiscordRaidPage(): ReactNode {
                 quelques comptes à plusieurs centaines en quelques secondes.
               </Translate>
             </p>
+            <p><Rich text={translate({id: 'learn.discord-raid.s1.p4', message: "Les serveurs les plus visibles sont les plus exposés : une [communauté gaming](/communities/games) le jour d’une grosse mise à jour, ou le Discord d’un [streamer](/communities/creators) dont l’invitation passe en live."})} /></p>
+            <Figure plain caption={translate({id: 'learn.discord-raid.fig', message: "Une vague de comptes arrive en quelques secondes. Le mode anti-raid ferme les invitations et expulse les arrivants."})}>
+              <RaidModeMockup />
+            </Figure>
           </>
         ),
       },

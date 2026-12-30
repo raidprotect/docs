@@ -1,0 +1,353 @@
+---
+title: "Discord admin szerepkörök védelme: kétlépcsős hitelesítés"
+heading: "Authentication Manager: a kényes szerepkörök védelme"
+sidebar_label: Authentication Manager
+description: "Védd a Discord admin szerepköreit: a moderátoraid passkey-jel, 2FA-kóddal vagy PIN-nel hitelesítenek, a szerepkört pedig a munkamenet végén elvesszük."
+keywords: ["2FA", "kétlépcsős azonosítás", "feltört fiók", "ellopott fiók", "hack", "adminok védelme", "jelszó", "PIN-kód"]
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+Ha egy adminisztrátor Discord-fiókját feltörik, a támadó megkapja az összes jogát a szervereden. A RaidProtect **Authentication Managere** (AM) kétlépcsős hitelesítéssel védi a [legérzékenyebb szerepköreidet](/learn/least-privilege): a tag csak azután kapja meg a szerepkört, hogy passkey-jel, 2FA-kóddal (OTP) vagy PIN-kóddal igazolta a személyazonosságát, és csak korlátozott időre. A Discordon a modul „**Authentification Manager**” néven jelenik meg.
+
+<AuthenticationManagerMockup />
+
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Mire jó:** egy érzékeny szerepkört csak személyazonosság-ellenőrzés után ad meg, majd a munkamenet végén elveszi.
+- <BotIcon name="Time" />**Alapértelmezés:** egy munkamenet 10 percig tart, és A fokozatot (2FA-kód) kér.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Védelem', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Hogyan működik az Authentication Manager? {#working}
+
+Az Authentication Manager **védett szerepkörökön** és **ideiglenes munkameneteken** alapul. Amikor egy adminisztrátor megvéd egy szerepkört:
+
+1. A Discord-szerepkör már nem kerül hozzárendelésre véglegesen: a megszerzéséhez hitelesíteni kell magad.
+2. Minden jogosult tag egyszer létrehozza a **hitelesítési profilját** az `/me` paranccsal. Profil nélkül nem tud hitelesíteni.
+3. Amikor szüksége van a szerepkörre, az `/auth` paranccsal hitelesíti magát, vagy egy [staffpanel](./display.mdx#staff) „**Szerepkör felvétele**” gombjával.
+4. Elindul egy **ideiglenes munkamenet**, a szerepkörhöz megadott időtartamra.
+5. A munkamenet lejártakor automatikusan elvesszük a szerepkört.
+
+A munkamenet alatt a tag Discordon végzett műveletei (kitiltások, üzenetek törlése, kitűzések, csatornák módosítása…) a célpontjukkal együtt bekerülnek az AM naplójába: látod, mi történt az egyes védett szerepkörökkel.
+
+## <BotIcon name="TrendingUp" />Biztonsági fokozatok {#grades}
+
+Minden hitelesítési módszer egy **biztonsági fokozatot** ad. Minden védett szerepkör megkövetel egy minimális fokozatot, amelyet a tagnak el kell érnie.
+
+| **Fokozat**                                                                 | **Feltétel**                          |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Legalább egy regisztrált passkey      |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | Bekapcsolt OTP-kód (2FA)              |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Megerősített PIN, legalább 8 számjegy |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Megerősített PIN, legalább 6 számjegy |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Egyszerű PIN, legalább 6 számjegy     |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Egyszerű PIN, legalább 4 számjegy     |
+
+A fokozatod a legjobb módszeredé. Például egyszerű PIN-nel (D fokozat) és passkey-jel (S fokozat) a fokozatod **S**.
+
+## <BotIcon name="Key" />Hitelesítési módszerek {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+A PIN-kód a legegyszerűbb módszer. Két mód érhető el:
+
+- **Egyszerű PIN**: hagyományos megadás egy ablakban (4–12 számjegy).
+- **Megerősített PIN**: számbillentyűzet, amelynek gombjai minden megadáskor helyet cserélnek (6–12 számjegy), hogy senki ne tudja kitalálni a kódodat, miközben figyel.
+
+:::warning
+A túl egyszerű PIN-ek elutasításra kerülnek: ismétlődő számjegyek, növekvő vagy csökkenő számsorok és gyakori minták.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA-kód)">
+
+Az OTP a TOTP (Time-based One-Time Password) szabványt használja, amely kompatibilis a hitelesítő alkalmazásokkal, például a [Google Authenticatorral](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), az [Authyval](https://authy.com/), az [1Passworddel](https://1password.com/), a [Dashlane-nel](https://www.dashlane.com/) vagy a [Bitwardennel](https://bitwarden.com/).
+
+- 6 számjegyű kód, amely 30 másodpercenként megújul.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+A passkey-ek adják a legmagasabb fokozatot (S). A hitelesítés a böngészőben történik, ezekkel:
+
+- **Ujjlenyomat** vagy **arcfelismerés** (Touch ID, Face ID, Windows Hello).
+- **Fizikai biztonsági kulcs** (YubiKey stb.).
+
+Passkey használatakor egy külső link nyílik meg a böngésződben, a Discordodon beállított nyelven. Az ellenőrzés jóváhagyása után megkapod a szerepkört.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="User" />Hitelesítési profil (`/me`) {#auth-profile}
+
+<Command name="/me" />
+
+Ez a parancs, amelynek a neve a 4.0.0-s verzió előtt `/auth-profile` volt, a személyes hitelesítési profilodat kezeli. Bármelyik szerveren és privát üzenetben is működik, a profilod mindenhol ugyanaz.
+
+<Settings start="authProfile" />
+
+### Első használat {#onboarding}
+
+Az első használatkor egy üdvözlőképernyő bemutatja a fokozatokat, az ideiglenes munkameneteket és a módszereket. Kattints a „**Tovább**” gombra az első módszered beállításához.
+
+### A hitelesítések kezelése {#manage-methods}
+
+A profilodból a következőket teheted:
+
+- **PIN-kód** hozzáadása, módosítása vagy törlése (egyszerű vagy megerősített).
+- A **2FA-kód** (OTP) bekapcsolása QR-kóddal vagy titkos kulccsal, újragenerálása vagy törlése.
+- **Passkey** hozzáadása a regisztrációs oldalról, vagy egy passkey törlése. Minden passkey mellett látszik az eszköz neve és az utolsó használat dátuma.
+- Passkey **átnevezése**: a „**Hozzáadás**” mellett lévő „**Passkey szerkesztése**” gomb egy ablakot nyit a passkey-eiddel és az új névvel, amelyet adni szeretnél nekik (például `MacBook`, `iPhone`, `YubiKey`). Az átnevezés bekerül az auditnaplódba.
+
+Ha már van módszered, egy újabb hozzáadása vagy egy meglévő módosítása előtt hitelesítened kell magad. A profil alján látod a fokozatodat, valamint azt a módszert, amelyet hozzáadva egy fokozattal feljebb léphetsz.
+
+:::info
+Egy módszer törlése csökkentheti a fokozatodat. Ilyenkor a magasabb fokozatot igénylő szerepkörökhöz való hozzáférésed kikapcsol.
+:::
+
+### Aktív munkamenetek {#profile-sessions}
+
+Az aktív munkameneteid a lejáratukkal együtt az egyes szervereken a [`/auth`](#sessions) parancs paneljén jelennek meg.
+
+### Auditnapló {#profile-audit}
+
+A profilod megmutatja a fiókodon végrehajtott utolsó 3 műveletet. Az „**Összes napló megtekintése**” gomb megnyitja a teljes, oldalakra bontott naplót az érintett szerverrel.
+
+### A bot nyelve {#profile-language}
+
+A „**Válaszd ki a bot nyelvét**” menü dönti el, milyen nyelven válaszol neked a RaidProtect, minden szerveren. A részletek a [Nyelv](../language.md#me) oldalon vannak.
+
+### A fiók visszaállítása {#reset}
+
+Az „**Elfelejtettem a hitelesítéseimet**” gomb teljesen visszaállítja a fiókodat. Ez a művelet:
+
+- törli az összes hitelesítési módszeredet (PIN, 2FA, passkey-ek);
+- kikapcsolja a hozzáférésedet a védett szerepkörökhöz az összes szerveren;
+- arra kényszerít, hogy mindent újra beállíts.
+
+:::danger
+Ez a művelet nem vonható vissza. Az összes hozzáférésed azonnal visszavonásra kerül.
+:::
+
+## <BotIcon name="Locking" />Hitelesítés (`/auth`) {#auth}
+
+<Command name="/auth [role]" />
+
+Ez a parancs egy védett szerepkör megszerzéséhez szükséges hitelesítésre szolgál.
+
+### A hitelesítés menete {#auth-flow}
+
+1. Add ki a `/auth` parancsot a szerveren, vagy kattints a „**Szerepkör felvétele**” gombra egy staffpanelen.
+2. Egy menü megmutatja az elérhető szerepköröket a szükséges fokozatukkal és a munkamenetük hosszával.
+3. Válassz ki egy vagy több szerepkört (legfeljebb 10). Csak azok a szerepkörök jelennek meg, amelyekhez [**Aktív**](#member-status) állapottal vagy hozzárendelve. Egyetlen hitelesítés, a legszigorúbb szinten, mindet megnyitja.
+4. Válassz egy hitelesítési módszert azok közül, amelyek elérik a szerepkör fokozatát.
+5. Végezd el az ellenőrzést (PIN, OTP vagy passkey).
+6. Siker esetén kiosztjuk a Discord-szerepkört vagy -szerepköröket, és mindegyikhez létrehozunk egy munkamenetet. A munkamenetek bekerülnek az Authentification Manager naplóiba.
+
+### A munkamenetek kezelése {#sessions}
+
+A `/auth` panel felsorolja az aktív munkameneteidet. Mindegyiknél a következőket teheted:
+
+- **Munkamenet meghosszabbítása**: hitelesítsd magad újra, hogy a munkamenet újra a teljes időtartamra induljon.
+- **Leválasztás**: a munkamenet azonnal visszavonásra kerül, és a Discord-szerepkör elvételre kerül.
+
+### Biztonság {#auth-security}
+
+A többszöri sikertelen kísérlet kizárja azt, aki megpróbálja kitalálni a kódjaidat:
+
+- **Figyelmeztetés**: 3 sikertelen kísérlettől figyelmeztető üzenet jelenik meg.
+- **Zárolás**: 5 sikertelen kísérlet után a fiókod 1 órára zárolva lesz.
+- **Visszaállítás**: 10 sikertelen kísérlet után a fiókod visszaáll, és az összes hozzáférésed visszavonásra kerül.
+
+## <BotIcon name="Settings" />Szerverbeállítás {#auth-settings}
+
+1. Add ki a [`/settings` parancsot](../setup.md#settings).
+2. Nyisd meg a „**Védelem**” lapot.
+3. Kattints a „**Beállítás**” gombra az „**Authentification Manager**” mellett.
+
+A panel ezután a vezérlőpult helyére lép, egy „**Vissza**” gombbal, amellyel visszatérhetsz a Védelem laphoz.
+
+<Settings start="auth" />
+
+Egy parancs közvetlenül ugyanezt a panelt nyitja meg:
+
+<Command name="/auth-settings" />
+
+Hogy egy nem adminisztrátor kezelő is használhassa, engedélyezd neki a **Szerverbeállítások > Integrációk > RaidProtect** menüben.
+
+### Jogosultságok {#permissions}
+
+| **Szerepkör**   | **Hozzáférés**                                                            |
+| --------------- | ------------------------------------------------------------------------- |
+| Tulajdonos      | Teljes hozzáférés                                                         |
+| Adminisztrátor  | Teljes hozzáférés (kivéve, ha az Adminisztrátor jogosultság egy AM által védett szerepkörből származik) |
+| Kezelő          | Korlátozott hozzáférés: hitelesítenie kell magát, csak a nála alacsonyabban lévő szerepköröket és felhasználókat kezelheti, a szerver beállításait nem módosíthatja |
+
+#### A kezelők hitelesítése {#manager-auth}
+
+Az a kezelő, aki nem tulajdonos és nem adminisztrátor, a panel minden megnyitásakor hitelesítenie kell magát. Azokat a módszereket kínáljuk neki, amelyek elérik a **kezelők minimális fokozatát**: „**Hitelesítés PIN-nel**”, „**Hitelesítés OTP-vel**” vagy „**Hitelesítés Passkey-jel**”. A megerősített PIN-t a kevert gombú billentyűzeten kell megadni.
+
+A sikertelen kísérleteket [ugyanúgy kezeljük, mint az `/auth` esetén](#auth-security): figyelmeztetés, egyórás zárolás, majd a fiók visszaállítása.
+
+### A szerver beállításai {#server-settings}
+
+Kattints a „**Szerkesztés**” gombra a „**A szerver beállításai**” mellett az „**Authentification: szerverbeállítások**” ablak megnyitásához:
+
+- **Alapértelmezett munkamenet-hossz**: az új szerepköröknél javasolt időtartam, `30m`, `2h` vagy `1d` formában. Ingyenes verzióban legfeljebb 8 óra, <PremiumTag /> szerveren 24 óra. Alapértelmezés: 10 perc.
+- **Alapértelmezett minimális fokozat**: az új szerepkörökhöz javasolt fokozat. Alapértelmezés: A.
+- **A kezelők minimális fokozata**: az a fokozat, amelyet egy kezelőnek el kell érnie a panel megnyitásához. Alapértelmezés: A.
+- **Webhook URL (üresen törlődik)**: az AM naplóit fogadó [Discord-webhook](/learn/discord-webhook) (nem kötelező). Csak Discord-webhookok URL-jei fogadhatók el.
+
+A kezelők nem módosíthatják ezeket a beállításokat.
+
+### Szerepkörök lap {#roles-tab}
+
+A Szerepkörök lap felsorolja a védett szerepköreidet a fokozatukkal, a munkamenet hosszával és a felhasználóik számával.
+
+**Korlátok:** ingyenes verzióban 3 szerepkör, <PremiumTag /> szerveren 10. A kikapcsolt szerepkörök is helyet foglalnak.
+
+#### Szerepkör hozzáadása {#add-role}
+
+1. Nyisd meg az Authentification Manager panelét (lásd [fentebb](#auth-settings)).
+2. A „**Szerepkörök**” lapon kattints a „**Hozzáadás**” gombra.
+3. Válaszd ki a védendő **Discord-szerepkört**.
+4. Válaszd ki a **minimális biztonsági fokozatot**.
+5. Add meg a **munkamenet hosszát**.
+6. Válassz egy **felvételi stratégiát** (lásd lent).
+7. Felismerjük azokat a tagokat, akik már rendelkeznek ezzel a szerepkörrel: igazítsd a kijelölést, majd kattints a „**Meghívók küldése**” (vagy a „**Kihagyás**”) gombra.
+
+Minden kiválasztott tag **Aktív** állapottal kerül a szerepkörhöz, ha a fokozata elég, különben **Meghívva** állapottal: ilyenkor privát üzenetet kap, amely arra kéri, hogy állítsa be a `/me` parancsot.
+
+<SettingsModal name="authAddRole" />
+
+Elutasítjuk az integráció által kezelt szerepkört, a Discord Üdvözlés folyamatában használt szerepkört, a RaidProtect szerepköre fölött vagy a te szerepköröd fölött lévő szerepkört, valamint a már védett szerepkört.
+
+##### Felvételi stratégiák {#strategies}
+
+| **Stratégia** | **Hatás** |
+|---|---|
+| „**A szerepkör használata változtatás nélkül**” | A kiválasztott szerepkör közvetlenül a védett szerepkör lesz. Ez az alapértelmezett választás. |
+| „**Külön jogosultsági szerepkör létrehozása**” | Létrehozunk egy `🔑 <szerepkör neve>` szerepkört az eredeti jogosultságokkal, közvetlenül a kiválasztott szerepkör alatt, az eredeti szerepkör jogosultságait pedig kiürítjük. Az eredeti szerepkör megtartja a színét és a megjelenítését, a védett szerepkör az újonnan létrehozott. |
+
+:::tip
+Ha a szerepköröd **külön jelenik meg** a tagok listájában, válaszd a „**Külön jogosultsági szerepkör létrehozása**” lehetőséget: a tagjaid megtartják a mindig látható szerepkörüket, az érzékeny jogosultságokat pedig csak a hitelesített munkamenetek idejére kapják meg.
+:::
+
+Külön szerepkörrel a megjelenítő szerepkör csatornamoderálási jogosultságai is átkerülnek a `🔑` szerepkörre. Adminisztrátori szerepkörnél a „**Munkameneten kívül is látszódjon minden csatorna**” lehetőség meghagyja a megjelenítő szerepkörnek az összes csatorna láthatóságát a munkamenetek között; nélküle semmit sem lát az adminisztrátor jogosultság nélkül.
+
+#### Adminisztrátori szerepkörök védelme az `/audit` parancsból {#audit-bulk}
+
+Az [audit](./audit.md) adminisztrátori szerepköröket ellenőrző lépése felkínálja a „**Mind felvétele**” lehetőséget: egyszerre megvéded azokat az adminisztrátori szerepköröket, amelyek még nem védettek, legfeljebb 5 szerepkört csomagonként és a szabad helyeid keretein belül. Csak a RaidProtect és a te legmagasabb szerepköröd alatti szerepkörök kerülnek felkínálásra.
+
+#### Szerepkör szerkesztése {#edit-role}
+
+Kattints a „**Szerkesztés**” gombra a szerepkör sorában a szerepkör adatlapjának megnyitásához (minimális fokozat, munkamenet hossza, hozzárendelt felhasználók), majd ismét a „**Szerkesztés**” gombra a minimális fokozat és a munkamenet hosszának módosításához.
+
+#### Szerepkör bekapcsolása / kikapcsolása {#toggle-role}
+
+A szerepkör adatlapján a „**Kikapcsolás**” szünetelteti a szerepkört anélkül, hogy törölné: többé nem jön létre munkamenet hozzá. A folyamatban lévő munkamenetek visszavonásra kerülnek, és az érintett tagoktól elvesszük a Discord-szerepkört. A „**Bekapcsolás**” újra üzembe helyezi, a helyeid keretein belül.
+
+#### Szerepkör törlése {#delete-role}
+
+A „**Törlés**” véglegesen eltávolítja a szerepkört az Authentification Managerből, a felhasználói hozzárendelésekkel együtt. Megerősítést kérünk tőled.
+
+### Felhasználók lap {#users-tab}
+
+A Felhasználók lap felsorolja azokat a tagokat, akik legalább egy védett szerepkörhöz tartoznak, a fokozatukkal, a szerepköreik számával és a kezelői állapotukkal.
+
+**Korlátok:** ingyenes verzióban 20 felhasználó, <PremiumTag /> szerveren 50.
+
+#### Felhasználó hozzáadása {#add-user}
+
+1. Nyisd meg a „**Felhasználók**” lapot.
+2. Kattints a „**Hozzáadás**” gombra.
+3. Válaszd ki a **felhasználót** és a neki kiosztandó **Authentification-szerepkört**.
+
+A tag privát üzenetet kap: ha a fokozata elég, azonnal használhatja a szerepkört, különben arra kérjük, hogy állítson be egy megfelelő fokozatú módszert. A meghívások a spam elkerülése érdekében korlátozottak: a blokkoltakat később újra elküldheted a tag adatlapjáról.
+
+#### Felhasználói adatlap és állapotok {#member-status}
+
+Kattints a „**Kezelés**” gombra egy tag adatlapjának megnyitásához: a fokozata, az azonosítója, kezelő-e, és minden szerepköre az állapotával. A szerepkörválasztóval szerepköröket adhatsz hozzá vagy vehetsz el.
+
+| **Állapot** | **Leírás**                                                        |
+| ----------- | ----------------------------------------------------------------- |
+| Meghívva    | A tag hozzá lett adva, de a fokozata még nem elég (a profilját be kell állítania) |
+| Várakozik   | Jóváhagyásra vár: kattints a „**Jóváhagyás**” gombra              |
+| Aktív       | A tag hitelesítheti magát a szerepkör megszerzéséhez              |
+| Kikapcsolva | A hozzáférés fel van függesztve: a visszaállításhoz kattints a „**Visszaállítás**” gombra |
+
+#### Előléptetés kezelővé {#promote-manager}
+
+A „**Kezelővé előléptetés**” hozzáférést ad a tagnak a beállítópanelhez, feltéve, hogy eléri a kezelők minimális fokozatát. A kezelő a nála alacsonyabban lévő felhasználókat és szerepköröket kezeli. A „**Kezelői jog elvétele**” elveszi tőle ezt a hozzáférést.
+
+#### Felhasználó törlése {#delete-user}
+
+A „**Felhasználó törlése**” eltávolítja a tagot a szerver összes védett szerepköréből. Megerősítést kérünk tőled.
+
+### Naplók lap {#logs-tab}
+
+A Naplók lap oldalakra bontva mutatja az Authentification Manager naplóját: megadott, meghosszabbított vagy visszavont munkamenetek, beállításváltozások… A szem alakú gomb megnyitja egy bejegyzés részleteit (felhasználó, művelet, típus, dátum, szerepkör és célpont). A naplók a beállított webhookra is elküldésre kerülnek.
+
+### Munkamenetek {#sessions-tab}
+
+A munkameneteknek nincs külön lapjuk. A panel lapjai alatt a „**Legutóbbi munkamenetek**” blokk a legfrissebb munkamenetet mutatja, az „**Összes megtekintése**” pedig megnyitja a szerver összes munkamenetének listáját az állapotukkal (Aktív, Lejárt, Visszavonva). A „**Megtekintés**” megmutatja egy munkamenet részleteit és az utolsó műveleteit.
+
+### Az Üdvözlés védelme {#onboarding-protection}
+
+Ha egy védett szerepkör bekerül a Discord Üdvözlés kérdései közé, automatikusan eltávolítjuk a kérdésből, és bejegyezzük a naplókba: máskülönben bármelyik érkező hitelesítés nélkül megszerezhetné a szerepkört.
+
+### A Premium megszűnése {#premium-end}
+
+A [Premium](/premium) előfizetés lejártakor a 3-nál több aktív szerepkör automatikusan kikapcsolásra kerül (a legrégebbiek maradnak meg), és a 8 óránál hosszabb munkamenetek 8 órára csökkennek.
+
+## Gyakori kérdések {#faq}
+
+### Hogyan védhetem meg egy Discord-szerver adminisztrátori szerepköreit?
+
+Add hozzá őket az Authentication Managerhez: a szerepkör már nem állandóan van kiosztva, minden adminisztrátornak hitelesítenie kell magát, hogy egy munkamenet idejére megkapja. Több szerepkör egyszerre való védelméhez indítsd el a [biztonsági auditot](./audit.md#fix) az `/audit` paranccsal, és kattints a „**Mind felvétele**” gombra (legfeljebb 5 szerepkör csomagonként).
+
+### Hogyan akadályozhatom meg, hogy egy feltört admin fiók tönkretegye a szervert?
+
+Ne hagyj állandóan kiosztott érzékeny jogosultságokat. Védett szerepkörnél a [Discord-fiókot átvevő](/learn/hacked-account) támadónak a szerepkör megszerzéséhez még a tag passkey-én, 2FA-kódján vagy PIN-jén is túl kell jutnia. 5 sikertelen kísérlet után a profil 1 órára zárolódik, 10 után pedig az összes hozzáférése visszavonásra kerül.
+
+### Ingyenes az Authentication Manager?
+
+Igen, 3 védett szerepkörre és 20 felhasználóra, legfeljebb 8 órás munkamenetekkel. A [Premium](/premium) szerverek 10 szerepkört védhetnek 50 felhasználóra, legfeljebb 24 órás munkamenetekkel.
+
+### Minden szerveren hitelesíteni kell?
+
+A profilodat csak egyszer hozod létre: az `/me` minden szerveren közös. A munkamenetek az `/auth` paranccsal nyílnak meg azon a szerveren, ahol a szerepkör található.
+
+### Milyen hitelesítési módszerek érhetők el?
+
+Három módszer létezik: a PIN-kód (egyszerű vagy megerősített), az OTP (TOTP-szabványú 2FA-kód) és a passkey-ek (WebAuthn). A passkey-ek nyújtják a legmagasabb biztonsági szintet (S fokozat).
+
+### Hol állítható be az Authentication Manager?
+
+A `/settings` Védelem lapján, az „**Authentification Manager**” melletti „**Beállítás**” gombra kattintva, vagy közvetlenül az `/auth-settings` paranccsal.
+
+### Mi történik egy munkamenet lejártakor?
+
+Automatikusan elvesszük a tagtól a védett szerepkört. A megszerzéséhez újra hitelesítenie kell magát a `/auth` paranccsal, vagy a lejárat előtt meghosszabbíthatja a munkamenetét.
+
+### Mit tegyek, ha elfelejtem a hitelesítéseimet?
+
+Az `/me` profilodban az „**Elfelejtettem a hitelesítéseimet**” gomb teljesen visszaállítja a fiókodat: az összes módszered törlődik, a hozzáféréseid visszavonásra kerülnek. Ez a művelet visszafordíthatatlan, és teljes újrabeállítást igényel.
+
+### Hány szerepkört védhetek az Authentication Managerrel?
+
+Ingyenes verzióban 3 szerepkört, [Premium](/premium) szerveren 10 szerepkört védhetsz. A kikapcsolt szerepkör is beleszámít ebbe a korlátba.
+
+### Mindent módosíthat egy kezelő?
+
+Nem. A kezelőnek a panel minden megnyitásakor hitelesítenie kell magát, csak a nála alacsonyabban lévő szerepköröket és felhasználókat kezelheti, a szerver beállításait pedig nem módosíthatja.

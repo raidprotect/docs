@@ -1,0 +1,10 @@
+release:
+  label: 업데이트
+language:
+  label: 언어
+threats:
+  label: 위협 현황
+faq:
+  label: FAQ
+community:
+  label: 커뮤니티

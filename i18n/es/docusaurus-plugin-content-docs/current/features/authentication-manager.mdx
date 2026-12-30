@@ -1,35 +1,45 @@
 ---
-title: Authentication Manager
-description: "El Authentication Manager de RaidProtect protege el acceso a tus roles sensibles con una verificación de identidad real: passkeys, código PIN y OTP."
+title: "Proteger los roles admin de Discord: doble autenticación"
+heading: "Authentication Manager: proteger los roles sensibles"
+sidebar_label: Authentication Manager
+description: "Protege los roles de administrador de tu servidor de Discord: tus moderadores se autentican con passkey, código 2FA o PIN y el rol se retira al acabar la sesión."
+keywords: ["2FA", "doble autenticación", "verificación en dos pasos", "cuenta hackeada", "hackeo", "proteger admins", "contraseña", "código PIN"]
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
-
-<AuthenticationManagerMockup />
-
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-El Authentication Manager (AM) de RaidProtect es un sistema de autenticación avanzado que permite proteger el acceso a ciertos roles de Discord mediante una verificación de identidad. Gracias a las passkeys (WebAuthn), los códigos PIN y OTP, solo los miembros autenticados pueden obtener [roles sensibles](/es/learn/least-privilege).
+Si la cuenta de Discord de un administrador es pirateada, el atacante obtiene todos sus permisos en tu servidor. El **Authentication Manager** (AM) de RaidProtect protege tus [roles más sensibles](/learn/least-privilege) con una doble autenticación: un miembro solo obtiene el rol después de demostrar su identidad con una passkey, un código 2FA (OTP) o un código PIN, y solo durante un tiempo limitado. En Discord, el módulo aparece con el nombre “**Authentification Manager**”.
 
-## ❓ ¿Cómo funciona el Authentication Manager? {#working}
+<AuthenticationManagerMockup />
 
-El Authentication Manager se basa en un sistema de **roles protegidos** y de **sesiones temporales**. Cuando un administrador configura un rol con el AM:
+<InBrief>
 
-1. El rol de Discord queda protegido por una autenticación obligatoria.
-2. Los miembros autorizados deben autenticarse mediante el comando `/auth` para obtener el rol.
-3. Se crea una **sesión temporal** con una duración definida (configurable).
-4. Al expirar la sesión, el rol se retira automáticamente.
+- <BotIcon name="AuthManagerWhite" />**Para qué sirve:** dar un rol sensible solo tras una verificación de identidad y retirarlo al terminar la sesión.
+- <BotIcon name="Time" />**Por defecto:** una sesión dura 10 minutos y exige el grado A (código 2FA).
+- <BotIcon name="Settings" />**Dónde configurarlo:** <SettingsPath to={['Protección', 'Authentification Manager']} />
 
-:::info
-El Authentication Manager requiere que cada miembro cree un **perfil de autenticación** mediante `/auth-profile` antes de poder autenticarse.
-:::
+</InBrief>
 
-## 🔐 Grados de seguridad {#grades}
+## <BotIcon name="AuthManagerWhite" />¿Cómo funciona el Authentication Manager? {#working}
 
-Cada método de autenticación está asociado a un **grado de seguridad**. Los roles protegidos exigen un grado mínimo que el miembro debe alcanzar.
+El Authentication Manager se basa en **roles protegidos** y **sesiones temporales**. Cuando un administrador protege un rol:
+
+1. El rol de Discord ya no se asigna de forma permanente: hay que autenticarse para obtenerlo.
+2. Cada miembro autorizado crea una sola vez su **perfil de autenticación** con `/me`. Sin perfil, no puede autenticarse.
+3. Cuando necesita el rol, se autentica con el comando `/auth` o con el botón “**Tomar un rol**” de un [panel staff](./display.mdx#staff).
+4. Empieza una **sesión temporal**, con la duración definida en el rol.
+5. Cuando la sesión caduca, retiramos el rol automáticamente.
+
+Durante una sesión, las acciones de Discord del miembro (baneos, eliminaciones de mensajes, anclados, modificaciones de canales…) se anotan en el registro del AM, con su objetivo: sabes lo que se ha hecho con cada rol protegido.
+
+## <BotIcon name="TrendingUp" />Grados de seguridad {#grades}
+
+Cada método de autenticación da un **grado de seguridad**. Cada rol protegido exige un grado mínimo que el miembro debe alcanzar.
 
 | **Grado**                                                                   | **Condición**                         |
 | --------------------------------------------------------------------------- | ------------------------------------- |
@@ -40,11 +50,9 @@ Cada método de autenticación está asociado a un **grado de seguridad**. Los r
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | PIN simple de 6 dígitos o más         |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | PIN simple de 4 dígitos o más         |
 
-:::tip
-El grado más alto entre tus métodos configurados se conserva automáticamente. Por ejemplo, si tienes un PIN simple (grado D) y una passkey (grado S), tu grado será **S**.
-:::
+Tu grado es el de tu mejor método. Por ejemplo, con un PIN simple (grado D) y una passkey (grado S), tu grado es **S**.
 
-## 🛡️ Métodos de autenticación {#methods}
+## <BotIcon name="Key" />Métodos de autenticación {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -52,11 +60,11 @@ El grado más alto entre tus métodos configurados se conserva automáticamente.
 
 El código PIN es el método más sencillo. Hay dos modos disponibles:
 
-- **PIN simple**: Entrada clásica mediante un formulario (de 4 a 12 dígitos).
-- **PIN reforzado**: Teclado numérico con disposición aleatoria de las teclas (de 6 a 12 dígitos), que impide la observación por terceros.
+- **PIN simple**: entrada clásica en una ventana (de 4 a 12 dígitos).
+- **PIN reforzado**: teclado numérico cuyas teclas cambian de sitio en cada entrada (de 6 a 12 dígitos), para impedir que un tercero adivine tu código mirándote.
 
 :::warning
-Los PIN débiles se rechazan automáticamente: dígitos idénticos repetidos, secuencias ascendentes/descendentes y patrones comunes.
+Los PIN demasiado simples se rechazan: dígitos repetidos, secuencias ascendentes o descendentes y patrones comunes.
 :::
 
 </TabItem>
@@ -65,192 +73,281 @@ Los PIN débiles se rechazan automáticamente: dígitos idénticos repetidos, se
 El OTP utiliza el estándar TOTP (Time-based One-Time Password), compatible con las aplicaciones de autenticación como [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) o [Bitwarden](https://bitwarden.com/).
 
 - Código de 6 dígitos renovado cada 30 segundos.
-- Tolerancia de una ventana de ±1 para compensar los desfases.
 
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Las passkeys ofrecen el nivel de seguridad más alto (grado S). La autenticación se realiza a través del navegador usando:
+Las passkeys dan el grado más alto (S). La autenticación se hace en el navegador con:
 
 - **Huella digital** o **reconocimiento facial** (Touch ID, Face ID, Windows Hello).
 - **Llave de seguridad física** (YubiKey, etc.).
 
-Cuando usas una passkey, se abre un enlace externo en tu navegador para efectuar la verificación. Una vez validada, el bot es notificado en tiempo real y te asigna el rol.
+Cuando usas una passkey, se abre un enlace externo en tu navegador, en el idioma de tu Discord. Una vez validada la verificación, se te asigna el rol.
 
 </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## 👤 Perfil de autenticación (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Perfil de autenticación (`/me`) {#auth-profile}
 
-El comando `/auth-profile` permite gestionar tu perfil de autenticación personal. Es accesible en cualquier servidor o por mensaje privado.
+<Command name="/me" />
+
+Este comando, que se llamaba `/auth-profile` antes de la versión 4.0.0, gestiona tu perfil de autenticación personal. Funciona en cualquier servidor y por mensaje directo, y tu perfil es el mismo en todas partes.
+
+<Settings start="authProfile" />
 
 ### Primera utilización {#onboarding}
 
-En la primera utilización, una pantalla de bienvenida te explica el funcionamiento del sistema. Haz clic en **Continuar** para configurar tu primer método de autenticación.
+En la primera utilización, una pantalla de bienvenida presenta los grados, las sesiones temporales y los métodos. Haz clic en “**Continuar**” para configurar tu primer método.
 
 ### Gestión de autenticaciones {#manage-methods}
 
-Desde tu perfil, puedes gestionar tus métodos de autenticación.
+Desde tu perfil, puedes:
 
-- Añadir, modificar o eliminar un **PIN** (simple o reforzado).
-- Activar el **OTP (2FA)** mediante código QR, regenerar el secreto o desactivar el método.
-- Añadir una **passkey** mediante la página de registro o eliminarla.
+- Añadir, cambiar o eliminar un **código PIN** (simple o reforzado).
+- Activar el **código 2FA** (OTP) con un código QR o una clave secreta, regenerarlo o eliminarlo.
+- Añadir una **passkey** desde la página de registro, o eliminar una. Cada passkey muestra el nombre del dispositivo y la fecha de último uso.
+- **Renombrar** una passkey: el botón “**Modificar una Passkey**”, junto a “**Añadir**”, abre una ventana con tus passkeys y el nuevo nombre que darle (por ejemplo `MacBook`, `iPhone`, `YubiKey`). El cambio de nombre se registra en tu registro de auditoría.
 
-Cada passkey muestra el nombre de su dispositivo y la fecha de último uso.
+Si ya tienes un método, te pedimos que te autentiques antes de añadir o modificar otro. El final del perfil te recuerda tu grado y el método a añadir para subir un escalón.
+
+:::info
+Eliminar un método puede hacer bajar tu grado. Tus accesos a los roles que exigen un grado más alto se desactivan entonces.
+:::
 
 ### Sesiones activas {#profile-sessions}
 
-Consulta tus sesiones activas desde tu perfil. En contexto de mensaje privado, las sesiones de todos tus servidores son visibles.
+Tus sesiones activas, con su caducidad, se muestran en el panel del comando [`/auth`](#sessions) en cada servidor.
 
 ### Registro de auditoría {#profile-audit}
 
-Consulta las 3 últimas acciones realizadas en tu cuenta, con acceso al registro completo paginado.
+Tu perfil muestra las 3 últimas acciones realizadas en tu cuenta. El botón “**Ver registros completos**” abre el registro completo, paginado, con el servidor afectado.
+
+### Idioma del bot {#profile-language}
+
+El menú “**Elegir el idioma del bot**” decide el idioma en el que RaidProtect te responde, en todos los servidores. El detalle está en la página [Idioma](../language.md#me).
 
 ### Restablecimiento de la cuenta {#reset}
 
-El botón **He olvidado mis auths** permite restablecer por completo tu cuenta. Esta acción:
+El botón “**He olvidado mis auths**” restablece por completo tu cuenta. Esta acción:
 
-- Elimina todos tus métodos de autenticación.
-- Desactiva todos tus accesos a los roles protegidos.
-- Requiere una reconfiguración completa.
+- elimina todos tus métodos de autenticación (PIN, 2FA, passkeys);
+- desactiva tus accesos a los roles protegidos en todos los servidores;
+- te obliga a reconfigurarlo todo.
 
 :::danger
-Esta acción es irreversible. Todos tus accesos serán revocados inmediatamente.
+Esta acción es irreversible. Todos tus accesos se revocan inmediatamente.
 :::
 
-## 🔑 Autenticarse (`/auth`) {#auth}
+## <BotIcon name="Locking" />Autenticarse (`/auth`) {#auth}
 
-El comando `/auth` permite autenticarse para obtener un rol protegido.
+<Command name="/auth [role]" />
+
+Este comando permite autenticarse para obtener un rol protegido.
 
 ### Proceso de autenticación {#auth-flow}
 
-1. Ejecuta `/auth` en el servidor.
-2. Un menú desplegable muestra los roles disponibles con su grado requerido y la duración de la sesión.
-3. Selecciona un rol.
-4. Elige tu método de autenticación entre los que satisfacen el grado mínimo del rol.
+1. Ejecuta el comando `/auth` en el servidor, o haz clic en “**Tomar un rol**” en un panel staff.
+2. Un menú muestra los roles disponibles con su grado requerido y la duración de la sesión.
+3. Selecciona uno o varios roles (hasta 10). Solo aparecen los roles a los que estás asignado con el estado [**Activo**](#member-status). Una sola autenticación, la del rol más exigente, los abre todos.
+4. Elige un método de autenticación entre los que alcanzan el grado del rol.
 5. Efectúa la verificación (PIN, OTP o passkey).
-6. En caso de éxito, el rol de Discord te es asignado y se crea una sesión.
-
-:::info
-Solo los roles a los que has sido asignado (estado **Activo**) aparecen en el menú.
-:::
+6. En caso de éxito, te asignamos el rol o los roles de Discord y creamos una sesión para cada uno. Las sesiones se registran en los logs del Authentification Manager.
 
 ### Gestión de sesiones {#sessions}
 
-Desde el panel `/auth`, puedes:
+El panel `/auth` lista tus sesiones activas. Para cada una, puedes:
 
-- **Prolongar una sesión**: Vuelve a autenticarte para prolongar la duración de la sesión activa.
-- **Cerrar sesión**: Revoca inmediatamente la sesión y retira el rol de Discord.
+- **Extender sesión**: vuelve a autenticarte para empezar de nuevo con una duración completa.
+- **Desconectar**: la sesión se revoca de inmediato y se retira el rol de Discord.
 
 ### Seguridad {#auth-security}
 
-- **Intentos limitados**: Tras 5 fallos, tu cuenta queda bloqueada durante 1 hora. Tras 10 fallos, la cuenta se restablece.
-- **Advertencia**: Aparece un mensaje de advertencia a partir de 3 intentos fallidos.
+Los fallos repetidos bloquean a quien intente adivinar tus códigos:
 
-## ⚙️ Configuración del servidor (`/auth-settings`) {#auth-settings}
+- **Advertencia**: aparece un mensaje de advertencia a partir de 3 intentos fallidos.
+- **Bloqueo**: tras 5 fallos, tu cuenta queda bloqueada durante 1 hora.
+- **Restablecimiento**: tras 10 fallos, tu cuenta se restablece y todos tus accesos se revocan.
 
-El comando `/auth-settings` está reservado a los administradores y a los managers autorizados. Permite configurar todo el sistema de autenticación en el servidor.
+## <BotIcon name="Settings" />Configuración del servidor {#auth-settings}
+
+1. Ejecuta el [comando `/settings`](../setup.md#settings).
+2. Abre la pestaña “**Protección**”.
+3. Haz clic en “**Configurar**” junto a “**Authentification Manager**”.
+
+El panel sustituye entonces al panel de control, con un botón “**Volver**” para regresar a la pestaña Protección.
+
+<Settings start="auth" />
+
+Un comando abre directamente el mismo panel:
+
+<Command name="/auth-settings" />
+
+Para que un gestor sin permisos de administrador pueda usarlo, autoriza el comando para él en **Ajustes del servidor > Integraciones > RaidProtect**.
 
 ### Permisos {#permissions}
 
 | **Rol**         | **Acceso**                                                                |
 | --------------- | ------------------------------------------------------------------------- |
 | Propietario     | Acceso completo                                                           |
-| Administrador   | Acceso completo (salvo si el permiso `ADMINISTRATOR` proviene de un rol AM) |
-| Manager         | Acceso limitado, debe autenticarse, solo puede gestionar los roles inferiores |
+| Administrador   | Acceso completo (salvo si el permiso Administrador proviene de un rol protegido por el AM) |
+| Gestor          | Acceso limitado: debe autenticarse, solo gestiona los roles y usuarios situados por debajo de él, no puede modificar la configuración del servidor |
 
-Los managers deben alcanzar un grado de seguridad mínimo (configurable) para acceder a los ajustes.
+#### Autenticación de los gestores {#manager-auth}
+
+Un gestor que no es ni propietario ni administrador debe autenticarse cada vez que abre el panel. Le proponemos los métodos que alcanzan el **grado mínimo de los gestores**: “**Autenticarse con PIN**”, “**Autenticarse con OTP**” o “**Autenticarse con Passkey**”. El PIN reforzado se introduce en el teclado de teclas mezcladas.
+
+Los fallos se tratan [como en `/auth`](#auth-security): advertencia, bloqueo de una hora y, después, restablecimiento de la cuenta.
 
 ### Ajustes del servidor {#server-settings}
 
-- **Duración de sesión predeterminada**: Duración de las sesiones para los nuevos roles (hasta 8 horas en la versión gratuita, 24 horas en la versión premium).
-- **Grado mínimo predeterminado**: Grado de seguridad mínimo aplicado a los nuevos roles.
-- **Grado mínimo de los managers**: Grado requerido para que un miembro sea manager.
-- **URL del webhook**: Webhook de Discord para recibir los registros de auditoría (opcional).
+Haz clic en “**Editar**” junto a “**Configuración del servidor**” para abrir la ventana “**Configuración Autenticación del servidor**”:
+
+- **Duración de sesión predeterminada**: duración propuesta para los nuevos roles, con el formato `30m`, `2h` o `1d`. Hasta 8 horas en la versión gratuita y 24 horas en un servidor <PremiumTag />. Por defecto: 10 minutos.
+- **Grado mínimo predeterminado**: grado propuesto para los nuevos roles. Por defecto: A.
+- **Grado mínimo de gestores**: grado que un gestor debe alcanzar para abrir el panel. Por defecto: A.
+- **URL del Webhook (dejar vacío para borrar)**: [webhook de Discord](/learn/discord-webhook) que recibe los logs del AM (opcional). Solo se aceptan URL de webhook de Discord.
+
+Los gestores no pueden modificar estos ajustes.
 
 ### Pestaña Roles {#roles-tab}
 
+La pestaña Roles lista tus roles protegidos con su grado, la duración de la sesión y el número de usuarios.
+
+**Límites:** 3 roles en la versión gratuita y 10 en un servidor <PremiumTag />. Los roles desactivados siguen ocupando un hueco.
+
 #### Añadir un rol {#add-role}
 
-1. Abre `/auth-settings` y accede a la pestaña **Roles**.
-2. Haz clic en **Añadir un rol**.
-3. Selecciona el rol de Discord a proteger.
-4. Define el grado mínimo requerido.
-5. Define la duración de la sesión.
+1. Abre el panel del Authentification Manager (ver [más arriba](#auth-settings)).
+2. En la pestaña “**Roles**”, haz clic en “**Añadir**”.
+3. Elige el **rol de Discord** a proteger.
+4. Elige el **grado de seguridad mínimo**.
+5. Indica la **duración de la sesión**.
+6. Elige una **estrategia de integración** (ver más abajo).
+7. Detectamos los miembros que ya tienen ese rol: ajusta la selección y luego haz clic en “**Enviar invitaciones**” (o “**Ignorar**”).
 
-:::info
-**Límites:** 3 roles en la versión gratuita, 10 roles en la versión premium.
-:::
+Cada miembro elegido se vincula al rol con el estado **Activo** si su grado es suficiente; si no, **Invitado**: recibe entonces un MD que le invita a configurar `/me`.
+
+<SettingsModal name="authAddRole" />
+
+Rechazamos un rol gestionado por una integración, un rol usado en el Proceso de bienvenida de Discord, un rol situado por encima del rol de RaidProtect o por encima del tuyo, y un rol ya protegido.
+
+##### Estrategias de integración {#strategies}
+
+| **Estrategia** | **Efecto** |
+|---|---|
+| “**Usar este rol tal como está**” | El rol elegido pasa a ser directamente el rol protegido. Es la opción por defecto. |
+| “**Crear un rol de permisos separado**” | Creamos un rol `🔑 <nombre del rol>` con los permisos de origen, justo debajo del rol elegido, y vaciamos los permisos del rol de origen. El rol de origen conserva su color y su visualización de forma permanente, el que se protege es el nuevo rol. |
 
 :::tip
-Si tu rol está configurado para **mostrarse por separado** en la lista de miembros, considera conservar el rol original (quitándole sus permisos sensibles) para la visualización, y crear un nuevo rol con los permisos reales que protegerás mediante el AM. Así, tus miembros conservan su rol visible de forma permanente, mientras que los permisos sensibles solo se asignan durante las sesiones autenticadas.
+Si tu rol se **muestra por separado** en la lista de miembros, elige “**Crear un rol de permisos separado**”: tus miembros conservan su rol visible de forma permanente, y los permisos sensibles solo se asignan durante las sesiones autenticadas.
 :::
+
+Con un rol separado, los permisos de moderación de canal del rol de visualización pasan también al rol `🔑`. Para un rol de administrador, la opción “**Mantener la vista de todos los canales fuera de sesión**” deja al rol de visualización la vista de todos los canales fuera de las sesiones; sin ella, ya no ve nada sin el administrador.
+
+#### Proteger los roles administrador desde `/audit` {#audit-bulk}
+
+El control de roles de administrador de la [auditoría](./audit.md) ofrece “**Integrar todo**”: proteges de una vez los roles de administrador que aún no lo están, con un máximo de 5 roles por lote y dentro del límite de tus huecos libres. Solo se ofrecen los roles situados por debajo de RaidProtect y de tu rol más alto.
 
 #### Modificar un rol {#edit-role}
 
-Puedes modificar el grado mínimo y la duración de sesión de un rol existente.
+Haz clic en “**Editar**” en la línea del rol para abrir su ficha (grado mínimo, duración de sesión, usuarios asignados), y luego en “**Editar**” para cambiar el grado mínimo y la duración de sesión.
 
 #### Activar / Desactivar un rol {#toggle-role}
 
-Un rol puede ponerse en pausa sin eliminarlo. Los roles inactivos siguen ocupando un espacio.
+Desde la ficha del rol, “**Desactivar**” pone el rol en pausa sin eliminarlo: ya no se crea ninguna sesión para él. Las sesiones en curso se revocan y el rol de Discord se retira a los miembros afectados. “**Activar**” lo vuelve a poner en servicio, dentro del límite de tus espacios.
 
 #### Eliminar un rol {#delete-role}
 
-Elimina definitivamente el rol del sistema de autenticación.
+“**Eliminar**” retira definitivamente el rol del Authentification Manager, así como todas las asignaciones de usuarios. Se te pide una confirmación.
 
 ### Pestaña Usuarios {#users-tab}
 
+La pestaña Usuarios lista los miembros vinculados al menos a un rol protegido, con su grado, su número de roles y su estado de gestor.
+
+**Límites:** 20 usuarios en la versión gratuita y 50 en un servidor <PremiumTag />.
+
 #### Añadir un usuario {#add-user}
 
-1. Accede a la pestaña **Usuarios**.
-2. Haz clic en **Añadir un usuario**.
-3. Selecciona el miembro y los roles a asignarle.
-4. El miembro recibe un mensaje privado informándole de la invitación.
+1. Abre la pestaña “**Usuarios**”.
+2. Haz clic en “**Añadir**”.
+3. Elige el **usuario** y el **rol Authentification** que asignarle.
 
-:::info
-**Límites:** 20 usuarios en la versión gratuita, 50 en la versión premium.
-:::
+El miembro recibe un MD: puede usar el rol de inmediato si su grado es suficiente; si no, se le invita a configurar un método de grado suficiente. Las invitaciones están limitadas para evitar el spam: las que se bloquean pueden reenviarse más tarde desde la ficha del miembro.
 
-#### Estados de los miembros {#member-status}
+#### Ficha de usuario y estados {#member-status}
+
+Haz clic en “**Gestionar**” para abrir la ficha de un miembro: su grado, su identificador, si es gestor, y cada uno de sus roles con su estado. El selector de roles permite añadir o quitar roles.
 
 | **Estado**  | **Descripción**                                                  |
 | ----------- | ---------------------------------------------------------------- |
-| Invitado    | El miembro ha sido añadido pero aún no ha configurado su perfil  |
-| Pendiente   | El perfil está configurado, en espera de aprobación              |
+| Invitado    | El miembro ha sido añadido pero su grado aún no es suficiente (perfil por configurar) |
+| Pendiente   | En espera de aprobación: haz clic en “**Aprobar**”               |
 | Activo      | El miembro puede autenticarse para obtener el rol                |
-| Desactivado | El acceso al rol está temporalmente suspendido                   |
+| Desactivado | El acceso está suspendido: haz clic en “**Restaurar**” para restablecerlo |
 
-#### Promover a manager {#promote-manager}
+#### Promover a gestor {#promote-manager}
 
-Un manager puede gestionar los usuarios y los roles que se encuentran por debajo de su techo de permisos. El techo corresponde a la posición más alta entre el rol de Discord y el rol AM activo del manager.
+“**Hacer gestor**” da al miembro acceso al panel de configuración, siempre que alcance el grado mínimo de los gestores. Un gestor gestiona los usuarios y los roles situados por debajo de él. “**Quitar gestor**” le retira este acceso.
 
 #### Eliminar un usuario {#delete-user}
 
-Retira al miembro de todos los roles protegidos en el servidor.
+“**Eliminar usuario**” retira al miembro de todos los roles protegidos del servidor. Se te pide una confirmación.
 
 ### Pestaña Logs {#logs-tab}
 
-Consulta el registro de auditoría del servidor con paginación. Cada entrada contiene: el usuario, la acción, el tipo (AM o Discord) y la fecha.
+La pestaña Logs muestra el registro del Authentification Manager, paginado: sesiones concedidas, prolongadas o revocadas, cambios de configuración… El botón en forma de ojo abre el detalle de una entrada (usuario, acción, tipo, fecha, rol y objetivo). Los logs también se envían al webhook configurado.
 
-### Pestaña Sesiones {#sessions-tab}
+### Sesiones {#sessions-tab}
 
-Consulta todas las sesiones del servidor con su estado (Activa, Expirada, Revocada), el usuario, el rol y las fechas de creación y expiración.
+Las sesiones no tienen una pestaña propia. Bajo las pestañas del panel, el bloque “**Últimas sesiones**” muestra la sesión más reciente y “**Ver todo**” abre la lista de todas las sesiones del servidor con su estado (Activa, Caducada, Revocada). “**Ver**” muestra el detalle de una sesión y sus últimas acciones.
+
+### Protección del Proceso de bienvenida {#onboarding-protection}
+
+Si un rol protegido se añade a las preguntas del Proceso de bienvenida de Discord, lo retiramos automáticamente de la pregunta y lo anotamos en los logs: si no, cualquier recién llegado podría obtener el rol sin autenticarse.
+
+### Fin del Premium {#premium-end}
+
+Al terminar una suscripción [Premium](/premium), los roles activos por encima de 3 se desactivan automáticamente (se conservan los más antiguos) y las duraciones de sesión superiores a 8 horas se reducen a 8 horas.
 
 ## Preguntas frecuentes {#faq}
 
-### ¿Qué métodos de autenticación están disponibles?
+### ¿Cómo proteger los roles de administrador de un servidor de Discord?
+
+Añádelos al Authentication Manager: el rol deja de asignarse de forma permanente y cada administrador debe autenticarse para obtenerlo durante una sesión. Para proteger varios de una vez, lanza la [auditoría de seguridad](./audit.md#fix) con `/audit` y haz clic en “**Integrar todo**” (5 roles como máximo por lote).
+
+### ¿Cómo evitar que una cuenta de administrador pirateada destruya el servidor?
+
+No dejes permisos sensibles asignados de forma permanente. Con un rol protegido, un atacante que [toma el control de la cuenta de Discord](/learn/hacked-account) aún debe superar la passkey, el código 2FA o el PIN del miembro para obtener el rol. Tras 5 fallos, el perfil se bloquea durante 1 hora y, tras 10 fallos, se revocan todos sus accesos.
+
+### ¿El Authentication Manager es gratuito?
+
+Sí, para 3 roles protegidos y 20 usuarios, con sesiones de 8 horas como máximo. Los servidores [Premium](/premium) pueden proteger 10 roles para 50 usuarios, con sesiones de 24 horas como máximo.
+
+### ¿Hay que autenticarse en cada servidor?
+
+Solo creas tu perfil una vez: `/me` es común a todos los servidores. Las sesiones, en cambio, se abren con `/auth` en el servidor donde está el rol.
+
+### ¿Qué métodos de autenticación hay disponibles?
 
 Existen tres métodos: el código PIN (simple o reforzado), el OTP (código 2FA con el estándar TOTP) y las passkeys (WebAuthn). Las passkeys ofrecen el nivel de seguridad más alto (grado S).
 
-### ¿Qué pasa cuando expira una sesión?
+### ¿Dónde se configura el Authentication Manager?
 
-El rol protegido se retira automáticamente al miembro. Debe volver a autenticarse mediante `/auth` para obtenerlo de nuevo, o prolongar su sesión antes de que expire.
+En `/settings`, pestaña Protección, haciendo clic en “**Configurar**” junto a “**Authentification Manager**”, o directamente con el comando `/auth-settings`.
 
-### ¿Qué hago si olvido mis autenticadores?
+### ¿Qué pasa cuando caduca una sesión?
 
-Desde tu perfil `/auth-profile`, el botón «He olvidado mis auths» restablece por completo tu cuenta: todos tus métodos se eliminan y tus accesos se revocan. Esta acción es irreversible y requiere una reconfiguración completa.
+Retiramos automáticamente el rol protegido al miembro. Debe volver a autenticarse mediante `/auth` para obtenerlo de nuevo, o prolongar su sesión antes de que expire.
+
+### ¿Qué hacer si olvido mis credenciales?
+
+Desde tu perfil `/me`, el botón “**He olvidado mis auths**” restablece por completo tu cuenta: se eliminan todos tus métodos y se revocan tus accesos. Esta acción es irreversible y exige una reconfiguración completa.
 
 ### ¿Cuántos roles se pueden proteger con el Authentication Manager?
 
-Puedes proteger 3 roles en la versión gratuita y 10 roles en la versión premium, para 20 y 50 usuarios respectivamente.
+Puedes proteger 3 roles en la versión gratuita y 10 roles en un servidor [Premium](/premium). Un rol desactivado sigue contando en este límite.
+
+### ¿Un gestor puede modificarlo todo?
+
+No. Un gestor debe autenticarse cada vez que abre el panel, solo gestiona los roles y usuarios situados por debajo de él, y no puede modificar la configuración del servidor.

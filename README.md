@@ -32,47 +32,12 @@ $ npm run write-translations -- --locale <locale>
 
 This command regenerates translation files in `i18n/<locale>` directory.
 
-### Version
+### Release
 
-To publish a new stable version (e.g. `3.4.0`), snapshot the current docs:
+The documentation has a single version, in `docs/`, served at `/docs`. For each release:
 
-```
-$ npm run docusaurus docs:version <version>
-```
+1. Update the pages in `docs/`, then add the section to `docs/changelog.mdx`.
+2. Translate them in `i18n/<locale>/docusaurus-plugin-content-docs/current/`.
+3. Build every locale to catch broken links: `npm run build`.
 
-This creates `versioned_docs/version-<version>/`, `versioned_sidebars/`, adds the
-version to `versions.json`, and generates, for every locale,
-`i18n/<locale>/docusaurus-plugin-content-docs/version-<version>.json` (labels) and
-`version-<version>/` (content).
-
-The command leaves several things to fix by hand. Checklist:
-
-1. **Version labels** — in every `i18n/<locale>/docusaurus-plugin-content-docs/version-<version>.json`:
-   - `version.label` → the display name (e.g. `Stable - <version>`). The command seeds
-     non-default locales with the beta label (`Beta 🚧`) and the default locale (`fr`)
-     with raw values, so all five locales need fixing.
-   - `sidebar.sidebar.category.*` / `sidebar.sidebar.link.*` → for the default locale
-     (`fr`) these come out as raw ids (`features`, `report`, …); copy the real
-     translations from the same locale's `current.json`.
-   - Rename the **previous** version's labels to a plain number (e.g. `3.3.3`), since it
-     is no longer the displayed stable version.
-
-2. **`docusaurus.config.ts`**:
-   - `lastVersion` / `onlyIncludeVersions` are derived automatically from `versions.json`
-     (first entry ≠ `beta`), so usually nothing to change. The stable label is built from
-     `` `Stable - ${lastStableVersion}` ``.
-   - **announcementBar** — update it in **two** places: `customFields.texts.announcementBar`
-     (per-locale strings) and `themeConfig.announcementBar` (`id` + fallback `content`).
-
-3. **Release blog article** — repoint its links from `/docs/beta/...` to `/docs/...` (stable).
-
-4. **Versioned readme doccards** — the snapshot copies `/docs/beta/...` hrefs into
-   `versioned_docs/version-<version>/readme.mdx` and each
-   `i18n/<locale>/.../version-<version>/readme.mdx`; change them to `/docs/...` so the
-   stable version links to stable pages (the `current` / beta readmes keep `/docs/beta/...`).
-
-5. **Build every locale** to catch broken links:
-
-   ```
-   $ npm run build -- --locale fr   # then en, de, es, pt
-   ```
+Old `/docs/beta/...` addresses redirect to `/docs/...` (`@docusaurus/plugin-client-redirects`).

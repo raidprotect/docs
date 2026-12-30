@@ -15,8 +15,8 @@ const sidebars: SidebarsConfig = {
             id: 'commands',
         },
         {
-             type: 'doc',
-             id: 'changelog'
+            type: 'doc',
+            id: 'changelog',
         },
         {
             type: 'doc',
@@ -40,7 +40,29 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                     type: 'doc',
+                    id: 'features/onboarding',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/spammer-flag',
+                    customProps: {badges: ['premium']},
+                },
+                {
+                    type: 'doc',
+                    id: 'features/discon',
+                },
+                {
+                    type: 'doc',
                     id: 'features/anti-spam',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/slowmode',
+                    customProps: {badges: ['premium']},
+                },
+                {
+                    type: 'doc',
+                    id: 'features/automod',
                 },
                 {
                     type: 'doc',
@@ -56,11 +78,24 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                     type: 'doc',
+                    id: 'features/backup',
+                },
+                {
+                    type: 'doc',
                     id: 'features/sanctions',
                 },
                 {
                     type: 'doc',
+                    id: 'features/alt-accounts',
+                    customProps: {badges: ['experiment']},
+                },
+                {
+                    type: 'doc',
                     id: 'features/moderation',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/logs',
                 },
                 {
                     type: 'doc',
@@ -81,6 +116,10 @@ const sidebars: SidebarsConfig = {
                 {
                     type: 'doc',
                     id: 'features/channel-lock',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/invites',
                 },
                 {
                     type: 'doc',

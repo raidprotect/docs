@@ -1,0 +1,520 @@
+---
+title: "Sancties op Discord: geschiedenis en strafblad bekijken"
+heading: "Sanctiegeschiedenis en automatische escalatie"
+sidebar_label: Sanctiegeschiedenis
+description: "Bekijk alle sancties op je Discord-server: wie, wanneer en waarom. Zoeken, bewerken, statistieken en automatische escalatie van sancties."
+keywords: ["geschiedenis", "strafblad", "waarschuwing", "warn", "escalatie", "gevangenis", "jail", "mute", "sanctie wissen"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+
+
+import Icon from "@site/src/components/Icon";
+
+Is een lid al eens gewaarschuwd? Door wie, en waarom? De **sanctiegeschiedenis** van RaidProtect houdt alle [sancties](/learn/discord-sanctions) op je Discord-server bij. Je moderatieteam bekijkt het strafblad van een lid, corrigeert een sanctie en laat de [escalatie](#escalation) recidivisten zwaarder straffen.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Waarvoor:** zien wie is gesanctioneerd, wanneer, door wie en waarom.
+- <BotIcon name="Time" />**Standaard:** alle sancties worden vastgelegd. De escalatie en de toegang van leden tot hun eigen sancties staan uit.
+- <BotIcon name="Settings" />**Waar je het instelt:** <SettingsPath to={['Moderatie', 'Sancties']} />
+
+</InBrief>
+
+## <BotIcon name="AuditLogs" />Hoe de geschiedenis werkt {#working}
+
+RaidProtect legt automatisch de moderatieacties op je server vast, of ze nu via de bot lopen of niet:
+
+- **Handmatige sancties**: alle [moderatiecommando's](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Automatische sancties**: die van onze beveiligingsmodules ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **Sancties zonder RaidProtect**: bans, kicks en time-outs die op een andere manier zijn toegepast.
+- **AutoMod van Discord**: de time-outs die het oplegt, en een [waarschuwing per geblokkeerd bericht](#automod-warn).
+
+Elke vastgelegde sanctie bevat de gesanctioneerde gebruiker, de verantwoordelijke moderator, het type sanctie, de reden (maximaal 512 tekens), de datum en tijd, en of de gebruiker is ingelicht.
+
+### Privébericht aan het gesanctioneerde lid {#notifications}
+
+Het gesanctioneerde lid krijgt een privébericht met de sanctie en de reden. Bij kicks, softbans en tijdelijke bans bevat dit bericht ook een **knop met een uitnodiging voor de server**, zodat het lid terug kan komen als de sanctie voorbij is.
+
+RaidProtect bevestigt daarna de status van de verzending: **ontvangen**, **DM's gesloten**, **verlopen** of **stil** (met de optie `[--silent]`).
+
+### Berichten die de AutoMod van Discord blokkeert {#automod-warn}
+
+Elk bericht dat door een AutoMod-regel wordt geblokkeerd, maakt een **waarschuwing** aan uit naam van “**Discord Automod**”. Die is stil (geen DM). De reden noemt de geactiveerde regel en citeert het geblokkeerde fragment.
+
+De waarschuwing wordt niet gegeven:
+
+- als de regel al een time-out toepast;
+- als het lid binnen 10 seconden rond de blokkering een zwaardere sanctie krijgt (time-out, mute, jail, kick, softban, ban, quarantaine), bijvoorbeeld van de [HoneyPot](./honeypot.md) of de [antispam](./anti-spam.mdx) voor datzelfde bericht.
+
+Deze instelling staat standaard aan. Om haar uit te zetten klik je op “**Bewerken**” en haal je het vinkje weg bij “**De auteur van het geblokkeerde bericht waarschuwen**”:
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Synchronisatieopties']} />
+
+## <BotIcon name="Search" />Sancties zoeken {#search}
+
+Met `/sanctions search` zoek je sancties in de geschiedenis. Je kunt meerdere criteria combineren, bijvoorbeeld alle bans van een bepaalde moderator.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+<Settings start="sanctions:search" />
+
+- `[user]`: alle sancties van een gebruiker. Hoort dit account bij een groep [dubbele accounts](./alt-accounts.md), dan verschijnen ook de sancties van de gekoppelde accounts.
+- `[moderator]`: alle sancties die een moderator heeft toegepast.
+- `[type]`: het type sanctie (Ban, Unban, Kick, Jail, Uit jail, Quarantaine, Time-out, Time-out opgeheven, Mute, Unmute, Waarschuwing, Terugsturen naar de captcha).
+- `[reason]`: een woord of fragment uit de reden.
+- `[date]`: de datum van de sanctie.
+- `[status]`: de [status](#status) van de sanctie (Actief, Verlopen, Geannuleerd).
+- `[moderator_type]`: wie heeft gesanctioneerd (Menselijke acties, Geautomatiseerde acties, Acties van RaidProtect, Acties van Discord, Antispam, Verval, Antioplichting, HoneyPot, Escalatie, Discord Automod, Discord-verval).
+- `[public]`: [publiceer de resultaten in het kanaal](#public) in plaats van ze voor jezelf te houden.
+
+## <BotIcon name="Info" />Een sanctie bekijken {#info}
+
+`/sanctions info` toont alle details van een sanctie.
+
+<Command name="/sanctions info (id) [public]" />
+
+Vervang `(id)` door de ID van de sanctie. Voeg `[public]` toe om [de kaart in het kanaal te publiceren](#public).
+
+<Settings start="sanctions:info" />
+
+Het “...”-menu naast de titel van de kaart bevat “**Bewerken**”, “**Omzetten naar jail**” (voor een lopende ban) en “**Wissen**”, afhankelijk van je machtigingen. Als er maar één actie mogelijk is, blijft het een gewone knop.
+
+### Een ban omzetten naar jail {#ban-to-jail}
+
+In het “...”-menu van de kaart van een lopende ban (permanent, of tijdelijk en nog niet afgelopen) heft “**Omzetten naar jail**” de ban op Discord op, zodat het lid kan terugkomen, en zet het lid bij terugkomst in de [jail](#jail), vóór de captcha en het welkomstbericht.
+
+- Een venster vat de wijziging samen: bevestig met “**Ban opheffen, jail bij terugkomst**”.
+- De sanctie behoudt haar reden, moderator en begindatum. Een tijdelijke ban wordt een jail die op dezelfde datum eindigt, een permanente ban wordt een permanente jail.
+- De actie verschijnt alleen voor leden met de machtigingen **Leden bannen** en **Leden time-out geven**, en voor de eigenaar van de server.
+- Er moet een [jailrol](#jail) zijn ingesteld, die onder de rol van RaidProtect staat. RaidProtect heeft de machtigingen **Leden bannen** en **Rollen beheren** nodig.
+
+## <BotIcon name="ChannelText" />Een antwoord met het team delen {#public}
+
+De antwoorden van `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) en [`/modview`](./moderation.mdx#modview) zijn alleen voor jou zichtbaar. Zodat het hele team hetzelfde bericht ziet, kun je ze in het kanaal publiceren:
+
+- met de optie `public` van het commando: het antwoord verschijnt direct in het kanaal;
+- of met de knop “**Openbaar maken**” bij het antwoord. Bij `/modview` opent eerst een bevestigingsvenster, waarna je privékopie wordt verwijderd.
+
+:::warning
+Het gepubliceerde antwoord is compleet, er wordt niets verborgen. Op een `/modview`-kaart worden de interne notitie, de gekoppelde accounts en het laatst verwijderde bericht van het lid zichtbaar voor iedereen in het kanaal: publiceer de kaart dus in een kanaal dat alleen voor het team is.
+:::
+
+Alleen de persoon die het commando heeft uitgevoerd, kan de knoppen van het gepubliceerde bericht gebruiken, zolang die het commando nog mag uitvoeren: de machtigingen worden bij elke klik opnieuw gecontroleerd. Eén uitzondering bij een gepubliceerde [`/modview`](./moderation.mdx#modview)-kaart: de knoppen “**Alle sancties bekijken**” en “**Notitie**” staan ook open voor leden die `/sanctions` of `/note` mogen gebruiken.
+
+RaidProtect heeft de machtiging **Berichten verzenden** nodig in het kanaal (**Berichten verzenden in threads** in een thread). Zonder deze machtiging blijft het antwoord privé, met een waarschuwing die de ontbrekende machtiging noemt.
+
+Een reden die te lang is voor de knoppen van het antwoord (vooral met samengestelde emoji's) wordt met een bericht geweigerd.
+
+## <BotIcon name="TrendingUp" />Statistieken van sancties {#stats}
+
+`/sanctions stats` maakt de balans op van de sancties op je server in een bepaalde periode.
+
+<Command name="/sanctions stats [period] [moderator] [public]" />
+
+- `[period]`: de laatste 7, 14, 30 *(standaard)* of 90 dagen, of de laatste 12 maanden. Met een keuzemenu onder de statistieken kun je dit wijzigen.
+- `[moderator]`: alleen de sancties die deze moderator heeft opgelegd.
+- `[public]`: [publiceer de statistieken in het kanaal](#public).
+
+Je vindt er:
+
+- het aantal sancties in de periode, vergeleken met de vorige periode;
+- een grafiek van de sancties in de tijd, in blokken van 12 uur over 7 dagen tot één staaf per maand over 12 maanden;
+- de verdeling per type sanctie;
+- het aandeel van automatische sancties en dat van je team;
+- de 5 actiefste moderators en de 5 meest gesanctioneerde leden.
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sancties per periode** | Tot 2.000 | Tot 100.000 |
+
+De laatste 7 dagen blijven altijd beschikbaar, ongeacht het aantal sancties: handig om een raid die bezig is te volgen. Bij meer dan 100.000 sancties kies je een kortere periode.
+
+## <BotIcon name="Custom" />Een sanctie bewerken {#edit}
+
+`/sanctions edit` wijzigt de reden of de duur van een sanctie, om een fout te herstellen of details toe te voegen.
+
+<Command name="/sanctions edit (id) [reason] [duration]" />
+
+- `(id)`: de ID van de sanctie die je wilt bewerken.
+- `[reason]`: de nieuwe reden, maximaal 512 tekens.
+- `[duration]`: de nieuwe duur, bijvoorbeeld `1d 2h`.
+
+![Schermafbeelding van het bewerken van een sanctie](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
+
+:::warning
+Het bewerken werkt de geschiedenis bij, maar verandert de sanctie op Discord niet. Een verbannen gebruiker blijft bijvoorbeeld verbannen.
+:::
+
+## <BotIcon name="Trash" />Een sanctie verwijderen {#delete}
+
+Een sanctie per ongeluk gegeven, of vóór het einde op te heffen? `/sanctions delete` opent een venster waarin je kiest:
+
+- “**Annuleren**” heft de sanctie op en houdt haar in de geschiedenis, gemarkeerd als geannuleerd;
+- “**Annuleren & wissen**” heft haar op en wist haar uit de geschiedenis;
+- “**Wissen**” wist haar uit de geschiedenis zonder haar op te heffen.
+
+Een gewiste sanctie kan niet worden teruggehaald.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Vervang `(id)` door de ID van de sanctie. `[reason]` **rechtvaardigt het wissen** en wordt in de logs vastgelegd.
+
+![Schermafbeelding van het wissen van een sanctie](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## <BotIcon name="Backup" />Een strafblad leegmaken {#clear}
+
+`/sanctions clear` wist in één keer de sanctiegeschiedenis van een lid, of die van de hele server.
+
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
+
+- `[user]`: het lid van wie je het strafblad leegmaakt. Laat je dit leeg, dan wordt het strafblad van de **hele server** leeggemaakt.
+- `[reason]`: de reden voor het wissen, vastgelegd in de logs.
+- `[type]`, `[moderator]`, `[moderator_type]` en `[status]`: wis alleen de sancties die overeenkomen, met dezelfde filters als [`/sanctions search`](#search). De gekozen filters staan in het voorbeeld en in de log.
+
+Voor het leegmaken van het strafblad van een lid is de machtiging **Server beheren** nodig.
+
+Vóór het wissen toont een voorbeeld het aantal sancties dat per type wordt gewist. Bevestig met “**Wissen**”, of laat het strafblad zoals het is.
+
+Het leegmaken van een strafblad wist alleen de geschiedenis, op Discord wordt niets opgeheven:
+
+- sancties die **nog lopen** blijven behouden: bans, jails, mutes, quarantaines, spraakbans en spraakmutes die nog niet zijn afgelopen. Gebruik [`/sanctions delete`](#delete) om er een op te heffen;
+- time-outs worden uit de geschiedenis gewist: Discord heft ze zelf op zodra ze aflopen;
+- meldingen en notities blijven onaangetast.
+
+:::warning
+Het strafblad van de **hele server** leegmaken is voorbehouden aan de **eigenaar van de server**, kan één keer per 24 uur en is definitief. Ter bevestiging typt de eigenaar de naam van de server over in een venster.
+:::
+
+## <BotIcon name="Success" />Status van sancties {#status}
+
+| **Status** | **Pictogram** | **Betekenis** |
+| --- | --- | --- |
+| `Actief` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | De sanctie loopt. |
+| `Verlopen` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | De sanctie is verlopen. |
+| `Geannuleerd` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | De sanctie is door een moderator geannuleerd. |
+| `Mislukt` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | De sanctie is mislukt (ontbrekende machtigingen). |
+
+### Omgaan met dubbele sancties {#duplicates}
+
+Heeft het lid al een actieve sanctie wanneer je het sanctioneert, dan kun je:
+
+- de twee sancties **samenvoegen**: de duren worden zo mogelijk opgeteld en de redenen worden aan elkaar gekoppeld.
+- de actieve sanctie **annuleren** en een nieuwe sanctie aanmaken.
+- de actieve sanctie **overschrijven** met de gegevens van de nieuwe sanctie.
+
+![Schermafbeelding van het omgaan met sanctiestatussen](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
+
+## <BotIcon name="Settings" />Sancties instellen {#config}
+
+1. Voer het [commando `/settings`](../setup.md#settings) uit.
+2. Open het tabblad “**Moderatie**”.
+3. Klik op “**Configureren**” naast “**Sancties**”.
+
+<Settings start="sanctions" />
+
+Alle onderstaande instellingen staan op dit scherm. Sommige zijn gegroepeerd op drie rijen, die elk in een venster met “**Bewerken**” worden ingesteld:
+
+| Rij | Wat ze instelt |
+|---|---|
+| “**Synchronisatieopties**” | De [Discord-quarantaine](#discord-quarantine) en de [waarschuwing bij berichten die de AutoMod blokkeert](#automod-warn) |
+| “**Zichtbaarheidsinstellingen**” | De [privacy van sancties](#sanctions-privacy) en het [tonen van media](#show-medias) |
+| “**Opruiming van het gesanctioneerde lid**” | Het wissen van [zijn berichten](#ban-delete) en [zijn uitnodigingen](#delete-invites) |
+
+### Sancties uitschakelen {#disable}
+
+Je kunt **het sanctiesysteem helemaal uitschakelen**. RaidProtect legt dan geen sancties meer vast in de geschiedenis en de bijbehorende commando's zijn niet beschikbaar.
+
+<SettingsPath to={['Moderatie', 'Sancties']} />
+
+Klik op “**Uitschakelen**” rechts van de titel van het scherm, of op “**Inschakelen**” om het weer aan te zetten.
+
+### <BotIcon name="Block" />Jail {#jail}
+
+De **jail** isoleert een lid met een rol met sterk beperkte machtigingen. Dat is strenger dan een gewone mute. Zonder jailrol zijn de commando's [`/jail`](./moderation.mdx#jail) en [`/tempjail`](./moderation.mdx#tempjail) niet beschikbaar.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Jail']} />
+
+Klik op “**Bewerken**” en kies een bestaande rol in de keuzelijst, of klik op “**Maak er een voor mij aan**”.
+
+<Settings start="jail" />
+
+De knop “**Maak er een voor mij aan**” opent een venster waarin je de rol een naam geeft (standaard `Gevangen`) en het **informatiekanaal** kiest voor leden in jail:
+
+- **Een bestaand kanaal kiezen**: het behoudt zijn huidige zichtbaarheid.
+- **Een nieuw kanaal aanmaken** door een naam in te vullen (standaard `beperkte-toegang`).
+
+We halen de machtiging om de kanalen van de server te zien bij de rol weg. In het informatiekanaal kunnen leden in jail het bericht en de geschiedenis lezen, maar niet schrijven, reageren of een thread maken. Dit kanaal komt overeen met de gereserveerde plek in de [infopanelen](./display.mdx), die automatisch door de Jail-configuratie wordt beheerd. Wil je het later wijzigen, gebruik dan de knop “**Kanaal bewerken**” op het Jail-scherm.
+
+De automatische modules ([antispam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [valse melders](./reports.md#bad-reporters)) bieden Jail ook aan zonder ingestelde rol, met de vermelding “**Niet ingesteld, valt terug op Time-out**”: de toegepaste sanctie is dan een time-out.
+
+:::warning
+Laat de jailrol nog bepaalde kanalen zien, dan toont het Jail-scherm ze in een kader: weiger de rol de machtiging `Kanaal bekijken` in die kanalen, of maak een nieuwe rol aan met “**Maak er een voor mij aan**”.
+
+Zolang er actieve sancties op de Jail- of Mute-rol steunen, kun je die niet wijzigen: hef die sancties op of wacht tot ze verlopen.
+:::
+
+#### Rollen bij een jail {#jail-roles}
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Jail', 'Rollenbeheer bij de jail']} />
+
+Deze keuzelijst bepaalt wat RaidProtect met de rollen van het lid doet wanneer het in jail zit:
+
+- “**Jailrol toevoegen**” *(standaard)*: het lid behoudt zijn rollen, de jailrol wordt toegevoegd.
+- “**Alle rollen vervangen**”: we **halen alle rollen van het lid weg** zolang de jail duurt en geven ze terug bij de vrijlating. Dat is strenger: een andere rol van het lid met expliciete machtigingen kan de beperkingen van de jailrol niet meer omzeilen.
+
+#### Slotje op de bijnaam {#jail-nickname}
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Jail', 'Slotje op de bijnaam']} />
+
+Met deze instelling zie je in één oogopslag welke leden in jail zitten: bij de jail zet RaidProtect 🔒 voor de bijnaam van het lid en haalt het weg bij de vrijlating. Standaard staat dit uit.
+
+RaidProtect heeft de machtiging **Bijnamen beheren** nodig en zijn rol moet boven de hoogste rol van het lid staan. De bijnaam van de eigenaar van de server kan niet worden gewijzigd. Wanneer het slotje niet kan worden geplaatst of weggehaald, geeft RaidProtect de reden aan.
+
+### <BotIcon name="SanctionsQUARANTINE" />Gesynchroniseerde Discord-quarantaine {#discord-quarantine}
+
+De AutoMod van Discord kan een lid in quarantaine zetten als zijn profiel een regel overtreedt (bijnaam, servertag). Met deze instelling volgt RaidProtect die quarantaine: het lid krijgt de **jailrol** en er wordt een sanctie **Quarantaine** in de geschiedenis vastgelegd. De reden geeft aan wat de AutoMod heeft geblokkeerd: serverbijnaam, weergavenaam, gebruikersnaam of servertag. Het lid komt eruit zodra Discord de quarantaine opheft.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Synchronisatieopties']} />
+
+Klik op “**Bewerken**”, vink “**Quarantaine synchroniseren**” aan en bevestig. Deze instelling vereist een [Jail-rol](#jail). Zet je haar uit, dan worden de quarantaines die ze heeft opgelegd opgeheven.
+
+### <BotIcon name="Trash" />Opruiming van het gesanctioneerde lid {#cleanup}
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Opruiming van het gesanctioneerde lid']} />
+
+Klik op “**Bewerken**”. Het venster dat opent, bepaalt wat RaidProtect achter een gesanctioneerd lid wist: zijn berichten bij een ban en zijn uitnodigingen.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Berichten gewist bij een ban {#ban-delete}
+
+De keuzelijst “**Berichten gewist bij een ban**” bepaalt standaard welke berichten worden gewist wanneer een moderator bant zonder duur op te geven. Kies “**Niets wissen**” (standaard), 1 uur, 6 uur, 12 uur, 1 dag, 3 dagen of 7 dagen. Een waarde in het commando gaat voor.
+
+Dit geldt overal waar een moderator kan bannen: `/ban`, `?ban`, `/tempban`, maar ook de banknoppen op kaarten en meldingen (zonder `--delete-messages`) en de bans die zijn uitgebreid naar [gekoppelde accounts](./alt-accounts.md#modes). Automatische bans (antispam, HoneyPot…) vallen hier niet onder.
+
+#### Uitnodigingen van het gesanctioneerde lid {#delete-invites}
+
+Een verbannen of gekickt lid houdt de uitnodigingen die het heeft gemaakt, en die blijven nieuwe mensen binnenhalen. RaidProtect kan ze verwijderen zodra de sanctie is toegepast. Alleen uitnodigingen die door het lid zijn gemaakt, worden aangepakt, en ze worden verwijderd in het tempo dat Discord toestaat. De log van de sanctie vermeldt het aantal verwijderde uitnodigingen.
+
+- **Op verzoek**: de optie `delete-invites` van `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` en `/tempjail`, of het vakje “**Uitnodigingen van het lid verwijderen**” in het venster [Sanctioneren](./moderation.mdx#context-menu) van het rechtsklikmenu.
+- **Automatisch** <PremiumTag />: vink in het venster de sancties aan waarna RaidProtect de uitnodigingen verwijdert (“**Ban**”, “**Softban**”, “**Kick**”, “**Jail**”). Een ban of kick vanuit Discord telt ook mee. Standaard is er geen enkele sanctie aangevinkt. Zonder Premium toont de rij “**Alleen op verzoek (automatisch met premium)**”.
+
+De commando-optie en het vakje in het venster Sanctioneren gaan vóór deze instelling.
+
+RaidProtect heeft de machtiging **Server beheren** nodig om uitnodigingen te lezen en te verwijderen. Zonder deze machtiging meldt de log van de sanctie dat.
+
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
+
+De time-out van Discord is beperkt tot 28 dagen. Voor langere duren stel je een **Mute-rol** in: als de duur van een mute de [ingestelde drempel](#mute-threshold) overschrijdt, geeft de bot het lid deze rol in plaats van een Discord-time-out.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Mute']} />
+
+Klik op “**Bewerken**” en kies een bestaande rol in de keuzelijst “**Muterol**”, of klik op “**Maak er een voor mij aan**” (we maken de rol `Gemute` aan en nemen er het schrijfrecht in alle kanalen van af).
+
+<Settings start="mute" />
+
+#### Mutedrempel {#mute-threshold}
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Mute', 'Mutedrempel']} />
+
+De **mutedrempel** stel je in op hetzelfde scherm als de rol. Hij bepaalt vanaf welke duur de bot de Mute-rol gebruikt in plaats van de time-out van Discord.
+
+Kies “**Altijd**”, “**1 uur**” (standaard), “**1 dag**”, “**Time-out verlengd (=28 dagen)**” of “**Aangepaste waarde**” (van 0 tot 28 dagen, bijvoorbeeld `3d 1h 15m`). “**Altijd**” (een waarde van 0) gebruikt nooit de Discord-time-out: elke mute loopt via de rol.
+
+Boven de 28 dagen wordt de Mute-rol altijd gebruikt als die is ingesteld. De optie `[--force-timeout]` van het [commando `/mute`](./moderation.mdx#timeout) dwingt de Discord-time-out af, ondanks de drempel.
+
+:::info
+De drempel geldt voor **alle time-outs**: die van je moderators, die van de automatische beveiligingen van RaidProtect ([antispam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) en die van de AutoMod van Discord. Daarom bieden die beveiligingen Mute niet meer apart aan: kies een time-out, en boven de drempel wordt het een mute. Een beveiliging die al op Mute staat, houdt die instelling.
+:::
+
+### <BotIcon name="Key" />Privacy van sancties {#sanctions-privacy}
+
+Kies wat leden van **hun eigen sancties** kunnen zien, met het commando [`/my-sanctions`](./utilities.mdx#my-sanctions) of de knop **Mijn sancties bekijken**.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Zichtbaarheidsinstellingen', 'Toegangsniveau']} />
+
+Klik op “**Bewerken**” en kies het “**Toegangsniveau**”:
+
+| **Niveau**                           | **Beschrijving**                                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Uitgeschakeld *(standaard)*          | Gebruikers kunnen hun sancties niet bekijken.                                                       |
+| Alleen sancties                      | Gebruikers kunnen alleen hun sancties en, indien van toepassing, de resterende tijd bekijken.       |
+| Met redenen                          | Gebruikers kunnen hun sancties en de reden bekijken, zonder de identiteit van de moderator.         |
+| Met redenen en moderators            | Gebruikers kunnen alles over hun sancties bekijken.                                                 |
+
+<SettingsModal name="sanctionsPrivacy" />
+
+Ongeacht het niveau houden **moderators volledige toegang** tot de sanctiegeschiedenis met de moderatietools.
+
+### <BotIcon name="Display" />Media tonen {#show-medias}
+
+Deze instelling bepaalt of leden links naar afbeeldingen en video's zien in de reden van hun sancties, via [`/my-sanctions`](./utilities.mdx#my-sanctions) of in het ontvangen privébericht. Standaard staat ze uit: links met deze extensies worden dan uit de getoonde reden gehaald.
+
+`png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Zichtbaarheidsinstellingen']} />
+
+Klik op “**Bewerken**”, vink “**Afbeeldingen van de reden tonen**” aan of uit en bevestig.
+
+## <BotIcon name="Warning" />Escalatie van sancties {#escalation}
+
+Als de sancties van een lid zich opstapelen, past de escalatie de volgende voor je toe. Bijvoorbeeld: bij de 3e waarschuwing een time-out van een uur, en bij de 5e een time-out van een dag. Elk van deze drempels heet een **stap**.
+
+De escalatie staat standaard uit. Zo zet je die aan:
+
+<SettingsPath to={['Moderatie', 'Moderatiebeleid']} />
+
+RaidProtect stelt al stappen voor: houd ze, pas ze aan of verwijder ze. Klik daarna op “**Inschakelen**” naast “**Escalatie van sancties**”.
+
+<Settings start="policies" />
+
+### Een stap instellen {#escalation-steps}
+
+Klik op “**Stap toevoegen**”, of kies een stap in het menu “**Een stap bewerken of verwijderen**”.
+
+| Instelling | Wat je kiest |
+| --- | --- |
+| “**Getelde sanctie**” | Waarschuwing, time-out, mute of jail. |
+| “**Aantal sancties**” | Van 1 tot 50. |
+| “**Toegepaste sanctie**” | Waarschuwing, time-out, jail, kick, softban of ban, en daarna de duur als die er is. |
+| “**Telperiode**” | Die van de server, of een eigen periode voor deze stap <PremiumTag /> |
+
+Er verandert niets zolang je niet op “**Opslaan**” hebt geklikt.
+
+<Settings start="policiesStep" />
+
+:::info
+Wil je een **mute** toepassen, kies dan een time-out die langer is dan je [mutedrempel](#mute-threshold): die loopt dan via de Mute-rol. Een stap met een jail vereist een [Jail-rol](#jail).
+:::
+
+### Welke sancties tellen mee {#escalation-counted}
+
+RaidProtect telt de sancties van je team, van RaidProtect en van de AutoMod binnen de **telperiode**: standaard 30 dagen, van 7 dagen tot 1 jaar. Een verlopen sanctie telt nog steeds mee.
+
+Dit telt niet mee:
+
+- een opgeheven sanctie;
+- een sanctie die door een stap is toegepast;
+- sancties die bij de aankomst van een lid worden gegeven: [captcha](./captcha.md), [minimale accountleeftijd](./onboarding.md#minage) en [Auto RaidMode](./raid-mode.md);
+- een sanctie die is overgenomen van een [gekoppeld account](./alt-accounts.md).
+
+### Wanneer een stap is bereikt {#escalation-reached}
+
+- Een stap wordt **maar één keer** toegepast, wanneer het lid precies dat aantal sancties bereikt. Daarna is de volgende stap aan de beurt.
+- Worden er meerdere stappen tegelijk bereikt, dan geldt alleen de zwaarste.
+- Een stap verkort nooit een lopende sanctie.
+- De [log van de sanctie](#logs) toont de bereikte stap en de sancties die ertoe hebben geleid.
+
+### Limieten {#escalation-limits}
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Stappen** | 3 | 10 |
+| **Telperiode** | Van 7 dagen tot 1 jaar, in een lijst | Ook je eigen periode, van 1 dag tot 2 jaar |
+| **Eigen periode per stap** | Nee | Ja |
+
+Als je server Premium verliest, blijven de extra stappen en de stappen met een eigen periode opgeslagen, maar worden ze niet meer toegepast.
+
+## <BotIcon name="Language" />Namen van sancties <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Pas de naam van elk type sanctie aan aan de woorden van je server. Jouw namen vervangen de standaardnamen in de logs, zoekopdrachten en menu's.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Namen van sancties']} />
+
+Kies het type sanctie in de keuzelijst en vul dan het venster in:
+
+- **Naam**: de naam van je keuze, maximaal 32 tekens (bijvoorbeeld “Waarschuwing” → “Gele kaart”).
+- **Werkwoord**: het werkwoord in de berichten, maximaal 32 tekens (bijvoorbeeld “gekaart”). Laat je het leeg, dan wordt de naam gebruikt.
+- **DM-modus**: de formulering van het privébericht aan het gesanctioneerde lid, “Je bent [werkwoord]” (standaard) of “Je hebt een [naam] gekregen”.
+
+Je kunt aanpassen: Ban, Softban, Unban, Kick, Jail, Uit jail, Time-out, Time-out opgeheven, Mute, Unmute en Waarschuwing.
+
+Laat de velden leeg om een type sanctie zijn standaardnaam terug te geven. De knop “**Alles herstellen**” zet alle namen terug.
+
+Met de knoppen “**Exporteren**” en “**Importeren**” bewaar je je namen in een JSON-bestand en plak je ze weer terug (veld “**Plak de JSON-inhoud**”), bijvoorbeeld om ze op een andere server over te nemen.
+
+</PremiumCard>
+
+<Settings start="sanctionNames" />
+
+## <BotIcon name="Support" />Beroepslink <span className="badge-premium">Premium</span> {#appeal}
+
+<PremiumCard only compact>
+
+Met de **beroepslink** kunnen gesanctioneerde leden in beroep gaan tegen hun sanctie: aan de DM's van alle sancties, behalve waarschuwingen, wordt een knop naar jouw link toegevoegd.
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Beroepslink']} />
+
+Plak je link in het venster, of maak het veld leeg om hem te verwijderen.
+
+</PremiumCard>
+
+## <BotIcon name="User" />Dubbele accounts {#alt}
+
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
+
+Met de **Identity Update**, voorbehouden aan <PremiumTag />-servers, koppel je de accounts van dezelfde persoon met `/alt`: bant je er één, dan worden de andere ook verbannen, en elke sanctie breidt zich uit naar de groep volgens je instellingen.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logs van sancties {#logs}
+
+Elke sanctie laat een spoor achter in je logs. Je kunt een kanaal reserveren voor de sanctielogs, apart van je algemene logs.
+
+![Schermafbeelding van een sanctielog](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
+
+### Het logkanaal voor sancties instellen {#config-logs}
+
+<SettingsPath to={['Moderatie', 'Sancties', 'Logs']} />
+
+Klik op “**Bewerken**” en kies het kanaal, of gebruik de knop “**Maak er een voor mij aan**”. Zonder eigen kanaal komen de sanctielogs in het algemene logkanaal.
+
+Dezelfde instelling vind je, samen met de andere logkanalen, op het scherm “**RaidProtect-logs**” van het tabblad “**Hulpmiddelen**” (zie de [moderatielogs](./moderation.mdx#logs)). Op dat scherm bepaalt de schakelaar “**Passieve moderatielogs**” (standaard aan) of RaidProtect ook acties logt die zonder de bot zijn uitgevoerd (ban vanuit Discord, AutoMod van Discord…).
+
+### Kleurlogica {#logs-color}
+
+De kleur van het pictogram geeft het type actie aan: rood voor een permanente sanctie, oranje voor een tijdelijke sanctie, geel voor een eenmalige actie, groen voor een opgeheven sanctie, paars voor een massa-actie.
+
+<SanctionColors />
+
+## <BotIcon name="Changelog" />Sancties importeren en exporteren {#import-export}
+
+Je kunt de sanctiegeschiedenis van je server importeren of exporteren, bijvoorbeeld als je een andere moderatiebot gebruikte. De knoppen “**Exporteren**” en “**Importeren**” op het Sancties-scherm sturen je naar onze [supportserver](https://raidprotect.bot/discord): neem contact met ons op met de uitnodiging van je server en, bij een import, de moderatiebot(s) die je gebruikte.
+
+## Veelgestelde vragen {#faq}
+
+### Hoe zie ik de sanctiegeschiedenis van een lid op Discord?
+
+Gebruik `/sanctions search` met het lid in de optie `[user]`: al zijn sancties verschijnen, met reden en status. Voor een snel overzicht met zijn laatste sancties en de notitie van het team gebruik je liever [`/modview`](./moderation.mdx#modview).
+
+### Hoe verwijder ik een waarschuwing (warn) op Discord?
+
+Zoek de ID op met `/sanctions search` en voer dan [`/sanctions delete`](#delete) uit met die ID. Het wissen is definitief en de reden wordt in de logs vastgelegd.
+
+### Hoe sanctioneer ik een lid automatisch na meerdere waarschuwingen?
+
+Schakel de [escalatie van sancties](#escalation) in en stel een stap in: bijvoorbeeld een time-out van een uur bij de 3e waarschuwing. De sanctie wordt vanzelf toegepast zodra het lid dat aantal bereikt. De escalatie staat standaard uit.
+
+### Is de sanctiegeschiedenis gratis?
+
+Ja. Het vastleggen, zoeken, bewerken en de escalatie tot 3 stappen zijn gratis. [Premium](/premium) voegt eigen namen van sancties toe, de beroepslink, het automatisch verwijderen van uitnodigingen, meer stappen en statistieken tot 100.000 sancties.
+
+### Waarom is het commando /jail niet beschikbaar?
+
+Het vereist een Jail-rol. Stel die in via `/settings`, tabblad “**Moderatie**”, “**Sancties**” en dan “**Bewerken**” naast “**Jail**”, of laat RaidProtect er een aanmaken.
+
+### Wat gebeurt er als een automatische module een lid in jail moet zetten zonder Jail-rol?
+
+De sanctie valt terug op een time-out. Hetzelfde geldt voor Mute zonder Mute-rol.
+
+### Kan een lid zijn eigen sancties zien?
+
+Ja, als je de [privacy van sancties](#sanctions-privacy) op een ander niveau dan “**Uitgeschakeld**” zet. Het lid bekijkt ze dan met `/my-sanctions`.
+
+### Tellen berichten die de AutoMod van Discord blokkeert als sancties?
+
+Ja, standaard: elk geblokkeerd bericht maakt een stille waarschuwing aan uit naam van “**Discord Automod**”, tenzij de regel al een time-out toepast of het lid op hetzelfde moment een zwaardere sanctie krijgt. Je kunt deze waarschuwing uitzetten in `/settings`, tabblad “**Moderatie**”, “**Sancties**”, “**Synchronisatieopties**”: “**Bewerken**”, en haal dan het vinkje weg bij “**De auteur van het geblokkeerde bericht waarschuwen**”. Deze waarschuwingen worden alleen gelogd als de passieve moderatielogs aan staan.

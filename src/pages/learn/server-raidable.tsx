@@ -1,6 +1,8 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ExternalAppsScene} from '@site/src/components/learn/visuals/attacks';
 import LearnArticle, {
   type LearnContent,
 } from '@site/src/components/learn/LearnArticle';
@@ -12,6 +14,7 @@ export default function ServerRaidablePage(): ReactNode {
   const content: LearnContent = {
     slug: 'server-raidable',
     kind: 'explainer',
+    published: '2026-08-31',
     metaTitle: translate({
       id: 'learn.server-raidable.metaTitle',
       message: '« This server is raidable » : ce que ça veut dire et comment corriger',
@@ -20,7 +23,7 @@ export default function ServerRaidablePage(): ReactNode {
     metaDescription: translate({
       id: 'learn.server-raidable.metaDescription',
       message:
-        "Un bot comme Jalapeno affiche « this server is raidable » ? Ce message signale seulement que les applications externes sont autorisées. Ce que ça veut vraiment dire, et comment protéger votre serveur.",
+        "Un bot affiche « this server is raidable » ? Il signale juste que les applications externes sont autorisées. Ce que ça veut dire, et quoi régler.",
       description: 'Learn explainer meta description: this server is raidable',
     }),
     term: translate({
@@ -179,6 +182,9 @@ export default function ServerRaidablePage(): ReactNode {
                 </Translate>
               </li>
             </ul>
+            <Figure caption={translate({id: 'learn.server-raidable.fig', message: "Sans la permission, la réponse d’une application externe n’est visible que par celui qui l’utilise."})}>
+              <ExternalAppsScene />
+            </Figure>
           </>
         ),
       },

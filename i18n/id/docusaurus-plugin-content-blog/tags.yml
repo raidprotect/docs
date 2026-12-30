@@ -1,0 +1,10 @@
+release:
+  label: Pembaruan
+language:
+  label: Bahasa
+threats:
+  label: Cuaca Ancaman
+faq:
+  label: FAQ
+community:
+  label: Komunitas

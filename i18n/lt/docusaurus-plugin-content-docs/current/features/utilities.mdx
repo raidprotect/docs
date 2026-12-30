@@ -1,0 +1,492 @@
+---
+title: "Naudingos Discord komandos: userinfo, prune, kanalai"
+heading: "Naudingos serverio valdymo komandos"
+sidebar_label: Įrankiai
+description: "Naudingos RaidProtect komandos Discord serveriui valdyti: kanalo dubliavimas, neaktyvių narių šalinimas, nario ar rolės informacija."
+keywords: ["nario informacija", "pervadinti kanalą", "neaktyvūs nariai", "išmesti neaktyvius", "userinfo", "avataras"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Kategorijos dubliavimas, neaktyvių narių šalinimas, kas mato kanalą ar kvietimo patikra: šios RaidProtect komandos leidžia to nedaryti rankiniu būdu jūsų Discord serveryje.
+
+| Norite... | Komanda |
+|---|---|
+| Nukopijuoti kanalą ar kategoriją | [`/channel duplicate`](#channel-duplicate) |
+| Ištrinti visas kanalo žinutes | [`/channel clear`](#channel-clear) |
+| Sužinoti, kas turi prieigą prie kanalo | [`/channel info`](#channel-info) |
+| Pamatyti naudotojo kortelę | [`/userinfo`](#userinfo) |
+| Pašalinti neaktyvius narius | [`/prune`](#prune) |
+| Neleisti kam nors naudotis RaidProtect | [`/block add`](#block) |
+| Pamatyti Discord paskirtas paskyros sankcijas | [`/discord-sanctions`](#discord-sanctions) |
+| Peržiūrėti savo sankcijas | [`/my-sanctions`](#my-sanctions) |
+| Rasti pavojingus rolės leidimus | [`/roleinfo`](#roleinfo) |
+| Priskirti emoji tik tam tikroms rolėms | [`/emojis roles`](#emojis-roles) |
+| Pamatyti serverio informaciją | [`/serverinfo`](#serverinfo) |
+| Patikrinti kvietimą prieš spustelint | [`/inviteinfo`](#inviteinfo) |
+| Sužinoti, kokius duomenis saugome | [`/privacy`](#privacy) |
+| Pateikti atsiliepimą ar pranešti apie klaidą | [`/feedback`](#feedback) |
+
+Šiame puslapyje taip pat aprašytas [žinučių kaupimas talpykloje](#message-cache), kurio reikia `/snipe`, ir [RaidProtect pagrindinio puslapio minižaidimai](#activity-home).
+
+## <BotIcon name="LogChannelTextCreated" />Kanalo dubliavimas {#channel-duplicate}
+
+Discord neleidžia dubliuoti **kategorijų** ir **kai kurių nustatymų**, pavyzdžiui, forumo kanalų žymų. Ši komanda nukopijuoja visą kanalą.
+
+<Command name="/channel duplicate (#channel)" />
+
+Vietoj `(#channel)` įrašykite dubliuojamo kanalo paminėjimą arba [ID](../guides/id.mdx).
+
+### Kas nukopijuojama {#duplicate-features}
+
+- Kanalo **pavadinimas**
+- Rolių ir naudotojų **leidimai**
+- Kanalo **tipas** (tekstinis, balso, forumas ir t. t.)
+- Kanalo tipui **būdingi nustatymai**
+- **Padėtis** kategorijoje, jei kanalas ją turi
+
+### Jei RaidProtect jau naudoja šį kanalą {#duplicate-config}
+
+Kai kanalas naudojamas RaidProtect nustatymui, botas siūlo:
+
+- **pakeisti** esamą konfigūraciją, kad būtų naudojamas naujas kanalas;
+- **dubliuoti** konfigūraciją, kad abu kanalai liktų sukonfigūruoti.
+
+Pavyzdžiui, jei dubliuojate žurnalų kanalą, pasirenkate, ar žurnalai keliauja į naują kanalą, ar abu kanalai lieka sukonfigūruoti.
+
+## <BotIcon name="Refresh" />Kanalo ištrynimas ir sukūrimas iš naujo {#channel-clear}
+
+Ši komanda ištrina kanalą ir sukuria jį iš naujo tokį patį, su nustatymais, leidimais ir RaidProtect konfigūracijomis.
+
+<Command name="/channel clear (#channel)" />
+
+Vietoj `(#channel)` įrašykite atkuriamo kanalo paminėjimą arba [ID](../guides/id.mdx).
+
+:::warning
+Kanalo žinutės ir webhooks bus ištrinti visam laikui. Prieš vykdant bus paprašyta patvirtinimo.
+:::
+
+## <BotIcon name="ChannelText" />Kanalo informacija {#channel-info}
+
+Kanalo kortelėje rodoma, kas jį mato, kiekvienos rolės override (jos kanalo leidimai) ir jį naudojantys RaidProtect moduliai.
+
+<Command name="/channel info [#channel]" />
+
+Be nurodyto kanalo kortelė rodo kanalą, kuriame naudojate komandą. Atsakymas laikinas: matote tik jūs. Komanda ribojama iki 5 kortelių per minutę vienam nariui.
+
+Kortelėje rodoma:
+
+- **Kanalo tapatybė**: tipas (tekstinis, balso, skelbimų, forumas, medija, scena, kategorija ar gija), kategorija arba pagrindinis kanalas, sukūrimo data, tema, slowmode ir, pagal tipą, narių riba, bitų sparta, regionas, žymos, žinučių skaičius ar gijos archyvavimas. Išjungtas nustatymas nerodomas.
+- **Suarchyvuota**, **Užrakinta**, **Su amžiaus apribojimu** ir **Sinchronizuota su kategorija**, tik kai taip yra.
+- **Prieiga**: matomas visiems nariams ar privatus, tada rolių override (pavojingi leidimai pastorinti), pirmi 3 ir mygtukas „**Žr. N override**“ likusiems. Narių override tik suskaičiuojami.
+- **Perspėjimai**: **sugadintas nustatymas**, kai RaidProtect naudoja kanalą, bet negali jo matyti ar jame rašyti, ir perspėjimas, kai `@everyone` kanale turi pavojingą leidimą.
+- **Naudoja RaidProtect**: nustatymai, kuriuose naudojamas kanalas (captcha, žurnalai, sveikinimas, pranešimai, HoneyPot, DISCON…), ir vykstantis [`/lock`](./channel-lock.md#lock) ar [`/slowmode`](./moderation.mdx#slowmode).
+
+[Žurnalai](./logs.md#families), susiję su kanalu ar gija, turi mygtuką „**Kanalas**“, kuris atidaro šią kortelę, ne daugiau kaip 10 kartų per minutę vienam nariui.
+
+:::info
+Kanalas, kurio nematote, kito serverio kanalas ir ištrintas kanalas gauna tą patį atsakymą: RaidProtect neatskleidžia, kad privatus kanalas egzistuoja. Privačios gijos skirtos tik moderatoriams.
+:::
+
+## <BotIcon name="LogUserInfo" />Naudotojo informacija {#userinfo}
+
+Paskyra atrodo įtartina? Jos kortelėje nurodyta sukūrimo data, o jei naudotojas yra jūsų serveryje, ir prisijungimo data bei rolės.
+
+<Command name="/userinfo [user]" />
+
+Vietoj `[user]` įrašykite paminėjimą arba [ID](../guides/id.mdx). Komandą `userinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ui`). Jei pridėsite RaidProtect prie savo Discord paskyros, ją galėsite naudoti ir PM bei privačiose grupėse.
+
+### Visiems Discord naudotojams {#displayed-userinfo}
+
+- Discord **paskyros sukūrimo data**
+- **Profilio nuotrauka**
+- **Profilio reklaminis plakatas**
+- **Profilio ženklelius**, išskyrus Nitro, Booster, Quest ir Buvusio vardo ženklelius
+
+### Serverio nariui {#displayed-memberinfo}
+
+Kortelėje papildomai rodoma:
+
+- **Prisijungimo prie serverio data**
+- **Slapyvardį serveryje**
+- **Rolių skaičių** ir **pirmųjų 6 rolių sąrašą**
+- **Leidimų kategorija** (matoma tik moderatoriams)
+- **Nario flag** (matomi tik moderatoriams)
+
+**Leidimų kategorija** apibendrina, ką narys gali daryti serveryje:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animatorius" default>
+
+    Kategorija **Animatorius** rodoma, jei narys turi **bent vieną** iš šių leidimų:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderatorius">
+
+    Kategorija **Moderatorius** rodoma, jei narys turi **bent vieną** iš šių leidimų:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Vadovas">
+
+    Kategorija **Vadovas** rodoma, jei narys turi **bent vieną** iš šių leidimų:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Prižiūrėtojas">
+
+    Kategorija **Prižiūrėtojas** rodoma, jei narys turi **visus tris šiuos leidimus vienu metu**, be `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Administratorius">
+
+    Kategorija **Administratorius** rodoma, jei narys turi leidimą:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Savininkas">
+
+    **Sąlyga**: narys yra **serverio savininkas**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+**Nario flag** yra Discord žymos, rodomos kaip piktogramos:
+
+<details>
+<summary>Žr. kiekvieno nario flag reikšmę</summary>
+
+| **Vėliavėlės**                           | **Emoji**                                                                                                              | **Reikšmės**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Naudotojas išėjo iš serverio ir prisijungė iš naujo.              |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Svečias narys (laikinas kvietimas arba svečio prieiga).           |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Baigė serverio Onboarding procesą.                                |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Pradėjo Onboarding procesą.                                       |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Baigė serverio gidą, jei jis įjungtas.                            |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Pradėjo serverio gidą.                                            |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod paskyrė karantiną dėl naudotojo vardo.                    |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod paskyrė karantiną dėl žymos arba slapyvardžio.            |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Naudotojas gali apeiti serverio patikrą.                          |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Paskyra pažymėta kaip šlamšto siuntėjo arba aptiktas neįprastas aktyvumas. Žr. [Discord pažymėtos paskyros](./spammer-flag.md). |
+
+</details>
+
+## <BotIcon name="Filter" />Neaktyvių narių šalinimas {#prune}
+
+Ši komanda vienu metu pašalina narius, kurie tam tikrą laiką neprisijungė. Discord tai vadina narių „valymu“.
+
+<Command name="/prune [duration]" />
+
+Vietoj `[duration]` nurodykite pageidaujamą neaktyvumo dienų skaičių, nuo 1 iki 30. Botas parodo meniu, kuriame galite:
+
+- pasirinkti neaktyvumo trukmę;
+- įtraukti ar neįtraukti rolių;
+- prieš patvirtindami pamatyti, kiek narių paliečiama.
+
+![RaidProtect komandos /prune meniu neaktyviems nariams šalinti](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Patvirtinimo tekste nurodoma, kas iš tikrųjų išeis:
+
+| Režimas | Nepasirinkus rolių | Pasirinkus roles |
+|---|---|---|
+| **Įtraukti** | Tik neaktyvūs nariai **be jokios rolės** | Neaktyvūs nariai, kurie **neturi jokios rolės, išskyrus** pasirinktas |
+| **Neįtraukti** | Visi neaktyvūs nariai, **nepaisant jų rolių** | Neaktyvūs nariai, kurie **neturi nė vienos** iš pasirinktų rolių |
+
+Siūlomos tik 100 žemiausių rolių. Nariai, turintys aukštesnę rolę, automatiškai neįtraukiami.
+
+:::info
+Komanda `/prune` skirta tik administratoriams. Serveryje, kuriame Discord reikalauja leidimo **Administratorius**, kad būtų galima valyti narius (bendruomenės funkcija), jį turi turėti ir RaidProtect.
+:::
+
+## <BotIcon name="Block" />Naudotojo blokavimas {#block}
+
+Naudotojas piktnaudžiauja pranešimais ar kita RaidProtect funkcija? Galite neleisti jam ja naudotis jūsų serveryje. Blokuodami ar atblokuodami pasirenkate, kurios funkcijos paliečiamos:
+
+| Tipas | Poveikis |
+|---|---|
+| **Visos sąveikos** | Blokuoja visas sąveikas su botu |
+| **Pranešimai** | Naudotojas nebegalės pateikti [pranešimų](./reports.md) |
+| **Žymos rolė** | Naudotojas nebegalės gauti [žymos rolės](./tag-role.md) |
+
+### Naudotojo blokavimas {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Naudotojo atblokavimas {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Užblokuotų naudotojų sąrašas {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Discord skirtos sankcijos {#discord-sanctions}
+
+Discord pats gali nubausti paskyrą ir skelbia šias sankcijas, kad laikytųsi [Europos reglamento](https://transparency.dsa.ec.europa.eu/). Ši komanda rodo naudotojo sankcijas.
+
+<Command name="/discord-sanctions [@user]" />
+
+Vietoj `[@user]` įrašykite paminėjimą arba ID. Komanda pasiekiama ir paspaudus dešinįjį pelės klavišą ant profilio, per **`Programėlės`**, tada **`Discord Sanctions`**.
+
+Be naudotojo ji rodo bendrą Discord saugumo statistiką per paskutines 7 dienas (skirtukai „**Kategorijos**“, „**Aptikimas**“ ir „**Vykdymas**“).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Rasta pranešimų" default>
+
+![RaidProtect komandos /discord-sanctions rasti pranešimai](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Pranešimų nerasta">
+
+![/discord-sanctions atsakymas, kai pranešimų nėra](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Komanda leidžia peržiūrėti pranešimus, išduotus nuo 2024 m. rugpjūčio 22 d. iki 2025 m. rugpjūčio 14 d. Šią informaciją tiesiogiai pateikia Discord, ir RaidProtect **negali jos keisti**.
+:::
+
+### Rodoma informacija {#displayed-sanctions}
+
+Kiekviename pranešime nurodyta **išdavimo data**, **turinio tipas**, **sankcijos tipas** ir jos **flag**.
+
+**Sankcijos tipas:**
+
+| **Sankcijos**                            | **Emoji**                                                                                                              | **Reikšmės**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Naudotojo paskelbtas turinys ištrintas.                           |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Naudotojo paskyra apribota.                                       |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Naudotojo paskyra pristabdyta.                                    |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Naudotojo paskyra ištrinta.                                       |
+
+**Sankcijos flag:**
+
+| **Vėliavėlės**                           | **Emoji**                                                                                                              | **Reikšmės**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sankcija skirta dėl neteisėto turinio.                        |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sankcija skirta po automatinio aptikimo.                          |
+
+## <BotIcon name="Sanctions" />Savo sankcijų peržiūra {#my-sanctions}
+
+Kiekvienas narys gali peržiūrėti savo sankcijas serveryje, pagal administratorių nustatytą [privatumo lygį](./sanctions.mdx#sanctions-privacy).
+
+<Command name="/my-sanctions" />
+
+Jei funkcija įjungta, mygtukas „**Peržiūrėti mano sankcijas**“ [informaciniuose skydeliuose](./display.mdx) atidaro tą patį sąrašą.
+
+## <BotIcon name="Role" />Rolės informacija {#roleinfo}
+
+Rolė gali gauti [pavojingų leidimų](/learn/discord-permissions) tik viename kanale, per override. Discord rolių sąrašas to niekada nerodo, RaidProtect kortelė rodo.
+
+<Command name="/roleinfo (@&role)" />
+
+Atsakymas laikinas: matote tik jūs. Komandą gali naudoti visi, ne daugiau kaip 5 kortelių per minutę vienam nariui, bet dalis kortelės skirta moderatoriams (savininkui arba nariui, turinčiam leidimą **Administratorius**, valdymo ar moderavimo leidimą).
+
+**Visiems:**
+
+- **Pavadinimas**, paminėjimas ir ID, **piktograma** arba emoji
+- **Sukūrimo data** ir **narių skaičius** (niekada ne narių sąrašas)
+- **Spalva** arba gradientas
+- **Padėtis** rolių sąraše, su „aukščiau už RaidProtect“ ar „žemiau už RaidProtect“
+- **Kilmė**: boto, integracijos, boost, prenumeratos rolė arba susieta rolė
+- **Rodoma atskirai** ir **Paminima**, tik kai taip yra
+- **Pavojingi leidimai**: jų skaičius ir kanalų, kuriuose rolė turi override, skaičius
+
+**Moderatoriams papildomai:**
+
+- **Įspėjimai** kortelės viršuje:
+  - **sugadintas nustatymas**: rolė naudojama RaidProtect moduliui, bet yra aukščiau už jo rolę, todėl RaidProtect negali jos nei suteikti, nei atimti;
+  - rolė **aukščiau už RaidProtect**: RaidProtect negali nubausti ją turinčio nario;
+  - rolė, kurią **gali minėti visi**.
+- **Pavojingų leidimų** ir **kitų leidimų** informacija.
+- Kanalų **override**: pirmi 3, pavojingą leidimą suteikiantys pirmiausia, tada mygtukas „**Žr. N override**“, siunčiantis visą sąrašą.
+- **Naudoja RaidProtect**: nustatymai, kuriuose naudojama rolė (captcha, automatinės rolės, botų rolės, jail, mute, Žymos rolė, budėjimo rolė, pranešimų patikima rolė, ignoruojamos rolės…), su nuoroda į kiekvieną, ne daugiau kaip 10 eilučių.
+
+Komandą `roleinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ri`), tik serveryje. [Žurnalai](./logs.md#families), susiję su role, turi mygtuką „**Rolė**“, kuris atidaro šią kortelę, ne daugiau kaip 10 kartų per minutę vienam nariui.
+
+## <BotIcon name="Emoji" />Serverio emoji {#emojis}
+
+Komanda `/emojis` rodo emoji kortelę ir nustato, kurios rolės gali jį naudoti. Ji laikosi numatytojo Discord leidimo **Tvarkyti išraiškas**, kurį galite pakeisti serverio Integracijose. Atsakymai yra laikini.
+
+### Emoji kortelė {#emojis-info}
+
+<Command name="/emojis info (emoji)" />
+
+Vietoj `(emoji)` įrašykite serverio emoji (siūlomas rašant), jo pavadinimą, ID arba tiesiog įklijuokite emoji. Kortelėje rodoma:
+
+- **Emoji** dideliu dydžiu, jo sukūrimo data ir **kas jį pridėjo** (norėdamas tai sužinoti, RaidProtect turi turėti leidimą **Tvarkyti išraiškas**).
+- **Animuota** ir **Valdoma integracijos**, tik kai taip yra.
+- **Skirta tik šioms rolėms**: rolės, kurios gali jį naudoti, rodoma ne daugiau kaip 10.
+- **Serverio vietos**: naudojami statiniai ir animuoti emoji, iš kiek, ir laisvos vietos pagal boost lygį.
+- Perspėjimas, kai emoji **nepasiekiamas**, nes serveris neteko boost lygio, suteikusio jo vietą.
+- Mygtukai „**Atidaryti vaizdą**“ ir „**Valdyti prieigą**“, kuris atidaro `/emojis roles`.
+
+Iš kito serverio įklijuotas emoji gauna sutrumpintą kortelę, o numatytasis Discord emoji savo kortelę. Komanda ribojama iki 5 naudojimų per minutę vienam nariui.
+
+[Žurnalai](./logs.md#families), susiję su emoji, turi mygtuką „**Emoji**“, kuris atidaro jo kortelę, ne daugiau kaip 10 kartų per minutę.
+
+### Emoji priskyrimas tam tikroms rolėms {#emojis-roles}
+
+Discord leidžia priskirti pasirinktinį emoji tam tikroms rolėms, bet neturi tam ekrano. Ši komanda jį atidaro.
+
+<Command name="/emojis roles (emoji)" />
+
+1. Skiltyje „**Kas gali naudoti**“ pasirinkite „**Tik šios rolės**“ arba „**Visi, išskyrus šias roles**“.
+2. Pasirinkite roles.
+3. Spustelėkite „**Išsaugoti**“, aktyvu, kai tik pasikeičia pasirinkimas.
+
+Su „**Visi, išskyrus šias roles**“ RaidProtect suteikia prieigą visoms kitoms serverio rolėms: narys, turintis ir kitą rolę, išlaiko prieigą, o narys be jokios rolės ją praranda. Nepasirinkus rolės emoji gali naudoti visi.
+
+Komanda ribojama iki 5 naudojimų per minutę ir 3 išsaugojimų per minutę vienam nariui.
+
+:::info
+Reikia leidimo **Tvarkyti išraiškas**, ir RaidProtect taip pat. Integracijos (pavyzdžiui, Twitch) valdomų emoji priskirti negalima: Discord to neleidžia.
+:::
+
+## <BotIcon name="Info" />Serverio informacija {#serverinfo}
+
+Kortelė apie serverį, kuriame esate: pavadinimas, savininkas, sukūrimo data, narių skaičius, boost lygis, įjungtos funkcijos ir kt.
+
+<Command name="/serverinfo" />
+
+Komandą `serverinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ginfo`). Ji veikia tik serveryje, kuriame įdiegtas RaidProtect.
+
+## <BotIcon name="Invite" />Kvietimo informacija {#inviteinfo}
+
+Partnerystė, reklama ar per PM gauta nuoroda? Išanalizuokite kvietimą prieš spustelėdami.
+
+<Command name="/inviteinfo (invite)" />
+
+Vietoj `(invite)` įrašykite kvietimo kodą arba nuorodą (pvz., `discord.gg/raidprotect`).
+
+Serverio kvietimui rodome, be kita ko:
+
+- **Serverį**: pavadinimą, ženklelį ir žymą, ID, narių ir prisijungusių narių skaičių, patikros lygį, lygį ir boost.
+- **Kvietimą**: paskirties kanalą (tekstinį, balso ar sceną), kūrėją, panaudojimų skaičių, galiojimo pabaigos datą, atvykus suteikiamas roles.
+- **Serverio išskirtas temas ir žaidimus** (žaidimai yra spustelėjami).
+- **Aktyvumo profilį**: didžiausio ir mažiausio aktyvumo valandas, pastovumą.
+- Mygtuką „**Prisijungti prie serverio**“.
+
+Taip pat atpažįstami draugų, privačių grupių, veiklų ir transliacijų kvietimai. Savo serverio kvietimus rasite [`/invites`](./invites.md).
+
+Serveryje atsakymas laikinas. Jei pridėsite RaidProtect prie savo Discord paskyros, `/inviteinfo` galėsite naudoti ir PM bei privačiose grupėse: tuomet atsakymas matomas pokalbyje. Komandą `inviteinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ii`).
+
+## <BotIcon name="Time" />Žinučių kaupimas talpykloje {#message-cache}
+
+Norint rasti ištrintą žinutę, RaidProtect turi ją išsaugoti prieš ištrinant. Todėl kaupimas talpykloje laiko **naujausias žinutes operatyvinėje atmintyje**, niekada nerašomas į duomenų bazę: **30 minučių** nemokamoje versijoje, **24 valandas** <PremiumTag />. Be jo komanda [`/snipe`](./moderation.mdx#snipe) ir `/modview` snipe dalis nerastų jokios žinutės.
+
+1. Naudokite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Įrankiai**“.
+3. Spustelėkite „**Įjungti**“ šalia „**Žinučių kaupimas talpykloje**“.
+
+<Settings start="home:utilities" />
+
+Kaupimas talpykloje pagal numatymą **išjungtas**. Jis įjungiamas automatiškai ir jo išjungti negalima, kai aktyvūs [anti-spam](./anti-spam.mdx) ar [pranešimai](./reports.md): šioms funkcijoms reikia skaityti žinutes. Tada mygtukas rodomas pilkas.
+
+## <BotIcon name="Display" />Informaciniai skydeliai {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Skelbkite skydelius su mygtukais savo kanaluose: `/display public` nariams, `/display staff` komandai.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Jūsų duomenys šiame serveryje {#privacy}
+
+Bet kuris narys gali pamatyti, ką RaidProtect saugo apie serverį. Atsakymą matote tik jūs.
+
+<Command name="/privacy" />
+
+- **Visada**: `/settings` pasirinkta konfigūracija (saugoma, kol RaidProtect yra serveryje) ir sankcijos (narys, moderatorius, priežastis ir datos) moderavimo istorijai.
+- **Pagal jūsų nustatymus**:
+  - žinutės, jei aktyvūs anti-spam, pranešimai ar [žinučių kaupimas talpykloje](#message-cache): 30 minučių, 24 valandos su Premium, operatyvinėje atmintyje, niekada nerašomos į duomenų bazę;
+  - pranešimai (autorius, priežastis ir pranešto pranešimo kopija), jei įjungti.
+
+Atsakyme pateikiama nuoroda į mūsų privatumo politiką, kurioje išsamiai aprašyti saugojimo terminai, dalijimasis duomenimis ir Jūsų teisės.
+
+## <BotIcon name="Support" />Atsiliepimo pateikimas {#feedback}
+
+Pasidalykite nuomone, pasiūlymu ar klaida tiesiai iš Discord, neprisijungdami prie palaikymo serverio.
+
+<Command name="/feedback" />
+
+Komanda veikia ir PM su RaidProtect. Pasirinkite atsiliepimo tipą, tada užpildykite atsidariusį langą:
+
+- **Pasiūlymas**: nukreipiame Jus į pasiūlymų puslapį.
+- **Pranešti apie klaidą**: pasirinkite kategoriją (anti-spam, anti-raid, captcha, sankcijos, Authentication Manager, konfigūracija, komandos, žurnalai, kita); jūsų pranešimas perduodamas mūsų komandai.
+- **Bendras atsiliepimas**: įvertinkite savo patirtį nuo 1 iki 5.
+- **Komplimentas**.
+
+## <BotIcon name="Activity" />RaidProtect pagrindinis puslapis {#activity-home}
+
+RaidProtect mygtukas „**Launch**“ Discord Activity atidaro **RaidProtect pagrindinį puslapį**. Jis veikia Jūsų serveryje, PM su botu ir iš RaidProtect, pridėto prie Jūsų Discord paskyros. Kanale nieko nepaskelbiama.
+
+- **Demonstracijos**: mūsų apsaugos veikiančios miniatiūriniame Discord kanale (anti-spam, anti-raid, captcha ir [HoneyPot](./honeypot.md) spąstų kanalas).
+- **Minižaidimai**: Firewall, kuriame ginate savo serverio piktogramą nuo robotų bangų, Snek, Ban Hammer ir Quick sort.
+- **Reitingai**: kiekvienam žaidimui dešimt geriausių žaidėjų jūsų serverio ir visų serverių, su jūsų vieta.
+
+## Dažni klausimai {#faq}
+
+### Kaip pašalinti neaktyvius narius Discord serveryje?
+
+Įveskite `/prune`, pasirinkite neaktyvumo trukmę nuo 1 iki 30 dienų, tada rolės, kurias įtraukti ar neįtraukti. RaidProtect parodo paliečiamų narių skaičių ir tik tada prašo patvirtinimo.
+
+### Kas gali naudoti `/prune`?
+
+Pagal numatymą tik administratoriai. Peržiūroje nurodoma paliečiamų narių skaičius prieš bet kokį šalinimą.
+
+### Kaip dubliuoti kategoriją Discord?
+
+Discord to neleidžia, bet RaidProtect leidžia: įveskite `/channel duplicate` su kategorijos paminėjimu arba [ID](../guides/id.mdx). Nukopijuojamas jos pavadinimas, leidimai ir nustatymai.
+
+### Kaip ištrinti visas Discord kanalo žinutes?
+
+Įveskite `/channel clear`: kanalas ištrinamas ir sukuriamas iš naujo toks pats, be žinučių. Tai negrįžtama, o kanalo webhook taip pat prarandami. Norėdami ištrinti tik dalį žinučių, naudokite [`/clear`](./moderation.mdx#clear).
+
+### Kaip sužinoti Discord paskyros sukūrimo datą?
+
+Įveskite `/userinfo` su paskyros paminėjimu arba [ID](../guides/id.mdx). Kortelėje rodoma jos sukūrimo data, o jei naudotojas yra jūsų serverio narys, ir prisijungimo data.
+
+### Kodėl `/snipe` nerandama jokios žinutės?
+
+`/snipe` skaito žinutes, saugomas atmintyje 30 minučių (24 valandas [Premium](/premium) serveryje). Įjunkite [žinučių kaupimą talpykloje](#message-cache) `/settings` skirtuke Įrankiai arba įjunkite anti-spam ar pranešimus, kurie jį įjungia automatiškai.
+
+### Kaip patikrinti Discord kvietimą prieš prisijungiant prie serverio?
+
+Naudokite `/inviteinfo` su kvietimo kodu arba nuoroda: rodome serverį, jo kūrėją, aktyvumą ir atvykus suteikiamas roles.
+
+### Ką RaidProtect saugo apie mano serverį?
+
+Komanda `/privacy` tai išsamiai aprašo: konfigūraciją ir sankcijas nuolat, o pagal jūsų nustatymus ir atmintyje esančias žinutes (30 minučių, 24 valandas su Premium) bei pranešimus.

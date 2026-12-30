@@ -1,38 +1,56 @@
 ---
-title: Language
-description: "Change RaidProtect's language to match your community: the bot is available in French, English, German, Spanish and Portuguese."
+title: "Change RaidProtect's language"
+sidebar_label: Language
+description: "Change RaidProtect's language on your Discord server: 30 languages, or your server's own language followed automatically."
+keywords: ["translate", "english", "french", "change language", "bot language"]
 ---
 
-import { LanguageSettingsMockup } from '@site/src/components/DiscordMessage/mockups/settings-menus';
+import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect allows you to choose the language used by the bot to best suit your Discord community.
+RaidProtect speaks every language of Discord. You choose the one your members see in its public messages, or let it follow your server's language.
 
-:::note
-If your server is set as a community server (Discord setting), RaidProtect will by default use the language configured in the server's **community settings**.
-:::
+- **Public messages** (logs, captcha, reports...): they are shown in the language chosen for the server.
+- **Private or temporary messages**: they are shown in the language of the person using the bot, which they can [choose themselves](#me).
 
-**Public Messages:** The configured language only affects public messages sent by RaidProtect in your server (logs, captcha messages, reports, etc.).
+## <BotIcon name="Settings" />Change the bot's language {#change}
 
-**Ephemeral Messages:** These private or temporary messages remain displayed in the language of the user interacting with the bot.
+1. Run the [`/settings` command](./setup.md#settings).
+2. In the "**General**" tab, click "**Edit**" next to "**Language**".
+3. Choose the language you want, then confirm. Languages in the Latin alphabet are in the first list, the others in the second one, "**Other languages**".
 
-## 🌐 List of Supported Languages {#supported}
+<SettingsModal name="lang" />
 
-- **French**
-- **English**
-- **German**
-- **Spanish**
-- **Brazilian Portuguese**
+The change is immediate and appears in the server's logs.
 
-## ⚙️ Changing the Bot's Language {#change}
+### Follow the server's language {#follow}
 
-- Use the [`/settings` command](./setup.md#settings).
-- Select the "**Language**" button.
-- Choose the desired language.
+The first option, "**Follow the server language**", uses the main language set in Discord's Community settings. This is the default setting.
 
-<LanguageSettingsMockup />
+## <BotIcon name="User" />Choose the language of your replies {#me}
 
-Once the language is selected, the bot will automatically adapt all its messages, notifications, and commands to the chosen language for your server.
+<Command name="/me" />
 
-:::info
-RaidProtect's language support is constantly evolving! [Suggest](https://suggestions.raidprotect.bot) languages you'd like to see on the bot or [vote](https://suggestions.raidprotect.bot) for proposed languages to have them added.
-:::
+By default, RaidProtect replies to you in the language of your Discord app. To change it, run `/me` and pick a language from the list. It applies to your replies on every server, and changes nothing for other members.
+
+To go back to the default, choose "**Follow Discord's language**".
+
+## <BotIcon name="Language" />Available languages {#supported}
+
+| List | Languages |
+|---|---|
+| **Latin alphabet** | French, English, Spanish, German, Brazilian Portuguese, Italian, Turkish, Vietnamese, Indonesian, Czech, Danish, Croatian, Lithuanian, Hungarian, Dutch, Norwegian, Polish, Romanian, Finnish, Swedish |
+| "**Other languages**" | Japanese, Simplified Chinese, Traditional Chinese, Korean, Russian, Ukrainian, Bulgarian, Greek, Hindi, Thai |
+
+A member who uses British English or Latin American Spanish receives English or Spanish.
+
+A language is missing? [Suggest it or vote](https://suggestions.raidprotect.bot) for those already proposed.
+
+## Frequently asked questions {#faq}
+
+### How do I set RaidProtect to English?
+
+In `/settings`, "**General**" tab, click "**Edit**" next to "**Language**", then choose English. You can also choose the language during installation, with `/setup`.
+
+### Why does the bot answer me in a different language than the server's?
+
+Private or temporary replies are shown in the language of the person using the bot, not the server's. Only public messages follow the language chosen in `/settings`. To choose yours, run [`/me`](#me).

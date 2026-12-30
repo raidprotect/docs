@@ -1,0 +1,128 @@
+---
+title: "Informationspaneler på Discord til dine medlemmer"
+heading: "Informationspaneler til dine medlemmer og dit staff"
+sidebar_label: Informationspaneler
+description: "Udgiv paneler på din Discord-server, der forklarer dine medlemmer DM'er, sanktioner og anmeldelser, og andre til dit staff."
+keywords: ["panel", "infobesked", "embed", "knapper", "regelbesked"]
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+Hvorfor er DM'erne lukkede? Hvor ser jeg mine sanktioner? Hvordan anmelder jeg en? Et **informationspanel** svarer på disse spørgsmål i en kanal på din Discord-server med knapper, så man kan handle med det samme. Du opretter det med kommandoen `/display`, og RaidProtect udgiver det.
+
+<DisplayMockup />
+
+<InBrief>
+
+- <BotIcon name="DisplayWhite" />**Hvad det bruges til:** at informere dine medlemmer i en kanal eller give dit team knapper at arbejde med.
+- <BotIcon name="Settings" />**Kommandoerne:** `/display public` og `/display staff`
+
+</InBrief>
+
+## <BotIcon name="DisplayWhite" />Hvordan fungerer panelerne? {#working}
+
+Hvert panel er en besked, som botten udgiver i den kanal, du vælger. Det optager en plads med sit eget indhold og sine egne funktioner. Der findes to slags, og hver har sin kommando.
+
+<Command name="/display public" />
+
+Paneler til dine medlemmer: lukning af DM'er, sanktioner, anmeldelse…
+
+<Command name="/display staff" />
+
+Paneler forbeholdt dit team: [DISCON](./discon.md), rolletagning, dokumentation, vagt.
+
+| Pladser | Gratis | <PremiumTag /> | Derudover, forbeholdt |
+|---|---|---|---|
+| Offentlige paneler | 2 | 4 | 1 til Fængsel-indholdet |
+| Staffpaneler | 1 | 4 | 1 til panelet [DISCON](./discon.md) |
+
+Panelet til [captchaen](./captcha.md) optager ikke en plads.
+
+## <BotIcon name="Info" />Typer af indhold {#content}
+
+Hvert offentligt panel kan indeholde ét eller flere af følgende indhold:
+
+- **Lukning af DM:** informerer medlemmerne om status for [lukningen af DM'er](./dm-lock.mdx). Viser, om DM'erne er låst eller ej, og forklarer, at kun venner, staff, bots og tidligere kontakter kan sende DM'er.
+- **Fængsel:** viser en besked til medlemmer i jail om, at deres adgang til serveren er begrænset, fordi de ikke har overholdt reglerne.
+- **Sanktioner:** viser medlemmerne, hvordan de ser historikken over deres egne sanktioner med kommandoen `/my-sanctions`.
+- **Anmeldelse:** forklarer medlemmerne, hvordan de anmelder en bruger eller en besked med kommandoen `/report` eller kontekstmenuen (højreklik).
+
+## <BotIcon name="Custom" />Funktioner {#features}
+
+Ud over indholdet kan hvert offentligt panel aktivere interaktive funktioner:
+
+- **Oversættelse:** tilføjer en knap, så medlemmerne kan oversætte panelet til alle de sprog, Discord understøtter.
+- **Adgang til sanktioner:** tilføjer en knap »**Se mine sanktioner**«, så medlemmerne kan se deres sanktioner direkte.
+- **Anmeldelse:** tilføjer en knap »**Anmeld et medlem**« til hurtigt at anmelde en bruger.
+
+### Vis uden container {#plain}
+
+Hvis et panel skal falde i ét med din kanal, uden ramme og farvebjælke, skal du markere »**Vis uden container**«, når du opretter eller redigerer det. Valget gælder kun for dette panel, uanset om det er offentligt eller til staff.
+
+{/* TODO: Tilføj et skærmbillede af /display public */}
+
+## <BotIcon name="Pin" />Forbeholdte pladser {#reserved-slot}
+
+Nogle paneler administreres af deres eget modul og ikke af `/display`:
+
+- **Fængsel:** den sidste offentlige plads er forbeholdt Fængsel-indholdet. Dets kanal indstilles kun under <SettingsPath to={['Moderering', 'Sanktioner', 'Jail']} /> med »**Rediger kanalen**« ([se fængslet](./sanctions.mdx#jail)). Du kan derimod tilføje indhold og funktioner dertil fra `/display public`.
+- **Captcha:** panelet til [captchaen](./captcha.md) sættes op og fjernes af captchaen selv (<SettingsPath to={['Ankomster', 'Captcha']} />). Det kan hverken oprettes eller slettes fra `/display`.
+- **DISCON**: [DISCON](./discon.md#panel)-panelet optager den forbeholdte plads i `/display staff`. Dets kanal kan kun indstilles med `/discon`.
+
+## <BotIcon name="User" />Staffpaneler {#staff}
+
+Kommandoen `/display staff` administrerer paneler til dit team, som udgives i kanaler forbeholdt staff. Du har ret til 1 plads eller 4 med <PremiumTag /> plus pladsen til [DISCON](./discon.md).
+
+:::warning
+Knapperne på staffpaneler tjekker ikke tilladelserne hos den, der klikker: **det er adgangen til kanalen, der fungerer som kontrol**. Udgiv dem kun i kanaler, der er forbeholdt dit team.
+:::
+
+### Indhold kun til staff {#staff-content}
+
+Hvert staffindhold tilføjer automatisk sin knap til panelet:
+
+- **DISCON**: Serverens fareniveau og dens fem knapper. Dette indhold er forbeholdt DISCON-pladsen og administreres fra [DISCON-opsætningen](./discon.md#config). Du kan tilføje andet indhold til dette panel fra `/display staff`.
+- **Tag en rolle**: En knap, der åbner valget af de roller, som [Authentification Manager](./authentication-manager.mdx#auth) beskytter, ligesom kommandoen `/auth`.
+- **Dokumentation**: En knap til moderationsdokumentationen og en påmindelse om de nyttige kommandoer (`/modview`, `/sanctions`, `/clear`).
+- **På vagt**: En knap, der tilføjer eller fjerner [vagtrollen](./moderation.mdx#onduty), ligesom kommandoen `/onduty`.
+
+Funktionen **Oversættelse** er også tilgængelig på staffpaneler.
+
+## <BotIcon name="Refresh" />Opdatering af panelerne {#update}
+
+Når du ændrer botens sprog, eller RaidProtect opdaterer panelernes indhold, markerer en indikator de paneler, der ikke er ajour. Vælg så »**Opdatér**« i menuen »...« for deres plads.
+
+## <BotIcon name="Settings" />Rediger eller slet et panel {#edit}
+
+I menuen `/display public` eller `/display staff` har hver optaget plads en menu »...« til at:
+
+- **Rediger:** ændre kanal, indhold, funktioner eller [visningen uden container](#plain) for panelet.
+- **Slet:** fjerne panelet fra kanalen og frigøre pladsen.
+
+Kanalen for de forbeholdte pladser (Fængsel, DISCON) ændres fra deres modul.
+
+## Ofte stillede spørgsmål {#faq}
+
+### Hvordan opretter jeg et informationspanel på Discord?
+
+Kør `/display public`, og vælg derefter panelets kanal, indhold og funktioner. RaidProtect udgiver det i denne kanal. Du skal have tilladelsen **Administrer server**.
+
+### Hvordan fjerner jeg rammen og farvebjælken på et panel?
+
+Markér »**Vis uden container**«, når du opretter eller redigerer panelet. Indstillingen ændrer kun dette panel.
+
+### Kan medlemmerne læse et panel på deres eget sprog?
+
+Ja, hvis du aktiverer funktionen **Oversættelse**. En knap lader dem så oversætte panelet til alle de sprog, Discord understøtter.
+
+### Hvad er forskellen på `/display public` og `/display staff`?
+
+`/display public` udgiver paneler til dine medlemmer (DM'er, sanktioner, anmeldelser). `/display staff` udgiver paneler til dit team: DISCON-niveau, beskyttede roller, dokumentation og vagt.
+
+### Hvor mange paneler kan jeg oprette?
+
+Et offentligt: 2 paneler i den gratis version, 4 med [Premium](/premium) plus pladsen til Fængsel. Et staffpanel: 1 panel i den gratis version, 4 med Premium plus pladsen til DISCON.
+
+### Hvorfor kan jeg ikke slette captchaens eller DISCONs panel?
+
+Disse paneler tilhører deres modul: captchaen administreres i `/settings` og DISCON med `/discon`. Hvis du sletter dem fra `/display`, ville funktionen gå i stykker uden varsel.

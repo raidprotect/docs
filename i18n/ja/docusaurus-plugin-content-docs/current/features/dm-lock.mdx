@@ -1,0 +1,118 @@
+---
+title: "Discord でメンバー間の DM を遮断（DM ロック）"
+heading: "メンバー間の DM を遮断する"
+sidebar_label: DM の遮断
+description: "サーバーのメンバー間の DM を遮断して、スパムや詐欺を防ぎます。24 時間ごとの更新は自動です。"
+keywords: ["DM", "DM宣伝", "DMスパム", "DMをブロック", "ダイレクトメッセージ禁止"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+悪意のあるアカウントがサーバーに参加すると、運営チームの目の届かないところで、全メンバーにダイレクトメッセージを送れてしまいます。RaidProtect の **DM の遮断**は、そのメッセージをブロックします。Discord が提供する遮断は最長 24 時間ですが、有効にしている間は、RaidProtect が更新し続けます。
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**用途**：スパマーや[詐欺師](/learn/discord-scams)が、メンバーに DM を送れないようにします。
+- <BotIcon name="Settings" />**設定場所**：<SettingsPath to={['保護', 'DM の遮断']} />、または `/dmlock` コマンド
+
+</InBrief>
+
+## <BotIcon name="Alert" />DM を遮断するのはどんなとき？ {#recommendations}
+
+- **公開サーバーや人の多いサーバー**：メンバーが多いほど、DM でのスパムや嫌がらせのリスクが高まります。
+- **注意が必要な時期**：サービスの開始、重要なお知らせ、コンテスト、プロモーションは、[フィッシング](/learn/token-grabber)や詐欺の標的になりやすい時期です。
+- **若いコミュニティ**：未成年のメンバーが多いサーバーでは、DM を制限すると、不適切なやり取りを防ぎやすくなります。
+
+## <BotIcon name="DmlockWhite" />仕組み {#working}
+
+RaidProtect は、Discord のセキュリティ操作「DM を一時停止」（最長 24 時間）を使います。期限が切れる前に更新するので、誰も気にしなくても、DM が途中で再開されることはありません。
+
+メンバーは、次の相手とは引き続き DM できます。
+- フレンド
+- すでにやり取りしたことがある相手
+- ボット
+- 運営メンバー
+
+:::warning
+DM の遮断には、Discord のコミュニティ機能が必要です。[サーバーでコミュニティが有効になっているか確認してください。](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />DM を遮断する {#config}
+
+1. [`/settings` コマンド](../setup.md#settings)を実行します。
+2. 「**保護**」タブを開きます。
+3. 「**DM の遮断**」の横にある「**編集**」をクリックします。
+4. 表示されたウィンドウで「**サーバーのダイレクトメッセージを閉じる**」のチェックを入れるか外して、確定します。
+
+<SettingsModal name="dmlock" />
+
+### /dmlock コマンド {#dmlock}
+
+<Command name="/dmlock" />
+
+このコマンドは「**DM 遮断の設定**」画面を開きます。保護を有効または無効にするスイッチがあります。前提条件（コミュニティ、または「**サーバー管理**」の権限）が足りない場合は、そのことが画面に表示されます。直したら、「**更新**」をクリックして、もう一度確認してください。
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />/dmlock-info でメンバーに知らせる {#info}
+
+<Command name="/dmlock-info" />
+
+DM を送れなかった新しいメンバーは、運営チームに理由を尋ねるかもしれません。このコマンドがその答えになります。サーバーで DM が閉じているか開いているか、その理由（スパム、詐欺、フィッシング）、そして今もやり取りできる相手（フレンド、運営メンバー、ボット、以前の連絡先）を表示します。
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="有効" default>
+
+![dmlock-info コマンド（有効）のスクリーンショット](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="無効">
+
+![dmlock-info コマンド（無効）のスクリーンショット](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### 使い方のヒント {#bonnes-pratiques}
+
+- 活発なメンバーに `/dmlock-info` を使ってもらい、新しいメンバーの質問に答えてもらいましょう。
+- メッセージを定期的に表示するか、ウェルカムのチャンネルにピン留めしましょう。
+- ルールやお知らせに添えて、サーバーのスパム対策の方針を伝えましょう。
+
+## よくある質問 {#faq}
+
+### Discord サーバーのメンバー同士が DM を送れないようにするには？
+
+`/dmlock` で DM の遮断を有効にします。面識のないメンバー同士の DM はブロックされ、フレンド、以前にやり取りした相手、ボット、運営メンバーは引き続き送れます。
+
+### DM の遮断はどこで有効にしますか？
+
+`/settings` の「保護」タブで、「DM の遮断」の横にある「編集」をクリックし、「サーバーのダイレクトメッセージを閉じる」にチェックを入れます。`/dmlock` コマンドでも専用画面を開けます。
+
+### DM の遮断を有効にできないのはなぜですか？
+
+前提条件が足りていません。サーバーで Discord のコミュニティモードが有効になっていて、RaidProtect に「サーバー管理」権限が必要です。
+
+### DM はどのくらいの間、閉じたままですか？
+
+保護が有効な間ずっとです。Discord のセキュリティ操作は最長 24 時間ですが、DM の遮断を無効にするまで、こちらが自動で更新します。
+
+### メンバーは、まだ DM を送り合えますか？
+
+フレンドである場合や、すでにやり取りしたことがある場合は送れます。ボットや運営メンバーも、常に DM を送れます。
+
+### レイドの間だけ DM を遮断できますか？
+
+はい。Auto RaidMode の[DM を遮断](./raid-mode.md#close-dm)オプションを使います。レイドモードが有効になると DM が遮断され、終わると元の設定に戻ります。このオプションは、「**招待をブロック**」の対応でのみ適用されます。
+
+### DISCON は DM の遮断を有効にしますか？
+
+はい、[DISCON](./discon.md) のレベル 3 以上で有効にします。レベルが下がったときは、DISCON が有効にした場合に限って無効にします。

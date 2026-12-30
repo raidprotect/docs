@@ -1,6 +1,7 @@
 import { translate } from "@docusaurus/Translate";
 import DiscordMessage from "../index";
 import type { DiscordMessageData } from "../types";
+import { BOT_VERSION } from "./version";
 import concept from "./concept.module.css";
 
 /* Mockup du menu principal /settings, répliqué depuis le rendu réel du bot
@@ -88,7 +89,7 @@ export default function SettingsMockup() {
             value: `> ${translate({ id: "mockup.settings.enabled", message: "Activé" })}`,
           },
         ],
-        footer: { text: "RaidProtect v3.4.0 • Configuration" },
+        footer: { text: `RaidProtect v${BOT_VERSION} • Configuration` },
       },
     ],
     components: [

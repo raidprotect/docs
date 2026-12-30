@@ -1,39 +1,86 @@
 ---
-title: Beitrittssperre
-description: "Die Beitrittssperre von RaidProtect blockiert Neuzugänge auf Ihrem Discord-Server dauerhaft, über das native 24-Stunden-Limit von Discord hinaus."
+title: "Discord-Server für neue Mitglieder schließen"
+heading: "Den Server für neue Mitglieder schließen"
+sidebar_label: Beitrittssperre
+description: "Schließen Sie Ihren Discord-Server mit /joinlock für neue Mitglieder, so lange Sie wollen, ohne das 24-Stunden-Limit von Discord."
+keywords: ["Server schließen", "Beitritte blockieren", "keine neuen Mitglieder", "Einladungen pausieren", "Server sperren"]
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
-{/* <JoinLockMockup /> : masquée pour le moment */}
+{/* <JoinLockMockup /> : vorerst ausgeblendet */}
 
-import SeparatedBox from '@site/src/components/SeparatedBox';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+Discord erlaubt es, Beitritte zu pausieren, aber nur für 24 Stunden: Danach müssen Sie es von Hand erneuern. Die **Beitrittssperre** (oder Join Lock) von RaidProtect schließt Ihren Discord-Server für neue Mitglieder, bis Sie sie deaktivieren.
 
-Die Funktion **Beitrittssperre** von RaidProtect ermöglicht es, den Zugang für neue Mitglieder auf dem Server dauerhaft zu schließen, und übertrifft damit die native Einschränkung von Discord, die diese Blockierung über die Sicherheitsaktion "Beitritte pausieren" nur für 24 Stunden erlaubt.
+<InBrief>
 
-## 🚦 Anwendungsfälle und Empfehlungen {#recommendations}
+- <BotIcon name="Block" />**Wofür:** niemanden mehr hereinlassen, für eine unbegrenzte Dauer.
+- <BotIcon name="Time" />**Standard:** Sie ist deaktiviert und wird nur von Hand aktiviert.
+- <BotIcon name="SupportsCommand" />**Der Befehl:** `/joinlock`
 
-- **Private und geschlossene Server:** Die Beitrittssperre wird besonders für Server empfohlen, die privat bleiben müssen und keine neuen Mitglieder wünschen (Unternehmensserver, kleine Teams, private Gruppen).
-- **Staff-Server:** Für Server, die dem Moderations- oder Administrationsteam gewidmet sind, bei denen nur autorisierte Mitglieder Zugang haben sollen.
-- **Unternehmens- oder professionelle Server:** Für Organisationen, die Discord intern nutzen und sicherstellen möchten, dass nur aktuelle Mitarbeiter auf den Server zugreifen können.
-- **Communities mit begrenzter Größe:** Für Server, die ihre gewünschte Maximalgröße erreicht haben und dauerhaft keine neuen Mitglieder mehr aufnehmen möchten.
+</InBrief>
 
-## ❓ Funktionsweise der Beitrittssperre {#working}
+## <BotIcon name="User" />Wann sollten Sie Ihren Server schließen? {#recommendations}
 
-RaidProtect schließt die Beitritte auf Ihrem Server endgültig. Im Gegensatz zur nativen Funktion von Discord, die alle 24 Stunden eine manuelle Erneuerung erfordert, ermöglicht diese Methode eine dauerhafte Blockierung ohne Eingriff.
+- **Privater Server:** eine private Gruppe oder ein kleines Team, das keine Neuen erwartet.
+- **Team-Server:** Nur bereits berechtigte Mitglieder des Moderations- oder Administrationsteams sollen Zugang haben.
+- **Firmenserver:** Sie nutzen Discord intern, und nur aktuelle Mitarbeiter sollen Zugang zum Server haben.
+- **Community mit begrenzter Größe:** Der Server hat die gewünschte Größe erreicht.
+
+Um eine Welle von Konten für einige Minuten oder Stunden zu stoppen, nutzen Sie lieber den [RaidMode](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Wie funktioniert das? {#working}
+
+Die Beitrittssperre wendet auf Neuankömmlinge die [Aktion während des Raids](./raid-mode.md#action) an, die Sie für den Auto RaidMode gewählt haben. Diese Aktion entscheidet also, ob der Server wirklich geschlossen ist:
+
+| Aktion während des Raids | Was mit neuen Mitgliedern passiert | Server geschlossen? |
+|---|---|---|
+| „**Einladungen sperren**“ (Standard) | Die Einladungen des Servers werden deaktiviert, niemand kommt herein. | Ja |
+| „**Ankömmlinge kicken**“ <PremiumTag /> | Jeder Ankömmling wird gekickt, mit einer privaten Nachricht, die ihm sagt, dass Beitritte geschlossen sind. | Ja |
+| „**Captcha während des Raids eingefroren**“ | Ankömmlinge warten hinter dem Captcha, solange die Beitrittssperre aktiv ist. | Ja |
+| „**Zum Captcha schicken**“ | Ankömmlinge **treten ein, nachdem sie das [Captcha](./captcha.md) gelöst haben**. | Nein |
+
+Bereits anwesende Mitglieder bemerken keinen Unterschied. Die [Willkommensnachricht](./onboarding.md#welcome-message) pausiert, solange die Beitrittssperre aktiv ist.
+
+:::warning
+„**Einladungen sperren**“ erfordert die Community-Funktionen von Discord. [Prüfen Sie, ob die Community auf Ihrem Server aktiviert ist.](../guides/community.md) Die anderen Aktionen funktionieren ohne sie.
+:::
+
+## <BotIcon name="Settings" />Die Beitrittssperre aktivieren oder deaktivieren {#config}
+
+<Command name="/joinlock [status]" />
+
+- **Ohne Option** zeigt der Befehl den Status der Beitrittssperre mit einer Schaltfläche „**Aktivieren**“ oder „**Deaktivieren**“.
+- **`[status]`**: `True` zum Aktivieren, `False` zum direkten Deaktivieren.
+
+![Screenshot des Befehls /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Bei jeder Statusänderung wird eine Nachricht im Log-Kanal gepostet. Der Befehl ist auch [per Präfix nutzbar](../guides/prefix.md).
+
+Um zu ändern, was mit neuen Mitgliedern passiert: <SettingsPath to={['Ankünfte', 'Auto RaidMode', 'Aktion während des Raids']} />
 
 :::info
-Mitglieder, die bereits auf dem Server sind, bleiben aktiv und können den Server weiterhin normal nutzen.
-:::
-:::warning
-Die Community-Funktionen von Discord sind für die ordnungsgemäße Funktion der Beitrittssperre unerlässlich. [Folgen Sie unserer Anleitung, um die Aktivierung der Community auf Ihrem Server zu überprüfen.](../guides/community.md)
+Solange die Beitrittssperre aktiv ist, ist der [Befehl `/raidmode`](./raid-mode.md#enable) nicht verfügbar: Deaktivieren Sie zuerst die Beitrittssperre.
 :::
 
-## 🚩 Konfiguration der Beitrittssperre {#config}
+## Häufig gestellte Fragen {#faq}
 
-1. Führen Sie den Befehl `/joinlock` aus.
-2. Klicken Sie auf die Schaltfläche "**Aktivieren**" oder "**Deaktivieren**".
+### Wie verhindere ich, dass neue Mitglieder einem Discord-Server beitreten?
 
-![Screenshot der Beitrittssperre-Einstellung](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+Geben Sie `/joinlock` ein und klicken Sie auf „**Aktivieren**“. Standardmäßig werden die Einladungen des Servers deaktiviert, und niemand kann mehr herein. Sie brauchen die Berechtigung „**Server verwalten**“.
+
+### Wie lange kann man einen Discord-Server schließen?
+
+So lange Sie wollen. Die Sicherheitsaktion von Discord endet nach 24 Stunden; die Beitrittssperre bleibt aktiv, bis Sie sie deaktivieren, ohne dass Sie etwas erneuern müssen.
+
+### Was ist der Unterschied zum RaidMode?
+
+Der [RaidMode](./raid-mode.md) ist befristet (höchstens 24 Stunden) und kann sich bei einer Welle von selbst aktivieren. Die Beitrittssperre wird von Hand aktiviert und bleibt bestehen, bis Sie sie deaktivieren.
+
+### Muss die Discord-Community aktiviert sein?
+
+Nur wenn die Aktion während des Raids des Auto RaidMode „**Einladungen sperren**“ lautet. Mit den anderen Aktionen funktioniert die Beitrittssperre ohne die Community.
+
+### Können neue Mitglieder noch beitreten?
+
+Nein, mit „**Einladungen sperren**“, „**Ankömmlinge kicken**“ oder „**Captcha während des Raids eingefroren**“. Mit „**Zum Captcha schicken**“ treten sie nach dem Lösen des Captchas bei.

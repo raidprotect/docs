@@ -7,10 +7,26 @@
   line-height: 1.2em;
 }
 
-.container404 {
-  text-align: center;
-  justify-content: space-between;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
   align-items: center;
+  gap: 72px;
+}
+
+.container404 {
+  min-width: 0;
+}
+
+@media screen and (max-width: 996px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .game {
+    margin: 0 auto;
+  }
 }
 
 .container404 p {
@@ -40,7 +56,6 @@
   grid-column-gap: 30px;
   grid-row-gap: 15px;
   flex-flow: wrap;
-  justify-content: center;
   align-items: center;
   display: flex;
 }

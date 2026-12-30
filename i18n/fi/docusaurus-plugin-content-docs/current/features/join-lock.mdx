@@ -1,0 +1,86 @@
+---
+title: "Sulje Discord-palvelin uusilta jäseniltä"
+heading: "Sulje palvelin uusilta jäseniltä"
+sidebar_label: Join lock
+description: "Sulje Discord-palvelimesi uusilta jäseniltä niin pitkäksi aikaa kuin haluat /joinlock-komennolla, ilman Discordin 24 tunnin rajaa."
+keywords: ["sulje palvelin", "estä liittyminen", "ei uusia jäseniä", "keskeytä kutsut", "lukitse palvelin"]
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : piilotettu toistaiseksi */}
+
+Discord antaa keskeyttää uudet liittymiset, mutta vain 24 tunniksi: sen jälkeen se pitää tehdä uudestaan käsin. RaidProtectin **Join lock** sulkee Discord-palvelimesi uusilta jäseniltä, kunnes poistat sen käytöstä.
+
+<InBrief>
+
+- <BotIcon name="Block" />**Mihin tämä on:** ettei kukaan pääse sisään, rajattoman ajan.
+- <BotIcon name="Time" />**Oletus:** pois käytöstä, se otetaan käyttöön vain käsin.
+- <BotIcon name="SupportsCommand" />**Komento:** `/joinlock`
+
+</InBrief>
+
+## <BotIcon name="User" />Milloin palvelin kannattaa sulkea? {#recommendations}
+
+- **Yksityinen palvelin:** yksityinen ryhmä tai pieni tiimi, joka ei odota uusia jäseniä.
+- **Tiimipalvelin:** vain moderointi- tai ylläpitotiimin jo hyväksytyt jäsenet saavat päästä sinne.
+- **Yrityspalvelin:** käytät Discordia sisäisesti, ja vain nykyisten työntekijöiden kuuluu päästä palvelimelle.
+- **Rajatun kokoinen yhteisö:** palvelin on saavuttanut haluamasi koon.
+
+Jos haluat pysäyttää tilien aallon muutamaksi minuutiksi tai tunniksi, käytä mieluummin [RaidModea](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Miten se toimii? {#working}
+
+Join lock soveltaa saapuviin jäseniin [toimintoa raidin aikana](./raid-mode.md#action), jonka olet valinnut Auto RaidModelle. Tämä toiminto ratkaisee, onko palvelin oikeasti suljettu:
+
+| Toiminto raidin aikana | Mitä uusille jäsenille tapahtuu | Palvelin suljettu? |
+|---|---|---|
+| ”**Estä kutsut**” (oletus) | Palvelimen kutsut poistetaan käytöstä, kukaan ei pääse sisään. | Kyllä |
+| ”**Poista saapuvat**” <PremiumTag /> | Jokainen saapuva poistetaan palvelimelta, ja hän saa yksityisviestin, jonka mukaan liittymiset on suljettu. | Kyllä |
+| ”**Captcha jäädytetty raidin ajaksi**” | Saapuvat odottavat captchan takana niin kauan kuin Join lock on käytössä. | Kyllä |
+| ”**Ohjaa captchaan**” | Saapuvat **pääsevät sisään ratkaistuaan [captchan](./captcha.md)**. | Ei |
+
+Palvelimella jo olevat jäsenet eivät huomaa eroa. [Tervetuloviesti](./onboarding.md#welcome-message) on tauolla, kunnes Join lock poistetaan käytöstä.
+
+:::warning
+”**Estä kutsut**” vaatii Discordin yhteisöominaisuudet. [Tarkista, että yhteisö on otettu käyttöön palvelimellasi.](../guides/community.md) Muut toiminnot toimivat ilman sitä.
+:::
+
+## <BotIcon name="Settings" />Ota Join lock käyttöön tai poista se käytöstä {#config}
+
+<Command name="/joinlock [status]" />
+
+- **Ilman valintaa** komento näyttää Join lockin tilan sekä ”**Ota käyttöön**”- tai ”**Poista käytöstä**”-painikkeen.
+- **`[status]`**: `True` ottaa sen käyttöön ja `False` poistaa sen käytöstä suoraan.
+
+![Kuvakaappaus /joinlock-komennosta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Jokaisesta tilan muutoksesta lähetetään viesti lokikanavalle. Komentoa voi käyttää myös [etuliitteellä](../guides/prefix.md).
+
+Muuttaaksesi sitä, mitä uusille jäsenille tapahtuu: <SettingsPath to={['Saapuvat', 'Auto RaidMode', 'Toimi raidin aikana']} />
+
+:::info
+Kun Join lock on käytössä, [`/raidmode`-komento](./raid-mode.md#enable) ei ole käytettävissä: poista ensin Join lock käytöstä.
+:::
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miten estän uusia jäseniä liittymästä Discord-palvelimeen?
+
+Käytä `/joinlock` ja napsauta ”**Ota käyttöön**”. Oletuksena palvelimen kutsut poistetaan käytöstä, eikä kukaan pääse enää sisään. Tarvitset oikeuden ”**Hallinnoi palvelinta**”.
+
+### Kuinka pitkäksi aikaa Discord-palvelimen voi sulkea?
+
+Niin pitkäksi kuin haluat. Discordin turvatoiminto päättyy 24 tunnin jälkeen; Join lock pysyy käytössä, kunnes poistat sen, eikä sitä tarvitse uusia.
+
+### Mitä eroa on RaidModella?
+
+[RaidMode](./raid-mode.md) on tilapäinen (enintään 24 tuntia) ja voi käynnistyä itsestään raidin aikana. Join lock otetaan käyttöön käsin, ja se pysyy päällä, kunnes poistat sen.
+
+### Pitääkö Discord-yhteisö ottaa käyttöön?
+
+Vain jos Auto RaidModen toiminto raidin aikana on ”**Estä kutsut**”. Muilla toiminnoilla Join lock toimii ilman yhteisöä.
+
+### Pääsevätkö uudet jäsenet silti sisään?
+
+Ei, kun toiminto on ”**Estä kutsut**”, ”**Poista saapuvat**” tai ”**Captcha jäädytetty raidin ajaksi**”. Toiminnolla ”**Ohjaa captchaan**” he pääsevät sisään ratkaistuaan captchan.

@@ -1,0 +1,10 @@
+release:
+  label: Aktualizace
+language:
+  label: Jazyk
+threats:
+  label: Počasí hrozeb
+faq:
+  label: FAQ
+community:
+  label: Komunita

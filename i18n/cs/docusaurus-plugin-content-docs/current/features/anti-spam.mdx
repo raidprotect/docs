@@ -1,0 +1,303 @@
+---
+title: "Anti-spam na Discordu: automatické blokování spamu"
+heading: "Anti-spam: automatické blokování spamu"
+sidebar_label: Anti-spam
+description: "Anti-spam RaidProtectu sám sankcionuje spam na vašem Discord serveru: flood, odkazy, zmínky, selfboty. Nastavení, sankce a výjimky."
+keywords: ["flood", "spamování", "spam zpráv", "spam odkazů", "hromadné zmínky", "reklama", "opakování"]
+---
+
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Jediný účet, který [spamuje](/learn/spam-discord), dokáže během několika sekund zaplavit kanál na Discordu: zprávy v dávkách, kopírování a vkládání, odkazy, hromadné zmínky. **Anti-spam** RaidProtectu tento účet pozná a automaticky ho sankcionuje, aniž by musel zasáhnout moderátor. Rozpozná také [selfboty](/learn/self-bot) a spam rozložený do více kanálů.
+
+<AntiSpamMockup />
+
+<InBrief>
+
+- <BotIcon name="AntispamWhite" />**K čemu to je:** sankcionovat člena, který posílá příliš mnoho zpráv nebo vytváří příliš mnoho vláken či pozvánek.
+- <BotIcon name="Time" />**Výchozí stav:** je vypnutý. Po zapnutí používá [předvolbu Standardní](#presets).
+- <BotIcon name="Settings" />**Kde ho nastavit:** <SettingsPath to={['Ochrana', 'Anti-spam']} />
+
+</InBrief>
+
+## <BotIcon name="AntispamWhite" />Jak anti-spam funguje? {#working}
+
+Jedna izolovaná zpráva spam není: rozhoduje opakování. Každou zprávu proto porovnáváme s posledními zprávami jejího autora.
+
+1. **Pozná typ spamu.** Deset spouštěčů sleduje každý jeden typ spamu: příliš mnoho zpráv, odkazy, zmínky, kopírované zprávy… Podrobnosti jsou v [tabulce spouštěčů](#triggers).
+2. **Zvolí sankci.** Spouštěče jsou seskupeny do čtyř rodin (**Přemíra**, **Spam**, **Automatizované** a **Spam ve více kanálech**) a každá rodina má svou sankci. Pokud spam překročí několik spouštěčů najednou, platí nejpřísnější sankce.
+3. **Sankcionuje člena.** Důvod sankce uvádí zjištěný typ spamu.
+4. **Upozorní vás.** Sankce se odešle do vašeho [kanálu logů](#logs) spolu se smazanými zprávami.
+
+## <BotIcon name="Settings" />Nastavení anti-spamu {#config}
+
+Obrazovka anti-spamu je nabídka s jednou položkou pro každý typ spamu:
+
+| Položka | Co sleduje |
+|---|---|
+| „**Zprávy**“ | Spam v kanálech: flood, duplicity, odkazy, zmínky, selfboty… |
+| „**Vlákna a příspěvky**“ | Vytváření vláken a příspěvků ve fóru v dávkách (viz [Anti-spam vláken](#threads)). |
+| „**Pozvánky**“ | Vytváření pozvánek v dávkách (viz [Anti-spam pozvánek](#invites)). |
+| „**Příchody**“ | Hromadné příchody. Tlačítko otevře [Auto RaidMode](./raid-mode.md), který je řeší. |
+
+Pod položkami „**Ignorovat**“ shrnuje [kanály, role a členy](#ignore), které žádný anti-spam z nabídky nesleduje.
+
+<Settings start="antispam" />
+
+### Zapnutí nebo vypnutí anti-spamu {#toggle}
+
+Anti-spam můžete zaškrtnout při [příkazu `/setup`](../setup.md), nebo ho zapnout kdykoli:
+
+1. Zadejte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete záložku „**Ochrana**“.
+3. Klikněte na „**Nastavit**“ vedle „**Anti-spam**“.
+4. Klikněte na „**Nastavit**“ vedle „**Zprávy**“.
+5. Klikněte na „**Zapnout**“ (nebo „**Vypnout**“) vpravo nahoře na obrazovce.
+
+Obrazovka „**Zprávy**“ seskupuje přepínač, sankce, předvolbu, výchozí délku, veřejnou zprávu o sankci a simulaci.
+
+:::warning Požadovaná oprávnění
+Anti-spam nikoho nesankcionuje, pokud RaidProtect nemá zároveň oprávnění `Zabanovat členy`, `Vyhodit členy` a `Časově omezit členy`.
+:::
+
+### Výběr předvolby {#presets}
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Vyberte předvolbu']} />
+
+**Předvolba** nastaví najednou sankci každé rodiny. Je to nejjednodušší způsob nastavení anti-spamu:
+
+| Předvolba | Přemíra | Spam | Automatizované | Spam ve více kanálech |
+|---|---|---|---|---|
+| **Mírná** | Varování | Timeout | Jail | Timeout |
+| **Standardní** *(výchozí)* | Timeout | Timeout | Jail | Jail |
+| **Přísná** *(nedoporučeno)* | Softban | Ban | Ban | Ban |
+
+**Mírná** a **Standardní** člena zadrží, ale nevyhodí: když se anti-spam splete, člen o své místo na serveru nepřijde. Jail bez nastavené role se změní na Timeout.
+
+Server, který si zvolil vlastní sankci, ji zachová, a servery, které už měly Přísnou, si ponechají ban automatizovaných účtů.
+
+Výběr zobrazuje „**Vlastní**“, když vaše nastavení neodpovídá žádné předvolbě. V takovém případě použití předvolby vaše nastavení přepíše: požádáme vás o potvrzení zaškrtnutím „**Rozumím, použít předvolbu**“. Délky vlastní některým spouštěčům se pak vrátí na [výchozí délku](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Ignorování kanálu, role nebo člena {#ignore}
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Ignorovat']} />
+
+Výjimky vyberte ve výběrech „**Ignorované kanály**“, „**Ignorované role**“ a „**Ignorovaní členové**“ (každý nejvýše 25).
+
+Výběr kanálů přijímá **kategorie** (všechny jejich kanály se pak ignorují), a také hlasové kanály, pódia a fóra. Vlákna se řídí svým nadřazeným kanálem.
+
+RaidProtect automaticky ignoruje:
+
+- **Kanály, jejichž název obsahuje „spam“.** U vlákna se bere název nadřazeného kanálu. Přepínač „**Ignorovat kanály „spam“**“ pod „**Ignorovat**“ umožňuje sledovat i je.
+- **Členy, které RaidProtect nemůže moderovat**, protože jejich role je výš než jeho.
+- **Tým** (oprávnění `Administrátor`, `Spravovat server` nebo `Spravovat zprávy`), dokud neignorujete žádnou roli ani člena.
+
+:::warning Váš tým může být sankcionován
+Jakmile do seznamu přidáte roli nebo člena, platí jen tento seznam: členové týmu, kteří v něm nejsou, mohou být sankcionováni. Řádek pod výběry ukazuje, který z obou případů platí.
+:::
+
+### Volba sankce pro každý typ spamu {#triggers}
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Sankce']} />
+
+Klikněte na „**Zobrazit podrobnosti**“ vpravo od „**Sankce**“ a poté na „**Upravit**“ u rodiny, kterou chcete nastavit. Vyberte „**Sankci**“ a podle potřeby „**Délku**“. Chcete-li vrátit všechny sankce do výchozího stavu, klikněte na „**Resetovat**“ vpravo nahoře na této obrazovce.
+
+<Settings start="antispamSanctions" />
+
+Každá rodina seskupuje spouštěče stejné povahy. Co zjišťujeme, s výchozí sankcí (předvolba **Standardní**):
+
+| Rodina | Spouštěč | Co se zjišťuje | Výchozí sankce |
+|---|---|---|---|
+| **Přemíra** | Spam | Příliš mnoho zpráv v krátké době. Počítají se i emoji, samolepky a nesmyslné zprávy (opakovaný znak, slova dokola). | Timeout |
+| **Přemíra** | Flood (zaplněná obrazovka) | Zprávy, které zaplní obrazovku: dlouhé texty, obrázky, náhledy odkazů, samolepky | Timeout |
+| **Přemíra** | Spam souborů | Hromadné posílání souborů nebo obrázků | Timeout |
+| **Spam** | Spam duplicit | Zkopírované a vložené nebo téměř shodné zprávy | Timeout |
+| **Spam** | Spam odkazů | Hromadné posílání odkazů (pozvánka na Discord se počítá jako odkaz, i bez `https://`, několik částí téže stránky se počítá jen jednou, ostatní odkazy na Discord a GIFy zůstávají neutrální) | Timeout |
+| **Spam** | Spam zmínek | Hromadné zmínky | Timeout |
+| **Automatizované** | Spam ze selfbota | Používání [selfbotů](/learn/self-bot) ke spamu | Jail |
+| **Automatizované** | Spam externích příkazů | Používání [externích příkazů](/learn/server-raidable) ke spamu | Jail |
+| **Automatizované** | Spam blokovaných zpráv (AutoMod) | Opakované zprávy blokované [AutoModem Discordu](#automod) | Jail |
+| *(zvlášť)* | Spam ve více kanálech | Stejná zpráva odeslaná do více kanálů v krátké době | Jail |
+
+**Spam ve více kanálech** je zvláštní: když spam zasáhne více kanálů, jeho sankce nahradí sankci původního spouštěče, jen pokud je přísnější. Jeho vypnutí zároveň zruší veškeré sledování na úrovni serveru.
+
+Zde jsou [dostupné sankce](/learn/discord-sanctions) pro každou rodinu nebo spouštěč:
+
+| Sankce | Co se stane s členem |
+|---|---|
+| **Varování (Warn)** | Dostane varování. |
+| **Timeout** | Je umlčen na stanovenou dobu. Pokud má váš server [roli Mute](./sanctions.mdx#mute), timeout delší než váš [práh mute](./sanctions.mdx#mute-threshold) projde touto rolí. Bez této role ho Discord omezí na 28 dní. |
+| **Jail** | Dostane [roli Jail](./sanctions.mdx#jail) nastavenou na vašem serveru. |
+| **Vyhození (Kick)** | Je vyhozen ze serveru. |
+| **Softban** | Je zabanován a hned odbanován, čímž se smažou jeho zprávy. |
+| **Zabanování (Ban)** | Je zabanován. |
+| **Vypnout** | Nic: spouštěč je zcela vypnut. |
+
+:::info
+Když se **Jail** změní na **Timeout**, protože není nastavena role, obrazovka to ukáže pomocí „**→ Timeout**“. Nezapomeňte tuto roli nastavit v záložce „**Moderace**“, modul „**Sankce**“.
+:::
+
+#### Pokročilý režim: nastavení každého spouštěče {#advanced}
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Sankce', 'Pokročilý režim']} />
+
+Chcete jinou sankci jen pro jeden spouštěč, například banovat spam odkazů, ale u zmínek ponechat Softban? Klikněte na „**Zobrazit podrobnosti**“ a poté na „**Pokročilý režim**“. V „**Vyberte spouštěče k úpravě**“ zvolte jeden nebo více spouštěčů a nastavte jejich sankci a délku.
+
+<SettingsModal name="antispamFamily" />
+
+Pokročilý režim zůstává zobrazen, dokud má některá rodina různá nastavení podle spouštěče. Chcete-li se vrátit do jednoduchého režimu, klikněte znovu na „**Pokročilý režim**“ a zaškrtněte „**Rozumím, sjednotit rodiny**“.
+
+#### Délka sankcí {#duration}
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Výchozí délka']} />
+
+Timeout a jail používají **výchozí délku**, nastavenou na 1 hodinu. Chcete-li ji změnit v celém anti-spamu, zvolte Trvale, 5 minut, 1 hodinu nebo 1 den, nebo „**Vlastní hodnotu**“ a zadejte vlastní (například `30m`, `2h`, `7d`).
+
+Chcete-li dát **vlastní délku rodině nebo spouštěči**, zvolte „**Délku**“ v okně otevřeném tlačítkem „**Upravit**“ (nebo pokročilým režimem), nebo zadejte „**Vlastní délku**“. Volba „**Výchozí (globální délka)**“ se vrací k výchozí délce.
+
+- Vlastní délka musí být **nejméně 1 minuta**.
+- „**Trvale**“ u Timeoutu se zkrátí na 28 dní, což je maximum povolené Discordem, pokud není nastavena [role Mute](./sanctions.mdx#mute-threshold): ta pak převezme úlohu.
+- Délka se ignoruje u sankcí, které ji nemají (varování, vyhození, softban, ban).
+- Když převezme spam ve více kanálech, použije se jeho délka.
+
+### Veřejná zpráva o sankci <span className="badge-premium">Premium</span> {#public-message}
+
+Ve výchozím stavu je každá sankce anti-spamu oznámena **veřejnou zprávou** v kanálu (například „člen byl umlčen“).
+
+<PremiumCard only compact>
+
+Tuto zprávu můžete skrýt pro diskrétnější moderování: <SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Veřejná zpráva o sankci']} />, a pak klikněte na „**Vypnout**“.
+
+Toto nastavení se sdílí s [filtrem obrázků ScamLens](./scam-images.md): jeho vypnutím se skryjí i oznámení o smazaných podvodných obrázcích.
+
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Anti-spam vláken {#threads}
+
+Člen, který za krátkou dobu vytvoří příliš mnoho vláken nebo příspěvků ve fóru, dostane sankci podle vaší volby. Vlákna z dávky se smažou, stejně jako ta, která vytvoří během následujících 5 minut.
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Vlákna a příspěvky']} />
+
+Klikněte na „**Zapnout**“ a poté nastavte:
+
+- **„Práh“**: 3, 5, 10 nebo 20 vláken a příspěvků vytvořených jedním členem za 60 sekund. Výchozí je 5.
+- **„Sankci“**: možné jsou všechny sankce, výchozí je jail. U sankce s délkou ji zvolte nebo zadejte vlastní (nejméně 1 minuta). „**Jen smazání vláken**“ vlákna smaže, aniž by člena sankcionovalo.
+
+Na anti-spam se vztahují [ignorované kanály, role a členové](#ignore): vlákno se řídí svým kanálem nebo fórem. Dokud není ignorována žádná role ani člen, tým serveru cílem není a oprávnění `Spravovat vlákna` se počítá jako tým. Boti a vlastník serveru nejsou cílem nikdy.
+
+:::warning Požadované oprávnění
+Bez oprávnění `Spravovat vlákna` RaidProtect nemůže smazat vlákna z dávky a soukromá vlákna nevidí.
+:::
+
+## <BotIcon name="Invite" />Anti-spam pozvánek {#invites}
+
+Člen, který za krátkou dobu vytvoří příliš mnoho pozvánek, dostane sankci podle vaší volby. Pozvánky z dávky se smažou, stejně jako ty, které vytvoří během následujících 5 minut.
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Pozvánky']} />
+
+Klikněte na „**Zapnout**“ a poté nastavte:
+
+- **„Práh“**: 3, 5, 10 nebo 20 pozvánek vytvořených jedním členem za 60 sekund, nebo číslo podle vaší volby mezi 2 a 50. Výchozí je 5.
+- **„Boti“**: bot, který vytváří pozvánky (sledování pozvánek, partnerství), se ve výchozím stavu ignoruje. Můžete ho počítat jako členy: jeho oprávnění ho pak nechrání, chrání ho jen „**Ignorovat**“ a role nad rolí RaidProtectu.
+- **„Sankci“**: možné jsou všechny sankce, výchozí je jail. U sankce s délkou ji zvolte nebo zadejte vlastní (nejméně 1 minuta). „**Jen smazání pozvánek**“ pozvánky smaže, aniž by člena sankcionovalo.
+
+Na anti-spam se vztahují [ignorované kanály, role a členové](#ignore). Dokud není ignorována žádná role ani člen, tým serveru cílem není. Vlastník serveru není cílem nikdy.
+
+Stejná obrazovka se otevře i z [příkazu `/invites`](./invites.md), spolu s [automatickým limitem](./invites.md#auto-limit) pozvánek. Obě nastavení jsou nezávislá: limit udržuje server pod daným počtem pozvánek, antispam sankcionuje toho, kdo jich vytvoří příliš mnoho najednou.
+
+:::warning Požadovaná oprávnění
+- Bez oprávnění `Spravovat kanály` Discord RaidProtectu vytvořené pozvánky neoznamuje: antispam nic nevidí.
+- Bez oprávnění `Spravovat server` RaidProtect nemůže smazat pozvánky z dávky.
+:::
+
+## <BotIcon name="Search" />Simulace spamu {#simulation}
+
+Člen spamoval a nebyl sankcionován, nebo naopak byl člen sankcionován neprávem? **Simulace** vám řekne, zda by se anti-spam v konkrétní situaci spustil, a proč.
+
+<SettingsPath to={['Ochrana', 'Anti-spam', 'Zprávy', 'Simulovat']} />
+
+Zvolte „**Testovaný člen**“, „**Testovaný kanál**“ a „**Typ spamu**“.
+
+<SettingsModal name="antispamSimulate" />
+
+Simulace ověří oprávnění, výjimky a plánovanou sankci. Výsledek uvádí:
+
+- **maximum za poslední hodinu** pro tohoto člena, v procentech prahu;
+- verdikt a sankci, která by se použila.
+
+## <BotIcon name="Bots" />AutoMod Discordu {#automod}
+
+**AutoMod Discordu** blokuje zprávy podle vašich pravidel. RaidProtect ho využívá dvěma způsoby:
+
+- **Sankcionovat opakování**: když člen posílá jednu blokovanou zprávu za druhou, spouštěč „**Spam blokovaných zpráv (AutoMod)**“ ho sankcionuje (rodina **Automatizované**). Pravidlo AutoMod k tomu musí posílat své **upozornění** do kanálu, který RaidProtect vidí: právě díky těmto upozorněním blokované zprávy poznáme.
+- **Zaznamenat každou blokovanou zprávu**: pokud jsou na vašem serveru zapnuté sankce, každá zpráva zablokovaná pravidlem AutoMod se uloží jako varování do historie člena, pokud pravidlo už neuplatňuje timeout. Člen za toto varování nedostane soukromou zprávu. Více podrobností na stránce o [sankcích](./sanctions.mdx).
+
+## <BotIcon name="Time" />Preventivní slowmode <span className="badge-premium">Premium</span> {#slowmode}
+
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
+
+Kanál se rozjede, aniž by někdo spamoval? Pomalý režim vašich kanálů se sám upravuje podle toho, kolik zpráv se v nich posílá, a nikoho nesankcionuje.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logy anti-spamu {#logs}
+
+Každá sankce se odešle do vašeho kanálu pro logy, s typem spamu jako důvodem. U všech sankcí kromě varování se přiloží soubor se smazanými zprávami: můžete si ho stáhnout nebo rozbalit.
+
+U vláken a pozvánek log uvede člena a vypíše, co se smazalo. Pokud člen během následujících 5 minut vytvoří další, druhý log je vypíše také.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Sbalené" default>
+
+![Log anti-spamu RaidProtectu s přibaleným souborem smazaných zpráv, sbaleným](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+
+  </TabItem>
+  <TabItem value="moderator" label="Rozbalené">
+
+![Log anti-spamu RaidProtectu se seznamem smazaných zpráv rozbaleným](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Časté dotazy {#faq}
+
+### Jak blokovat spam na Discord serveru?
+
+Přidejte RaidProtect a zapněte anti-spam v `/settings`, záložka „**Ochrana**“. Automaticky sankcionuje členy, kteří posílají příliš mnoho zpráv, odkazů, souborů nebo zmínek. [HoneyPot](./honeypot.md) ochranu doplňuje tím, že chytá spamové účty do pasti.
+
+### Je anti-spam RaidProtectu zdarma?
+
+Ano. Detekce, předvolby a volba sankcí jsou zdarma. Jen skrytí [veřejné zprávy o sankci](#public-message) a [preventivní slowmode](./slowmode.md) jsou vyhrazeny pro servery [Premium](/premium).
+
+### Funguje anti-spam bez nastavení?
+
+Stačí ho zapnout, při příkazu `/setup` nebo v `/settings`, záložka „**Ochrana**“. Pak používá předvolbu Standardní, která vyhovuje většině serverů. Potom můžete předvolbu změnit nebo upravit každou rodinu.
+
+### Proč bot nesankcionoval člena, který spamuje?
+
+Použijte [simulaci](#simulation): ověří oprávnění RaidProtectu, hierarchii rolí, výjimky, kanál a sankci typu spamu a poté uvede maximum aktivity člena vzhledem k prahu. Pokud testujete se svým vlastním účtem, je to často v pořádku: tým se ve výchozím stavu ignoruje.
+
+### Jaký je rozdíl mezi anti-spamem a AutoModem Discordu?
+
+AutoMod Discordu blokuje zprávy, které porušují vaše pravidla. Anti-spam sleduje opakování a sankcionuje člena. Oba fungují společně: člen, který posílá jednu zprávu blokovanou [AutoModem](#automod) za druhou, je sankcionován anti-spamem.
+
+### Má anti-spam úrovně zabezpečení (vysoká, střední, nízká)?
+
+Úroveň citlivosti neexistuje: anti-spam se zapíná nebo vypíná. K dispozici jsou ale tři předvolby sankcí (Mírná, Standardní a Přísná) a každá rodina či spouštěč může dostat svou vlastní sankci.
+
+### Dá se z anti-spamu vyloučit některé kanály nebo členy?
+
+Ano, můžete [ignorovat](#ignore) konkrétní kanály, kategorie, role nebo členy. Kanály, jejichž název obsahuje „spam“, se ignorují automaticky. Tým (Administrátor, Spravovat server, Spravovat zprávy) se ignoruje, dokud do seznamu nepřidáte žádnou roli ani člena.
+
+### Dá se zvolit sankce uplatněná na spam?
+
+Ano. Zvolte [předvolbu](#presets), nastavte sankci každé rodiny, nebo přejděte do [pokročilého režimu](#advanced) a nastavte každý spouštěč, od varování po ban. Spouštěč můžete také zcela vypnout a každému dát vlastní délku.

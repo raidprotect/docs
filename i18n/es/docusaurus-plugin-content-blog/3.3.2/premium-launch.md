@@ -1,10 +1,11 @@
 ---
 title: 'Lanzamiento de RaidProtect Premium'
+description: "RaidProtect sigue siendo gratuito. El Premium añade límites más altos y acceso anticipado a las novedades, y financia el futuro del proyecto."
 tags: [release]
 authors: [zallom, derrios]
 slug: premium-launch
 date: 2026-03-24
-image: ../../../en/docusaurus-plugin-content-blog/3.3.2/assets/rp-premium-launch.webp
+image: ./../../../en/docusaurus-plugin-content-blog/3.3.2/assets/rp-premium-launch.webp
 ---
 
 RaidProtect ha sido gratuito desde el primer día — y lo seguirá siendo. Hoy lanzamos **RaidProtect Premium**: capacidades ampliadas para los servidores que lo necesiten, y una forma concreta de hacer avanzar el proyecto.

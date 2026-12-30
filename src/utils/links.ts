@@ -22,6 +22,19 @@ export function localizedRedirectUrl(
   return `${siteUrl}${prefix}${path}`;
 }
 
+/** Langues qui ont leur propre règle `/<langue>/appointment` côté domaine. */
+const APPOINTMENT_LOCALES = ['fr', 'en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW'];
+
+/** Prise de rendez-vous : une langue sans règle propre mène au rendez-vous anglais. */
+export function localizedAppointmentUrl(
+  siteUrl: string,
+  currentLocale: string,
+  defaultLocale: string,
+): string {
+  const locale = APPOINTMENT_LOCALES.includes(currentLocale) ? currentLocale : 'en';
+  return localizedRedirectUrl(siteUrl, locale, defaultLocale, '/appointment');
+}
+
 type UrlsMap = Record<string, Record<string, string>>;
 
 /**

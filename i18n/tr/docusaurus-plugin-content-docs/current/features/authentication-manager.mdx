@@ -1,0 +1,353 @@
+---
+title: "Discord yönetici rollerini koruma: çift doğrulama"
+heading: "Authentication Manager: hassas rolleri koruma"
+sidebar_label: Authentication Manager
+description: "Discord sunucunuzdaki yönetici rollerini koruyun: moderatörleriniz passkey, 2FA kodu veya PIN ile kimlik doğrular, rol oturum bitince geri alınır."
+keywords: ["2FA", "iki adımlı doğrulama", "çalınan hesap", "hacklenen hesap", "hack", "yetkilileri koruma", "şifre", "PIN kodu"]
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+Bir yöneticinin Discord hesabı ele geçirilirse, saldırgan sunucunuzdaki tüm yetkilerini kazanır. RaidProtect'in **Authentication Manager**'ı (AM), [en hassas rollerinizi](/learn/least-privilege) çift doğrulamayla korur: bir üye rolü yalnızca passkey, 2FA kodu (OTP) veya PIN koduyla kimliğini kanıtladıktan sonra ve yalnızca sınırlı bir süre için alır. Discord'da modül “**Authentification Manager**” adıyla görüntülenir.
+
+<AuthenticationManagerMockup />
+
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Ne işe yarar:** hassas bir rolü yalnızca kimlik doğrulandıktan sonra vermek, oturum bitince geri almak.
+- <BotIcon name="Time" />**Varsayılan:** oturum 10 dakika sürer ve A seviyesini (2FA kodu) ister.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Koruma', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Authentication Manager nasıl çalışır? {#working}
+
+Authentication Manager, **korumalı roller** ve **geçici oturumlara** dayanır. Bir yönetici bir rolü korumaya aldığında:
+
+1. Discord rolü artık kalıcı olarak verilmez: onu almak için kimlik doğrulamak gerekir.
+2. Yetkili her üye **kimlik doğrulama profilini** `/me` ile bir kez oluşturur. Profili yoksa kimlik doğrulayamaz.
+3. Role ihtiyacı olduğunda `/auth` komutuyla ya da bir [ekip panelinin](./display.mdx#staff) “**Bir rol al**” düğmesiyle kimlik doğrular.
+4. Rol için tanımlanan süre boyunca **geçici bir oturum** başlar.
+5. Oturum sona erdiğinde rolü otomatik olarak kaldırırız.
+
+Bir oturum sırasında üyenin Discord eylemleri (yasaklamalar, mesaj silmeler, sabitlemeler, kanal değişiklikleri…) hedefleriyle birlikte AM günlüğüne yazılır: her korumalı rolle nelerin yapıldığını bilirsiniz.
+
+## <BotIcon name="TrendingUp" />Güvenlik seviyeleri {#grades}
+
+Her kimlik doğrulama yöntemi bir **güvenlik seviyesi** verir. Her korumalı rol, üyenin ulaşması gereken bir minimum seviye ister.
+
+| **Seviye**                                                                  | **Koşul**                             |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | En az bir kayıtlı passkey             |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | OTP (2FA) kodu etkin                  |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | 8 veya daha fazla haneli güçlendirilmiş PIN |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | 6 veya daha fazla haneli güçlendirilmiş PIN |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | 6 veya daha fazla haneli basit PIN    |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | 4 veya daha fazla haneli basit PIN    |
+
+Seviyeniz, en iyi yönteminizin seviyesidir. Örneğin basit bir PIN (D seviyesi) ve bir passkey (S seviyesi) varsa seviyeniz **S** olur.
+
+## <BotIcon name="Key" />Kimlik doğrulama yöntemleri {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+PIN kodu en basit yöntemdir. İki mod mevcuttur:
+
+- **Basit PIN**: bir pencerede klasik giriş (4 ila 12 hane).
+- **Güçlendirilmiş PIN**: tuşları her girişte yer değiştiren bir tuş takımı (6 ila 12 hane); bir üçüncü kişinin size bakarak kodunuzu tahmin etmesini önler.
+
+:::warning
+Çok basit PIN'ler reddedilir: tekrarlanan rakamlar, artan veya azalan diziler ve yaygın desenler.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA kodu)">
+
+OTP, [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) veya [Bitwarden](https://bitwarden.com/) gibi kimlik doğrulama uygulamalarıyla uyumlu TOTP (Time-based One-Time Password) standardını kullanır.
+
+- Her 30 saniyede yenilenen 6 haneli kod.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkey'ler en yüksek seviyeyi (S) verir. Kimlik doğrulama tarayıcıda şunlarla yapılır:
+
+- **Parmak izi** veya **yüz tanıma** (Touch ID, Face ID, Windows Hello).
+- **Fiziksel güvenlik anahtarı** (YubiKey vb.).
+
+Bir passkey kullandığınızda, Discord'unuzun dilinde bir harici bağlantı tarayıcınızda açılır. Doğrulama onaylandığında rol size verilir.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="User" />Kimlik doğrulama profili (`/me`) {#auth-profile}
+
+<Command name="/me" />
+
+4.0.0 sürümünden önce `/auth-profile` adını taşıyan bu komut, kişisel kimlik doğrulama profilinizi yönetir. Her sunucuda ve özel mesajda çalışır; profiliniz her yerde aynıdır.
+
+<Settings start="authProfile" />
+
+### İlk kullanım {#onboarding}
+
+İlk kullanımda bir karşılama ekranı seviyeleri, geçici oturumları ve yöntemleri tanıtır. İlk yönteminizi yapılandırmak için “**Devam**”a tıklayın.
+
+### Kimlik doğrulamaların yönetimi {#manage-methods}
+
+Profilinizden şunları yapabilirsiniz:
+
+- Bir **PIN kodu** (basit veya güçlendirilmiş) eklemek, değiştirmek veya silmek.
+- **2FA kodunu** (OTP) bir QR kodu veya gizli anahtarla etkinleştirmek, yeniden oluşturmak veya silmek.
+- Kayıt sayfasından bir **passkey** eklemek ya da birini silmek. Her passkey cihazın adını ve son kullanım tarihini gösterir.
+- Bir passkey'i **yeniden adlandırmak**: “**Ekle**”nin yanındaki “**Passkey'i düzenle**” düğmesi, passkey'lerinizi ve verilecek yeni adı içeren bir pencere açar (örneğin `MacBook`, `iPhone`, `YubiKey`). Yeniden adlandırma denetim kaydınıza yazılır.
+
+Zaten bir yönteminiz varsa, yenisini eklemeden veya değiştirmeden önce sizden kimlik doğrulamanızı isteriz. Profilin alt kısmı seviyenizi ve bir üst basamağa çıkmak için eklenecek yöntemi hatırlatır.
+
+:::info
+Bir yöntemi silmek seviyenizi düşürebilir. Daha yüksek bir seviye isteyen rollere erişimleriniz bu durumda devre dışı kalır.
+:::
+
+### Etkin oturumlar {#profile-sessions}
+
+Etkin oturumlarınız, sona erme zamanlarıyla birlikte, her sunucuda [`/auth`](#sessions) komutunun panelinde görüntülenir.
+
+### Denetim günlüğü {#profile-audit}
+
+Profiliniz, hesabınızda yapılan son 3 eylemi gösterir. “**Tüm kayıtları gör**” düğmesi, ilgili sunucuyla birlikte sayfalı tam günlüğü açar.
+
+### Botun dili {#profile-language}
+
+“**Botun dilini seçin**” menüsü, RaidProtect'in size tüm sunucularda hangi dilde yanıt vereceğini belirler. Ayrıntılar [Dil](../language.md#me) sayfasındadır.
+
+### Hesabın sıfırlanması {#reset}
+
+“**Kimlik doğrulamalarımı unuttum**” düğmesi hesabınızı tamamen sıfırlar. Bu eylem:
+
+- tüm kimlik doğrulama yöntemlerinizi (PIN, 2FA, passkey'ler) siler;
+- tüm sunuculardaki korumalı rollere erişiminizi devre dışı bırakır;
+- her şeyi yeniden yapılandırmanızı zorunlu kılar.
+
+:::danger
+Bu eylem geri alınamaz. Tüm erişimleriniz hemen iptal edilir.
+:::
+
+## <BotIcon name="Locking" />Kimlik doğrulama (`/auth`) {#auth}
+
+<Command name="/auth [role]" />
+
+Bu komut, korumalı bir rolü almak için kimlik doğrulamanızı sağlar.
+
+### Kimlik doğrulama süreci {#auth-flow}
+
+1. Sunucuda `/auth` komutunu çalıştırın ya da bir ekip panelinde “**Bir rol al**”a tıklayın.
+2. Bir menü, kullanılabilir rolleri gerekli seviyeleri ve oturum süreleriyle birlikte gösterir.
+3. Bir veya birkaç rol seçin (en fazla 10). Yalnızca [**Etkin**](#member-status) durumla atandığınız roller görünür. Tek bir kimlik doğrulama, en katı rolün seviyesinde hepsini açar.
+4. Rolün seviyesine ulaşan yöntemler arasından bir kimlik doğrulama yöntemi seçin.
+5. Doğrulamayı yapın (PIN, OTP veya passkey).
+6. Başarılı olursa size Discord rolünü veya rollerini verir ve her biri için bir oturum oluştururuz. Oturumlar Authentication Manager loglarına yazılır.
+
+### Oturumların yönetimi {#sessions}
+
+`/auth` paneli etkin oturumlarınızı listeler. Her biri için şunları yapabilirsiniz:
+
+- **Oturumu uzat**: tam bir süreyle yeniden başlamak için yeniden kimlik doğrulayın.
+- **Bağlantıyı kes**: oturum hemen iptal edilir ve Discord rolü kaldırılır.
+
+### Güvenlik {#auth-security}
+
+Tekrarlanan başarısız denemeler, kodlarınızı tahmin etmeye çalışan kişiyi engeller:
+
+- **Uyarı**: 3 başarısız denemeden itibaren bir uyarı mesajı görünür.
+- **Kilitleme**: 5 başarısızlıktan sonra hesabınız 1 saat boyunca kilitlenir.
+- **Sıfırlama**: 10 başarısızlıktan sonra hesabınız sıfırlanır ve tüm erişimleriniz iptal edilir.
+
+## <BotIcon name="Settings" />Sunucu yapılandırması {#auth-settings}
+
+1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
+2. “**Koruma**” sekmesini açın.
+3. “**Authentification Manager**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+
+Panel bu durumda kontrol panelinin yerini alır; Koruma sekmesine dönmek için bir “**Geri**” düğmesi bulunur.
+
+<Settings start="auth" />
+
+Bir komut aynı paneli doğrudan açar:
+
+<Command name="/auth-settings" />
+
+Yönetici olmayan bir yöneticinin (manager) kullanabilmesi için, onun adına **Sunucu Ayarları > Entegrasyonlar > RaidProtect** bölümünden izin verin.
+
+### İzinler {#permissions}
+
+| **Rol**         | **Erişim**                                                                |
+| --------------- | ------------------------------------------------------------------------- |
+| Sahip           | Tam erişim                                                                |
+| Yönetici (Administrator) | Tam erişim (Yönetici izni AM tarafından korunan bir rolden geliyorsa hariç) |
+| Yönetici (manager) | Sınırlı erişim: kimlik doğrulaması gerekir, yalnızca kendi altındaki rolleri ve kullanıcıları yönetir, sunucu yapılandırmasını değiştiremez |
+
+#### Yöneticilerin (manager) kimlik doğrulaması {#manager-auth}
+
+Ne sahip ne de yönetici olan bir yönetici (manager), paneli her açışında kimlik doğrulamalıdır. Ona **yöneticilerin minimum seviyesine** ulaşan yöntemleri sunarız: “**PIN ile kimlik doğrula**”, “**OTP ile kimlik doğrula**” veya “**Passkey ile kimlik doğrula**”. Güçlendirilmiş PIN, tuşları karıştırılmış tuş takımında girilir.
+
+Başarısız denemeler [`/auth` ile aynı şekilde](#auth-security) işlenir: uyarı, bir saatlik kilitleme, ardından hesabın sıfırlanması.
+
+### Sunucu ayarları {#server-settings}
+
+“**Sunucu Kimlik Doğrulama yapılandırması**” penceresini açmak için “**Sunucu yapılandırması**” yanındaki “**Düzenle**”ye tıklayın:
+
+- **Varsayılan oturum süresi**: yeni roller için önerilen süre, `30m`, `2h` veya `1d` biçiminde. Ücretsiz sürümde en fazla 8 saat, <PremiumTag /> bir sunucuda 24 saat. Varsayılan: 10 dakika.
+- **Varsayılan minimum seviye**: yeni roller için önerilen seviye. Varsayılan: A.
+- **Yöneticilerin minimum seviyesi**: bir yöneticinin (manager) paneli açabilmesi için ulaşması gereken seviye. Varsayılan: A.
+- **Webhook URL'si (silmek için boş bırakın)**: AM loglarını alan [Discord webhook'u](/learn/discord-webhook) (isteğe bağlı). Yalnızca Discord webhook URL'leri kabul edilir.
+
+Yöneticiler (manager) bu ayarları değiştiremez.
+
+### Roller sekmesi {#roles-tab}
+
+Roller sekmesi, korumalı rollerinizi seviyeleri, oturum süreleri ve kullanıcı sayılarıyla listeler.
+
+**Sınırlar:** ücretsiz sürümde 3 rol, <PremiumTag /> bir sunucuda 10 rol. Devre dışı roller de bir yuvayı doldurmaya devam eder.
+
+#### Bir rol ekleme {#add-role}
+
+1. Authentification Manager panelini açın ([yukarıya](#auth-settings) bakın).
+2. “**Roller**” sekmesinde “**Ekle**”ye tıklayın.
+3. Korunacak **Discord rolünü** seçin.
+4. **Minimum güvenlik seviyesini** seçin.
+5. **Oturum süresini** belirtin.
+6. Bir **entegrasyon stratejisi** seçin (aşağıya bakın).
+7. Bu role zaten sahip olan üyeleri algılarız: seçimi ayarlayın, ardından “**Davetleri gönder**”e tıklayın (veya “**Yok say**”).
+
+Seçilen her üye, seviyesi yeterliyse **Aktif** durumuyla, değilse **Davet edildi** durumuyla role bağlanır: bu durumda `/me` yapılandırmasına davet eden bir DM alır.
+
+<SettingsModal name="authAddRole" />
+
+Bir entegrasyon tarafından yönetilen bir rolü, Discord Karşılama Sürecinde kullanılan bir rolü, RaidProtect'in rolünün veya sizin rolünüzün üstündeki bir rolü ve zaten korunan bir rolü reddederiz.
+
+##### Entegrasyon stratejileri {#strategies}
+
+| **Strateji** | **Etki** |
+|---|---|
+| “**Bu rolü olduğu gibi kullan**” | Seçilen rol doğrudan korumalı rol olur. Varsayılan seçimdir. |
+| “**Ayrı bir izin rolü oluştur**” | Seçilen rolün hemen altında, orijinal izinleri taşıyan `🔑 <rolün adı>` rolünü oluşturur ve orijinal rolün izinlerini boşaltırız. Orijinal rol rengini ve görünümünü kalıcı olarak korur, korunan yeni roldür. |
+
+:::tip
+Rolünüz üye listesinde **ayrı olarak görüntüleniyorsa** “**Ayrı bir izin rolü oluştur**”u seçin: üyeleriniz rollerini kalıcı olarak görünür tutar ve hassas izinler yalnızca kimlik doğrulanmış oturumlar sırasında verilir.
+:::
+
+Ayrı bir rolle, görüntüleme rolünün kanal moderasyon izinleri de `🔑` rolüne geçer. Yönetici rolü için “**Oturum dışında tüm kanalları görmeye devam et**” seçeneği, görüntüleme rolünün oturum dışında da tüm kanalları görmesini sağlar; bu seçenek olmadan yönetici olmadan hiçbir şey göremez.
+
+#### Yönetici rollerini `/audit` üzerinden koruma {#audit-bulk}
+
+[Denetimin](./audit.md) yönetici rolü kontrolü “**Tümünü ekle**” seçeneğini sunar: henüz korumada olmayan yönetici rollerini tek seferde korumaya alırsınız. Bir seferde en fazla 5 rol eklenir ve boş yuvalarınızla sınırlıdır. Yalnızca RaidProtect'in ve en yüksek rolünüzün altındaki roller önerilir.
+
+#### Bir rolü düzenleme {#edit-role}
+
+Rolün kartını (minimum seviye, oturum süresi, atanan kullanıcılar) açmak için rolün satırında “**Düzenle**”ye tıklayın, ardından minimum seviyeyi ve oturum süresini değiştirmek için “**Düzenle**”ye tıklayın.
+
+#### Bir rolü etkinleştirme / devre dışı bırakma {#toggle-role}
+
+Rolün kartından “**Devre dışı bırak**”, rolü silmeden duraklatır: onun için artık hiçbir oturum oluşturulmaz. Süren oturumlar iptal edilir ve Discord rolü ilgili üyelerden kaldırılır. “**Etkinleştir**” onu, yuvalarınız ölçüsünde yeniden hizmete sokar.
+
+#### Bir rolü silme {#delete-role}
+
+“**Sil**”, rolü tüm kullanıcı atamalarıyla birlikte Authentification Manager'dan kalıcı olarak kaldırır. Sizden onay istenir.
+
+### Kullanıcılar sekmesi {#users-tab}
+
+Kullanıcılar sekmesi, en az bir korumalı role bağlı üyeleri seviyeleri, rol sayıları ve yönetici (manager) durumlarıyla listeler.
+
+**Sınırlar:** ücretsiz sürümde 20 kullanıcı, <PremiumTag /> bir sunucuda 50 kullanıcı.
+
+#### Bir kullanıcı ekleme {#add-user}
+
+1. “**Kullanıcılar**” sekmesini açın.
+2. “**Ekle**”ye tıklayın.
+3. **Kullanıcıyı** ve ona atanacak **Kimlik Doğrulama rolünü** seçin.
+
+Üye bir DM alır: seviyesi yeterliyse rolü hemen kullanabilir, değilse yeterli seviyede bir yöntem yapılandırması istenir. Davetler spam'i önlemek için sınırlandırılır: engellenenler daha sonra üyenin kartından yeniden gönderilebilir.
+
+#### Kullanıcı kartı ve durumlar {#member-status}
+
+Bir üyenin kartını açmak için “**Yönet**”e tıklayın: seviyesi, kimliği, yönetici (manager) olup olmadığı ve her rolü durumuyla birlikte. Rol seçicisi rol eklemeyi veya kaldırmayı sağlar.
+
+| **Durum**   | **Açıklama**                                                      |
+| ----------- | ----------------------------------------------------------------- |
+| Davet edildi | Üye eklendi ama seviyesi henüz yeterli değil (yapılandırılacak profil) |
+| Beklemede   | Onay bekliyor: “**Onayla**”ya tıklayın                            |
+| Aktif       | Üye rolü almak için kimlik doğrulayabilir                         |
+| Devre dışı  | Erişim askıya alındı: yeniden kurmak için “**Geri yükle**”ye tıklayın |
+
+#### Yönetici (manager) yapma {#promote-manager}
+
+“**Yönetici yap**”, üyenin yöneticilerin minimum seviyesine ulaşması koşuluyla yapılandırma paneline erişim verir. Bir yönetici (manager), altındaki kullanıcıları ve rolleri yönetir. “**Yöneticiyi kaldır**” ondan bu erişimi alır.
+
+#### Bir kullanıcıyı silme {#delete-user}
+
+“**Kullanıcıyı sil**”, üyeyi sunucunun tüm korumalı rollerinden çıkarır. Sizden onay istenir.
+
+### Loglar sekmesi {#logs-tab}
+
+Loglar sekmesi, Authentification Manager'ın sayfalı günlüğünü gösterir: verilen, uzatılan veya iptal edilen oturumlar, yapılandırma değişiklikleri… Göz biçimli düğme bir girdinin ayrıntısını açar (kullanıcı, eylem, tür, tarih, rol ve hedef). Loglar ayrıca yapılandırılan webhook'a gönderilir.
+
+### Oturumlar {#sessions-tab}
+
+Oturumların ayrı bir sekmesi yoktur. Panelin sekmelerinin altında “**Son oturumlar**” bloğu en yeni oturumu gösterir; “**Tümünü gör**” sunucunun tüm oturumlarını durumlarıyla (Etkin, Süresi doldu, İptal edildi) listeler. “**Görüntüle**” bir oturumun ayrıntısını ve son eylemlerini gösterir.
+
+### Karşılama Sürecinin koruması {#onboarding-protection}
+
+Korumalı bir rol Discord Karşılama Sürecinin sorularına eklenirse onu sorudan otomatik olarak kaldırır ve loglara yazarız: aksi halde herhangi bir gelen kimlik doğrulamadan rolü edinebilirdi.
+
+### Premium'un sona ermesi {#premium-end}
+
+Bir [Premium](/premium) aboneliğinin sonunda, 3'ün ötesindeki etkin roller otomatik olarak devre dışı bırakılır (en eskiler korunur) ve 8 saati aşan oturum süreleri 8 saate indirilir.
+
+## Sık sorulan sorular {#faq}
+
+### Discord sunucusunda yönetici rolleri nasıl korunur?
+
+Rolleri Authentication Manager'a ekleyin: rol artık kalıcı olarak verilmez, her yönetici onu bir oturum süresince almak için kimlik doğrulamak zorundadır. Birçok rolü tek seferde korumak için `/audit` ile [güvenlik denetimini](./audit.md#fix) başlatın ve “**Tümünü ekle**”ye tıklayın (bir seferde en fazla 5 rol).
+
+### Ele geçirilmiş bir yönetici hesabı sunucuyu yok etmekten nasıl alıkonur?
+
+Hassas izinleri kalıcı olarak atanmış bırakmayın. Korumalı bir rolde, [Discord hesabını ele geçiren](/learn/hacked-account) bir saldırganın rolü alabilmesi için üyenin passkey'ini, 2FA kodunu veya PIN'ini de geçmesi gerekir. 5 başarısız denemeden sonra profil 1 saat kilitlenir, 10 başarısız denemeden sonra tüm erişimleri iptal edilir.
+
+### Authentication Manager ücretsiz mi?
+
+Evet: 3 korumalı rol ve 20 kullanıcı için, en fazla 8 saatlik oturumlarla. [Premium](/premium) sunucular 50 kullanıcı için 10 rol koruyabilir, oturumlar en fazla 24 saat sürer.
+
+### Her sunucuda kimlik doğrulamak gerekir mi?
+
+Profilinizi yalnızca bir kez oluşturursunuz: `/me` tüm sunucular için ortaktır. Oturumlar ise rolün bulunduğu sunucuda `/auth` ile açılır.
+
+### Hangi kimlik doğrulama yöntemleri var?
+
+Üç yöntem vardır: PIN kodu (basit veya güçlendirilmiş), OTP (TOTP standardında 2FA kodu) ve passkey'ler (WebAuthn). Passkey'ler en yüksek güvenlik düzeyini sunar (S seviyesi).
+
+### Authentication Manager nereden yapılandırılır?
+
+`/settings` içinde Koruma sekmesinde, “**Authentification Manager**” yanındaki “**Yapılandır**”a tıklayarak ya da doğrudan `/auth-settings` komutuyla.
+
+### Bir oturum sona erdiğinde ne olur?
+
+Korumalı rolü üyeden otomatik olarak kaldırırız. Onu yeniden almak için `/auth` ile yeniden kimlik doğrulamalı ya da oturumunu sona ermeden önce uzatmalıdır.
+
+### Kimlik bilgilerimi unutursam ne yapmalıyım?
+
+`/me` profilinizdeki “**Kimlik doğrulamalarımı unuttum**” düğmesi hesabınızı tamamen sıfırlar: tüm yöntemleriniz silinir ve erişimleriniz iptal edilir. Bu eylem geri alınamaz ve her şeyin yeniden yapılandırılmasını gerektirir.
+
+### Authentication Manager ile kaç rol korunabilir?
+
+Ücretsiz sürümde 3 rol, [Premium](/premium) bir sunucuda 10 rol koruyabilirsiniz. Devre dışı bir rol de bu sınıra dahildir.
+
+### Bir yönetici (manager) her şeyi değiştirebilir mi?
+
+Hayır. Bir yönetici (manager) paneli her açışında kimlik doğrulamalı, yalnızca kendi altındaki rolleri ve kullanıcıları yönetir ve sunucu yapılandırmasını değiştiremez.

@@ -1,0 +1,10 @@
+release:
+  label: Оновлення
+language:
+  label: Мова
+threats:
+  label: Прогноз загроз
+faq:
+  label: FAQ
+community:
+  label: Спільнота

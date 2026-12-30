@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{lang}}">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Objectivity; src: url({{static}}/fonts/objectivity-regular.woff2); }
+  @font-face { font-family: Nohemi; src: url({{static}}/fonts/nohemi-vf.woff2); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    position: relative; width: 1200px; height: 630px; overflow: hidden; color: #fff;
+    font-family: Objectivity, system-ui, sans-serif;
+    background:
+      radial-gradient(620px 520px at 74% 52%, rgba(165, 97, 163, .55), transparent 72%),
+      radial-gradient(760px 560px at 6% 0%, rgba(211, 95, 95, .42), transparent 70%),
+      #05020f;
+  }
+  .left { position: absolute; left: 60px; top: 50px; bottom: 42px; width: 490px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; font: 700 33px Nohemi, system-ui; color: #ffaa22; }
+  .brand .logo { height: 31px; }
+  .brand .star { width: 34px; height: 34px; margin-left: 4px; margin-right: -6px; }
+  h1 { width: 465px; margin: auto 0; font: 800 72px/1.04 Nohemi, system-ui, sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+  :lang(th) h1, :lang(hi) h1, :lang(vi) h1 { line-height: 1.25; letter-spacing: 0; }
+  :lang(ja) h1, :lang(zh) h1, :lang(ko) h1 { line-height: 1.2; word-break: keep-all; }
+  /* Nohemi n'a pas de μ grec. */
+  :lang(el) h1 { font-family: system-ui; }
+  ul { display: grid; gap: .42em; width: 580px; padding: 0; list-style: none; font-size: 27px; line-height: 1.2; color: #ebe8f1; }
+  li { display: flex; align-items: center; gap: .45em; width: max-content; white-space: nowrap; }
+  li svg { flex: none; width: 1em; height: 1em; }
+
+  .fan { position: absolute; left: 896px; top: 0; }
+  .card { position: absolute; width: 330px; left: -165px; top: 0; border-radius: 16px; background: #232428; overflow: hidden; box-shadow: 0 30px 70px -14px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .08); transform-origin: 50% 100%; }
+  .card.a { transform: translate(-150px, 54px) rotate(-9deg); }
+  .card.b { transform: translate(-8px, 50px) rotate(-2deg) scale(1.04); }
+  .card.c { transform: translate(124px, 58px) rotate(5deg) scale(1.08); }
+  .banner { height: 116px; background: #232428 center / cover; }
+  .avatar { position: absolute; top: 68px; left: 16px; width: 96px; height: 96px; border-radius: 50%; border: 6px solid #232428; background: #232428 center / cover; }
+  .avatar.rp { background: #d35f5f; }
+  .avatar.rp::after { content: ''; position: absolute; inset: 0; background: url({{static}}/img/rp-mark.svg) center / contain; filter: invert(1); }
+  .status { position: absolute; left: 82px; top: 134px; width: 26px; height: 26px; border-radius: 50%; background: #23a55a; border: 4px solid #232428; }
+  .body { padding: 58px 16px 18px; }
+  .name { display: flex; align-items: center; gap: 8px; }
+  .name img { height: 30px; }
+  .app { display: inline-flex; align-items: center; height: 20px; padding: 0 5px 0 2px; border-radius: 5px; background: #5865f2; font: 600 14px system-ui; }
+  .user { margin-top: 8px; font-size: 17px; color: #f2f3f5; }
+  .buttons { display: flex; gap: 8px; margin-top: 16px; }
+  .buttons span { flex: 1 1 auto; min-width: 84px; overflow: hidden; padding: 11px 6px; border-radius: 8px; background: #4e5058; font-size: 16px; text-align: center; white-space: nowrap; }
+  .buttons span + span { background: #5865f2; }
+
+  .dm { position: absolute; right: 44px; bottom: 44px; width: max-content; max-width: 560px; display: flex; align-items: center; gap: 18px; padding: 18px 26px 18px 18px; border-radius: 18px; background: #313338; box-shadow: 0 24px 50px -8px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1); font-size: 29px; line-height: 1.25; text-wrap: balance; }
+  .dm i { flex: none; width: 60px; height: 60px; border-radius: 50%; background: center / cover; }
+</style>
+<body>
+  <div class="left">
+    <div class="brand">
+      <img class="logo" src="{{static}}/img/icons/extend_logo.svg">
+      <svg class="star" viewBox="-50 -50 100 100" fill="#ffaa22"><path d="M50 -0C50 -1.16 49.91 -2.34 49.57 -3.47C49.23 -4.59 48.56 -5.83 47.99 -6.74C47.42 -7.66 46.91 -8.29 46.14 -8.97C45.38 -9.65 44.46 -10.29 43.42 -10.83C42.38 -11.36 41.01 -11.77 39.9 -12.2C38.79 -12.63 37.92 -12.96 36.78 -13.39C35.65 -13.81 34.35 -14.27 33.09 -14.73C31.83 -15.2 30.58 -15.63 29.22 -16.2C27.86 -16.76 26.29 -17.3 24.94 -18.12C23.59 -18.94 22.25 -19.97 21.11 -21.11C19.97 -22.25 18.94 -23.59 18.12 -24.94C17.3 -26.29 16.76 -27.86 16.2 -29.22C15.63 -30.58 15.2 -31.83 14.73 -33.09C14.27 -34.35 13.81 -35.65 13.39 -36.78C12.96 -37.92 12.63 -38.79 12.2 -39.9C11.77 -41.01 11.36 -42.38 10.83 -43.42C10.29 -44.46 9.65 -45.38 8.97 -46.14C8.29 -46.91 7.66 -47.42 6.74 -47.99C5.83 -48.56 4.59 -49.23 3.47 -49.57C2.34 -49.91 1.16 -50 0 -50C-1.16 -50 -2.34 -49.91 -3.47 -49.57C-4.59 -49.23 -5.83 -48.56 -6.74 -47.99C-7.66 -47.42 -8.29 -46.91 -8.97 -46.14C-9.65 -45.38 -10.29 -44.46 -10.83 -43.42C-11.36 -42.38 -11.77 -41.01 -12.2 -39.9C-12.63 -38.79 -12.96 -37.92 -13.39 -36.78C-13.81 -35.65 -14.27 -34.35 -14.73 -33.09C-15.2 -31.83 -15.63 -30.58 -16.2 -29.22C-16.76 -27.86 -17.3 -26.29 -18.12 -24.94C-18.94 -23.59 -19.97 -22.25 -21.11 -21.11C-22.25 -19.97 -23.59 -18.94 -24.94 -18.12C-26.29 -17.3 -27.86 -16.76 -29.22 -16.2C-30.58 -15.63 -31.83 -15.2 -33.09 -14.73C-34.35 -14.27 -35.65 -13.81 -36.78 -13.39C-37.92 -12.96 -38.79 -12.63 -39.9 -12.2C-41.01 -11.77 -42.38 -11.36 -43.42 -10.83C-44.46 -10.29 -45.38 -9.65 -46.14 -8.97C-46.91 -8.29 -47.42 -7.66 -47.99 -6.74C-48.56 -5.83 -49.23 -4.59 -49.57 -3.47C-49.91 -2.34 -50 -1.16 -50 -0C-50 1.16 -49.91 2.34 -49.57 3.47C-49.23 4.59 -48.56 5.83 -47.99 6.74C-47.42 7.66 -46.91 8.29 -46.14 8.97C-45.38 9.65 -44.46 10.29 -43.42 10.83C-42.38 11.36 -41.01 11.77 -39.9 12.2C-38.79 12.63 -37.92 12.96 -36.78 13.39C-35.65 13.81 -34.35 14.27 -33.09 14.73C-31.83 15.2 -30.58 15.63 -29.22 16.2C-27.86 16.76 -26.29 17.3 -24.94 18.12C-23.59 18.94 -22.25 19.97 -21.11 21.11C-19.97 22.25 -18.94 23.59 -18.12 24.94C-17.3 26.29 -16.76 27.86 -16.2 29.22C-15.63 30.58 -15.2 31.83 -14.73 33.09C-14.27 34.35 -13.81 35.65 -13.39 36.78C-12.96 37.92 -12.63 38.79 -12.2 39.9C-11.77 41.01 -11.36 42.38 -10.83 43.42C-10.29 44.46 -9.65 45.38 -8.97 46.14C-8.29 46.91 -7.66 47.42 -6.74 47.99C-5.83 48.56 -4.59 49.23 -3.47 49.57C-2.34 49.91 -1.16 50 -0 50C1.16 50 2.34 49.91 3.47 49.57C4.59 49.23 5.83 48.56 6.74 47.99C7.66 47.42 8.29 46.91 8.97 46.14C9.65 45.38 10.29 44.46 10.83 43.42C11.36 42.38 11.77 41.01 12.2 39.9C12.63 38.79 12.96 37.92 13.39 36.78C13.81 35.65 14.27 34.35 14.73 33.09C15.2 31.83 15.63 30.58 16.2 29.22C16.76 27.86 17.3 26.29 18.12 24.94C18.94 23.59 19.97 22.25 21.11 21.11C22.25 19.97 23.59 18.94 24.94 18.12C26.29 17.3 27.86 16.76 29.22 16.2C30.58 15.63 31.83 15.2 33.09 14.73C34.35 14.27 35.65 13.81 36.78 13.39C37.92 12.96 38.79 12.63 39.9 12.2C41.01 11.77 42.38 11.36 43.42 10.83C44.46 10.29 45.38 9.65 46.14 8.97C46.91 8.29 47.42 7.66 47.99 6.74C48.56 5.83 49.23 4.59 49.57 3.47C49.91 2.34 50 1.16 50 -0Z"/></svg>
+      <span>Premium</span>
+    </div>
+    <h1>{{t.title}}</h1>
+    <ul>{{perks}}</ul>
+  </div>
+  <div class="fan" id="fan"></div>
+  <div class="dm"><i></i><span>{{t.sanction}}</span></div>
+  <script>
+    const S = '{{static}}/img';
+    const ICONS = {loud: 'identity/loud-avatar.webp', cyrilmp4: 'landing/iconCyrilmp4.webp', ligue1: 'landing/iconLigue1.webp', whiteoutsurvival: 'identity/whiteoutsurvival-avatar.webp'};
+    const servers = '{{servers}}'.split(',');
+    document.querySelector('.dm i').style.backgroundImage = `url(${S}/${ICONS[servers[2]]})`;
+    document.getElementById('fan').innerHTML = servers.map((slug, i) => ['abc'[i], slug]).map(([cls, slug]) => `<div class="card ${cls}">
+      <div class="banner" style="background-image:url(${S}/identity/${slug}-banner.webp)"></div>
+      ${ICONS[slug] ? `<div class="avatar" style="background-image:url(${S}/${ICONS[slug]})"></div>` : '<div class="avatar rp"></div>'}<i class="status"></i>
+      <div class="body">
+        <div class="name"><img src="${S}/identity/${slug}-name.svg"><span class="app"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M19.060 6.940a1.500 1.500 0 0 1 0 2.120l-8 8a1.500 1.500 0 0 1-2.120 0l-4-4a1.500 1.500 0 0 1 2.120-2.120L10 13.880l6.940-6.940a1.500 1.500 0 0 1 2.120 0Z"/></svg>APP</span></div>
+        <div class="user">RaidProtect#0418</div>
+        <div class="buttons"><span>+ {{t.addApp}}</span><span>{{t.store}}</span></div>
+      </div></div>`).join('');
+
+    // Réduit les textes jusqu'à ce qu'ils tiennent ; renvoie ce qui déborde encore.
+    window.fit = async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+      const shrink = (el, ok, min) => {
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        while (!ok() && size > min) el.style.fontSize = `${--size}px`;
+        return ok();
+      };
+      const h1 = document.querySelector('h1');
+      const failed = [];
+      if (!shrink(h1, () => h1.scrollWidth <= h1.clientWidth && h1.offsetHeight <= 228, 44)) failed.push('titre');
+      // La bulle épouse le texte, même sur deux lignes.
+      const dm = document.querySelector('.dm span');
+      const range = document.createRange();
+      range.selectNodeContents(dm);
+      dm.style.width = `${Math.ceil(range.getBoundingClientRect().width) + 1}px`;
+      const list = document.querySelector('ul');
+      const bubble = document.querySelector('.dm');
+      const clear = () => [...list.children].every((li) => li.offsetWidth <= 580 && (li.getBoundingClientRect().bottom < bubble.offsetTop || li.getBoundingClientRect().right < bubble.offsetLeft - 24));
+      const cards = [...document.querySelectorAll('.card')].map((card) => card.getBoundingClientRect());
+      const underCards = () => { const row = list.firstElementChild.getBoundingClientRect(); return row.right > 580 && row.top < Math.max(...cards.map((card) => card.bottom)) - 12; };
+      if (!shrink(list, () => clear() && !underCards(), 21)) failed.push('avantages');
+      for (const b of document.querySelectorAll('.buttons span')) if (!shrink(b, () => b.scrollWidth <= b.clientWidth, 11)) failed.push(b.textContent);
+      return failed.join(', ');
+    };
+  </script>
+</body>
+</html>

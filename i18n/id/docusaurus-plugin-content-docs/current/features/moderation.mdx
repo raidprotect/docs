@@ -1,0 +1,338 @@
+---
+title: "Perintah moderasi Discord: ban, kick, mute"
+heading: "Moderasi: ban, kick, mute, dan perintah lainnya"
+sidebar_label: Moderasi
+description: "Semua perintah moderasi Discord RaidProtect: ban, kick, mute, jail, warn, hapus pesan, catatan, dan profil lengkap anggota."
+keywords: ["ban", "kick", "mute", "timeout", "hapus pesan", "purge", "ban sementara", "unban", "info member"]
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+import Icon from "@site/src/components/Icon";
+
+Seorang anggota menghina, spam, atau melanggar aturan kamu: moderator harus cepat bertindak, dan seluruh tim perlu tahu apa yang sudah dilakukan. **Perintah moderasi** RaidProtect memungkinkan kamu memperingatkan, me-mute, meng-kick, atau [mem-ban](/learn/discord-sanctions) anggota di server Discord kamu. Anggota menerima alasannya lewat pesan pribadi, dan sanksinya dicatat di [riwayat sanksi](./sanctions.mdx) serta di log.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Fungsinya:** memberi sanksi kepada anggota, melihat profilnya, dan membersihkan kanal.
+- <BotIcon name="Support" />**Secara default:** anggota yang dikenai sanksi diberi tahu lewat pesan pribadi, kecuali dengan opsi `--silent`.
+- <BotIcon name="ModView" />**Mulai dari mana:** `/modview` membuka profil anggota, lengkap dengan menu untuk memberinya sanksi.
+
+</InBrief>
+
+| Kamu ingin… | Perintah |
+|---|---|
+| Melihat semua yang diketahui tim tentang seorang anggota | `/modview` |
+| Ban, permanen atau untuk sementara | `/ban` |
+| Menghapus pesan dari akun yang diretas tanpa mengeluarkannya | `/softban` |
+| Meng-kick anggota yang masih bisa kembali | `/kick` |
+| Mencegah anggota menulis | `/mute` |
+| Mengisolasi anggota di satu kanal | `/jail` |
+| Memperingatkan anggota | `/warn` |
+| Meninggalkan catatan untuk tim | `/note` |
+| Mengganti nama panggilan | `/nick` |
+| Menghapus beberapa pesan | `/clear` |
+| Memperlambat kanal | `/slowmode` |
+| Menemukan kembali pesan yang dihapus | `/snipe` |
+| Menandai diri sedang bertugas | `/onduty` |
+
+## <BotIcon name="SupportsCommand" />Opsi umum perintah {#options}
+
+Pada perintah di halaman ini, yang ada di dalam tanda kurung `( )` wajib diisi, dan yang ada di dalam tanda kurung siku `[ ]` bersifat opsional.
+
+| Opsi | Fungsinya | Perintah |
+|---|---|---|
+| `(user)` atau `(member)` | Orang yang dituju: mention atau [ID](../guides/id)-nya. | Semua perintah yang menyasar seseorang |
+| `[reason]` | Alasan sanksi. | Semua sanksi |
+| `[--silent]` | Tidak mengirim pesan pribadi ke orang yang dituju. | Semua sanksi |
+| `[--delete-invites]` | [Menghapus undangan yang dibuat anggota](./sanctions.mdx#delete-invites) setelah sanksi diterapkan. Tanpa opsi ini, pengaturan server yang menentukan. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail`, dan `/tempjail` |
+
+Setelah kick, softban, atau ban sementara, pesan pribadi berisi tombol dengan undangan untuk kembali ke server.
+
+Perintah sanksi (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`, dll.), serta `/nick`, `/clear`, dan `/slowmode`, juga [bisa dipakai dengan prefiks](../guides/prefix). `/modview`, `/note`, `/snipe`, dan `/onduty` tidak bisa.
+
+## <BotIcon name="ModView" />Melihat profil anggota dengan ModView {#modview}
+
+Sebelum memberi sanksi, lihat apa yang sudah diketahui tim tentang anggota itu. `/modview` mengumpulkan semuanya dalam satu balasan.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Di dalamnya ada:
+
+- **sanksi terakhirnya**, dengan tombol “**Lihat semua sanksi**”;
+- **catatan moderasi** internalnya, yang bisa diubah dengan “**Ubah**” (lihat [`/note`](#note));
+- **pesan terakhirnya yang dihapus**, dengan tautan “**Lihat semua pesan yang dihapus (1 jam)**” (lihat [`/snipe`](#snipe));
+- **akun terkaitnya**, jika servermu punya akses ke [akun ganda](./alt-accounts.md), dengan tombol “**Kelola**” untuk moderator yang bisa mem-ban;
+- pemilih “**Beri sanksi pengguna**” untuk langsung bertindak.
+
+Profil ini juga terbuka lewat klik kanan pada profil: **Aplikasi** → **Open Modview**.
+
+### Membagikan profil ke tim {#modview-public}
+
+Dengan opsi `[public]`, atau tombol “**Jadikan publik**” di bawah profil, kamu [memublikasikan profil di kanal](./sanctions.mdx#public) agar seluruh tim bisa melihatnya. Tombol ini lebih dulu membuka jendela konfirmasi, lalu menghapus salinan pribadimu.
+
+Profil dipublikasikan lengkap: termasuk catatan internal, akun terkait, dan pesan terakhir yang dihapus. Tombol “**Lihat semua sanksi**” dan “**Catatan**” juga terbuka untuk anggota yang bisa menjalankan `/sanctions` atau `/note`.
+
+## <BotIcon name="Sanctions" />Memberi sanksi lewat klik kanan {#context-menu}
+
+Kamu bisa memberi sanksi tanpa mengetik perintah: klik kanan pada profil anggota, lalu **Aplikasi** → **Beri Sanksi**. Sebuah jendela terbuka:
+
+- **Jenis sanksi**: sanksi yang akan diterapkan (wajib).
+- **Durasi**: untuk ban, timeout, atau jail (opsional, misalnya `1d 2h 30m`).
+- **Alasan**: alasan sanksi.
+- **Opsi**:
+  - “**Jadikan sanksi senyap**” tidak mengirim pesan pribadi ke anggota yang dikenai sanksi.
+  - “**Hapus undangannya**” menghapus undangan yang dibuat anggota, untuk ban, softban, kick, atau jail. Jika tidak dicentang, [pengaturan server](./sanctions.mdx#delete-invites) yang menentukan.
+
+Jenis yang ditawarkan bergantung pada izin kamu untuk tiap perintah (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), termasuk pengaturan Integrasi Discord. Jail hanya muncul jika [peran Jail](./sanctions.mdx#jail) sudah dikonfigurasi. Pada bot, hanya ban, softban, kick, dan timeout yang ditawarkan.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Ban pengguna {#ban}
+
+`/ban` melarang pengguna mengakses servermu, secara permanen atau untuk durasi tertentu.
+
+<Command name="/ban (user) [duration] [--delete-messages=durasi] [--delete-invites] [--silent] [reason]" />
+
+- `[duration]`: jika diisi, ban menjadi sementara, seperti dengan [`/tempban`](#tempban).
+- `[--delete-messages]`: menghapus pesan terbarunya selama durasi yang dipilih (misalnya `1h`, `1d`, `7d`). Discord membatasi penghapusan hingga 7 hari. Tanpa opsi ini, pengaturan [Pesan dihapus saat ban](./sanctions.mdx#ban-delete) yang berlaku.
+
+:::tip
+Kamu bisa mem-ban pengguna lewat [ID Discord](../guides/id)-nya, meskipun ia sedang offline atau tidak ada di servermu.
+:::
+
+### Ban sementara pengguna {#tempban}
+
+`/tempban` melarang pengguna mengakses servermu selama `(duration)` yang ditentukan.
+
+<Command name="/tempban (user) (duration) [--delete-messages=durasi] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` juga menghapus pesan terbarunya, hingga 7 hari.
+
+### Softban pengguna {#softban}
+
+`/softban` mem-ban lalu langsung meng-unban anggota. Perintah ini **menghapus riwayat pesannya** tanpa mengeluarkannya secara permanen: ia bisa kembali dengan undangan baru.
+
+<Command name="/softban (member) [--delete-messages=durasi] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` menentukan rentang durasi pesan yang dihapus.
+
+:::tip
+Softban cocok untuk **[akun yang diretas](/learn/hacked-account)**: spam yang dikirim akun itu terhapus, dan anggota bisa kembali setelah akunnya diamankan.
+:::
+
+### Unban pengguna {#unban}
+
+`/unban` mencabut ban pengguna, sehingga ia bisa bergabung lagi ke servermu.
+
+<Command name="/unban (user) [--silent] [reason]" />
+
+Ganti `(user)` dengan [ID](../guides/id)-nya.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Kick pengguna {#kick}
+
+`/kick` mengeluarkan anggota dari servermu tanpa mem-ban. Ia bisa kembali jika punya undangan yang masih berlaku.
+
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Timeout (atau mute) pengguna {#timeout}
+
+`/mute` mencegah anggota berinteraksi di server untuk sementara. Ia tidak bisa lagi mengirim pesan, memberi reaksi, bergabung ke kanal suara, atau mengirim pesan pribadi ke anggota lain.
+
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
+
+Ganti `(duration)` dengan lama mute, misalnya `10m`, `1h`, atau `1d`.
+
+### Timeout Discord atau peran Mute? {#mute-type}
+
+Timeout Discord tidak bisa melebihi 28 hari. Untuk durasi lebih lama, atur [peran Mute](./sanctions.mdx#mute) dan [ambang mute](./sanctions.mdx#mute-threshold):
+
+<SettingsPath to={['Moderasi', 'Sanksi', 'Mute']} />
+
+Jika melewati ambang, bot otomatis menerapkan peran Mute sebagai pengganti timeout Discord.
+
+Opsi `[--force-timeout]` (alias `ft` pada prefiks) mengabaikan ambang ini dan memaksa timeout Discord, meskipun peran Mute sudah diatur. Durasinya lalu tidak bisa melebihi 28 hari.
+
+### Mencabut timeout pengguna {#untimeout}
+
+`/unmute` langsung mencabut pembatasan anggota yang sedang di-timeout atau di-mute. Ia kembali bisa berinteraksi penuh di server.
+
+<Command name="/unmute (member) [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Jail pengguna {#jail}
+
+`/jail` mengisolasi anggota dengan memberinya peran terbatas. Ini alternatif selain ban: anggota tetap punya akses yang sangat terbatas ke server, bukan dikeluarkan sepenuhnya. Ia juga diputus dari kanal suaranya.
+
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
+
+:::warning
+Atur [peran Jail](./sanctions.mdx#jail) di `/settings` sebelum memakai perintah ini. Modul otomatis, sebaliknya, menerapkan timeout jika peran Jail belum diatur.
+:::
+
+### Jail sementara pengguna {#tempjail}
+
+`/tempjail` memenjarakan anggota selama `(duration)` yang ditentukan.
+
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
+
+### Membebaskan pengguna {#unjail}
+
+`/unjail` mencabut peran Jail dari anggota, sehingga akses normalnya ke server pulih.
+
+<Command name="/unjail (member) [--silent] [reason]" />
+
+Anggota yang sedang dikarantina (usia akun minimum, karantina Discord) tidak sedang di-jail: `/unjail` menolaknya dan menjelaskan cara mencabut karantinanya.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Memberi peringatan kepada pengguna {#warn}
+
+`/warn` memperingatkan anggota secara resmi lewat pesan pribadi dari bot.
+
+<Command name="/warn (member) [--silent] [reason]" />
+
+Agar sanksi yang lebih berat dijatuhkan otomatis setelah beberapa peringatan, aktifkan [eskalasi sanksi](./sanctions.mdx#escalation).
+
+## <BotIcon name="Custom" />Catatan moderasi {#note}
+
+`/note` menambah atau mengubah **catatan moderasi internal** anggota, tanpa lewat [`/modview`](#modview). Hanya moderator yang bisa melihatnya.
+
+<Command name="/note (user)" />
+
+Sebuah jendela terbuka untuk menulis catatan, hingga 300 karakter. Penambahan, perubahan, dan penghapusan catatan dicatat di [log moderasi](#logs).
+
+## <BotIcon name="ID" />Mengganti nama panggilan anggota {#nick}
+
+`/nick` mengubah nama panggilan anggota di server, atau meresetnya.
+
+<Command name="/nick (user) [pseudo]" />
+
+`[pseudo]` adalah nama panggilan baru, maksimal 32 karakter. Tanpa itu, nama panggilan anggota direset.
+
+Perubahan dicatat di log server. Pada [perintah prefiks](../guides/prefix), alias `nickname`, `rename`, dan `setnick` juga berfungsi.
+
+## <BotIcon name="Trash" />Menghapus sekelompok pesan {#clear}
+
+`/clear` menghapus beberapa pesan sekaligus di kanal teks.
+
+<Command name="/clear (amount) [user]" />
+
+- `(amount)`: jumlah pesan yang dihapus, dari 2 sampai 100.
+- `[user]`: hanya menghapus pesan orang tersebut di kanal itu.
+
+Pada prefiks, perintah ini juga menjawab alias `clean`.
+
+## <BotIcon name="Time" />Mengaktifkan slowmode di sebuah kanal {#slowmode}
+
+`/slowmode` mengaktifkan atau mengubah mode lambat sebuah kanal: setiap anggota harus menunggu sejenak di antara dua pesan.
+
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
+
+- `(delay)`: waktu tunggu antara dua pesan, misalnya `5s`, `1m`, `10m`, atau `1h`, hingga 6 jam. `0` menonaktifkan slowmode.
+- `[duration]`: menonaktifkan slowmode otomatis setelah durasi ini, misalnya `30m` atau `2h`.
+- `[channel]`: menerapkan slowmode ke kanal lain, bukan kanal tempat kamu mengetik perintah.
+- `[reason]`: alasan yang dicatat di log server.
+- `[--silent]`: tidak mengumumkan apa pun di kanal.
+
+## <BotIcon name="Search" />Menemukan pesan yang dihapus {#snipe}
+
+`/snipe` menampilkan **pesan yang dihapus** di sebuah kanal, halaman demi halaman, dari yang terbaru hingga yang terlama.
+
+<Command name="/snipe [user] [--channel=#kanal]" />
+
+- **Tanpa opsi**: pesan yang dihapus di kanal tempat kamu berada.
+- **`[user]`**: hanya pesan yang dihapus milik orang tersebut.
+- **`[--channel]`**: mencari di kanal lain, bukan kanal tempat kamu mengetik perintah.
+
+Dari balasan yang hanya bisa kamu lihat, kamu bisa **memberi sanksi kepada penulis** pesan.
+
+### Mengaktifkan cache pesan {#snipe-cache}
+
+`/snipe` hanya melihat [pesan yang disimpan RaidProtect di memori](./logs.md#cache): selama **30 menit**, atau **24 jam** <PremiumTag />. Bagian snipe di `/modview` memakai durasi yang sama. Pesan ini tidak pernah ditulis ke database, dan perintah `/privacy` menampilkan apa yang disimpan RaidProtect di servermu.
+
+Untuk menyimpannya, aktifkan cache pesan, yang nonaktif secara default:
+
+<SettingsPath to={['Utilitas', 'Cache pesan']} />
+
+Klik “**Aktifkan**” di samping pengaturan ini. Jika [anti-spam](./anti-spam.mdx) atau [laporan](./reports.md) aktif, cache sudah berjalan sendiri: memakai `/snipe` saat itu akan menyimpan pengaturannya, dan tetap aktif meski anti-spam dan laporan dimatikan kemudian.
+
+Saat cache nonaktif, `/snipe` memberitahukannya dan menawarkan untuk mengaktifkannya kepada administrator, atau anggota yang boleh memakai `/settings` jika izin Integrasi diterapkan.
+
+## <BotIcon name="Success" />Peran bertugas {#onduty}
+
+**Peran bertugas** memungkinkan moderator kamu menandai bahwa mereka sedang tersedia. Dengan `/onduty`, setiap orang menyatakan sedang bertugas atau tidak, dan kami menambah atau mencabut peran yang sudah diatur.
+
+<Command name="/onduty" />
+
+Balasannya hanya terlihat olehmu. Tombol “**Bertugas**” pada [panel staf (`/display staff`)](./display.mdx#staff) melakukan hal yang sama.
+
+### Mengatur peran bertugas {#onduty-config}
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab “**Utilitas**”.
+3. Klik “**Atur**” di samping “**Peran bertugas**”.
+4. Pilih peran yang sudah ada di pemilih, atau klik “**Buatkan satu untuk saya**” (kami membuat peran `Bertugas` tanpa izin apa pun).
+
+<Settings start="onduty" />
+
+RaidProtect harus punya izin **Kelola Peran**, dengan peran yang berada di atas peran bertugas, dan bisa mengubah peran tersebut.
+
+:::warning
+Moderator kamu mengambil peran ini sendiri: peran ini tidak boleh punya izin sensitif apa pun. Kami menolak peran yang punya Administrator, Kelola Server, Kelola Peran, Kelola Kanal, Kelola Webhook, Kelola Pesan, Kelola Thread, Kelola Ekspresi, Kelola Acara, Kick atau Ban Anggota.
+
+Di bawah pesan galat, tombol “**Cabut izin ini**” mencabutnya dari peran untukmu. Kamu butuh izin **Kelola Peran** dan peran yang lebih tinggi dari peran ini, dan kamu tidak bisa mencabut izin yang tidak kamu miliki sendiri.
+:::
+
+## <BotIcon name="Logs" />Log moderasi {#logs}
+
+Secara default, log moderasi masuk ke kanal log umum RaidProtect. Kamu bisa memberinya kanal sendiri agar terpisah dari log lainnya.
+
+<SettingsPath to={['Utilitas', 'Log RaidProtect', 'Moderasi']} />
+
+Pilih kanal di pemilih “**Moderasi**”, atau pakai tombol “**Buatkan satu untuk saya**”.
+
+<Settings start="logs" />
+
+Layar “**Log RaidProtect**” menampung tiga kanal: “**Umum**”, “**Moderasi**”, dan “**Captcha**”. Kanal “**Moderasi**” atau “**Captcha**” yang dikosongkan akan mengalihkan lognya ke kanal umum. Sakelar “**Log moderasi pasif**” menentukan apakah RaidProtect juga mencatat tindakan yang dilakukan tanpa lewat bot.
+
+Kanal, peran, anggota, pesan, dan suara punya [log server](./logs.md) tersendiri, yang diatur di tab “**Moderasi**”.
+
+### Memantau perubahan pengaturan {#settings-logs}
+
+Setiap pengaturan yang diubah dari `/settings` juga meninggalkan jejak di kanal log “**Umum**”: « @modo mengubah **Modul › Opsi**: sebelum → sesudah. » Pengaturan yang dimatikan otomatis oleh RaidProtect ditandai « otomatis ». Tidak ada yang ditulis jika nilainya tidak berubah.
+
+Yang tercakup antara lain captcha, anti-spam, anti-raid, ScamLens dan daftar gambar, Server lain, HoneyPot, slowmode preventif, usia minimum, sanksi, akun ganda, rekap transparansi, zona waktu, dan cache pesan.
+
+## Pertanyaan umum {#faq}
+
+### Apa bedanya ban, kick, dan mute di Discord?
+
+**Ban** melarang akses ke server, secara permanen atau untuk durasi tertentu. **Kick** mengeluarkan anggota, yang masih bisa kembali dengan undangan yang berlaku. **Mute** membiarkannya tetap di server, tetapi mencegahnya menulis, memberi reaksi, dan bergabung ke kanal suara untuk sementara.
+
+### Bagaimana cara ban sementara seseorang di Discord?
+
+Gunakan `/tempban` dengan orang dan durasinya, misalnya `1d` untuk sehari, atau tambahkan durasi pada `/ban`. Pesan pribadi yang dikirim ke anggota berisi tombol dengan undangan untuk kembali.
+
+### Bagaimana cara menghapus banyak pesan sekaligus di Discord?
+
+Pakai `/clear`, diikuti jumlah pesan yang dihapus, dari 2 sampai 100. Tambahkan pengguna untuk hanya menghapus pesannya di kanal itu.
+
+### Bagaimana cara melihat pesan yang dihapus di Discord?
+
+Jalankan [`/snipe`](#snipe) di kanal yang bersangkutan. Pesan harus sudah disimpan di memori RaidProtect sebelum dihapus: untuk itu, aktifkan [cache pesan](#snipe-cache).
+
+### Apakah perintah moderasi RaidProtect gratis?
+
+Ya. `/ban`, `/kick`, `/mute`, `/jail`, `/warn`, dan perintah lain di halaman ini gratis. Dengan [Premium](/premium), `/snipe` menjangkau hingga 24 jam, bukan 30 menit, dan undangan anggota yang dikenai sanksi bisa dihapus otomatis.
+
+### Kenapa /snipe tidak menemukan pesan apa pun?
+
+RaidProtect hanya menyimpan pesan di memori jika cache pesan diaktifkan di tab “**Utilitas**” pada `/settings`, atau jika anti-spam atau laporan aktif. Hanya pesan dalam 30 menit terakhir yang tersedia, 24 jam dengan [Premium](/premium).
+
+### Izin apa yang dibutuhkan untuk memakai /onduty?
+
+Secara default, izin **Kelola Pesan**. Kamu bisa menyesuaikannya di Integrasi Discord. Administrator harus lebih dulu mengatur peran bertugas di tab “**Utilitas**” pada `/settings`.
+
+### Bisakah saya mem-ban pengguna yang tidak ada di server saya?
+
+Bisa, dengan `/ban` dan [ID Discord](../guides/id)-nya.

@@ -1,62 +1,74 @@
 ---
-title: Anomalias
-description: "Um problema com o RaidProtect? Encontre aqui as soluções para os problemas mais comuns e deixe o seu bot de volta aos trilhos."
+title: "RaidProtect não funciona: o que fazer?"
+sidebar_label: Problemas de funcionamento
+description: "Erro de comando, anti-spam que não reage, captcha contornado: as soluções para os problemas mais comuns do RaidProtect no Discord."
+keywords: ["não responde", "não funciona", "parou de funcionar", "bug", "offline", "problema", "falta de permissão"]
 ---
 
-Tem um problema com o RaidProtect? A solução provavelmente encontra-se aqui.
+O RaidProtect mostra um erro, não sanciona um spammer ou deixa membros entrarem sem captcha? Esta página reúne os problemas mais comuns em um servidor Discord e como resolvê-los.
 
-Por vezes, as coisas não funcionam como esperado. Eis os **problemas mais comuns** que pode encontrar e como resolvê-los.
+Verifique primeiro duas coisas, úteis na maioria dos casos abaixo:
+- o RaidProtect tem a permissão **Administrador**;
+- o cargo dele está no nível dos administradores. A tela [“**Hierarquia**”](../setup.md#hierarchy) do `/settings` lista os cargos colocados acima dele.
 
-Se esta página não fornecer uma resposta para um problema que esteja a ter, [**não hesite em contactar a nossa equipa de suporte**](https://raidprotect.bot/discord) que terá todo o prazer em ajudá-lo!
+Se o seu problema não está nesta página, ou se a solução não bastar, [entre em contato com nosso suporte](https://raidprotect.bot/discord).
 
-## O bot apresenta um erro quando executo um comando {#commands}
+## O bot exibe um erro quando uso um comando {#commands}
 
-Se o comando não for executado com sucesso, **o RaidProtect pode apresentar um erro** em vez do resultado esperado. Na maioria dos casos, é dada uma indicação na mensagem, mas pode ser uma mensagem mais genérica. Eis como resolver este problema na maioria dos casos.
+A mensagem de erro costuma indicar o que está errado, mas também pode ser mais geral. Tente nesta ordem:
 
-- **Faça o que é indicado.** Alguns erros explicam claramente o problema. Se o bot lhe pedir para fazer algo, faça-o.
+1. **Siga o que está indicado.** Se o bot pede que você faça algo, faça.
+2. **Verifique os parâmetros do comando.** Veja na [lista de comandos](../commands.mdx) como escrevê-lo. Os colchetes (`[]`) não devem ser digitados.
+3. **Verifique as permissões do bot**: a permissão **Administrador** e um cargo no nível dos administradores.
+4. **Tente o comando de novo.** O problema pode ser passageiro.
 
-- **Verifique os parâmetros do comando.** O comando pode simplesmente estar mal escrito; consulte a ajuda para ver como utilizá-lo. Não se esqueça de que os parênteses retos ([]) não devem ser incluídos.
+O erro persiste? [Entre em contato com nosso suporte](https://raidprotect.bot/discord).
 
-- **Verifique as permissões do bot.** Deve ter a permissão de **Administrador** e estar ao nível de administrador na hierarquia de cargos.
+## O canal de logs do bot não foi criado automaticamente {#logs}
 
-- **Tente novamente o comando.** Por vezes, o problema resolve-se por si só sem razão aparente.
+O RaidProtect avisa você das ações dele em um canal de logs. Ele o cria quando entra no seu servidor pela primeira vez. Se o canal não existe:
 
-Se continuar a obter um erro apesar destas dicas, [contacte o nosso suporte](https://raidprotect.bot/discord) para que possamos ajudá-lo.
+1. **Dê a permissão Administrador ao bot.** Abra as configurações de cargos do seu servidor e conceda-a ao cargo do RaidProtect.
+2. **Refaça a instalação** com o [comando `/setup`](../setup.md#install): o canal de logs é criado junto.
+3. **Escolha você mesmo um canal** se nada resolver: <SettingsPath to={['Utilitários', 'Logs RaidProtect']} />, botão “**Configurar**”.
 
-## O canal de registos do bot não foi criado automaticamente {#logs}
+Nessa tela, você escolhe um canal geral e, se quiser, um canal para a moderação e outro para o captcha. Se ficarem vazios, esses dois usam o canal geral.
 
-Para o notificar das ações que executa, o RaidProtect precisa de um canal de registos. Este canal é criado automaticamente quando o bot entra pela primeira vez, mas por vezes nenhum canal é criado. Eis como corrigir este problema.
+## Um usuário fez spam, mas o bot não o sancionou {#anti-spam}
 
-- **Certifique-se de que o bot tem permissões de Administrador.** Para que o bot funcione corretamente, precisa de lhe dar a permissão de Administrador. Se isto não estiver feito, vá às definições de cargos e conceda esta permissão ao cargo RaidProtect. Depois, basta inicializar manualmente o bot para que tudo funcione (ver abaixo)!
+Comece por uma simulação. Na tela “**Mensagens**” do [anti-spam](../features/anti-spam.mdx), clique em “**Simular**”. Para um membro, um canal e um tipo de spam dados, o RaidProtect diz se o anti-spam seria acionado e, se não, por quê (módulo desligado, canal ou cargo ignorado, membro acima do bot…). O [comando `/feedback`](../features/utilities.mdx#feedback) também oferece esse diagnóstico quando você relata um bug do anti-spam.
 
-- **Verifique se o bot está devidamente inicializado.** Isto é normalmente feito automaticamente, mas pode forçar esta inicialização com o [comando `/setup`](../setup.md#install). O canal de registos deverá ser criado automaticamente.
+Estas são as causas possíveis:
 
-- **Defina manualmente um canal.** Se nada funcionar, não entre em pânico, pode escolher manualmente o canal que o bot utilizará para registos! Assim que um canal dedicado estiver criado, execute o [comando `/settings`](../setup.md#settings) e depois selecione Registos.
+- **O bot pede para parar o spam, mas não sanciona.** Provavelmente falta uma permissão: ele deve ser Administrador, com um cargo no nível dos administradores. A tela [“**Hierarquia**”](../setup.md#hierarchy) do `/settings` lista os cargos colocados acima dele.
+- **O canal é ignorado.** Verifique os canais ignorados na configuração do anti-spam. Um canal cujo nome contém “spam” também é ignorado, enquanto o interruptor “**Ignorar canais “spam”**” estiver [ativado](../features/anti-spam.mdx#ignore).
+- **O spammer faz parte da equipe.** Os membros que têm Administrador, Gerenciar servidor ou Gerenciar mensagens são ignorados enquanto você mesmo não tiver ignorado nenhum cargo nem membro. Se você testa o anti-spam no seu próprio servidor, ele pode portanto não detectar você.
+- **O spam é curto demais.** O anti-spam reage a um volume de mensagens, não a uma mensagem isolada.
+- **A sanção está desativada.** Verifique a do [gatilho](../features/anti-spam.mdx#triggers) em questão.
 
-## Um utilizador fez spam, mas o bot não o sancionou {#anti-spam}
+Se um spam ainda não for detectado, [fale conosco no nosso servidor de suporte](https://raidprotect.bot/discord) com uma **captura de tela do problema**.
 
-O [anti-spam](../features/anti-spam.mdx) é uma das principais funcionalidades do RaidProtect, e pode ser frustrante se não funcionar. Mas fique descansado, na maioria das vezes, não é nada de grave.
+## Os usuários têm acesso ao servidor sem passar pelo captcha {#captcha}
 
-- **Se o anti-spam pede para parar de fazer spam**, mas não sanciona, isto deve-se provavelmente à falta de permissões. Lembre-se, o bot deve ter a permissão de Administrador e estar ao nível de administrador na hierarquia de cargos.
+A causa costuma estar na **configuração do seu servidor**:
 
-- **Verifique a configuração do anti-spam.** Parece óbvio, mas algumas pessoas esquecem-se de que ignoraram um canal.
+- **O captcha está ativado?** É uma funcionalidade opcional. Ative-o em <SettingsPath to={['Chegadas', 'Captcha']} />, seguindo a [página do captcha](../features/captcha.md#config).
+- **Qual é o acionamento dele?** Em “**Automático**”, o captcha só se aplica durante um raid ou um nível [DISCON](../features/discon.md) elevado: no resto do tempo, os recém-chegados entram diretamente. Escolha “**Permanente**” para que cada recém-chegado passe pelo captcha.
+- **Outro bot dá um cargo na chegada?** Esse cargo pode abrir seus canais antes do captcha. Substitua-o pelos [cargos automáticos do RaidProtect](../features/onboarding.md#autorole), dados depois que o captcha é concluído.
+- **Algum cargo ou canal o contorna?** A tela do captcha sinaliza os canais ainda visíveis para o cargo de verificação e os cargos que dão acesso ao servidor sem passar por ele, com um botão para corrigir.
 
-- **Verifique as permissões do spammer.** Os administradores são ignorados, portanto, se estiver a testar o anti-spam no seu próprio servidor, este pode não o detetar.
+O canal de verificação não aparece para os novos membros? Siga o guia [Integração do Discord e captcha](./onboarding.md).
 
-- **O spam é suficientemente longo?** O bot geralmente só deteta [spam](/pt/learn/spam-discord) a partir de mais de 5 mensagens. Não seja demasiado apressado.
+## O comando /snipe não encontra nenhuma mensagem {#snipe}
 
-Se apesar de tudo isto, o spam continuar a não ser detetado, [contacte-nos no nosso servidor de suporte](https://raidprotect.bot/discord) com uma **captura de ecrã do problema**.
+O [comando `/snipe`](../features/moderation.mdx#snipe) lê as mensagens que o RaidProtect guarda na memória, por 30 minutos (24 horas no [Premium](/premium)). Sem anti-spam nem denúncias ativos, nada é guardado por padrão.
 
-## Os utilizadores têm acesso ao servidor sem passar pelo captcha {#captcha}
+Ative “**Cache de mensagens**” em <SettingsPath to={['Utilitários', 'Cache de mensagens']} />. Só as mensagens apagadas depois da ativação podem ser recuperadas.
 
-Este problema é relativamente comum, mas depende da **configuração do seu servidor**. Vejamos como corrigi-lo.
+## Os usuários continuam podendo falar quando bloqueio um canal {#lock}
 
-- **Tem um cargo automático?** Se configurou um bot (que não o RaidProtect) para atribuir um cargo aos novos membros do servidor, isto pode interferir com o captcha. Substitua-o pelo [autorole do RaidProtect](../features/captcha.md#autorole).
+O [comando `/lock`](../features/channel-lock.md#lock) **age somente sobre o cargo `@everyone`**. Se outro cargo tem a permissão explícita de escrever nesse canal, os membros dele ainda podem falar.
 
-- **Ativou o captcha?** Esta é uma funcionalidade totalmente opcional que requer a execução de um comando para ser ativada. Consulte a [página de documentação dedicada ao captcha](../features/captcha.md#config) para mais informações.
+Nas permissões do canal, volte “**Enviar mensagens**” para a barra (/) para esse cargo, em vez do visto verde:
 
-## Os utilizadores continuam a poder falar quando bloqueio um canal {#lock}
-
-O comando de bloqueio parece mágico, mas também tem as suas fraquezas. Como [indicado nesta documentação](../features/channel-lock.md#lock), o comando **apenas atua sobre o cargo @everyone**. Isto significa que se um cargo no canal que pretende bloquear tiver permissão explícita para falar, continuará a poder fazê-lo. Como uma imagem vale mais do que mil palavras, eis como isto se apresenta na prática.
-
-![Captura de ecrã da configuração de bloqueio de canal](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)
+![Captura de tela da configuração de bloqueio de canal](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

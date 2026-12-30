@@ -1,0 +1,86 @@
+---
+title: "Discord आईडी (ID) कैसे ढूँढें"
+sidebar_label: आईडी का इस्तेमाल
+description: "डेवलपर मोड से कंप्यूटर और मोबाइल पर किसी Discord यूज़र, चैनल, सर्वर या मैसेज की आईडी (ID) ढूँढें और कॉपी करें।"
+keywords: ["ID", "ID कॉपी करना", "developer mode", "user ID"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discord आईडी (ID) एक अनोखा नंबर है जो हर यूज़र, चैनल, सर्वर और मैसेज को मिलता है। निकनेम की तरह यह कभी नहीं बदलती। इसे कॉपी करने के लिए पहले Discord का डेवलपर मोड चालू करना पड़ता है।
+
+मॉडरेशन में आईडी से आप ये कर सकते हैं:
+- **गैरमौजूद को सज़ा देना**: जो सर्वर छोड़ चुका है उसे बैन करना;
+- **सही व्यक्ति को निशाना बनाना**, तब भी जब कई मेंबरों के निकनेम मिलते-जुलते हों या उनमें खास अक्षर भरे हों;
+- **रिकॉर्ड रखना**: मेंबर निकनेम बदल सकता है, आईडी नहीं।
+
+## <BotIcon name="Settings" />डेवलपर मोड चालू करें {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />इस मोड के बिना Discord आईडी कॉपी करने का विकल्प नहीं दिखाता।
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Discord डेस्कटॉप/वेब पर" default>
+
+    1. **यूज़र सेटिंग खोलें**: नीचे बाईं ओर गियर आइकन पर क्लिक करें।
+    2. साइडबार में **“एडवांस्ड” टैब खोलें**।
+    3. **“डेवलपर मोड” विकल्प चालू करें।** बटन नीला हो जाता है।
+
+  </TabItem>
+  <TabItem value="mobile" label="Discord मोबाइल पर">
+
+    1. **यूज़र सेटिंग खोलें**: नीचे दाईं ओर अपने अवतार पर टैप करें, फिर ऊपर दाईं ओर गियर आइकन पर।
+    2. सूची को स्क्रोल करके **“एडवांस्ड” खोलें**।
+    3. **“डेवलपर मोड” विकल्प चालू करें।**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />आईडी कॉपी करें {#copier-un-identifiant}
+
+चुनें कि आपको किसकी आईडी चाहिए:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="यूज़र आईडी" default>
+
+    1. अवतार या यूज़रनेम पर **राइट-क्लिक** करें।
+    2. “**यूज़र आईडी कॉपी करें**” पर क्लिक करें।
+
+  </TabItem>
+  <TabItem value="channel" label="चैनल आईडी">
+
+    1. चैनल सूची में चैनल के नाम पर **राइट-क्लिक** करें।
+    2. “**चैनल आईडी कॉपी करें**” पर क्लिक करें।
+
+  </TabItem>
+  <TabItem value="server" label="सर्वर आईडी">
+
+    1. ऊपर बाईं ओर सर्वर के नाम पर **राइट-क्लिक** करें।
+    2. “**सर्वर आईडी कॉपी करें**” पर क्लिक करें।
+
+  </TabItem>
+  <TabItem value="message" label="मैसेज आईडी">
+
+    1. मैसेज पर **राइट-क्लिक** करें।
+    2. “**मैसेज आईडी कॉपी करें**” पर क्लिक करें।
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />RaidProtect के साथ आईडी इस्तेमाल करें {#utilisation-avec-raidprotect}
+
+RaidProtect की कमांड में मेंशन की जगह आईडी चिपकाएँ:
+
+- [`/ban user:123456789012345678 reason:सर्वर के नियमों का उल्लंघन`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+आप किसी यूज़र को उसकी आईडी से बैन कर सकते हैं, भले ही वह ऑनलाइन न हो या आपके सर्वर में मौजूद न हो।
+:::

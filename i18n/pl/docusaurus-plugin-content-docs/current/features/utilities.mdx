@@ -1,0 +1,492 @@
+---
+title: "Przydatne komendy Discord: userinfo, prune, kanały"
+heading: "Przydatne komendy do zarządzania serwerem"
+sidebar_label: Narzędzia
+description: "Przydatne komendy RaidProtect do zarządzania serwerem Discord: duplikowanie kanału, wyrzucanie nieaktywnych, karta członka lub roli."
+keywords: ["informacje o użytkowniku", "zmiana nazwy kanału", "nieaktywni członkowie", "wyrzucić nieaktywnych", "userinfo", "avatar"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Zduplikować kategorię, wyrzucić nieaktywnych członków, sprawdzić, kto widzi kanał, albo zweryfikować zaproszenie: te komendy RaidProtect oszczędzają Ci ręcznej pracy na serwerze Discord.
+
+| Chcesz… | Komenda |
+|---|---|
+| Skopiować kanał lub kategorię | [`/channel duplicate`](#channel-duplicate) |
+| Usunąć wszystkie wiadomości z kanału | [`/channel clear`](#channel-clear) |
+| Sprawdzić, kto ma dostęp do kanału | [`/channel info`](#channel-info) |
+| Zobaczyć kartę użytkownika | [`/userinfo`](#userinfo) |
+| Wyrzucić nieaktywnych członków | [`/prune`](#prune) |
+| Zablokować komuś używanie RaidProtect | [`/block add`](#block) |
+| Zobaczyć kary nałożone przez Discord na konto | [`/discord-sanctions`](#discord-sanctions) |
+| Sprawdzić własne kary | [`/my-sanctions`](#my-sanctions) |
+| Wykryć niebezpieczne uprawnienia roli | [`/roleinfo`](#roleinfo) |
+| Zarezerwować emoji dla wybranych ról | [`/emojis roles`](#emojis-roles) |
+| Zobaczyć informacje o serwerze | [`/serverinfo`](#serverinfo) |
+| Sprawdzić zaproszenie przed kliknięciem | [`/inviteinfo`](#inviteinfo) |
+| Dowiedzieć się, jakie dane przechowujemy | [`/privacy`](#privacy) |
+| Wyrazić opinię lub zgłosić błąd | [`/feedback`](#feedback) |
+
+Ta strona opisuje też [buforowanie wiadomości](#message-cache), którego potrzebuje `/snipe`, oraz [minigry na stronie głównej RaidProtect](#activity-home).
+
+## <BotIcon name="LogChannelTextCreated" />Duplikowanie kanału {#channel-duplicate}
+
+Discord nie pozwala duplikować **kategorii** ani **niektórych ustawień**, takich jak tagi kanałów forum. Ta komenda kopiuje cały kanał.
+
+<Command name="/channel duplicate (#channel)" />
+
+Zamień `(#channel)` na wzmiankę lub [identyfikator](../guides/id.mdx) kanału, który chcesz zduplikować.
+
+### Co jest kopiowane {#duplicate-features}
+
+- **Nazwa** kanału
+- **Uprawnienia** ról i użytkowników
+- **Typ** kanału (tekstowy, głosowy, forum itp.)
+- **Ustawienia specyficzne** dla typu kanału
+- **Pozycja** w kategorii, jeśli kanał ją ma
+
+### Gdy RaidProtect już używa tego kanału {#duplicate-config}
+
+Gdy kanał służy do ustawienia RaidProtect, bot proponuje:
+
+- **zastąpić** istniejącą konfigurację, aby używać nowego kanału;
+- **zduplikować** konfigurację, aby oba kanały pozostały skonfigurowane.
+
+Na przykład jeśli zduplikujesz kanał logów, wybierasz, czy logi trafiają na nowy kanał, czy oba kanały pozostają skonfigurowane.
+
+## <BotIcon name="Refresh" />Usuwanie i odtwarzanie kanału {#channel-clear}
+
+Ta komenda usuwa kanał i odtwarza go identycznie, z jego ustawieniami, uprawnieniami i konfiguracjami RaidProtect.
+
+<Command name="/channel clear (#channel)" />
+
+Zamień `(#channel)` na wzmiankę lub [identyfikator](../guides/id.mdx) kanału do odtworzenia.
+
+:::warning
+Wiadomości i webhooki kanału zostaną trwale usunięte. Przed wykonaniem zostaniesz poproszony(-a) o potwierdzenie.
+:::
+
+## <BotIcon name="ChannelText" />Informacje o kanale {#channel-info}
+
+Karta kanału pokazuje, kto może go widzieć, nadpisania uprawnień każdej roli (jej uprawnienia właściwe dla kanału) i moduły RaidProtect, które go używają.
+
+<Command name="/channel info [#channel]" />
+
+Bez podania kanału karta dotyczy kanału, na którym użyto komendy. Odpowiedź jest efemeryczna: widzisz ją tylko Ty. Komenda jest ograniczona do 5 kart na minutę na członka.
+
+Karta wyświetla:
+
+- **Tożsamość kanału**: typ (tekstowy, głosowy, ogłoszeń, forum, multimedialny, konferencja, kategoria lub wątek), kategorię lub kanał nadrzędny, datę utworzenia, temat, tryb powolny, a zależnie od typu limit członków, przepływność, region, tagi, liczbę wiadomości lub archiwizację wątku. Wyłączone ustawienie nie jest wyświetlane.
+- **Zarchiwizowany**, **Zablokowany**, **Z ograniczeniem wiekowym** i **Zsynchronizowany z kategorią**, tylko gdy tak jest.
+- **Dostęp**: widoczny dla wszystkich członków lub prywatny, a potem nadpisania uprawnień ról (niebezpieczne uprawnienia pogrubione), pierwsze 3 i przycisk „**Pokaż nadpisania (N)**” dla reszty. Nadpisania dla członków są tylko liczone.
+- **Alerty**: **uszkodzone ustawienie**, gdy RaidProtect używa kanału, nie mogąc go zobaczyć ani na nim pisać, oraz alert, gdy `@everyone` ma na kanale niebezpieczne uprawnienie.
+- **Używany przez RaidProtect**: ustawienia, które używają kanału (captcha, logi, powitanie, zgłoszenia, HoneyPot, DISCON...) oraz trwający [`/lock`](./channel-lock.md#lock) lub [`/slowmode`](./moderation.mdx#slowmode).
+
+[Logi](./logs.md#families) związane z kanałem lub wątkiem mają przycisk „**Kanał**”, który otwiera tę kartę, w limicie 10 otwarć na minutę na członka.
+
+:::info
+Kanał, którego nie widzisz, kanał z innego serwera i kanał usunięty dostają taką samą odpowiedź: RaidProtect nie zdradza, że kanał prywatny istnieje. Wątki prywatne są zarezerwowane dla moderatorów.
+:::
+
+## <BotIcon name="LogUserInfo" />Informacje o użytkowniku {#userinfo}
+
+Konto wydaje Ci się podejrzane? Jego karta podaje datę utworzenia, a jeśli jest na Twoim serwerze, także datę dołączenia i role.
+
+<Command name="/userinfo [user]" />
+
+Zamień `[user]` na wybraną wzmiankę lub [identyfikator](../guides/id.mdx). Komenda `userinfo` jest też [dostępna z prefiksem](../guides/prefix.md) (alias `ui`). Jeśli dodasz RaidProtect do swojego konta Discord, możesz jej używać w wiadomościach prywatnych i grupach prywatnych.
+
+### Dla wszystkich użytkowników Discorda {#displayed-userinfo}
+
+- **Data utworzenia konta** Discord
+- **Zdjęcie profilowe**
+- **Baner profilu**
+- **Odznaki profilu**, z wyjątkiem odznak Nitro, Boostera, Misji i Poprzedniej nazwy
+
+### Dla członka Twojego serwera {#displayed-memberinfo}
+
+Karta pokazuje dodatkowo:
+
+- **Data dołączenia do serwera**
+- **Pseudonim na serwerze**
+- **Liczbę ról** i **listę pierwszych 6 ról**
+- **Kategorię uprawnień** (widoczną tylko dla moderatorów)
+- **Flagi członka** (widoczne tylko dla moderatorów)
+
+**Kategoria uprawnień** podsumowuje, co członek może robić na serwerze:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animator" default>
+
+    Kategoria **Animator** jest wyświetlana, jeśli członek ma **co najmniej jedno** z poniższych uprawnień:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderator">
+
+    Kategoria **Moderator** jest wyświetlana, jeśli członek ma **co najmniej jedno** z poniższych uprawnień:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Manager">
+
+    Kategoria **Manager** jest wyświetlana, jeśli członek ma **co najmniej jedno** z poniższych uprawnień:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Superwizor">
+
+    Kategoria **Superwizor** jest wyświetlana, jeśli członek ma **wszystkie trzy poniższe uprawnienia jednocześnie**, bez `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Administrator">
+
+    Kategoria **Administrator** jest wyświetlana, jeśli członek ma uprawnienie:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Właściciel">
+
+    **Warunek**: członek jest **właścicielem serwera**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+**Flagi członka** to wskazówki od Discorda, wyświetlane jako ikony:
+
+<details>
+<summary>Zobacz znaczenie każdej flagi członka</summary>
+
+| **Flagi**                                | **Emoji**                                                                                                              | **Znaczenie**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Użytkownik opuścił serwer i dołączył do niego ponownie.           |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Członek-gość (zaproszenie tymczasowe lub dostęp gościa).          |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Ukończył(a) Wprowadzenie (onboarding) serwera.                    |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Rozpoczął(-ęła) Wprowadzenie.                                     |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Ukończył(a) przewodnik po serwerze, jeśli jest włączony.          |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Rozpoczął(-ęła) przewodnik po serwerze.                           |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Objęty kwarantanną przez AutoMod z powodu nazwy użytkownika.      |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Objęty kwarantanną przez AutoMod z powodu tagu lub pseudonimu.    |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Użytkownik może pominąć weryfikację serwera.                      |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Konto oznaczone jako spamerskie lub wykryto nietypową aktywność. Zobacz [Konta oznaczone przez Discord](./spammer-flag.md). |
+
+</details>
+
+## <BotIcon name="Filter" />Wyrzucanie nieaktywnych członków {#prune}
+
+Ta komenda od razu wyrzuca członków, którzy nie logowali się od pewnego czasu. Discord nazywa to „oczyszczaniem” (prune) członków.
+
+<Command name="/prune [duration]" />
+
+Zamień `[duration]` na liczbę dni nieaktywności, od 1 do 30. Bot wyświetla menu, w którym możesz:
+
+- wybrać czas nieaktywności;
+- uwzględnić lub wykluczyć role;
+- zobaczyć liczbę dotkniętych członków przed potwierdzeniem.
+
+![Menu komendy /prune RaidProtect do wyrzucania nieaktywnych członków](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Tekst potwierdzenia wskazuje, kto naprawdę zostanie usunięty:
+
+| Tryb | Bez wybranej roli | Z wybranymi rolami |
+|---|---|---|
+| **Uwzględnij** | Tylko nieaktywni członkowie **bez żadnej roli** | Nieaktywni członkowie, którzy **nie mają żadnej roli poza** wybranymi |
+| **Wyklucz** | Wszyscy nieaktywni członkowie, **niezależnie od ich ról** | Nieaktywni członkowie, którzy **nie mają żadnej z wybranych** ról |
+
+Proponowanych jest tylko 100 najniższych ról. Członkowie, którzy mają wyższą rolę, są wykluczeni z automatu.
+
+:::info
+Komenda `/prune` jest zarezerwowana dla administratorów. Na serwerze, na którym Discord wymaga uprawnienia **Administrator**, by oczyszczać członków (funkcja społeczności), RaidProtect też musi je mieć.
+:::
+
+## <BotIcon name="Block" />Blokowanie użytkownika {#block}
+
+Użytkownik nadużywa zgłoszeń lub innej funkcji RaidProtect? Możesz mu zabronić korzystania z niej na Twoim serwerze. Przy blokowaniu lub odblokowywaniu wybierasz, których funkcji to dotyczy:
+
+| Typ | Efekt |
+|---|---|
+| **Wszystkie interakcje** | Blokuje wszystkie interakcje z botem |
+| **Zgłoszenia** | Użytkownik nie będzie już mógł wysyłać [zgłoszeń](./reports.md) |
+| **Rola tagu** | Użytkownik nie będzie już mógł otrzymać [roli tagu](./tag-role.md) |
+
+### Zablokuj użytkownika {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Odblokuj użytkownika {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Wyświetl zablokowanych użytkowników {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Kary nałożone przez Discord {#discord-sanctions}
+
+Discord sam może ukarać konto i publikuje te kary, aby przestrzegać [przepisów europejskich](https://transparency.dsa.ec.europa.eu/). Ta komenda wyświetla kary danego użytkownika.
+
+<Command name="/discord-sanctions [@user]" />
+
+Zamień `[@user]` na wybraną wzmiankę lub identyfikator. Komenda jest też dostępna po kliknięciu profilu prawym przyciskiem myszy, przez **`Aplikacje`**, a potem **`Discord Sanctions`**.
+
+Bez podania użytkownika wyświetla globalne statystyki bezpieczeństwa Discorda z ostatnich 7 dni (zakładki „**Kategorie**”, „**Wykrywanie**” i „**Egzekwowanie**”).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Znaleziono raporty" default>
+
+![Raporty znalezione przez komendę /discord-sanctions RaidProtect](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Nie znaleziono raportów">
+
+![Odpowiedź /discord-sanctions, gdy nie istnieje żaden raport](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Komenda pozwala przeglądać raporty wydane między 22 sierpnia 2024 a 14 sierpnia 2025. Te informacje pochodzą bezpośrednio od Discorda i **RaidProtect nie może ich zmienić**.
+:::
+
+### Wyświetlane informacje {#displayed-sanctions}
+
+Każdy raport podaje **datę wydania**, **typ treści**, **typ kary** i jej **flagi**.
+
+**Typ kary:**
+
+| **Kary**                                 | **Emoji**                                                                                                              | **Znaczenie**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Treść opublikowana przez użytkownika została usunięta.            |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Konto użytkownika zostało ograniczone.                            |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Konto użytkownika zostało zawieszone.                             |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Konto użytkownika zostało usunięte.                               |
+
+**Flagi kary:**
+
+| **Flagi**                                | **Emoji**                                                                                                              | **Znaczenie**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Kara nałożona za nielegalną treść.                                |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Kara nałożona w wyniku automatycznego wykrycia.                   |
+
+## <BotIcon name="Sanctions" />Sprawdzanie własnych kar {#my-sanctions}
+
+Każdy członek może sprawdzić swoje kary na serwerze, zgodnie z [poziomem prywatności](./sanctions.mdx#sanctions-privacy) ustawionym przez administratorów.
+
+<Command name="/my-sanctions" />
+
+Jeśli funkcja jest włączona, przycisk „**Zobacz moje sankcje**” w [panelach informacyjnych](./display.mdx) otwiera tę samą listę.
+
+## <BotIcon name="Role" />Informacje o roli {#roleinfo}
+
+Rola może dostać [niebezpieczne uprawnienia](/learn/discord-permissions) na jednym kanale, przez nadpisanie. Lista ról Discorda nigdy tego nie pokazuje, karta RaidProtect tak.
+
+<Command name="/roleinfo (@&role)" />
+
+Odpowiedź jest efemeryczna: widzisz ją tylko Ty. Każdy może użyć komendy, w limicie 5 kart na minutę na członka, ale część karty jest zarezerwowana dla moderatorów (właściciela albo członka z uprawnieniem **Administrator**, uprawnieniem zarządzania lub uprawnieniem moderacji).
+
+**Dla wszystkich:**
+
+- **Nazwa**, wzmianka i identyfikator, **ikona** lub emoji
+- **Data utworzenia** i **liczba członków** (nigdy lista członków)
+- **Kolor** lub gradient
+- **Pozycja** na liście ról, z dopiskiem „nad RaidProtect” lub „pod RaidProtect”
+- **Pochodzenie**: rola bota, integracji, ulepszeń, subskrypcji lub rola powiązana
+- **Wyświetlana osobno** i **Możliwa do wspomnienia**, tylko gdy tak jest
+- **Niebezpieczne uprawnienia**: ich liczba oraz liczba kanałów, na których rola ma nadpisanie
+
+**Dla moderatorów, dodatkowo:**
+
+- **Alerty** na górze karty:
+  - **uszkodzone ustawienie**: rola służy do modułu RaidProtect, ale jest umieszczona nad jego rolą, więc RaidProtect nie może jej nadać ani odebrać;
+  - rola **nad RaidProtect**: RaidProtect nie może ukarać członka, który ją nosi;
+  - rola, którą **każdy może wspomnieć**.
+- Szczegóły **niebezpiecznych uprawnień** i **pozostałych uprawnień**.
+- **Nadpisania kanałów**: pierwsze 3, z tymi, które dają niebezpieczne uprawnienie, na początku, a potem przycisk „**Pokaż nadpisania (N)**”, który wysyła pełną listę.
+- **Używana przez RaidProtect**: ustawienia, które używają roli (captcha, role automatyczne, role botów, jail, wyciszenie, rola tagu, rola na służbie, rola zaufana w zgłoszeniach, ignorowane role...), z linkiem do każdego z nich, co najwyżej 10 wierszy.
+
+Komenda `roleinfo` jest też [dostępna z prefiksem](../guides/prefix.md) (alias `ri`), tylko na serwerze. [Logi](./logs.md#families) związane z rolą mają przycisk „**Rola**”, który otwiera tę kartę, w limicie 10 otwarć na minutę na członka.
+
+## <BotIcon name="Emoji" />Emoji serwera {#emojis}
+
+Komenda `/emojis` wyświetla kartę emoji i ustawia, które role mogą go używać. Opiera się na domyślnym uprawnieniu Discorda, **Zarządzaj ekspresjami**, które możesz dostosować w Integracjach serwera. Odpowiedzi są widoczne tylko dla Ciebie.
+
+### Karta emoji {#emojis-info}
+
+<Command name="/emojis info (emoji)" />
+
+Zamień `(emoji)` na emoji z serwera (podpowiadane podczas pisania), jego nazwę lub identyfikator albo wklej emoji bezpośrednio. Karta wyświetla:
+
+- **Emoji** w dużym rozmiarze, datę jego utworzenia i **kto je dodał** (aby to ustalić, RaidProtect potrzebuje uprawnienia **Zarządzaj ekspresjami**).
+- **Animowane** i **Zarządzane przez integrację**, tylko gdy tak jest.
+- **Zarezerwowane dla tych ról**: role, które mogą go używać, wyświetlanych jest co najwyżej 10.
+- **Miejsca na serwerze**: użyte emoji statyczne i animowane, ile ich jest w sumie, oraz wolne miejsca, zależnie od poziomu ulepszeń.
+- Alert, gdy emoji jest **niedostępne**, ponieważ serwer utracił poziom ulepszeń, który dawał jego miejsce.
+- Przyciski „**Otwórz obraz**” i „**Zarządzaj dostępem**”, który otwiera `/emojis roles`.
+
+Emoji wklejone z innego serwera dostaje kartę uproszczoną, a domyślne emoji Discorda własną kartę. Komenda jest ograniczona do 5 użyć na minutę na członka.
+
+[Logi](./logs.md#families) związane z emoji mają przycisk „**Emoji**”, który otwiera jego kartę, w limicie 10 otwarć na minutę.
+
+### Rezerwowanie emoji dla wybranych ról {#emojis-roles}
+
+Discord pozwala zarezerwować własne emoji dla wybranych ról, ale nie ma do tego ekranu. Ta komenda go otwiera.
+
+<Command name="/emojis roles (emoji)" />
+
+1. W „**Kto może go używać**” wybierz „**Tylko te role**” lub „**Wszyscy oprócz tych ról**”.
+2. Wybierz role.
+3. Kliknij „**Zapisz**”, aktywne od chwili zmiany wyboru.
+
+Przy „**Wszyscy oprócz tych ról**” RaidProtect daje dostęp wszystkim pozostałym rolom serwera: członek, który nosi też inną rolę, zachowuje dostęp, a członek bez żadnej roli go traci. Bez wybranej roli każdy może używać emoji.
+
+Komenda jest ograniczona do 5 użyć na minutę na członka, a zapisy do 3 na minutę.
+
+:::info
+Potrzebujesz uprawnienia **Zarządzaj ekspresjami**, a RaidProtect też. Emoji zarządzanych przez integrację (na przykład Twitch) nie można zarezerwować: Discord na to nie pozwala.
+:::
+
+## <BotIcon name="Info" />Informacje o serwerze {#serverinfo}
+
+Karta serwera, na którym jesteś: nazwa, właściciel, data utworzenia, liczba członków, poziom boostów, włączone funkcje itd.
+
+<Command name="/serverinfo" />
+
+Komenda `serverinfo` jest też [dostępna z prefiksem](../guides/prefix.md) (alias `ginfo`). Działa tylko na serwerze, na którym zainstalowano RaidProtect.
+
+## <BotIcon name="Invite" />Informacje o zaproszeniu {#inviteinfo}
+
+Partnerstwo, reklama albo link dostany w wiadomości prywatnej? Przeanalizuj zaproszenie, zanim w nie klikniesz.
+
+<Command name="/inviteinfo (invite)" />
+
+Zamień `(invite)` na kod lub link zaproszenia (np. `discord.gg/raidprotect`).
+
+Dla zaproszenia na serwer wyświetlamy w szczególności:
+
+- **Serwer**: nazwę, odznakę i tag, identyfikator, liczbę członków i członków online, poziom weryfikacji, poziom i ulepszenia.
+- **Zaproszenie**: kanał docelowy (tekstowy, głosowy lub konferencja), twórcę, liczbę użyć, datę wygaśnięcia, role nadawane przy dołączeniu.
+- **Tematy i gry** wyróżnione przez serwer (w gry można kliknąć).
+- **Profil aktywności**: godziny szczytu i spadku, regularność.
+- Przycisk „**Dołącz do serwera**”.
+
+Rozpoznawane są także zaproszenia do znajomych, do grup prywatnych, do aktywności i do transmisji na żywo. W przypadku zaproszeń do Twojego własnego serwera zajrzyj do [`/invites`](./invites.md).
+
+Na serwerze odpowiedź jest efemeryczna. Jeśli dodasz RaidProtect do swojego konta Discord, możesz też używać `/inviteinfo` w wiadomościach prywatnych i grupach prywatnych: odpowiedź jest wtedy widoczna w rozmowie. Komenda `inviteinfo` jest [dostępna z prefiksem](../guides/prefix.md) (alias `ii`).
+
+## <BotIcon name="Time" />Buforowanie wiadomości {#message-cache}
+
+Aby odnaleźć usuniętą wiadomość, RaidProtect musi ją zachować przed usunięciem. Buforowanie przechowuje więc **ostatnie wiadomości w pamięci operacyjnej**, nigdy nie zapisuje ich w bazie: **30 minut** w wersji darmowej, **24 godziny** w <PremiumTag />. Bez niego komenda [`/snipe`](./moderation.mdx#snipe) i część snipe w `/modview` nie znajdą żadnej wiadomości.
+
+1. Użyj [komendy `/settings`](../setup.md#settings).
+2. Otwórz zakładkę „**Narzędzia**”.
+3. Kliknij „**Włącz**” obok „**Pamięć podręczna wiadomości**”.
+
+<Settings start="home:utilities" />
+
+Pamięć podręczna jest **domyślnie wyłączona**. Włącza się automatycznie i nie można jej wyłączyć, gdy aktywny jest [anti-spam](./anti-spam.mdx) lub [zgłoszenia](./reports.md): te funkcje muszą czytać wiadomości. Przycisk jest wtedy wyszarzony.
+
+## <BotIcon name="Display" />Panele informacyjne {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Publikuj panele z przyciskami na swoich kanałach: `/display public` dla członków, `/display staff` dla zespołu.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Twoje dane na tym serwerze {#privacy}
+
+Każdy członek może zobaczyć, co RaidProtect przechowuje na serwerze. Odpowiedź widzisz tylko Ty.
+
+<Command name="/privacy" />
+
+- **Zawsze**: konfiguracja wybrana w `/settings` (przechowywana, dopóki RaidProtect jest na serwerze) oraz kary (członek, moderator, powód i daty) na potrzeby historii moderacji.
+- **Zależnie od Twoich ustawień**:
+  - wiadomości, jeśli anti-spam, zgłoszenia lub [buforowanie wiadomości](#message-cache) są aktywne: 30 minut, 24 godziny w Premium, w pamięci operacyjnej, nigdy nie zapisywane w bazie;
+  - zgłoszenia (autor, powód i kopia zgłoszonej wiadomości), jeśli są włączone.
+
+Odpowiedź odsyła do naszej polityki prywatności, która szczegółowo opisuje czasy przechowywania, udostępnianie i Twoje prawa.
+
+## <BotIcon name="Support" />Opinie {#feedback}
+
+Podziel się opinią, sugestią lub błędem prosto z Discorda, bez dołączania do serwera wsparcia.
+
+<Command name="/feedback" />
+
+Komenda działa też w wiadomościach prywatnych z RaidProtect. Wybierz rodzaj opinii, a potem wypełnij otwarte okno:
+
+- **Sugestia**: przekierowujemy Cię na stronę sugestii.
+- **Zgłoś błąd**: wybierz kategorię (anti-spam, anti-raid, captcha, kary, Authentication Manager, konfiguracja, komendy, logi, inne); zgłoszenie trafia do naszego zespołu.
+- **Ogólna opinia**: oceń swoje doświadczenie od 1 do 5.
+- **Pochwała**.
+
+## <BotIcon name="Activity" />Strona główna RaidProtect {#activity-home}
+
+Przycisk „**Launch**” RaidProtect otwiera **stronę główną RaidProtect** w Activity Discorda. Działa na Twoim serwerze, w wiadomościach prywatnych z botem oraz z RaidProtect dodanego do Twojego konta Discord. Nic nie jest wysyłane na kanał.
+
+- **Dema**: nasze zabezpieczenia w akcji na miniaturowym kanale Discorda (anti-spam, anti-raid, captcha i kanał-pułapka [HoneyPota](./honeypot.md)).
+- **Minigry**: Zapora, w której bronisz ikony swojego serwera przed falami robotów, Snek, Ban Hammer i Szybkie sortowanie.
+- **Rankingi**: dla każdej gry dziesięciu najlepszych graczy Twojego serwera i wszystkich serwerów, wraz z Twoim miejscem.
+
+## Najczęstsze pytania {#faq}
+
+### Jak wyrzucić nieaktywnych członków z serwera Discord?
+
+Użyj `/prune`, wybierz czas nieaktywności od 1 do 30 dni, a potem role do uwzględnienia lub wykluczenia. RaidProtect pokazuje liczbę dotkniętych członków, zanim poprosi o potwierdzenie.
+
+### Kto może używać `/prune`?
+
+Domyślnie tylko administratorzy. Podgląd pokazuje liczbę dotyczących członków przed jakimkolwiek usunięciem.
+
+### Jak zduplikować kategorię na Discordzie?
+
+Discord na to nie pozwala, ale RaidProtect tak: użyj `/channel duplicate` z wzmianką lub [identyfikatorem](../guides/id.mdx) kategorii. Jej nazwa, uprawnienia i ustawienia zostaną skopiowane.
+
+### Jak usunąć wszystkie wiadomości z kanału Discord?
+
+Użyj `/channel clear`: kanał jest usuwany, a potem odtwarzany identycznie, bez wiadomości. To jest nieodwracalne, a webhooki kanału też przepadają. Aby usunąć tylko część wiadomości, użyj [`/clear`](./moderation.mdx#clear).
+
+### Jak zobaczyć datę utworzenia konta Discord?
+
+Użyj `/userinfo` z wzmianką lub [identyfikatorem](../guides/id.mdx) konta. Karta pokazuje datę utworzenia, a datę dołączenia, jeśli to członek Twojego serwera.
+
+### Dlaczego `/snipe` nie znajduje żadnej wiadomości?
+
+`/snipe` czyta wiadomości przechowywane w pamięci przez 30 minut (24 godziny w [Premium](/premium)). Włącz [buforowanie wiadomości](#message-cache) w zakładce Narzędzia w `/settings` albo włącz anti-spam lub zgłoszenia, które włączają je same.
+
+### Jak sprawdzić zaproszenie Discord przed dołączeniem do serwera?
+
+Użyj `/inviteinfo` z kodem lub linkiem zaproszenia: wyświetlamy serwer, jego twórcę, jego aktywność i role nadawane przy dołączeniu.
+
+### Co RaidProtect przechowuje na moim serwerze?
+
+Komenda `/privacy` podaje szczegóły: konfiguracja i kary zawsze, a zależnie od Twoich ustawień wiadomości w pamięci (30 minut, 24 godziny w Premium) i zgłoszenia.

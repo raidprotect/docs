@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build --out-dir temp-build && rm -rf build/* && cp -r temp-build/* build/ && rm -rf temp-build",
+    "build": "docusaurus build --out-dir temp-build && mkdir -p build && rm -rf build/* && cp -r temp-build/* build/ && rm -rf temp-build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -16,25 +16,26 @@
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@docusaurus/theme-common": "^3.10.2",
     "@docusaurus/utils-common": "^3.10.2",
     "@mdx-js/react": "^3.1.1",
     "clsx": "^2.1.1",
     "docusaurus-plugin-enhanced-local-search": "^1.2.0",
-    "docusaurus-plugin-github-editor": "^1.1.0",
     "prism-react-renderer": "^2.4.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@resvg/resvg-js": "^2.6.2",
-    "satori": "^0.33.5",
-    "sharp": "^0.35.4",
-    "typescript": "~5.6.3"
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
+    "typescript": "~7.1.2"
   },
   "browserslist": {
     "production": [
@@ -56,7 +57,15 @@
     "overrides": {
       "serialize-javascript": "^7.0.5",
       "uuid@<11.1.1": "^11.1.1",
-      "fflate@<0.7.5": "^0.7.5"
-    }
+      "fflate@<0.7.5": "^0.7.5",
+      "shell-quote@<1.11.0": "^1.11.0",
+      "source-map-js@<1.2.2": "^1.2.2",
+      "tinypool@<2.1.2": "^2.1.2",
+      "postcss-selector-parser@<7.1.6": "^7.1.6",
+      "websocket-driver@<0.8.3": "^0.8.3"
+    },
+    "ignoredBuiltDependencies": [
+      "@swc/core"
+    ]
   }
 }

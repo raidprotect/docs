@@ -1,0 +1,86 @@
+---
+title: "Jak zjistit ID na Discordu (uživatele, kanálu, serveru)"
+sidebar_label: Používání ID
+description: "Zjistěte ID uživatele, kanálu, serveru nebo zprávy na Discordu pomocí režimu vývojáře, na počítači i na mobilu."
+keywords: ["identifikátor", "zkopírovat ID", "vývojářský režim", "ID uživatele"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ID na Discordu je jedinečné číslo přidělené každému uživateli, kanálu, serveru a zprávě. Na rozdíl od přezdívky se nikdy nemění. Abyste ho mohli zkopírovat, musíte nejdřív zapnout režim vývojáře.
+
+V moderaci vám ID umožní:
+- **sankcionovat nepřítomného**: zabanovat někoho, kdo už server opustil;
+- **zacílit na správnou osobu**, i když má víc členů podobnou přezdívku nebo spoustu zvláštních znaků;
+- **uchovat stopu**: člen může změnit přezdívku, ale ne ID.
+
+## <BotIcon name="Settings" />Zapnutí režimu vývojáře {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Bez tohoto režimu Discord možnost kopírovat ID nezobrazí.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="V Discordu na počítači a webu" default>
+
+    1. **Otevřete uživatelská nastavení**: klikněte na ozubené kolo vlevo dole.
+    2. **Otevřete záložku “Pokročilé”** v postranním panelu.
+    3. **Zapněte možnost “Režim vývojáře”.** Přepínač zmodrá.
+
+  </TabItem>
+  <TabItem value="mobile" label="V Discordu na mobilu">
+
+    1. **Otevřete uživatelská nastavení**: klepněte na svůj avatar vpravo dole a pak na ozubené kolo vpravo nahoře.
+    2. **Otevřete “Pokročilé”**, posuňte se v seznamu níže.
+    3. **Zapněte možnost “Režim vývojáře”.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Zkopírování ID {#copier-un-identifiant}
+
+Vyberte, čí ID chcete:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID uživatele" default>
+
+    1. Klikněte **pravým tlačítkem** na avatar nebo uživatelské jméno.
+    2. Klikněte na “**Kopírovat ID uživatele**”.
+
+  </TabItem>
+  <TabItem value="channel" label="ID kanálu">
+
+    1. Klikněte **pravým tlačítkem** na název kanálu v seznamu kanálů.
+    2. Klikněte na “**Kopírovat ID kanálu**”.
+
+  </TabItem>
+  <TabItem value="server" label="ID serveru">
+
+    1. Klikněte **pravým tlačítkem** na název serveru vlevo nahoře.
+    2. Klikněte na “**Kopírovat ID serveru**”.
+
+  </TabItem>
+  <TabItem value="message" label="ID zprávy">
+
+    1. Klikněte **pravým tlačítkem** na zprávu.
+    2. Klikněte na “**Kopírovat ID zprávy**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Použití ID s RaidProtectem {#utilisation-avec-raidprotect}
+
+V příkazech RaidProtectu vložte ID místo zmínky:
+
+- [`/ban user:123456789012345678 reason:Porušení pravidel serveru`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Uživatele můžete zabanovat podle ID, i když není online nebo na vašem serveru není.
+:::

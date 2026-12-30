@@ -1,0 +1,10 @@
+release:
+  label: อัปเดต
+language:
+  label: ภาษา
+threats:
+  label: สภาพภัยคุกคาม
+faq:
+  label: FAQ
+community:
+  label: ชุมชน

@@ -1,0 +1,61 @@
+---
+title: Documentație
+sidebar_label: Citește-mă
+description: "Documentația RaidProtect, botul de protecție pentru Discord: instalează-l, configurează captcha, anti-raid și anti-spam și găsește ajutor."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Mod anti-raid', 'Anti-spam', 'Sancțiuni']} />
+</div>
+
+RaidProtect este un bot de protecție pentru Discord: îți apără serverul de [raiduri](/learn/discord-raid), [spam](/learn/spam-discord) și [escrocherii](/learn/discord-scams) și își ajută echipa să modereze. Această documentație îți explică la ce folosește fiecare funcționalitate, cum funcționează și cum o configurezi.
+
+O întrebare sau o observație despre documentație? [Intră pe serverul nostru Discord](https://raidprotect.bot/discord): echipa de suport îți răspunde, iar acolo urmărești și noutățile botului.
+
+## <BotIcon name="Invite" />Începe cu RaidProtect {#start}
+
+Ca să începi, invită RaidProtect pe serverul tău.
+
+<InviteCard title="Adaugă RaidProtect pe serverul tău" />
+
+:::danger
+Atenție, circulă **copii ale botului** care **folosesc numele RaidProtect**. Invită-l doar de pe site-ul nostru oficial.
+:::
+
+### Cerințe preliminare {#requirement}
+
+Ca RaidProtect să funcționeze corect:
+1. **Acordă-i RaidProtect permisiunea Administrator.** Astfel poate modera automat toate canalele tale.
+2. **Pune rolul lui la nivelul administratorilor** serverului tău. Sistemul de permisiuni nu îi permite lui RaidProtect să sancționeze utilizatorii care au un rol deasupra rolului lui.
+
+### Instalare {#install}
+
+După ce ai adăugat RaidProtect pe server, rulează comanda [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Instalare ghidată' }} />
+<br />
+
+:::note
+Dacă vrei să mergi mai repede (sau ești pe grabă), poți citi pur și simplu indicațiile din [comanda `/setup`](./setup.md#recommended), care rezumă informațiile principale despre fiecare funcționalitate.
+:::
+
+### Utilizare {#use}
+
+Consultă secțiunile acestei documentații ca să descoperi toate funcționalitățile oferite de RaidProtect.
+
+:::info
+În documentație, parametrii comenzilor sunt afișați astfel când sunt `(obligatorii)` și astfel când sunt `[opționali]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Limbi disponibile' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funcționalitățile', description: 'Documentația fiecăreia dintre funcționalitățile noastre.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Ghidurile noastre', description: 'Ghiduri care te ajută cât mai bine.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Linkuri utile', description: 'Diversele linkuri utile ale RaidProtect.' }} />
+<br />

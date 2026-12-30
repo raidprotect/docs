@@ -1,0 +1,86 @@
+---
+title: "Cách tìm ID Discord (người dùng, kênh, tin nhắn)"
+sidebar_label: Sử dụng ID
+description: "Tìm ID của người dùng, kênh, máy chủ hoặc tin nhắn Discord bằng chế độ nhà phát triển, trên máy tính và di động."
+keywords: ["ID", "copy ID", "chế độ nhà phát triển", "sao chép ID người dùng"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ID Discord là một dãy số duy nhất của mỗi người dùng, kênh, máy chủ và tin nhắn. Khác với biệt danh, ID không bao giờ thay đổi. Để sao chép ID, trước hết bạn cần bật chế độ nhà phát triển của Discord.
+
+Khi kiểm duyệt, ID giúp bạn:
+- **xử phạt người đã rời đi**: cấm một người đã thoát khỏi máy chủ;
+- **chọn đúng người**, kể cả khi nhiều thành viên có biệt danh giống nhau hoặc đầy ký tự đặc biệt;
+- **lưu dấu vết**: thành viên có thể đổi biệt danh, nhưng không đổi được ID.
+
+## <BotIcon name="Settings" />Bật chế độ nhà phát triển {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Nếu chưa bật chế độ này, Discord sẽ không hiện tùy chọn sao chép ID.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Trên Discord Desktop/Web" default>
+
+    1. **Mở cài đặt người dùng**: nhấp vào biểu tượng bánh răng ở góc dưới bên trái.
+    2. **Mở thẻ “Nâng cao”** trong thanh bên.
+    3. **Bật tùy chọn “Chế độ nhà phát triển”.** Công tắc chuyển sang màu xanh.
+
+  </TabItem>
+  <TabItem value="mobile" label="Trên Discord Mobile">
+
+    1. **Mở cài đặt người dùng**: nhấn vào ảnh đại diện ở góc dưới bên phải, rồi nhấn vào biểu tượng bánh răng ở góc trên bên phải.
+    2. **Mở “Nâng cao”** bằng cách cuộn danh sách xuống.
+    3. **Bật tùy chọn “Chế độ nhà phát triển”.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Sao chép một ID {#copier-un-identifiant}
+
+Chọn thứ bạn cần lấy ID:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID người dùng" default>
+
+    1. **Nhấp chuột phải** vào ảnh đại diện hoặc tên người dùng.
+    2. Nhấp vào “**Sao chép ID người dùng**”.
+
+  </TabItem>
+  <TabItem value="channel" label="ID kênh">
+
+    1. **Nhấp chuột phải** vào tên kênh trong danh sách kênh.
+    2. Nhấp vào “**Sao chép ID kênh**”.
+
+  </TabItem>
+  <TabItem value="server" label="ID máy chủ">
+
+    1. **Nhấp chuột phải** vào tên máy chủ ở góc trên bên trái.
+    2. Nhấp vào “**Sao chép ID máy chủ**”.
+
+  </TabItem>
+  <TabItem value="message" label="ID tin nhắn">
+
+    1. **Nhấp chuột phải** vào tin nhắn.
+    2. Nhấp vào “**Sao chép ID tin nhắn**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Dùng ID với RaidProtect {#utilisation-avec-raidprotect}
+
+Trong các lệnh của RaidProtect, hãy dán ID thay cho lượt nhắc đến:
+
+- [`/ban user:123456789012345678 reason:Vi phạm quy tắc máy chủ`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Bạn có thể cấm một người dùng bằng ID của họ, kể cả khi họ không trực tuyến hoặc không có mặt trên máy chủ của bạn.
+:::

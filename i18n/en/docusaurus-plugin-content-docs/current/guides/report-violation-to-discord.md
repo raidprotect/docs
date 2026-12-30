@@ -1,35 +1,69 @@
 ---
-title: Report a Violation to Discord
-description: "Ran into a malicious user on Discord? Learn how to report them to Discord so they're actioned at the source."
+title: "How to report a message or account to Discord"
+heading: "Report a message, account or server to Discord"
+sidebar_label: Report a violation to Discord
+description: "Report a message, profile or server to Discord, step by step: where to click, what evidence to keep, and what happens next."
+keywords: ["report to Discord", "contact Discord", "Trust and Safety", "harassment", "threats"]
 ---
-Have you encountered a malicious user on Discord? Report them so they can be sanctioned.
 
-On Discord, some users don't always have good intentions. If they exhibit behavior that is particularly harmful to the community, it is recommended to **report them to Discord's Trust & Safety team**. If the violation is verified, the user may face sanctions ranging from a warning to account deletion.
+import Figure from '@site/src/components/learn/visuals/Figure';
+import {ReportScene} from '@site/src/components/learn/visuals/defence';
 
-## What types of violations should be reported? {#types-of-violations}
+A user harasses your members, shares illegal content or posts private information? Banning them protects your server, but their account stays active elsewhere. Report them to Discord's **Trust & Safety** team: if the violation is confirmed, they risk a warning, and up to the deletion of their account.
 
-Obviously, not all types of violations are grounds for account deletion. Punishable behaviors are described in **Discord's [Community Guidelines](https://discord.com/guidelines)** (as well as in the [Terms of Service](https://discord.com/terms), but those are more legal jargon than clear guidelines). The list of report types on the reporting page is a very good summary for those reluctant to read.
+## <BotIcon name="Warning" />Which violations should you report? {#types-of-violations}
 
-As a general rule, behaviors that are **harmful to the community** (spam, promotion of illegal content, etc.) or that constitute **serious harm to a user** (doxxing, harassment) should be reported.
+- **Report to Discord:** behavior that is **harmful to the community** (spam, promotion of illegal content…) and **serious harm to a person** (doxxing, harassment).
+- **Handle without Discord:** for less serious behavior, **ban** the user from your server, or [block them](https://support.discordapp.com/hc/en-us/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) across all of Discord.
+- **If you aren't a moderator of the server:** also tell its moderation team, who must act.
 
-For less extreme behaviors, **prefer banning** (on a server) or [blocking](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (across all of Discord). If you are not a moderator on the server where the acts are taking place, don't hesitate to report it to the moderation team of that server, who should take action.
+Discord's rules are described in its [Community Guidelines](https://discord.com/guidelines). Its [Terms of Service](https://discord.com/terms) are more legal and harder to read.
 
-## Gathering evidence {#recover-evidences}
+## <BotIcon name="Report" />Report from Discord {#report-to-tns}
 
-To file a report, you need evidence to provide. First of all, note that **screenshots are useless**, as they are very easily falsifiable. You will absolutely need one (or more, which is even better) message links.
+This is the fastest method: Discord receives the message directly, with its author and date.
 
-**These links are very easy to obtain**. On a message corresponding to the violation you want to report, right-click > Copy Message Link (on desktop) or Long Press > Share > Copy to clipboard (on mobile).
+<Figure caption="You report from the message's menu.">
+  <ReportScene />
+</Figure>
 
-## Report the violation to the _Trust & Safety_ team {#report-to-tns}
+### A message {#report-message}
 
-Filing a report is very easy and only takes a few minutes. First, go to the **dedicated form** by following the link **https://dis.gd/report**.
+1. **Right-click** the message, or **long press** it on mobile.
+2. Choose "**Report Message**".
+3. Choose the violation, add details on the next screen, then send.
 
-![Discord report screenshot](../assets/discord-report.png)
+:::warning
+**Report before you delete.** Once a message is erased, you can no longer report it. Banning its author while deleting their recent messages has the same effect.
+:::
 
-Depending on the type of report chosen, **different information will be requested**. Enter the message link obtained in the previous step in the appropriate field (and optionally others in the description). Don't hesitate to be **as thorough as possible** and don't forget basic courtesy rules.
+### A profile {#report-profile}
 
-### Discord's response {#discord-response}
+Does the username, avatar or bio break the rules? Open the profile, click the **three dots**, then "**Report Profile**". Check what's wrong.
 
-A few days after your report - usually within a week - you should receive **an email response** from Discord. Note that you will not be able to know what sanctions (if any) were taken against the reported user.
+### A server {#report-server}
 
-![Discord response screenshot](../assets/discord-reply.png)
+On mobile, tap the **server name**, then scroll down to "**Report Server**". If you can't find the option, report several messages from the server: they are what shows the violation.
+
+## <BotIcon name="Search" />Keep evidence {#evidence}
+
+<Anchor id="recover-evidences" />Keep the **link** to each message, especially for repeated incidents or a complaint: right-click the message, then "**Copy Message Link**". Also note the account's [ID](./id.mdx), which stays the same when the username changes.
+
+A screenshot alone doesn't prove much to Discord, because it's easy to fake. It's still useful for your team.
+
+:::danger
+In case of immediate danger, contact your country's emergency services first. Discord can't step in on their behalf.
+:::
+
+## <BotIcon name="Info" />Report illegal content in the European Union {#dsa}
+
+If you live in the European Union, you can also report illegal content with the **[discord.com/report](https://discord.com/report)** form. It asks for the message link.
+
+## <BotIcon name="Time" />What happens next? {#discord-response}
+
+- **Your report is anonymous.** Discord doesn't tell the person who reported them.
+- **The timing depends on severity.** For the European form, Discord aims for 24 to 48 hours for serious cases, and about a week for the others.
+- **You don't always get a reply.** Discord may remove the content, or warn or suspend the account, without giving you the details.
+- **Don't send the same report ten times:** duplicates slow down processing.
+
+In the meantime, protect your server: [ban](../features/moderation.mdx#ban) the account, and keep a record with the [logs](../features/logs.md).

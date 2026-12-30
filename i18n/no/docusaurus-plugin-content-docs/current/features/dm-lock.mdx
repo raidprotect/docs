@@ -1,0 +1,118 @@
+---
+title: "Blokkere DM mellom medlemmer på Discord-serveren"
+heading: "Steng DM mellom medlemmene"
+sidebar_label: Stengte DM
+description: "Blokker DM mellom medlemmene på Discord-serveren din for å stoppe spam og svindel, uten å måtte fornye blokkeringen hver 24. time."
+keywords: ["privatmelding", "reklame i DM", "DM-spam", "blokkere DM", "slå av DM", "direktemeldinger"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+En ondsinnet konto som blir med på Discord-serveren din, kan sende privatmeldinger til alle medlemmene, utenfor syne for moderatorene. **Stengte DM** i RaidProtect blokkerer disse meldingene. Discord tilbyr blokkeringen i høyst 24 timer; vi fornyer den så lenge du holder den på.
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**Hva den brukes til:** hindre spammere og [svindlere](/learn/discord-scams) i å sende DM til medlemmene dine.
+- <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Beskyttelse', 'Stengte DM']} /> eller kommandoen `/dmlock`
+
+</InBrief>
+
+## <BotIcon name="Alert" />Når bør du stenge DM? {#recommendations}
+
+- **Offentlig eller travel server:** jo flere medlemmer, desto større risiko for spam og trakassering i DM.
+- **Følsom periode:** en lansering, en viktig kunngjøring, en konkurranse eller en kampanje lokker til seg [phishing](/learn/token-grabber) og svindelforsøk.
+- **Et ungt fellesskap:** på en server med mange mindreårige hjelper det å begrense DM for å forebygge upassende oppførsel.
+
+## <BotIcon name="DmlockWhite" />Hvordan fungerer det? {#working}
+
+RaidProtect bruker Discords sikkerhetshandling «Sett DM på pause», begrenset til 24 timer. Den fornyes før den utløper: DM åpnes aldri igjen i mellomtiden, selv om ingen tenker på det.
+
+Medlemmene dine kan fortsatt sende DM til:
+- vennene sine
+- personer de allerede har snakket med
+- boter
+- staben
+
+:::warning
+Stengte DM krever Discords fellesskapsfunksjoner. [Sjekk at fellesskapet er slått på på serveren din.](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />Stenge DM {#config}
+
+1. Kjør [kommandoen `/settings`](../setup.md#settings).
+2. Åpne fanen «**Beskyttelse**».
+3. Klikk på «**Endre**» ved siden av «**Stengte DM**».
+4. I vinduet som åpnes, kryss av eller fjern avkrysningen for «**Steng private meldinger på serveren**», og bekreft.
+
+<SettingsModal name="dmlock" />
+
+### Kommandoen /dmlock {#dmlock}
+
+<Command name="/dmlock" />
+
+Kommandoen åpner skjermen «**Innstillinger for stengte DM**», med en bryter for å slå beskyttelsen på eller av. Hvis et krav mangler (fellesskapet, eller tillatelsen «**Administrer server**»), forteller en boks deg det. Rett det opp, og klikk på «**Oppdater**» for å sjekke på nytt.
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Informere medlemmene med /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Et nytt medlem som ikke får sendt en DM, kan komme til å spørre teamet ditt hvorfor. Denne kommandoen svarer: den viser om DM er stengt eller åpen på serveren, hvorfor (spam, svindel, phishing) og hvem de fortsatt kan skrive til (venner, staben, boter, tidligere kontakter).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Slått på" default>
+
+![Skjermbilde av kommandoen dmlock-info slått på](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Slått av">
+
+![Skjermbilde av kommandoen dmlock-info slått av](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### Beste praksis {#bonnes-pratiques}
+
+- Be aktive medlemmer bruke `/dmlock-info` for å svare på spørsmålene til nye medlemmer.
+- Vis meldingen jevnlig, eller fest den i velkomstkanalene dine.
+- Legg den ved reglene eller kunngjøringene dine for å minne om serverens antispam-policy.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hvordan hindrer jeg medlemmer på en Discord-server i å sende DM til hverandre?
+
+Slå på Stengte DM med `/dmlock`. DM mellom medlemmer som ikke kjenner hverandre, blir blokkert; venner, tidligere kontakter, boter og staben kan fortsatt skrive.
+
+### Hvor slår jeg på Stengte DM?
+
+I `/settings`, fanen Beskyttelse, ved å klikke på «Endre» ved siden av «Stengte DM» og deretter krysse av for «Steng private meldinger på serveren». Kommandoen `/dmlock` åpner også en egen skjerm.
+
+### Hvorfor kan jeg ikke slå på Stengte DM?
+
+Et krav mangler: Discords Fellesskap-modus må være slått på på serveren din, og RaidProtect må ha tillatelsen «Administrer server».
+
+### Hvor lenge forblir DM stengt?
+
+Så lenge beskyttelsen er på. Discord begrenser sikkerhetshandlingen sin til 24 timer, og vi fornyer den automatisk til du slår av Stengte DM.
+
+### Kan medlemmer fortsatt sende DM til hverandre?
+
+Ja, hvis de er venner eller allerede har snakket sammen. Boter og staben kan også alltid sende DM-er.
+
+### Kan jeg stenge DM bare under et raid?
+
+Ja, med alternativet [Steng DM](./raid-mode.md#close-dm) i Auto RaidMode. DM stenges når raidmodus aktiveres, og går tilbake til forrige innstilling når det er over. Det gjelder bare med handlingen «**Blokker invitasjoner**».
+
+### Slår DISCON på Stengte DM?
+
+Ja, fra nivå 3 av [DISCON](./discon.md). Når nivået går ned igjen, slår vi den bare av hvis det var DISCON som hadde slått den på.

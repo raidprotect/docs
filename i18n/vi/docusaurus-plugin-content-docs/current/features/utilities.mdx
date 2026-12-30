@@ -1,0 +1,492 @@
+---
+title: "Lệnh tiện ích Discord: userinfo, prune, kênh"
+heading: "Lệnh hữu ích để quản lý máy chủ"
+sidebar_label: Tiện ích
+description: "Các lệnh tiện ích của RaidProtect để quản lý máy chủ Discord: nhân bản kênh, đuổi thành viên không hoạt động, xem hồ sơ thành viên hoặc vai trò."
+keywords: ["thông tin thành viên", "đổi tên kênh", "thành viên không hoạt động", "kick người inactive", "userinfo", "avatar"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Nhân bản một danh mục, đuổi thành viên không hoạt động, biết ai thấy được một kênh hay kiểm tra một lời mời: các lệnh này của RaidProtect giúp bạn khỏi phải làm bằng tay trên máy chủ Discord.
+
+| Bạn muốn… | Lệnh |
+|---|---|
+| Sao chép một kênh hoặc một danh mục | [`/channel duplicate`](#channel-duplicate) |
+| Xóa sạch mọi tin nhắn của một kênh | [`/channel clear`](#channel-clear) |
+| Biết ai có quyền vào một kênh | [`/channel info`](#channel-info) |
+| Xem hồ sơ của một người dùng | [`/userinfo`](#userinfo) |
+| Đuổi các thành viên không hoạt động | [`/prune`](#prune) |
+| Ngăn ai đó dùng RaidProtect | [`/block add`](#block) |
+| Xem các hình phạt Discord đã áp dụng cho một tài khoản | [`/discord-sanctions`](#discord-sanctions) |
+| Xem các hình phạt của chính bạn | [`/my-sanctions`](#my-sanctions) |
+| Phát hiện các quyền nguy hiểm của một vai trò | [`/roleinfo`](#roleinfo) |
+| Dành riêng một emoji cho một số vai trò | [`/emojis roles`](#emojis-roles) |
+| Xem thông tin máy chủ | [`/serverinfo`](#serverinfo) |
+| Kiểm tra một lời mời trước khi nhấp | [`/inviteinfo`](#inviteinfo) |
+| Biết chúng tôi giữ những dữ liệu nào | [`/privacy`](#privacy) |
+| Góp ý hoặc báo một lỗi | [`/feedback`](#feedback) |
+
+Trang này cũng giới thiệu [lưu đệm tin nhắn](#message-cache), mà `/snipe` cần, và [các trò chơi nhỏ ở trang chủ RaidProtect](#activity-home).
+
+## <BotIcon name="LogChannelTextCreated" />Nhân bản một kênh {#channel-duplicate}
+
+Discord không cho nhân bản **danh mục**, cũng như **một số thiết lập** như thẻ của các kênh diễn đàn. Lệnh này sao chép nguyên cả kênh.
+
+<Command name="/channel duplicate (#channel)" />
+
+Hãy thay `(#channel)` bằng lượt nhắc đến hoặc [ID](../guides/id.mdx) của kênh cần nhân bản.
+
+### Những gì được sao chép {#duplicate-features}
+
+- **Tên** của kênh
+- **Quyền** của các vai trò và người dùng
+- **Loại** kênh (văn bản, thoại, diễn đàn, v.v.)
+- **Thiết lập riêng** của từng loại kênh
+- **Vị trí** trong danh mục, nếu kênh có
+
+### Nếu RaidProtect đã dùng kênh này {#duplicate-config}
+
+Khi kênh phục vụ một thiết lập của RaidProtect, bot đề nghị bạn:
+
+- **thay thế** cấu hình hiện có, để dùng kênh mới;
+- **nhân bản** cấu hình, để giữ cả hai kênh được cấu hình.
+
+Ví dụ, nếu bạn nhân bản kênh nhật ký, bạn chọn nhật ký chuyển sang kênh mới hay cả hai kênh vẫn được cấu hình.
+
+## <BotIcon name="Refresh" />Xóa và tạo lại một kênh {#channel-clear}
+
+Lệnh này xóa một kênh và tạo lại y hệt, với thiết lập, quyền và cấu hình RaidProtect của nó.
+
+<Command name="/channel clear (#channel)" />
+
+Thay `(#channel)` bằng lượt nhắc hoặc [ID](../guides/id.mdx) của kênh cần tạo lại.
+
+:::warning
+Các tin nhắn và webhook của kênh sẽ bị xóa vĩnh viễn. Bạn sẽ được yêu cầu xác nhận trước khi thực hiện.
+:::
+
+## <BotIcon name="ChannelText" />Thông tin một kênh {#channel-info}
+
+Hồ sơ của một kênh cho biết ai thấy được nó, các ghi đè quyền của từng vai trò (quyền riêng của kênh) và các mô-đun của RaidProtect đang dùng nó.
+
+<Command name="/channel info [#channel]" />
+
+Nếu không nêu kênh, hồ sơ là của kênh bạn đang dùng lệnh. Phản hồi là tạm thời: chỉ bạn thấy. Lệnh giới hạn 5 hồ sơ mỗi phút cho mỗi thành viên.
+
+Thông tin hiển thị:
+
+- **Danh tính của kênh**: loại (văn bản, thoại, thông báo, diễn đàn, media, sân khấu, danh mục hoặc luồng), danh mục hoặc kênh cha, ngày tạo, chủ đề, chế độ chậm, và tùy theo loại là giới hạn thành viên, bitrate, khu vực, thẻ, số tin nhắn hoặc việc lưu trữ của một luồng. Một thiết lập đang tắt sẽ không được hiển thị.
+- **Đã lưu trữ**, **Đã khóa**, **Giới hạn độ tuổi** và **Đồng bộ với danh mục**, chỉ khi đúng như vậy.
+- **Quyền truy cập**: mọi thành viên đều thấy hoặc riêng tư, rồi các ghi đè quyền của vai trò (quyền nguy hiểm in đậm), 3 cái đầu và một nút “**Xem N ghi đè quyền**” cho phần còn lại. Các ghi đè quyền của thành viên chỉ được đếm.
+- **Cảnh báo**: một **cài đặt lỗi** khi RaidProtect dùng kênh mà không thể xem hoặc gửi tin vào đó, và một cảnh báo khi `@everyone` có một quyền nguy hiểm trong kênh.
+- **Được RaidProtect sử dụng**: các thiết lập dùng kênh này (captcha, nhật ký, chào mừng, báo cáo, HoneyPot, DISCON…), và một [`/lock`](./channel-lock.md#lock) hoặc một [`/slowmode`](./moderation.mdx#slowmode) đang diễn ra.
+
+Các [nhật ký](./logs.md#families) liên quan đến một kênh hoặc một luồng có nút “**Kênh**” mở hồ sơ này, trong giới hạn 10 lần mở mỗi phút cho mỗi thành viên.
+
+:::info
+Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã xóa nhận cùng một phản hồi: RaidProtect không tiết lộ một kênh riêng tư có tồn tại. Luồng riêng tư dành riêng cho điều hành viên.
+:::
+
+## <BotIcon name="LogUserInfo" />Thông tin một người dùng {#userinfo}
+
+Một tài khoản có vẻ đáng ngờ? Hồ sơ cho biết ngày tạo và, nếu họ ở trong máy chủ của bạn, ngày vào và các vai trò.
+
+<Command name="/userinfo [user]" />
+
+Thay `[user]` bằng lượt nhắc hoặc [ID](../guides/id.mdx) mong muốn. Lệnh `userinfo` cũng [dùng được bằng tiền tố](../guides/prefix.md) (bí danh `ui`). Nếu bạn thêm RaidProtect vào tài khoản Discord của mình, bạn dùng được nó trong tin nhắn riêng và nhóm riêng tư.
+
+### Với mọi người dùng Discord {#displayed-userinfo}
+
+- **Ngày tạo tài khoản** Discord
+- **Ảnh đại diện**
+- **Biểu ngữ hồ sơ**
+- **Huy hiệu hồ sơ**, trừ huy hiệu Nitro, Booster, Nhiệm vụ và Tên cũ
+
+### Với một thành viên của máy chủ {#displayed-memberinfo}
+
+Hồ sơ hiển thị thêm:
+
+- **Ngày vào máy chủ**
+- **Biệt danh trên máy chủ**
+- **Số vai trò** và **danh sách 6 vai trò đầu tiên**
+- **Nhóm quyền** (chỉ điều hành viên thấy)
+- **Cờ thành viên** (chỉ điều hành viên thấy)
+
+**Nhóm quyền** tóm tắt những gì thành viên làm được trên máy chủ:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Người hoạt náo" default>
+
+    Nhóm **Người hoạt náo** hiển thị nếu thành viên có **ít nhất một** trong các quyền sau:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Người kiểm duyệt">
+
+    Nhóm **Người kiểm duyệt** hiển thị nếu thành viên có **ít nhất một** trong các quyền sau:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Người phụ trách">
+
+    Nhóm **Người phụ trách** hiển thị nếu thành viên có **ít nhất một** trong các quyền sau:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Giám sát viên">
+
+    Nhóm **Giám sát viên** hiển thị nếu thành viên có **cả ba quyền sau cùng lúc**, không có `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Quản trị viên">
+
+    Nhóm **Quản trị viên** hiển thị nếu thành viên có quyền:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Chủ sở hữu">
+
+    **Điều kiện**: Thành viên là **chủ sở hữu máy chủ**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+**Cờ thành viên** là các chỉ báo của Discord, hiển thị dưới dạng biểu tượng:
+
+<details>
+<summary>Xem ý nghĩa của từng cờ thành viên</summary>
+
+| **Cờ**                                   | **Emoji**                                                                                                              | **Ý nghĩa**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Người dùng đã rời và tham gia lại máy chủ.                        |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Thành viên khách (lời mời tạm thời hoặc quyền truy cập khách).    |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Đã hoàn thành quy trình chào đón (onboarding) của máy chủ.        |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Đã bắt đầu quy trình chào đón.                                    |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Đã hoàn thành hướng dẫn máy chủ nếu được bật.                     |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Đã bắt đầu hướng dẫn máy chủ.                                     |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Bị tự động kiểm duyệt cách ly vì tên người dùng.                  |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Bị tự động kiểm duyệt cách ly vì tag hoặc biệt danh.              |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Người dùng có thể bỏ qua bước xác minh của máy chủ.               |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Tài khoản bị đánh dấu là kẻ spam hoặc phát hiện hoạt động bất thường. Xem [Tài khoản bị Discord gắn cờ](./spammer-flag.md). |
+
+</details>
+
+## <BotIcon name="Filter" />Đuổi các thành viên không hoạt động {#prune}
+
+Lệnh này đuổi cùng lúc các thành viên đã không truy cập trong một khoảng thời gian. Discord gọi việc này là “dọn dẹp” thành viên.
+
+<Command name="/prune [duration]" />
+
+Thay `[duration]` bằng số ngày không hoạt động mong muốn, từ 1 đến 30. Bot hiển thị một menu để bạn:
+
+- chọn thời gian không hoạt động;
+- bao gồm hoặc loại trừ một số vai trò;
+- xem số thành viên bị ảnh hưởng trước khi xác nhận.
+
+![Menu của lệnh /prune của RaidProtect để dọn thành viên không hoạt động](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Văn bản xác nhận cho biết ai sẽ thực sự bị đuổi:
+
+| Chế độ | Khi chưa chọn vai trò | Khi đã chọn vai trò |
+|---|---|---|
+| **Bao gồm** | Chỉ các thành viên không hoạt động **không có vai trò nào** | Các thành viên không hoạt động **không có vai trò nào ngoài** những vai trò đã chọn |
+| **Loại trừ** | Tất cả thành viên không hoạt động, **bất kể vai trò của họ** | Các thành viên không hoạt động **không có vai trò nào** trong số đã chọn |
+
+Chỉ 100 vai trò thấp nhất được đề xuất. Các thành viên có vai trò cao hơn mặc nhiên bị loại.
+
+:::info
+Lệnh `/prune` dành riêng cho quản trị viên. Trên một máy chủ mà Discord đòi quyền **Quản trị viên** để dọn thành viên (tính năng cộng đồng), RaidProtect cũng phải có quyền này.
+:::
+
+## <BotIcon name="Block" />Chặn một người dùng {#block}
+
+Một người dùng lạm dụng báo cáo hoặc một tính năng khác của RaidProtect? Bạn có thể ngăn họ dùng chúng trên máy chủ của bạn. Khi chặn hoặc bỏ chặn, bạn chọn các tính năng liên quan:
+
+| Loại | Hiệu lực |
+|---|---|
+| **Tất cả tương tác** | Chặn mọi tương tác với bot |
+| **Báo cáo** | Người dùng không thể gửi [báo cáo](./reports.md) nữa |
+| **Vai trò Tag** | Người dùng không thể nhận [vai trò tag](./tag-role.md) nữa |
+
+### Chặn một người dùng {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Bỏ chặn một người dùng {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Liệt kê những người dùng bị chặn {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Hình phạt do Discord áp dụng {#discord-sanctions}
+
+Discord cũng có thể tự xử phạt một tài khoản, và công bố các hình phạt này để tuân thủ [quy định của châu Âu](https://transparency.dsa.ec.europa.eu/). Lệnh này hiển thị các hình phạt của một người dùng.
+
+<Command name="/discord-sanctions [@user]" />
+
+Thay `[@user]` bằng lượt nhắc hoặc ID mong muốn. Lệnh cũng dùng được bằng nhấp chuột phải vào một hồ sơ, qua **`Ứng dụng`** rồi **`Hình phạt Discord`**.
+
+Nếu không nêu người dùng, lệnh hiển thị thống kê an toàn toàn cầu của Discord trong 7 ngày qua (các thẻ “**Danh mục**”, “**Phát hiện**” và “**Xử lý**”).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Tìm thấy báo cáo" default>
+
+![Báo cáo tìm thấy bởi lệnh /discord-sanctions của RaidProtect](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Không tìm thấy báo cáo">
+
+![Phản hồi của /discord-sanctions khi không có báo cáo nào](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Lệnh cho phép xem các báo cáo được phát hành từ ngày 22 tháng 8 năm 2024 đến ngày 14 tháng 8 năm 2025. Thông tin này do chính Discord cung cấp và **RaidProtect không thể sửa đổi**.
+:::
+
+### Thông tin hiển thị {#displayed-sanctions}
+
+Mỗi báo cáo cho biết **ngày phát hành**, **loại nội dung**, **loại hình phạt** và **cờ** của nó.
+
+**Loại hình phạt:**
+
+| **Hình phạt**                            | **Emoji**                                                                                                              | **Ý nghĩa**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Nội dung do người dùng đăng đã bị xóa.                            |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Tài khoản người dùng đã bị hạn chế.                               |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Tài khoản người dùng đã bị đình chỉ.                              |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Tài khoản người dùng đã bị xóa.                                   |
+
+**Cờ hình phạt:**
+
+| **Cờ**                                   | **Emoji**                                                                                                              | **Ý nghĩa**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Hình phạt áp dụng cho nội dung bất hợp pháp.                       |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Hình phạt áp dụng qua phát hiện tự động.                          |
+
+## <BotIcon name="Sanctions" />Xem hình phạt của chính bạn {#my-sanctions}
+
+Mỗi thành viên có thể xem hình phạt của chính mình trên máy chủ, theo [mức riêng tư](./sanctions.mdx#sanctions-privacy) do quản trị viên cấu hình.
+
+<Command name="/my-sanctions" />
+
+Nếu tính năng được bật, nút “**Xem hình phạt của tôi**” của các [bảng thông tin](./display.mdx) mở cùng danh sách này.
+
+## <BotIcon name="Role" />Thông tin một vai trò {#roleinfo}
+
+Một vai trò có thể nhận [quyền nguy hiểm](/learn/discord-permissions) trong chỉ một kênh, qua ghi đè quyền. Danh sách vai trò của Discord không bao giờ cho thấy điều đó, còn hồ sơ của RaidProtect thì có.
+
+<Command name="/roleinfo (@&role)" />
+
+Phản hồi là tạm thời: chỉ bạn thấy. Ai cũng dùng được lệnh, trong giới hạn 5 hồ sơ mỗi phút cho mỗi thành viên, nhưng một phần hồ sơ dành riêng cho điều hành viên (chủ sở hữu, hoặc thành viên có quyền **Quản trị viên**, một quyền quản lý hoặc một quyền kiểm duyệt).
+
+**Với mọi người:**
+
+- **Tên**, lượt nhắc đến và ID, **biểu tượng** hoặc emoji
+- **Ngày tạo** và **số thành viên** (không bao giờ là danh sách thành viên)
+- **Màu** hoặc dải màu
+- **Vị trí** trong danh sách vai trò, kèm “trên RaidProtect” hoặc “dưới RaidProtect”
+- **Nguồn gốc**: vai trò của một bot, của một tích hợp, của lượt boost, của một gói đăng ký hoặc vai trò liên kết
+- **Hiển thị riêng** và **Có thể nhắc đến**, chỉ khi đúng như vậy
+- **Quyền nguy hiểm**: số lượng của chúng, và số kênh mà vai trò có một ghi đè quyền
+
+**Với người kiểm duyệt, thêm vào đó:**
+
+- **Cảnh báo** ở đầu hồ sơ:
+  - một **thiết lập lỗi**: vai trò phục vụ một mô-đun của RaidProtect nhưng nằm trên vai trò của RaidProtect, nên RaidProtect không thể trao cũng không thể gỡ nó;
+  - một vai trò **nằm trên RaidProtect**: RaidProtect không thể xử phạt một thành viên mang vai trò đó;
+  - một vai trò **ai cũng nhắc đến được**.
+- Chi tiết các **quyền nguy hiểm** và các **quyền khác**.
+- Các **ghi đè quyền của kênh**: 3 cái đầu, những cái cấp quyền nguy hiểm đứng đầu, rồi một nút “**Xem N ghi đè quyền**” gửi danh sách đầy đủ.
+- **Được RaidProtect sử dụng**: các thiết lập dùng vai trò này (captcha, vai trò tự động, vai trò của bot, jail, mute, Vai trò Tag, vai trò đang trực, vai trò tin cậy của báo cáo, vai trò được bỏ qua…), kèm một liên kết tới từng thiết lập, tối đa 10 dòng.
+
+Lệnh `roleinfo` cũng [dùng được bằng tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Các [nhật ký](./logs.md#families) liên quan đến một vai trò có nút “**Vai trò**” mở hồ sơ này, trong giới hạn 10 lần mở mỗi phút cho mỗi thành viên.
+
+## <BotIcon name="Emoji" />Emoji của máy chủ {#emojis}
+
+Lệnh `/emojis` hiển thị thông tin của một emoji và đặt những vai trò nào được dùng emoji đó. Lệnh theo quyền mặc định của Discord, **Quản lý biểu cảm**, mà bạn có thể điều chỉnh trong phần Tích hợp của máy chủ. Các phản hồi là tạm thời.
+
+### Thông tin của một emoji {#emojis-info}
+
+<Command name="/emojis info (emoji)" />
+
+Thay `(emoji)` bằng một emoji của máy chủ (được gợi ý khi nhập), tên của nó, ID của nó, hoặc dán trực tiếp một emoji. Thông tin hiển thị:
+
+- **Emoji** ở kích thước lớn, ngày tạo và **người đã thêm nó** (RaidProtect cần quyền **Quản lý biểu cảm** để biết điều này).
+- **Động** và **Được quản lý bởi một tích hợp**, chỉ khi đúng như vậy.
+- **Dành riêng cho các vai trò này**: các vai trò có thể dùng emoji, hiển thị tối đa 10.
+- **Ô emoji của máy chủ**: số emoji tĩnh và động đã dùng, trên tổng bao nhiêu, và số ô còn trống, theo cấp độ boost.
+- Một cảnh báo khi emoji **không khả dụng**, vì máy chủ đã mất cấp độ boost cung cấp ô của nó.
+- Các nút “**Mở hình ảnh**” và “**Quản lý quyền truy cập**”, nút sau mở `/emojis roles`.
+
+Một emoji dán từ máy chủ khác nhận một hồ sơ rút gọn, và một emoji mặc định của Discord có hồ sơ riêng. Lệnh giới hạn 5 lần dùng mỗi phút cho mỗi thành viên.
+
+Các [nhật ký](./logs.md#families) liên quan đến một emoji có nút “**Emoji**” mở hồ sơ của nó, trong giới hạn 10 lần mở mỗi phút.
+
+### Dành riêng một emoji cho một số vai trò {#emojis-roles}
+
+Discord cho phép dành riêng một emoji tùy chỉnh cho một số vai trò, nhưng không có màn hình để làm việc đó. Lệnh này mở một màn hình.
+
+<Command name="/emojis roles (emoji)" />
+
+1. Trong “**Ai được dùng**”, chọn “**Chỉ các vai trò này**” hoặc “**Tất cả trừ các vai trò này**”.
+2. Chọn các vai trò.
+3. Nhấp vào “**Lưu**”, nút này hoạt động ngay khi lựa chọn thay đổi.
+
+Với “**Tất cả trừ các vai trò này**”, RaidProtect cho mọi vai trò khác của máy chủ quyền dùng: một thành viên có thêm vai trò khác vẫn giữ quyền, và một thành viên không có vai trò nào thì mất quyền. Nếu không chọn vai trò, mọi người đều dùng được emoji.
+
+Lệnh giới hạn 5 lần dùng mỗi phút cho mỗi thành viên, và việc lưu 3 lần mỗi phút.
+
+:::info
+Bạn cần quyền **Quản lý biểu cảm**, RaidProtect cũng vậy. Các emoji do một tích hợp quản lý (ví dụ Twitch) không thể dành riêng: Discord không cho phép.
+:::
+
+## <BotIcon name="Info" />Thông tin máy chủ {#serverinfo}
+
+Hồ sơ của máy chủ bạn đang ở: tên, chủ sở hữu, ngày tạo, số thành viên, cấp boost, các tính năng đã bật, v.v.
+
+<Command name="/serverinfo" />
+
+Lệnh `serverinfo` cũng [dùng được bằng tiền tố](../guides/prefix.md) (bí danh `ginfo`). Nó chỉ chạy trên máy chủ có cài RaidProtect.
+
+## <BotIcon name="Invite" />Thông tin một lời mời {#inviteinfo}
+
+Một lời hợp tác, một quảng cáo hay một liên kết nhận qua tin nhắn riêng? Hãy phân tích lời mời trước khi nhấp vào.
+
+<Command name="/inviteinfo (invite)" />
+
+Hãy thay `(invite)` bằng mã hoặc liên kết của lời mời (ví dụ `discord.gg/raidprotect`).
+
+Với lời mời vào máy chủ, chúng tôi hiển thị đặc biệt:
+
+- **Máy chủ**: tên, huy hiệu và tag, ID, số thành viên và số thành viên trực tuyến, mức độ xác minh, cấp và boost.
+- **Lời mời**: kênh đích (văn bản, thoại hoặc sân khấu), người tạo, số lần sử dụng, ngày hết hạn, các vai trò được cấp khi vào.
+- **Các chủ đề và trò chơi** mà máy chủ nêu bật (các trò chơi có thể nhấp vào).
+- **Hồ sơ hoạt động**: giờ cao điểm và thấp điểm, độ đều đặn.
+- Một nút “**Tham gia máy chủ**”.
+
+Các lời mời kết bạn, nhóm riêng tư, hoạt động và livestream cũng được nhận diện. Với các lời mời của chính máy chủ của bạn, hãy xem [`/invites`](./invites.md).
+
+Trên máy chủ, phản hồi là tạm thời. Nếu bạn thêm RaidProtect vào tài khoản Discord của mình, bạn cũng dùng được `/inviteinfo` trong tin nhắn riêng và nhóm riêng tư: khi đó phản hồi hiển thị trong cuộc trò chuyện. Lệnh `inviteinfo` [dùng được bằng tiền tố](../guides/prefix.md) (bí danh `ii`).
+
+## <BotIcon name="Time" />Lưu đệm tin nhắn {#message-cache}
+
+Để tìm lại một tin nhắn đã xóa, RaidProtect phải giữ nó trước khi bị xóa. Vì vậy lưu đệm giữ **các tin nhắn gần đây trong bộ nhớ**, không bao giờ ghi vào cơ sở dữ liệu: **30 phút** ở bản miễn phí, **24 giờ** với <PremiumTag />. Nếu không có nó, lệnh [`/snipe`](./moderation.mdx#snipe) và phần snipe của `/modview` không tìm thấy tin nhắn nào.
+
+1. Dùng [lệnh `/settings`](../setup.md#settings).
+2. Mở thẻ “**Tiện ích**”.
+3. Nhấp vào “**Bật**” bên cạnh “**Lưu đệm tin nhắn**”.
+
+<Settings start="home:utilities" />
+
+Việc lưu đệm **bị tắt theo mặc định**. Nó được bật tự động, và không thể tắt, khi [chống spam](./anti-spam.mdx) hoặc [báo cáo](./reports.md) đang hoạt động: các tính năng này cần đọc tin nhắn. Khi đó nút hiển thị màu xám.
+
+## <BotIcon name="Display" />Bảng thông tin {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Đăng các bảng có nút trong kênh của bạn: `/display public` cho thành viên, `/display staff` cho đội ngũ.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Dữ liệu của bạn trên máy chủ này {#privacy}
+
+Mọi thành viên đều xem được RaidProtect lưu giữ gì về máy chủ. Phản hồi chỉ mình bạn thấy.
+
+<Command name="/privacy" />
+
+- **Luôn luôn**: cấu hình đã chọn trong `/settings` (được giữ chừng nào RaidProtect còn ở trên máy chủ) và các hình phạt (thành viên, người kiểm duyệt, lý do và ngày) cho lịch sử kiểm duyệt.
+- **Tùy theo thiết lập của bạn**:
+  - các tin nhắn, nếu chống spam, báo cáo hoặc [lưu đệm tin nhắn](#message-cache) đang hoạt động: 30 phút, 24 giờ với Premium, trong bộ nhớ, không bao giờ ghi vào cơ sở dữ liệu;
+  - các báo cáo (người gửi, lý do và bản sao tin nhắn bị báo cáo), nếu được bật.
+
+Phản hồi dẫn đến chính sách quyền riêng tư của chúng tôi, nêu chi tiết các thời hạn, việc chia sẻ và quyền của bạn.
+
+## <BotIcon name="Support" />Góp ý {#feedback}
+
+Chia sẻ một ý kiến, một đề xuất hoặc một lỗi ngay từ Discord, không cần vào máy chủ hỗ trợ.
+
+<Command name="/feedback" />
+
+Lệnh cũng chạy trong tin nhắn riêng với RaidProtect. Chọn loại phản hồi, rồi điền cửa sổ vừa mở:
+
+- **Góp ý**: chúng tôi chuyển bạn đến trang đề xuất.
+- **Báo cáo lỗi**: chọn danh mục (chống spam, chống raid, captcha, hình phạt, Authentication Manager, cấu hình, lệnh, nhật ký, khác); báo cáo của bạn được chuyển đến đội ngũ chúng tôi.
+- **Phản hồi chung**: chấm trải nghiệm của bạn từ 1 đến 5.
+- **Lời khen**.
+
+## <BotIcon name="Activity" />Trang chủ RaidProtect {#activity-home}
+
+Nút “**Launch**” của RaidProtect mở **trang chủ RaidProtect** trong Activity của Discord. Nó hoạt động trên máy chủ của bạn, trong tin nhắn riêng với bot, và từ RaidProtect được thêm vào tài khoản Discord của bạn. Không có gì được đăng trong kênh.
+
+- **Bản demo**: các biện pháp bảo vệ của chúng tôi hoạt động trong một kênh Discord thu nhỏ (chống spam, chống raid, captcha và kênh bẫy của [HoneyPot](./honeypot.md)).
+- **Trò chơi nhỏ**: Pare-feu, nơi bạn bảo vệ biểu tượng máy chủ trước các đợt robot, Snek, Ban Hammer và Tri express.
+- **Bảng xếp hạng**: với mỗi trò chơi, mười người chơi giỏi nhất của máy chủ bạn và của mọi máy chủ, kèm thứ hạng của bạn.
+
+## Câu hỏi thường gặp {#faq}
+
+### Làm sao đuổi các thành viên không hoạt động khỏi máy chủ Discord?
+
+Dùng `/prune`, chọn thời gian không hoạt động từ 1 đến 30 ngày, rồi các vai trò cần bao gồm hoặc loại trừ. RaidProtect hiển thị số thành viên bị ảnh hưởng trước khi hỏi xác nhận.
+
+### Ai dùng được `/prune`?
+
+Chỉ các quản trị viên, theo mặc định. Một bản xem trước cho biết số thành viên bị ảnh hưởng trước mọi lần đuổi.
+
+### Làm sao nhân bản một danh mục trên Discord?
+
+Discord không cho phép, nhưng RaidProtect thì được: dùng `/channel duplicate` với lượt nhắc hoặc [ID](../guides/id.mdx) của danh mục. Tên, quyền và thiết lập của nó được sao chép.
+
+### Làm sao xóa mọi tin nhắn của một kênh Discord?
+
+Dùng `/channel clear`: kênh bị xóa rồi tạo lại y hệt, không có tin nhắn. Việc này là vĩnh viễn, và các webhook của kênh cũng mất. Để chỉ xóa một phần tin nhắn, hãy dùng [`/clear`](./moderation.mdx#clear).
+
+### Làm sao xem ngày tạo của một tài khoản Discord?
+
+Dùng `/userinfo` với lượt nhắc hoặc [ID](../guides/id.mdx) của tài khoản. Hồ sơ hiển thị ngày tạo, và ngày vào nếu họ là thành viên của máy chủ bạn.
+
+### Vì sao `/snipe` không tìm thấy tin nhắn nào?
+
+`/snipe` đọc các tin nhắn được giữ trong bộ nhớ 30 phút (24 giờ với [Premium](/premium)). Hãy bật [lưu đệm tin nhắn](#message-cache) trong thẻ Tiện ích của `/settings`, hoặc bật chống spam hay báo cáo, vì chúng tự bật nó.
+
+### Làm sao kiểm tra một lời mời Discord trước khi vào máy chủ?
+
+Dùng `/inviteinfo` với mã hoặc liên kết của lời mời: chúng tôi hiển thị máy chủ, người tạo, hoạt động của nó và các vai trò được cấp khi vào.
+
+### RaidProtect lưu giữ gì về máy chủ của tôi?
+
+Lệnh `/privacy` nêu chi tiết: cấu hình và hình phạt vĩnh viễn, và tùy theo thiết lập của bạn là các tin nhắn trong bộ nhớ (30 phút, 24 giờ với Premium) và các báo cáo.

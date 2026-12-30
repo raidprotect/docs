@@ -1,0 +1,520 @@
+---
+title: "Historia kar Discord: kartoteka i eskalacja"
+heading: "Historia kar i automatyczna eskalacja"
+sidebar_label: Historia kar
+description: "Znajdź wszystkie kary na swoim serwerze Discord: kto, kiedy, dlaczego. Wyszukiwanie, edycja, statystyki i automatyczna eskalacja kar."
+keywords: ["historia kar", "kartoteka", "ostrzeżenie", "warn", "eskalacja", "więzienie", "jail", "mute", "usunąć karę"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+
+
+import Icon from "@site/src/components/Icon";
+
+Czy członek był już ostrzegany? Przez kogo i z jakiego powodu? **Historia kar** RaidProtect zapisuje wszystkie [kary](/learn/discord-sanctions) nałożone na Twoim serwerze Discord. Zespół moderacji może przejrzeć kartotekę członka, poprawić karę i zostawić [eskalacji](#escalation) surowsze karanie recydywistów.
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**Do czego służy:** wiedzieć, kto został ukarany, kiedy, przez kogo i dlaczego.
+- <BotIcon name="Time" />**Domyślnie:** wszystkie kary są zapisywane. Eskalacja i dostęp członków do własnych kar są wyłączone.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Moderacja', 'Kary']} />
+
+</InBrief>
+
+## <BotIcon name="AuditLogs" />Jak działa historia {#working}
+
+RaidProtect automatycznie zapisuje działania moderacyjne wykonane na Twoim serwerze, niezależnie od tego, czy przechodzą przez niego:
+
+- **Kary ręczne**: wszystkie [komendy moderacji](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Kary automatyczne**: te z naszych modułów ochrony ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **Kary nałożone bez RaidProtect**: bany, wyrzucenia i timeouty zastosowane w inny sposób.
+- **AutoMod Discorda**: timeouty, które nakłada, i [ostrzeżenie za zablokowaną wiadomość](#automod-warn).
+
+Każda zapisana kara zawiera ukaranego użytkownika, odpowiedzialnego moderatora, rodzaj kary, powód (do 512 znaków), datę i godzinę oraz informację, czy użytkownik został powiadomiony.
+
+### Wiadomość prywatna do ukaranego członka {#notifications}
+
+Ukarany członek dostaje wiadomość prywatną z karą i jej powodem. Przy wyrzuceniach, softbanach i banach czasowych ta wiadomość zawiera też **przycisk z zaproszeniem na serwer**, aby członek mógł wrócić po zakończeniu kary.
+
+RaidProtect potwierdza potem status wysyłki: **odebrana**, **wiadomości prywatne zamknięte**, **wygasła** lub **po cichu** (z opcją `[--silent]`).
+
+### Wiadomości zablokowane przez AutoMod Discorda {#automod-warn}
+
+Każda wiadomość zablokowana przez regułę AutoMod tworzy **ostrzeżenie** w imieniu „**Discord Automod**”. Jest ciche (bez wiadomości prywatnej). Jego powód podaje uruchomioną regułę i cytuje zablokowany fragment.
+
+Ostrzeżenie nie jest nadawane:
+
+- jeśli reguła już nakłada timeout;
+- jeśli członek dostaje surowszą karę (timeout, mute, jail, wyrzucenie, softban, ban, kwarantanna) w ciągu 10 sekund od blokady, na przykład od [HoneyPot](./honeypot.md) lub [anti-spamu](./anti-spam.mdx) za tę samą wiadomość.
+
+To ustawienie jest domyślnie włączone. Aby je wyłączyć, kliknij „**Edytuj**”, a potem odznacz „**Ostrzegaj autora zablokowanej wiadomości**”:
+
+<SettingsPath to={['Moderacja', 'Kary', 'Opcje synchronizacji']} />
+
+## <BotIcon name="Search" />Wyszukiwanie kar {#search}
+
+`/sanctions search` odnajduje kary w historii. Możesz łączyć kilka kryteriów, na przykład wszystkie bany nałożone przez konkretnego moderatora.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+<Settings start="sanctions:search" />
+
+- `[user]`: wszystkie kary użytkownika. Jeśli to konto należy do grupy [podwójnych kont](./alt-accounts.md), pojawiają się też kary kont powiązanych.
+- `[moderator]`: wszystkie kary nałożone przez moderatora.
+- `[type]`: rodzaj kary (Ban, Odbanowanie, Wyrzucenie, Jail, Zdjęcie jail, Kwarantanna, Timeout, Zdjęcie timeoutu, Wyciszenie, Zdjęcie wyciszenia, Ostrzeżenie, Odesłanie do captchy).
+- `[reason]`: słowo lub fragment powodu.
+- `[date]`: data kary.
+- `[status]`: [status](#status) kary (Aktywna, Wygasła, Anulowana).
+- `[moderator_type]`: kto ukarał (Działania ludzi, Działania zautomatyzowane, Działania RaidProtect, Działania Discorda, Anti-spam, Wygaśnięcie, Anti-scam, HoneyPot, Eskalacja, Discord Automod, Wygaśnięcie Discorda).
+- `[public]`: [opublikuj wyniki na kanale](#public) zamiast zachowywać je dla siebie.
+
+## <BotIcon name="Info" />Sprawdzanie kary {#info}
+
+`/sanctions info` wyświetla wszystkie szczegóły kary.
+
+<Command name="/sanctions info (id) [public]" />
+
+Zastąp `(id)` identyfikatorem kary. Dodaj `[public]`, aby [opublikować kartę na kanale](#public).
+
+<Settings start="sanctions:info" />
+
+Menu „...” obok tytułu karty zawiera „**Edytuj**”, „**Zamień w jail**” (dla trwającego bana) i „**Usuń**”, zależnie od Twoich uprawnień. Gdy możliwa jest tylko jedna akcja, zostaje zwykłym przyciskiem.
+
+### Zamiana bana w jail {#ban-to-jail}
+
+W menu „...” karty trwającego bana (permanentnego albo czasowego, który jeszcze się nie skończył) „**Zamień w jail**” zdejmuje bana w Discordzie, aby członek mógł wrócić, i wsadza go do [jaila](#jail) zaraz po powrocie, przed captchą i wiadomością powitalną.
+
+- Okno podsumowuje zmianę: potwierdź przyciskiem „**Zdejmij ban, jail po powrocie**”.
+- Kara zachowuje swój powód, moderatora i datę rozpoczęcia. Ban czasowy staje się jailem kończącym się w tym samym dniu, a ban permanentny staje się jailem permanentnym.
+- Akcja pojawia się tylko członkom, którzy mają uprawnienia **Banuj członków** i **Moderuj członków**, oraz właścicielowi serwera.
+- Potrzebna jest skonfigurowana [rola jail](#jail), umieszczona pod rolą RaidProtect. RaidProtect potrzebuje uprawnień **Banuj członków** i **Zarządzaj rolami**.
+
+## <BotIcon name="ChannelText" />Udostępnianie odpowiedzi zespołowi {#public}
+
+Odpowiedzi komend `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) i [`/modview`](./moderation.mdx#modview) są widoczne tylko dla Ciebie. Aby cały zespół widział tę samą wiadomość, opublikuj je na kanale:
+
+- za pomocą opcji `public` komendy: odpowiedź wyświetla się od razu na kanale;
+- albo przyciskiem „**Upublicznij**” w odpowiedzi. W `/modview` najpierw otwiera się okno potwierdzenia, a potem Twoja prywatna kopia jest usuwana.
+
+:::warning
+Opublikowana odpowiedź jest kompletna, nic nie jest ukrywane. Na karcie `/modview` wewnętrzna notatka, powiązane konta i ostatnia usunięta wiadomość członka stają się widoczne dla całego kanału: opublikuj ją na kanale zarezerwowanym dla zespołu.
+:::
+
+Przyciski opublikowanej wiadomości może używać tylko osoba, która uruchomiła komendę, o ile nadal może ją uruchomić: jej uprawnienia są sprawdzane przy każdym kliknięciu. Wyjątek dla opublikowanej karty [`/modview`](./moderation.mdx#modview): przyciski „**Zobacz wszystkie kary**” i „**Notatka**” otwierają się też członkom, którzy mogą uruchomić `/sanctions` lub `/note`.
+
+RaidProtect potrzebuje uprawnienia **Wysyłaj wiadomości** na kanale (**Wysyłaj wiadomości w wątkach** w wątku). Bez niego odpowiedź pozostaje prywatna, z ostrzeżeniem wskazującym brakujące uprawnienie.
+
+Powód zbyt długi, by zmieścić się w przyciskach odpowiedzi (zwłaszcza ze złożonymi emoji), jest odrzucany z komunikatem.
+
+## <BotIcon name="TrendingUp" />Statystyki kar {#stats}
+
+`/sanctions stats` podsumowuje kary na Twoim serwerze w wybranym okresie.
+
+<Command name="/sanctions stats [period] [moderator] [public]" />
+
+- `[period]`: ostatnie 7, 14, 30 *(domyślnie)* lub 90 dni albo ostatnie 12 miesięcy. Selektor pod statystykami pozwala to zmienić.
+- `[moderator]`: tylko kary nałożone przez tego moderatora.
+- `[public]`: [opublikuj statystyki na kanale](#public).
+
+Znajdziesz tam:
+
+- liczbę kar w okresie, porównaną z poprzednim okresem;
+- wykres kar w czasie, od przedziałów 12-godzinnych przy 7 dniach do jednego słupka na miesiąc przy 12 miesiącach;
+- podział według typu kary;
+- udział kar automatycznych i kar nałożonych przez Twój zespół;
+- 5 najaktywniejszych moderatorów i 5 najczęściej karanych członków.
+
+| | Za darmo | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Kary w okresie** | Do 2 000 | Do 100 000 |
+
+Ostatnie 7 dni są zawsze dostępne, niezależnie od liczby kar: wystarczy, aby śledzić trwający rajd. Powyżej 100 000 kar wybierz krótszy okres.
+
+## <BotIcon name="Custom" />Edycja kary {#edit}
+
+`/sanctions edit` zmienia powód lub czas trwania kary, aby poprawić błąd albo dodać szczegóły.
+
+<Command name="/sanctions edit (id) [reason] [duration]" />
+
+- `(id)`: identyfikator kary do edycji.
+- `[reason]`: nowy powód, najwyżej 512 znaków.
+- `[duration]`: nowy czas trwania, na przykład `1d 2h`.
+
+![Zrzut ekranu edycji kary](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
+
+:::warning
+Edycja aktualizuje historię, ale nie zmienia kary zastosowanej na Discordzie. Na przykład zbanowany użytkownik pozostanie zbanowany.
+:::
+
+## <BotIcon name="Trash" />Usuwanie kary {#delete}
+
+Kara nałożona przez pomyłkę albo do zdjęcia przed końcem? `/sanctions delete` otwiera okno, w którym wybierasz:
+
+- „**Anuluj**” zdejmuje karę i zachowuje ją w historii, oznaczoną jako anulowana;
+- „**Anuluj i usuń**” zdejmuje ją i usuwa z historii;
+- „**Usuń**” usuwa ją z historii bez zdejmowania.
+
+Usuniętej kary nie da się odzyskać.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Zastąp `(id)` identyfikatorem kary. `[reason]` **uzasadnia usunięcie** i zostanie zapisany w logach.
+
+![Zrzut ekranu usuwania kary](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## <BotIcon name="Backup" />Czyszczenie kartoteki {#clear}
+
+`/sanctions clear` usuwa naraz historię kar członka albo całego serwera.
+
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
+
+- `[user]`: członek, którego kartotekę czyścisz. Pozostawione puste, czyści kartotekę **całego serwera**.
+- `[reason]`: powód usunięcia, zapisany w logach.
+- `[type]`, `[moderator]`, `[moderator_type]` i `[status]`: czyść tylko pasujące kary, z tymi samymi filtrami co w [`/sanctions search`](#search). Wybrane filtry są przypominane w podglądzie i w logu.
+
+Wyczyszczenie kartoteki członka wymaga uprawnienia **Zarządzaj serwerem**.
+
+Przed jakimkolwiek usunięciem podgląd podaje liczbę usuwanych kar według typu. Potwierdź przyciskiem „**Usuń**” albo zachowaj kartotekę bez zmian.
+
+Wyczyszczenie kartoteki usuwa tylko historię, nic nie jest zdejmowane w Discordzie:
+
+- kary, które **nadal trwają**, są zachowywane: bany, jaile, mute, kwarantanny oraz bany i mute na kanałach głosowych, które jeszcze się nie skończyły. Aby zdjąć którąś z nich, użyj [`/sanctions delete`](#delete);
+- timeouty są usuwane z historii: Discord zdejmuje je sam po ich zakończeniu;
+- zgłoszenia i notatki nie są ruszane.
+
+:::warning
+Wyczyszczenie kartoteki **całego serwera** jest zarezerwowane dla **właściciela serwera**, możliwe raz na 24 godziny i ostateczne. Aby potwierdzić, właściciel przepisuje nazwę serwera w oknie.
+:::
+
+## <BotIcon name="Success" />Statusy kar {#status}
+
+| **Status** | **Ikona** | **Znaczenie** |
+| --- | --- | --- |
+| `Aktywna` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Kara trwa. |
+| `Wygasła` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Kara wygasła. |
+| `Anulowana` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Kara została anulowana przez moderatora. |
+| `Nieudana` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Kara się nie powiodła (brak uprawnień). |
+
+### Obsługa duplikatów {#duplicates}
+
+Jeśli członek ma już aktywną karę, gdy go karzesz, możesz:
+
+- **Połączyć** obie kary: czasy trwania są sumowane, jeśli to możliwe, a powody łączone.
+- **Anulować** aktywną karę i utworzyć nową.
+- **Nadpisać** aktywną karę informacjami z nowej.
+
+![Zrzut ekranu obsługi statusów kar](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
+
+## <BotIcon name="Settings" />Konfiguracja kar {#config}
+
+1. Użyj [komendy `/settings`](../setup.md#settings).
+2. Otwórz zakładkę „**Moderacja**”.
+3. Kliknij „**Konfiguruj**” obok „**Kary**”.
+
+<Settings start="sanctions" />
+
+Wszystkie poniższe ustawienia znajdują się na tym ekranie. Niektóre są zgrupowane w trzech wierszach, a każdy ustawia się w oknie przez „**Edytuj**”:
+
+| Wiersz | Co ustawia |
+|---|---|
+| „**Opcje synchronizacji**” | [Kwarantannę Discorda](#discord-quarantine) i [ostrzeżenie za wiadomości zablokowane przez AutoMod](#automod-warn) |
+| „**Ustawienia widoczności**” | [Prywatność kar](#sanctions-privacy) i [wyświetlanie multimediów](#show-medias) |
+| „**Czyszczenie po ukaranym członku**” | Usuwanie [jego wiadomości](#ban-delete) i [jego zaproszeń](#delete-invites) |
+
+### Wyłączanie kar {#disable}
+
+Możesz **całkowicie wyłączyć system kar**. RaidProtect nie zapisuje wtedy żadnych kar w historii, a powiązane komendy są niedostępne.
+
+<SettingsPath to={['Moderacja', 'Kary']} />
+
+Kliknij „**Wyłącz**” po prawej stronie tytułu ekranu albo „**Włącz**”, aby go znów uruchomić.
+
+### <BotIcon name="Block" />Jail {#jail}
+
+**Jail** izoluje członka za pomocą roli z mocno ograniczonymi uprawnieniami. Jest surowszy niż zwykły mute. Bez roli Jail komendy [`/jail`](./moderation.mdx#jail) i [`/tempjail`](./moderation.mdx#tempjail) są niedostępne.
+
+<SettingsPath to={['Moderacja', 'Kary', 'Jail']} />
+
+Kliknij „**Edytuj**”, a potem wybierz istniejącą rolę w selektorze albo kliknij „**Utwórz dla mnie**”.
+
+<Settings start="jail" />
+
+Przycisk „**Utwórz dla mnie**” otwiera okno, w którym nazywasz rolę (domyślnie `Uwięziony`) i wybierasz **kanał informacyjny** dla członków w jailu:
+
+- **Wybierz istniejący kanał**: zachowuje on swoją obecną widoczność.
+- **Utwórz nowy kanał**, wpisując nazwę (domyślnie `ograniczony-dostep`).
+
+Odbieramy roli uprawnienie do widzenia kanałów serwera. Na kanale informacyjnym członkowie w jailu mogą czytać wiadomość i historię, ale nie mogą pisać, reagować ani tworzyć wątków. Ten kanał odpowiada miejscu zarezerwowanemu w [panelach informacyjnych](./display.mdx), zarządzanemu automatycznie przez konfigurację Jail. Aby zmienić go później, użyj przycisku „**Edytuj kanał**” na ekranie Jail.
+
+Moduły automatyczne ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [fałszywi zgłaszający](./reports.md#bad-reporters)) proponują Jail nawet bez skonfigurowanej roli, z dopiskiem „**Nie skonfigurowano, używane jest Timeout**”: nakładaną karą jest wtedy timeout.
+
+:::warning
+Jeśli rola Jail nadal pozwala widzieć niektóre kanały, ekran Jail wymienia je w ramce: odbierz jej uprawnienie `Wyświetlanie kanału` na tych kanałach albo utwórz nową rolę przez „**Utwórz dla mnie**”.
+
+Dopóki aktywne kary opierają się na roli Jail lub Mute, nie możesz jej zmienić: zdejmij te kary albo poczekaj, aż wygasną.
+:::
+
+#### Role podczas jaila {#jail-roles}
+
+<SettingsPath to={['Moderacja', 'Kary', 'Jail', 'Zarządzanie rolami przy jailu']} />
+
+Ten selektor decyduje, co RaidProtect robi z rolami członka, gdy trafia do jaila:
+
+- „**Dodaj rolę jail**” *(domyślnie)*: członek zachowuje swoje role, a rola jail zostaje dodana.
+- „**Zastąp wszystkie role**”: **zabieramy członkowi wszystkie role** na czas jaila i oddajemy je po zwolnieniu. To surowsze: inna rola członka, z jawnymi uprawnieniami, nie może już obejść ograniczeń roli Jail.
+
+#### Kłódka przy pseudonimie {#jail-nickname}
+
+<SettingsPath to={['Moderacja', 'Kary', 'Jail', 'Kłódka przy pseudonimie']} />
+
+Dzięki temu ustawieniu od razu widzisz uwięzionych członków: przy jailu RaidProtect dodaje 🔒 przed pseudonimem członka i usuwa go po zwolnieniu. Jest domyślnie wyłączone.
+
+RaidProtect potrzebuje uprawnienia **Zarządzaj pseudonimami**, a jego rola musi być powyżej najwyższej roli członka. Pseudonimu właściciela serwera nie można zmienić. Gdy kłódki nie da się założyć lub zdjąć, RaidProtect podaje powód.
+
+### <BotIcon name="SanctionsQUARANTINE" />Zsynchronizowana kwarantanna Discorda {#discord-quarantine}
+
+AutoMod Discorda może wsadzić do kwarantanny członka, którego profil łamie regułę (pseudonim, tag serwera). Dzięki temu ustawieniu RaidProtect śledzi tę kwarantannę: członek dostaje **rolę jail**, a w historii zapisywana jest kara **Kwarantanna**. Jej powód wskazuje, co zablokował AutoMod: pseudonim na serwerze, nazwę wyświetlaną, nazwę użytkownika lub tag serwera. Członek wychodzi z niej, gdy tylko Discord ją zdejmie.
+
+<SettingsPath to={['Moderacja', 'Kary', 'Opcje synchronizacji']} />
+
+Kliknij „**Edytuj**”, zaznacz „**Synchronizuj kwarantannę**” i zatwierdź. To ustawienie wymaga [roli Jail](#jail). Wyłączenie go zwalnia kwarantanny, które nałożyło.
+
+### <BotIcon name="Trash" />Czyszczenie po ukaranym członku {#cleanup}
+
+<SettingsPath to={['Moderacja', 'Kary', 'Czyszczenie po ukaranym członku']} />
+
+Kliknij „**Edytuj**”. Okno, które się otwiera, ustawia, co RaidProtect usuwa po ukaranym członku: jego wiadomości przy banie i jego zaproszenia.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Wiadomości usuwane przy banie {#ban-delete}
+
+Selektor „**Wiadomości usuwane przy banie**” ustala domyślnie usuwane wiadomości, gdy moderator banuje bez podania czasu. Wybierz „**Bez usuwania**” (domyślnie), 1 godzinę, 6 godzin, 12 godzin, 1 dzień, 3 dni lub 7 dni. Wartość podana w komendzie ma pierwszeństwo.
+
+Dotyczy wszystkich miejsc, w których moderator może banować: `/ban`, `?ban`, `/tempban`, a także przycisków bana na kartach i zgłoszeniach (bez `--delete-messages`) oraz banów rozszerzonych na [konta powiązane](./alt-accounts.md#modes). Automatyczne bany (anti-spam, HoneyPot…) nie są objęte.
+
+#### Zaproszenia ukaranego członka {#delete-invites}
+
+Zbanowany lub wyrzucony członek zachowuje zaproszenia, które utworzył, a one nadal przyciągają nowych ludzi. RaidProtect może je usunąć po nałożeniu kary. Dotyka tylko zaproszeń utworzonych przez członka i usuwa je w tempie, na jakie pozwala Discord. Log kary podaje liczbę usuniętych zaproszeń.
+
+- **Na żądanie**: opcja `delete-invites` w `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` i `/tempjail` albo pole „**Usuń jego/jej zaproszenia**” w oknie [Ukarz](./moderation.mdx#context-menu) z menu prawego przycisku myszy.
+- **Automatycznie** <PremiumTag />: w oknie zaznacz kary, po których RaidProtect usuwa zaproszenia („**Ban**”, „**Softban**”, „**Wyrzucenie**”, „**Jail**”). Ban lub wyrzucenie wykonane z poziomu Discorda też się liczą. Domyślnie żadna kara nie jest zaznaczona. Bez Premium wiersz pokazuje „**Tylko na żądanie (automatycznie w premium)**”.
+
+Opcja komendy i pole w oknie Ukarz mają pierwszeństwo przed tym ustawieniem.
+
+RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby odczytywać i usuwać zaproszenia. Bez niego log kary to sygnalizuje.
+
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
+
+Timeout Discorda jest ograniczony do 28 dni. Dla dłuższych czasów skonfiguruj **rolę Mute**: gdy czas mute przekracza [ustalony próg](#mute-threshold), bot nadaje członkowi tę rolę zamiast stosować timeout Discorda.
+
+<SettingsPath to={['Moderacja', 'Kary', 'Mute']} />
+
+Kliknij „**Edytuj**”, a potem wybierz istniejącą rolę w selektorze „**Rola Mute**” albo kliknij „**Utwórz dla mnie**” (tworzymy rolę `Wyciszony` i odbieramy jej możliwość pisania na wszystkich kanałach).
+
+<Settings start="mute" />
+
+#### Próg Mute {#mute-threshold}
+
+<SettingsPath to={['Moderacja', 'Kary', 'Mute', 'Próg Mute']} />
+
+**Próg mute** ustawia się na tym samym ekranie co rola. Określa, od jakiego czasu trwania bot używa roli Mute zamiast timeoutu Discorda.
+
+Wybierz „**Zawsze**”, „**1 godzina**” (domyślnie), „**1 dzień**”, „**Timeout przedłużony (=28 dni)**” lub „**Wartość niestandardowa**” (od 0 do 28 dni, na przykład `3d 1h 15m`). „**Zawsze**” (wartość 0) nigdy nie używa timeoutu Discorda: każdy mute przechodzi przez rolę.
+
+Powyżej 28 dni rola Mute jest zawsze używana, jeśli jest skonfigurowana. Opcja `[--force-timeout]` [komendy `/mute`](./moderation.mdx#timeout) wymusza timeout Discorda mimo progu.
+
+:::info
+Próg dotyczy **wszystkich timeoutów**: nakładanych przez Twoich moderatorów, przez automatyczne zabezpieczenia RaidProtect ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) i przez AutoMod Discorda. Dlatego te zabezpieczenia nie oferują już Mute osobno: wybierz timeout, a powyżej progu stanie się mute. Zabezpieczenie ustawione już na Mute zachowuje to ustawienie.
+:::
+
+### <BotIcon name="Key" />Prywatność kar {#sanctions-privacy}
+
+Wybierz, co członkowie mogą zobaczyć ze **swoich własnych kar** przez komendę [`/my-sanctions`](./utilities.mdx#my-sanctions) lub przycisk **Zobacz moje sankcje**.
+
+<SettingsPath to={['Moderacja', 'Kary', 'Ustawienia widoczności', 'Poziom dostępu']} />
+
+Kliknij „**Edytuj**”, a potem wybierz „**Poziom dostępu**”:
+
+| **Poziom**                           | **Opis**                                                                                            |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Wyłączone *(domyślnie)*              | Użytkownicy nie mogą sprawdzać swoich kar.                                                          |
+| Tylko kary                           | Użytkownicy mogą sprawdzić tylko swoje kary i pozostały czas, jeśli dotyczy.                        |
+| Z powodami                           | Użytkownicy mogą sprawdzić swoje kary i powód, bez tożsamości moderatora.                           |
+| Z powodami i moderatorami            | Użytkownicy mogą sprawdzić wszystko o swoich karach.                                                |
+
+<SettingsModal name="sanctionsPrivacy" />
+
+Bez względu na poziom **moderatorzy zachowują pełny dostęp** do historii kar dzięki narzędziom moderacji.
+
+### <BotIcon name="Display" />Pokazywanie multimediów {#show-medias}
+
+To ustawienie decyduje, czy członkowie widzą linki do obrazów i filmów w powodzie swoich kar, przez [`/my-sanctions`](./utilities.mdx#my-sanctions) lub w otrzymanej wiadomości prywatnej. Jest domyślnie wyłączone: linki z tymi rozszerzeniami są wtedy usuwane z wyświetlanego powodu.
+
+`png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
+
+<SettingsPath to={['Moderacja', 'Kary', 'Ustawienia widoczności']} />
+
+Kliknij „**Edytuj**”, zaznacz lub odznacz „**Pokazuj obrazy z powodu**”, a potem zatwierdź.
+
+## <BotIcon name="Warning" />Eskalacja kar {#escalation}
+
+Gdy kary członka się kumulują, eskalacja nakłada kolejną za Ciebie. Na przykład: przy 3. ostrzeżeniu timeout na godzinę, a przy 5. timeout na dzień. Każdy z tych etapów to **próg**.
+
+Eskalacja jest domyślnie wyłączona. Aby ją włączyć:
+
+<SettingsPath to={['Moderacja', 'Zasady moderacji']} />
+
+RaidProtect proponuje już progi: zostaw je, zmień lub usuń. Potem kliknij „**Włącz**” obok „**Eskalacja kar**”.
+
+<Settings start="policies" />
+
+### Ustawianie progu {#escalation-steps}
+
+Kliknij „**Dodaj próg**” albo wybierz próg z menu „**Edytuj lub usuń próg**”.
+
+| Ustawienie | Co wybierasz |
+| --- | --- |
+| „**Liczona kara**” | Ostrzeżenie, timeout, mute lub jail. |
+| „**Liczba kar**” | Od 1 do 50. |
+| „**Nakładana kara**” | Ostrzeżenie, timeout, jail, wyrzucenie, softban lub ban, a potem czas trwania, jeśli kara go ma. |
+| „**Okres liczenia kar**” | Taki jak serwera albo własny dla tego progu <PremiumTag /> |
+
+Nic się nie zmienia, dopóki nie klikniesz „**Zapisz**”.
+
+<Settings start="policiesStep" />
+
+:::info
+Aby nałożyć **mute**, wybierz timeout dłuższy niż Twój [próg mute](#mute-threshold): przejdzie on wtedy przez rolę Mute. Próg, który nakłada jail, wymaga [roli Jail](#jail).
+:::
+
+### Które kary się liczą {#escalation-counted}
+
+RaidProtect liczy kary nałożone przez Twój zespół, przez RaidProtect i przez AutoMod w **okresie liczenia kar**: domyślnie 30 dni, od 7 dni do 1 roku. Kara, która dobiegła końca, nadal się liczy.
+
+Nie liczą się:
+
+- cofnięta kara;
+- kara nałożona przez próg;
+- kary nakładane przy dołączaniu członka: [captcha](./captcha.md), [minimalny wiek konta](./onboarding.md#minage) i [Auto RaidMode](./raid-mode.md);
+- kara rozszerzona z [powiązanego konta](./alt-accounts.md).
+
+### Gdy próg zostaje osiągnięty {#escalation-reached}
+
+- Próg działa **tylko raz**, gdy członek osiągnie dokładnie tę liczbę kar. Dalej obowiązuje następny próg.
+- Jeśli naraz osiągnięto kilka progów, działa tylko najcięższy.
+- Próg nigdy nie skraca trwającej kary.
+- [Log kary](#logs) pokazuje osiągnięty próg i kary, które do niego doprowadziły.
+
+### Limity {#escalation-limits}
+
+| | Za darmo | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Progi** | 3 | 10 |
+| **Okres liczenia kar** | Od 7 dni do 1 roku, z listy | Także własny, od 1 dnia do 2 lat |
+| **Własny okres dla każdego progu** | Nie | Tak |
+
+Jeśli Twój serwer straci Premium, nadmiarowe progi i te z własnym okresem pozostają zapisane, ale przestają działać.
+
+## <BotIcon name="Language" />Nazwy kar <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Dostosuj nazwę każdego rodzaju kary do słownictwa swojego serwera. Twoje nazwy zastępują domyślne w logach, wyszukiwaniach i menu.
+
+<SettingsPath to={['Moderacja', 'Kary', 'Nazwy kar']} />
+
+Wybierz rodzaj kary w selektorze, a potem wypełnij okno:
+
+- **Nazwa**: dowolna nazwa, do 32 znaków (na przykład „Ostrzeżenie” → „Żółta kartka”).
+- **Czasownik**: czasownik używany w wiadomościach, do 32 znaków (na przykład „ukarany kartką”). Jeśli pole jest puste, używana jest nazwa.
+- **Tryb wiadomości prywatnej**: sformułowanie wiadomości prywatnej wysyłanej ukaranemu członkowi: „Zostałeś [czasownik]” (domyślnie) lub „Otrzymałeś [nazwa]”.
+
+Możesz dostosować: Ban, Softban, Odbanowanie, Wyrzucenie, Jail, Zdjęcie jail, Timeout, Zdjęcie timeoutu, Wyciszenie, Zdjęcie wyciszenia i Ostrzeżenie.
+
+Zostaw pola puste, aby przywrócić rodzajowi kary jego domyślną nazwę. Przycisk „**Zresetuj wszystko**” przywraca wszystkie nazwy.
+
+Przyciski „**Eksportuj**” i „**Importuj**” zapisują Twoje nazwy w pliku JSON, a potem wklejają je z powrotem (pole „**Wklej zawartość JSON**”), na przykład aby przenieść je na inny serwer.
+
+</PremiumCard>
+
+<Settings start="sanctionNames" />
+
+## <BotIcon name="Support" />Link do odwołania <span className="badge-premium">Premium</span> {#appeal}
+
+<PremiumCard only compact>
+
+**Link do odwołania** pozwala ukaranym członkom zakwestionować swoją karę: przycisk prowadzący do Twojego linku jest dodawany do wiadomości prywatnych o wszystkich karach z wyjątkiem ostrzeżeń.
+
+<SettingsPath to={['Moderacja', 'Kary', "Link do odwołania"]} />
+
+Wklej swój link w oknie albo wyczyść pole, aby go usunąć.
+
+</PremiumCard>
+
+## <BotIcon name="User" />Podwójne konta {#alt}
+
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
+
+Dzięki **Identity Update**, zarezerwowanemu dla serwerów <PremiumTag />, powiążesz konta jednej osoby komendą `/alt`: zbanowanie jednego banuje pozostałe, a każda kara obejmuje grupę zgodnie z Twoimi ustawieniami.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logi kar {#logs}
+
+Każda kara zostawia ślad w Twoich logach. Możesz zarezerwować kanał na logi kar, oddzielony od logów ogólnych.
+
+![Zrzut ekranu logu kary](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
+
+### Konfiguracja kanału logów kar {#config-logs}
+
+<SettingsPath to={['Moderacja', 'Kary', 'Logi']} />
+
+Kliknij „**Edytuj**”, a potem wybierz kanał albo użyj przycisku „**Utwórz dla mnie**”. Bez osobnego kanału logi kar trafiają na ogólny kanał logów.
+
+To samo ustawienie, razem z innymi kanałami logów, znajdziesz na ekranie „**Logi RaidProtect**” w zakładce „**Narzędzia**” (zobacz [logi moderacji](./moderation.mdx#logs)). Na tym ekranie przełącznik „**Pasywne logi moderacji**” (domyślnie włączony) wybiera, czy RaidProtect zapisuje też działania wykonane bez udziału bota (ban z Discorda, AutoMod Discorda…).
+
+### Logika kolorów {#logs-color}
+
+Kolor ikony wskazuje rodzaj działania: czerwony dla kary stałej, pomarańczowy dla kary czasowej, żółty dla działania jednorazowego, zielony dla zdjętej kary, fioletowy dla działania masowego.
+
+<SanctionColors />
+
+## <BotIcon name="Changelog" />Import / eksport kar {#import-export}
+
+Możesz zaimportować lub wyeksportować historię kar swojego serwera, na przykład jeśli używałeś innego bota moderacyjnego. Przyciski „**Eksportuj**” i „**Importuj**” na ekranie Kary kierują Cię na nasz [serwer wsparcia](https://raidprotect.bot/discord): napisz do nas, podając zaproszenie na swój serwer oraz, przy imporcie, bota lub boty moderacyjne, których używałeś.
+
+## Najczęściej zadawane pytania {#faq}
+
+### Jak zobaczyć historię kar członka na Discordzie?
+
+Użyj `/sanctions search` z członkiem w opcji `[user]`: wyświetlą się wszystkie jego kary, z powodem i statusem. Dla szybkiego podglądu z jego ostatnimi karami i notatką zespołu użyj raczej [`/modview`](./moderation.mdx#modview).
+
+### Jak usunąć ostrzeżenie (warn) na Discordzie?
+
+Odszukaj jego identyfikator przez `/sanctions search`, a potem uruchom [`/sanctions delete`](#delete) z tym identyfikatorem. Usunięcie jest ostateczne, a jego powód zapisuje się w logach.
+
+### Jak automatycznie ukarać członka po kilku ostrzeżeniach?
+
+Włącz [eskalację kar](#escalation) i ustaw próg: na przykład timeout na godzinę przy 3. ostrzeżeniu. Kara nakłada się sama, gdy członek osiągnie tę liczbę. Eskalacja jest domyślnie wyłączona.
+
+### Czy historia kar jest bezpłatna?
+
+Tak. Zapis, wyszukiwanie, edycja i eskalacja do 3 progów są bezpłatne. [Premium](/premium) dodaje własne nazwy kar, link do odwołania, automatyczne usuwanie zaproszeń, więcej progów i statystyki do 100 000 kar.
+
+### Dlaczego komenda /jail jest niedostępna?
+
+Wymaga roli Jail. Skonfiguruj ją w `/settings`, zakładka „**Moderacja**”, „**Kary**”, a następnie „**Edytuj**” obok „**Jail**”, albo pozwól RaidProtect ją utworzyć.
+
+### Co się stanie, jeśli moduł automatyczny ma uwięzić członka, a nie ma roli Jail?
+
+Kara zamienia się w timeout. Tak samo jest z Mute bez roli Mute.
+
+### Czy członek może zobaczyć własne kary?
+
+Tak, jeśli ustawisz [prywatność kar](#sanctions-privacy) na inny poziom niż „**Wyłączone**”. Sprawdza je wtedy komendą `/my-sanctions`.
+
+### Czy wiadomości zablokowane przez AutoMod Discorda liczą się jako kary?
+
+Tak, domyślnie: każda zablokowana wiadomość tworzy ciche ostrzeżenie w imieniu „**Discord Automod**”, chyba że reguła już nakłada timeout albo członek dostaje w tym samym czasie surowszą karę. Możesz wyłączyć to ostrzeżenie w `/settings`, zakładka „**Moderacja**”, „**Kary**”, „**Opcje synchronizacji**”: „**Edytuj**”, a potem odznacz „**Ostrzegaj autora zablokowanej wiadomości**”.

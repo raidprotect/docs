@@ -1,0 +1,353 @@
+---
+title: "Ochrana admin rolí na Discordu: dvoufázové ověření"
+heading: "Authentication Manager: ochrana citlivých rolí"
+sidebar_label: Authentication Manager
+description: "Chraňte admin role svého serveru na Discordu: moderátoři se ověří přes passkey, kód 2FA nebo PIN a role se po relaci odebere."
+keywords: ["2FA", "dvoufaktorové ověření", "hacknutý účet", "ukradený účet", "hack", "ochrana adminů", "heslo", "PIN kód"]
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+Pokud je hacknut účet Discordu administrátora, útočník získá všechna jeho práva na vašem serveru. **Authentication Manager** (AM) RaidProtectu chrání vaše [nejcitlivější role](/learn/least-privilege) dvoufázovým ověřením: člen roli získá, až když prokáže svou totožnost přes passkey, kód 2FA (OTP) nebo PIN, a jen na omezenou dobu. V Discordu se modul zobrazuje pod názvem „**Authentication Manager**“.
+
+<AuthenticationManagerMockup />
+
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**K čemu to je:** dát citlivou roli až po ověření totožnosti a na konci relace ji odebrat.
+- <BotIcon name="Time" />**Výchozí stav:** relace trvá 10 minut a vyžaduje úroveň A (kód 2FA).
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'Authentication Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Jak funguje Authentication Manager? {#working}
+
+Authentication Manager stojí na **chráněných rolích** a **dočasných relacích**. Když administrátor roli chrání:
+
+1. Role na Discordu se už nepřidělí natrvalo: k jejímu získání je nutné se ověřit.
+2. Každý oprávněný člen si jednou vytvoří svůj **profil ověření** příkazem `/me`. Bez profilu se ověřit nemůže.
+3. Když roli potřebuje, ověří se příkazem `/auth` nebo tlačítkem „**Získat roli**“ v [panelu pro tým](./display.mdx#staff).
+4. Začne **dočasná relace** na dobu nastavenou u role.
+5. Po vypršení relace roli automaticky odebereme.
+
+Během relace se akce člena na Discordu (bany, mazání zpráv, připínání, úpravy kanálů…) zapisují do protokolu AM i s jejich cílem: víte, co se s každou chráněnou rolí udělalo.
+
+## <BotIcon name="TrendingUp" />Úrovně zabezpečení {#grades}
+
+Každý způsob ověření dává **úroveň zabezpečení**. Každá chráněná role vyžaduje minimální úroveň, které musí člen dosáhnout.
+
+| **Úroveň**                                                                   | **Podmínka**                         |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Alespoň jedna zaregistrovaná Passkey      |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | Zapnutý kód OTP (2FA)                 |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Zesílený PIN o 8 a více číslicích    |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Zesílený PIN o 6 a více číslicích    |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Jednoduchý PIN o 6 a více číslicích      |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Jednoduchý PIN o 4 a více číslicích      |
+
+Vaše úroveň odpovídá vaší nejlepší metodě. Například s jednoduchým PINem (úroveň D) a passkey (úroveň S) je vaše úroveň **S**.
+
+## <BotIcon name="Key" />Způsoby ověření {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+PIN kód je nejjednodušší způsob. K dispozici jsou dva režimy:
+
+- **Jednoduchý PIN**: běžné zadání v okně (4 až 12 číslic).
+- **Zesílený PIN**: číselník, jehož klávesy se při každém zadání přesunou na jiné místo (6 až 12 číslic), aby váš kód nikdo nemohl odhadnout při pohledu přes rameno.
+
+:::warning
+Příliš jednoduché PIN kódy se odmítají: opakované číslice, rostoucí nebo klesající řady a běžné vzorce.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (kód 2FA)">
+
+OTP využívá standard TOTP (Time-based One-Time Password) a je kompatibilní s ověřovacími aplikacemi, jako jsou [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) nebo [Bitwarden](https://bitwarden.com/).
+
+- 6místný kód, který se obnovuje každých 30 sekund.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkey dávají nejvyšší úroveň (S). Ověření probíhá v prohlížeči pomocí:
+
+- **otisku prstu** nebo **rozpoznání obličeje** (Touch ID, Face ID, Windows Hello),
+- **fyzického bezpečnostního klíče** (YubiKey apod.).
+
+Když použijete Passkey, ve vašem prohlížeči se otevře externí odkaz v jazyce vašeho Discordu. Jakmile je ověření potvrzeno, role vám bude přidělena.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="User" />Profil ověření (`/me`) {#auth-profile}
+
+<Command name="/me" />
+
+Tento příkaz, který se před verzí 4.0.0 jmenoval `/auth-profile`, spravuje váš osobní profil ověření. Funguje na kterémkoli serveru i v soukromých zprávách a váš profil je všude stejný.
+
+<Settings start="authProfile" />
+
+### První použití {#onboarding}
+
+Při prvním použití se zobrazí úvodní obrazovka s přehledem úrovní, dočasných relací a způsobů ověření. Kliknutím na „**Pokračovat**“ nastavíte svůj první způsob.
+
+### Správa ověření {#manage-methods}
+
+Ve svém profilu můžete:
+
+- Přidat, změnit nebo smazat **PIN kód** (jednoduchý nebo zesílený).
+- Zapnout **kód 2FA** (OTP) pomocí QR kódu nebo tajného klíče, vygenerovat ho znovu nebo ho smazat.
+- Přidat **Passkey** ze stránky registrace, nebo jednu smazat. U každé Passkey se zobrazí název zařízení a datum posledního použití.
+- **Přejmenovat** Passkey: tlačítko „**Upravit Passkey**“ vedle tlačítka „**Přidat**“ otevře okno s vašimi Passkey a s novým názvem, který chcete zadat (například `MacBook`, `iPhone`, `YubiKey`). Přejmenování se zapíše do vašeho protokolu auditu.
+
+Pokud už nějaký způsob máte, před přidáním nebo úpravou dalšího vás požádáme o ověření. Dolní část profilu připomíná vaši úroveň a způsob, který stačí přidat, abyste se posunuli o stupeň výš.
+
+:::info
+Smazání způsobu ověření může snížit vaši úroveň. Přístup k rolím, které vyžadují vyšší úroveň, se pak vypne.
+:::
+
+### Aktivní relace {#profile-sessions}
+
+Vaše aktivní relace s dobou vypršení se zobrazují v panelu příkazu [`/auth`](#sessions) na každém serveru.
+
+### Protokol auditu {#profile-audit}
+
+Ve vašem profilu se zobrazují poslední 3 akce provedené s vaším účtem. Tlačítko „**Zobrazit všechny logy**“ otevře úplný protokol po stránkách, s uvedením dotčeného serveru.
+
+### Jazyk bota {#profile-language}
+
+Nabídka „**Vyberte jazyk bota**“ určuje jazyk, ve kterém vám RaidProtect odpovídá, na všech serverech. Podrobnosti najdete na stránce [Jazyk](../language.md#me).
+
+### Obnovení účtu {#reset}
+
+Tlačítko „**Zapomněl(a) jsem své ověření**“ účet zcela obnoví. Tato akce:
+
+- smaže všechny vaše způsoby ověření (PIN, 2FA, passkey);
+- vypne váš přístup k chráněným rolím na všech serverech;
+- vás donutí vše nastavit znovu.
+
+:::danger
+Tuto akci nelze vrátit zpět. Veškerý váš přístup je okamžitě zrušen.
+:::
+
+## <BotIcon name="Locking" />Ověření (`/auth`) {#auth}
+
+<Command name="/auth [role]" />
+
+Tento příkaz slouží k ověření, abyste získali chráněnou roli.
+
+### Průběh ověření {#auth-flow}
+
+1. Zadejte na serveru příkaz `/auth`, nebo klikněte na „**Získat roli**“ v panelu pro tým.
+2. V nabídce se zobrazí dostupné role s požadovanou úrovní a délkou relace.
+3. Vyberte jednu nebo více rolí (až 10). Zobrazí se jen role, ke kterým jste přiřazeni se stavem [**Aktivní**](#member-status). Jediné ověření na úrovni nejnáročnější z nich otevře všechny.
+4. Vyberte způsob ověření z těch, které dosahují úrovně role.
+5. Proveďte ověření (PIN, OTP nebo Passkey).
+6. Při úspěchu vám přidělíme roli nebo role na Discordu a pro každou vytvoříme relaci. Relace se zapisují do logů Authentication Manageru.
+
+### Správa relací {#sessions}
+
+Panel `/auth` vypisuje vaše aktivní relace. U každé z nich můžete:
+
+- **Prodloužit relaci**: ověřte se znovu a začne běžet celá doba od začátku.
+- **Odpojit**: relace se okamžitě zruší a role na Discordu se odebere.
+
+### Zabezpečení {#auth-security}
+
+Opakovaná selhání zablokují toho, kdo se snaží vaše kódy uhodnout:
+
+- **Upozornění**: od 3 neúspěšných pokusů se zobrazí varovná zpráva.
+- **Zablokování**: po 5 neúspěších se váš účet zablokuje na 1 hodinu.
+- **Obnovení**: po 10 neúspěších se váš účet obnoví a veškerý váš přístup se zruší.
+
+## <BotIcon name="Settings" />Nastavení serveru {#auth-settings}
+
+1. Zadejte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete záložku „**Ochrana**“.
+3. Klikněte na „**Nastavit**“ vedle „**Authentication Manager**“.
+
+Panel pak nahradí přehled a tlačítko „**Zpět**“ vás vrátí na záložku Ochrana.
+
+<Settings start="auth" />
+
+Jeden příkaz otevře přímo stejný panel:
+
+<Command name="/auth-settings" />
+
+Aby ho mohl použít správce, který není administrátor, povolte mu ho v **Nastavení serveru > Integrace > RaidProtect**.
+
+### Oprávnění {#permissions}
+
+| **Role**        | **Přístup**                                                                 |
+| --------------- | ------------------------------------------------------------------------- |
+| Vlastník    | Plný přístup                                                             |
+| Administrátor  | Plný přístup (kromě případu, kdy oprávnění Administrátor pochází z role chráněné pomocí AM) |
+| Správce    | Omezený přístup: musí se ověřit, spravuje jen role a uživatele pod sebou, nemůže měnit nastavení serveru |
+
+#### Ověření správců {#manager-auth}
+
+Správce, který není ani vlastníkem, ani administrátorem, se musí ověřit při každém otevření panelu. Nabídneme mu způsoby, které dosahují **minimální úrovně správců**: „**Ověřit se PIN kódem**“, „**Ověřit se kódem OTP**“ nebo „**Ověřit se pomocí Passkey**“. Zesílený PIN se zadává na číselníku s promíchanými klávesami.
+
+Selhání se řeší [stejně jako u `/auth`](#auth-security): upozornění, zablokování na hodinu a poté obnovení účtu.
+
+### Nastavení serveru {#server-settings}
+
+Kliknutím na „**Upravit**“ vedle „**Nastavení serveru**“ otevřete okno „**Nastavení ověření serveru**“:
+
+- **Výchozí délka relace**: délka navrhovaná pro nové role, ve tvaru `30m`, `2h` nebo `1d`. Až 8 hodin ve verzi zdarma, 24 hodin na serveru <PremiumTag />. Výchozí hodnota: 10 minut.
+- **Výchozí minimální úroveň**: úroveň navrhovaná pro nové role. Výchozí hodnota: A.
+- **Minimální úroveň správců**: úroveň, které musí správce dosáhnout, aby mohl otevřít panel. Výchozí hodnota: A.
+- **URL webhooku (prázdné = smazat)**: [webhook Discordu](/learn/discord-webhook), který přijímá logy AM (volitelné). Přijímají se jen URL webhooků Discordu.
+
+Správci tato nastavení měnit nemohou.
+
+### Záložka Role {#roles-tab}
+
+Záložka Role vypisuje vaše chráněné role s jejich úrovní, délkou relace a počtem uživatelů.
+
+**Limity:** 3 role ve verzi zdarma, 10 na serveru <PremiumTag />. Vypnuté role stále zabírají místo.
+
+#### Přidání role {#add-role}
+
+1. Otevřete panel Authentication Manageru (viz [výše](#auth-settings)).
+2. Na záložce „**Role**“ klikněte na „**Přidat**“.
+3. Vyberte **roli na Discordu**, kterou chcete chránit.
+4. Vyberte **minimální úroveň zabezpečení**.
+5. Zadejte **délku relace**.
+6. Vyberte **postup zapojení** (viz níže).
+7. Zjistíme členy, kteří tuto roli už mají: upravte výběr a klikněte na „**Odeslat pozvánky**“ (nebo „**Přeskočit**“).
+
+Každý vybraný člen se k roli přiřadí se stavem **Aktivní**, pokud mu úroveň stačí, jinak **Pozvaný**: dostane pak přímou zprávu s výzvou, aby si nastavil `/me`.
+
+<SettingsModal name="authAddRole" />
+
+Odmítneme roli spravovanou integrací, roli použitou v onboardingu Discordu, roli umístěnou nad rolí RaidProtectu nebo nad vaší rolí a roli, která už je chráněná.
+
+##### Postupy zapojení {#strategies}
+
+| **Postup** | **Účinek** |
+|---|---|
+| „**Použít tuto roli, jak je**“ | Vybraná role se přímo stane chráněnou rolí. Je to výchozí volba. |
+| „**Vytvořit samostatnou roli s oprávněními**“ | Vytvoříme roli `🔑 <název role>` s původními oprávněními, těsně pod vybranou rolí, a z původní role oprávnění odebereme. Původní role si trvale ponechá barvu a zobrazení, chráněna je nová role. |
+
+:::tip
+Pokud je vaše role v seznamu členů **zobrazena samostatně**, vyberte „**Vytvořit samostatnou roli s oprávněními**“: vaši členové si ponechají svou viditelnou roli a citlivá oprávnění se přidělují jen během ověřených relací.
+:::
+
+U oddělené role se i oprávnění k moderování kanálů z role pro zobrazení přesunou na roli `🔑`. U administrátorské role volba „**Ponechat přehled všech kanálů mimo relaci**“ nechá roli pro zobrazení přehled všech kanálů mimo relace; bez ní nevidí bez administrátora vůbec nic.
+
+#### Ochrana administrátorských rolí z `/audit` {#audit-bulk}
+
+Kontrola administrátorských rolí v [auditu](./audit.md) nabízí „**Přidat všechny**“: ochráníte najednou administrátorské role, které ještě chráněné nejsou, nejvýše 5 rolí v dávce a v rámci vašich volných míst. Nabízejí se jen role pod RaidProtectem a pod vaší nejvyšší rolí.
+
+#### Úprava role {#edit-role}
+
+Kliknutím na „**Upravit**“ na řádku role otevřete její kartu (minimální úroveň, délka relace, přiřazení uživatelé) a dalším kliknutím na „**Upravit**“ změníte minimální úroveň a délku relace.
+
+#### Zapnutí a vypnutí role {#toggle-role}
+
+Na kartě role „**Vypnout**“ roli pozastaví bez smazání: pro ni se už nevytvářejí žádné relace. Probíhající relace se zruší a dotčeným členům se role na Discordu odebere. „**Zapnout**“ ji znovu uvede do provozu, v rámci vašich míst.
+
+#### Smazání role {#delete-role}
+
+„**Smazat**“ roli trvale odebere z Authentication Manageru spolu se všemi přiřazeními uživatelů. Vyžádá si potvrzení.
+
+### Záložka Uživatelé {#users-tab}
+
+Záložka Uživatelé vypisuje členy přiřazené alespoň k jedné chráněné roli s jejich úrovní, počtem rolí a stavem správce.
+
+**Limity:** 20 uživatelů ve verzi zdarma, 50 na serveru <PremiumTag />.
+
+#### Přidání uživatele {#add-user}
+
+1. Otevřete záložku „**Uživatelé**“.
+2. Klikněte na „**Přidat**“.
+3. Vyberte **uživatele** a **roli ověření**, která se mu přiřadí.
+
+Člen dostane soukromou zprávu: pokud mu úroveň stačí, může roli používat hned, jinak je vyzván, aby nastavil způsob dostatečné úrovně. Pozvánky jsou omezené, aby se předešlo spamu: zablokované lze později znovu odeslat z karty člena.
+
+#### Karta uživatele a stavy {#member-status}
+
+Kliknutím na „**Spravovat**“ otevřete kartu člena: jeho úroveň, identifikátor, zda je správce, a každou z jeho rolí se stavem. Výběrem rolí můžete další přidat nebo odebrat.
+
+| **Stav**  | **Popis**                                                   |
+| ----------- | ----------------------------------------------------------------- |
+| Pozvaný      | Člen byl přidán, ale jeho úroveň zatím nestačí (profil je potřeba nastavit) |
+| Čeká  | Čeká na schválení: klikněte na „**Schválit**“            |
+| Aktivní       | Člen se může ověřit a získat roli                |
+| Vypnutý   | Přístup je pozastaven: kliknutím na „**Obnovit**“ ho znovu zapnete |
+
+#### Povýšení na správce {#promote-manager}
+
+„**Povýšit na správce**“ dá členovi přístup ke konfiguračnímu panelu, pokud dosáhne minimální úrovně správců. Správce spravuje uživatele a role pod sebou. „**Odebrat správce**“ mu tento přístup odebere.
+
+#### Smazání uživatele {#delete-user}
+
+„**Smazat uživatele**“ odebere člena ze všech chráněných rolí serveru. Vyžádá si potvrzení.
+
+### Záložka Logy {#logs-tab}
+
+Záložka Logy zobrazuje protokol Authentication Manageru po stránkách: udělené, prodloužené nebo zrušené relace, změny konfigurace… Tlačítko ve tvaru oka otevře podrobnosti záznamu (uživatel, akce, typ, datum, role a cíl). Logy se také odesílají na nastavený webhook.
+
+### Relace {#sessions-tab}
+
+Relace nemají vlastní záložku. Pod záložkami panelu blok „**Poslední relace**“ ukazuje nejnovější relaci a „**Zobrazit vše**“ otevře seznam všech relací serveru s jejich stavem (Aktivní, Vypršela, Zrušena). „**Zobrazit**“ ukáže podrobnosti relace a její poslední akce.
+
+### Ochrana onboardingu {#onboarding-protection}
+
+Pokud je chráněná role přidána do otázek onboardingu Discordu, automaticky ji z otázky odebereme a zapíšeme to do logů: jinak by roli mohl získat každý nově příchozí bez ověření.
+
+### Konec Premium {#premium-end}
+
+Po skončení předplatného [Premium](/premium) se aktivní role nad 3 automaticky vypnou (zachovají se ty nejstarší) a délky relací přesahující 8 hodin se sníží na 8 hodin.
+
+## Časté dotazy {#faq}
+
+### Jak chránit administrátorské role na serveru Discord?
+
+Přidejte je do Authentication Manageru: role se už nepřiděluje trvale, každý administrátor se musí ověřit, aby ji získal na dobu jedné relace. Chcete-li jich chránit více najednou, spusťte [bezpečnostní audit](./audit.md#fix) příkazem `/audit` a klikněte na „**Přidat všechny**“ (nejvýše 5 rolí v dávce).
+
+### Jak zabránit hacknutému admin účtu zničit server?
+
+Nenechávejte citlivá oprávnění přidělená trvale. U chráněné role musí útočník, který [převezme účet Discordu](/learn/hacked-account), ještě projít passkey, kódem 2FA nebo PINem člena, aby roli získal. Po 5 neúspěších se profil na 1 hodinu zablokuje a po 10 neúspěších se zruší všechny jeho přístupy.
+
+### Je Authentication Manager zdarma?
+
+Ano, pro 3 chráněné role a 20 uživatelů, s relacemi nejvýše 8 hodin. Servery [Premium](/premium) mohou chránit 10 rolí pro 50 uživatelů, s relacemi nejvýše 24 hodin.
+
+### Musím se ověřovat na každém serveru?
+
+Profil si vytvoříte jen jednou: `/me` je společný pro všechny servery. Relace se otevírají příkazem `/auth` na serveru, kde se role nachází.
+
+### Jaké způsoby ověření jsou k dispozici?
+
+Existují tři způsoby: PIN kód (jednoduchý nebo zesílený), OTP (kód 2FA podle standardu TOTP) a passkey (WebAuthn). Passkey nabízejí nejvyšší úroveň zabezpečení (úroveň S).
+
+### Kde se Authentication Manager nastavuje?
+
+V `/settings`, na záložce Ochrana, kliknutím na „**Nastavit**“ vedle „**Authentication Manager**“, nebo přímo příkazem `/auth-settings`.
+
+### Co se stane, když relace vyprší?
+
+Chráněnou roli členovi automaticky odebereme. Aby ji získal znovu, musí se ověřit příkazem `/auth`, nebo relaci prodloužit, než vyprší.
+
+### Co dělat, když zapomenu své přihlašovací údaje?
+
+Z profilu `/me` tlačítko „**Zapomněl(a) jsem své ověření**“ účet zcela obnoví: všechny vaše způsoby se smažou a přístupy zruší. Tato akce je nevratná a vyžaduje úplné nové nastavení.
+
+### Kolik rolí lze s Authentication Managerem chránit?
+
+Ve verzi zdarma můžete chránit 3 role a na serveru [Premium](/premium) 10 rolí. Vypnutá role se do tohoto limitu stále počítá.
+
+### Může správce měnit všechno?
+
+Ne. Správce se musí ověřit při každém otevření panelu, spravuje jen role a uživatele pod sebou a nemůže měnit nastavení serveru.

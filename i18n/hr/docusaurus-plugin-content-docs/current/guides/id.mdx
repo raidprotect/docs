@@ -1,0 +1,86 @@
+---
+title: "Kako pronaći Discord ID (identifikator)"
+sidebar_label: Korištenje identifikatora
+description: "Pronađite ID (identifikator) korisnika, kanala, poslužitelja ili poruke na Discordu pomoću načina rada za razvojne programere, na računalu i mobitelu."
+keywords: ["identifikator", "kopirati ID", "način za programere", "ID korisnika"]
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discordov identifikator (ili ID) jedinstven je broj koji dobiva svaki korisnik, kanal, poslužitelj i poruka. Za razliku od nadimka, nikad se ne mijenja. Da biste ga kopirali, prvo morate uključiti Discordov način rada za razvojne programere.
+
+U moderaciji vam identifikator omogućuje:
+- **sankcioniranje odsutnog**: banirati nekoga tko je već napustio poslužitelj;
+- **ciljanje prave osobe**, čak i kad više članova ima sličan nadimak ili mnogo posebnih znakova;
+- **vođenje traga**: član može promijeniti nadimak, ali ne i identifikator.
+
+## <BotIcon name="Settings" />Uključivanje načina rada za razvojne programere {#developer-mode}
+
+<Anchor id="activation-du-mode-développeur" />Bez tog načina Discord ne prikazuje opciju za kopiranje identifikatora.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Na Discordu za računalo/webu" default>
+
+    1. **Otvorite korisničke postavke**: kliknite ikonu zupčanika dolje lijevo.
+    2. **Otvorite karticu „Napredno”** u bočnoj traci.
+    3. **Uključite opciju „Način rada za razvojne programere”.** Prekidač postaje plav.
+
+  </TabItem>
+  <TabItem value="mobile" label="Na Discordu za mobitel">
+
+    1. **Otvorite korisničke postavke**: dodirnite svoj avatar dolje desno, zatim ikonu zupčanika gore desno.
+    2. **Otvorite „Napredno”** pomicanjem popisa.
+    3. **Uključite opciju „Način rada za razvojne programere”.**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="ID" />Kopiranje identifikatora {#copier-un-identifiant}
+
+Odaberite čiji identifikator želite:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID korisnika" default>
+
+    1. Kliknite **desnom tipkom** na avatar ili korisničko ime.
+    2. Kliknite „**Kopiraj ID korisnika**”.
+
+  </TabItem>
+  <TabItem value="channel" label="ID kanala">
+
+    1. Kliknite **desnom tipkom** na naziv kanala u popisu kanala.
+    2. Kliknite „**Kopiraj ID kanala**”.
+
+  </TabItem>
+  <TabItem value="server" label="ID poslužitelja">
+
+    1. Kliknite **desnom tipkom** na naziv poslužitelja, gore lijevo.
+    2. Kliknite „**Kopiraj ID poslužitelja**”.
+
+  </TabItem>
+  <TabItem value="message" label="ID poruke">
+
+    1. Kliknite **desnom tipkom** na poruku.
+    2. Kliknite „**Kopiraj ID poruke**”.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## <BotIcon name="SupportsCommand" />Korištenje identifikatora s RaidProtectom {#utilisation-avec-raidprotect}
+
+U RaidProtectovim naredbama zalijepite identifikator umjesto spominjanja:
+
+- [`/ban user:123456789012345678 reason:Kršenje pravila poslužitelja`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::tip
+Korisnika možete banirati njegovim identifikatorom čak i ako nije prijavljen ili nije na vašem poslužitelju.
+:::

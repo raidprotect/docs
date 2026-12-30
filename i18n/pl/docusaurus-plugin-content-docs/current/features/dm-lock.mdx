@@ -1,0 +1,118 @@
+---
+title: "Zablokuj wiadomości prywatne między członkami serwera Discord"
+heading: "Zablokuj wiadomości prywatne między członkami"
+sidebar_label: Blokada wiadomości prywatnych
+description: "Zablokuj wiadomości prywatne między członkami serwera Discord, by powstrzymać spam i oszustwa, bez odnawiania blokady co 24 godziny."
+keywords: ["prywatne wiadomości", "reklama na pw", "spam na priv", "blokada DM", "DM"]
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Złośliwe konto, które dołącza do Twojego serwera Discord, może pisać wiadomości prywatne do wszystkich członków, poza zasięgiem Twoich moderatorów. **Blokada wiadomości prywatnych** RaidProtect zatrzymuje te wiadomości. Discord oferuje tę blokadę na najwyżej 24 godziny; odnawiamy ją, dopóki ją utrzymujesz.
+
+<DmLockMockup />
+
+<InBrief>
+
+- <BotIcon name="DmlockWhite" />**Do czego służy:** uniemożliwia spamerom i [oszustom](/learn/discord-scams) pisanie wiadomości prywatnych do Twoich członków.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Ochrona', 'Blokada wiadomości prywatnych']} /> lub komenda `/dmlock`
+
+</InBrief>
+
+## <BotIcon name="Alert" />Kiedy blokować wiadomości prywatne? {#recommendations}
+
+- **Serwer publiczny lub bardzo zatłoczony:** im więcej członków, tym większe ryzyko spamu i nękania w wiadomościach prywatnych.
+- **Wrażliwy okres:** start, ważne ogłoszenie, konkurs lub promocja przyciągają próby [phishingu](/learn/token-grabber) i oszustw.
+- **Młoda społeczność:** na serwerze z wieloma niepełnoletnimi ograniczenie wiadomości prywatnych pomaga zapobiegać niewłaściwym zachowaniom.
+
+## <BotIcon name="DmlockWhite" />Jak to działa? {#working}
+
+RaidProtect używa akcji bezpieczeństwa Discorda „Wstrzymaj wiadomości prywatne”, ograniczonej do 24 godzin. Odnawia ją, zanim wygaśnie: wiadomości prywatne nigdy nie otwierają się w międzyczasie, nawet jeśli nikt o tym nie pomyśli.
+
+Twoi członkowie nadal mogą wymieniać wiadomości prywatne z:
+- swoimi znajomymi;
+- osobami, z którymi już pisali;
+- botami;
+- zespołem.
+
+:::warning
+Blokada wiadomości prywatnych wymaga funkcji społeczności Discorda. [Sprawdź, czy społeczność jest włączona na Twoim serwerze.](../guides/community.md)
+:::
+
+## <BotIcon name="Settings" />Zablokuj wiadomości prywatne {#config}
+
+1. Użyj [komendy `/settings`](../setup.md#settings).
+2. Otwórz zakładkę „**Ochrona**”.
+3. Kliknij „**Edytuj**” obok „**Blokada wiadomości prywatnych**”.
+4. W oknie, które się otworzy, zaznacz lub odznacz „**Zablokuj wiadomości prywatne serwera**”, a następnie zatwierdź.
+
+<SettingsModal name="dmlock" />
+
+### Komenda /dmlock {#dmlock}
+
+<Command name="/dmlock" />
+
+Komenda otwiera ekran „**Konfiguracja zablokowanych wiadomości prywatnych**” z przełącznikiem włączającym lub wyłączającym ochronę. Jeśli brakuje wymogu (społeczności albo uprawnienia „**Zarządzaj serwerem**”), informuje o tym ramka. Napraw to, a potem kliknij „**Odśwież**”, aby sprawdzić ponownie.
+
+<Settings start="dmlockCommand" />
+
+## <BotIcon name="Info" />Uprzedź członków przez /dmlock-info {#info}
+
+<Command name="/dmlock-info" />
+
+Nowy członek, który nie może wysłać wiadomości prywatnej, może zapytać o to Twój zespół. Ta komenda mu odpowiada: pokazuje, czy wiadomości prywatne są zablokowane, czy otwarte na serwerze, dlaczego (spam, oszustwa, phishing) i z kim nadal może pisać (znajomi, zespół, boty, dawne kontakty).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Włączona" default>
+
+![Zrzut ekranu komendy dmlock-info, blokada włączona](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Wyłączona">
+
+![Zrzut ekranu komendy dmlock-info, blokada wyłączona](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### Dobre praktyki {#bonnes-pratiques}
+
+- Zachęć aktywnych członków, by używali `/dmlock-info` do odpowiadania na pytania nowych.
+- Wyświetlaj wiadomość regularnie albo przypnij ją na kanałach powitalnych.
+- Dołącz ją do regulaminu lub ogłoszeń, aby przypomnieć politykę antyspamową serwera.
+
+## Najczęstsze pytania {#faq}
+
+### Jak uniemożliwić członkom serwera Discord pisanie do siebie wiadomości prywatnych?
+
+Włącz blokadę wiadomości prywatnych przez `/dmlock`. Wiadomości prywatne między członkami, którzy się nie znają, są blokowane; znajomi, dawne kontakty, boty i zespół nadal mogą pisać.
+
+### Gdzie włączyć blokadę wiadomości prywatnych?
+
+W `/settings`, w zakładce Ochrona, klikając „Edytuj” obok „Blokada wiadomości prywatnych”, a potem zaznaczając „Zablokuj wiadomości prywatne serwera”. Komenda `/dmlock` otwiera też osobny ekran.
+
+### Dlaczego nie mogę włączyć blokady wiadomości prywatnych?
+
+Brakuje wymaganego warunku: na Twoim serwerze musi być włączony tryb Społeczność Discorda, a RaidProtect musi mieć uprawnienie „Zarządzaj serwerem”.
+
+### Jak długo wiadomości prywatne pozostają zablokowane?
+
+Dopóki ochrona jest włączona. Discord ogranicza swoją akcję bezpieczeństwa do 24 godzin, a my odnawiamy ją automatycznie, aż wyłączysz blokadę wiadomości prywatnych.
+
+### Czy członkowie nadal mogą pisać do siebie w wiadomościach prywatnych?
+
+Tak, jeśli są znajomymi albo już ze sobą pisali. Boty i staff również zawsze mogą wysyłać wiadomości prywatne.
+
+### Czy można zamknąć wiadomości prywatne tylko podczas rajdu?
+
+Tak, dzięki opcji [Zamknij wiadomości prywatne](./raid-mode.md#close-dm) Auto RaidMode. Wiadomości prywatne zamykają się, gdy włącza się tryb rajdu, a na końcu wracają do poprzedniego ustawienia. Działa tylko z akcją „**Zablokuj zaproszenia**”.
+
+### Czy DISCON włącza blokadę wiadomości prywatnych?
+
+Tak, od poziomu 3 [DISCON](./discon.md). Przy obniżaniu poziomu wyłączamy ją tylko wtedy, gdy to DISCON ją włączył.

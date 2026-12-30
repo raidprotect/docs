@@ -1,0 +1,303 @@
+---
+title: "Discord anti-spam: estä spämmi automaattisesti"
+heading: "Anti-spam: estä spämmi automaattisesti"
+sidebar_label: Anti-spam
+description: "RaidProtectin anti-spam rankaisee spämmiä Discord-palvelimellasi itsestään: flood, linkit, maininnat, selfbotit. Asetukset, rangaistukset ja poikkeukset."
+keywords: ["flood", "spämmi", "viestispämmi", "linkkispämmi", "massapingit", "mainostaminen", "toistuvat viestit"]
+---
+
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Yksi [spämmäävä](/learn/spam-discord) tili voi hukuttaa Discord-kanavan sekunneissa: viestitulva, kopioidut viestit, linkit, massamaininnat. RaidProtectin **anti-spam** tunnistaa tilin ja rankaisee sitä automaattisesti, ilman että moderaattorin tarvitsee puuttua asiaan. Se tunnistaa myös [selfbotit](/learn/self-bot) ja usealle kanavalle levinneen spämmin.
+
+<AntiSpamMockup />
+
+<InBrief>
+
+- <BotIcon name="AntispamWhite" />**Mihin sitä käytetään:** rangaistaan jäsentä, joka lähettää liikaa viestejä tai luo liikaa ketjuja tai kutsuja.
+- <BotIcon name="Time" />**Oletus:** se on poissa käytöstä. Käyttöön otettuna se käyttää [Vakio-esiasetusta](#presets).
+- <BotIcon name="Settings" />**Mistä se määritetään:** <SettingsPath to={['Suojaus', 'Anti-spam']} />
+
+</InBrief>
+
+## <BotIcon name="AntispamWhite" />Miten anti-spam toimii? {#working}
+
+Yksittäinen viesti ei ole spämmiä: toisto ratkaisee. Vertaamme siksi jokaista viestiä tekijänsä tuoreisiin viesteihin.
+
+1. **Se tunnistaa spämmityypin.** Kymmenen laukaisinta valvoo kukin yhtä spämmityyppiä: liikaa viestejä, linkkejä, mainintoja, kopioituja viestejä… Yksityiskohdat ovat [laukaisintaulukossa](#triggers).
+2. **Se valitsee rangaistuksen.** Laukaisimet on ryhmitelty neljään perheeseen (**Ylilyönti**, **Spämmi**, **Automatisoitu** ja **Usean kanavan spämmi**), ja jokaisella perheellä on oma rangaistuksensa. Jos spämmi ylittää useita laukaisimia kerralla, ankarin rangaistus voittaa.
+3. **Se rankaisee jäsentä.** Rangaistuksen syy kertoo havaitun spämmityypin.
+4. **Se ilmoittaa sinulle.** Rangaistus lähetetään [lokikanavallesi](#logs) poistettujen viestien kanssa.
+
+## <BotIcon name="Settings" />Anti-spamin määrittäminen {#config}
+
+Anti-spamin näkymä on valikko, jossa on yksi rivi kutakin spämmityyppiä kohden:
+
+| Rivi | Mitä se valvoo |
+|---|---|
+| ”**Viestit**” | Spämmi kanavilla: flood, kaksoiskappaleet, linkit, maininnat, selfbotit… |
+| ”**Ketjut ja julkaisut**” | Ketjujen ja foorumijulkaisujen luominen purskeena (katso [Ketjujen anti-spam](#threads)). |
+| ”**Kutsut**” | Kutsujen luominen purskeena (katso [Kutsujen anti-spam](#invites)). |
+| ”**Saapuvat**” | Massasaapumiset. Painike avaa [Auto RaidModen](./raid-mode.md), joka hoitaa ne. |
+
+Rivien alla ”**Ohita**” kokoaa [kanavat, roolit ja jäsenet](#ignore), joita mikään valikon anti-spam ei valvo.
+
+<Settings start="antispam" />
+
+### Anti-spamin ottaminen käyttöön tai poistaminen käytöstä {#toggle}
+
+Voit ottaa anti-spamin käyttöön [`/setup`-komennon](../setup.md) aikana tai milloin tahansa myöhemmin:
+
+1. Anna [komento `/settings`](../setup.md#settings).
+2. Avaa välilehti ”**Suojaus**”.
+3. Napsauta ”**Määritä**” kohdan ”**Anti-spam**” vieressä.
+4. Napsauta ”**Määritä**” kohdan ”**Viestit**” vieressä.
+5. Napsauta näkymän oikeassa yläkulmassa ”**Ota käyttöön**” (tai ”**Poista käytöstä**”).
+
+”**Viestit**”-näkymässä ovat kytkin, rangaistukset, esiasetus, oletuskesto, julkinen rangaistusviesti ja simulaatio.
+
+:::warning Vaaditut oikeudet
+Anti-spam ei rankaise ketään, ellei RaidProtectilla ole samanaikaisesti oikeuksia `Anna jäsenille porttikielto`, `Poista jäseniä palvelimelta` ja `Aseta jäsenille aikakatkaisu`.
+:::
+
+### Esiasetuksen valitseminen {#presets}
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Valitse esiasetus']} />
+
+**Esiasetus** määrittää kerralla kunkin perheen rangaistuksen. Se on yksinkertaisin tapa määrittää anti-spam:
+
+| Esiasetus | Ylilyönti | Spämmi | Automatisoitu | Usean kanavan spämmi |
+|---|---|---|---|---|
+| **Pehmeä** | Varoitus | Aikakatkaisu | Jail | Aikakatkaisu |
+| **Vakio** *(oletus)* | Aikakatkaisu | Aikakatkaisu | Jail | Jail |
+| **Tiukka** *(ei suositeltu)* | Softban | Porttikielto | Porttikielto | Porttikielto |
+
+**Pehmeä** ja **Vakio** pitävät jäsenen palvelimella ilman että hänet poistetaan: jos anti-spam erehtyy, jäsen ei menetä paikkaansa palvelimella. Jail ilman määritettyä roolia muuttuu aikakatkaisuksi.
+
+Palvelin, joka oli valinnut oman rangaistuksensa, säilyttää sen, ja jo Tiukka-esiasetuksella olevat palvelimet pitävät automatisoitujen tilien porttikiellon.
+
+Valitsin näyttää ”**Mukautettu**”, kun asetuksesi eivät vastaa mitään esiasetusta. Siinä tapauksessa esiasetuksen käyttöönotto ylikirjoittaa asetuksesi: pyydämme sinua vahvistamaan sen valitsemalla ”**Ymmärrän, ota esiasetus käyttöön**”. Joidenkin laukaisimien omat kestot palautuvat silloin [oletuskestoon](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Kanavan, roolin tai jäsenen ohittaminen {#ignore}
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Ohita']} />
+
+Valitse poikkeuksesi valitsimista ”**Ohitetut kanavat**”, ”**Ohitetut roolit**” ja ”**Ohitetut jäsenet**” (enintään 25 kussakin).
+
+Kanavavalitsin hyväksyy **kategoriat** (kaikki niiden kanavat ohitetaan silloin) sekä äänikanavat, lavakanavat ja foorumit. Ketjut seuraavat päätason kanavaansa.
+
+RaidProtect ohittaa automaattisesti:
+
+- **Kanavat, joiden nimessä on ”spam”.** Ketjun kohdalla ratkaisee pääkanavan nimi. Kytkimellä ”**Ohita ”spam”-kanavat**” (kohdassa ”**Ohita**”) voit valvoa niitäkin.
+- **Jäsenet, joita RaidProtect ei voi moderoida**, koska heidän roolinsa on RaidProtectin omaa korkeammalla.
+- **Henkilökunta** (oikeus `Ylläpitäjä`, `Hallinnoi palvelinta` tai `Hallinnoi viestejä`), kunhan et ole ohittanut yhtään roolia tai jäsentä.
+
+:::warning Henkilökuntasi voi saada rangaistuksen
+Heti kun lisäät luetteloon roolin tai jäsenen, vain luettelo ratkaisee: henkilökunnan jäsenet, jotka eivät ole siinä, voivat saada rangaistuksen. Valitsimien alla oleva rivi kertoo, kumpi tapaus on voimassa.
+:::
+
+### Kunkin spämmityypin rangaistuksen valinta {#triggers}
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Rangaistukset']} />
+
+Napsauta ”**Näytä tiedot**” kohdan ”**Rangaistukset**” oikealla puolella ja sitten ”**Muokkaa**” säädettävän perheen vieressä. Valitse ”**Rangaistus**” ja tarvittaessa ”**Kesto**”. Palauttaaksesi kaikki rangaistukset oletuksiin napsauta ”**Palauta**” tämän näkymän oikeassa yläkulmassa.
+
+<Settings start="antispamSanctions" />
+
+Jokainen perhe kokoaa samanlaiset laukaisimet. Tässä on, mitä tunnistamme, oletusrangaistuksineen (**Vakio**-esiasetus):
+
+| Perhe | Laukaisin | Mitä tunnistetaan | Oletusrangaistus |
+|---|---|---|---|
+| **Ylilyönti** | Spämmi | Liian monta viestiä lyhyessä ajassa. Myös emojit, tarrat ja sekavat viestit (toistuva merkki, kehässä toistuvat sanat) lasketaan. | Aikakatkaisu |
+| **Ylilyönti** | Flood (täytetty näyttö) | Viestit, jotka täyttävät näytön: pitkät tekstit, kuvat, linkkien esikatselut, tarrat | Aikakatkaisu |
+| **Ylilyönti** | Tiedostospämmi | Tiedostojen tai kuvien massalähetys | Aikakatkaisu |
+| **Spämmi** | Kaksoiskappalespämmi | Kopioidut ja liitetyt tai lähes samanlaiset viestit | Aikakatkaisu |
+| **Spämmi** | Linkkispämmi | Linkkien massalähetys (Discord-kutsu lasketaan linkiksi, vaikka siinä ei olisi `https://`, saman sivun useat osiot lasketaan vain kerran, ja muut Discord-linkit sekä GIFit ovat neutraaleja) | Aikakatkaisu |
+| **Spämmi** | Mainintaspämmi | Massamaininnat | Aikakatkaisu |
+| **Automatisoitu** | Selfbot-spämmi | [Selfbottien](/learn/self-bot) käyttö spämmäämiseen | Jail |
+| **Automatisoitu** | Ulkoisten komentojen spämmi | [Ulkoisten komentojen](/learn/server-raidable) käyttö spämmäämiseen | Jail |
+| **Automatisoitu** | Estettyjen viestien spämmi (AutoMod) | Toistuvat viestit, jotka [Discordin AutoMod](#automod) on estänyt | Jail |
+| *(erikseen)* | Usean kanavan spämmi | Sama viesti lähetetty useille kanaville lyhyessä ajassa | Jail |
+
+**Usean kanavan spämmi** on erityinen: kun spämmi koskee useita kanavia, sen rangaistus korvaa alkuperäisen laukaisimen rangaistuksen, mutta vain jos se on ankarampi. Sen poistaminen käytöstä katkaisee myös koko palvelimen laajuisen valvonnan.
+
+Nämä ovat kunkin perheen tai laukaisimen [käytettävissä olevat rangaistukset](/learn/discord-sanctions):
+
+| Rangaistus | Mitä jäsenelle tapahtuu |
+|---|---|
+| **Varoitus (Warn)** | Hän saa varoituksen. |
+| **Aikakatkaisu (Timeout)** | Hän on mykistetty määräajan. Jos palvelimellasi on [Mute-rooli](./sanctions.mdx#mute), [mute-rajaasi](./sanctions.mdx#mute-threshold) pidempi aikakatkaisu kulkee tämän roolin kautta. Ilman roolia Discord rajoittaa sen 28 päivään. |
+| **Jail** | Hän saa palvelimellesi määritetyn [Jail-roolin](./sanctions.mdx#jail). |
+| **Poisto palvelimelta (Kick)** | Hänet poistetaan palvelimelta. |
+| **Softban** | Hänelle annetaan porttikielto ja se poistetaan heti, mikä poistaa hänen viestinsä. |
+| **Porttikielto (Ban)** | Hänelle annetaan porttikielto. |
+| **Poista käytöstä** | Ei mitään: laukaisin on kokonaan pois päältä. |
+
+:::info
+Kun **Jail** muuttuu **aikakatkaisuksi**, koska roolia ei ole määritetty, näkymä ilmoittaa sen merkinnällä ”**→ Aikakatkaisu**”. Muista määrittää rooli ”**Moderointi**”-välilehden ”**Rangaistukset**”-moduulissa.
+:::
+
+#### Lisäasetukset: jokaisen laukaisimen säätäminen {#advanced}
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Rangaistukset', 'Lisäasetukset']} />
+
+Haluatko eri rangaistuksen vain yhdelle laukaisimelle, esimerkiksi porttikiellon linkkispämmistä mutta softbanin maininnoista? Napsauta ”**Näytä tiedot**” ja sitten ”**Lisäasetukset**”. Valitse yksi tai useampi laukaisin kohdassa ”**Valitse muokattavat laukaisimet**” ja säädä sitten niiden rangaistus ja kesto.
+
+<SettingsModal name="antispamFamily" />
+
+Lisäasetukset pysyvät näkyvissä niin kauan kuin jollakin perheellä on laukaisimen mukaan eri asetukset. Palataksesi yksinkertaiseen tilaan napsauta uudelleen ”**Lisäasetukset**” ja valitse ”**Ymmärrän, yhdenmukaista perheet**”.
+
+#### Rangaistusten kesto {#duration}
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Oletuskesto']} />
+
+Aikakatkaisu ja jail käyttävät **oletuskestoa**, joka on 1 tunti. Muuttaaksesi sen koko anti-spamissa valitse Pysyvä, 5 minuuttia, 1 tunti tai 1 päivä, tai ”**Mukautettu arvo**” oman arvon antamiseen (esimerkiksi `30m`, `2h`, `7d`).
+
+Antaaksesi **perheelle tai laukaisimelle oman keston** valitse ”**Kesto**” ”**Muokkaa**”-painikkeen (tai lisäasetusten) avaamassa ikkunassa tai anna ”**Oma kesto**”. Vaihtoehto ”**Oletus (yleinen kesto)**” palauttaa oletuskeston.
+
+- Mukautetun keston on oltava **vähintään 1 minuutti**.
+- ”**Pysyvä**” aikakatkaisu lyhennetään 28 päivään, joka on Discordin sallima enimmäisaika, paitsi jos [Mute-rooli](./sanctions.mdx#mute-threshold) on määritetty: silloin se ottaa vastuun.
+- Kesto ohitetaan rangaistuksilla, joilla sitä ei ole (varoitus, poisto palvelimelta, softban, porttikielto).
+- Kun usean kanavan spämmi ottaa vastuun, sen kesto on voimassa.
+
+### Julkinen rangaistusviesti <span className="badge-premium">Premium</span> {#public-message}
+
+Oletuksena jokainen anti-spamin rangaistus ilmoitetaan **julkisella viestillä** kanavalla (esimerkiksi ”jäsen on mykistetty”).
+
+<PremiumCard only compact>
+
+Voit piilottaa tämän viestin hienovaraisempaa moderointia varten: <SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Julkinen rangaistusviesti']} />, napsauta sitten ”**Poista käytöstä**”.
+
+Tämä asetus on yhteinen [ScamLensin kuvasuodattimen](./scam-images.md) kanssa: sen poistaminen käytöstä piilottaa myös ilmoitukset poistetuista huijauskuvista.
+
+</PremiumCard>
+
+## <BotIcon name="ChannelText" />Ketjujen anti-spam {#threads}
+
+Jäsen, joka luo liikaa ketjuja tai foorumijulkaisuja lyhyessä ajassa, saa valitsemasi rangaistuksen. Purskeen ketjut poistetaan, samoin ne, jotka hän luo seuraavien 5 minuutin aikana.
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Ketjut ja julkaisut']} />
+
+Napsauta ”**Ota käyttöön**” ja säädä sitten:
+
+- **”Raja”**: 3, 5, 10 tai 20 saman jäsenen luomaa ketjua ja julkaisua 60 sekunnissa. Oletus on 5.
+- **”Rangaistus”**: kaikki rangaistukset ovat mahdollisia, oletuksena jail. Valitse rangaistukselle kesto tai anna oma (vähintään 1 minuutti). ”**Vain ketjut poistetaan**” poistaa ketjut rankaisematta jäsentä.
+
+Anti-spamin [ohitetut kanavat, roolit ja jäsenet](#ignore) pätevät tässäkin: ketju seuraa kanavaansa tai foorumiaan. Niin kauan kuin yhtään roolia tai jäsentä ei ole ohitettu, palvelimen tiimiä ei kohdisteta, ja oikeus `Hallinnoi ketjuja` lasketaan tiimiksi. Botteja ja palvelimen omistajaa ei koskaan kohdisteta.
+
+:::warning Vaadittu oikeus
+Ilman oikeutta `Hallinnoi ketjuja` RaidProtect ei voi poistaa purskeen ketjuja, eikä se näe yksityisiä ketjuja.
+:::
+
+## <BotIcon name="Invite" />Kutsujen anti-spam {#invites}
+
+Jäsen, joka luo liikaa kutsuja lyhyessä ajassa, saa valitsemasi rangaistuksen. Purskeen kutsut poistetaan, samoin ne, jotka hän luo seuraavien 5 minuutin aikana.
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Kutsut']} />
+
+Napsauta ”**Ota käyttöön**” ja säädä sitten:
+
+- **”Raja”**: 3, 5, 10 tai 20 saman jäsenen luomaa kutsua 60 sekunnissa tai valitsemasi luku väliltä 2–50. Oletus on 5.
+- **”Botit”**: kutsuja luova botti (kutsuseuranta, kumppanuudet) ohitetaan oletuksena. Voit laskea sen jäsenten tapaan: sen oikeudet eivät silloin enää suojaa sitä, vain ”**Ohita**” ja RaidProtectin yläpuolella oleva rooli suojaavat.
+- **”Rangaistus”**: kaikki rangaistukset ovat mahdollisia, oletuksena jail. Valitse rangaistukselle kesto tai anna oma (vähintään 1 minuutti). ”**Vain kutsut poistetaan**” poistaa kutsut rankaisematta jäsentä.
+
+Anti-spamin [ohitetut kanavat, roolit ja jäsenet](#ignore) pätevät tässäkin. Niin kauan kuin yhtään roolia tai jäsentä ei ole ohitettu, palvelimen tiimiä ei kohdisteta. Palvelimen omistajaa ei koskaan kohdisteta.
+
+Sama näkymä aukeaa [komennosta `/invites`](./invites.md), kutsujen [automaattisen rajan](./invites.md#auto-limit) rinnalla. Kaksi asetusta ovat toisistaan riippumattomia: raja pitää palvelimen tietyn kutsumäärän alla, anti-spam rankaisee jäsentä, joka luo liian monta kerralla.
+
+:::warning Vaaditut oikeudet
+- Ilman oikeutta `Hallinnoi kanavia` Discord ei ilmoita RaidProtectille luoduista kutsuista: anti-spam ei näe mitään.
+- Ilman oikeutta `Hallinnoi palvelinta` RaidProtect ei voi poistaa purskeen kutsuja.
+:::
+
+## <BotIcon name="Search" />Spämmin simulointi {#simulation}
+
+Jäsen on spämmännyt ilman rangaistusta, tai päinvastoin jäsen on saanut rangaistuksen aiheetta? **Simulaatio** kertoo, laukeaisiko anti-spam tietyssä tilanteessa, ja miksi.
+
+<SettingsPath to={['Suojaus', 'Anti-spam', 'Viestit', 'Simuloi']} />
+
+Valitse ”**Testattava jäsen**”, ”**Testattava kanava**” ja ”**Spämmityyppi**”.
+
+<SettingsModal name="antispamSimulate" />
+
+Simulaatio tarkistaa oikeudet, poikkeukset ja suunnitellun rangaistuksen. Tulos näyttää:
+
+- jäsenen **viimeisen tunnin huipun** prosentteina rajasta;
+- tuomion ja rangaistuksen, joka annettaisiin.
+
+## <BotIcon name="Bots" />Discordin AutoMod {#automod}
+
+**Discordin AutoMod** estää viestejä sääntöjesi mukaan. RaidProtect käyttää sitä kahdella tavalla:
+
+- **Toiston rankaiseminen**: kun jäsen lähettää peräkkäin estettyjä viestejä, laukaisin ”**Estettyjen viestien spämmi (AutoMod)**” rankaisee häntä (**Automatisoitu**-perhe). Tätä varten AutoMod-säännön on lähetettävä **hälytyksensä** kanavalle, jonka RaidProtect näkee: näiden hälytysten ansiosta tunnistamme estetyt viestit.
+- **Jokaisen estetyn viestin merkitseminen**: jos rangaistukset ovat käytössä palvelimellasi, jokainen AutoMod-säännön estämä viesti tallennetaan varoituksena jäsenen historiaan, ellei sääntö jo anna aikakatkaisua. Jäsen ei saa tästä varoituksesta yksityisviestiä. Lisätietoja [rangaistusten](./sanctions.mdx) sivulla.
+
+## <BotIcon name="Time" />Ennakoiva slowmode <span className="badge-premium">Premium</span> {#slowmode}
+
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
+
+Kanava kuumenee, vaikka kukaan ei spämmää? Kanaviesi hidastila säätyy itsestään viestitahdin mukaan rankaisematta ketään.
+
+</FeatureCard>
+
+## <BotIcon name="Logs" />Anti-spamin lokit {#logs}
+
+Jokainen rangaistus lähetetään lokikanavallesi, ja syynä on spämmityyppi. Kaikista rangaistuksista paitsi varoituksesta liitetään mukaan tiedosto, joka sisältää poistetut viestit: voit ladata sen tai avata sen laajennettuna.
+
+Ketjujen ja kutsujen kohdalla loki nimeää jäsenen ja luettelee poistetut kohteet. Jos jäsen luo lisää seuraavien 5 minuutin aikana, toinen loki luettelee ne vuorollaan.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Tiivistetty" default>
+
+![RaidProtectin anti-spam-loki, jossa poistettujen viestien tiedosto on tiivistetty](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+
+  </TabItem>
+  <TabItem value="moderator" label="Laajennettu">
+
+![RaidProtectin anti-spam-loki, jossa poistettujen viestien luettelo on laajennettu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miten spämmi estetään Discord-palvelimella?
+
+Lisää RaidProtect ja ota sitten anti-spam käyttöön `/settings`-komennon ”**Suojaus**”-välilehdellä. Se rankaisee automaattisesti jäseniä, jotka lähettävät liikaa viestejä, linkkejä, tiedostoja tai mainintoja. [HoneyPot](./honeypot.md) täydentää suojausta ansoittamalla spämmitilit.
+
+### Onko RaidProtectin anti-spam ilmainen?
+
+Kyllä. Tunnistus, esiasetukset ja rangaistusten valinta ovat ilmaisia. Vain [julkisen rangaistusviestin](#public-message) piilottaminen ja [ennakoiva slowmode](./slowmode.md) on varattu [Premium](/premium)-palvelimille.
+
+### Toimiiko anti-spam ilman määrityksiä?
+
+Riittää, että otat sen käyttöön `/setup`-komennon aikana tai `/settings`-komennon ”**Suojaus**”-välilehdellä. Se käyttää silloin Vakio-esiasetusta, joka sopii useimmille palvelimille. Voit sitten vaihtaa esiasetusta tai säätää jokaista perhettä.
+
+### Miksi botti ei rangaissut spämmäävää jäsentä?
+
+Käytä [simulaatiota](#simulation): se tarkistaa RaidProtectin oikeudet, roolihierarkian, poikkeukset, kanavan ja spämmityypin rangaistuksen ja näyttää sitten jäsenen aktiivisuushuipun rajaan verrattuna. Jos testaat omalla tililläsi, se on usein normaalia: henkilökunta ohitetaan oletuksena.
+
+### Mitä eroa on anti-spamilla ja Discordin AutoModilla?
+
+Discordin AutoMod estää viestit, jotka rikkovat sääntöjäsi. Anti-spam katsoo toistoa ja rankaisee jäsentä. Ne toimivat yhdessä: jäsen, joka lähettää peräkkäin [AutoModin](#automod) estämiä viestejä, saa anti-spamilta rangaistuksen.
+
+### Onko anti-spamissa turvatasoja (korkea, keskitaso, matala)?
+
+Herkkyystasoja ei ole: anti-spam kytketään päälle tai pois. Sen sijaan tarjolla on kolme rangaistusesiasetusta (Pehmeä, Vakio ja Tiukka), ja jokaiselle perheelle tai laukaisimelle voi antaa oman rangaistuksensa.
+
+### Voiko tietyt kanavat tai jäsenet jättää anti-spamin ulkopuolelle?
+
+Kyllä, voit [ohittaa](#ignore) tiettyjä kanavia, kategorioita, rooleja tai jäseniä. Kanavat, joiden nimessä on ”spam”, ohitetaan automaattisesti. Henkilökunta (Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi viestejä) ohitetaan, kunhan et ole lisännyt luetteloon yhtään roolia tai jäsentä.
+
+### Voiko spämmille annettavan rangaistuksen valita?
+
+Kyllä. Valitse [esiasetus](#presets), säädä kunkin perheen rangaistus tai siirry [lisäasetuksiin](#advanced) säätääksesi jokaisen laukaisimen varoituksesta porttikieltoon. Voit myös poistaa laukaisimen kokonaan käytöstä ja antaa jokaiselle oman keston.

@@ -1,0 +1,338 @@
+---
+title: "Discord 管理命令：封禁、踢出、禁言"
+heading: "管理：封禁、踢出、禁言等命令"
+sidebar_label: 管理
+description: "RaidProtect 的全部 Discord 管理命令：封禁、踢出、禁言、监禁、警告、删除消息、备注，以及成员完整档案。"
+keywords: ["封禁", "ban", "踢人", "禁言", "删除消息", "清屏", "临时封禁", "解封", "成员信息"]
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+import Icon from "@site/src/components/Icon";
+
+有成员辱骂、刷屏或绕过规则时，管理员需要迅速处理，整个团队也要知道做了什么。RaidProtect 的**管理命令**可以对 Discord 服务器中的成员进行警告、禁言、踢出或[封禁](/learn/discord-sanctions)。成员会通过私信收到原因，处罚会记录在[处罚记录](./sanctions.mdx)和日志中。
+
+<InBrief>
+
+- <BotIcon name="Sanctions" />**用途：** 处罚成员、查看其档案、清理频道。
+- <BotIcon name="Support" />**默认：** 被处罚的人会收到私信，使用 `--silent` 选项时除外。
+- <BotIcon name="ModView" />**从哪里开始：** `/modview` 会打开成员档案，其中有可直接处罚的菜单。
+
+</InBrief>
+
+| 您想要… | 命令 |
+|---|---|
+| 查看团队掌握的某位成员的全部信息 | `/modview` |
+| 封禁，永久或限时 | `/ban` |
+| 删除被盗账号发的消息，但不将其移出 | `/softban` |
+| 踢出成员，他之后还能回来 | `/kick` |
+| 禁止成员发言 | `/mute` |
+| 把成员隔离在一个频道里 | `/jail` |
+| 警告成员 | `/warn` |
+| 给团队留一条备注 | `/note` |
+| 修改昵称 | `/nick` |
+| 删除多条消息 | `/clear` |
+| 给频道减速 | `/slowmode` |
+| 找回已删除的消息 | `/snipe` |
+| 标记自己在勤 | `/onduty` |
+
+## <BotIcon name="SupportsCommand" />命令的通用选项 {#options}
+
+本页的命令中，圆括号 `( )` 内为必填，方括号 `[ ]` 内为选填。
+
+| 选项 | 作用 | 适用命令 |
+|---|---|---|
+| `(user)` 或 `(user)` | 目标对象：提及或其 [ID](../guides/id)。 | 所有针对某人的命令 |
+| `[reason]` | 处罚的理由。 | 所有处罚 |
+| `[--silent]` | 不向目标对象发送私信。 | 所有处罚 |
+| `[--delete-invites]` | 处罚执行后，[删除该成员创建的邀请](./sanctions.mdx#delete-invites)。不使用该选项时，由服务器设置决定。 | `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` |
+
+在踢出、软封禁或临时封禁之后，私信中会带有一个按钮，内含重新加入服务器的邀请。
+
+处罚命令（`/ban`、`/kick`、`/mute`、`/jail`、`/warn` 等），以及 `/nick`、`/clear` 和 `/slowmode`，也可以[用前缀使用](../guides/prefix)。`/modview`、`/note`、`/snipe` 和 `/onduty` 不可以。
+
+## <BotIcon name="ModView" />用 ModView 查看成员档案 {#modview}
+
+处罚之前，先看看团队已经掌握了该成员的哪些信息。`/modview` 会把一切汇总在一条回复中。
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+其中包括：
+
+- 其**最近的处罚**，以及“**查看全部处罚**”按钮；
+- 其内部**管理备注**，可通过“**编辑**”修改（参见 [`/note`](#note)）；
+- 其**最近删除的一条消息**，以及“**查看全部已删除消息（1 小时内）**”链接（参见 [`/snipe`](#snipe)）；
+- 其**关联账号**（如果您的服务器可使用[多账号检测](./alt-accounts.md)），可封禁的管理员可通过“**管理**”按钮处理；
+- 用于立即采取行动的“**处罚该用户**”选择器。
+
+右键点击某个资料，也可以打开该档案：**应用** → **打开 Modview**。
+
+### 向团队公开档案 {#modview-public}
+
+使用 `[public]` 选项，或点击档案下方的“**公开**”按钮，即可[在频道中公开档案](./sanctions.mdx#public)，供整个团队查看。按钮会先弹出确认窗口，然后删除您的私有副本。
+
+公开的档案是完整的：包括内部备注、关联账号和最近删除的消息。其中的“**查看全部处罚**”和“**备注**”按钮，也对可使用 `/sanctions` 或 `/note` 的成员开放。
+
+## <BotIcon name="Sanctions" />右键处罚 {#context-menu}
+
+无需输入命令也能处罚成员：右键点击其资料，然后选择**应用** → **处罚**。随后会打开一个窗口：
+
+- **处罚类型**：要执行的处罚（必填）。
+- **时长**：用于封禁、超时或监禁（选填，例如 `1d 2h 30m`）。
+- **原因**：处罚的理由。
+- **选项**：
+  - “**静默执行此处罚**”不会向被处罚的人发送私信。
+  - “**删除其邀请**”会在封禁、软封禁、踢出或监禁时，删除该成员创建的邀请。不勾选时，由[服务器设置](./sanctions.mdx#delete-invites)决定。
+
+可选的类型取决于您对各条命令（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）的权限，包括 Discord 整合中的设置。只有在已配置[监禁角色](./sanctions.mdx#jail)时，才会出现监禁。对机器人仅提供封禁、软封禁、踢出和禁言（timeout）。
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> 封禁用户 {#ban}
+
+`/ban` 会禁止用户进入您的服务器，永久或在指定时长内。
+
+<Command name="/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+- `[duration]`：填写后，封禁就变为临时封禁，与 [`/tempban`](#tempban) 相同。
+- `[--delete-messages]`：按所选时长删除其近期消息（例如 `1h`、`1d`、`7d`）。Discord 最多只能删除 7 天。不使用该选项时，适用[封禁时删除的消息](./sanctions.mdx#ban-delete)设置。
+
+:::tip
+您可以凭[Discord ID](../guides/id)封禁用户，即使他当前不在线，也不在您的服务器上。
+:::
+
+### 临时封禁用户 {#tempban}
+
+`/tempban` 会在指定的 `(duration)` 内禁止用户进入您的服务器。
+
+<Command name="/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` 同样会删除其近期消息，最多 7 天。
+
+### 软封禁用户 {#softban}
+
+`/softban` 会先封禁成员，再立即解封。这会**删除其消息记录**，但不会将其永久移出：他可以通过新的邀请回来。
+
+<Command name="/softban (user) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
+
+`[--delete-messages]` 用于选择要删除多长时间内的消息。
+
+:::tip
+软封禁很适合处理**[被盗账号](/learn/hacked-account)**：它会删除该账号发送的垃圾信息，待其账号恢复安全后，成员可以回来。
+:::
+
+### 解封用户 {#unban}
+
+`/unban` 会解除用户的封禁，之后他可以重新加入您的服务器。
+
+<Command name="/unban (user) [--silent] [reason]" />
+
+请将 `(user)` 替换为其 [ID](../guides/id)。
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> 踢出用户 {#kick}
+
+`/kick` 会把成员踢出服务器，但不封禁。只要有有效邀请，他就能回来。
+
+<Command name="/kick (user) [--delete-invites] [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> 使用户超时（或禁言） {#timeout}
+
+`/mute` 会在一段时间内禁止成员在服务器上互动。他无法发送消息、添加回应、加入语音频道，也不能向其他成员发送私信。
+
+<Command name="/mute (user) (duration) [--force-timeout] [--silent] [reason]" />
+
+请将 `(duration)` 替换为禁言时长，例如 `10m`、`1h` 或 `1d`。
+
+### Discord 超时还是禁言身份组？ {#mute-type}
+
+Discord 的超时最长不能超过 28 天。如需更久，请配置[禁言身份组](./sanctions.mdx#mute)和[禁言阈值](./sanctions.mdx#mute-threshold)：
+
+<SettingsPath to={['管理', '处罚', '禁言']} />
+
+超过阈值后，机器人会自动应用禁言身份组，而不是 Discord 超时。
+
+`[--force-timeout]` 选项（前缀命令中的别名为 `ft`）会忽略该阈值，强制使用 Discord 超时，即使已配置禁言身份组。此时时长不能超过 28 天。
+
+### 解除超时 {#untimeout}
+
+`/unmute` 会立即解除处于超时或禁言中的成员的限制。他在服务器上的所有互动能力都会恢复。
+
+<Command name="/unmute (user) [--silent] [reason]" />
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> 监禁用户 {#jail}
+
+`/jail` 会给成员一个限制性身份组，将其隔离。这是封禁之外的另一种选择：成员不会被完全移出服务器，而是保留非常有限的访问权限。他还会被断开所在的语音频道。
+
+<Command name="/jail (user) [--delete-invites] [--silent] [reason]" />
+
+:::warning
+使用此命令前，请先在 `/settings` 中配置[监禁身份组](./sanctions.mdx#jail)。而自动模块在未配置监禁身份组时，会改用超时。
+:::
+
+### 临时监禁用户 {#tempjail}
+
+`/tempjail` 会在指定的 `(duration)` 内监禁成员。
+
+<Command name="/tempjail (user) (duration) [--delete-invites] [--silent] [reason]" />
+
+### 释放用户 {#unjail}
+
+`/unjail` 会移除成员的监禁身份组，他恢复对服务器的正常访问。
+
+<Command name="/unjail (user) [--silent] [reason]" />
+
+处于隔离状态的成员（账号最低年龄、Discord 隔离）并不在监禁中：`/unjail` 会拒绝执行，并说明如何解除其隔离。
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> 警告用户 {#warn}
+
+`/warn` 会由机器人向成员发送私信，正式警告该成员。
+
+<Command name="/warn (user) [--silent] [reason]" />
+
+如需在多次警告后自动执行更重的处罚，请启用[处罚升级](./sanctions.mdx#escalation)。
+
+## <BotIcon name="Custom" />管理备注 {#note}
+
+`/note` 可添加或修改成员的**内部管理备注**，无需经过 [`/modview`](#modview)。只有管理员能看到它。
+
+<Command name="/note (user)" />
+
+会打开一个窗口用于填写备注，最多 300 个字符。备注的添加、修改和删除都会记录在[管理日志](#logs)中。
+
+## <BotIcon name="ID" />修改成员昵称 {#nick}
+
+`/nick` 可修改成员在服务器上的昵称，或将其重置。
+
+<Command name="/nick (user) [pseudo]" />
+
+`[pseudo]` 是新昵称，最多 32 个字符。不填写时，成员的昵称会被重置。
+
+更改会记录在服务器日志中。使用[前缀命令](../guides/prefix)时，别名 `nickname`、`rename` 和 `setnick` 同样有效。
+
+## <BotIcon name="Trash" />批量删除消息 {#clear}
+
+`/clear` 可一次性删除文字频道中的多条消息。
+
+<Command name="/clear (amount) [user]" />
+
+- `(amount)`：要删除的消息数量，2 到 100。
+- `[user]`：只删除此人在该频道中的消息。
+
+使用前缀时，该命令也响应别名 `clean`。
+
+## <BotIcon name="Time" />在频道中启用慢速模式 {#slowmode}
+
+`/slowmode` 可启用或修改频道的慢速模式：每位成员发送两条消息之间必须等待一段时间。
+
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
+
+- `(delay)`：两条消息之间的等待时间，例如 `5s`、`1m`、`10m` 或 `1h`，最长 6 小时。`0` 表示关闭慢速模式。
+- `[duration]`：经过该时长后自动关闭慢速模式，例如 `30m` 或 `2h`。
+- `[channel]`：对输入命令所在频道以外的另一个频道启用慢速模式。
+- `[reason]`：理由，记录在服务器日志中。
+- `[--silent]`：不在频道中发布任何公告。
+
+## <BotIcon name="Search" />找回已删除的消息 {#snipe}
+
+`/snipe` 会逐页显示频道中的**已删除消息**，从最新到最早。
+
+<Command name="/snipe [user] [--channel=#channel]" />
+
+- **不带选项**：您所在频道的已删除消息。
+- **`[user]`**：仅显示此人的已删除消息。
+- **`[--channel]`**：在输入命令所在频道以外的另一个频道中查找。
+
+在只有您能看到的回复中，您可以**处罚某条消息的作者**。
+
+### 启用消息缓存 {#snipe-cache}
+
+`/snipe` 只能看到 [RaidProtect 保存在内存中的消息](./logs.md#cache)：保存 **30 分钟**，<PremiumTag /> 为 **24 小时**。`/modview` 中的 snipe 部分遵循相同时长。这些消息从不写入数据库，`/privacy` 命令会显示 RaidProtect 在您服务器上保留了什么。
+
+如需保留这些消息，请启用消息缓存，默认处于关闭状态：
+
+<SettingsPath to={['实用工具', '消息缓存']} />
+
+点击该设置旁边的“**启用**”。如果 [Antispam](./anti-spam.mdx) 或[举报](./reports.md)已启用，缓存本来就在运行：此时使用 `/snipe` 会保存该设置，即使之后停用 Antispam 和举报，它仍然保持启用。
+
+缓存关闭时，`/snipe` 会提示这一点，并向管理员提议启用；在已应用整合权限的情况下，则向获准使用 `/settings` 的成员提议。
+
+## <BotIcon name="Success" />在勤角色 {#onduty}
+
+**在勤角色**让您的管理员标记自己有空。通过 `/onduty`，每个人都可以进入或退出在勤状态，我们会添加或移除已配置的角色。
+
+<Command name="/onduty" />
+
+回复只有您自己能看到。[工作人员面板（`/display staff`）](./display.mdx#staff)中的“**在勤**”按钮作用相同。
+
+### 配置在勤角色 {#onduty-config}
+
+1. 使用 [`/settings` 命令](../setup.md#settings)。
+2. 打开“**实用工具**”选项卡。
+3. 点击“**在勤角色**”旁边的“**配置**”。
+4. 在选择器中选择一个现有角色，或点击“**帮我创建一个**”（我们会创建一个名为 `在勤`、不带任何权限的角色）。
+
+<Settings start="onduty" />
+
+RaidProtect 必须拥有**管理身份组**权限，其身份组需位于在勤角色之上，并且能够修改该角色。
+
+:::warning
+您的管理员是自助获取这个角色的：它不能带有任何敏感权限。我们会拒绝带有管理员、管理服务器、管理身份组、管理频道、管理 Webhook、管理消息、管理子区、管理表情符号、管理活动、踢出成员或封禁成员权限的角色。
+
+在错误提示下方，“**移除这些权限**”按钮会替您从该角色上移除它们。这需要**管理身份组**权限和一个高于此角色的身份组，而且您不能移除自己本身没有的权限。
+:::
+
+## <BotIcon name="Logs" />管理日志 {#logs}
+
+默认情况下，管理日志会发送到 RaidProtect 的常规日志频道。您可以为它们指定独立的频道，与其他日志分开。
+
+<SettingsPath to={['实用工具', 'RaidProtect 日志', '管理']} />
+
+在“**管理**”选择器中选择频道，或使用“**帮我创建一个**”按钮。
+
+<Settings start="logs" />
+
+“**RaidProtect 日志**”界面包含三个频道：“**常规**”、“**管理**”和“**验证码**”。“**管理**”或“**验证码**”频道留空时，其日志会转到常规频道。“**被动管理日志**”开关决定 RaidProtect 是否也记录不经过机器人执行的操作。
+
+频道、身份组、成员、消息和语音有各自的[服务器日志](./logs.md)，在“**管理**”选项卡中设置。
+
+### 跟踪设置变更 {#settings-logs}
+
+每个通过 `/settings` 修改的设置，也会在“**常规**”日志频道中留下记录：“@某管理员 修改了 **模块 › 选项**：之前 → 之后。”被 RaidProtect 自动关闭的设置会标注为“自动”。数值没有变化时不会写入任何内容。
+
+涵盖的内容包括验证码、Antispam、反突袭、ScamLens 和图片列表、其他服务器、HoneyPot、预防性慢速模式、最低年龄、处罚、多账号检测、透明度总结、时区和消息缓存等。
+
+## 常见问题 {#faq}
+
+### Discord 上的封禁、踢出和禁言有什么区别？
+
+**封禁**会禁止进入服务器，永久或在指定时长内。**踢出**会把成员移出服务器，他凭有效邀请仍可回来。**禁言**让他留在服务器上，但在一段时间内不能发言、添加回应或加入语音频道。
+
+### 如何在 Discord 上临时封禁某人？
+
+使用 `/tempban`，指定对象和时长，例如 `1d` 表示一天；也可以给 `/ban` 加上时长。发给成员的私信中会带有一个按钮，内含重新加入的邀请。
+
+### 如何在 Discord 上一次删除多条消息？
+
+使用 `/clear`，后面跟要删除的消息数量，2 到 100。再加上一个用户，就只删除他在该频道中的消息。
+
+### 如何查看 Discord 上已删除的消息？
+
+在相关频道中运行 [`/snipe`](#snipe)。该消息在被删除之前必须已被 RaidProtect 保存在内存中：为此请启用[消息缓存](#snipe-cache)。
+
+### RaidProtect 的管理命令是免费的吗？
+
+是的。`/ban`、`/kick`、`/mute`、`/jail`、`/warn` 以及本页的其他命令都是免费的。使用 [Premium](/premium) 后，`/snipe` 可追溯到 24 小时而不是 30 分钟，被处罚成员的邀请也可以自动删除。
+
+### 为什么 /snipe 找不到任何消息？
+
+只有在 `/settings` 的“**实用工具**”选项卡中启用了消息缓存，或 Antispam 或举报处于启用状态时，RaidProtect 才会在内存中保留消息。并且只能获取最近 30 分钟的消息（[Premium](/premium) 为 24 小时）。
+
+### 使用 /onduty 需要什么权限？
+
+默认需要**管理消息**权限。您可以在 Discord 的整合中调整。管理员需要先在 `/settings` 的“**实用工具**”选项卡中配置在勤角色。
+
+### 我可以封禁不在我服务器上的用户吗？
+
+可以，使用 `/ban` 和他的 [Discord ID](../guides/id)。

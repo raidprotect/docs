@@ -1,0 +1,21 @@
+.path {
+  display: block;
+  margin: -0.35rem 0 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.9;
+}
+
+:is(p, li) > .path {
+  display: inline;
+  margin: 0;
+}
+
+.step strong {
+  color: var(--ifm-font-color-base);
+}
+
+.separator {
+  margin: 0 0.15rem;
+  color: var(--ifm-color-primary);
+  font-weight: 800;
+}

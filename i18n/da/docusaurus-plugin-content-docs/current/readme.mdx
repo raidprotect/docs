@@ -1,0 +1,61 @@
+---
+title: Dokumentation
+sidebar_label: Læs mig
+description: "RaidProtects dokumentation: sådan installerer du Discord-beskyttelsesbotten, indstiller captcha, anti-raid og anti-spam og får hjælp."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Raidtilstand', 'Antispam', 'Sanktioner']} />
+</div>
+
+RaidProtect er en beskyttelsesbot til Discord: den forsvarer din server mod [raids](/learn/discord-raid), [spam](/learn/spam-discord) og [svindel](/learn/discord-scams) og hjælper dit team med at moderere. Denne dokumentation forklarer, hvad hver funktion bruges til, hvordan den virker, og hvordan du indstiller den.
+
+Har du et spørgsmål eller en bemærkning til dokumentationen? [Kom ind på vores Discord-server](https://raidprotect.bot/discord): vores supportteam svarer dig, og her kan du følge med i nyhederne om botten.
+
+## <BotIcon name="Invite" />Kom i gang med RaidProtect {#start}
+
+For at komme i gang skal du invitere RaidProtect til din server.
+
+<InviteCard title="Tilføj RaidProtect til din server" />
+
+:::danger
+Pas på: der findes **kopier af botten**, som **bruger navnet RaidProtect**. Inviter den kun fra vores officielle websted.
+:::
+
+### Forudsætninger {#requirement}
+
+For at RaidProtect kan fungere korrekt:
+1. **Giv RaidProtect tilladelsen Administrator.** Så kan botten moderere alle dine kanaler automatisk.
+2. **Placér RaidProtects rolle på samme niveau som serverens administratorer.** Tilladelsessystemet forhindrer RaidProtect i at give sanktioner til brugere med en rolle over RaidProtects egen.
+
+### Installation {#install}
+
+Når RaidProtect er føjet til din server, skal du køre kommandoen [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Guidet installation' }} />
+<br />
+
+:::note
+For dem, der er mindre dristige (eller har mere travlt), kan du blot læse oplysningerne i [kommandoen `/setup`](./setup.md#recommended), som opsummerer de vigtigste oplysninger om hver funktion.
+:::
+
+### Brug {#use}
+
+Se de forskellige afsnit i denne dokumentation for at opdage alle de funktioner, RaidProtect tilbyder.
+
+:::info
+I dokumentationen vises kommandoparametre på denne måde, når de er `(påkrævede)`, og når de er `[valgfrie]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Tilgængelige sprog' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funktionerne', description: 'Dokumentationen til hver af vores funktioner.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Vores guides', description: 'Guides, der hjælper dig bedst muligt.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Nyttige links', description: 'RaidProtects forskellige nyttige links.' }} />
+<br />

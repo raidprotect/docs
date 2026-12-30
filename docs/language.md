@@ -1,38 +1,56 @@
 ---
-title: Langue
-description: "Changez la langue de RaidProtect pour l'adapter à votre communauté : le bot est disponible en français, anglais, allemand, espagnol et portugais."
+title: "Changer la langue de RaidProtect"
+sidebar_label: Langue
+description: "Changez la langue de RaidProtect sur votre serveur Discord : 30 langues, dont le français, ou celle de votre serveur suivie automatiquement."
+keywords: ["traduire", "anglais", "français", "changer de langue"]
 ---
 
-import { LanguageSettingsMockup } from '@site/src/components/DiscordMessage/mockups/settings-menus';
+import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect vous permet de choisir la langue utilisée par le bot pour s’adapter au mieux à votre communauté Discord.
+RaidProtect parle toutes les langues de Discord. Vous choisissez celle que vos membres voient dans ses messages publics, ou vous le laissez suivre la langue de votre serveur.
 
-:::note
-Si votre serveur est défini comme communautaire (paramètre Discord), RaidProtect utilise par défaut la langue configurée dans les **paramètres de la communauté** du serveur.
-:::
+- **Messages publics** (logs, captcha, signalements…) : ils s'affichent dans la langue choisie pour le serveur.
+- **Messages privés ou temporaires** : ils s'affichent dans la langue de la personne qui utilise le bot, qu'elle peut [choisir elle-même](#me).
 
-**Messages publics :** La langue configurée affecte uniquement les messages publics envoyés par RaidProtect dans votre serveur (logs, messages de captcha, signalements, etc.).
+## <BotIcon name="Settings" />Changer la langue du bot {#change}
 
-**Messages éphémères :** Ces messages privés ou temporaires restent affichés dans la langue de l’utilisateur qui interagit avec le bot.
+1. Faites la [commande `/settings`](./setup.md#settings).
+2. Dans l'onglet “**Général**”, cliquez sur “**Modifier**” à côté de “**Langue**”.
+3. Choisissez la langue souhaitée, puis validez. Les langues à alphabet latin sont dans la première liste, les autres dans la seconde, “**Autres langues**”.
 
-## 🌐 Liste des langues supportées  {#supported}
+<SettingsModal name="lang" />
 
-- **Français**
-- **Anglais**
-- **Allemand**
-- **Espagnol**
-- **Portugais Brésilien**
+Le changement est immédiat et apparaît dans les logs du serveur.
 
-## ⚙️ Changer la langue du bot {#change}
+### Suivre la langue du serveur {#follow}
 
-- Faites la [commande `/settings`](./setup.md#settings).
-- Sélectionnez le bouton “**Langue**”.
-- Sélectionnez la langue souhaitée.
+La première option, “**Suivre la langue du serveur**”, reprend la langue principale définie dans les paramètres Communauté de Discord. C'est le réglage par défaut.
 
-<LanguageSettingsMockup />
+## <BotIcon name="User" />Choisir la langue de vos réponses {#me}
 
-Une fois la langue sélectionnée, le bot adaptera automatiquement tous ses messages, notifications et commandes à la langue choisie pour votre serveur.
+<Command name="/me" />
 
-:::info
-Le support linguistique de RaidProtect est en constante évolution ! [Suggérez](https://suggestions.raidprotect.bot) les langues que vous souhaitez voir sur le bot ou [votez](https://suggestions.raidprotect.bot) pour les langues proposées afin de les voir ajoutées.
-:::
+Par défaut, RaidProtect vous répond dans la langue de votre application Discord. Pour en changer, faites `/me` et choisissez une langue dans la liste. Elle s'applique à vos réponses sur tous les serveurs, et ne change rien pour les autres membres.
+
+Pour revenir au réglage de départ, choisissez “**Suivre la langue de Discord**”.
+
+## <BotIcon name="Language" />Langues disponibles {#supported}
+
+| Liste | Langues |
+|---|---|
+| **Alphabet latin** | Français, anglais, espagnol, allemand, portugais brésilien, italien, turc, vietnamien, indonésien, tchèque, danois, croate, lituanien, hongrois, néerlandais, norvégien, polonais, roumain, finnois, suédois |
+| “**Autres langues**” | Japonais, chinois simplifié, chinois traditionnel, coréen, russe, ukrainien, bulgare, grec, hindi, thaï |
+
+Un membre qui utilise l'anglais britannique ou l'espagnol d'Amérique latine reçoit l'anglais ou l'espagnol.
+
+Il manque une langue ? [Suggérez-la ou votez](https://suggestions.raidprotect.bot) pour celles déjà proposées.
+
+## Questions fréquentes {#faq}
+
+### Comment mettre RaidProtect en français ?
+
+Dans `/settings`, onglet “**Général**”, cliquez sur “**Modifier**” à côté de “**Langue**”, puis choisissez le français. Vous pouvez aussi choisir la langue pendant l'installation, avec `/setup`.
+
+### Pourquoi le bot me répond-il dans une autre langue que celle du serveur ?
+
+Les réponses privées ou temporaires s'affichent dans la langue de la personne qui utilise le bot, pas dans celle du serveur. Seuls les messages publics suivent la langue choisie dans `/settings`. Pour choisir la vôtre, faites [`/me`](#me).

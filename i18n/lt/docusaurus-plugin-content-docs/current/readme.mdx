@@ -1,0 +1,61 @@
+---
+title: Dokumentacija
+sidebar_label: Skaityk mane
+description: "RaidProtect dokumentacija: Discord apsaugos botas. Pakvieskite jį, nustatykite captcha, apsaugą nuo reidų ir nuo spam bei raskite pagalbos."
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Sankcijos']} />
+</div>
+
+RaidProtect yra Discord apsaugos botas: jis saugo Jūsų serverį nuo [reidų](/learn/discord-raid), [spam](/learn/spam-discord) ir [sukčiavimo](/learn/discord-scams) bei padeda komandai moderuoti. Šioje dokumentacijoje aiškiname, kam skirta kiekviena funkcija, kaip ji veikia ir kaip ją nustatyti.
+
+Turite klausimą ar pastabą dėl dokumentacijos? [Prisijunkite prie mūsų Discord serverio](https://raidprotect.bot/discord): mūsų pagalbos komanda Jums atsakys, o ten ir sužinosite boto naujienas.
+
+## <BotIcon name="Invite" />Darbo su RaidProtect pradžia {#start}
+
+Norėdami pradėti, pakvieskite RaidProtect į savo serverį.
+
+<InviteCard title="Pridėkite RaidProtect į savo serverį" />
+
+:::danger
+Dėmesio: **naudodami RaidProtect pavadinimą** platinamos **boto kopijos**. Kvieskite jį tik iš mūsų oficialios svetainės.
+:::
+
+### Reikalavimai {#requirement}
+
+Kad RaidProtect veiktų tinkamai:
+1. **Suteikite RaidProtect administratoriaus leidimą**. Tai leidžia jam automatiškai moderuoti visus Jūsų kanalus.
+2. **Perkelkite jo rolę į administratorių rolių lygį** savo serveryje. Dėl leidimų sistemos RaidProtect negali skirti sankcijų naudotojams, kurių rolė yra aukščiau už jo rolę.
+
+### Diegimas {#install}
+
+Kai tik RaidProtect bus pridėtas į Jūsų serverį, vykdykite komandą [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Diegimas su gidu' }} />
+<br />
+
+:::note
+Jei norite greičiau (arba nesate tikri), tiesiog perskaitykite [komandos `/setup`](./setup.md#recommended) nurodymus: jie trumpai apibendrina pagrindinę kiekvienos funkcijos informaciją.
+:::
+
+### Naudojimas {#use}
+
+Peržiūrėkite įvairius šios dokumentacijos skyrius, kad sužinotumėte apie visas RaidProtect siūlomas funkcijas.
+
+:::info
+Dokumentacijoje komandų parametrai rodomi taip: `(privalomi)` ir `[neprivalomi]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Prieinamos kalbos' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funkcijos', description: 'Kiekvienos mūsų funkcijos dokumentacija.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Mūsų vadovai', description: 'Vadovai, padėsiantys Jums kuo geriau.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Naudingos nuorodos', description: 'Įvairios naudingos RaidProtect nuorodos.' }} />
+<br />
