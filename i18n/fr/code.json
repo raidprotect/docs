@@ -998,7 +998,7 @@
     "message": "Non inclus"
   },
   "premium.compare.custom": {
-    "message": "Custom"
+    "message": "Sur mesure"
   },
   "premium.compare.cat.essential": {
     "message": "Protection & modération"
@@ -1019,7 +1019,7 @@
     "message": "Modération complète (ban, kick, mute, jail…)"
   },
   "premium.compare.cat.authManager": {
-    "message": "Authentification Manager"
+    "message": "Authentication Manager"
   },
   "premium.compare.row.protectedRoles": {
     "message": "Rôles protégés"
@@ -1031,7 +1031,7 @@
     "message": "Durée de session"
   },
   "premium.compare.cat.display": {
-    "message": "Display public"
+    "message": "Panneaux"
   },
   "premium.compare.row.panels": {
     "message": "Panneaux d'information"
@@ -1217,7 +1217,7 @@
     "message": "En savoir plus"
   },
   "premium.compare.row.kickMode": {
-    "message": "Mode expulsion + DM (Fermeture des Jointures & Mode raid)"
+    "message": "Arrivants expulsés avec un message privé (raid ou jointures fermées)"
   },
   "premium.faq.eyebrow": {
     "message": "Questions fréquentes"

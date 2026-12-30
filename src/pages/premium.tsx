@@ -6,12 +6,11 @@ import Translate, { translate } from '@docusaurus/Translate'
 import useBrokenLinks from '@docusaurus/useBrokenLinks'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 
-import { localizedRedirectUrl } from '@site/src/utils/links'
 import Servers from '@site/src/components/landing/Servers'
+import Offers from '@site/src/components/Offers'
 import IdentityMockup from '@site/src/components/IdentityMockup'
-import TierBadge, { type Tier as BadgeTier } from '@site/src/components/TierBadge'
+import TierBadge from '@site/src/components/TierBadge'
 import styles from './premium.module.css'
-import { compareRows } from '@site/src/data/premiumRows'
 
 /** Type de mise en scène CSS associée à chaque avantage (aucune image). */
 type SceneKind = 'kickMode' | 'authLimits' | 'sanctionRename' | 'panels' | 'honeypot' | 'slowmode' | 'limits' | 'captcha'
@@ -27,22 +26,6 @@ type Feature = {
     description: string
     docsHref?: string
 }
-
-type Tier = {
-    id: string
-    name: string
-    tagline: string
-    price: string
-    priceUnit?: string
-    /* Prix futur (hors offre Founder), affiché barré avant le prix actuel. */
-    priceStrike?: string
-    cta: { label: string; href: string; primary?: boolean; internal?: boolean }
-    highlight?: boolean
-}
-
-type Row =
-    | { type: 'category'; label: string }
-    | { type: 'feature'; label: string; values: [React.ReactNode, React.ReactNode, React.ReactNode]; small?: boolean }
 
 type Stats = {
     servers: number
@@ -647,39 +630,6 @@ export default function PremiumPage(): React.ReactNode {
     useBrokenLinks().collectAnchor('compare')
     useSpotlight(`.${styles.featureCard}`)
     const stats = useStats()
-    const {
-        siteConfig: { url: siteUrl },
-        i18n: { currentLocale, defaultLocale },
-    } = useDocusaurusContext()
-
-    // Les chemins relatifs (/invite, /appointment) sont des redirections du
-    // domaine, localisées comme sur la home ; les URL absolues passent telles
-    // quelles.
-    const ctaHref = (href: string): string =>
-        href.startsWith('/')
-            ? localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, href)
-            : href
-
-    // Catégories repliées du comparatif (clé = libellé de catégorie).
-    const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-    const toggleCategory = (label: string) =>
-        setCollapsed(c => ({ ...c, [label]: !c[label] }))
-    // Comparatif replié sur ses premières catégories, déplié à la demande.
-    const [showAll, setShowAll] = useState(false)
-
-    /* Sur téléphone, le comparatif s'ouvre sur Founder, entre les deux autres offres. */
-    const stackRef = useRef<HTMLDivElement>(null)
-    useEffect(() => {
-        const stack = stackRef.current
-        const card = stack?.children[TIERS.findIndex((tier) => tier.highlight)]
-        if (!stack?.clientWidth || !card) return
-        const s = stack.getBoundingClientRect()
-        const c = card.getBoundingClientRect()
-        stack.scrollLeft += c.left + c.width / 2 - (s.left + s.width / 2)
-        // Au démarrage seulement.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
-
     // Navbar : transparente en haut de page, dépolie (blur) dès qu'on scrolle.
     // On bascule une classe sur <body> que custom.css cible.
     useEffect(() => {
@@ -758,53 +708,6 @@ export default function PremiumPage(): React.ReactNode {
             docsHref: '/docs/features/logs',
         },
     ]
-
-    // Badge d'abonnement de chaque offre payante.
-    const BADGES: Partial<Record<Tier['id'], BadgeTier>> = { premium: 'founder', enterprise: 'business' }
-    const tierName = (tier: Tier) => (
-        <div className={styles.tierName}>
-            {BADGES[tier.id] && <TierBadge tier={BADGES[tier.id]} className={styles.tierBadge} />}
-            {tier.name}
-        </div>
-    )
-
-    const TIERS: Tier[] = [
-        {
-            id: 'free',
-            name: translate({ id: 'premium.tier.free.name', message: 'Basic' }),
-            tagline: translate({ id: 'premium.tier.free.tagline', message: 'La sécurité essentielle, gratuite pour toujours.' }),
-            price: translate({ id: 'premium.tier.free.price', message: 'Gratuit' }),
-            cta: { label: translate({ id: 'premium.tier.free.cta', message: 'Ajouter à Discord' }), href: '/invite' },
-        },
-        {
-            id: 'premium',
-            name: translate({ id: 'premium.tier.founder.name', message: 'Founder' }),
-            tagline: translate({ id: 'premium.tier.founder.tagline', message: 'Offre de lancement réservée aux premiers abonnés.' }),
-            price: translate({ id: 'premium.tier.founder.price', message: '2,99 $' }),
-            priceStrike: translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' }),
-            priceUnit: translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' }),
-            cta: { label: translate({ id: 'premium.tier.founder.cta', message: 'S\'abonner via Discord' }), href: 'https://raidprotect.bot/founder', primary: true },
-            highlight: true,
-        },
-        {
-            id: 'enterprise',
-            name: translate({ id: 'premium.tier.business.name', message: 'Business' }),
-            tagline: translate({ id: 'premium.tier.business.tagline', message: 'Pour les projets aux exigences de sécurité élevées.' }),
-            price: translate({ id: 'premium.tier.business.price', message: 'Sur demande' }),
-            cta: { label: translate({ id: 'premium.tier.business.cta', message: 'En savoir plus' }), href: '/business', internal: true },
-        },
-    ]
-
-    const yes = <span className={styles.checkYes} aria-label={translate({ id: 'premium.compare.included', message: 'Inclus' })}>✓</span>
-    const no  = <span className={styles.checkNo} aria-label={translate({ id: 'premium.compare.notIncluded', message: 'Non inclus' })}>✗</span>
-    const COMPARE_ROWS: Row[] = compareRows().map(row => row.type === 'category' ? row : {
-        ...row,
-        values: row.values.map(value => value === true ? yes : value === false ? no : value) as [React.ReactNode, React.ReactNode, React.ReactNode],
-    })
-
-    const firstHidden = COMPARE_ROWS.findIndex((row, i) => row.type === 'category' && COMPARE_ROWS.slice(0, i).filter(r => r.type === 'category').length === 4)
-    const visibleRows = showAll || firstHidden < 0 ? COMPARE_ROWS : COMPARE_ROWS.slice(0, firstHidden)
-    const hiddenCount = COMPARE_ROWS.length - visibleRows.length - COMPARE_ROWS.slice(visibleRows.length).filter(r => r.type === 'category').length
 
     const FAQ_ITEMS: { q: string; a: string }[] = [
         {
@@ -1010,170 +913,7 @@ export default function PremiumPage(): React.ReactNode {
                             </p>
                         </div>
 
-                        {/* ----- Desktop : tableau ----- */}
-                        <div className={styles.compareWrap}>
-                            <table className={styles.compareTable}>
-                                {/* Largeurs figées : Basic couvre les colonnes 1+2 (libellés +
-                                    valeurs Basic), Founder et Business une colonne chacune. */}
-                                <colgroup>
-                                    <col style={{ width: '36%' }} />
-                                    <col style={{ width: '8%' }} />
-                                    <col style={{ width: '28%' }} />
-                                    <col style={{ width: '28%' }} />
-                                </colgroup>
-                                <thead>
-                                    <tr>
-                                        {TIERS.map((tier, index) => (
-                                            <th
-                                                key={tier.id}
-                                                colSpan={index === 0 ? 2 : 1}
-                                                className={styles.tierHeadCell}
-                                            >
-                                                <div
-                                                    className={`${styles.tierCard} ${tier.highlight ? styles.tierCardHighlight : ''}`}
-                                                    data-tier-hover
-                                                >
-                                                    {tierName(tier)}
-                                                    <div className={styles.tierTagline}>{tier.tagline}</div>
-                                                    <div className={styles.tierPrice}>
-                                                        {tier.priceStrike && (
-                                                            <span className={styles.tierPriceStrike}>{tier.priceStrike}</span>
-                                                        )}
-                                                        {tier.price}
-                                                        {tier.priceUnit && (
-                                                            <span className={styles.tierPriceUnit}>{tier.priceUnit}</span>
-                                                        )}
-                                                    </div>
-                                                    <Link
-                                                        to={tier.cta.internal ? tier.cta.href : ctaHref(tier.cta.href)}
-                                                        className={`${styles.tierCta} ${tier.cta.primary ? styles.tierCtaPrimary : ''}`}
-                                                    >
-                                                        {tier.cta.label}
-                                                    </Link>
-                                                </div>
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {(() => {
-                                        let cat = ''
-                                        return visibleRows.map((row, i) => {
-                                            if (row.type === 'category') {
-                                                cat = row.label
-                                                const isCollapsed = !!collapsed[row.label]
-                                                return (
-                                                    <tr key={`cat-${i}`} className={styles.compareCategory}>
-                                                        <td colSpan={4}>
-                                                            <button
-                                                                type="button"
-                                                                className={styles.categoryToggle}
-                                                                onClick={() => toggleCategory(row.label)}
-                                                                aria-expanded={!isCollapsed}
-                                                            >
-                                                                {row.label}
-                                                                <span
-                                                                    className={`${styles.categoryChevron} ${isCollapsed ? styles.categoryChevronCollapsed : ''}`}
-                                                                    aria-hidden
-                                                                >
-                                                                    ▾
-                                                                </span>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                )
-                                            }
-                                            if (collapsed[cat]) return null
-                                            return (
-                                                <tr key={`row-${i}`}>
-                                                    <td className={row.small ? styles.compareLabelSmall : undefined}>{row.label}</td>
-                                                    <td className={styles.compareValue}>{row.values[0]}</td>
-                                                    <td className={styles.compareValue}>{row.values[1]}</td>
-                                                    <td className={styles.compareValue}>{row.values[2]}</td>
-                                                </tr>
-                                            )
-                                        })
-                                    })()}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        {/* ----- Mobile : cards empilées par offre ----- */}
-                        <div ref={stackRef} className={styles.compareStack}>
-                            {TIERS.map((tier, tierIndex) => (
-                                <div
-                                    key={tier.id}
-                                    className={`${styles.stackCard} ${tier.highlight ? styles.stackCardHighlight : ''}`}
-                                    data-tier-hover
-                                >
-                                    <div className={styles.stackHead}>
-                                        {tierName(tier)}
-                                        <div className={styles.tierTagline}>{tier.tagline}</div>
-                                        <div className={styles.tierPrice}>
-                                            {tier.priceStrike && (
-                                                <span className={styles.tierPriceStrike}>{tier.priceStrike}</span>
-                                            )}
-                                            {tier.price}
-                                            {tier.priceUnit && (
-                                                <span className={styles.tierPriceUnit}>{tier.priceUnit}</span>
-                                            )}
-                                        </div>
-                                        <Link
-                                            to={tier.cta.internal ? tier.cta.href : ctaHref(tier.cta.href)}
-                                            className={`${styles.tierCta} ${tier.cta.primary ? styles.tierCtaPrimary : ''}`}
-                                        >
-                                            {tier.cta.label}
-                                        </Link>
-                                    </div>
-
-                                    <dl className={styles.stackList}>
-                                        {(() => {
-                                            let cat = ''
-                                            return visibleRows.map((row, i) => {
-                                                if (row.type === 'category') {
-                                                    cat = row.label
-                                                    const isCollapsed = !!collapsed[row.label]
-                                                    return (
-                                                        <button
-                                                            type="button"
-                                                            key={`mcat-${i}`}
-                                                            className={`${styles.stackCategory} ${styles.categoryToggle}`}
-                                                            onClick={() => toggleCategory(row.label)}
-                                                            aria-expanded={!isCollapsed}
-                                                        >
-                                                            {row.label}
-                                                            <span
-                                                                className={`${styles.categoryChevron} ${isCollapsed ? styles.categoryChevronCollapsed : ''}`}
-                                                                aria-hidden
-                                                            >
-                                                                ▾
-                                                            </span>
-                                                        </button>
-                                                    )
-                                                }
-                                                if (collapsed[cat]) return null
-                                                return (
-                                                    <div key={`mrow-${i}-${tierIndex}`} className={styles.stackRow}>
-                                                        <dt className={`${styles.stackRowLabel} ${row.small ? styles.compareLabelSmall : ''}`}>{row.label}</dt>
-                                                        <dd className={styles.stackRowValue}>{row.values[tierIndex]}</dd>
-                                                    </div>
-                                                )
-                                            })
-                                        })()}
-                                    </dl>
-                                </div>
-                            ))}
-                        </div>
-
-                        {hiddenCount > 0 && (
-                            <div className={styles.compareMore}>
-                                <button type="button" className={styles.ctaSecondary} onClick={() => setShowAll(v => !v)} aria-expanded={showAll}>
-                                    {showAll
-                                        ? translate({ id: 'premium.compare.showLess', message: 'Replier le comparatif' })
-                                        : translate({ id: 'premium.compare.showAll', message: 'Voir les {count} autres lignes' }, { count: hiddenCount })}
-                                </button>
-                            </div>
-                        )}
+                        <Offers />
                     </div>
                 </section>
 
