@@ -1,0 +1,149 @@
+.scene {
+    position: relative;
+    width: min(100%, 540px);
+    margin-inline: auto;
+}
+
+.scene::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 20%, transparent), transparent);
+    pointer-events: none;
+}
+
+.stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+}
+
+.stage > * {
+    grid-area: 1 / 1;
+}
+
+.stage canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.playing {
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #ee7f77, #d35f5f 45%, #a561a3);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 28%), 0 18px 50px rgb(4 1 20 / 60%);
+    cursor: pointer;
+    transition: filter 0.4s, scale 0.2s;
+}
+
+.core:hover {
+    scale: 1.05;
+}
+
+.core:active {
+    scale: 0.97;
+}
+
+/* En partie, le doigt peut passer sur le centre sans gêner. */
+.core:disabled {
+    scale: none;
+    pointer-events: none;
+}
+
+.core img {
+    width: 88%;
+    filter: brightness(0) invert(1);
+}
+
+.core b {
+    color: #fff;
+    font-family: var(--ifm-heading-font-family);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.dimmed {
+    filter: grayscale(1) brightness(0.6);
+}
+
+/* Hauteur fixe : lancer une partie ne pousse pas la page. */
+.bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    color: #c9c7d4;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.bar p {
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.bonus {
+    color: #5fd39b;
+    font-weight: 700;
+}
+
+.sound {
+    display: grid;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.sound:hover {
+    color: #fff;
+}
+
+.core:focus-visible,
+.sound:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.touch {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .mouse {
+        display: none;
+    }
+
+    .touch {
+        display: inline;
+    }
+}
+
+@media (max-width: 991px) {
+    .scene {
+        width: min(100%, 400px);
+    }
+}

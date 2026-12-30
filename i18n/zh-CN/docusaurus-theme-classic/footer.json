@@ -27,6 +27,10 @@
     "message": "建议",
     "description": "The label of footer link with label=Suggestions linking to https://suggestions.raidprotect.bot"
   },
+  "link.item.label.Statuts des services": {
+    "message": "服务状态",
+    "description": "The label of footer link with label=Statuts des services linking to /status"
+  },
   "link.item.label.Mentions légales": {
     "message": "法律声明",
     "description": "The label of footer link with label=Mentions légales linking to /legal"

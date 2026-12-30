@@ -184,6 +184,8 @@ export default async function createConfigAsync() {
         },
         trailingSlash: false,
         customFields: {
+            // Lue par la page /status. STATUS_API_URL permet de viser une autre adresse en local.
+            statusApiUrl: (process.env.STATUS_API_URL?.trim() || 'https://dash.raidprotect.bot').replace(/\/+$/, ''),
             urls: {
                 main: {
                     fr: '/',
@@ -910,6 +912,11 @@ export default async function createConfigAsync() {
                             {
                                 label: 'Suggestions',
                                 to: 'https://suggestions.raidprotect.bot',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Statuts des services',
+                                to: '/status',
                                 target: '_self'
                             }
                         ],

@@ -12401,5 +12401,249 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "不同的伺服器會遇到不同的麻煩：看看我們給[遊戲伺服器](/communities/games)、[創作者的 Discord](/communities/creators) 和[企業 Discord](/business) 的建議。"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} 個伺服器",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "叢集 {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} 位成員",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "等待中",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "運行時間：{duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "每個叢集負責為一部分伺服器運行機器人。",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "各叢集詳情",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "機器人可能回應緩慢，或完全沒有回應。",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "部分伺服器上的 RaidProtect 出現異常",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "雙重護盾！",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "小遊戲：攔截垃圾訊息",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "用滑鼠或方向鍵轉動護盾。綠色獎勵要放進來。",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "玩攔截垃圾訊息小遊戲",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "圓環已修復！",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "攔截的垃圾訊息：{score}。最高紀錄：{best}。點擊標誌再玩一次。",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "滑動手指來轉動。綠色獎勵要放進來。",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "護盾變大了！",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect 在線上嗎？即時查看運作狀態，確認您的 Discord 伺服器是否受到故障影響。",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect 運作狀態",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "正在檢查機器人是否在線上……",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect 運作狀態",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "機器人在您的伺服器上沒有回應？",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "您的伺服器受影響了嗎？",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect 在此伺服器上沒有回應",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "無法讀取機器人狀態。請稍後再試。",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "請輸入伺服器 ID（一串數字）或邀請連結。",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "此邀請不存在或已過期。",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "查詢失敗。請稍後再試。",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "查詢過於頻繁。請稍後再試。",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "貼上伺服器的邀請連結或 ID，我們幫您檢查。",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "機器人沒有回應？請確認它已在您的伺服器中。",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "檢查您的伺服器",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "叢集 {cluster}，分片 {shard}。",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "服務此伺服器的 RaidProtect 在線上",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "服務此伺服器的 RaidProtect 正在重新連線",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "查詢中……",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "服務此伺服器的 RaidProtect 正在重新啟動",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "它會自動恢復，您不需要做任何事。",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "檢查",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "分片 {shard}，正在等待分配叢集。",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "所有伺服器上一切運作正常。",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect 在線上",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "機器人目前在所有伺服器上都沒有回應。",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect 發生故障",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "資訊不完整：部分叢集尚未回應。",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "本頁面每 {seconds} 秒更新一次。",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "機器人正在所有伺服器上陸續恢復。如果您的伺服器上還沒有回應，請耐心等候，不需要做任何事。",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect 正在重新啟動",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "資料更新於 {seconds} 秒前。",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "異常",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "離線",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "線上",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "重新啟動中",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "線上叢集",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "已連線的伺服器",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "這些伺服器的成員",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "無法讀取 RaidProtect 的狀態。機器人可能運作正常，請稍後再試。",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "無法取得狀態",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "我們的服務沒有回應。控制台很可能無法使用，機器人也可能受到影響。",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect 出現異常",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "線上分片：{ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

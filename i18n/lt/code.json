@@ -12401,5 +12401,249 @@
   },
   "learn.secure-discord-server.s2.4": {
     "message": "Ne visi serveriai pritraukia tas pačias bėdas: pažiūrėkite, ką patariame [žaidimų serveriui](/communities/games), [kūrėjo Discord](/communities/creators) ar [įmonės serveriui](/business)."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} serveris|{count} serveriai|{count} serverio|{count} serverių",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Klasteris {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} narys|{count} nariai|{count} nario|{count} narių",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Laukiama",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Veikimo laikas: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Kiekvienas klasteris aptarnauja dalį serverių.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Informacija pagal klasterius",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Botas gali atsakyti lėtai arba visai neatsakyti.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect veikia su sutrikimais kai kuriuose serveriuose",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Dvigubas skydas!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini žaidimas: blokuokite šlamštą",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Sukite skydą pele arba rodyklių klavišais. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Žaisti šlamšto blokavimą",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Žiedas sutaisytas!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Užblokuota šlamšto: {score}. Rekordas: {best}. Spustelėkite logotipą ir žaiskite dar kartą.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Braukite pirštu, kad suktumėte. Žalias premijas praleiskite.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Platesnis skydas!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Ar RaidProtect veikia? Stebėkite jo būseną tiesiogiai ir patikrinkite, ar gedimas paveikė jūsų Discord serverį.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Tikriname, ar botas veikia…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect būsena",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Botas jūsų serveryje neatsako?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Ar tai paveikė jūsų serverį?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect šiame serveryje neatsako",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Nepavyksta nuskaityti boto būsenos. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Įveskite savo serverio ID (skaitmenų seką) arba kvietimo nuorodą.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Šis kvietimas neegzistuoja arba nebegalioja.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Patikrinti nepavyko. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "Per daug patikrinimų iš eilės. Netrukus bandykite dar kartą.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Įklijuokite kvietimą į savo serverį arba jo ID, ir mes patikrinsime.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Botas neatsako? Įsitikinkite, kad jis yra jūsų serveryje.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Patikrinkite savo serverį",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Klasteris {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect šiam serveriui veikia",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect šiam serveriui jungiasi iš naujo",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Tikrinama…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect šiam serveriui paleidžiamas iš naujo",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Jis sugrįš pats, jums nieko nereikia daryti.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Tikrinti",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, laukia klasterio.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Viskas veikia visuose serveriuose.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect veikia",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Šiuo metu botas neatsako nė viename serveryje.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect neveikia",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Dalinis vaizdas: kai kurie klasteriai dar neatsakė.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Puslapis atnaujinamas kas {seconds} s.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Botas pamažu grįžta į visus serverius. Jei jūsiškiame jis dar neatsako, palaukite: jums nieko nereikia daryti.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect paleidžiamas iš naujo",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Šių duomenų senumas: {seconds} s.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Sutrikimai",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Neveikia",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Veikia",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Paleidžiama iš naujo",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "veikiančių klasterių",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "prijungtų serverių",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "narių šiuose serveriuose",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Nepavyksta nuskaityti RaidProtect būsenos. Botas gali puikiausiai veikti: netrukus bandykite dar kartą.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Būsena nepasiekiama",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Mūsų paslaugos neatsako. Dashboard greičiausiai neveikia, o sutrikimas gali paveikti ir botą.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect veikia su sutrikimais",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Veikiantys shardai: {ready} iš {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }
