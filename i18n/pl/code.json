@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Połknięty spam: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Nie ma tu strony, ale spamu do połknięcia nie brakuje."
-  },
   "notFound.snake.again": {
     "message": "Zagraj jeszcze raz"
-  },
-  "notFound.snake.play": {
-    "message": "Graj"
   },
   "notFound.snake.keys": {
     "message": "Strzałki na klawiaturze, by skręcać"

@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Yutulan spam: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Burada sayfa yok, ama yutulacak spam hâlâ var."
-  },
   "notFound.snake.again": {
     "message": "Tekrar oyna"
-  },
-  "notFound.snake.play": {
-    "message": "Oyna"
   },
   "notFound.snake.keys": {
     "message": "Dönmek için klavyedeki ok tuşları"

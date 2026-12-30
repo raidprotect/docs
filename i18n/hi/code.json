@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "निगले गए स्पैम: {score}"
   },
-  "notFound.snake.title": {
-    "message": "यहाँ कोई पेज नहीं है, पर निगलने के लिए स्पैम अभी बाकी है।"
-  },
   "notFound.snake.again": {
     "message": "फिर खेलें"
-  },
-  "notFound.snake.play": {
-    "message": "खेलें"
   },
   "notFound.snake.keys": {
     "message": "मुड़ने के लिए कीबोर्ड के ऐरो कीज़"

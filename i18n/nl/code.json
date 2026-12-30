@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam opgegeten: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Hier is geen pagina, maar er is nog spam om op te eten."
-  },
   "notFound.snake.again": {
     "message": "Opnieuw spelen"
-  },
-  "notFound.snake.play": {
-    "message": "Spelen"
   },
   "notFound.snake.keys": {
     "message": "Pijltjestoetsen om te draaien"

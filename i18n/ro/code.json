@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spamuri mâncate: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Aici nu e nicio pagină, dar mai e spam de mâncat."
-  },
   "notFound.snake.again": {
     "message": "Joacă din nou"
-  },
-  "notFound.snake.play": {
-    "message": "Joacă"
   },
   "notFound.snake.keys": {
     "message": "Săgețile tastaturii pentru a vira"

@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "食べたスパム：{score}"
   },
-  "notFound.snake.title": {
-    "message": "ページはありませんが、食べきれないスパムが残っています。"
-  },
   "notFound.snake.again": {
     "message": "もう一度"
-  },
-  "notFound.snake.play": {
-    "message": "プレイ"
   },
   "notFound.snake.keys": {
     "message": "矢印キーで曲がります"

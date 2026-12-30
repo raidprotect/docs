@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Спама съедено: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Страницы здесь нет, зато спама ещё хватает."
-  },
   "notFound.snake.again": {
     "message": "Ещё раз"
-  },
-  "notFound.snake.play": {
-    "message": "Играть"
   },
   "notFound.snake.keys": {
     "message": "Поворачивайте стрелками на клавиатуре"

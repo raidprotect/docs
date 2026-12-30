@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Lenyelt spamek: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Itt nincs oldal, de még maradt lenyelni való spam."
-  },
   "notFound.snake.again": {
     "message": "Újra"
-  },
-  "notFound.snake.play": {
-    "message": "Játék"
   },
   "notFound.snake.keys": {
     "message": "A billentyűzet nyilaival tudsz fordulni"

@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spämmiä syöty: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Sivua ei löytynyt, mutta spämmiä on vielä syötävänä."
-  },
   "notFound.snake.again": {
     "message": "Pelaa uudelleen"
-  },
-  "notFound.snake.play": {
-    "message": "Pelaa"
   },
   "notFound.snake.keys": {
     "message": "Käänny nuolinäppäimillä"

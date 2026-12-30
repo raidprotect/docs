@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Pojedenog spama: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ove stranice nema, ali spama za pojesti još ima."
-  },
   "notFound.snake.again": {
     "message": "Igraj ponovno"
-  },
-  "notFound.snake.play": {
-    "message": "Igraj"
   },
   "notFound.snake.keys": {
     "message": "Strelice na tipkovnici za skretanje"

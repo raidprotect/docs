@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "สแปมที่กินแล้ว: {score}"
   },
-  "notFound.snake.title": {
-    "message": "ไม่มีหน้านี้ แต่ยังมีสแปมให้กินอีกเพียบ"
-  },
   "notFound.snake.again": {
     "message": "เล่นอีกครั้ง"
-  },
-  "notFound.snake.play": {
-    "message": "เล่น"
   },
   "notFound.snake.keys": {
     "message": "ใช้ปุ่มลูกศรบนคีย์บอร์ดเพื่อเลี้ยว"

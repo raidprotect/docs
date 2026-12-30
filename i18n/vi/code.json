@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam đã nuốt: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ở đây không có trang nào, nhưng vẫn còn spam để nuốt."
-  },
   "notFound.snake.again": {
     "message": "Chơi lại"
-  },
-  "notFound.snake.play": {
-    "message": "Chơi"
   },
   "notFound.snake.keys": {
     "message": "Dùng phím mũi tên để rẽ"

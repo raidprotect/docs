@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Спаму з’їдено: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Тут немає сторінки, але спаму ще вдосталь."
-  },
   "notFound.snake.again": {
     "message": "Грати знову"
-  },
-  "notFound.snake.play": {
-    "message": "Грати"
   },
   "notFound.snake.keys": {
     "message": "Стрілки на клавіатурі, щоб повертати"

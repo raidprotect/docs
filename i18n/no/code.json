@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam spist: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ingen side her, men det er fortsatt spam å spise opp."
-  },
   "notFound.snake.again": {
     "message": "Spill igjen"
-  },
-  "notFound.snake.play": {
-    "message": "Spill"
   },
   "notFound.snake.keys": {
     "message": "Piltastene for å svinge"

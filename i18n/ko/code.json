@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "먹은 스팸: {score}"
   },
-  "notFound.snake.title": {
-    "message": "여기에는 페이지가 없지만, 먹을 스팸은 아직 남아 있어요."
-  },
   "notFound.snake.again": {
     "message": "다시 하기"
-  },
-  "notFound.snake.play": {
-    "message": "시작하기"
   },
   "notFound.snake.keys": {
     "message": "키보드 방향키로 방향을 바꿔요"

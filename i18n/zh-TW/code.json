@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "已吞掉的垃圾訊息：{score}"
   },
-  "notFound.snake.title": {
-    "message": "這裡沒有頁面，但還有垃圾訊息等著被吞掉。"
-  },
   "notFound.snake.again": {
     "message": "再玩一次"
-  },
-  "notFound.snake.play": {
-    "message": "開始遊戲"
   },
   "notFound.snake.keys": {
     "message": "用鍵盤方向鍵轉彎"

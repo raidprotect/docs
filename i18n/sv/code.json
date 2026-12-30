@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Slukad spam: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Ingen sida här, men det finns fortfarande spam att sluka."
-  },
   "notFound.snake.again": {
     "message": "Spela igen"
-  },
-  "notFound.snake.play": {
-    "message": "Spela"
   },
   "notFound.snake.keys": {
     "message": "Piltangenterna för att svänga"

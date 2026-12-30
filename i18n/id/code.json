@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam termakan: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Halaman tidak ada di sini, tapi masih ada spam untuk dimakan."
-  },
   "notFound.snake.again": {
     "message": "Main lagi"
-  },
-  "notFound.snake.play": {
-    "message": "Main"
   },
   "notFound.snake.keys": {
     "message": "Tombol panah untuk berbelok"

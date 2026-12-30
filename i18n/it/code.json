@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam mangiati: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Qui non c'è nessuna pagina, ma c'è ancora dello spam da mangiare."
-  },
   "notFound.snake.again": {
     "message": "Rigioca"
-  },
-  "notFound.snake.play": {
-    "message": "Gioca"
   },
   "notFound.snake.keys": {
     "message": "Frecce della tastiera per girare"

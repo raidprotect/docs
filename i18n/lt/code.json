@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Prarytas šlamštas: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Čia puslapio nėra, bet šlamšto dar liko ką praryti."
-  },
   "notFound.snake.again": {
     "message": "Žaisti iš naujo"
-  },
-  "notFound.snake.play": {
-    "message": "Žaisti"
   },
   "notFound.snake.keys": {
     "message": "Sukite klaviatūros rodyklėmis"

@@ -10826,14 +10826,8 @@
   "notFound.snake.score": {
     "message": "Spam που καταβροχθίστηκαν: {score}"
   },
-  "notFound.snake.title": {
-    "message": "Εδώ δεν υπάρχει σελίδα, αλλά έχει μείνει spam για να καταβροχθίσετε."
-  },
   "notFound.snake.again": {
     "message": "Παίξτε ξανά"
-  },
-  "notFound.snake.play": {
-    "message": "Παίξτε"
   },
   "notFound.snake.keys": {
     "message": "Χρησιμοποιήστε τα βέλη του πληκτρολογίου για να στρίψετε"
