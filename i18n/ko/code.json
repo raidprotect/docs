@@ -12401,5 +12401,249 @@
   },
   "commands.page.description": {
     "message": "RaidProtect의 모든 명령어를 분류별로 모았어요. 관리, 레이드 방어, 캡차, 로그, 백업과 옵션까지."
+  },
+  "status.cluster.guilds": {
+    "message": "서버 {count}개",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "클러스터 {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "멤버 {count}명",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "대기 중",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "가동 시간: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "각 클러스터가 일부 서버를 맡아 봇을 실행해요.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "클러스터별 상세 현황",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "봇이 느리게 응답하거나 아예 응답하지 않을 수 있어요.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "일부 서버에서 RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "이중 방패!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "미니게임: 스팸 막기",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "마우스나 방향키로 방패를 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "스팸 막기 게임 하기",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "고리 복구 완료!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "막은 스팸: {score}. 최고 기록: {best}. 로고를 클릭하면 다시 할 수 있어요.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "손가락을 밀어서 돌리세요. 초록색 보너스는 통과시키세요.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "방패가 넓어졌어요!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "RaidProtect가 온라인인가요? 실시간 상태를 확인하고 내 Discord 서버가 장애의 영향을 받는지 알아보세요.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "봇이 온라인인지 확인하고 있어요…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect 상태",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "내 서버에서 봇이 응답하지 않나요?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "내 서버도 영향을 받나요?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "이 서버에서 RaidProtect가 응답하지 않아요",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "봇 상태를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "서버 ID(숫자로 된 값)나 초대 링크를 입력해 주세요.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "존재하지 않거나 만료된 초대 링크예요.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "확인 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "서버의 초대 링크나 ID를 붙여 넣으면 확인해 드려요.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "봇이 응답하지 않나요? 서버에 봇이 있는지 확인해 주세요.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "내 서버 확인",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "클러스터 {cluster}, 샤드 {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "이 서버를 담당하는 RaidProtect는 온라인이에요",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "이 서버를 담당하는 RaidProtect가 다시 연결 중이에요",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "확인 중…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "이 서버를 담당하는 RaidProtect가 재시작 중이에요",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "자동으로 돌아오니 따로 하실 일은 없어요.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "확인",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "샤드 {shard}, 클러스터 배정 대기 중.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "모든 서버에서 전부 정상 작동하고 있어요.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect는 온라인이에요",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "지금은 어느 서버에서도 봇이 응답하지 않아요.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect가 중단됐어요",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "일부만 표시돼요: 아직 응답하지 않은 클러스터가 있어요.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "이 페이지는 {seconds}초마다 업데이트돼요.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "모든 서버에서 봇이 차례로 돌아오고 있어요. 내 서버에서 아직 응답이 없다면 기다려 주세요. 따로 하실 일은 없어요.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect가 재시작 중이에요",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "{seconds}초 전 데이터예요.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "장애",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "오프라인",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "온라인",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "재시작 중",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "온라인 클러스터",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "연결된 서버",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "해당 서버의 멤버",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect 상태를 불러올 수 없어요. 봇은 정상 작동 중일 수도 있어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "상태를 확인할 수 없음",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "저희 서비스가 응답하지 않아요. 대시보드는 아마 작동하지 않을 테고, 봇도 영향을 받을 수 있어요.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect에 장애가 있어요",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "온라인 샤드: {ready} / {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

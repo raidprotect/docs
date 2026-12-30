@@ -12397,11 +12397,11 @@
     "message": "Not every server attracts the same trouble: see what we recommend for a [gaming server](/communities/games), a [creator's Discord](/communities/creators) or [a company's](/business)."
   },
   "status.operational.title": {
-    "message": "RaidProtect is running normally",
+    "message": "RaidProtect is online",
     "description": "Status page: main heading, everything works"
   },
   "status.operational.text": {
-    "message": "The bot is online everywhere. You can also check your own server.",
+    "message": "Everything works, on every server.",
     "description": "Status page: text under the heading, everything works"
   },
   "status.disruption.title": {
@@ -12409,7 +12409,7 @@
     "description": "Status page: main heading, part of the bot is down"
   },
   "status.disruption.text": {
-    "message": "The bot may be slow to respond, or not respond at all. Check whether your server is affected.",
+    "message": "The bot may be slow to respond, or not respond at all.",
     "description": "Status page: text under the heading, part of the bot is down"
   },
   "status.outage.title": {
@@ -12484,10 +12484,6 @@
     "message": "Check your server",
     "description": "Status page: label of the server lookup field"
   },
-  "status.lookup.placeholder": {
-    "message": "Link (discord.gg/…) or ID",
-    "description": "Status page: placeholder of the server lookup field"
-  },
   "status.lookup.searching": {
     "message": "Checking…",
     "description": "Status page: lookup button while searching"
@@ -12506,7 +12502,7 @@
   },
   "status.lookup.reconnecting": {
     "message": "RaidProtect is reconnecting for this server",
-    "description": "Status page: lookup result, shard starting or reconnecting"
+    "description": "Status page: lookup result, shard reconnecting"
   },
   "status.lookup.place": {
     "message": "Cluster {cluster}, shard {shard}.",
@@ -12554,7 +12550,7 @@
   },
   "status.clusters.title": {
     "message": "Details by cluster",
-    "description": "Status page: heading of the clusters section"
+    "description": "Status page: accessible name of the clusters section"
   },
   "status.clusters.text": {
     "message": "Each cluster runs the bot for some of the servers.",
@@ -12895,5 +12891,77 @@
   },
   "commands.permission": {
     "message": "Required permission"
+  },
+  "status.game.double": {
+    "message": "Double shield!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini-game: block the spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Turn the shield with your mouse or the arrow keys. Let the green bonuses through.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Play block the spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Ring repaired!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spam blocked: {score}. Best: {best}. Click the logo to play again.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Slide your finger to turn. Let the green bonuses through.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Wider shield!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.lookup.ask": {
+    "message": "Is the bot not responding on your server?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Is your server affected?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.help": {
+    "message": "Paste an invite to your server or its ID, and we'll check for you.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect is restarting for this server",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "It comes back on its own, you don't have to do anything.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.restart.text": {
+    "message": "The bot is gradually coming back on every server. If it isn't responding on yours yet, just wait: you don't have to do anything.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect is restarting",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.state.restarting": {
+    "message": "Restarting",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.unreachable.text": {
+    "message": "Our services aren't responding. The dashboard is probably down, and the bot may be affected too.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect is disrupted",
+    "description": "Status page: main heading, our API does not answer"
   }
 }

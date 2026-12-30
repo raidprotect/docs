@@ -12401,5 +12401,249 @@
   },
   "commands.page.description": {
     "message": "RaidProtect की सभी कमांड, श्रेणी के अनुसार: मॉडरेशन, एंटी-रेड, कैप्चा, लॉग, बैकअप, हर कमांड के विकल्पों के साथ।"
+  },
+  "status.cluster.guilds": {
+    "message": "{count} सर्वर|{count} सर्वर",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "क्लस्टर {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} मेंबर|{count} मेंबर",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "इंतज़ार में",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "अपटाइम: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "हर क्लस्टर कुछ सर्वर के लिए बॉट चलाता है।",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "हर क्लस्टर का ब्यौरा",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "बॉट धीरे जवाब दे सकता है या बिल्कुल जवाब नहीं दे सकता।",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "कुछ सर्वर पर RaidProtect में दिक्कत है",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "दोहरी ढाल!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "मिनी-गेम: स्पैम रोकें",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "माउस या ऐरो कुंजियों से ढाल घुमाएँ। हरे बोनस को निकल जाने दें।",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "स्पैम रोकने का खेल खेलें",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "घेरा ठीक हो गया!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "रोके गए स्पैम: {score}। रिकॉर्ड: {best}। दोबारा खेलने के लिए लोगो पर क्लिक करें।",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "घुमाने के लिए उंगली सरकाएँ। हरे बोनस को निकल जाने दें।",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "ढाल बड़ी हो गई!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "क्या RaidProtect ऑनलाइन है? इसकी लाइव स्थिति देखें और जाँचें कि आपके Discord सर्वर पर किसी आउटेज का असर तो नहीं है।",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "RaidProtect की स्थिति",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "जाँच हो रही है कि बॉट ऑनलाइन है या नहीं…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "RaidProtect की स्थिति",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "आपके सर्वर पर बॉट जवाब नहीं दे रहा?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "क्या आपके सर्वर पर असर है?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "इस सर्वर के लिए RaidProtect जवाब नहीं दे रहा",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "बॉट की स्थिति पढ़ी नहीं जा सकी। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "अपने सर्वर की ID (अंकों की एक लड़ी) या इनवाइट लिंक डालें।",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "यह इनवाइट मौजूद नहीं है या इसकी अवधि खत्म हो चुकी है।",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "जाँच नहीं हो सकी। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "लगातार बहुत ज़्यादा बार जाँच की गई। थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "अपने सर्वर का इनवाइट या ID पेस्ट करें, हम जाँच कर देंगे।",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "बॉट जवाब नहीं दे रहा? देख लें कि वह आपके सर्वर में मौजूद है।",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "अपना सर्वर जाँचें",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "क्लस्टर {cluster}, शार्ड {shard}।",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "इस सर्वर के लिए RaidProtect ऑनलाइन है",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "इस सर्वर के लिए RaidProtect दोबारा कनेक्ट हो रहा है",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "जाँच जारी…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "इस सर्वर के लिए RaidProtect रीस्टार्ट हो रहा है",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "वह अपने आप लौट आएगा, आपको कुछ करने की ज़रूरत नहीं।",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "जाँचें",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "शार्ड {shard}, क्लस्टर का इंतज़ार।",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "सभी सर्वर पर सब कुछ ठीक चल रहा है।",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect ऑनलाइन है",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "फ़िलहाल बॉट किसी भी सर्वर पर जवाब नहीं दे रहा।",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect बंद है",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "अधूरी जानकारी: कुछ क्लस्टर ने अभी जवाब नहीं दिया है।",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "यह पेज हर {seconds} सेकंड में अपडेट होता है।",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "बॉट धीरे-धीरे सभी सर्वर पर लौट रहा है। अगर आपके सर्वर पर अभी जवाब नहीं दे रहा, तो थोड़ा रुकें: आपको कुछ करने की ज़रूरत नहीं।",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect रीस्टार्ट हो रहा है",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "यह डेटा {seconds} सेकंड पुराना है।",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "दिक्कत",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "ऑफ़लाइन",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "ऑनलाइन",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "रीस्टार्ट",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "क्लस्टर ऑनलाइन",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "जुड़े हुए सर्वर",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "उन सर्वर के मेंबर",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "RaidProtect की स्थिति पढ़ी नहीं जा सकी। हो सकता है बॉट ठीक काम कर रहा हो: थोड़ी देर में फिर कोशिश करें।",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "स्थिति उपलब्ध नहीं",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "हमारी सेवाएँ जवाब नहीं दे रहीं। डैशबोर्ड शायद काम न करे और बॉट पर भी असर हो सकता है।",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect में दिक्कत है",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "ऑनलाइन शार्ड: {total} में से {ready}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

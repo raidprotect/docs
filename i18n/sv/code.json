@@ -12401,5 +12401,249 @@
   },
   "commands.page.description": {
     "message": "Alla RaidProtects kommandon per kategori: moderering, antiraid, captcha, loggar, säkerhetskopior, med alla alternativ."
+  },
+  "status.cluster.guilds": {
+    "message": "{count} server|{count} servrar",
+    "description": "Status page: number of servers in a cluster (singular|plural)"
+  },
+  "status.cluster.label": {
+    "message": "Kluster {id}",
+    "description": "Status page: cluster name"
+  },
+  "status.cluster.members": {
+    "message": "{count} medlem|{count} medlemmar",
+    "description": "Status page: number of members in a cluster (singular|plural)"
+  },
+  "status.cluster.unassigned": {
+    "message": "Väntar",
+    "description": "Status page: group of shards that no cluster runs yet"
+  },
+  "status.cluster.uptime": {
+    "message": "Drifttid: {duration}",
+    "description": "Status page: time since the cluster started, e.g. \"Uptime: 12 days\""
+  },
+  "status.clusters.text": {
+    "message": "Varje kluster kör boten för en del av servrarna.",
+    "description": "Status page: explains shards and clusters"
+  },
+  "status.clusters.title": {
+    "message": "Detaljer per kluster",
+    "description": "Status page: accessible name of the clusters section"
+  },
+  "status.disruption.text": {
+    "message": "Boten kan svara långsamt eller inte alls.",
+    "description": "Status page: text under the heading, part of the bot is down"
+  },
+  "status.disruption.title": {
+    "message": "RaidProtect har störningar på vissa servrar",
+    "description": "Status page: main heading, part of the bot is down"
+  },
+  "status.game.double": {
+    "message": "Dubbel sköld!",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Minispel: blockera spammen",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Vrid skölden med musen eller piltangenterna. Släpp igenom de gröna bonusarna.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Spela: blockera spammen",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Ringen är lagad!",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Blockerad spam: {score}. Rekord: {best}. Klicka på loggan för att spela igen.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Dra med fingret för att vrida. Släpp igenom de gröna bonusarna.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Större sköld!",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.head.description": {
+    "message": "Är RaidProtect online? Följ statusen i realtid och kolla om din Discord-server påverkas av ett driftstopp.",
+    "description": "Status page: meta description"
+  },
+  "status.head.title": {
+    "message": "Status för RaidProtect",
+    "description": "Status page: browser tab title"
+  },
+  "status.loading.text": {
+    "message": "Vi kollar om boten är online…",
+    "description": "Status page: text under the heading while loading"
+  },
+  "status.loading.title": {
+    "message": "Status för RaidProtect",
+    "description": "Status page: main heading while loading"
+  },
+  "status.lookup.ask": {
+    "message": "Svarar inte boten hos dig?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Påverkas din server?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.down": {
+    "message": "RaidProtect svarar inte för den här servern",
+    "description": "Status page: lookup result, shard down"
+  },
+  "status.lookup.error.fleetUnavailable": {
+    "message": "Vi kan inte läsa av botens status. Försök igen om en stund.",
+    "description": "Status page: lookup error, no fleet data to compute the shard"
+  },
+  "status.lookup.error.invalidQuery": {
+    "message": "Ange din servers ID (en sifferföljd) eller en inbjudningslänk.",
+    "description": "Status page: lookup error, query is not a snowflake or an invite"
+  },
+  "status.lookup.error.inviteNotFound": {
+    "message": "Den här inbjudan finns inte eller har gått ut.",
+    "description": "Status page: lookup error, invite unknown or expired"
+  },
+  "status.lookup.error.network": {
+    "message": "Kontrollen misslyckades. Försök igen om en stund.",
+    "description": "Status page: lookup error, the invite lookup failed on the network"
+  },
+  "status.lookup.error.rateLimited": {
+    "message": "För många kontroller i rad. Försök igen om en stund.",
+    "description": "Status page: lookup error, Discord rate limited the invite lookup"
+  },
+  "status.lookup.help": {
+    "message": "Klistra in en inbjudan till din server eller dess ID, så kollar vi åt dig.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.hint": {
+    "message": "Svarar inte boten? Kontrollera att den finns på din server.",
+    "description": "Status page: hint when the shard is online"
+  },
+  "status.lookup.label": {
+    "message": "Kontrollera din server",
+    "description": "Status page: label of the server lookup field"
+  },
+  "status.lookup.place": {
+    "message": "Kluster {cluster}, shard {shard}.",
+    "description": "Status page: where the server is"
+  },
+  "status.lookup.ready": {
+    "message": "RaidProtect är online för den här servern",
+    "description": "Status page: lookup result, must not claim the bot is on the server"
+  },
+  "status.lookup.reconnecting": {
+    "message": "RaidProtect återansluter för den här servern",
+    "description": "Status page: lookup result, shard reconnecting"
+  },
+  "status.lookup.searching": {
+    "message": "Kontrollerar…",
+    "description": "Status page: lookup button while searching"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect startar om för den här servern",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Den kommer tillbaka av sig själv, du behöver inte göra något.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.lookup.submit": {
+    "message": "Kontrollera",
+    "description": "Status page: lookup button"
+  },
+  "status.lookup.unassigned": {
+    "message": "Shard {shard}, väntar på ett kluster.",
+    "description": "Status page: the shard has no cluster yet"
+  },
+  "status.operational.text": {
+    "message": "Allt fungerar, på alla servrar.",
+    "description": "Status page: text under the heading, everything works"
+  },
+  "status.operational.title": {
+    "message": "RaidProtect är online",
+    "description": "Status page: main heading, everything works"
+  },
+  "status.outage.text": {
+    "message": "Boten svarar inte på någon server just nu.",
+    "description": "Status page: text under the heading, outage"
+  },
+  "status.outage.title": {
+    "message": "RaidProtect ligger nere",
+    "description": "Status page: main heading, outage"
+  },
+  "status.partial": {
+    "message": "Ofullständig vy: vissa kluster har inte svarat än.",
+    "description": "Status page: note when some clusters have not answered yet"
+  },
+  "status.refresh": {
+    "message": "Sidan uppdateras var {seconds}:e sekund.",
+    "description": "Status page: refresh interval"
+  },
+  "status.restart.text": {
+    "message": "Boten kommer tillbaka stegvis på alla servrar. Om den inte svarar på din än, vänta lite: du behöver inte göra något.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect startar om",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.stale": {
+    "message": "Uppgifterna är {seconds} sekunder gamla.",
+    "description": "Status page: age of the data"
+  },
+  "status.state.degraded": {
+    "message": "Störning",
+    "description": "Status page: cluster state degraded"
+  },
+  "status.state.down": {
+    "message": "Offline",
+    "description": "Status page: cluster state down"
+  },
+  "status.state.operational": {
+    "message": "Online",
+    "description": "Status page: cluster state operational"
+  },
+  "status.state.restarting": {
+    "message": "Startar om",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.totals.clusters": {
+    "message": "kluster online",
+    "description": "Status page: online clusters over all clusters"
+  },
+  "status.totals.guilds": {
+    "message": "anslutna servrar",
+    "description": "Status page: servers currently connected"
+  },
+  "status.totals.members": {
+    "message": "medlemmar på de servrarna",
+    "description": "Status page: members of the connected servers"
+  },
+  "status.unavailable.text": {
+    "message": "Vi kan inte läsa av RaidProtects status. Boten kan mycket väl fungera som vanligt: försök igen om en stund.",
+    "description": "Status page: text under the heading when the status cannot be read"
+  },
+  "status.unavailable.title": {
+    "message": "Status ej tillgänglig",
+    "description": "Status page: main heading when the status cannot be read"
+  },
+  "status.unreachable.text": {
+    "message": "Våra tjänster svarar inte. Dashboarden fungerar troligen inte, och boten kan också vara påverkad.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect har störningar",
+    "description": "Status page: main heading, our API does not answer"
+  },
+  "status.cluster.ready": {
+    "message": "Shards online: {ready} av {total}",
+    "description": "Status page: online shards over total shards in a cluster"
   }
 }

@@ -2659,10 +2659,6 @@
     "message": "Vérifier votre serveur",
     "description": "Status page: label of the server lookup field"
   },
-  "status.lookup.placeholder": {
-    "message": "Lien (discord.gg/…) ou ID",
-    "description": "Status page: placeholder of the server lookup field"
-  },
   "status.lookup.searching": {
     "message": "Recherche…",
     "description": "Status page: lookup button while searching"
@@ -2681,7 +2677,7 @@
   },
   "status.lookup.reconnecting": {
     "message": "RaidProtect se reconnecte pour ce serveur",
-    "description": "Status page: lookup result, shard starting or reconnecting"
+    "description": "Status page: lookup result, shard reconnecting"
   },
   "status.lookup.place": {
     "message": "Cluster {cluster}, shard {shard}.",
@@ -2729,7 +2725,7 @@
   },
   "status.clusters.title": {
     "message": "Le détail par cluster",
-    "description": "Status page: heading of the clusters section"
+    "description": "Status page: accessible name of the clusters section"
   },
   "status.clusters.text": {
     "message": "Chaque cluster fait tourner le bot pour une partie des serveurs.",
@@ -3070,5 +3066,77 @@
   },
   "commands.permission": {
     "message": "Permission demandée"
+  },
+  "status.game.double": {
+    "message": "Double bouclier !",
+    "description": "Status page: mini-game bonus, a second shield for a few seconds"
+  },
+  "status.game.label": {
+    "message": "Mini-jeu : bloquez le spam",
+    "description": "Status page: accessible name of the mini-game"
+  },
+  "status.game.mouse": {
+    "message": "Tournez le bouclier à la souris ou avec les flèches. Laissez passer les bonus verts.",
+    "description": "Status page: mini-game controls with a mouse or keyboard"
+  },
+  "status.game.play": {
+    "message": "Jouer à bloquer le spam",
+    "description": "Status page: accessible name of the logo, which starts the mini-game"
+  },
+  "status.game.repair": {
+    "message": "Anneau réparé !",
+    "description": "Status page: mini-game bonus, the broken parts are back"
+  },
+  "status.game.score": {
+    "message": "Spams bloqués : {score}. Record : {best}. Cliquez sur le logo pour rejouer.",
+    "description": "Status page: mini-game result"
+  },
+  "status.game.touch": {
+    "message": "Glissez le doigt pour tourner. Laissez passer les bonus verts.",
+    "description": "Status page: mini-game controls on a touch screen"
+  },
+  "status.game.wide": {
+    "message": "Bouclier agrandi !",
+    "description": "Status page: mini-game bonus, the shield is larger for a few seconds"
+  },
+  "status.lookup.ask": {
+    "message": "Le bot ne répond pas chez vous ?",
+    "description": "Status page: question above the server lookup field, everything works"
+  },
+  "status.lookup.askAffected": {
+    "message": "Votre serveur est-il concerné ?",
+    "description": "Status page: question above the server lookup field, part of the bot is down"
+  },
+  "status.lookup.help": {
+    "message": "Collez une invitation de votre serveur ou son ID, on vérifie pour vous.",
+    "description": "Status page: help above the server lookup field"
+  },
+  "status.lookup.starting": {
+    "message": "RaidProtect redémarre pour ce serveur",
+    "description": "Status page: lookup result, shard starting"
+  },
+  "status.lookup.startingHint": {
+    "message": "Il revient tout seul, vous n'avez rien à faire.",
+    "description": "Status page: hint when the shard is starting"
+  },
+  "status.restart.text": {
+    "message": "Le bot revient petit à petit sur tous les serveurs. S'il ne répond pas sur le vôtre, patientez : vous n'avez rien à faire.",
+    "description": "Status page: text under the heading, the bot is restarting"
+  },
+  "status.restart.title": {
+    "message": "RaidProtect redémarre",
+    "description": "Status page: main heading, the bot is restarting"
+  },
+  "status.state.restarting": {
+    "message": "Redémarre",
+    "description": "Status page: cluster state, the cluster is restarting"
+  },
+  "status.unreachable.text": {
+    "message": "Nos services ne répondent pas. Le dashboard ne marche sans doute pas, et le bot peut être touché aussi.",
+    "description": "Status page: text under the heading, our API does not answer"
+  },
+  "status.unreachable.title": {
+    "message": "RaidProtect est perturbé",
+    "description": "Status page: main heading, our API does not answer"
   }
 }

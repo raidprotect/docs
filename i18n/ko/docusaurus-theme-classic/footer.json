@@ -33,7 +33,7 @@
   },
   "link.item.label.Statuts des services": {
     "message": "서비스 상태",
-    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+    "description": "The label of footer link with label=Statuts des services linking to /status"
   },
   "link.item.label.Blog": {
     "message": "블로그",

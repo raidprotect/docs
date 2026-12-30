@@ -53,7 +53,7 @@
   },
   "link.item.label.Statuts des services": {
     "message": "Hizmet durumu",
-    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+    "description": "The label of footer link with label=Statuts des services linking to /status"
   },
   "link.title.Pour qui ?": {
     "message": "Kimler için?",
