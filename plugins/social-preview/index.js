@@ -108,6 +108,9 @@ const STAT = {
 
 // Pages marketing (chemins relatifs à l'outDir de la locale).
 const MARKETING = [
+  'commands.html',
+  'faq.html',
+  'facts.html',
   'premium.html',
   'business.html',
   'communities/games.html',

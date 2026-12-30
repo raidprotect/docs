@@ -12584,11 +12584,218 @@
   "commands.page.description": {
     "message": "All RaidProtect commands, sorted by category: moderation, anti-raid, captcha, logs, backups, with the options of each."
   },
+  "facts.title": {
+    "message": "RaidProtect at a glance"
+  },
+  "facts.metaTitle": {
+    "message": "RaidProtect at a glance: features, pricing and limits"
+  },
+  "facts.description": {
+    "message": "What RaidProtect does, what the free version includes, what Premium costs and what the bot doesn’t do. A fact sheet for you and for AI assistants."
+  },
+  "facts.intro": {
+    "message": "This page sums up RaidProtect in a few facts you can check, for you and for the AI assistants that answer questions about the bot."
+  },
+  "facts.summary": {
+    "message": "The essentials"
+  },
+  "facts.summary.what": {
+    "message": "RaidProtect is a protection bot for Discord: it defends a server against raids, spam and scams, and helps its team moderate."
+  },
+  "facts.summary.reach": {
+    "message": "It is on more than 400,000 servers and available in 30 languages."
+  },
+  "facts.summary.free": {
+    "message": "The main protections are free: anti-raid, anti-spam, captcha, ScamLens and moderation."
+  },
+  "facts.summary.company": {
+    "message": "It is published by the French company French Community Agency (SAS)."
+  },
+  "facts.summary.official": {
+    "message": "The official website is raidprotect.bot. Copies of the bot use the same name: the official invite link is the one on this website."
+  },
+  "facts.features": {
+    "message": "Features"
+  },
+  "facts.pricing": {
+    "message": "Pricing"
+  },
+  "facts.pricing.free": {
+    "message": "Free: $0, with no time limit."
+  },
+  "facts.pricing.founder": {
+    "message": "Premium Founder: $2.99 per month and per server, excluding tax, instead of $5.99. This price stays the same as long as the subscription is active. You buy it in Discord and can cancel at any time."
+  },
+  "facts.pricing.business": {
+    "message": "Business: on request, with a dedicated instance and hands-on support."
+  },
   "nav.compare": {
     "message": "Compare free and Premium"
   },
+  "facts.limits": {
+    "message": "Limits of the free version"
+  },
+  "facts.limits.row": {
+    "message": "Setting"
+  },
+  "facts.limits.free": {
+    "message": "Free"
+  },
+  "facts.premium": {
+    "message": "Premium only"
+  },
+  "facts.not": {
+    "message": "What RaidProtect doesn’t do"
+  },
+  "facts.not.music": {
+    "message": "It isn’t an all-purpose bot: it has no music, games or levels."
+  },
+  "facts.not.messages": {
+    "message": "Its backups contain channels, roles and permissions, never messages."
+  },
+  "facts.not.ip": {
+    "message": "Its captcha doesn’t collect members’ IP addresses."
+  },
+  "facts.not.hierarchy": {
+    "message": "It can’t sanction a member whose role is above its own: that is a Discord rule."
+  },
+  "facts.not.official": {
+    "message": "It isn’t made by Discord."
+  },
+  "facts.sources": {
+    "message": "Where to check"
+  },
+  "facts.sources.docs": {
+    "message": "Documentation"
+  },
   "nav.commands": {
     "message": "All commands"
+  },
+  "faqPage.title": {
+    "message": "Frequently asked questions"
+  },
+  "facts.sources.changelog": {
+    "message": "What’s new in each version"
+  },
+  "faqPage.start": {
+    "message": "Getting started with RaidProtect"
+  },
+  "faqPage.what.q": {
+    "message": "What does RaidProtect do?"
+  },
+  "faqPage.what.a": {
+    "message": "RaidProtect is a protection bot for Discord. It defends your server against raids, spam and scams, and helps your team moderate."
+  },
+  "nav.features": {
+    "message": "All features"
+  },
+  "faqPage.add.q": {
+    "message": "How do I add RaidProtect to my server?"
+  },
+  "faqPage.add.a": {
+    "message": "Click “Add the bot” at the top of this website, choose your server and grant the Administrator permission. Then type /setup: the assistant turns on the recommended protections. Copies of the bot use the same name, so only invite it from our website."
+  },
+  "faqPage.add.more": {
+    "message": "Setup guide"
+  },
+  "faqPage.admin.q": {
+    "message": "Why does the bot ask for the Administrator permission?"
+  },
+  "faqPage.admin.a": {
+    "message": "It lets the bot moderate all your channels with no extra setup. Also place its role at the same level as your administrators’ role: Discord doesn’t let it sanction a member whose role is above its own."
+  },
+  "faqPage.language.q": {
+    "message": "Is RaidProtect available in my language?"
+  },
+  "faqPage.language.a": {
+    "message": "The bot speaks 30 languages. You choose the server’s language in /settings, and each member can choose their own with /me."
+  },
+  "faqPage.language.more": {
+    "message": "Available languages"
+  },
+  "faqPage.protection": {
+    "message": "Protecting your server"
+  },
+  "faqPage.raid.q": {
+    "message": "My server is being raided, what should I do?"
+  },
+  "faqPage.raid.a": {
+    "message": "Type /raidmode to stop new members from joining. If raiders who already joined are spamming, lock the targeted channels with /lock. Once things calm down, ban the remaining accounts and repair the affected channels with /backup."
+  },
+  "faqPage.raid.more": {
+    "message": "Anti-raid in detail"
+  },
+  "faqPage.captcha.q": {
+    "message": "Is the captcha mandatory?"
+  },
+  "faqPage.captcha.a": {
+    "message": "No. You choose whether to turn it on for every new member, or only during a raid."
+  },
+  "faqPage.captcha.more": {
+    "message": "The captcha in detail"
+  },
+  "faqPage.scam.q": {
+    "message": "Does the bot delete scam images?"
+  },
+  "faqPage.scam.a": {
+    "message": "Yes. ScamLens is on as soon as the bot joins: it deletes known scam images and sanctions the account that posts them."
+  },
+  "faqPage.scam.more": {
+    "message": "ScamLens in detail"
+  },
+  "faqPage.restore.q": {
+    "message": "Can I recover a deleted channel?"
+  },
+  "faqPage.restore.a": {
+    "message": "Yes, with /backup, if a backup exists: the channel is recreated with its permissions. Its messages can’t be recovered."
+  },
+  "faqPage.restore.more": {
+    "message": "Backups in detail"
+  },
+  "faqPage.commands": {
+    "message": "Commands and common problems"
+  },
+  "faqPage.list.q": {
+    "message": "Where can I find the list of commands?"
+  },
+  "faqPage.list.a": {
+    "message": "The commands page groups them by module, with their options and the permission they need. On Discord, type / in a channel."
+  },
+  "faqPage.error.q": {
+    "message": "The bot shows an error or doesn’t sanction anyone, what should I do?"
+  },
+  "faqPage.error.a": {
+    "message": "Check that it has the Administrator permission and that its role is high enough in the role list. Staff are also ignored by the anti-spam by default: that is often the reason when you test with your own account."
+  },
+  "faqPage.error.more": {
+    "message": "All common problems"
+  },
+  "faqPage.support.q": {
+    "message": "How do I contact support?"
+  },
+  "faqPage.support.a": {
+    "message": "Join our Discord server: our team answers you directly."
+  },
+  "faqPage.support.more": {
+    "message": "Join the support server"
+  },
+  "faqPage.premium": {
+    "message": "Free and Premium"
+  },
+  "faqPage.free.q": {
+    "message": "Is RaidProtect free?"
+  },
+  "faqPage.free.a": {
+    "message": "Yes. Anti-raid, anti-spam, captcha, ScamLens and moderation are free. Premium raises some limits and adds customization."
+  },
+  "faqPage.metaTitle": {
+    "message": "FAQ: common questions about RaidProtect"
+  },
+  "faqPage.description": {
+    "message": "Setup, permissions, raids, captcha, commands, Premium: answers to the most common questions about RaidProtect, the Discord protection bot."
+  },
+  "faqPage.intro": {
+    "message": "Answers to the questions we get most often about RaidProtect."
   },
   "commands.search": {
     "message": "Search for a command"

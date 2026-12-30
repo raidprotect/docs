@@ -27,7 +27,7 @@ const LATEST_POSTS = 2;
 const DOCS_QUICK_LINKS = [
   'docs/setup.html',
   'docs/features.html',
-  'docs/commands.html',
+  'commands.html',
   'docs/guides/malfunctions.html',
 ];
 
@@ -436,7 +436,7 @@ function recapCard(locale, base) {
 function premiumTexts(siteDir, locale) {
   const file = path.join(siteDir, 'i18n', locale, 'code.json');
   const json = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
-  const page = fs.readFileSync(path.join(siteDir, 'src/pages/premium.tsx'), 'utf8');
+  const page = ['src/pages/premium.tsx', 'src/data/premiumRows.ts'].map((source) => fs.readFileSync(path.join(siteDir, source), 'utf8')).join('\n');
   return (key) => {
     const id = `premium.${key}`;
     if (json[id]) return json[id].message;

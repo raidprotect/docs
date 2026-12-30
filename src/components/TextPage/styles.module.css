@@ -1,0 +1,41 @@
+.page {
+  padding: 64px 0 120px;
+}
+
+.column {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 30px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.column h1.title {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 56px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.column .intro {
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+.column h2 {
+  margin: 56px 0 16px;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding: 40px 0 80px;
+  }
+
+  .column h1.title {
+    font-size: 38px;
+  }
+}

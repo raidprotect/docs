@@ -3,6 +3,7 @@ import Layout from '@theme/Layout'
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
 import Translate, { translate } from '@docusaurus/Translate'
+import useBrokenLinks from '@docusaurus/useBrokenLinks'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 
 import { localizedRedirectUrl } from '@site/src/utils/links'
@@ -10,6 +11,7 @@ import Servers from '@site/src/components/landing/Servers'
 import IdentityMockup from '@site/src/components/IdentityMockup'
 import TierBadge, { type Tier as BadgeTier } from '@site/src/components/TierBadge'
 import styles from './premium.module.css'
+import { compareRows } from '@site/src/data/premiumRows'
 
 /** Type de mise en scène CSS associée à chaque avantage (aucune image). */
 type SceneKind = 'kickMode' | 'authLimits' | 'sanctionRename' | 'panels' | 'honeypot' | 'slowmode' | 'limits' | 'captcha'
@@ -642,6 +644,7 @@ function FeatureScene({ kind }: { kind: SceneKind }): React.ReactNode {
 }
 
 export default function PremiumPage(): React.ReactNode {
+    useBrokenLinks().collectAnchor('compare')
     useSpotlight(`.${styles.featureCard}`)
     const stats = useStats()
     const {
@@ -794,91 +797,10 @@ export default function PremiumPage(): React.ReactNode {
 
     const yes = <span className={styles.checkYes} aria-label={translate({ id: 'premium.compare.included', message: 'Inclus' })}>✓</span>
     const no  = <span className={styles.checkNo} aria-label={translate({ id: 'premium.compare.notIncluded', message: 'Non inclus' })}>✗</span>
-    const custom = translate({ id: 'premium.compare.custom', message: 'Custom' })
-
-    const COMPARE_ROWS: Row[] = [
-        { type: 'category', label: translate({ id: 'premium.compare.cat.essential', message: 'Protection & modération' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antispam', message: 'Anti-spam adaptatif' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.captcha', message: 'Captcha & vérification' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antiraid', message: 'Anti-raid automatique' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.antiscam', message: 'Anti-Scam & ScamLens' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.moderation', message: 'Modération complète (ban, kick, mute, jail…)' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.kickMode', message: 'Mode expulsion + DM (Fermeture des Jointures & Mode raid)' }), values: [no, yes, yes], small: true },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.preventiveSlowmode', message: 'Slowmode préventif (jusqu\'à 6 salons)' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.disconVoice', message: 'Salon vocal de statut du DISCON' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.autoDeleteInvites', message: 'Suppression automatique des invitations d\'un membre sanctionné' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.inviteAutoLimit', message: 'Limite automatique des invitations (999, 990 ou 950)' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.automod', message: 'Automod' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.imageCatalog', message: 'Catalogue personnalisé d\'images ScamLens (listes)' }), values: [no, '2', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.imageListSanction', message: 'Sanction propre à chaque liste d\'images ScamLens' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkDomains', message: 'Domaines autorisés (écran Liens)' }), values: ['25', '100', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkThemes', message: 'Suppression des liens raccourcis et des sites de jeux d\'argent, de rencontres ou de piratage' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.linkActions', message: 'Action propre à chaque type de lien' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.serverLists', message: 'Serveurs par liste (filtre Autres serveurs)' }), values: ['25', '50', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.serverListThresholds', message: 'Seuils de membres des listes de serveurs personnalisés' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.fileRules', message: 'Règles d\'extensions de fichiers par salon' }), values: ['1', '20', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.fileCategories', message: 'Règles d\'extensions par catégorie' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.privateInvites', message: 'Invitations d\'ami et de groupe réglées à part' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.arrivals', message: 'Arrivées' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.autoroles', message: 'Rôles automatiques' }), values: ['3', '10', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.botRoles', message: 'Rôles des bots' }), values: ['1', '15', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeButtons', message: 'Boutons du message de bienvenue' }), values: ['2', '4', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeColor', message: 'Couleur du message de bienvenue' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeTexts', message: 'Textes de bienvenue tirés au hasard' }), values: ['2', '4', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeCardColor', message: 'Fond de la carte de bienvenue à votre couleur' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.captchaIcon', message: 'Captcha à l\'image de votre serveur' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.reports', message: 'Signalements' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.trustedRole', message: 'Rôle de confiance (timeout préventif)' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.authManager', message: 'Authentification Manager' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.protectedRoles', message: 'Rôles protégés' }), values: ['3', '10', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.authorizedUsers', message: 'Utilisateurs autorisés' }), values: ['20', '50', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.sessionDuration', message: 'Durée de session' }), values: ['8 h', '24 h', custom] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.display', message: 'Display public' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.panels', message: 'Panneaux d\'information' }), values: [
-            translate({ id: 'premium.compare.row.panels.free', message: '2 + 1 Jail' }),
-            translate({ id: 'premium.compare.row.panels.founder', message: '4 + 1 Jail' }),
-            custom,
-        ] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.staffPanels', message: 'Panneaux /display staff' }), values: [
-            translate({ id: 'premium.compare.row.staffPanels.free', message: '1 + DISCON' }),
-            translate({ id: 'premium.compare.row.staffPanels.founder', message: '4 + DISCON' }),
-            custom,
-        ] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.honeypot', message: 'HoneyPot' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.banSoftban', message: 'Bannissement & softban' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.kickTimeout', message: 'Kick, Timeout, Jail, Mute' }), values: [no, yes, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.transparency', message: 'Transparence' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.recapCount', message: 'Récapitulatifs simultanés' }), values: ['1', '5', custom] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.recapWindow', message: 'Fenêtre de publication des récaps' }), values: [
-            translate({ id: 'premium.compare.row.recapWindow.free', message: '12 h' }),
-            translate({ id: 'premium.compare.row.recapWindow.premium', message: '≈ 2 h' }),
-            translate({ id: 'premium.compare.row.recapWindow.business', message: '≈ 1 min' }),
-        ] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.customization', message: 'Personnalisation' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.botIdentity', message: 'Pseudo, avatar et bannière du bot' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.publicMessage', message: 'Message public de sanction masquable' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.nameStyle', message: 'Style d\'écriture du nom (8 polices, 4 effets)' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.customSanctions', message: 'Noms de sanctions personnalisés' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.bio', message: 'Bio personnalisable' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.dedicatedInstance', message: 'Instance dédiée et isolée' }), values: [no, no, yes] },
-
-        { type: 'category', label: translate({ id: 'premium.compare.cat.support', message: 'Accompagnement' }) },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.communitySupport', message: 'Support communautaire' }), values: [yes, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.betaAccess', message: 'Accès aux fonctionnalités en bêta publique' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.exclusiveRole', message: 'Rôle exclusif sur le serveur RaidProtect' }), values: [no, yes, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.prioritySupport', message: 'Support prioritaire' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.audit', message: 'Audit initial du serveur' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.customIntegration', message: 'Intégration sur mesure' }), values: [no, no, yes] },
-        { type: 'feature', label: translate({ id: 'premium.compare.row.expertFollowup', message: 'Suivi régulier avec un expert' }), values: [no, no, yes] },
-    ]
+    const COMPARE_ROWS: Row[] = compareRows().map(row => row.type === 'category' ? row : {
+        ...row,
+        values: row.values.map(value => value === true ? yes : value === false ? no : value) as [React.ReactNode, React.ReactNode, React.ReactNode],
+    })
 
     const firstHidden = COMPARE_ROWS.findIndex((row, i) => row.type === 'category' && COMPARE_ROWS.slice(0, i).filter(r => r.type === 'category').length === 4)
     const visibleRows = showAll || firstHidden < 0 ? COMPARE_ROWS : COMPARE_ROWS.slice(0, firstHidden)
