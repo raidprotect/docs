@@ -1,5 +1,6 @@
 /* Donne le style d'une commande Discord aux commandes citées dans la doc (`/ban`) et leur ajoute une fiche au survol.
  * Tout vient des tableaux de `_commands.mdx` dans la langue, et la permission par défaut de `permissions.json` (relevé dans le bot).
+ * Les options de chaque commande, avec les noms que Discord affiche, viennent de `options.json` (relevé dans le bot).
  * Les mêmes données forment la page /commands (`src/components/CommandsPage`), qui reprend aussi les autres sections du fichier. */
 
 import fs from 'node:fs';
@@ -9,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const permissions = JSON.parse(fs.readFileSync(path.join(here, 'permissions.json'), 'utf8'));
+const options = JSON.parse(fs.readFileSync(path.join(here, 'options.json'), 'utf8'));
 const registries = new Map();
 
 const plain = (markdown) => markdown.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '').trim();
@@ -86,14 +88,15 @@ function match(registry, text) {
   return null;
 }
 
-/* Le bas de la page /commands : `_commands.mdx` sans ses tableaux de commandes. */
+/* Le bas de la page /commands : `_commands.mdx` sans ses tableaux de commandes, ni la légende des prototypes qu'ils contiennent. */
 function keepGuides(tree) {
   const sections = [];
   for (const node of tree.children) {
     if (node.type === 'heading' && node.depth === 2) sections.push([node]);
     else if (node.type !== 'thematicBreak') sections.at(-1)?.push(node);
   }
-  tree.children = sections.filter((nodes) => !nodes.some((node) => node.type === 'table')).flat();
+  // La première section est la légende des prototypes.
+  tree.children = sections.slice(1).filter((nodes) => !nodes.some((node) => node.type === 'table')).flat();
 }
 
 const attribute = (name, value) => ({type: 'mdxJsxAttribute', name, value});
@@ -153,7 +156,12 @@ export function commandsPlugin({i18n, baseUrl}) {
       for (const [name, {section, category, ...info}] of registry) {
         if (!info.syntax) continue;
         const group = groups.get(section) ?? {id: section, label: category, commands: []};
-        group.commands.push({name, ...info});
+        const texts = options.texts[locale] ?? options.texts.en;
+        group.commands.push({
+          name,
+          ...info,
+          options: options.commands[name]?.map((option) => ({...option, text: texts[option.text]})),
+        });
         groups.set(section, group);
       }
       const data = await actions.createData('commands.json', JSON.stringify([...groups.values()]));

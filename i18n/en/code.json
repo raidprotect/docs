@@ -12801,7 +12801,7 @@
     "message": "Search for a command"
   },
   "commands.page.intro": {
-    "message": "RaidProtect’s {count} commands, with their options and the permission they need. Click a command to read its documentation."
+    "message": "All {count} RaidProtect commands. Click a command to see its options and the permission it needs."
   },
   "commands.filters": {
     "message": "Filter by module"
@@ -12859,5 +12859,41 @@
   },
   "nav.docs": {
     "message": "See the full documentation"
+  },
+  "commands.type.user": {
+    "message": "User"
+  },
+  "commands.type.channel": {
+    "message": "Channel"
+  },
+  "commands.type.role": {
+    "message": "Role"
+  },
+  "commands.type.duration": {
+    "message": "Duration"
+  },
+  "commands.type.number": {
+    "message": "Number"
+  },
+  "commands.type.boolean": {
+    "message": "Yes or no"
+  },
+  "commands.type.choice": {
+    "message": "List of choices"
+  },
+  "commands.type.text": {
+    "message": "Text"
+  },
+  "commands.required": {
+    "message": "Required"
+  },
+  "commands.optional": {
+    "message": "Optional"
+  },
+  "commands.noOption": {
+    "message": "This command has no options: type it as is."
+  },
+  "commands.doc": {
+    "message": "Read the {name} documentation"
   }
 }

@@ -1,0 +1,351 @@
+{
+  "commands": {
+    "/ban": [
+      {"name": "user", "type": "user", "required": true, "text": "user"},
+      {"name": "duration", "type": "duration", "text": "ban-duration"},
+      {"name": "delete-messages", "type": "duration", "text": "delete-messages"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/tempban": [
+      {"name": "user", "type": "user", "required": true, "text": "user"},
+      {"name": "duration", "type": "duration", "required": true, "text": "duration"},
+      {"name": "delete-messages", "type": "duration", "text": "delete-messages"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/softban": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "delete-messages", "type": "duration", "text": "softban-messages"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/unban": [
+      {"name": "user", "type": "user", "required": true, "text": "user"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/kick": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/mute": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "duration", "type": "duration", "required": true, "text": "duration"},
+      {"name": "force-timeout", "type": "boolean", "text": "force-timeout"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/unmute": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/jail": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/tempjail": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "duration", "type": "duration", "required": true, "text": "duration"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "delete-invites", "type": "boolean", "text": "delete-invites"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/unjail": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/reverify": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "reason", "type": "text", "text": "reason-log"}
+    ],
+    "/warn": [
+      {"name": "member", "type": "user", "required": true, "text": "member"},
+      {"name": "silent", "type": "boolean", "text": "silent"},
+      {"name": "reason", "type": "text", "text": "reason"}
+    ],
+    "/clear": [
+      {"name": "amount", "type": "number", "required": true, "text": "amount"},
+      {"name": "user", "type": "user", "text": "clear-user"}
+    ],
+    "/snipe": [
+      {"name": "user", "type": "user", "text": "snipe-user"},
+      {"name": "channel", "type": "channel", "text": "snipe-channel"}
+    ],
+    "/modview": [
+      {"name": "user", "type": "user", "required": true, "text": "info-user"},
+      {"name": "public", "type": "boolean", "text": "modview-public"}
+    ],
+    "/note": [
+      {"name": "user", "type": "user", "required": true, "text": "note-user"}
+    ],
+    "/nick": [
+      {"name": "user", "type": "user", "required": true, "text": "nick-user"},
+      {"name": "pseudo", "type": "text", "text": "pseudo"}
+    ],
+    "/lock": [
+      {"name": "channel", "type": "channel", "text": "channel"},
+      {"name": "duration", "type": "duration", "text": "lock-duration"},
+      {"name": "reason", "type": "text", "text": "reason-log"},
+      {"name": "silent", "type": "boolean", "text": "silent-channel"}
+    ],
+    "/unlock": [
+      {"name": "channel", "type": "channel", "text": "channel"},
+      {"name": "reason", "type": "text", "text": "reason-log"},
+      {"name": "silent", "type": "boolean", "text": "silent-channel"}
+    ],
+    "/slowmode": [
+      {"name": "delay", "type": "duration", "required": true, "text": "delay"},
+      {"name": "duration", "type": "duration", "text": "slowmode-duration"},
+      {"name": "channel", "type": "channel", "text": "channel"},
+      {"name": "reason", "type": "text", "text": "reason-log"},
+      {"name": "silent", "type": "boolean", "text": "silent-channel"}
+    ],
+    "/sanctions search": [
+      {"name": "user", "type": "user", "text": "search-user"},
+      {"name": "moderator", "type": "user", "text": "search-moderator"},
+      {"name": "type", "type": "choice", "text": "type"},
+      {"name": "reason", "type": "text", "text": "search-reason"},
+      {"name": "date", "type": "text", "text": "date"},
+      {"name": "status", "type": "choice", "text": "status"},
+      {"name": "moderator_type", "type": "choice", "text": "moderator-type"},
+      {"name": "public", "type": "boolean", "text": "public"}
+    ],
+    "/sanctions info": [
+      {"name": "id", "type": "text", "required": true, "text": "sanction-id"},
+      {"name": "public", "type": "boolean", "text": "public"}
+    ],
+    "/sanctions edit": [
+      {"name": "id", "type": "text", "required": true, "text": "sanction-id"},
+      {"name": "reason", "type": "text", "text": "edit-reason"},
+      {"name": "duration", "type": "duration", "text": "edit-duration"}
+    ],
+    "/sanctions delete": [
+      {"name": "id", "type": "text", "required": true, "text": "sanction-id"},
+      {"name": "reason", "type": "text", "text": "reason-log"}
+    ],
+    "/sanctions clear": [
+      {"name": "user", "type": "user", "text": "clear-record"},
+      {"name": "reason", "type": "text", "text": "reason-log"},
+      {"name": "type", "type": "choice", "text": "clear-type"},
+      {"name": "moderator", "type": "user", "text": "clear-moderator"},
+      {"name": "moderator_type", "type": "choice", "text": "clear-moderator-type"},
+      {"name": "status", "type": "choice", "text": "clear-status"}
+    ],
+    "/sanctions stats": [
+      {"name": "period", "type": "choice", "text": "period"},
+      {"name": "moderator", "type": "user", "text": "stats-moderator"},
+      {"name": "public", "type": "boolean", "text": "public"}
+    ],
+    "/alt": [
+      {"name": "user", "type": "user", "text": "alt-user"},
+      {"name": "other", "type": "user", "text": "alt-other"}
+    ],
+    "/raidmode": [
+      {"name": "status", "type": "boolean", "text": "toggle"},
+      {"name": "duration", "type": "duration", "text": "raid-duration"}
+    ],
+    "/joinlock": [
+      {"name": "status", "type": "boolean", "text": "toggle"}
+    ],
+    "/auth": [
+      {"name": "role", "type": "text", "text": "auth-role"}
+    ],
+    "/bypass captcha": [
+      {"name": "user", "type": "user", "text": "bypass-captcha"}
+    ],
+    "/bypass minage": [
+      {"name": "user", "type": "user", "text": "bypass-minage"}
+    ],
+    "/bypass raid": [
+      {"name": "user", "type": "user", "text": "bypass-raid"}
+    ],
+    "/bypass bot": [
+      {"name": "bot", "type": "user", "text": "bypass-bot"}
+    ],
+    "/userinfo": [
+      {"name": "user", "type": "user", "text": "info-user"}
+    ],
+    "/discord-sanctions": [
+      {"name": "user", "type": "user", "text": "dsa-user"}
+    ],
+    "/inviteinfo": [
+      {"name": "invite", "type": "text", "required": true, "text": "invite"}
+    ],
+    "/roleinfo": [
+      {"name": "role", "type": "role", "required": true, "text": "info-role"}
+    ],
+    "/channel info": [
+      {"name": "channel", "type": "channel", "text": "info-channel"}
+    ],
+    "/emojis info": [
+      {"name": "emoji", "type": "text", "required": true, "text": "emoji"}
+    ],
+    "/emojis roles": [
+      {"name": "emoji", "type": "text", "required": true, "text": "emoji"}
+    ],
+    "/prune": [
+      {"name": "duration", "type": "number", "text": "prune-days"}
+    ],
+    "/channel duplicate": [
+      {"name": "channel", "type": "channel", "required": true, "text": "duplicate-channel"}
+    ],
+    "/channel clear": [
+      {"name": "channel", "type": "channel", "required": true, "text": "recreate-channel"}
+    ],
+    "/block add": [
+      {"name": "user", "type": "user", "text": "block-user"},
+      {"name": "reason", "type": "text", "text": "block-reason"}
+    ],
+    "/block remove": [
+      {"name": "user", "type": "user", "text": "unblock-user"},
+      {"name": "reason", "type": "text", "text": "block-reason"}
+    ],
+    "/report": [
+      {"name": "member", "type": "user", "required": true, "text": "report-member"}
+    ]
+  },
+  "texts": {
+    "fr": {
+      "user": "La personne visée : sa mention ou son identifiant. Elle peut avoir quitté le serveur.",
+      "member": "Le membre visé, présent sur le serveur : sa mention ou son identifiant.",
+      "reason": "Le motif, enregistré dans l’historique et envoyé au membre en message privé.",
+      "reason-log": "Le motif, enregistré dans les logs.",
+      "silent": "Ne prévient pas la personne en message privé.",
+      "delete-invites": "Supprime les invitations créées par le membre. Sans cette option, le réglage du serveur s’applique.",
+      "delete-messages": "Supprime ses messages récents, sur la durée choisie : `1h`, `1d`… 7 jours maximum. Sans cette option, le réglage du serveur s’applique.",
+      "softban-messages": "La période de messages à supprimer : `1h`, `1d`… 7 jours maximum.",
+      "ban-duration": "Rend le bannissement temporaire : `1h`, `7d`… Sans durée, il est définitif.",
+      "duration": "La durée de la sanction : `10m`, `1h`, `7d`…",
+      "force-timeout": "Utilise le timeout de Discord, même si un rôle Mute est configuré. La durée est alors limitée à 28 jours.",
+      "amount": "Le nombre de messages à supprimer, de 2 à 100.",
+      "clear-user": "Ne supprime que les messages de cette personne.",
+      "snipe-user": "Cherche le dernier message supprimé de cette personne.",
+      "snipe-channel": "Le salon où chercher. Sans cette option, le salon où vous tapez la commande.",
+      "modview-public": "Publie la fiche dans le salon au lieu de vous la montrer à vous seul. Note, comptes liés et message supprimé deviennent visibles de tous.",
+      "note-user": "La personne dont vous modifiez la note.",
+      "nick-user": "Le membre à renommer.",
+      "pseudo": "Le nouveau pseudo, de 32 caractères maximum. Laissez vide pour le réinitialiser.",
+      "channel": "Le salon concerné. Sans cette option, le salon où vous tapez la commande.",
+      "lock-duration": "Déverrouille le salon tout seul après ce délai : `15m`, `1h`, `2d`…",
+      "silent-channel": "N’annonce pas le changement dans le salon.",
+      "delay": "Le temps d’attente entre deux messages : `30s`, `5m`… 6 heures maximum, et `0` pour désactiver le mode lent.",
+      "slowmode-duration": "Désactive le mode lent tout seul après ce délai : `30m`, `2h`…",
+      "search-user": "Les sanctions reçues par cette personne.",
+      "search-moderator": "Les sanctions appliquées par ce modérateur.",
+      "type": "Un type de sanction : bannissement, expulsion, timeout, avertissement…",
+      "search-reason": "Un mot ou un passage de la raison.",
+      "date": "La date de la sanction.",
+      "status": "Active, expirée ou annulée.",
+      "moderator-type": "Qui a sanctionné : votre équipe, RaidProtect, l’anti-spam, le HoneyPot, l’AutoMod de Discord…",
+      "public": "Publie la réponse dans le salon au lieu de la garder pour vous.",
+      "sanction-id": "L’identifiant de la sanction.",
+      "edit-reason": "La nouvelle raison.",
+      "edit-duration": "La nouvelle durée : `1h`, `7d`…",
+      "clear-record": "Le membre dont vous videz le casier. Laissé vide, c’est le casier du serveur entier, réservé au propriétaire.",
+      "clear-type": "Ne vide que ce type de sanction.",
+      "clear-moderator": "Ne vide que les sanctions de ce modérateur.",
+      "clear-moderator-type": "Ne vide que les sanctions de cette origine : votre équipe, RaidProtect, l’anti-spam…",
+      "clear-status": "Ne vide que les sanctions de ce statut : expirée ou annulée. Les sanctions en cours sont conservées.",
+      "period": "7, 14, 30 ou 90 derniers jours, ou 12 derniers mois. 30 jours par défaut.",
+      "stats-moderator": "Seulement les sanctions posées par ce modérateur.",
+      "alt-user": "Le compte dont vous gérez les comptes liés. Laissé vide, tous les groupes du serveur s’affichent.",
+      "alt-other": "Le compte à lier au premier : la même personne.",
+      "toggle": "Activer ou désactiver.",
+      "raid-duration": "La durée du mode raid : `30m`, `2h`… 24 heures maximum. Sans durée, celle de l’Auto RaidMode s’applique.",
+      "auth-role": "Le rôle protégé que vous demandez.",
+      "bypass-captcha": "La personne qui pourra rejoindre sans passer le captcha.",
+      "bypass-minage": "La personne qui pourra rejoindre avec un compte trop récent.",
+      "bypass-raid": "La personne qui pourra rejoindre malgré le mode raid.",
+      "bypass-bot": "Le bot autorisé à rejoindre dans les 10 prochaines minutes.",
+      "info-user": "La personne à afficher : sa mention ou son identifiant.",
+      "dsa-user": "La personne à vérifier. Laissé vide, la commande affiche les statistiques globales.",
+      "invite": "Le code ou le lien de l’invitation.",
+      "info-role": "Le rôle à afficher.",
+      "info-channel": "Le salon à afficher. Sans cette option, le salon où vous tapez la commande.",
+      "emoji": "Un emoji du serveur, ou son nom.",
+      "prune-days": "Le nombre de jours d’inactivité, de 1 à 30.",
+      "duplicate-channel": "Le salon à dupliquer.",
+      "recreate-channel": "Le salon à supprimer puis recréer. Ses messages sont perdus.",
+      "block-user": "La personne à bloquer.",
+      "unblock-user": "La personne à débloquer.",
+      "block-reason": "Le motif, de 100 caractères maximum.",
+      "report-member": "Le membre à signaler."
+    },
+    "en": {
+      "user": "The person to act on: a mention or an ID. They may have left the server.",
+      "member": "The member to act on, who must be on the server: a mention or an ID.",
+      "reason": "The reason, saved in the history and sent to the member by DM.",
+      "reason-log": "The reason, saved in the logs.",
+      "silent": "Does not notify the person by DM.",
+      "delete-invites": "Deletes the invites created by the member. Without this option, the server setting applies.",
+      "delete-messages": "Deletes their recent messages over the chosen period: `1h`, `1d`… 7 days at most. Without this option, the server setting applies.",
+      "softban-messages": "How far back to delete messages: `1h`, `1d`… 7 days at most.",
+      "ban-duration": "Makes the ban temporary: `1h`, `7d`… Without a duration, it is permanent.",
+      "duration": "How long the sanction lasts: `10m`, `1h`, `7d`…",
+      "force-timeout": "Uses Discord’s timeout, even if a Mute role is set up. The duration is then limited to 28 days.",
+      "amount": "How many messages to delete, from 2 to 100.",
+      "clear-user": "Only deletes messages from this person.",
+      "snipe-user": "Looks for the last deleted message from this person.",
+      "snipe-channel": "The channel to look in. Without this option, the channel you run the command in.",
+      "modview-public": "Posts the profile in the channel instead of showing it only to you. The note, linked accounts and deleted message become visible to everyone.",
+      "note-user": "The person whose note you want to edit.",
+      "nick-user": "The member to rename.",
+      "pseudo": "The new nickname, up to 32 characters. Leave empty to reset it.",
+      "channel": "The channel to change. Without this option, the channel you run the command in.",
+      "lock-duration": "Unlocks the channel by itself after this time: `15m`, `1h`, `2d`…",
+      "silent-channel": "Does not announce the change in the channel.",
+      "delay": "The wait between two messages: `30s`, `5m`… 6 hours at most, and `0` to turn slowmode off.",
+      "slowmode-duration": "Turns slowmode off by itself after this time: `30m`, `2h`…",
+      "search-user": "Sanctions this person received.",
+      "search-moderator": "Sanctions given by this moderator.",
+      "type": "A type of sanction: ban, kick, timeout, warning…",
+      "search-reason": "A word or part of the reason.",
+      "date": "The date of the sanction.",
+      "status": "Active, expired or canceled.",
+      "moderator-type": "Who gave the sanction: your team, RaidProtect, the anti-spam, the HoneyPot, Discord’s AutoMod…",
+      "public": "Posts the answer in the channel instead of keeping it to yourself.",
+      "sanction-id": "The ID of the sanction.",
+      "edit-reason": "The new reason.",
+      "edit-duration": "The new duration: `1h`, `7d`…",
+      "clear-record": "The member whose record you clear. If left empty, the whole server’s record is cleared, which only the owner can do.",
+      "clear-type": "Only clears this type of sanction.",
+      "clear-moderator": "Only clears sanctions given by this moderator.",
+      "clear-moderator-type": "Only clears sanctions from this source: your team, RaidProtect, the anti-spam…",
+      "clear-status": "Only clears sanctions with this status: expired or canceled. Ongoing sanctions are kept.",
+      "period": "The last 7, 14, 30 or 90 days, or the last 12 months. 30 days by default.",
+      "stats-moderator": "Only the sanctions given by this moderator.",
+      "alt-user": "The account whose linked accounts you manage. If left empty, all the server’s groups are shown.",
+      "alt-other": "The account to link to the first one: the same person.",
+      "toggle": "Turn it on or off.",
+      "raid-duration": "How long raid mode lasts: `30m`, `2h`… 24 hours at most. Without a duration, the Auto RaidMode one applies.",
+      "auth-role": "The protected role you are asking for.",
+      "bypass-captcha": "The person who can join without passing the captcha.",
+      "bypass-minage": "The person who can join with an account that is too new.",
+      "bypass-raid": "The person who can join despite raid mode.",
+      "bypass-bot": "The bot allowed to join in the next 10 minutes.",
+      "info-user": "The person to show: a mention or an ID.",
+      "dsa-user": "The person to check. If left empty, the command shows overall statistics.",
+      "invite": "The invite code or link.",
+      "info-role": "The role to show.",
+      "info-channel": "The channel to show. Without this option, the channel you run the command in.",
+      "emoji": "A server emoji, or its name.",
+      "prune-days": "The number of days of inactivity, from 1 to 30.",
+      "duplicate-channel": "The channel to duplicate.",
+      "recreate-channel": "The channel to delete and create again. Its messages are lost.",
+      "block-user": "The person to block.",
+      "unblock-user": "The person to unblock.",
+      "block-reason": "The reason, up to 100 characters.",
+      "report-member": "The member to report."
+    }
+  }
+}

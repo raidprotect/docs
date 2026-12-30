@@ -3,7 +3,6 @@
 }
 
 .header {
-  max-width: 760px;
   margin-bottom: 56px;
 }
 
@@ -27,7 +26,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 32px;
-  padding: 0 20px;
+  padding: 0 24px;
   border: 1px solid #3a3750;
   border-radius: var(--radius-lg);
   background: #110e20;
@@ -46,14 +45,14 @@
 .search input {
   flex: 1;
   min-width: 0;
-  height: 54px;
+  height: 64px;
   padding: 0;
   border: 0;
   outline: 0;
   background: none;
   color: #fff;
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .search input::placeholder {
@@ -61,59 +60,50 @@
   opacity: 1;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  align-items: start;
-  gap: 56px;
-}
-
 .filters {
-  position: sticky;
-  top: 100px;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .filter {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 14px;
-  border: 0;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #252332;
   border-radius: 12px;
-  background: none;
+  background: #110e20;
   color: var(--color-gray-4);
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.35;
-  text-align: left;
   cursor: pointer;
 }
 
 .filter:hover {
-  background: #110e20;
+  border-color: #5b5775;
   color: #fff;
 }
 
 .filter[aria-pressed='true'] {
-  background: #1f1a33;
+  border-color: var(--color-primary-rp);
+  background: color-mix(in srgb, var(--color-primary-rp) 20%, #110e20);
   color: #fff;
-  font-weight: 600;
 }
 
 .filter:focus-visible,
 .copy:focus-visible,
-.reset:focus-visible {
+.reset:focus-visible,
+.summary:focus-visible {
   outline: 2px solid var(--color-primary-rp);
   outline-offset: 2px;
 }
 
 .count {
   color: #a5a3b3;
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -149,7 +139,6 @@
   font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
-  scroll-margin-top: 100px;
 }
 
 .list {
@@ -159,50 +148,152 @@
   border-radius: 18px;
   background: #0b0819;
   list-style: none;
+  overflow: hidden;
 }
 
-.command {
+.list > li {
   margin: 0;
-  padding: 18px 22px;
 }
 
-.command + .command {
+.list > li + li {
   border-top: 1px solid #252332;
 }
 
-.head {
-  display: flex;
-  flex-wrap: wrap;
+.command {
+  scroll-margin-top: 110px;
+}
+
+.command[open] {
+  background: #110e20;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px 12px;
+  gap: 24px;
+  padding: 18px 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  background: #151126;
+}
+
+.summary:focus-visible {
+  outline-offset: -2px;
+  border-radius: 18px;
 }
 
 .name {
   margin: 0;
+  color: #fff;
   font-family: var(--ifm-font-family-base);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
 }
 
-.name a {
-  color: #fff;
+.description {
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.name a:hover {
-  color: #ec9090;
-  text-decoration: none;
+.chevron {
+  color: #a5a3b3;
+  transition: transform 0.2s;
+}
+
+.command[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.details {
+  padding: 4px 24px 20px;
 }
 
 .options {
-  min-width: 0;
-  padding: 2px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 240px 220px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid #252332;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.optionName {
+  justify-self: start;
+  padding: 3px 9px;
   border: 0;
   border-radius: 7px;
-  background: #1b1a25;
-  color: #cfcdda;
+  background: #252236;
+  color: #fff;
   font-size: 14px;
-  overflow-wrap: anywhere;
+}
+
+.optionType {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: #fff;
+}
+
+.optionType > span {
+  color: #a5a3b3;
+}
+
+.optionType > .required {
+  color: #ec9090;
+}
+
+.optionText code {
+  border: 0;
+  background: #252236;
+  font-size: 0.9em;
+}
+
+.noOption {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid #252332;
+  font-size: 15px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  padding-top: 14px;
+  border-top: 1px solid #252332;
+  font-size: 15px;
+}
+
+.foot a {
+  color: #ec9090;
+}
+
+.permission {
+  margin: 0;
+}
+
+.permission strong {
+  color: #fff;
+  font-weight: 600;
 }
 
 .copy {
@@ -217,36 +308,37 @@
 }
 
 .copy:hover {
-  background: #1b1a25;
+  background: #252236;
   color: #fff;
 }
 
-.description {
-  margin: 4px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.permission {
-  margin: 6px 0 0;
-  color: #a5a3b3;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.permission img {
-  margin-right: 6px;
-}
-
-.permission strong {
-  color: #fff;
-  font-weight: 600;
-}
-
+/* Le texte passe sur deux colonnes, chaque titre reprend toute la largeur. */
 .guides {
-  max-width: 860px;
-  margin: 96px 0 0 326px;
+  margin-top: 96px;
+  columns: 2;
+  column-gap: 64px;
   font-size: 16px;
+}
+
+.guides h2,
+.guides h2 + p:has(+ ul),
+.guides h2 + p + ul {
+  column-span: all;
+}
+
+.guides h3,
+.guides h4 {
+  break-after: avoid;
+}
+
+.guides h3:first-child,
+.guides h2 + * {
+  margin-top: 0;
+}
+
+.guides li,
+.guides :global(.theme-code-block) {
+  break-inside: avoid;
 }
 
 @media (max-width: 996px) {
@@ -255,23 +347,21 @@
   }
 
   .header {
-    margin-bottom: 28px;
+    margin-bottom: 36px;
   }
 
   .title {
     font-size: 38px;
   }
 
-  .layout {
-    display: block;
+  .search input {
+    height: 54px;
   }
 
   /* Les modules défilent sur une ligne, jusqu'au bord de l'écran. */
   .filters {
-    position: static;
-    flex-direction: row;
-    gap: 6px;
-    margin: 0 -20px 28px;
+    flex-wrap: nowrap;
+    margin: 12px -20px 0;
     padding: 4px 20px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -283,15 +373,33 @@
 
   .filter {
     flex: none;
-    gap: 8px;
-    background: #110e20;
   }
 
-  .command {
+  .summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
     padding: 16px;
   }
 
+  .description {
+    grid-row: 2;
+  }
+
+  .details {
+    padding: 0 16px 16px;
+  }
+
+  .option {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .optionText {
+    grid-column: 1 / -1;
+  }
+
   .guides {
-    margin: 64px 0 0;
+    margin-top: 64px;
+    columns: 1;
   }
 }

@@ -2970,7 +2970,7 @@
     "message": "Rechercher une commande"
   },
   "commands.page.intro": {
-    "message": "Les {count} commandes de RaidProtect, avec leurs options et la permission qu’elles demandent. Cliquez sur une commande pour lire sa documentation."
+    "message": "Les {count} commandes de RaidProtect. Cliquez sur une commande pour voir ses options et la permission qu’elle demande."
   },
   "commands.filters": {
     "message": "Filtrer par module"
@@ -3028,5 +3028,41 @@
   },
   "nav.docs": {
     "message": "Voir la documentation complète"
+  },
+  "commands.type.user": {
+    "message": "Utilisateur"
+  },
+  "commands.type.channel": {
+    "message": "Salon"
+  },
+  "commands.type.role": {
+    "message": "Rôle"
+  },
+  "commands.type.duration": {
+    "message": "Durée"
+  },
+  "commands.type.number": {
+    "message": "Nombre"
+  },
+  "commands.type.boolean": {
+    "message": "Oui ou non"
+  },
+  "commands.type.choice": {
+    "message": "Liste de choix"
+  },
+  "commands.type.text": {
+    "message": "Texte"
+  },
+  "commands.required": {
+    "message": "Obligatoire"
+  },
+  "commands.optional": {
+    "message": "Facultatif"
+  },
+  "commands.noOption": {
+    "message": "Cette commande n’a pas d’option : tapez-la telle quelle."
+  },
+  "commands.doc": {
+    "message": "Lire la documentation de {name}"
   }
 }
