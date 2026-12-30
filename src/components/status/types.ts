@@ -10,6 +10,10 @@ export type ShardInfo = {
 export type ClusterInfo = {
     id: number | 'unassigned'
     state: ClusterState
+    /** Absent tant que la gateway ne l'envoie pas. */
+    members?: number
+    /** Dernier démarrage (ISO 8601). Absent tant que la gateway ne l'envoie pas. */
+    startedAt?: string
     shards: ShardInfo[]
 }
 
@@ -23,11 +27,22 @@ export type FleetStatus = {
     clusters: ClusterInfo[]
 }
 
-export type GlobalState = 'operational' | 'disruption' | 'outage' | 'unknown'
+export type GlobalState = 'operational' | 'restart' | 'disruption' | 'outage' | 'unknown'
+
+/** État affiché : l'API ne nomme pas le redémarrage, on le déduit des shards qui démarrent. */
+export type ClusterView = ClusterState | 'restarting'
+
+export function clusterView({id, state, shards}: ClusterInfo): ClusterView {
+    const starting = shards.some((s) => s.state === 'starting')
+    return id !== 'unassigned' && starting && shards.every((s) => s.state === 'ready' || s.state === 'starting') ? 'restarting' : state
+}
 
 /** Déduit le bandeau global des états de clusters. */
 export function deriveGlobalState(clusters: ClusterInfo[]): GlobalState {
     if (clusters.length === 0) return 'unknown'
+    const views = clusters.filter((c) => c.id !== 'unassigned').map(clusterView)
+    // Pendant un redémarrage, des shards attendent brièvement leur cluster : ce n'est pas une panne.
+    if (views.includes('restarting') && views.every((v) => v === 'operational' || v === 'restarting')) return 'restart'
     if (clusters.every((c) => c.state === 'down')) return 'outage'
     if (clusters.some((c) => c.state !== 'operational')) return 'disruption'
     return 'operational'
