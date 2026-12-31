@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord 机器人全部命令"
   },
+  "commands.page.heading": {
+    "message": "全部命令"
+  },
   "commands.page.description": {
     "message": "RaidProtect 全部命令，按类别整理：管理、反突袭、验证码、日志、备份，并附各命令的选项。"
   },

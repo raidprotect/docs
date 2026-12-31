@@ -143,7 +143,7 @@ export default function CommunityLanding({
       <main className={clsx(shared.landing, styles.root)} style={accentStyle}>
         {/* Hero */}
         <section className={styles.hero}>
-          <div className={styles.heroGlow} aria-hidden="true" />
+          <div className={`halo ${styles.heroGlow}`} aria-hidden="true" />
           <div className={shared.container}>
             <div className={styles.heroContent}>
               <CommunityTabs activeId={content.slug} className={styles.heroTabs} />
@@ -205,7 +205,7 @@ export default function CommunityLanding({
 
         {/* Fonctionnalités, cadrées pour la verticale */}
         <section className={clsx(styles.section, styles.featuresSection)}>
-          <div className={styles.featuresGlow} aria-hidden="true" />
+          <div className={`halo ${styles.featuresGlow}`} aria-hidden="true" />
           <div className={shared.container}>
             <div className={styles.sectionHead}>
               <h2 className={styles.sectionTitle}>{content.featuresTitle}</h2>
@@ -231,7 +231,7 @@ export default function CommunityLanding({
           <section className={clsx(styles.section, styles.premiumSection)}>
             <div className={shared.container}>
               <div className={styles.premiumBand}>
-                <div className={styles.premiumGlow} aria-hidden="true" />
+                <div className={`halo ${styles.premiumGlow}`} aria-hidden="true" />
                 <div className={styles.premiumBody}>
                   <span className={styles.premiumEyebrow}>Premium</span>
                   <h2 className={styles.premiumTitle}>{content.premium.title}</h2>
@@ -279,7 +279,7 @@ export default function CommunityLanding({
         <section className={clsx(styles.section, styles.ctaSection)}>
           <div className={shared.container}>
             <div className={styles.ctaBand}>
-              <div className={styles.ctaGlow} aria-hidden="true" />
+              <div className={`halo ${styles.ctaGlow}`} aria-hidden="true" />
               <h2 className={styles.ctaTitle}>{content.ctaTitle}</h2>
               <p className={styles.ctaDescription}>{content.ctaDescription}</p>
               <div className={styles.heroButtons}>

@@ -1,6 +1,10 @@
 /* Page-outil « fuseau horaire » (non référencée). Reprend les tokens de
  * shared.landing (couleurs, rayons) pour rester dans le thème. */
 
+.page {
+  overflow-x: clip;
+}
+
 .wrap {
   position: relative;
   max-width: 680px;
@@ -14,9 +18,10 @@
   height: 280px;
   margin: auto;
   width: min(520px, 90%);
-  background-image: var(--gradient-1);
+  --halo-color: var(--gradient-1);
   opacity: 0.22;
-  filter: blur(150px);
+  --halo-blur: 150px;
+  --halo-peak: 0.657;
   pointer-events: none;
   z-index: 0;
 }

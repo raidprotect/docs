@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Semua perintah bot Discord"
   },
+  "commands.page.heading": {
+    "message": "Semua perintah"
+  },
   "commands.page.description": {
     "message": "Semua perintah RaidProtect per kategori: moderasi, anti-raid, captcha, log, cadangan, lengkap dengan opsi masing-masing."
   },

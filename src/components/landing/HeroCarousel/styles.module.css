@@ -18,9 +18,10 @@
   height: 440px;
   margin: auto;
   width: min(760px, 92%);
-  background-image: var(--cv-gradient);
+  --halo-color: var(--cv-gradient);
   opacity: 0.22;
-  filter: blur(150px);
+  --halo-blur: 150px;
+  --halo-peak: 0.86;
   pointer-events: none;
   z-index: 0;
   transition: opacity 0.6s;

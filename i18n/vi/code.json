@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Tất cả lệnh của bot Discord"
   },
+  "commands.page.heading": {
+    "message": "Tất cả lệnh"
+  },
   "commands.page.description": {
     "message": "Mọi lệnh của RaidProtect, xếp theo nhóm: kiểm duyệt, chống raid, captcha, log, sao lưu, kèm tùy chọn của từng lệnh."
   },

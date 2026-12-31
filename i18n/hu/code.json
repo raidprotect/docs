@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "A Discord-bot összes parancsa"
   },
+  "commands.page.heading": {
+    "message": "Az összes parancs"
+  },
   "commands.page.description": {
     "message": "A RaidProtect összes parancsa kategóriák szerint: moderálás, anti-raid, captcha, naplók, mentések, mindegyik beállításaival."
   },

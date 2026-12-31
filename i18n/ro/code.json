@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Toate comenzile botului Discord"
   },
+  "commands.page.heading": {
+    "message": "Toate comenzile"
+  },
   "commands.page.description": {
     "message": "Toate comenzile RaidProtect pe categorii: moderare, anti-raid, captcha, loguri, copii de rezervă, cu opțiunile fiecăreia."
   },

@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "คำสั่งทั้งหมดของบอท Discord"
   },
+  "commands.page.heading": {
+    "message": "คำสั่งทั้งหมด"
+  },
   "commands.page.description": {
     "message": "คำสั่งทั้งหมดของ RaidProtect แยกตามหมวด: การดูแล ป้องกันเรด Captcha Logs การสำรองข้อมูล พร้อมตัวเลือกของแต่ละคำสั่ง"
   },

@@ -23,9 +23,10 @@
   inset: auto auto -140px -100px;
   width: 320px;
   height: 260px;
-  background-image: linear-gradient(120deg, var(--ifm-color-primary) 0%, #a561a3 100%);
+  --halo-color: linear-gradient(120deg, var(--ifm-color-primary) 0%, #a561a3 100%);
   opacity: 0.16;
-  filter: blur(120px);
+  --halo-blur: 120px;
+  --halo-peak: 0.733;
   pointer-events: none;
   z-index: 0;
 }

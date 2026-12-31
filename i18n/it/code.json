@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Tutti i comandi del bot Discord"
   },
+  "commands.page.heading": {
+    "message": "Tutti i comandi"
+  },
   "commands.page.description": {
     "message": "Tutti i comandi di RaidProtect per categoria: moderazione, anti-raid, captcha, log, backup, con le opzioni di ciascuno."
   },

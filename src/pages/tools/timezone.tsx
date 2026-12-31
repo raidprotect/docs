@@ -185,10 +185,10 @@ export default function TimezoneTool(): React.ReactNode {
         <meta name="googlebot" content="noindex, nofollow" />
       </Head>
 
-      <main className={shared.landing}>
+      <main className={`${shared.landing} ${styles.page}`}>
         <div className={shared.container}>
           <div className={styles.wrap}>
-            <div className={styles.glow} aria-hidden="true" />
+            <div className={`halo ${styles.glow}`} aria-hidden="true" />
 
             <h1 className={styles.title}>
               <Translate

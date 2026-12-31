@@ -119,7 +119,7 @@ export default function StatBand({stats}: {stats: CommunityStat[]}): ReactNode {
       {stats.map((stat, i) => (
         <StatItem key={i} stat={stat} locale={currentLocale} />
       ))}
-      <div className={styles.glow} aria-hidden="true" />
+      <div className={`halo ${styles.glow}`} aria-hidden="true" />
     </div>
   );
 }

@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Visos Discord boto komandos"
   },
+  "commands.page.heading": {
+    "message": "Visos komandos"
+  },
   "commands.page.description": {
     "message": "Visos RaidProtect komandos pagal kategorijas: moderavimas, anti-raid, captcha, žurnalai, atsarginės kopijos, su kiekvienos parinktimis."
   },

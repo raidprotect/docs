@@ -95,7 +95,7 @@ export default function SupportCta(): ReactNode {
 
   return (
     <aside className={styles.wrap} aria-labelledby="docs-support-title">
-      <div className={styles.glow} aria-hidden="true" />
+      <div className={`halo ${styles.glow}`} aria-hidden="true" />
 
       <div className={styles.text}>
         <h2 id="docs-support-title" className={styles.title}>
