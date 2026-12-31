@@ -55,6 +55,14 @@
     "message": "游戏服务器",
     "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
   },
+  "link.item.label.Serveurs Minecraft": {
+    "message": "Minecraft 服务器",
+    "description": "The label of footer link with label=Serveurs Minecraft linking to /communities/minecraft"
+  },
+  "link.item.label.Jeux Roblox": {
+    "message": "Roblox 游戏",
+    "description": "The label of footer link with label=Jeux Roblox linking to /communities/roblox"
+  },
   "link.item.label.Streamers et créateurs": {
     "message": "主播与创作者",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"

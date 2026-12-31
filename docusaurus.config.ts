@@ -960,6 +960,16 @@ export default async function createConfigAsync() {
                                 target: '_self'
                             },
                             {
+                                label: 'Serveurs Minecraft',
+                                to: '/communities/minecraft',
+                                target: '_self'
+                            },
+                            {
+                                label: 'Jeux Roblox',
+                                to: '/communities/roblox',
+                                target: '_self'
+                            },
+                            {
                                 label: 'Streamers et créateurs',
                                 to: '/communities/creators',
                                 target: '_self'

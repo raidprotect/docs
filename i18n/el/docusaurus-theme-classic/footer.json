@@ -55,6 +55,14 @@
     "message": "Διακομιστές gaming",
     "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
   },
+  "link.item.label.Serveurs Minecraft": {
+    "message": "Διακομιστές Minecraft",
+    "description": "The label of footer link with label=Serveurs Minecraft linking to /communities/minecraft"
+  },
+  "link.item.label.Jeux Roblox": {
+    "message": "Παιχνίδια Roblox",
+    "description": "The label of footer link with label=Jeux Roblox linking to /communities/roblox"
+  },
   "link.item.label.Streamers et créateurs": {
     "message": "Streamers και δημιουργοί",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"

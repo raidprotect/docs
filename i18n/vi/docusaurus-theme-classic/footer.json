@@ -55,6 +55,14 @@
     "message": "Máy chủ game",
     "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
   },
+  "link.item.label.Serveurs Minecraft": {
+    "message": "Máy chủ Minecraft",
+    "description": "The label of footer link with label=Serveurs Minecraft linking to /communities/minecraft"
+  },
+  "link.item.label.Jeux Roblox": {
+    "message": "Game Roblox",
+    "description": "The label of footer link with label=Jeux Roblox linking to /communities/roblox"
+  },
   "link.item.label.Streamers et créateurs": {
     "message": "Streamer và nhà sáng tạo",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"
