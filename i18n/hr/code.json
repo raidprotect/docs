@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Sve naredbe Discord bota"
   },
+  "commands.page.heading": {
+    "message": "Sve naredbe"
+  },
   "commands.page.description": {
     "message": "Sve naredbe RaidProtecta po kategorijama: moderacija, anti-raid, captcha, zapisnici, sigurnosne kopije, s opcijama svake od njih."
   },

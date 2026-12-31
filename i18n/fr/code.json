@@ -2746,6 +2746,9 @@
   "commands.page.title": {
     "message": "Toutes les commandes du bot Discord"
   },
+  "commands.page.heading": {
+    "message": "Toutes les commandes"
+  },
   "commands.page.description": {
     "message": "Toutes les commandes de RaidProtect, classées par catégorie : modération, anti-raid, captcha, logs, sauvegardes, avec les options de chacune."
   },

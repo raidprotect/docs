@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord-botin kaikki komennot"
   },
+  "commands.page.heading": {
+    "message": "Kaikki komennot"
+  },
   "commands.page.description": {
     "message": "Kaikki RaidProtectin komennot luokittain: moderointi, raidinesto, captcha, lokit ja varmuuskopiot sekä jokaisen asetukset."
   },

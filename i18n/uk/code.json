@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Усі команди бота для Discord"
   },
+  "commands.page.heading": {
+    "message": "Усі команди"
+  },
   "commands.page.description": {
     "message": "Усі команди RaidProtect за категоріями: модерація, антирейд, капча, логи, резервні копії, з параметрами кожної."
   },

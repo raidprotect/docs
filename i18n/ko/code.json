@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord 봇 전체 명령어"
   },
+  "commands.page.heading": {
+    "message": "전체 명령어"
+  },
   "commands.page.description": {
     "message": "RaidProtect의 모든 명령어를 분류별로 모았어요. 관리, 레이드 방어, 캡차, 로그, 백업과 옵션까지."
   },

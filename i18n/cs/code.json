@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Všechny příkazy bota pro Discord"
   },
+  "commands.page.heading": {
+    "message": "Všechny příkazy"
+  },
   "commands.page.description": {
     "message": "Všechny příkazy RaidProtectu podle kategorií: moderace, anti-raid, captcha, logy, zálohy, s možnostmi každého z nich."
   },

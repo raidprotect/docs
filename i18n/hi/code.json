@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord बॉट की सभी कमांड"
   },
+  "commands.page.heading": {
+    "message": "सभी कमांड"
+  },
   "commands.page.description": {
     "message": "RaidProtect की सभी कमांड, श्रेणी के अनुसार: मॉडरेशन, एंटी-रेड, कैप्चा, लॉग, बैकअप, हर कमांड के विकल्पों के साथ।"
   },

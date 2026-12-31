@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord ボットのコマンド一覧"
   },
+  "commands.page.heading": {
+    "message": "コマンド一覧"
+  },
   "commands.page.description": {
     "message": "RaidProtect の全コマンドをカテゴリー別に紹介。モデレーション、レイド対策、キャプチャ、ログ、バックアップなど。"
   },

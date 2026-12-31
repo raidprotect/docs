@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Alle commando's van de Discord-bot"
   },
+  "commands.page.heading": {
+    "message": "Alle commando's"
+  },
   "commands.page.description": {
     "message": "Alle commando's van RaidProtect per categorie: moderatie, anti-raid, captcha, logs, back-ups, met de opties van elk commando."
   },

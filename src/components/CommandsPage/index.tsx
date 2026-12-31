@@ -224,7 +224,7 @@ export default function CommandsPage({groups, guides: Guides}: Props): ReactNode
       <main className={clsx(shared.landing, styles.page)}>
         <div className={shared.container}>
           <header className={styles.header}>
-            <h1 className={styles.title}>{title}</h1>
+            <h1 className={styles.title}><Translate id="commands.page.heading">Toutes les commandes</Translate></h1>
             <p className={styles.intro}>
               <Translate id="commands.page.intro" values={{count: groups.reduce((sum, group) => sum + group.commands.length, 0)}}>
                 {'Les {count} commandes de RaidProtect. Cliquez sur une commande pour voir ses options et la permission qu’elle demande.'}

@@ -4,6 +4,7 @@
 
 .header {
   margin-bottom: 56px;
+  text-align: center;
 }
 
 .title {
@@ -25,7 +26,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 32px;
+  max-width: 760px;
+  margin: 32px auto 0;
   padding: 0 24px;
   border: 1px solid #3a3750;
   border-radius: var(--radius-lg);
@@ -63,6 +65,7 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-top: 16px;
 }
@@ -385,6 +388,7 @@
 
   /* Les modules défilent sur une ligne, jusqu'au bord de l'écran. */
   .filters {
+    justify-content: flex-start;
     flex-wrap: nowrap;
     margin: 12px -20px 0;
     padding: 4px 20px;

@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Discord botunun tüm komutları"
   },
+  "commands.page.heading": {
+    "message": "Tüm komutlar"
+  },
   "commands.page.description": {
     "message": "RaidProtect'in tüm komutları kategoriye göre: moderasyon, anti-raid, captcha, loglar, yedekler. Her birinin seçenekleriyle birlikte."
   },

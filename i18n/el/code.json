@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Όλες οι εντολές του bot του Discord"
   },
+  "commands.page.heading": {
+    "message": "Όλες οι εντολές"
+  },
   "commands.page.description": {
     "message": "Όλες οι εντολές του RaidProtect ανά κατηγορία: εποπτεία, anti-raid, captcha, καταγραφές, αντίγραφα ασφαλείας, με τις επιλογές της καθεμιάς."
   },

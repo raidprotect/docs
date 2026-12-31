@@ -12399,6 +12399,9 @@
   "commands.page.title": {
     "message": "Alle kommandoene til Discord-boten"
   },
+  "commands.page.heading": {
+    "message": "Alle kommandoer"
+  },
   "commands.page.description": {
     "message": "Alle RaidProtect-kommandoene etter kategori: moderering, anti-raid, captcha, logger og sikkerhetskopier, med alternativene til hver."
   },
