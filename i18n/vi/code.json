@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Mở rộng tất cả"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Người chơi"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Đã nhận huy hiệu!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Máy chủ canh gác tốt"
+  },
+  "communities.world.kind.tool": {
+    "message": "Công cụ làm game"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Không creeper nào lọt cửa!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "Miễn phí 100%!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Đừng đào thẳng xuống chân!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Chạy tốt cả ở Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Khối đầu tiên"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Chặt gỗ"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Thời kỳ đồ đá"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Kim cương!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Bạn thân nhất"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Kho báu dưới đáy"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Hôm nay không có raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Một căn cứ bằng khối: người chơi đi vào, creeper nổ tung ngoài cửa"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Đi lên"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Đi xuống"
+  },
+  "communities.minecraft.goal": {
+    "message": "Đã làm tiến trình!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Đào từ mặt đất xuống: khung hình sẽ đi xuống cùng bạn"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Bot Discord bảo vệ máy chủ Minecraft"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Bảo vệ miễn phí Discord của máy chủ Minecraft: captcha ở cửa vào, chống raid, lọc quảng cáo máy chủ khác và sao lưu."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Bạn cứ xây. RaidProtect bảo vệ Discord của bạn."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raid, tài khoản giả, quảng cáo máy chủ khác: Discord của một máy chủ Minecraft thu hút creeper chẳng kém gì map. RaidProtect là bot chặn chúng ngay ngoài cửa, hoàn toàn miễn phí."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Họ đã bảo vệ Discord Minecraft của mình bằng RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord Minecraft của bạn"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Miễn phí, và sẵn sàng trước khi trời tối."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelist cho Discord của bạn, khỏi phải cập nhật"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Mỗi người mới đến giải một câu đố nhỏ trước khi thấy các kênh của bạn. Người chơi thật đi qua, còn [captcha](/docs/features/captcha) giữ các tài khoản tự động ở ngoài."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Bức tường quanh căn cứ của bạn"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Faction đối thủ kéo đến? [Chống raid](/docs/features/raid-mode) phát hiện đợt tấn công, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Lọc quảng cáo"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Hết cảnh “vào server mình chơi đi”"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) xóa lời mời đến các máy chủ khác. Đối tác của bạn vẫn được chào đón: chỉ cần thêm họ vào danh sách cho phép."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Sao lưu"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Một bản backup, y như cho map của bạn"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Một kênh bị xóa, một người kiểm duyệt phá tung mọi thứ? [Bản sao lưu](/docs/features/backup) đưa các kênh, vai trò và quyền của chúng trở lại như cũ."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Bảo vệ Discord Minecraft: câu hỏi thường gặp"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Nên chọn bot Discord nào cho máy chủ Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Về bảo mật, hãy chọn RaidProtect: captcha, chống raid, chống spam, lọc quảng cáo và sao lưu đều nằm trong một bot duy nhất, lại miễn phí. Mời bot, chạy [`/setup`](/docs/setup) và đánh dấu những gì bạn muốn."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Tôi có cần cài gì vào máy chủ Minecraft không?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Không. RaidProtect hoạt động trên Discord: bạn không phải thêm gì vào máy chủ game, dù chơi bản Java hay Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Làm sao để chặn quảng cáo máy chủ Minecraft khác?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Trong [Automod](/docs/features/automod#servers), đặt lời mời thành “Danh sách cho phép” và thêm các đối tác của bạn. Với địa chỉ IP và tên máy chủ, hãy thêm chúng vào [từ bị chặn](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Một người kiểm duyệt đã xóa vài kênh, phải làm gì?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Gỡ các vai trò của người đó, rồi chạy [`/backup`](/docs/features/backup): bạn sẽ thấy họ đã thay đổi gì và hoàn tác được. Các kênh sẽ trở lại, nhưng tin nhắn trong đó thì không. Trang của chúng tôi về [nuke](/learn/discord-nuke) giải thích từng bước."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "RaidProtect có miễn phí cho máy chủ Minecraft không?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Có, bốn lớp bảo vệ trên trang này đều miễn phí, dù máy chủ lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn và giữ được nhiều bản sao lưu hơn."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Cắm ngọn đuốc đầu tiên"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Chỉ mất hai phút cài đặt, và Discord của bạn qua đêm yên bình."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect không liên kết dưới bất kỳ hình thức nào với Mojang AB hay Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Cộng đồng của bạn chơi Minecraft hay Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Quảng cáo máy chủ khác, faction đối thủ và những người kiểm duyệt phá tung mọi thứ."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Robux giả, tài khoản bị đánh cắp và những ngày cập nhật lớn."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Bot Discord cho máy chủ Roblox: chống raid và lừa đảo"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Robux giả, tài khoản bị đánh cắp, raid: bảo vệ miễn phí máy chủ Discord của game Roblox của bạn với RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Game Roblox của bạn đang hot. Hãy giữ Discord của nó đứng vững."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Robux giả, tài khoản bị đánh cắp, từng đợt bot: máy chủ Roblox càng lớn thì càng thu hút chúng. RaidProtect đứng gác, hoàn toàn miễn phí."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Các game, nhà sáng tạo và cộng đồng Roblox đã được bảo vệ"
+  },
+  "communities.roblox.features.title": {
+    "message": "Bốn lớp bảo vệ cho Discord Roblox của bạn"
+  },
+  "communities.roblox.features.text": {
+    "message": "Tất cả đều miễn phí và được thiết lập ngay trong Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Người chơi của bạn vào, bot ở ngoài"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Mỗi người mới đến giải một câu đố nhỏ trước khi thấy các kênh của bạn. [Captcha](/docs/features/captcha) chặn các tài khoản tự động, kể cả vào ngày cập nhật lớn."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Game đối thủ kéo quân đến? Cửa đóng lại ngay"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Chống raid](/docs/features/raid-mode) phát hiện đợt tài khoản ồ ạt kéo vào, đóng cửa, đuổi những tài khoản thừa rồi tự mở lại máy chủ."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Tài khoản bị đánh cắp tự lộ mặt"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) là một kênh bẫy nơi không ai nhắn tin. Tài khoản nào đăng Robux giả vào đó sẽ bị xử phạt và tin nhắn của nó biến mất."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Hình ảnh lừa đảo biến mất"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) nhận ra hình ảnh lừa đảo và xóa chúng. Nó hoạt động ngay khi RaidProtect có mặt trên máy chủ."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Bảo vệ Discord Roblox: câu hỏi thường gặp"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "RaidProtect có miễn phí cho máy chủ Roblox không?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Có. Captcha, chống raid, chống spam, HoneyPot và ScamLens đều miễn phí, dù máy chủ lớn đến đâu. [Premium](/premium) chủ yếu để bot mang hình ảnh thương hiệu của bạn."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Tôi có cần cài gì vào game của mình không?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Không. RaidProtect bảo vệ máy chủ Discord của bạn: chỉ cần mời bot và chạy [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Một thành viên bị đánh cắp tài khoản Roblox, phải làm gì?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Họ cần đổi mật khẩu Roblox, đăng xuất khỏi mọi phiên trong phần cài đặt bảo mật, rồi liên hệ bộ phận hỗ trợ của Roblox. Nếu tài khoản Discord của họ cũng đăng liên kết, hãy làm theo trang [tài khoản Discord bị chiếm](/learn/hacked-account) của chúng tôi."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Làm sao để chặn Robux giả trên Discord của tôi?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Bật chống spam và HoneyPot, đóng tin nhắn riêng giữa các thành viên và chặn liên kết lạ bằng [Automod](/docs/features/automod#links). Hãy cho thành viên xem cả [các chiêu lừa đảo](/learn/discord-scams) trông như thế nào."
+  },
+  "communities.roblox.final.title": {
+    "message": "Sẵn sàng cho bản cập nhật tiếp theo"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect không liên kết dưới bất kỳ hình thức nào với Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Chỉ mất hai phút cài đặt, và máy chủ game của bạn được canh gác ngày đêm."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect không liên kết với Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Nhấn nút đỏ để gọi người chơi đến, rồi mua các cỗ máy"
   }
 }

@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Tümünü genişlet"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Oyuncular"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Rozet Verildi!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "İyi korunan sunucu"
+  },
+  "communities.world.kind.tool": {
+    "message": "Oyun yapma aracı"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Kapıda sıfır creeper!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "%100 ücretsiz!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Asla dümdüz aşağı kazmayın!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Nether'da da çalışır!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "İlk blok"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Odun kesmek"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Taş Devri"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Elmaslar!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "En iyi arkadaşlar"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Dipteki hazine"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Bugün baskın yok"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Bloklardan bir üs: oyuncular içeri girer, creeper'lar kapının önünde patlar"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Yukarı çık"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Aşağı in"
+  },
+  "communities.minecraft.goal": {
+    "message": "Gelişim Yapıldı!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Yüzeyden kazmaya başlayın: görüntü sizinle birlikte iner"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Minecraft sunucuları için Discord koruma botu"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Minecraft sunucunuzun Discord'unu ücretsiz koruyun: girişte captcha, anti-raid, başka sunucuların reklamlarına karşı filtre ve yedek."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Siz inşa edin. RaidProtect Discord'unuzu korur."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Baskınlar, sahte hesaplar, başka sunucuların reklamları: bir Minecraft sunucusunun Discord'u, haritanın kendisi kadar creeper çeker. RaidProtect, onları ücretsiz olarak kapıda durduran bottur."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Minecraft Discord'larını şimdiden RaidProtect ile koruyorlar"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Minecraft Discord'unuz için dört koruma"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Hepsi ücretsiz ve gece çökmeden hazır."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Discord'unuzun whitelist'i, güncel tutma derdi olmadan"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Her yeni gelen, kanallarınızı görmeden önce küçük bir bulmaca çözer. Gerçek oyuncular geçer, [captcha](/docs/features/captcha) otomatik hesapları dışarıda bırakır."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Üssünüzün etrafına bir duvar"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Rakip faction mı bastı? [Anti-raid](/docs/features/raid-mode) dalgayı fark eder, girişi kapatır, fazladan gelen hesapları atar ve sunucuyu kendiliğinden yeniden açar."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Reklam filtresi"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "“Sunucuma gel” mesajlarına son"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) başka sunucuların davetlerini siler. Ortaklarınızın yeri hâlâ hazır: onları beyaz listeye ekleyin."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Yedek"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Haritanızınki gibi bir yedek"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Bir kanal mı silindi, bir moderatör her şeyi mi dağıttı? [Yedek](/docs/features/backup); kanallarınızı, rollerinizi ve izinlerini eski haline getirir."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraft Discord'unu korumak: sorularınız"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Minecraft sunucusu için hangi Discord botu seçilmeli?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Güvenlik için RaidProtect: captcha, anti-raid, anti-spam, reklam filtresi ve yedek tek bir botta toplanır, üstelik ücretsizdir. Botu davet edin, [`/setup`](/docs/setup) komutunu çalıştırın ve istediklerinizi işaretleyin."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Minecraft sunucuma bir şey kurmam gerekiyor mu?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Hayır. RaidProtect Discord'da çalışır: ister Java ister Bedrock kullanın, oyun sunucunuza hiçbir şey eklemeniz gerekmez."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Başka Minecraft sunucularının reklamı nasıl engellenir?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "[Automod](/docs/features/automod#servers) içinde davetleri “Beyaz liste” olarak ayarlayın ve ortaklarınızı ekleyin. IP adreslerini ve sunucu adlarını ise [yasaklı kelimelere](/docs/features/automod#rules) ekleyin."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Bir moderatör kanalları sildi, ne yapmalı?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Rollerini alın, ardından [`/backup`](/docs/features/backup) komutunu çalıştırın: neleri değiştirdiğini görür ve geri alırsınız. Kanallar geri gelir ama mesajları gelmez. [Nuke](/learn/discord-nuke) sayfamız her adımı ayrıntılı anlatır."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "RaidProtect Minecraft sunucuları için ücretsiz mi?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Evet, sunucu ne kadar büyük olursa olsun bu sayfadaki dört koruma ücretsizdir. [Premium](/premium) ise en çok botu kendi tarzınıza uydurmaya ve daha fazla yedek saklamaya yarar."
+  },
+  "communities.minecraft.final.title": {
+    "message": "İlk meşaleyi dikin"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Kurulum iki dakika sürer, sonra Discord'unuz geceyi rahat geçirir."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect'in Mojang AB veya Microsoft ile hiçbir bağlantısı yoktur."
+  },
+  "communities.arcade.games.title": {
+    "message": "Topluluğunuz Minecraft mı oynuyor, Roblox mu?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Başka sunucuların reklamları, rakip faction'lar ve her şeyi dağıtan moderatörler."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Sahte Robux, çalınan hesaplar ve büyük güncelleme günleri."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Roblox için Discord botu: anti-raid ve anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Sahte Robux, çalınan hesaplar, baskınlar: Roblox oyununuzun Discord sunucusunu RaidProtect ile ücretsiz koruyun."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Roblox oyununuz patladı. Discord'u da ayakta kalsın."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Sahte Robux, çalınan hesaplar, bot dalgaları: bir Roblox sunucusu büyüdükçe bunları daha çok çeker. RaidProtect ücretsiz olarak nöbet tutar."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Şimdiden korunan Roblox oyunları, içerik üreticileri ve toplulukları"
+  },
+  "communities.roblox.features.title": {
+    "message": "Roblox Discord'unuz için dört koruma"
+  },
+  "communities.roblox.features.text": {
+    "message": "Hepsi ücretsizdir ve doğrudan Discord'da ayarlanır."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Oyuncularınız girer, botlar dışarıda kalır"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Her yeni gelen, kanallarınızı görmeden önce küçük bir bulmaca çözer. [Captcha](/docs/features/captcha), büyük güncelleme günlerinde bile otomatik hesapları durdurur."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Rakip oyun kalabalık mı yolladı? Giriş kapanır"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) toplu katılım dalgasını fark eder, girişi kapatır, fazladan gelen hesapları atar ve sunucuyu kendiliğinden yeniden açar."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Çalınan hesap kendini ele verir"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot), kimsenin yazmadığı bir tuzak kanaldır. Oraya sahte Robux paylaşan hesap cezalandırılır ve mesajları kaybolur."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Dolandırıcılık görselleri kaybolur"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) dolandırıcılık görsellerini tanır ve siler. RaidProtect sunucuya girdiği andan itibaren etkindir."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Roblox Discord'unu korumak: sorularınız"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "RaidProtect Roblox sunucuları için ücretsiz mi?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Evet. Sunucu ne kadar büyük olursa olsun captcha, anti-raid, anti-spam, HoneyPot ve ScamLens ücretsizdir. [Premium](/premium) ise en çok botu kendi tarzınıza uydurmaya yarar."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Oyunuma bir şey kurmam gerekiyor mu?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Hayır. RaidProtect Discord sunucunuzu korur: botu davet edip [`/setup`](/docs/setup) komutunu çalıştırmanız yeterli."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Bir üyenin Roblox hesabı çalındı, ne yapmalı?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Üye, Roblox şifresini değiştirmeli, güvenlik ayarlarından tüm oturumlarını kapatmalı ve ardından Roblox desteğine yazmalı. Discord hesabı da bağlantı paylaşıyorsa [ele geçirilmiş Discord hesabı](/learn/hacked-account) sayfamızı izleyin."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Discord'umda sahte Robux paylaşımları nasıl engellenir?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Anti-spam'i ve HoneyPot'u açın, üyeler arasındaki özel mesajları kapatın ve bilinmeyen bağlantıları [Automod](/docs/features/automod#links) ile engelleyin. Üyelerinize [dolandırıcılıkların](/learn/discord-scams) neye benzediğini de gösterin."
+  },
+  "communities.roblox.final.title": {
+    "message": "Bir sonraki güncellemeye hazırsınız"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect'in Roblox Corporation ile hiçbir bağlantısı yoktur."
+  },
+  "communities.roblox.final.text": {
+    "message": "Kurulum iki dakika sürer, sonra oyununuzun sunucusu gece gündüz korunur."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect'in Discord Inc. ile bağlantısı yoktur."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Oyuncu getirmek için kırmızı düğmeye tıklayın, ardından makineleri satın alın"
   }
 }

@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "모두 펼치기"
+  },
+  "communities.roblox.scene.players": {
+    "message": "플레이어"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "배지 획득!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "철통 방어 서버"
+  },
+  "communities.world.kind.tool": {
+    "message": "게임 제작 도구"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "입구에 크리퍼 없음!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% 무료!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "발밑은 절대 파지 마세요!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "네더에서도 작동!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "첫 번째 블록"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "나무 캐기"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "석기 시대"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "다이아몬드다!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "최고의 단짝"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "땅속 깊은 보물"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "오늘은 레이드 없음"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "블록으로 지은 기지: 플레이어는 들어가고, 크리퍼는 문 앞에서 터져요"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "올라가기"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "내려가기"
+  },
+  "communities.minecraft.goal": {
+    "message": "발전 과제 달성!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "땅 위에서부터 파 보세요. 화면도 함께 내려가요"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Minecraft 서버를 위한 Discord 보호 봇"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Minecraft 서버의 Discord를 무료로 보호하세요. 입장 캡차, 레이드 방어, 다른 서버 홍보 필터, 백업까지."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "당신은 건축만 하세요. Discord는 RaidProtect가 지켜요."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "레이드, 가짜 계정, 다른 서버 홍보까지, Minecraft 서버의 Discord에는 맵만큼이나 크리퍼가 몰려들어요. RaidProtect는 이들을 문 앞에서 막아 주는 무료 봇이에요."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "이미 RaidProtect로 Minecraft Discord를 지키는 서버들"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Minecraft Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.minecraft.features.text": {
+    "message": "모두 무료이고, 해가 지기 전에 준비가 끝나요."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Discord용 화이트리스트, 관리할 필요 없어요"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "새로 온 사람은 채널을 보기 전에 간단한 퍼즐을 풀어요. 진짜 플레이어는 통과하고, 자동 계정은 [캡차](/docs/features/captcha)가 문밖에 세워 둬요."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "기지를 둘러싼 성벽"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "라이벌 팩션이 쳐들어왔다? [레이드 방어](/docs/features/raid-mode)가 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "홍보 필터"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "“우리 서버 들어와”는 이제 그만"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers)가 다른 서버로 가는 초대 링크를 삭제해요. 파트너는 언제든 환영이에요. 허용 목록에 추가하기만 하세요."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "백업"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "맵처럼 Discord도 백업하세요"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "채널이 삭제됐나요? 모더레이터가 다 부숴 놨나요? [백업](/docs/features/backup)이 채널, 역할, 그 권한을 원래대로 되돌려요."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraft Discord 보호, 자주 묻는 질문"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Minecraft 서버에는 어떤 Discord 봇이 좋나요?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "보안이라면 RaidProtect예요. 캡차, 레이드 방어, 스팸 방지, 홍보 필터, 백업이 봇 하나에 다 들어 있고 무료예요. 봇을 초대해서 [`/setup`](/docs/setup)을 실행하고 원하는 기능에 체크하세요."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Minecraft 서버에 뭔가 설치해야 하나요?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "아니요. RaidProtect는 Discord에서 작동해요. Java든 Bedrock이든 게임 서버에는 추가할 것이 없어요."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "다른 Minecraft 서버 홍보는 어떻게 막나요?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "[Automod](/docs/features/automod#servers)에서 초대 링크를 “허용 목록”으로 설정하고 파트너를 추가하세요. IP 주소와 서버 이름은 [차단 단어](/docs/features/automod#rules)에 추가하세요."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "모더레이터가 채널을 삭제했어요. 어떻게 하나요?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "그 사람의 역할을 회수한 다음 [`/backup`](/docs/features/backup)을 실행하세요. 무엇을 바꿨는지 확인하고 되돌릴 수 있어요. 채널은 돌아오지만 메시지는 돌아오지 않아요. [누크](/learn/discord-nuke) 페이지에서 단계별로 자세히 설명해요."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Minecraft 서버도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "네, 이 페이지의 네 가지 보호 기능은 서버 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미고 백업을 더 많이 보관하는 데 쓰여요."
+  },
+  "communities.minecraft.final.title": {
+    "message": "첫 횃불을 놓아 보세요"
+  },
+  "communities.minecraft.final.text": {
+    "message": "설치는 2분이면 충분해요. Discord는 밤새 평온할 거예요."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect는 Mojang AB 및 Microsoft와 아무런 관련이 없습니다."
+  },
+  "communities.arcade.games.title": {
+    "message": "커뮤니티에서 Minecraft나 Roblox를 하나요?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "다른 서버 홍보, 라이벌 팩션, 다 부숴 놓는 모더레이터."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "가짜 Robux, 탈취된 계정, 대규모 업데이트 날."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Roblox 서버용 Discord 봇: 레이드 방어와 사기 차단"
+  },
+  "communities.roblox.meta.description": {
+    "message": "가짜 Robux, 탈취된 계정, 레이드까지. Roblox 게임의 Discord 서버를 RaidProtect로 무료로 보호하세요."
+  },
+  "communities.roblox.hero.title": {
+    "message": "당신의 Roblox 게임이 대박 났어요. Discord도 든든히 지키세요."
+  },
+  "communities.roblox.hero.text": {
+    "message": "가짜 Robux, 탈취된 계정, 몰려드는 봇까지, Roblox 서버는 커질수록 이런 골칫거리를 더 끌어들여요. RaidProtect가 무료로 보초를 서요."
+  },
+  "communities.roblox.servers.title": {
+    "message": "이미 보호받고 있는 Roblox 게임, 크리에이터, 커뮤니티"
+  },
+  "communities.roblox.features.title": {
+    "message": "Roblox Discord를 지키는 네 가지 보호 기능"
+  },
+  "communities.roblox.features.text": {
+    "message": "모두 무료이고, Discord에서 바로 설정해요."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "플레이어는 들어오고, 봇은 못 들어와요"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "새로 온 사람은 채널을 보기 전에 간단한 퍼즐을 풀어요. 대규모 업데이트 날에도 [캡차](/docs/features/captcha)가 자동 계정을 막아요."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "라이벌 게임에서 우르르 몰려왔다? 입구를 닫아요"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[레이드 방어](/docs/features/raid-mode)는 몰려오는 계정을 감지해 입구를 닫고, 몰려온 계정을 추방한 뒤 서버를 알아서 다시 열어요."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "탈취된 계정은 스스로 정체를 드러내요"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot)은 아무도 글을 쓰지 않는 함정 채널이에요. 여기에 가짜 Robux를 올린 계정은 제재되고 메시지도 사라져요."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "사기 이미지는 사라져요"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images)는 사기 이미지를 알아보고 삭제해요. RaidProtect가 서버에 들어오는 순간부터 켜져 있어요."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Roblox Discord 보호, 자주 묻는 질문"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Roblox 서버도 RaidProtect를 무료로 쓸 수 있나요?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "네. 캡차, 레이드 방어, 스팸 방지, HoneyPot, ScamLens는 서버 규모와 상관없이 무료예요. [Premium](/premium)은 주로 봇을 내 브랜드에 맞게 꾸미는 데 쓰여요."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "내 게임에 뭔가 설치해야 하나요?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "아니요. RaidProtect는 Discord 서버를 보호해요. 봇을 초대해서 [`/setup`](/docs/setup)만 실행하면 돼요."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "멤버가 Roblox 계정을 탈취당했어요. 어떻게 하나요?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "본인이 Roblox 비밀번호를 바꾸고, 보안 설정에서 모든 세션을 로그아웃한 다음 Roblox 고객 지원에 문의해야 해요. Discord 계정에서도 링크가 올라온다면 [탈취된 Discord 계정](/learn/hacked-account) 페이지를 따라 하세요."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "내 Discord에서 가짜 Robux를 어떻게 막나요?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "스팸 방지와 HoneyPot을 켜고, 멤버끼리 주고받는 DM을 막고, [Automod](/docs/features/automod#links)로 모르는 링크를 차단하세요. [사기](/learn/discord-scams)가 어떻게 생겼는지 멤버들에게도 보여 주세요."
+  },
+  "communities.roblox.final.title": {
+    "message": "다음 업데이트도 준비 완료"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect는 Roblox Corporation과 아무런 관련이 없습니다."
+  },
+  "communities.roblox.final.text": {
+    "message": "설치는 2분이면 충분해요. 게임의 서버를 밤낮으로 지켜요."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect는 Discord Inc.와 관련이 없습니다."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "빨간 버튼을 눌러 플레이어를 부른 다음 기계를 구매해 보세요"
   }
 }

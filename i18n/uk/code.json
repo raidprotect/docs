@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Розгорнути все"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Гравці"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Значок отримано!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Сервер під охороною"
+  },
+  "communities.world.kind.tool": {
+    "message": "Інструмент для створення ігор"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Жодного кріпера на вході!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % безкоштовно!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Ніколи не копайте під собою!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Працює і в Незері!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Перший блок"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Добути деревину"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Кам’яна доба"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Діаманти!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Найкращі друзі"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Скарб на дні"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Сьогодні без рейду"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "База з блоків: гравці заходять, кріпери вибухають перед дверима"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Вгору"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Вниз"
+  },
+  "communities.minecraft.goal": {
+    "message": "Досягнення здобуто!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Копайте з поверхні: вид опускається разом із вами"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Бот Discord для сервера Minecraft: захист"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Захистіть Discord свого сервера Minecraft безкоштовно: капча на вході, антирейд, фільтр реклами чужих серверів і резервна копія."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Ви будуєте. RaidProtect захищає ваш Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Рейди, фейкові акаунти, реклама чужих серверів: Discord сервера Minecraft притягує не менше кріперів, ніж сама мапа. RaidProtect це бот, який зупиняє їх біля дверей, безкоштовно."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Вони вже захищають свій Discord із Minecraft разом із RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Чотири захисти для вашого Discord із Minecraft"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Безкоштовні й готові ще до настання ночі."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Вайтліст для вашого Discord, який не треба вести"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Кожен новачок складає маленький пазл, перш ніж побачити ваші канали. Справжні гравці проходять, а [капча](/docs/features/captcha) лишає автоматичні акаунти за дверима."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Стіна навколо вашої бази"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Прийшла ворожа фракція? [Антирейд](/docs/features/raid-mode) помічає хвилю, закриває вхід, виганяє зайві акаунти, а потім сам знову відкриває сервер."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Фільтр реклами"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Годі «заходь на мій сервер»"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) видаляє запрошення на інші сервери. Партнерам ви й далі раді: додайте їх до білого списку."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Резервна копія"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Бекап, як для вашої мапи"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Видалили канал, модератор усе ламає? [Резервна копія](/docs/features/backup) поверне ваші канали, ролі та їхні дозволи до попереднього стану."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Як захистити Discord із Minecraft: ваші запитання"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Який бот Discord вибрати для сервера Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Для безпеки: RaidProtect. Капча, антирейд, антиспам, фільтр реклами й резервна копія зібрані в одному боті, і все це безкоштовно. Запросіть його, запустіть [`/setup`](/docs/setup) і позначте те, що вам потрібно."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Чи треба щось встановлювати на мій сервер Minecraft?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Ні. RaidProtect працює в Discord: на ігровий сервер нічого додавати не треба, хоч у вас Java, хоч Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Як заборонити рекламу інших серверів Minecraft?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "В [Automod](/docs/features/automod#servers) поставте для запрошень режим «Білий список» і додайте партнерів. IP-адреси та назви серверів додайте до [заборонених слів](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Модератор видалив канали, що робити?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Заберіть у нього ролі, потім запустіть [`/backup`](/docs/features/backup): ви побачите, що він змінив, і скасуєте це. Канали повернуться, але без повідомлень. На нашій сторінці про [нюки](/learn/discord-nuke) розписано кожен крок."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Чи безкоштовний RaidProtect для сервера Minecraft?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Так, усі чотири захисти з цієї сторінки безкоштовні для сервера будь-якого розміру. [Premium](/premium) потрібен насамперед для того, щоб оформити бота у вашому стилі й зберігати більше резервних копій."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Поставте перший смолоскип"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Дві хвилини на встановлення, і ваш Discord спокійно переживе ніч."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect жодним чином не пов’язаний із Mojang AB та Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Ваша спільнота грає в Minecraft або Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Реклама чужих серверів, ворожі фракції та модератори, які все ламають."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Фейкові Robux, вкрадені акаунти й дні великих оновлень."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Бот Discord для сервера Roblox: антирейд і антискам"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Фейкові Robux, вкрадені акаунти, рейди: захистіть сервер Discord своєї гри Roblox безкоштовно з RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Ваша гра в Roblox злетіла. Хай і її Discord встоїть."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Фейкові Robux, вкрадені акаунти, хвилі ботів: що більшим стає сервер Roblox, то більше він їх притягує. RaidProtect стоїть на варті, безкоштовно."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Ігри, автори та спільноти Roblox уже під захистом"
+  },
+  "communities.roblox.features.title": {
+    "message": "Чотири захисти для вашого Discord із Roblox"
+  },
+  "communities.roblox.features.text": {
+    "message": "Вони безкоштовні й налаштовуються просто в Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Гравці заходять, боти лишаються за дверима"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Кожен новачок складає маленький пазл, перш ніж побачити ваші канали. [Капча](/docs/features/captcha) зупиняє автоматичні акаунти, навіть у день великого оновлення."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Гра-конкурент прислала натовп? Вхід зачиняється"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Антирейд](/docs/features/raid-mode) помічає хвилю нових акаунтів, закриває вхід, виганяє зайвих, а потім сам знову відкриває сервер."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Вкрадений акаунт видає себе сам"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) це канал-пастка, де ніхто не пише. Акаунт, що публікує там свої фейкові Robux, отримує санкцію, а його повідомлення зникають."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Шахрайські зображення зникають"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) розпізнає шахрайські зображення й видаляє їх. Він увімкнений відтоді, як RaidProtect з’явився на сервері."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Як захистити Discord із Roblox: ваші запитання"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Чи безкоштовний RaidProtect для сервера Roblox?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Так. Капча, антирейд, антиспам, HoneyPot і ScamLens безкоштовні для сервера будь-якого розміру. [Premium](/premium) потрібен насамперед для того, щоб оформити бота у вашому стилі."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Чи треба щось встановлювати в мою гру?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Ні. RaidProtect захищає ваш сервер Discord: досить запросити бота й запустити [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "В учасника вкрали акаунт Roblox, що робити?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Йому треба змінити пароль Roblox, завершити всі сеанси в налаштуваннях безпеки, а потім написати в підтримку Roblox. Якщо його акаунт Discord теж розсилає посилання, дотримуйтеся нашої сторінки [зламаний акаунт Discord](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Як позбутися фейкових Robux у моєму Discord?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Увімкніть антиспам і HoneyPot, закрийте приватні повідомлення між учасниками й блокуйте невідомі посилання за допомогою [Automod](/docs/features/automod#links). А ще покажіть учасникам, який вигляд мають [шахрайства](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Готово до наступного оновлення"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect жодним чином не пов’язаний із Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Дві хвилини на встановлення, і сервер вашої гри під охороною вдень і вночі."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect не пов’язаний із Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Натискайте червону кнопку, щоб приходили гравці, а потім купуйте машини"
   }
 }

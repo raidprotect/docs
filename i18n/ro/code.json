@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Extinde tot"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Jucători"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Insignă obținută!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Server bine păzit"
+  },
+  "communities.world.kind.tool": {
+    "message": "Instrument pentru creat jocuri"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Zero creeperi la intrare!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% gratuit!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Nu săpa niciodată sub tine!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Merge și în Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Primul bloc"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "La tăiat lemne"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Epoca de piatră"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Diamante!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Cei mai buni prieteni"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Comoara îngropată"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Azi fără raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "O bază din blocuri: jucătorii intră, creeperii explodează în fața ușii"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Urcă"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Coboară"
+  },
+  "communities.minecraft.goal": {
+    "message": "Progres făcut!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Sapă de la suprafață: imaginea coboară odată cu tine"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Bot Discord pentru servere de Minecraft: protecția"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Protejează gratuit Discordul serverului tău de Minecraft: captcha la intrare, anti-raid, filtru pentru reclamele altor servere și copie de rezervă."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Tu construiești. RaidProtect îți protejează Discordul."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raiduri, conturi false, reclame la alte servere: Discordul unui server de Minecraft atrage la fel de mulți creeperi ca harta. RaidProtect este botul care îi oprește la ușă, gratuit."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Ei își protejează deja Discordul de Minecraft cu RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Patru protecții pentru Discordul tău de Minecraft"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Gratuite și gata înainte să se lase noaptea."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelistul Discordului tău, fără nimic de ținut la zi"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Fiecare nou-venit rezolvă un mic puzzle înainte să îți vadă canalele. Jucătorii adevărați trec, iar [captcha](/docs/features/captcha) lasă afară conturile automate."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Un zid în jurul bazei tale"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Dă năvală o facțiune rivală? [Anti-raidul](/docs/features/raid-mode) observă valul, închide intrarea, dă afară conturile în plus, apoi redeschide singur serverul."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Filtru anti-reclamă"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Gata cu „intră pe serverul meu”"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) șterge invitațiile către alte servere. Partenerii tăi sunt în continuare bineveniți: adaugă-i în lista albă."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Copie de rezervă"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Un backup, la fel ca pentru harta ta"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Un canal șters, un moderator care strică tot? [Copia de rezervă](/docs/features/backup) îți readuce canalele, rolurile și permisiunile lor cum erau."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Cum protejezi un Discord de Minecraft: întrebările voastre"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Ce bot Discord să alegi pentru un server de Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Pentru securitate, RaidProtect: captcha, anti-raid, anti-spam, filtru anti-reclamă și copie de rezervă, toate într-un singur bot și gratuite. Invită-l, folosește [`/setup`](/docs/setup) și bifează ce vrei."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Trebuie să instalez ceva pe serverul meu de Minecraft?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Nu. RaidProtect lucrează pe Discord: nu ai nimic de adăugat pe serverul tău de joc, fie că ești pe Java sau pe Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Cum oprești reclamele la alte servere de Minecraft?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "În [Automod](/docs/features/automod#servers), setează invitațiile pe „Listă albă” și adaugă-i pe partenerii tăi. Adresele IP și numele de servere le adaugi la [cuvintele blocate](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Un moderator a șters canale, ce fac?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Scoate-i rolurile, apoi folosește [`/backup`](/docs/features/backup): vezi ce a modificat și anulezi. Canalele revin, dar nu și mesajele lor. Pagina noastră despre [nuke-uri](/learn/discord-nuke) explică fiecare pas."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Este RaidProtect gratuit pentru un server de Minecraft?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Da, cele patru protecții de pe această pagină sunt gratuite, oricât de mare ar fi serverul. [Premium](/premium) servește mai ales la personalizarea botului după imaginea ta și la păstrarea mai multor copii de rezervă."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Pune prima torță"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Două minute de instalare și Discordul tău are o noapte liniștită."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect nu este afiliat în niciun fel cu Mojang AB sau cu Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Comunitatea ta joacă Minecraft sau Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Reclamele la alte servere, facțiunile rivale și moderatorii care strică tot."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Robux falși, conturi furate și zilele cu actualizări mari."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Bot Discord pentru servere de Roblox: anti-raid și anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Robux falși, conturi furate, raiduri: protejează gratuit serverul Discord al jocului tău de Roblox cu RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Jocul tău de Roblox rupe. Ține-i Discordul în picioare."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Robux falși, conturi furate, valuri de boți: cu cât crește un server de Roblox, cu atât atrage mai multe. RaidProtect stă de pază, gratuit."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Jocuri, creatori și comunități Roblox deja protejate"
+  },
+  "communities.roblox.features.title": {
+    "message": "Patru protecții pentru Discordul tău de Roblox"
+  },
+  "communities.roblox.features.text": {
+    "message": "Sunt gratuite și se reglează direct în Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Jucătorii tăi intră, boții rămân afară"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Fiecare nou-venit rezolvă un mic puzzle înainte să îți vadă canalele. [Captcha](/docs/features/captcha) oprește conturile automate, chiar și într-o zi cu o actualizare mare."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Un joc rival trimite lume? Intrarea se închide"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raidul](/docs/features/raid-mode) observă un val de sosiri, închide intrarea, dă afară conturile în plus, apoi redeschide singur serverul."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Un cont furat se dă singur de gol"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) este un canal-capcană în care nu scrie nimeni. Contul care își postează acolo Robux falși este sancționat, iar mesajele lui dispar."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Imaginile de înșelătorie dispar"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) recunoaște imaginile de înșelătorie și le șterge. Este activ de îndată ce RaidProtect e pe server."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Cum protejezi un Discord de Roblox: întrebările voastre"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Este RaidProtect gratuit pentru un server de Roblox?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Da. Captcha, anti-raidul, anti-spamul, HoneyPot și ScamLens sunt gratuite, oricât de mare ar fi serverul. [Premium](/premium) servește mai ales la personalizarea botului după imaginea ta."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Trebuie să instalez ceva în jocul meu?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Nu. RaidProtect îți protejează serverul Discord: e de ajuns să îl inviți și să folosești [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Unui membru i s-a furat contul de Roblox, ce e de făcut?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Trebuie să își schimbe parola de Roblox, să își deconecteze toate sesiunile din setările de securitate, apoi să scrie la suportul Roblox. Dacă și contul lui de Discord postează linkuri, urmează pagina noastră [cont Discord spart](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Cum opresc Robux falși pe Discordul meu?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Activează anti-spamul și HoneyPot, închide mesajele private dintre membri și blochează linkurile necunoscute cu [Automod](/docs/features/automod#links). Arată-le și membrilor tăi cum arată [înșelătoriile](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Totul e gata pentru următoarea actualizare"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect nu este afiliat în niciun fel cu Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Două minute de instalare și serverul jocului tău e păzit zi și noapte."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect nu este afiliat cu Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Apasă pe butonul roșu ca să vină jucători, apoi cumpără mașinăriile"
   }
 }

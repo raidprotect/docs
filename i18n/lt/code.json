@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Išskleisti viską"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Žaidėjai"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Ženklelis gautas!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Gerai saugomas serveris"
+  },
+  "communities.world.kind.tool": {
+    "message": "Žaidimų kūrimo įrankis"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nė vieno kryperio prie durų!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % nemokamai!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Niekada nekaskite tiesiai žemyn!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Veikia ir Nether pasaulyje!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Pirmasis blokas"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Medžio kirtimas"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Akmens amžius"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Deimantai!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Geriausi draugai"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Užkastas lobis"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Šiandien be reido"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Bazė iš blokų: žaidėjai užeina, o kryperiai sprogsta prie durų"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Aukštyn"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Žemyn"
+  },
+  "communities.minecraft.goal": {
+    "message": "Pasiektas pasiekimas!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Kaskite nuo paviršiaus: vaizdas leidžiasi kartu su jumis"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord botas Minecraft serveriui: apsauga"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Nemokamai apsaugokite savo Minecraft serverio Discord: captcha prie įėjimo, anti-raid, kitų serverių reklamos filtras ir atsarginės kopijos."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Jūs statote. RaidProtect saugo jūsų Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Reidai, netikros paskyros, kitų serverių reklama: Minecraft serverio Discord pritraukia tiek pat kryperių, kiek ir pats žemėlapis. RaidProtect yra botas, kuris juos sustabdo prie durų, ir tai nemokama."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Jie savo Minecraft Discord jau saugo su RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Keturios apsaugos jūsų Minecraft Discord serveriui"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Nemokamos ir paruoštos dar prieš sutemstant."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Jūsų Discord whitelist, kurio nereikia nuolat pildyti"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Kiekvienas naujokas išsprendžia nedidelę dėlionę ir tik tada pamato jūsų kanalus. Tikri žaidėjai praeina, o [captcha](/docs/features/captcha) palieka automatines paskyras lauke."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Siena aplink jūsų bazę"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Įsiveržė priešiška frakcija? [Anti-raid](/docs/features/raid-mode) pastebi bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Reklamos filtras"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Viso gero, „ateik į mano serverį“"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) ištrina kvietimus į kitus serverius. Partneriai ir toliau laukiami: įtraukite juos į baltąjį sąrašą."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Atsarginė kopija"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Atsarginė kopija, kaip ir jūsų žemėlapio"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Ištrintas kanalas, viską griaunantis moderatorius? [Atsarginė kopija](/docs/features/backup) grąžina jūsų kanalus, roles ir jų leidimus į ankstesnę būseną."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Kaip apsaugoti Minecraft Discord: jūsų klausimai"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Kokį Discord botą rinktis Minecraft serveriui?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Saugumui rinkitės RaidProtect: captcha, anti-raid, anti-spam, reklamos filtras ir atsarginės kopijos yra viename bote, ir nemokamai. Pakvieskite jį, paleiskite [`/setup`](/docs/setup) ir pažymėkite, ko norite."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Ar reikia ką nors diegti mano Minecraft serveryje?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Ne. RaidProtect veikia Discord platformoje: į žaidimo serverį nieko pridėti nereikia, nesvarbu, ar naudojate Java, ar Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Kaip sustabdyti kitų Minecraft serverių reklamą?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "[Automod](/docs/features/automod#servers) nustatymuose kvietimams pasirinkite „Baltasis sąrašas“ ir pridėkite partnerius. IP adresus ir serverių pavadinimus įtraukite į [blokuojamus žodžius](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Moderatorius ištrynė kanalus, ką daryti?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Atimkite iš jo roles, tada paleiskite [`/backup`](/docs/features/backup): matysite, ką jis pakeitė, ir galėsite tai atšaukti. Kanalai sugrįš, bet jų žinutės ne. Mūsų puslapyje apie [nuke](/learn/discord-nuke) aprašytas kiekvienas žingsnis."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Ar RaidProtect nemokamas Minecraft serveriui?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Taip, keturios šio puslapio apsaugos yra nemokamos, kad ir kokio dydžio būtų serveris. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių ir laikyti daugiau atsarginių kopijų."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Pastatykite pirmąjį deglą"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Dvi minutės diegimo, ir jūsų Discord ramiai praleis naktį."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect niekaip nesusijęs nei su Mojang AB, nei su Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Jūsų bendruomenė žaidžia Minecraft ar Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Kitų serverių reklama, priešiškos frakcijos ir viską griaunantys moderatoriai."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Netikri Robux, pavogtos paskyros ir didelių atnaujinimų dienos."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord botas Roblox serveriui: anti-raid ir anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Netikri Robux, pavogtos paskyros, reidai: nemokamai apsaugokite savo Roblox žaidimo Discord serverį su RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Jūsų Roblox žaidimas skina laurus. Išlaikykite jo Discord ant kojų."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Netikri Robux, pavogtos paskyros, botų bangos: kuo labiau auga Roblox serveris, tuo daugiau jų pritraukia. RaidProtect stovi sargyboje, ir tai nemokama."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Jau apsaugoti Roblox žaidimai, kūrėjai ir bendruomenės"
+  },
+  "communities.roblox.features.title": {
+    "message": "Keturios apsaugos jūsų Roblox Discord serveriui"
+  },
+  "communities.roblox.features.text": {
+    "message": "Jos nemokamos ir nustatomos tiesiai Discord programoje."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Jūsų žaidėjai užeina, botai lieka lauke"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Kiekvienas naujokas išsprendžia nedidelę dėlionę ir tik tada pamato jūsų kanalus. [Captcha](/docs/features/captcha) sustabdo automatines paskyras, net ir didelio atnaujinimo dieną."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Konkurentų žaidimas atsiuntė minią? Įėjimas užsidaro"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) pastebi atvykimų bangą, uždaro įėjimą, pašalina perteklines paskyras ir paskui pats vėl atidaro serverį."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Pavogta paskyra išsiduoda pati"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) yra spąstų kanalas, kuriame niekas nerašo. Paskyra, kuri ten skelbia savo netikrus Robux, gauna sankciją, o jos žinutės dingsta."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Sukčiavimo vaizdai dingsta"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) atpažįsta sukčiavimo vaizdus ir juos ištrina. Jis veikia vos RaidProtect atsiranda serveryje."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Kaip apsaugoti Roblox Discord: jūsų klausimai"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Ar RaidProtect nemokamas Roblox serveriui?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Taip. Captcha, anti-raid, anti-spam, HoneyPot ir ScamLens yra nemokami, kad ir kokio dydžio būtų serveris. [Premium](/premium) daugiausia skirtas suteikti botui jūsų stilių."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Ar reikia ką nors diegti mano žaidime?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Ne. RaidProtect saugo jūsų Discord serverį: tiesiog pakvieskite botą ir paleiskite [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Iš nario pavogė Roblox paskyrą, ką daryti?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Narys turi pasikeisti Roblox slaptažodį, saugumo nustatymuose atsijungti nuo visų seansų ir parašyti Roblox pagalbos komandai. Jei nuorodas skelbia ir jo Discord paskyra, vadovaukitės mūsų puslapiu apie [nulaužtą Discord paskyrą](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Kaip sustabdyti netikrus Robux mano Discord serveryje?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Įjunkite anti-spam ir HoneyPot, uždarykite privačias žinutes tarp narių ir blokuokite nežinomas nuorodas su [Automod](/docs/features/automod#links). Taip pat parodykite nariams, kaip atrodo [sukčiavimas](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Pasiruošę kitam atnaujinimui"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect niekaip nesusijęs su Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Dvi minutės diegimo, ir jūsų žaidimo serveris saugomas dieną naktį."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect nesusijęs su Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Spauskite raudoną mygtuką, kad ateitų žaidėjų, tada pirkite mašinas"
   }
 }

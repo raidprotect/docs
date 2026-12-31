@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Alles uitklappen"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Spelers"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Badge behaald!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Goed bewaakte server"
+  },
+  "communities.world.kind.tool": {
+    "message": "Tool om games te maken"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nul creepers aan de deur!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% gratis!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Graaf nooit recht naar beneden!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Werkt ook in de Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Eerste blok"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Hout hakken"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Steentijd"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Diamanten!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Beste vrienden"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Begraven schat"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Vandaag geen raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Een basis van blokken: spelers lopen naar binnen, creepers ontploffen voor de deur"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Omhoog"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Omlaag"
+  },
+  "communities.minecraft.goal": {
+    "message": "Vooruitgang geboekt!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Graaf vanaf de oppervlakte omlaag: het beeld zakt met je mee"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord-bot voor Minecraft-servers: beveiliging"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Bescherm de Discord van je Minecraft-server gratis: captcha bij de ingang, anti-raid, een filter tegen reclame voor andere servers en back-ups."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Jij bouwt. RaidProtect beschermt jouw Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raids, nepaccounts, reclame voor andere servers: de Discord van een Minecraft-server trekt net zoveel creepers aan als de wereld zelf. RaidProtect is de bot die ze aan de deur tegenhoudt, helemaal gratis."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Zij beschermen hun Minecraft-Discord al met RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Vier beveiligingen voor je Minecraft-Discord"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Gratis, en klaar voordat de nacht valt."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "De whitelist van je Discord, zonder iets bij te houden"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Elke nieuwkomer lost een kleine puzzel op voordat je kanalen zichtbaar worden. Echte spelers komen erdoor, de [captcha](/docs/features/captcha) laat automatische accounts buiten staan."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Een muur om je basis"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Valt er een rivaliserende faction binnen? De [anti-raid](/docs/features/raid-mode) herkent de golf, sluit de ingang, kickt de overtollige accounts en opent de server daarna vanzelf weer."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Reclamefilter"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Geen “join mijn server” meer"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) verwijdert uitnodigingen voor andere servers. Je partners blijven welkom: zet ze op de toegestane lijst."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Back-up"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Een back-up, net als voor je wereld"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Een kanaal verwijderd, een moderator die alles sloopt? De [back-up](/docs/features/backup) zet je kanalen, je rollen en hun machtigingen terug zoals ze waren."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Een Minecraft-Discord beschermen: jouw vragen"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Welke Discord-bot kies je voor een Minecraft-server?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Voor de beveiliging RaidProtect: captcha, anti-raid, antispam, reclamefilter en back-up zitten in één bot, en gratis. Nodig hem uit, start [`/setup`](/docs/setup) en vink aan wat je wilt."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Moet ik iets installeren op mijn Minecraft-server?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Nee. RaidProtect werkt op Discord: je hoeft niets aan je gameserver toe te voegen, of je nu op Java of op Bedrock zit."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Hoe voorkom ik reclame voor andere Minecraft-servers?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Zet de uitnodigingen in [Automod](/docs/features/automod#servers) op “Toegestane lijst” en voeg je partners toe. IP-adressen en servernamen voeg je toe aan de [geblokkeerde woorden](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Een moderator heeft kanalen verwijderd, wat nu?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Haal de rollen van die moderator weg en start daarna [`/backup`](/docs/features/backup): je ziet wat er is veranderd en maakt het ongedaan. De kanalen komen terug, maar de berichten niet. Onze pagina over [nukes](/learn/discord-nuke) legt elke stap uit."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Is RaidProtect gratis voor een Minecraft-server?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Ja, de vier beveiligingen op deze pagina zijn gratis, hoe groot de server ook is. [Premium](/premium) is er vooral om de bot je eigen stijl te geven en meer back-ups te bewaren."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Plaats de eerste fakkel"
+  },
+  "communities.minecraft.final.text": {
+    "message": "In twee minuten ingesteld, en je Discord komt rustig de nacht door."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect is op geen enkele manier verbonden aan Mojang AB of Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Speelt jouw community Minecraft of Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Reclame voor andere servers, rivaliserende factions en moderators die alles slopen."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Nep-Robux, gestolen accounts en dagen met een grote update."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord-bot voor Roblox-servers: anti-raid en anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Nep-Robux, gestolen accounts, raids: bescherm de Discord-server van je Roblox-game gratis met RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Je Roblox-game is een hit. Houd de Discord overeind."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Nep-Robux, gestolen accounts, golven bots: hoe groter een Roblox-server wordt, hoe meer hij ervan aantrekt. RaidProtect houdt de wacht, helemaal gratis."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Roblox-games, creators en community's die al beschermd zijn"
+  },
+  "communities.roblox.features.title": {
+    "message": "Vier beveiligingen voor je Roblox-Discord"
+  },
+  "communities.roblox.features.text": {
+    "message": "Ze zijn gratis en je stelt ze gewoon in Discord in."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Je spelers komen binnen, bots blijven buiten"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Elke nieuwkomer lost een kleine puzzel op voordat je kanalen zichtbaar worden. De [captcha](/docs/features/captcha) houdt automatische accounts tegen, zelfs op de dag van een grote update."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Stuurt een rivaliserende game een meute? De deur gaat dicht"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "De [anti-raid](/docs/features/raid-mode) herkent een golf nieuwe leden, sluit de ingang, kickt de overtollige accounts en opent de server daarna vanzelf weer."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Een gestolen account verraadt zichzelf"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "De [HoneyPot](/docs/features/honeypot) is een valkanaal waar niemand in schrijft. Het account dat er zijn nep-Robux plaatst, krijgt een sanctie en de berichten verdwijnen."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Oplichtingsafbeeldingen verdwijnen"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) herkent oplichtingsafbeeldingen en verwijdert ze. Het is actief zodra RaidProtect op de server staat."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Een Roblox-Discord beschermen: jouw vragen"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Is RaidProtect gratis voor een Roblox-server?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Ja. De captcha, anti-raid, antispam, HoneyPot en ScamLens zijn gratis, hoe groot de server ook is. [Premium](/premium) is er vooral om de bot je eigen stijl te geven."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Moet ik iets installeren in mijn game?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Nee. RaidProtect beschermt je Discord-server: nodig de bot gewoon uit en start [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Het Roblox-account van een lid is gestolen, wat nu?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Het lid moet zijn Roblox-wachtwoord wijzigen, alle sessies uitloggen in de beveiligingsinstellingen en daarna contact opnemen met de support van Roblox. Plaatst het Discord-account ook links? Volg dan onze pagina [gehackt Discord-account](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Hoe voorkom ik nep-Robux op mijn Discord?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Zet de antispam en de HoneyPot aan, sluit privéberichten tussen leden en blokkeer onbekende links met [Automod](/docs/features/automod#links). Laat je leden ook zien hoe [oplichting](/learn/discord-scams) eruitziet."
+  },
+  "communities.roblox.final.title": {
+    "message": "Klaar voor de volgende update"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect is op geen enkele manier verbonden aan Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "In twee minuten ingesteld, en de server van je game wordt dag en nacht bewaakt."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect is niet verbonden aan Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Klik op de rode knop om spelers te laten komen en koop daarna de machines"
   }
 }

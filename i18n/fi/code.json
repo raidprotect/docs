@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Avaa kaikki"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Pelaajat"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Merkki ansaittu!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Hyvin vartioitu palvelin"
+  },
+  "communities.world.kind.tool": {
+    "message": "Pelintekotyökalu"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nolla creeperiä ovella!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % ilmainen!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Älä koskaan kaiva suoraan alas!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Toimii myös Netherissä!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Ensimmäinen kuutio"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Puunhakkuuta"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Kivikausi"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Timantteja!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Parhaat ystävät"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Haudattu aarre"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Ei raidia tänään"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Kuutioista rakennettu tukikohta: pelaajat astuvat sisään, creeperit räjähtävät oven edessä"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Ylös"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Alas"
+  },
+  "communities.minecraft.goal": {
+    "message": "Edistysaskel ansaittu!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Kaiva pinnalta alaspäin: näkymä seuraa mukana"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord-botti Minecraft-palvelimelle: suojaus"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Suojaa Minecraft-palvelimesi Discord ilmaiseksi: captcha ovella, raidinesto, suodatin muiden palvelinten mainoksille ja varmuuskopiot."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Sinä rakennat. RaidProtect suojaa Discordisi."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raideja, valetilejä, muiden palvelinten mainoksia: Minecraft-palvelimen Discord houkuttelee yhtä paljon creepereitä kuin itse mappi. RaidProtect on botti, joka pysäyttää ne ovelle, ilmaiseksi."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "He suojaavat jo Minecraft-yhteisönsä Discordin RaidProtectilla"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Neljä suojausta Minecraft-yhteisösi Discordiin"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Ilmaisia ja valmiina ennen yön tuloa."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Discordisi whitelist, jota ei tarvitse päivittää"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Jokainen tulija ratkaisee pienen pulman ennen kuin näkee kanavasi. Oikeat pelaajat pääsevät läpi, ja [captcha](/docs/features/captcha) jättää automaattiset tilit ulos."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Muuri tukikohtasi ympärille"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Hyökkääkö kilpaileva faction? [Raidinesto](/docs/features/raid-mode) huomaa aallon, sulkee sisäänkäynnin, poistaa ylimääräiset tilit ja avaa palvelimen sitten itse uudelleen."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Mainossuodatin"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Ei enää ”liity mun servulle” -viestejä"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) poistaa kutsut muille palvelimille. Kumppanisi ovat yhä tervetulleita: lisää heidät sallittujen listalle."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Varmuuskopio"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Varmuuskopio, aivan kuin mapistasi"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Poistettu kanava tai moderaattori, joka rikkoo kaiken? [Varmuuskopio](/docs/features/backup) palauttaa kanavasi, roolisi ja niiden oikeudet ennalleen."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraft-yhteisön Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Mikä Discord-botti kannattaa valita Minecraft-palvelimelle?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Turvallisuuteen RaidProtect: captcha, raidinesto, anti-spam, mainossuodatin ja varmuuskopiot ovat kaikki samassa botissa, ilmaiseksi. Kutsu se, suorita komento [`/setup`](/docs/setup) ja valitse, mitä haluat."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Pitääkö Minecraft-palvelimelleni asentaa jotain?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Ei. RaidProtect toimii Discordissa: pelipalvelimellesi ei tarvitse lisätä mitään, pelasitpa Javalla tai Bedrockilla."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Miten estän muiden Minecraft-palvelinten mainokset?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Aseta [Automodissa](/docs/features/automod#servers) kutsut tilaan ”Sallittujen lista” ja lisää kumppanisi. IP-osoitteet ja palvelinten nimet voit lisätä [estettyihin sanoihin](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Moderaattori poisti kanavia, mitä teen?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Poista häneltä roolit ja suorita sitten komento [`/backup`](/docs/features/backup): näet, mitä hän muutti, ja voit perua sen. Kanavat palaavat, mutta niiden viestit eivät. Sivumme [nukeista](/learn/discord-nuke) käy läpi jokaisen vaiheen."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Onko RaidProtect ilmainen Minecraft-palvelimelle?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Kyllä, tämän sivun neljä suojausta ovat ilmaisia palvelimen koosta riippumatta. [Premiumilla](/premium) teet botista ennen kaikkea oman näköisesi ja säilytät enemmän varmuuskopioita."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Aseta ensimmäinen soihtu"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Kahden minuutin asennus, ja Discordisi viettää rauhallisen yön."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect ei ole millään tavalla sidoksissa Mojang AB:hen eikä Microsoftiin."
+  },
+  "communities.arcade.games.title": {
+    "message": "Pelaako yhteisösi Minecraftia tai Robloxia?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Muiden palvelinten mainokset, kilpailevat factionit ja moderaattorit, jotka rikkovat kaiken."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Vale-Robuxit, kaapatut tilit ja isojen päivitysten päivät."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord-botti Roblox-palvelimelle: anti-raid ja anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Vale-Robuxit, kaapatut tilit, raidit: suojaa Roblox-pelisi Discord-palvelin ilmaiseksi RaidProtectilla."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Roblox-pelisi on hitti. Pidä sen Discord pystyssä."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Vale-Robuxeja, kaapattuja tilejä, bottiaaltoja: mitä suuremmaksi Roblox-palvelin kasvaa, sitä enemmän se niitä houkuttelee. RaidProtect seisoo vartiossa, ilmaiseksi."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Jo suojattuja Roblox-pelejä, sisällöntuottajia ja yhteisöjä"
+  },
+  "communities.roblox.features.title": {
+    "message": "Neljä suojausta Roblox-yhteisösi Discordiin"
+  },
+  "communities.roblox.features.text": {
+    "message": "Ne ovat ilmaisia, ja ne säädetään suoraan Discordissa."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Pelaajasi pääsevät sisään, botit jäävät ulos"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Jokainen tulija ratkaisee pienen pulman ennen kuin näkee kanavasi. [Captcha](/docs/features/captcha) pysäyttää automaattiset tilit, myös ison päivityksen päivänä."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Lähettääkö kilpaileva peli väkeä? Ovi sulkeutuu"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Raidinesto](/docs/features/raid-mode) huomaa liittymisten aallon, sulkee sisäänkäynnin, poistaa ylimääräiset tilit ja avaa palvelimen sitten itse uudelleen."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Kaapattu tili paljastaa itse itsensä"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) on houkutuskanava, jolle kukaan ei kirjoita. Tili, joka julkaisee siellä vale-Robuxejaan, saa rangaistuksen ja sen viestit katoavat."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Huijauskuvat katoavat"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) tunnistaa huijauskuvat ja poistaa ne. Se on käytössä heti, kun RaidProtect on palvelimella."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Roblox-yhteisön Discordin suojaaminen: kysymyksiä ja vastauksia"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Onko RaidProtect ilmainen Roblox-palvelimelle?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Kyllä. Captcha, raidinesto, anti-spam, HoneyPot ja ScamLens ovat ilmaisia palvelimen koosta riippumatta. [Premiumilla](/premium) teet botista ennen kaikkea oman näköisesi."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Pitääkö peliini asentaa jotain?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Ei. RaidProtect suojaa Discord-palvelimesi: riittää, että kutsut botin ja suoritat komennon [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Jäsenen Roblox-tili on kaapattu, mitä tehdä?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Hänen pitää vaihtaa Roblox-salasanansa, kirjautua ulos kaikista istunnoistaan turvallisuusasetuksissa ja kirjoittaa sitten Robloxin tukeen. Jos myös hänen Discord-tilinsä lähettää linkkejä, seuraa sivuamme [kaapatusta Discord-tilistä](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Miten estän vale-Robuxit Discordissani?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Ota käyttöön anti-spam ja HoneyPot, sulje jäsenten väliset yksityisviestit ja estä tuntemattomat linkit [Automodilla](/docs/features/automod#links). Näytä jäsenillesi myös, miltä [huijaukset](/learn/discord-scams) näyttävät."
+  },
+  "communities.roblox.final.title": {
+    "message": "Valmiina seuraavaan päivitykseen"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect ei ole millään tavalla sidoksissa Roblox Corporationiin."
+  },
+  "communities.roblox.final.text": {
+    "message": "Kahden minuutin asennus, ja pelisi palvelinta vartioidaan yötä päivää."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect ei ole sidoksissa Discord Inc:iin."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Klikkaa punaista nappia, niin pelaajia saapuu, ja osta sitten koneet"
   }
 }

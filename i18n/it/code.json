@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Espandi tutto"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Giocatori"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Badge ottenuto!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Server ben sorvegliato"
+  },
+  "communities.world.kind.tool": {
+    "message": "Strumento per creare giochi"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Zero creeper all'ingresso!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% gratis!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Mai scavare sotto i tuoi piedi!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Funziona anche nel Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Primo blocco"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "A far legna"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Età della pietra"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Diamanti!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Migliori amici"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Il tesoro sepolto"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Niente raid oggi"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Una base di blocchi: i giocatori entrano, i creeper esplodono davanti alla porta"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Risali"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Scendi"
+  },
+  "communities.minecraft.goal": {
+    "message": "Progresso compiuto!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Scava dalla superficie: la visuale scende con te"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Bot Discord per server Minecraft: la protezione"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Proteggi gratis il Discord del tuo server Minecraft: captcha all'ingresso, anti-raid, filtro per la pubblicità di altri server e backup."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Tu costruisci. RaidProtect protegge il tuo Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raid, account falsi, pubblicità di altri server: il Discord di un server Minecraft attira tanti creeper quanti la mappa. RaidProtect è il bot che li ferma alla porta, gratis."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Proteggono già il loro Discord Minecraft con RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Quattro protezioni per il tuo Discord Minecraft"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Gratuite, e pronte prima che cali la notte."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "La whitelist del tuo Discord, senza nulla da aggiornare"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Chi arriva risolve un piccolo puzzle prima di vedere i tuoi canali. I veri giocatori passano, il [captcha](/docs/features/captcha) lascia fuori gli account automatici."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Un muro intorno alla tua base"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Arriva una fazione rivale? L'[anti-raid](/docs/features/raid-mode) individua l'ondata, chiude l'ingresso, espelle gli account di troppo e poi riapre il server da solo."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Filtro anti-pubblicità"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Basta con “entra nel mio server”"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "L'[Automod](/docs/features/automod#servers) elimina gli inviti verso altri server. I tuoi partner restano i benvenuti: aggiungili all'allowlist."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Backup"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Un backup, come per la tua mappa"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Un canale eliminato, un moderatore che distrugge tutto? Il [backup](/docs/features/backup) rimette canali, ruoli e relativi permessi com'erano prima."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Proteggere un Discord Minecraft: le tue domande"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Quale bot Discord scegliere per un server Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Per la sicurezza, RaidProtect: captcha, anti-raid, anti-spam, filtro anti-pubblicità e backup sono riuniti in un solo bot, e gratuiti. Invitalo, lancia [`/setup`](/docs/setup) e seleziona quello che vuoi."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Devo installare qualcosa sul mio server Minecraft?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "No. RaidProtect lavora su Discord: non c'è nulla da aggiungere al tuo server di gioco, che tu sia su Java o su Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Come impedire la pubblicità di altri server Minecraft?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Nell'[Automod](/docs/features/automod#servers), imposta gli inviti su “Allowlist” e aggiungi i tuoi partner. Gli indirizzi IP e i nomi dei server, invece, aggiungili alle [parole bloccate](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Un moderatore ha eliminato dei canali, cosa fare?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Togligli i ruoli, poi lancia [`/backup`](/docs/features/backup): vedi cosa ha modificato e lo annulli. I canali tornano, ma non i loro messaggi. La nostra pagina sui [nuke](/learn/discord-nuke) spiega ogni passaggio."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "RaidProtect è gratuito per un server Minecraft?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Sì, le quattro protezioni di questa pagina sono gratuite, qualunque sia la dimensione del server. Il [Premium](/premium) serve soprattutto a personalizzare il bot con la tua immagine e a conservare più backup."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Piazza la prima torcia"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Due minuti di installazione e il tuo Discord passa una notte tranquilla."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect non è in alcun modo affiliato a Mojang AB né a Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "La tua community gioca a Minecraft o a Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "La pubblicità di altri server, le fazioni rivali e i moderatori che distruggono tutto."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "I falsi Robux, gli account rubati e i giorni dei grandi aggiornamenti."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Bot Discord per server Roblox: anti-raid e anti-truffa"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Falsi Robux, account rubati, raid: proteggi gratis il server Discord del tuo gioco Roblox con RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Il tuo gioco Roblox spopola. Tieni in piedi il suo Discord."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Falsi Robux, account rubati, ondate di bot: più un server Roblox cresce, più ne attira. RaidProtect fa la guardia, gratis."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Giochi, creator e community Roblox già protetti"
+  },
+  "communities.roblox.features.title": {
+    "message": "Quattro protezioni per il tuo Discord Roblox"
+  },
+  "communities.roblox.features.text": {
+    "message": "Sono gratuite e si impostano direttamente su Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "I tuoi giocatori entrano, i bot restano fuori"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Chi arriva risolve un piccolo puzzle prima di vedere i tuoi canali. Il [captcha](/docs/features/captcha) ferma gli account automatici, anche nel giorno di un grande aggiornamento."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Un gioco rivale manda gente? L'ingresso si chiude"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "L'[anti-raid](/docs/features/raid-mode) individua un'ondata di arrivi, chiude l'ingresso, espelle gli account di troppo e poi riapre il server da solo."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Un account rubato si tradisce da solo"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "L'[HoneyPot](/docs/features/honeypot) è un canale trappola in cui nessuno scrive. L'account che ci pubblica i suoi falsi Robux viene sanzionato e i suoi messaggi spariscono."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Le immagini di truffa spariscono"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) riconosce le immagini di truffa e le elimina. È attivo non appena RaidProtect è sul server."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Proteggere un Discord Roblox: le tue domande"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "RaidProtect è gratuito per un server Roblox?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Sì. Captcha, anti-raid, anti-spam, HoneyPot e ScamLens sono gratuiti, qualunque sia la dimensione del server. Il [Premium](/premium) serve soprattutto a personalizzare il bot con la tua immagine."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Devo installare qualcosa nel mio gioco?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "No. RaidProtect protegge il tuo server Discord: basta invitarlo e lanciare [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "A un membro hanno rubato l'account Roblox, cosa fare?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Deve cambiare la password di Roblox, disconnettere tutte le sessioni nelle impostazioni di sicurezza, poi scrivere all'assistenza di Roblox. Se anche il suo account Discord pubblica link, segui la nostra pagina [account Discord hackerato](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Come impedire i falsi Robux sul mio Discord?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Attiva l'anti-spam e l'HoneyPot, chiudi i messaggi privati tra membri e blocca i link sconosciuti con l'[Automod](/docs/features/automod#links). Mostra anche ai tuoi membri che aspetto hanno [le truffe](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Pronto per il prossimo aggiornamento"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect non è in alcun modo affiliato a Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Due minuti di installazione e il server del tuo gioco è sorvegliato giorno e notte."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect non è affiliato a Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Clicca sul pulsante rosso per far arrivare i giocatori, poi compra le macchine"
   }
 }
