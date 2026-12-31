@@ -73,7 +73,7 @@ export default function HeroCarousel({serverCount}: HeroCarouselProps): ReactNod
 
   return (
     <section className={clsx(shared.landing, styles.section)}>
-      <div className={styles.glow} aria-hidden="true" />
+      <div className={`halo ${styles.glow}`} aria-hidden="true" />
       <div className={shared.container}>
         <div className={styles.content}>
           <CommunityTabs activeId="security" />

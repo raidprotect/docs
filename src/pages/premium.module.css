@@ -34,33 +34,34 @@
   background: var(--ifm-background-color);
 }
 
-/* ----- Halos d'arrière-plan animés ----- */
+/* ----- Halos d'arrière-plan animés (équivalent d'un flou de 140px, voir .halo) ----- */
 .page::before,
 .page::after {
   content: '';
   position: absolute;
   z-index: 0;
   border-radius: 50%;
-  filter: blur(140px);
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.3;
 }
 
 .page::before {
-  width: 60vw;
-  height: 60vw;
-  top: -15vw;
-  left: -10vw;
-  background: radial-gradient(circle, var(--ifm-color-primary) 0%, transparent 70%);
+  width: calc(5.2 * hypot(140px, 11.5vw));
+  height: calc(5.2 * hypot(140px, 11.5vw));
+  top: calc(-15vw + 30vw - 2.6 * hypot(140px, 11.5vw));
+  left: calc(-10vw + 30vw - 2.6 * hypot(140px, 11.5vw));
+  opacity: calc(0.55 * pow(tan(atan2(29.7vw, hypot(140px, 11.5vw))), 2) / 6);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ifm-color-primary) 100%, transparent) 0%, color-mix(in srgb, var(--ifm-color-primary) 97%, transparent) 10%, color-mix(in srgb, var(--ifm-color-primary) 88%, transparent) 19%, color-mix(in srgb, var(--ifm-color-primary) 61%, transparent) 38%, color-mix(in srgb, var(--ifm-color-primary) 32%, transparent) 58%, color-mix(in srgb, var(--ifm-color-primary) 14%, transparent) 77%, transparent);
   animation: drift1 22s ease-in-out infinite alternate;
 }
 
 .page::after {
-  width: 50vw;
-  height: 50vw;
-  top: 30vh;
-  right: -15vw;
-  background: radial-gradient(circle, var(--rp-premium-accent) 0%, transparent 70%);
+  width: calc(5.2 * hypot(140px, 9.6vw));
+  height: calc(5.2 * hypot(140px, 9.6vw));
+  top: calc(30vh + 25vw - 2.6 * hypot(140px, 9.6vw));
+  right: calc(-15vw + 25vw - 2.6 * hypot(140px, 9.6vw));
+  opacity: calc(0.55 * pow(tan(atan2(24.8vw, hypot(140px, 9.6vw))), 2) / 6);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--rp-premium-accent) 100%, transparent) 0%, color-mix(in srgb, var(--rp-premium-accent) 97%, transparent) 10%, color-mix(in srgb, var(--rp-premium-accent) 88%, transparent) 19%, color-mix(in srgb, var(--rp-premium-accent) 61%, transparent) 38%, color-mix(in srgb, var(--rp-premium-accent) 32%, transparent) 58%, color-mix(in srgb, var(--rp-premium-accent) 14%, transparent) 77%, transparent);
   animation: drift2 28s ease-in-out infinite alternate;
 }
 

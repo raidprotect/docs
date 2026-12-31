@@ -313,10 +313,30 @@ body.premium-page::before {
   display: inline;
 }
 
+/* Halos diffus : dégradés qui reproduisent un grand blur(), que Firefox plafonne à 50px en Retina.
+   --halo-color : dégradé, --halo-blur : rayon du flou, --halo-peak : intensité au centre. */
+.halo::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--halo-blur) * -2.5);
+  right: calc(var(--halo-blur) * -2.5);
+  height: calc(5.2 * hypot(var(--halo-blur), 28.87%));
+  transform: translateY(-50%);
+  opacity: var(--halo-peak);
+  background: var(--halo-color) center / 100% 160%;
+  mask-image:
+    linear-gradient(to right, rgb(0 0 0 / 0) calc(var(--halo-blur) * 0), rgb(0 0 0 / 0.023) calc(var(--halo-blur) * 0.5), rgb(0 0 0 / 0.067) calc(var(--halo-blur) * 1), rgb(0 0 0 / 0.159) calc(var(--halo-blur) * 1.5), rgb(0 0 0 / 0.309) calc(var(--halo-blur) * 2), rgb(0 0 0 / 0.500) calc(var(--halo-blur) * 2.5), rgb(0 0 0 / 0.691) calc(var(--halo-blur) * 3), rgb(0 0 0 / 0.841) calc(var(--halo-blur) * 3.5), rgb(0 0 0 / 0.933) calc(var(--halo-blur) * 4), rgb(0 0 0 / 0.977) calc(var(--halo-blur) * 4.5), rgb(0 0 0 / 1) calc(var(--halo-blur) * 5)),
+    linear-gradient(to left, rgb(0 0 0 / 0) calc(var(--halo-blur) * 0), rgb(0 0 0 / 0.023) calc(var(--halo-blur) * 0.5), rgb(0 0 0 / 0.067) calc(var(--halo-blur) * 1), rgb(0 0 0 / 0.159) calc(var(--halo-blur) * 1.5), rgb(0 0 0 / 0.309) calc(var(--halo-blur) * 2), rgb(0 0 0 / 0.500) calc(var(--halo-blur) * 2.5), rgb(0 0 0 / 0.691) calc(var(--halo-blur) * 3), rgb(0 0 0 / 0.841) calc(var(--halo-blur) * 3.5), rgb(0 0 0 / 0.933) calc(var(--halo-blur) * 4), rgb(0 0 0 / 0.977) calc(var(--halo-blur) * 4.5), rgb(0 0 0 / 1) calc(var(--halo-blur) * 5)),
+    linear-gradient(rgb(0 0 0 / 0) 0.0%, rgb(0 0 0 / 0.135) 11.5%, rgb(0 0 0 / 0.325) 21.2%, rgb(0 0 0 / 0.607) 30.8%, rgb(0 0 0 / 0.882) 40.4%, rgb(0 0 0 / 0.969) 45.2%, rgb(0 0 0 / 1) 50.0%, rgb(0 0 0 / 0.969) 54.8%, rgb(0 0 0 / 0.882) 59.6%, rgb(0 0 0 / 0.607) 69.2%, rgb(0 0 0 / 0.325) 78.8%, rgb(0 0 0 / 0.135) 88.5%, rgb(0 0 0 / 0) 100.0%);
+  mask-composite: intersect;
+}
+
 .footer-decoration-one {
-  background-image: linear-gradient(180deg,var(--ifm-color-primary) 40%,#a561a3);
+  --halo-color: linear-gradient(180deg,var(--ifm-color-primary) 40%,#a561a3);
   opacity: 0.8;
-  filter: blur(140px);
+  --halo-blur: 140px;
+  --halo-peak: 0.332;
   width: 50%;
   height: 120px;
   margin-left: auto;

@@ -16,9 +16,10 @@
   margin: auto;
   width: min(640px, 85%);
   height: 180px;
-  background-image: var(--cv-gradient);
+  --halo-color: var(--cv-gradient);
   opacity: 0.12;
-  filter: blur(130px);
+  --halo-blur: 130px;
+  --halo-peak: 0.513;
   pointer-events: none;
   z-index: 0;
 }

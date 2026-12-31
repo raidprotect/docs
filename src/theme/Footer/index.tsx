@@ -38,7 +38,7 @@ function Footer(): ReactNode {
       className={clsx('footer', {
         'footer--dark': style === 'dark',
       })}>
-      <div className="footer-decoration-one"></div>
+      <div className="halo footer-decoration-one"></div>
       <div className="container container-fluid footer__grid">
         <div className="margin-bottom--sm footer__details">
           <FooterLogo logo={logo}/>

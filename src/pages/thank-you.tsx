@@ -525,7 +525,7 @@ export default function ThankYou(): ReactNode {
           </div>
         </div>
 
-        <div className={styles.decoration} aria-hidden="true" />
+        <div className={`halo ${styles.decoration}`} aria-hidden="true" />
       </main>
     </>
   );

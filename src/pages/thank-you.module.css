@@ -37,8 +37,9 @@
   margin: auto;
   width: 500px;
   height: 50%;
-  background-image: linear-gradient(180deg, var(--color-primary-rp) 40%, #a561a3);
-  filter: blur(150px);
+  --halo-color: linear-gradient(180deg, var(--color-primary-rp) 40%, #a561a3);
+  --halo-blur: 150px;
+  --halo-peak: 0.87;
   opacity: 0.5;
   pointer-events: none;
   z-index: 0;
