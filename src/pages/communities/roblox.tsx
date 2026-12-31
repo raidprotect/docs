@@ -11,10 +11,9 @@ import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-sca
 export default function RobloxCommunity(): ReactNode {
   const world: World = {
     id: 'roblox',
-    tab: 'games',
     look: 'toy',
     Scene: Experience,
-    metaTitle: translate({id: 'communities.roblox.meta.title', message: 'Bot Discord pour serveur Roblox : anti-raid et arnaques'}),
+    metaTitle: translate({id: 'communities.roblox.meta.title', message: 'Bot Discord pour serveur Roblox : anti-raid et anti-arnaque'}),
     metaDescription: translate({id: 'communities.roblox.meta.description', message: 'Faux Robux, comptes volés, raids : protégez gratuitement le serveur Discord de votre jeu Roblox avec RaidProtect.'}),
     title: translate({id: 'communities.roblox.hero.title', message: 'Votre jeu Roblox cartonne. Gardez son Discord debout.'}),
     text: translate({id: 'communities.roblox.hero.text', message: 'Faux Robux, comptes volés, vagues de bots : plus un serveur Roblox grandit, plus il en attire. RaidProtect monte la garde, gratuitement.'}),
@@ -76,7 +75,7 @@ export default function RobloxCommunity(): ReactNode {
     ],
     ],
     finalTitle: translate({id: 'communities.roblox.final.title', message: 'Prêt pour la prochaine mise à jour'}),
-    note: translate({id: 'communities.roblox.note', message: 'Page indépendante : RaidProtect n’est ni affilié à Roblox Corporation, ni approuvé par elle.'}),
+    note: translate({id: 'communities.roblox.note', message: 'RaidProtect n’est aucunement affilié à Roblox Corporation.'}),
     finalText: translate({id: 'communities.roblox.final.text', message: 'Deux minutes d’installation, et le serveur de votre jeu est gardé jour et nuit.'}),
   };
 

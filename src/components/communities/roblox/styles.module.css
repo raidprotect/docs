@@ -8,10 +8,10 @@
 
 .view {
   position: relative;
+  container-type: inline-size;
   overflow: hidden;
-  border: 4px solid #14161f;
-  border-radius: 26px;
-  box-shadow: 0 0 0 4px #3f4456;
+  border: 5px solid #0d1330;
+  box-shadow: 0 0 0 4px #3f86f5;
 }
 
 .view svg {
@@ -19,49 +19,276 @@
   width: 100%;
 }
 
-/* Liste des joueurs, en haut à droite comme en jeu. */
-.board {
+.small .view {
+  border-width: 4px;
+  box-shadow: none;
+}
+
+.belt {
+  animation: roll var(--turn) linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+/* Une machine pas encore achetée se devine en transparence. */
+.gate {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: build 0.45s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.ghost {
+  opacity: 0.22;
+  animation: none;
+}
+
+@keyframes build {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.field {
+  opacity: 0.55;
+  animation: field 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes field {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.white {
+  filter: brightness(0) invert(1);
+}
+
+.thrown .part,
+.thrown .scam {
+  --x: -30px;
+  --y: -120px;
+  --r: 200deg;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scatter 0.9s forwards;
+}
+
+@keyframes scatter {
+  35% {
+    transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.2 - 60px)) rotate(calc(var(--r) * 0.45));
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+.pop {
+  fill: #5dff7f;
+  stroke: #0d1330;
+  stroke-width: 8px;
+  paint-order: stroke;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 34px;
+  font-weight: 800;
+  animation: pop 1.1s ease-out forwards;
+}
+
+.bad {
+  fill: #ff4d5e;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  20%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+
+.hero {
+  transition: transform 0.6s ease-in-out;
+}
+
+.hero .top {
+  animation: breathe 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(3px);
+  }
+}
+
+/* Le bouton rouge du distributeur fait tomber un joueur de plus. */
+.dropper {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 19.5%;
+  left: 13.4%;
+  width: 12%;
+  aspect-ratio: 1;
+  border: 3px solid #0d1330;
+  border-radius: 50%;
+  padding: 0;
+  background: #e5304a;
+  box-shadow: inset 0 0.35cqw 0 #ff8a97, 0 1cqw 0 #8f1c2e, 0 1cqw 0 3px #0d1330;
+  color: #fff;
+  font: 800 4cqw / 1 var(--ifm-font-family-base);
+  cursor: pointer;
+  translate: -50% 0;
+}
+
+.dropper:hover {
+  background: #f0475b;
+}
+
+.dropper:active {
+  box-shadow: inset 0 0.35cqw 0 #ff8a97, 0 0 0 3px #0d1330;
+  transform: translateY(0.9cqw);
+}
+
+/* Flèche qui montre où cliquer. */
+.point::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1.4cqw);
+  left: calc(50% - 2.6cqw);
+  width: 5.2cqw;
+  height: 4.4cqw;
+  background: #5dff7f;
+  clip-path: polygon(30% 0, 70% 0, 70% 45%, 100% 45%, 50% 100%, 0 45%, 30% 45%);
+  filter: drop-shadow(0 0 2px #0d1330);
+  pointer-events: none;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-1.3cqw);
+  }
+}
+
+/* Dalles d'achat, au pied de chaque machine. */
+.pad {
+  position: absolute;
+  top: 82%;
   display: flex;
   flex-direction: column;
-  width: 104px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: rgb(18 18 21 / 72%);
+  align-items: center;
+  justify-content: center;
+  width: 18%;
+  height: 15%;
+  border: 3px solid #0d1330;
+  padding: 0;
+  background: color-mix(in srgb, var(--tone) 70%, #0d1330);
   color: #fff;
-  font-size: 0.8rem;
-  line-height: 1.2;
+  font: 600 clamp(9px, 2.4cqw, 15px) / 1.25 var(--ifm-font-family-base);
+  transform: translateX(-50%);
 }
 
-.board > * {
-  padding: 6px 10px;
+.pad span {
+  color: #e4e7f5;
+  font-weight: 800;
 }
 
-.board b {
-  background: rgb(18 18 21 / 55%);
+.pad span::before,
+.cash::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.3em;
+  border: 0.14em solid #e59a12;
+  border-radius: 50%;
+  background: #ffdf73;
+  vertical-align: -0.06em;
 }
 
-.small .board {
-  display: none;
+.next {
+  background: var(--tone);
 }
 
-/* Notification de badge, une fois par tour. */
+.pad:not([aria-disabled='true']) {
+  border-color: #5dff7f;
+  cursor: pointer;
+  animation: ready 0.7s ease-in-out infinite alternate;
+}
+
+.pad:not([aria-disabled='true']) span {
+  color: #8dff6a;
+}
+
+@keyframes ready {
+  to {
+    box-shadow: 0 0 0 5px rgb(93 255 127 / 45%);
+  }
+}
+
+.pad:focus-visible,
+.dropper:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: rgb(18 18 21 / 76%);
+  color: #fff;
+  font-size: clamp(0.75rem, 2.6cqw, 0.95rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.cash {
+  min-width: 2.6em;
+  color: #8dff6a;
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Notification de badge, une fois la base complète. */
 .badge {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 16px 10px 12px;
   border-radius: 10px;
-  background: rgb(18 18 21 / 82%);
+  background: rgb(18 18 21 / 88%);
   color: #fff;
   font-size: 0.85rem;
   line-height: 1.35;
-  animation: award 12.5s infinite;
+  pointer-events: none;
+  animation: award 5s forwards;
 }
 
 .badge b {
@@ -76,186 +303,28 @@
   background: #fff;
 }
 
-.small .badge {
-  display: none;
-}
-
 @keyframes award {
   0%,
-  62%,
-  96%,
   100% {
     transform: translateY(150%);
+    visibility: hidden;
   }
-  66%,
-  92% {
+  10%,
+  90% {
     transform: none;
+    visibility: visible;
   }
 }
 
-.obby {
-  animation: hover 3s ease-in-out infinite alternate;
-}
-
-@keyframes hover {
-  to {
-    transform: translateY(6px);
-  }
-}
-
-.clouds {
-  animation: drift 26s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(60px);
-  }
-}
-
-.field {
-  animation: field 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes field {
-  to {
-    opacity: 0.6;
-  }
-}
-
-/* Arrivées : un cycle de 12,5 s, l'arche est atteinte vers 60 %. */
-.walker {
-  --delay: calc(var(--i) * -2.5s);
-  animation: enter 12.5s var(--delay) linear infinite;
-}
-
-@keyframes enter {
-  from {
-    transform: translateX(-50px);
-  }
-  62.2% {
-    transform: translateX(432px);
-  }
-  to {
-    transform: translateX(726px);
-  }
-}
-
-.walker.bot {
-  animation-name: thrown;
-}
-
-@keyframes thrown {
-  0% {
-    transform: translateX(-50px);
-  }
-  57%,
-  71% {
-    transform: translateX(392px);
-    opacity: 1;
-  }
-  74%,
-  100% {
-    transform: translateX(392px);
-    opacity: 0;
-  }
-}
-
-.bot .part {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: scatter 12.5s calc(var(--i) * -2.5s) infinite;
-}
-
-@keyframes scatter {
-  0%,
-  57% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
-  }
-  60% {
-    transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.2 - 46px)) rotate(calc(var(--r) * 0.45));
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-  64%,
-  100% {
-    transform: translate(var(--x), var(--y)) rotate(var(--r));
-  }
-}
-
-.walker .legL,
-.walker .legR,
-.walker .armL,
-.walker .armR {
-  transform-box: fill-box;
-  transform-origin: 50% 8%;
-  animation: swing 0.38s ease-in-out infinite alternate;
-}
-
-.walker .legR,
-.walker .armL {
-  animation-direction: alternate-reverse;
-}
-
-@keyframes swing {
-  from {
-    transform: rotate(-24deg);
-  }
-  to {
-    transform: rotate(24deg);
-  }
-}
-
-.pop {
-  fill: #5dff7f;
-  stroke: #14161f;
-  stroke-width: 9px;
-  paint-order: stroke;
-  font-family: var(--ifm-heading-font-family);
-  font-size: 38px;
-  font-weight: 800;
-  opacity: 0;
-  animation: pop 12.5s calc(var(--i) * -2.5s) infinite;
-}
-
-.out {
-  fill: #ff4d5e;
-}
-
-@keyframes pop {
-  0%,
-  57% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  60%,
-  67% {
-    opacity: 1;
-    transform: none;
-  }
-  72%,
-  100% {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
-}
-
-/* Le personnage du premier plan */
-.hero .top {
-  animation: breathe 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes breathe {
-  to {
-    transform: translateY(3px);
-  }
+.game .hint {
+  max-width: none;
+  margin-top: 20px;
+  color: #a9a6bd;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 @media (max-width: 996px) {
-  .board {
-    display: none;
-  }
-
   .game {
     margin: 36px 4px 0;
   }
@@ -264,9 +333,10 @@
 @media (prefers-reduced-motion: reduce) {
   .game * {
     animation: none;
+    transition: none;
   }
 
-  .walker {
-    transform: translateX(calc(var(--i) * 76px + 20px));
+  .badge {
+    display: none;
   }
 }

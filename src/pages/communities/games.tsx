@@ -58,7 +58,7 @@ export default function GamesCommunity(): ReactNode {
       },
     ],
     games: {
-      title: translate({id: 'communities.arcade.games.title', message: 'Votre jeu a peut-être sa page'}),
+      title: translate({id: 'communities.arcade.games.title', message: 'Votre communauté joue à Minecraft ou à Roblox ?'}),
       list: [
         {to: '/communities/minecraft', look: 'block', Scene: Mine, name: 'Minecraft', text: translate({id: 'communities.arcade.games.minecraft', message: 'Les pubs pour d’autres serveurs, les factions rivales et les modérateurs qui cassent tout.'})},
         {to: '/communities/roblox', look: 'toy', Scene: Experience, name: 'Roblox', text: translate({id: 'communities.arcade.games.roblox', message: 'Les faux Robux, les comptes volés et les jours de grosse mise à jour.'})},

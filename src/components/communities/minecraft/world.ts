@@ -5,12 +5,15 @@ export const COLS = 16;
 export const ROWS = 11;
 export const W = B * COLS;
 export const H = B * ROWS;
+/** Tout le sous-sol, dont on ne voit que ROWS rangées à la fois. */
+const DEPTH = 38;
 const GROUND = 7 * B;
 /** La porte : les joueurs entrent, les creepers explosent devant. */
 const DOOR = 11 * B;
 const DAY = 60;
 
-/* L feuilles, T tronc, S pierre taillée, g herbe, d terre, s pierre, c charbon, o or, D diamant, e émeraude. */
+/* L feuilles de cerisier, T tronc, S brique, g herbe, d terre, s pierre, u cuivre, o or, p deepslate, D diamant,
+ * k bedrock, V lave, K coffre du fond. */
 const MAP = [
   '................',
   '................',
@@ -21,72 +24,56 @@ const MAP = [
   '..T........xbbbC',
   'ggggggggggggSSSS',
   'dddddddddddddddd',
-  'sscsddsssosscsss',
-  'sDsssscssssesDss',
+  'dsssuusddsossssu',
+  'ssossssuusssosss',
 ];
-const HARD: Record<string, number> = {L: 0.15, g: 0.35, d: 0.35, T: 0.5, s: 0.6, c: 0.7, o: 0.8, D: 0.9, e: 0.9};
+const CAVES = [[4, 14, 3, 1.3], [11, 18, 3.2, 1.4], [5, 23, 3.4, 1.5], [12, 28, 3, 1.3]];
+const HARD: Record<string, number> = {L: 0.15, g: 0.35, d: 0.35, T: 0.5, s: 0.6, u: 0.7, o: 0.8, p: 0.7, D: 0.9};
+const FILES: Record<string, string> = {L: 'leaves', T: 'log', S: 'bricks', g: 'grass', d: 'dirt', s: 'stone', u: 'copper', o: 'gold', p: 'deepslate', D: 'diamond', b: 'planks', k: 'bedrock'};
+export const texture = (block: string) => `/img/communities/blocks/${FILES[block]}.png`;
 /** Ce que donne chaque bloc, dans l'ordre de la barre d'objets. */
-export const ITEMS = ['d', 'T', 's', 'c', 'o', 'e', 'D'] as const;
+export const ITEMS = ['d', 'T', 's', 'p', 'u', 'o', 'D'] as const;
 export type Item = (typeof ITEMS)[number];
-export type Signal = {type: 'loot'; item: Item} | {type: 'boom'} | {type: 'joined'} | {type: 'dog'};
+/** Un minerai donne sa gemme ou son métal brut, les autres blocs se donnent eux-mêmes. */
+const DROPS: Partial<Record<Item, string>> = {D: 'item-diamond', o: 'item-gold', u: 'item-copper'};
+export const icon = (item: Item) => (DROPS[item] ? `/img/communities/blocks/${DROPS[item]}.png` : texture(item));
+export type Signal = {type: 'loot'; item: Item} | {type: 'boom'} | {type: 'joined'} | {type: 'dog'} | {type: 'chest'} | {type: 'view'; up: boolean; down: boolean};
 
 const hash = (n: number) => {
   const x = Math.sin(n * 127.1) * 43758.5453;
   return x - Math.floor(x);
 };
 
-type Paint = (ctx: CanvasRenderingContext2D) => void;
-function tile(colors: string[], seed: number, extra?: Paint) {
-  const c = document.createElement('canvas');
-  c.width = c.height = B;
-  const ctx = c.getContext('2d')!;
-  for (let i = 0; i < B * B; i++) {
-    ctx.fillStyle = colors[Math.floor(hash(i + seed * 977) * colors.length)];
-    ctx.fillRect(i % B, Math.floor(i / B), 1, 1);
+/** La surface écrite à la main, puis la pierre, la deepslate, et une salle au trésor posée sur la bedrock. */
+function dig(): string[][] {
+  const grid = MAP.map((row) => row.split(''));
+  for (let r = MAP.length; r < DEPTH; r++) {
+    grid.push(Array.from({length: COLS}, (_, c) => {
+      if (r === DEPTH - 1) return 'k';
+      if (r > DEPTH - 5 && c > 2 && c < 13) return r < DEPTH - 2 ? '.' : c === 8 ? 'K' : c < 5 || c > 11 ? 'V' : '.';
+      if (CAVES.some(([x, y, w, h]) => ((c - x) / w) ** 2 + ((r - y) / h) ** 2 < 1)) return '.';
+      const luck = hash(r * 31 + c * 7.3);
+      if (r > 19 || (r === 19 && c % 3 > 0)) return luck < 0.1 ? 'D' : luck < 0.15 ? 'o' : 'p';
+      return luck < 0.1 ? 'u' : luck < 0.17 ? 'o' : 's';
+    }));
   }
-  extra?.(ctx);
-  return c;
+  return grid;
 }
-const rects = (color: string, ...list: [number, number, number, number][]): Paint => (ctx) => {
-  ctx.fillStyle = color;
-  for (const r of list) ctx.fillRect(...r);
+
+function loadTiles(): Record<string, HTMLImageElement> {
+  return Object.fromEntries(Object.keys(FILES).map((block) => {
+    const image = new Image();
+    image.src = texture(block);
+    return [block, image];
+  }));
+}
+
+/* Ce que le fond de la maison ajoute aux planches. */
+const DECOR: Record<string, [string, number, number, number, number][]> = {
+  b: [],
+  G: [['#6b3b3f', 1, 1, 14, 14], ['#9fd6ff', 2, 2, 12, 12], ['#e3f5ff', 3, 9, 2, 2], ['#e3f5ff', 5, 7, 2, 2], ['#e3f5ff', 7, 5, 2, 2], ['#6b3b3f', 7, 2, 1, 12], ['#6b3b3f', 2, 7, 12, 1]],
+  C: [['#1d1409', 1, 2, 14, 14], ['#b57a30', 2, 3, 12, 4], ['#cf9343', 2, 3, 12, 1], ['#a86f2a', 2, 8, 12, 7], ['#c48a3b', 2, 8, 12, 1], ['#e9e9ee', 7, 6, 2, 4]],
 };
-const all = (...paints: Paint[]): Paint => (ctx) => paints.forEach((p) => p(ctx));
-
-const STONE = ['#7d7d80', '#747478', '#868689', '#7d7d80'];
-const DIRT = ['#86603f', '#79553a', '#93694a', '#6b4a31'];
-const ore = (light: string, dark: string) => all(
-  rects(dark, [3, 3, 3, 2], [10, 2, 3, 3], [6, 8, 4, 2], [2, 11, 3, 3], [11, 11, 3, 2]),
-  rects(light, [3, 3, 2, 1], [10, 2, 2, 2], [6, 8, 2, 1], [2, 11, 2, 2], [11, 11, 2, 1]),
-);
-
-export function makeTiles(): Record<string, HTMLCanvasElement> {
-  const grass: Paint = (ctx) => {
-    for (let x = 0; x < B; x++) {
-      const drop = 3 + Math.floor(hash(x + 5) * 3);
-      for (let y = 0; y < drop; y++) {
-        ctx.fillStyle = ['#6fae45', '#629d3b', '#7cbd50'][Math.floor(hash(x * 7 + y * 31) * 3)];
-        ctx.fillRect(x, y, 1, 1);
-      }
-    }
-  };
-  const planks = rects('#553b22', [0, 3, 16, 1], [0, 7, 16, 1], [0, 11, 16, 1], [0, 15, 16, 1], [4, 0, 1, 3], [11, 4, 1, 3], [6, 8, 1, 3], [13, 12, 1, 3]);
-  return {
-    g: tile(DIRT, 1, grass),
-    d: tile(DIRT, 2),
-    s: tile(STONE, 3),
-    c: tile(STONE, 4, ore('#4a4a4e', '#232326')),
-    o: tile(STONE, 5, ore('#fff08a', '#e8b730')),
-    D: tile(STONE, 6, ore('#c9fffa', '#43d9cf')),
-    e: tile(STONE, 7, ore('#9dffb8', '#1fb655')),
-    L: tile(['#3f7d2c', '#356b25', '#4a8d35', '#2c5c1f'], 8),
-    T: tile(['#6b5033', '#5f462c', '#76593a'], 9, rects('#4b3722', [2, 0, 1, 16], [7, 0, 1, 16], [12, 0, 1, 16])),
-    S: tile(['#8b8b90', '#828287', '#929297'], 10, all(rects('#5d5d63', [0, 7, 16, 1], [0, 15, 16, 1], [7, 0, 1, 7], [15, 8, 1, 7]), rects('#a5a5aa', [0, 0, 7, 1], [8, 0, 8, 1], [0, 8, 15, 1]))),
-    b: tile(['#8a6a40', '#80613a', '#937247'], 11, all(planks, rects('rgb(0 0 0 / 38%)', [0, 0, 16, 16]))),
-    G: tile(['#8a6a40', '#80613a'], 11, all(rects('#5b4326', [0, 0, 16, 16]), rects('#8fd0ff', [2, 2, 12, 12]), rects('#d8f1ff', [3, 9, 2, 2], [5, 7, 2, 2], [7, 5, 2, 2]), rects('#5b4326', [7, 2, 1, 12], [2, 7, 12, 1]))),
-    C: tile(['#8a6a40'], 12, all(rects('#5a4022', [0, 0, 16, 16]), rects('#80613a', [0, 0, 16, 2]), rects('#1d1409', [1, 2, 14, 14]), rects('#b3782c', [2, 3, 12, 4], [2, 8, 12, 7]), rects('#e9e9ee', [7, 6, 2, 4]))),
-  };
-}
 
 type Look = {skin: string; hair: string; shirt: string; pants: string};
 const LOOKS: Look[] = [
@@ -96,16 +83,30 @@ const LOOKS: Look[] = [
   {skin: '#e8b48c', hair: '#f0d264', shirt: '#a561a3', pants: '#343a4a'},
 ];
 type Walker = {x: number; y: number; vy: number; look: Look | null; phase: number; fuse: number};
-type Bit = {x: number; y: number; vx: number; vy: number; life: number; color: string; size: number; float?: boolean};
+type Bit = {x: number; y: number; vx: number; vy: number; life: number; color: string; size: number; float?: boolean; drift?: boolean};
 
 export class MineWorld {
-  tiles = makeTiles();
-  grid = MAP.map((row) => row.split(''));
+  tiles = loadTiles();
+  icons = Object.fromEntries(ITEMS.map((item) => {
+    const image = new Image();
+    image.src = icon(item);
+    return [item, image];
+  })) as Record<Item, HTMLImageElement>;
+  drops: {item: Item; x: number; y: number; vy: number; age: number}[] = [];
+  grid = dig();
+  /** Distance de chaque case à l'air libre relié à la surface : 0 dans l'air, 1 pour un bloc qu'on peut casser. */
+  far: number[][] = [];
+  cam = 0;
+  target = 0;
+  deepest = 0;
+  looted = false;
+  press: {x: number; y: number} | null = null;
+  view = 'falsefalse';
   walkers: Walker[] = [];
   bits: Bit[] = [];
   gone: {c: number; r: number; at: number}[] = [];
   dig: {c: number; r: number; done: number} | null = null;
-  hover: {c: number; r: number} | null = null;
+  hover: {x: number; y: number} | null = null;
   t = 0;
   next = 0;
   count = 0;
@@ -115,6 +116,7 @@ export class MineWorld {
 
   constructor(private emit: (s: Signal) => void) {
     this.flag.src = '/img/rp-mark.svg';
+    this.light();
     for (let i = 0; i < 260; i++) this.step(1 / 30);
   }
 
@@ -125,11 +127,52 @@ export class MineWorld {
 
   floor(x: number) {
     const c = Math.max(0, Math.min(COLS - 1, Math.floor(x / B)));
-    return this.solid(c, 7) ? GROUND : GROUND + B;
+    /* Au-dessus d'un puits, une trappe laisse passer les joueurs. */
+    return !this.solid(c, 7) && this.solid(c, 8) ? GROUND + B : GROUND;
+  }
+
+  light() {
+    const near = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+    this.far = this.grid.map((row) => row.map(() => 9));
+    let edge: [number, number][] = [];
+    for (let c = 0; c < COLS; c++) {
+      if (this.grid[0][c] !== '.') continue;
+      edge.push([0, c]);
+      this.far[0][c] = 0;
+    }
+    for (let i = 0; i < edge.length; i++) {
+      for (const [y, x] of near) {
+        const [r, c] = [edge[i][0] + y, edge[i][1] + x];
+        if (this.far[r]?.[c] !== 9 || !'.KV'.includes(this.grid[r][c])) continue;
+        this.far[r][c] = 0;
+        edge.push([r, c]);
+      }
+    }
+    for (let d = 1; d < 6; d++) {
+      const next: [number, number][] = [];
+      for (const [er, ec] of edge) {
+        for (const [y, x] of near) {
+          if (this.far[er + y]?.[ec + x] !== 9) continue;
+          this.far[er + y][ec + x] = d;
+          next.push([er + y, ec + x]);
+        }
+      }
+      edge = next;
+    }
+  }
+
+  /** Descend ou remonte de quelques rangées. */
+  look(rows: number) {
+    this.target = Math.max(0, Math.min((DEPTH - ROWS) * B, this.target + rows * B));
+  }
+
+  get busy() {
+    return this.dig !== null || this.press !== null || this.drops.length > 0 || this.bits.length > 0 || Math.abs(this.target - this.cam) > 0.5;
   }
 
   /** Commence à casser le bloc visé. Renvoie faux s'il n'y a rien à faire. */
-  hit(x: number, y: number) {
+  hit(x: number, screenY: number) {
+    const y = screenY + this.cam;
     if (Math.abs(x - 152) < 12 && y > GROUND - 14 && y < GROUND) {
       this.love = 1.4;
       for (let i = 0; i < 5; i++) this.bits.push({x: 146 + i * 4, y: 98 - (i % 2) * 5, vx: 0, vy: -14 - i * 2, life: 1.2, color: '#ff3b4e', size: 3, float: true});
@@ -138,13 +181,19 @@ export class MineWorld {
     }
     const c = Math.floor(x / B);
     const r = Math.floor(y / B);
+    if (this.grid[r]?.[c] === 'K' && this.far[r][c] === 0 && !this.looted) {
+      this.looted = true;
+      this.burst(c * B + 8, r * B + 6, ['#5eeee3', '#fbd84a', '#d6fffb', '#d35f5f'], 60, 80);
+      this.emit({type: 'chest'});
+      return true;
+    }
     if (!this.can(c, r)) return false;
     if (this.dig?.c !== c || this.dig.r !== r) this.dig = {c, r, done: 0};
     return true;
   }
 
   can(c: number, r: number) {
-    return this.grid[r]?.[c] in HARD;
+    return this.grid[r]?.[c] in HARD && this.far[r][c] === 1;
   }
 
   burst(x: number, y: number, colors: string[], n: number, force: number) {
@@ -157,6 +206,13 @@ export class MineWorld {
 
   step(dt: number) {
     this.t += dt;
+    this.cam += (this.target - this.cam) * Math.min(1, dt * 5);
+    if (this.press && !this.dig) this.hit(this.press.x, this.press.y);
+    const [up, down] = [this.target > 0, this.deepest * B > this.target + 8 * B && this.target < (DEPTH - ROWS) * B];
+    if (this.view !== `${up}${down}`) {
+      this.view = `${up}${down}`;
+      this.emit({type: 'view', up, down});
+    }
     this.next -= dt;
     if (this.next <= 0) {
       const creeper = this.count % 5 === 2 || this.count % 5 === 3;
@@ -184,15 +240,30 @@ export class MineWorld {
       if (w.look && w.x - 25 * dt < DOOR + 6 && w.x >= DOOR + 6) this.emit({type: 'joined'});
       return w.x < W + 12;
     });
+    /* Pétales du cerisier. */
+    if (Math.random() < dt * 2.2) this.bits.push({x: Math.random() * 80, y: 74 + Math.random() * 6, vx: 4 + Math.random() * 6, vy: 9 + Math.random() * 5, life: 3.4, color: Math.random() < 0.5 ? '#f8d3e2' : '#e198b7', size: 1, drift: true});
     this.open += (wanted - this.open) * Math.min(1, dt * 9);
     this.love = Math.max(0, this.love - dt);
     for (const b of this.bits) {
       b.life -= dt;
       b.x += b.vx * dt;
       b.y += b.vy * dt;
-      if (!b.float) b.vy += 190 * dt;
+      if (b.drift) b.x += Math.sin(b.life * 4) * 0.25;
+      else if (!b.float) b.vy += 190 * dt;
     }
     this.bits = this.bits.filter((b) => b.life > 0);
+    /* L'objet tombe au sol, flotte un instant, puis file dans la barre. */
+    this.drops = this.drops.filter((d) => {
+      d.age += dt;
+      d.vy += 260 * dt;
+      const next = d.y + d.vy * dt;
+      const below = this.grid[Math.floor((next + 5) / B)]?.[Math.floor(d.x / B)];
+      if (d.vy > 0 && below !== '.') d.vy = 0;
+      else d.y = next;
+      if (d.age < 0.9) return true;
+      this.emit({type: 'loot', item: d.item});
+      return false;
+    });
     if (this.dig) {
       const {c, r} = this.dig;
       const block = this.grid[r][c];
@@ -200,26 +271,36 @@ export class MineWorld {
       if (Math.random() < 0.3) this.burst(c * B + 8, r * B + 8, this.shades(block), 1, 26);
       if (this.dig.done >= 1) {
         this.dig = null;
-        this.gone.push({c, r, at: this.t + 7});
+        /* Seul l'arbre repousse : les galeries restent ouvertes. */
+        if (r < 7) this.gone.push({c, r, at: this.t + 12});
         this.grid[r][c] = '.';
+        this.light();
+        this.deepest = Math.max(this.deepest, r);
+        const row = r - this.target / B;
+        if (row >= 9 || row <= 1) this.look(row - 5);
         this.burst(c * B + 8, r * B + 8, this.shades(block), 14, 40);
-        if (block !== 'L') this.emit({type: 'loot', item: (block === 'g' ? 'd' : block) as Item});
+        if (block !== 'L') this.drops.push({item: (block === 'g' ? 'd' : block) as Item, x: c * B + 8, y: r * B + 6, vy: -46, age: 0});
       }
     }
     this.gone = this.gone.filter(({c, r, at}) => {
       if (this.t < at || this.walkers.some((w) => Math.abs(w.x - c * B - 8) < 14 && w.y > r * B)) return true;
       this.grid[r][c] = MAP[r][c];
+      this.light();
       return false;
     });
   }
 
   shades(block: string) {
-    return {g: ['#6fae45', '#86603f'], d: DIRT, L: ['#3f7d2c', '#4a8d35'], T: ['#6b5033'], o: ['#e8b730', '#7d7d80'], D: ['#43d9cf', '#7d7d80'], e: ['#1fb655', '#7d7d80'], c: ['#232326', '#7d7d80']}[block] ?? STONE;
+    return {g: ['#74b352', '#866043'], d: ['#866043', '#79553a', '#966c4a'], L: ['#eeb6cd', '#f8d3e2', '#d683a6'], T: ['#3b2430', '#553747'], o: ['#fbd84a', '#7f7f7f'], u: ['#dd7747', '#5fa98c', '#7f7f7f'], p: ['#4d4d52', '#66666c'], D: ['#5eeee3', '#4d4d52']}[block] ?? ['#7f7f7f', '#8c8c8c', '#6f6f6f'];
   }
 
   draw(ctx: CanvasRenderingContext2D, k: number) {
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    const cam = Math.round(this.cam);
+    ctx.translate(0, -cam);
+    const first = Math.floor(cam / B);
+    const last = Math.min(DEPTH, first + ROWS + 1);
     /* 0 en plein jour, 1 au milieu de la nuit. */
     const turn = ((this.t + 12) % DAY) / DAY;
     const night = Math.max(0, Math.min(1, 0.5 - Math.sin(turn * Math.PI * 2) * 1.7));
@@ -255,20 +336,44 @@ export class MineWorld {
     }
 
     /* Le fond des trous est sombre, comme une grotte. */
-    ctx.fillStyle = '#2a2020';
-    ctx.fillRect(0, GROUND + 3, W, H);
+    ctx.fillStyle = '#1c1a1f';
+    ctx.fillRect(0, GROUND + 3, W, DEPTH * B);
     const back = (r: number, c: number) => {
       const b = this.grid[r][c];
-      if (b === '.' || b === 'x' || !this.tiles[b]) {
-        if (r === 7 && b === '.') {
-          ctx.fillStyle = mix([150, 190, 240], [30, 30, 66]);
-          ctx.fillRect(c * B, r * B, B, B);
+      if (b === '.' && r === 7 && this.solid(c, 8)) {
+        ctx.fillStyle = mix([150, 190, 240], [30, 30, 66]);
+        ctx.fillRect(c * B, r * B, B, B);
+      } else if (r > 6 && '.KV'.includes(b)) {
+        const wall = this.tiles[r < 10 ? 'd' : r < 20 ? 's' : 'p'];
+        if (wall.complete && wall.naturalWidth) ctx.drawImage(wall, c * B, r * B);
+        ctx.fillStyle = 'rgb(10 8 14 / 72%)';
+        ctx.fillRect(c * B, r * B, B, B);
+        if (r === 7) {
+          ctx.fillStyle = '#b97f79';
+          ctx.fillRect(c * B, r * B, B, 3);
+          ctx.fillStyle = '#e3b2ab';
+          ctx.fillRect(c * B, r * B, B, 2);
         }
-        return;
       }
-      ctx.drawImage(this.tiles[b], c * B, r * B);
+      if (b === 'V') {
+        for (let x = 0; x < B; x += 2) {
+          const lift = Math.round(Math.sin(this.t * 1.6 + (c * B + x) * 0.3));
+          ctx.fillStyle = ['#ff8a1f', '#f2660f', '#ffb23e'][Math.floor(hash(c * 9 + x + Math.floor(this.t * 1.5)) * 3)];
+          ctx.fillRect(c * B + x, r * B + 6 + lift, 2, 10 - lift);
+        }
+      }
+      const image = this.tiles[DECOR[b] ? 'b' : b];
+      if (image?.complete && image.naturalWidth) ctx.drawImage(image, c * B, r * B);
+      if (!DECOR[b]) return;
+      ctx.fillStyle = 'rgb(38 14 22 / 45%)';
+      ctx.fillRect(c * B, r * B, B, B);
+      for (const [color, x, y, w, h] of DECOR[b]) {
+        ctx.fillStyle = color;
+        ctx.fillRect(c * B + x, r * B + y, w, h);
+      }
     };
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if ('bGCLT.'.includes(this.grid[r][c])) back(r, c);
+    for (let r = first; r < last; r++) for (let c = 0; c < COLS; c++) if ('bGCLT.KV'.includes(this.grid[r][c])) back(r, c);
+    if (last > DEPTH - 3) this.chest(ctx, 8 * B, (DEPTH - 2) * B);
     ctx.fillStyle = '#6b4f2c';
     ctx.fillRect(DOOR, 5 * B, B, 2 * B);
     ctx.fillStyle = 'rgb(0 0 0 / 45%)';
@@ -288,7 +393,16 @@ export class MineWorld {
 
     for (const w of this.walkers) w.look ? this.player(ctx, w, w.look) : this.creeper(ctx, w);
     this.dog(ctx);
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!'bGCLT.x'.includes(this.grid[r][c])) back(r, c);
+    for (let r = first; r < last; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (!'bGCLT.xKV'.includes(this.grid[r][c])) back(r, c);
+        /* Loin d'une galerie, il fait noir : on découvre en creusant. */
+        const dark = Math.max(0, Math.min(0.94, (this.far[r][c] - 2) * 0.3)) * Math.max(0, Math.min(1, (r - 9) / 3));
+        if (!dark) continue;
+        ctx.fillStyle = `rgb(9 8 13 / ${dark})`;
+        ctx.fillRect(c * B, r * B, B, B);
+      }
+    }
 
     /* La porte s'écrase contre le montant quand elle s'ouvre. */
     const dw = Math.round(3 + this.open * 10);
@@ -311,6 +425,13 @@ export class MineWorld {
       ctx.fillRect(x, y + Math.round(hash(Math.floor(this.t * 8)) ), 2, 3);
     }
 
+    for (const d of this.drops) {
+      const image = this.icons[d.item];
+      if (!image.complete || !image.naturalWidth) continue;
+      const size = (DROPS[d.item] ? 13 : 7) * Math.min(1, (0.9 - d.age) * 8);
+      ctx.drawImage(image, d.x - size / 2, d.y - size / 2 + Math.sin(d.age * 9) * 1.2, size, size);
+    }
+
     for (const b of this.bits) {
       ctx.globalAlpha = Math.min(1, b.life * 2.5);
       ctx.fillStyle = b.color;
@@ -328,8 +449,11 @@ export class MineWorld {
 
     /* Nuit, percée par la lumière des torches. */
     if (night > 0.02) {
-      ctx.fillStyle = `rgb(6 8 34 / ${night * 0.42})`;
-      ctx.fillRect(0, 0, W, H);
+      const dusk = ctx.createLinearGradient(0, GROUND + B, 0, GROUND + 5 * B);
+      dusk.addColorStop(0, `rgb(6 8 34 / ${night * 0.42})`);
+      dusk.addColorStop(1, 'rgb(6 8 34 / 0)');
+      ctx.fillStyle = dusk;
+      ctx.fillRect(0, 0, W, GROUND + 5 * B);
       ctx.globalCompositeOperation = 'lighter';
       for (const [x, y, s] of [[DOOR - 4, 68, 54], [13 * B - 5, 74, 58]]) {
         const glow = ctx.createRadialGradient(x, y, 2, x, y, s);
@@ -341,7 +465,7 @@ export class MineWorld {
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    const aim = this.dig ?? this.hover;
+    const aim = this.dig ?? (this.hover && {c: Math.floor(this.hover.x / B), r: Math.floor((this.hover.y + this.cam) / B)});
     if (aim && this.can(aim.c, aim.r)) {
       const x = aim.c * B;
       const y = aim.r * B;
@@ -358,6 +482,24 @@ export class MineWorld {
       ctx.lineWidth = 0.7;
       ctx.strokeRect(x + 0.35, y + 0.35, B - 0.7, B - 0.7);
     }
+  }
+
+  chest(ctx: CanvasRenderingContext2D, x: number, y: number) {
+    const glow = ctx.createRadialGradient(x + 8, y + 8, 2, x + 8, y + 8, 46);
+    glow.addColorStop(0, `rgb(255 200 90 / ${0.4 + Math.sin(this.t * 3) * 0.08})`);
+    glow.addColorStop(1, 'rgb(255 170 60 / 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 40, y - 40, 96, 56);
+    for (const [color, cx, cy, w, h] of DECOR.C) {
+      if (color === '#e9e9ee' && this.looted) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(x + cx, y + cy - (this.looted && cy === 3 ? 5 : 0), w, h);
+    }
+    if (!this.looted) return;
+    ctx.fillStyle = '#5eeee3';
+    ctx.fillRect(x + 4, y + 5, 3, 3);
+    ctx.fillStyle = '#fbd84a';
+    ctx.fillRect(x + 8, y + 5, 4, 3);
   }
 
   limb(ctx: CanvasRenderingContext2D, x: number, y: number, angle: number, w: number, h: number, color: string, tip?: string) {

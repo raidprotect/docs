@@ -13,7 +13,6 @@ const OtherServers = () => <Settings start="serverRefs" />;
 export default function MinecraftCommunity(): ReactNode {
   const world: World = {
     id: 'minecraft',
-    tab: 'games',
     look: 'block',
     Scene: Mine,
     metaTitle: translate({id: 'communities.minecraft.meta.title', message: 'Bot Discord pour serveur Minecraft : la protection'}),
@@ -54,7 +53,7 @@ export default function MinecraftCommunity(): ReactNode {
         icon: 'iconTime',
         tone: '#6b4fa0',
         title: translate({id: 'communities.minecraft.features.4.title', message: 'Un backup, comme pour votre map'}),
-        text: translate({id: 'communities.minecraft.features.4.text', message: 'Un salon supprimé, un modérateur qui casse tout ? La [sauvegarde](/docs/features/backup) remet vos salons, vos rôles et leurs permissions comme avant.'}),
+        text: translate({id: 'communities.minecraft.features.4.text', message: 'Un salon supprimé, un modérateur qui casse tout ? La [sauvegarde](/docs/features/backup) remet vos salons, vos rôles et leurs permissions comme avant.'}),
         Mockup: BackupMockup,
       },
     ],
@@ -70,7 +69,7 @@ export default function MinecraftCommunity(): ReactNode {
       ],
       [
         translate({id: 'communities.minecraft.faq.q3', message: 'Comment empêcher la pub pour d’autres serveurs Minecraft ?'}),
-        translate({id: 'communities.minecraft.faq.a3', message: 'Dans l’[Automod](/docs/features/automod#servers), réglez les invitations sur « Liste blanche » et ajoutez vos partenaires. Pour les adresses IP et les noms de serveurs, ajoutez-les aux [mots interdits](/docs/features/automod#rules).'}),
+        translate({id: 'communities.minecraft.faq.a3', message: 'Dans l’[Automod](/docs/features/automod#servers), réglez les invitations sur « Liste blanche » et ajoutez vos partenaires. Pour les adresses IP et les noms de serveurs, ajoutez-les aux [mots bloqués](/docs/features/automod#rules).'}),
       ],
       [
         translate({id: 'communities.minecraft.faq.q4', message: 'Un modérateur a supprimé des salons, que faire ?'}),
@@ -83,7 +82,7 @@ export default function MinecraftCommunity(): ReactNode {
     ],
     finalTitle: translate({id: 'communities.minecraft.final.title', message: 'Posez la première torche'}),
     finalText: translate({id: 'communities.minecraft.final.text', message: 'Deux minutes d’installation, et votre Discord passe la nuit tranquille.'}),
-    note: translate({id: 'communities.minecraft.note', message: 'Page indépendante : RaidProtect n’est ni affilié à Mojang ou Microsoft, ni approuvé par eux.'}),
+    note: translate({id: 'communities.minecraft.note', message: 'RaidProtect n’est aucunement affilié à Mojang AB ni à Microsoft.'}),
   };
 
   return <CommunityWorld world={world} />;

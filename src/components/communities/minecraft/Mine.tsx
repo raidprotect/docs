@@ -1,21 +1,21 @@
 import React, {useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react';
 import clsx from 'clsx';
 import {translate} from '@docusaurus/Translate';
-import {B, H, ITEMS, makeTiles, MineWorld, W, type Item, type Signal} from './world';
+import {H, icon, ITEMS, MineWorld, W, type Item, type Signal} from './world';
 import styles from './styles.module.css';
 
 const SCALE = 4;
-type Toast = {id: number; icon: Item | 'dog' | 'boom'; text: string};
+type Toast = {id: number; icon: Item | 'dog' | 'boom' | 'chest'; text: string};
 
 /** Un monde en blocs qui vit tout seul : on peut le miner, et caresser le chien de garde. */
 export default function Mine({small}: {small?: boolean}): ReactNode {
   const canvas = useRef<HTMLCanvasElement>(null);
   const world = useRef<MineWorld>(null);
-  const [icons, setIcons] = useState<Partial<Record<Item, string>>>({});
   const [bag, setBag] = useState<Partial<Record<Item, number>>>({});
   const [held, setHeld] = useState<Item>('d');
   const [toast, setToast] = useState<Toast | null>(null);
   const [splash, setSplash] = useState(0);
+  const [view, setView] = useState({up: false, down: false});
   const seen = useRef(new Set<string>());
 
   const splashes = [
@@ -30,6 +30,7 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
     s: translate({id: 'communities.minecraft.goal.stone', message: 'L’âge de pierre'}),
     D: translate({id: 'communities.minecraft.goal.diamond', message: 'Des diamants !'}),
     dog: translate({id: 'communities.minecraft.goal.dog', message: 'Meilleurs amis'}),
+    chest: translate({id: 'communities.minecraft.goal.chest', message: 'Le trésor du fond'}),
     boom: translate({id: 'communities.minecraft.goal.boom', message: 'Pas de raid aujourd’hui'}),
   };
   const texts = useRef(goals);
@@ -51,15 +52,12 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
         setBag((b) => ({...b, [s.item]: Math.min(64, (b[s.item] ?? 0) + 1)}));
         setHeld(s.item);
         reach(s.item);
-      } else if (s.type !== 'joined') reach(s.type);
+      } else if (s.type === 'view') setView({up: s.up, down: s.down});
+      else if (s.type !== 'joined') reach(s.type);
     };
     const w = new MineWorld(on);
     world.current = w;
     ready = true;
-    if (!small) {
-      const tiles = makeTiles();
-      setIcons(Object.fromEntries(ITEMS.map((i) => [i, tiles[i].toDataURL()])));
-    }
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     let last = 0;
@@ -68,7 +66,7 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!calm || w.dig) w.step(dt);
+      if (!calm || w.busy) w.step(dt);
       w.draw(ctx, SCALE);
       if (visible) raf = requestAnimationFrame(frame);
     };
@@ -101,9 +99,12 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
     const [x, y] = at(e);
     const w = world.current;
     if (!w) return;
-    w.hover = e.pointerType === 'mouse' ? {c: Math.floor(x / B), r: Math.floor(y / B)} : null;
-    /* Bouton maintenu : on creuse le bloc suivant dès que le précédent a cédé. */
-    if (e.buttons === 1 && e.pointerType === 'mouse' && !w.dig) w.hit(x, y);
+    w.hover = e.pointerType === 'mouse' ? {x, y} : null;
+    if (w.press) w.press = {x, y};
+  };
+
+  const release = () => {
+    if (world.current) world.current.press = null;
   };
 
   return (
@@ -117,14 +118,29 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
           aria-label={translate({id: 'communities.minecraft.scene.label', message: 'Une base en blocs : les joueurs entrent, les creepers explosent devant la porte'})}
           onPointerDown={(e) => {
             const [x, y] = at(e);
-            world.current?.hit(x, y);
+            const w = world.current;
+            if (!w) return;
+            w.hit(x, y);
+            /* Bouton maintenu : on creuse le bloc suivant dès que le précédent a cédé. */
+            w.press = {x, y};
           }}
+          onPointerUp={release}
+          onPointerCancel={release}
           onPointerMove={move}
-          onPointerLeave={() => world.current && (world.current.hover = null)}
+          onPointerLeave={() => {
+            release();
+            if (world.current) world.current.hover = null;
+          }}
         />
+        {(view.up || view.down) && (
+          <div className={styles.lift}>
+            <button type="button" disabled={!view.up} aria-label={translate({id: 'communities.minecraft.scene.up', message: 'Remonter'})} onClick={() => world.current?.look(-6)} />
+            <button type="button" disabled={!view.down} aria-label={translate({id: 'communities.minecraft.scene.down', message: 'Descendre'})} onClick={() => world.current?.look(6)} />
+          </div>
+        )}
         {toast && (
           <div key={toast.id} className={styles.toast} role="status">
-            {toast.icon === 'dog' ? <i className={styles.heart} /> : toast.icon === 'boom' ? <img src="/img/rp-mark.svg" alt="" /> : <img src={icons[toast.icon]} alt="" />}
+            {toast.icon === 'dog' ? <i className={styles.heart} /> : toast.icon === 'boom' ? <img src="/img/rp-mark.svg" alt="" /> : <img src={icon(toast.icon === 'chest' ? 'D' : toast.icon)} alt="" />}
             <span>
               <b>{translate({id: 'communities.minecraft.goal', message: 'Progrès obtenu !'})}</b>
               {toast.text}
@@ -140,12 +156,12 @@ export default function Mine({small}: {small?: boolean}): ReactNode {
           <ol className={styles.hotbar} aria-hidden="true">
             {ITEMS.map((item) => (
               <li key={item} className={clsx(held === item && styles.held)}>
-                {icons[item] && <img src={icons[item]} alt="" className={clsx(!bag[item] && styles.none)} />}
+                <img src={icon(item)} alt="" className={clsx(!bag[item] && styles.none)} />
                 {bag[item] ? <b key={bag[item]}>{bag[item]}</b> : null}
               </li>
             ))}
           </ol>
-          <p className={styles.hint}>{translate({id: 'communities.minecraft.scene.hint', message: 'Cliquez sur un bloc pour le miner'})}</p>
+          <p className={styles.hint}>{translate({id: 'communities.minecraft.scene.hint', message: 'Creusez depuis la surface : la vue descend avec vous'})}</p>
         </>
       )}
     </div>

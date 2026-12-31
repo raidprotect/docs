@@ -1,10 +1,10 @@
 import React, {type CSSProperties, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import {CAROUSEL_ENTRIES} from '../registry';
+import {COMMUNITY_TABS} from '../registry';
 import styles from './styles.module.css';
 
-/* Barre d'onglets des univers (Sécurité · Crypto · Gaming · Créateurs),
+/* Barre d'onglets des univers (Sécurité, Gaming, Minecraft, Roblox, Créateurs),
  * partagée entre le hero de l'accueil et l'en-tête des pages communautés.
  * Chaque onglet est un lien direct vers la page de son univers ; l'onglet de
  * la page courante est marqué actif (pastille à l'accent + fond appuyé). */
@@ -21,7 +21,7 @@ export default function CommunityTabs({
 }: CommunityTabsProps): ReactNode {
   return (
     <nav className={clsx(styles.tabs, className)} aria-label="Univers RaidProtect">
-      {CAROUSEL_ENTRIES.map((entry) => {
+      {COMMUNITY_TABS.map((entry) => {
         const active = entry.id === activeId;
         const tabStyle = {'--tab-accent': entry.accent.accent} as CSSProperties;
         return (

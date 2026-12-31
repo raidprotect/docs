@@ -45,6 +45,9 @@ const COPIES = 3;
 const LOOP_FROM = 6;
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
 
+/** Garde « : », « ? » et les guillemets collés au mot voisin. */
+const glue = (text: string) => text.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+
 /** Chaque carte recule et s'assombrit à mesure que la suivante la recouvre. */
 function useStack() {
   const ref = useRef<HTMLOListElement>(null);
@@ -56,7 +59,12 @@ function useStack() {
       const cards = [...(ref.current?.children ?? [])] as HTMLElement[];
       const tops = cards.map((card) => card.getBoundingClientRect().top);
       cards.forEach((card, i) => {
-        const cover = i + 1 < cards.length ? 1 - (tops[i + 1] - tops[i]) / card.offsetHeight : 0;
+        let cover = 1 - (tops[i + 1] - tops[i]) / card.offsetHeight;
+        /* Rien ne passe devant la dernière : elle recule quand la pile s'en va. */
+        if (i === cards.length - 1) {
+          const {position, top} = getComputedStyle(card);
+          cover = position === 'sticky' ? (parseFloat(top) - tops[i]) / (card.offsetHeight * 0.6) : 0;
+        }
         card.style.setProperty('--cover', Math.max(0, Math.min(1, cover)).toFixed(3));
       });
     };
@@ -122,7 +130,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
         <section className={clsx(styles.container, styles.hero)}>
           <div>
             <CommunityTabs activeId={world.tab ?? world.id} className={styles.tabs} />
-            <h1>{world.title}</h1>
+            <h1>{glue(world.title)}</h1>
             <p>{world.text}</p>
             <div className={styles.actions}>
               <a href={invite} target="_blank" rel="noopener noreferrer" className={styles.button}>{add}</a>
@@ -134,7 +142,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
 
         <section className={styles.servers} aria-labelledby="servers">
           <div className={styles.container}>
-            <h2 id="servers" className={styles.small}>{world.serversTitle}</h2>
+            <h2 id="servers" className={styles.small}>{glue(world.serversTitle)}</h2>
           </div>
           <div className={clsx(styles.track, !loop && styles.still)} style={{'--time': `${servers.length * 5}s`, '--shift': `${-100 / COPIES}%`} as CSSProperties}>
             {Array.from({length: loop ? COPIES : 1}, (_, copy) => (
@@ -177,7 +185,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
 
         <section id="story" className={styles.container}>
           <div className={styles.head}>
-            <h2>{world.storyTitle}</h2>
+            <h2>{glue(world.storyTitle)}</h2>
             <p>{world.storyText}</p>
           </div>
           <ol ref={stack} className={styles.story}>
@@ -185,8 +193,9 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
               <li key={feature} style={{'--tone': tone, '--i': i, '--icon': `url(/img/icons/${icon}.svg)`} as CSSProperties}>
                 <div>
                   <i className={styles.token} aria-hidden="true" />
-                  <h3>{feature}{' '}<span>{title}</span></h3>
+                  <h3>{feature}{' '}<span>{glue(title)}</span></h3>
                   <p><Rich text={text} /></p>
+                  {world.look === 'toy' && <strong className={styles.price}>{translate({id: 'premium.tier.free.price', message: 'Gratuit'})}</strong>}
                 </div>
                 <div className={clsx(styles.stage, styles.window)} data-search-ignore><div><Mockup /></div></div>
               </li>
@@ -205,25 +214,27 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
 
         {world.games && (
           <section className={styles.container}>
-            <h2>{world.games.title}</h2>
+            <h2>{glue(world.games.title)}</h2>
             <div className={styles.games}>
               {world.games.list.map(({to, look, Scene: Preview, name, text}) => (
-                <Link key={to} to={to} className={clsx(styles.game, styles[look])}>
-                  <div><Preview small /></div>
-                  <h3>{name}</h3>
-                  <p>{text}</p>
-                </Link>
+                <div key={to}>
+                  <Link to={to} className={clsx(styles.game, styles[look])}>
+                    <div><Preview small /></div>
+                    <h3>{name}</h3>
+                    <p>{text}</p>
+                  </Link>
+                </div>
               ))}
             </div>
           </section>
         )}
 
         <section className={clsx(styles.container, styles.faq)} aria-labelledby="faq">
-          <h2 id="faq">{world.faqTitle}</h2>
+          <h2 id="faq">{glue(world.faqTitle)}</h2>
           <div>
             {world.faq.map(([q, a]) => (
               <details key={q}>
-                <summary>{q}</summary>
+                <summary>{glue(q)}</summary>
                 <p><Rich text={a} /></p>
               </details>
             ))}
@@ -233,7 +244,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
         <section className={styles.container}>
           <div className={styles.final}>
             <div>
-              <h2>{world.finalTitle}</h2>
+              <h2>{glue(world.finalTitle)}</h2>
               <p>{world.finalText}</p>
               <div className={styles.actions}>
                 <a href={invite} target="_blank" rel="noopener noreferrer" className={clsx(styles.button, styles.light)}>{add}</a>
