@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "全部展開"
+  },
+  "communities.roblox.scene.players": {
+    "message": "玩家"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "獲得徽章！"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "固若金湯的伺服器"
+  },
+  "communities.world.kind.tool": {
+    "message": "遊戲製作工具"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "門口零苦力怕！"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% 免費！"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "千萬別垂直往下挖！"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "在地獄也能用！"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "第一個方塊"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "砍樹"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "石器時代"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "鑽石！"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "最好的搭檔"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "地底寶藏"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "今日無突襲"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "方塊搭成的基地：玩家走進門，苦力怕在門外爆炸"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "往上"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "往下"
+  },
+  "communities.minecraft.goal": {
+    "message": "進度達成！"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "從地表往下挖，畫面會跟著您一起下去"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Minecraft 伺服器的 Discord 防護機器人"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "免費保護您的 Minecraft 伺服器 Discord：入口驗證碼、防突襲、過濾其他伺服器的廣告，還有備份。"
+  },
+  "communities.minecraft.hero.title": {
+    "message": "您負責蓋。RaidProtect 保護您的 Discord。"
+  },
+  "communities.minecraft.hero.text": {
+    "message": "突襲、假帳號、其他伺服器的廣告：Minecraft 伺服器的 Discord 引來的苦力怕，不比地圖裡少。RaidProtect 是免費的機器人，把他們擋在門外。"
+  },
+  "communities.minecraft.servers.title": {
+    "message": "他們已經在用 RaidProtect 保護 Minecraft Discord"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Minecraft Discord 的四項防護"
+  },
+  "communities.minecraft.features.text": {
+    "message": "全部免費，天黑之前就能準備好。"
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "您 Discord 的白名單，不必手動維護"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "每位新成員都要先完成一個小拼圖，才能看到您的頻道。真正的玩家順利通過，[驗證碼](/docs/features/captcha)把自動化帳號擋在門外。"
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "為基地圍上一道牆"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "敵對派系來襲？[防突襲](/docs/features/raid-mode)會偵測大批湧入的帳號，關閉入口，踢出多餘的帳號，然後自動重新開放伺服器。"
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "廣告過濾"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "告別「來我的伺服器玩」"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) 會刪除通往其他伺服器的邀請。合作夥伴依然歡迎：把他們加入白名單就好。"
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "備份"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "像備份地圖一樣備份 Discord"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "頻道被刪，或是管理人員把一切都搞砸了？[備份](/docs/features/backup)會把您的頻道、身分組及其權限恢復原狀。"
+  },
+  "communities.minecraft.faq.title": {
+    "message": "保護 Minecraft Discord：常見問題"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Minecraft 伺服器該選哪個 Discord 機器人？"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "論安全，選 RaidProtect：驗證碼、防突襲、Antispam、廣告過濾和備份都集中在一個機器人裡，而且免費。邀請它，執行 [`/setup`](/docs/setup)，勾選您想要的功能就好。"
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "需要在我的 Minecraft 伺服器上安裝什麼嗎？"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "不用。RaidProtect 在 Discord 上運作：不管您用的是 Java 版還是 Bedrock 版，遊戲伺服器都不必新增任何東西。"
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "如何防止有人宣傳其他 Minecraft 伺服器？"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "在 [Automod](/docs/features/automod#servers) 中，把邀請設為「白名單」，並新增您的合作夥伴。至於 IP 位址和伺服器名稱，請把它們加入[封鎖的字詞](/docs/features/automod#rules)。"
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "管理人員刪除了頻道，該怎麼辦？"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "先移除他的身分組，再執行 [`/backup`](/docs/features/backup)：您會看到他改了什麼，並可以復原。頻道會回來，但裡面的訊息不會。我們的 [nuke](/learn/discord-nuke) 頁面詳細說明了每個步驟。"
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Minecraft 伺服器可以免費使用 RaidProtect 嗎？"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "可以，無論伺服器規模多大，本頁的四項防護都是免費的。[Premium](/premium) 主要用來讓機器人換上您的專屬形象，並保留更多備份。"
+  },
+  "communities.minecraft.final.title": {
+    "message": "插上第一支火把"
+  },
+  "communities.minecraft.final.text": {
+    "message": "安裝只要兩分鐘，您的 Discord 就能安穩過夜。"
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect 與 Mojang AB 及 Microsoft 沒有任何關聯。"
+  },
+  "communities.arcade.games.title": {
+    "message": "您的社群在玩 Minecraft 或 Roblox 嗎？"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "其他伺服器的廣告、敵對派系，還有把一切都搞砸的管理人員。"
+  },
+  "communities.arcade.games.roblox": {
+    "message": "假 Robux、被盜帳號，還有大改版的日子。"
+  },
+  "communities.roblox.meta.title": {
+    "message": "Roblox 伺服器的 Discord 機器人：防突襲、防詐騙"
+  },
+  "communities.roblox.meta.description": {
+    "message": "假 Robux、被盜帳號、突襲：用 RaidProtect 免費保護您的 Roblox 遊戲的 Discord 伺服器。"
+  },
+  "communities.roblox.hero.title": {
+    "message": "您的 Roblox 遊戲爆紅了。讓它的 Discord 穩穩撐住。"
+  },
+  "communities.roblox.hero.text": {
+    "message": "假 Robux、被盜帳號、大批機器人：Roblox 伺服器越大，引來的就越多。RaidProtect 免費為您站崗。"
+  },
+  "communities.roblox.servers.title": {
+    "message": "已受保護的 Roblox 遊戲、創作者和社群"
+  },
+  "communities.roblox.features.title": {
+    "message": "Roblox Discord 的四項防護"
+  },
+  "communities.roblox.features.text": {
+    "message": "全部免費，直接在 Discord 裡設定。"
+  },
+  "communities.roblox.features.1.title": {
+    "message": "玩家進得來，機器人進不來"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "每位新成員都要先完成一個小拼圖，才能看到您的頻道。就算是大改版的日子，[驗證碼](/docs/features/captcha)也會擋下自動化帳號。"
+  },
+  "communities.roblox.features.2.title": {
+    "message": "對手遊戲派來一大群人？入口立刻關閉"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[防突襲](/docs/features/raid-mode)會偵測大批湧入的帳號，關閉入口，踢出多餘的帳號，然後自動重新開放伺服器。"
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "被盜帳號會自己露餡"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) 是沒有人會發言的陷阱頻道。在裡面張貼假 Robux 的帳號會被處罰，訊息也會消失。"
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "詐騙圖片通通消失"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) 能辨識詐騙圖片並將其刪除。RaidProtect 一加入伺服器，它就會啟用。"
+  },
+  "communities.roblox.faq.title": {
+    "message": "保護 Roblox Discord：常見問題"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Roblox 伺服器可以免費使用 RaidProtect 嗎？"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "可以。無論伺服器規模多大，驗證碼、防突襲、Antispam、HoneyPot 和 ScamLens 都是免費的。[Premium](/premium) 主要用來讓機器人換上您的專屬形象。"
+  },
+  "communities.roblox.faq.q2": {
+    "message": "需要在我的遊戲裡安裝什麼嗎？"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "不用。RaidProtect 保護的是您的 Discord 伺服器：只要邀請它並執行 [`/setup`](/docs/setup) 就好。"
+  },
+  "communities.roblox.faq.q3": {
+    "message": "有成員的 Roblox 帳號被盜了，該怎麼辦？"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "他應該更改 Roblox 密碼，在安全性設定中登出所有工作階段，然後聯絡 Roblox 客服。如果他的 Discord 帳號也在發連結，請依照我們的[被盜的 Discord 帳號](/learn/hacked-account)頁面操作。"
+  },
+  "communities.roblox.faq.q4": {
+    "message": "如何防止我的 Discord 出現假 Robux？"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "啟用 Antispam 和 HoneyPot，關閉成員之間的私訊，並用 [Automod](/docs/features/automod#links) 封鎖未知連結。也讓您的成員看看[詐騙](/learn/discord-scams)長什麼樣子。"
+  },
+  "communities.roblox.final.title": {
+    "message": "下一次改版，準備就緒"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect 與 Roblox Corporation 沒有任何關聯。"
+  },
+  "communities.roblox.final.text": {
+    "message": "安裝只要兩分鐘，您遊戲的伺服器日夜都受到守護。"
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect 與 Discord Inc. 沒有關聯。"
+  },
+  "communities.roblox.scene.hint": {
+    "message": "點擊紅色按鈕吸引玩家，然後購買機器"
   }
 }

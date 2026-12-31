@@ -115,6 +115,8 @@ const MARKETING = [
   'business.html',
   'communities/games.html',
   'communities/creators.html',
+  'communities/minecraft.html',
+  'communities/roblox.html',
 ];
 
 // Pages commerciales : titre + points mis en avant (au lieu du simple titre).

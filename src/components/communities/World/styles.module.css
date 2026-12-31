@@ -92,6 +92,7 @@
 }
 
 .page .tabs {
+  justify-content: flex-start;
   margin: 0 0 28px;
   border-radius: 14px;
   background: #15102a;
@@ -152,6 +153,19 @@
 .servers:hover .track,
 .track:focus-within {
   animation-play-state: paused;
+}
+
+.still {
+  width: auto;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-inline: 30px;
+  animation: none;
+}
+
+.still ul {
+  flex-wrap: wrap;
+  row-gap: 18px;
 }
 
 @keyframes loop {
@@ -395,6 +409,11 @@
     height: calc(640px - var(--i) * 18px);
   }
 
+  /* Encore à l'écran quand elle recule : elle doit rester lisible. */
+  .page .story > li:last-child {
+    filter: brightness(calc(1 - var(--cover, 0) * 0.12));
+  }
+
   .story::after {
     content: '';
     height: 130px;
@@ -418,6 +437,88 @@
 
 .page .setup p {
   margin: 20px 0 30px;
+}
+
+/* Pages par jeu */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* Le survol se lit sur la case, qui ne bouge pas : la carte ne s'échappe jamais de sous la souris. */
+.games > div {
+  display: grid;
+}
+
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 30px;
+  transition: transform 0.2s ease;
+}
+
+.game,
+.game:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.games > div:hover > .game {
+  transform: translateY(-5px);
+}
+
+.game > div:first-child {
+  display: flex;
+  align-items: flex-end;
+  height: 230px;
+  margin: 0 0 26px;
+  overflow: hidden;
+  -webkit-text-stroke: 0;
+}
+
+.game > div:first-child > div {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (min-width: 997px) {
+  .game > div:first-child {
+    height: 320px;
+  }
+}
+
+a.block > div:first-child {
+  z-index: 2;
+  transition: height 0.25s ease, margin 0.25s ease;
+}
+
+/* La scène monte par-dessus l'herbe, sans changer la hauteur de la carte. */
+@media (hover: hover) {
+  .games > div:hover > a.block > div:first-child {
+    height: 280px;
+    margin-top: -50px;
+  }
+}
+
+@media (hover: hover) and (min-width: 997px) {
+  .games > div:hover > a.block > div:first-child {
+    height: 370px;
+  }
+}
+
+.page .game h3 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.page .game p {
+  max-width: 26em;
+  margin-top: 12px;
 }
 
 /* Questions */
@@ -485,6 +586,12 @@
   color: #f3eefb;
 }
 
+.page .note {
+  margin-top: 22px;
+  color: #8f8ca0;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 996px) {
   .container {
     padding-inline: 20px;
@@ -504,6 +611,10 @@
     padding-top: 28px;
   }
 
+  .still {
+    padding-inline: 20px;
+  }
+
   .servers li {
     width: 236px;
     margin-right: 12px;
@@ -519,9 +630,392 @@
     filter: none;
   }
 
+  .page.block {
+    --t: 160px;
+  }
+
+  .page.block .story > li {
+    border-radius: 0;
+  }
+
   .hero .actions .button {
     flex: 1 1 100%;
   }
+}
+
+/* Roblox : l'interface des jeux à succès, plots de brique, couleurs vives et angles droits. */
+.toy {
+  --world: #c93549;
+  --line: #0d1330;
+  --floor: #2f62d9;
+  --slot: #141d47;
+  --price: #8dff6a;
+  --studs: url('/img/communities/roblox/studs.svg');
+}
+
+/* Sur les plots, le texte a sa case, comme les dialogues du jeu. */
+.toy .final p,
+.page a.toy p {
+  width: fit-content;
+  border: 4px solid #6f9dff;
+  padding: 14px 18px;
+  background: var(--slot);
+  box-shadow: 0 0 0 3px var(--line);
+  color: #fff;
+}
+
+.toy .button {
+  border: 4px solid color-mix(in srgb, var(--tone) 70%, #fff);
+  border-radius: 0;
+  padding: 14px 24px;
+  background: var(--studs) 50% 50% / 26px, var(--tone);
+  box-shadow: 0 0 0 3px var(--line), 0 9px 0 rgb(0 0 0 / 30%);
+  color: #fff;
+}
+
+.toy .button:hover {
+  transform: scale(1.04);
+}
+
+.toy .button:active {
+  transform: scale(0.96) translateY(3px);
+}
+
+.toy .button,
+.toy .light {
+  --tone: #2f8a3c;
+}
+
+.toy .dark {
+  --tone: #2f62d9;
+}
+
+.toy .gold {
+  --tone: #ffab22;
+  color: #1a1330;
+}
+
+/* Onglets discrets, celui de la page en brique. */
+.page.toy .tabs,
+.page.toy .tabs a {
+  border-radius: 0;
+}
+
+.page.toy .tabs a[aria-current] {
+  background: var(--studs) 50% 50% / 22px, var(--floor);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Serveurs : les fiches de la boutique, le nombre de membres à la place du prix. */
+.toy .servers li > * {
+  --card: var(--slot);
+  border: 5px solid color-mix(in srgb, var(--tone) 80%, #fff);
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--line);
+}
+
+.toy .track {
+  padding-left: 4px;
+}
+
+.toy .servers a:hover {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--line);
+  transform: none;
+}
+
+.toy .icon,
+.toy .icon img {
+  border-radius: 0;
+}
+
+.toy .servers li > * > span:last-child {
+  color: var(--price);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Panneaux : une couleur chacun, bandeau plus clair, contenu dans des cases creusées. */
+a.toy,
+.toy .story > li,
+.toy .final {
+  border: 4px solid var(--line);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--line) 0 0) 0 40px / 100% 4px no-repeat,
+    var(--studs) 0 0 / 40px,
+    linear-gradient(color-mix(in srgb, var(--fill) 58%, #fff) 0 40px, var(--fill) 0);
+  box-shadow: 0 -10px 34px rgb(9 14 40 / 45%);
+}
+
+.toy .story > li,
+.toy .final {
+  --fill: color-mix(in srgb, var(--tone, var(--world)) 88%, #fff);
+}
+
+.toy .story > li {
+  gap: 18px;
+  padding: 62px 20px 20px;
+}
+
+.toy .story > li > div {
+  border: 4px solid var(--line);
+  background: var(--slot);
+  box-shadow: inset 0 6px 0 rgb(0 0 0 / 25%);
+}
+
+.toy .story > li > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 44px);
+}
+
+.toy .window::before {
+  display: none;
+}
+
+.toy .token {
+  width: 104px;
+  height: 104px;
+  border: 4px solid color-mix(in srgb, var(--tone) 60%, #fff);
+  border-radius: 0;
+  background: var(--studs) 50% 50% / 24px, var(--tone);
+  box-shadow: 0 0 0 3px var(--line);
+}
+
+.toy .token::before {
+  background: #fff;
+}
+
+.toy .price {
+  margin-top: 22px;
+  color: var(--price);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.toy .final {
+  padding-top: 84px;
+}
+
+a.toy {
+  --fill: #3f86f5;
+  padding-top: 62px;
+}
+
+@media (max-width: 996px) {
+  .toy .story > li {
+    padding: 58px 12px 12px;
+  }
+}
+
+/* Minecraft : fenêtres et boutons de l'interface actuelle, posés sur de vrais blocs. */
+.block {
+  --world: #3c8527;
+  --t: 256px;
+  --line: #1e1e1f;
+  --veil: rgb(48 31 21 / 62%);
+  --wall: url('/img/communities/blocks/dirt.png');
+}
+
+.block .button {
+  border: 3px solid var(--line);
+  border-radius: 0;
+  padding: 13px 24px 18px;
+  background: var(--tone);
+  box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--tone) 58%, #000), inset 0 3px 0 rgb(255 255 255 / 24%), inset 3px 0 0 rgb(255 255 255 / 12%), inset -3px 0 0 rgb(255 255 255 / 12%);
+}
+
+.block .button:hover {
+  --tone: #2f6e1d;
+  transform: none;
+}
+
+.block .button:active {
+  padding-block: 16px 15px;
+  box-shadow: inset 0 3px 0 rgb(0 0 0 / 30%);
+}
+
+.block .button.dark,
+.block .button.dark:hover {
+  --tone: #d0d1d4;
+  color: #1e1e1f;
+}
+
+.block .button.dark:hover {
+  --tone: #b1b2b5;
+}
+
+.block .light {
+  --tone: var(--world);
+  color: #fff;
+}
+
+/* Le violet du jeu, avec le reflet d'un objet enchanté. */
+.block .gold,
+.block .button.gold:hover {
+  --tone: #7345e5;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.block .gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 34px, rgb(214 160 255 / 55%) 44px, transparent 54px 88px) 0 0 / 194px 100%;
+  animation: enchant 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes enchant {
+  to {
+    background-position-x: 194px;
+  }
+}
+
+.block .tabs {
+  border: 3px solid var(--line);
+  border-radius: 0;
+  background: #313233;
+}
+
+.block .tabs a {
+  border-radius: 0;
+}
+
+.block .servers li > * {
+  --card: #313233;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: inset 0 -4px 0 #242425;
+}
+
+.block .servers a:hover {
+  --card: #48494a;
+  transform: none;
+}
+
+/* Barres de connexion, comme dans la liste des serveurs. */
+.block .servers li > *::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  width: 30px;
+  height: 20px;
+  background:
+    linear-gradient(#6cc349 0 0) 0 100% / 4px 20%,
+    linear-gradient(#6cc349 0 0) 6.5px 100% / 4px 40%,
+    linear-gradient(#6cc349 0 0) 13px 100% / 4px 60%,
+    linear-gradient(#6cc349 0 0) 19.5px 100% / 4px 80%,
+    linear-gradient(#6cc349 0 0) 26px 100% / 4px 100%;
+  background-repeat: no-repeat;
+}
+
+.block .icon,
+.block .icon img {
+  border-radius: 0;
+}
+
+/* Chaque carte est un seul gros bloc, et la démonstration est creusée dedans. */
+a.block,
+.block .story > li,
+.block .final {
+  border: 4px solid #000;
+  border-radius: 0;
+  background: linear-gradient(var(--veil), var(--veil)), var(--wall) 0 0 / var(--t);
+  image-rendering: pixelated;
+}
+
+.block .story > li:nth-child(2) {
+  --veil: rgb(48 48 52 / 62%);
+  --wall: url('/img/communities/blocks/stone.png');
+}
+
+.block .story > li:nth-child(3) {
+  --veil: rgb(62 20 22 / 55%);
+  --wall: url('/img/communities/blocks/netherrack.png');
+}
+
+.block .story > li:nth-child(4) {
+  --veil: rgb(226 228 176 / 68%);
+  --wall: url('/img/communities/blocks/endstone.png');
+}
+
+/* L'herbe pend sur le haut du bloc de terre. */
+a.block::before,
+.block .story > li:first-child::before,
+.block .final::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: calc(var(--t) * 0.375);
+  background: url('/img/communities/blocks/turf.png') 0 0 / var(--t) 100% repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.block .story > li:first-child > div,
+.block .final {
+  padding-top: calc(var(--t) * 0.375 + 20px);
+}
+
+.block .final {
+  position: relative;
+}
+
+.block .story > li > .window {
+  background: linear-gradient(rgb(12 10 14 / 80%), rgb(12 10 14 / 80%)), var(--wall) 0 0 / var(--t);
+  box-shadow: inset 8px 8px 0 rgb(0 0 0 / 35%);
+}
+
+.block .window > div,
+.block .final > div {
+  image-rendering: auto;
+}
+
+a.block h3,
+a.block p,
+.block .final h2,
+.block .final p,
+.block .story h3:not(:where(.stage *)),
+.block .story p:not(:where(.stage *)) {
+  text-shadow: 0 0.06em 0 rgb(0 0 0 / 60%);
+}
+
+/* Un texte plus gras, pour bien ressortir sur la texture. */
+.page.block .story > li > div:first-child p {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* La pierre de l'End est claire : le texte passe en sombre. */
+.page.block .story > li:nth-child(4) > div:first-child :is(h3, span, p, a) {
+  color: #17150c;
+  text-shadow: none;
+}
+
+/* Case d'inventaire, avec le logo de la protection. */
+.block .token {
+  border: 4px solid #000;
+  border-radius: 0;
+  background: #8b8b8b;
+  box-shadow: inset 4px 4px 0 #373737, inset -4px -4px 0 #fff;
+}
+
+.block .token::before {
+  background: #fff;
+}
+
+a.block {
+  --t: 192px;
+  padding-top: calc(var(--t) * 0.375 + 8px);
 }
 
 /* Créateurs : miniatures de vidéos, et barre de lecture au bas des panneaux. */
@@ -577,8 +1071,7 @@
 }
 
 /* La démonstration est une vidéo en cours, avec sa barre de lecture. */
-.video .window::after,
-.video .final::after {
+.video .window::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -588,12 +1081,6 @@
 
 .video .window::after {
   --played: calc((var(--i) + 1) * 25%);
-}
-
-.video .final {
-  --played: 100%;
-  position: relative;
-  overflow: hidden;
 }
 
 /* Gaming : tout a des coins en pixels, et les serveurs sont des cartouches. */
@@ -682,6 +1169,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .block .gold::after {
+    animation: none;
+  }
+
   .button,
   .thumb,
   .servers li > * {

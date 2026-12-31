@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Összes kinyitása"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Játékosok"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Kitűző megszerezve!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Jól őrzött szerver"
+  },
+  "communities.world.kind.tool": {
+    "message": "Játékkészítő eszköz"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nulla creeper a bejáratnál!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100%-ban ingyenes!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Soha ne áss magad alá!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "A Netherben is működik!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Az első blokk"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Favágás"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Kőkorszak"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Gyémántok!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Legjobb barátok"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Elásott kincs"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Ma nincs raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Blokkokból épült bázis: a játékosok bemennek, a creeperek az ajtó előtt robbannak fel"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Fel"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Le"
+  },
+  "communities.minecraft.goal": {
+    "message": "Előrelépés teljesítve!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Áss lefelé a felszínről: a nézet veled együtt halad"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord bot Minecraft-szerverekhez: védelem"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Védd meg ingyen a Minecraft-szervered Discordját: captcha a bejáratnál, anti-raid, más szerverek reklámjainak szűrése és mentés."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Te építesz. A RaidProtect védi a Discordodat."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raidek, kamu fiókok, más szerverek reklámjai: egy Minecraft-szerver Discordja ugyanannyi creepert vonz, mint maga a map. A RaidProtect az a bot, amely már az ajtóban megállítja őket, ráadásul ingyen."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Ők már a RaidProtecttel védik a Minecraftos Discordjukat"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Négy védelem a Minecraftos Discordodnak"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Ingyenesek, és még sötétedés előtt készen állnak."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelist a Discordodhoz, amit nem kell frissítgetned"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Minden érkező megold egy kis feladványt, mielőtt látná a csatornáidat. Az igazi játékosok átjutnak, a [captcha](/docs/features/captcha) pedig kint tartja az automatizált fiókokat."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Fal a bázisod köré"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Betör egy rivális faction? Az [anti-raid](/docs/features/raid-mode) észreveszi a hullámot, lezárja a bejáratot, kirúgja a felesleges fiókokat, majd magától újra megnyitja a szervert."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Reklámszűrő"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Vége a „gyere fel a szerveremre” üzeneteknek"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "Az [Automod](/docs/features/automod#servers) törli a más szerverekre szóló meghívókat. A partnereidet továbbra is szívesen látod: vedd fel őket az engedélyezőlistára."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Mentés"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Backup, ahogy a mapodról is"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Törölt csatorna, mindent szétverő moderátor? A [mentés](/docs/features/backup) visszaállítja a csatornáidat, a szerepköreidet és azok jogosultságait olyanra, amilyenek voltak."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraftos Discord védelme: a kérdéseitek"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Melyik Discord botot válasszam egy Minecraft-szerverhez?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "A biztonsághoz a RaidProtectet: a captcha, az anti-raid, az anti-spam, a reklámszűrő és a mentés egyetlen botban van együtt, ingyen. Hívd meg, indítsd el a [`/setup`](/docs/setup) parancsot, és jelöld be, amit szeretnél."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Kell valamit telepítenem a Minecraft-szerveremre?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Nem. A RaidProtect a Discordon dolgozik: a játékszerveredhez semmit sem kell hozzáadni, akár Javán, akár Bedrockon vagy."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Hogyan akadályozhatom meg más Minecraft-szerverek reklámozását?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Az [Automodban](/docs/features/automod#servers) állítsd a meghívókat „Engedélyezőlista” módra, és vedd fel a partnereidet. Az IP-címeket és a szerverneveket add hozzá a [blokkolt szavakhoz](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Egy moderátor csatornákat törölt, mit tegyek?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Vedd el a szerepköreit, majd indítsd el a [`/backup`](/docs/features/backup) parancsot: látod, mit változtatott meg, és visszavonhatod. A csatornák visszatérnek, az üzeneteik viszont nem. A [nuke-okról](/learn/discord-nuke) szóló oldalunk minden lépést részletez."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Ingyenes a RaidProtect egy Minecraft-szervernek?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Igen, az oldalon szereplő négy védelem ingyenes, bármekkora is a szerver. A [Premium](/premium) főleg arra való, hogy a botot a saját arculatodra szabd, és több mentést őrizz meg."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Tedd le az első fáklyát"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Két perc telepítés, és a Discordod nyugodtan átvészeli az éjszakát."
+  },
+  "communities.minecraft.note": {
+    "message": "A RaidProtect semmilyen kapcsolatban nem áll a Mojang AB-vel vagy a Microsofttal."
+  },
+  "communities.arcade.games.title": {
+    "message": "A közösséged Minecraftozik vagy Robloxozik?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Más szerverek reklámjai, rivális factionök és mindent szétverő moderátorok."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Kamu Robux, ellopott fiókok és a nagy frissítések napjai."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord bot Roblox-szerverekhez: anti-raid és anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Kamu Robux, ellopott fiókok, raidek: védd meg ingyen a Roblox-játékod Discord-szerverét a RaidProtecttel."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Tarol a Roblox-játékod. Tartsd talpon a Discordját."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Kamu Robux, ellopott fiókok, bothullámok: minél nagyobbra nő egy Roblox-szerver, annál többet vonz belőlük. A RaidProtect őrt áll, ráadásul ingyen."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Már védett Roblox-játékok, tartalomgyártók és közösségek"
+  },
+  "communities.roblox.features.title": {
+    "message": "Négy védelem a Robloxos Discordodnak"
+  },
+  "communities.roblox.features.text": {
+    "message": "Ingyenesek, és közvetlenül a Discordban állíthatók be."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "A játékosaid bejutnak, a botok kint maradnak"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Minden érkező megold egy kis feladványt, mielőtt látná a csatornáidat. A [captcha](/docs/features/captcha) megállítja az automatizált fiókokat, még egy nagy frissítés napján is."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Rád küldi az embereit egy rivális játék? A bejárat bezárul"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "Az [anti-raid](/docs/features/raid-mode) észreveszi az érkezési hullámot, lezárja a bejáratot, kirúgja a felesleges fiókokat, majd magától újra megnyitja a szervert."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Az ellopott fiók magát buktatja le"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "A [HoneyPot](/docs/features/honeypot) egy csapdacsatorna, ahová senki sem ír. Az a fiók, amelyik ide posztolja a kamu Robuxát, szankciót kap, az üzenetei pedig eltűnnek."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Az átverős képek eltűnnek"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "A [ScamLens](/docs/features/scam-images) felismeri az átverős képeket, és törli őket. Azonnal aktív, amint a RaidProtect a szerveren van."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Robloxos Discord védelme: a kérdéseitek"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Ingyenes a RaidProtect egy Roblox-szervernek?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Igen. A captcha, az anti-raid, az anti-spam, a HoneyPot és a ScamLens ingyenes, bármekkora is a szerver. A [Premium](/premium) főleg arra való, hogy a botot a saját arculatodra szabd."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Kell valamit telepítenem a játékomba?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Nem. A RaidProtect a Discord-szerveredet védi: elég meghívni a botot és elindítani a [`/setup`](/docs/setup) parancsot."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Egy tagnak ellopták a Roblox-fiókját, mit tegyen?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Változtassa meg a Roblox-jelszavát, jelentkezzen ki minden munkamenetéből a biztonsági beállításokban, majd írjon a Roblox ügyfélszolgálatának. Ha a Discord-fiókja is linkeket posztol, kövesd a [feltört Discord-fiókról](/learn/hacked-account) szóló oldalunkat."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Hogyan akadályozhatom meg a kamu Robuxot a Discordomon?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Kapcsold be az anti-spamet és a HoneyPotot, zárd le a tagok közötti privát üzeneteket, és blokkold az ismeretlen linkeket az [Automoddal](/docs/features/automod#links). Azt is mutasd meg a tagjaidnak, hogyan néznek ki [az átverések](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Készen a következő frissítésre"
+  },
+  "communities.roblox.note": {
+    "message": "A RaidProtect semmilyen kapcsolatban nem áll a Roblox Corporationnel."
+  },
+  "communities.roblox.final.text": {
+    "message": "Két perc telepítés, és a játékod szerverét éjjel-nappal őrzik."
+  },
+  "footer.disclaimer": {
+    "message": "A RaidProtect nem áll kapcsolatban a Discord Inc. céggel."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Kattints a piros gombra, hogy jöjjenek a játékosok, aztán vedd meg a gépeket"
   }
 }

@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Fold alle ud"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Spillere"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Badge opnået!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Velbevogtet server"
+  },
+  "communities.world.kind.tool": {
+    "message": "Værktøj til at lave spil"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nul creepers ved døren!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % gratis!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Grav aldrig lige nedad!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Virker også i Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Første blok"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Hug noget træ"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Stenalderen"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Diamanter!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Bedste venner"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Begravet skat"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Intet raid i dag"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "En base af blokke: spillerne går ind, creepers eksploderer uden for døren"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Op"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Ned"
+  },
+  "communities.minecraft.goal": {
+    "message": "Fremskridt opnået!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Grav ned fra overfladen: visningen følger med dig"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord-bot til Minecraft-servere: beskyttelse"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Beskyt din Minecraft-servers Discord gratis: captcha ved indgangen, anti-raid, filter mod reklamer for andre servere og sikkerhedskopi."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Du bygger. RaidProtect beskytter din Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raids, falske konti, reklamer for andre servere: en Minecraft-servers Discord tiltrækker lige så mange creepers som selve verdenen. RaidProtect er botten, der stopper dem ved døren, helt gratis."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "De beskytter allerede deres Minecraft-Discord med RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Fire beskyttelser til din Minecraft-Discord"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Gratis og klar, før natten falder på."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "En whitelist til din Discord, helt uden vedligeholdelse"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Alle nye løser et lille puslespil, før de ser dine kanaler. De rigtige spillere kommer igennem, og vores [captcha](/docs/features/captcha) holder de automatiske konti ude."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "En mur om din base"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Rykker en rivaliserende faction ind? [Anti-raid](/docs/features/raid-mode) opdager bølgen, lukker indgangen, smider de overskydende konti ud og åbner så serveren igen helt af sig selv."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Reklamefilter"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Slut med »join min server«"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) sletter invitationer til andre servere. Dine partnere er stadig velkomne: føj dem til din hvidliste."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Sikkerhedskopi"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "En backup, ligesom til din verden"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "En slettet kanal, en moderator, der smadrer det hele? Din [sikkerhedskopi](/docs/features/backup) bringer dine kanaler, roller og deres tilladelser tilbage, som de var før."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Beskyt en Minecraft-Discord: dine spørgsmål"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Hvilken Discord-bot skal jeg vælge til en Minecraft-server?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Til sikkerheden: RaidProtect. Captcha, anti-raid, anti-spam, reklamefilter og sikkerhedskopi er samlet i én bot, og det er gratis. Inviter den, kør [`/setup`](/docs/setup), og sæt flueben ved det, du vil have."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Skal jeg installere noget på min Minecraft-server?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Nej. RaidProtect arbejder på Discord: du skal ikke tilføje noget til din spilserver, uanset om du er på Java eller Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Hvordan stopper jeg reklamer for andre Minecraft-servere?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "I [Automod](/docs/features/automod#servers) sætter du invitationer til »Hvidliste« og tilføjer dine partnere. IP-adresser og servernavne føjer du til de [blokerede ord](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "En moderator har slettet kanaler, hvad gør jeg?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Fjern moderatorens roller, og kør så [`/backup`](/docs/features/backup): du ser, hvad vedkommende har ændret, og fortryder det. Kanalerne kommer tilbage, men ikke deres beskeder. Vores side om [nukes](/learn/discord-nuke) gennemgår hvert trin."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Er RaidProtect gratis til en Minecraft-server?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Ja, de fire beskyttelser på denne side er gratis, uanset hvor stor serveren er. [Premium](/premium) handler mest om at give botten dit eget udtryk og beholde flere sikkerhedskopier."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Sæt den første fakkel"
+  },
+  "communities.minecraft.final.text": {
+    "message": "To minutters opsætning, og så kommer din Discord roligt gennem natten."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect er på ingen måde tilknyttet Mojang AB eller Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Spiller dit community Minecraft eller Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Reklamer for andre servere, rivaliserende factions og moderatorer, der smadrer det hele."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Falske Robux, stjålne konti og dage med store opdateringer."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord-bot til Roblox-servere: anti-raid og anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Falske Robux, stjålne konti, raids: beskyt dit Roblox-spils Discord-server gratis med RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Dit Roblox-spil hitter. Hold dets Discord på benene."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Falske Robux, stjålne konti, bølger af bots: jo større en Roblox-server bliver, jo flere af dem tiltrækker den. RaidProtect holder vagt, helt gratis."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Roblox-spil, skabere og communities, der allerede er beskyttet"
+  },
+  "communities.roblox.features.title": {
+    "message": "Fire beskyttelser til din Roblox-Discord"
+  },
+  "communities.roblox.features.text": {
+    "message": "De er gratis og indstilles direkte i Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Dine spillere kommer ind, botterne bliver ude"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Alle nye løser et lille puslespil, før de ser dine kanaler. Vores [captcha](/docs/features/captcha) stopper de automatiske konti, selv på dagen for en stor opdatering."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Sender et rivaliserende spil folk ind? Døren lukker"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) opdager en bølge af nye medlemmer, lukker indgangen, smider de overskydende konti ud og åbner så serveren igen helt af sig selv."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "En stjålet konto afslører sig selv"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) er en fældekanal, hvor ingen skriver. Den konto, der poster sine falske Robux der, bliver sanktioneret, og dens beskeder forsvinder."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Svindelbillederne forsvinder"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) genkender svindelbilleder og sletter dem. Det er aktivt, så snart RaidProtect er på serveren."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Beskyt en Roblox-Discord: dine spørgsmål"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Er RaidProtect gratis til en Roblox-server?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Ja. Captcha, anti-raid, anti-spam, HoneyPot og ScamLens er gratis, uanset hvor stor serveren er. [Premium](/premium) handler mest om at give botten dit eget udtryk."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Skal jeg installere noget i mit spil?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Nej. RaidProtect beskytter din Discord-server: bare inviter botten og kør [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Et medlem har fået stjålet sin Roblox-konto, hvad gør man?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Medlemmet skal skifte sin Roblox-adgangskode, logge ud af alle sessioner i sikkerhedsindstillingerne og derefter skrive til Roblox’ support. Hvis medlemmets Discord-konto også poster links, så følg vores side [hacket Discord-konto](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Hvordan stopper jeg falske Robux på min Discord?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Slå anti-spam og HoneyPot til, luk for private beskeder mellem medlemmer, og bloker ukendte links med [Automod](/docs/features/automod#links). Vis også dine medlemmer, hvordan [svindel](/learn/discord-scams) ser ud."
+  },
+  "communities.roblox.final.title": {
+    "message": "Klar til næste opdatering"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect er på ingen måde tilknyttet Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "To minutters opsætning, og så bliver dit spils server bevogtet dag og nat."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect er ikke tilknyttet Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Klik på den røde knap for at få spillere ind, og køb så maskinerne"
   }
 }

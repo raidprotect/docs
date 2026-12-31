@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Buka semua"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Pemain"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Lencana didapat!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Server terjaga ketat"
+  },
+  "communities.world.kind.tool": {
+    "message": "Alat pembuat game"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nol creeper di pintu masuk!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% gratis!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Jangan gali lurus ke bawah!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Jalan juga di Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Blok pertama"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Menebang kayu"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Zaman Batu"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Berlian!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Sahabat sejati"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Harta karun terpendam"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Hari ini bebas raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Base dari blok: pemain masuk, creeper meledak di depan pintu"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Naik"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Turun"
+  },
+  "communities.minecraft.goal": {
+    "message": "Kemajuan Tercapai!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Gali dari permukaan: tampilannya ikut turun bersamamu"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Bot Discord untuk server Minecraft: perlindungan"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Lindungi Discord server Minecraft kamu secara gratis: captcha di pintu masuk, anti-raid, filter iklan server lain, dan cadangan."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Kamu membangun. RaidProtect melindungi Discord kamu."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raid, akun palsu, iklan server lain: Discord server Minecraft menarik creeper sebanyak map-nya. RaidProtect adalah bot yang menghentikan mereka di depan pintu, gratis."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Mereka sudah melindungi Discord Minecraft mereka dengan RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Empat perlindungan untuk Discord Minecraft kamu"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Gratis, dan siap sebelum malam tiba."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelist untuk Discord kamu, tanpa perlu diurus"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Setiap pendatang menyelesaikan puzzle kecil sebelum melihat kanal kamu. Pemain asli lolos, dan [captcha](/docs/features/captcha) menahan akun otomatis di luar."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Tembok di sekeliling base kamu"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Faction lawan menyerbu? [Anti-raid](/docs/features/raid-mode) mengenali gelombangnya, menutup pintu masuk, meng-kick akun yang berlebih, lalu membuka kembali server dengan sendirinya."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Filter iklan"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Tidak ada lagi “join server aku dong”"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) menghapus undangan ke server lain. Partner kamu tetap diterima: tambahkan saja mereka ke daftar putih."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Cadangan"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Backup, sama seperti untuk map kamu"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Kanal terhapus, moderator mengacaukan semuanya? [Cadangan](/docs/features/backup) mengembalikan kanal, peran, dan izinnya seperti semula."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Melindungi Discord Minecraft: pertanyaan kamu"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Bot Discord apa yang cocok untuk server Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Untuk keamanan, RaidProtect: captcha, anti-raid, anti-spam, filter iklan, dan cadangan ada dalam satu bot, gratis. Undang botnya, jalankan [`/setup`](/docs/setup), lalu centang yang kamu mau."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Apakah ada yang perlu dipasang di server Minecraft saya?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Tidak. RaidProtect bekerja di Discord: tidak ada yang perlu ditambahkan ke server game kamu, baik kamu main di Java maupun Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Bagaimana cara mencegah iklan server Minecraft lain?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Di [Automod](/docs/features/automod#servers), atur undangan ke “Daftar putih” lalu tambahkan partner kamu. Untuk alamat IP dan nama server, tambahkan ke [kata yang diblokir](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Moderator menghapus beberapa kanal, harus bagaimana?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Cabut perannya, lalu jalankan [`/backup`](/docs/features/backup): kamu bisa melihat apa yang dia ubah dan mengurungkannya. Kanalnya kembali, tapi pesannya tidak. Halaman kami tentang [nuke](/learn/discord-nuke) menjelaskan setiap langkahnya."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Apakah RaidProtect gratis untuk server Minecraft?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Ya, keempat perlindungan di halaman ini gratis, sebesar apa pun servernya. [Premium](/premium) terutama berguna untuk menyesuaikan tampilan bot dengan gayamu dan menyimpan lebih banyak cadangan."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Pasang obor pertama"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Pasang dalam dua menit, dan Discord kamu melewati malam dengan tenang."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect sama sekali tidak berafiliasi dengan Mojang AB maupun Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Komunitas kamu main Minecraft atau Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Iklan server lain, faction lawan, dan moderator yang mengacaukan semuanya."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Robux palsu, akun curian, dan hari-hari update besar."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Bot Discord untuk server Roblox: anti-raid dan anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Robux palsu, akun curian, raid: lindungi server Discord game Roblox kamu secara gratis dengan RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Game Roblox kamu lagi naik daun. Jaga Discord-nya tetap berdiri."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Robux palsu, akun curian, gelombang bot: makin besar server Roblox, makin banyak yang datang. RaidProtect berjaga, gratis."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Game, kreator, dan komunitas Roblox yang sudah terlindungi"
+  },
+  "communities.roblox.features.title": {
+    "message": "Empat perlindungan untuk Discord Roblox kamu"
+  },
+  "communities.roblox.features.text": {
+    "message": "Semuanya gratis dan diatur langsung di Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Pemain kamu masuk, bot tertahan di luar"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Setiap pendatang menyelesaikan puzzle kecil sebelum melihat kanal kamu. [Captcha](/docs/features/captcha) menghentikan akun otomatis, bahkan di hari update besar."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Game saingan mengirim massa? Pintu langsung ditutup"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) mengenali gelombang kedatangan, menutup pintu masuk, meng-kick akun yang berlebih, lalu membuka kembali server dengan sendirinya."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Akun curian membongkar dirinya sendiri"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) adalah kanal jebakan tempat tidak ada yang menulis. Akun yang memposting Robux palsu di sana disanksi dan pesannya hilang."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Gambar penipuan langsung hilang"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) mengenali gambar penipuan dan menghapusnya. Fitur ini aktif begitu RaidProtect masuk ke server."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Melindungi Discord Roblox: pertanyaan kamu"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Apakah RaidProtect gratis untuk server Roblox?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Ya. Captcha, anti-raid, anti-spam, HoneyPot, dan ScamLens gratis, sebesar apa pun servernya. [Premium](/premium) terutama berguna untuk menyesuaikan tampilan bot dengan gayamu."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Apakah ada yang perlu dipasang di game saya?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Tidak. RaidProtect melindungi server Discord kamu: cukup undang bot lalu jalankan [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Akun Roblox seorang anggota dicuri, harus bagaimana?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Dia harus mengganti kata sandi Roblox, mengeluarkan semua sesinya di pengaturan keamanan, lalu menghubungi dukungan Roblox. Kalau akun Discord-nya juga memposting tautan, ikuti halaman kami tentang [akun Discord yang diretas](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Bagaimana cara mencegah Robux palsu di Discord saya?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Aktifkan anti-spam dan HoneyPot, tutup DM antaranggota, dan blokir tautan tak dikenal dengan [Automod](/docs/features/automod#links). Tunjukkan juga ke anggota kamu seperti apa bentuk [penipuan](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Siap untuk update berikutnya"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect sama sekali tidak berafiliasi dengan Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Pasang dalam dua menit, dan server game kamu dijaga siang malam."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect tidak berafiliasi dengan Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Klik tombol merah untuk mendatangkan pemain, lalu beli mesin-mesinnya"
   }
 }

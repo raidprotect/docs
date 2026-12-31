@@ -174,6 +174,20 @@ export const CAROUSEL_ENTRIES: CarouselEntry[] = [
   },
 ];
 
+type CommunityTab = Pick<CarouselEntry, 'id' | 'path' | 'accent' | 'tabLabel'>;
+
+const tab = (id: string, name: string, accent: string): CommunityTab => ({
+  id,
+  path: `/communities/${id}`,
+  accent: {accent, glow: accent, gradient: accent},
+  tabLabel: name,
+});
+
+/** Barre d'onglets : les univers, plus les jeux qui ont leur propre page. */
+export const COMMUNITY_TABS: CommunityTab[] = CAROUSEL_ENTRIES.flatMap((entry) =>
+  entry.id === 'games' ? [entry, tab('minecraft', 'Minecraft', '#3c8527'), tab('roblox', 'Roblox', '#335fff')] : [entry],
+);
+
 /** Accès direct par id (onglet actif d'une page communauté). */
 export const ENTRY_BY_ID: Record<string, CarouselEntry> = Object.fromEntries(
   CAROUSEL_ENTRIES.map((e) => [e.id, e]),

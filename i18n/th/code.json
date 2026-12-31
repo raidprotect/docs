@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "ขยายทั้งหมด"
+  },
+  "communities.roblox.scene.players": {
+    "message": "ผู้เล่น"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "ได้รับแบดจ์แล้ว!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "เซิร์ฟเวอร์คุ้มกันแน่นหนา"
+  },
+  "communities.world.kind.tool": {
+    "message": "เครื่องมือสร้างเกม"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "หน้าประตูไร้ครีปเปอร์!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "ฟรี 100%!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "อย่าขุดดิ่งลงใต้เท้า!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "ใช้ใน Nether ก็ได้!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "บล็อกแรก"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "ตัดไม้"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "ยุคหิน"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "เพชร!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "เพื่อนที่ดีที่สุด"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "สมบัติใต้ดิน"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "วันนี้ไม่มีเรด"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "ฐานที่สร้างจากบล็อก ผู้เล่นเดินเข้าได้ ส่วนครีปเปอร์ระเบิดอยู่หน้าประตู"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "ขึ้น"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "ลง"
+  },
+  "communities.minecraft.goal": {
+    "message": "ความก้าวหน้าคืบหน้าแล้ว!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "ขุดลงไปจากผิวดิน แล้วภาพจะเลื่อนลงตามคุณ"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "บอท Discord สำหรับเซิร์ฟเวอร์ Minecraft: การป้องกัน"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "ปกป้อง Discord ของเซิร์ฟเวอร์ Minecraft ฟรี มี Captcha ที่ทางเข้า ป้องกันเรด ตัวกรองโฆษณาเซิร์ฟเวอร์อื่น และการสำรองข้อมูล"
+  },
+  "communities.minecraft.hero.title": {
+    "message": "คุณสร้าง RaidProtect ปกป้อง Discord ของคุณ"
+  },
+  "communities.minecraft.hero.text": {
+    "message": "เรด บัญชีปลอม โฆษณาเซิร์ฟเวอร์อื่น Discord ของเซิร์ฟเวอร์ Minecraft ดึงดูดครีปเปอร์มากพอๆ กับในแมพ RaidProtect คือบอทที่หยุดพวกมันไว้หน้าประตูให้ฟรี"
+  },
+  "communities.minecraft.servers.title": {
+    "message": "เซิร์ฟเวอร์เหล่านี้ใช้ RaidProtect ปกป้อง Discord Minecraft อยู่แล้ว"
+  },
+  "communities.minecraft.features.title": {
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord Minecraft ของคุณ"
+  },
+  "communities.minecraft.features.text": {
+    "message": "ฟรี และพร้อมใช้ก่อนฟ้ามืด"
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "ไวท์ลิสต์ของ Discord ที่ไม่ต้องคอยอัปเดต"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "ทุกคนที่เข้ามาใหม่ต้องแก้ปริศนาเล็กๆ ก่อนจะเห็นช่องของคุณ ผู้เล่นตัวจริงผ่านเข้ามาได้ ส่วน [Captcha](/docs/features/captcha) กันบัญชีอัตโนมัติไว้ข้างนอก"
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "กำแพงรอบฐานของคุณ"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "แฟคชั่นคู่แข่งบุกมา? [ระบบป้องกันเรด](/docs/features/raid-mode)ตรวจจับคนที่ทะลักเข้ามา ปิดทางเข้า เตะบัญชีส่วนเกินออก แล้วเปิดเซิร์ฟเวอร์กลับให้เอง"
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "ตัวกรองโฆษณา"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "หมดปัญหา “มาเล่นเซิร์ฟเราสิ”"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) ลบคำเชิญไปยังเซิร์ฟเวอร์อื่น ส่วนพาร์ตเนอร์ของคุณยังเข้ามาแปะได้เหมือนเดิม แค่เพิ่มไว้ในรายการอนุญาต"
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "การสำรองข้อมูล"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "มีแบ็คอัพ เหมือนที่ทำกับแมพของคุณ"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "ช่องถูกลบ หรือผู้ดูแลทำพังทั้งเซิร์ฟเวอร์? [การสำรองข้อมูล](/docs/features/backup)คืนช่อง บทบาท และสิทธิ์ต่างๆ ให้กลับเป็นเหมือนเดิม"
+  },
+  "communities.minecraft.faq.title": {
+    "message": "ป้องกัน Discord Minecraft: คำถามที่พบบ่อย"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "เลือกบอท Discord ตัวไหนดีสำหรับเซิร์ฟเวอร์ Minecraft?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "ถ้าเรื่องความปลอดภัย ต้อง RaidProtect เพราะรวม Captcha ป้องกันเรด ป้องกันสแปม ตัวกรองโฆษณา และการสำรองข้อมูลไว้ในบอทเดียว แถมฟรี แค่เชิญบอท ใช้คำสั่ง [`/setup`](/docs/setup) แล้วติ๊กสิ่งที่คุณต้องการ"
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "ต้องติดตั้งอะไรในเซิร์ฟเวอร์ Minecraft ของฉันไหม?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "ไม่ต้อง RaidProtect ทำงานบน Discord จึงไม่ต้องเพิ่มอะไรในเซิร์ฟเวอร์เกมของคุณ ไม่ว่าจะเป็น Java หรือ Bedrock"
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "ป้องกันโฆษณาเซิร์ฟเวอร์ Minecraft อื่นอย่างไร?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "ใน [Automod](/docs/features/automod#servers) ให้ตั้งค่าคำเชิญเป็น “รายการอนุญาต” แล้วเพิ่มพาร์ตเนอร์ของคุณ ส่วนที่อยู่ IP และชื่อเซิร์ฟเวอร์ ให้เพิ่มไว้ใน[คำที่ถูกบล็อก](/docs/features/automod#rules)"
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "ผู้ดูแลลบช่องไป ต้องทำอย่างไร?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "ถอดบทบาทของคนนั้นออก แล้วใช้คำสั่ง [`/backup`](/docs/features/backup) คุณจะเห็นว่ามีอะไรถูกเปลี่ยนและย้อนกลับได้ ช่องจะกลับมา แต่ข้อความในช่องจะไม่กลับมา หน้าเรื่อง [Nuke](/learn/discord-nuke) ของเราอธิบายไว้ทุกขั้นตอน"
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "RaidProtect ฟรีสำหรับเซิร์ฟเวอร์ Minecraft ไหม?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "ฟรี การป้องกันทั้ง 4 อย่างในหน้านี้ใช้ฟรี ไม่ว่าเซิร์ฟเวอร์จะใหญ่แค่ไหน ส่วน [Premium](/premium) มีไว้ปรับแต่งบอทให้เป็นสไตล์ของคุณและเก็บข้อมูลสำรองได้มากขึ้นเป็นหลัก"
+  },
+  "communities.minecraft.final.title": {
+    "message": "ปักคบเพลิงอันแรก"
+  },
+  "communities.minecraft.final.text": {
+    "message": "ติดตั้งแค่สองนาที แล้ว Discord ของคุณก็ผ่านคืนนี้ไปได้อย่างสบายใจ"
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect ไม่มีส่วนเกี่ยวข้องใดๆ กับ Mojang AB หรือ Microsoft"
+  },
+  "communities.arcade.games.title": {
+    "message": "ชุมชนของคุณเล่น Minecraft หรือ Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "โฆษณาเซิร์ฟเวอร์อื่น แฟคชั่นคู่แข่ง และผู้ดูแลที่ทำพังทุกอย่าง"
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Robux ปลอม บัญชีที่ถูกขโมย และวันอัปเดตใหญ่"
+  },
+  "communities.roblox.meta.title": {
+    "message": "บอท Discord สำหรับเซิร์ฟเวอร์ Roblox: กันเรดและสแกม"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Robux ปลอม บัญชีที่ถูกขโมย เรด ปกป้องเซิร์ฟเวอร์ Discord ของเกม Roblox ของคุณฟรีด้วย RaidProtect"
+  },
+  "communities.roblox.hero.title": {
+    "message": "เกม Roblox ของคุณกำลังดัง ดูแล Discord ให้อยู่รอดด้วย"
+  },
+  "communities.roblox.hero.text": {
+    "message": "Robux ปลอม บัญชีที่ถูกขโมย บอทที่แห่กันเข้ามา ยิ่งเซิร์ฟเวอร์ Roblox โต ก็ยิ่งดึงดูดสิ่งเหล่านี้ RaidProtect คอยเฝ้ายามให้ฟรี"
+  },
+  "communities.roblox.servers.title": {
+    "message": "เกม ครีเอเตอร์ และชุมชน Roblox ที่ได้รับการปกป้องแล้ว"
+  },
+  "communities.roblox.features.title": {
+    "message": "การป้องกัน 4 อย่างสำหรับ Discord Roblox ของคุณ"
+  },
+  "communities.roblox.features.text": {
+    "message": "ทั้งหมดฟรี และตั้งค่าได้ใน Discord โดยตรง"
+  },
+  "communities.roblox.features.1.title": {
+    "message": "ผู้เล่นของคุณเข้าได้ บอทอยู่ข้างนอก"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "ทุกคนที่เข้ามาใหม่ต้องแก้ปริศนาเล็กๆ ก่อนจะเห็นช่องของคุณ [Captcha](/docs/features/captcha) หยุดบัญชีอัตโนมัติไว้ได้ แม้ในวันอัปเดตใหญ่"
+  },
+  "communities.roblox.features.2.title": {
+    "message": "เกมคู่แข่งส่งคนมาถล่ม? ทางเข้าปิดทันที"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[ระบบป้องกันเรด](/docs/features/raid-mode)ตรวจจับคนที่ทะลักเข้ามาพร้อมกัน ปิดทางเข้า เตะบัญชีส่วนเกินออก แล้วเปิดเซิร์ฟเวอร์กลับให้เอง"
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "บัญชีที่ถูกขโมยเผยตัวเอง"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) คือช่องล่อที่ไม่มีใครพิมพ์ บัญชีที่มาโพสต์ Robux ปลอมในนั้นจะถูกลงโทษ และข้อความจะหายไป"
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "รูปภาพหลอกลวงหายไป"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) จดจำรูปภาพหลอกลวงและลบออกให้ ทำงานทันทีที่ RaidProtect เข้าเซิร์ฟเวอร์"
+  },
+  "communities.roblox.faq.title": {
+    "message": "ป้องกัน Discord Roblox: คำถามที่พบบ่อย"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "RaidProtect ฟรีสำหรับเซิร์ฟเวอร์ Roblox ไหม?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "ฟรี ทั้ง Captcha ป้องกันเรด ป้องกันสแปม HoneyPot และ ScamLens ไม่ว่าเซิร์ฟเวอร์จะใหญ่แค่ไหน ส่วน [Premium](/premium) มีไว้ปรับแต่งบอทให้เป็นสไตล์ของคุณเป็นหลัก"
+  },
+  "communities.roblox.faq.q2": {
+    "message": "ต้องติดตั้งอะไรในเกมของฉันไหม?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "ไม่ต้อง RaidProtect ปกป้องเซิร์ฟเวอร์ Discord ของคุณ แค่เชิญบอทแล้วใช้คำสั่ง [`/setup`](/docs/setup)"
+  },
+  "communities.roblox.faq.q3": {
+    "message": "สมาชิกถูกขโมยบัญชี Roblox ต้องทำอย่างไร?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "ให้สมาชิกเปลี่ยนรหัสผ่าน Roblox ออกจากระบบทุกเซสชันในการตั้งค่าความปลอดภัย แล้วติดต่อฝ่ายสนับสนุนของ Roblox ถ้าบัญชี Discord ของเขาโพสต์ลิงก์ด้วย ให้ทำตามหน้า[บัญชี Discord ถูกแฮ็ก](/learn/hacked-account)ของเรา"
+  },
+  "communities.roblox.faq.q4": {
+    "message": "ป้องกัน Robux ปลอมใน Discord ของฉันอย่างไร?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "เปิดใช้งานระบบป้องกันสแปมและ HoneyPot ปิด DM ระหว่างสมาชิก และบล็อกลิงก์ที่ไม่รู้จักด้วย [Automod](/docs/features/automod#links) แล้วให้สมาชิกดูด้วยว่า[การหลอกลวง](/learn/discord-scams)หน้าตาเป็นอย่างไร"
+  },
+  "communities.roblox.final.title": {
+    "message": "พร้อมสำหรับอัปเดตครั้งหน้า"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect ไม่มีส่วนเกี่ยวข้องใดๆ กับ Roblox Corporation"
+  },
+  "communities.roblox.final.text": {
+    "message": "ติดตั้งแค่สองนาที แล้วเซิร์ฟเวอร์ของเกมคุณก็ได้รับการดูแลทั้งวันทั้งคืน"
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect ไม่มีส่วนเกี่ยวข้องกับ Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "คลิกปุ่มสีแดงเพื่อเรียกผู้เล่นเข้ามา แล้วซื้อเครื่องจักร"
   }
 }

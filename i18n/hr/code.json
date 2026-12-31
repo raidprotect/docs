@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Proširi sve"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Igrači"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Značka osvojena!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Dobro čuvan poslužitelj"
+  },
+  "communities.world.kind.tool": {
+    "message": "Alat za izradu igara"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nula creepera na ulazu!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % besplatno!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Nikad ne kopajte ravno dolje!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Radi i u Netheru!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Prvi blok"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Skupljanje drva"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Kameno doba"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Dijamanti!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Najbolji prijatelji"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Zakopano blago"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Danas bez raida"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Baza od blokova: igrači ulaze, a creeperi eksplodiraju pred vratima"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Gore"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Dolje"
+  },
+  "communities.minecraft.goal": {
+    "message": "Napredak postignut!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Kopajte s površine: pogled se spušta s vama"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord bot za Minecraft poslužitelj: zaštita"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Besplatno zaštitite Discord svojeg Minecraft poslužitelja: captcha na ulazu, anti-raid, filtar reklama za druge poslužitelje i sigurnosna kopija."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Vi gradite. RaidProtect štiti vaš Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raidovi, lažni računi, reklame za druge poslužitelje: Discord Minecraft poslužitelja privlači jednako creepera koliko i mapa. RaidProtect je bot koji ih zaustavlja na vratima, besplatno."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Oni već štite svoj Minecraft Discord uz RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Četiri zaštite za vaš Minecraft Discord"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Besplatne i spremne prije nego što padne noć."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelist za vaš Discord, bez ručnog dopisivanja"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Svaki novi član rješava malu slagalicu prije nego što vidi vaše kanale. Pravi igrači prolaze, a [captcha](/docs/features/captcha) ostavlja automatizirane račune vani."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Zid oko vaše baze"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Upada protivnička frakcija? [Anti-raid](/docs/features/raid-mode) prepoznaje val, zatvara ulaz, izbacuje suvišne račune, a zatim sam ponovno otvara poslužitelj."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Filtar reklama"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Dosta je poruka „dođi na moj server“"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) briše pozivnice za druge poslužitelje. Vaši su partneri i dalje dobrodošli: dodajte ih na bijelu listu."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Sigurnosna kopija"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Backup, baš kao za vašu mapu"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Izbrisan kanal, moderator koji sve uništava? [Sigurnosna kopija](/docs/features/backup) vraća vaše kanale, uloge i njihova dopuštenja u prijašnje stanje."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Kako zaštititi Minecraft Discord: vaša pitanja"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Koji Discord bot odabrati za Minecraft poslužitelj?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Za sigurnost RaidProtect: captcha, anti-raid, anti-spam, filtar reklama i sigurnosna kopija nalaze se u jednom botu, i to besplatno. Pozovite ga, pokrenite [`/setup`](/docs/setup) i označite što želite."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Moram li nešto instalirati na svoj Minecraft poslužitelj?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Ne. RaidProtect radi na Discordu: na igraći poslužitelj ne treba ništa dodavati, bilo da imate verziju Java ili Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Kako spriječiti reklame za druge Minecraft poslužitelje?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "U značajki [Automod](/docs/features/automod#servers) postavite pozivnice na „Bijela lista“ i dodajte svoje partnere. IP adrese i nazive poslužitelja dodajte među [zabranjene riječi](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Moderator je izbrisao kanale, što učiniti?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Oduzmite mu uloge, a zatim pokrenite [`/backup`](/docs/features/backup): vidite što je promijenio i to poništavate. Kanali se vraćaju, ali ne i njihove poruke. Naša stranica o [nukeu](/learn/discord-nuke) objašnjava svaki korak."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Je li RaidProtect besplatan za Minecraft poslužitelj?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Da, četiri zaštite s ove stranice besplatne su bez obzira na veličinu poslužitelja. [Premium](/premium) ponajprije služi tome da bota prilagodite svojem stilu i čuvate više sigurnosnih kopija."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Postavite prvu baklju"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Dvije minute postavljanja i vaš Discord ima mirnu noć."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect ni na koji način nije povezan s tvrtkama Mojang AB i Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Igra li vaša zajednica Minecraft ili Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Reklame za druge poslužitelje, protivničke frakcije i moderatori koji sve uništavaju."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Lažni Robux, ukradeni računi i dani velikih ažuriranja."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord bot za Roblox poslužitelj: anti-raid i anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Lažni Robux, ukradeni računi, raidovi: besplatno zaštitite Discord poslužitelj svoje Roblox igre uz RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Vaša Roblox igra je hit. Održite njezin Discord na nogama."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Lažni Robux, ukradeni računi, valovi botova: što Roblox poslužitelj više raste, to ih više privlači. RaidProtect čuva stražu, besplatno."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Roblox igre, kreatori i zajednice koji su već zaštićeni"
+  },
+  "communities.roblox.features.title": {
+    "message": "Četiri zaštite za vaš Roblox Discord"
+  },
+  "communities.roblox.features.text": {
+    "message": "Besplatne su i podešavaju se izravno u Discordu."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Vaši igrači ulaze, botovi ostaju vani"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Svaki novi član rješava malu slagalicu prije nego što vidi vaše kanale. [Captcha](/docs/features/captcha) zaustavlja automatizirane račune, čak i na dan velikog ažuriranja."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Suparnička igra šalje gomilu? Ulaz se zatvara"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) prepoznaje val dolazaka, zatvara ulaz, izbacuje suvišne račune, a zatim sam ponovno otvara poslužitelj."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Ukradeni račun sam se odaje"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) je kanal-zamka u koji nitko ne piše. Račun koji ondje objavi svoje lažne Robux biva sankcioniran, a njegove poruke nestaju."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Slike prijevara nestaju"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) prepoznaje slike prijevara i briše ih. Aktivan je čim je RaidProtect na poslužitelju."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Kako zaštititi Roblox Discord: vaša pitanja"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Je li RaidProtect besplatan za Roblox poslužitelj?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Da. Captcha, anti-raid, anti-spam, HoneyPot i ScamLens besplatni su bez obzira na veličinu poslužitelja. [Premium](/premium) ponajprije služi tome da bota prilagodite svojem stilu."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Moram li nešto instalirati u svoju igru?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Ne. RaidProtect štiti vaš Discord poslužitelj: dovoljno ga je pozvati i pokrenuti [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Članu je ukraden Roblox račun, što učiniti?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Treba promijeniti svoju lozinku za Roblox, odjaviti sve svoje sesije u sigurnosnim postavkama, a zatim pisati Robloxovoj podršci. Ako i njegov Discord račun objavljuje poveznice, slijedite našu stranicu [hakirani Discord račun](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Kako spriječiti lažne Robux na mojem Discordu?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Uključite anti-spam i HoneyPot, zatvorite privatne poruke među članovima i blokirajte nepoznate poveznice uz značajku [Automod](/docs/features/automod#links). Pokažite članovima i kako izgledaju [prijevare](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Spremni za sljedeće ažuriranje"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect ni na koji način nije povezan s tvrtkom Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Dvije minute postavljanja i poslužitelj vaše igre čuva se danju i noću."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect nije povezan s tvrtkom Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Kliknite crveni gumb da dođu igrači, a zatim kupite strojeve"
   }
 }

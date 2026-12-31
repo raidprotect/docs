@@ -17,7 +17,7 @@ const ICONS: Array<[RegExp, string]> = [
   [/\/guides\/malfunctions$/, 'Warning'],
   [/\/guides\/id$/, 'ID'],
   [/reporting-abusive-behavior/, 'ReportWhite'],
-  [/\/invite$/, 'Invite'],
+  [/\/invite(\?|$)/, 'Invite'],
   [/\/discord$/, 'Support'],
   [/suggestions\./, 'TrendingUp'],
 ];
@@ -26,7 +26,7 @@ const iconOf = (href: string) => ICONS.find(([pattern]) => pattern.test(href))?.
 
 function CardLink({item}: {item: PropSidebarItemLink}): ReactNode {
   const doc = useDocById(item.docId ?? undefined);
-  const site = /^https?:\/\//.test(item.href) ? item.href.replace(/^https?:\/\//, '').replace(/^(discord\.com)\/.*/, '$1') : undefined;
+  const site = /^https?:\/\//.test(item.href) ? item.href.replace(/^https?:\/\/|\?.*$/g, '').replace(/^(discord\.com)\/.*/, '$1') : undefined;
   return (
     <LinkCard to={item.href} icon={iconOf(item.href)} title={item.label}>
       {item.description ?? doc?.description ?? site}

@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Rozbalit vše"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Hráči"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Odznak získán!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Dobře střežený server"
+  },
+  "communities.world.kind.tool": {
+    "message": "Nástroj na tvorbu her"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Nula creeperů u vchodu!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100 % zdarma!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Nikdy nekopejte přímo pod sebe!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Funguje i v Netheru!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "První blok"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Kácení stromů"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Doba kamenná"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Diamanty!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Nejlepší kámoši"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Zakopaný poklad"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Dnes bez raidu"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Základna z bloků: hráči vcházejí dovnitř, creepeři vybuchují přede dveřmi"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Nahoru"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Dolů"
+  },
+  "communities.minecraft.goal": {
+    "message": "Dosažen pokrok!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Kopejte od povrchu: pohled klesá s vámi"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Discord bot pro Minecraft server: ochrana"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Chraňte zdarma Discord svého Minecraft serveru: captcha u vchodu, anti-raid, filtr reklam na jiné servery a záloha."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Vy stavíte. RaidProtect chrání váš Discord."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raidy, falešné účty, reklamy na jiné servery: Discord Minecraft serveru přitahuje stejně creeperů jako mapa. RaidProtect je bot, který je zastaví u dveří, a to zdarma."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Ti už svůj Minecraft Discord chrání s RaidProtectem"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Čtyři ochrany pro váš Minecraft Discord"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Zdarma a připravené, než padne noc."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Whitelist pro váš Discord, bez ručního doplňování"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Každý nově příchozí vyřeší malé puzzle, než uvidí vaše kanály. Skuteční hráči projdou, automatické účty nechá [captcha](/docs/features/captcha) venku."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Hradba kolem vaší základny"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Vtrhne k vám znepřátelená frakce? [Anti-raid](/docs/features/raid-mode) rozpozná vlnu, zavře vstup, vyhodí přebytečné účty a pak server sám znovu otevře."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Filtr reklam"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Konec zpráv „pojď na můj server“"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) maže pozvánky na jiné servery. Vaši partneři jsou dál vítáni: přidejte je na whitelist."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Záloha"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Záloha, jako máte pro svou mapu"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Smazaný kanál, moderátor, který všechno rozbije? [Záloha](/docs/features/backup) vrátí vaše kanály, role a jejich oprávnění do původního stavu."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Jak chránit Minecraft Discord: vaše otázky"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Jakého Discord bota vybrat pro Minecraft server?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Na bezpečnost RaidProtect: captcha, anti-raid, anti-spam, filtr reklam i záloha jsou v jediném botovi, a to zdarma. Pozvěte ho, spusťte [`/setup`](/docs/setup) a zaškrtněte, co chcete."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Musím na svůj Minecraft server něco instalovat?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Ne. RaidProtect působí na Discordu: na herní server nemusíte nic přidávat, ať máte verzi Java, nebo Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Jak zabránit reklamám na jiné Minecraft servery?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "V sekci [Automod](/docs/features/automod#servers) nastavte pozvánky na „Whitelist“ a přidejte své partnery. IP adresy a názvy serverů přidejte mezi [zakázaná slova](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Moderátor smazal kanály, co mám dělat?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Odeberte mu role a pak spusťte [`/backup`](/docs/features/backup): uvidíte, co změnil, a vrátíte to zpět. Kanály se obnoví, jejich zprávy ale ne. Naše stránka o [nuku](/learn/discord-nuke) popisuje každý krok."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Je RaidProtect pro Minecraft server zdarma?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Ano, všechny čtyři ochrany na této stránce jsou zdarma bez ohledu na velikost serveru. [Premium](/premium) slouží hlavně k tomu, abyste si bota přizpůsobili svému stylu a uchovali více záloh."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Položte první louč"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Dvě minuty instalace a váš Discord má klidnou noc."
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect není nijak spojen se společnostmi Mojang AB ani Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Hraje vaše komunita Minecraft nebo Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Reklamy na jiné servery, znepřátelené frakce a moderátoři, kteří všechno rozbijí."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Falešné Robux, ukradené účty a dny velkých aktualizací."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Discord bot pro Roblox server: anti-raid a anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Falešné Robux, ukradené účty, raidy: chraňte zdarma Discord server své Roblox hry s RaidProtectem."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Vaše Roblox hra boduje. Udržte její Discord na nohou."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Falešné Robux, ukradené účty, vlny botů: čím víc Roblox server roste, tím víc jich přitahuje. RaidProtect drží stráž, a to zdarma."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Roblox hry, tvůrci a komunity, které už jsou chráněné"
+  },
+  "communities.roblox.features.title": {
+    "message": "Čtyři ochrany pro váš Roblox Discord"
+  },
+  "communities.roblox.features.text": {
+    "message": "Jsou zdarma a nastavíte je přímo na Discordu."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Vaši hráči vejdou, boti zůstanou venku"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Každý nově příchozí vyřeší malé puzzle, než uvidí vaše kanály. [Captcha](/docs/features/captcha) zastaví automatické účty, i v den velké aktualizace."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Konkurenční hra na vás pošle dav? Vchod se zavře"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[Anti-raid](/docs/features/raid-mode) rozpozná vlnu příchodů, zavře vstup, vyhodí přebytečné účty a pak server sám znovu otevře."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Ukradený účet se prozradí sám"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) je kanál-past, kam nikdo nepíše. Účet, který tam pošle své falešné Robux, dostane sankci a jeho zprávy zmizí."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Podvodné obrázky zmizí"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) rozpozná podvodné obrázky a smaže je. Je aktivní, jakmile je RaidProtect na serveru."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Jak chránit Roblox Discord: vaše otázky"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Je RaidProtect pro Roblox server zdarma?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Ano. Captcha, anti-raid, anti-spam, HoneyPot i ScamLens jsou zdarma bez ohledu na velikost serveru. [Premium](/premium) slouží hlavně k tomu, abyste si bota přizpůsobili svému stylu."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Musím do své hry něco instalovat?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Ne. RaidProtect chrání váš Discord server: stačí ho pozvat a spustit [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Členovi někdo ukradl Roblox účet, co dělat?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Měl by si změnit heslo k Robloxu, v nastavení zabezpečení se odhlásit ze všech relací a pak napsat podpoře Robloxu. Pokud i jeho Discord účet rozesílá odkazy, postupujte podle naší stránky [napadený Discord účet](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Jak zabránit falešným Robux na mém Discordu?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Zapněte anti-spam a HoneyPot, uzavřete soukromé zprávy mezi členy a blokujte neznámé odkazy pomocí funkce [Automod](/docs/features/automod#links). Ukažte také členům, jak vypadají [podvody](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Připraveno na další aktualizaci"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect není nijak spojen se společností Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Dvě minuty instalace a server vaší hry je střežený ve dne v noci."
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect není spojen se společností Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Klikejte na červené tlačítko, ať přicházejí hráči, a pak kupujte stroje"
   }
 }

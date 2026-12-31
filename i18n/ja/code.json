@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "すべて開く"
+  },
+  "communities.roblox.scene.players": {
+    "message": "プレイヤー"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "バッジを獲得しました！"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "鉄壁のサーバー"
+  },
+  "communities.world.kind.tool": {
+    "message": "ゲーム制作ツール"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "入口にクリーパーなし！"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% 無料！"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "真下掘りは絶対ダメ！"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "ネザー でも動く！"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "最初のブロック"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "木を切る"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "石器時代"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "ダイヤモンド！"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "最高の相棒"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "地底のお宝"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "今日はレイドなし"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "ブロックでできた拠点。プレイヤーは中に入り、クリーパーは扉の外で爆発する"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "上へ戻る"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "下へ降りる"
+  },
+  "communities.minecraft.goal": {
+    "message": "進捗達成！"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "地表から掘ってみよう。画面も一緒に下りていきます"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Minecraft サーバー向け Discord 保護ボット"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Minecraft サーバーの Discord を無料で保護。参加時のキャプチャ、アンチレイド、他サーバーの宣伝フィルター、バックアップを搭載。"
+  },
+  "communities.minecraft.hero.title": {
+    "message": "あなたは建築に集中。Discord は RaidProtect が守る。"
+  },
+  "communities.minecraft.hero.text": {
+    "message": "レイド、偽アカウント、他サーバーの宣伝。Minecraft サーバーの Discord には、ワールドと同じくらいクリーパーが寄ってきます。RaidProtect は、それを入口で食い止める無料のボットです。"
+  },
+  "communities.minecraft.servers.title": {
+    "message": "すでに RaidProtect で Minecraft の Discord を守っているサーバー"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Minecraft の Discord を守る 4 つの機能"
+  },
+  "communities.minecraft.features.text": {
+    "message": "すべて無料。日が暮れる前に準備できます。"
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Discord 版ホワイトリスト。更新の手間はなし"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "新しく参加した人は、チャンネルを見る前に簡単なパズルを解きます。本物のプレイヤーは通り、自動アカウントは[キャプチャ](/docs/features/captcha)が締め出します。"
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "拠点を囲む防壁"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "敵対勢力が襲来？[アンチレイド](/docs/features/raid-mode)が大量参加を検知して入口を閉じ、押し寄せたアカウントをキックします。その後、サーバーは自動で再開します。"
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "宣伝フィルター"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "「うちのサーバーに来て」とはもうお別れ"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) が他のサーバーへの招待を削除します。パートナーはこれまでどおり歓迎できます。ホワイトリストに追加するだけです。"
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "バックアップ"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "ワールドと同じように、Discord もバックアップ"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "チャンネルが消された？モデレーターに荒らされた？[バックアップ](/docs/features/backup)が、チャンネル、ロール、その権限を元どおりにします。"
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraft の Discord を守る：よくある質問"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Minecraft サーバーには、どの Discord ボットを選べばいい？"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "セキュリティなら RaidProtect です。キャプチャ、アンチレイド、スパム対策、宣伝フィルター、バックアップが 1 つのボットにまとまっていて、しかも無料です。招待して [`/setup`](/docs/setup) を実行し、使いたいものにチェックを入れてください。"
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Minecraft サーバーに何かインストールする必要はありますか？"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "いいえ。RaidProtect が動くのは Discord 上です。Java でも Bedrock でも、ゲームサーバーに追加するものは何もありません。"
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "他の Minecraft サーバーの宣伝を防ぐには？"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "[Automod](/docs/features/automod#servers) で招待を「ホワイトリスト」に設定し、パートナーを追加します。IP アドレスやサーバー名は、[ブロックする単語](/docs/features/automod#rules)に追加してください。"
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "モデレーターにチャンネルを削除されました。どうすればいい？"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "その人のロールを外してから、[`/backup`](/docs/features/backup) を実行してください。何が変更されたかを確認して、元に戻せます。チャンネルは戻りますが、メッセージは戻りません。各手順は[ヌーク](/learn/discord-nuke)のページで詳しく説明しています。"
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Minecraft サーバーは RaidProtect を無料で使えますか？"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "はい。このページの 4 つの保護機能は、サーバーの規模にかかわらず無料です。[Premium](/premium) は主に、ボットを自分のブランドに合わせたり、より多くのバックアップを残したりするためのものです。"
+  },
+  "communities.minecraft.final.title": {
+    "message": "最初の松明を置こう"
+  },
+  "communities.minecraft.final.text": {
+    "message": "導入は 2 分。あなたの Discord は安心して夜を越せます。"
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect は、Mojang AB および Microsoft とは一切関係ありません。"
+  },
+  "communities.arcade.games.title": {
+    "message": "あなたのコミュニティは Minecraft や Roblox で遊んでいますか？"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "他サーバーの宣伝、敵対勢力、すべてを壊すモデレーター。"
+  },
+  "communities.arcade.games.roblox": {
+    "message": "偽の Robux、盗まれたアカウント、大型アップデートの日。"
+  },
+  "communities.roblox.meta.title": {
+    "message": "Roblox サーバー向け Discord ボット：荒らし・詐欺対策"
+  },
+  "communities.roblox.meta.description": {
+    "message": "偽の Robux、盗まれたアカウント、レイド。Roblox ゲームの Discord サーバーを、RaidProtect で無料で守りましょう。"
+  },
+  "communities.roblox.hero.title": {
+    "message": "あなたの Roblox ゲームが大ヒット。Discord も守り抜こう。"
+  },
+  "communities.roblox.hero.text": {
+    "message": "偽の Robux、盗まれたアカウント、ボットの大群。Roblox のサーバーは、大きくなるほど狙われます。RaidProtect が無料で見張ります。"
+  },
+  "communities.roblox.servers.title": {
+    "message": "すでに守られている Roblox のゲーム、クリエイター、コミュニティ"
+  },
+  "communities.roblox.features.title": {
+    "message": "Roblox の Discord を守る 4 つの機能"
+  },
+  "communities.roblox.features.text": {
+    "message": "すべて無料。設定は Discord の中でできます。"
+  },
+  "communities.roblox.features.1.title": {
+    "message": "プレイヤーは中へ、ボットは外へ"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "新しく参加した人は、チャンネルを見る前に簡単なパズルを解きます。大型アップデートの日でも、[キャプチャ](/docs/features/captcha)が自動アカウントを止めます。"
+  },
+  "communities.roblox.features.2.title": {
+    "message": "ライバルゲームから大勢が襲来？入口を閉じます"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[アンチレイド](/docs/features/raid-mode)は、アカウントの大量参加を検知して入口を閉じ、押し寄せたアカウントをキックします。その後、サーバーは自動で再開します。"
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "盗まれたアカウントは自分から正体を現す"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) は、誰も書き込まない罠チャンネルです。そこに偽の Robux を投稿したアカウントは処罰され、メッセージも消えます。"
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "詐欺画像は消えてなくなる"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) は詐欺画像を見分けて削除します。RaidProtect がサーバーに入った時点から有効です。"
+  },
+  "communities.roblox.faq.title": {
+    "message": "Roblox の Discord を守る：よくある質問"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Roblox サーバーは RaidProtect を無料で使えますか？"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "はい。キャプチャ、アンチレイド、スパム対策、HoneyPot、ScamLens は、サーバーの規模にかかわらず無料です。[Premium](/premium) は主に、ボットを自分のブランドに合わせるためのものです。"
+  },
+  "communities.roblox.faq.q2": {
+    "message": "自分のゲームに何かインストールする必要はありますか？"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "いいえ。RaidProtect が守るのは Discord サーバーです。招待して [`/setup`](/docs/setup) を実行するだけです。"
+  },
+  "communities.roblox.faq.q3": {
+    "message": "メンバーが Roblox アカウントを盗まれました。どうすればいい？"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "まず本人が Roblox のパスワードを変更し、セキュリティ設定ですべてのセッションからログアウトして、Roblox のサポートに連絡してください。Discord アカウントからもリンクが投稿されている場合は、[乗っ取られた Discord アカウント](/learn/hacked-account)のページの手順に従ってください。"
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Discord で偽の Robux を防ぐには？"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "スパム対策と HoneyPot を有効にし、メンバー同士の DM を閉じて、知らないリンクを [Automod](/docs/features/automod#links) でブロックしましょう。[詐欺](/learn/discord-scams)がどんなものか、メンバーにも見せてあげてください。"
+  },
+  "communities.roblox.final.title": {
+    "message": "次のアップデートの準備完了"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect は、Roblox Corporation とは一切関係ありません。"
+  },
+  "communities.roblox.final.text": {
+    "message": "導入は 2 分。あなたのゲームのサーバーを昼も夜も守ります。"
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect は Discord Inc. とは関係ありません。"
+  },
+  "communities.roblox.scene.hint": {
+    "message": "赤いボタンを押してプレイヤーを呼び、マシンを購入しましょう"
   }
 }

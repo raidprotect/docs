@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "Ανάπτυξη όλων"
+  },
+  "communities.roblox.scene.players": {
+    "message": "Παίκτες"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "Κερδίσατε badge!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "Καλοφυλαγμένος διακομιστής"
+  },
+  "communities.world.kind.tool": {
+    "message": "Εργαλείο δημιουργίας παιχνιδιών"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "Κανένα creeper στην πόρτα!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% δωρεάν!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "Μη σκάβετε ποτέ κάτω από τα πόδια σας!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Δουλεύει και στο Nether!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "Πρώτο μπλοκ"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "Ώρα για ξύλα"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "Λίθινη Εποχή"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "Διαμάντια!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "Καλύτεροι φίλοι"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "Θαμμένος θησαυρός"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "Σήμερα δεν έχει raid"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "Μια βάση από μπλοκ: οι παίκτες μπαίνουν, τα creepers σκάνε έξω από την πόρτα"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "Πάνω"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "Κάτω"
+  },
+  "communities.minecraft.goal": {
+    "message": "Απόκτηση Εξέλιξης!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "Σκάψτε από την επιφάνεια: η εικόνα κατεβαίνει μαζί σας"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Bot Discord για διακομιστή Minecraft: η προστασία"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "Προστατέψτε δωρεάν το Discord του διακομιστή Minecraft σας: captcha στην είσοδο, anti-raid, φίλτρο διαφημίσεων άλλων διακομιστών και αντίγραφο ασφαλείας."
+  },
+  "communities.minecraft.hero.title": {
+    "message": "Εσείς χτίζετε. Το RaidProtect φυλάει το Discord σας."
+  },
+  "communities.minecraft.hero.text": {
+    "message": "Raids, ψεύτικοι λογαριασμοί, διαφημίσεις για άλλους διακομιστές: το Discord ενός διακομιστή Minecraft τραβάει τόσα creepers όσα και το map. Το RaidProtect είναι το bot που τα σταματά στην πόρτα, δωρεάν."
+  },
+  "communities.minecraft.servers.title": {
+    "message": "Προστατεύουν ήδη το Minecraft Discord τους με το RaidProtect"
+  },
+  "communities.minecraft.features.title": {
+    "message": "Τέσσερις προστασίες για το Minecraft Discord σας"
+  },
+  "communities.minecraft.features.text": {
+    "message": "Δωρεάν, και έτοιμες πριν πέσει η νύχτα."
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "Το whitelist του Discord σας, χωρίς να ενημερώνετε τίποτα"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "Κάθε νέο μέλος λύνει ένα μικρό παζλ πριν δει τα κανάλια σας. Οι αληθινοί παίκτες περνούν, το [captcha](/docs/features/captcha) αφήνει έξω τους αυτοματοποιημένους λογαριασμούς."
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "Ένα τείχος γύρω από τη βάση σας"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "Πλακώνει αντίπαλο faction; Το [anti-raid](/docs/features/raid-mode) εντοπίζει το κύμα, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "Φίλτρο διαφημίσεων"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "Τέλος τα «μπες στον server μου»"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "Το [Automod](/docs/features/automod#servers) διαγράφει τις προσκλήσεις για άλλους διακομιστές. Οι συνεργάτες σας παραμένουν ευπρόσδεκτοι: προσθέστε τους στη λίστα επιτρεπόμενων."
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "Αντίγραφο ασφαλείας"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "Ένα backup, όπως για το map σας"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "Διαγράφηκε ένα κανάλι, κάποιος συντονιστής τα διαλύει όλα; Το [αντίγραφο ασφαλείας](/docs/features/backup) επαναφέρει τα κανάλια, τους ρόλους και τα δικαιώματά τους όπως ήταν."
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Προστασία για Minecraft Discord: οι ερωτήσεις σας"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Ποιο bot Discord να διαλέξω για διακομιστή Minecraft;"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "Για την ασφάλεια, το RaidProtect: captcha, anti-raid, anti-spam, φίλτρο διαφημίσεων και αντίγραφο ασφαλείας βρίσκονται όλα σε ένα bot, και είναι δωρεάν. Προσκαλέστε το, εκτελέστε το [`/setup`](/docs/setup) και επιλέξτε ό,τι θέλετε."
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "Πρέπει να εγκαταστήσω κάτι στον διακομιστή Minecraft μου;"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "Όχι. Το RaidProtect δουλεύει στο Discord: δεν προσθέτετε τίποτα στον διακομιστή του παιχνιδιού, είτε παίζετε σε Java είτε σε Bedrock."
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "Πώς σταματάω τις διαφημίσεις για άλλους διακομιστές Minecraft;"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "Στο [Automod](/docs/features/automod#servers), ρυθμίστε τις προσκλήσεις σε «Λίστα επιτρεπόμενων» και προσθέστε τους συνεργάτες σας. Τις διευθύνσεις IP και τα ονόματα διακομιστών προσθέστε τα στις [απαγορευμένες λέξεις](/docs/features/automod#rules)."
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "Ένας συντονιστής διέγραψε κανάλια, τι κάνω;"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "Αφαιρέστε του τους ρόλους και μετά εκτελέστε το [`/backup`](/docs/features/backup): βλέπετε τι άλλαξε και το αναιρείτε. Τα κανάλια επιστρέφουν, αλλά όχι τα μηνύματά τους. Η σελίδα μας για τα [nukes](/learn/discord-nuke) εξηγεί κάθε βήμα."
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "Είναι δωρεάν το RaidProtect για διακομιστή Minecraft;"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "Ναι, οι τέσσερις προστασίες αυτής της σελίδας είναι δωρεάν, όσο μεγάλος κι αν είναι ο διακομιστής. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα και να κρατάτε περισσότερα αντίγραφα ασφαλείας."
+  },
+  "communities.minecraft.final.title": {
+    "message": "Βάλτε τον πρώτο πυρσό"
+  },
+  "communities.minecraft.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και το Discord σας περνάει ήσυχη νύχτα."
+  },
+  "communities.minecraft.note": {
+    "message": "Το RaidProtect δεν συνδέεται με κανέναν τρόπο με τη Mojang AB ούτε με τη Microsoft."
+  },
+  "communities.arcade.games.title": {
+    "message": "Η κοινότητά σας παίζει Minecraft ή Roblox;"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "Οι διαφημίσεις για άλλους διακομιστές, τα αντίπαλα factions και οι συντονιστές που τα διαλύουν όλα."
+  },
+  "communities.arcade.games.roblox": {
+    "message": "Τα ψεύτικα Robux, οι κλεμμένοι λογαριασμοί και οι μέρες μεγάλων ενημερώσεων."
+  },
+  "communities.roblox.meta.title": {
+    "message": "Bot Discord για διακομιστή Roblox: anti-raid και anti-scam"
+  },
+  "communities.roblox.meta.description": {
+    "message": "Ψεύτικα Robux, κλεμμένοι λογαριασμοί, raids: προστατέψτε δωρεάν τον διακομιστή Discord του παιχνιδιού σας στο Roblox με το RaidProtect."
+  },
+  "communities.roblox.hero.title": {
+    "message": "Το παιχνίδι σας στο Roblox σκίζει. Κρατήστε το Discord του όρθιο."
+  },
+  "communities.roblox.hero.text": {
+    "message": "Ψεύτικα Robux, κλεμμένοι λογαριασμοί, κύματα από bots: όσο μεγαλώνει ένας διακομιστής Roblox, τόσο περισσότερα τραβάει. Το RaidProtect φυλάει σκοπιά, δωρεάν."
+  },
+  "communities.roblox.servers.title": {
+    "message": "Παιχνίδια, δημιουργοί και κοινότητες Roblox που προστατεύονται ήδη"
+  },
+  "communities.roblox.features.title": {
+    "message": "Τέσσερις προστασίες για το Roblox Discord σας"
+  },
+  "communities.roblox.features.text": {
+    "message": "Είναι δωρεάν και ρυθμίζονται απευθείας μέσα στο Discord."
+  },
+  "communities.roblox.features.1.title": {
+    "message": "Οι παίκτες μπαίνουν, τα bots μένουν έξω"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "Κάθε νέο μέλος λύνει ένα μικρό παζλ πριν δει τα κανάλια σας. Το [captcha](/docs/features/captcha) σταματά τους αυτοματοποιημένους λογαριασμούς, ακόμα και σε μέρα μεγάλης ενημέρωσης."
+  },
+  "communities.roblox.features.2.title": {
+    "message": "Ένα αντίπαλο παιχνίδι στέλνει κόσμο; Η είσοδος κλείνει"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "Το [anti-raid](/docs/features/raid-mode) εντοπίζει ένα κύμα αφίξεων, κλείνει την είσοδο, αποβάλλει τους περιττούς λογαριασμούς και μετά ανοίγει ξανά μόνο του τον διακομιστή."
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "Ένας κλεμμένος λογαριασμός προδίδεται μόνος του"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "Το [HoneyPot](/docs/features/honeypot) είναι ένα κανάλι-παγίδα όπου δεν γράφει κανείς. Ο λογαριασμός που δημοσιεύει εκεί τα ψεύτικα Robux του τιμωρείται και τα μηνύματά του εξαφανίζονται."
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "Οι εικόνες απάτης εξαφανίζονται"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "Το [ScamLens](/docs/features/scam-images) αναγνωρίζει τις εικόνες απάτης και τις διαγράφει. Είναι ενεργό μόλις μπει το RaidProtect στον διακομιστή."
+  },
+  "communities.roblox.faq.title": {
+    "message": "Προστασία για Roblox Discord: οι ερωτήσεις σας"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "Είναι δωρεάν το RaidProtect για διακομιστή Roblox;"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "Ναι. Το captcha, το anti-raid, το anti-spam, το HoneyPot και το ScamLens είναι δωρεάν, όσο μεγάλος κι αν είναι ο διακομιστής. Το [Premium](/premium) χρησιμεύει κυρίως για να δώσετε στο bot τη δική σας ταυτότητα."
+  },
+  "communities.roblox.faq.q2": {
+    "message": "Πρέπει να εγκαταστήσω κάτι στο παιχνίδι μου;"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "Όχι. Το RaidProtect προστατεύει τον διακομιστή Discord σας: αρκεί να το προσκαλέσετε και να εκτελέσετε το [`/setup`](/docs/setup)."
+  },
+  "communities.roblox.faq.q3": {
+    "message": "Έκλεψαν τον λογαριασμό Roblox ενός μέλους, τι κάνουμε;"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "Το μέλος πρέπει να αλλάξει τον κωδικό του στο Roblox, να αποσυνδέσει όλες τις συνεδρίες του από τις ρυθμίσεις ασφαλείας και μετά να γράψει στην υποστήριξη του Roblox. Αν δημοσιεύει συνδέσμους και ο λογαριασμός του στο Discord, ακολουθήστε τη σελίδα μας [παραβιασμένος λογαριασμός Discord](/learn/hacked-account)."
+  },
+  "communities.roblox.faq.q4": {
+    "message": "Πώς σταματάω τα ψεύτικα Robux στο Discord μου;"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "Ενεργοποιήστε το anti-spam και το HoneyPot, κλείστε τα ιδιωτικά μηνύματα μεταξύ μελών και αποκλείστε τους άγνωστους συνδέσμους με το [Automod](/docs/features/automod#links). Δείξτε επίσης στα μέλη σας πώς μοιάζουν [οι απάτες](/learn/discord-scams)."
+  },
+  "communities.roblox.final.title": {
+    "message": "Έτοιμοι για την επόμενη ενημέρωση"
+  },
+  "communities.roblox.note": {
+    "message": "Το RaidProtect δεν συνδέεται με κανέναν τρόπο με τη Roblox Corporation."
+  },
+  "communities.roblox.final.text": {
+    "message": "Δύο λεπτά εγκατάσταση και ο διακομιστής του παιχνιδιού σας φυλάσσεται μέρα και νύχτα."
+  },
+  "footer.disclaimer": {
+    "message": "Το RaidProtect δεν συνδέεται με τη Discord Inc."
+  },
+  "communities.roblox.scene.hint": {
+    "message": "Πατήστε το κόκκινο κουμπί για να έρθουν παίκτες και μετά αγοράστε τις μηχανές"
   }
 }

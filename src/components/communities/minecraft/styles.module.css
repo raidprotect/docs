@@ -1,0 +1,239 @@
+.mine {
+  position: relative;
+  user-select: none;
+}
+
+.small {
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #1e1e1f;
+  box-shadow: 0 0 0 3px #58585a, 0 0 0 6px #1e1e1f;
+}
+
+.frame canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+/* Remonter et redescendre dans la mine. */
+.lift {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.lift button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #1e1e1f;
+  padding: 0;
+  background: #d0d1d4;
+  box-shadow: inset 0 -4px 0 #58585a, inset 0 3px 0 rgb(255 255 255 / 60%);
+  cursor: pointer;
+}
+
+.lift button::before {
+  content: '';
+  width: 16px;
+  height: 10px;
+  margin-top: -4px;
+  background: #1e1e1f;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.lift button:last-child::before {
+  transform: scaleY(-1);
+}
+
+.lift button:hover {
+  background: #fff;
+}
+
+.lift button:disabled {
+  background: #8c8d90;
+  cursor: default;
+  opacity: 0.6;
+}
+
+.lift button:focus-visible {
+  outline: 3px solid #fff;
+}
+
+/* Phrase jaune de l'écran titre. */
+.splash {
+  position: absolute;
+  z-index: 2;
+  top: -30px;
+  right: -22px;
+  max-width: 280px;
+  border: 0;
+  padding: 6px;
+  background: none;
+  color: #ffff3f;
+  font: 800 1.35rem/1.1 var(--ifm-heading-font-family);
+  text-shadow: 3px 3px 0 #3f3f0f;
+  cursor: pointer;
+  text-wrap: balance;
+  transform: rotate(9deg);
+}
+
+.splash span {
+  display: block;
+  animation: beat 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes beat {
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* Barre d'objets */
+.hotbar {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hotbar li {
+  position: relative;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  margin-left: -3px;
+  border: 3px solid #1e1e1f;
+  padding: 8px;
+  background: #48494a;
+  box-shadow: inset 0 3px 0 #313233, inset 0 -3px 0 #58585a;
+}
+
+.hotbar .held {
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: -1px;
+}
+
+.hotbar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.hotbar .none {
+  filter: brightness(0);
+  opacity: 0.3;
+}
+
+.hotbar b {
+  position: absolute;
+  right: 5px;
+  bottom: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-shadow: 2px 2px 0 #222;
+  animation: got 0.2s ease-out;
+}
+
+@keyframes got {
+  from {
+    transform: scale(1.7);
+  }
+}
+
+.mine .hint {
+  margin: 14px 0 0;
+  color: #a9a7b8;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.toast {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid #1e1e1f;
+  padding: 9px 16px 11px 11px;
+  background: #313233;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 12%), inset 0 -4px 0 #242425;
+  color: #fff;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  animation: slide 3.6s both;
+  pointer-events: none;
+}
+
+.toast b {
+  display: block;
+  color: #ffff54;
+}
+
+.toast img[src*='rp-mark'] {
+  filter: invert(1);
+}
+
+.toast img,
+.heart {
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+}
+
+.heart {
+  background: #ff3b4e;
+  clip-path: polygon(10% 10%, 40% 10%, 40% 25%, 60% 25%, 60% 10%, 90% 10%, 90% 55%, 75% 55%, 75% 72%, 60% 72%, 60% 90%, 40% 90%, 40% 72%, 25% 72%, 25% 55%, 10% 55%);
+}
+
+@keyframes slide {
+  0%,
+  100% {
+    transform: translateX(-110%);
+  }
+  9%,
+  90% {
+    transform: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .mine {
+    margin: 52px 8px 0;
+  }
+
+  .splash {
+    right: -6px;
+    max-width: 210px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hotbar li {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash span,
+  .hotbar b,
+  .toast {
+    animation: none;
+  }
+}

@@ -51,6 +51,14 @@
     "message": "Serwery gier",
     "description": "The label of footer link with label=Serveurs gaming linking to /communities/games"
   },
+  "link.item.label.Serveurs Minecraft": {
+    "message": "Serwery Minecraft",
+    "description": "The label of footer link with label=Serveurs Minecraft linking to /communities/minecraft"
+  },
+  "link.item.label.Jeux Roblox": {
+    "message": "Gry Roblox",
+    "description": "The label of footer link with label=Jeux Roblox linking to /communities/roblox"
+  },
   "link.item.label.Streamers et créateurs": {
     "message": "Streamerzy i twórcy",
     "description": "The label of footer link with label=Streamers et créateurs linking to /communities/creators"

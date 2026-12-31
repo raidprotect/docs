@@ -289,6 +289,19 @@ body.premium-page::before {
   color: #fff;
 }
 
+.footer__disclaimer {
+  margin-left: auto;
+  color: #a9abb3;
+  font-size: 15px;
+}
+
+@media (max-width: 996px) {
+  .footer__disclaimer {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
 /* Le texte et la barre de recherche ont la même largeur. */
 .footer__description,
 .footer__search {

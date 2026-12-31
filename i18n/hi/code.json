@@ -12993,5 +12993,260 @@
   },
   "premium.compare.openAll": {
     "message": "सब खोलें"
+  },
+  "communities.roblox.scene.players": {
+    "message": "खिलाड़ी"
+  },
+  "communities.roblox.scene.badge": {
+    "message": "बैज मिला!"
+  },
+  "communities.roblox.scene.badgeName": {
+    "message": "सुरक्षित सर्वर"
+  },
+  "communities.world.kind.tool": {
+    "message": "गेम बनाने का टूल"
+  },
+  "communities.minecraft.splash.1": {
+    "message": "दरवाज़े पर ज़ीरो क्रीपर!"
+  },
+  "communities.minecraft.splash.2": {
+    "message": "100% मुफ़्त!"
+  },
+  "communities.minecraft.splash.3": {
+    "message": "सीधे नीचे कभी न खोदें!"
+  },
+  "communities.minecraft.splash.4": {
+    "message": "Nether में भी चलता है!"
+  },
+  "communities.minecraft.goal.dirt": {
+    "message": "पहला ब्लॉक"
+  },
+  "communities.minecraft.goal.wood": {
+    "message": "लकड़ी काटना"
+  },
+  "communities.minecraft.goal.stone": {
+    "message": "पाषाण युग"
+  },
+  "communities.minecraft.goal.diamond": {
+    "message": "हीरे!"
+  },
+  "communities.minecraft.goal.dog": {
+    "message": "सबसे अच्छे दोस्त"
+  },
+  "communities.minecraft.goal.chest": {
+    "message": "गहराई का ख़ज़ाना"
+  },
+  "communities.minecraft.goal.boom": {
+    "message": "आज कोई रेड नहीं"
+  },
+  "communities.minecraft.scene.label": {
+    "message": "ब्लॉक से बना बेस: खिलाड़ी अंदर आते हैं, क्रीपर दरवाज़े के बाहर ही फट जाते हैं"
+  },
+  "communities.minecraft.scene.up": {
+    "message": "ऊपर जाएँ"
+  },
+  "communities.minecraft.scene.down": {
+    "message": "नीचे जाएँ"
+  },
+  "communities.minecraft.goal": {
+    "message": "एडवांसमेंट मेड!"
+  },
+  "communities.minecraft.scene.hint": {
+    "message": "सतह से खोदना शुरू करें: नज़ारा आपके साथ नीचे उतरता है"
+  },
+  "communities.minecraft.meta.title": {
+    "message": "Minecraft सर्वर के लिए Discord सुरक्षा बॉट"
+  },
+  "communities.minecraft.meta.description": {
+    "message": "अपने Minecraft सर्वर का Discord मुफ़्त में सुरक्षित करें: प्रवेश पर कैप्चा, एंटी-रेड, दूसरे सर्वर के विज्ञापनों का फ़िल्टर और बैकअप।"
+  },
+  "communities.minecraft.hero.title": {
+    "message": "आप बनाते रहें। RaidProtect आपका Discord सुरक्षित रखे।"
+  },
+  "communities.minecraft.hero.text": {
+    "message": "रेड, नकली अकाउंट, दूसरे सर्वर के विज्ञापन: Minecraft सर्वर का Discord उतने ही क्रीपर खींचता है जितने आपका मैप। RaidProtect वह बॉट है जो उन्हें दरवाज़े पर ही रोकता है, वह भी मुफ़्त।"
+  },
+  "communities.minecraft.servers.title": {
+    "message": "ये पहले से RaidProtect से अपना Minecraft Discord सुरक्षित रखते हैं"
+  },
+  "communities.minecraft.features.title": {
+    "message": "आपके Minecraft Discord के लिए चार सुरक्षाएँ"
+  },
+  "communities.minecraft.features.text": {
+    "message": "मुफ़्त, और रात होने से पहले तैयार।"
+  },
+  "communities.minecraft.features.1.title": {
+    "message": "आपके Discord की व्हाइटलिस्ट, जिसे अपडेट करने का झंझट नहीं"
+  },
+  "communities.minecraft.features.1.text": {
+    "message": "हर नया मेंबर आपके चैनल देखने से पहले एक छोटी पहेली हल करता है। असली खिलाड़ी अंदर आ जाते हैं, और [कैप्चा](/docs/features/captcha) ऑटोमैटिक अकाउंट को बाहर ही रखता है।"
+  },
+  "communities.minecraft.features.2.title": {
+    "message": "आपके बेस के चारों ओर एक दीवार"
+  },
+  "communities.minecraft.features.2.text": {
+    "message": "विरोधी फ़ैक्शन ने धावा बोला? [एंटी-रेड](/docs/features/raid-mode) लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.minecraft.features.3.feature": {
+    "message": "विज्ञापन फ़िल्टर"
+  },
+  "communities.minecraft.features.3.title": {
+    "message": "“मेरा सर्वर जॉइन करो” से छुटकारा"
+  },
+  "communities.minecraft.features.3.text": {
+    "message": "[Automod](/docs/features/automod#servers) दूसरे सर्वर के इनवाइट हटा देता है। आपके पार्टनर का स्वागत बना रहता है: बस उन्हें अनुमति सूची में जोड़ दें।"
+  },
+  "communities.minecraft.features.4.feature": {
+    "message": "बैकअप"
+  },
+  "communities.minecraft.features.4.title": {
+    "message": "बैकअप, जैसे आप अपने मैप का रखते हैं"
+  },
+  "communities.minecraft.features.4.text": {
+    "message": "कोई चैनल डिलीट हो गया, किसी मॉडरेटर ने सब कुछ तोड़ दिया? [बैकअप](/docs/features/backup) आपके चैनल, रोल और उनकी परमिशन पहले जैसी कर देता है।"
+  },
+  "communities.minecraft.faq.title": {
+    "message": "Minecraft Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.minecraft.faq.q1": {
+    "message": "Minecraft सर्वर के लिए कौन सा Discord बॉट चुनें?"
+  },
+  "communities.minecraft.faq.a1": {
+    "message": "सुरक्षा के लिए RaidProtect: कैप्चा, एंटी-रेड, एंटी-स्पैम, विज्ञापन फ़िल्टर और बैकअप, सब एक ही बॉट में और मुफ़्त। इसे इनवाइट करें, [`/setup`](/docs/setup) चलाएँ और जो चाहिए उस पर टिक करें।"
+  },
+  "communities.minecraft.faq.q2": {
+    "message": "क्या मुझे अपने Minecraft सर्वर पर कुछ इंस्टॉल करना होगा?"
+  },
+  "communities.minecraft.faq.a2": {
+    "message": "नहीं। RaidProtect Discord पर काम करता है: आपके गेम सर्वर में कुछ नहीं जोड़ना पड़ता, चाहे आप Java पर हों या Bedrock पर।"
+  },
+  "communities.minecraft.faq.q3": {
+    "message": "दूसरे Minecraft सर्वर के विज्ञापन कैसे रोकें?"
+  },
+  "communities.minecraft.faq.a3": {
+    "message": "[Automod](/docs/features/automod#servers) में इनवाइट को “अनुमति सूची” पर सेट करें और अपने पार्टनर जोड़ें। IP एड्रेस और सर्वर के नाम [ब्लॉक किए शब्दों](/docs/features/automod#rules) में जोड़ें।"
+  },
+  "communities.minecraft.faq.q4": {
+    "message": "किसी मॉडरेटर ने चैनल डिलीट कर दिए, क्या करें?"
+  },
+  "communities.minecraft.faq.a4": {
+    "message": "उसके रोल हटाएँ, फिर [`/backup`](/docs/features/backup) चलाएँ: आपको दिखेगा कि उसने क्या बदला और आप उसे पलट सकते हैं। चैनल वापस आ जाते हैं, पर उनके मैसेज नहीं। [नूक](/learn/discord-nuke) पर हमारा पेज हर कदम समझाता है।"
+  },
+  "communities.minecraft.faq.q5": {
+    "message": "क्या RaidProtect Minecraft सर्वर के लिए मुफ़्त है?"
+  },
+  "communities.minecraft.faq.a5": {
+    "message": "हाँ, इस पेज की चारों सुरक्षाएँ मुफ़्त हैं, सर्वर चाहे जितना बड़ा हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने और ज़्यादा बैकअप रखने के लिए है।"
+  },
+  "communities.minecraft.final.title": {
+    "message": "पहली मशाल लगाएँ"
+  },
+  "communities.minecraft.final.text": {
+    "message": "दो मिनट का सेटअप, और आपका Discord चैन से रात गुज़ारता है।"
+  },
+  "communities.minecraft.note": {
+    "message": "RaidProtect का Mojang AB या Microsoft से कोई संबंध नहीं है।"
+  },
+  "communities.arcade.games.title": {
+    "message": "आपकी कम्युनिटी Minecraft खेलती है या Roblox?"
+  },
+  "communities.arcade.games.minecraft": {
+    "message": "दूसरे सर्वर के विज्ञापन, विरोधी फ़ैक्शन और सब कुछ तोड़ देने वाले मॉडरेटर।"
+  },
+  "communities.arcade.games.roblox": {
+    "message": "नकली Robux, चोरी हुए अकाउंट और बड़े अपडेट वाले दिन।"
+  },
+  "communities.roblox.meta.title": {
+    "message": "Roblox सर्वर के लिए Discord बॉट: एंटी-रेड और एंटी-स्कैम"
+  },
+  "communities.roblox.meta.description": {
+    "message": "नकली Robux, चोरी हुए अकाउंट, रेड: RaidProtect से अपने Roblox गेम का Discord सर्वर मुफ़्त में सुरक्षित करें।"
+  },
+  "communities.roblox.hero.title": {
+    "message": "आपका Roblox गेम धूम मचा रहा है। उसका Discord भी टिकाए रखें।"
+  },
+  "communities.roblox.hero.text": {
+    "message": "नकली Robux, चोरी हुए अकाउंट, बॉट की लहरें: Roblox सर्वर जितना बढ़ता है, ये उतने ही ज़्यादा आते हैं। RaidProtect पहरा देता है, वह भी मुफ़्त।"
+  },
+  "communities.roblox.servers.title": {
+    "message": "पहले से सुरक्षित Roblox गेम, क्रिएटर और कम्युनिटी"
+  },
+  "communities.roblox.features.title": {
+    "message": "आपके Roblox Discord के लिए चार सुरक्षाएँ"
+  },
+  "communities.roblox.features.text": {
+    "message": "ये मुफ़्त हैं और सीधे Discord में सेट होती हैं।"
+  },
+  "communities.roblox.features.1.title": {
+    "message": "आपके खिलाड़ी अंदर, बॉट बाहर"
+  },
+  "communities.roblox.features.1.text": {
+    "message": "हर नया मेंबर आपके चैनल देखने से पहले एक छोटी पहेली हल करता है। [कैप्चा](/docs/features/captcha) ऑटोमैटिक अकाउंट को रोक देता है, बड़े अपडेट वाले दिन भी।"
+  },
+  "communities.roblox.features.2.title": {
+    "message": "विरोधी गेम ने भीड़ भेजी? प्रवेश बंद"
+  },
+  "communities.roblox.features.2.text": {
+    "message": "[एंटी-रेड](/docs/features/raid-mode) एक साथ आने वालों की लहर पहचानता है, प्रवेश बंद करता है, फ़ालतू अकाउंट को किक करता है और फिर सर्वर अपने आप खोल देता है।"
+  },
+  "communities.world.feature.honeypot": {
+    "message": "HoneyPot"
+  },
+  "communities.roblox.features.3.title": {
+    "message": "चोरी हुआ अकाउंट ख़ुद अपनी पोल खोल देता है"
+  },
+  "communities.roblox.features.3.text": {
+    "message": "[HoneyPot](/docs/features/honeypot) एक जाल चैनल है जहाँ कोई नहीं लिखता। जो अकाउंट वहाँ नकली Robux पोस्ट करता है, उसे सज़ा मिलती है और उसके मैसेज हट जाते हैं।"
+  },
+  "communities.world.feature.scamlens": {
+    "message": "ScamLens"
+  },
+  "communities.roblox.features.4.title": {
+    "message": "स्कैम इमेज ग़ायब हो जाती हैं"
+  },
+  "communities.roblox.features.4.text": {
+    "message": "[ScamLens](/docs/features/scam-images) स्कैम इमेज पहचानता है और उन्हें हटा देता है। RaidProtect के सर्वर में आते ही यह चालू रहता है।"
+  },
+  "communities.roblox.faq.title": {
+    "message": "Roblox Discord सुरक्षित करना: आपके सवाल"
+  },
+  "communities.roblox.faq.q1": {
+    "message": "क्या RaidProtect Roblox सर्वर के लिए मुफ़्त है?"
+  },
+  "communities.roblox.faq.a1": {
+    "message": "हाँ। कैप्चा, एंटी-रेड, एंटी-स्पैम, HoneyPot और ScamLens मुफ़्त हैं, सर्वर चाहे जितना बड़ा हो। [Premium](/premium) ख़ास तौर पर बॉट को आपकी पहचान का रूप देने के लिए है।"
+  },
+  "communities.roblox.faq.q2": {
+    "message": "क्या मुझे अपने गेम में कुछ इंस्टॉल करना होगा?"
+  },
+  "communities.roblox.faq.a2": {
+    "message": "नहीं। RaidProtect आपके Discord सर्वर की सुरक्षा करता है: बस इसे इनवाइट करें और [`/setup`](/docs/setup) चलाएँ।"
+  },
+  "communities.roblox.faq.q3": {
+    "message": "किसी मेंबर का Roblox अकाउंट चोरी हो गया, क्या करें?"
+  },
+  "communities.roblox.faq.a3": {
+    "message": "उसे अपना Roblox पासवर्ड बदलना चाहिए, सुरक्षा सेटिंग में अपने सभी सेशन से लॉग आउट करना चाहिए और फिर Roblox सपोर्ट को लिखना चाहिए। अगर उसका Discord अकाउंट भी लिंक पोस्ट कर रहा है, तो हमारा [हैक हुआ Discord अकाउंट](/learn/hacked-account) पेज देखें।"
+  },
+  "communities.roblox.faq.q4": {
+    "message": "अपने Discord पर नकली Robux कैसे रोकें?"
+  },
+  "communities.roblox.faq.a4": {
+    "message": "एंटी-स्पैम और HoneyPot चालू करें, मेंबर के बीच DM बंद करें और [Automod](/docs/features/automod#links) से अनजान लिंक ब्लॉक करें। अपने मेंबर को यह भी दिखाएँ कि [स्कैम](/learn/discord-scams) कैसे दिखते हैं।"
+  },
+  "communities.roblox.final.title": {
+    "message": "अगले अपडेट के लिए तैयार"
+  },
+  "communities.roblox.note": {
+    "message": "RaidProtect का Roblox Corporation से कोई संबंध नहीं है।"
+  },
+  "communities.roblox.final.text": {
+    "message": "दो मिनट का सेटअप, और आपके गेम के सर्वर पर दिन-रात पहरा।"
+  },
+  "footer.disclaimer": {
+    "message": "RaidProtect का Discord Inc. से कोई संबंध नहीं है।"
+  },
+  "communities.roblox.scene.hint": {
+    "message": "खिलाड़ियों को बुलाने के लिए लाल बटन पर क्लिक करें, फिर मशीनें खरीदें"
   }
 }

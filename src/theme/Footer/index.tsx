@@ -78,6 +78,7 @@ function Footer(): ReactNode {
                 {legal.items.map((item) => (
                   <li key={item.to}><LinkItem item={item} /></li>
                 ))}
+                <li className="footer__disclaimer"><Translate id="footer.disclaimer">RaidProtect n’est pas affilié à Discord Inc.</Translate></li>
               </ul>
             )}
             <FooterCopyright copyright={copyright} />
