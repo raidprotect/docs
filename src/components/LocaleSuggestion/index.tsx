@@ -80,7 +80,7 @@ export default function LocaleSuggestion(): ReactNode {
     }
     const locale = preferredLocale(locales);
     if (!locale || locale === defaultLocale || !MESSAGES[locale]) return undefined;
-    const url = `/${locale}${pathname === '/' ? '/' : pathname}${search}${hash}`;
+    const url = `/${locale}${pathname === '/' ? '' : pathname}${search}${hash}`;
     let cancelled = false;
     // Certaines pages (articles non traduits) n'existent pas dans toutes les langues.
     fetch(url.split('#')[0], {method: 'HEAD'})

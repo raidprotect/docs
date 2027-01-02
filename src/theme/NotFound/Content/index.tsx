@@ -7,10 +7,11 @@ import Heading from '@theme/Heading';
 import SearchHero from '@theme/SearchHero';
 import SpamSnake from '@site/src/components/SpamSnake';
 import {unlockSound} from '@site/src/components/SpamSnake/sound';
+import {stripHomeSlash} from '@site/src/utils/homePath';
 import styles from './styles.module.css';
 
 export default function NotFoundContent({className}: Props): ReactNode {
-  const homeUrl = useBaseUrl('/');
+  const homeUrl = stripHomeSlash(useBaseUrl('/'));
   const [playing, setPlaying] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {

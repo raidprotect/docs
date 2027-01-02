@@ -741,6 +741,7 @@ export default async function createConfigAsync() {
                             const isHome = (url: string) => new RegExp(`^https://raidprotect\\.bot/(${localePrefixes})?/?$`).test(url)
                             return items.map(i => ({
                                 ...i,
+                                url: isHome(i.url) ? i.url.replace(/(?<=bot\/.+)\/$/, '') : i.url,
                                 priority: isHome(i.url)
                                     ? 1.0
                                     : urlPriorities[i.url.replace(new RegExp(`https://raidprotect\\.bot/((${localePrefixes})/)?docs/`), '')] ?? 0.5

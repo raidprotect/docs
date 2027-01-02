@@ -11,11 +11,12 @@
 
 import React, {type ReactNode} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
+import {useLocation} from '@docusaurus/router';
 import {translate} from '@docusaurus/Translate';
 import {mergeSearchStrings, useHistorySelector} from '@docusaurus/theme-common';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 import IconLanguage from '@theme/Icon/Language';
+import {pathInLocale} from '@site/src/utils/homePath';
 import type {Props} from '@theme/NavbarItem/LocaleDropdownNavbarItem';
 
 import styles from './styles.module.css';
@@ -25,7 +26,7 @@ function useLocaleDropdownUtils() {
     siteConfig,
     i18n: {localeConfigs},
   } = useDocusaurusContext();
-  const alternatePageUtils = useAlternatePageUtils();
+  const {pathname} = useLocation();
   const search = useHistorySelector((history) => history.location.search);
   const hash = useHistorySelector((history) => history.location.hash);
   const getLocaleConfig = (locale: string) => {
@@ -39,17 +40,8 @@ function useLocaleDropdownUtils() {
   };
   const getBaseURLForLocale = (locale: string) => {
     const localeConfig = getLocaleConfig(locale);
-    const isSameDomain = localeConfig.url === siteConfig.url;
-    if (isSameDomain) {
-      return `pathname://${alternatePageUtils.createUrl({
-        locale,
-        fullyQualified: false,
-      })}`;
-    }
-    return alternatePageUtils.createUrl({
-      locale,
-      fullyQualified: true,
-    });
+    const path = pathInLocale(pathname, siteConfig.baseUrl, localeConfig.baseUrl);
+    return localeConfig.url === siteConfig.url ? `pathname://${path}` : localeConfig.url + path;
   };
   return {
     getURL: (locale: string, options: {queryString?: string}) => {

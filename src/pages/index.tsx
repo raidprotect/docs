@@ -201,7 +201,7 @@ export default function Home(): ReactNode {
   const landingUrl =
     currentLocale === defaultLocale
       ? `${siteUrl}/`
-      : `${siteUrl}/${currentLocale}/`;
+      : `${siteUrl}/${currentLocale}`;
   const softwareApplicationLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
