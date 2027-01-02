@@ -512,7 +512,7 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
     return r ? meta(r.html) : null;
   };
   const urlOf = (rel) =>
-    rel === 'index.html' ? `${base}/` : `${base}/${rel.replace(/\.html$/, '')}`;
+    rel === 'index.html' ? new URL(base).href : `${base}/${rel.replace(/\.html$/, '')}`;
 
   // Pages à traiter, avec leur type.
   const pages = [];

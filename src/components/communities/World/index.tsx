@@ -113,7 +113,7 @@ export default function CommunityWorld({world}: {world: World}): ReactNode {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          {'@type': 'ListItem', position: 1, name: 'RaidProtect', item: `${home}/`},
+          {'@type': 'ListItem', position: 1, name: 'RaidProtect', item: home === url ? `${url}/` : home},
           {'@type': 'ListItem', position: 2, name: world.metaTitle, item: page},
         ],
       },

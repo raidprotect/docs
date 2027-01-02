@@ -470,7 +470,7 @@
     "description": "Frame CTA secondary button: join the Discord server"
   },
   "landing.layout.title": {
-    "message": "RaidProtect • Secure your Discord server",
+    "message": "RaidProtect • Discord security bot to protect your server",
     "description": "Browser tab title for the landing page"
   },
   "landing.layout.description": {
@@ -11541,7 +11541,7 @@
     "message": "The same Moderator role, with Administrator, then with only what it needs."
   },
   "learn.secure-discord-server.metaTitle": {
-    "message": "Secure Your Discord Server: The 10-Point Checklist"
+    "message": "How to protect your Discord server: 10-point checklist"
   },
   "learn.secure-discord-server.metaDescription": {
     "message": "Permissions, verification level, bots, captcha, logs, backup: 10 settings to secure your Discord server, to check off one by one."
@@ -11550,7 +11550,7 @@
     "message": "Securing your Discord server"
   },
   "learn.secure-discord-server.title": {
-    "message": "Securing your Discord server in 10 steps"
+    "message": "How to protect your Discord server in 10 steps"
   },
   "learn.secure-discord-server.definition": {
     "message": "To secure a Discord server, start with the team's accounts: two-factor authentication, and the Administrator permission limited to very few people. Then set up how people enter the server, and prepare what you need to fix things if something goes wrong."

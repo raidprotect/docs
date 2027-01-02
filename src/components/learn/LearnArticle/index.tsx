@@ -128,7 +128,7 @@ export default function LearnArticle({
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          {'@type': 'ListItem', position: 1, name: 'RaidProtect', item: `${siteUrl}${prefix}/`},
+          {'@type': 'ListItem', position: 1, name: 'RaidProtect', item: prefix ? `${siteUrl}${prefix}` : `${siteUrl}/`},
           {'@type': 'ListItem', position: 2, name: 'Learn', item: hubUrl},
           {'@type': 'ListItem', position: 3, name: content.term, item: pageUrl},
         ],

@@ -87,7 +87,7 @@ function extractArticleText(html, tag = 'article') {
 function toUrl(base, outDir, file) {
   let rel = path.relative(outDir, file).split(path.sep).join('/');
   rel = rel.replace(/index\.html$/, '').replace(/\.html$/, '');
-  return rel ? `${base}/${rel}` : `${base}/`;
+  return rel ? `${base}/${rel}` : new URL(base).href;
 }
 
 /* Libellés localisés des sections (le corps des pages vient déjà du HTML
